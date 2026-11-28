@@ -1908,6 +1908,9 @@ Same signature rule as Step 11 (optional container argument, fallback through
       only; the `check()` errors kept for the geometric consistency.
 - [ ] GUI tests hand-maintained, with each backend; machines built with the
       GUI give the same dump as with the legacy GUI.
+      First check (2026-11-28, Step 18 `--gui`): the Toyota_Prius edited
+      in each GUI saves the same file (pydantic: integers of float fields
+      saved as floats).
 - [ ] The `-1` / `None` conventions left in the GUI removed with the legacy
       layer (Phase 2).
 
@@ -2009,9 +2012,47 @@ First figures: creation time in Step 2 of the plan (`Segment`, `LamSlotWind`).
         ran on each import statement executed (75 000 calls in 3
         `build_geometry`). The plots are imported by `Winding.plot_radial`
         only ("lazy import" comment, kept local by the class generator).
-- [ ] GUI scenarios: open a machine, edit the fields of a lamination and a
-      slot (validation errors included), save; same scripted scenario with
-      each GUI (Qt test driver).
+- [x] (2026-11-28) GUI scenarios: `--gui` mode of the same script, one
+      process per GUI (legacy `GUI`, `GUI_new`, `GUI_pydantic`, Qt
+      offscreen, file dialogs and message boxes patched): `DMachineSetup`
+      opened, Toyota_Prius loaded, the 11 pages visited, stator `Rint` and
+      slot `H0` typed in mm (`QTest.keyClicks` + `editingFinished`), an
+      invalid `H0`, save, the saved file loaded back and compared. Third run
+      (the first imports compile the modules):
+
+      | GUI scenario | legacy | dataclass | pydantic |
+      |---|---:|---:|---:|
+      | import GUI [ms] | 5140 | 4080 | 5660 |
+      | open DMachineSetup [ms] | 21 | 62 | 60 |
+      | load machine [ms] | 70 | 83 | 101 |
+      | visit 11 pages [ms] | 697 | 694 | 956 |
+      | slowest page (Stator Winding) [ms] | 271 | 271 | 361 |
+      | edit stator Rint [ms] | 0.30 | 0.18 | 0.31 |
+      | edit slot H0 [ms] | 0.16 | 0.14 | 0.32 |
+      | save [ms] | 7.4 | 31 | 16 |
+      | saved file (sha1 of the JSON) | 1a8248c019 | 1a8248c019 | 15f724dd98 |
+      | same, numbers as float | 294e4ca094 | 294e4ca094 | 294e4ca094 |
+
+      Findings:
+      - the three GUIs give the same machine: the edited values are saved,
+        and the saved files are identical for legacy and dataclass; the
+        pydantic file differs only by the integers given to `float` fields,
+        saved as floats (`Wrvd: 0` -> `0.0`, `epsr: 1` -> `1.0`: pydantic
+        coerces them, lax mode), same values once loaded;
+      - invalid values: the class validation is not reached from the setup
+        pages. The `FloatEdit` fields clamp to the bounds of the field
+        (`Gen_*` modules, `validator().setBottom(0)` from `ClassInfo`): `-1`
+        typed drops the `-`, `-1` set as text gives `H0 = 0` on `value()`,
+        no error reported, the same with each GUI. Behind the GUI, an
+        invalid assignment (`slot.H0 = -0.001`) raises `CheckMinError` with
+        each backend and keeps the old value. The per-field error reporting
+        is Step 17 (input validation on the target model);
+      - times: the page and edit costs are close (the widgets and the
+        output computations dominate), pydantic 1.4 times legacy on the
+        page visits (`Stator Winding`: the winding matrix and plot); the
+        new backends open `DMachineSetup` 3 times slower (the material
+        library load, 40 ms); the save is the machine-file figure above
+        (dataclass dump). No GUI time is a blocker for either backend.
 - [ ] Report in the backlog (time, memory, behaviour differences found) and
       decision for Phase 2.
 

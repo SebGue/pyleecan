@@ -430,13 +430,12 @@ The end of Phase 1: pydantic (reference) and dataclass + dacite are compared
 on the same code paths, `Methods_new` / `Functions_new` / `GUI_new` against
 their pydantic counterparts.
 
-- [ ] Benchmark suite: creation, validation on assignment, dump and load
+- [x] Benchmark suite: creation, validation on assignment, dump and load
       (machine files of `Data/Machine`), copy and equality (done
       2026-11-22: `Tests/New/Benchmark/benchmark_backends.py`, figures in
       the backlog), method results and time, simulations (done 2026-11-28,
-      `--methods`), GUI scenarios
-      (`GUI_new` / `GUI_pydantic`: machine setup, field edits with
-      validation errors).
+      `--methods`), GUI scenarios (done 2026-11-28, `--gui`: machine
+      setup, field edits, invalid values, save, with each GUI).
 - [ ] Report (time, memory, behaviour differences) and conclusion for
       Phase 2: confirm the reference backend, keep or drop the other one.
 

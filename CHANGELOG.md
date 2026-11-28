@@ -468,7 +468,7 @@ Phase 1 progress (see [PLAN.md](PLAN.md)):
 | 15. Utility functions (frozen) | to do |
 | 16. Parent links, second pass (frozen) | done |
 | 17. GUI, second pass (frozen) | in progress (parent reads done; validation design left) |
-| 18. Backend comparison (benchmark) | in progress (micro benchmarks, machine files) |
+| 18. Backend comparison (benchmark) | in progress (benchmark suite done: micro benchmarks, machine files, methods and simulations, GUI scenarios; report and Phase 2 decision left) |
 
 Legacy class tests (`Tests/New/Classes`), with each backend: 2855 passed,
 1 failed (`test_copy_out`: custom property setter of `ParamExplorer`, planned
