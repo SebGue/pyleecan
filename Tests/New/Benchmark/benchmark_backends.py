@@ -131,7 +131,8 @@ def run_files(name):
     folder = join(DATA_DIR, "Machine")
     files = sorted(f for f in listdir(folder) if f.endswith(".json"))
     load(join(folder, files[0]))  # Class imports out of the timing
-    tracemalloc.start()
+    # Timing without tracemalloc (it slows the Python code down, unevenly
+    # between the backends), then the memory in a second, traced pass
     t0 = time.perf_counter()
     machines = {}
     failed = []
@@ -141,6 +142,13 @@ def run_files(name):
         except Exception as error:  # Reported, not timed again
             failed.append(f"{file_name}: {type(error).__name__}")
     load_time = (time.perf_counter() - t0) * 1e3
+    machines.clear()
+    tracemalloc.start()
+    for file_name in files:
+        try:
+            machines[file_name] = load(join(folder, file_name))
+        except Exception:  # Already reported
+            pass
     _, peak = tracemalloc.get_traced_memory()
     tracemalloc.stop()
     with tempfile.TemporaryDirectory() as tmp:

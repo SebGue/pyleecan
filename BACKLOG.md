@@ -2351,6 +2351,28 @@ Deprecated function aliases (already warn in Phase 1, removed in Phase 2):
   us, valid assignment 7.3 / 0.4 us, `build_geometry` Prius 29.3 / 6.2 ms
   (4.7), 37 files 1227 / 564 ms (2.2), electrical simulation 6.7 / 7.5 ms
   and 26.1 / 20.2 ms with PWM (0.9, 1.3), GUI page visits 645 / 567 ms.
+- [x] (2026-11-28, `release_v2`) Bulk creation of the geometry objects
+      (Step 18 acceptance: `build_geometry` at most 3 times legacy). The
+      profile of the pydantic `build_geometry` (Prius): 28 % in
+      `getattr_static` (`LegacyModel.__setattr__`, called for every
+      assignment to find a replaced method), 33 % in the wrap validator of
+      every field (`_legacy_values`: the class lookup of
+      `legacy_object_value` for every number). Fast paths, same behaviour:
+      the field names are checked before `getattr_static`; a number or a
+      Pyleecan object skips the conversions of the other values (the
+      complex and int rules of each field cached per class). Validation
+      not skipped (no `model_construct`: the validation-skipping item of
+      the Phase 2 plan is not needed). Results (pydantic / legacy):
+      `build_geometry` Prius 14.4 / 6.5 ms (2.2), SCIM_006 12.9 / 5.4 ms;
+      `Segment()` 3.6 / 1.4 us; valid assignment 2.8 / 0.5 us;
+      `LamSlotWind()` 57 / 124 us; electrical simulation 5.96 / 5.6 ms and
+      23.3 / 18.8 ms with PWM; GUI page visits 581 / 615 ms.
+      The `--files` mode of the benchmark now times the load without
+      `tracemalloc` (it slowed the Python code down unevenly: pydantic
+      2.05 times legacy traced, 1.0 untraced: 323 / 328 ms for the 37
+      files) and measures the memory in a second, traced pass (the peaks
+      drop: the first pass included the caches it fills; legacy 1.3 MB,
+      dataclass 1.2 MB, pydantic 3.1 MB).
 - [ ] FEMM 5.0 instead of FEMM 4.2 (noted 2026-11-21, PLAN.md
       Challenges): new `femm_pyleecan.handler` (today the COM interface
       `win32com` on Windows, wine on Linux); parallel runs on Linux;

@@ -58,6 +58,26 @@ _DEFERRED_SETTERS = ContextVar("_DEFERRED_SETTERS", default=frozenset())
 """Custom-setter fields of the object being built, set after its validation"""
 
 
+_NUMBERS = (int, float, complex, np.number)
+"""Values of the fast path of LegacyModel._legacy_values"""
+
+_FIELD_RULES: dict[tuple[type, str], tuple[bool, bool]] = {}
+"""(complex field, int field) of each (class, field), computed once"""
+
+
+def _field_rules(cls, name, field_info):
+    """Whether a field is typed complex, and int (cached per class)."""
+    key = (cls, name)
+    rules = _FIELD_RULES.get(key)
+    if rules is None:
+        rules = (
+            is_complex_annotation(field_info.annotation),
+            field_info.annotation in (int, int | None),
+        )
+        _FIELD_RULES[key] = rules
+    return rules
+
+
 class LegacyModel(PyleecanModel):
     """Legacy layer of the Pyleecan classes built on pydantic."""
 
@@ -106,16 +126,14 @@ class LegacyModel(PyleecanModel):
         if name in self._custom_setters and not in_custom_setter(self, name):
             call_custom_setter(self, name, value)
             return
-        attribute = getattr_static(type(self), name, None)
-        if (
-            name not in type(self).model_fields
-            and not name.startswith("_")
-            and isinstance(attribute, (FunctionType, staticmethod, classmethod))
-        ):
-            # Like FrozenClass, an existing method can be replaced on an object
-            # (e.g. by a mock in tests); it is not a field: not dumped or copied
-            object.__setattr__(self, name, value)
-            return
+        if name not in type(self).model_fields and not name.startswith("_"):
+            attribute = getattr_static(type(self), name, None)
+            if isinstance(attribute, (FunctionType, staticmethod, classmethod)):
+                # Like FrozenClass, an existing method can be replaced on an
+                # object (e.g. by a mock in tests); it is not a field: not
+                # dumped or copied
+                object.__setattr__(self, name, value)
+                return
         try:
             super().__setattr__(name, value)  # Validated by pydantic
         except ValidationError as error:
@@ -128,6 +146,23 @@ class LegacyModel(PyleecanModel):
         if value is None:
             return None
         field_info = cls.model_fields[info.field_name]
+        # Fast paths (Phase 2, bulk creation of the geometry objects): a number
+        # or an object needs none of the conversions of the other values
+        if isinstance(value, PyleecanModel):
+            return handler(value)
+        if isinstance(value, _NUMBERS):
+            is_complex, is_int = _field_rules(cls, info.field_name, field_info)
+            if is_complex and isinstance(value, (int, float)) and not isinstance(value, bool):
+                return value  # Legacy: an int or a float given to a complex is kept
+            if type(value) is int and value == -1:
+                if field_info.default_factory is not None:
+                    return field_info.default_factory()
+                classes = annotation_classes(field_info.annotation)
+                if classes:  # Like the legacy setters: the declared class
+                    return classes[0]()
+            if is_int and isinstance(value, (float, np.floating)) and value % 1 == 0:
+                value = int(value)
+            return handler(value)
         if (
             isinstance(value, (int, float))
             and not isinstance(value, bool)

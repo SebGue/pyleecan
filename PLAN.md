@@ -482,10 +482,12 @@ Performance of the kept backend (Step 18 report; branch `release_v2`):
       methods, functions and GUI pass the containers the tests and the
       benchmark still read from the parents (frame, skew, end winding,
       equivalent circuit, operating point, FEMM / GMSH drawing, labels).
-- [ ] Benchmark acceptance (2026-11-28, pydantic / legacy, threshold):
-      electrical simulations 0.9 and 1.3 (1.5, met); 37 machine files 2.2
-      (2, missed); `build_geometry` 4.7 (3, missed): bulk creation of the
-      geometry objects to speed up first (below).
+- [x] Benchmark acceptance (2026-11-28, pydantic / legacy, threshold):
+      first rerun without the parent links, `build_geometry` 4.7 (3,
+      missed), 37 machine files 2.2 (2, missed), simulations 0.9 and 1.3
+      (1.5, met); after the fast paths of the legacy layer (number and
+      object values, the field names checked before `getattr_static`):
+      `build_geometry` 2.2, 37 files 1.0, simulations 1.06 and 1.24: met.
 - [ ] Then delete the dataclass backend: `Classes_new`, `Functions_new`,
       `GUI_new`, `_validation.py`, dacite and the `--backend` option.
 - [ ] Rerun the Step 18 benchmark once the legacy layer is removed; if a
