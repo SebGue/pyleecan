@@ -10,6 +10,11 @@ Each backend is timed in its own subprocess (no shared import cache):
 (``Classes_new`` + dacite) and ``pydantic`` (``Classes_pydantic``). The
 result is a Markdown table on stdout (median of the repeats, in
 microseconds per call unless stated).
+
+    ... benchmark_backends --methods
+
+times the method calls of two machines and electrical simulations without
+FEMM instead (milliseconds per call).
 """
 
 import json
@@ -145,12 +150,116 @@ def run_files(name):
     }
 
 
+def _classes(name, *paths):
+    """Classes of a backend: paths as (sub-package module, class name), the
+    legacy package being flat."""
+    import importlib
+
+    package = BACKENDS[name][0]
+    classes = []
+    for module, class_name in paths:
+        if name == "legacy":
+            module_path = f"{package}.{class_name}"
+        else:
+            module_path = f"{package}.{module}"
+        classes.append(getattr(importlib.import_module(module_path), class_name))
+    return classes
+
+
+def run_methods(name):
+    """Method calls and simulations without FEMM (run in its own process):
+    median time of one call [ms]. The new backends pass the containers
+    (no parent fallback), legacy reads its parents."""
+    import importlib
+    import logging
+    from os.path import join
+
+    from pyleecan.definitions import DATA_DIR
+
+    logging.disable(logging.INFO)  # Simulation logs out of the timing
+    load = importlib.import_module(BACKENDS[name][1]).load
+    is_legacy = name == "legacy"
+    results = {}
+    for machine_name in ("Toyota_Prius", "SCIM_006"):
+        machine = load(join(DATA_DIR, "Machine", machine_name + ".json"))
+        stator = machine.stator
+        lam = {} if is_legacy else {"lam": stator}
+        on_machine = {} if is_legacy else {"machine": machine}
+        scenarios = {
+            "build_geometry": lambda: machine.build_geometry(sym=1),
+            "comp_masses": machine.comp_masses,
+            "comp_periodicity_spatial": machine.comp_periodicity_spatial,
+            "winding matrix": lambda: stator.winding.comp_connection_mat(**lam),
+            "comp_mmf_unit": lambda: stator.comp_mmf_unit(Na=1024, Nt=64, **on_machine),
+            "slot comp_surface_active": lambda: stator.slot.comp_surface_active(**lam),
+        }
+        for label, call in scenarios.items():
+            call()  # First call out of the timing (imports, caches)
+            number = 3 if label in ("build_geometry", "comp_mmf_unit") else 10
+            results[f"{machine_name} {label}"] = _time(call, number, repeat=3) / 1e3
+
+    # Electrical simulation of the Prius with an equivalent circuit (no FEMM)
+    EEC_PMSM, Electrical, ImportGenPWM, InputVoltage, OPdq, Simu1 = _classes(
+        name,
+        ("electrical.eec_pmsm", "EEC_PMSM"),
+        ("electrical.electrical", "Electrical"),
+        ("import_data.import_gen_pwm", "ImportGenPWM"),
+        ("simulation.input_voltage", "InputVoltage"),
+        ("simulation.op_dq", "OPdq"),
+        ("simulation.simu_1", "Simu1"),
+    )
+    prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+
+    def simulation(is_pwm):
+        simu = Simu1(name="benchmark_elec", machine=prius.copy())
+        simu.input = InputVoltage(
+            OP=OPdq(N0=1000, Ud_ref=50, Uq_ref=100),
+            Na_tot=2048,
+            Nt_tot=2048,
+            PWM=ImportGenPWM(fmax=40000, fswi=5000, Vdc1=500, typePWM=8, U0=50)
+            if is_pwm
+            else None,
+        )
+        simu.elec = Electrical(
+            eec=EEC_PMSM(Ld=0.0005, Lq=0.001, Phid_mag=0.1, Phiq_mag=0),
+            freq_max=20000,
+        )
+        return simu.run()
+
+    for label, is_pwm in (("simulation elec (EEC)", False), ("simulation elec (EEC, PWM)", True)):
+        simulation(is_pwm)
+        results[label] = _time(lambda: simulation(is_pwm), 1, repeat=3) / 1e3
+    return results
+
+
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--backend":
         print(json.dumps(run_backend(sys.argv[2])))
         return
     if len(sys.argv) == 3 and sys.argv[1] == "--files":
         print(json.dumps(run_files(sys.argv[2])))
+        return
+    if len(sys.argv) == 3 and sys.argv[1] == "--methods":
+        print(json.dumps(run_methods(sys.argv[2])))
+        return
+    if sys.argv[1:] == ["--methods"]:
+        table = {}
+        for name in BACKENDS:
+            out = subprocess.run(
+                [sys.executable, "-m", "Tests.New.Benchmark.benchmark_backends", "--methods", name],
+                capture_output=True,
+                text=True,
+            )
+            lines = [line for line in out.stdout.splitlines() if line.startswith("{")]
+            if out.returncode != 0 or not lines:
+                print(f"{name} methods failed:\n{out.stderr[-3000:]}", file=sys.stderr)
+                continue
+            table[name] = json.loads(lines[-1])
+        names = list(table)
+        print("| Method / simulation [ms] | " + " | ".join(names) + " |")
+        print("|---|" + "---:|" * len(names))
+        for row in next(iter(table.values())):
+            print(f"| {row} | " + " | ".join(f"{table[n].get(row, float('nan')):.3g}" for n in names) + " |")
         return
     files = {}
     for name in BACKENDS:

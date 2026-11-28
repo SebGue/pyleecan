@@ -1449,7 +1449,9 @@ def _would_create_class_import_cycle(
 
 
 def _has_method_body_import_guard(source, import_node):
-    """Keep imports explicitly marked as local circular-import guards."""
+    """Keep imports explicitly marked as local: circular-import guards, and
+    lazy imports of heavy optional dependencies (a comment with "lazy import"
+    right above, as the swat_em plots loading PySide6)."""
     source_lines = source.splitlines()
     line_index = import_node.lineno - 2
     while line_index >= 0:
@@ -1457,7 +1459,7 @@ def _has_method_body_import_guard(source, import_node):
         if not line:
             return False
         if line.startswith("#"):
-            return "circular" in line or "importerror" in line
+            return "circular" in line or "importerror" in line or "lazy import" in line
         if (
             line.startswith("import ")
             or line.startswith("from ")

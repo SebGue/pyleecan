@@ -1966,9 +1966,49 @@ First figures: creation time in Step 2 of the plan (`Segment`, `LamSlotWind`).
       The dataclass objects take the least memory; the pydantic save is
       close to legacy (serializer in Rust), its load is the slowest
       (validation of every field).
-- [ ] Methods and simulations: the parity baseline of the freeze (Step 12)
-      timed per package; a few full simulations (FEMM excluded or timed
-      apart).
+- [x] (2026-11-28) Methods and simulations: `--methods` mode of the same
+      script (median of 3, ms per call, one process per backend; the new
+      backends pass the containers, legacy reads its parents; the
+      simulations are electrical with an equivalent circuit, no FEMM):
+
+      | Method / simulation [ms] | legacy | dataclass | pydantic |
+      |---|---:|---:|---:|
+      | Toyota_Prius build_geometry | 6.34 | 12.6 | 94.1 |
+      | Toyota_Prius comp_masses | 6.11 | 7.93 | 14.3 |
+      | Toyota_Prius comp_periodicity_spatial | 0.017 | 0.010 | 0.067 |
+      | Toyota_Prius winding matrix | 6.71 | 6.93 | 6.90 |
+      | Toyota_Prius comp_mmf_unit | 1.30 | 1.50 | 2.62 |
+      | SCIM_006 build_geometry | 5.51 | 10.9 | 80.3 |
+      | SCIM_006 comp_masses | 0.050 | 0.047 | 0.055 |
+      | SCIM_006 winding matrix | 4.15 | 4.65 | 4.73 |
+      | SCIM_006 comp_mmf_unit | 0.86 | 1.02 | 2.31 |
+      | simulation elec (EEC) | 5.58 | 6.87 | 20.8 |
+      | simulation elec (EEC, PWM) | 21.5 | 23.2 | 57.5 |
+
+      Parity suites of the freeze (`Tests/New/Methods/<package>`, pytest
+      time, s, dataclass / pydantic): Converter 3.2 / 3.7, Frame 3.1 / 3.4,
+      Geometry 1.2 / 1.4, Import 12.5 / 12.6, Machine 5.9 / 7.0, Mesh 3.5 /
+      3.9, Simulation 8.8 / 9.8, Slot 6.5 / 8.5 (the legacy suites are not
+      run, usual scope).
+
+      Findings:
+      - the numerical methods (winding matrix, mmf, periodicity) cost the
+        same on the three backends: numpy dominates;
+      - the methods building objects pay the creation cost: `build_geometry`
+        (thousands of `Segment` / `Arc` / `SurfLine`) is 2 times legacy with
+        dataclass, 15 times with pydantic (26 us per `Segment`); the
+        profile of the pydantic `build_geometry`: half of it in the legacy
+        layer (`LegacyModel._store_with_parent`, the parent links set on
+        every assignment, with `inspect` lookups), which Phase 2 removes;
+      - simulations: dataclass +5 to +25 %, pydantic 2.7 to 3.7 times
+        legacy (object creation in the outputs and the SciDataTool data);
+      - bug found: the electrical simulation with PWM failed on both new
+        backends (`DataDual.n2dqh` in `OutElec.get_electrical`, fixed);
+      - every backend loaded PySide6 with any machine (the `Winding` class
+        imported the vendored swat_em plots); shiboken's import hook then
+        ran on each import statement executed (75 000 calls in 3
+        `build_geometry`). The plots are imported by `Winding.plot_radial`
+        only ("lazy import" comment, kept local by the class generator).
 - [ ] GUI scenarios: open a machine, edit the fields of a lamination and a
       slot (validation errors included), save; same scripted scenario with
       each GUI (Qt test driver).

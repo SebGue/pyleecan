@@ -433,7 +433,8 @@ their pydantic counterparts.
 - [ ] Benchmark suite: creation, validation on assignment, dump and load
       (machine files of `Data/Machine`), copy and equality (done
       2026-11-22: `Tests/New/Benchmark/benchmark_backends.py`, figures in
-      the backlog), method results and time, simulations, GUI scenarios
+      the backlog), method results and time, simulations (done 2026-11-28,
+      `--methods`), GUI scenarios
       (`GUI_new` / `GUI_pydantic`: machine setup, field edits with
       validation errors).
 - [ ] Report (time, memory, behaviour differences) and conclusion for

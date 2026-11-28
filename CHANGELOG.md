@@ -311,6 +311,10 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
   method is added (its only magnet, `comp_surface_magnet`). Methods added
   by hand to the frozen `Methods_new` are listed in
   `moved_functions.HAND_WRITTEN_METHODS` for the class generator.
+- **PySide6 no longer loaded by the machine classes** (new backends): the
+  `Winding` class imported the vendored swat_em plots (Qt) at module level;
+  they are imported by `Winding.plot_radial` only. The class generator keeps
+  an import local when the comment above it says "lazy import".
 - **Electrical simulation with PWM** (new backends): `OutElec.get_electrical`
   transforms a frequency-domain field to dqh with the `DataFreq`
   transformation, as the legacy `n2dqh_DataFreq` function; since Step 8

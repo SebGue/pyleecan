@@ -24,6 +24,10 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   still builds `Classes_new` / `Classes_pydantic` from `Methods_new`, read
   through the shim `to_legacy_names`: keep the import forms it translates
   (imports of `Classes_new` / `Functions_new`, class loads as local imports).
+  The class generator hoists the other method-level imports to the class
+  module, except below a comment naming the reason ("circular",
+  "ImportError" or "lazy import": a heavy optional dependency such as the
+  swat_em plots, which load PySide6).
   After editing `Methods_new`, regenerate the classes.
 - **`Tests/New` frozen since Step 16 (2026-11-22)**: hand-maintained
   (`TESTS_NEW_FROZEN` in `generate_test_new_classes.py`, the test generator

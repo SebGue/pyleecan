@@ -35,6 +35,23 @@ def test_static_imports_with_guard_comment():
     assert _has_method_body_import_guard(result, node)
 
 
+def test_lazy_import_comment_keeps_the_import_local():
+    import ast
+
+    comment = "    # The plots load PySide6 (lazy import)\n"
+    source = (
+        "def plot(self):\n"
+        + comment
+        + "    from pyleecan.Functions_new._swat_em import plots\n"
+        "    return plots\n"
+    )
+    node = next(n for n in ast.walk(ast.parse(source)) if isinstance(n, ast.ImportFrom))
+    assert _has_method_body_import_guard(source, node)
+    plain = source.replace(comment, "")
+    node = next(n for n in ast.walk(ast.parse(plain)) if isinstance(n, ast.ImportFrom))
+    assert not _has_method_body_import_guard(plain, node)
+
+
 def test_static_imports_without_guard_unchanged():
     source = LOADER + 'def f():\n    Simu1 = import_class("Simu1")\n    return Simu1\n'
     result = _static_local_class_imports(source, "pyleecan", GEN_DICT, "Output")

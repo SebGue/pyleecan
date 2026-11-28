@@ -1,7 +1,6 @@
 from ....classes_common.parents import container_or_parent
 from ....Classes_new._swat_em import datamodel
 from ....definitions import config_dict
-from ....Functions_new._swat_em import plots
 from ....Functions_new._swat_em.config import config
 from typing import TYPE_CHECKING
 
@@ -55,5 +54,9 @@ def plot_radial(self, is_show_fig: bool = True, lam: Lamination | None = None) -
         config["plt"]["phase_colors"] = config_dict["PLOT"]["COLOR_DICT"][
             "PHASE_COLORS"
         ]
+    # The swat_em plots load PySide6 (Qt), not needed by the other Winding
+    # methods (lazy import)
+    from ....Functions_new._swat_em import plots
+
     plt = plots._polar_layout_plot(None, None, wdg)
     plt.plot(show=is_show_fig, optimize_overhang=False)
