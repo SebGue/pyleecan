@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 @staticmethod
-def log_datakeeper_step_result(simulation: Simulation, datakeeper_list: list, index: int | None, simu_type: str) -> None:
+def log_datakeeper_step_result(simulation: Simulation, datakeeper_list: list, index: int | None, simu_type: str | None) -> None:
     """Log the content of the datakeeper for the step index (if index=None, use reference)"""
     if simulation.layer == 2:
         msg = "    "

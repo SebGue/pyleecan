@@ -29,6 +29,8 @@ def gen_mesh(self, output: Output):
 
     machine = output.simu.machine
     sym_r, is_antipert_r = machine.comp_periodicity_spatial()
+    if sym_r is None:  # No periodicity
+        sym_r = 1
 
     sym_r = sym_r * (1 + is_antipert_r)
 

@@ -1297,8 +1297,9 @@ class Machine(LegacyClass):
                 Rsurf[ii].rotate(Dalpha)
                 patches = Rsurf[ii].get_patches()
                 for patch in patches:
-                    if type(patch) is Polygon:
-                        axes.patches[-len(Rsurf) + ii].xy = patch.xy
+                    rotor_patch = axes.patches[-len(Rsurf) + ii]
+                    if type(patch) is Polygon and isinstance(rotor_patch, Polygon):
+                        rotor_patch.set_xy(patch.get_xy())
                 # elif type(patch) is Circle:
                 #     pass
 

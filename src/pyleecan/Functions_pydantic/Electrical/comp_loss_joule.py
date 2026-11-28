@@ -3,11 +3,11 @@ from warnings import warn
 
 if TYPE_CHECKING:
     from ...Classes_pydantic.machine.lam_slot_wind import LamSlotWind
-    from ...Classes_pydantic.simulation.op import OP
+    from ...Classes_pydantic.simulation.op_dq import OPdq
 
 
 def comp_loss_joule(
-    lam: LamSlotWind, T_op: float, OP: OP, type_skin_effect: int
+    lam: LamSlotWind, T_op: float, OP: OPdq, type_skin_effect: int
 ) -> float:
     """Calculate joule losses in given lamination and OP
 

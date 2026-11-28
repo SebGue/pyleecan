@@ -145,7 +145,7 @@ class OutElec(LegacyClass):
     # Inlined from Methods.Output.OutElec.get_electrical
     def get_electrical(
         self,
-        data_dict: str,
+        data_dict: dict,
         Time: Data | None = None,
         is_dqh: bool = False,
         is_fund_only: bool = False,
@@ -159,8 +159,8 @@ class OutElec(LegacyClass):
         ----------
         self : OutElec
             an OutElec object
-        data_dict: str
-            Requested quantity ('U_s': stator voltage, 'I_s': stator current)
+        data_dict: dict
+            Requested quantity (name, unit, symbol 'U_s' / 'I_s', lam_label, Ad, Aq)
         Time : Data
             Time axis
         is_dqh : bool
@@ -280,7 +280,11 @@ class OutElec(LegacyClass):
             if is_dqh:
                 # Convert to DQH frame
                 if is_freq:
-                    obj = obj.n2dqh(
+                    # The frequency transformation whatever the class of the field
+                    # (a DataDual has its own n2dqh, on its time data): as the
+                    # legacy n2dqh_DataFreq function
+                    obj = DataFreq.n2dqh(
+                        obj,
                         is_dqh_rms=True,
                         phase_dir=self.phase_dir,
                         current_dir=self.current_dir,

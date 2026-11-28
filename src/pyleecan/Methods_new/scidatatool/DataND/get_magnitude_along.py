@@ -10,7 +10,7 @@ def get_magnitude_along(
     *args,
     unit: str = "SI",
     is_norm: bool = False,
-    axis_data: list = [],
+    axis_data: dict = {},
     is_squeeze: bool = True,
     is_sum: bool = True,
     corr_unit=None,
@@ -26,8 +26,8 @@ def get_magnitude_along(
         Unit requested by the user ("SI" by default)
     is_norm: bool
         Boolean indicating if the field must be normalized (False by default)
-    axis_data: list
-        list of ndarray corresponding to user-input data
+    axis_data: dict
+        user-input axis values, by axis name
     Returns
     -------
     list of 1Darray of axes values, ndarray of magnitude values

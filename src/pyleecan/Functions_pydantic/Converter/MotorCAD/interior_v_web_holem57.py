@@ -38,20 +38,20 @@ def other_to_P(
     other_path_list = ["[Dimensions]", f"MagnetSeparation_Array[{hole_id}]"]
     W = rule.get_other(other_dict, other_path_list, other_unit_dict)
 
-    point_dict = machine.rotor.hole[hole_id]._comp_point_coordinate()
+    from typing import cast
+
+    from ....Classes_pydantic.slot.hole_m_57 import HoleM57
+
+    # Typing only: the rule also converts slots of other classes having
+    # the same fields (the SlotM12 rule on a SlotM15)
+    hole = cast(HoleM57, machine.rotor.hole[hole_id])
+    point_dict = hole._comp_point_coordinate(lam=machine.rotor)
     Z9 = point_dict["Z9"]
     Z4 = point_dict["Z4"]
 
     # In Pyleecan to place magnet, W2 is set on top of the slot, contrary to MC equivalent at W2 is set at the bottom
     # Set W2
-    machine.rotor.hole[hole_id].W2 = (
-        abs(Z9 - Z4)
-        - machine.rotor.hole[hole_id].W4
-        - (
-            ((W - machine.rotor.hole[hole_id].W1) / 2)
-            / np.sin(machine.rotor.hole[hole_id].W0 / 2)
-        )
-    )
+    hole.W2 = abs(Z9 - Z4) - hole.W4 - (((W - hole.W1) / 2) / np.sin(hole.W0 / 2))
 
     return machine
 

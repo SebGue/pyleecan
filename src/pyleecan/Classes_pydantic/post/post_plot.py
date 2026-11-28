@@ -9,6 +9,7 @@ from pydantic import Field
 
 from ...classes_common.logger_context import get_logger
 from ...Functions_pydantic.Plot import dict_2D, dict_3D
+from ..scidatatool.data_nd import DataND
 from .post_method import PostMethod
 
 if TYPE_CHECKING:
@@ -104,7 +105,8 @@ class PostPlot(PostMethod):
             # Adding colors and fonts
             if self.method == "plot_2D_Data":
                 self.param_dict = dict(self.param_dict, **dict_2D)
-                self.param_dict["fund_harm_dict"] = output.get_fund_harm(obj)
+                if isinstance(obj, DataND):  # A quantity of the output
+                    self.param_dict["fund_harm_dict"] = output.get_fund_harm(obj)
             elif self.method == "plot_3D_Data":
                 self.param_dict = dict(self.param_dict, **dict_3D)
 

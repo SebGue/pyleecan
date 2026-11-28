@@ -52,7 +52,7 @@ class DataDual(DataND):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: list = [],
+        axis_data: dict = {},
         is_squeeze: bool = True,
         is_magnitude: bool = False,
         corr_unit=None,
@@ -68,8 +68,8 @@ class DataDual(DataND):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values

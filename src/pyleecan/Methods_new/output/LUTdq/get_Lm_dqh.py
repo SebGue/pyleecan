@@ -1,24 +1,24 @@
 import numpy as np
 
 
-def get_Lm_dqh(self, Id: float, Iq: float, Phi_dqh: np.ndarray | None = None) -> np.ndarray:
+def get_Lm_dqh(self, Id: float | np.ndarray, Iq: float | np.ndarray, Phi_dqh: np.ndarray | None = None) -> np.ndarray | None:
     """Get the magnetizing dqh inductance
 
     Parameters
     ----------
     self : LUTdq
         a LUTdq object
-    Id : float
+    Id : float or ndarray
         current Id
-    Iq : float
+    Iq : float or ndarray
         current Iq
     Phi_dqh: ndarray
         Stator winding dqh flux
 
     Returns
     ----------
-    Lmdqh : ndarray
-        magnetizing dqh inductance
+    Lmdqh : ndarray or None
+        magnetizing dqh inductance (None without permanent magnet flux)
     """
 
     if Phi_dqh is None:
@@ -32,7 +32,7 @@ def get_Lm_dqh(self, Id: float, Iq: float, Phi_dqh: np.ndarray | None = None) ->
         if np.isscalar(Id) and np.isscalar(Iq):
             I_dqh = np.zeros(3)
         else:
-            I_dqh = np.zeros((3, Id.size))
+            I_dqh = np.zeros((3, np.size(Id)))
             Phi_dqh_mag = Phi_dqh_mag[:, None]
         I_dqh[0] = Id
         I_dqh[1] = Iq

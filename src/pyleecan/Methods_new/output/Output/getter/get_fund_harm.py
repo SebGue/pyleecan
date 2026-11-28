@@ -2,23 +2,24 @@ from .....Functions_new.Plot import fft_dict
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from .....Classes_new.scidatatool.data import Data
+    from .....Classes_new.scidatatool.data_nd import DataND
 
 
-def get_fund_harm(self, data: Data) -> dict:
+def get_fund_harm(self, data: DataND) -> dict | None:
     """Return the fundamental harmonic of the physical quantity in the data object
 
     Parameters
     ----------
     self : Output
         an Output object
-    data : Data
-        a Data object
+    data : DataND
+        a DataND object (field with axes)
 
     Returns
     -------
-    fund_harm: dict
+    fund_harm: dict or None
         Dict containing axis name as key and frequency/order/wavenumber of fundamental harmonic as value
+        (None for the other quantities than B, AGSF, Is, Phi_{wind})
 
     """
 

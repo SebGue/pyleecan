@@ -179,20 +179,21 @@ class OutLoss(LegacyClass):
                 Igrp = group[outloss.group]
                 loss_density[:, Igrp] += outloss.loss_density
 
-            # Build SolutionData
+            # Build SolutionData (labelled by its symbol)
+            label = "L"
             solution_data = SolutionData.build_solution_data(
                 field=loss_density,
                 axis_list=axis_list,
                 name="Loss density",
-                symbol="L",
+                symbol=label,
                 unit="W/m3",
                 type_element="triangle",
             )
 
             # Build meshsolution
             self.meshsolution = MeshSolution(
-                solution_dict={solution_data.label: solution_data},
-                label=solution_data.label,
+                solution_dict={label: solution_data},
+                label=label,
                 mesh=mesh,
                 group=group,
                 dimension=2,

@@ -1,4 +1,4 @@
-def get_index_open_circuit(self) -> int:
+def get_index_open_circuit(self) -> int | None:
     """Get index of open circuit point in output list
 
     Parameters
@@ -8,8 +8,8 @@ def get_index_open_circuit(self) -> int:
 
     Returns
     -------
-    index : int
-        Index of open circuit point in output list
+    index : int or None
+        Index of open circuit point in output list (None: no Id=Iq=0 point)
 
     """
 

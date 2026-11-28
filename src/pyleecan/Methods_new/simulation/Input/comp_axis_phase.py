@@ -10,7 +10,7 @@ if TYPE_CHECKING:
     from ....Classes_new.machine.lamination import Lamination
 
 
-def comp_axis_phase(self, lamination: Lamination, per_a: int | None = None, is_apera=None, Phase_in: Data | None = None) -> Data:
+def comp_axis_phase(self, lamination: Lamination, per_a: int | None = None, is_apera=None, Phase_in: Data | None = None) -> Data | None:
     """Compute phase axes for given lamination
 
     Parameters
@@ -26,8 +26,8 @@ def comp_axis_phase(self, lamination: Lamination, per_a: int | None = None, is_a
 
     Returns
     -------
-    Phase: Data
-        Requested phase axis
+    Phase: Data or None
+        Requested phase axis (None for a lamination without phase)
     """
 
     Phase = None

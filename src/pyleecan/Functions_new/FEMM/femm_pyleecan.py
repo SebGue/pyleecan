@@ -1424,6 +1424,8 @@ class femm_pyleecan:
             if is_fast_draw:
                 # Getting the periodicity of the lamination
                 sym_draw, is_antiper_a = lam.comp_periodicity_geo()
+                if sym_draw is None:  # No periodicity
+                    sym_draw = 1
 
                 if is_antiper_a:
                     sym_draw *= 2

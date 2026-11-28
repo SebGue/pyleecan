@@ -89,9 +89,10 @@ def get_mesh_solution(self, out_loss: OutLoss | None = None, output: Output | No
         loss_density_all = np.zeros((loss_density.shape[0], Nelem), dtype=float)
         loss_density_all[:, ms_mag.group[self.group]] = loss_density
         loss_density = loss_density_all
+    label = f"{self.name} loss density"
     if loss_density.shape[0] == 1:  # Frequency model: average value
         Loss_density_df = DataFreq(
-            name=f"{self.name} loss density",
+            name=label,
             unit="W/m3",
             symbol="L",
             values=loss_density,
@@ -102,7 +103,7 @@ def get_mesh_solution(self, out_loss: OutLoss | None = None, output: Output | No
         from ....Classes_new.scidatatool.data_time import DataTime
 
         Loss_density_df = DataTime(
-            name=f"{self.name} loss density",
+            name=label,
             unit="W/m3",
             symbol="L",
             values=loss_density,
@@ -111,16 +112,16 @@ def get_mesh_solution(self, out_loss: OutLoss | None = None, output: Output | No
         )
 
     Loss_density_sd = SolutionData(
-        label=Loss_density_df.name,
+        label=label,
         field=Loss_density_df,
         unit=Loss_density_df.unit,
     )
 
     ms_loss = MeshSolution(
-        label=Loss_density_sd.label,
+        label=label,
         group=ms_mag.group,
         mesh=ms_mag.mesh,
-        solution_dict={Loss_density_sd.label: Loss_density_sd},
+        solution_dict={label: Loss_density_sd},
         dimension=2,
     )
 

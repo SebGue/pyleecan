@@ -91,17 +91,17 @@ class OutLossModel(LegacyModel):
             raise TypeError(f"Cannot combine an OutLossModel with {other!r}")
         if isinstance(other, dict):  # Dump of an OutLossModel
             other_loss_density = other["loss_density"]
-            other_coeff_dict = other["coeff_dict"]
+            other_coeff_dict = other["coeff_dict"] or {}  # None: no coefficients
             other_group = other["group"]
             other_name = other["name"]
         else:
             other_loss_density = other.loss_density
-            other_coeff_dict = other.coeff_dict
+            other_coeff_dict = other.coeff_dict or {}
             other_group = other.group
             other_name = other.name
 
         new_loss_density = self.loss_density + other_loss_density
-        new_coeff_dict = self.coeff_dict.copy()
+        new_coeff_dict = dict(self.coeff_dict or {})
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] += value
@@ -139,17 +139,17 @@ class OutLossModel(LegacyModel):
             raise TypeError(f"Cannot combine an OutLossModel with {other!r}")
         if isinstance(other, dict):  # Dump of an OutLossModel
             other_loss_density = other["loss_density"]
-            other_coeff_dict = other["coeff_dict"]
+            other_coeff_dict = other["coeff_dict"] or {}  # None: no coefficients
             other_name = other["name"]
             other_group = other["group"]
         else:
             other_loss_density = other.loss_density
-            other_coeff_dict = other.coeff_dict
+            other_coeff_dict = other.coeff_dict or {}
             other_group = other.group
             other_name = other.name
 
         new_loss_density = self.loss_density + other_loss_density
-        new_coeff_dict = self.coeff_dict.copy()
+        new_coeff_dict = dict(self.coeff_dict or {})
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] += value
@@ -188,18 +188,18 @@ class OutLossModel(LegacyModel):
             raise TypeError(f"Cannot combine an OutLossModel with {other!r}")
         if isinstance(other, dict):  # Dump of an OutLossModel
             other_loss_density = other["loss_density"]
-            other_coeff_dict = other["coeff_dict"]
+            other_coeff_dict = other["coeff_dict"] or {}  # None: no coefficients
             other_group = other["group"]
             other_name = other["name"]
         else:
             other_loss_density = other.loss_density
-            other_coeff_dict = other.coeff_dict
+            other_coeff_dict = other.coeff_dict or {}
             other_group = other.group
             other_name = other.name
 
         new_loss_density = other_loss_density - self.loss_density
         new_coeff_dict = other_coeff_dict.copy()
-        for key, value in self.coeff_dict.items():
+        for key, value in (self.coeff_dict or {}).items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] -= value
             else:
@@ -236,17 +236,17 @@ class OutLossModel(LegacyModel):
             raise TypeError(f"Cannot combine an OutLossModel with {other!r}")
         if isinstance(other, dict):  # Dump of an OutLossModel
             other_loss_density = other["loss_density"]
-            other_coeff_dict = other["coeff_dict"]
+            other_coeff_dict = other["coeff_dict"] or {}  # None: no coefficients
             other_group = other["group"]
             other_name = other["name"]
         else:
             other_loss_density = other.loss_density
-            other_coeff_dict = other.coeff_dict
+            other_coeff_dict = other.coeff_dict or {}
             other_group = other.group
             other_name = other.name
 
         new_loss_density = self.loss_density - other_loss_density
-        new_coeff_dict = self.coeff_dict.copy()
+        new_coeff_dict = dict(self.coeff_dict or {})
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] -= value
@@ -379,9 +379,10 @@ class OutLossModel(LegacyModel):
             loss_density_all = np.zeros((loss_density.shape[0], Nelem), dtype=float)
             loss_density_all[:, ms_mag.group[self.group]] = loss_density
             loss_density = loss_density_all
+        label = f"{self.name} loss density"
         if loss_density.shape[0] == 1:  # Frequency model: average value
             Loss_density_df = DataFreq(
-                name=f"{self.name} loss density",
+                name=label,
                 unit="W/m3",
                 symbol="L",
                 values=loss_density,
@@ -390,7 +391,7 @@ class OutLossModel(LegacyModel):
             )
         else:  # Time model
             Loss_density_df = DataTime(
-                name=f"{self.name} loss density",
+                name=label,
                 unit="W/m3",
                 symbol="L",
                 values=loss_density,
@@ -399,16 +400,16 @@ class OutLossModel(LegacyModel):
             )
 
         Loss_density_sd = SolutionData(
-            label=Loss_density_df.name,
+            label=label,
             field=Loss_density_df,
             unit=Loss_density_df.unit,
         )
 
         ms_loss = MeshSolution(
-            label=Loss_density_sd.label,
+            label=label,
             group=ms_mag.group,
             mesh=ms_mag.mesh,
-            solution_dict={Loss_density_sd.label: Loss_density_sd},
+            solution_dict={label: Loss_density_sd},
             dimension=2,
         )
 

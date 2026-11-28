@@ -2,7 +2,7 @@
 """Generated experimental dataclass; do not edit by hand."""
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from ...classes_common.parents import container_or_parent
 from .hole import Hole
@@ -21,6 +21,12 @@ class HoleMag(Hole):
 
     _package: ClassVar[str] = "Slot"
     """Name of the package of the legacy class module"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def comp_surface_magnet_id(self, *args: Any, **kwargs: Any) -> float: ...
 
     # Inlined from Methods.Slot.HoleMag.comp_mass_magnet_id
     def comp_mass_magnet_id(self, index: int, lam: Lamination | None = None) -> float:

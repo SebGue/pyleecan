@@ -250,7 +250,7 @@ class OutMag(LegacyClass):
             self.Pem_av = None
 
     # Inlined from Methods.Output.OutMag.comp_torque_MT
-    def comp_torque_MT(self, output: Output | None = None) -> np.ndarray:
+    def comp_torque_MT(self, output: Output | None = None) -> np.ndarray | None:
         """Compute the rotor electromagnetic torque from Maxwell Stress Tensor.
 
         Parameters
@@ -262,8 +262,9 @@ class OutMag(LegacyClass):
 
         Returns
         -------
-        Tem_slice : ndarray
-            Rotor electromagnetic torque per slice [N]
+        Tem_slice : ndarray or None
+            Rotor electromagnetic torque per slice [N] (None without radial and
+            tangential flux density)
 
         """
         output = container_or_parent(self, output, "output")

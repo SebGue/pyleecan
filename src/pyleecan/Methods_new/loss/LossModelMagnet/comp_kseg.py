@@ -6,6 +6,7 @@ from ....Classes_new.slot.hole_m_52 import HoleM52
 from ....Classes_new.slot.hole_m_53 import HoleM53
 from ....Classes_new.slot.hole_m_57 import HoleM57
 from ....Classes_new.slot.hole_m_58 import HoleM58
+from ....Classes_new.slot.hole_mag import HoleMag
 from ....Classes_new.machine.lam_hole import LamHole
 from ....Classes_new.machine.lam_slot_mag import LamSlotMag
 from typing import TYPE_CHECKING
@@ -40,13 +41,13 @@ def comp_kseg(self, machine: Machine) -> float:
         magnet = machine.rotor.magnet
         slot = machine.rotor.slot
         if hasattr(slot, "Hmag"):
-            Hmag = slot.Hmag
+            Hmag = getattr(slot, "Hmag")
         else:
-            Hmag = np.sqrt(slot.comp_surface_active())
+            Hmag = np.sqrt(slot.comp_surface_active(lam=machine.rotor))
         if hasattr(slot, "Wmag"):
-            Wmag = slot.Wmag
+            Wmag = getattr(slot, "Wmag")
         else:
-            Wmag = np.sqrt(slot.comp_surface_active())
+            Wmag = np.sqrt(slot.comp_surface_active(lam=machine.rotor))
 
     elif isinstance(machine.rotor, LamHole):
         hole0 = machine.rotor.hole[0]
@@ -67,9 +68,13 @@ def comp_kseg(self, machine: Machine) -> float:
         elif isinstance(hole0, HoleM52):
             Hmag = hole0.H1
             Wmag = hole0.W0
-        else:  # HoleUD
-            Hmag = np.sqrt(hole0.comp_surface_magnet_id(0))
+        elif isinstance(hole0, HoleMag):  # HoleUD
+            Hmag = np.sqrt(hole0.comp_surface_magnet_id(0, lam=machine.rotor))
             Wmag = Hmag
+        else:
+            raise TypeError(
+                f"Cannot calculate magnet losses for {type(hole0).__name__} (no magnet)"
+            )
     else:
         raise Exception(
             "Cannot calculate magnet losses for rotor lamination other than LamSlotMag or LamHole"

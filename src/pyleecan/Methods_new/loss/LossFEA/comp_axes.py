@@ -1,3 +1,5 @@
+import numpy as np
+
 from ....classes_common.errors import FieldMissingError
 from ....Classes_new.scidatatool.data_1d import Data1D
 from typing import TYPE_CHECKING
@@ -78,7 +80,7 @@ def comp_axes(self, output: Output) -> tuple[dict[str, Data], bool]:
 
     # Store frequency axis in axes_dict for frequency calculation (only average loss value is calculated by frequency model)
     axes_dict["freqs"] = Data1D(
-        name="freqs", unit="Hz", values=[0.0], normalizations=Time.normalizations.copy()
+        name="freqs", unit="Hz", values=np.array([0.0]), normalizations=Time.normalizations.copy()
     )
 
     # Add element indices axis for mesh calculation and plotting

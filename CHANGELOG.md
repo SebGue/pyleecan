@@ -311,6 +311,26 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
   method is added (its only magnet, `comp_surface_magnet`). Methods added
   by hand to the frozen `Methods_new` are listed in
   `moved_functions.HAND_WRITTEN_METHODS` for the class generator.
+- **Electrical simulation with PWM** (new backends): `OutElec.get_electrical`
+  transforms a frequency-domain field to dqh with the `DataFreq`
+  transformation, as the legacy `n2dqh_DataFreq` function; since Step 8
+  the call dispatched on the class and a `DataDual` (PWM voltage) took its
+  time-domain `n2dqh` (TypeError). Found by the Step 18 benchmark.
+- **Step 15 utility functions, 2026-11-28**: the 3D SciDataTool plots check
+  their axes are 3D (TypeError instead of an AttributeError), the plots
+  raise a ValueError for axes in no figure; the MotorCAD converter rules
+  pass the lamination to the slot and hole methods they call (no parent
+  fallback); `omp` signatures match the code.
+- **Step 14 review, 2026-11-28** (legacy bugs found by `ty`):
+  `ForceTensor.comp_force_nodal` stored its solution in a missing
+  `MeshSolution.solution` list (now `add_solution`); `convert_slot_to_P`
+  named `type(slot).name` for a Wound_Space wedge; `comp_mmf_unit` without
+  `Na` / `Nt` gave None to the input discretization; the loss operators
+  failed on a model without `coeff_dict`; `LossModelMagnet.comp_kseg` read
+  the slot and hole surfaces through the parent links;
+  `LUT.set_default_simulation` relied on the legacy setter to convert its
+  ndarray. The loss model plots use the public color cycle instead of a
+  private matplotlib member.
 - **Legacy bugs found after the freeze (Steps 14 and 18)**, fixed in
   `Methods_new` / `Functions_new` / `Classes_pydantic` (they raised when
   run): `LamSlotMultiWind.plot_mmf_unit` and `SlotUD2.build_geometry_active`

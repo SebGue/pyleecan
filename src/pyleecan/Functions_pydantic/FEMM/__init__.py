@@ -37,7 +37,7 @@ FEMM_GROUPS["lam_group_list"] = {
 # global Values
 pbtype = "planar"  # problem type
 precision = 1e-8  # solver precision (default: 1e-8)
-is_eddies = 0  # 1 to calculate eddy currents
+is_eddies = False  # True to calculate eddy currents
 hidebc = 0  # 1 to hide BC properties
 type_yokeS = 0  # 0 for circular stator yoke, 1 for squared yoke
 minangle = 15  # finite element mesh min angle

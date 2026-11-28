@@ -3,6 +3,7 @@ import numpy as np
 
 from ....Classes_new.scidatatool.data_1d import Data1D
 from ....Classes_new.scidatatool.data_time import DataTime
+from ....Classes_new.mesh.mesh_mat import MeshMat
 from ....Classes_new.mesh.mesh_solution import MeshSolution
 from ....Classes_new.mesh.solution_vector import SolutionVector
 from ....Classes_new.scidatatool.vector_field import VectorField
@@ -44,6 +45,10 @@ def comp_force_nodal(self, output: Output, axes_dict):
         meshsolution_group = meshsolution_mag.get_group(self.group)
 
     mesh = meshsolution_group.mesh
+    if not isinstance(mesh, MeshMat):
+        raise TypeError(
+            f"ForceTensor needs a MeshMat (nodes and connectivity), got {type(mesh).__name__}"
+        )
 
     # New meshsolution object for output, that could be different from the one inputed
     meshsolution = MeshSolution(mesh=mesh.copy(), dimension=dim)
@@ -130,7 +135,7 @@ def comp_force_nodal(self, output: Output, axes_dict):
 
     vec_force = VectorField(name="Nodal forces", symbol="F", components=components)
     solforce = SolutionVector(field=vec_force, type_element="node", label="F")
-    meshsolution.solution.append(solforce)
+    meshsolution.add_solution(solforce)
 
     out_dict = dict()
     out_dict["meshsolution"] = meshsolution

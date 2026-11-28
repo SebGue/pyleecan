@@ -186,7 +186,7 @@ class Input(LegacyClass):
             is_antiper_t = is_antiper_t_0 if is_antiper_t is None else is_antiper_t
             if is_periodicity_t is None:
                 # Check time periodicity is included
-                is_periodicity_t = per_t > 1 or is_antiper_t
+                is_periodicity_t = (per_t is not None and per_t > 1) or is_antiper_t
         elif not is_periodicity_t:
             # Remove time periodicity
             per_t = 1
@@ -198,7 +198,7 @@ class Input(LegacyClass):
             is_antiper_a = is_antiper_a_0 if is_antiper_a is None else is_antiper_a
             if is_periodicity_a is None:
                 # Enforce requested angle periodicity
-                is_periodicity_a = per_a > 1 or is_antiper_a
+                is_periodicity_a = (per_a is not None and per_a > 1) or is_antiper_a
         elif not is_periodicity_a:
             # Remove angle periodicity
             per_a = 1
@@ -364,7 +364,7 @@ class Input(LegacyClass):
         per_a: int | None = None,
         is_apera=None,
         Phase_in: Data | None = None,
-    ) -> Data:
+    ) -> Data | None:
         """Compute phase axes for given lamination
 
         Parameters
@@ -380,8 +380,8 @@ class Input(LegacyClass):
 
         Returns
         -------
-        Phase: Data
-            Requested phase axis
+        Phase: Data or None
+            Requested phase axis (None for a lamination without phase)
         """
 
         Phase = None

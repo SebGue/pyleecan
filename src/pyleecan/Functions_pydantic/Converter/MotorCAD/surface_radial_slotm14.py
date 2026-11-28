@@ -47,25 +47,32 @@ def other_to_P(
     Rbo = machine.rotor.get_Rbo()
 
     slot_W1 = np.sqrt(2 * (Rbo + H1) ** 2 * (1 - np.cos(W1)))
-    machine.rotor.slot.W1 = 2 * np.arctan((slot_W1 / 2) / Rbo)
+    from typing import cast
+
+    from ....Classes_pydantic.slot.slot_m_14 import SlotM14
+
+    # Typing only: the rule also converts slots of other classes having
+    # the same fields (the SlotM12 rule on a SlotM15)
+    slot = cast(SlotM14, machine.rotor.slot)
+    slot.W1 = 2 * np.arctan((slot_W1 / 2) / Rbo)
 
     # set W0
-    machine.rotor.slot.W0 = 2 * np.arctan((slot_W1 / 2) / Rbo)
+    slot.W0 = 2 * np.arctan((slot_W1 / 2) / Rbo)
 
-    machine.rotor.slot.Rtopm = Rbo + H1
+    slot.Rtopm = Rbo + H1
 
-    point_dict = machine.rotor.slot._comp_point_coordinate()
+    point_dict = slot._comp_point_coordinate(lam=machine.rotor)
 
     ZM0 = point_dict["ZM0"]
     ZM2 = point_dict["ZM2"]
     ZM3 = point_dict["ZM3"]
-    ZM2 = ZM2 * np.exp(-1j * machine.rotor.slot.W0 / 2)
+    ZM2 = ZM2 * np.exp(-1j * slot.W0 / 2)
     ZM2 = ZM2 - Red
-    ZM2 = ZM2 * np.exp(+1j * machine.rotor.slot.W0 / 2)
+    ZM2 = ZM2 * np.exp(+1j * slot.W0 / 2)
 
-    ZM3 = ZM3 * np.exp(1j * machine.rotor.slot.W0 / 2)
+    ZM3 = ZM3 * np.exp(1j * slot.W0 / 2)
     ZM3 = ZM3 - Red
-    ZM3 = ZM3 * np.exp(-1j * machine.rotor.slot.W0 / 2)
+    ZM3 = ZM3 * np.exp(-1j * slot.W0 / 2)
 
     x2 = ZM0
     y2 = 0
@@ -88,7 +95,7 @@ def other_to_P(
 
     Rtopm = np.sqrt((x1 - x) ** 2 + (y1 - y) ** 2)
 
-    machine.rotor.slot.Rtopm = Rtopm
+    slot.Rtopm = Rtopm
 
     return machine
 

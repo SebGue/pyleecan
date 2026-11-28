@@ -1208,8 +1208,8 @@ class DataND(Data):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         file_format: str
             export format ("csv", ...)
         Returns
@@ -1622,7 +1622,7 @@ class DataND(Data):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: list = [],
+        axis_data: dict = {},
         is_squeeze: bool = True,
         is_magnitude: bool = False,
         corr_unit=None,
@@ -1638,8 +1638,8 @@ class DataND(Data):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -1749,7 +1749,7 @@ class DataND(Data):
 
     # Inlined from Methods.SciDataTool.DataND.get_data_along
     def get_data_along(
-        self, *args, unit: str = "SI", is_norm: bool = False, axis_data: list = []
+        self, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}
     ):
         """Returns the sliced or interpolated version of the data, using conversions and symmetries if needed.
         Parameters
@@ -1762,8 +1762,8 @@ class DataND(Data):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         a DataND object
@@ -1951,7 +1951,7 @@ class DataND(Data):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: list = [],
+        axis_data: dict = {},
         is_squeeze: bool = True,
         is_sum: bool = True,
         corr_unit=None,
@@ -1967,8 +1967,8 @@ class DataND(Data):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of magnitude values
@@ -2228,7 +2228,7 @@ class DataND(Data):
 
     # Inlined from Methods.SciDataTool.DataND.get_phase_along
     def get_phase_along(
-        self, *args, unit: str = "SI", is_norm: bool = False, axis_data: list = []
+        self, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}
     ):
         """Returns the ndarray of the magnitude of the FT, using conversions and symmetries if needed.
         Parameters
@@ -2241,8 +2241,8 @@ class DataND(Data):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of magnitude values

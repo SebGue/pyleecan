@@ -396,7 +396,7 @@ class VectorField(LegacyClass):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: list = [],
+        axis_data: dict = {},
     ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
         Parameters
@@ -409,8 +409,8 @@ class VectorField(LegacyClass):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -571,7 +571,7 @@ class VectorField(LegacyClass):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: list = [],
+        axis_data: dict = {},
     ):
         """Returns the list of the cartesian (x,y,z) components of the field, using conversions and symmetries if needed.
         Parameters
@@ -584,8 +584,8 @@ class VectorField(LegacyClass):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -813,7 +813,7 @@ class VectorField(LegacyClass):
 
     # Inlined from Methods.SciDataTool.VectorField.get_mag_rphiz_along
     def get_mag_rphiz_along(
-        self, *args, unit: str = "SI", is_norm: bool = False, axis_data: list = []
+        self, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}
     ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
         Parameters
@@ -826,8 +826,8 @@ class VectorField(LegacyClass):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -1006,7 +1006,7 @@ class VectorField(LegacyClass):
 
     # Inlined from Methods.SciDataTool.VectorField.get_mag_xyz_along
     def get_mag_xyz_along(
-        self, *args, unit: str = "SI", is_norm: bool = False, axis_data: list = []
+        self, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}
     ):
         """Returns the list of the cartesian (comp_x,comp_y,comp_z) components of the field, using conversions and symmetries if needed.
         Parameters
@@ -1019,8 +1019,8 @@ class VectorField(LegacyClass):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -1207,7 +1207,7 @@ class VectorField(LegacyClass):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: list = [],
+        axis_data: dict = {},
         is_squeeze: bool = True,
     ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
@@ -1221,8 +1221,8 @@ class VectorField(LegacyClass):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -1452,7 +1452,7 @@ class VectorField(LegacyClass):
 
     # Inlined from Methods.SciDataTool.VectorField.get_vectorfield_along
     def get_vectorfield_along(
-        self, *args, unit="SI", is_norm: bool = False, axis_data=[]
+        self, *args, unit="SI", is_norm: bool = False, axis_data: dict = {}
     ):
         """Returns the sliced or interpolated version of the data, using conversions and symmetries if needed.
         Parameters
@@ -1479,7 +1479,7 @@ class VectorField(LegacyClass):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: list = [],
+        axis_data: dict = {},
         is_squeeze: bool = True,
     ):
         """Returns the list of the cartesian (comp_x,comp_y,comp_z) components of the field, using conversions and symmetries if needed.
@@ -1493,8 +1493,8 @@ class VectorField(LegacyClass):
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values

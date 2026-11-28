@@ -23,11 +23,11 @@ def rebuild_symmetries(values: np.ndarray, axis_index: int, symmetries: dict):
     ndarray of the reconstructed field
     """
     if "period" in symmetries.keys():
-        values = mytile(values, symmetries.get("period"), axis_index)
+        values = mytile(values, symmetries["period"], axis_index)
     elif "antiperiod" in symmetries.keys():
         values2 = np.concatenate((values, np.negative(values)), axis=axis_index)
-        values3 = mytile(values2, symmetries.get("antiperiod") // 2, axis_index)
-        if symmetries.get("antiperiod") % 2 == 1:
+        values3 = mytile(values2, symmetries["antiperiod"] // 2, axis_index)
+        if symmetries["antiperiod"] % 2 == 1:
             values = np.concatenate((values3, values), axis=axis_index)
         else:
             values = values3
@@ -48,7 +48,7 @@ def rebuild_symmetries_axis(values: np.ndarray, symmetries: dict):
     """
     values_new = values
     if "period" in symmetries.keys():
-        for i in range(symmetries.get("period") - 1):
+        for i in range(symmetries["period"] - 1):
             if len(values) == 1:
                 if "delta" in symmetries.keys():
                     values_new = np.append(
@@ -64,7 +64,7 @@ def rebuild_symmetries_axis(values: np.ndarray, symmetries: dict):
                     )
                 )
     elif "antiperiod" in symmetries.keys():
-        for i in range(symmetries.get("antiperiod") - 1):
+        for i in range(symmetries["antiperiod"] - 1):
             if len(values) == 1:
                 if "delta" in symmetries.keys():
                     values_new = np.append(

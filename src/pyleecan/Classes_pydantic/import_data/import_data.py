@@ -96,7 +96,7 @@ class ImportData(LegacyModel):
             )
 
         if is_freq:
-            Data = DataFreq(
+            data = DataFreq(
                 axes=axes_list,
                 values=self.field.get_data(),
                 name=self.name,
@@ -105,7 +105,7 @@ class ImportData(LegacyModel):
                 normalizations=self.normalizations,
             )
         else:
-            Data = DataTime(
+            data = DataTime(
                 axes=axes_list,
                 values=self.field.get_data(),
                 name=self.name,
@@ -114,4 +114,4 @@ class ImportData(LegacyModel):
                 normalizations=self.normalizations,
             )
 
-        return Data
+        return data

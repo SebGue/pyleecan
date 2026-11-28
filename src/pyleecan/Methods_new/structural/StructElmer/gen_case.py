@@ -8,6 +8,7 @@ from ...elmer.Section import File, Variable, MATC
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ....Classes_new.material.material import Material
     from ....Classes_new.simulation.simulation import Simulation
 
 
@@ -198,7 +199,7 @@ def gen_case(self, output, mesh_names, simu: Simulation | None = None) -> None:
 
     # --- materials ------------------------------------------------------------------ #
     # TODO get magnets materials is inconvienent
-    materials = [None, None, None]  # one extra element since ID_xx starts with 1
+    materials: dict[int, Material] = {}  # by section ID (ID_xx starts with 1)
 
     mat_section = [Section(section="Material", id=ID_LAM)]
     materials[ID_LAM] = output.simu.machine.rotor.mat_type

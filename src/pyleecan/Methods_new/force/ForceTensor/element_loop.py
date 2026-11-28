@@ -76,6 +76,8 @@ def element_loop(
         for elt_indice, elt_number in enumerate(indice):
             # elt nodes numbers, can differ from indices
             node_number = mesh_element_key.get_connectivity(elt_number)
+            if node_number is None:  # Only without element index
+                raise ValueError(f"No connectivity for the element {elt_number}")
 
             # elt nodes coordonates
             element_coordinate = mesh.get_element_coordinate(elt_number)[key]

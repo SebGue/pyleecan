@@ -2,7 +2,7 @@ from ....classes_common.parents import container_or_parent
 import numpy as np
 
 from ....Classes_new.geometry.segment import Segment
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from ....Classes_new.machine.lamination import Lamination
@@ -43,7 +43,7 @@ def get_notch_desc_list(self, sym: int = 1, lam: Lamination | None = None) -> li
     alpha = self.alpha % (2 * np.pi / Zs)
 
     for ii in range(Zs // sym):
-        notch_dict = dict()
+        notch_dict: dict[str, Any] = dict()
         notch_dict["begin_angle"] = 2 * np.pi / Zs * ii + alpha - op / 2
         notch_dict["end_angle"] = 2 * np.pi / Zs * ii + alpha + op / 2
         notch_dict["obj"] = self.notch_shape
@@ -56,7 +56,7 @@ def get_notch_desc_list(self, sym: int = 1, lam: Lamination | None = None) -> li
 
     # If first notch is on Ox, then sym+1 notch are required (half on both yoke side)
     if notch_list[0]["begin_angle"] < 0 and sym != 1:
-        notch_dict = dict()
+        notch_dict: dict[str, Any] = dict()
         notch_dict["begin_angle"] = 2 * np.pi / Zs * (ii + 1) + alpha - op / 2
         notch_dict["end_angle"] = 2 * np.pi / Zs * (ii + 1) + alpha + op / 2
         notch_dict["obj"] = self.notch_shape

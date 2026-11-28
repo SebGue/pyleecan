@@ -16,7 +16,7 @@ def run_multisim_step(
     stop_if_error: bool,
     post_keeper_postproc_list: list | None = None,
     simu_type: str | None = None,
-) -> Output:
+) -> Output | None:
     """Execute a simulation step of a multi-simulation and run datakeepers
 
     Parameters
@@ -36,6 +36,7 @@ def run_multisim_step(
     from ....Classes_new.simulation.var_simu import VarSimu
     if (
         simulation.layer_log_warn is not None
+        and simulation.layer is not None
         and simulation.layer >= simulation.layer_log_warn
     ):
         get_logger(simulation).handlers[0].level = WARNING

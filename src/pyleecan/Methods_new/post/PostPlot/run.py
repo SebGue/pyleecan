@@ -2,6 +2,7 @@ from ....classes_common.logger_context import get_logger
 from inspect import signature
 import os
 
+from ....Classes_new.scidatatool.data_nd import DataND
 from ....Functions_new.Plot import dict_2D, dict_3D
 from typing import TYPE_CHECKING
 
@@ -54,7 +55,8 @@ def run(self, output: Output) -> None:
         # Adding colors and fonts
         if self.method == "plot_2D_Data":
             self.param_dict = dict(self.param_dict, **dict_2D)
-            self.param_dict["fund_harm_dict"] = output.get_fund_harm(obj)
+            if isinstance(obj, DataND):  # A quantity of the output
+                self.param_dict["fund_harm_dict"] = output.get_fund_harm(obj)
         elif self.method == "plot_3D_Data":
             self.param_dict = dict(self.param_dict, **dict_3D)
 

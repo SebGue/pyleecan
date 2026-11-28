@@ -4,7 +4,7 @@ from ....Functions_new.SciDataTool import axes_dict, rev_axes_dict
 from ....Functions_new.SciDataTool.conversions import get_unit_derivate, get_unit_integrate
 
 
-def get_data_along(self, *args, unit: str = "SI", is_norm: bool = False, axis_data: list = []):
+def get_data_along(self, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}):
     """Returns the sliced or interpolated version of the data, using conversions and symmetries if needed.
     Parameters
     ----------
@@ -16,8 +16,8 @@ def get_data_along(self, *args, unit: str = "SI", is_norm: bool = False, axis_da
         Unit requested by the user ("SI" by default)
     is_norm: bool
         Boolean indicating if the field must be normalized (False by default)
-    axis_data: list
-        list of ndarray corresponding to user-input data
+    axis_data: dict
+        user-input axis values, by axis name
     Returns
     -------
     a DataND object

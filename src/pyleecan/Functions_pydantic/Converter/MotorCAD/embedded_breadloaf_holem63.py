@@ -47,7 +47,14 @@ def other_to_P(
 
     W0 = H * np.tan(W0 / 2)
 
-    machine.rotor.hole[hole_id].W0 = W0 * 2
+    from typing import cast
+
+    from ....Classes_pydantic.slot.hole_m_63 import HoleM63
+
+    # Typing only: the rule also converts slots of other classes having
+    # the same fields (the SlotM12 rule on a SlotM15)
+    hole = cast(HoleM63, machine.rotor.hole[hole_id])
+    hole.W0 = W0 * 2
 
     return machine
 

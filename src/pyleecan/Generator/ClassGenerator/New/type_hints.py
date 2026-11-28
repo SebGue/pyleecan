@@ -137,6 +137,8 @@ for _key in (
     RETURN_OVERRIDES[_key] = (("any",),)
 # Step 15: documented returns missing values
 RETURN_OVERRIDES[("SciDataTool", "integrate_local_pattern")] = (("ndarray", "ndarray"),)
+# Step 15: None when the file has no shape header (load_array)
+RETURN_OVERRIDES[("Load", "load_array")] = (("ndarray",), ("None",))
 RETURN_OVERRIDES[("SciDataTool", "filter_spectral_leakage")] = (
     ("ndarray", "ndarray", "ndarray", "ndarray"),
 )
@@ -252,6 +254,9 @@ PARAMETER_OVERRIDES = {
     # Step 15: wrong documented types
     ("GMSH", "get_air_box"): {"machine": ("Machine",)},  # "float"
     ("SciDataTool", "change_referential_waveform"): {"angle0": ("ndarray",)},  # "float"
+    ("SciDataTool", "read_input_strings"): {"axis_data": ("dict",)},  # "ndarray": {axis name: values}
+    ("SciDataTool", "plot_2D"): {"Xdatas": ("ndarray", "list")},  # list of ndarray too
+    ("Electrical", "comp_loss_joule"): {"OP": ("OPdq",)},  # "OP": reads Id_ref, Iq_ref
     ("Save", "save_json"): {"class_to_split": ("tuple",)},  # "list", tuple default
     ("Save", "split_obj_dict"): {"obj_dict": ("any",)},  # recursive on any value
     ("Plot", "plot_glyph_pv"): {"pv_plotter": ("any",)},

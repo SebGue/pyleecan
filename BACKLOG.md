@@ -1217,7 +1217,9 @@ Recurring causes, to solve once where possible:
       SciDataTool plot functions), `EEC_SCIM` (30), `MagElmer` (27),
       `OptiGenAlgNsga2Deap` (26), `MagFEMM` (26), `LUTdq` (22). Then -> 465
       (`FieldMissingError` checks) -> 464 (required `ref_simu`) -> 452
-      (implicit `None` returns) -> 439 (geometry review).
+      (implicit `None` returns) -> 439 (geometry review) -> 368 (return hints, legacy
+      bugs) -> 287 (2026-11-28: machine, slot, simulation, loss, converter,
+      import_data, output, force, structural, post reviewed).
 - [x] (2026-11-22) Implicit `None` returns (12, none left), by case:
       - unreachable last case written as `else` (no behaviour change):
         `Segment.intersect_line` (`inter_line_line` returns 0, 1 or 2
@@ -1265,7 +1267,8 @@ Review list by package (behaviour or class definition to decide):
   - [x] (2026-11-22) `HoleM52R.plot_schematics`: `ax.get_legend()` may be
         `None`: removed only when there is one.
 - Material:
-  - [ ] `ModelBH.fit_model` (after the Step 5 fix).
+  - [x] (2026-11-28) `ModelBH.fit_model` (after the Step 5 fix).
+        No diagnostic left.
 - Machine:
   - [x] (2026-11-22) `Winding.export_to_csv`, `WindingUD.import_from_csv`:
         `file_path` required (its `None` default always failed, as
@@ -1273,8 +1276,9 @@ Review list by package (behaviour or class definition to decide):
   - [x] (2026-11-22) `LamHole`/`LamHoleNS._plot_arrow_mag`: explicit
         `ValueError` when no magnet surface matches, `plt.gca()` when `ax`
         is `None`;
-  - [ ] `LamSlotMag.get_all_mag_obj`: optional `mat_type`/`mag` fields assigned
+  - [x] (2026-11-28) `LamSlotMag.get_all_mag_obj`: optional `mat_type`/`mag` fields assigned
         without check;
+        No diagnostic left.
   - [x] (2026-11-22) implicit `None` returns: `Frame.plot`, `LamSquirrelCage.plot_schematics_scr`,
         `LamSlotMag.get_magnet_by_label`;
   - [x] (2026-11-22) legacy bugs found by `ty` (`TypeError` when run):
@@ -1306,12 +1310,17 @@ Review list by package (behaviour or class definition to decide):
         `orthogonal_mp(n_coefs: int | None = None)`; `ElementMat` /
         `NodeMat.is_exist` return a Python `bool`. `ty` on `Methods_new`:
         380 -> 368.
-  - [ ] `LamSlotWind.comp_mmf_unit`: lists given to ndarray fields of `Data1D`;
+  - [x] (2026-11-28) `LamSlotWind.comp_mmf_unit`: lists given to ndarray fields of `Data1D`;
         `LamSlotWind.plot`: lists for `FancyArrowPatch` positions (tuple);
         `Machine.plot_anim_rotor`: `Patch.xy`.
+        Done: the list values as arrays (the legacy setter converted them),
+        `comp_mmf_unit` without `Na` / `Nt` keeps the Input defaults (it gave
+        None to `Na_tot` / `Nt_tot`, accepted by the legacy layer only), arrow
+        points as tuples, rotor patches through `Polygon.set_xy`.
 - Simulation:
-  - [ ] `ParamExplorer` (`getter`, `setter`), `DataKeeper` (`keeper`): str
+  - [x] (2026-11-28) `ParamExplorer` (`getter`, `setter`), `DataKeeper` (`keeper`): str
         given to callable fields (Step 13);
+        No diagnostic left (Step 13 conversions).
   - [ ] `VarParamSweep.generate_simulation_list`: `init_dict=` constructor
         argument (legacy layer only);
   - [x] (2026-11-22) optional fields used without check:
@@ -1321,38 +1330,87 @@ Review list by package (behaviour or class definition to decide):
   - [x] (2026-11-22) `Input.comp_axis_angle` / `comp_axis_time`: a `None`
         periodicity means none (`per = 1`, `is_antiper = False`) instead of
         a `TypeError` on `None > 1`;
-  - [ ] `InputCurrent.gen_input`: lists given to ndarray fields;
+  - [x] (2026-11-28) `InputCurrent.gen_input`: lists given to ndarray fields;
         `get_ref_simu_index`: `int | None` returned (hint fixed
         2026-11-22, `VarLoad` and `VarSimu`).
+        Done: arrays; `axis_data` hinted `dict` ({axis name: values}) in the
+        SciDataTool getters and `read_input_strings` (documented list /
+        ndarray); `Data` declares `get_axis_periodic`; `comp_axes` with a None
+        periodicity; `comp_axis_phase` returns `Data | None`;
+        `run_multisim_step` returns `Output | None` (None on a failed step).
 - Loss:
-  - [ ] optional fields used without check: `LossModelBertotti` /
+  - [x] (2026-11-28) optional fields used without check: `LossModelBertotti` /
         `LossModelSteinmetz.comp_coeff` (`mat_type.mag.LossData.get_data`);
         done 2026-11-22: `Loss.comp_axes` and `Loss.comp_all_losses`
         (`FieldMissingError` when `get_meshsolution()` gives None;
         `comp_all_losses(axes_dict=None)` reads `OutLoss.axes_dict`, which
         it subscripted as None before);
-  - [ ] private matplotlib `Axes._get_lines` (`comp_coeff` plots);
-  - [ ] `LossFEA.run`: ty narrows `self.model_dict` to the type of the dict
+        No diagnostic left.
+  - [x] (2026-11-28) private matplotlib `Axes._get_lines` (`comp_coeff` plots);
+        Done: the colors of `rcParams["axes.prop_cycle"]`. Also: `LossModelJoule`
+        / `LossModelWindagePyrhonen.comp_loss_freq` documented two returned
+        values, they return three (density, dict by contribution, freqs);
+        `comp_kseg` passes the rotor to the slot and hole surfaces (fallback)
+        and raises a `TypeError` for a hole without magnet; `HoleMag` declares
+        `comp_surface_magnet_id`.
+  - [x] (2026-11-28) `LossFEA.run`: ty narrows `self.model_dict` to the type of the dict
         literal assigned, then rejects `LossModelMagnet` (ty quirk, field typed
         `dict[str, LossModel]`).
+        No diagnostic left.
 - Output:
   - [x] (2026-11-22) `OutLossModel.__add__`/`__radd__`/`__sub__`/`__rsub__`:
         `other: OutLossModel | dict | int` (0: `sum()` start value, returns
         self; another int: TypeError), `isinstance` branches instead of
         `try`/`except AttributeError`. Kept from legacy: `0 - model` returns
         `model` (not its opposite);
-  - [ ] `OutElec.get_electrical`: str keys checked as indices;
+  - [x] (2026-11-28) `OutElec.get_electrical`: str keys checked as indices;
+        Done: `data_dict` documented `str`, it is a dict. Left: the `dqh2n` of
+        `DataTime` / `DataFreq` chosen at run time (ty sees both).
   - [ ] `OutMag.store`, `OutForce.store`, getters: optional fields used without
         check; `plot_B_mesh`: decorated `plot_mesh_field` (ty: missing `self`).
+  - [x] (2026-11-28) the other output diagnostics: `OutLossModel` operators
+        with a `coeff_dict` None (no coefficients instead of an
+        AttributeError), one label for the loss mesh solutions
+        (`OutLoss.get_meshsolution`, `OutLossModel.get_mesh_solution`), the
+        None returns hinted (`get_fund_harm` of a DataND, `comp_torque_MT`,
+        `LUTdq.get_Lm_dqh` / `get_Phi_dqh_mag_mean` / `get_index_open_circuit`),
+        `np.size` for the currents scalar or array (`interp_Phi_dqh`,
+        `interp_Tem_rip_dqh`); `LUT.set_default_simulation` converts its
+        ndarray with `VarLoad._set_OP_matrix` (the target model does not wire
+        the Step 13 setter). Left: `plot_B_mesh` (decorated plot function,
+        optional titles), `XOutput.plot_multi`, `LUTdq.comp_MTPA` (deprecated,
+        older EEC API).
+- Force, structural, post:
+  - [x] (2026-11-28) legacy bug: `ForceTensor.comp_force_nodal` appended to
+        `meshsolution.solution`, which `MeshSolution` does not have (its
+        `solution_dict`): `add_solution`; a `TypeError` for a mesh other than
+        `MeshMat`; `element_loop` checks the connectivity it reads.
+        `StructElmer`: materials by section ID in a dict, the Elmer output
+        stream checked, a None rotor periodicity means none (`gen_mesh`).
+        `PostPlot.run` reads the fundamental harmonics of a plotted DataND only.
+        Left: the numpy overloads of `element_loop`, the section IDs typed
+        `int | None` (`gen_case`).
+  - [ ] **To decide**: `PostLUT.run` sets the sub-outputs of the LUT and of
+        its outputs to None to make the saved LUT smaller (`LUT.elec = None`,
+        `out.struct = None`), but these fields are not optional in the target
+        model (an object default, not `X | None` since Step 14; only the
+        legacy layer accepts None). Options: type them `X | None` again
+        (Output, OutElec, OutMag, OutStruct, OutForce, OutLoss), or clear them
+        with empty objects (`OutMag()`), or a `clean` method per sub-output
+        (as `OutMag.clean(clean_level)`).
 - Optimization:
   - [ ] `OptiGenAlgNsga2Deap` / `OptiBayesAlgSmoot` (`solve`, `plot_pareto`,
         `create_toolbox`): untyped DEAP/SMT objects, optional fields,
         `init_dict=` constructor argument.
 - Converter:
-  - [ ] `convert_hole_to_P`: optional `hole` list and `other_dict` entries used
+  - [x] (2026-11-28) `convert_hole_to_P`: optional `hole` list and `other_dict` entries used
         without check; `convert_slot_to_P`: `init_dict=` constructor argument,
         `wedge_mat` assigned on an optional slot;
-  - [ ] `add_rule_winding`: dict with bool keys given to `dict[str, Any]`.
+        No diagnostic left. Found: `convert_slot_to_P` named
+        `type(slot).name` (AttributeError for a Wound_Space wedge): `__name__`.
+  - [x] (2026-11-28) `add_rule_winding`: dict with bool keys given to `dict[str, Any]`.
+        Done: `param_dict={"lam_name": lam_name}` (bool key; unused by
+        `winding_layer`).
 - Electrical:
   - [ ] `Electrical.gen_drive`: input built with `type(output.simu.input)(...)`
         (ty false positive).
@@ -1453,6 +1511,31 @@ generator; this step finishes by hand what the generator could not do.
     dicts (27); the vendored `_swat_em` / `_smoot` (26, not ours); the
     annotated legacy signatures of `omp` (`n_coefs: int = None`, returns);
     `winding_layer.P_to_other` (empty body documented `dict`).
+  - [x] (2026-11-28) `ty` on `Functions_new` 205 -> 126, through the
+        functions generator (`FUNCTION_LEGACY_FIXES`, `type_hints.py`):
+        - 3D plots (`plot_3D`): the stem, surf and 3D label branches check
+          their axes are `Axes3D` (built by `init_fig(is_3d=True)`; 2D axes
+          raised an AttributeError), the SciDataTool plots raise a
+          `ValueError` when the given axes are in no figure;
+        - converter rules (16 modules, `_RULE_OBJECTS`): the converted slot,
+          hole or notch is read once and cast to its class for the checkers
+          only (no runtime check: the SlotM12 rule is also applied to a
+          SlotM15 in the tests, the rules only need the fields), its
+          methods get the lamination (`_comp_point_coordinate(lam=...)`,
+          `get_H1(lam=...)`: parent fallbacks before);
+        - `omp` annotated signatures (`n_coefs: int | None`, the returned
+          tuples), the undersampled axes need their values;
+        - SciDataTool `symmetries` indexed after their key check; FEMM
+          `is_eddies = False` (given to bool parameters), a None lamination
+          periodicity means none (`femm_pyleecan`, hand-written);
+          `load_array` returns None without shape header, `comp_loss_joule`
+          takes an `OPdq`; `axis_data` is a dict (`read_input_strings`),
+          `plot_2D` takes a list of x arrays.
+        Left (126): the vendored `_swat_em` / `_smoot` (27), the nested gmsh
+        dicts (27), matplotlib typing of the 2D / 4D plots (limits as
+        lists, legends, tick labels), `init_environment` (matplotlib
+        fallback imports), `dqh_transformation` normalizations, the
+        `init_dict=` sites of `femm_pyleecan` (Step 14 decision).
 - [x] (2026-11-22) Mark the class-independent functions for
       `src/pyleecan/utils/` (Phase 2). Audit of the `Functions_new` modules
       that stay (not the deprecated modules and aliases, the vendored code,
@@ -1967,6 +2050,11 @@ Deprecated function aliases (already warn in Phase 1, removed in Phase 2):
 
 ## Infrastructure
 
+- [ ] (noted 2026-11-28) One pytest process for `Tests/New` Classes /
+      Methods / Plot / Functions / Simulation / GUI together stopped at 83%
+      without summary (exit 127, the process above 2 GB): run the folders
+      in separate processes (each passes); look for the memory kept between
+      tests (figures, Qt widgets, loaded machines).
 - [ ] CI running the suite once per backend (no CI configuration in the
       repository yet): `pytest Tests/New/Classes --backend=dataclass` and
       `--backend=pydantic`, plus `Tests/Classes`.

@@ -67,7 +67,7 @@ def interp_Tem_rip_dqh(self, Id: float | np.ndarray, Iq: float | np.ndarray) -> 
     if np.isscalar(Id) and np.isscalar(Iq):
         n_OP = 1
     else:
-        n_OP = Id.size
+        n_OP = np.size(Id)
     Tem_rip_pp = np.zeros(n_OP)
 
     if nd == 1:

@@ -70,12 +70,15 @@ def comp_mmf_unit(self, Na: int | None = None, Nt: int | None = None, felec: flo
         raise Exception("Cannot enforce phase_dir other than +1 or -1")
 
     input = InputVoltage(
-        Na_tot=Na,
-        Nt_tot=Nt,
         OP=OPdq(felec=felec),
         current_dir=current_dir,
         rot_dir=ROT_DIR_REF,  # rotor rotating dir has not impact on unit mmf
     )
+    # Discretization: the Input defaults when not given
+    if Na is not None:
+        input.Na_tot = Na
+    if Nt is not None:
+        input.Nt_tot = Nt
 
     axes_dict = input.comp_axes(
         axes_list=["time", "angle", "phase_S", "phase_R"],
@@ -119,11 +122,11 @@ def comp_mmf_unit(self, Na: int | None = None, Nt: int | None = None, felec: flo
         Phases = Data1D(
             name="phase",
             unit="",
-            values=["A1", "A2", "B1", "B2", "C1", "C2"],
+            values=np.array(["A1", "A2", "B1", "B2", "C1", "C2"]),
             is_components=True,
         )
         Freqs = Data1D(
-            values=[felec],
+            values=np.array([felec]),
             unit="Hz",
             name="freqs",
             normalizations=axes_dict["time"].normalizations.copy(),

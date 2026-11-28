@@ -79,7 +79,7 @@ def interp_Phi_dqh(self, Id: float | np.ndarray, Iq: float | np.ndarray) -> floa
     if np.isscalar(Id) and np.isscalar(Iq):
         n_OP = 1
     else:
-        n_OP = Id.size
+        n_OP = np.size(Id)
     Phi_dqh = np.zeros((3, n_OP))
 
     if nd == 1:

@@ -30,9 +30,11 @@ def _execute(binary_name, cwd, logger, parameter=None):
         cwd=cwd,
     )
 
-    for stdout_line in iter(popen.stdout.readline, ""):
+    stdout = popen.stdout
+    assert stdout is not None  # stdout=subprocess.PIPE
+    for stdout_line in iter(stdout.readline, ""):
         yield stdout_line
-    popen.stdout.close()
+    stdout.close()
     return_code = popen.wait()
     if return_code:
         raise ElmerProcessError(

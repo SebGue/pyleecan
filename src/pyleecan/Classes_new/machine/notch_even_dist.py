@@ -2,7 +2,7 @@
 """Generated experimental dataclass; do not edit by hand."""
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
 
@@ -232,7 +232,7 @@ class NotchEvenDist(Notch):
         alpha = self.alpha % (2 * np.pi / Zs)
 
         for ii in range(Zs // sym):
-            notch_dict = {}
+            notch_dict: dict[str, Any] = {}
             notch_dict["begin_angle"] = 2 * np.pi / Zs * ii + alpha - op / 2
             notch_dict["end_angle"] = 2 * np.pi / Zs * ii + alpha + op / 2
             notch_dict["obj"] = self.notch_shape
@@ -245,7 +245,7 @@ class NotchEvenDist(Notch):
 
         # If first notch is on Ox, then sym+1 notch are required (half on both yoke side)
         if notch_list[0]["begin_angle"] < 0 and sym != 1:
-            notch_dict = {}
+            notch_dict: dict[str, Any] = {}
             notch_dict["begin_angle"] = 2 * np.pi / Zs * (ii + 1) + alpha - op / 2
             notch_dict["end_angle"] = 2 * np.pi / Zs * (ii + 1) + alpha + op / 2
             notch_dict["obj"] = self.notch_shape

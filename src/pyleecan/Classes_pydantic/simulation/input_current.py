@@ -125,11 +125,11 @@ class InputCurrent(InputVoltage):
                 Phases = Data1D(
                     name="phase",
                     unit="",
-                    values=["A", "A2", "B", "B2", "C", "C2"],
+                    values=np.array(["A", "A2", "B", "B2", "C", "C2"]),
                     is_components=True,
                 )
                 Freqs = Data1D(
-                    values=[felec],
+                    values=np.array([felec]),
                     unit="Hz",
                     name="freqs",
                     normalizations=Time.normalizations.copy(),

@@ -64,6 +64,6 @@ def add_rule_winding(self, is_stator: bool) -> None:
         RuleComplex(
             fct_name="winding_layer",
             folder="MotorCAD",
-            param_dict={is_stator: lam_name},
+            param_dict={"lam_name": lam_name},
         )
     )

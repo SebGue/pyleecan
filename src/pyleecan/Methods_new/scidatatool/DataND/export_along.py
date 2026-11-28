@@ -30,8 +30,8 @@ def export_along(
         Unit requested by the user ("SI" by default)
     is_norm: bool
         Boolean indicating if the field must be normalized (False by default)
-    axis_data: list
-        list of ndarray corresponding to user-input data
+    axis_data: dict
+        user-input axis values, by axis name
     file_format: str
         export format ("csv", ...)
     Returns

@@ -35,15 +35,22 @@ def other_to_P(
 
     Rbo = machine.rotor.get_Rbo()
 
-    machine.rotor.slot.H1 = H1
-    point_dict = machine.rotor.slot._comp_point_coordinate()
+    from typing import cast
+
+    from ....Classes_new.slot.slot_w_62 import SlotW62
+
+    # Typing only: the rule also converts slots of other classes having
+    # the same fields (the SlotM12 rule on a SlotM15)
+    slot = cast(SlotW62, machine.rotor.slot)
+    slot.H1 = H1
+    point_dict = slot._comp_point_coordinate(lam=machine.rotor)
 
     Z1 = Rbo * np.exp(-1j * 0)
     Z7 = point_dict["Z7"]
 
     H = abs(Z7.real - Z1.real)
 
-    machine.rotor.slot.H1 = H1 - H
+    slot.H1 = H1 - H
 
     return machine
 

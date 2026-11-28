@@ -149,7 +149,8 @@ class LUT(XOutput):
             stop_if_error=True,
         )
         if OP_matrix is not None:
-            simu.var_simu.OP_matrix = OP_matrix  # no set_OP_matrix_obj method
+            # Explicit conversion of an ndarray to an OPMatrix (Step 13)
+            simu.var_simu._set_OP_matrix(OP_matrix)
 
         # Define second simu for FEMM comparison
         simu.mag = MagFEMM(is_periodicity_a=True, is_periodicity_t=True, nb_worker=4)

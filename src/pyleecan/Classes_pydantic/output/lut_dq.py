@@ -49,7 +49,7 @@ class LUTdq(LUT):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Output.LUTdq.get_index_open_circuit
-    def get_index_open_circuit(self) -> int:
+    def get_index_open_circuit(self) -> int | None:
         """Get index of open circuit point in output list
 
         Parameters
@@ -59,8 +59,8 @@ class LUTdq(LUT):
 
         Returns
         -------
-        index : int
-            Index of open circuit point in output list
+        index : int or None
+            Index of open circuit point in output list (None: no Id=Iq=0 point)
 
         """
 
@@ -112,25 +112,28 @@ class LUTdq(LUT):
 
     # Inlined from Methods.Output.LUTdq.get_Lm_dqh
     def get_Lm_dqh(
-        self, Id: float, Iq: float, Phi_dqh: np.ndarray | None = None
-    ) -> np.ndarray:
+        self,
+        Id: float | np.ndarray,
+        Iq: float | np.ndarray,
+        Phi_dqh: np.ndarray | None = None,
+    ) -> np.ndarray | None:
         """Get the magnetizing dqh inductance
 
         Parameters
         ----------
         self : LUTdq
             a LUTdq object
-        Id : float
+        Id : float or ndarray
             current Id
-        Iq : float
+        Iq : float or ndarray
             current Iq
         Phi_dqh: ndarray
             Stator winding dqh flux
 
         Returns
         ----------
-        Lmdqh : ndarray
-            magnetizing dqh inductance
+        Lmdqh : ndarray or None
+            magnetizing dqh inductance (None without permanent magnet flux)
         """
 
         if Phi_dqh is None:
@@ -144,7 +147,7 @@ class LUTdq(LUT):
             if np.isscalar(Id) and np.isscalar(Iq):
                 I_dqh = np.zeros(3)
             else:
-                I_dqh = np.zeros((3, Id.size))
+                I_dqh = np.zeros((3, np.size(Id)))
                 Phi_dqh_mag = Phi_dqh_mag[:, None]
             I_dqh[0] = Id
             I_dqh[1] = Iq
@@ -200,7 +203,7 @@ class LUTdq(LUT):
         return self.Phi_dqh_mag
 
     # Inlined from Methods.Output.LUTdq.get_Phi_dqh_mag_mean
-    def get_Phi_dqh_mag_mean(self) -> np.ndarray:
+    def get_Phi_dqh_mag_mean(self) -> np.ndarray | None:
         """Get the mean magnets flux linkage in DQH frame
 
         Parameters
@@ -392,7 +395,7 @@ class LUTdq(LUT):
         if np.isscalar(Id) and np.isscalar(Iq):
             n_OP = 1
         else:
-            n_OP = Id.size
+            n_OP = np.size(Id)
         Phi_dqh = np.zeros((3, n_OP))
 
         if nd == 1:
@@ -616,7 +619,7 @@ class LUTdq(LUT):
         if np.isscalar(Id) and np.isscalar(Iq):
             n_OP = 1
         else:
-            n_OP = Id.size
+            n_OP = np.size(Id)
         Tem_rip_pp = np.zeros(n_OP)
 
         if nd == 1:

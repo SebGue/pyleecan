@@ -26,17 +26,17 @@ def __radd__(self, other: OutLossModel | dict | int) -> OutLossModel:
         raise TypeError(f"Cannot combine an OutLossModel with {other!r}")
     if isinstance(other, dict):  # Dump of an OutLossModel
         other_loss_density = other["loss_density"]
-        other_coeff_dict = other["coeff_dict"]
+        other_coeff_dict = other["coeff_dict"] or {}  # None: no coefficients
         other_name = other["name"]
         other_group = other["group"]
     else:
         other_loss_density = other.loss_density
-        other_coeff_dict = other.coeff_dict
+        other_coeff_dict = other.coeff_dict or {}
         other_group = other.group
         other_name = other.name
 
     new_loss_density = self.loss_density + other_loss_density
-    new_coeff_dict = self.coeff_dict.copy()
+    new_coeff_dict = dict(self.coeff_dict or {})
     for key, value in other_coeff_dict.items():
         if key in new_coeff_dict:
             new_coeff_dict[key] += value

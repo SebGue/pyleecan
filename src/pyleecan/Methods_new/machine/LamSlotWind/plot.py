@@ -283,15 +283,15 @@ def plot(
                     end_slot_surf = end_slot_surf[0]
 
                 # Recovering the start point and ending point of the arrow as the center of each slot
-                start_point = [
+                start_point = (
                     start_slot_surf.comp_point_ref().real,
                     start_slot_surf.comp_point_ref().imag,
-                ]
+                )
 
-                end_point = [
+                end_point = (
                     end_slot_surf.comp_point_ref().real,
                     end_slot_surf.comp_point_ref().imag,
-                ]
+                )
 
                 # Computing the angle of the arc and its sign
                 dist_AB = np.sqrt(

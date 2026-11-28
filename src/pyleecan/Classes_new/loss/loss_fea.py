@@ -172,7 +172,7 @@ class LossFEA(Loss):
         axes_dict["freqs"] = Data1D(
             name="freqs",
             unit="Hz",
-            values=[0.0],
+            values=np.array([0.0]),
             normalizations=Time.normalizations.copy(),
         )
 
@@ -308,7 +308,7 @@ class LossFEA(Loss):
             Ax_losses = Data1D(
                 name="type",
                 unit=" ",
-                values=list(loss_val_dict.keys()),
+                values=np.array(list(loss_val_dict.keys())),
                 is_components=True,
                 is_overlay=True,
                 filter={"type": []},

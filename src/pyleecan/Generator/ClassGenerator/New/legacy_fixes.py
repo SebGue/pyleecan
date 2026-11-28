@@ -208,6 +208,8 @@ def _plot_figure_fix(init_call):
             f"        (fig, ax, _, _) = init_fig(fig=fig, {init_call})\n"
             "    elif fig is None:\n"
             "        fig = ax.get_figure(root=True)\n"
+            "    if fig is None:\n"
+            '        raise ValueError("The axes to plot on are not in a figure")\n'
         ),
     )
 
@@ -219,7 +221,93 @@ _PLOT_LOG_XY = (
     LegacyFix(old='        ax.yscale("log")\n', new='        ax.set_yscale("log")\n'),
 )
 
+def _rule_object_fixes(module_text, expr, name, class_name, lam=None, methods=()):
+    """Converter rule reading the object it converts (Step 15).
+
+    The rule sets and reads the fields of a slot / hole / notch shape of a
+    given class through the generic field (``machine.rotor.slot``, typed
+    ``Slot``): the object is read once into ``name``, cast to its class for
+    the type checkers (no runtime check: the rules are also applied to the
+    slots of other classes with the same fields), and its methods get the
+    lamination holding it (``lam``, no parent fallback).
+
+    Parameters
+    ----------
+    module_text : str
+        Legacy source of the rule module (to count the reads)
+    expr : str
+        Expression of the object (``machine.rotor.slot``)
+    name : str
+        Local name of the object (``slot``)
+    class_name : str
+        Class of the object (``SlotM14``), imported from the legacy Classes
+    lam : str, optional
+        Expression of the lamination holding the object (``machine.rotor``)
+    methods : tuple
+        Methods of the object called with ``()`` that take ``lam``
+    """
+    lines = module_text.splitlines(keepends=True)
+    first = next(line for line in lines if expr + "." in line or expr + "[" in line)
+    indent = first[: len(first) - len(first.lstrip())]
+    check = (
+        f"{indent}from typing import cast\n\n"
+        f"{indent}from ....Classes.{class_name} import {class_name}\n\n"
+        f"{indent}# Typing only: the rule also converts slots of other classes having\n"
+        f"{indent}# the same fields (the SlotM12 rule on a SlotM15)\n"
+        f"{indent}{name} = cast({class_name}, {expr})\n"
+    )
+    fixes = [
+        LegacyFix(old=first, new=check + first),
+        LegacyFix(old=expr + ".", new=name + ".", count=module_text.count(expr + ".")),
+    ]
+    for method in methods:
+        call = f"{name}.{method}()"
+        count = module_text.count(f"{expr}.{method}()")
+        fixes.append(LegacyFix(old=call, new=f"{name}.{method}(lam={lam})", count=count))
+    return tuple(fixes)
+
+
+def _legacy_rule(module):
+    from os.path import dirname, join
+
+    root = dirname(dirname(dirname(dirname(__file__))))
+    with open(join(root, "Functions", "Converter", "MotorCAD", module), encoding="utf-8") as file:
+        return file.read()
+
+
+# Converter rules: (module, expression, name, class, lamination, methods)
+_RULE_OBJECTS = (
+    ("add_notch_slotM19.py", "machine.rotor.notch[0]", "notch", "NotchEvenDist", None, ()),
+    ("embedded_breadloaf_holeM63.py", "machine.rotor.hole[hole_id]", "hole", "HoleM63", None, ()),
+    ("embedded_parallel_holeM62.py", "machine.rotor.hole[hole_id]", "hole", "HoleM62", None, ()),
+    ("inset_breadloaf_slotM12.py", "machine.rotor.slot", "slot", "SlotM12", "machine.rotor", ("_comp_point_coordinate",)),
+    ("inset_parallel_slotM15.py", "machine.rotor.slot", "slot", "SlotM15", "machine.rotor", ("_comp_point_coordinate",)),
+    ("interior_U_shape_holeM61.py", "machine.rotor.hole[hole_id]", "hole", "HoleM61", "machine.rotor", ("_comp_point_coordinate",)),
+    ("interior_V_web_holeM57.py", "machine.rotor.hole[hole_id]", "hole", "HoleM57", "machine.rotor", ("_comp_point_coordinate",)),
+    ("rotor_slotW11_H1.py", "machine.rotor.slot", "slot", "SlotW11", "machine.rotor", ("get_H1",)),
+    ("salient_pole_slotW62.py", "machine.rotor.slot", "slot", "SlotW62", "machine.rotor", ("_comp_point_coordinate",)),
+    ("slotW11_H1.py", "machine.stator.slot", "slot", "SlotW11", "machine.stator", ("get_H1",)),
+    ("slotW14_H1.py", "machine.stator.slot", "slot", "SlotW14", "machine.stator", ("get_H1",)),
+    ("slotW21_H1.py", "machine.stator.slot", "slot", "SlotW21", "machine.stator", ("get_H1",)),
+    ("slotW23_H1.py", "machine.stator.slot", "slot", "SlotW23", "machine.stator", ("get_H1",)),
+    ("surface_breadloaf_slotM13.py", "machine.rotor.slot", "slot", "SlotM13", "machine.rotor", ("_comp_point_coordinate",)),
+    ("surface_parallel_slotM15.py", "machine.rotor.slot", "slot", "SlotM15", "machine.rotor", ("_comp_point_coordinate",)),
+    ("surface_radial_slotM14.py", "machine.rotor.slot", "slot", "SlotM14", "machine.rotor", ("_comp_point_coordinate",)),
+)
+
+
+_AXES_3D_CHECK = (
+    "        if not isinstance(ax, Axes3D):\n"
+    '            raise TypeError("3D plots need 3D axes (projection=3d)")\n'
+)
+"""Narrowing of the axes of a 3D plot branch (plot_3D)"""
+
 FUNCTION_LEGACY_FIXES = {
+    # Step 15: the converter rules check the object they convert
+    **{
+        "Converter/MotorCAD/" + module: _rule_object_fixes(_legacy_rule(module), *spec)
+        for module, *spec in _RULE_OBJECTS
+    },
     "SciDataTool/Plot/plot_2D.py": (_plot_figure_fix('shape="rectangle"'),),
     "SciDataTool/Plot/plot_3D.py": (
         _plot_figure_fix('shape="rectangle", is_3d=is_3d'),
@@ -236,10 +324,76 @@ FUNCTION_LEGACY_FIXES = {
             count=2,
         ),
         *_PLOT_LOG_XY,
+        # Step 15 (typing): the 3D branches use the Axes3D members of the
+        # axes built by init_fig(is_3d=True); 2D axes given for a 3D plot
+        # raised an AttributeError
+        LegacyFix(
+            old="from mpl_toolkits.mplot3d import art3d\n",
+            new="from mpl_toolkits.mplot3d import Axes3D, art3d\n",
+        ),
+        *(
+            LegacyFix(old=branch, new=branch + _AXES_3D_CHECK)
+            for branch in (
+                '    if type_plot == "stem":\n',
+                '    elif type_plot == "surf":\n',
+            )
+        ),
+        LegacyFix(
+            old="    if is_3d:\n        for item in (\n",
+            new="    if is_3d:\n" + _AXES_3D_CHECK + "        for item in (\n",
+        ),
     ),
     "SciDataTool/Plot/plot_4D.py": (
         _plot_figure_fix('shape="rectangle", is_3d=is_3d'),
         *_PLOT_LOG_XY,
+    ),
+    # Step 15: annotated legacy signatures that did not match the code (the
+    # documented-type overrides do not apply to annotated parameters); the
+    # undersampled axes need their values
+    # Step 15: the eddy-current flag is given to bool parameters
+    "FEMM/__init__.py": (
+        LegacyFix(
+            old="is_eddies = 0  # 1 to calculate eddy currents",
+            new="is_eddies = False  # True to calculate eddy currents",
+        ),
+    ),
+    # Step 15: the symmetries read after their key check ("period" in
+    # symmetries): indexing, the value is not None
+    "SciDataTool/symmetries.py": (
+        LegacyFix(old='symmetries.get("period")', new='symmetries["period"]', count=2),
+        LegacyFix(old='symmetries.get("antiperiod")', new='symmetries["antiperiod"]', count=3),
+    ),
+    "SciDataTool/omp.py": (
+        LegacyFix(old="    n_coefs: int = None,\n", new="    n_coefs: int | None = None,\n"),
+        LegacyFix(
+            old="def comp_undersampling(K: float, Time: Data1D, seed: int = 42) -> ndarray:\n",
+            new=(
+                "def comp_undersampling(\n"
+                "    K: float, Time: Data1D, seed: int = 42\n"
+                ") -> tuple[ndarray, Data1D]:\n"
+            ),
+        ),
+        LegacyFix(
+            old="    return_path: bool = False,\n) -> ndarray:\n",
+            new="    return_path: bool = False,\n) -> ndarray | tuple[ndarray, ndarray]:\n",
+        ),
+        LegacyFix(
+            old="    n = len(Time.values)\n",
+            new=(
+                "    if Time.values is None:\n"
+                '        raise ValueError("comp_undersampling needs the values of the Time axis")\n'
+                "    n = len(Time.values)\n"
+            ),
+        ),
+        LegacyFix(
+            old="    time_under = Time_under.values\n    time = Time.values\n",
+            new=(
+                "    time_under = Time_under.values\n"
+                "    time = Time.values\n"
+                "    if time is None or time_under is None:\n"
+                '        raise ValueError("comp_undersampled_axe needs the values of both axes")\n'
+            ),
+        ),
     ),
     # n2dqh without phase_dir called get_phase_dir(Z_n), which needs the
     # current direction (TypeError); the values alone do not give it (it

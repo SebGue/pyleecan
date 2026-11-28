@@ -30,9 +30,16 @@ def other_to_P(
         A obj machine
     """
     # H1 has already been defined in [rad] with a RuleSimple
-    H1 = machine.rotor.slot.get_H1()
-    machine.rotor.slot.H1_is_rad = False
-    machine.rotor.slot.H1 = H1
+    from typing import cast
+
+    from ....Classes_pydantic.slot.slot_w_11 import SlotW11
+
+    # Typing only: the rule also converts slots of other classes having
+    # the same fields (the SlotM12 rule on a SlotM15)
+    slot = cast(SlotW11, machine.rotor.slot)
+    H1 = slot.get_H1(lam=machine.rotor)
+    slot.H1_is_rad = False
+    slot.H1 = H1
 
     return machine
 

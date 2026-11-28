@@ -4,7 +4,7 @@ from ....classes_common.errors import AxisError
 from ....Functions_new.SciDataTool.conversions import pol2cart
 
 
-def get_harm_xyz_along(self, N_harm, *args, unit: str = "SI", is_norm: bool = False, axis_data: list = []):
+def get_harm_xyz_along(self, N_harm, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}):
     """Returns the list of the cartesian (x,y,z) components of the field, using conversions and symmetries if needed.
     Parameters
     ----------
@@ -16,8 +16,8 @@ def get_harm_xyz_along(self, N_harm, *args, unit: str = "SI", is_norm: bool = Fa
         Unit requested by the user ("SI" by default)
     is_norm: bool
         Boolean indicating if the field must be normalized (False by default)
-    axis_data: list
-        list of ndarray corresponding to user-input data
+    axis_data: dict
+        user-input axis values, by axis name
     Returns
     -------
     list of 1Darray of axes values, ndarray of field values

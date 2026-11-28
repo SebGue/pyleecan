@@ -4,7 +4,7 @@ if TYPE_CHECKING:
     from ....Classes_new.scidatatool.data_nd import DataND
 
 
-def get_vectorfield_along(self, *args, unit="SI", is_norm: bool = False, axis_data=[]):
+def get_vectorfield_along(self, *args, unit="SI", is_norm: bool = False, axis_data: dict = {}):
     """Returns the sliced or interpolated version of the data, using conversions and symmetries if needed.
     Parameters
     ----------

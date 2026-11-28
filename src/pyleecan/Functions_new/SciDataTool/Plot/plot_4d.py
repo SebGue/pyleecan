@@ -145,6 +145,8 @@ def plot_4D(
         (fig, ax, _, _) = init_fig(fig=fig, shape="rectangle", is_3d=is_3d)
     elif fig is None:
         fig = ax.get_figure(root=True)
+    if fig is None:
+        raise ValueError("The axes to plot on are not in a figure")
 
     # Check logscale on z axis
     if is_logscale_z:

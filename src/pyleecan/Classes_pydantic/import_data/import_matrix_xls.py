@@ -172,7 +172,7 @@ class ImportMatrixXls(ImportMatrix):
             # Transpose if necessary
             values = self.edit_matrix(values)
 
-            if self.axes_colrows is not None:
+            if axes_dict is not None:  # axes_colrows given
                 return values, axes_dict
             else:
                 return values

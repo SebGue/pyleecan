@@ -4790,12 +4790,16 @@ TYPE_CHECKING_MEMBERS = {
         ),
     },
     "Conductor": {"lines": (f"def comp_surface_active({_ANY_ARGS}) -> float: ...",)},
+    # HoleM50..., HoleUD, HoleMLSRPM: the magnet totals of HoleMag call it
+    "HoleMag": {"lines": (f"def comp_surface_magnet_id({_ANY_ARGS}) -> float: ...",)},
     "Notch": {"lines": (f"def get_key_Ox_radius({_ANY_ARGS}) -> float | None: ...",)},
     "Data": {
         "lines": (
             f"def get_values({_ANY_ARGS}) -> np.ndarray: ...",
             f"def get_periodicity({_ANY_ARGS}) -> Any: ...",
             f"def get_length({_ANY_ARGS}) -> int: ...",
+            # Data1D, DataLinspace
+            f"def get_axis_periodic({_ANY_ARGS}) -> Data: ...",
             "symmetries: dict[str, Any]",
             "is_components: bool",
         )

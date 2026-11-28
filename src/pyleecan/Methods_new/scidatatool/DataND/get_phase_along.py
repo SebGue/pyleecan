@@ -4,7 +4,7 @@ from ....classes_common.errors import NormError
 from ....Functions_new.SciDataTool.conversions import convert
 
 
-def get_phase_along(self, *args, unit: str = "SI", is_norm: bool = False, axis_data: list = []):
+def get_phase_along(self, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}):
     """Returns the ndarray of the magnitude of the FT, using conversions and symmetries if needed.
     Parameters
     ----------
@@ -16,8 +16,8 @@ def get_phase_along(self, *args, unit: str = "SI", is_norm: bool = False, axis_d
         Unit requested by the user ("SI" by default)
     is_norm: bool
         Boolean indicating if the field must be normalized (False by default)
-    axis_data: list
-        list of ndarray corresponding to user-input data
+    axis_data: dict
+        user-input axis values, by axis name
     Returns
     -------
     list of 1Darray of axes values, ndarray of magnitude values

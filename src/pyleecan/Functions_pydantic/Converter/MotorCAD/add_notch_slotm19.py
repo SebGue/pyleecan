@@ -41,10 +41,15 @@ def other_to_P(
     other_path_list = ["[Dimensions]", "PoleNotchArc_Inner"]
     W0 = rule.get_other(other_dict, other_path_list, other_unit_dict)
 
-    machine.rotor.notch[0].notch_shape.W1 = np.sqrt(2 * Rbo**2 * (1 - np.cos(W1)))
-    machine.rotor.notch[0].notch_shape.W0 = np.sqrt(
-        2 * (Rbo - H0) ** 2 * (1 - np.cos(W0))
-    )
+    from typing import cast
+
+    from ....Classes_pydantic.machine.notch_even_dist import NotchEvenDist
+
+    # Typing only: the rule also converts slots of other classes having
+    # the same fields (the SlotM12 rule on a SlotM15)
+    notch = cast(NotchEvenDist, machine.rotor.notch[0])
+    notch.notch_shape.W1 = np.sqrt(2 * Rbo**2 * (1 - np.cos(W1)))
+    notch.notch_shape.W0 = np.sqrt(2 * (Rbo - H0) ** 2 * (1 - np.cos(W0)))
 
     return machine
 

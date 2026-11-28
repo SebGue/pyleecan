@@ -51,6 +51,7 @@ from ..elmer.solver_input_file import SolverInputFile
 from .structural import Structural
 
 if TYPE_CHECKING:
+    from ..material.material import Material
     from ..output.output import Output
     from ..simulation.simulation import Simulation
 
@@ -284,7 +285,7 @@ class StructElmer(Structural):
 
         # --- materials ------------------------------------------------------------------ #
         # TODO get magnets materials is inconvienent
-        materials = [None, None, None]  # one extra element since ID_xx starts with 1
+        materials: dict[int, Material] = {}  # by section ID (ID_xx starts with 1)
 
         mat_section = [Section(section="Material", id=ID_LAM)]
         materials[ID_LAM] = output.simu.machine.rotor.mat_type
@@ -424,9 +425,11 @@ class StructElmer(Structural):
             shell=True,
             cwd=cwd,
         )
-        for stdout_line in iter(popen.stdout.readline, ""):
+        stdout = popen.stdout
+        assert stdout is not None
+        for stdout_line in iter(stdout.readline, ""):
             yield stdout_line
-        popen.stdout.close()
+        stdout.close()
         return_code = popen.wait()
         if return_code:
             raise ElmerProcessError(
@@ -484,6 +487,8 @@ class StructElmer(Structural):
 
         machine = output.simu.machine
         sym_r, is_antipert_r = machine.comp_periodicity_spatial()
+        if sym_r is None:  # No periodicity
+            sym_r = 1
 
         sym_r = sym_r * (1 + is_antipert_r)
 

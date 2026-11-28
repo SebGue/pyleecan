@@ -29,10 +29,17 @@ def other_to_P(
     machine : Machine
         A obj machine
     """
-    H1 = machine.stator.slot.get_H1()
+    from typing import cast
 
-    machine.stator.slot.H1 = H1
-    machine.stator.slot.H1_is_rad = False
+    from ....Classes_pydantic.slot.slot_w_21 import SlotW21
+
+    # Typing only: the rule also converts slots of other classes having
+    # the same fields (the SlotM12 rule on a SlotM15)
+    slot = cast(SlotW21, machine.stator.slot)
+    H1 = slot.get_H1(lam=machine.stator)
+
+    slot.H1 = H1
+    slot.H1_is_rad = False
     return machine
 
 

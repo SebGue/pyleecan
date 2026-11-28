@@ -606,12 +606,15 @@ class LamSlotWind(LamSlot):
             raise Exception("Cannot enforce phase_dir other than +1 or -1")
 
         input = InputVoltage(
-            Na_tot=Na,
-            Nt_tot=Nt,
             OP=OPdq(felec=felec),
             current_dir=current_dir,
             rot_dir=ROT_DIR_REF,  # rotor rotating dir has not impact on unit mmf
         )
+        # Discretization: the Input defaults when not given
+        if Na is not None:
+            input.Na_tot = Na
+        if Nt is not None:
+            input.Nt_tot = Nt
 
         axes_dict = input.comp_axes(
             axes_list=["time", "angle", "phase_S", "phase_R"],
@@ -655,11 +658,11 @@ class LamSlotWind(LamSlot):
             Phases = Data1D(
                 name="phase",
                 unit="",
-                values=["A1", "A2", "B1", "B2", "C1", "C2"],
+                values=np.array(["A1", "A2", "B1", "B2", "C1", "C2"]),
                 is_components=True,
             )
             Freqs = Data1D(
-                values=[felec],
+                values=np.array([felec]),
                 unit="Hz",
                 name="freqs",
                 normalizations=axes_dict["time"].normalizations.copy(),
@@ -1281,15 +1284,15 @@ class LamSlotWind(LamSlot):
                         end_slot_surf = end_slot_surf[0]
 
                     # Recovering the start point and ending point of the arrow as the center of each slot
-                    start_point = [
+                    start_point = (
                         start_slot_surf.comp_point_ref().real,
                         start_slot_surf.comp_point_ref().imag,
-                    ]
+                    )
 
-                    end_point = [
+                    end_point = (
                         end_slot_surf.comp_point_ref().real,
                         end_slot_surf.comp_point_ref().imag,
-                    ]
+                    )
 
                     # Computing the angle of the arc and its sign
                     dist_AB = np.sqrt(

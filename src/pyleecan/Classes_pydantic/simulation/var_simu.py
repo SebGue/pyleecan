@@ -768,7 +768,7 @@ class VarSimu(LegacyModel):
         stop_if_error: bool,
         post_keeper_postproc_list: list | None = None,
         simu_type: str | None = None,
-    ) -> Output:
+    ) -> Output | None:
         """Execute a simulation step of a multi-simulation and run datakeepers
 
         Parameters
@@ -788,6 +788,7 @@ class VarSimu(LegacyModel):
 
         if (
             simulation.layer_log_warn is not None
+            and simulation.layer is not None
             and simulation.layer >= simulation.layer_log_warn
         ):
             get_logger(simulation).handlers[0].level = WARNING
@@ -951,7 +952,10 @@ class VarSimu(LegacyModel):
     # Inlined from Methods.Simulation.VarSimu.log_datakeeper_step_result
     @staticmethod
     def log_datakeeper_step_result(
-        simulation: Simulation, datakeeper_list: list, index: int | None, simu_type: str
+        simulation: Simulation,
+        datakeeper_list: list,
+        index: int | None,
+        simu_type: str | None,
     ) -> None:
         """Log the content of the datakeeper for the step index (if index=None, use reference)"""
         if simulation.layer == 2:

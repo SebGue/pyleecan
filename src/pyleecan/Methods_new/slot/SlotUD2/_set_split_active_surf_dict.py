@@ -8,7 +8,7 @@ def _set_split_active_surf_dict(self, value) -> None:
         for key, obj_list in value.items():
             if type(obj_list) is list:
                 for ii, obj in enumerate(obj_list):
-                    if type(obj) is dict and "__class__" in obj:
+                    if isinstance(obj, dict) and "__class__" in obj:
                         class_obj = import_class(obj['__class__'], 'split_active_surf_dict')
                         value[key][ii] = class_obj(init_dict=obj)
     if value == -1:

@@ -40,15 +40,22 @@ def other_to_P(
 
     # We set H0, to be able to call the comp_point_coordiante and obtain the true value of H0
     slot_width = (Rbo - H1) * np.sin(W1 / 2)
-    machine.rotor.slot.W1 = 2 * slot_width
-    machine.rotor.slot.W0 = 2 * slot_width
-    machine.rotor.slot.H0 = H1
+    from typing import cast
 
-    point_dict = machine.rotor.slot._comp_point_coordinate()
+    from ....Classes_pydantic.slot.slot_m_12 import SlotM12
+
+    # Typing only: the rule also converts slots of other classes having
+    # the same fields (the SlotM12 rule on a SlotM15)
+    slot = cast(SlotM12, machine.rotor.slot)
+    slot.W1 = 2 * slot_width
+    slot.W0 = 2 * slot_width
+    slot.H0 = H1
+
+    point_dict = slot._comp_point_coordinate(lam=machine.rotor)
     Z1 = point_dict["ZM1"]
     Z2 = point_dict["ZM2"]
 
-    machine.rotor.slot.H0 = abs(Z2 - Z1)
+    slot.H0 = abs(Z2 - Z1)
 
     return machine
 

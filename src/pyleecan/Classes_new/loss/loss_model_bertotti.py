@@ -636,8 +636,6 @@ class LossModelBertotti(LossModel):
         fig = plt.figure("Curve fitting for Bertotti iron loss model", figsize=(14, 7))
         B_check = np.linspace(0, 2, 1000)
 
-        ax = plt.gca()
-
         for ii, f_val in enumerate(f_un):
             f_check = np.ones((1000,)) * f_val
             x_check = np.array([f_check, B_check])
@@ -649,7 +647,10 @@ class LossModelBertotti(LossModel):
             # R_list.append(
             #     (key, (np.corrcoef(fitted_loss, loss_experimental)[0, 1]) ** 2)
             # )
-            color = ax._get_lines._prop_cycle._cycler_items[np.mod(ii, 10)]["color"]
+            # Color of the axes cycle (public rcParams instead of the private
+            # Axes._get_lines)
+            colors = plt.rcParams["axes.prop_cycle"].by_key()["color"]
+            color = colors[np.mod(ii, len(colors))]
             # color =  plt.rcParams['axes.prop_cycle']
             plt.plot(
                 B_experimental,

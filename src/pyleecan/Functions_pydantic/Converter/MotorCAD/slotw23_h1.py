@@ -35,10 +35,17 @@ def other_to_P(
         DeprecationWarning,
         stacklevel=2,
     )
-    H1 = machine.stator.slot.get_H1()
+    from typing import cast
 
-    machine.stator.slot.H1 = H1
-    machine.stator.slot.H1_is_rad = False
+    from ....Classes_pydantic.slot.slot_w_23 import SlotW23
+
+    # Typing only: the rule also converts slots of other classes having
+    # the same fields (the SlotM12 rule on a SlotM15)
+    slot = cast(SlotW23, machine.stator.slot)
+    H1 = slot.get_H1(lam=machine.stator)
+
+    slot.H1 = H1
+    slot.H1_is_rad = False
     return machine
 
 

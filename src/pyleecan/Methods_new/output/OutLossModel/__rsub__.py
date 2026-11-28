@@ -27,18 +27,18 @@ def __rsub__(self, other: OutLossModel | dict | int) -> OutLossModel:
         raise TypeError(f"Cannot combine an OutLossModel with {other!r}")
     if isinstance(other, dict):  # Dump of an OutLossModel
         other_loss_density = other["loss_density"]
-        other_coeff_dict = other["coeff_dict"]
+        other_coeff_dict = other["coeff_dict"] or {}  # None: no coefficients
         other_group = other["group"]
         other_name = other["name"]
     else:
         other_loss_density = other.loss_density
-        other_coeff_dict = other.coeff_dict
+        other_coeff_dict = other.coeff_dict or {}
         other_group = other.group
         other_name = other.name
 
     new_loss_density = other_loss_density - self.loss_density
     new_coeff_dict = other_coeff_dict.copy()
-    for key, value in self.coeff_dict.items():
+    for key, value in (self.coeff_dict or {}).items():
         if key in new_coeff_dict:
             new_coeff_dict[key] -= value
         else:

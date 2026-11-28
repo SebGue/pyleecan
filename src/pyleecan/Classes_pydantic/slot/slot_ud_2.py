@@ -58,7 +58,7 @@ class SlotUD2(Slot):
             for key, obj_list in value.items():
                 if type(obj_list) is list:
                     for ii, obj in enumerate(obj_list):
-                        if type(obj) is dict and "__class__" in obj:
+                        if isinstance(obj, dict) and "__class__" in obj:
                             class_obj = import_class(
                                 obj["__class__"], "split_active_surf_dict"
                             )

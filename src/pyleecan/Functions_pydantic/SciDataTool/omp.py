@@ -31,7 +31,9 @@ def comp_DST(n: int) -> np.ndarray:
     return DST
 
 
-def comp_undersampling(K: float, Time: Data1D, seed: int = 42) -> np.ndarray:
+def comp_undersampling(
+    K: float, Time: Data1D, seed: int = 42
+) -> tuple[np.ndarray, Data1D]:
     """
     Compute an undersampled Data1D object with a percentage K of the initial samples
 
@@ -48,6 +50,8 @@ def comp_undersampling(K: float, Time: Data1D, seed: int = 42) -> np.ndarray:
 
     assert K <= 1 and K >= 0, f"K = {K} is not a percentage"
 
+    if Time.values is None:
+        raise ValueError("comp_undersampling needs the values of the Time axis")
     n = len(Time.values)
     m = floor(K * n)
 
@@ -104,6 +108,8 @@ def comp_undersampled_axe(Time: Data1D, Time_under: Data1D) -> np.ndarray:
     # Extract the ndarray time vectors
     time_under = Time_under.values
     time = Time.values
+    if time is None or time_under is None:
+        raise ValueError("comp_undersampled_axe needs the values of both axes")
 
     # Element wise comparison and selection of indices
     M = np.arange(len(time))
@@ -116,11 +122,11 @@ def omp(
     Y: np.ndarray,
     M: np.ndarray,
     n: int,
-    n_coefs: int = None,
+    n_coefs: int | None = None,
     precompute: bool = True,
     dictionary=None,
     return_path: bool = False,
-) -> np.ndarray:
+) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
     """
     Given Y of shape (len(M),n_targets), recover n_targets signals (of length len(M)) with joint sparsity.
     Each signal - column of Y - is the signal's observation on the support M

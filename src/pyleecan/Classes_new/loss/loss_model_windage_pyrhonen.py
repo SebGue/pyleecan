@@ -107,7 +107,7 @@ class LossModelWindagePyrhonen(LossModel):
     # Inlined from Methods.Loss.LossModelWindagePyrhonen.comp_loss_freq
     def comp_loss_freq(
         self, loss: Loss | None = None, output: Output | None = None
-    ) -> tuple[np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
         """Calculate Windage losses
         Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528
 
@@ -124,6 +124,8 @@ class LossModelWindagePyrhonen(LossModel):
         -------
         Pjoule_density : ndarray
             loss density function of frequency and elements [W/m3]
+        Pwindage_dict: dict
+            Losses by contribution for all frequencies [W]
         freqs: ndarray
             frequency vector [Hz]
         """

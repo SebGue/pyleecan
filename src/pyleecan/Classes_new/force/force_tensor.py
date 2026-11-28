@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 
 from ...classes_common.errors import FieldMissingError
+from ..mesh.mesh_mat import MeshMat
 from ..mesh.mesh_solution import MeshSolution
 from ..mesh.solution_vector import SolutionVector
 from ..scidatatool.data_1d import Data1D
@@ -109,6 +110,10 @@ class ForceTensor(Force):
             meshsolution_group = meshsolution_mag.get_group(self.group)
 
         mesh = meshsolution_group.mesh
+        if not isinstance(mesh, MeshMat):
+            raise TypeError(
+                f"ForceTensor needs a MeshMat (nodes and connectivity), got {type(mesh).__name__}"
+            )
 
         # New meshsolution object for output, that could be different from the one inputed
         meshsolution = MeshSolution(mesh=mesh.copy(), dimension=dim)
@@ -195,7 +200,7 @@ class ForceTensor(Force):
 
         vec_force = VectorField(name="Nodal forces", symbol="F", components=components)
         solforce = SolutionVector(field=vec_force, type_element="node", label="F")
-        meshsolution.solution.append(solforce)
+        meshsolution.add_solution(solforce)
 
         out_dict = {}
         out_dict["meshsolution"] = meshsolution
@@ -328,6 +333,8 @@ class ForceTensor(Force):
             for elt_indice, elt_number in enumerate(indice):
                 # elt nodes numbers, can differ from indices
                 node_number = mesh_element_key.get_connectivity(elt_number)
+                if node_number is None:  # Only without element index
+                    raise ValueError(f"No connectivity for the element {elt_number}")
 
                 # elt nodes coordonates
                 element_coordinate = mesh.get_element_coordinate(elt_number)[key]

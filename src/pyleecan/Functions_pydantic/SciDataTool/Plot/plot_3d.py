@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import colors
 from matplotlib.image import NonUniformImage
-from mpl_toolkits.mplot3d import art3d
+from mpl_toolkits.mplot3d import Axes3D, art3d
 
 from . import COLORS
 from .init_fig import init_fig
@@ -139,6 +139,8 @@ def plot_3D(
         (fig, ax, _, _) = init_fig(fig=fig, shape="rectangle", is_3d=is_3d)
     elif fig is None:
         fig = ax.get_figure(root=True)
+    if fig is None:
+        raise ValueError("The axes to plot on are not in a figure")
 
     if color_list is None:
         color_list = COLORS
@@ -173,6 +175,8 @@ def plot_3D(
 
     # Plot
     if type_plot == "stem":
+        if not isinstance(ax, Axes3D):
+            raise TypeError("3D plots need 3D axes (projection=3d)")
         cmap = matplotlib.colormaps.get_cmap(colormap)
         for xi, yi, zi in zip(Xdata, Ydata, Zdata):
             line = art3d.Line3D(
@@ -211,6 +215,8 @@ def plot_3D(
         ax.yaxis.pane.set_edgecolor("w")
         ax.zaxis.pane.set_edgecolor("w")
     elif type_plot == "surf":
+        if not isinstance(ax, Axes3D):
+            raise TypeError("3D plots need 3D axes (projection=3d)")
         ax.plot_surface(Xdata, Ydata, Zdata, cmap=colormap)
         ax.set_xlim3d(x_max, x_min)
         ax.set_ylim3d(y_min, y_max)
@@ -386,6 +392,8 @@ def plot_3D(
         ax.set_title(title)
 
     if is_3d:
+        if not isinstance(ax, Axes3D):
+            raise TypeError("3D plots need 3D axes (projection=3d)")
         for item in (
             [ax.xaxis.label, ax.yaxis.label, ax.zaxis.label]
             + ax.get_xticklabels()

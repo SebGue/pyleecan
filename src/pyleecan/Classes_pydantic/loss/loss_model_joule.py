@@ -214,7 +214,7 @@ class LossModelJoule(LossModel):
     # Inlined from Methods.Loss.LossModelJoule.comp_loss_freq
     def comp_loss_freq(
         self, loss: Loss | None = None, output: Output | None = None
-    ) -> tuple[np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
         """Calculate joule losses in stator windings
 
         Parameters
@@ -230,6 +230,8 @@ class LossModelJoule(LossModel):
         -------
         Pjoule_density : ndarray
             Joule loss density function of frequency and elements [W/m3]
+        Pjoule_dict: dict
+            Losses by contribution for all frequencies [W]
         freqs: ndarray
             frequency vector [Hz]
         """

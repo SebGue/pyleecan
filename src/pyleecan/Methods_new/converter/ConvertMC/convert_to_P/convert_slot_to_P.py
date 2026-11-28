@@ -98,7 +98,7 @@ def convert_slot_to_P(self) -> None:
     elif wedge == "Wound_Space":
         self.machine.stator.slot.wedge_mat = None
         get_logger(self).info(
-            f"Conversion Wound_Space for {type(self.machine.stator.slot).name} has no equivalent in pyleecan. No wedge defined in the converted slot"
+            f"Conversion Wound_Space for {type(self.machine.stator.slot).__name__} has no equivalent in pyleecan. No wedge defined in the converted slot"
         )
 
     else:

@@ -48,9 +48,16 @@ def other_to_P(
     # In MC length of magnet is defined in % of the length of hole
     # In Pyleecan W1[m] and W2[m]
     # Set H0
-    machine.rotor.hole[hole_id].H0 = Rbo - H1 / 2 - hole_id * (h + h1)
+    from typing import cast
 
-    point_dict = machine.rotor.hole[hole_id]._comp_point_coordinate()
+    from ....Classes_pydantic.slot.hole_m_61 import HoleM61
+
+    # Typing only: the rule also converts slots of other classes having
+    # the same fields (the SlotM12 rule on a SlotM15)
+    hole = cast(HoleM61, machine.rotor.hole[hole_id])
+    hole.H0 = Rbo - H1 / 2 - hole_id * (h + h1)
+
+    point_dict = hole._comp_point_coordinate(lam=machine.rotor)
     Z2 = point_dict["Z2"]
     Z3 = point_dict["Z3"]
     Z4 = point_dict["Z4"]
@@ -60,18 +67,18 @@ def other_to_P(
     other_path_list = ["[Dimensions]", "Magnet_Fill_Outer"]
     P2 = rule.get_other(other_dict, other_path_list, other_unit_dict)
     if P2 == 0:
-        machine.rotor.hole[hole_id].W2 = None
+        hole.W2 = None
     else:
-        machine.rotor.hole[hole_id].W2 = abs(Z4 - Z3) * P2 / 100
+        hole.W2 = abs(Z4 - Z3) * P2 / 100
 
     # Set W1
     rule.unit_type = ""
     other_path_list = ["[Dimensions]", "Magnet_Fill_Inner"]
     P1 = rule.get_other(other_dict, other_path_list, other_unit_dict)
     if P1 == 0:
-        machine.rotor.hole[hole_id].W1 = None
+        hole.W1 = None
     else:
-        machine.rotor.hole[hole_id].W1 = abs(Z3 - Z2) * P1 / 100
+        hole.W1 = abs(Z3 - Z2) * P1 / 100
 
     return machine
 

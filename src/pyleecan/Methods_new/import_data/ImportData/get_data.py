@@ -39,7 +39,7 @@ def get_data(self) -> DataND:
         )
 
     if is_freq:
-        Data = DataFreq(
+        data = DataFreq(
             axes=axes_list,
             values=self.field.get_data(),
             name=self.name,
@@ -48,7 +48,7 @@ def get_data(self) -> DataND:
             normalizations=self.normalizations,
         )
     else:
-        Data = DataTime(
+        data = DataTime(
             axes=axes_list,
             values=self.field.get_data(),
             name=self.name,
@@ -57,4 +57,4 @@ def get_data(self) -> DataND:
             normalizations=self.normalizations,
         )
 
-    return Data
+    return data

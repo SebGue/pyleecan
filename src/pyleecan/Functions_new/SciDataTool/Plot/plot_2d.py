@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 def plot_2D(
-    Xdatas: np.ndarray,
+    Xdatas: np.ndarray | list,
     Ydatas: list,
     legend_list: list = [""],
     color_list: list | None = None,
@@ -128,6 +128,8 @@ def plot_2D(
         (fig, ax, _, _) = init_fig(fig=fig, shape="rectangle")
     elif fig is None:
         fig = ax.get_figure(root=True)
+    if fig is None:
+        raise ValueError("The axes to plot on are not in a figure")
 
     # Number of curves on a axe
     ndatas = len(Ydatas)
