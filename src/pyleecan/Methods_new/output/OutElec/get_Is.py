@@ -36,7 +36,7 @@ def get_Is(
     """
     output = container_or_parent(self, output, "output")
 
-    label = output.simu.machine.stator.get_label()
+    label = output.simu.machine.stator.get_label(machine=output.simu.machine)
     Idq_dict = self.OP.get_Id_Iq()
 
     data_dict = {

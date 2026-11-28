@@ -21,7 +21,7 @@ def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0) -> 
     surf_list = list()
 
     if self.frame is not None:
-        surf_list.extend(self.frame.build_geometry(sym=sym, alpha=alpha, delta=delta))
+        surf_list.extend(self.frame.build_geometry(sym=sym, alpha=alpha, delta=delta, machine=self))
 
     if self.rotor.is_internal:
         # Adding the list of surfaces of the stator

@@ -7,10 +7,11 @@ import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
     from ....Classes_new.geometry.line import Line
 
 
-def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0) -> list:
+def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0, machine: Machine | None = None) -> list:
     """Build the geometry of the Frame
 
     Parameters
@@ -23,6 +24,8 @@ def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0) -> 
         Angle for rotation [rad]
     delta : complex
         Complex value for translation
+    machine : Machine, optional
+        Machine holding the frame (used by FrameBar: the outer lamination)
 
     Returns
     -------

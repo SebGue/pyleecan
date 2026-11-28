@@ -44,6 +44,11 @@ def test_same_result_as_the_notch_container(name):
     for lam in _notched_laminations(machine):
         for notch in lam.notch:
             shape = notch.notch_shape
+            if not hasattr(notch, "parent"):
+                # Phase 2 (pydantic): no parent links, the notch is no
+                # container of its shape (it reads its lamination)
+                assert notch.comp_surface(lam=lam) > 0
+                continue
             with warnings.catch_warnings():
                 # The notch as container falls back to its parent lamination
                 warnings.simplefilter("ignore", ContainerFallbackWarning)

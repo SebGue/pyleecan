@@ -321,13 +321,15 @@ class Winding(LegacyClass):
         return wind_mat
 
     # Inlined from Methods.Machine.Winding.comp_length_endwinding
-    def comp_length_endwinding(self) -> float:
+    def comp_length_endwinding(self, lam: Lamination | None = None) -> float:
         """Compute the Winding overhang length on one side for a half-turn[m]
 
         Parameters
         ----------
         self: Winding
             A Winding object
+        lam : Lamination, optional
+            Lamination holding the winding (default: the parent of the winding)
 
         Returns
         -------
@@ -338,7 +340,7 @@ class Winding(LegacyClass):
         if self.end_winding is None:
             return self.Lewout
         else:
-            return self.Lewout + self.end_winding.comp_length(winding=self)
+            return self.Lewout + self.end_winding.comp_length(winding=self, lam=lam)
 
     # Inlined from Methods.Machine.Winding.comp_Ncps
     def comp_Ncps(self, lam: Lamination | None = None) -> float:

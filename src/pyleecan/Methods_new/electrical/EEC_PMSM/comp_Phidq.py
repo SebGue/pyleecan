@@ -1,10 +1,19 @@
-def comp_Phidq(self) -> None:
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
+
+
+def comp_Phidq(self, machine: Machine | None = None) -> None:
     """Compute and set the stator winding flux for the equivalent electrical circuit
 
     Parameters
     ----------
     self : EEC_PMSM
         an EEC_PMSM object
+    machine : Machine, optional
+        Machine of the equivalent circuit (default: the machine of the
+        simulation holding it)
 
     """
     Phid, Phiq = None, None
@@ -21,7 +30,7 @@ def comp_Phidq(self) -> None:
 
         if Phid is None or Phiq is None:
             # Calculate Phid and Phiq for the given Id/Iq
-            Phi_dqh_mean = self.comp_fluxlinkage(OP=self.OP)[0]
+            Phi_dqh_mean = self.comp_fluxlinkage(OP=self.OP, machine=machine)[0]
 
         if Phid is None:
             Phid = Phi_dqh_mean[0]  # * self.Xke_skinS

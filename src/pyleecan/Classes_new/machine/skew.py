@@ -231,7 +231,11 @@ class Skew(LegacyClass):
 
     # Inlined from Methods.Machine.Skew.comp_pattern
     def comp_pattern(
-        self, is_reverse_z: bool = False, is_reverse_angle: bool = False
+        self,
+        is_reverse_z: bool = False,
+        is_reverse_angle: bool = False,
+        lam: Lamination | None = None,
+        machine: Machine | None = None,
     ) -> tuple[list, list]:
         """Compute skew pattern by duplicating points in case of stepped skew
 
@@ -243,6 +247,10 @@ class Skew(LegacyClass):
             True to reverse slice position
         is_reverse_angle : bool
             True to reverse slice angle
+        lam : Lamination, optional
+            Lamination holding the skew (default: the parent)
+        machine : Machine, optional
+            Machine of the lamination (default: the parent of the lamination)
 
         Returns
         -------
@@ -254,7 +262,7 @@ class Skew(LegacyClass):
         """
 
         if self.angle_list is None or self.z_list is None:
-            self.comp_angle()
+            self.comp_angle(lam=lam, machine=machine)
 
         is_step = self.is_step
         z_list = self.z_list
@@ -319,7 +327,7 @@ class Skew(LegacyClass):
         from .lam_h import LamH
         from .lam_slot_m import LamSlotM
 
-        angle_list, z_list = self.comp_pattern()
+        angle_list, z_list = self.comp_pattern(lam=lam, machine=machine)
 
         legend_list = ["Skew pattern"]
         y_list = [[a * 180 / np.pi for a in angle_list]]

@@ -178,7 +178,9 @@ class LUTdq(LUT):
             ii = self.get_index_open_circuit()
 
             if ii is not None:
-                stator_label = self.simu.machine.stator.get_label()
+                stator_label = self.simu.machine.stator.get_label(
+                    machine=self.simu.machine
+                )
 
                 phase_dir = self.output_list[ii].elec.phase_dir
 
@@ -262,7 +264,7 @@ class LUTdq(LUT):
 
             Phi_dqh_mean = np.zeros((N_OP, 3))
 
-            stator_label = self.simu.machine.stator.get_label()
+            stator_label = self.simu.machine.stator.get_label(machine=self.simu.machine)
 
             phase_dir = self.output_list[0].elec.phase_dir
 

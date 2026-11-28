@@ -187,7 +187,7 @@ class femm_pyleecan:
                         np.floor_divide(np.angle(point_ref, deg=True), alpha_p) + 0.5
                     ) * alpha_p
 
-                    mag_dict = hole.comp_magnetization_dict()
+                    mag_dict = hole.comp_magnetization_dict(lam=lam)
                     mag = mag_0 + mag_dict["magnet_" + str(T_id)] * 180 / np.pi
 
                     # modifiy magnetisation of south poles
@@ -411,14 +411,14 @@ class femm_pyleecan:
             # magnet region mesh and segments max element size parameter
             if isinstance(lam, LamSlotM):
                 Hmag = (
-                    lam.slot.comp_height_active()
+                    lam.slot.comp_height_active(lam=lam)
                 )  # For LamSlotMagNS => slot is North slot
                 FEMM_dict["mesh"][label]["meshsize_magnet"] = Hmag / 4 / Kmesh_fineness
                 FEMM_dict["mesh"][label]["elementsize_magnet"] = (
                     Hmag / 4 / Kmesh_fineness
                 )
             elif isinstance(lam, LamH):
-                Hmag = lam.get_hole_list()[0].comp_height()
+                Hmag = lam.get_hole_list()[0].comp_height(lam=lam)
                 FEMM_dict["mesh"][label]["meshsize_magnet"] = Hmag / 4 / Kmesh_fineness
                 FEMM_dict["mesh"][label]["elementsize_magnet"] = (
                     Hmag / 4 / Kmesh_fineness
@@ -1410,6 +1410,8 @@ class femm_pyleecan:
             dictionary containing the main parameters of FEMM
         """
 
+        if lam_machine is None:  # Machine holding lam (labels with its index)
+            lam_machine = machine
         # Adding lamination surfaces (or import from DXF)
         if lam_dxf is not None:
             self.handler.mi_readdxf(lam_dxf.file_path)
@@ -1430,14 +1432,18 @@ class femm_pyleecan:
                 if is_antiper_a:
                     sym_draw *= 2
 
-                surf_list = lam.build_geometry(sym=sym_draw, is_circular_radius=True)
+                surf_list = lam.build_geometry(
+                    sym=sym_draw, is_circular_radius=True, machine=lam_machine
+                )
                 is_draw = False
                 type_set_BC = 1
                 # Disabling the assign on the build_geometry with sym_draw (done later on build_geometry with sym)
                 type_assign = 2
             else:
                 sym_draw = sym
-                surf_list = lam.build_geometry(sym=sym, is_circular_radius=True)
+                surf_list = lam.build_geometry(
+                    sym=sym, is_circular_radius=True, machine=lam_machine
+                )
                 is_draw = True
                 type_set_BC = 0
                 type_assign = 0
@@ -1472,9 +1478,7 @@ class femm_pyleecan:
         # Duplicate periodic parts if sym_draw > sym
         if sym != sym_draw:
             self.handler.mi_seteditmode("group")
-            lam_label = lam.get_label(
-                machine=machine if lam_machine is None else lam_machine
-            )
+            lam_label = lam.get_label(machine=lam_machine)
             for val in FEMM_dict["groups"]["lam_group_list"][lam_label]:
                 self.handler.mi_selectgroup(val)
             Ncopy = int(round(sym_draw / sym))
@@ -1482,7 +1486,9 @@ class femm_pyleecan:
 
         # BC + Assigning surface with the machine symetry instead of the lam symetry
         if is_fast_draw:
-            surf_list_2 = lam.build_geometry(sym=sym, is_circular_radius=True)
+            surf_list_2 = lam.build_geometry(
+                sym=sym, is_circular_radius=True, machine=lam_machine
+            )
 
             FEMM_dict = self.draw_FEMM_surfaces(
                 machine,

@@ -2,10 +2,11 @@ from ....classes_common.errors import FieldMissingError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
     from ....Classes_new.output.lut_slip import LUTslip
 
 
-def update_from_ref(self, LUT_ref: LUTslip) -> None:
+def update_from_ref(self, LUT_ref: LUTslip, machine: Machine | None = None) -> None:
     """Update the equivalent circuit according to the LUT
 
     Parameters
@@ -14,14 +15,18 @@ def update_from_ref(self, LUT_ref: LUTslip) -> None:
         an EEC_SCIM object
     LUT_ref : LUTslip
         reference LUTslip object
+    machine : Machine, optional
+        Machine of the equivalent circuit (default: the machine of the
+        simulation holding it)
+
     """
 
     # Update skin effect to OP/T
     if self.type_skin_effect:
-        self.comp_skin_effect()
+        self.comp_skin_effect(machine=machine)
 
     # Calculate transformation coefficients
-    self.comp_K21()
+    self.comp_K21(machine=machine)
 
     eec_ref = LUT_ref.get_eec()
     if eec_ref is None:
@@ -32,9 +37,9 @@ def update_from_ref(self, LUT_ref: LUTslip) -> None:
 
     # Compute stator winding resistance
     if eec_ref.R1 is None:
-        self.comp_R1()
+        self.comp_R1(machine=machine)
     else:
-        self.comp_R1(R1_ref=eec_ref.R1 / Xkr_skinS_ref, T_ref=Tsta_ref)
+        self.comp_R1(R1_ref=eec_ref.R1 / Xkr_skinS_ref, T_ref=Tsta_ref, machine=machine)
 
     # Compute stator winding inductance
     if eec_ref.L1 is None:
@@ -48,9 +53,9 @@ def update_from_ref(self, LUT_ref: LUTslip) -> None:
 
     # Compute rotor winding resistance
     if eec_ref.R2 is None:
-        self.comp_R2()
+        self.comp_R2(machine=machine)
     else:
-        self.comp_R2(R2_ref=eec_ref.R2 / Xkr_skinR_ref, T_ref=Trot_ref)
+        self.comp_R2(R2_ref=eec_ref.R2 / Xkr_skinR_ref, T_ref=Trot_ref, machine=machine)
 
     # Compute rotor winding inductance
     if eec_ref.L2 is None:

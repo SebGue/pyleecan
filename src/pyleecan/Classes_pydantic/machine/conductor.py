@@ -108,12 +108,12 @@ class Conductor(LegacyModel):
         if b4 is None:
             # Compute slot average width
             slot = lam.slot
-            b4 = slot.comp_width()
+            b4 = slot.comp_width(lam=lam)
 
         if h4 is None:
             # Compute slot height
             slot = lam.slot
-            h4 = slot.comp_height()
+            h4 = slot.comp_height(lam=lam)
 
         if zt is None:
             # Get number of turns in series per coil
@@ -202,7 +202,7 @@ class Conductor(LegacyModel):
         if b is None:
             # Compute slot average width
             slot = lam.slot
-            b = slot.comp_width()
+            b = slot.comp_width(lam=lam)
 
         if zt is None:
             # Get number of turns in series per coil

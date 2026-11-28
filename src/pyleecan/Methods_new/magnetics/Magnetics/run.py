@@ -27,7 +27,7 @@ def run(self, output: Output | None = None) -> None:
     get_logger(self).debug("Using " + self.__class__.__name__ + " object")
 
     # Get slice model and store it in output
-    slice_model = self.get_slice_model()
+    slice_model = self.get_slice_model(simu=output.simu)
     output.mag.Slice = slice_model
 
     # Compute and store time and angle axes from elec output

@@ -159,7 +159,7 @@ class LamSlotMultiWind(LamSlotMulti):
         # Local import: avoids circular imports
         from .lam_slot_wind import LamSlotWind
 
-        d_angle = LamSlotWind.comp_angle_d_axis(self, is_plot=is_plot)
+        d_angle = LamSlotWind.comp_angle_d_axis(self, is_plot=is_plot, machine=machine)
 
         return d_angle
 
@@ -314,8 +314,8 @@ class LamSlotMultiWind(LamSlotMulti):
 
         wf = np.zeros((qs, Na))
         for ii, slot in enumerate(slot_list):
-            slot_angle = slot.comp_angle_active_eq()
-            slot_opening = slot.comp_angle_opening()
+            slot_angle = slot.comp_angle_active_eq(lam=self)
+            slot_opening = slot.comp_angle_opening(lam=self)
             for n in range(Ntan):
                 # [Na, Zs]
                 alpha_lay = np.linspace(

@@ -21,7 +21,7 @@ def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0) -> 
     surf_list = list()
 
     if self.frame is not None:
-        surf_list.extend(self.frame.build_geometry(sym=sym, alpha=alpha, delta=delta))
+        surf_list.extend(self.frame.build_geometry(sym=sym, alpha=alpha, delta=delta, machine=self))
 
     for lam in self.lam_list:
         surf_list.extend(lam.build_geometry(sym=sym, alpha=alpha, delta=delta, machine=self))

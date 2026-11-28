@@ -36,7 +36,7 @@ def get_Us(
     """
     output = container_or_parent(self, output, "output")
 
-    label = output.simu.machine.stator.get_label()
+    label = output.simu.machine.stator.get_label(machine=output.simu.machine)
     Udq_dict = self.OP.get_Ud_Uq()
 
     data_dict = {

@@ -62,7 +62,7 @@ def gen_drive(self, output: Output) -> None:
     Uabc = PWM.get_data(is_norm=False, Time=Time_PWM)[0]
 
     # Get phase axis
-    stator_label = output.simu.machine.stator.get_label()
+    stator_label = output.simu.machine.stator.get_label(machine=output.simu.machine)
     Phase = output.elec.axes_dict["phase_" + stator_label]
 
     # Create DataTime object

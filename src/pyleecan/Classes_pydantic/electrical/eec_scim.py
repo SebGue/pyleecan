@@ -379,21 +379,26 @@ class EEC_SCIM(EEC):
         return out_dict
 
     # Inlined from Methods.Simulation.EEC_SCIM.comp_K21
-    def comp_K21(self) -> None:
+    def comp_K21(self, machine: Machine | None = None) -> None:
         """Compute and set winding transformation ratios
 
         Parameters
         ----------
         self : EEC_SCIM
             An EEC_SCIM objects
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
+
         """
 
-        machine = self.get_machine_from_parent()
+        if machine is None:
+            machine = self.get_machine_from_parent()
         Zr = machine.rotor.slot.Zs
         qs = machine.stator.winding.qs
         # change from rotor frame to stator frame
-        xi = machine.stator.winding.comp_winding_factor()
-        Ntspc = machine.stator.winding.comp_Ntsp()
+        xi = machine.stator.winding.comp_winding_factor(lam=machine.stator)
+        Ntspc = machine.stator.winding.comp_Ntsp(lam=machine.stator)
 
         # winding transformation ratios
         K21 = (xi[0] * Ntspc) / (
@@ -457,7 +462,7 @@ class EEC_SCIM(EEC):
         self.L2 = L2_ref * self.Xke_skinR
 
     # Inlined from Methods.Simulation.EEC_SCIM.comp_parameters
-    def comp_parameters(self) -> None:
+    def comp_parameters(self, machine: Machine | None = None) -> None:
         """Compute and set the parameter attributes of the equivalent electrical circuit:
         resistance, skin effect factors and inductance according to OP/T
 
@@ -465,14 +470,10 @@ class EEC_SCIM(EEC):
         ----------
         self : EEC_SCIM
             an EEC_SCIM object
-        machine : Machine
-            a Machine object
-        OP : OP
-            an OP object
-        Tsta : float
-            Average stator temperature
-        Trot : float
-            Average rotor temperature
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
+
         """
 
         # Check that OP and temperature are set
@@ -482,15 +483,15 @@ class EEC_SCIM(EEC):
 
         if self.type_skin_effect:
             # Update skin effect
-            self.comp_skin_effect()
+            self.comp_skin_effect(machine=machine)
 
         # Compute winding transformation ratios
         if self.K21I is None:
-            self.comp_K21()
+            self.comp_K21(machine=machine)
 
         # Compute stator winding resistance
         if self.R1 is None:
-            self.comp_R1()
+            self.comp_R1(machine=machine)
 
         # Compute stator winding inductance
         if self.L1 is None:
@@ -502,7 +503,7 @@ class EEC_SCIM(EEC):
 
         # Compute rotor winding resistance
         if self.R2 is None:
-            self.comp_R2()
+            self.comp_R2(machine=machine)
 
         # Compute rotor winding inductance
         if self.L2 is None:
@@ -513,7 +514,12 @@ class EEC_SCIM(EEC):
             raise Exception("Lm_table and Im_table must be enforced for EEC_SCIM")
 
     # Inlined from Methods.Simulation.EEC_SCIM.comp_R2
-    def comp_R2(self, R2_ref: float | None = None, T_ref: float | None = None) -> None:
+    def comp_R2(
+        self,
+        R2_ref: float | None = None,
+        T_ref: float | None = None,
+        machine: Machine | None = None,
+    ) -> None:
         """Compute and set the rotor phase resistance for the equivalent electrical circuit
 
         Parameters
@@ -524,23 +530,28 @@ class EEC_SCIM(EEC):
             reference resistance
         T_ref : float
             reference temperature
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
 
         """
 
         if R2_ref is None:
             # Compute at correct temperature
-            machine = self.get_machine_from_parent()
+            if machine is None:
+                machine = self.get_machine_from_parent()
             R2_ref = machine.rotor.comp_resistance_wind(T=self.Trot)
             # putting resistance on stator side in EEC
             if self.K21Z is None:
-                self.comp_K21()
+                self.comp_K21(machine=machine)
             R2_ref = R2_ref * self.K21Z
         elif T_ref is None:
             # Assume that the reference match EEC temperature (should not happend)
             pass
         else:  # Adpat the temperature
             # Get rotor conductor
-            machine = self.get_machine_from_parent()
+            if machine is None:
+                machine = self.get_machine_from_parent()
             CondR = machine.rotor.winding.conductor
 
             # Compute temperature effect on stator side
@@ -550,19 +561,24 @@ class EEC_SCIM(EEC):
         self.R2 = R2_ref * self.Xkr_skinR
 
     # Inlined from Methods.Simulation.EEC_SCIM.comp_skin_effect
-    def comp_skin_effect(self) -> None:
+    def comp_skin_effect(self, machine: Machine | None = None) -> None:
         """Compute and set the skin effect factors (update value in object)
 
         Parameters
         ----------
         self : EEC_SCIM
             An EEC_SCIM objects
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
+
         """
 
         assert self.OP is not None
         assert self.Tsta is not None
         assert self.Trot is not None
-        machine = self.get_machine_from_parent()
+        if machine is None:
+            machine = self.get_machine_from_parent()
         CondS = machine.stator.winding.conductor
         CondR = machine.rotor.winding.conductor
         felec = self.OP.get_felec()
@@ -570,21 +586,37 @@ class EEC_SCIM(EEC):
 
         # compute skin_effect on stator side
         self.Xkr_skinS = CondS.comp_skin_effect_resistance(
-            freq=felec, T_op=self.Tsta, T_ref=20
+            freq=felec,
+            T_op=self.Tsta,
+            T_ref=20,
+            winding=machine.stator.winding,
+            lam=machine.stator,
         )
 
         self.Xke_skinS = CondS.comp_skin_effect_inductance(
-            freq=felec, T_op=self.Tsta, T_ref=20
+            freq=felec,
+            T_op=self.Tsta,
+            T_ref=20,
+            winding=machine.stator.winding,
+            lam=machine.stator,
         )
 
         # compute skin_effect on rotor side
         if felec * slip != 0:
             self.Xkr_skinR = CondR.comp_skin_effect_resistance(
-                freq=felec * slip, T_op=self.Trot, T_ref=20
+                freq=felec * slip,
+                T_op=self.Trot,
+                T_ref=20,
+                winding=machine.rotor.winding,
+                lam=machine.rotor,
             )
 
             self.Xke_skinR = CondR.comp_skin_effect_inductance(
-                freq=felec * slip, T_op=self.Trot, T_ref=20
+                freq=felec * slip,
+                T_op=self.Trot,
+                T_ref=20,
+                winding=machine.rotor.winding,
+                lam=machine.rotor,
             )
         else:
             self.Xkr_skinR, self.Xke_skinR = 1, 1
@@ -729,7 +761,7 @@ class EEC_SCIM(EEC):
         return delta_Lm
 
     # Inlined from Methods.Simulation.EEC_SCIM.update_from_ref
-    def update_from_ref(self, LUT_ref: LUTslip) -> None:
+    def update_from_ref(self, LUT_ref: LUTslip, machine: Machine | None = None) -> None:
         """Update the equivalent circuit according to the LUT
 
         Parameters
@@ -738,14 +770,18 @@ class EEC_SCIM(EEC):
             an EEC_SCIM object
         LUT_ref : LUTslip
             reference LUTslip object
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
+
         """
 
         # Update skin effect to OP/T
         if self.type_skin_effect:
-            self.comp_skin_effect()
+            self.comp_skin_effect(machine=machine)
 
         # Calculate transformation coefficients
-        self.comp_K21()
+        self.comp_K21(machine=machine)
 
         eec_ref = LUT_ref.get_eec()
         if eec_ref is None:
@@ -758,9 +794,11 @@ class EEC_SCIM(EEC):
 
         # Compute stator winding resistance
         if eec_ref.R1 is None:
-            self.comp_R1()
+            self.comp_R1(machine=machine)
         else:
-            self.comp_R1(R1_ref=eec_ref.R1 / Xkr_skinS_ref, T_ref=Tsta_ref)
+            self.comp_R1(
+                R1_ref=eec_ref.R1 / Xkr_skinS_ref, T_ref=Tsta_ref, machine=machine
+            )
 
         # Compute stator winding inductance
         if eec_ref.L1 is None:
@@ -774,9 +812,11 @@ class EEC_SCIM(EEC):
 
         # Compute rotor winding resistance
         if eec_ref.R2 is None:
-            self.comp_R2()
+            self.comp_R2(machine=machine)
         else:
-            self.comp_R2(R2_ref=eec_ref.R2 / Xkr_skinR_ref, T_ref=Trot_ref)
+            self.comp_R2(
+                R2_ref=eec_ref.R2 / Xkr_skinR_ref, T_ref=Trot_ref, machine=machine
+            )
 
         # Compute rotor winding inductance
         if eec_ref.L2 is None:

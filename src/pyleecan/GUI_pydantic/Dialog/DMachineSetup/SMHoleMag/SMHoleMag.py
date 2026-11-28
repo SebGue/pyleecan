@@ -211,6 +211,6 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
         # Check that everything is set
         for hole in lamination.hole:
             try:
-                hole.check()
+                hole.check(lam=lamination)
             except SlotCheckError as error:
                 return str(error)

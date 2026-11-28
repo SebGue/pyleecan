@@ -23,7 +23,7 @@ def get_Phi_dqh_mean(self) -> np.ndarray:
 
         Phi_dqh_mean = np.zeros((N_OP, 3))
 
-        stator_label = self.simu.machine.stator.get_label()
+        stator_label = self.simu.machine.stator.get_label(machine=self.simu.machine)
 
         phase_dir = self.output_list[0].elec.phase_dir
 

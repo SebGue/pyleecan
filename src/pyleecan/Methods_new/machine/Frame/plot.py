@@ -5,6 +5,7 @@ from ....definitions import config_dict
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
@@ -21,6 +22,7 @@ def plot(
     is_edge_only: bool = False,
     edgecolor: str | None = None,
     is_show_fig: bool = True,
+    machine: Machine | None = None,
 ) -> tuple[Figure, Axes] | None:
     """Plot the Frame in a matplotlib fig
 
@@ -44,6 +46,8 @@ def plot(
         Color of the edges if is_edge_only=True
     is_show_fig : bool
         To call show at the end of the method
+    machine : Machine, optional
+        Machine holding the frame (used by FrameBar: the outer lamination)
 
     Returns
     -------
@@ -57,7 +61,7 @@ def plot(
     # plot only if the frame has a height >0
     if self.comp_height_eq() != 0:
         (fig, ax, patch_leg, label_leg) = init_fig(fig=fig, ax=ax, shape="rectangle")
-        surf_list = self.build_geometry(sym=sym, alpha=alpha, delta=delta)
+        surf_list = self.build_geometry(sym=sym, alpha=alpha, delta=delta, machine=machine)
         patches = list()
         for surf in surf_list:
             patches.extend(

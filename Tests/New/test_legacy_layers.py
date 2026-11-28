@@ -72,7 +72,10 @@ def test_minus_one_default(import_class):
 
 def test_parent_links(import_class):
     lam = import_class("LamSlotWind")()
-    assert lam.winding.parent is lam
+    if "Classes_pydantic" in type(lam).__module__:
+        assert not hasattr(lam.winding, "parent")  # Phase 2: no parent links
+    else:
+        assert lam.winding.parent is lam
 
 
 def test_legacy_compare_paths(import_class):
@@ -94,7 +97,8 @@ def test_init_dict(import_class):
     slot = SlotW10(init_dict={"W0": 4.0}, H0=5.0)  # Keyword kept when not in init_dict
     assert (slot.W0, slot.H0) == (4.0, 5.0)
     lam = import_class("LamSlot")(init_dict={"slot": data})  # Nested object built
-    assert type(lam.slot) is SlotW10 and lam.slot.parent is lam
+    assert type(lam.slot) is SlotW10
+    assert getattr(lam.slot, "parent", lam) is lam  # Phase 2 (pydantic): none
     with pytest.raises(TypeError):
         SlotW10(init_dict=[1.0])
 
@@ -107,15 +111,18 @@ def test_init_str(import_class, tmp_path):
 
 
 def test_custom_setter(import_class):
-    """Assigning W3 runs the legacy setter SlotW11._set_W3 (W1, W2 recomputed)"""
+    """Assigning W3 runs the legacy setter SlotW11._set_W3: W1 and W2 cleared
+    (the setter has no lamination), recomputed by the next method given it"""
     slot = import_class("SlotW11")(
         W3=0.01, is_cstt_tooth=True, Zs=12, H0=1e-3, W0=2e-3, H1=1e-3, H2=0.02, R1=1e-3
     )
-    import_class("LamSlotWind")(Rint=0.1, Rext=0.2, is_internal=False, slot=slot)
-    slot.W3 = 0.01
+    lam = import_class("LamSlotWind")(Rint=0.1, Rext=0.2, is_internal=False, slot=slot)
+    slot.comp_surface(lam=lam)
     W1, W2 = slot.W1, slot.W2
-    assert W1 is not None and W2 is not None  # Computed by the setter
+    assert W1 is not None and W2 is not None  # Computed with the lamination
     slot.W3 = 0.005
-    assert slot.W3 == 0.005 and (slot.W1, slot.W2) != (W1, W2)
+    assert slot.W3 == 0.005 and (slot.W1, slot.W2) == (None, None)
+    slot.comp_surface(lam=lam)
+    assert (slot.W1, slot.W2) != (W1, W2)
     with pytest.raises(INVALID):
         slot.W3 = -1.0  # The inner assignment is still validated

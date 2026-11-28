@@ -208,6 +208,13 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Changed
 
+- Phase 2 (branch `release_v2`): the pydantic classes keep no parent
+  links. The methods get their containers as arguments; called without
+  them, a method that needs its lamination or machine raises (no parent
+  to fall back on), and a lamination label has no index (`Stator`).
+  Setting `W3` of a constant-tooth slot (`SlotW11`, `SlotW11_2`,
+  `SlotW23`) clears `W1` and `W2`, recomputed by the next method given
+  the lamination.
 - Generated classes use regular (function-local) imports for known class
   names instead of dynamic imports; `import_class` is kept for names known at
   runtime only (serialized `__class__`).

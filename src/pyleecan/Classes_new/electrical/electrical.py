@@ -176,7 +176,7 @@ class Electrical(LegacyClass):
         Uabc = PWM.get_data(is_norm=False, Time=Time_PWM)[0]
 
         # Get phase axis
-        stator_label = output.simu.machine.stator.get_label()
+        stator_label = output.simu.machine.stator.get_label(machine=output.simu.machine)
         Phase = output.elec.axes_dict["phase_" + stator_label]
 
         # Create DataTime object
@@ -265,10 +265,10 @@ class Electrical(LegacyClass):
         if self.LUT_enforced is not None:
             eec_out.clear_parameters()  # Remove eec enforced parameters to use LUT ones
             eec_out.type_skin_effect = self.LUT_enforced.simu.elec.eec.type_skin_effect
-            eec_out.update_from_ref(self.LUT_enforced)
+            eec_out.update_from_ref(self.LUT_enforced, machine=machine)
         else:
             # Compute/Enforce parameters of the electrical equivalent circuit
-            eec_out.comp_parameters()
+            eec_out.comp_parameters(machine=machine)
 
         if output.elec.PWM is None:
             # Solve the electrical equivalent circuit for fundamental only

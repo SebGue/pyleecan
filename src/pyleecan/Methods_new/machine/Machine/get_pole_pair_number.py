@@ -18,7 +18,7 @@ def get_pole_pair_number(self) -> int:
 
     lam_0 = lam_list.pop()
     p = lam_0.get_pole_pair_number()
-    lab_0 = lam_0.get_label(is_add_id=is_add_id)
+    lab_0 = lam_0.get_label(is_add_id=is_add_id, machine=self)
 
     # Get pole pair number for all laminations
     for i, lam in enumerate(lam_list):
@@ -26,7 +26,7 @@ def get_pole_pair_number(self) -> int:
         if lam.get_pole_pair_number() != p:
             raise Exception(
                 "ERROR, "
-                + lam.get_label(is_add_id=is_add_id)
+                + lam.get_label(is_add_id=is_add_id, machine=self)
                 + " has a different pole pair number than "
                 + lab_0
             )

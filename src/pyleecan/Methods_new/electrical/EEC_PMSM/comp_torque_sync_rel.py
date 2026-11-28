@@ -1,10 +1,11 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
     import numpy as np
 
 
-def comp_torque_sync_rel(self) -> tuple[float | np.ndarray, float | np.ndarray]:
+def comp_torque_sync_rel(self, machine: Machine | None = None) -> tuple[float | np.ndarray, float | np.ndarray]:
     """Calculate synchronous and reluctant torque
 
     Parameters
@@ -16,6 +17,10 @@ def comp_torque_sync_rel(self) -> tuple[float | np.ndarray, float | np.ndarray]:
     p: int
         Number of pole pairs
 
+    machine : Machine, optional
+        Machine of the equivalent circuit (default: the machine of the
+        simulation holding it)
+
     Returns
     ------
     Tem_sync : float or ndarray
@@ -24,7 +29,8 @@ def comp_torque_sync_rel(self) -> tuple[float | np.ndarray, float | np.ndarray]:
         Reluctant torque [N.m]
     """
 
-    machine = self.get_machine_from_parent()
+    if machine is None:
+        machine = self.get_machine_from_parent()
     qs = machine.stator.winding.qs
     p = machine.get_pole_pair_number()
 
@@ -35,7 +41,7 @@ def comp_torque_sync_rel(self) -> tuple[float | np.ndarray, float | np.ndarray]:
 
     if self.Phid_mag is None:
         # Recalculate dqh flux due to permanent magnets
-        self.comp_Phidq_mag()
+        self.comp_Phidq_mag(machine=machine)
 
     Phid_mag = self.Phid_mag
 

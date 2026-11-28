@@ -308,6 +308,42 @@ FUNCTION_LEGACY_FIXES = {
         "Converter/MotorCAD/" + module: _rule_object_fixes(_legacy_rule(module), *spec)
         for module, *spec in _RULE_OBJECTS
     },
+    # Phase 2 (no parent links): the end winding length needs its winding
+    # and lamination
+    "Converter/MotorCAD/end_winding_lenght.py": (
+        LegacyFix(
+            old="        cp = machine.stator.winding.end_winding.comp_length()\n",
+            new="        cp = machine.stator.winding.end_winding.comp_length(\n"
+            "            winding=machine.stator.winding, lam=machine.stator\n"
+            "        )\n",
+        ),
+    ),
+    # Phase 2 (no parent links): the skin effect needs the winding and the
+    # lamination of the conductor
+    "Electrical/comp_loss_joule.py": (
+        LegacyFix(
+            old="        kr_skin = lam.winding.conductor.comp_skin_effect_resistance(\n"
+            "            T_op=T_op, freq=OP.get_felec()\n"
+            "        )\n",
+            new="        kr_skin = lam.winding.conductor.comp_skin_effect_resistance(\n"
+            "            T_op=T_op, freq=OP.get_felec(), winding=lam.winding, lam=lam\n"
+            "        )\n",
+        ),
+    ),
+    # Phase 2 (no parent links): the winding dimensions need the lamination
+    "FEMM/comp_FEMM_Jcus.py": (
+        LegacyFix(
+            old="    (Nrad, Ntan) = lam.winding.get_dim_wind()\n",
+            new="    (Nrad, Ntan) = lam.winding.get_dim_wind(lam=lam)\n",
+        ),
+    ),
+    # Phase 2 (no parent links): the slot height needs its lamination
+    "Converter/MotorCAD/rotor_bar.py": (
+        LegacyFix(
+            old="    H = machine.rotor.slot.comp_height()\n",
+            new="    H = machine.rotor.slot.comp_height(lam=machine.rotor)\n",
+        ),
+    ),
     "SciDataTool/Plot/plot_2D.py": (_plot_figure_fix('shape="rectangle"'),),
     "SciDataTool/Plot/plot_3D.py": (
         _plot_figure_fix('shape="rectangle", is_3d=is_3d'),
@@ -423,6 +459,20 @@ FUNCTION_LEGACY_FIXES = {
             "    lab_ext = lam_ext.get_label()\n",
             new="    lab_int = lam_int.get_label(machine=machine)\n"
             "    lab_ext = lam_ext.get_label(machine=machine)\n",
+        ),
+        # Phase 2 (no parent links): the surface labels need the machine
+        # (lamination index)
+        LegacyFix(
+            old="    rotor_surf = machine.rotor.build_geometry(sym=sym, alpha=alpha)\n",
+            new="    rotor_surf = machine.rotor.build_geometry(\n"
+            "        sym=sym, alpha=alpha, machine=machine\n"
+            "    )\n",
+        ),
+        LegacyFix(
+            old="    stator_list.extend(machine.stator.build_geometry(sym=sym, alpha=alpha))\n",
+            new="    stator_list.extend(\n"
+            "        machine.stator.build_geometry(sym=sym, alpha=alpha, machine=machine)\n"
+            "    )\n",
         ),
     ),
     "GMSH/get_sliding_band.py": (

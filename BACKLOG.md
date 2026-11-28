@@ -2054,7 +2054,11 @@ First figures: creation time in Step 2 of the plan (`Segment`, `LamSlotWind`).
         library load, 40 ms); the save is the machine-file figure above
         (dataclass dump). No GUI time is a blocker for either backend.
 - [x] (2026-11-28) Report drafted (below, "Step 18 report").
-- [ ] Decision for Phase 2 (user): reference backend, keep or drop the other.
+- [x] Decision for Phase 2 (user, 2026-11-28): the recommendation is
+      accepted (pydantic; parent links removed first, benchmark rerun,
+      dataclass deleted if the acceptance figures are met, else the
+      geometry bulk creation sped up first). Phase 2 work on the branch
+      `release_v2`.
 
 ### Step 18 report (draft, 2026-11-28)
 
@@ -2305,6 +2309,48 @@ Deprecated function aliases (already warn in Phase 1, removed in Phase 2):
 
 ## Phase 2
 
+- [x] (2026-11-28, `release_v2`) Parent links removed from the pydantic
+      classes: `LegacyModel` no longer sets `parent` (no `_parent`
+      attribute, no `ParentList` / `ParentDict`, no parent type check); the
+      rest of the legacy layer stays (None everywhere, `-1`, `init_dict`,
+      custom setters, legacy errors). Method: the suites run on the
+      dataclass backend with `ContainerFallbackWarning` as an error find
+      the calls that read their container from the parents (the pydantic
+      run alone misses the silent ones: a label without its index, a
+      `None` container behind a broad `except`); then a static scan of the
+      calls without arguments of the methods taking a container. Fixed:
+  - containers passed: `Frame` / `FrameBar` (`machine` on `build_geometry`,
+    `plot`, `comp_mass`, `comp_volume`, `comp_surface*`), `Skew.comp_pattern`
+    (`lam`, `machine`), `Winding.comp_length_endwinding` (`lam`),
+    `BoreSinePole` helpers, `OutLossModel.plot_mesh` (`out_loss`, `output`),
+    the equivalent circuits (`machine` from `Electrical.run` down to
+    `comp_R1` / `comp_R2` / `comp_K21` / `comp_skin_effect` /
+    `comp_Phidq*` / `comp_Ld` / `comp_Lq` / `update_from_ref`), the d axis
+    and mmf of the laminations, the slot and hole methods called by the
+    losses, conductors, FEMM (`comp_FEMM_dict`, magnetization), Elmer,
+    GMSH, MotorCAD rules (`rotor_bar`, `end_winding_lenght`), GUI
+    (`SMHoleMag`, `PVentUD`, `SSimu`);
+  - operating point: `InputVoltage.gen_input` stores `felec` and `N0`
+    with the pole pair number of the simulated machine (the later
+    `get_felec()` calls need no machine);
+  - lamination labels: the callers pass the machine
+    (`get_label(machine=...)`), FEMM uses the machine holding the drawn
+    lamination (`lam_machine`, an edited copy);
+  - `SlotW11` / `SlotW11_2` / `SlotW23` `_set_W3`: without the lamination,
+    a changed `W3` clears `W1` and `W2` (constant tooth), recomputed by the
+    next method given the lamination;
+  - tests: `Tests/New/test_phase2_containers.py`; the parent-link tests
+    check the Phase 2 behaviour on pydantic (`test_pyleecan_model`,
+    `test_legacy_layers`, `test_custom_setters`, `test_lam_label`,
+    `test_notch_container`).
+  Results: `Tests/New` with each backend, the known failures only
+  (`test_load_opti`, `test_post_var_simu`, the 2 collection errors of
+  `Tests/New/Functions`; `test_save_OPM_retro` now passes on pydantic);
+  the older generator tests, the same 136 failures as before. Benchmark
+  (pydantic / legacy): `Segment()` 4.3 / 1.5 us, `LamSlotWind()` 58 / 123
+  us, valid assignment 7.3 / 0.4 us, `build_geometry` Prius 29.3 / 6.2 ms
+  (4.7), 37 files 1227 / 564 ms (2.2), electrical simulation 6.7 / 7.5 ms
+  and 26.1 / 20.2 ms with PWM (0.9, 1.3), GUI page visits 645 / 567 ms.
 - [ ] FEMM 5.0 instead of FEMM 4.2 (noted 2026-11-21, PLAN.md
       Challenges): new `femm_pyleecan.handler` (today the COM interface
       `win32com` on Windows, wine on Linux); parallel runs on Linux;

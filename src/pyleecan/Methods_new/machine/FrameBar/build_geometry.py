@@ -1,7 +1,12 @@
 from ....Classes_new.machine.frame import Frame
 
+from typing import TYPE_CHECKING
 
-def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0) -> list:
+if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
+
+
+def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0, machine: Machine | None = None) -> list:
     """Build the geometry of the Frame with structural Bars
 
     Parameters
@@ -14,6 +19,8 @@ def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0) -> 
         Angle for rotation [rad]
     delta : complex
         Complex value for translation
+    machine : Machine, optional
+        Machine holding the frame (used by FrameBar: the outer lamination)
 
     Returns
     -------
@@ -25,7 +32,7 @@ def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0) -> 
     # Build Frame Geometry
     surf_list_frame = Frame.build_geometry(self, sym, alpha, delta)
     # Build Bar Geometry
-    surf_list_bar = self.build_geometry_bar(sym, alpha, delta)
+    surf_list_bar = self.build_geometry_bar(sym, alpha, delta, machine=machine)
 
     surf_list = surf_list_frame + surf_list_bar
     return surf_list

@@ -44,7 +44,7 @@ class VarLoadCurrent(VarLoad):
         """
 
         # Get InputCurrent list
-        list_input = self.get_input_list()
+        list_input = self.get_input_list(simu=ref_simu)
 
         multisim_dict = {
             "paramexplorer_list": [],  # Setter's values

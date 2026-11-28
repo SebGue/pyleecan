@@ -1,4 +1,10 @@
-def comp_R1(self, R1_ref: float | None = None, T_ref: float | None = None) -> None:
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
+
+
+def comp_R1(self, R1_ref: float | None = None, T_ref: float | None = None, machine: Machine | None = None) -> None:
     """Compute the stator phase resistance for the equivalent electrical circuit
 
     Parameters
@@ -9,19 +15,24 @@ def comp_R1(self, R1_ref: float | None = None, T_ref: float | None = None) -> No
         reference resistance
     T_ref : float
         reference temperature
+    machine : Machine, optional
+        Machine of the equivalent circuit (default: the machine of the
+        simulation holding it)
 
     """
 
     if R1_ref is None:
         # Compute at correct temperature
-        machine = self.get_machine_from_parent()
+        if machine is None:
+            machine = self.get_machine_from_parent()
         R1_ref = machine.stator.comp_resistance_wind(T=self.Tsta)
     elif T_ref is None:
         # Assume that the reference match EEC temperature (should not happend)
         pass
     else:  # Adpat the temperature
         # Get stator conductor
-        machine = self.get_machine_from_parent()
+        if machine is None:
+            machine = self.get_machine_from_parent()
         CondS = machine.stator.winding.conductor
 
         # Compute temperature effect on stator side

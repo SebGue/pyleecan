@@ -745,6 +745,7 @@ class MagFEMM(Magnetics):
                 meshFEMM,
                 groups,
                 A_elem,
+                simu=output.simu,
             )
 
         return out_dict

@@ -16,6 +16,18 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   Roadmap and step checklist: [PLAN.md](PLAN.md). Detailed tasks of the
   remaining steps (review lists, findings): [BACKLOG.md](BACKLOG.md).
   History: [CHANGELOG.md](CHANGELOG.md).
+- Branch `release_v2` (from `switch_to_dataclass`, 2026-11-28): Phase 2.
+  Pydantic is the reference backend (Step 18 decision); the dataclass
+  backend (`Classes_new`, `Functions_new`, `GUI_new`) is deleted once the
+  benchmark meets its acceptance figures (PLAN.md Phase 2 "Performance").
+  The pydantic classes have no parent links: the methods get their
+  containers as arguments (`slot.comp_height(lam=lam)`,
+  `lam.get_label(machine=machine)`, `eec.comp_parameters(machine=machine)`);
+  without them `container_or_parent` / `ancestor_with` return None, and a
+  lamination label has no index (`Stator` instead of `Stator-0`). The
+  dataclass backend keeps its parent links until it is deleted: run its
+  tests with `-W error::pyleecan.classes_common.parents.ContainerFallbackWarning`
+  to find the calls that still rely on them.
 - **Frozen since Step 12 (2026-11-22)**: `Methods_new` (every sub-package,
   `FROZEN_PACKAGES`), the hand-written `Functions_new` modules
   (`HAND_WRITTEN_FUNCTION_MODULES`: `check_parent.py`, `get_logger.py`,

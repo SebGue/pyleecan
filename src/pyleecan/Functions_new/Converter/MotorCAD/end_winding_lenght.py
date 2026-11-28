@@ -33,7 +33,9 @@ def other_to_P(
     if machine.stator.winding.end_winding is None:
         cp = 0
     else:
-        cp = machine.stator.winding.end_winding.comp_length()
+        cp = machine.stator.winding.end_winding.comp_length(
+            winding=machine.stator.winding, lam=machine.stator
+        )
 
     lewout = 1 / 2 * (MLT / 2 - machine.stator.comp_length()) - cp
 

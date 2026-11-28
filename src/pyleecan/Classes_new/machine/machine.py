@@ -147,7 +147,9 @@ class Machine(LegacyClass):
 
         if self.frame is not None:
             surf_list.extend(
-                self.frame.build_geometry(sym=sym, alpha=alpha, delta=delta)
+                self.frame.build_geometry(
+                    sym=sym, alpha=alpha, delta=delta, machine=self
+                )
             )
 
         if self.rotor.is_internal:
@@ -565,7 +567,7 @@ class Machine(LegacyClass):
         if self.frame is None:
             M_dict["Frame"] = 0
         else:
-            M_dict["Frame"] = self.frame.comp_mass()
+            M_dict["Frame"] = self.frame.comp_mass(machine=self)
 
         if self.shaft is None:
             M_dict["Shaft"] = 0
@@ -1018,7 +1020,7 @@ class Machine(LegacyClass):
 
         lam_0 = lam_list.pop()
         p = lam_0.get_pole_pair_number()
-        lab_0 = lam_0.get_label(is_add_id=is_add_id)
+        lab_0 = lam_0.get_label(is_add_id=is_add_id, machine=self)
 
         # Get pole pair number for all laminations
         for i, lam in enumerate(lam_list):
@@ -1026,7 +1028,7 @@ class Machine(LegacyClass):
             if lam.get_pole_pair_number() != p:
                 raise Exception(
                     "ERROR, "
-                    + lam.get_label(is_add_id=is_add_id)
+                    + lam.get_label(is_add_id=is_add_id, machine=self)
                     + " has a different pole pair number than "
                     + lab_0
                 )
@@ -1123,6 +1125,7 @@ class Machine(LegacyClass):
                 is_edge_only=is_edge_only,
                 edgecolor=edgecolor,
                 is_show_fig=False,
+                machine=self,
             )
             Wfra = self.frame.comp_height_eq()
         else:
@@ -1338,7 +1341,7 @@ class Machine(LegacyClass):
             except Exception as e:
                 raise Exception(
                     "Cannot enforce pole pair number to lamination "
-                    + lam.get_label()
+                    + lam.get_label(machine=self)
                     + ":\n"
                     + str(e)
                 )

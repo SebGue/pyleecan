@@ -428,6 +428,8 @@ class SSimu(Gen_SSimu, QWidget):
             try:
                 out.loss["overall"].plot_mesh(
                     group_names=["stator core", "stator winding"],
+                    out_loss=out.loss,
+                    output=out,
                     save_path=(
                         join(self.simu.path_result, "Losses_meshsolution_stator.png")
                     ),
@@ -449,6 +451,8 @@ class SSimu(Gen_SSimu, QWidget):
             try:
                 out.loss["overall"].plot_mesh(
                     group_names=["rotor core", "rotor magnets"],
+                    out_loss=out.loss,
+                    output=out,
                     save_path=(
                         join(self.simu.path_result, "Losses_meshsolution_rotor.png")
                     ),

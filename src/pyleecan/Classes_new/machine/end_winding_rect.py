@@ -123,7 +123,7 @@ class EndWindingRect(EndWinding):
             )
             return 0
 
-        Rmid = lam.slot.comp_radius_mid_active()
+        Rmid = lam.slot.comp_radius_mid_active(lam=lam)
         Zs = lam.slot.Zs
         p = winding.p
 

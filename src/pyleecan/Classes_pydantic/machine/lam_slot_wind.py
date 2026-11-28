@@ -384,7 +384,7 @@ class LamSlotWind(LamSlot):
         L1vd = self.comp_length()
 
         # end-winding length on one side for a half-turn
-        Lew = self.winding.comp_length_endwinding()
+        Lew = self.winding.comp_length_endwinding(lam=self)
 
         # total end-winding length
         Ntspc = self.winding.comp_Ntsp(self.get_Zs(), lam=self)
@@ -805,7 +805,7 @@ class LamSlotWind(LamSlot):
 
         # end-winding length on one side for a half-turn
         # TODO implement endwinding length (return Enforced endwinding length)
-        Lew = self.winding.comp_length_endwinding()
+        Lew = self.winding.comp_length_endwinding(lam=self)
 
         # average length of a lamination winding half-turn (one "go" conductor
         # without "return" conductor)

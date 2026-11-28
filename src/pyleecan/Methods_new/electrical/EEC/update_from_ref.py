@@ -2,10 +2,11 @@ from . import AbstractClassError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
     from ....Classes_new.output.lut_dq import LUTdq
 
 
-def update_from_ref(self, LUT_ref: LUTdq):
+def update_from_ref(self, LUT_ref: LUTdq, machine: Machine | None = None):
     """Compute and set the parameter attributes of the EEC from a reference LUT
 
     Parameters
@@ -14,6 +15,9 @@ def update_from_ref(self, LUT_ref: LUTdq):
         an EEC object
     LUT_ref : LUTdq
         a LUTdq object
+    machine : Machine, optional
+        Machine of the equivalent circuit (default: the machine of the
+        simulation holding it)
 
     """
 

@@ -1,4 +1,10 @@
-def comp_parameters(self) -> None:
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
+
+
+def comp_parameters(self, machine: Machine | None = None) -> None:
     """Compute and set the parameter attributes of the EEC that are not set:
     resistance, skin effect factors, inductance, fluxlinkage and back emf
 
@@ -6,6 +12,9 @@ def comp_parameters(self) -> None:
     ----------
     self : EEC_PMSM
         an EEC_PMSM object
+    machine : Machine, optional
+        Machine of the equivalent circuit (default: the machine of the
+        simulation holding it)
 
     """
 
@@ -15,24 +24,24 @@ def comp_parameters(self) -> None:
 
     if self.type_skin_effect:
         # Update skin effect
-        self.comp_skin_effect()
+        self.comp_skin_effect(machine=machine)
 
     # Compute stator winding resistance
     if self.R1 is None:
-        self.comp_R1()
+        self.comp_R1(machine=machine)
 
     # Compute stator winding flux in open-circuit
     if self.Phid_mag is None or self.Phiq_mag is None:
-        self.comp_Phidq_mag()
+        self.comp_Phidq_mag(machine=machine)
 
     # Compute stator winding flux
     if self.Phid is None or self.Phiq is None:
-        self.comp_Phidq()
+        self.comp_Phidq(machine=machine)
 
     # Compute stator winding inductance along d-axis
     if self.Ld is None:
-        self.comp_Ld()
+        self.comp_Ld(machine=machine)
 
     # Compute stator winding inductance along q-axis
     if self.Lq is None:
-        self.comp_Lq()
+        self.comp_Lq(machine=machine)

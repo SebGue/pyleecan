@@ -1,13 +1,20 @@
 import numpy as np
 
+from typing import TYPE_CHECKING
 
-def comp_surface(self) -> float:
+if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
+
+
+def comp_surface(self, machine: Machine | None = None) -> float:
     """Compute the surface of the Frame including the structural bars
 
     Parameters
     ----------
     self : FrameBar
         A FrameBar object
+    machine : Machine, optional
+        Machine holding the frame (used by FrameBar: the outer lamination)
 
     Returns
     -------
@@ -22,6 +29,6 @@ def comp_surface(self) -> float:
     S_outer = S_ext - S_int
 
     # Bar Surface
-    S_bar = self.comp_surface_bar()
+    S_bar = self.comp_surface_bar(machine=machine)
 
     return S_outer + S_bar

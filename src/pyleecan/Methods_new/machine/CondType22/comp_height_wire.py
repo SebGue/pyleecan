@@ -29,7 +29,7 @@ def comp_height_wire(self, winding: Winding | None = None, lam: Lamination | Non
     lam = container_or_parent(self, lam, "lam", depth=2)
 
     if winding is not None and lam is not None:
-        Hbar = lam.slot.comp_height()
+        Hbar = lam.slot.comp_height(lam=lam)
 
     else:
         Hbar = np.sqrt(self.Sbar)

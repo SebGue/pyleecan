@@ -106,8 +106,11 @@ def run_backend(name):
     results["copy Prius"] = _time(copy, 20)
     other = copy()
     results["== Prius"] = _time(lambda: prius == other, 20)
+    # The new backends pass the lamination (pydantic has no parent links since
+    # Phase 2), legacy reads its parent
+    lam = {} if name == "legacy" else {"lam": prius.stator}
     results["comp_surface (stator slot)"] = _time(
-        lambda: prius.stator.slot.comp_surface(), 200
+        lambda: prius.stator.slot.comp_surface(**lam), 200
     )
     return results
 

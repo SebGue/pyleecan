@@ -46,13 +46,13 @@ def get_bore_line(self, prop_dict: dict | None = None, lam: Lamination | None = 
     alpha1 = np.pi / self.N  # Half bore pitch [rad]
 
     # Checking max width and W0
-    w_max = _get_pole_width_max(self)  # [m]
+    w_max = _get_pole_width_max(self, lam=lam)  # [m]
     if self.W0 is not None and self.W0 < w_max:
         w_max = self.W0
     elif self.W0 is not None and self.W0 > w_max:
         logger.warning("Enforcing permissible pole width (W0).")
 
-    phi_max = _get_phi(self, w_max)
+    phi_max = _get_phi(self, w_max, lam=lam)
     phi = np.linspace(-phi_max, phi_max, 2 * NN + 1)
 
     Zedge = self.get_pole_shape(-phi_max, lam=lam)
@@ -102,13 +102,13 @@ def get_bore_line(self, prop_dict: dict | None = None, lam: Lamination | None = 
     return bore_list
 
 
-def _get_phi_max(obj):
+def _get_phi_max(obj, lam=None):
     """ "Internal method to get max. pole angle."""
-    phi_max = fmin(lambda x: -obj.get_pole_shape(x).imag, 0, disp=False)[0]
+    phi_max = fmin(lambda x: -obj.get_pole_shape(x, lam=lam).imag, 0, disp=False)[0]
     return min(np.pi / 2, phi_max)
 
 
-def _get_pole_width_max(obj: BoreSinePole) -> float:
+def _get_pole_width_max(obj: BoreSinePole, lam: Lamination | None = None) -> float:
     """Return the max. pole width and the angle of the max. pole width
 
     Parameters
@@ -121,13 +121,13 @@ def _get_pole_width_max(obj: BoreSinePole) -> float:
     w_max : float
         max. pole width [m]
     """
-    phi_max = _get_phi_max(obj)
-    w_max = 2 * obj.get_pole_shape(phi_max).imag
+    phi_max = _get_phi_max(obj, lam=lam)
+    w_max = 2 * obj.get_pole_shape(phi_max, lam=lam).imag
 
     return w_max
 
 
-def _get_phi(obj: BoreSinePole, w) -> float:
+def _get_phi(obj: BoreSinePole, w, lam: Lamination | None = None) -> float:
     """Return the angle of the pole width
 
     Parameters
@@ -140,9 +140,9 @@ def _get_phi(obj: BoreSinePole, w) -> float:
     phi : float
         angle of the pole width [rad]
     """
-    phi_max = _get_phi_max(obj)
+    phi_max = _get_phi_max(obj, lam=lam)
     phi = fmin(
-        lambda x: abs(obj.get_pole_shape(x).imag - w / 2) + max(x - phi_max, 0),
+        lambda x: abs(obj.get_pole_shape(x, lam=lam).imag - w / 2) + max(x - phi_max, 0),
         0,
         disp=False,
     )[0]

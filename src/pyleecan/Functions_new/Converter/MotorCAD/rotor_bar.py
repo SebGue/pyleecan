@@ -34,7 +34,7 @@ def other_to_P(
     other_path_list = ["[Dimensions]", "EndRing_Outer_Add_F"]
     H1 = rule.get_other(other_dict, other_path_list, other_unit_dict)
 
-    H = machine.rotor.slot.comp_height()
+    H = machine.rotor.slot.comp_height(lam=machine.rotor)
 
     rule.unit_type = "m"
     other_path_list = ["[Dimensions]", "EndRing_Thickness_F"]

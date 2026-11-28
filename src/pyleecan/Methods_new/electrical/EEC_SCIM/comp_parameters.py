@@ -1,7 +1,11 @@
 import numpy as np
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
 
 
-def comp_parameters(self) -> None:
+def comp_parameters(self, machine: Machine | None = None) -> None:
     """Compute and set the parameter attributes of the equivalent electrical circuit:
     resistance, skin effect factors and inductance according to OP/T
 
@@ -9,14 +13,10 @@ def comp_parameters(self) -> None:
     ----------
     self : EEC_SCIM
         an EEC_SCIM object
-    machine : Machine
-        a Machine object
-    OP : OP
-        an OP object
-    Tsta : float
-        Average stator temperature
-    Trot : float
-        Average rotor temperature
+    machine : Machine, optional
+        Machine of the equivalent circuit (default: the machine of the
+        simulation holding it)
+
     """
 
     # Check that OP and temperature are set
@@ -26,15 +26,15 @@ def comp_parameters(self) -> None:
 
     if self.type_skin_effect:
         # Update skin effect
-        self.comp_skin_effect()
+        self.comp_skin_effect(machine=machine)
 
     # Compute winding transformation ratios
     if self.K21I is None:
-        self.comp_K21()
+        self.comp_K21(machine=machine)
 
     # Compute stator winding resistance
     if self.R1 is None:
-        self.comp_R1()
+        self.comp_R1(machine=machine)
 
     # Compute stator winding inductance
     if self.L1 is None:
@@ -46,7 +46,7 @@ def comp_parameters(self) -> None:
 
     # Compute rotor winding resistance
     if self.R2 is None:
-        self.comp_R2()
+        self.comp_R2(machine=machine)
 
     # Compute rotor winding inductance
     if self.L2 is None:

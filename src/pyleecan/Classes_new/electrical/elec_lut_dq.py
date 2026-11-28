@@ -190,7 +190,10 @@ class ElecLUTdq(Electrical):
         if self.type_skin_effect > 0:
             # Calculate skin effect coefficient
             kr_skin = machine.stator.winding.conductor.comp_skin_effect_resistance(
-                T_op=self.Tsta, freq=OP.get_felec()
+                T_op=self.Tsta,
+                freq=OP.get_felec(),
+                winding=machine.stator.winding,
+                lam=machine.stator,
             )
             Rs *= kr_skin
         else:

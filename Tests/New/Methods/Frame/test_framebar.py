@@ -28,19 +28,19 @@ def test_comp_height_gap():
 
 def test_comp_surface_bar():
     """Test computation of bar surface area of FrameBar"""
-    bar_area = frame.comp_surface_bar() * 1e6
+    bar_area = frame.comp_surface_bar(machine=machine) * 1e6
     assert bar_area == pytest.approx(493.989, rel=DELTA)
 
 
 def test_comp_surface_gap():
     """Test computation of gap surface area of FrameBar"""
-    gap_area = frame.comp_surface_gap() * 1e6
+    gap_area = frame.comp_surface_gap(machine=machine) * 1e6
     assert gap_area == pytest.approx(3982.7805, rel=DELTA)
 
 
 def test_comp_surface():
     """Test computation of total frame surface area of FrameBar"""
-    frame_area = frame.comp_surface() * 1e6
+    frame_area = frame.comp_surface(machine=machine) * 1e6
     assert frame_area == pytest.approx(4970.7585, rel=DELTA)
 
 

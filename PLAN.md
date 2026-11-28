@@ -436,11 +436,11 @@ their pydantic counterparts.
       the backlog), method results and time, simulations (done 2026-11-28,
       `--methods`), GUI scenarios (done 2026-11-28, `--gui`: machine
       setup, field edits, invalid values, save, with each GUI).
-- [ ] Report (time, memory, behaviour differences) and conclusion for
-      Phase 2: confirm the reference backend, keep or drop the other one
-      (report drafted 2026-11-28 in the backlog; recommendation: pydantic,
-      dataclass dropped once the benchmark rerun without the legacy layer
-      meets the acceptance figures; decision pending).
+- [x] Report (time, memory, behaviour differences) and conclusion for
+      Phase 2 (report 2026-11-28 in the backlog; decided 2026-11-28:
+      pydantic is the reference backend, the dataclass backend is dropped
+      once the benchmark rerun without the legacy layer meets the
+      acceptance figures; Phase 2 work on the branch `release_v2`).
 
 ## Phase 2: repository layout
 
@@ -476,8 +476,18 @@ Code standards for the release, with the layout:
       functions; the generated Qt Designer modules (`Ui_*`) excluded or
       typed by their generator.
 
-Performance of the kept backend (Step 18 report):
+Performance of the kept backend (Step 18 report; branch `release_v2`):
 
+- [x] Parent links removed from the pydantic classes (2026-11-28): the
+      methods, functions and GUI pass the containers the tests and the
+      benchmark still read from the parents (frame, skew, end winding,
+      equivalent circuit, operating point, FEMM / GMSH drawing, labels).
+- [ ] Benchmark acceptance (2026-11-28, pydantic / legacy, threshold):
+      electrical simulations 0.9 and 1.3 (1.5, met); 37 machine files 2.2
+      (2, missed); `build_geometry` 4.7 (3, missed): bulk creation of the
+      geometry objects to speed up first (below).
+- [ ] Then delete the dataclass backend: `Classes_new`, `Functions_new`,
+      `GUI_new`, `_validation.py`, dacite and the `--backend` option.
 - [ ] Rerun the Step 18 benchmark once the legacy layer is removed; if a
       scenario misses its acceptance figure (`build_geometry` above 3 times
       legacy first), investigate skipping the validation where the values

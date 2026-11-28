@@ -43,7 +43,7 @@ def comp_length(self, winding: Winding | None = None, lam: Lamination | None = N
         return 0
 
     # get the middle radius of the slots active area
-    Rmid = lam.slot.comp_radius_mid_active()
+    Rmid = lam.slot.comp_radius_mid_active(lam=lam)
     Zs = lam.slot.Zs
     p = winding.p
 

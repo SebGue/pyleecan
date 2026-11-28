@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from matplotlib.figure import Figure
 
     from ..geometry.line import Line
+    from .machine import Machine
 
 
 class Frame(LegacyModel):
@@ -59,7 +60,11 @@ class Frame(LegacyModel):
 
     # Inlined from Methods.Machine.Frame.build_geometry
     def build_geometry(
-        self, sym: int = 1, alpha: float = 0, delta: complex = 0
+        self,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        machine: Machine | None = None,
     ) -> list:
         """Build the geometry of the Frame
 
@@ -73,6 +78,8 @@ class Frame(LegacyModel):
             Angle for rotation [rad]
         delta : complex
             Complex value for translation
+        machine : Machine, optional
+            Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
         -------
@@ -146,13 +153,15 @@ class Frame(LegacyModel):
         return self.Rext - self.Rint
 
     # Inlined from Methods.Machine.Frame.comp_mass
-    def comp_mass(self) -> float:
+    def comp_mass(self, machine: Machine | None = None) -> float:
         """Compute the mass of the Frame
 
         Parameters
         ----------
         self : Frame
             A Frame object
+        machine : Machine, optional
+            Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
         -------
@@ -161,7 +170,7 @@ class Frame(LegacyModel):
 
         """
 
-        Vfra = self.comp_volume()
+        Vfra = self.comp_volume(machine=machine)
 
         # Mass computation
         if Vfra == 0:
@@ -170,13 +179,15 @@ class Frame(LegacyModel):
             return Vfra * self.mat_type.struct.rho
 
     # Inlined from Methods.Machine.Frame.comp_surface
-    def comp_surface(self) -> float:
+    def comp_surface(self, machine: Machine | None = None) -> float:
         """Compute the surface of the Frame
 
         Parameters
         ----------
         self : Frame
             A Frame object
+        machine : Machine, optional
+            Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
         -------
@@ -193,13 +204,15 @@ class Frame(LegacyModel):
         return S_ext - S_int
 
     # Inlined from Methods.Machine.Frame.comp_volume
-    def comp_volume(self) -> float:
+    def comp_volume(self, machine: Machine | None = None) -> float:
         """Compute the volume of the Frame
 
         Parameters
         ----------
         self : Frame
             A Frame object
+        machine : Machine, optional
+            Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
         -------
@@ -208,7 +221,7 @@ class Frame(LegacyModel):
 
         """
 
-        Sfra = self.comp_surface()
+        Sfra = self.comp_surface(machine=machine)
         if self.Lfra is None:
             return 0
         else:
@@ -246,6 +259,7 @@ class Frame(LegacyModel):
         is_edge_only: bool = False,
         edgecolor: str | None = None,
         is_show_fig: bool = True,
+        machine: Machine | None = None,
     ) -> tuple[Figure, Axes] | None:
         """Plot the Frame in a matplotlib fig
 
@@ -269,6 +283,8 @@ class Frame(LegacyModel):
             Color of the edges if is_edge_only=True
         is_show_fig : bool
             To call show at the end of the method
+        machine : Machine, optional
+            Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
         -------
@@ -284,7 +300,9 @@ class Frame(LegacyModel):
             (fig, ax, patch_leg, label_leg) = init_fig(
                 fig=fig, ax=ax, shape="rectangle"
             )
-            surf_list = self.build_geometry(sym=sym, alpha=alpha, delta=delta)
+            surf_list = self.build_geometry(
+                sym=sym, alpha=alpha, delta=delta, machine=machine
+            )
             patches = []
             for surf in surf_list:
                 patches.extend(

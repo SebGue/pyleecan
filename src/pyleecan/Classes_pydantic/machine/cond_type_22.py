@@ -55,7 +55,7 @@ class CondType22(Conductor):
         lam = container_or_parent(self, lam, "lam", depth=2)
 
         if winding is not None and lam is not None:
-            Hbar = lam.slot.comp_height()
+            Hbar = lam.slot.comp_height(lam=lam)
 
         else:
             Hbar = np.sqrt(self.Sbar)
@@ -159,7 +159,7 @@ class CondType22(Conductor):
         lam = container_or_parent(self, lam, "lam", depth=2)
 
         if winding is not None and lam is not None:
-            Wbar = lam.slot.comp_width()
+            Wbar = lam.slot.comp_width(lam=lam)
 
         else:
             Wbar = np.sqrt(self.Sbar)

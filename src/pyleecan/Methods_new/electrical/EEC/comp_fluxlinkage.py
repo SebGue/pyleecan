@@ -81,7 +81,7 @@ def comp_fluxlinkage(self, machine: Machine | None = None, OP: OP | None = None,
     out = simu.run()
 
     # Post-Process
-    stator_label = machine.stator.get_label()
+    stator_label = machine.stator.get_label(machine=machine)
 
     if out.mag.Phi_wind is None:
         raise FieldMissingError("OutMag.Phi_wind is None: the simulation stored no winding flux linkage")

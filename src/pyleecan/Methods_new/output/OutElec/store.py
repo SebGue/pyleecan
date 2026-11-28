@@ -40,7 +40,7 @@ def store(self, out_dict: dict, output: Output | None = None) -> None:
         # Calculate rotor currents for each bar
         p = machine.get_pole_pair_number()
         Zr = machine.rotor.get_Zs()
-        rotor_lab = machine.rotor.get_label()
+        rotor_lab = machine.rotor.get_label(machine=machine)
         Phase = self.axes_dict["phase_" + rotor_lab]
 
         Time = self.axes_dict["time"]
@@ -48,7 +48,7 @@ def store(self, out_dict: dict, output: Output | None = None) -> None:
         angle_bars = Phase.get_values(is_smallestperiod=True)
 
         phase_dir = output.elec.phase_dir
-        d_angle = machine.stator.comp_angle_d_axis()
+        d_angle = machine.stator.comp_angle_d_axis(machine=machine)
 
         # Get rotor current fundamental given by EEC
         if phase_dir == -1:

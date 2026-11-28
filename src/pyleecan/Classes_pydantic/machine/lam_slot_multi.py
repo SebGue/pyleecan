@@ -210,7 +210,7 @@ class LamSlotMulti(Lamination):
         for ii in range(len(self.slot_list) // sym):
             if self.slot_list[ii].is_bore == is_bore:
                 slot = self.slot_list[ii]
-                op = slot.comp_angle_opening()
+                op = slot.comp_angle_opening(lam=self)
                 lines = slot.build_geometry(lam=self)
                 # Apply rotation
                 for line in lines:

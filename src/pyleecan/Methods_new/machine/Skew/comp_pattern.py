@@ -1,4 +1,11 @@
-def comp_pattern(self, is_reverse_z: bool = False, is_reverse_angle: bool = False) -> tuple[list, list]:
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_new.machine.machine import Machine
+
+
+def comp_pattern(self, is_reverse_z: bool = False, is_reverse_angle: bool = False, lam: Lamination | None = None, machine: Machine | None = None) -> tuple[list, list]:
     """Compute skew pattern by duplicating points in case of stepped skew
 
     Parameters
@@ -9,6 +16,10 @@ def comp_pattern(self, is_reverse_z: bool = False, is_reverse_angle: bool = Fals
         True to reverse slice position
     is_reverse_angle : bool
         True to reverse slice angle
+    lam : Lamination, optional
+        Lamination holding the skew (default: the parent)
+    machine : Machine, optional
+        Machine of the lamination (default: the parent of the lamination)
 
     Returns
     -------
@@ -20,7 +31,7 @@ def comp_pattern(self, is_reverse_z: bool = False, is_reverse_angle: bool = Fals
     """
 
     if self.angle_list is None or self.z_list is None:
-        self.comp_angle()
+        self.comp_angle(lam=lam, machine=machine)
 
     is_step = self.is_step
     z_list = self.z_list

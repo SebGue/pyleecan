@@ -1,4 +1,17 @@
-def plot_mesh(self, group_names: list | None = None, save_path: str | None = None):
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ....Classes_new.output.out_loss import OutLoss
+    from ....Classes_new.output.output import Output
+
+
+def plot_mesh(
+    self,
+    group_names: list | None = None,
+    save_path: str | None = None,
+    out_loss: OutLoss | None = None,
+    output: Output | None = None,
+):
     """Plot the losses on the mesh solution
 
     Parameters
@@ -9,10 +22,14 @@ def plot_mesh(self, group_names: list | None = None, save_path: str | None = Non
         a list of str corresponding to group name(s)
     save_path : str
         path to save the figure
+    out_loss : OutLoss, optional
+        OutLoss holding the model (default: the parent)
+    output : Output, optional
+        Output of the simulation (default: the parent of the OutLoss)
 
     """
     return (
-        self.get_mesh_solution()
+        self.get_mesh_solution(out_loss=out_loss, output=output)
         .get_group(group_names)
         .plot_contour(
             "freqs=sum",

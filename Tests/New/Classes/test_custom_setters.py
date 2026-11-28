@@ -63,7 +63,7 @@ def test_param_explorer_setter_and_getter_from_simulation_path():
     # A list of plain values keeps the parent of its objects
     current = InputCurrent()
     ParamExplorerSet(setter="simu.input", value=[current])
-    assert current.parent is None
+    assert getattr(current, "parent", None) is None
 
 
 def test_data_keeper_keeper_lambda_with_numpy_names():
@@ -78,7 +78,8 @@ def test_var_load_op_matrix_from_list():
     varload = VarLoadCurrent()
     varload.OP_matrix = [[1, 2, 3, 4], [5, 6, 7, 8]]
     assert isinstance(varload.OP_matrix, OPMatrix)
-    assert varload.OP_matrix.parent is varload
+    # Phase 2 (pydantic): no parent link; dataclass: the legacy parent
+    assert getattr(varload.OP_matrix, "parent", varload) is varload
 
 
 def test_object_list_accepts_none_items():

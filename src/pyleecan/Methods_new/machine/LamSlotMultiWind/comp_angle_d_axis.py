@@ -27,6 +27,6 @@ def comp_angle_d_axis(self, is_plot: bool = False, machine: Machine | None = Non
     from ....Classes_new.machine.lam_slot_wind import LamSlotWind
 
 
-    d_angle = LamSlotWind.comp_angle_d_axis(self, is_plot=is_plot)
+    d_angle = LamSlotWind.comp_angle_d_axis(self, is_plot=is_plot, machine=machine)
 
     return d_angle

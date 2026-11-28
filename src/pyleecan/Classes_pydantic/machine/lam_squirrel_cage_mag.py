@@ -297,6 +297,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
             delta=delta,
             is_edge_only=is_edge_only,
             is_show_fig=is_show_fig,
+            machine=machine,
         )
 
         # Display the result

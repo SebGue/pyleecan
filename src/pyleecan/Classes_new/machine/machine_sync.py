@@ -31,7 +31,9 @@ class MachineSync(Machine):
             rotor initial angle given by the difference of rotor and stator d-axes [rad]
         """
 
-        return self.stator.comp_angle_d_axis() - self.rotor.comp_angle_d_axis()
+        return self.stator.comp_angle_d_axis(
+            machine=self
+        ) - self.rotor.comp_angle_d_axis(machine=self)
 
     # Inlined from Methods.Machine.MachineSync.is_synchronous
     def is_synchronous(self) -> bool:

@@ -157,11 +157,11 @@ class LossModelMagnet(LossModel):
             if hasattr(slot, "Hmag"):
                 Hmag = slot.Hmag
             else:
-                Hmag = np.sqrt(slot.comp_surface_active())
+                Hmag = np.sqrt(slot.comp_surface_active(lam=machine.rotor))
             if hasattr(slot, "Wmag"):
                 Wmag = slot.Wmag
             else:
-                Wmag = np.sqrt(slot.comp_surface_active())
+                Wmag = np.sqrt(slot.comp_surface_active(lam=machine.rotor))
 
         elif isinstance(machine.rotor, LamHole):
             hole0 = machine.rotor.hole[0]

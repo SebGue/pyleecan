@@ -12,13 +12,21 @@ def _set_W3(self, value, lam: Lamination | Notch | None = None) -> None:
     Parameters
     ----------
     lam : Lamination or Notch, optional
-        Lamination (or notch) holding the slot (default: the parent)
+        Lamination (or notch) holding the slot (None on an assignment)
     """
     check_var("W3", value, "float", Vmin=0)
+    previous = self.W3
     self.W3 = value
 
-    # Compute W1 and W2 to match W3 tooth constraint
-    try:
-        self._comp_W(lam=lam)
-    except Exception:
-        pass
+    # Compute W1 and W2 to match W3 tooth constraint, with the lamination
+    # given. On an assignment (no lamination: no parent links), a changed W3
+    # clears W1 and W2, recomputed from W3 by the next method given the
+    # lamination (as for a slot built without them)
+    if lam is not None:
+        try:
+            self._comp_W(lam=lam)
+        except Exception:
+            pass
+    elif self.is_cstt_tooth and previous is not None and previous != value:
+        self.W1 = None
+        self.W2 = None

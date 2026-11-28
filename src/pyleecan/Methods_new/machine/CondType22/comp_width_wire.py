@@ -29,7 +29,7 @@ def comp_width_wire(self, winding: Winding | None = None, lam: Lamination | None
     lam = container_or_parent(self, lam, "lam", depth=2)
 
     if winding is not None and lam is not None:
-        Wbar = lam.slot.comp_width()
+        Wbar = lam.slot.comp_width(lam=lam)
 
     else:
         Wbar = np.sqrt(self.Sbar)

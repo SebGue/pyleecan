@@ -23,7 +23,7 @@ def comp_masses(self) -> dict:
     if self.frame is None:
         M_dict["Frame"] = 0
     else:
-        M_dict["Frame"] = self.frame.comp_mass()
+        M_dict["Frame"] = self.frame.comp_mass(machine=self)
 
     if self.shaft is None:
         M_dict["Shaft"] = 0

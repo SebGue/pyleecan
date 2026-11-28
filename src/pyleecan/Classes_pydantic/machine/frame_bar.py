@@ -42,7 +42,11 @@ class FrameBar(Frame):
 
     # Inlined from Methods.Machine.FrameBar.build_geometry
     def build_geometry(
-        self, sym: int = 1, alpha: float = 0, delta: complex = 0
+        self,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        machine: Machine | None = None,
     ) -> list:
         """Build the geometry of the Frame with structural Bars
 
@@ -56,6 +60,8 @@ class FrameBar(Frame):
             Angle for rotation [rad]
         delta : complex
             Complex value for translation
+        machine : Machine, optional
+            Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
         -------
@@ -67,7 +73,7 @@ class FrameBar(Frame):
         # Build Frame Geometry
         surf_list_frame = Frame.build_geometry(self, sym, alpha, delta)
         # Build Bar Geometry
-        surf_list_bar = self.build_geometry_bar(sym, alpha, delta)
+        surf_list_bar = self.build_geometry_bar(sym, alpha, delta, machine=machine)
 
         surf_list = surf_list_frame + surf_list_bar
         return surf_list
@@ -177,13 +183,15 @@ class FrameBar(Frame):
         return self.Rint - lam_outer.Rext
 
     # Inlined from Methods.Machine.FrameBar.comp_surface
-    def comp_surface(self) -> float:
+    def comp_surface(self, machine: Machine | None = None) -> float:
         """Compute the surface of the Frame including the structural bars
 
         Parameters
         ----------
         self : FrameBar
             A FrameBar object
+        machine : Machine, optional
+            Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
         -------
@@ -198,18 +206,20 @@ class FrameBar(Frame):
         S_outer = S_ext - S_int
 
         # Bar Surface
-        S_bar = self.comp_surface_bar()
+        S_bar = self.comp_surface_bar(machine=machine)
 
         return S_outer + S_bar
 
     # Inlined from Methods.Machine.FrameBar.comp_surface_bar
-    def comp_surface_bar(self) -> float:
+    def comp_surface_bar(self, machine: Machine | None = None) -> float:
         """Compute the surface of the structural Bars
 
         Parameters
         ----------
         self : FrameBar
             A FrameBar object
+        machine : Machine, optional
+            Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
         -------
@@ -225,7 +235,7 @@ class FrameBar(Frame):
 
         # Calculation for circular shape
         r_out = self.Rint  # Legacy: the property getter _get_Rint()
-        h_gap = self.comp_height_gap()
+        h_gap = self.comp_height_gap(machine=machine)
         r_in = r_out - h_gap
         rot_angle = 2 * np.arcsin(self.wbar / 2.0 / r_in)
         Sbar = self.Nbar * np.pi * (r_out**2 - r_in**2) * rot_angle / (2 * np.pi)
@@ -233,13 +243,15 @@ class FrameBar(Frame):
         return Sbar
 
     # Inlined from Methods.Machine.FrameBar.comp_surface_gap
-    def comp_surface_gap(self) -> float:
+    def comp_surface_gap(self, machine: Machine | None = None) -> float:
         """Compute the surface of the Gap between the Frame and outer Lamination
 
         Parameters
         ----------
         self : FrameBar
             A FrameBar object
+        machine : Machine, optional
+            Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
         -------
@@ -253,7 +265,7 @@ class FrameBar(Frame):
         # Surface of the internal disk
         S_int = (self.Rint**2) * np.pi
         # Surface of the bars
-        S_bar = self.comp_surface_bar()
+        S_bar = self.comp_surface_bar(machine=machine)
 
         Sgap = S_ext - S_int - S_bar
 

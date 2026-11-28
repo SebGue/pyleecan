@@ -231,6 +231,7 @@ def comp_flux_airgap(self, output: Output, axes_dict: dict[str, Data], Is_val=No
             meshFEMM,
             groups,
             A_elem,
+            simu=output.simu,
         )
 
     return out_dict

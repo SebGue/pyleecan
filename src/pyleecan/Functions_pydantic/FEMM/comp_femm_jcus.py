@@ -18,7 +18,7 @@ def comp_FEMM_Jcus(
         stacklevel=2,
     )
     Npcp = lam.winding.Npcp  # number of parallel circuits  per phase (maximum 2p)
-    (Nrad, Ntan) = lam.winding.get_dim_wind()
+    (Nrad, Ntan) = lam.winding.get_dim_wind(lam=lam)
     Nwpc = Nrad * Ntan  # total number of wires / strands in parallel per coil
     Ksfill = lam.comp_fill_factor()
     Swire = lam.winding.conductor.comp_surface_active()

@@ -101,6 +101,7 @@ def plot(
             is_edge_only=is_edge_only,
             edgecolor=edgecolor,
             is_show_fig=False,
+            machine=self,
         )
         Wfra = self.frame.comp_height_eq()
     else:

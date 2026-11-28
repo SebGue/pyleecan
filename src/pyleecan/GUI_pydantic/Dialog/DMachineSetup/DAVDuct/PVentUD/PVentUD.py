@@ -101,7 +101,7 @@ class PVentUD(Gen_PVentUD, QWidget):
         # Use a copy to avoid changing the main object
         lam = self.lam.copy()
         try:
-            self.vent.check()
+            self.vent.check(lam=self.lam)
             lam.axial_vent = [self.vent]
         except SlotCheckError:
             # Plot only the lamination

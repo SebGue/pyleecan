@@ -117,7 +117,7 @@ def gen_input(self, simu: Simulation | None = None, output: Output | None = None
         else:
             Is_val = self.Is.get_data()
             Nt_per = Time.get_length(is_smallestperiod=True)
-            Phase_S = outelec.axes_dict["phase_" + simu.machine.stator.get_label()]
+            Phase_S = outelec.axes_dict["phase_" + simu.machine.stator.get_label(machine=simu.machine)]
             try:
                 # Get phase_dir from Is
                 phase_dir = get_phase_dir(Is_val, current_dir=outelec.current_dir)
@@ -170,7 +170,7 @@ def gen_input(self, simu: Simulation | None = None, output: Output | None = None
     # Load and check if Ir is needed
     if qr > 0:
         Nt_per = Time.get_length(is_smallestperiod=True)
-        Phase_R = outelec.axes_dict["phase_" + simu.machine.rotor.get_label()]
+        Phase_R = outelec.axes_dict["phase_" + simu.machine.rotor.get_label(machine=simu.machine)]
         qr_per = Phase_R.get_length(is_smallestperiod=True)
         if hasattr(self.OP, "If_ref"):  # WRSM case
             Ir_val = np.ones((Nt_per, qr_per)) * self.OP.If_ref

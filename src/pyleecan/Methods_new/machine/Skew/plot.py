@@ -39,7 +39,7 @@ def plot(
     from ....Classes_new.machine.lam_slot_m import LamSlotM
     from ....Classes_new.machine.lam_h import LamH
 
-    angle_list, z_list = self.comp_pattern()
+    angle_list, z_list = self.comp_pattern(lam=lam, machine=machine)
 
     legend_list = ["Skew pattern"]
     y_list = [[a * 180 / np.pi for a in angle_list]]

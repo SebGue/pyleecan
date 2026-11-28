@@ -47,13 +47,15 @@ def test_legacy_values():
     assert type(ring.out_surf).__name__ == "Surface"
 
 
-def test_parent_links():
+def test_no_parent_links():
+    """Phase 2: the objects keep no link to the object holding them."""
     lines = [Segment(begin=0, end=1), Segment(begin=1, end=1j)]
     surface = SurfLine(line_list=lines)
-    assert all(line.parent is surface for line in surface.line_list)
-    # A pydantic model of another sub-package holding geometry objects
+    assert not any(hasattr(line, "parent") for line in surface.line_list)
+    assert type(surface.line_list) is list  # No ParentList wrapper
     slot = SlotUD(line_list=[Segment(begin=0, end=1)])
-    assert slot.line_list[0].parent is slot
+    slot.line_list.append(Segment(begin=1, end=1j))
+    assert not hasattr(slot.line_list[1], "parent")
 
 
 def test_round_trip_through_a_container():
@@ -68,7 +70,6 @@ def test_round_trip_through_a_container():
     loaded = SlotUD.from_dict(data)
     assert [type(line) for line in loaded.line_list] == [Segment, Arc1]
     assert loaded == slot
-    assert loaded.line_list[0].parent is loaded
 
 
 def test_load_ignores_unknown_keys_like_init_dict():

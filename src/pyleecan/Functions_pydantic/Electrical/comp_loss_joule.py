@@ -39,7 +39,7 @@ def comp_loss_joule(
     if type_skin_effect > 0:
         # Account for skin effect
         kr_skin = lam.winding.conductor.comp_skin_effect_resistance(
-            T_op=T_op, freq=OP.get_felec()
+            T_op=T_op, freq=OP.get_felec(), winding=lam.winding, lam=lam
         )
         Rs *= kr_skin
 

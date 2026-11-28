@@ -112,8 +112,12 @@ class InputVoltage(Input):
         if self.OP.N0 == 0:
             self.OP.N0 = 0.1
             logger.debug("Updating N0 from 0 [rpm] to 0.1 [rpm] in gen_input")
-        # Check that felec/N0 can be computed
-        self.OP.get_felec()
+        # Check that felec/N0 can be computed (both stored in the operating
+        # point: the later calls need no machine)
+        p = simu.machine.get_pole_pair_number()
+        self.OP.get_felec(p=p)
+        if self.OP.N0 is None:
+            self.OP.get_N0(p=p)
         outelec.OP = self.OP.copy()
 
         # Set rotor rotation direction
@@ -139,7 +143,7 @@ class InputVoltage(Input):
 
         # Check if stator magnetomotive force direction is consistent with rotor direction
         mmf_dir = simu.machine.stator.comp_mmf_dir(
-            current_dir=self.current_dir, phase_dir=self.phase_dir
+            current_dir=self.current_dir, phase_dir=self.phase_dir, machine=simu.machine
         )
         if mmf_dir != -self.rot_dir:
             # Switch phase direction to reverse rotation direction

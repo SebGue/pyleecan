@@ -1,7 +1,6 @@
 import numpy as np
 
 
-
 def comp_wind_function(self, angle: np.ndarray | None = None, Na: int = 2048, alpha_mmf0: float = 0, per_a: int = 1) -> np.ndarray:
     """Computation of the winding function for the lamination.
     By convention a tooth is centered on the X axis
@@ -56,8 +55,8 @@ def comp_wind_function(self, angle: np.ndarray | None = None, Na: int = 2048, al
 
     wf = np.zeros((qs, Na))
     for ii, slot in enumerate(slot_list):
-        slot_angle = slot.comp_angle_active_eq()
-        slot_opening = slot.comp_angle_opening()
+        slot_angle = slot.comp_angle_active_eq(lam=self)
+        slot_opening = slot.comp_angle_opening(lam=self)
         for n in range(Ntan):
             # [Na, Zs]
             alpha_lay = np.linspace(

@@ -1,10 +1,11 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
     from ....Classes_new.output.lut_dq import LUTdq
 
 
-def update_from_ref(self, LUT_ref: LUTdq) -> None:
+def update_from_ref(self, LUT_ref: LUTdq, machine: Machine | None = None) -> None:
     """Compute and set the parameter attributes of the EEC from a reference LUT:
     resistance, skin effect factors, inductance, fluxlinkage and back emf
 
@@ -14,12 +15,15 @@ def update_from_ref(self, LUT_ref: LUTdq) -> None:
         an EEC_PMSM object
     LUT_ref : LUTdq
         a LUTdq object
+    machine : Machine, optional
+        Machine of the equivalent circuit (default: the machine of the
+        simulation holding it)
 
     """
 
     if self.type_skin_effect:
         # Update skin effect
-        self.comp_skin_effect()
+        self.comp_skin_effect(machine=machine)
 
     eec_ref = LUT_ref.get_eec()
 
@@ -36,9 +40,9 @@ def update_from_ref(self, LUT_ref: LUTdq) -> None:
 
     # Update stator winding resistance
     if eec_ref.R1 is None:
-        self.comp_R1()
+        self.comp_R1(machine=machine)
     else:
-        self.comp_R1(R1_ref=eec_ref.R1 / Xkr_skinS_ref, T_ref=Tsta_ref)
+        self.comp_R1(R1_ref=eec_ref.R1 / Xkr_skinS_ref, T_ref=Tsta_ref, machine=machine)
 
     # Update stator winding flux in open-circuit
     Phi_dqh_mag = LUT_ref.get_Phi_dqh_mag_mean()

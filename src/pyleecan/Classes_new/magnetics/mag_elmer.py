@@ -669,7 +669,7 @@ class MagElmer(Magnetics):
         elmer_sim_file = os.path.join(project_name, "pyleecan_elmer.sif")
         pp = machine.stator.winding.p
         wind_mat = machine.stator.winding.get_connection_mat(machine.stator.slot.Zs)
-        surf_wind = machine.stator.slot.comp_surface_active()
+        surf_wind = machine.stator.slot.comp_surface_active(lam=machine.stator)
         ror = machine.rotor.comp_radius_mec()
         sir = machine.stator.comp_radius_mec()
         with open(elmer_sim_file, "wt") as fo:
@@ -717,9 +717,8 @@ class MagElmer(Magnetics):
                         # calculate pole angle and angle of pole middle
                         T_id = label_dict["T_id"]
                         # The hole of the magnet, from the label (as get_obj_from_label)
-                        hole = machine.get_lam_by_label(
-                            label_dict["lam_label"]
-                        ).get_hole_list()[label_dict["R_id"]]
+                        hole_lam = machine.get_lam_by_label(label_dict["lam_label"])
+                        hole = hole_lam.get_hole_list()[label_dict["R_id"]]
                         Zh = hole.Zh
                         alpha_p = 360 / Zh
                         mag_0 = (
@@ -727,7 +726,7 @@ class MagElmer(Magnetics):
                             + 0.5
                         ) * alpha_p
 
-                        mag_dict = hole.comp_magnetization_dict()
+                        mag_dict = hole.comp_magnetization_dict(lam=hole_lam)
                         mag = mag_0 + mag_dict["magnet_" + str(T_id)] * 180 / np.pi
                         # modifiy magnetisation of south poles
                         if (label_dict["S_id"] % 2) == 1:
@@ -881,7 +880,9 @@ class MagElmer(Magnetics):
             current_angle = 0 - pp * degrees_step * skip_steps
             angle_shift = self.angle_rotor_shift - self.angle_stator_shift
             rotor_init_pos = machine.comp_angle_rotor_initial() + angle_shift
-            rotor_d_axis = machine.rotor.comp_angle_d_axis() * 180.0 / np.pi
+            rotor_d_axis = (
+                machine.rotor.comp_angle_d_axis(machine=machine) * 180.0 / np.pi
+            )
             Ncond = 1  # Fixed for Now
             Cp = 1  # Fixed for Now
             qs = len(machine.stator.get_name_phase())

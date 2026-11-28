@@ -98,12 +98,16 @@ def solve_PWM(self, output: Output, is_dqh_freq: bool = False, is_skin_effect_in
         CondS = output.simu.machine.stator.winding.conductor
         # Calculate skin effect coefficient on stator resistance
         Xkr_skinS = CondS.comp_skin_effect_resistance(
-            freq=fn_dqh, T_op=self.Tsta, T_ref=20
+            freq=fn_dqh, T_op=self.Tsta, T_ref=20,
+            winding=output.simu.machine.stator.winding,
+            lam=output.simu.machine.stator,
         )
         if is_skin_effect_inductance:
             # Calculate skin effect coefficient on stator inductances
             Xke_skinS = CondS.comp_skin_effect_inductance(
-                freq=fn_dqh, T_op=self.Tsta, T_ref=20
+                freq=fn_dqh, T_op=self.Tsta, T_ref=20,
+                winding=output.simu.machine.stator.winding,
+                lam=output.simu.machine.stator,
             )
         else:
             Xke_skinS = 1

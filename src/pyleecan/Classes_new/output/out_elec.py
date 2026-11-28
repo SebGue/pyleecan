@@ -373,7 +373,7 @@ class OutElec(LegacyClass):
         """
         output = container_or_parent(self, output, "output")
 
-        label = output.simu.machine.stator.get_label()
+        label = output.simu.machine.stator.get_label(machine=output.simu.machine)
         Idq_dict = self.OP.get_Id_Iq()
 
         data_dict = {
@@ -496,7 +496,7 @@ class OutElec(LegacyClass):
         """
         output = container_or_parent(self, output, "output")
 
-        label = output.simu.machine.stator.get_label()
+        label = output.simu.machine.stator.get_label(machine=output.simu.machine)
         Udq_dict = self.OP.get_Ud_Uq()
 
         data_dict = {
@@ -551,7 +551,7 @@ class OutElec(LegacyClass):
             # Calculate rotor currents for each bar
             p = machine.get_pole_pair_number()
             Zr = machine.rotor.get_Zs()
-            rotor_lab = machine.rotor.get_label()
+            rotor_lab = machine.rotor.get_label(machine=machine)
             Phase = self.axes_dict["phase_" + rotor_lab]
 
             Time = self.axes_dict["time"]
@@ -559,7 +559,7 @@ class OutElec(LegacyClass):
             angle_bars = Phase.get_values(is_smallestperiod=True)
 
             phase_dir = output.elec.phase_dir
-            d_angle = machine.stator.comp_angle_d_axis()
+            d_angle = machine.stator.comp_angle_d_axis(machine=machine)
 
             # Get rotor current fundamental given by EEC
             if phase_dir == -1:

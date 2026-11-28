@@ -161,7 +161,7 @@ class EEC(LegacyClass):
         out = simu.run()
 
         # Post-Process
-        stator_label = machine.stator.get_label()
+        stator_label = machine.stator.get_label(machine=machine)
 
         if out.mag.Phi_wind is None:
             raise FieldMissingError(
@@ -198,13 +198,16 @@ class EEC(LegacyClass):
         )
 
     # Inlined from Methods.Simulation.EEC.comp_parameters
-    def comp_parameters(self):
+    def comp_parameters(self, machine: Machine | None = None):
         """Compute and set the parameter attributes of the EEC that are not set.
 
         Parameters
         ----------
         self : EEC
             an EEC object
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
 
         """
 
@@ -213,7 +216,12 @@ class EEC(LegacyClass):
         )
 
     # Inlined from Methods.Simulation.EEC.comp_R1
-    def comp_R1(self, R1_ref: float | None = None, T_ref: float | None = None) -> None:
+    def comp_R1(
+        self,
+        R1_ref: float | None = None,
+        T_ref: float | None = None,
+        machine: Machine | None = None,
+    ) -> None:
         """Compute the stator phase resistance for the equivalent electrical circuit
 
         Parameters
@@ -224,19 +232,24 @@ class EEC(LegacyClass):
             reference resistance
         T_ref : float
             reference temperature
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
 
         """
 
         if R1_ref is None:
             # Compute at correct temperature
-            machine = self.get_machine_from_parent()
+            if machine is None:
+                machine = self.get_machine_from_parent()
             R1_ref = machine.stator.comp_resistance_wind(T=self.Tsta)
         elif T_ref is None:
             # Assume that the reference match EEC temperature (should not happend)
             pass
         else:  # Adpat the temperature
             # Get stator conductor
-            machine = self.get_machine_from_parent()
+            if machine is None:
+                machine = self.get_machine_from_parent()
             CondS = machine.stator.winding.conductor
 
             # Compute temperature effect on stator side
@@ -246,29 +259,42 @@ class EEC(LegacyClass):
         self.R1 = R1_ref * self.Xkr_skinS
 
     # Inlined from Methods.Simulation.EEC.comp_skin_effect
-    def comp_skin_effect(self) -> None:
+    def comp_skin_effect(self, machine: Machine | None = None) -> None:
         """Compute the skin effect factors (update value in object)
 
         Parameters
         ----------
         self : EEC
             An EEC objects
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
+
         """
 
         assert self.OP is not None
         assert self.Tsta is not None
         assert self.Trot is not None
-        machine = self.get_machine_from_parent()
+        if machine is None:
+            machine = self.get_machine_from_parent()
         CondS = machine.stator.winding.conductor
         felec = self.OP.get_felec()
 
         # compute skin_effect on stator side
         self.Xkr_skinS = CondS.comp_skin_effect_resistance(
-            freq=felec, T_op=self.Tsta, T_ref=20
+            freq=felec,
+            T_op=self.Tsta,
+            T_ref=20,
+            winding=machine.stator.winding,
+            lam=machine.stator,
         )
 
         self.Xke_skinS = CondS.comp_skin_effect_inductance(
-            freq=felec, T_op=self.Tsta, T_ref=20
+            freq=felec,
+            T_op=self.Tsta,
+            T_ref=20,
+            winding=machine.stator.winding,
+            lam=machine.stator,
         )
 
     # Inlined from Methods.Simulation.EEC.get_machine_from_parent
@@ -338,7 +364,7 @@ class EEC(LegacyClass):
         )
 
     # Inlined from Methods.Simulation.EEC.update_from_ref
-    def update_from_ref(self, LUT_ref: LUTdq):
+    def update_from_ref(self, LUT_ref: LUTdq, machine: Machine | None = None):
         """Compute and set the parameter attributes of the EEC from a reference LUT
 
         Parameters
@@ -347,6 +373,9 @@ class EEC(LegacyClass):
             an EEC object
         LUT_ref : LUTdq
             a LUTdq object
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
 
         """
 

@@ -16,7 +16,7 @@ def set_pole_pair_number(self, p: int) -> None:
         except Exception as e:
             raise Exception(
                 "Cannot enforce pole pair number to lamination "
-                + lam.get_label()
+                + lam.get_label(machine=self)
                 + ":\n"
                 + str(e)
             )

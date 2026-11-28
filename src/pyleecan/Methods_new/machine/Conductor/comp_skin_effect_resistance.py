@@ -41,7 +41,7 @@ def comp_skin_effect_resistance(self, freq: float | np.ndarray, T_op: float = 20
     if b is None:
         # Compute slot average width
         slot = lam.slot
-        b = slot.comp_width()
+        b = slot.comp_width(lam=lam)
 
     if zt is None:
         # Get number of turns in series per coil

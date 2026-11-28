@@ -1,13 +1,20 @@
 import numpy as np
 
+from typing import TYPE_CHECKING
 
-def comp_surface(self) -> float:
+if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
+
+
+def comp_surface(self, machine: Machine | None = None) -> float:
     """Compute the surface of the Frame
 
     Parameters
     ----------
     self : Frame
         A Frame object
+    machine : Machine, optional
+        Machine holding the frame (used by FrameBar: the outer lamination)
 
     Returns
     -------

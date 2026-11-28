@@ -57,7 +57,9 @@ class MachineUD(Machine):
 
         if self.frame is not None:
             surf_list.extend(
-                self.frame.build_geometry(sym=sym, alpha=alpha, delta=delta)
+                self.frame.build_geometry(
+                    sym=sym, alpha=alpha, delta=delta, machine=self
+                )
             )
 
         for lam in self.lam_list:

@@ -216,7 +216,9 @@ class OutMag(LegacyClass):
         output = container_or_parent(self, output, "output")
 
         # Get stator winding flux
-        Phi_wind = self.Phi_wind[output.simu.machine.stator.get_label()]
+        Phi_wind = self.Phi_wind[
+            output.simu.machine.stator.get_label(machine=output.simu.machine)
+        ]
 
         EMF = Phi_wind.get_data_along("time=derivate", "phase")
 

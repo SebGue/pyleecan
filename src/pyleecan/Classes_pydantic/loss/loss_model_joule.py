@@ -68,7 +68,7 @@ class LossModelJoule(LossModel):
 
         # Compute slot average width
         slot = lamination.slot
-        b = slot.comp_width()
+        b = slot.comp_width(lam=lamination)
 
         # Get number of turns in series per coil
         zt = lamination.winding.Ntcoil
@@ -77,9 +77,9 @@ class LossModelJoule(LossModel):
         is_round_wire = conductor.is_round_wire()
 
         # conductor height
-        hc0 = conductor.comp_height_wire()
+        hc0 = conductor.comp_height_wire(winding=lamination.winding, lam=lamination)
         # conductor width
-        bc0 = conductor.comp_width_wire()
+        bc0 = conductor.comp_width_wire(winding=lamination.winding, lam=lamination)
         # Number of circumferential adjacent wires
         za = conductor.comp_nb_circumferential_wire()
         # Number of radial adjacent wires

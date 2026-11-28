@@ -43,8 +43,11 @@ def test_type_label_does_not_read_the_machine():
         warnings.simplefilter("error", ContainerFallbackWarning)
         assert machine.stator.get_label(is_add_id=False) == "Stator"
         assert machine.stator.get_label(machine=machine) == "Stator-0"
-        with pytest.raises(ContainerFallbackWarning):
-            machine.stator.get_label()
+        if hasattr(machine.stator, "parent"):  # Legacy layer: parent fallback
+            with pytest.raises(ContainerFallbackWarning):
+                machine.stator.get_label()
+        else:  # Phase 2 (pydantic): no machine, no index
+            assert machine.stator.get_label() == "Stator"
 
 
 @pytest.mark.parametrize("name", ["Toyota_Prius", "SCIM_006", "SPMSM_003"])

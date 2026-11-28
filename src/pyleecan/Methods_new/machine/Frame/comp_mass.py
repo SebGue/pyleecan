@@ -1,13 +1,20 @@
 import numpy as np
 
+from typing import TYPE_CHECKING
 
-def comp_mass(self) -> float:
+if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
+
+
+def comp_mass(self, machine: Machine | None = None) -> float:
     """Compute the mass of the Frame
 
     Parameters
     ----------
     self : Frame
         A Frame object
+    machine : Machine, optional
+        Machine holding the frame (used by FrameBar: the outer lamination)
 
     Returns
     -------
@@ -16,7 +23,7 @@ def comp_mass(self) -> float:
 
     """
 
-    Vfra = self.comp_volume()
+    Vfra = self.comp_volume(machine=machine)
 
     # Mass computation
     if Vfra == 0:

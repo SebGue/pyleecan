@@ -428,7 +428,9 @@ class Magnetics(LegacyClass):
                         type_distribution = self.type_distribution_enforced
 
                     # Calculating rotor skew pattern
-                    angle_skew, z_skew = rotor_skew.comp_pattern()
+                    angle_skew, z_skew = rotor_skew.comp_pattern(
+                        lam=machine.rotor, machine=machine
+                    )
                     # Calculating requested slice distribution
                     slice_model.Nslices = Nslices
                     slice_model.type_distribution = type_distribution
@@ -443,7 +445,9 @@ class Magnetics(LegacyClass):
                             "Nslice_enforced is defined but rotor is stepped-skew, set mag.slice_model.Nslices = "
                             + str(rotor_skew.Nstep)
                         )
-                    angle_rotor, z_list = rotor_skew.comp_pattern()
+                    angle_rotor, z_list = rotor_skew.comp_pattern(
+                        lam=machine.rotor, machine=machine
+                    )
                     Nslices = len(z_list)
                 is_step = rotor_skew.is_step
 
@@ -479,7 +483,7 @@ class Magnetics(LegacyClass):
         get_logger(self).debug("Using " + self.__class__.__name__ + " object")
 
         # Get slice model and store it in output
-        slice_model = self.get_slice_model()
+        slice_model = self.get_slice_model(simu=output.simu)
         output.mag.Slice = slice_model
 
         # Compute and store time and angle axes from elec output

@@ -224,14 +224,16 @@ class gmsh_pyleecan:
         rotor_list = []
         if machine.shaft is not None:
             rotor_list.extend(machine.shaft.build_geometry(sym=sym, alpha=alpha))
-        rotor_surf = machine.rotor.build_geometry(sym=sym, alpha=alpha)
+        rotor_surf = machine.rotor.build_geometry(sym=sym, alpha=alpha, machine=machine)
         if sym == 1 and machine.shaft is not None:
             # Remove Rotor internal radius (use shaft one)
             # first surface is a SurfRing (cf Lamination.build_geometry)
             rotor_surf[0] = rotor_surf[0].out_surf
         rotor_list.extend(rotor_surf)
         stator_list = []
-        stator_list.extend(machine.stator.build_geometry(sym=sym, alpha=alpha))
+        stator_list.extend(
+            machine.stator.build_geometry(sym=sym, alpha=alpha, machine=machine)
+        )
 
         #####################
         # Adding Rotor

@@ -1,13 +1,20 @@
 import numpy as np
 
+from typing import TYPE_CHECKING
 
-def comp_volume(self) -> float:
+if TYPE_CHECKING:
+    from ....Classes_new.machine.machine import Machine
+
+
+def comp_volume(self, machine: Machine | None = None) -> float:
     """Compute the volume of the Frame
 
     Parameters
     ----------
     self : Frame
         A Frame object
+    machine : Machine, optional
+        Machine holding the frame (used by FrameBar: the outer lamination)
 
     Returns
     -------
@@ -16,7 +23,7 @@ def comp_volume(self) -> float:
 
     """
 
-    Sfra = self.comp_surface()
+    Sfra = self.comp_surface(machine=machine)
     if self.Lfra is None:
         return 0
     else:

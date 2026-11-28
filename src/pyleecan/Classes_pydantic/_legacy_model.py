@@ -3,7 +3,10 @@
 ``LegacyModel`` adds to the target base ``PyleecanModel`` the behaviours of the
 legacy classes, so that the generated classes can be validated against them.
 Phase 2 removes this layer: the generated classes then derive from
-``PyleecanModel`` directly.
+``PyleecanModel`` directly. Its parent links are already removed (Phase 2,
+branch release_v2): the methods get their containers as arguments
+(``slot.comp_height(lam=lam)``), ``container_or_parent`` returns None
+without them.
 
 Legacy behaviours:
 
@@ -16,9 +19,6 @@ Legacy behaviours:
   ImportMatrix (``classes_common.legacy_values``),
 - the legacy custom property setters (``_set_W3``: W1 and W2 recomputed) are
   called when their field is assigned (``_custom_setters``),
-- nested objects get a ``parent`` link to the object holding them, also
-  when they are added to a list or a dict field (``ParentList``,
-  ``ParentDict``: the legacy getters set it on each read),
 - an existing method can be replaced on an object (e.g. a mock in tests),
 - loading ignores the unknown keys (old files, serialization keys),
 - a rejected value raises the legacy errors (``CheckTypeError``,
@@ -35,10 +35,10 @@ from contextvars import ContextVar
 from copy import deepcopy
 from inspect import getattr_static
 from types import FunctionType, UnionType
-from typing import Any, ClassVar, Union, get_args, get_origin
+from typing import ClassVar, Union, get_args, get_origin
 
 import numpy as np
-from pydantic import BaseModel, PrivateAttr, ValidationError, field_validator
+from pydantic import BaseModel, ValidationError, field_validator
 
 from ..classes_common.custom_setters import call_custom_setter, in_custom_setter
 from ..classes_common.equality import compare_values
@@ -51,7 +51,6 @@ from ..classes_common.legacy_values import (
     legacy_object_value,
     load_serialized_items,
 )
-from ..classes_common.parent_containers import with_parent
 from ._pyleecan_model import PyleecanModel
 
 
@@ -62,20 +61,8 @@ _DEFERRED_SETTERS = ContextVar("_DEFERRED_SETTERS", default=frozenset())
 class LegacyModel(PyleecanModel):
     """Legacy layer of the Pyleecan classes built on pydantic."""
 
-    _parent: Any = PrivateAttr(default=None)
-
     _custom_setters: ClassVar[tuple[str, ...]] = ()
     """Fields set by a legacy custom setter (_set_<field>, generated)"""
-
-    # Parent link (not a field: not validated, serialized, copied or compared)
-    @property
-    def parent(self):
-        """Object holding this object"""
-        return self._parent
-
-    @parent.setter
-    def parent(self, value):
-        self._parent = value
 
     def __init__(self, /, *, init_dict=None, init_str=None, **data):
         """Legacy constructor arguments: init_str (file to load) and init_dict.
@@ -110,27 +97,10 @@ class LegacyModel(PyleecanModel):
             _DEFERRED_SETTERS.reset(token)
 
     def model_post_init(self, context):
-        for name in type(self).model_fields:
-            self._store_with_parent(name)
         deferred = _DEFERRED_SETTERS.get()
         for name in self._custom_setters:  # Called by the legacy constructor
             if name not in deferred:  # Called by __init__ with the given value
                 call_custom_setter(self, name, getattr(self, name))
-
-    def _store_with_parent(self, name):
-        """Lists and dicts of a field set the parent of the objects added later.
-
-        Not for a field holding no Pyleecan object (``list[Any]``): as the
-        legacy setters, its items keep their own parent.
-        """
-        from ..classes_common.legacy_values import holds_pyleecan_objects
-
-        if not holds_pyleecan_objects(type(self).model_fields[name].annotation):
-            return
-        stored = with_parent(self.__dict__.get(name), self)
-        if stored is not self.__dict__.get(name):
-            self.__dict__[name] = stored  # Validated value, wrapped (ParentList...)
-        self._set_parent_links(stored)
 
     def __setattr__(self, name, value):
         if name in self._custom_setters and not in_custom_setter(self, name):
@@ -150,26 +120,6 @@ class LegacyModel(PyleecanModel):
             super().__setattr__(name, value)  # Validated by pydantic
         except ValidationError as error:
             raise legacy_check_error(type(self), error) from error
-        if name in type(self).model_fields:
-            self._store_with_parent(name)
-
-    def _set_parent_links(self, value):
-        if isinstance(value, LegacyModel):
-            value._assert_parent_type(self)
-            value._parent = self
-        elif isinstance(value, (list, tuple)):
-            for item in value:
-                self._set_parent_links(item)
-        elif isinstance(value, dict):
-            for item in value.values():
-                self._set_parent_links(item)
-
-    def _assert_parent_type(self, parent):
-        """Check the parent against the generated rules (classes_common)."""
-        from ..classes_common.parents import assert_parent_type
-        from ._import import LOOKUP
-
-        assert_parent_type(self, parent, LOOKUP)
 
     @field_validator("*", mode="wrap")
     @classmethod
@@ -280,7 +230,7 @@ class LegacyModel(PyleecanModel):
         return values
 
     def copy(self):
-        """Deep copy of the object (without its parent)."""
+        """Deep copy of the object."""
         return deepcopy(self)
 
     def __deepcopy__(self, memo=None):
