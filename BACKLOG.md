@@ -2149,9 +2149,16 @@ to be measured again in Phase 2.
   (`CheckMinError`, `CheckTypeError`..., `legacy_check_error` maps the
   pydantic `ValidationError`), the old value kept on a rejected assignment.
 - Differences found:
-  - pydantic coerces in lax mode: an integer given to a `float` field is
-    stored and saved as a float (`epsr: 1` -> `1.0`); same values, other
-    file bytes. Harmless; `strict` would refuse the integers instead;
+  - pydantic converts the numbers to the type of the field: an integer
+    (or a numpy scalar) given to a `float` field is stored and saved as a
+    float (`epsr: 1` -> `1.0`); same values, other file bytes. Both new
+    backends already convert an integral float in an `int` field
+    (`Zs=36.0` -> `36`, legacy keeps `36.0`). Checked 2026-11-28 on
+    `LamSlotWind.Rint` / `SlotW11.Zs`: strings and booleans are refused by
+    the three backends (`CheckTypeError`), `36.5` in an `int` field too;
+    legacy raises an `AssertionError` for a `np.int64` in a `float` field,
+    dataclass keeps it as `np.int64`, pydantic stores `1.0`. `strict`
+    would refuse the integers instead;
   - pydantic `model_dump` failed on a `None` sub-object (fixed in
     `PyleecanModel._dump_class`, Step 18 micro benchmarks);
   - both new backends: the PWM electrical simulation failed (`n2dqh` of the
