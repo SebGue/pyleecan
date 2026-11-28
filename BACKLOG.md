@@ -2339,3 +2339,21 @@ Deprecated function aliases (already warn in Phase 1, removed in Phase 2):
 - [ ] Type hints of the GUI (noted 2026-11-28, PLAN.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.
+- [ ] Validation skipping, if the kept backend is too slow (noted
+      2026-11-28, Step 18 report, argument 5; PLAN.md Phase 2
+      "Performance"). Trigger: the Step 18 benchmark rerun without the
+      legacy layer misses an acceptance figure (`build_geometry` at most 3
+      times legacy, 37 machine files at most 2 times, electrical simulations
+      at most 1.5 times). Leads, measured one by one with the benchmark:
+  - `model_construct` for the objects the methods build from validated
+    values (the `Segment` / `Arc` / `SurfLine` of `build_geometry`, the
+    output objects of the simulations); 10 us per pydantic `Segment` in
+    Phase 1, the legacy post-init still running: to measure again;
+  - narrower validators of the geometry classes (complex `begin` / `end`:
+    a plain type instead of the wrap validator of every field);
+  - validation on assignment off for the internal classes only
+    (`validate_assignment` per class), with a check at the end of the
+    method building them;
+  - rule: the user inputs stay validated (constructor, assignment, load,
+    GUI edits); a skipped validation is listed with its reason and covered
+    by a test giving the same object as the validated path.

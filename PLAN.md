@@ -476,6 +476,16 @@ Code standards for the release, with the layout:
       functions; the generated Qt Designer modules (`Ui_*`) excluded or
       typed by their generator.
 
+Performance of the kept backend (Step 18 report):
+
+- [ ] Rerun the Step 18 benchmark once the legacy layer is removed; if a
+      scenario misses its acceptance figure (`build_geometry` above 3 times
+      legacy first), investigate skipping the validation where the values
+      are already valid: objects built by the methods from validated data
+      (`model_construct`), narrower validators of the geometry classes,
+      validation on assignment relaxed per class. Validation kept on every
+      user input (constructor, assignment, load).
+
 Vendored code is installed under the `pyleecan` namespace, not as top-level
 packages: top-level `smoot`, `swat_em` or `scidatatool` packages would clash with
 the original projects installed in the same environment.
