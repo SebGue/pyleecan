@@ -5,7 +5,9 @@ Not a test module (not collected by pytest). Run from the repository root:
 
     MPLBACKEND=Agg uv run python -m Tests.New.Benchmark.benchmark_backends
 
-Each backend is timed in its own subprocess (no shared import cache):
+Each backend is timed in its own subprocess (no shared import cache),
+started from the file path: importing the ``Tests`` package loads PySide6,
+whose import hook slows down every import statement run by the code timed.
 ``legacy`` (the CSV-generated classes, reference), ``dataclass``
 (``Classes_new`` + dacite) and ``pydantic`` (``Classes_pydantic``). The
 result is a Markdown table on stdout (median of the repeats, in
@@ -421,7 +423,7 @@ def main():
         table = {}
         for name in BACKENDS:
             out = subprocess.run(
-                [sys.executable, "-m", "Tests.New.Benchmark.benchmark_backends", "--gui", name],
+                [sys.executable, __file__, "--gui", name],
                 capture_output=True,
                 text=True,
             )
@@ -457,7 +459,7 @@ def main():
         table = {}
         for name in BACKENDS:
             out = subprocess.run(
-                [sys.executable, "-m", "Tests.New.Benchmark.benchmark_backends", "--methods", name],
+                [sys.executable, __file__, "--methods", name],
                 capture_output=True,
                 text=True,
             )
@@ -475,7 +477,7 @@ def main():
     files = {}
     for name in BACKENDS:
         out = subprocess.run(
-            [sys.executable, "-m", "Tests.New.Benchmark.benchmark_backends", "--files", name],
+            [sys.executable, __file__, "--files", name],
             capture_output=True,
             text=True,
         )
@@ -487,7 +489,7 @@ def main():
     table = {}
     for name in BACKENDS:
         out = subprocess.run(
-            [sys.executable, "-m", "Tests.New.Benchmark.benchmark_backends", "--backend", name],
+            [sys.executable, __file__, "--backend", name],
             capture_output=True,
             text=True,
         )

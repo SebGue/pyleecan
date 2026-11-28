@@ -437,7 +437,10 @@ their pydantic counterparts.
       `--methods`), GUI scenarios (done 2026-11-28, `--gui`: machine
       setup, field edits, invalid values, save, with each GUI).
 - [ ] Report (time, memory, behaviour differences) and conclusion for
-      Phase 2: confirm the reference backend, keep or drop the other one.
+      Phase 2: confirm the reference backend, keep or drop the other one
+      (report drafted 2026-11-28 in the backlog; recommendation: pydantic,
+      dataclass dropped once the benchmark rerun without the legacy layer
+      meets the acceptance figures; decision pending).
 
 ## Phase 2: repository layout
 

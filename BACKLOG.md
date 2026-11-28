@@ -2053,8 +2053,164 @@ First figures: creation time in Step 2 of the plan (`Segment`, `LamSlotWind`).
         new backends open `DMachineSetup` 3 times slower (the material
         library load, 40 ms); the save is the machine-file figure above
         (dataclass dump). No GUI time is a blocker for either backend.
-- [ ] Report in the backlog (time, memory, behaviour differences found) and
-      decision for Phase 2.
+- [x] (2026-11-28) Report drafted (below, "Step 18 report").
+- [ ] Decision for Phase 2 (user): reference backend, keep or drop the other.
+
+### Step 18 report (draft, 2026-11-28)
+
+**Question.** Phase 1 built two implementations of the same classes from one
+generator and one method source: `Classes_new` (stdlib dataclasses, dacite
+for loading, hand-written validation in `_validation.py`) and
+`Classes_pydantic` (pydantic v2 models, the reference target of the plan).
+Phase 2 removes the legacy code. Which backend does it keep?
+
+**Method.** `Tests/New/Benchmark/benchmark_backends.py`, one process per
+backend, legacy classes as the reference, Windows, CPython 3.14. Four modes:
+micro benchmarks (default), machine files (`--files`), methods and
+simulations without FEMM (`--methods`), scripted GUI setup (`--gui`).
+Correctness: the hand-maintained `Tests/New` suites with each backend.
+
+**Measurement note.** The figures recorded earlier in this step
+(2026-11-22 tables, the first `--methods` table) are inflated by PySide6:
+the `Winding` class imported the swat_em plots (fixed 2026-11-28, lazy
+import), and the benchmark workers were started with `-m Tests.New...`,
+whose `Tests/__init__.py` imports PySide6 (fixed: workers started from the
+file path). Shiboken's import hook then slows down every import statement
+run by the timed code, and the pydantic legacy layer runs some on every
+object creation and assignment (`_store_with_parent`,
+`_assert_parent_type`): pydantic `Segment()` 26 us with PySide6 loaded, 13
+us without. The figures below are the reruns without PySide6. A GUI user
+still pays the hook (PySide6 is loaded): the function-level imports of the
+legacy layer go away with it in Phase 2.
+
+#### Results (2026-11-28 rerun)
+
+Times as a ratio to legacy (legacy = 1, its time in parentheses; the
+GUI rows from the `--gui` table above, PySide6 loaded):
+
+| Scenario | legacy | dataclass | pydantic |
+|---|---:|---:|---:|
+| `Segment()` (1.5 us) | 1 | 1.9 | 8.6 |
+| `LamSlotWind()` (125 us) | 1 | 1.7 | 5.0 |
+| valid assignment (0.4 us) | 1 | 1.3 | 23 |
+| load 37 machine files (575 ms) | 1 | 1.6 | 2.6 |
+| save 37 machine files (93 ms) | 1 | 1.3 | 1.1 |
+| `model_validate` Prius (0.27 ms, `init_dict`) | 1 | 14 | 11 |
+| `model_copy(deep=True)` Prius (0.32 ms) | 1 | 2.4 | 5.0 |
+| `==` Prius (31 us) | 1 | 5.5 | 5.4 |
+| `build_geometry` Prius (6.8 ms) | 1 | 1.8 | 8.3 |
+| winding matrix, `comp_mmf_unit` | 1 | 0.9 to 1.1 | 1.0 to 1.6 |
+| electrical simulation, EEC (5.4 ms) | 1 | 1.2 | 2.5 |
+| electrical simulation, EEC + PWM (21 ms) | 1 | 1.0 | 1.8 |
+| GUI: visit the 11 setup pages (0.7 s) | 1 | 1.0 | 1.4 |
+| GUI: edit a field, save | ms or less with each backend | | |
+
+Memory of the 37 loaded machines (`tracemalloc` peak): legacy 7.0 MB,
+dataclass 4.1 MB, pydantic 9.7 MB.
+
+**Phase 2 estimate.** The same scenarios with the parent-link part of the
+legacy layer switched off at runtime (`__setattr__`, `__init__`,
+post-init hooks patched to the target base; the pydantic wrap validator of
+every field and the lenient dataclass checks still run: a conservative
+estimate):
+
+| Scenario | dataclass now | dataclass Phase 2 | pydantic now | pydantic Phase 2 |
+|---|---:|---:|---:|---:|
+| `Segment()` [us] | 2.8 | 1.8 | 13.1 | 4.3 |
+| `LamSlotWind()` [us] | 224 | 94 | 576 | 57 |
+| valid assignment [us] | 0.54 | 0.37 | 9.1 | 3.0 |
+| load Toyota_Prius, warm [ms] | 6.8 | 5.7 | 4.3 | 2.5 |
+| `build_geometry` Prius [ms] | 11.8 | 7.9 | 54.6 | 18.6 |
+| load 37 machine files [ms] | 913 | 852 | 1519 | 1119 |
+
+The simulations cannot run with the parent links off: `OPdq.get_felec` /
+`get_N0` (and `OPslip`) find the machine with `get_machine_from_parent`
+(13 callers, in the Phase 2 deprecation register): no estimate for them
+until that read is replaced by an argument.
+
+Two thirds of the pydantic cost is the legacy layer (parent links set on
+every assignment, wrapped lists, function-level imports), not pydantic:
+without it pydantic builds the composite objects (`LamSlotWind`, a loaded
+machine) faster than the dataclass backend, whose validation and default
+construction run in Python. Pydantic stays 2.5 times slower on the small
+objects created in bulk (`Segment`: 4.3 vs 1.8 us), which is what
+`build_geometry` creates (about 2.7 times legacy expected; the 37 files
+about 1.9 times legacy, dataclass 1.5). `model_construct`
+does not help today (10 us for a `Segment`: the legacy post-init still runs);
+to be measured again in Phase 2.
+
+#### Behaviour
+
+- Same results: the parity suites of the freeze, the method and plot tests,
+  the GUI tests pass with each backend (same known failures); the 37 machine
+  files load and save with each backend; a machine edited in each GUI saves
+  the same values.
+- Same errors: the class checks raise the legacy errors with each backend
+  (`CheckMinError`, `CheckTypeError`..., `legacy_check_error` maps the
+  pydantic `ValidationError`), the old value kept on a rejected assignment.
+- Differences found:
+  - pydantic coerces in lax mode: an integer given to a `float` field is
+    stored and saved as a float (`epsr: 1` -> `1.0`); same values, other
+    file bytes. Harmless; `strict` would refuse the integers instead;
+  - pydantic `model_dump` failed on a `None` sub-object (fixed in
+    `PyleecanModel._dump_class`, Step 18 micro benchmarks);
+  - both new backends: the PWM electrical simulation failed (`n2dqh` of the
+    frequency data, fixed), and they are equal to each other everywhere
+    else.
+- GUI: the setup fields clamp to the class bounds before the assignment, so
+  the class validation is not reached from the pages; per-field error
+  reporting (Step 17 input validation) works the same on both: it needs the
+  error per field, which pydantic gives natively (`ValidationError.errors()`
+  with the location), the dataclass backend through `_validation.py`.
+
+#### Maintenance
+
+- dataclass: the validation (`_validation.py`, type / min / max, nested
+  containers), the load (dacite plus `_walk_types`), the type-hint cache
+  (`class_hints`) and the custom setters are project code, written for this
+  migration and maintained with it;
+- pydantic: validation, serialization (Rust core: the save is as fast as
+  legacy), JSON schema, field metadata and error locations are library
+  features with a large user base; the project code is the legacy layer
+  (removed in Phase 2) and the class lookup for the polymorphic fields
+  (`_load_class` / `_dump_class`);
+- keeping both doubles the generated packages (`Classes_*`,
+  `Functions_pydantic`, `GUI_pydantic`), the test runs (`--backend`) and the
+  places where the two differ (coercion, error mapping).
+
+#### Recommendation
+
+Confirm pydantic as the reference backend and drop the dataclass backend
+at the start of Phase 2, after one check:
+
+1. Remove the legacy layer from the pydantic classes first (Phase 2 plan),
+   and the parent read of the operating points (`get_machine_from_parent`),
+   then rerun this benchmark. Acceptance: `build_geometry` at most 3 times
+   legacy, the 37 files loaded at most 2 times legacy (the estimate above
+   gives about 2.7 and 1.9), electrical simulations at most 1.5 times legacy
+   (not estimated: 2.5 and 1.8 today, with the layer).
+2. If met, delete `Classes_new`, `Functions_new`, `GUI_new` (renamed to
+   their pydantic counterparts, or the pydantic packages renamed to the
+   final names of the Phase 2 layout), `_validation.py`, dacite, and the
+   `--backend` option.
+3. If the geometry figure is missed, optimize the bulk creation before
+   reconsidering the backend: the geometry objects built by the methods
+   from validated values can skip the validation (`model_construct`), and
+   the `Segment` / `Arc` validators can be narrowed.
+
+Why not dataclass: it is the fastest today (1 to 2 times legacy) and the
+lightest in memory, but its advantage is mostly the cost of the legacy
+layer, which Phase 2 removes from both; what stays is validation and
+loading code the project maintains itself, and a smaller margin on the
+small objects only (`Segment`). Why not keep both: no scenario needs both,
+and each change of the class generator, the methods or the GUI is then
+written and tested twice.
+
+Open points for the decision: strict mode (refuse integers in `float`
+fields, or keep the lax coercion: recommended, the files of the users hold
+both); the memory (pydantic 2.4 times dataclass, 10 MB for the 37 machines:
+not a constraint for machines, to be checked on large outputs with mesh
+solutions).
 
 ## Phase 2 deprecations
 
