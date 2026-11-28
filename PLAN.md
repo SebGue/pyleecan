@@ -489,7 +489,15 @@ Performance of the kept backend (Step 18 report; branch `release_v2`):
       object values, the field names checked before `getattr_static`):
       `build_geometry` 2.2, 37 files 1.0, simulations 1.06 and 1.24: met.
 - [ ] Then delete the dataclass backend: `Classes_new`, `Functions_new`,
-      `GUI_new`, `_validation.py`, dacite and the `--backend` option.
+      `GUI_new`, `_validation.py`, dacite and the `--backend` option. The
+      pydantic packages become the sources; increments (details in the
+      backlog): (A) vendored code to `src/pyleecan/_vendor/`; (B)
+      `Functions_pydantic` written by the functions generator, the
+      hand-written modules moved into it; (C) `GUI_pydantic` hand-written,
+      its `Gen_*` modules generated; (D) the class generator builds
+      `Classes_pydantic` only, `Methods_new` imports the pydantic names;
+      (E) tests: one backend, no `--backend`, cross tests and dataclass
+      generator tests removed.
 - [ ] Rerun the Step 18 benchmark once the legacy layer is removed; if a
       scenario misses its acceptance figure (`build_geometry` above 3 times
       legacy first), investigate skipping the validation where the values

@@ -2373,6 +2373,38 @@ Deprecated function aliases (already warn in Phase 1, removed in Phase 2):
       files) and measures the memory in a second, traced pass (the peaks
       drop: the first pass included the caches it fills; legacy 1.3 MB,
       dataclass 1.2 MB, pydantic 3.1 MB).
+- [ ] Delete the dataclass backend (acceptance met 2026-11-28). The
+      dataclass packages are sources of the pydantic ones today:
+      `Functions_pydantic` is `Functions_new` with its imports rewritten
+      (`generate_function_pydantic.py`), `GUI_pydantic` is `GUI_new`
+      rewritten (`pydantic_gui_source`), the hand-written function modules
+      (`HAND_WRITTEN_FUNCTION_MODULES`) live in `Functions_new`, and the
+      vendored code is only in `Classes_new/_smoot`, `Classes_new/_swat_em`,
+      `Functions_new/_smoot`, `Functions_new/_swat_em` (copies of the
+      legacy folders; `Classes_new/_swat_em/datamodel.py` imports the
+      legacy `Functions._swat_em`). Increments, one commit each:
+  - (A) vendored code: `src/pyleecan/_vendor/smoot/` and
+    `src/pyleecan/_vendor/swat_em/` (the Phase 2 layout), the class and
+    function parts merged, self-contained imports, `LICENSE` kept,
+    `VENDORED.md`; the generators and `Methods_new` import it from there;
+  - (B) functions: the functions generator writes `Functions_pydantic`
+    (the `Functions_new` pass and the import rewriting chained, the
+    intermediate tree not kept); the hand-written modules move to
+    `Functions_pydantic`; `Methods_new` / `classes_common` import
+    `Functions_pydantic`;
+  - (C) GUI: `GUI_new` moved to `GUI_pydantic` with the import rewriting
+    applied once (hand-written from then on, `GUI_NEW_FROZEN` applies to
+    it), the `Gen_*` modules written into `GUI_pydantic`;
+  - (D) classes: `BACKENDS` reduced to pydantic, `Classes_new`,
+    `_pyleecan_class.py`, `_legacy_class.py`, `_validation.py` and the
+    dacite dependency removed; `Methods_new` imports `Classes_pydantic`
+    (the shim `to_legacy_names` adapted);
+  - (E) tests: `Tests/New/_backend.py` maps the aliases to pydantic only
+    (or the imports rewritten), no `--backend`; `Tests/New/Cross` and the
+    dataclass-only generator tests removed; CLAUDE.md updated.
+  Kept as is for now (Phase 2 layout, later): the names `Classes_pydantic`,
+  `Functions_pydantic`, `GUI_pydantic`, `Methods_new` (renamed with the
+  lowercase packages of the layout).
 - [ ] FEMM 5.0 instead of FEMM 4.2 (noted 2026-11-21, PLAN.md
       Challenges): new `femm_pyleecan.handler` (today the COM interface
       `win32com` on Windows, wine on Linux); parallel runs on Linux;
