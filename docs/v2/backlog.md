@@ -2227,6 +2227,10 @@ solutions).
 
 ## Phase 2 deprecations
 
+**Superseded (2026-11-29): no deprecation period in v2.** Everything listed
+here is deleted in Phase 2, and the container arguments become required; the
+register stays as a source of the migration map.
+
 Register of what Phase 1 keeps for compatibility and Phase 2 must deprecate
 or remove. Every Phase 1 step adding such a compatibility path adds its sites
 here.
@@ -2269,10 +2273,6 @@ the fallback, the parent links, and makes the argument required.
 
 Full list: `container_arguments.fallback_methods(gen_dict, Methods_new)`.
 
-Note: the parent links then outlive the legacy layer for one or more
-releases: Phase 2 must keep them (or a minimal version) as a deprecated
-feature when it deletes `LegacyClass` / `LegacyModel`.
-
 Deprecated function aliases (already warn in Phase 1, removed in Phase 2):
 
 | Old path | New location | Added in |
@@ -2293,10 +2293,10 @@ Deprecated function aliases (already warn in Phase 1, removed in Phase 2):
 | `LUTdq.comp_MTPA` (and its alias `Electrical.comp_MTPA`) | none (older EEC API, does not run) | Step 15 |
 | `check_parent` | `classes_common.parents.container_or_parent` | Step 16 |
 
-- [ ] Decide which other legacy behaviours removed with the legacy layer need
-      a deprecation period (`-1` default, `None` everywhere, `as_dict` /
+- [x] (2026-11-29) No deprecation period for the other legacy behaviours
+      removed with the legacy layer, to describe in the migration guide (`-1` default, `None` everywhere, `as_dict` /
       `from_dict` / `copy` / `compare`, `init_dict=` / `init_str=`, legacy
-      class names when loading files) and add them here.
+      class names when loading files: kept for the `.json` files).
 
 ## Infrastructure
 
@@ -2316,16 +2316,12 @@ Deprecated function aliases (already warn in Phase 1, removed in Phase 2):
 Postponed by the maintainer (2026-11-29): settled before the v2 release, they
 do not block the other Phase 2 increments.
 
-- [ ] Parent fallback: the decision table of phase2_release.md and the register above
-      plan a `DeprecationWarning` and parent links outliving the legacy
-      layer; the pydantic classes have no parent links since 2026-11-28.
-      Container argument required now, or links back as a deprecated feature.
 - [ ] `init_dict=` constructor argument in `Methods_new` (Step 14).
 - [ ] `PostLUT.run`: clearing the sub-outputs, not optional in the target
       model (Step 14).
 - [ ] `path_tools.rel_file_path`: fixing it changes the saved paths (Step 8).
 - [ ] Loss names of `LossFEA.run` and `LUTdq` / `ElecLUTdq` (Step 7, #751).
-- [ ] Legacy behaviours needing a deprecation period (Phase 2 deprecations).
+- [ ] Format of the v2 files: orjson or pydantic JSON, large arrays (below).
 - [ ] GUI input validation design (Step 17).
 - [ ] Comparison of the method results (Step 12): not done between backends;
       once the dataclass backend is deleted, pydantic against legacy only.
@@ -2578,6 +2574,40 @@ do not block the other Phase 2 increments.
       `slot_w_lsrpm`, `hole_m_lsrpm` (`SPECIAL_MODULE_NAMES`).
 - [ ] User documentation, tutorials and release note with the public import
       form (at the switch).
+- [ ] Migration from v1 without fallback (decided 2026-11-29; phase2_release.md
+      Step 9). Sources of the map: the class locations (`class_module_paths`),
+      `MOVED_FUNCTIONS`, `MERGED_MODULES`, `MOVED_MODULES`,
+      `DEPRECATED_MODULES`, `REMOVED_FUNCTION_ALIASES`, `NEW_METHODS`,
+      the interface objects, `container_arguments.fallback_methods`, the
+      errors. To extract before the generator is deleted. Old names in
+      objects saved in files too (functions given by their source, `.py`
+      paths of `ParamExplorer` / `DataKeeper`).
+- [ ] Format of the v2 files. Requested 2026-11-29: orjson for every save and
+      load, no `.h5` saving, no pickle. Decided: no pickle files (never
+      needed by the workflow; a pickle runs code when it is opened, and depends
+      on the module paths), objects kept picklable in memory (processes of FEMM
+      5.0, `init_fig` copies a figure with it); `.h5` read by the migration
+      tool only. **To decide**: the JSON library and the large arrays.
+      Measured 2026-11-29 (pydantic classes):
+  - 37 machine files [ms]: `model_dump` 18.5 + orjson 0.7, against
+    `model_dump_json` 13.6; orjson loads 1.7 + `model_validate` 53.5, against
+    `model_validate_json` 58.0: the validation dominates, orjson changes
+    little; compact JSON 505 kB, indented today 968 kB;
+  - array of 4 million floats (write / read ms, size): orjson 185 / 515, 78
+    MB; `json` 1451 / 1159, 82 MB; `.h5` 16 / 9, 30 MB; zip of `.npy` 13 /
+    11, 30 MB (orjson is fast but writes text, not binary);
+  - orjson writes NaN and infinity as `null`, refuses to read them, and
+    refuses complex values and arrays;
+  - bug: `model_dump_json` / `model_validate_json` lose data today:
+    `ImportMatrixVal(value=[1, nan, inf])` comes back as `[1.0, None, None]`,
+    a complex array as strings (`save` goes through the legacy `as_dict`,
+    not concerned): to fix whatever the format, test of exact round trip
+    (NaN, infinity, complex, integer, empty and N-D arrays).
+  - Proposal: `.json` by pydantic (or orjson after the NaN and complex
+    encoding) for the designs; one zip file (`data.json` and one `.npy` per
+    large array) for the results, exact values, no `h5py` dependency.
+    `SSimu` (GUI) saves `Result.h5` today, about 10 tests use `.h5`;
+    also to keep or drop: `.json.gz`, the folder mode (`is_folder`).
 - [ ] Contributors' migration tool, `tools/migration/` (decided 2026-11-29),
       with its own `pyproject.toml` so that it runs without cloning the
       repository (`uvx --from "git+<repository>#subdirectory=tools/migration"`):
@@ -2585,12 +2615,12 @@ do not block the other Phase 2 increments.
       whole legacy tree and holds pyleecan-only tables (`LEGACY_FIXES`,
       `MOVED_FUNCTIONS`); the tool converts the CSV files, methods and
       functions of a contributor only, against the v2 classes, with the
-      mapping old -> new names of the deprecated aliases.
+      migration map.
 - [ ] snake_case package and module names (noted 2026-11-28, phase2_release.md Phase
       2): inventory of the CamelCase names left (the `Functions` folders,
       the `Methods_new` class folders, the GUI dialogs, widgets and their
       `.ui` / `Ui_*` files); one rename table old -> new used for the
-      deprecated aliases, the release note and the rename-only commits.
+      migration map, the release note and the rename-only commits.
 - [ ] Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.

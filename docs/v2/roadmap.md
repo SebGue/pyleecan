@@ -56,7 +56,9 @@ classes, with their own setters, type checks, serialization and parent links:
 | No parent links | reference cycles, hidden inputs, silent loss of context |
 | Containers given as arguments (`slot.comp_height(lam=lam)`) | the inputs of a method are visible and can be type-checked |
 | Methods inlined in their class | one place to read a class, static typing, navigation |
-| Class sub-packages at the root of `pyleecan` | short imports, one sub-package per physics; the old paths can stay as deprecated aliases |
+| Class sub-packages at the root of `pyleecan` | short imports, one sub-package per physics |
+| No fallback of the v1 imports | it would be incomplete (the method signatures change too) and heavy; a map, a conversion tool and a guide for AI agents convert the user code instead |
+| v1 `.json` files still load | the designs of the users must not be lost |
 | Lazy sub-package imports | `from pyleecan.slot import SlotW11` without import cycles or slow imports |
 | `_core/`, `interfaces/`, `utils/` | class machinery, external tools and shared functions separated |
 | Data inside the package, read-only | available after `pip install`; the files of the users are never overwritten |
@@ -112,17 +114,19 @@ Branch `release_v2`. Steps and status: [phase2_release.md](phase2_release.md).
 
 ## What changes for the users
 
-- **Imports:** `from pyleecan.slot import SlotW11`; deprecated aliases of the
-  old paths are planned.
+- **Imports:** `from pyleecan.slot import SlotW11`. The v1 imports are removed:
+  the error names the new import. `pip install "pyleecan<2"` stays on v1 (branch
+  `legacy`).
 - **Containers:** a method needing its lamination, machine or output receives
   it as an argument. Without its machine, a lamination label has no index
   (`Stator` instead of `Stator-0`).
 - **Validation:** done by the class on creation and assignment; an integer
   given to a `float` field is stored as a float.
-- **Files:** v1 machine files load; a saved file may write `1.0` where v1 wrote
-  `1`.
-- **Own classes:** contributors with their own CSV classes convert them with
-  `tools/migration`.
+- **Files:** v1 `.json` files load; a saved file may write `1.0` where v1 wrote
+  `1`. `.pkl` files do not load: **save them as `.json` or `.h5` with v1 before
+  upgrading**; `.h5` files are converted by `tools/migration`.
+- **Own classes, functions and tests:** converted with `tools/migration` and the
+  migration guide, written for AI agents as well as people.
 - **Data:** the library is read from the package, the user folder holds the
   files of the user only.
 

@@ -73,7 +73,8 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
       machine and material files (known to the users), folders of the user
       directory.
 - [ ] Functions, methods and GUI packages and modules: one mapping old -> new
-      name, used for the aliases, the release note and the rename commits.
+      name, used for the migration map, the release note and the rename
+      commits.
 - [ ] Checked by `ruff` (`N999`) and a test on the folder names. Case-only
       renames (`Tests` -> `tests`) need a complete move in one commit on
       Windows.
@@ -85,15 +86,19 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 - [ ] Script doing the switch (rename-only commits, octopus merge, final
       content) from the name mapping; legacy code tagged, then deleted with the
       CSV files and the generator.
-- [ ] Load and save: one class each, in `_core/`.
-- [ ] Deprecated aliases of the old import paths.
+- [ ] Branch `legacy`: last v1 code, kept as it is (no planned maintenance).
+- [ ] Migration map (old -> new) extracted from the generator tables and
+      committed **before** the generator is deleted (Step 9).
+- [ ] Load and save: one class each, in `_core/` (Step 8, files).
+- [ ] No alias of the old imports: the deprecated functions, modules and
+      aliases are deleted; an old import raises an error naming the new one.
 
 ### Step 5: legacy compatibility layer removed
 
 - [ ] Root classes on the target base (`PyleecanModel`): nullable fields typed,
       `-1` and `None` conventions, `as_dict` / `from_dict` / `copy` / `compare`
-      and `init_dict=` (deprecation periods: open decision), parent fallbacks
-      and their helpers, `_package`.
+      and `init_dict=`, parent fallbacks and their helpers (the container
+      arguments become required), `_package`; no deprecation period.
 - [ ] Parent fallback of the loggers and base `get_logger` removed.
 - [ ] Rerun the Step 18 benchmark once the legacy layer is removed; if a
       scenario misses its acceptance figure (`build_geometry` above 3 times
@@ -161,6 +166,11 @@ no coverage measure, no parallel run, no CI. `tox.toml` lists Python 3.9 to
 - [ ] Data: package library and user files separated. **Release blocker**:
       today a version change deletes the machines and materials saved by the
       users in their pyleecan folder.
+- [ ] Files: v1 `.json` machine and simulation files load in v2 (converters
+      kept in the package, the GUI users need them; tested on the v1 files);
+      `.h5` read by the migration tool only, no `.h5` saving; pickle files
+      (`.pkl`) dropped. Format of the v2 files (orjson, large arrays): see the
+      backlog.
 - [ ] Packaging: content of the wheel and sdist set in `pyproject.toml`,
       `MANIFEST.in` deleted.
 - [ ] Executables for Windows, Ubuntu and macOS: to discuss.
@@ -168,7 +178,19 @@ no coverage measure, no parallel run, no CI. `tox.toml` lists Python 3.9 to
 ### Step 9: documentation, migration tool, release
 
 - [ ] User documentation, tutorials and release note with the v2 imports.
-- [ ] Contributors' migration tool (`tools/migration/`), `CONTRIBUTING.md`.
+- [ ] Migration from v1 (no import fallback in the code, decided 2026-11-29):
+  - [ ] map old -> new of every class, function and method (data file): new
+        location, new arguments, renamed or removed;
+  - [ ] conversion tool (`tools/migration/`): imports, class names, keyword
+        calls, CSV classes of the contributors, `.h5` files; without AI;
+  - [ ] guide for AI agents (and people), in the package and in `docs/`:
+        containers, parents, custom classes, tests, how to check the result;
+  - [ ] clear error on an old import, read from the map;
+  - [ ] tested on the legacy tests (394 files) and the tutorials (29
+        notebooks).
+- [ ] Release note, first: save the `.pkl` files as `.json` or `.h5` with v1
+      before upgrading; `pip install "pyleecan<2"` to stay on v1.
+- [ ] `CONTRIBUTING.md`.
 - [ ] Code comments naming the migration ("PLAN.md Step N", legacy paths)
       cleaned up.
 - [ ] Pull request to upstream from [roadmap.md](roadmap.md): merge commit, no
@@ -182,6 +204,8 @@ Decisions shared with Phase 1: [phase1_benchmark.md](phase1_benchmark.md#decisio
 |---|---|
 | Repository layout | Python packaging standards, applied in Phase 2 (see below), snake_case package and module names included; class sub-packages at the root of `pyleecan`, `_core/`, `interfaces/` (decided 2026-11-29) |
 | Imports | absolute in `src/pyleecan` (relative in `_vendor/` only), done after increment (E), before the switch (decided 2026-11-29) |
+| Compatibility with v1 | files only (`.json`); no import or function fallback: migration map, tool, agent guide and clear errors (decided 2026-11-29) |
+| Legacy code | branch `legacy` (decided 2026-11-29) |
 | Python versions | 3.11 to 3.14, tested with tox (decided 2026-11-29; 3.14 only in Phase 1) |
 | Data | in the package (`src/pyleecan/data/`), read-only; the user folder holds the files of the user only (decided 2026-11-29) |
 | smoot, swat_em | vendored unmodified under `pyleecan/_vendor/` (Phase 2) |
@@ -210,19 +234,17 @@ src/pyleecan/
 
 - `pyleecan/utils` never imports a class package (checked by a test): it stays
   free of import cycles.
-- No `classes/` nor `functions/` package: the old import paths
-  (`pyleecan.Classes`, `pyleecan.Functions`) can be deprecated alias packages,
-  on Windows too.
+- No `classes/` nor `functions/` package, and no alias of the old ones.
 
 | Today | Target | Note |
 |---|---|---|
 | `Tests/`, with `Tests/New` | `tests/` at the repository root | `Tests/New` becomes `tests/` once legacy is removed; every folder and module below in lowercase (`tests/methods/slot/test_slot_w11.py`) |
-| `Classes_pydantic/<sub-package>` | `src/pyleecan/<sub-package>` | breaks user imports: release note, possibly one release of aliases; the class lookup gets the explicit list of the class packages |
+| `Classes_pydantic/<sub-package>` | `src/pyleecan/<sub-package>` | breaks user imports: migration map, guide and tool; the class lookup gets the explicit list of the class packages |
 | `classes_common`, the class bases, `load` / `save`, `classes_common.retrocompatibility` | `src/pyleecan/_core/` | one class to load the pyleecan objects (retrocompatibility included) and one class to save them (decided 2026-11-21) |
 | `femm_pyleecan`, `gmsh_pyleecan`, `pv_plotter_pyleecan` | `src/pyleecan/interfaces/` | each used by several packages; isolates FEMM 5.0 |
 | functions of one package | `src/pyleecan/<sub-package>/utils/` | e.g. the MotorCAD rules in `converter/utils/` |
 | functions shared by the packages | `src/pyleecan/utils/` | split listed in the backlog |
-| CamelCase sub-packages and modules (`Functions/FEMM`, `GUI/Dialog/DMachineSetup/SWinding/SWinding.py`, `Methods_new/slot/SlotW10/`) | snake_case names (`gui/dialog/d_machine_setup/s_winding/s_winding.py`) | PEP 8, the rule of the class modules (`lam_slot_wind.py`); class names stay CamelCase; the Qt Designer `.ui` files and the generated `Ui_*` modules follow; same aliases and release note as the packages |
+| CamelCase sub-packages and modules (`Functions/FEMM`, `GUI/Dialog/DMachineSetup/SWinding/SWinding.py`, `Methods_new/slot/SlotW10/`) | snake_case names (`gui/dialog/d_machine_setup/s_winding/s_winding.py`) | PEP 8, the rule of the class modules (`lam_slot_wind.py`); class names stay CamelCase; the Qt Designer `.ui` files and the generated `Ui_*` modules follow |
 | `Methods_new` | inlined in the class modules | history kept by the octopus merge (Challenges) |
 | `src/pyleecan/Generator` | `tools/migration/`: contributors' migration tool, out of the package | pyleecan is no longer generated: the classes become the source; details in the backlog |
 | `Classes/_smoot`, `Classes/_swat_em`, their `Functions` parts and copies | `src/pyleecan/_vendor/smoot/`, `src/pyleecan/_vendor/swat_em/` | unmodified, with `LICENSE` (BSD-3, MIT) and a `VENDORED.md` (source fork, commit, local patches); imported, not generated |
