@@ -466,6 +466,9 @@ packaging standards. Details (imports check, executable) in the backlog.
 | none | `CHANGELOG.md`, `CONTRIBUTING.md` | the changelog carries the release notes |
 | `load` / `save` functions, `classes_common.retrocompatibility` | one class to load the pyleecan objects (retrocompatibility included) and one class to save them | decided 2026-11-21 (Step 8: the retrocompatibility is in `classes_common` for now) |
 
+The decisions still open are postponed to the v2 release (2026-11-29), listed
+in [BACKLOG.md](BACKLOG.md#open-decisions-for-the-v2-release).
+
 Code standards for the release, with the layout:
 
 - [ ] Package and module names follow PEP 8 (snake_case) everywhere: the

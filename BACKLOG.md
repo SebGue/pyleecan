@@ -2310,6 +2310,30 @@ Deprecated function aliases (already warn in Phase 1, removed in Phase 2):
 
 ## Phase 2
 
+### Open decisions, for the v2 release
+
+Postponed by the maintainer (2026-11-29): settled before the v2 release, they
+do not block the other Phase 2 increments.
+
+- [ ] Parent fallback: the decision table of PLAN.md and the register above
+      plan a `DeprecationWarning` and parent links outliving the legacy
+      layer; the pydantic classes have no parent links since 2026-11-28.
+      Container argument required now, or links back as a deprecated feature.
+- [ ] `init_dict=` constructor argument in `Methods_new` (Step 14).
+- [ ] `PostLUT.run`: clearing the sub-outputs, not optional in the target
+      model (Step 14).
+- [ ] `path_tools.rel_file_path`: fixing it changes the saved paths (Step 8).
+- [ ] Loss names of `LossFEA.run` and `LUTdq` / `ElecLUTdq` (Step 7, #751).
+- [ ] Legacy behaviours needing a deprecation period (Phase 2 deprecations).
+- [ ] GUI input validation design (Step 17).
+- [ ] Git history when one backend is kept (below, PLAN.md Challenges).
+- [ ] Comparison of the method results (Step 12): not done between backends;
+      once the dataclass backend is deleted, pydantic against legacy only.
+- [ ] `Tests/New/Cross`: keep the pydantic / legacy part until the legacy
+      code is removed, or delete it with increment (E).
+
+### Tasks
+
 - [x] (2026-11-28, `release_v2`) Parent links removed from the pydantic
       classes: `LegacyModel` no longer sets `parent` (no `_parent`
       attribute, no `ParentList` / `ParentDict`, no parent type check); the
