@@ -142,6 +142,16 @@ class ClassLookup:
     def __init__(self, package):
         self.package = package
         self._module_paths = None
+        self.user_classes = {}
+
+    def register(self, cls):
+        """Make a class defined outside the package known by its name.
+
+        The objects of the user classes can then be loaded; a class of the package
+        has priority over a user class of the same name.
+        """
+        if not cls.__module__.startswith(self.package + "."):
+            self.user_classes[cls.__name__] = cls
 
     def module_paths(self):
         """{module name: "subpackage.module"} of the class modules (cached)."""
@@ -214,6 +224,8 @@ class ClassLookup:
         cls = self.find_class(class_name)
         if cls is None and class_name in NORMALIZATION_CLASS_NAMES:
             cls = self.find_class(NORMALIZATION_CLASS_NAMES[class_name])
+        if cls is None:
+            cls = self.user_classes.get(class_name)
         if cls is None:
             from pyleecan.classes_common.errors import InitUnKnowClassError
 

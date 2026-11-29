@@ -10,14 +10,14 @@ from pyleecan.Classes_pydantic.output.output import Output
 from pyleecan.Classes_pydantic.slot.slot_m10 import SlotM10
 from pyleecan.definitions import DATA_DIR
 from Tests.New._test_paths import save_plot_path
-from pyleecan.Methods.Simulation.MagElmer import (
-    MagElmer_BP_dict,
-)
+from pyleecan.Classes_pydantic.magnetics.mag_elmer import MagElmer
 
 try:
     from pyleecan.Functions_pydantic.GMSH.draw_gmsh import draw_GMSH
 except:
     draw_GMSH = ImportError
+
+MagElmer_BP_dict = MagElmer._get_BP_dict()
 
 mesh_dict = {
     "Lamination_Rotor_Bore_Radius_Ext": 180,

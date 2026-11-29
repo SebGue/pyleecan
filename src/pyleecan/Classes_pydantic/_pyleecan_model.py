@@ -37,7 +37,7 @@ from pydantic_core import PydanticCustomError
 
 from pyleecan.classes_common.base import PyleecanBase
 from pyleecan.classes_common.equality import values_equal
-from pyleecan.Classes_pydantic._import import import_class
+from pyleecan.Classes_pydantic._import import LOOKUP, import_class
 
 
 def _import_model(class_name):
@@ -91,6 +91,11 @@ class PyleecanModel(BaseModel, PyleecanBase):
 
     _package: ClassVar[str] = ""
     """Name of the package of the legacy class module"""
+
+    @classmethod
+    def __pydantic_init_subclass__(cls, **kwargs):
+        super().__pydantic_init_subclass__(**kwargs)
+        LOOKUP.register(cls)  # User classes: loaded by their name
 
     @model_validator(mode="wrap")
     @classmethod

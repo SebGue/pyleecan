@@ -1,0 +1,190 @@
+"""Migration tool v1 -> v2 (tools/migration/pyleecan_migration)."""
+
+import ast
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "migration"))
+
+from pyleecan_migration import __main__ as command  # noqa: E402
+from pyleecan_migration.convert import (  # noqa: E402
+    MigrationMap,
+    convert_file,
+    convert_notebook,
+    convert_source,
+)
+
+MAP = MigrationMap()
+
+
+def convert(source):
+    return convert_source(source, MAP)
+
+
+@pytest.mark.parametrize(
+    "source, expected",
+    [
+        # Imports
+        (
+            "from pyleecan.Classes.SlotW11 import SlotW11\n",
+            "from pyleecan.slot import SlotW11\n",
+        ),
+        (
+            "from SciDataTool import DataTime, Norm_ref\nNorm_ref(1)\n",
+            "from pyleecan.scidatatool import DataTime, NormRef\nNormRef(ref=1)\n",
+        ),
+        (
+            "from pyleecan.Functions.load import load as load_machine\n",
+            "from pyleecan import load as load_machine\n",
+        ),
+        (
+            "from pyleecan.Methods.Slot.Slot import SlotCheckError\n",
+            "from pyleecan.errors import SlotCheckError\n",
+        ),
+        (
+            "def f():\n    from pyleecan.Classes.Arc1 import Arc1\n    return Arc1()\n",
+            "def f():\n    from pyleecan.geometry import Arc1\n    return Arc1()\n",
+        ),
+        (
+            "from pyleecan.Classes.import_all import *\nslot = SlotW11(Zs=3)\n",
+            "from pyleecan.slot import SlotW11\nslot = SlotW11(Zs=3)\n",
+        ),
+        (
+            "from pyleecan.GUI.Tools.FloatEdit import FloatEdit\n",
+            "from pyleecan.gui.tools.float_edit import FloatEdit\n",
+        ),
+        # Constructors
+        (
+            "from pyleecan.Classes.Segment import Segment\ns = Segment(0, 1j)  # line\n",
+            "from pyleecan.geometry import Segment\ns = Segment(begin=0, end=1j)  # line\n",
+        ),
+        (
+            "from pyleecan.Classes.Segment import Segment\ns = Segment(init_dict=d)\n",
+            "from pyleecan.geometry import Segment\ns = Segment.from_dict(d)\n",
+        ),
+        # Functions that are methods
+        (
+            "from pyleecan.Functions.Winding.reverse_wind_mat import reverse_wind_mat\n"
+            "w = reverse_wind_mat(m)\n",
+            "from pyleecan.machine import Winding\nw = Winding.reverse_wind_mat(m)\n",
+        ),
+        (
+            "from pyleecan.Functions.MeshSolution.get_area import get_area\nx = 1\n"
+            "a = get_area(sol.mesh, label)\n",
+            "x = 1\na = sol.mesh.get_area(label)\n",
+        ),
+        (
+            "from pyleecan.Functions.Electrical.comp_MTPA import comp_MTPA\n"
+            "r = comp_MTPA(machine, lut, 3)\n",
+            "r = lut.comp_MTPA(machine, 3)\n",
+        ),
+        (
+            "from pyleecan.Functions.Electrical.dqh_transformation import n2dqh_DataTime\n"
+            "d = n2dqh_DataTime(data, phase_dir=1)\n",
+            "from pyleecan.scidatatool import DataTime\n"
+            "d = DataTime.n2dqh(data, phase_dir=1)\n",
+        ),
+        # Containers
+        (
+            "import pyleecan\ns = machine.stator.slot.comp_surface()\n",
+            "import pyleecan\ns = machine.stator.slot.comp_surface(lam=machine.stator)\n",
+        ),
+        (
+            "import pyleecan\ns = lam.hole[0].comp_surface()\n",
+            "import pyleecan\ns = lam.hole[0].comp_surface(lam=lam)\n",
+        ),
+        (
+            "import pyleecan\na, z = m.rotor.skew.comp_pattern()\n",
+            "import pyleecan\na, z = m.rotor.skew.comp_pattern(lam=m.rotor, machine=m)\n",
+        ),
+        (
+            "from pyleecan.Classes.Slot import Slot\ns = Slot.comp_surface(lam.slot, Ndisc=3)\n",
+            "from pyleecan.slot import Slot\ns = Slot.comp_surface(lam.slot, Ndisc=3, lam=lam)\n",
+        ),
+        # Strings
+        (
+            'p = "pyleecan.Functions.load.load"\n',
+            'p = "pyleecan.load"\n',
+        ),
+        # Nothing to do
+        ("import numpy as np\nx = np.array([1])\n", "import numpy as np\nx = np.array([1])\n"),
+    ],
+)
+def test_convert(source, expected):
+    converted, report = convert(source)
+    assert converted == expected
+    assert report.todo == []
+    assert convert(expected)[0] == expected  # A second run changes nothing
+
+
+@pytest.mark.parametrize(
+    "source, kind",
+    [
+        ("from pyleecan.Classes.SlotW11 import SlotW11\nlam = SlotW11().parent\n", "parent"),
+        (
+            "from pyleecan.Classes.SlotW11 import SlotW11\ns = SlotW11()\ns.comp_surface()\n",
+            "container",
+        ),
+        ("import pyleecan\ndef f(slot):\n    return slot.comp_surface()\n", "maybe"),
+        ("from pyleecan.Functions.copy import copy\n", "removed"),
+        ("from pyleecan.Classes.Unknown import Unknown\n", "import"),
+        ("from pyleecan.Classes.Arc1 import Arc1\na = Arc1(*args)\n", "constructor"),
+        ("import pyleecan\nload('old.pkl')\n", "file"),
+        ("import pyleecan.Classes.Arc1\n", "import"),
+    ],
+)
+def test_reported(source, kind):
+    converted, report = convert(source)
+    assert kind in {item["kind"] for item in report.todo}
+    ast.parse(converted)
+
+
+def test_notebook():
+    notebook = {
+        "cells": [
+            {"cell_type": "markdown", "source": ["# Title"]},
+            {
+                "cell_type": "code",
+                "source": ["%matplotlib inline\n", "from pyleecan.Functions.load import load"],
+            },
+            {"cell_type": "code", "source": ["m.stator.slot.comp_surface()"]},
+        ]
+    }
+    text, _ = convert_notebook(json.dumps(notebook), MAP)
+    cells = json.loads(text)["cells"]
+    assert cells[0] == notebook["cells"][0]
+    assert "".join(cells[1]["source"]) == "%matplotlib inline\nfrom pyleecan import load"
+    assert "".join(cells[2]["source"]) == "m.stator.slot.comp_surface(lam=m.stator)"
+
+
+def test_command(tmp_path, capsys):
+    path = tmp_path / "script.py"
+    path.write_text("from pyleecan.Functions.load import load\n")
+    assert command.main([str(tmp_path)]) == 0
+    assert path.read_text() == "from pyleecan.Functions.load import load\n"  # Not written
+    assert command.main([str(tmp_path), "--write"]) == 0
+    assert path.read_text() == "from pyleecan import load\n"
+    assert command.main(["--lookup", "pyleecan.Functions.load"]) == 0
+    assert "pyleecan:load" in capsys.readouterr().out
+
+
+@pytest.mark.filterwarnings("ignore::SyntaxWarning")
+def test_legacy_tests_and_tutorials():
+    """Every legacy test and tutorial converts into valid code"""
+    files = subprocess.run(
+        ["git", "ls-files", "Tests", "Tutorials"], cwd=ROOT, capture_output=True, text=True
+    ).stdout.split("\n")
+    count = 0
+    for file in files:
+        if file.startswith("Tests/New") or not file.endswith((".py", ".ipynb")):
+            continue
+        if not (ROOT / file).is_file():
+            continue
+        convert_file(ROOT / file, MAP)
+        count += 1
+    assert count > 300

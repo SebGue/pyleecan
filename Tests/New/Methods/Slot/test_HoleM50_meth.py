@@ -6,7 +6,7 @@ from pyleecan.Classes_pydantic.slot.hole_m50 import HoleM50
 from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
 from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
 from pyleecan.Classes_pydantic.machine.magnet import Magnet
-from pyleecan.Methods.Slot.HoleM50 import *; from pyleecan.classes_common.errors import S50_NoneError, S50_W01CheckError, S50_H23CheckError, S50_H01CheckError, S50_W5CheckError, S50_W3CheckError, S50_SpCheckError
+from pyleecan.classes_common.errors import S50_NoneError, S50_W01CheckError, S50_H23CheckError, S50_H01CheckError, S50_W5CheckError, S50_W3CheckError, S50_SpCheckError
 
 # For AlmostEqual
 DELTA = 1e-4

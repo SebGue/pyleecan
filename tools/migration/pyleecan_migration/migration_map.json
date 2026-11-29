@@ -2152,7 +2152,7 @@
    "comp_MTPA": {
     "method": "LUTdq.comp_MTPA",
     "static": false,
-    "note": "called on its argument LUT"
+    "self": 1
    }
   },
   "pyleecan.Functions.Electrical.comp_loss_joule": {
@@ -2164,7 +2164,7 @@
    "n2dqh_DataTime": {
     "method": "DataTime.n2dqh",
     "static": false,
-    "note": "called on its first argument"
+    "self": 0
    },
    "n2dqh": {
     "to": "pyleecan.scidatatool.utils.dqh_transformation:n2dqh"
@@ -2178,7 +2178,7 @@
    "dqh2n_DataTime": {
     "method": "DataTime.dqh2n",
     "static": false,
-    "note": "called on its first argument"
+    "self": 0
    },
    "dqh2n": {
     "to": "pyleecan.scidatatool.utils.dqh_transformation:dqh2n"
@@ -2203,7 +2203,7 @@
    "n2dqh_DataFreq": {
     "method": "DataFreq.n2dqh",
     "static": false,
-    "note": "called on its first argument"
+    "self": 0
    },
    "n2dqh": {
     "to": "pyleecan.scidatatool.utils.dqh_transformation:n2dqh_freq"
@@ -2214,7 +2214,7 @@
    "dqh2n_DataFreq": {
     "method": "DataFreq.dqh2n",
     "static": false,
-    "note": "called on its first argument"
+    "self": 0
    },
    "dqh2n": {
     "to": "pyleecan.scidatatool.utils.dqh_transformation:dqh2n_freq"
@@ -2269,7 +2269,7 @@
     "method": "femm_pyleecan.assign_FEMM_surface",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.FEMM.comp_FEMM_Jcus": {
@@ -2282,15 +2282,14 @@
     "method": "femm_pyleecan.comp_FEMM_Phi_wind",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.FEMM.comp_FEMM_dict": {
    "comp_FEMM_dict": {
     "method": "femm_pyleecan.comp_FEMM_dict",
-    "static": false,
-    "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "static": true,
+    "module": "pyleecan.interfaces.femm.femm_pyleecan"
    }
   },
   "pyleecan.Functions.FEMM.comp_FEMM_torque": {
@@ -2298,7 +2297,7 @@
     "method": "femm_pyleecan.comp_FEMM_torque",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.FEMM.create_FEMM_bar": {
@@ -2311,7 +2310,7 @@
     "method": "femm_pyleecan.create_FEMM_boundary_conditions",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.FEMM.create_FEMM_circuit_material": {
@@ -2319,7 +2318,7 @@
     "method": "femm_pyleecan.create_FEMM_circuit_material",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.FEMM.create_FEMM_magnet": {
@@ -2327,7 +2326,7 @@
     "method": "femm_pyleecan.create_FEMM_magnet",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.FEMM.create_FEMM_materials": {
@@ -2335,13 +2334,13 @@
     "method": "femm_pyleecan.create_FEMM_materials",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 0
    },
    "add_BH_curve": {
     "method": "femm_pyleecan.add_BH_curve",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.FEMM.draw_FEMM": {
@@ -2349,7 +2348,7 @@
     "method": "femm_pyleecan.draw_FEMM",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 0
    },
    "FEMMError": {
     "to": "pyleecan.errors:FEMMError"
@@ -2360,7 +2359,7 @@
     "method": "femm_pyleecan.draw_FEMM_lamination",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 3
    }
   },
   "pyleecan.Functions.FEMM.draw_FEMM_surfaces": {
@@ -2368,7 +2367,7 @@
     "method": "femm_pyleecan.draw_FEMM_surfaces",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.FEMM.get_FEMM_BC_propname": {
@@ -2376,31 +2375,28 @@
     "method": "femm_pyleecan.get_FEMM_BC_propname",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.FEMM.get_airgap_surface": {
    "get_airgap_surface": {
     "method": "femm_pyleecan.get_airgap_surface",
-    "static": false,
-    "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "static": true,
+    "module": "pyleecan.interfaces.femm.femm_pyleecan"
    }
   },
   "pyleecan.Functions.FEMM.get_mesh_param": {
    "get_mesh_param": {
     "method": "femm_pyleecan.get_mesh_param",
-    "static": false,
-    "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "static": true,
+    "module": "pyleecan.interfaces.femm.femm_pyleecan"
    }
   },
   "pyleecan.Functions.FEMM.get_sliding_band": {
    "get_sliding_band": {
     "method": "femm_pyleecan.get_sliding_band",
-    "static": false,
-    "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "static": true,
+    "module": "pyleecan.interfaces.femm.femm_pyleecan"
    }
   },
   "pyleecan.Functions.FEMM.set_FEMM_circuit_prop": {
@@ -2408,7 +2404,7 @@
     "method": "femm_pyleecan.set_FEMM_circuit_prop",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.FEMM.set_FEMM_wind_material": {
@@ -2416,7 +2412,7 @@
     "method": "femm_pyleecan.set_FEMM_wind_material",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.FEMM.update_FEMM_simulation": {
@@ -2424,7 +2420,7 @@
     "method": "femm_pyleecan.update_FEMM_simulation",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
-    "note": "called on its argument femm (the femm_pyleecan object); static when it has no such argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.GMSH": {
@@ -2712,35 +2708,35 @@
    "get_area": {
     "method": "MeshSolution.get_area",
     "static": false,
-    "note": "called on its first argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.MeshSolution.get_frame_meshsolution": {
    "get_frame_meshsolution": {
     "method": "Output.get_frame_meshsolution",
     "static": false,
-    "note": "called on its first argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.MeshSolution.get_indices_limited": {
    "get_indices_limited": {
     "method": "MeshSolution.get_indices_limited",
     "static": false,
-    "note": "called on its first argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.Optimization.check_cstr": {
    "check_cstr": {
     "method": "OptiGenAlgNsga2Deap.check_cstr",
     "static": false,
-    "note": "called on its first argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.Optimization.evaluate": {
    "evaluate": {
     "method": "OptiGenAlgNsga2Deap.evaluate",
     "static": false,
-    "note": "called on its first argument"
+    "self": 0
    }
   },
   "pyleecan.Functions.Optimization.tournamentDCD": {
@@ -3409,14 +3405,14 @@
     "removed": "read it from pyleecan.definitions.config_dict[\"PLOT\"][\"COLOR_DICT\"] or from the class constants"
    },
    "find_wind_phase_color": {
-    "method": "Winding.find_wind_phase_color",
-    "static": false,
-    "note": "called on the Winding, wind_mat optional (static version: _find_wind_phase_color)"
+    "method": "Winding._find_wind_phase_color",
+    "static": true,
+    "note": "or Winding.find_wind_phase_color, on the object"
    },
    "get_phase_id": {
-    "method": "Winding.get_phase_id",
-    "static": false,
-    "note": "called on the Winding, wind_mat optional (static version: _get_phase_id)"
+    "method": "Winding._get_phase_id",
+    "static": true,
+    "note": "or Winding.get_phase_id, on the object"
    }
   },
   "pyleecan.Functions.Winding.gen_phase_list": {
@@ -3875,19 +3871,19 @@
   },
   "pyleecan.Methods.Elmer.Section.write": {
    "WHITESPACE": {
-    "class_constant": "Elmer.WHITESPACE"
+    "class_constant": "Section.WHITESPACE"
    },
    "INDENT": {
-    "class_constant": "Elmer.INDENT"
+    "class_constant": "Section.INDENT"
    },
    "COMMENT": {
-    "class_constant": "Elmer.COMMENT"
+    "class_constant": "Section.COMMENT"
    },
    "NEWLINE": {
-    "class_constant": "Elmer.NEWLINE"
+    "class_constant": "Section.NEWLINE"
    },
    "END": {
-    "class_constant": "Elmer.END"
+    "class_constant": "Section.END"
    }
   },
   "pyleecan.Methods.Elmer.SolverInputFile": {
@@ -3897,22 +3893,22 @@
   },
   "pyleecan.Methods.Elmer.SolverInputFile.write": {
    "WHITESPACE": {
-    "class_constant": "Elmer.WHITESPACE"
+    "class_constant": "SolverInputFile.WHITESPACE"
    },
    "INDENT": {
-    "class_constant": "Elmer.INDENT"
+    "class_constant": "SolverInputFile.INDENT"
    },
    "COMMENT": {
-    "class_constant": "Elmer.COMMENT"
+    "class_constant": "SolverInputFile.COMMENT"
    },
    "NEWLINE": {
-    "class_constant": "Elmer.NEWLINE"
+    "class_constant": "SolverInputFile.NEWLINE"
    },
    "END": {
-    "class_constant": "Elmer.END"
+    "class_constant": "SolverInputFile.END"
    },
    "MESH_FILE": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "SolverInputFile.MESH_FILE"
    }
   },
   "pyleecan.Methods.Geometry.Arc.comp_maxseg": {
@@ -4299,10 +4295,10 @@
   },
   "pyleecan.Methods.Machine.Bore.plot": {
    "ROTOR_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "Bore.ROTOR_COLOR"
    },
    "STATOR_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "Bore.STATOR_COLOR"
    }
   },
   "pyleecan.Methods.Machine.BoreFlower.get_bore_line": {
@@ -4315,7 +4311,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "BoreFlower.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Machine.BoreLSRPM.get_bore_line": {
@@ -4341,7 +4337,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "BoreSinePole.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Machine.BoreUD.get_bore_line": {
@@ -4351,10 +4347,10 @@
   },
   "pyleecan.Methods.Machine.CondType11.plot": {
    "COND_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "CondType11.COND_COLOR"
    },
    "INS_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "CondType11.INS_COLOR"
    }
   },
   "pyleecan.Methods.Machine.CondType12": {
@@ -4370,13 +4366,13 @@
   },
   "pyleecan.Methods.Machine.CondType12.plot": {
    "COND_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "CondType12.COND_COLOR"
    },
    "INS_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "CondType12.INS_COLOR"
    },
    "COND_INS_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "CondType12.COND_INS_COLOR"
    },
    "NotPlotableError": {
     "to": "pyleecan.errors:NotPlotableError"
@@ -4384,10 +4380,10 @@
   },
   "pyleecan.Methods.Machine.CondType13.plot": {
    "COND_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "CondType13.COND_COLOR"
    },
    "INS_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "CondType13.INS_COLOR"
    }
   },
   "pyleecan.Methods.Machine.Conductor": {
@@ -4400,7 +4396,7 @@
   },
   "pyleecan.Methods.Machine.Frame.plot": {
    "FRAME_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "Frame.FRAME_COLOR"
    }
   },
   "pyleecan.Methods.Machine.LamSlot": {
@@ -4467,13 +4463,13 @@
   },
   "pyleecan.Methods.Machine.LamSlotMultiWind.plot": {
    "PHASE_COLORS": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "LamSlotMultiWind.PHASE_COLORS"
    },
    "PLUS_HATCH": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "LamSlotMultiWind.PLUS_HATCH"
    },
    "MINUS_HATCH": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "LamSlotMultiWind.MINUS_HATCH"
    }
   },
   "pyleecan.Methods.Machine.LamSlotWind": {
@@ -4498,18 +4494,18 @@
   },
   "pyleecan.Methods.Machine.LamSlotWind.plot": {
    "PHASE_COLORS": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "LamSlotWind.PHASE_COLORS"
    },
    "PLUS_HATCH": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "LamSlotWind.PLUS_HATCH"
    },
    "MINUS_HATCH": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "LamSlotWind.MINUS_HATCH"
    }
   },
   "pyleecan.Methods.Machine.LamSlotWind.plot_mmf_unit": {
    "PHASE_COLORS": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "LamSlotWind.PHASE_COLORS"
    }
   },
   "pyleecan.Methods.Machine.LamSquirrelCage": {
@@ -4528,7 +4524,7 @@
   },
   "pyleecan.Methods.Machine.LamSquirrelCage.plot": {
    "SCR_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "LamSquirrelCage.SCR_COLOR"
    }
   },
   "pyleecan.Methods.Machine.LamSquirrelCage.plot_schematics_scr": {
@@ -4536,21 +4532,21 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "LamSquirrelCage.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Machine.LamSquirrelCage.plot_side": {
    "ROTOR_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "LamSquirrelCage.ROTOR_COLOR"
    },
    "STATOR_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "LamSquirrelCage.STATOR_COLOR"
    },
    "BAR_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "LamSquirrelCage.BAR_COLOR"
    },
    "SCR_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "LamSquirrelCage.SCR_COLOR"
    }
   },
   "pyleecan.Methods.Machine.LamSquirrelCageMag": {
@@ -4601,13 +4597,13 @@
   },
   "pyleecan.Methods.Machine.Lamination.plot_preview_notch": {
    "PATCH_COLOR_ALPHA": {
-    "class_constant": "Machine.PATCH_COLOR_ALPHA"
+    "class_constant": "Lamination.PATCH_COLOR_ALPHA"
    },
    "ROTOR_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "Lamination.ROTOR_COLOR"
    },
    "STATOR_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "Lamination.STATOR_COLOR"
    }
   },
   "pyleecan.Methods.Machine.Machine": {
@@ -4799,12 +4795,12 @@
   },
   "pyleecan.Methods.Machine.Shaft.plot": {
    "SHAFT_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "Shaft.SHAFT_COLOR"
    }
   },
   "pyleecan.Methods.Machine.Skew": {
    "TYPE_SKEW_LIST": {
-    "removed": "constant of the v1 methods"
+    "to": "pyleecan.machine.skew:TYPE_SKEW_LIST"
    }
   },
   "pyleecan.Methods.Machine.Winding": {
@@ -4861,13 +4857,13 @@
   },
   "pyleecan.Methods.Machine.Winding.plot_linear": {
    "PHASE_COLORS": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "Winding.PHASE_COLORS"
    },
    "ROTOR_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "Winding.ROTOR_COLOR"
    },
    "STATOR_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "Winding.STATOR_COLOR"
    }
   },
   "pyleecan.Methods.Machine.WindingSC.comp_connection_mat": {
@@ -4944,23 +4940,23 @@
   },
   "pyleecan.Methods.Mesh.MeshSolution.plot_contour": {
    "COLOR_MAP": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "MeshSolution.COLOR_MAP"
    },
    "FONT_FAMILY_PYVISTA": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "MeshSolution.FONT_FAMILY_PYVISTA"
    }
   },
   "pyleecan.Methods.Mesh.MeshSolution.plot_deflection": {
    "COLOR_MAP": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "MeshSolution.COLOR_MAP"
    },
    "FONT_FAMILY_PYVISTA": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "MeshSolution.FONT_FAMILY_PYVISTA"
    }
   },
   "pyleecan.Methods.Mesh.MeshSolution.plot_glyph": {
    "FONT_FAMILY_PYVISTA": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "MeshSolution.FONT_FAMILY_PYVISTA"
    }
   },
   "pyleecan.Methods.Optimization.OptiBayesAlgSmoot.check_optimization_input": {
@@ -5014,22 +5010,22 @@
   },
   "pyleecan.Methods.Output.XOutput.plot_multi": {
    "COLORS": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "XOutput.COLORS"
    },
    "COLORMAP": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "XOutput.COLORMAP"
    },
    "FONT_NAME": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "XOutput.FONT_NAME"
    },
    "FONT_SIZE_TITLE": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "XOutput.FONT_SIZE_TITLE"
    },
    "FONT_SIZE_LABEL": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "XOutput.FONT_SIZE_LABEL"
    },
    "FONT_SIZE_LEGEND": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "XOutput.FONT_SIZE_LEGEND"
    },
    "PlotError": {
     "to": "pyleecan.errors:PlotError"
@@ -5230,13 +5226,13 @@
   },
   "pyleecan.Methods.Simulation.Input": {
    "ROT_DIR_REF": {
-    "removed": "constant of the v1 methods"
+    "to": "pyleecan.simulation.input:ROT_DIR_REF"
    },
    "CURRENT_DIR_REF": {
-    "removed": "constant of the v1 methods"
+    "to": "pyleecan.simulation.input:CURRENT_DIR_REF"
    },
    "PHASE_DIR_REF": {
-    "removed": "constant of the v1 methods"
+    "to": "pyleecan.simulation.input:PHASE_DIR_REF"
    },
    "InputError": {
     "to": "pyleecan.errors:InputError"
@@ -5274,7 +5270,7 @@
   },
   "pyleecan.Methods.Simulation.MagElmer": {
    "MagElmer_BP_dict": {
-    "removed": "constant of the v1 methods"
+    "removed": "use MagElmer._get_BP_dict()"
    }
   },
   "pyleecan.Methods.Simulation.MagElmer.solve_FEA": {
@@ -5337,7 +5333,7 @@
     "removed": "RuntimeError"
    },
    "StructElmer_BP_dict": {
-    "removed": "constant of the v1 methods"
+    "removed": "use StructElmer._get_BP_dict()"
    },
    "StructElmer_BP_list": {
     "removed": "constant of the v1 methods"
@@ -5447,10 +5443,10 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "Hole.MAGNET_COLOR"
    },
    "ARROW_COLOR": {
-    "removed": "constant of the v1 methods"
+    "class_constant": "Hole.ARROW_COLOR"
    }
   },
   "pyleecan.Methods.Slot.Hole.set_magnet_by_id": {
@@ -5494,7 +5490,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleM50.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleM51": {
@@ -5519,7 +5515,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleM51.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleM52": {
@@ -5549,7 +5545,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleM52.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleM52R": {
@@ -5579,7 +5575,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleM52R.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleM53": {
@@ -5625,7 +5621,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleM53.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleM54": {
@@ -5652,7 +5648,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleM54.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleM57": {
@@ -5668,7 +5664,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleM57.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleM58": {
@@ -5692,7 +5688,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleM58.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleM60": {
@@ -5716,7 +5712,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleM60.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleM61": {
@@ -5740,7 +5736,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleM61.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleM62": {
@@ -5764,7 +5760,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleM62.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleM62.plot_schematics_radial": {
@@ -5772,7 +5768,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleM62.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleM63": {
@@ -5796,7 +5792,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleM63.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleM63.plot_schematics_top_flat": {
@@ -5804,7 +5800,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleM63.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleMLSRPM.check": {
@@ -5829,7 +5825,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "HoleMLSRPM.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.HoleUD.check": {
@@ -5920,7 +5916,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotCirc.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotDC": {
@@ -5943,10 +5939,10 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotM10.MAGNET_COLOR"
    },
    "KEY_COLOR": {
-    "class_constant": "Slot.KEY_COLOR"
+    "class_constant": "SlotM10.KEY_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotM11.check": {
@@ -5959,10 +5955,10 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotM11.MAGNET_COLOR"
    },
    "KEY_COLOR": {
-    "class_constant": "Slot.KEY_COLOR"
+    "class_constant": "SlotM11.KEY_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotM12.check": {
@@ -5975,7 +5971,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotM12.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotM13.check": {
@@ -5988,7 +5984,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotM13.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotM14.check": {
@@ -6001,7 +5997,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotM14.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotM15.check": {
@@ -6014,7 +6010,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotM15.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotM16": {
@@ -6035,7 +6031,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotM16.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotM17.check": {
@@ -6048,7 +6044,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotM17.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotM18.check": {
@@ -6061,7 +6057,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotM18.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotM18_2.check": {
@@ -6074,7 +6070,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotM18_2.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotM19.check": {
@@ -6087,7 +6083,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotM19.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotUD.check": {
@@ -6124,7 +6120,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW10.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW11": {
@@ -6157,7 +6153,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW11.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW11.plot_schematics_constant_tooth": {
@@ -6165,7 +6161,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW11.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW11_2": {
@@ -6193,7 +6189,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW11_2.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW11_2.plot_schematics_constant_tooth": {
@@ -6201,7 +6197,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW11_2.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW12": {
@@ -6225,7 +6221,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW12.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW13": {
@@ -6252,7 +6248,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW13.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW14": {
@@ -6276,7 +6272,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW14.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW15": {
@@ -6302,7 +6298,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW15.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW16": {
@@ -6331,7 +6327,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW16.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW21": {
@@ -6355,7 +6351,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW21.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW22": {
@@ -6379,7 +6375,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW22.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW23": {
@@ -6403,7 +6399,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW23.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW23.plot_schematics_constant_tooth": {
@@ -6411,7 +6407,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW23.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW24": {
@@ -6435,7 +6431,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW24.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW25": {
@@ -6459,7 +6455,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW25.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW26": {
@@ -6485,7 +6481,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW26.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW27": {
@@ -6512,7 +6508,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW27.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW28": {
@@ -6545,7 +6541,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW28.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW29": {
@@ -6572,7 +6568,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW29.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW30": {
@@ -6611,7 +6607,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW30.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW60": {
@@ -6655,7 +6651,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW60.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW61": {
@@ -6696,7 +6692,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW61.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW62": {
@@ -6747,7 +6743,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW62.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotW63": {
@@ -6789,7 +6785,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotW63.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.SlotWLSRPM": {
@@ -6810,7 +6806,7 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "MAGNET_COLOR": {
-    "class_constant": "Slot.MAGNET_COLOR"
+    "class_constant": "SlotWLSRPM.MAGNET_COLOR"
    }
   },
   "pyleecan.Methods.Slot.VentilationCirc": {
@@ -7237,6 +7233,9 @@
    "class": "Arc",
    "module": "pyleecan.geometry.arc",
    "package": "pyleecan.geometry",
+   "mothers": [
+    "Line"
+   ],
    "parameters": [
     "prop_dict"
    ],
@@ -7247,6 +7246,10 @@
    "class": "Arc1",
    "module": "pyleecan.geometry.arc1",
    "package": "pyleecan.geometry",
+   "mothers": [
+    "Arc",
+    "Line"
+   ],
    "parameters": [
     "begin",
     "end",
@@ -7261,6 +7264,10 @@
    "class": "Arc2",
    "module": "pyleecan.geometry.arc2",
    "package": "pyleecan.geometry",
+   "mothers": [
+    "Arc",
+    "Line"
+   ],
    "parameters": [
     "begin",
     "center",
@@ -7274,6 +7281,10 @@
    "class": "Arc3",
    "module": "pyleecan.geometry.arc3",
    "package": "pyleecan.geometry",
+   "mothers": [
+    "Arc",
+    "Line"
+   ],
    "parameters": [
     "begin",
     "end",
@@ -7287,6 +7298,7 @@
    "class": "Bore",
    "module": "pyleecan.machine.bore",
    "package": "pyleecan.machine",
+   "mothers": [],
    "parameters": [
     "type_merge_slot",
     "alpha"
@@ -7298,6 +7310,9 @@
    "class": "BoreFlower",
    "module": "pyleecan.machine.bore_flower",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Bore"
+   ],
    "parameters": [
     "N",
     "Rarc",
@@ -7311,6 +7326,9 @@
    "class": "BoreLSRPM",
    "module": "pyleecan.machine.bore_lsrpm",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Bore"
+   ],
    "parameters": [
     "N",
     "Rarc",
@@ -7325,6 +7343,9 @@
    "class": "BoreSinePole",
    "module": "pyleecan.machine.bore_sine_pole",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Bore"
+   ],
    "parameters": [
     "N",
     "k",
@@ -7341,6 +7362,9 @@
    "class": "BoreUD",
    "module": "pyleecan.machine.bore_ud",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Bore"
+   ],
    "parameters": [
     "line_list",
     "sym",
@@ -7355,6 +7379,9 @@
    "class": "Circle",
    "module": "pyleecan.geometry.circle",
    "package": "pyleecan.geometry",
+   "mothers": [
+    "Surface"
+   ],
    "parameters": [
     "radius",
     "center",
@@ -7369,6 +7396,9 @@
    "class": "CondType11",
    "module": "pyleecan.machine.cond_type11",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Conductor"
+   ],
    "parameters": [
     "Hwire",
     "Wwire",
@@ -7388,6 +7418,9 @@
    "class": "CondType12",
    "module": "pyleecan.machine.cond_type12",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Conductor"
+   ],
    "parameters": [
     "Wwire",
     "Wins_cond",
@@ -7404,6 +7437,9 @@
    "class": "CondType13",
    "module": "pyleecan.machine.cond_type13",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Conductor"
+   ],
    "parameters": [
     "Wwire",
     "Wins_cond",
@@ -7421,6 +7457,9 @@
    "class": "CondType21",
    "module": "pyleecan.machine.cond_type21",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Conductor"
+   ],
    "parameters": [
     "Hbar",
     "Wbar",
@@ -7435,6 +7474,9 @@
    "class": "CondType22",
    "module": "pyleecan.machine.cond_type22",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Conductor"
+   ],
    "parameters": [
     "Sbar",
     "cond_mat",
@@ -7447,6 +7489,7 @@
    "class": "Conductor",
    "module": "pyleecan.machine.conductor",
    "package": "pyleecan.machine",
+   "mothers": [],
    "parameters": [
     "cond_mat",
     "ins_mat"
@@ -7458,6 +7501,7 @@
    "class": "Convert",
    "module": "pyleecan.converter.convert",
    "package": "pyleecan.converter",
+   "mothers": [],
    "parameters": [
     "other_unit_dict",
     "other_dict",
@@ -7472,6 +7516,9 @@
    "class": "ConvertMC",
    "module": "pyleecan.converter.convert_mc",
    "package": "pyleecan.converter",
+   "mothers": [
+    "Convert"
+   ],
    "parameters": [
     "other_unit_dict",
     "other_dict",
@@ -7486,6 +7533,7 @@
    "class": "DXFImport",
    "module": "pyleecan.simulation.dxf_import",
    "package": "pyleecan.simulation",
+   "mothers": [],
    "parameters": [
     "file_path",
     "surf_dict",
@@ -7498,6 +7546,7 @@
    "class": "Data",
    "module": "pyleecan.scidatatool.data",
    "package": "pyleecan.scidatatool",
+   "mothers": [],
    "parameters": [
     "symbol",
     "name",
@@ -7511,6 +7560,9 @@
    "class": "Data1D",
    "module": "pyleecan.scidatatool.data_1d",
    "package": "pyleecan.scidatatool",
+   "mothers": [
+    "Data"
+   ],
    "parameters": [
     "values",
     "is_components",
@@ -7532,6 +7584,10 @@
    "class": "DataDual",
    "module": "pyleecan.scidatatool.data_dual",
    "package": "pyleecan.scidatatool",
+   "mothers": [
+    "DataND",
+    "Data"
+   ],
    "parameters": [
     "axes_dt",
     "values_dt",
@@ -7553,6 +7609,10 @@
    "class": "DataFreq",
    "module": "pyleecan.scidatatool.data_freq",
    "package": "pyleecan.scidatatool",
+   "mothers": [
+    "DataND",
+    "Data"
+   ],
    "parameters": [
     "axes",
     "FTparameters",
@@ -7570,6 +7630,7 @@
    "class": "DataKeeper",
    "module": "pyleecan.simulation.data_keeper",
    "package": "pyleecan.simulation",
+   "mothers": [],
    "parameters": [
     "name",
     "symbol",
@@ -7587,6 +7648,9 @@
    "class": "DataLinspace",
    "module": "pyleecan.scidatatool.data_linspace",
    "package": "pyleecan.scidatatool",
+   "mothers": [
+    "Data"
+   ],
    "parameters": [
     "initial",
     "final",
@@ -7608,6 +7672,9 @@
    "class": "DataND",
    "module": "pyleecan.scidatatool.data_nd",
    "package": "pyleecan.scidatatool",
+   "mothers": [
+    "Data"
+   ],
    "parameters": [
     "axes",
     "FTparameters",
@@ -7625,6 +7692,9 @@
    "class": "DataPattern",
    "module": "pyleecan.scidatatool.data_pattern",
    "package": "pyleecan.scidatatool",
+   "mothers": [
+    "Data"
+   ],
    "parameters": [
     "rebuild_indices",
     "unique_indices",
@@ -7646,6 +7716,10 @@
    "class": "DataTime",
    "module": "pyleecan.scidatatool.data_time",
    "package": "pyleecan.scidatatool",
+   "mothers": [
+    "DataND",
+    "Data"
+   ],
    "parameters": [
     "axes",
     "FTparameters",
@@ -7663,6 +7737,7 @@
    "class": "Drive",
    "module": "pyleecan.electrical.drive",
    "package": "pyleecan.electrical",
+   "mothers": [],
    "parameters": [
     "Umax",
     "Imax",
@@ -7675,6 +7750,9 @@
    "class": "DriveWave",
    "module": "pyleecan.electrical.drive_wave",
    "package": "pyleecan.electrical",
+   "mothers": [
+    "Drive"
+   ],
    "parameters": [
     "wave",
     "Umax",
@@ -7688,6 +7766,7 @@
    "class": "EEC",
    "module": "pyleecan.electrical.eec",
    "package": "pyleecan.electrical",
+   "mothers": [],
    "parameters": [
     "type_skin_effect",
     "OP",
@@ -7707,6 +7786,9 @@
    "class": "EEC_LSRPM",
    "module": "pyleecan.electrical.eec_lsrpm",
    "package": "pyleecan.electrical",
+   "mothers": [
+    "EEC"
+   ],
    "parameters": [
     "type_skin_effect",
     "OP",
@@ -7726,6 +7808,9 @@
    "class": "EEC_PMSM",
    "module": "pyleecan.electrical.eec_pmsm",
    "package": "pyleecan.electrical",
+   "mothers": [
+    "EEC"
+   ],
    "parameters": [
     "Ld",
     "Lq",
@@ -7751,6 +7836,9 @@
    "class": "EEC_SCIM",
    "module": "pyleecan.electrical.eec_scim",
    "package": "pyleecan.electrical",
+   "mothers": [
+    "EEC"
+   ],
    "parameters": [
     "Rfe",
     "L1",
@@ -7785,6 +7873,9 @@
    "class": "ElecLUTdq",
    "module": "pyleecan.electrical.elec_lut_dq",
    "package": "pyleecan.electrical",
+   "mothers": [
+    "Electrical"
+   ],
    "parameters": [
     "n_interp",
     "Id_min",
@@ -7815,6 +7906,7 @@
    "class": "Electrical",
    "module": "pyleecan.electrical.electrical",
    "package": "pyleecan.electrical",
+   "mothers": [],
    "parameters": [
     "eec",
     "logger_name",
@@ -7832,6 +7924,7 @@
    "class": "ElementMat",
    "module": "pyleecan.mesh.element_mat",
    "package": "pyleecan.mesh",
+   "mothers": [],
    "parameters": [
     "connectivity",
     "nb_element",
@@ -7848,6 +7941,7 @@
    "class": "Elmer",
    "module": "pyleecan.elmer.elmer",
    "package": "pyleecan.elmer",
+   "mothers": [],
    "parameters": [
     "logger_name"
    ],
@@ -7858,6 +7952,9 @@
    "class": "ElmerResults",
    "module": "pyleecan.elmer.elmer_results",
    "package": "pyleecan.elmer",
+   "mothers": [
+    "Elmer"
+   ],
    "parameters": [
     "data",
     "file",
@@ -7873,6 +7970,9 @@
    "class": "ElmerResultsVTU",
    "module": "pyleecan.elmer.elmer_results_vtu",
    "package": "pyleecan.elmer",
+   "mothers": [
+    "Elmer"
+   ],
    "parameters": [
     "label",
     "file_path",
@@ -7886,6 +7986,7 @@
    "class": "EndWinding",
    "module": "pyleecan.machine.end_winding",
    "package": "pyleecan.machine",
+   "mothers": [],
    "parameters": [
     "Lew_enforced"
    ],
@@ -7896,6 +7997,9 @@
    "class": "EndWindingCirc",
    "module": "pyleecan.machine.end_winding_circ",
    "package": "pyleecan.machine",
+   "mothers": [
+    "EndWinding"
+   ],
    "parameters": [
     "coil_pitch",
     "Lew_enforced"
@@ -7907,6 +8011,9 @@
    "class": "EndWindingRect",
    "module": "pyleecan.machine.end_winding_rect",
    "package": "pyleecan.machine",
+   "mothers": [
+    "EndWinding"
+   ],
    "parameters": [
     "coil_pitch",
     "lambda_length",
@@ -7920,6 +8027,9 @@
    "class": "FPGNSeg",
    "module": "pyleecan.mesh.fpgn_seg",
    "package": "pyleecan.mesh",
+   "mothers": [
+    "GaussPoint"
+   ],
    "parameters": [
     "nb_gauss_point"
    ],
@@ -7930,6 +8040,9 @@
    "class": "FPGNTri",
    "module": "pyleecan.mesh.fpgn_tri",
    "package": "pyleecan.mesh",
+   "mothers": [
+    "GaussPoint"
+   ],
    "parameters": [
     "nb_gauss_point"
    ],
@@ -7940,6 +8053,7 @@
    "class": "Force",
    "module": "pyleecan.force.force",
    "package": "pyleecan.force",
+   "mothers": [],
    "parameters": [
     "is_periodicity_t",
     "is_periodicity_a",
@@ -7955,6 +8069,9 @@
    "class": "ForceMT",
    "module": "pyleecan.force.force_mt",
    "package": "pyleecan.force",
+   "mothers": [
+    "Force"
+   ],
    "parameters": [
     "is_periodicity_t",
     "is_periodicity_a",
@@ -7970,6 +8087,9 @@
    "class": "ForceTensor",
    "module": "pyleecan.force.force_tensor",
    "package": "pyleecan.force",
+   "mothers": [
+    "Force"
+   ],
    "parameters": [
     "group",
     "tensor",
@@ -7987,6 +8107,7 @@
    "class": "Frame",
    "module": "pyleecan.machine.frame",
    "package": "pyleecan.machine",
+   "mothers": [],
    "parameters": [
     "Lfra",
     "Rint",
@@ -8000,6 +8121,9 @@
    "class": "FrameBar",
    "module": "pyleecan.machine.frame_bar",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Frame"
+   ],
    "parameters": [
     "Nbar",
     "wbar",
@@ -8015,6 +8139,7 @@
    "class": "GUIOption",
    "module": "pyleecan.gui_option.gui_option",
    "package": "pyleecan.gui_option",
+   "mothers": [],
    "parameters": [
     "unit"
    ],
@@ -8025,6 +8150,7 @@
    "class": "GaussPoint",
    "module": "pyleecan.mesh.gauss_point",
    "package": "pyleecan.mesh",
+   "mothers": [],
    "parameters": [],
    "renamed": {},
    "removed": []
@@ -8033,6 +8159,7 @@
    "class": "Hole",
    "module": "pyleecan.slot.hole",
    "package": "pyleecan.slot",
+   "mothers": [],
    "parameters": [
     "Zh",
     "mat_void",
@@ -8046,6 +8173,10 @@
    "class": "HoleM50",
    "module": "pyleecan.slot.hole_m50",
    "package": "pyleecan.slot",
+   "mothers": [
+    "HoleMag",
+    "Hole"
+   ],
    "parameters": [
     "H0",
     "W0",
@@ -8071,6 +8202,10 @@
    "class": "HoleM51",
    "module": "pyleecan.slot.hole_m51",
    "package": "pyleecan.slot",
+   "mothers": [
+    "HoleMag",
+    "Hole"
+   ],
    "parameters": [
     "H0",
     "H1",
@@ -8098,6 +8233,10 @@
    "class": "HoleM52",
    "module": "pyleecan.slot.hole_m52",
    "package": "pyleecan.slot",
+   "mothers": [
+    "HoleMag",
+    "Hole"
+   ],
    "parameters": [
     "H0",
     "W0",
@@ -8117,6 +8256,10 @@
    "class": "HoleM52R",
    "module": "pyleecan.slot.hole_m52r",
    "package": "pyleecan.slot",
+   "mothers": [
+    "HoleMag",
+    "Hole"
+   ],
    "parameters": [
     "H0",
     "W0",
@@ -8137,6 +8280,10 @@
    "class": "HoleM53",
    "module": "pyleecan.slot.hole_m53",
    "package": "pyleecan.slot",
+   "mothers": [
+    "HoleMag",
+    "Hole"
+   ],
    "parameters": [
     "H0",
     "H1",
@@ -8160,6 +8307,9 @@
    "class": "HoleM54",
    "module": "pyleecan.slot.hole_m54",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Hole"
+   ],
    "parameters": [
     "H0",
     "H1",
@@ -8177,6 +8327,10 @@
    "class": "HoleM57",
    "module": "pyleecan.slot.hole_m57",
    "package": "pyleecan.slot",
+   "mothers": [
+    "HoleMag",
+    "Hole"
+   ],
    "parameters": [
     "W0",
     "H1",
@@ -8199,6 +8353,10 @@
    "class": "HoleM58",
    "module": "pyleecan.slot.hole_m58",
    "package": "pyleecan.slot",
+   "mothers": [
+    "HoleMag",
+    "Hole"
+   ],
    "parameters": [
     "H0",
     "W0",
@@ -8221,6 +8379,10 @@
    "class": "HoleM60",
    "module": "pyleecan.slot.hole_m60",
    "package": "pyleecan.slot",
+   "mothers": [
+    "HoleMag",
+    "Hole"
+   ],
    "parameters": [
     "W0",
     "W1",
@@ -8242,6 +8404,10 @@
    "class": "HoleM61",
    "module": "pyleecan.slot.hole_m61",
    "package": "pyleecan.slot",
+   "mothers": [
+    "HoleMag",
+    "Hole"
+   ],
    "parameters": [
     "W0",
     "W1",
@@ -8266,6 +8432,10 @@
    "class": "HoleM62",
    "module": "pyleecan.slot.hole_m62",
    "package": "pyleecan.slot",
+   "mothers": [
+    "HoleMag",
+    "Hole"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -8284,6 +8454,10 @@
    "class": "HoleM63",
    "module": "pyleecan.slot.hole_m63",
    "package": "pyleecan.slot",
+   "mothers": [
+    "HoleMag",
+    "Hole"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -8302,6 +8476,10 @@
    "class": "HoleMLSRPM",
    "module": "pyleecan.slot.hole_m_lsrpm",
    "package": "pyleecan.slot",
+   "mothers": [
+    "HoleMag",
+    "Hole"
+   ],
    "parameters": [
     "H1",
     "W0",
@@ -8323,6 +8501,9 @@
    "class": "HoleMag",
    "module": "pyleecan.slot.hole_mag",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Hole"
+   ],
    "parameters": [
     "Zh",
     "mat_void",
@@ -8336,6 +8517,10 @@
    "class": "HoleUD",
    "module": "pyleecan.slot.hole_ud",
    "package": "pyleecan.slot",
+   "mothers": [
+    "HoleMag",
+    "Hole"
+   ],
    "parameters": [
     "surf_list",
     "magnet_dict",
@@ -8352,6 +8537,7 @@
    "class": "Import",
    "module": "pyleecan.import_data.import_",
    "package": "pyleecan.import_data",
+   "mothers": [],
    "parameters": [],
    "renamed": {},
    "removed": []
@@ -8360,6 +8546,7 @@
    "class": "ImportData",
    "module": "pyleecan.import_data.import_data",
    "package": "pyleecan.import_data",
+   "mothers": [],
    "parameters": [
     "axes",
     "field",
@@ -8376,6 +8563,10 @@
    "class": "ImportGenMatrixSin",
    "module": "pyleecan.import_data.import_gen_matrix_sin",
    "package": "pyleecan.import_data",
+   "mothers": [
+    "ImportMatrix",
+    "Import"
+   ],
    "parameters": [
     "sin_list",
     "is_transpose"
@@ -8387,6 +8578,10 @@
    "class": "ImportGenPWM",
    "module": "pyleecan.import_data.import_gen_pwm",
    "package": "pyleecan.import_data",
+   "mothers": [
+    "ImportMatrix",
+    "Import"
+   ],
    "parameters": [
     "fs",
     "duration",
@@ -8415,6 +8610,10 @@
    "class": "ImportGenToothSaw",
    "module": "pyleecan.import_data.import_gen_tooth_saw",
    "package": "pyleecan.import_data",
+   "mothers": [
+    "ImportMatrix",
+    "Import"
+   ],
    "parameters": [
     "type_signal",
     "f",
@@ -8431,6 +8630,10 @@
    "class": "ImportGenVectLin",
    "module": "pyleecan.import_data.import_gen_vect_lin",
    "package": "pyleecan.import_data",
+   "mothers": [
+    "ImportMatrix",
+    "Import"
+   ],
    "parameters": [
     "start",
     "stop",
@@ -8445,6 +8648,10 @@
    "class": "ImportGenVectSin",
    "module": "pyleecan.import_data.import_gen_vect_sin",
    "package": "pyleecan.import_data",
+   "mothers": [
+    "ImportMatrix",
+    "Import"
+   ],
    "parameters": [
     "f",
     "A",
@@ -8460,6 +8667,10 @@
    "class": "ImportMatlab",
    "module": "pyleecan.import_data.import_matlab",
    "package": "pyleecan.import_data",
+   "mothers": [
+    "ImportMatrix",
+    "Import"
+   ],
    "parameters": [
     "file_path",
     "var_name",
@@ -8472,6 +8683,9 @@
    "class": "ImportMatrix",
    "module": "pyleecan.import_data.import_matrix",
    "package": "pyleecan.import_data",
+   "mothers": [
+    "Import"
+   ],
    "parameters": [
     "is_transpose"
    ],
@@ -8482,6 +8696,10 @@
    "class": "ImportMatrixVal",
    "module": "pyleecan.import_data.import_matrix_val",
    "package": "pyleecan.import_data",
+   "mothers": [
+    "ImportMatrix",
+    "Import"
+   ],
    "parameters": [
     "value",
     "is_transpose"
@@ -8493,6 +8711,10 @@
    "class": "ImportMatrixXls",
    "module": "pyleecan.import_data.import_matrix_xls",
    "package": "pyleecan.import_data",
+   "mothers": [
+    "ImportMatrix",
+    "Import"
+   ],
    "parameters": [
     "file_path",
     "sheet",
@@ -8509,6 +8731,9 @@
    "class": "ImportMeshMat",
    "module": "pyleecan.import_data.import_mesh_mat",
    "package": "pyleecan.import_data",
+   "mothers": [
+    "Import"
+   ],
    "parameters": [
     "file_path"
    ],
@@ -8519,6 +8744,9 @@
    "class": "ImportMeshUnv",
    "module": "pyleecan.import_data.import_mesh_unv",
    "package": "pyleecan.import_data",
+   "mothers": [
+    "Import"
+   ],
    "parameters": [
     "file_path"
    ],
@@ -8529,6 +8757,7 @@
    "class": "ImportVectorField",
    "module": "pyleecan.import_data.import_vector_field",
    "package": "pyleecan.import_data",
+   "mothers": [],
    "parameters": [
     "components",
     "name",
@@ -8541,6 +8770,7 @@
    "class": "Input",
    "module": "pyleecan.simulation.input",
    "package": "pyleecan.simulation",
+   "mothers": [],
    "parameters": [
     "time",
     "angle",
@@ -8557,6 +8787,10 @@
    "class": "InputCurrent",
    "module": "pyleecan.simulation.input_current",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "InputVoltage",
+    "Input"
+   ],
    "parameters": [
     "Is",
     "Ir",
@@ -8584,6 +8818,11 @@
    "class": "InputFlux",
    "module": "pyleecan.simulation.input_flux",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "InputCurrent",
+    "InputVoltage",
+    "Input"
+   ],
    "parameters": [
     "per_a",
     "per_t",
@@ -8619,6 +8858,9 @@
    "class": "InputForce",
    "module": "pyleecan.simulation.input_force",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "Input"
+   ],
    "parameters": [
     "P",
     "time",
@@ -8636,6 +8878,9 @@
    "class": "InputVoltage",
    "module": "pyleecan.simulation.input_voltage",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "Input"
+   ],
    "parameters": [
     "rot_dir",
     "angle_rotor_initial",
@@ -8660,6 +8905,10 @@
    "class": "LUT",
    "module": "pyleecan.output.lut",
    "package": "pyleecan.output",
+   "mothers": [
+    "XOutput",
+    "Output"
+   ],
    "parameters": [
     "paramexplorer_list",
     "output_list",
@@ -8685,6 +8934,11 @@
    "class": "LUTdq",
    "module": "pyleecan.output.lut_dq",
    "package": "pyleecan.output",
+   "mothers": [
+    "LUT",
+    "XOutput",
+    "Output"
+   ],
    "parameters": [
     "Phi_dqh_mean",
     "Phi_dqh_mag",
@@ -8712,6 +8966,11 @@
    "class": "LUTslip",
    "module": "pyleecan.output.lut_slip",
    "package": "pyleecan.output",
+   "mothers": [
+    "LUT",
+    "XOutput",
+    "Output"
+   ],
    "parameters": [
     "paramexplorer_list",
     "output_list",
@@ -8737,6 +8996,9 @@
    "class": "LamH",
    "module": "pyleecan.machine.lam_h",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Lamination"
+   ],
    "parameters": [
     "L1",
     "mat_type",
@@ -8760,6 +9022,10 @@
    "class": "LamHole",
    "module": "pyleecan.machine.lam_hole",
    "package": "pyleecan.machine",
+   "mothers": [
+    "LamH",
+    "Lamination"
+   ],
    "parameters": [
     "hole",
     "L1",
@@ -8784,6 +9050,10 @@
    "class": "LamHoleNS",
    "module": "pyleecan.machine.lam_hole_ns",
    "package": "pyleecan.machine",
+   "mothers": [
+    "LamH",
+    "Lamination"
+   ],
    "parameters": [
     "hole_north",
     "hole_south",
@@ -8809,6 +9079,9 @@
    "class": "LamSlot",
    "module": "pyleecan.machine.lam_slot",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Lamination"
+   ],
    "parameters": [
     "slot",
     "L1",
@@ -8833,6 +9106,10 @@
    "class": "LamSlotM",
    "module": "pyleecan.machine.lam_slot_m",
    "package": "pyleecan.machine",
+   "mothers": [
+    "LamSlot",
+    "Lamination"
+   ],
    "parameters": [
     "mur_lin_matrix",
     "Brm20_matrix",
@@ -8859,6 +9136,11 @@
    "class": "LamSlotMag",
    "module": "pyleecan.machine.lam_slot_mag",
    "package": "pyleecan.machine",
+   "mothers": [
+    "LamSlotM",
+    "LamSlot",
+    "Lamination"
+   ],
    "parameters": [
     "magnet",
     "mur_lin_matrix",
@@ -8886,6 +9168,11 @@
    "class": "LamSlotMagNS",
    "module": "pyleecan.machine.lam_slot_mag_ns",
    "package": "pyleecan.machine",
+   "mothers": [
+    "LamSlotM",
+    "LamSlot",
+    "Lamination"
+   ],
    "parameters": [
     "magnet_north",
     "magnet_south",
@@ -8915,6 +9202,9 @@
    "class": "LamSlotMulti",
    "module": "pyleecan.machine.lam_slot_multi",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Lamination"
+   ],
    "parameters": [
     "slot_list",
     "alpha",
@@ -8941,6 +9231,10 @@
    "class": "LamSlotMultiWind",
    "module": "pyleecan.machine.lam_slot_multi_wind",
    "package": "pyleecan.machine",
+   "mothers": [
+    "LamSlotMulti",
+    "Lamination"
+   ],
    "parameters": [
     "Ksfill",
     "winding",
@@ -8969,6 +9263,10 @@
    "class": "LamSlotWind",
    "module": "pyleecan.machine.lam_slot_wind",
    "package": "pyleecan.machine",
+   "mothers": [
+    "LamSlot",
+    "Lamination"
+   ],
    "parameters": [
     "Ksfill",
     "winding",
@@ -8995,6 +9293,11 @@
    "class": "LamSquirrelCage",
    "module": "pyleecan.machine.lam_squirrel_cage",
    "package": "pyleecan.machine",
+   "mothers": [
+    "LamSlotWind",
+    "LamSlot",
+    "Lamination"
+   ],
    "parameters": [
     "Hscr",
     "Lscr",
@@ -9024,6 +9327,12 @@
    "class": "LamSquirrelCageMag",
    "module": "pyleecan.machine.lam_squirrel_cage_mag",
    "package": "pyleecan.machine",
+   "mothers": [
+    "LamSquirrelCage",
+    "LamSlotWind",
+    "LamSlot",
+    "Lamination"
+   ],
    "parameters": [
     "hole",
     "Hscr",
@@ -9054,6 +9363,7 @@
    "class": "Lamination",
    "module": "pyleecan.machine.lamination",
    "package": "pyleecan.machine",
+   "mothers": [],
    "parameters": [
     "L1",
     "mat_type",
@@ -9077,6 +9387,7 @@
    "class": "Line",
    "module": "pyleecan.geometry.line",
    "package": "pyleecan.geometry",
+   "mothers": [],
    "parameters": [
     "prop_dict"
    ],
@@ -9087,6 +9398,7 @@
    "class": "Loss",
    "module": "pyleecan.loss.loss",
    "package": "pyleecan.loss",
+   "mothers": [],
    "parameters": [
     "logger_name",
     "model_dict",
@@ -9102,6 +9414,9 @@
    "class": "LossFEA",
    "module": "pyleecan.loss.loss_fea",
    "package": "pyleecan.loss",
+   "mothers": [
+    "Loss"
+   ],
    "parameters": [
     "k_ed_enforced",
     "k_hy_enforced",
@@ -9128,6 +9443,7 @@
    "class": "LossModel",
    "module": "pyleecan.loss.loss_model",
    "package": "pyleecan.loss",
+   "mothers": [],
    "parameters": [
     "name",
     "group",
@@ -9140,6 +9456,9 @@
    "class": "LossModelBertotti",
    "module": "pyleecan.loss.loss_model_bertotti",
    "package": "pyleecan.loss",
+   "mothers": [
+    "LossModel"
+   ],
    "parameters": [
     "k_hy",
     "k_ed",
@@ -9157,6 +9476,9 @@
    "class": "LossModelJoule",
    "module": "pyleecan.loss.loss_model_joule",
    "package": "pyleecan.loss",
+   "mothers": [
+    "LossModel"
+   ],
    "parameters": [
     "type_skin_effect",
     "name",
@@ -9170,6 +9492,9 @@
    "class": "LossModelMagnet",
    "module": "pyleecan.loss.loss_model_magnet",
    "package": "pyleecan.loss",
+   "mothers": [
+    "LossModel"
+   ],
    "parameters": [
     "name",
     "group",
@@ -9182,6 +9507,9 @@
    "class": "LossModelProximity",
    "module": "pyleecan.loss.loss_model_proximity",
    "package": "pyleecan.loss",
+   "mothers": [
+    "LossModel"
+   ],
    "parameters": [
     "k_p",
     "name",
@@ -9195,6 +9523,9 @@
    "class": "LossModelSteinmetz",
    "module": "pyleecan.loss.loss_model_steinmetz",
    "package": "pyleecan.loss",
+   "mothers": [
+    "LossModel"
+   ],
    "parameters": [
     "k_hy",
     "k_ed",
@@ -9212,6 +9543,9 @@
    "class": "LossModelWindagePyrhonen",
    "module": "pyleecan.loss.loss_model_windage_pyrhonen",
    "package": "pyleecan.loss",
+   "mothers": [
+    "LossModel"
+   ],
    "parameters": [
     "name",
     "group",
@@ -9224,6 +9558,9 @@
    "class": "LossModelWinding",
    "module": "pyleecan.loss.loss_model_winding",
    "package": "pyleecan.loss",
+   "mothers": [
+    "LossModel"
+   ],
    "parameters": [
     "type_skin_effect",
     "name",
@@ -9237,6 +9574,7 @@
    "class": "Machine",
    "module": "pyleecan.machine.machine",
    "package": "pyleecan.machine",
+   "mothers": [],
    "parameters": [
     "frame",
     "shaft",
@@ -9252,6 +9590,9 @@
    "class": "MachineAsync",
    "module": "pyleecan.machine.machine_async",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Machine"
+   ],
    "parameters": [
     "frame",
     "shaft",
@@ -9267,6 +9608,10 @@
    "class": "MachineDFIM",
    "module": "pyleecan.machine.machine_dfim",
    "package": "pyleecan.machine",
+   "mothers": [
+    "MachineAsync",
+    "Machine"
+   ],
    "parameters": [
     "rotor",
     "stator",
@@ -9284,6 +9629,10 @@
    "class": "MachineIPMSM",
    "module": "pyleecan.machine.machine_ipmsm",
    "package": "pyleecan.machine",
+   "mothers": [
+    "MachineSync",
+    "Machine"
+   ],
    "parameters": [
     "rotor",
     "stator",
@@ -9301,6 +9650,10 @@
    "class": "MachineLSPM",
    "module": "pyleecan.machine.machine_lspm",
    "package": "pyleecan.machine",
+   "mothers": [
+    "MachineSync",
+    "Machine"
+   ],
    "parameters": [
     "rotor",
     "stator",
@@ -9318,6 +9671,11 @@
    "class": "MachineSCIM",
    "module": "pyleecan.machine.machine_scim",
    "package": "pyleecan.machine",
+   "mothers": [
+    "MachineDFIM",
+    "MachineAsync",
+    "Machine"
+   ],
    "parameters": [
     "rotor",
     "stator",
@@ -9335,6 +9693,10 @@
    "class": "MachineSIPMSM",
    "module": "pyleecan.machine.machine_sipmsm",
    "package": "pyleecan.machine",
+   "mothers": [
+    "MachineSync",
+    "Machine"
+   ],
    "parameters": [
     "rotor",
     "stator",
@@ -9352,6 +9714,10 @@
    "class": "MachineSRM",
    "module": "pyleecan.machine.machine_srm",
    "package": "pyleecan.machine",
+   "mothers": [
+    "MachineSync",
+    "Machine"
+   ],
    "parameters": [
     "rotor",
     "stator",
@@ -9369,6 +9735,10 @@
    "class": "MachineSyRM",
    "module": "pyleecan.machine.machine_syrm",
    "package": "pyleecan.machine",
+   "mothers": [
+    "MachineSync",
+    "Machine"
+   ],
    "parameters": [
     "rotor",
     "stator",
@@ -9386,6 +9756,9 @@
    "class": "MachineSync",
    "module": "pyleecan.machine.machine_sync",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Machine"
+   ],
    "parameters": [
     "frame",
     "shaft",
@@ -9401,6 +9774,9 @@
    "class": "MachineUD",
    "module": "pyleecan.machine.machine_ud",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Machine"
+   ],
    "parameters": [
     "lam_list",
     "is_sync",
@@ -9418,6 +9794,10 @@
    "class": "MachineWRSM",
    "module": "pyleecan.machine.machine_wrsm",
    "package": "pyleecan.machine",
+   "mothers": [
+    "MachineSync",
+    "Machine"
+   ],
    "parameters": [
     "rotor",
     "stator",
@@ -9435,6 +9815,9 @@
    "class": "MagElmer",
    "module": "pyleecan.magnetics.mag_elmer",
    "package": "pyleecan.magnetics",
+   "mothers": [
+    "Magnetics"
+   ],
    "parameters": [
     "Kmesh_fineness",
     "Kgeo_fineness",
@@ -9476,6 +9859,9 @@
    "class": "MagFEMM",
    "module": "pyleecan.magnetics.mag_femm",
    "package": "pyleecan.magnetics",
+   "mothers": [
+    "Magnetics"
+   ],
    "parameters": [
     "Kmesh_fineness",
     "Kgeo_fineness",
@@ -9523,6 +9909,7 @@
    "class": "Magnet",
    "module": "pyleecan.machine.magnet",
    "package": "pyleecan.machine",
+   "mothers": [],
    "parameters": [
     "mat_type",
     "type_magnetization",
@@ -9536,6 +9923,7 @@
    "class": "Magnetics",
    "module": "pyleecan.magnetics.magnetics",
    "package": "pyleecan.magnetics",
+   "mothers": [],
    "parameters": [
     "is_remove_slotS",
     "is_remove_slotR",
@@ -9566,6 +9954,7 @@
    "class": "MatEconomical",
    "module": "pyleecan.material.mat_economical",
    "package": "pyleecan.material",
+   "mothers": [],
    "parameters": [
     "cost_unit",
     "unit_name"
@@ -9577,6 +9966,7 @@
    "class": "MatElectrical",
    "module": "pyleecan.material.mat_electrical",
    "package": "pyleecan.material",
+   "mothers": [],
    "parameters": [
     "rho",
     "epsr",
@@ -9589,6 +9979,7 @@
    "class": "MatHT",
    "module": "pyleecan.material.mat_ht",
    "package": "pyleecan.material",
+   "mothers": [],
    "parameters": [
     "lambda_x",
     "lambda_y",
@@ -9603,6 +9994,7 @@
    "class": "MatMagnetics",
    "module": "pyleecan.material.mat_magnetics",
    "package": "pyleecan.material",
+   "mothers": [],
    "parameters": [
     "mur_lin",
     "Brm20",
@@ -9620,6 +10012,7 @@
    "class": "MatStructural",
    "module": "pyleecan.material.mat_structural",
    "package": "pyleecan.material",
+   "mothers": [],
    "parameters": [
     "rho",
     "Ex",
@@ -9639,6 +10032,7 @@
    "class": "Material",
    "module": "pyleecan.material.material",
    "package": "pyleecan.material",
+   "mothers": [],
    "parameters": [
     "name",
     "is_isotropic",
@@ -9657,6 +10051,7 @@
    "class": "Mesh",
    "module": "pyleecan.mesh.mesh",
    "package": "pyleecan.mesh",
+   "mothers": [],
    "parameters": [
     "dimension"
    ],
@@ -9667,6 +10062,9 @@
    "class": "MeshMat",
    "module": "pyleecan.mesh.mesh_mat",
    "package": "pyleecan.mesh",
+   "mothers": [
+    "Mesh"
+   ],
    "parameters": [
     "element_dict",
     "node",
@@ -9684,6 +10082,7 @@
    "class": "MeshSolution",
    "module": "pyleecan.mesh.mesh_solution",
    "package": "pyleecan.mesh",
+   "mothers": [],
    "parameters": [
     "label",
     "mesh",
@@ -9699,6 +10098,9 @@
    "class": "MeshVTK",
    "module": "pyleecan.mesh.mesh_vtk",
    "package": "pyleecan.mesh",
+   "mothers": [
+    "Mesh"
+   ],
    "parameters": [
     "mesh",
     "is_pyvista_mesh",
@@ -9719,6 +10121,10 @@
    "class": "Mode",
    "module": "pyleecan.structural.mode",
    "package": "pyleecan.structural",
+   "mothers": [
+    "SolutionMat",
+    "Solution"
+   ],
    "parameters": [
     "nat_freq",
     "order_circ",
@@ -9739,6 +10145,7 @@
    "class": "ModelBH",
    "module": "pyleecan.material.model_bh",
    "package": "pyleecan.material",
+   "mothers": [],
    "parameters": [
     "Bmax",
     "Hmax",
@@ -9751,6 +10158,9 @@
    "class": "ModelBH_Langevin",
    "module": "pyleecan.material.model_bh_langevin",
    "package": "pyleecan.material",
+   "mothers": [
+    "ModelBH"
+   ],
    "parameters": [
     "Bs",
     "a",
@@ -9767,6 +10177,9 @@
    "class": "ModelBH_arctangent",
    "module": "pyleecan.material.model_bh_arctangent",
    "package": "pyleecan.material",
+   "mothers": [
+    "ModelBH"
+   ],
    "parameters": [
     "k",
     "mu_a",
@@ -9781,6 +10194,7 @@
    "class": "ModelBH_exponential",
    "module": "pyleecan.material.model_bh_exponential",
    "package": "pyleecan.material",
+   "mothers": [],
    "parameters": [
     "Bs",
     "mu_a"
@@ -9792,6 +10206,9 @@
    "class": "ModelBH_linear_sat",
    "module": "pyleecan.material.model_bh_linear_sat",
    "package": "pyleecan.material",
+   "mothers": [
+    "ModelBH"
+   ],
    "parameters": [
     "Bs",
     "mu_a",
@@ -9808,6 +10225,7 @@
    "class": "NodeMat",
    "module": "pyleecan.mesh.node_mat",
    "package": "pyleecan.mesh",
+   "mothers": [],
    "parameters": [
     "coordinate",
     "nb_node",
@@ -9821,6 +10239,9 @@
    "class": "NormAffine",
    "module": "pyleecan.scidatatool.norm_affine",
    "package": "pyleecan.scidatatool",
+   "mothers": [
+    "Normalization"
+   ],
    "parameters": [
     "slope",
     "offset",
@@ -9833,6 +10254,9 @@
    "class": "NormFunc",
    "module": "pyleecan.scidatatool.norm_func",
    "package": "pyleecan.scidatatool",
+   "mothers": [
+    "Normalization"
+   ],
    "parameters": [
     "function",
     "unit"
@@ -9844,6 +10268,9 @@
    "class": "NormIndices",
    "module": "pyleecan.scidatatool.norm_indices",
    "package": "pyleecan.scidatatool",
+   "mothers": [
+    "Normalization"
+   ],
    "parameters": [
     "unit"
    ],
@@ -9854,6 +10281,9 @@
    "class": "NormRef",
    "module": "pyleecan.scidatatool.norm_ref",
    "package": "pyleecan.scidatatool",
+   "mothers": [
+    "Normalization"
+   ],
    "parameters": [
     "ref",
     "unit"
@@ -9865,6 +10295,9 @@
    "class": "NormVector",
    "module": "pyleecan.scidatatool.norm_vector",
    "package": "pyleecan.scidatatool",
+   "mothers": [
+    "Normalization"
+   ],
    "parameters": [
     "vector",
     "unit"
@@ -9876,6 +10309,7 @@
    "class": "Normalization",
    "module": "pyleecan.scidatatool.normalization",
    "package": "pyleecan.scidatatool",
+   "mothers": [],
    "parameters": [
     "unit"
    ],
@@ -9886,6 +10320,7 @@
    "class": "Notch",
    "module": "pyleecan.machine.notch",
    "package": "pyleecan.machine",
+   "mothers": [],
    "parameters": [
     "key_mat"
    ],
@@ -9896,6 +10331,9 @@
    "class": "NotchEvenDist",
    "module": "pyleecan.machine.notch_even_dist",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Notch"
+   ],
    "parameters": [
     "alpha",
     "notch_shape",
@@ -9908,6 +10346,7 @@
    "class": "OP",
    "module": "pyleecan.simulation.op",
    "package": "pyleecan.simulation",
+   "mothers": [],
    "parameters": [
     "N0",
     "felec",
@@ -9923,6 +10362,7 @@
    "class": "OPMatrix",
    "module": "pyleecan.simulation.op_matrix",
    "package": "pyleecan.simulation",
+   "mothers": [],
    "parameters": [
     "N0",
     "Id_ref",
@@ -9943,6 +10383,9 @@
    "class": "OPdq",
    "module": "pyleecan.simulation.op_dq",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "OP"
+   ],
    "parameters": [
     "Id_ref",
     "Iq_ref",
@@ -9962,6 +10405,10 @@
    "class": "OPdqf",
    "module": "pyleecan.simulation.op_dqf",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "OPdq",
+    "OP"
+   ],
    "parameters": [
     "If_ref",
     "Id_ref",
@@ -9982,6 +10429,9 @@
    "class": "OPslip",
    "module": "pyleecan.simulation.op_slip",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "OP"
+   ],
    "parameters": [
     "I0_ref",
     "IPhi0_ref",
@@ -10002,6 +10452,9 @@
    "class": "OptiBayesAlg",
    "module": "pyleecan.optimization.opti_bayes_alg",
    "package": "pyleecan.optimization",
+   "mothers": [
+    "OptiSolver"
+   ],
    "parameters": [
     "nb_iter",
     "nb_start",
@@ -10019,6 +10472,10 @@
    "class": "OptiBayesAlgSmoot",
    "module": "pyleecan.optimization.opti_bayes_alg_smoot",
    "package": "pyleecan.optimization",
+   "mothers": [
+    "OptiBayesAlg",
+    "OptiSolver"
+   ],
    "parameters": [
     "size_pop",
     "nb_gen",
@@ -10038,6 +10495,9 @@
    "class": "OptiConstraint",
    "module": "pyleecan.optimization.opti_constraint",
    "package": "pyleecan.optimization",
+   "mothers": [
+    "DataKeeper"
+   ],
    "parameters": [
     "type_const",
     "value",
@@ -10057,6 +10517,9 @@
    "class": "OptiDesignVar",
    "module": "pyleecan.optimization.opti_design_var",
    "package": "pyleecan.optimization",
+   "mothers": [
+    "ParamExplorer"
+   ],
    "parameters": [
     "space",
     "get_value",
@@ -10073,6 +10536,10 @@
    "class": "OptiDesignVarInterval",
    "module": "pyleecan.optimization.opti_design_var_interval",
    "package": "pyleecan.optimization",
+   "mothers": [
+    "OptiDesignVar",
+    "ParamExplorer"
+   ],
    "parameters": [
     "space",
     "get_value",
@@ -10089,6 +10556,10 @@
    "class": "OptiDesignVarSet",
    "module": "pyleecan.optimization.opti_design_var_set",
    "package": "pyleecan.optimization",
+   "mothers": [
+    "OptiDesignVar",
+    "ParamExplorer"
+   ],
    "parameters": [
     "space",
     "get_value",
@@ -10105,6 +10576,9 @@
    "class": "OptiGenAlg",
    "module": "pyleecan.optimization.opti_gen_alg",
    "package": "pyleecan.optimization",
+   "mothers": [
+    "OptiSolver"
+   ],
    "parameters": [
     "selector",
     "crossover",
@@ -10125,6 +10599,10 @@
    "class": "OptiGenAlgNsga2Deap",
    "module": "pyleecan.optimization.opti_gen_alg_nsga2_deap",
    "package": "pyleecan.optimization",
+   "mothers": [
+    "OptiGenAlg",
+    "OptiSolver"
+   ],
    "parameters": [
     "toolbox",
     "selector",
@@ -10146,6 +10624,9 @@
    "class": "OptiObjective",
    "module": "pyleecan.optimization.opti_objective",
    "package": "pyleecan.optimization",
+   "mothers": [
+    "DataKeeper"
+   ],
    "parameters": [
     "name",
     "symbol",
@@ -10163,6 +10644,7 @@
    "class": "OptiProblem",
    "module": "pyleecan.optimization.opti_problem",
    "package": "pyleecan.optimization",
+   "mothers": [],
    "parameters": [
     "simu",
     "design_var",
@@ -10179,6 +10661,7 @@
    "class": "OptiSolver",
    "module": "pyleecan.optimization.opti_solver",
    "package": "pyleecan.optimization",
+   "mothers": [],
    "parameters": [
     "problem",
     "xoutput",
@@ -10192,6 +10675,7 @@
    "class": "OutElec",
    "module": "pyleecan.output.out_elec",
    "package": "pyleecan.output",
+   "mothers": [],
    "parameters": [
     "axes_dict",
     "Is",
@@ -10220,6 +10704,7 @@
    "class": "OutForce",
    "module": "pyleecan.output.out_force",
    "package": "pyleecan.output",
+   "mothers": [],
    "parameters": [
     "axes_dict",
     "AGSF",
@@ -10234,6 +10719,7 @@
    "class": "OutGeo",
    "module": "pyleecan.output.out_geo",
    "package": "pyleecan.output",
+   "mothers": [],
    "parameters": [
     "stator",
     "rotor",
@@ -10259,6 +10745,7 @@
    "class": "OutGeoLam",
    "module": "pyleecan.output.out_geo_lam",
    "package": "pyleecan.output",
+   "mothers": [],
    "parameters": [
     "name_phase",
     "BH_curve",
@@ -10278,6 +10765,7 @@
    "class": "OutInternal",
    "module": "pyleecan.output.out_internal",
    "package": "pyleecan.output",
+   "mothers": [],
    "parameters": [],
    "renamed": {},
    "removed": []
@@ -10286,6 +10774,7 @@
    "class": "OutLoss",
    "module": "pyleecan.output.out_loss",
    "package": "pyleecan.output",
+   "mothers": [],
    "parameters": [
     "axes_dict",
     "loss_dict",
@@ -10303,6 +10792,7 @@
    "class": "OutLossModel",
    "module": "pyleecan.output.out_loss_model",
    "package": "pyleecan.output",
+   "mothers": [],
    "parameters": [
     "name",
     "loss_density",
@@ -10319,6 +10809,7 @@
    "class": "OutMag",
    "module": "pyleecan.output.out_mag",
    "package": "pyleecan.output",
+   "mothers": [],
    "parameters": [
     "axes_dict",
     "B",
@@ -10346,6 +10837,9 @@
    "class": "OutMagElmer",
    "module": "pyleecan.output.out_mag_elmer",
    "package": "pyleecan.output",
+   "mothers": [
+    "OutInternal"
+   ],
    "parameters": [
     "FEA_dict"
    ],
@@ -10356,6 +10850,9 @@
    "class": "OutMagFEMM",
    "module": "pyleecan.output.out_mag_femm",
    "package": "pyleecan.output",
+   "mothers": [
+    "OutInternal"
+   ],
    "parameters": [
     "FEMM_dict",
     "handler_list"
@@ -10367,6 +10864,7 @@
    "class": "OutPost",
    "module": "pyleecan.output.out_post",
    "package": "pyleecan.output",
+   "mothers": [],
    "parameters": [
     "legend_name",
     "line_color"
@@ -10378,6 +10876,7 @@
    "class": "OutStruct",
    "module": "pyleecan.output.out_struct",
    "package": "pyleecan.output",
+   "mothers": [],
    "parameters": [
     "axes_dict",
     "logger_name",
@@ -10391,6 +10890,7 @@
    "class": "Output",
    "module": "pyleecan.output.output",
    "package": "pyleecan.output",
+   "mothers": [],
    "parameters": [
     "simu",
     "path_result",
@@ -10410,6 +10910,7 @@
    "class": "ParamExplorer",
    "module": "pyleecan.simulation.param_explorer",
    "package": "pyleecan.simulation",
+   "mothers": [],
    "parameters": [
     "name",
     "symbol",
@@ -10424,6 +10925,9 @@
    "class": "ParamExplorerInterval",
    "module": "pyleecan.simulation.param_explorer_interval",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "ParamExplorer"
+   ],
    "parameters": [
     "min_value",
     "max_value",
@@ -10443,6 +10947,9 @@
    "class": "ParamExplorerSet",
    "module": "pyleecan.simulation.param_explorer_set",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "ParamExplorer"
+   ],
    "parameters": [
     "value",
     "name",
@@ -10458,6 +10965,9 @@
    "class": "PolarArc",
    "module": "pyleecan.geometry.polar_arc",
    "package": "pyleecan.geometry",
+   "mothers": [
+    "Surface"
+   ],
    "parameters": [
     "angle",
     "height",
@@ -10471,6 +10981,7 @@
    "class": "Post",
    "module": "pyleecan.post.post",
    "package": "pyleecan.post",
+   "mothers": [],
    "parameters": [],
    "renamed": {},
    "removed": []
@@ -10479,6 +10990,9 @@
    "class": "PostFunction",
    "module": "pyleecan.post.post_function",
    "package": "pyleecan.post",
+   "mothers": [
+    "Post"
+   ],
    "parameters": [
     "run"
    ],
@@ -10489,6 +11003,10 @@
    "class": "PostLUT",
    "module": "pyleecan.post.post_lut",
    "package": "pyleecan.post",
+   "mothers": [
+    "PostMethod",
+    "Post"
+   ],
    "parameters": [
     "is_save_LUT",
     "file_name"
@@ -10500,6 +11018,9 @@
    "class": "PostMethod",
    "module": "pyleecan.post.post_method",
    "package": "pyleecan.post",
+   "mothers": [
+    "Post"
+   ],
    "parameters": [],
    "renamed": {},
    "removed": []
@@ -10508,6 +11029,10 @@
    "class": "PostPlot",
    "module": "pyleecan.post.post_plot",
    "package": "pyleecan.post",
+   "mothers": [
+    "PostMethod",
+    "Post"
+   ],
    "parameters": [
     "method",
     "name",
@@ -10523,6 +11048,7 @@
    "class": "RefElement",
    "module": "pyleecan.mesh.ref_element",
    "package": "pyleecan.mesh",
+   "mothers": [],
    "parameters": [
     "epsilon"
    ],
@@ -10533,6 +11059,9 @@
    "class": "RefLine3",
    "module": "pyleecan.mesh.ref_line3",
    "package": "pyleecan.mesh",
+   "mothers": [
+    "RefElement"
+   ],
    "parameters": [
     "epsilon"
    ],
@@ -10543,6 +11072,9 @@
    "class": "RefQuad4",
    "module": "pyleecan.mesh.ref_quad4",
    "package": "pyleecan.mesh",
+   "mothers": [
+    "RefElement"
+   ],
    "parameters": [
     "epsilon"
    ],
@@ -10553,6 +11085,9 @@
    "class": "RefQuad9",
    "module": "pyleecan.mesh.ref_quad9",
    "package": "pyleecan.mesh",
+   "mothers": [
+    "RefElement"
+   ],
    "parameters": [
     "epsilon"
    ],
@@ -10563,6 +11098,9 @@
    "class": "RefSegmentP1",
    "module": "pyleecan.mesh.ref_segment_p1",
    "package": "pyleecan.mesh",
+   "mothers": [
+    "RefElement"
+   ],
    "parameters": [
     "epsilon"
    ],
@@ -10573,6 +11111,9 @@
    "class": "RefTriangle3",
    "module": "pyleecan.mesh.ref_triangle3",
    "package": "pyleecan.mesh",
+   "mothers": [
+    "RefElement"
+   ],
    "parameters": [
     "epsilon"
    ],
@@ -10583,6 +11124,9 @@
    "class": "RefTriangle6",
    "module": "pyleecan.mesh.ref_triangle6",
    "package": "pyleecan.mesh",
+   "mothers": [
+    "RefElement"
+   ],
    "parameters": [
     "epsilon"
    ],
@@ -10593,6 +11137,7 @@
    "class": "RequestedAxis",
    "module": "pyleecan.scidatatool.requested_axis",
    "package": "pyleecan.scidatatool",
+   "mothers": [],
    "parameters": [
     "name",
     "corr_name",
@@ -10619,6 +11164,7 @@
    "class": "Rule",
    "module": "pyleecan.converter.rule",
    "package": "pyleecan.converter",
+   "mothers": [],
    "parameters": [
     "unit_type"
    ],
@@ -10629,6 +11175,9 @@
    "class": "RuleComplex",
    "module": "pyleecan.converter.rule_complex",
    "package": "pyleecan.converter",
+   "mothers": [
+    "Rule"
+   ],
    "parameters": [
     "fct_name",
     "folder",
@@ -10642,6 +11191,9 @@
    "class": "RuleEquation",
    "module": "pyleecan.converter.rule_equation",
    "package": "pyleecan.converter",
+   "mothers": [
+    "Rule"
+   ],
    "parameters": [
     "param",
     "equation",
@@ -10655,6 +11207,9 @@
    "class": "RuleSimple",
    "module": "pyleecan.converter.rule_simple",
    "package": "pyleecan.converter",
+   "mothers": [
+    "Rule"
+   ],
    "parameters": [
     "other_key_list",
     "P_obj_path",
@@ -10669,6 +11224,7 @@
    "class": "ScalarProduct",
    "module": "pyleecan.mesh.scalar_product",
    "package": "pyleecan.mesh",
+   "mothers": [],
    "parameters": [],
    "renamed": {},
    "removed": []
@@ -10677,6 +11233,9 @@
    "class": "ScalarProductL2",
    "module": "pyleecan.mesh.scalar_product_l2",
    "package": "pyleecan.mesh",
+   "mothers": [
+    "ScalarProduct"
+   ],
    "parameters": [],
    "renamed": {},
    "removed": []
@@ -10685,6 +11244,9 @@
    "class": "Section",
    "module": "pyleecan.elmer.section",
    "package": "pyleecan.elmer",
+   "mothers": [
+    "Elmer"
+   ],
    "parameters": [
     "section",
     "id",
@@ -10703,6 +11265,9 @@
    "class": "Segment",
    "module": "pyleecan.geometry.segment",
    "package": "pyleecan.geometry",
+   "mothers": [
+    "Line"
+   ],
    "parameters": [
     "begin",
     "end",
@@ -10715,6 +11280,7 @@
    "class": "Shaft",
    "module": "pyleecan.machine.shaft",
    "package": "pyleecan.machine",
+   "mothers": [],
    "parameters": [
     "Lshaft",
     "mat_type",
@@ -10727,6 +11293,9 @@
    "class": "Simu1",
    "module": "pyleecan.simulation.simu1",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "Simulation"
+   ],
    "parameters": [
     "elec",
     "mag",
@@ -10752,6 +11321,7 @@
    "class": "Simulation",
    "module": "pyleecan.simulation.simulation",
    "package": "pyleecan.simulation",
+   "mothers": [],
    "parameters": [
     "name",
     "desc",
@@ -10772,6 +11342,7 @@
    "class": "Skew",
    "module": "pyleecan.machine.skew",
    "package": "pyleecan.machine",
+   "mothers": [],
    "parameters": [
     "type_skew",
     "rate",
@@ -10789,6 +11360,7 @@
    "class": "SliceModel",
    "module": "pyleecan.simulation.slice_model",
    "package": "pyleecan.simulation",
+   "mothers": [],
    "parameters": [
     "type_distribution",
     "Nslices",
@@ -10806,6 +11378,7 @@
    "class": "Slot",
    "module": "pyleecan.slot.slot",
    "package": "pyleecan.slot",
+   "mothers": [],
    "parameters": [
     "Zs",
     "wedge_mat",
@@ -10818,6 +11391,9 @@
    "class": "Slot19",
    "module": "pyleecan.slot.slot19",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -10834,6 +11410,9 @@
    "class": "SlotCirc",
    "module": "pyleecan.slot.slot_circ",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -10849,6 +11428,9 @@
    "class": "SlotDC",
    "module": "pyleecan.slot.slot_dc",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W1",
     "H1",
@@ -10869,6 +11451,9 @@
    "class": "SlotM10",
    "module": "pyleecan.slot.slot_m10",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -10885,6 +11470,9 @@
    "class": "SlotM11",
    "module": "pyleecan.slot.slot_m11",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -10901,6 +11489,9 @@
    "class": "SlotM12",
    "module": "pyleecan.slot.slot_m12",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -10917,6 +11508,9 @@
    "class": "SlotM13",
    "module": "pyleecan.slot.slot_m13",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -10934,6 +11528,9 @@
    "class": "SlotM14",
    "module": "pyleecan.slot.slot_m14",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -10951,6 +11548,9 @@
    "class": "SlotM15",
    "module": "pyleecan.slot.slot_m15",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -10968,6 +11568,9 @@
    "class": "SlotM16",
    "module": "pyleecan.slot.slot_m16",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -10984,6 +11587,9 @@
    "class": "SlotM17",
    "module": "pyleecan.slot.slot_m17",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "Zs",
     "wedge_mat",
@@ -10996,6 +11602,9 @@
    "class": "SlotM18",
    "module": "pyleecan.slot.slot_m18",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "H0",
     "Zs",
@@ -11009,6 +11618,9 @@
    "class": "SlotM18_2",
    "module": "pyleecan.slot.slot_m18_2",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "H0_bore",
     "H0_gap",
@@ -11023,6 +11635,9 @@
    "class": "SlotM19",
    "module": "pyleecan.slot.slot_m19",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "W1",
@@ -11038,6 +11653,9 @@
    "class": "SlotUD",
    "module": "pyleecan.slot.slot_ud",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "line_list",
     "wind_begin_index",
@@ -11055,6 +11673,9 @@
    "class": "SlotUD2",
    "module": "pyleecan.slot.slot_ud2",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "line_list",
     "active_surf",
@@ -11071,6 +11692,9 @@
    "class": "SlotW10",
    "module": "pyleecan.slot.slot_w10",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -11090,6 +11714,9 @@
    "class": "SlotW11",
    "module": "pyleecan.slot.slot_w11",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -11112,6 +11739,9 @@
    "class": "SlotW11_2",
    "module": "pyleecan.slot.slot_w11_2",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -11134,6 +11764,9 @@
    "class": "SlotW12",
    "module": "pyleecan.slot.slot_w12",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "H0",
     "H1",
@@ -11150,6 +11783,9 @@
    "class": "SlotW13",
    "module": "pyleecan.slot.slot_w13",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -11170,6 +11806,9 @@
    "class": "SlotW14",
    "module": "pyleecan.slot.slot_w14",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -11189,6 +11828,9 @@
    "class": "SlotW15",
    "module": "pyleecan.slot.slot_w15",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "W3",
@@ -11208,6 +11850,9 @@
    "class": "SlotW16",
    "module": "pyleecan.slot.slot_w16",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "W3",
@@ -11225,6 +11870,9 @@
    "class": "SlotW21",
    "module": "pyleecan.slot.slot_w21",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -11244,6 +11892,9 @@
    "class": "SlotW22",
    "module": "pyleecan.slot.slot_w22",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -11260,6 +11911,9 @@
    "class": "SlotW23",
    "module": "pyleecan.slot.slot_w23",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -11281,6 +11935,9 @@
    "class": "SlotW24",
    "module": "pyleecan.slot.slot_w24",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W3",
     "H2",
@@ -11295,6 +11952,9 @@
    "class": "SlotW25",
    "module": "pyleecan.slot.slot_w25",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W3",
     "H2",
@@ -11311,6 +11971,9 @@
    "class": "SlotW26",
    "module": "pyleecan.slot.slot_w26",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -11328,6 +11991,9 @@
    "class": "SlotW27",
    "module": "pyleecan.slot.slot_w27",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "H0",
     "H1",
@@ -11348,6 +12014,9 @@
    "class": "SlotW28",
    "module": "pyleecan.slot.slot_w28",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -11365,6 +12034,9 @@
    "class": "SlotW29",
    "module": "pyleecan.slot.slot_w29",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "H0",
@@ -11384,6 +12056,9 @@
    "class": "SlotW30",
    "module": "pyleecan.slot.slot_w30",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "W3",
@@ -11402,6 +12077,9 @@
    "class": "SlotW60",
    "module": "pyleecan.slot.slot_w60",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W1",
     "W2",
@@ -11422,6 +12100,9 @@
    "class": "SlotW61",
    "module": "pyleecan.slot.slot_w61",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "W1",
@@ -11443,6 +12124,9 @@
    "class": "SlotW62",
    "module": "pyleecan.slot.slot_w62",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "W1",
@@ -11463,6 +12147,9 @@
    "class": "SlotW63",
    "module": "pyleecan.slot.slot_w63",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W0",
     "W1",
@@ -11481,6 +12168,9 @@
    "class": "SlotWLSRPM",
    "module": "pyleecan.slot.slot_w_lsrpm",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Slot"
+   ],
    "parameters": [
     "W1",
     "W3",
@@ -11498,6 +12188,7 @@
    "class": "Solution",
    "module": "pyleecan.mesh.solution",
    "package": "pyleecan.mesh",
+   "mothers": [],
    "parameters": [
     "type_element",
     "label",
@@ -11511,6 +12202,9 @@
    "class": "SolutionData",
    "module": "pyleecan.mesh.solution_data",
    "package": "pyleecan.mesh",
+   "mothers": [
+    "Solution"
+   ],
    "parameters": [
     "field",
     "type_element",
@@ -11525,6 +12219,9 @@
    "class": "SolutionMat",
    "module": "pyleecan.mesh.solution_mat",
    "package": "pyleecan.mesh",
+   "mothers": [
+    "Solution"
+   ],
    "parameters": [
     "field",
     "indice",
@@ -11542,6 +12239,9 @@
    "class": "SolutionVector",
    "module": "pyleecan.mesh.solution_vector",
    "package": "pyleecan.mesh",
+   "mothers": [
+    "Solution"
+   ],
    "parameters": [
     "field",
     "type_element",
@@ -11556,6 +12256,9 @@
    "class": "SolverInputFile",
    "module": "pyleecan.elmer.solver_input_file",
    "package": "pyleecan.elmer",
+   "mothers": [
+    "Elmer"
+   ],
    "parameters": [
     "sections",
     "logger_name"
@@ -11567,6 +12270,9 @@
    "class": "StructElmer",
    "module": "pyleecan.structural.struct_elmer",
    "package": "pyleecan.structural",
+   "mothers": [
+    "Structural"
+   ],
    "parameters": [
     "Kmesh_fineness",
     "path_name",
@@ -11584,6 +12290,7 @@
    "class": "Structural",
    "module": "pyleecan.structural.structural",
    "package": "pyleecan.structural",
+   "mothers": [],
    "parameters": [
     "logger_name"
    ],
@@ -11594,6 +12301,9 @@
    "class": "SurfLine",
    "module": "pyleecan.geometry.surf_line",
    "package": "pyleecan.geometry",
+   "mothers": [
+    "Surface"
+   ],
    "parameters": [
     "line_list",
     "point_ref",
@@ -11606,6 +12316,9 @@
    "class": "SurfRing",
    "module": "pyleecan.geometry.surf_ring",
    "package": "pyleecan.geometry",
+   "mothers": [
+    "Surface"
+   ],
    "parameters": [
     "out_surf",
     "in_surf",
@@ -11619,6 +12332,7 @@
    "class": "Surface",
    "module": "pyleecan.geometry.surface",
    "package": "pyleecan.geometry",
+   "mothers": [],
    "parameters": [
     "point_ref",
     "label"
@@ -11630,6 +12344,9 @@
    "class": "Trapeze",
    "module": "pyleecan.geometry.trapeze",
    "package": "pyleecan.geometry",
+   "mothers": [
+    "Surface"
+   ],
    "parameters": [
     "height",
     "W2",
@@ -11644,6 +12361,7 @@
    "class": "Unit",
    "module": "pyleecan.gui_option.unit",
    "package": "pyleecan.gui_option",
+   "mothers": [],
    "parameters": [
     "unit_m",
     "unit_rad",
@@ -11656,6 +12374,9 @@
    "class": "VarLoad",
    "module": "pyleecan.simulation.var_load",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "VarSimu"
+   ],
    "parameters": [
     "OP_matrix",
     "name",
@@ -11678,6 +12399,10 @@
    "class": "VarLoadCurrent",
    "module": "pyleecan.simulation.var_load_current",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "VarLoad",
+    "VarSimu"
+   ],
    "parameters": [
     "OP_matrix",
     "name",
@@ -11700,6 +12425,10 @@
    "class": "VarLoadVoltage",
    "module": "pyleecan.simulation.var_load_voltage",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "VarLoad",
+    "VarSimu"
+   ],
    "parameters": [
     "OP_matrix",
     "name",
@@ -11722,6 +12451,10 @@
    "class": "VarOpti",
    "module": "pyleecan.simulation.var_opti",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "VarParam",
+    "VarSimu"
+   ],
    "parameters": [
     "objective_list",
     "constraint_list",
@@ -11747,6 +12480,9 @@
    "class": "VarParam",
    "module": "pyleecan.simulation.var_param",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "VarSimu"
+   ],
    "parameters": [
     "paramexplorer_list",
     "name",
@@ -11769,6 +12505,10 @@
    "class": "VarParamSweep",
    "module": "pyleecan.simulation.var_param_sweep",
    "package": "pyleecan.simulation",
+   "mothers": [
+    "VarParam",
+    "VarSimu"
+   ],
    "parameters": [
     "paramexplorer_list",
     "name",
@@ -11791,6 +12531,7 @@
    "class": "VarSimu",
    "module": "pyleecan.simulation.var_simu",
    "package": "pyleecan.simulation",
+   "mothers": [],
    "parameters": [
     "name",
     "desc",
@@ -11812,6 +12553,7 @@
    "class": "VectorField",
    "module": "pyleecan.scidatatool.vector_field",
    "package": "pyleecan.scidatatool",
+   "mothers": [],
    "parameters": [
     "name",
     "symbol",
@@ -11824,6 +12566,9 @@
    "class": "VentilationCirc",
    "module": "pyleecan.slot.ventilation_circ",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Hole"
+   ],
    "parameters": [
     "D0",
     "H0",
@@ -11839,6 +12584,9 @@
    "class": "VentilationPolar",
    "module": "pyleecan.slot.ventilation_polar",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Hole"
+   ],
    "parameters": [
     "D0",
     "H0",
@@ -11855,6 +12603,9 @@
    "class": "VentilationTrap",
    "module": "pyleecan.slot.ventilation_trap",
    "package": "pyleecan.slot",
+   "mothers": [
+    "Hole"
+   ],
    "parameters": [
     "D0",
     "H0",
@@ -11872,6 +12623,7 @@
    "class": "Winding",
    "module": "pyleecan.machine.winding",
    "package": "pyleecan.machine",
+   "mothers": [],
    "parameters": [
     "is_reverse_wind",
     "Nslot_shift_wind",
@@ -11901,6 +12653,9 @@
    "class": "WindingSC",
    "module": "pyleecan.machine.winding_sc",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Winding"
+   ],
    "parameters": [
     "is_reverse_wind",
     "Nslot_shift_wind",
@@ -11930,6 +12685,9 @@
    "class": "WindingUD",
    "module": "pyleecan.machine.winding_ud",
    "package": "pyleecan.machine",
+   "mothers": [
+    "Winding"
+   ],
    "parameters": [
     "is_reverse_wind",
     "Nslot_shift_wind",
@@ -11959,6 +12717,9 @@
    "class": "XOutput",
    "module": "pyleecan.output.xoutput",
    "package": "pyleecan.output",
+   "mothers": [
+    "Output"
+   ],
    "parameters": [
     "paramexplorer_list",
     "output_list",

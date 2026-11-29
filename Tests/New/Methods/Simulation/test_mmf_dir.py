@@ -13,7 +13,7 @@ from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
 from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
 
 from pyleecan.Functions_pydantic.load import load
-from pyleecan.Methods.Simulation.Input import CURRENT_DIR_REF
+from pyleecan.Classes_pydantic.simulation.input import CURRENT_DIR_REF
 
 from pyleecan.definitions import DATA_DIR
 

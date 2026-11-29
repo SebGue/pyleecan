@@ -91,7 +91,7 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 - [ ] Branch `legacy`, created at the switch from upstream `master` (last v1
       fixes included), kept as it is (no planned maintenance).
 - [x] Migration map (old -> new) extracted from the generator tables
-      (2026-11-29): `tools/migration/migration_map.json`, rebuilt and checked
+      (2026-11-29): `tools/migration/pyleecan_migration/migration_map.json`, rebuilt and checked
       against the code by `build_migration_map.py` until the switch.
 - [ ] Load and save: one class each, in `_core/` (Step 8, files).
 - [ ] No alias of the old imports: the deprecated functions, modules and
@@ -192,13 +192,16 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 - [ ] Migration from v1 (no import fallback in the code, decided 2026-11-29):
   - [x] map old -> new of every class, function and method (data file): new
         location, new arguments, renamed or removed (2026-11-29);
-  - [ ] conversion tool (`tools/migration/`): imports, class names, keyword
-        calls, CSV classes of the contributors, `.h5` files; without AI;
-  - [ ] guide for AI agents (and people), in the package and in `docs/`:
-        containers, parents, custom classes, tests, how to check the result;
+  - [x] conversion tool (`tools/migration/pyleecan_migration`, 2026-11-29):
+        imports, class names, keyword calls, containers; without AI;
+  - [ ] CSV classes of the contributors and `.h5` files in the tool;
+  - [x] guide for AI agents and people (`GUIDE.md` of the tool,
+        `pyleecan-migrate --guide`, 2026-11-29); [ ] shipped in the package and
+        in `docs/` (at the switch);
   - [ ] clear error on an old import, read from the map;
-  - [ ] tested on the legacy tests (394 files) and the tutorials (29
-        notebooks).
+  - [x] tested on the legacy tests and tutorials (2026-11-29): 426 files
+        converted; the converted tests run on the pydantic classes, 2457 of 2544
+        pass without editing (97 %).
 - [ ] Release note, first: save the `.pkl` files as `.json` or `.h5` with v1
       before upgrading; `pip install "pyleecan<2"` to stay on v1.
 - [ ] `CONTRIBUTING.md`.

@@ -1,11 +1,12 @@
 """Migration map v1 -> v2, read by the migration tool, the AI agents and the errors.
 
-Writes ``migration_map.json`` (next to this script):
+Writes ``pyleecan_migration/migration_map.json``:
 
 - ``imports``: {v1 module: {name: target}}; a target is one of
   - ``{"to": "module:name"}``: the same object elsewhere (v2 path);
-  - ``{"method": "Class.method", "static": bool, "note": ...}``: the function is a
-    method of a class;
+  - ``{"method": "Class.method", "static": bool, "self": index, "module": ...}``: the
+    function is a method of a class, called on its v1 argument of position
+    "self" (interface objects: "module" gives the module of the class);
   - ``{"class_constant": "Class.NAME"}``: the constant is in a class;
   - ``{"removed": reason}``;
 - ``modules``: {v1 module: v2 module}, for the modules moved as a whole;
@@ -34,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
-MAP_PATH = Path(__file__).with_name("migration_map.json")
+MAP_PATH = Path(__file__).parent / "pyleecan_migration" / "migration_map.json"
 NAMES = Path(__file__).with_name("name_map.csv")
 
 PUBLIC = {
@@ -120,6 +121,17 @@ def public_names(path):
     return {name: kind for name, kind in names.items() if name != "__all__"}
 
 
+def argument_index(path, function, parameter):
+    """Position of a parameter of a v1 function (0 without parameter name)."""
+    if not parameter:
+        return 0
+    for node in ast.parse(path.read_text(encoding="utf-8-sig")).body:
+        if isinstance(node, ast.FunctionDef) and node.name == function:
+            names = [argument.arg for argument in node.args.args]
+            return names.index(parameter) if parameter in names else None
+    return None
+
+
 def target(module, name):
     return {"to": f"{PUBLIC.get(module, module)}:{name}"}
 
@@ -156,6 +168,12 @@ def build_classes():
             "class": new,
             "module": module,
             "package": module.rpartition(".")[0],
+            "mothers": [
+                base.__name__
+                for base in cls.__mro__[1:]
+                if base.__module__.startswith("pyleecan.Classes_pydantic.")
+                and not base.__module__.split(".")[2].startswith("_")
+            ],
             "parameters": parameters,
             "renamed": {p: aliases[p] for p in parameters if p in aliases},
             "removed": [p for p in parameters if p not in fields and p not in aliases],
@@ -316,12 +334,26 @@ def build_imports(final, classes):
                 owner = next(
                     (
                         cls
-                        for cls in map(LOOKUP.find_class, module.split(".")[2:])
+                        for cls in map(
+                            LOOKUP.find_class, reversed(module.split(".")[2:])
+                        )
                         if cls
                     ),
                     None,
                 )
-                if owner is not None and hasattr(owner, name):
+                current = owner and Path(inspect.getfile(owner))
+                if owner is not None and name in public_names(current):
+                    module_path = classes[
+                        next(
+                            k
+                            for k, v in classes.items()
+                            if v["class"] == owner.__name__
+                        )
+                    ]["module"]
+                    spec = target(module_path, name)
+                elif f"{module}.{name}" in REPLACED_CONSTANTS:
+                    spec = {"removed": REPLACED_CONSTANTS[f"{module}.{name}"]}
+                elif owner is not None and hasattr(owner, name):
                     spec = {"class_constant": f"{owner.__name__}.{name}"}
                 else:
                     spec = {"removed": "constant of the v1 methods"}
@@ -378,21 +410,21 @@ def build_imports(final, classes):
                 entry[name] = target(errors_module, errors.get(name, name))
             elif name in moved:
                 spec = moved[name]
-                entry[name] = {
-                    "method": f"{spec.class_name}.{spec.method}",
-                    "static": spec.static,
-                }
-                if spec.self_parameter:
-                    entry[name]["note"] = (
-                        f"called on its argument {spec.self_parameter}"
-                    )
-                elif spec.bound:
-                    entry[name]["note"] = (
-                        f"called on the {spec.class_name}, {spec.bound[0]} optional "
-                        f"(static version: _{spec.method})"
-                    )
-                elif not spec.static:
-                    entry[name]["note"] = "called on its first argument"
+                if spec.bound:  # The static version has the v1 signature
+                    entry[name] = {
+                        "method": f"{spec.class_name}._{spec.method}",
+                        "static": True,
+                        "note": f"or {spec.class_name}.{spec.method}, on the object",
+                    }
+                else:
+                    entry[name] = {
+                        "method": f"{spec.class_name}.{spec.method}",
+                        "static": spec.static,
+                    }
+                    if not spec.static:
+                        entry[name]["self"] = argument_index(
+                            path, name, spec.self_parameter
+                        )
             elif f"{legacy}.{name}" in MOVED_HELPERS:
                 method, static = MOVED_HELPERS[f"{legacy}.{name}"]
                 entry[name] = {"method": method, "static": static}
@@ -427,11 +459,13 @@ def build_imports(final, classes):
                     "static": spec.handler is None,
                     "module": final[current],
                 }
-                if spec.handler:
-                    entry[name]["note"] = (
-                        f"called on its argument {spec.handler} (the {spec.class_name} "
-                        "object); static when it has no such argument"
-                    )
+                index = (
+                    argument_index(path, name, spec.handler) if spec.handler else None
+                )
+                if index is not None:
+                    entry[name].update(static=False, self=index)
+                else:
+                    entry[name]["static"] = True
             elif final_module and not final_module.startswith("tools."):
                 entry[name] = target(final_module, name)
             elif final_module:
@@ -462,6 +496,14 @@ def build_imports(final, classes):
 
 REPLACED_ERRORS = {"ElmerProcessError": "RuntimeError"}
 """Errors replaced by a standard one"""
+
+REPLACED_CONSTANTS = {
+    "pyleecan.Methods.Simulation.MagElmer.MagElmer_BP_dict": "use MagElmer._get_BP_dict()",
+    "pyleecan.Methods.Simulation.StructElmer.StructElmer_BP_dict": (
+        "use StructElmer._get_BP_dict()"
+    ),
+}
+"""Constants replaced by a method"""
 
 MOVED_HELPERS = {
     "Optimization.tournamentDCD.choseDCD": ("OptiGenAlgNsga2Deap.choseDCD", True),

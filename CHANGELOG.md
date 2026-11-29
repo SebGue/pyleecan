@@ -212,6 +212,10 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
   `pyleecan.slot`); the class module is loaded on first access, so importing
   a sub-package imports no class.
 
+- **Migration tool** v1 -> v2 (`tools/migration`, `pyleecan-migrate`) and guide for
+  people and AI agents.
+- **User classes**: objects of a class defined outside pyleecan can be loaded.
+
 ### Changed
 
 - Python 3.11 to 3.14 supported (3.14 only during the migration); tox configured

@@ -66,13 +66,11 @@ Names decided on 2026-11-29. Nothing is renamed yet: the switch (Step 4 of
 6. Plot tests kept together in `tests/plot/`.
 7. Tutorials in lowercase, not renumbered.
 8. GUI dialog `DClassGenerator` deleted.
+9. Public imports of the support code (`_core` is private): `from pyleecan import
+   load`, `from pyleecan.errors import SlotCheckError`.
 
 ## To decide
 
-1. **Public imports of the support code.** `_core` is private, but the users import
-   `load` and the errors. Proposal (used by the migration map): `from pyleecan
-   import load` and `from pyleecan.errors import SlotCheckError` (a public module
-   giving the shared errors).
-2. **Generators** (16 modules, `review` in the table): the passes useful to
+1. **Generators** (16 modules, `review` in the table): the passes useful to
    convert the classes of the contributors go to `tools/migration/`, the others
    are deleted (to sort when the tool is written).

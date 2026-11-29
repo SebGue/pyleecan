@@ -1,0 +1,120 @@
+"""Command line of the migration tool.
+
+pyleecan-migrate my_scripts/            # what would change, nothing is written
+pyleecan-migrate my_scripts/ --write    # converts the files
+pyleecan-migrate --guide                # guide for the rest (people, AI agents)
+pyleecan-migrate --lookup pyleecan.Functions.load
+"""
+
+import argparse
+import difflib
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+from pyleecan_migration.convert import MigrationMap, convert_file
+
+GUIDE = Path(__file__).with_name("GUIDE.md")
+SKIPPED = {".git", ".venv", "venv", "__pycache__", ".ipynb_checkpoints", "node_modules"}
+
+
+def find_files(paths):
+    """Python files and notebooks of files and folders."""
+    for path in map(Path, paths):
+        if path.is_file():
+            yield path
+            continue
+        for file in sorted(path.rglob("*")):
+            if file.suffix in (".py", ".ipynb") and not SKIPPED & set(file.parts):
+                yield file
+
+
+def lookup(migration_map, module):
+    """Print what becomes of a v1 module, name or class."""
+    found = {
+        key: value
+        for key, value in migration_map.imports.items()
+        if key == module or key.startswith(module + ".")
+    }
+    if module in migration_map.modules:
+        found[module] = {"module": migration_map.modules[module]}
+    parent, _, name = module.rpartition(".")
+    if not found and name in migration_map.imports.get(parent, {}):
+        found = {parent: {name: migration_map.imports[parent][name]}}
+    if not found and module in migration_map.classes:
+        found = {
+            module: {
+                **migration_map.classes[module],
+                "methods": migration_map.methods.get(module, {}),
+            }
+        }
+    print(
+        json.dumps(found, indent=1) if found else f"{module}: not in the migration map"
+    )
+    return 0 if found else 1
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        prog="pyleecan-migrate", description="Convert code using pyleecan v1 to v2."
+    )
+    parser.add_argument("paths", nargs="*", help="files or folders (.py, .ipynb)")
+    parser.add_argument(
+        "--write", action="store_true", help="write the converted files"
+    )
+    parser.add_argument("--diff", action="store_true", help="print the changes")
+    parser.add_argument("--report", help="write what is left to do in a JSON file")
+    parser.add_argument(
+        "--guide", action="store_true", help="print the migration guide"
+    )
+    parser.add_argument("--lookup", help="what becomes of a v1 module, name or class")
+    args = parser.parse_args(argv)
+    if args.guide:
+        print(GUIDE.read_text(encoding="utf-8"))
+        return 0
+    migration_map = MigrationMap()
+    if args.lookup:
+        return lookup(migration_map, args.lookup)
+    if not args.paths:
+        parser.print_help()
+        return 2
+    reports, failed = [], 0
+    for path in find_files(args.paths):
+        try:
+            before = path.read_bytes().decode("utf-8-sig")
+            converted, report = convert_file(path, migration_map, write=args.write)
+        except (SyntaxError, UnicodeDecodeError, ValueError) as error:
+            failed += 1
+            print(f"{path}: not converted, {error}")
+            continue
+        if args.diff and report.changes:
+            sys.stdout.writelines(
+                difflib.unified_diff(
+                    before.splitlines(keepends=True),
+                    converted.splitlines(keepends=True),
+                    str(path),
+                    f"{path} (v2)",
+                )
+            )
+        if report.changes or report.todo:
+            reports.append(report)
+    for report in reports:
+        print(f"{report.path}: {report.changes} changes, {len(report.todo)} to check")
+        for item in report.todo:
+            print(f"  line {item['line']} [{item['kind']}] {item['message']}")
+    kinds = Counter(item["kind"] for report in reports for item in report.todo)
+    print(
+        f"\n{len(reports)} files, {sum(r.changes for r in reports)} changes"
+        f"{'' if args.write else ' (not written: --write)'}, to check: {dict(kinds)}"
+    )
+    if args.report:
+        data = [{"path": r.path, "changes": r.changes, "todo": r.todo} for r in reports]
+        Path(args.report).write_text(
+            json.dumps(data, indent=1) + "\n", encoding="utf-8"
+        )
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

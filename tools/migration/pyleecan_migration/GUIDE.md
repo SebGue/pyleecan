@@ -1,0 +1,145 @@
+# Migrating code from pyleecan v1 to v2
+
+For people and for AI agents. The tool does the mechanical part; this guide is for
+what it reports.
+
+## Before upgrading
+
+- With **v1**, save every `.pkl` file again as `.json`: pickle files do not load
+  in v2.
+- Put the code under version control: the tool edits the files in place.
+- To stay on v1: `pip install "pyleecan<2"`.
+
+## Procedure
+
+1. `pyleecan-migrate my_code/` shows what would change; `--diff` shows the text.
+2. `pyleecan-migrate my_code/ --write --report todo.json` converts the files.
+3. Work through the report, kind by kind (below).
+4. Run the code and its tests; compare the numbers with v1.
+
+Rules for an AI agent:
+
+- Do not edit by hand what the tool converts; do not add aliases or wrappers
+  restoring the v1 names.
+- Look a name up instead of guessing: `pyleecan-migrate --lookup
+  pyleecan.Functions.load` (module, name or class; it also gives the methods whose
+  arguments changed).
+- Never invent a container: give the object that really holds the other one. If
+  it is not at hand, add it as an argument of the function and give it from its
+  callers.
+- Keep the numbers: a conversion changes no result. A different number is an error to
+  explain, not a value to update in a test.
+
+## What the report contains
+
+| Kind | What to do |
+|---|---|
+| `container` | give the container to the method (next section) |
+| `maybe` | the tool does not know the type of the object: if it is a pyleecan object, same as `container`; else nothing |
+| `parent` | there is no `obj.parent`: use the variable holding the container, or add an argument |
+| `constructor` | keyword arguments only; `init_dict=` becomes `Class.from_dict(data)` |
+| `removed` | the name does not exist in v2, the message gives the reason |
+| `method` | the function is a method of the class named |
+| `import` | not in the migration map: often a name that no longer existed in v1, or a private module |
+| `string` | a v1 module name in a string |
+| `file` | a `.pkl` or `.h5` file: use `.json` |
+| `logger` | `from pyleecan._core.logger_context import get_logger`, `get_logger(obj)` |
+| `notebook` | the cell does not parse (incomplete or not Python): convert it by hand |
+
+## Containers instead of parents
+
+In v1 an object knew what held it (`slot.parent`). In v2 it does not: a method
+needing its container takes it.
+
+```python
+# v1
+surface = machine.stator.slot.comp_surface()
+# v2
+surface = machine.stator.slot.comp_surface(lam=machine.stator)
+```
+
+| Object | Argument | What to give |
+|---|---|---|
+| slot, hole, ventilation, bore, notch, winding | `lam` | the lamination |
+| conductor, end winding | `winding`, `lam` | the winding, the lamination |
+| lamination, frame | `machine` | the machine |
+| skew | `lam`, `machine` | the lamination, the machine |
+| equivalent circuit | `machine` | the machine of the simulation |
+| input (`gen_input`) | `simu`, `output` | the simulation, its output |
+| `OutElec`, `OutMag`, `OutLoss` | `output` | the `Output` |
+| loss model | `loss`, `output` | the loss model container, the output |
+
+`simu.run()` needs nothing. Without `machine`, a lamination label has no index
+(`Stator`, not `Stator-0`).
+
+In your own functions, add the container and pass it on:
+
+```python
+# v1
+def slot_ratio(slot):
+    return slot.comp_surface() / slot.parent.comp_surfaces()["Slam"]
+
+
+# v2
+def slot_ratio(slot, lam):
+    return slot.comp_surface(lam=lam) / lam.comp_surfaces()["Slam"]
+```
+
+In a test, the fixture must keep the container: return the lamination, not only its
+slot.
+
+## Other changes
+
+- **Validation.** A value is checked when it is set: `CheckTypeError`,
+  `CheckMinError`, `CheckMaxError` (`pyleecan.errors`). An int given to a float field is
+  stored as a float. An unknown attribute is refused: store extra data elsewhere.
+- **Lists and dicts are copied** when they are assigned to a field: change
+  `obj.field`, not the variable given.
+- **Enough to read:** `obj.as_dict()`, `Class.from_dict(data)`, `obj.copy()` still
+  exist; `obj.model_dump()`, `obj.model_copy(deep=True)` are the pydantic names.
+- **FEMM.** The functions are methods of `femm_pyleecan`, one object per FEMM
+  instance: `femm = femm_pyleecan()`, `femm.draw_FEMM(...)`, and the FEMM commands with
+  `femm.handler.mi_...`. The gmsh and PyVista functions are static methods of
+  `gmsh_pyleecan` and `pv_plotter_pyleecan`.
+- **SciDataTool** is `pyleecan.scidatatool`; `Norm_ref` is `NormRef`.
+- **GUI.** The pages take their container (`PHoleM51(..., lam=lam, machine=machine)`);
+  the signatures of the widgets are not in the migration map.
+- **Functions stored in files** (`ParamExplorer`, `DataKeeper`, `PostFunction`: lambda
+  source or `.py` file) are code too: convert the `.py` files with the tool.
+
+## Your own classes (CSV files)
+
+v2 has no class generator. A class written with a CSV file and a folder of methods
+becomes one module: a subclass of the pyleecan class, its fields, its methods.
+
+```python
+from typing import ClassVar
+
+from pydantic import Field
+
+from pyleecan.slot import Slot
+
+
+class SlotMine(Slot):
+    """My slot"""
+
+    W0: float = Field(default=0.01, ge=0)
+    """Slot opening [m]"""
+
+    _package: ClassVar[str] = "Slot"
+
+    def comp_surface(self, lam=None, Ndisc=200): ...
+```
+
+To load a file holding objects of your class, import the module of the class
+first: the class is then known by its name.
+
+| CSV column | pydantic |
+|---|---|
+| property name, type | annotation (`float`, `int`, `str`, `Slot`, `list[Hole]`) |
+| default value | `Field(default=...)`, a mutable one `Field(default_factory=list)` |
+| min, max | `Field(ge=..., le=...)` |
+| unit, description | docstring below the field |
+| mother class | base class |
+| methods | methods in the class (first parameter `self`, containers as arguments) |
+| constants | `NAME: ClassVar = value` |

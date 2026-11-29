@@ -73,9 +73,10 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 `tools/migration/name_map.csv` (written by `build_name_map.py`, rules at its top)
 gives the v1 path, the path on the branch and the v2 path of every file; run the
 script after adding or removing a file (`Tests/New/test_name_map.py`).
-`migration_map.json` (`build_migration_map.py`) gives the v2 target of every v1
+`pyleecan_migration/migration_map.json` (`build_migration_map.py`) gives the v2 target of every v1
 import and the changed parameters; rebuild it after a change of signature
-(`Tests/New/test_migration_map.py`).
+(`Tests/New/test_migration_map.py`). `pyleecan_migration/` is the tool of the users
+(`convert.py`, `GUIDE.md`; `Tests/New/test_migration_tool.py`).
 
 ### New classes
 

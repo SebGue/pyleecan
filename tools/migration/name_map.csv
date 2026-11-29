@@ -3760,6 +3760,7 @@ tests,,Tests/New/Classes/test_class_info.py,tests/core/test_class_info.py,new
 tests,,Tests/New/Classes/test_custom_setters.py,tests/core/test_custom_setters.py,new
 tests,,Tests/New/Classes/test_pyleecan_model.py,tests/core/test_pyleecan_model.py,new
 tests,,Tests/New/Classes/test_target_bases.py,tests/core/test_target_bases.py,new
+tests,,Tests/New/Classes/test_user_class.py,tests/core/test_user_class.py,new
 tests,,Tests/New/Cross/__init__.py,,delete
 tests,,Tests/New/Cross/test_cross_implementations.py,,delete
 tests,,Tests/New/Cross/test_validation_errors.py,,delete
@@ -3823,6 +3824,7 @@ tests,,Tests/New/test_logger_context.py,tests/core/test_logger_context.py,new
 tests,,Tests/New/test_methods_new.py,,delete
 tests,,Tests/New/test_methods_new_final_code.py,,delete
 tests,,Tests/New/test_migration_map.py,,delete
+tests,,Tests/New/test_migration_tool.py,,delete
 tests,,Tests/New/test_moved_functions.py,,delete
 tests,,Tests/New/test_name_map.py,,delete
 tests,,Tests/New/test_normalization_retrocompatibility.py,tests/scidatatool/test_normalization_retrocompatibility.py,new
@@ -4316,10 +4318,16 @@ tests,Tests/Validation/__init__.py,,,delete
 tests,Tests/__init__.py,Tests/New/__init__.py,tests/__init__.py,rename
 tests,Tests/excel_report_post_process.py,,,delete
 tests,Tests/find.py,,,delete
+tools,,tools/migration/README.md,tools/migration/README.md,keep
 tools,,tools/migration/build_migration_map.py,tools/migration/build_migration_map.py,keep
 tools,,tools/migration/build_name_map.py,tools/migration/build_name_map.py,keep
-tools,,tools/migration/migration_map.json,tools/migration/migration_map.json,keep
 tools,,tools/migration/name_map.csv,tools/migration/name_map.csv,keep
+tools,,tools/migration/pyleecan_migration/GUIDE.md,tools/migration/pyleecan_migration/GUIDE.md,keep
+tools,,tools/migration/pyleecan_migration/__init__.py,tools/migration/pyleecan_migration/__init__.py,keep
+tools,,tools/migration/pyleecan_migration/__main__.py,tools/migration/pyleecan_migration/__main__.py,keep
+tools,,tools/migration/pyleecan_migration/convert.py,tools/migration/pyleecan_migration/convert.py,keep
+tools,,tools/migration/pyleecan_migration/migration_map.json,tools/migration/pyleecan_migration/migration_map.json,keep
+tools,,tools/migration/pyproject.toml,tools/migration/pyproject.toml,keep
 tools,Exe_gen/generate_pyleecan_exe.py,Exe_gen/generate_pyleecan_exe.py,tools/exe/generate_pyleecan_exe.py,rename
 tools,Exe_gen/pyleecan.iss,Exe_gen/pyleecan.iss,tools/exe/pyleecan.iss,rename
 tools,Exe_gen/pyleecan.spec,Exe_gen/pyleecan.spec,tools/exe/pyleecan.spec,rename

@@ -2321,8 +2321,7 @@ do not block the other Phase 2 increments.
 - [ ] `path_tools.rel_file_path`: fixing it changes the saved paths (Step 8).
 - [ ] Loss names of `LossFEA.run` and `LUTdq` / `ElecLUTdq` (Step 7, #751).
 - [ ] GUI input validation design (Step 17).
-- [ ] Public imports of the support code (`from pyleecan import load`,
-      `pyleecan.errors`) and generators kept: [names.md](names.md).
+- [ ] Generators kept: [names.md](names.md).
 - [ ] Executables for Windows, Ubuntu and macOS: how to build them (below).
 
 ### Tasks
@@ -2595,7 +2594,7 @@ do not block the other Phase 2 increments.
       `slot_w_lsrpm`, `hole_m_lsrpm` (`SPECIAL_MODULE_NAMES`).
 - [ ] User documentation, tutorials and release note with the public import
       form (at the switch).
-- [x] (2026-11-29) Migration map: `tools/migration/migration_map.json`
+- [x] (2026-11-29) Migration map: `tools/migration/pyleecan_migration/migration_map.json`
       (`build_migration_map.py`): 1678 imported names (classes, functions, errors,
       constants, SciDataTool as an external package), 374 modules, 281 classes
       (positional order of the v1 constructors), 857 methods with other
@@ -2612,6 +2611,24 @@ do not block the other Phase 2 increments.
       - [ ] constants of the method modules given as keyword-only defaults by the
             generator (`MAXSEG_default=5`, `CHAR_LIST=[...]`): to write as class
             or module constants once the classes are hand-written.
+- [x] (2026-11-29) Migration tool: `tools/migration/pyleecan_migration`
+      (`pyleecan-migrate`, no dependency, run with `uvx`), `GUIDE.md`. Text edits
+      from the AST, what is not safe is reported (kinds: container, maybe, parent,
+      constructor, removed, import, string, file...). Converted legacy tests run
+      on the pydantic classes (`MigrationMap(paths=...)` gives the current
+      packages): Methods 1557 of 1580, Functions 41 of 50, Plot 257 of 261, GUI 602
+      of 653. Left: containers not in the expression, legacy attributes
+      (`_run_func`, `_keeper_str`), widgets taking their container, tests of
+      deleted functions. Found while testing:
+      - [x] objects of a user class could not be loaded (class unknown): classes
+            defined outside pyleecan registered by name (`ClassLookup.register`);
+      - [x] `MagFEMM` read its Lua scripts in the legacy `Functions`; four tests
+            imported legacy constants;
+      - [ ] CSV classes of the contributors (guide only today) and `.h5` files;
+      - [ ] before the release: the tool published with the package (uvx path of
+            the README).
+- [ ] At the switch: `pyleecan/__init__.py` gives `load` (lazy), `pyleecan/errors.py`
+      gives the shared errors.
 - [ ] Migration from v1 without fallback (decided 2026-11-29; phase2_release.md
       Step 9). Sources of the map: the class locations (`class_module_paths`),
       `MOVED_FUNCTIONS`, `MERGED_MODULES`, `MOVED_MODULES`,
