@@ -2479,7 +2479,7 @@ do not block the other Phase 2 increments.
   With one indentation commit after the octopus merge instead of one per
   branch, `--ignore-revs-file` gives 53 % legacy. Limits: `git log
   --follow` follows one method of the class only; GitHub (checked
-  2026-11-29, temporary branch `test_history_blame` of the fork, to delete):
+  2026-11-29, temporary branch of the fork, also checked by the maintainer, deleted):
   the blame pages of 3 class modules load in 2-3 s, use
   `.git-blame-ignore-revs` of the branch viewed, and give the same years
   as the local blame (`Lamination`: 1168 of 1822 lines from 2018-2024).
