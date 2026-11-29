@@ -6,25 +6,19 @@ from importlib import import_module
 
 import pytest
 
-from pyleecan.classes_common.class_lookup import (
-    NORMALIZATION_CLASS_NAMES,
-    class_module_name,
-)
-from pyleecan.definitions import DOC_DIR
-from pyleecan.Generator.ClassGenerator.New.class_generator import class_subpackage
-from pyleecan.Generator.ClassGenerator.New.run_generate_classes import subpackage_init
-from pyleecan.Generator.read_fct import read_all
+from pyleecan.classes_common.class_lookup import class_module_name
+from pyleecan.Classes_pydantic._class_info import ClassInfo
 
-GEN_DICT = read_all(DOC_DIR)
+CLASS_DICT = ClassInfo().get_dict()
 PACKAGES = ("pyleecan.Classes_pydantic",)
 
 
 @pytest.mark.parametrize("package", PACKAGES)
-@pytest.mark.parametrize("class_name", sorted(GEN_DICT))
+@pytest.mark.parametrize("class_name", sorted(CLASS_DICT))
 def test_class_of_subpackage(package, class_name):
     """Every class is given by its sub-package, and is the class of its module"""
-    subpackage = import_module(f"{package}.{class_subpackage(class_name, GEN_DICT)}")
-    name = NORMALIZATION_CLASS_NAMES.get(class_name, class_name)
+    subpackage = import_module(CLASS_DICT[class_name]["module"].rpartition(".")[0])
+    name = class_name
     module = import_module(f"{subpackage.__name__}.{class_module_name(name)}")
     assert getattr(subpackage, name) is getattr(module, name)
     assert name in subpackage.__all__
@@ -55,13 +49,3 @@ assert SlotW11.__module__ == prefix + "slot_w11"
 assert "SlotW11" in vars(slot)
 """
     subprocess.run([sys.executable, "-c", code], check=True)
-
-
-def test_subpackage_init():
-    """Names sorted, generated name of the renamed classes"""
-    source = subpackage_init("scidatatool", ["Norm_ref", "Data1D"], "pyleecan.Classes")
-    assert "from pyleecan.Classes.scidatatool import Data1D" in source
-    assert "    from pyleecan.Classes.scidatatool.data_1d import Data1D as Data1D\n" in source
-    assert "    from pyleecan.Classes.scidatatool.norm_ref import NormRef as NormRef\n" in source
-    assert '__all__ = [\n    "Data1D",\n    "NormRef",\n]\n' in source
-    compile(source, "__init__.py", "exec")

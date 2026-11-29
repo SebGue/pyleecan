@@ -1,7 +1,7 @@
 import nbformat
 from nbconvert.preprocessors import ExecutePreprocessor
 import pytest
-from Tests import TEST_DIR
+from Tests.New._test_paths import TEST_DIR
 from os.path import join, abspath, isfile
 
 TUTO_DIR = abspath(join(TEST_DIR, "..", "Tutorials"))

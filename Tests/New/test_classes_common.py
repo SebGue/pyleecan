@@ -80,7 +80,7 @@ def test_lookup_rejects_duplicate_module(tmp_path):
         (tmp_path / subpackage / "__init__.py").write_text("")
         (tmp_path / subpackage / "segment.py").write_text("")
     with pytest.raises(ImportError):
-        find_module_paths(tmp_path)
+        find_module_paths(tmp_path, ("a", "b"))
 
 
 def test_class_info_bound_to_package():
@@ -102,7 +102,7 @@ def test_shared_errors():
 def test_support_moved_out_of_the_classes():
     for name in ("_check.py", "_error.py", "_femm_handler.py", "_parent_types.py"):
         assert not (CLASS_DIR / name).exists(), name
-    for name in ("check.py", "errors.py", "femm_handler.py", "parent_types.py"):
+    for name in ("check.py", "errors.py", "femm_handler.py"):
         assert (COMMON_DIR / name).is_file(), name
 
 
@@ -112,61 +112,3 @@ def test_method_errors_are_shared():
 
     with pytest.raises(PointSegmentError):
         _import.import_class("Segment")(begin=0, end=0).check()
-
-
-def test_redirect_legacy_method_error_import():
-    from pyleecan.Generator.ClassGenerator.New.modernize import (
-        _redirect_shared_error_imports,
-    )
-
-    source = "from pyleecan.Methods.Geometry.Segment import PointSegmentError, helper\n"
-    result = _redirect_shared_error_imports(
-        source, "Tests", method_error_names={"PointSegmentError"}
-    )
-    assert "from pyleecan.Methods.Geometry.Segment import helper" in result
-    assert "import PointSegmentError" in result and "_error" in result
-
-
-def test_redirect_legacy_methods_package_error_import():
-    """Errors defined in pyleecan/Methods/__init__.py are shared too"""
-    from pyleecan.Generator.ClassGenerator.New.modernize import (
-        _redirect_shared_error_imports,
-    )
-
-    source = "from pyleecan.Methods import ParentMissingError\n"
-    result = _redirect_shared_error_imports(
-        source, "Tests", method_error_names={"ParentMissingError"}
-    )
-    assert "pyleecan.Methods" not in result
-    assert "_error import ParentMissingError" in result
-
-
-def test_redirect_legacy_method_wildcard_error_import():
-    """A wildcard import is kept, the shared errors of the module follow it"""
-    from pyleecan.Generator.ClassGenerator.New.modernize import (
-        _redirect_shared_error_imports,
-    )
-
-    source = "from pyleecan.Methods.Slot.HoleM50 import *\n"
-    result = _redirect_shared_error_imports(
-        source, "Tests", method_error_names={"S50_NoneError"}
-    )
-    assert result.startswith("from pyleecan.Methods.Slot.HoleM50 import *; ")
-    assert "_error import S50_NoneError\n" in result
-
-
-def test_wire_custom_setter():
-    """The legacy storage of a wired custom setter becomes the field"""
-    from pyleecan.Generator.ClassGenerator.New.modernize import (
-        custom_setter_field,
-        wire_custom_setter,
-    )
-    from pyleecan.Generator.ClassGenerator.New.source_names import name_maps
-
-    gen_dict = name_maps().gen_dict
-    assert custom_setter_field("_set_W3", "SlotW11", gen_dict) == "W3"
-    assert custom_setter_field("_set_None", "SlotW11", gen_dict) is None  # Not a field
-    assert custom_setter_field("_set_W0", "Segment", gen_dict) is None  # Not wired
-    source = "def _set_W3(self, value):\n    self._W3 = value\n    self._W2 = 1\n"
-    result = wire_custom_setter(source, "SlotW11", gen_dict)
-    assert result == "def _set_W3(self, value):\n    self.W3 = value\n    self._W2 = 1\n"

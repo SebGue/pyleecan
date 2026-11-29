@@ -141,7 +141,11 @@ FUNCTIONS = {
     "Save/save_json.py": (IO + "save_json.py", ["Save/save_json.py"]),
     "Save/save_array.py": (IO + "save_array.py", ["Save/save_array.py"]),
     "Load/retrocompatibility.py": ("+" + IO + "retrocompatibility.py", []),
-    "Load/load_hdf5.py": ("@tools/migration/load_hdf5.py", ["Load/load_hdf5.py"]),
+    # Deleted with the new file format (Step 8)
+    "Load/load_hdf5.py": (IO + "load_hdf5.py", ["Load/load_hdf5.py"]),
+    "Load/load_pkl.py": (IO + "load_pkl.py", ["Load/load_pkl.py"]),
+    "Save/save_hdf5.py": (IO + "save_hdf5.py", ["Save/save_hdf5.py"]),
+    "Save/save_pkl.py": (IO + "save_pkl.py", ["Save/save_pkl.py"]),
     "FEMM/__init__.py": ("interfaces/femm/__init__.py", ["FEMM/__init__.py"]),
     "FEMM/femm_pyleecan.py": ("interfaces/femm/femm_pyleecan.py", "FEMM/*"),
     "FEMM/get_mesh_data_FEMM.lua": (
@@ -202,16 +206,13 @@ for _name in (
     FUNCTIONS[f"utils/{_name}.py"] = (f"{U}{_name}.py", [f"{_name}.py"])
 
 DELETED_FUNCTIONS = {
-    "Load/load_pkl.py",
     "Load/import_class.py",
     "Save/__init__.py",
-    "Save/save_hdf5.py",
-    "Save/save_pkl.py",
     "check_parent.py",
     "get_logger.py",
 }
-"""No place in v2: pickle and h5 files, functions replaced by the class lookup,
-the container arguments and the context logger"""
+"""No place in v2: functions replaced by the class lookup, the container arguments
+and the context logger"""
 
 CORE = {
     # current: (final, legacy)
@@ -230,11 +231,8 @@ CORE = {
         "Functions/Load/retrocompatibility.py",
     ),
     "classes_common/check.py": ("_core/check.py", "Classes/_check.py"),
-    "classes_common/parents.py": ("", ""),
-    "classes_common/parent_containers.py": ("", ""),
-    "classes_common/parent_types.py": ("", ""),
 }
-"""Support modules; the parent support goes with the legacy layer (Step 5)"""
+"""Support modules (``parents.py`` goes with the legacy layer, Step 5)"""
 
 # ---------------------------------------------------------------------------
 # Tests
@@ -278,6 +276,9 @@ TEST_FILES = {
     ),
     "__init__.py": "__init__.py",
     "conftest.py": "conftest.py",
+    "find.py": "find.py",
+    "Functions/__init__.py": "",
+    "Classes/__init__.py": "",
     "_test_paths.py": "_test_paths.py",
     "test_absolute_imports.py": "repository/test_absolute_imports.py",
     "test_python_versions.py": "repository/test_python_versions.py",
@@ -298,7 +299,8 @@ TEST_FILES = {
     "test_legacy_layers.py": "core/test_legacy_layers.py",
     "test_classes_common.py": "core/test_classes_common.py",
     "test_lazy_classes.py": "core/test_lazy_classes.py",
-    "test_class_backends.py": "core/test_class_backends.py",
+    "test_type_checking_members.py": "",
+    "test_class_backends.py": "core/test_every_class.py",
     "test_functions_pydantic.py": "core/test_load_machines.py",
     "test_normalization_retrocompatibility.py": (
         "scidatatool/test_normalization_retrocompatibility.py"
@@ -589,8 +591,10 @@ def build():
             add("tests", legacy, path, "", "delete")  # Tests of the generators
             continue
         if relative.endswith("/__init__.py"):
-            add("tests", "", path, "", "delete")  # Not needed (importlib mode)
-            continue
+            text = (ROOT / path).read_text(encoding="utf-8")
+            if not any(line.strip() and not line.startswith("#") for line in text.splitlines()):
+                add("tests", "", path, "", "delete")  # Empty (importlib mode)
+                continue
         folder = max(
             (f for f in TEST_FOLDERS if relative.startswith(f + "/")),
             key=len,

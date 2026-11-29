@@ -14,7 +14,8 @@ from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
 from pyleecan.Classes_pydantic.simulation.op_slip import OPslip
 from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
 from pyleecan.Classes_pydantic.simulation.var_load_voltage import VarLoadVoltage
-from pyleecan.definitions import DATA_DIR, TEST_DIR
+from pyleecan.definitions import DATA_DIR
+from Tests.New._test_paths import TEST_DIR
 from pyleecan.Functions_pydantic.load import load
 from pyleecan.Functions_pydantic.Plot import dict_2D
 from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D

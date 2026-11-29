@@ -8,7 +8,7 @@ The modules of this package do not depend on how the classes are implemented
 - ``class_info``: class information rebuilt from the classes (``ClassInfo``)
 - ``check``: legacy value checks
 - ``femm_handler``: FEMM driver used by ``MagFEMM``
-- ``errors`` and ``parent_types``: generated, do not edit by hand
+- ``errors``: generated, do not edit by hand
 
 Each implementation package binds the lookup and ``ClassInfo`` to its own
 classes (``Classes_pydantic/_import.py``, ``Classes_pydantic/_class_info.py``).

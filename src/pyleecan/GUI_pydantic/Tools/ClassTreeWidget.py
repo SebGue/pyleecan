@@ -1,4 +1,3 @@
-from os.path import join
 
 from PySide6 import QtGui
 from PySide6.QtCore import Qt
@@ -13,9 +12,9 @@ from PySide6.QtWidgets import (
 )
 
 from pyleecan.Classes_pydantic._class_info import ClassInfo
-from pyleecan.definitions import ROOT_DIR
+from pyleecan.GUI_pydantic.Resources import pixmap_dict
 
-ICON = join(ROOT_DIR, "src/pyleecan/GUI/Resources/images/icon/pyleecan_64.png")
+ICON = pixmap_dict["soft_icon"]
 
 
 class ClassTreeWidget(QDialog):

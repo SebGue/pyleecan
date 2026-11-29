@@ -19,7 +19,7 @@ from pyleecan.Classes_pydantic.machine.machine_lspm import MachineLSPM
 from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
 from pyleecan.Functions_pydantic.load import load_matlib
 from Tests.New._test_paths import save_gui_path as save_path
-from Tests import TEST_DATA_DIR
+from Tests.New._test_paths import TEST_DATA_DIR
 from pyleecan.definitions import DATA_DIR
 
 from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMachineType.SMachineType import SMachineType

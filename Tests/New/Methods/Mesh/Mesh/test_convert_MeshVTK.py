@@ -6,7 +6,7 @@ from numpy.testing import assert_array_almost_equal
 
 from pyleecan.Classes_pydantic.import_data.import_mesh_mat import ImportMeshMat
 from pyleecan.Classes_pydantic.mesh.mesh_vtk import MeshVTK
-from Tests import TEST_DATA_DIR
+from Tests.New._test_paths import TEST_DATA_DIR
 
 
 @pytest.mark.MeshSol

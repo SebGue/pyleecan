@@ -15,7 +15,7 @@ from pyleecan.Classes_pydantic.scidatatool.norm_indices import NormIndices as No
 from pyleecan.Classes_pydantic.scidatatool.norm_ref import NormRef as Norm_ref
 from pyleecan.Classes_pydantic.scidatatool.norm_vector import NormVector as Norm_vector
 from pyleecan.classes_common.errors import NormError
-from Tests import TEST_DATA_DIR
+from Tests.New._test_paths import TEST_DATA_DIR
 
 
 @pytest.mark.scidatatool

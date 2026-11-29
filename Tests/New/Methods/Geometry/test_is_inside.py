@@ -5,7 +5,7 @@ from pyleecan.Classes_pydantic.geometry.circle import Circle
 from pyleecan.Classes_pydantic.geometry.segment import Segment
 from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
 from pyleecan.Functions_pydantic.load import load
-from Tests import TEST_DATA_DIR
+from Tests.New._test_paths import TEST_DATA_DIR
 
 # Configuring the test of is_inside
 inside_test = list()

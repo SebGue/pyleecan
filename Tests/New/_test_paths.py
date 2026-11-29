@@ -1,6 +1,12 @@
-"""Result paths for copied tests; input data stays in the original Tests folder."""
+"""Paths of the tests: results, input data."""
 
+import logging
 from pathlib import Path
+
+TEST_DIR = Path(__file__).resolve().parent.parent.as_posix()
+"""Folder holding the input data (Data)"""
+TEST_DATA_DIR = (Path(TEST_DIR) / "Data").as_posix()
+logger = logging.getLogger("logtest")
 
 save_path = (Path(__file__).resolve().parent / "Results").as_posix()
 save_plot_path = (Path(save_path) / "Plot").as_posix()

@@ -11,7 +11,7 @@ from pyleecan.Classes_pydantic.machine.winding import Winding
 from pyleecan.Classes_pydantic.machine.winding_ud import WindingUD
 from pyleecan.Classes_pydantic.slot.slot import Slot
 
-from Tests import TEST_DATA_DIR
+from Tests.New._test_paths import TEST_DATA_DIR
 from Tests.New._test_paths import save_load_path as save_path
 from Tests.New.Plot.LamWind import wind_mat
 

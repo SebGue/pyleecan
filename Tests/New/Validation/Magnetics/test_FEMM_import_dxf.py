@@ -1,7 +1,7 @@
 from os.path import join
 import matplotlib.pyplot as plt
 from Tests.New._test_paths import save_validation_path as save_path
-from Tests import TEST_DATA_DIR
+from Tests.New._test_paths import TEST_DATA_DIR
 from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
 from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
 

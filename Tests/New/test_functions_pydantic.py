@@ -62,7 +62,7 @@ def test_import(module):
 )
 def test_load_machine_like_legacy(path):
     """A machine file loads the same with the legacy and the pydantic load"""
-    from pyleecan.Functions.load import load as load_legacy
+    load_legacy = pytest.importorskip("pyleecan.Functions.load").load
     from pyleecan.Functions_pydantic.load import load as load_pydantic
 
     reference = load_legacy(path).as_dict()

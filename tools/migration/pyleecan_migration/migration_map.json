@@ -2558,13 +2558,13 @@
   },
   "pyleecan.Functions.Load.load_hdf5": {
    "load_hdf5": {
-    "removed": "in tools/migration (one file format in v2)"
+    "to": "pyleecan._core.io.load_hdf5:load_hdf5"
    },
    "construct_dict_from_group": {
-    "removed": "in tools/migration (one file format in v2)"
+    "to": "pyleecan._core.io.load_hdf5:construct_dict_from_group"
    },
    "is_int": {
-    "removed": "in tools/migration (one file format in v2)"
+    "to": "pyleecan._core.io.load_hdf5:is_int"
    }
   },
   "pyleecan.Functions.Load.load_json": {
@@ -2577,7 +2577,7 @@
   },
   "pyleecan.Functions.Load.load_pkl": {
    "load_pkl": {
-    "removed": "pickle files are not read in v2"
+    "to": "pyleecan._core.io.load_pkl:load_pkl"
    }
   },
   "pyleecan.Functions.Load.retrocompatibility": {
@@ -2956,19 +2956,19 @@
   },
   "pyleecan.Functions.Save.save_hdf5": {
    "save_hdf5": {
-    "removed": ".h5 files are not written in v2"
+    "to": "pyleecan._core.io.save_hdf5:save_hdf5"
    },
    "pyleecan_dict_to_hdf5": {
-    "removed": ".h5 files are not written in v2"
+    "to": "pyleecan._core.io.save_hdf5:pyleecan_dict_to_hdf5"
    },
    "list_to_hdf5": {
-    "removed": ".h5 files are not written in v2"
+    "to": "pyleecan._core.io.save_hdf5:list_to_hdf5"
    },
    "dict_to_hdf5": {
-    "removed": ".h5 files are not written in v2"
+    "to": "pyleecan._core.io.save_hdf5:dict_to_hdf5"
    },
    "variable_to_hdf5": {
-    "removed": ".h5 files are not written in v2"
+    "to": "pyleecan._core.io.save_hdf5:variable_to_hdf5"
    }
   },
   "pyleecan.Functions.Save.save_json": {
@@ -2996,7 +2996,7 @@
   },
   "pyleecan.Functions.Save.save_pkl": {
    "save_pkl": {
-    "removed": "pickle files are not written in v2"
+    "to": "pyleecan._core.io.save_pkl:save_pkl"
    }
   },
   "pyleecan.Functions.SciDataTool": {

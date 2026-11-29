@@ -8,7 +8,7 @@ from numpy import array_equal
 from pyleecan.definitions import DATA_DIR
 from pyleecan.Functions_pydantic.load import load
 from pyleecan.Functions_pydantic.Load.retrocompatibility import convert_init_dict, is_before_version, convert_Wmag_Hmag, is_Wmag_Hmag
-from Tests import TEST_DATA_DIR
+from Tests.New._test_paths import TEST_DATA_DIR
 
 
 def test_legacy_loading_keeps_normalization_class_names():

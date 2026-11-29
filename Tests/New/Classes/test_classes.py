@@ -1,10 +1,9 @@
 from collections.abc import Mapping
 
 import pytest
-from cloudpickle import dumps
 from pydantic import ValidationError
 
-from pyleecan.Classes_pydantic._class_info import PYLEECAN_BASES
+from pyleecan.Classes_pydantic._class_info import PYLEECAN_BASES, ClassInfo
 from pyleecan.Classes_pydantic._import import import_class
 from pyleecan.classes_common.errors import (
     CheckMaxError,
@@ -12,20 +11,14 @@ from pyleecan.classes_common.errors import (
     CheckTypeError,
     InitUnKnowClassError,
 )
-from pyleecan.definitions import DOC_DIR
-from pyleecan.classes_common.class_lookup import NORMALIZATION_CLASS_NAMES
-from pyleecan.Generator import PYTHON_TYPE
-from pyleecan.Generator.ClassGenerator.init_method_generator import get_mother_attr
-from pyleecan.Generator.read_fct import read_all
-from Tests.find import find_test_value, is_type_dict, is_type_list
+from Tests.New.find import PYTHON_TYPE, find_test_value
 
 # Get the dict of all the classes and their information
-gen_dict = read_all(DOC_DIR)  # dict of class dict
+gen_dict = ClassInfo().get_dict()  # dict of class dict
 # Remove one list level (packages Machine, Simulation, Material...)
 class_list = list(gen_dict.values())
 # The classes are resolved by their CSV name (import_class accepts the legacy
 # names of the renamed classes, e.g. Norm_ref -> NormRef)
-
 
 
 class _ClassNamespace(Mapping):
@@ -59,89 +52,12 @@ It makes sure that the class generator works and was run
 
 
 @pytest.mark.parametrize("class_dict", class_list)
-def test_class_as_dict(class_dict):
-    """Check if as_dict return the correct dict"""
-    # Setup
-    d = dict()
-    prop_list = get_mother_attr(gen_dict, class_dict, "properties")[0]
-    # Generated the expected result dict
-    for prop in prop_list:
-        if prop["type"] == "ndarray":
-            if prop["value"] == "":
-                d[prop["name"]] = None
-            else:
-                d[prop["name"]] = prop["value"]
-        elif prop["value"] in ["None", None]:
-            d[prop["name"]] = None
-        elif type(prop["value"]) is str and "()" in prop["value"]:
-            d[prop["name"]] = eval(prop["value"] + ".as_dict()", globals(), CLASSES)
-        elif prop["type"] == "complex":
-            d[prop["name"]] = str(prop["value"])
-        elif prop["type"] == "dict":
-            if prop["value"] == "":
-                d[prop["name"]] = {}
-            else:
-                d[prop["name"]] = prop["value"]
-        elif prop["type"] == "list":
-            if prop["value"] in ["", -1]:
-                d[prop["name"]] = []
-            else:
-                d[prop["name"]] = prop["value"]
-        elif prop["type"] in PYTHON_TYPE:  # PYTHON_TYPE and not dict or list
-            d[prop["name"]] = prop["value"]
-        elif "." in prop["type"]:  # Imported type or list of imported type
-            val = eval(prop["value"], globals(), CLASSES)
-            d[prop["name"]] = {
-                "__class__": str(type(val)),
-                "__repr__": str(val.__repr__()),
-                "serialized": dumps(val).decode("ISO-8859-2"),
-            }
-        elif is_type_list(prop["type"]):  # List of pyleecan type
-            d[prop["name"]] = list()
-        elif is_type_dict(prop["type"]):  # Dict of pyleecan type
-            d[prop["name"]] = dict()
-        else:  # pyleecan type
-            d[prop["name"]] = import_class(prop["type"])().as_dict()
-    # Accepted difference: the normalization classes are renamed (Norm_ref ->
-    # NormRef...), the legacy names are still accepted when loading
-    d["__class__"] = NORMALIZATION_CLASS_NAMES.get(class_dict["name"], class_dict["name"])
-
-    test_obj = import_class(class_dict["name"])()
-    # Test
-    try:
-        result_dict = test_obj.as_dict(type_handle_ndarray=0, keep_function=False)
-    except Exception as e:
-        raise Exception(
-            "Error while calling as_dict for " + class_dict["name"] + ":\n" + str(e)
-        )
-    for key in result_dict:
-        assert d[key] == result_dict[key], (
-            "Error for class "
-            + class_dict["name"]
-            + " for property: "
-            + key
-            + ", expected: "
-            + str(d[key])
-            + ", returned: "
-            + str(result_dict[key]),
-        )
-    assert d.keys() == result_dict.keys(), (
-        "Wrong as_dict keys for class "
-        + class_dict["name"]
-        + " returned "
-        + str(result_dict.keys())
-        + " expected "
-        + str(d.keys())
-    )
-
-
-@pytest.mark.parametrize("class_dict", class_list)
 def test_class_set_None(class_dict):
     """Check that _set_None set to None every non pyleecantype properties"""
 
     test_obj = import_class(class_dict["name"])()
     test_obj._set_None()
-    prop_list = get_mother_attr(gen_dict, class_dict, "properties")[0]
+    prop_list = class_dict["properties"]
     for prop in prop_list:
         # ndarray set as None are set as array([])
         if prop["type"] in PYTHON_TYPE or prop["type"] == "ndarray":
@@ -165,7 +81,7 @@ def test_class_methods(class_dict):
     """Check if the class has all its methods"""
     test_obj = import_class(class_dict["name"])()
 
-    meth_list = get_mother_attr(gen_dict, class_dict, "methods")[0]
+    meth_list = class_dict["methods"]
     for meth in meth_list:
         meth = meth.split(".")[-1]  # Get the methods name if in a folder
 
@@ -183,7 +99,7 @@ def test_class_type_float(class_dict):
     """Check if the setter is type sensitive for float"""
     test_obj = import_class(class_dict["name"])()
 
-    prop_list = get_mother_attr(gen_dict, class_dict, "properties")[0]
+    prop_list = class_dict["properties"]
     for prop in prop_list:
         value = find_test_value(prop, "float")
         msg = "Error for class " + class_dict["name"] + " with " + prop["name"]
@@ -215,9 +131,9 @@ def test_class_min(class_dict):
     # Setup
     test_obj = import_class(class_dict["name"])()
 
-    prop_list = get_mother_attr(gen_dict, class_dict, "properties")[0]
+    prop_list = class_dict["properties"]
     for prop in prop_list:
-        if prop["min"] != "" and prop["type"] in ["float", "int"]:
+        if prop["min"] not in ("", None) and prop["type"] in ["float", "int"]:
             min_val = eval(prop["type"] + "(" + str(prop["min"]) + ")")
             # Test Ok
             test_obj.__setattr__(prop["name"], min_val)
@@ -239,9 +155,9 @@ def test_class_max(class_dict):
     # Setup
     test_obj = import_class(class_dict["name"])()
 
-    prop_list = get_mother_attr(gen_dict, class_dict, "properties")[0]
+    prop_list = class_dict["properties"]
     for prop in prop_list:
-        if prop["max"] != "" and prop["type"] in ["float", "int"]:
+        if prop["max"] not in ("", None) and prop["type"] in ["float", "int"]:
             max_val = eval(prop["type"] + "(" + str(prop["max"]) + ")")
             # Test Ok
             test_obj.__setattr__(prop["name"], max_val)

@@ -31,7 +31,8 @@ import matplotlib.image as img
 import numpy as np
 import random
 from Tests.New._test_paths import save_validation_path as save_path
-from pyleecan.definitions import DATA_DIR, TEST_DIR
+from pyleecan.definitions import DATA_DIR
+from Tests.New._test_paths import TEST_DIR
 
 
 def harm1(output):

@@ -8,7 +8,11 @@ from pathlib import Path
 import pytest
 
 from pyleecan.definitions import MAIN_DIR
-from pyleecan.Generator.ClassGenerator.New import class_generator
+
+try:
+    from pyleecan.Generator.ClassGenerator.New import class_generator
+except ImportError:  # Deleted at the switch to the v2 layout
+    class_generator = None
 
 
 def pytest_sessionstart(session):
@@ -39,7 +43,7 @@ def clear_gui_results(path=None):
     path.mkdir(parents=True, exist_ok=True)
 
 
-@pytest.fixture(autouse=True)
+@pytest.fixture(autouse=class_generator is not None)
 def legacy_section_classes(monkeypatch):
     """Read the Section helper classes from the legacy package if not copied.
 

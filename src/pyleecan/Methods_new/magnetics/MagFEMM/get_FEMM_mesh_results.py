@@ -1,3 +1,4 @@
+import inspect
 import os
 
 
@@ -9,7 +10,6 @@ from ....Classes_pydantic.mesh.mesh_mat import MeshMat
 from ....Classes_pydantic.mesh.node_mat import NodeMat
 from ....Classes_pydantic.mesh.ref_triangle3 import RefTriangle3
 from ....Classes_pydantic.mesh.scalar_product_l2 import ScalarProductL2
-from ....definitions import MAIN_DIR
 from ....Functions_pydantic.FEMM import FEMM_GROUPS
 from typing import TYPE_CHECKING
 
@@ -58,7 +58,8 @@ def get_FEMM_mesh_results(
 
     idworker = str(id_worker)  # For parallelization TODO
 
-    path_txt = os.path.join(MAIN_DIR, "Functions_pydantic", "FEMM")
+    # The Lua scripts are next to the FEMM interface
+    path_txt = os.path.dirname(inspect.getfile(type(femm)))
     path_lua_in = os.path.join(path_txt, "get_mesh_data_FEMM.lua")
     path_lua_out = os.path.join(save_path, "get_mesh_data_FEMM" + idworker + ".lua")
     path_txt_out = save_path + "\\"

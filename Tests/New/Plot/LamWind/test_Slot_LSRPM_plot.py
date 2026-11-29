@@ -19,7 +19,6 @@ from pyleecan.Classes_pydantic.slot.slot_w_lsrpm import SlotWLSRPM
 
 from Tests.New._test_paths import save_plot_path as save_path
 
-# from Tests.Plot.LamWind import wind_mat, wind_mat2
 
 
 """unittest for Lamination with winding plot"""

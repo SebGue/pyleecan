@@ -25,7 +25,6 @@ from pyleecan.Generator.ClassGenerator.New.class_generator import (
     format_generated_files,
     generate_class,
     get_class_import_graph,
-    parent_type_mapping,
     run_class_steps,
     run_ruff_requests,
     validate_class_module_names,
@@ -291,32 +290,8 @@ def _write_experimental_bookkeeping(class_dir, gen_dict, backend):
         init_file.write(
             PACKAGE_INIT.format(package=backend_package(backend))
         )
-    _write_parent_types(class_dir, gen_dict)
     # _import.py is hand-written: the module of a class is derived from its
     # name (class_module_name), no generated class table is needed
-
-
-def _write_parent_types(class_dir, gen_dict):
-    """Write parent rules for all generated classes."""
-    mapping = parent_type_mapping(gen_dict)
-    with open(
-        join(common_dir(class_dir), "parent_types.py"), "w", encoding="utf-8"
-    ) as parent_file:
-        parent_file.write('"""Generated parent type rules; do not edit by hand."""\n\n')
-        parent_file.write("PARENT_TYPES = {\n")
-        for (module, name), parents in sorted(mapping.items()):
-            key = f"({json.dumps(module)}, {json.dumps(name)})"
-            items = [
-                f"({json.dumps(parent_module)}, {json.dumps(parent_name)})"
-                for parent_module, parent_name in parents
-            ]
-            if len(items) == 1 and len(key) + len(items[0]) + 11 <= 88:
-                parent_file.write(f"    {key}: ({items[0]},),\n")
-            else:
-                parent_file.write(f"    {key}: (\n")
-                parent_file.writelines(f"        {item},\n" for item in items)
-                parent_file.write("    ),\n")
-        parent_file.write("}\n")
 
 
 def _prepare_class_task(state, class_name):

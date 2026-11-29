@@ -11,7 +11,8 @@ from pyleecan.Classes_pydantic.simulation.input_voltage import InputVoltage
 from pyleecan.Classes_pydantic.output.lut_slip import LUTslip
 from pyleecan.Classes_pydantic.simulation.op_slip import OPslip
 from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
-from pyleecan.definitions import DATA_DIR, TEST_DIR
+from pyleecan.definitions import DATA_DIR
+from Tests.New._test_paths import TEST_DIR
 from pyleecan.Functions_pydantic.load import load
 
 is_show_fig = True

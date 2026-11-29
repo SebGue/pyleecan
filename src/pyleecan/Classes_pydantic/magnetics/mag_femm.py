@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import inspect
 import os
 from multiprocessing import cpu_count
 from multiprocessing.dummy import Pool
@@ -28,7 +29,6 @@ from pyleecan.Classes_pydantic.mesh.solution_vector import SolutionVector
 from pyleecan.Classes_pydantic.output.out_mag_femm import OutMagFEMM
 from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
 from pyleecan.Classes_pydantic.simulation.dxf_import import DXFImport
-from pyleecan.definitions import MAIN_DIR
 from pyleecan.Functions_pydantic.FEMM import FEMM_GROUPS
 from pyleecan.Functions_pydantic.utils.labels import STATOR_LAB
 
@@ -797,7 +797,8 @@ class MagFEMM(Magnetics):
 
         idworker = str(id_worker)  # For parallelization TODO
 
-        path_txt = os.path.join(MAIN_DIR, "Functions_pydantic", "FEMM")
+        # The Lua scripts are next to the FEMM interface
+        path_txt = os.path.dirname(inspect.getfile(type(femm)))
         path_lua_in = os.path.join(path_txt, "get_mesh_data_FEMM.lua")
         path_lua_out = os.path.join(save_path, "get_mesh_data_FEMM" + idworker + ".lua")
         path_txt_out = save_path + "\\"

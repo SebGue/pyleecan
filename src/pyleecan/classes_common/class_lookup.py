@@ -11,7 +11,8 @@ The module of a class is derived from its name by ``class_module_name``
 (``LamSlotWind`` -> ``lam_slot_wind``): a class must be defined in the module
 named accordingly, in one of the sub-packages of its implementation package
 (``Classes_pydantic/machine/lam_slot_wind.py``). The sub-package of a module is
-found by walking the sub-packages, no generated table is needed.
+found by walking the class sub-packages (CLASS_PACKAGES), no generated table is
+needed.
 
 Each implementation package binds a ``ClassLookup`` to itself in its
 ``_import`` module.
@@ -44,6 +45,29 @@ NORMALIZATION_CLASS_NAMES = {
 }
 """Legacy name -> name of the renamed classes (still accepted when loading)"""
 
+
+CLASS_PACKAGES = (
+    "converter",
+    "electrical",
+    "elmer",
+    "force",
+    "geometry",
+    "gui_option",
+    "import_data",
+    "loss",
+    "machine",
+    "magnetics",
+    "material",
+    "mesh",
+    "optimization",
+    "output",
+    "post",
+    "scidatatool",
+    "simulation",
+    "slot",
+    "structural",
+)
+"""Sub-packages holding the classes"""
 
 SUPPORT_CLASSES = {
     # The FEMM handlers kept in OutMagFEMM.handler_list are saved with the
@@ -88,16 +112,18 @@ def class_module_name(class_name):
     return name
 
 
-def find_module_paths(package_dir):
+def find_module_paths(package_dir, subpackages=None):
     """Path of each class module of a class package.
 
-    The class modules are the public modules of the public sub-packages; names
-    starting with "_" are support modules or vendored packages.
+    The class modules are the public modules of the class sub-packages (not of
+    their own sub-folders); names starting with "_" are support modules.
 
     Parameters
     ----------
     package_dir : str or Path
         Folder of the class package (e.g. ``Classes_pydantic``)
+    subpackages : iterable of str, optional
+        Names of the class sub-packages (default: CLASS_PACKAGES)
 
     Returns
     -------
@@ -110,12 +136,9 @@ def find_module_paths(package_dir):
         If a module name is defined in two sub-packages
     """
     paths = {}
-    for subpackage in sorted(Path(package_dir).iterdir()):
-        if (
-            not subpackage.is_dir()
-            or subpackage.name.startswith(("_", "."))
-            or not (subpackage / "__init__.py").is_file()
-        ):
+    for name in sorted(CLASS_PACKAGES if subpackages is None else subpackages):
+        subpackage = Path(package_dir) / name
+        if not (subpackage / "__init__.py").is_file():
             continue
         for module_file in sorted(subpackage.glob("*.py")):
             module = module_file.stem
@@ -136,7 +159,8 @@ class ClassLookup:
     Parameters
     ----------
     package : str
-        Name of the class package (e.g. "pyleecan.Classes_pydantic")
+        Name of the package holding the class sub-packages
+        (e.g. "pyleecan.Classes_pydantic")
     """
 
     def __init__(self, package):

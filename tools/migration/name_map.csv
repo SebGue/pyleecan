@@ -321,9 +321,7 @@ core,,src/pyleecan/classes_common/lazy_classes.py,src/pyleecan/_core/lazy_classe
 core,,src/pyleecan/classes_common/legacy_dump.py,src/pyleecan/_core/legacy_dump.py,new
 core,,src/pyleecan/classes_common/legacy_values.py,src/pyleecan/_core/legacy_values.py,new
 core,,src/pyleecan/classes_common/logger_context.py,src/pyleecan/_core/logger_context.py,new
-core,,src/pyleecan/classes_common/parent_containers.py,,delete
-core,,src/pyleecan/classes_common/parent_types.py,,delete
-core,,src/pyleecan/classes_common/parents.py,,delete
+core,,src/pyleecan/classes_common/parents.py,src/pyleecan/_core/parents.py,new
 core,src/pyleecan/Classes/_FEMMHandler.py,src/pyleecan/classes_common/femm_handler.py,src/pyleecan/interfaces/femm/femm_handler.py,rename
 core,src/pyleecan/Classes/_check.py,src/pyleecan/classes_common/check.py,src/pyleecan/_core/check.py,rename
 core,src/pyleecan/Functions/Load/retrocompatibility.py,src/pyleecan/classes_common/retrocompatibility.py,src/pyleecan/_core/io/retrocompatibility.py,rename
@@ -505,7 +503,6 @@ functions,,src/pyleecan/Functions_pydantic/Geometry/inter_line_line.py,,delete
 functions,,src/pyleecan/Functions_pydantic/Geometry/merge_notch_list.py,,delete
 functions,,src/pyleecan/Functions_pydantic/Geometry/transform_hole_surf.py,,delete
 functions,,src/pyleecan/Functions_pydantic/Load/import_class.py,,delete
-functions,,src/pyleecan/Functions_pydantic/Load/load_pkl.py,,delete
 functions,,src/pyleecan/Functions_pydantic/Load/retrocompatibility.py,src/pyleecan/_core/io/retrocompatibility.py,absorb
 functions,,src/pyleecan/Functions_pydantic/MeshSolution/__init__.py,,delete
 functions,,src/pyleecan/Functions_pydantic/MeshSolution/build_meshsolution.py,,delete
@@ -530,8 +527,6 @@ functions,,src/pyleecan/Functions_pydantic/Plot/plot_2d_data.py,,delete
 functions,,src/pyleecan/Functions_pydantic/Plot/plot_3d_data.py,,delete
 functions,,src/pyleecan/Functions_pydantic/Plot/set_plot_gui_icon.py,,delete
 functions,,src/pyleecan/Functions_pydantic/Save/__init__.py,,delete
-functions,,src/pyleecan/Functions_pydantic/Save/save_hdf5.py,,delete
-functions,,src/pyleecan/Functions_pydantic/Save/save_pkl.py,,delete
 functions,,src/pyleecan/Functions_pydantic/Simulation/VarSimu/__init__.py,,delete
 functions,,src/pyleecan/Functions_pydantic/Simulation/VarSimu/get_elec_datakeeper_dict.py,,delete
 functions,,src/pyleecan/Functions_pydantic/Simulation/VarSimu/log_datakeeper_step_result.py,,delete
@@ -595,9 +590,9 @@ functions,src/pyleecan/Functions/Geometry/inter_line_circle.py + src/pyleecan/Fu
 functions,src/pyleecan/Functions/Load/__init__.py,src/pyleecan/Functions_pydantic/Load/__init__.py,src/pyleecan/_core/io/__init__.py,rename
 functions,src/pyleecan/Functions/Load/import_class.py,,,delete
 functions,src/pyleecan/Functions/Load/load_array.py,src/pyleecan/Functions_pydantic/Load/load_array.py,src/pyleecan/_core/io/load_array.py,rename
-functions,src/pyleecan/Functions/Load/load_hdf5.py,src/pyleecan/Functions_pydantic/Load/load_hdf5.py,tools/migration/load_hdf5.py,rename
+functions,src/pyleecan/Functions/Load/load_hdf5.py,src/pyleecan/Functions_pydantic/Load/load_hdf5.py,src/pyleecan/_core/io/load_hdf5.py,rename
 functions,src/pyleecan/Functions/Load/load_json.py,src/pyleecan/Functions_pydantic/Load/load_json.py,src/pyleecan/_core/io/load_json.py,rename
-functions,src/pyleecan/Functions/Load/load_pkl.py,,,delete
+functions,src/pyleecan/Functions/Load/load_pkl.py,src/pyleecan/Functions_pydantic/Load/load_pkl.py,src/pyleecan/_core/io/load_pkl.py,rename
 functions,src/pyleecan/Functions/MeshSolution/__init__.py,,,delete
 functions,src/pyleecan/Functions/Optimization/__init__.py,,,delete
 functions,src/pyleecan/Functions/Plot/Pyvista/configure_plot.py + src/pyleecan/Functions/Plot/Pyvista/get_arrows_plt.py + src/pyleecan/Functions/Plot/Pyvista/plot_glyph_pv.py + src/pyleecan/Functions/Plot/Pyvista/plot_mesh_field.py + src/pyleecan/Functions/Plot/Pyvista/plot_surf_deflection.py,src/pyleecan/Functions_pydantic/Plot/Pyvista/pv_plotter_pyleecan.py,src/pyleecan/interfaces/pyvista/pv_plotter_pyleecan.py,merge
@@ -606,9 +601,9 @@ functions,src/pyleecan/Functions/Plot/plot_2D_Data.py,,,delete
 functions,src/pyleecan/Functions/Plot/plot_3D_Data.py,,,delete
 functions,src/pyleecan/Functions/Save/__init__.py,,,delete
 functions,src/pyleecan/Functions/Save/save_array.py,src/pyleecan/Functions_pydantic/Save/save_array.py,src/pyleecan/_core/io/save_array.py,rename
-functions,src/pyleecan/Functions/Save/save_hdf5.py,,,delete
+functions,src/pyleecan/Functions/Save/save_hdf5.py,src/pyleecan/Functions_pydantic/Save/save_hdf5.py,src/pyleecan/_core/io/save_hdf5.py,rename
 functions,src/pyleecan/Functions/Save/save_json.py,src/pyleecan/Functions_pydantic/Save/save_json.py,src/pyleecan/_core/io/save_json.py,rename
-functions,src/pyleecan/Functions/Save/save_pkl.py,,,delete
+functions,src/pyleecan/Functions/Save/save_pkl.py,src/pyleecan/Functions_pydantic/Save/save_pkl.py,src/pyleecan/_core/io/save_pkl.py,rename
 functions,src/pyleecan/Functions/SciDataTool/Plot/__init__.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/__init__.py,src/pyleecan/scidatatool/utils/plot/__init__.py,rename
 functions,src/pyleecan/Functions/SciDataTool/Plot/init_fig.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/init_fig.py,src/pyleecan/scidatatool/utils/plot/init_fig.py,rename
 functions,src/pyleecan/Functions/SciDataTool/Plot/plot_2D.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/plot_2d.py,src/pyleecan/scidatatool/utils/plot/plot_2d.py,rename
@@ -3755,7 +3750,6 @@ repository,pytest.ini,pytest.ini,,delete
 repository,uv.lock,uv.lock,uv.lock,keep
 tests,,Tests/New/Benchmark/__init__.py,,delete
 tests,,Tests/New/Benchmark/benchmark_backends.py,tests/benchmark/benchmark_backends.py,new
-tests,,Tests/New/Classes/__init__.py,,delete
 tests,,Tests/New/Classes/test_class_info.py,tests/core/test_class_info.py,new
 tests,,Tests/New/Classes/test_custom_setters.py,tests/core/test_custom_setters.py,new
 tests,,Tests/New/Classes/test_pyleecan_model.py,tests/core/test_pyleecan_model.py,new
@@ -3764,15 +3758,10 @@ tests,,Tests/New/Classes/test_user_class.py,tests/core/test_user_class.py,new
 tests,,Tests/New/Cross/__init__.py,,delete
 tests,,Tests/New/Cross/test_cross_implementations.py,,delete
 tests,,Tests/New/Cross/test_validation_errors.py,,delete
-tests,,Tests/New/Functions/__init__.py,,delete
-tests,,Tests/New/GUI/Dialog/DMachineSetup/DAVDuct/__init__.py,,delete
 tests,,Tests/New/GUI/Dialog/DMachineSetup/PMSlot/__init__.py,,delete
-tests,,Tests/New/GUI/Dialog/DMachineSetup/__init__.py,,delete
 tests,,Tests/New/GUI/Dialog/DMatLib/__init__.py,,delete
-tests,,Tests/New/GUI/__init__.py,,delete
 tests,,Tests/New/Methods/Frame/__init__.py,,delete
 tests,,Tests/New/Methods/Geometry/__init__.py,,delete
-tests,,Tests/New/Methods/Import/__init__.py,,delete
 tests,,Tests/New/Methods/Machine/__init__.py,,delete
 tests,,Tests/New/Methods/Mesh/Interpolation/__init__.py,,delete
 tests,,Tests/New/Methods/Mesh/__init__.py,,delete
@@ -3780,7 +3769,6 @@ tests,,Tests/New/Methods/Simulation/__init__.py,,delete
 tests,,Tests/New/Methods/Slot/__init__.py,,delete
 tests,,Tests/New/Methods/__init__.py,,delete
 tests,,Tests/New/Plot/LamHole/__init__.py,,delete
-tests,,Tests/New/Plot/LamWind/__init__.py,,delete
 tests,,Tests/New/Plot/Schematics/__init__.py,,delete
 tests,,Tests/New/Plot/__init__.py,,delete
 tests,,Tests/New/Simulation/__init__.py,,delete
@@ -3795,7 +3783,7 @@ tests,,Tests/New/_test_paths.py,tests/_test_paths.py,new
 tests,,Tests/New/conftest.py,tests/conftest.py,new
 tests,,Tests/New/test_absolute_imports.py,tests/repository/test_absolute_imports.py,new
 tests,,Tests/New/test_attribute_docstring.py,,delete
-tests,,Tests/New/test_class_backends.py,tests/core/test_class_backends.py,new
+tests,,Tests/New/test_class_backends.py,tests/core/test_every_class.py,new
 tests,,Tests/New/test_class_subpackages.py,,delete
 tests,,Tests/New/test_classes_common.py,tests/core/test_classes_common.py,new
 tests,,Tests/New/test_comp_mtpa_deprecated.py,,delete
@@ -3813,6 +3801,7 @@ tests,,Tests/New/test_functions_pydantic.py,tests/core/test_load_machines.py,new
 tests,,Tests/New/test_generate_gui_new.py,,delete
 tests,,Tests/New/test_generated_class_defaults.py,,delete
 tests,,Tests/New/test_generated_segment_calls.py,,delete
+tests,,Tests/New/test_generator_units.py,,delete
 tests,,Tests/New/test_geometry_review.py,tests/geometry/test_geometry_review.py,new
 tests,,Tests/New/test_hand_written_methods.py,tests/slot/test_hole_m_lsrpm_magnets.py,new
 tests,,Tests/New/test_implicit_none_returns.py,tests/slot/test_implicit_none_returns.py,new
@@ -3840,7 +3829,7 @@ tests,,Tests/New/test_type_checking_members.py,,delete
 tests,,Tests/New/test_type_hints.py,,delete
 tests,,Tests/New/test_undefined_names.py,,delete
 tests,,Tests/New/test_vendor.py,tests/repository/test_vendor.py,new
-tests,Tests/Classes/__init__.py,,,delete
+tests,Tests/Classes/__init__.py,Tests/New/Classes/__init__.py,,delete
 tests,Tests/Classes/test_classes.py,Tests/New/Classes/test_classes.py,tests/core/test_classes.py,rename
 tests,Tests/Classes/test_compare.py,Tests/New/Classes/test_compare.py,tests/core/test_compare.py,rename
 tests,Tests/Classes/test_copy.py,Tests/New/Classes/test_copy.py,tests/core/test_copy.py,rename
@@ -3934,7 +3923,7 @@ tests,Tests/Data/test_surf.json,Tests/Data/test_surf.json,tests/data/test_surf.j
 tests,Tests/Data/test_wrong_slot_load_1.json,Tests/Data/test_wrong_slot_load_1.json,tests/data/test_wrong_slot_load_1.json,rename
 tests,Tests/Data/test_wrong_slot_load_2.json,Tests/Data/test_wrong_slot_load_2.json,tests/data/test_wrong_slot_load_2.json,rename
 tests,Tests/Data/tutorials_data.xlsx,Tests/Data/tutorials_data.xlsx,tests/data/tutorials_data.xlsx,rename
-tests,Tests/Functions/__init__.py,,,delete
+tests,Tests/Functions/__init__.py,Tests/New/Functions/__init__.py,,delete
 tests,Tests/Functions/test_dqh_transformation.py,Tests/New/Functions/test_dqh_transformation.py,tests/scidatatool/test_dqh_transformation.py,rename
 tests,Tests/Functions/test_dqh_transformation_freq.py,Tests/New/Functions/test_dqh_transformation_freq.py,tests/scidatatool/test_dqh_transformation_freq.py,rename
 tests,Tests/Functions/test_gmsh.py,Tests/New/Functions/test_gmsh.py,tests/interfaces/test_gmsh.py,rename
@@ -3943,7 +3932,7 @@ tests,Tests/Functions/test_import_class.py,Tests/New/Functions/test_import_class
 tests,Tests/Functions/test_retrocompatibility.py,Tests/New/Functions/test_retrocompatibility.py,tests/core/test_retrocompatibility.py,rename
 tests,Tests/Functions/test_save_load.py,Tests/New/Functions/test_save_load.py,tests/core/test_save_load.py,rename
 tests,Tests/Functions/test_save_load_array.py,Tests/New/Functions/test_save_load_array.py,tests/core/test_save_load_array.py,rename
-tests,Tests/GUI/Dialog/DMachineSetup/DAVDuct/__init__.py,,,delete
+tests,Tests/GUI/Dialog/DMachineSetup/DAVDuct/__init__.py,Tests/New/GUI/Dialog/DMachineSetup/DAVDuct/__init__.py,tests/gui/dialog/d_machine_setup/dav_duct/__init__.py,rename
 tests,Tests/GUI/Dialog/DMachineSetup/DAVDuct/test_DAVDuct.py,Tests/New/GUI/Dialog/DMachineSetup/DAVDuct/test_DAVDuct.py,tests/gui/dialog/d_machine_setup/dav_duct/test_dav_duct.py,rename
 tests,Tests/GUI/Dialog/DMachineSetup/DAVDuct/test_DAVDuct_circ.py,Tests/New/GUI/Dialog/DMachineSetup/DAVDuct/test_DAVDuct_circ.py,tests/gui/dialog/d_machine_setup/dav_duct/test_dav_duct_circ.py,rename
 tests,Tests/GUI/Dialog/DMachineSetup/DAVDuct/test_DAVDuct_polar.py,Tests/New/GUI/Dialog/DMachineSetup/DAVDuct/test_DAVDuct_polar.py,tests/gui/dialog/d_machine_setup/dav_duct/test_dav_duct_polar.py,rename
@@ -4006,7 +3995,7 @@ tests,Tests/GUI/Dialog/DMachineSetup/PWSlot/test_PWSlot63.py,Tests/New/GUI/Dialo
 tests,Tests/GUI/Dialog/DMachineSetup/PWSlot/test_PWSlotUD.py,Tests/New/GUI/Dialog/DMachineSetup/PWSlot/test_PWSlotUD.py,tests/gui/dialog/d_machine_setup/pw_slot/test_pw_slot_ud.py,rename
 tests,Tests/GUI/Dialog/DMachineSetup/PWSlot/test_SWPole.py,Tests/New/GUI/Dialog/DMachineSetup/PWSlot/test_SWPole.py,tests/gui/dialog/d_machine_setup/pw_slot/test_sw_pole.py,rename
 tests,Tests/GUI/Dialog/DMachineSetup/PWSlot/test_SWSlot.py,Tests/New/GUI/Dialog/DMachineSetup/PWSlot/test_SWSlot.py,tests/gui/dialog/d_machine_setup/pw_slot/test_sw_slot.py,rename
-tests,Tests/GUI/Dialog/DMachineSetup/__init__.py,,,delete
+tests,Tests/GUI/Dialog/DMachineSetup/__init__.py,Tests/New/GUI/Dialog/DMachineSetup/__init__.py,tests/gui/dialog/d_machine_setup/__init__.py,rename
 tests,Tests/GUI/Dialog/DMachineSetup/test_DMachineSetup.py,Tests/New/GUI/Dialog/DMachineSetup/test_DMachineSetup.py,tests/gui/dialog/d_machine_setup/test_d_machine_setup.py,rename
 tests,Tests/GUI/Dialog/DMachineSetup/test_SBar.py,Tests/New/GUI/Dialog/DMachineSetup/test_SBar.py,tests/gui/dialog/d_machine_setup/test_s_bar.py,rename
 tests,Tests/GUI/Dialog/DMachineSetup/test_SLamShape.py,Tests/New/GUI/Dialog/DMachineSetup/test_SLamShape.py,tests/gui/dialog/d_machine_setup/test_s_lam_shape.py,rename
@@ -4025,7 +4014,7 @@ tests,Tests/GUI/Dialog/DMatLib/test_DMatSetup.py,Tests/New/GUI/Dialog/DMatLib/te
 tests,Tests/GUI/Dialog/DMatLib/test_Workflow_Matlib.py,Tests/New/GUI/Dialog/DMatLib/test_Workflow_Matlib.py,tests/gui/dialog/d_mat_lib/test_workflow_matlib.py,rename
 tests,Tests/GUI/Dialog/DMatLib/test_save_load_matlib.py,Tests/New/GUI/Dialog/DMatLib/test_save_load_matlib.py,tests/gui/dialog/d_mat_lib/test_save_load_matlib.py,rename
 tests,Tests/GUI/Tools/test_DTableData.py,Tests/New/GUI/Tools/test_DTableData.py,tests/gui/tools/test_d_table_data.py,rename
-tests,Tests/GUI/__init__.py,,,delete
+tests,Tests/GUI/__init__.py,Tests/New/GUI/__init__.py,tests/gui/__init__.py,rename
 tests,Tests/Methods/Converter/test_add_notch.py,Tests/New/Methods/Converter/test_add_notch.py,tests/converter/test_add_notch.py,rename
 tests,Tests/Methods/Converter/test_curve_B(H).py,Tests/New/Methods/Converter/test_curve_B(H).py,tests/converter/test_curve_bh.py,rename
 tests,Tests/Methods/Converter/test_embedded_breadloaf_holeM63.py,Tests/New/Methods/Converter/test_embedded_breadloaf_holeM63.py,tests/converter/test_embedded_breadloaf_hole_m63.py,rename
@@ -4064,7 +4053,7 @@ tests,Tests/Methods/Geometry/test_arc_meth.py,Tests/New/Methods/Geometry/test_ar
 tests,Tests/Methods/Geometry/test_is_inside.py,Tests/New/Methods/Geometry/test_is_inside.py,tests/geometry/test_is_inside.py,rename
 tests,Tests/Methods/Geometry/test_normal.py,Tests/New/Methods/Geometry/test_normal.py,tests/geometry/test_normal.py,rename
 tests,Tests/Methods/Geometry/test_split_line.py,Tests/New/Methods/Geometry/test_split_line.py,tests/geometry/test_split_line.py,rename
-tests,Tests/Methods/Import/__init__.py,,,delete
+tests,Tests/Methods/Import/__init__.py,Tests/New/Methods/Import/__init__.py,tests/import_data/__init__.py,rename
 tests,Tests/Methods/Import/test_ImportGenPWM.py,Tests/New/Methods/Import/test_ImportGenPWM.py,tests/import_data/test_import_gen_pwm.py,rename
 tests,Tests/Methods/Import/test_ImportGenToothSaw.py,Tests/New/Methods/Import/test_ImportGenToothSaw.py,tests/import_data/test_import_gen_tooth_saw.py,rename
 tests,Tests/Methods/Import/test_Import_test.py,Tests/New/Methods/Import/test_Import_test.py,tests/import_data/test_import_test.py,rename
@@ -4187,7 +4176,7 @@ tests,Tests/Plot/LamHole/test_Hole_57_plot.py,Tests/New/Plot/LamHole/test_Hole_5
 tests,Tests/Plot/LamHole/test_Hole_58_plot.py,Tests/New/Plot/LamHole/test_Hole_58_plot.py,tests/plot/lam_hole/test_hole_58_plot.py,rename
 tests,Tests/Plot/LamHole/test_Hole_LSRPM.py,Tests/New/Plot/LamHole/test_Hole_LSRPM.py,tests/plot/lam_hole/test_hole_lsrpm.py,rename
 tests,Tests/Plot/LamSlotMulti/test_LamSlotMultiWind.py,Tests/New/Plot/LamSlotMulti/test_LamSlotMultiWind.py,tests/plot/lam_slot_multi/test_lam_slot_multi_wind.py,rename
-tests,Tests/Plot/LamWind/__init__.py,,,delete
+tests,Tests/Plot/LamWind/__init__.py,Tests/New/Plot/LamWind/__init__.py,tests/plot/lam_wind/__init__.py,rename
 tests,Tests/Plot/LamWind/test_Slot_10_plot.py,Tests/New/Plot/LamWind/test_Slot_10_plot.py,tests/plot/lam_wind/test_slot_10_plot.py,rename
 tests,Tests/Plot/LamWind/test_Slot_11_plot.py,Tests/New/Plot/LamWind/test_Slot_11_plot.py,tests/plot/lam_wind/test_slot_11_plot.py,rename
 tests,Tests/Plot/LamWind/test_Slot_12_plot.py,Tests/New/Plot/LamWind/test_Slot_12_plot.py,tests/plot/lam_wind/test_slot_12_plot.py,rename
@@ -4317,7 +4306,7 @@ tests,Tests/Validation/SciDataTool/test_vectfield.py,Tests/New/Validation/SciDat
 tests,Tests/Validation/__init__.py,,,delete
 tests,Tests/__init__.py,Tests/New/__init__.py,tests/__init__.py,rename
 tests,Tests/excel_report_post_process.py,,,delete
-tests,Tests/find.py,,,delete
+tests,Tests/find.py,Tests/New/find.py,tests/find.py,rename
 tools,,tools/migration/README.md,tools/migration/README.md,keep
 tools,,tools/migration/build_migration_map.py,tools/migration/build_migration_map.py,keep
 tools,,tools/migration/build_name_map.py,tools/migration/build_name_map.py,keep

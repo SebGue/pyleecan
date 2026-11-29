@@ -9,7 +9,7 @@ import pytest
 
 from pyleecan.Classes_pydantic.import_data.import_mesh_mat import ImportMeshMat
 from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
-from pyleecan.definitions import TEST_DIR
+from Tests.New._test_paths import TEST_DIR
 from Tests.New._test_paths import save_plot_path as save_path
 
 save_path = join(save_path, "Import")

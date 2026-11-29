@@ -17,7 +17,7 @@ from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrix
 from pyleecan.GUI_pydantic.Dialog.DMatLib.DMatLib import DMatLib, LIB_KEY, MACH_KEY
 import matplotlib.pyplot as plt
 from Tests.New.GUI import gui_option  # Set unit as [m]
-from Tests import TEST_DATA_DIR
+from Tests.New._test_paths import TEST_DATA_DIR
 from Tests.New._test_paths import save_load_path as save_path
 
 work_path = join(save_path, "Material")

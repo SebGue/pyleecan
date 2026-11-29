@@ -4,33 +4,13 @@ HoleMLSRPM.comp_surface_magnet_id: the HoleMag magnet totals called it, the
 legacy class did not define it (AttributeError in comp_masses of LSRPM_001).
 """
 
-from os.path import isfile, join
+from os.path import join
 
 import pytest
 
-from pyleecan.definitions import DATA_DIR, MAIN_DIR
-from pyleecan.Generator.ClassGenerator.New.moved_functions import (
-    HAND_WRITTEN_METHODS,
-    add_moved_methods,
-    all_moved_targets,
-)
+from pyleecan.definitions import DATA_DIR
 
 from pyleecan.Functions_pydantic.load import load
-
-
-def test_hand_written_methods_added_to_the_classes():
-    gen_dict = {target.class_name: {"methods": []} for _, target in all_moved_targets()}
-    gen_dict.update({name: {"methods": []} for name in HAND_WRITTEN_METHODS})
-    add_moved_methods(gen_dict)
-    add_moved_methods(gen_dict)  # Idempotent
-    for class_name, methods in HAND_WRITTEN_METHODS.items():
-        assert gen_dict[class_name]["methods"] == list(methods)
-
-
-def test_hand_written_methods_have_a_module():
-    for class_name, methods in HAND_WRITTEN_METHODS.items():
-        for method in methods:
-            assert isfile(join(MAIN_DIR, "Methods_new", "slot", class_name, method + ".py"))
 
 
 def test_hole_mlsrpm_magnet_totals():

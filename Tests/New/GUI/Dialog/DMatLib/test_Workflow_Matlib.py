@@ -13,7 +13,7 @@ from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWindCond.SWindCond import SWind
 from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SBar.SBar import SBar
 from pyleecan.GUI_pydantic.Dialog.DMatLib.DMatLib import DMatLib
 
-from Tests import TEST_DATA_DIR
+from Tests.New._test_paths import TEST_DATA_DIR
 from Tests.New._test_paths import save_gui_path as save_path
 
 WS_path = join(save_path, "DMatlib_Workspace_test")
