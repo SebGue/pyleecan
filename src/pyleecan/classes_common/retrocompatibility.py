@@ -1,8 +1,8 @@
 """Retrocompatibility of the pyleecan files, shared by the class backends.
 
-Written by the functions generator from Functions/Load/retrocompatibility.py
-(PLAN.md Step 8). Functions_new and Functions_pydantic bind
-convert_init_dict to their classes.
+From the legacy Functions/Load/retrocompatibility.py, hand-written since
+Phase 2. Functions_new and Functions_pydantic bind convert_init_dict to their
+classes.
 """
 
 from contextvars import ContextVar

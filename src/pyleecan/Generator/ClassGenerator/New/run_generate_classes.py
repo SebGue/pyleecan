@@ -30,12 +30,6 @@ from pyleecan.Generator.ClassGenerator.New.class_generator import (
     run_ruff_requests,
     validate_class_module_names,
 )
-from pyleecan.Generator.ClassGenerator.New.generate_function_new_classes import (
-    generate_functions,
-)
-from pyleecan.Generator.ClassGenerator.New.generate_function_pydantic import (
-    generate_functions_pydantic,
-)
 from pyleecan.Generator.ClassGenerator.New.generate_gui_new import generate_gui
 from pyleecan.Generator.ClassGenerator.New.generate_methods_new import (
     generate_methods,
@@ -603,8 +597,7 @@ if __name__ == "__main__":
             prepared_methods=prepared_methods,
         )
 
-    generate_functions()
-    generate_functions_pydantic()  # From Functions_new
+    # The functions are frozen (Functions_pydantic hand-written, Phase 2)
     generate_gui()  # GUI_new from GUI, GUI_pydantic from GUI_new
 
     generate_tests()

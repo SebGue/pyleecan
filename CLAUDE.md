@@ -34,9 +34,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   tests with `-W error::pyleecan.classes_common.parents.ContainerFallbackWarning`
   to find the calls that still rely on them.
 - **Frozen since Step 12 (2026-11-22)**: `Methods_new` (every sub-package,
-  `FROZEN_PACKAGES`), the hand-written `Functions_new` modules
-  (`HAND_WRITTEN_FUNCTION_MODULES`: `check_parent.py`, `get_logger.py`,
-  `FEMM/femm_pyleecan.py`) and `GUI_new` (`GUI_NEW_FROZEN`, except its
+  `FROZEN_PACKAGES`) and `GUI_new` (`GUI_NEW_FROZEN`, except its
   `Gen_*` modules) are edited by hand (Steps 13–17). The class generator
   still builds `Classes_new` / `Classes_pydantic` from `Methods_new`, read
   through the shim `to_legacy_names`: keep the import forms it translates
@@ -53,10 +51,11 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   method called from a `Tests.New` module that falls back to the parent
   links raises (`ContainerFallbackWarning` turned into an error by
   `Tests/New/conftest.py`).
+- **`Functions_pydantic` frozen since 2026-11-29** (hand-written, Phase 2
+  increment B).
 - The legacy folders change only through merges of upstream pull requests
-  (Step 7). Since the freeze, a change merged in the legacy `Methods` or `GUI`
-  is ported by hand to `Methods_new` / `GUI_new`; the other `Functions`
-  modules are still generated.
+  (Step 7). Since the freeze, a change merged in the legacy `Methods`,
+  `Functions` or `GUI` is ported by hand.
 
 ## Package layout (`src/pyleecan/`)
 
@@ -68,10 +67,10 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 | `Classes_new/` | Dataclass + dacite backend, generated | Never by hand: change the generator |
 | `Classes_pydantic/` | Pydantic v2 backend (reference target), generated | Never by hand: change the generator |
 | `Methods_new/` | Methods shared by both backends, written by the method generator from `Methods/` until the freeze | Hand-written since Step 12 (all sub-packages frozen); regenerate the classes after an edit |
-| `Functions_new/` | Functions for `Classes_new`, written by the functions generator from `Functions` | Generated, except `HAND_WRITTEN_FUNCTION_MODULES` (hand-written since Step 12) |
-| `Functions_pydantic/` | Generated from `Functions_new` by import rewriting | Never by hand |
+| `Functions_new/` | Functions of the dataclass classes, no longer generated; deleted with `Classes_new` | Never |
+| `Functions_pydantic/` | Functions of the pydantic classes | Hand-written since Phase 2 (`FUNCTIONS_FROZEN`) |
 | `_vendor/` | Vendored smoot and swat_em (see its `VENDORED.md`) | Hand-maintained, as little as possible |
-| `classes_common/` | Backend-agnostic support: class lookup, `ClassInfo`, errors, checks, legacy dump/values, equality, custom setters, parent types | Hand-written (incl. `logger_context.py`: loggers without parents; `parents.py`: `container_or_parent` / `ancestor_with`, the only parent reads left in `Methods_new` / `Functions_new` / `GUI_new` since Steps 16-17, emitting `ContainerFallbackWarning` when the parent gives the container), except `errors.py`, `parent_types.py` and `retrocompatibility.py` (generated) |
+| `classes_common/` | Backend-agnostic support: class lookup, `ClassInfo`, errors, checks, legacy dump/values, equality, custom setters, parent types | Hand-written (incl. `logger_context.py`: loggers without parents; `parents.py`: `container_or_parent` / `ancestor_with`, the only parent reads left in `Methods_new` / `Functions_new` / `GUI_new` since Steps 16-17, emitting `ContainerFallbackWarning` when the parent gives the container), except `errors.py` and `parent_types.py` (generated) |
 | `Generator/` | Legacy generators (`ClassGenerator/*.py`, GUI, UML) and the CSV class definitions (`ClassesRef/`) | Legacy generator: never |
 | `Generator/ClassGenerator/New/` | New generators (classes, methods, functions, tests) | Yes: this is where changes go |
 | `GUI/`, `Data/`, `Results/` | Legacy GUI, reference machines/materials, outputs | GUI: never (legacy) |
@@ -120,8 +119,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 | `container_arguments.py`, `parent_reads.py` | Step 11: container arguments replacing the parent reads (`CONTAINER_ARGUMENTS`, fallback `classes_common.parents.container_or_parent`); classification report of the parent reads |
 | `femm_object.py` | Interface objects gathering the functions of a folder: `femm_pyleecan` (`Functions/FEMM`, with the handler), `gmsh_pyleecan` (`Functions/GMSH`), `pv_plotter_pyleecan` (`Functions/Plot/Pyvista`) (static methods); aliases, callers |
 | `moved_functions.py` | Legacy functions moved to a class as methods (`MOVED_FUNCTIONS`), deprecated aliases at the old paths; methods without legacy source (`NEW_METHODS`) and methods added by hand to the frozen `Methods_new` (`HAND_WRITTEN_METHODS`: a new module in a class folder is a method only once listed there, the method lists come from the CSV files) |
-| `generate_function_new_classes.py` | `Functions_new` |
-| `generate_function_pydantic.py` | `Functions_pydantic` from `Functions_new` |
+| `generate_function_new_classes.py`, `generate_function_pydantic.py` | Wrote `Functions_new` / `Functions_pydantic`; frozen, kept for their tables (migration map) |
 | `generate_gui_new.py` | `GUI_new` from `GUI` until the freeze (method pipeline, GUI imports redirected); still writes the `Gen_*` widget setup of `GUI_new` (from `ClassInfo` and the `gen_list.json` files) and `GUI_pydantic` from `GUI_new` (imports) |
 | `generate_test_new_classes.py` | `Tests/New` tree from the legacy tests |
 

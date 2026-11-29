@@ -2415,11 +2415,13 @@ do not block the other Phase 2 increments.
     (history); a path already existing at its final name (`_vendor`) is
     deleted in a commit before the rename-only commit, git does not see a
     rename to an existing file;
-  - (B) functions: the functions generator writes `Functions_pydantic`
-    (the `Functions_new` pass and the import rewriting chained, the
-    intermediate tree not kept); the hand-written modules move to
-    `Functions_pydantic`; `Methods_new` / `classes_common` import
-    `Functions_pydantic`;
+  - [x] (B) (2026-11-29) functions: `Functions_pydantic` frozen, hand-written
+    (`FUNCTIONS_FROZEN`), with `classes_common/retrocompatibility.py`. Simpler
+    than the first plan (functions generator writing `Functions_pydantic`): the
+    generator is deleted at the switch anyway, as for the methods, GUI and
+    tests a legacy change is ported by hand. The generator modules stay for
+    the migration map. `Functions_new` is no longer generated and is deleted
+    with the dataclass classes (D);
   - (C) GUI: `GUI_new` moved to `GUI_pydantic` with the import rewriting
     applied once (hand-written from then on, `GUI_NEW_FROZEN` applies to
     it), the `Gen_*` modules written into `GUI_pydantic`;

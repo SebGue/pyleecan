@@ -66,6 +66,11 @@ from pyleecan.Generator.ClassGenerator.New.modernize import (
     shared_error_names,
 )
 
+FUNCTIONS_FROZEN = True
+"""Phase 2, increment B (2026-11-29): Functions_pydantic is hand-written, the
+generators write neither Functions_new (deleted with the dataclass backend) nor
+Functions_pydantic; kept for their tables (migration map)"""
+
 HAND_WRITTEN_FUNCTION_MODULES = frozenset(
     {
         # Step 12 freeze (decided 2026-11-22): the modules reading the parent
@@ -802,9 +807,13 @@ def generate_functions(
     hand_written: modules of output_dir edited by hand, kept (default:
     HAND_WRITTEN_FUNCTION_MODULES for the Functions_new of the repository,
     none for another output_dir).
+    The functions of the repository are frozen (FUNCTIONS_FROZEN): without
+    output_dir nor hand_written, nothing is written.
     """
     if import_style not in ("relative", "absolute"):
         raise ValueError("import_style must be 'relative' or 'absolute'")
+    if FUNCTIONS_FROZEN and output_dir is None and hand_written is None:
+        return []
     root = Path(MAIN_DIR)
     source_dir = Path(source_dir) if source_dir is not None else root / "Functions"
     if hand_written is None:
@@ -1284,6 +1293,9 @@ def main():
     parser.add_argument("--import-style", choices=("relative", "absolute"), default="relative")
     args = parser.parse_args()
     issues = generate_functions(import_style=args.import_style)
+    if FUNCTIONS_FROZEN:
+        print("The functions are frozen (Functions_pydantic is hand-written).")
+        return
     print("Copied Functions to Functions_new; existing copies were overwritten.")
     if issues:
         print("Legacy references requiring manual review:")

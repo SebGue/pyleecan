@@ -9,9 +9,8 @@ using the pydantic classes (``Classes_pydantic``):
 - the shared support (``classes_common``) and the vendored code (``_vendor``)
   are unchanged.
 
-Run ``python -m pyleecan.Generator.ClassGenerator.New.generate_function_pydantic``
-after generating Functions_new. Functions_pydantic is deleted and written again:
-do not edit it by hand.
+Frozen since Phase 2 (increment B, 2026-11-29): Functions_pydantic is
+hand-written, the run writes nothing (FUNCTIONS_FROZEN).
 """
 
 import argparse
@@ -26,6 +25,9 @@ from pyleecan.Generator.ClassGenerator.New.class_generator import (
     _format_source_with_ruff,
     _sort_imports_with_ruff,
     relocate_class_imports,
+)
+from pyleecan.Generator.ClassGenerator.New.generate_function_new_classes import (
+    FUNCTIONS_FROZEN,
 )
 from pyleecan.Generator.ClassGenerator.New.modernize import _function_import_style
 
@@ -89,8 +91,10 @@ def generate_functions_pydantic(
     Returns
     -------
     count : int
-        Number of python modules written
+        Number of python modules written (0: frozen)
     """
+    if FUNCTIONS_FROZEN and source_dir is None and output_dir is None:
+        return 0
     root = Path(MAIN_DIR)
     source_dir = Path(source_dir) if source_dir is not None else root / SOURCE_PACKAGE
     output_dir = Path(output_dir) if output_dir is not None else root / TARGET_PACKAGE

@@ -50,6 +50,22 @@ def test_functions_generator_keeps_hand_written_modules(tmp_path):
     assert (output / "helper.py").is_file()
 
 
+def test_functions_are_frozen(monkeypatch):
+    """Phase 2, increment B: the generators do not write the functions"""
+    from pyleecan.Generator.ClassGenerator.New import (
+        generate_function_new_classes,
+        generate_function_pydantic,
+    )
+
+    def fail(*args, **kwargs):
+        raise AssertionError("the functions are frozen")
+
+    monkeypatch.setattr(Path, "write_text", fail)
+    monkeypatch.setattr(generate_function_pydantic.shutil, "rmtree", fail)
+    assert generate_function_new_classes.generate_functions() == []
+    assert generate_function_pydantic.generate_functions_pydantic() == 0
+
+
 def test_frozen_gui_writes_only_gen_modules_and_pydantic(tmp_path, monkeypatch):
     from pyleecan.Generator.ClassGenerator.New import generate_gui_new
 

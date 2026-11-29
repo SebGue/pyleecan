@@ -51,8 +51,7 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
       pydantic packages become the sources; increments (details in the
       backlog): (A) vendored code to `src/pyleecan/_vendor/` (done
       2026-11-29); (B)
-      `Functions_pydantic` written by the functions generator, the
-      hand-written modules moved into it; (C) `GUI_pydantic` hand-written,
+      `Functions_pydantic` hand-written (done 2026-11-29); (C) `GUI_pydantic` hand-written,
       its `Gen_*` modules generated; (D) the class generator builds
       `Classes_pydantic` only, `Methods_new` imports the pydantic names;
       (E) tests: one backend, no `--backend`, cross tests and dataclass
