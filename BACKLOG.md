@@ -2330,8 +2330,6 @@ do not block the other Phase 2 increments.
       once the dataclass backend is deleted, pydantic against legacy only.
 - [ ] `Tests/New/Cross`: keep the pydantic / legacy part until the legacy
       code is removed, or delete it with increment (E).
-- [ ] Name of the contributors' tool: `generator/` or `migration/`
-      (`migration/` recommended: v2 is no longer generated).
 - [ ] Public import form: `from pyleecan.slot import SlotW11` (lazy
       `__getattr__` in the sub-package `__init__.py`, no import cycle;
       recommended) or `from pyleecan.slot.slot_w11 import SlotW11`.
@@ -2551,7 +2549,10 @@ do not block the other Phase 2 increments.
   - `gui_option`: class package kept, or `gui/option` if importing it does
     not load Qt;
   - `class_lookup` walks the explicit list of the class packages.
-- [ ] Contributors' migration tool (noted 2026-11-29): the generator reads the
+- [ ] Contributors' migration tool, `tools/migration/` (decided 2026-11-29),
+      with its own `pyproject.toml` so that it runs without cloning the
+      repository (`uvx --from "git+<repository>#subdirectory=tools/migration"`):
+      the generator reads the
       whole legacy tree and holds pyleecan-only tables (`LEGACY_FIXES`,
       `MOVED_FUNCTIONS`); the tool converts the CSV files, methods and
       functions of a contributor only, against the v2 classes, with the

@@ -454,7 +454,7 @@ Target tree (decided 2026-11-29):
 
 ```
 src/ tests/ docs/ tutorials/
-generator/ or migration/   contributors' migration tool, outside the wheel (name open)
+tools/migration/           contributors' migration tool, outside the wheel
 tools/exe/                 from Exe_gen
 
 src/pyleecan/
@@ -484,7 +484,7 @@ src/pyleecan/
 | functions shared by the packages | `src/pyleecan/utils/` | split listed in the backlog |
 | CamelCase sub-packages and modules (`Functions/FEMM`, `GUI/Dialog/DMachineSetup/SWinding/SWinding.py`, `Methods_new/slot/SlotW10/`) | snake_case names (`gui/dialog/d_machine_setup/s_winding/s_winding.py`) | PEP 8, the rule of the class modules (`lam_slot_wind.py`); class names stay CamelCase; the Qt Designer `.ui` files and the generated `Ui_*` modules follow; same aliases and release note as the packages |
 | `Methods_new` | inlined in the class modules | history kept by the octopus merge (Challenges) |
-| `src/pyleecan/Generator` | out of the package: contributors' migration tool at the repository root | pyleecan is no longer generated: the classes become the source; details in the backlog |
+| `src/pyleecan/Generator` | `tools/migration/`: contributors' migration tool, out of the package | pyleecan is no longer generated: the classes become the source; details in the backlog |
 | `Classes/_smoot`, `Classes/_swat_em`, their `Functions` parts and copies | `src/pyleecan/_vendor/smoot/`, `src/pyleecan/_vendor/swat_em/` | unmodified, with `LICENSE` (BSD-3, MIT) and a `VENDORED.md` (source fork, commit, local patches); imported, not generated |
 | SciDataTool classes, methods and functions | `src/pyleecan/scidatatool/` | a pyleecan subpackage sharing the class system |
 | `src/pyleecan/Results` (104 MB), `src/pyleecan/tmp` | outside the package (user folder; `tmp_path` in tests) | could be done earlier: cheap and independent |
