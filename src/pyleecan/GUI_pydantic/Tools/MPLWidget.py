@@ -3,7 +3,7 @@ from PySide6.QtWidgets import QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 
 from pyleecan.GUI_pydantic.Tools.MPLCanvas import MPLCanvas
 
-from matplotlib.backends.backend_qt5agg import NavigationToolbar2QT
+from matplotlib.backends.backend_qtagg import NavigationToolbar2QT
 
 """
 class NavigationToolbar(NavigationToolbar2QT):

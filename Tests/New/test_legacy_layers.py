@@ -1,24 +1,18 @@
-"""The legacy layers of both implementations apply the same legacy rules.
-
-LegacyClass (Classes_pydantic) and LegacyModel (Classes_pydantic) are checked on
-the same generated classes: Phase 1 compares both implementations to legacy.
-"""
+"""The legacy layer (LegacyModel) applies the rules of the legacy classes."""
 
 import numpy as np
 import pytest
 
 from pyleecan.classes_common.errors import CheckError
 from pyleecan.classes_common.functions import SourceFunction
-from pyleecan.Classes_pydantic._import import LOOKUP as DATACLASS_LOOKUP
-from pyleecan.Classes_pydantic._import import LOOKUP as PYDANTIC_LOOKUP
+from pyleecan.Classes_pydantic._import import LOOKUP
 
 INVALID = (ValueError, TypeError, CheckError)
 
 
-@pytest.fixture(params=["dataclass", "pydantic"])
-def import_class(request):
-    lookup = {"dataclass": DATACLASS_LOOKUP, "pydantic": PYDANTIC_LOOKUP}[request.param]
-    return lookup.import_class
+@pytest.fixture
+def import_class():
+    return LOOKUP.import_class
 
 
 def test_none_everywhere(import_class):
@@ -72,10 +66,7 @@ def test_minus_one_default(import_class):
 
 def test_parent_links(import_class):
     lam = import_class("LamSlotWind")()
-    if "Classes_pydantic" in type(lam).__module__:
-        assert not hasattr(lam.winding, "parent")  # Phase 2: no parent links
-    else:
-        assert lam.winding.parent is lam
+    assert not hasattr(lam.winding, "parent")  # Phase 2: no parent links
 
 
 def test_legacy_compare_paths(import_class):

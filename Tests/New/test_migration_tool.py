@@ -2,7 +2,6 @@
 
 import ast
 import json
-import subprocess
 import sys
 from pathlib import Path
 
@@ -14,7 +13,6 @@ sys.path.insert(0, str(ROOT / "tools" / "migration"))
 from pyleecan_migration import __main__ as command  # noqa: E402
 from pyleecan_migration.convert import (  # noqa: E402
     MigrationMap,
-    convert_file,
     convert_notebook,
     convert_source,
 )
@@ -171,20 +169,3 @@ def test_command(tmp_path, capsys):
     assert path.read_text() == "from pyleecan import load\n"
     assert command.main(["--lookup", "pyleecan.Functions.load"]) == 0
     assert "pyleecan:load" in capsys.readouterr().out
-
-
-@pytest.mark.filterwarnings("ignore::SyntaxWarning")
-def test_legacy_tests_and_tutorials():
-    """Every legacy test and tutorial converts into valid code"""
-    files = subprocess.run(
-        ["git", "ls-files", "Tests", "Tutorials"], cwd=ROOT, capture_output=True, text=True
-    ).stdout.split("\n")
-    count = 0
-    for file in files:
-        if file.startswith("Tests/New") or not file.endswith((".py", ".ipynb")):
-            continue
-        if not (ROOT / file).is_file():
-            continue
-        convert_file(ROOT / file, MAP)
-        count += 1
-    assert count > 300

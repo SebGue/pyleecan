@@ -2629,6 +2629,22 @@ do not block the other Phase 2 increments.
             the README).
 - [ ] At the switch: `pyleecan/__init__.py` gives `load` (lazy), `pyleecan/errors.py`
       gives the shared errors.
+- [x] (2026-11-29) Tree of the switch: `tools/migration/switch_tree.py` writes the v2
+      tree from the branch (1731 files, nothing hand-edited afterwards). Checked in a
+      throwaway folder: the 785 modules import, every `pyleecan` import of the code and
+      of the tests exists (local ones included), tests run from the v2 tree: core,
+      slot, machine and others 5318, GUI 653, plots 254, simulation and validation
+      (tests under 5 s) 159 passed; failures: those of the branch only.
+- [ ] Optimization, bugs found by running the validation tests from the v2 tree (also on
+      the branch, not caused by the switch; the long tests were not run before):
+      - [x] `OptiGenAlgNsga2Deap.solve` read `_setter_str` (removed): `setter`;
+      - [x] lambdas given by their source can use `random`, as in legacy;
+      - [ ] `XOutput.plot_pareto...` (`test_Binh_and_Korn`, `test_zdt3`): `NoneType` has no
+            attribute `plot_pareto` (parent read, `output/xoutput.py`);
+      - [ ] `XOutput._get_symbol_data_` called with an argument too many
+            (`test_opti_varopti`);
+      - [ ] Bayes tests: `Option random_state has not been declared` (vendored smoot and
+            installed smt version).
 - [ ] Migration from v1 without fallback (decided 2026-11-29; phase2_release.md
       Step 9). Sources of the map: the class locations (`class_module_paths`),
       `MOVED_FUNCTIONS`, `MERGED_MODULES`, `MOVED_MODULES`,

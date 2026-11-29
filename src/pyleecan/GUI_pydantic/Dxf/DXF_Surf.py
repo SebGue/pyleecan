@@ -1,7 +1,7 @@
 from logging import getLogger
 from os.path import dirname, isfile, splitext, basename
 import matplotlib.pyplot as plt
-from matplotlib.backends.backend_qt5agg import (
+from matplotlib.backends.backend_qtagg import (
     FigureCanvasQTAgg,
     NavigationToolbar2QT as NavigationToolbar,
 )

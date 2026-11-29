@@ -1,4 +1,4 @@
-"""Pydantic base of the classes of Classes_pydantic (PyleecanModel)."""
+"""Pydantic base of the classes (PyleecanModel)."""
 
 import json
 from unittest.mock import MagicMock

@@ -1,6 +1,8 @@
 """Migration map v1 -> v2 (tools/migration/migration_map.json)."""
 
 import importlib.util
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -70,3 +72,24 @@ def test_classes(built):
     slot = built[1]["classes"]["SlotW11"]
     assert slot["package"] == "pyleecan.slot"
     assert slot["parameters"][:2] == ["W0", "H0"] and slot["removed"] == []
+
+
+@pytest.mark.filterwarnings("ignore::SyntaxWarning")
+def test_legacy_tests_and_tutorials():
+    """Every legacy test and tutorial converts into valid code"""
+    files = subprocess.run(
+        ["git", "ls-files", "Tests", "Tutorials"], cwd=SCRIPT.parents[2], capture_output=True, text=True
+    ).stdout.split("\n")
+    sys.path.insert(0, str(SCRIPT.parent))
+    from pyleecan_migration.convert import MigrationMap, convert_file
+
+    migration_map = MigrationMap()
+    count = 0
+    for file in files:
+        if file.startswith("Tests/New") or not file.endswith((".py", ".ipynb")):
+            continue
+        if not (SCRIPT.parents[2] / file).is_file():
+            continue
+        convert_file(SCRIPT.parents[2] / file, migration_map)
+        count += 1
+    assert count > 300

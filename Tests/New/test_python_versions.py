@@ -3,21 +3,17 @@
 import ast
 from pathlib import Path
 
-import pytest
-
 from pyleecan.definitions import MAIN_DIR
+from Tests.New._test_paths import package_modules
 
 ROOT = Path(MAIN_DIR)
 
 
-@pytest.mark.parametrize(
-    "package", ["Classes_pydantic", "Functions_pydantic", "GUI_pydantic", "classes_common"]
-)
-def test_postponed_annotations(package):
+def test_postponed_annotations():
     """A module naming classes for the type checkers only (TYPE_CHECKING)
     postpones its annotations, evaluated at definition before Python 3.14"""
     found = []
-    for path in (ROOT / package).rglob("*.py"):
+    for path in package_modules():
         tree = ast.parse(path.read_text(encoding="utf-8"))
         imports = [node for node in tree.body if isinstance(node, ast.ImportFrom)]
         if any(node.module == "__future__" for node in imports):

@@ -122,7 +122,7 @@ def legacy_object_value(value, annotation, import_class):
     annotation : object
         Annotation of the property
     import_class : callable
-        Class lookup of the class package (e.g. Classes_pydantic._import.import_class)
+        Class lookup of the class package (ClassLookup.import_class)
 
     Returns
     -------

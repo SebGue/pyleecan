@@ -1,58 +1,38 @@
-"""Functions_pydantic: functions of the pydantic classes (hand-written)."""
+"""Modules of the package, load and save of the machine files."""
 
 import importlib
 import re
 from glob import glob
 from os.path import basename, join
-from pathlib import Path
 
 import pytest
 
 from pyleecan.classes_common.equality import values_equal
+from pyleecan.Classes_pydantic._pyleecan_model import PyleecanModel
 from pyleecan.definitions import DATA_DIR, MAIN_DIR
+from Tests.New._test_paths import package_modules
 
-ROOT = Path(MAIN_DIR)
-
-
-def _modules(package):
-    """Python modules of a function package."""
-    modules = []
-    for path in sorted((ROOT / package).rglob("*.py")):
-        relative = path.relative_to(ROOT / package)
-        if "__pycache__" in relative.parts:
-            continue
-        parts = list(relative.with_suffix("").parts)
-        if parts[-1] == "__init__":
-            parts = parts[:-1]
-        modules.append(".".join(parts))
-    return modules
+def module_names():
+    for path in package_modules():
+        parts = path.relative_to(MAIN_DIR).with_suffix("").parts
+        yield ".".join(("pyleecan", *parts)).removesuffix(".__init__")
 
 
-@pytest.mark.parametrize("package", 
-    [
-        "Functions_pydantic",
-        "Classes_pydantic",
-        "GUI_pydantic",
-        "Methods_new",
-        "classes_common",
-    ],
-)
-def test_no_dataclass_reference(package):
+def test_no_dataclass_reference():
     """The dataclass implementation (deleted in Phase 2) is named nowhere"""
     pattern = re.compile(r"(Classes_new|Functions_new|GUI_new|backend_classes|dacite)\b")
     found = [
-        f"{path.relative_to(ROOT)}:{number}"
-        for path in (ROOT / package).rglob("*.py")
-        if "__pycache__" not in path.parts
+        f"{path.relative_to(MAIN_DIR)}:{number}"
+        for path in package_modules()
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
         if pattern.search(line)
     ]
     assert not found
 
 
-@pytest.mark.parametrize("module", _modules("Functions_pydantic"))
+@pytest.mark.parametrize("module", list(module_names()))
 def test_import(module):
-    importlib.import_module("pyleecan.Functions_pydantic." + module if module else "pyleecan.Functions_pydantic")
+    importlib.import_module(module)
 
 
 @pytest.mark.parametrize(
@@ -67,7 +47,7 @@ def test_load_machine_like_legacy(path):
 
     reference = load_legacy(path).as_dict()
     pydantic_machine = load_pydantic(path)
-    assert type(pydantic_machine).__module__.startswith("pyleecan.Classes_pydantic.")
+    assert isinstance(pydantic_machine, PyleecanModel)
     assert values_equal(pydantic_machine.as_dict(), reference)
 
 

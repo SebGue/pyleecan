@@ -230,7 +230,7 @@ def test_xyz_sym():
 
     VecField_rphiz = VecField_xyz.to_rphiz()
     assert VecField_rphiz.compare(VecField) == [
-        "len(selfcomponents)"
+        "len(self.components)"
     ]  # Now contains tangential comp
     assert VecField_rphiz.components["radial"].compare(VecField.components["radial"])
 

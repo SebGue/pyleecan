@@ -1,4 +1,4 @@
-"""Methods added by hand to the frozen Methods_new (HAND_WRITTEN_METHODS).
+"""Methods of the v2 classes without legacy source.
 
 HoleMLSRPM.comp_surface_magnet_id: the HoleMag magnet totals called it, the
 legacy class did not define it (AttributeError in comp_masses of LSRPM_001).

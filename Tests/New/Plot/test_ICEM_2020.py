@@ -32,9 +32,9 @@ from pyleecan.Classes_pydantic.slot.ventilation_trap import VentilationTrap
 from pyleecan.Classes_pydantic.machine.winding_ud import WindingUD
 
 try:
-    from pyleecan.Functions_pydantic.GMSH.gen_3d_mesh import gen_3D_mesh
+    from pyleecan.Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
 except ImportError as error:
-    gen_3D_mesh = error
+    gmsh_pyleecan = error
 import random
 
 import numpy as np
@@ -124,7 +124,7 @@ def test_gmsh_mesh_dict():
     """Figure 10: Generate a 3D mesh with Gmsh by setting the
     number of element on each lines
     """
-    if isinstance(gen_3D_mesh, ImportError):
+    if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import gen_3D_mesh (gmsh package missing)")
 
     # Stator definition
@@ -166,7 +166,7 @@ def test_gmsh_mesh_dict():
         "13": 8,
         "14": 2,
     }
-    gen_3D_mesh(
+    gmsh_pyleecan.gen_3D_mesh(
         lamination=stator,
         save_path=join(save_path, "fig_10_gmsh_mesh_dict.msh"),
         mesh_size=7e-3,
@@ -187,7 +187,7 @@ def test_SlotMulti_sym():
     with several slot types and notches
     """
 
-    if isinstance(gen_3D_mesh, ImportError):
+    if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import gen_3D_mesh (gmsh package missing)")
 
     plt.close("all")
@@ -225,7 +225,7 @@ def test_SlotMulti_sym():
     assert len(fig.axes[0].patches) == 1
 
     # Generate the gmsh equivalent
-    gen_3D_mesh(
+    gmsh_pyleecan.gen_3D_mesh(
         lamination=rotor,
         save_path=join(save_path, "fig_11_gmsh_SlotMulti.msh"),
         sym=4,

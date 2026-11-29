@@ -3,29 +3,23 @@
 import ast
 from pathlib import Path
 
-import pytest
-
+from pyleecan.classes_common.class_lookup import CLASS_PACKAGES
+from pyleecan.Classes_pydantic._import import LOOKUP
 from pyleecan.definitions import MAIN_DIR
+from Tests.New._test_paths import package_modules
 
 ROOT = Path(MAIN_DIR)
 
 
-@pytest.mark.parametrize(
-    "package", ["Classes_pydantic", "Functions_pydantic", "GUI_pydantic", "classes_common"]
-)
-def test_absolute_imports(package):
+def test_absolute_imports():
     """No relative import, and the library imports a class from its module
 
     (the short form ``from pyleecan.Classes_pydantic.slot import SlotW11`` is for
     the users).
     """
-    subpackages = {
-        f"pyleecan.Classes_pydantic.{path.name}"
-        for path in (ROOT / "Classes_pydantic").iterdir()
-        if path.is_dir() and not path.name.startswith("_")
-    }
+    subpackages = {f"{LOOKUP.package}.{name}" for name in CLASS_PACKAGES}
     found = []
-    for path in (ROOT / package).rglob("*.py"):
+    for path in package_modules():
         for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
             if isinstance(node, ast.ImportFrom) and (
                 node.level or node.module in subpackages

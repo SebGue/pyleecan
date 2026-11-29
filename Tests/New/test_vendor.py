@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from pyleecan.definitions import MAIN_DIR
+from Tests.New._test_paths import package_modules
 
 ROOT = Path(MAIN_DIR)
 VENDOR = ROOT / "_vendor"
@@ -34,19 +35,11 @@ def test_license(package):
 
 def test_one_copy():
     """The new packages hold no vendored code, and import the vendored one"""
-    packages = (
-        "Classes_pydantic",
-        "Functions_pydantic",
-        "GUI_pydantic",
-        "Methods_new",
-    )
-    for package in packages:
-        for name in ("_smoot", "_swat_em"):
-            assert not (ROOT / package / name).exists()
-        for path in (ROOT / package).rglob("*.py"):
-            source = path.read_text(encoding="utf-8")
-            assert "._swat_em" not in source, path
-            assert "._smoot" not in source, path
+    for path in package_modules():
+        assert not {"_smoot", "_swat_em"} & set(path.parts), path
+        source = path.read_text(encoding="utf-8")
+        assert "._swat_em" not in source, path
+        assert "._smoot" not in source, path
 
 
 def test_no_qt():

@@ -3749,7 +3749,7 @@ repository,pyproject.toml,pyproject.toml,pyproject.toml,keep
 repository,pytest.ini,pytest.ini,,delete
 repository,uv.lock,uv.lock,uv.lock,keep
 tests,,Tests/New/Benchmark/__init__.py,,delete
-tests,,Tests/New/Benchmark/benchmark_backends.py,tests/benchmark/benchmark_backends.py,new
+tests,,Tests/New/Benchmark/benchmark_backends.py,,delete
 tests,,Tests/New/Classes/test_class_info.py,tests/core/test_class_info.py,new
 tests,,Tests/New/Classes/test_custom_setters.py,tests/core/test_custom_setters.py,new
 tests,,Tests/New/Classes/test_pyleecan_model.py,tests/core/test_pyleecan_model.py,new
@@ -3813,7 +3813,7 @@ tests,,Tests/New/test_logger_context.py,tests/core/test_logger_context.py,new
 tests,,Tests/New/test_methods_new.py,,delete
 tests,,Tests/New/test_methods_new_final_code.py,,delete
 tests,,Tests/New/test_migration_map.py,,delete
-tests,,Tests/New/test_migration_tool.py,,delete
+tests,,Tests/New/test_migration_tool.py,tests/repository/test_migration_tool.py,new
 tests,,Tests/New/test_moved_functions.py,,delete
 tests,,Tests/New/test_name_map.py,,delete
 tests,,Tests/New/test_normalization_retrocompatibility.py,tests/scidatatool/test_normalization_retrocompatibility.py,new
@@ -3928,7 +3928,7 @@ tests,Tests/Functions/test_dqh_transformation.py,Tests/New/Functions/test_dqh_tr
 tests,Tests/Functions/test_dqh_transformation_freq.py,Tests/New/Functions/test_dqh_transformation_freq.py,tests/scidatatool/test_dqh_transformation_freq.py,rename
 tests,Tests/Functions/test_gmsh.py,Tests/New/Functions/test_gmsh.py,tests/interfaces/test_gmsh.py,rename
 tests,Tests/Functions/test_gmsh2.py,Tests/New/Functions/test_gmsh2.py,tests/interfaces/test_gmsh2.py,rename
-tests,Tests/Functions/test_import_class.py,Tests/New/Functions/test_import_class.py,tests/core/test_import_class.py,rename
+tests,Tests/Functions/test_import_class.py,Tests/New/Functions/test_import_class.py,,delete
 tests,Tests/Functions/test_retrocompatibility.py,Tests/New/Functions/test_retrocompatibility.py,tests/core/test_retrocompatibility.py,rename
 tests,Tests/Functions/test_save_load.py,Tests/New/Functions/test_save_load.py,tests/core/test_save_load.py,rename
 tests,Tests/Functions/test_save_load_array.py,Tests/New/Functions/test_save_load_array.py,tests/core/test_save_load_array.py,rename
@@ -4032,7 +4032,7 @@ tests,Tests/Methods/Converter/test_skew.py,Tests/New/Methods/Converter/test_skew
 tests,Tests/Methods/Converter/test_slotW11_H1.py,Tests/New/Methods/Converter/test_slotW11_H1.py,tests/converter/test_slot_w11_h1.py,rename
 tests,Tests/Methods/Converter/test_slotW14_H1.py,Tests/New/Methods/Converter/test_slotW14_H1.py,tests/converter/test_slot_w14_h1.py,rename
 tests,Tests/Methods/Converter/test_slotW21_H1.py,Tests/New/Methods/Converter/test_slotW21_H1.py,tests/converter/test_slot_w21_h1.py,rename
-tests,Tests/Methods/Converter/test_slotW23_H1.py,Tests/New/Methods/Converter/test_slotW23_H1.py,tests/converter/test_slot_w23_h1.py,rename
+tests,Tests/Methods/Converter/test_slotW23_H1.py,Tests/New/Methods/Converter/test_slotW23_H1.py,,delete
 tests,Tests/Methods/Converter/test_surface_breadloaf_slotM13.py,Tests/New/Methods/Converter/test_surface_breadloaf_slotM13.py,tests/converter/test_surface_breadloaf_slot_m13.py,rename
 tests,Tests/Methods/Converter/test_surface_parallel_slotM15.py,Tests/New/Methods/Converter/test_surface_parallel_slotM15.py,tests/converter/test_surface_parallel_slot_m15.py,rename
 tests,Tests/Methods/Converter/test_surface_radial_slotM14.py,Tests/New/Methods/Converter/test_surface_radial_slotM14.py,tests/converter/test_surface_radial_slot_m14.py,rename
@@ -4317,6 +4317,7 @@ tools,,tools/migration/pyleecan_migration/__main__.py,tools/migration/pyleecan_m
 tools,,tools/migration/pyleecan_migration/convert.py,tools/migration/pyleecan_migration/convert.py,keep
 tools,,tools/migration/pyleecan_migration/migration_map.json,tools/migration/pyleecan_migration/migration_map.json,keep
 tools,,tools/migration/pyproject.toml,tools/migration/pyproject.toml,keep
+tools,,tools/migration/switch_tree.py,tools/migration/switch_tree.py,keep
 tools,Exe_gen/generate_pyleecan_exe.py,Exe_gen/generate_pyleecan_exe.py,tools/exe/generate_pyleecan_exe.py,rename
 tools,Exe_gen/pyleecan.iss,Exe_gen/pyleecan.iss,tools/exe/pyleecan.iss,rename
 tools,Exe_gen/pyleecan.spec,Exe_gen/pyleecan.spec,tools/exe/pyleecan.spec,rename

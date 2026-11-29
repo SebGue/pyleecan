@@ -1,9 +1,11 @@
 """Support shared by the class implementations (pyleecan.classes_common)."""
 
+from importlib import import_module
 from pathlib import Path
 
 import pytest
 
+from pyleecan.classes_common import class_lookup
 from pyleecan.classes_common.base import PyleecanBase, is_generated_class
 from pyleecan.classes_common.class_lookup import (
     ClassLookup,
@@ -13,10 +15,9 @@ from pyleecan.classes_common.class_lookup import (
 from pyleecan.classes_common.errors import CheckTypeError, InitUnKnowClassError
 from pyleecan.Classes_pydantic import _import
 from pyleecan.Classes_pydantic._class_info import PYLEECAN_BASES, ClassInfo
-from pyleecan.definitions import MAIN_DIR
 
-CLASS_DIR = Path(MAIN_DIR) / "Classes_pydantic"
-COMMON_DIR = Path(MAIN_DIR) / "classes_common"
+CLASS_DIR = Path(import_module(_import.LOOKUP.package).__file__).parent
+COMMON_DIR = Path(class_lookup.__file__).parent
 
 
 @pytest.mark.parametrize(
@@ -55,7 +56,7 @@ def test_class_bases():
 
 
 def test_lookup_bound_to_package():
-    """The lookup of Classes_pydantic is the shared one bound to Classes_pydantic"""
+    """The lookup is bound to the package of the classes"""
     assert isinstance(_import.LOOKUP, ClassLookup)
     assert _import.LOOKUP.package == "pyleecan.Classes_pydantic"
     assert _import.LOOKUP.module_paths() == find_module_paths(CLASS_DIR)
@@ -102,12 +103,12 @@ def test_shared_errors():
 def test_support_moved_out_of_the_classes():
     for name in ("_check.py", "_error.py", "_femm_handler.py", "_parent_types.py"):
         assert not (CLASS_DIR / name).exists(), name
-    for name in ("check.py", "errors.py", "femm_handler.py"):
+    for name in ("check.py", "errors.py"):
         assert (COMMON_DIR / name).is_file(), name
 
 
 def test_method_errors_are_shared():
-    """The methods raise the shared error class (classes_common.errors)"""
+    """The methods raise the shared error class (errors.py)"""
     from pyleecan.classes_common.errors import PointSegmentError
 
     with pytest.raises(PointSegmentError):

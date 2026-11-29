@@ -335,6 +335,8 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Fixed
 
+- `OptiGenAlgNsga2Deap.solve` (`_setter_str` removed), `random` usable in the
+  lambdas given by their source; plots of the GUI without Qt figure window (Agg).
 - `StructElmer` meshing and Elmer errors with the new classes (undefined names);
   `LamSlotMag.get_all_mag_obj` with `Brm20_matrix` only (also in legacy).
 - Loading an object saved in folder mode (`save(..., is_folder=True)`) with the

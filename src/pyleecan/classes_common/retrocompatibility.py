@@ -1,7 +1,7 @@
 """Retrocompatibility of the pyleecan files, on the class lookup given.
 
 From the legacy Functions/Load/retrocompatibility.py, hand-written since
-Phase 2. Functions_pydantic binds convert_init_dict to its classes.
+Phase 2.
 """
 
 from contextvars import ContextVar

@@ -5,7 +5,7 @@ from numpy.testing import assert_array_almost_equal
 from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
 from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
 from pyleecan.Classes_pydantic.scidatatool.norm_ref import NormRef as Norm_ref
-from pyleecan.Functions_pydantic.Electrical.dqh_transformation import dqh2n, dqh2n_DataTime, get_phase_dir, get_phase_dir_DataTime, n2dqh, n2dqh_DataTime
+from pyleecan.Functions_pydantic.SciDataTool.dqh_transformation import dqh2n, get_phase_dir, get_phase_dir_DataTime, n2dqh
 from pyleecan.Functions_pydantic.Winding.gen_phase_list import gen_name
 
 param_list = [
@@ -87,9 +87,9 @@ def test_dqh_transformation(param_dict):
             axes=[Time, Phase],
             values=In,
         )
-        I_dqh_data = n2dqh_DataTime(In_data, phase_dir=phase_dir)
+        I_dqh_data = DataTime.n2dqh(In_data, phase_dir=phase_dir)
         assert_array_almost_equal(I_dqh_data.values, Idqh_rms)
-        In_data1 = dqh2n_DataTime(I_dqh_data, n=qs, phase_dir=phase_dir)
+        In_data1 = DataTime.dqh2n(I_dqh_data, n=qs, phase_dir=phase_dir)
         assert_array_almost_equal(In_data1.values, In_rms)
 
         # Check phase_dir calculation

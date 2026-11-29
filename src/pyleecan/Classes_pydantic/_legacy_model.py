@@ -16,7 +16,7 @@ Legacy behaviours:
 - a function field accepts its source (lambda or path to a python file,
   converted to a ``SourceFunction`` and saved by its source),
 - an object field accepts the path of a file to load, or an array for an
-  ImportMatrix (``classes_common.legacy_values``),
+  ImportMatrix (``legacy_values``),
 - the legacy custom property setters (``_set_W3``: W1 and W2 recomputed) are
   called when their field is assigned (``_custom_setters``),
 - an existing method can be replaced on an object (e.g. a mock in tests),

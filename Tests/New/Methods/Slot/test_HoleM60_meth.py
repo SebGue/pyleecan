@@ -5,7 +5,7 @@ import pytest
 from pyleecan.Classes_pydantic.slot.hole import Hole
 from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
 from pyleecan.Classes_pydantic.slot.hole_m60 import HoleM60
-from pyleecan.Functions_pydantic.Geometry.inter_line_line import inter_line_line
+from pyleecan.Functions_pydantic.utils.geometry import inter_line_line
 
 HoleM60_test = list()
 # Tests without magnet

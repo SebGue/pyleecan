@@ -14,7 +14,7 @@ from pyleecan.GUI_pydantic.Tools.log_error import log_error
 from pyleecan.GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SPreview.WMachineTable.Ui_WMachineTable import Ui_WMachineTable
 from pyleecan.loggers import GUI_LOG_NAME
-from pyleecan.Methods_new.magnetics.MagElmer import MagElmer_BP_dict
+from pyleecan.Classes_pydantic.magnetics.mag_elmer import MagElmer
 
 try:
     from pyleecan.Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
@@ -220,7 +220,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             gmsh_pyleecan.draw_GMSH(
                 output=myResults,
                 sym=sym,
-                boundary_prop=MagElmer_BP_dict,
+                boundary_prop=MagElmer._get_BP_dict(),
                 is_lam_only_S=False,
                 is_lam_only_R=False,
                 user_mesh_dict=None,

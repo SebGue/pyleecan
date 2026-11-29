@@ -7,6 +7,7 @@ function (``as_dict``). Used by the legacy layers of both class
 implementations.
 """
 
+import random
 from collections.abc import Callable
 from os.path import basename, isfile
 from types import NoneType, UnionType
@@ -34,7 +35,8 @@ class SourceFunction:
         path = resolve_wildcard_path(source) if source.endswith(".py") else source
         if "lambda" in source:
             # Names usable in the lambda, as in the legacy setters' modules
-            function = eval(source, {"np": np, "sqrt": np.sqrt, "pi": np.pi})
+            names = {"np": np, "sqrt": np.sqrt, "pi": np.pi, "random": random}
+            function = eval(source, names)
         elif isfile(path) and path.endswith(".py"):
             namespace = {}
             with open(path, encoding="utf-8") as source_file:

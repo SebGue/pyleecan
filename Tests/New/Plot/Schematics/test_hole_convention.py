@@ -205,7 +205,8 @@ def test_plot_hole_RTS():
     ax.set_ylim(50e-3, 90e-3)
     # Set figure to full screen for readibility
     figManager = plt.get_current_fig_manager()
-    figManager.window.showMaximized()
+    if hasattr(figManager, "window"):  # Not with Agg
+        figManager.window.showMaximized()
     # Set rotor color to while
     ax.patches[0].set_facecolor((1, 1, 1, 1))
     ax.set_axis_off()

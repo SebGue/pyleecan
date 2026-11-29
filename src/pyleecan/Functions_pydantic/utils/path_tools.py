@@ -1,5 +1,5 @@
 import re
-from os.path import isfile, join
+from os.path import abspath, isfile, join, normpath
 
 from pyleecan.classes_common.errors import FileError
 from pyleecan.classes_common.errors import PathImportError as ImportError
@@ -48,29 +48,3 @@ def abs_file_path(file_path, is_check: bool = True):
         raise FileError("ERROR: The file doesn't exist " + file_path)
 
     return file_path
-
-
-if __name__ == "__main__":
-    import sys
-    from os.path import abspath, dirname, join, normpath
-
-    ROOT_DIR = normpath(abspath(join(dirname(__file__), "..", "..")))
-
-    sys.path.insert(0, ROOT_DIR)
-
-    from pyleecan.definitions import MATLIB_DIR
-
-    file = "<MATLIB_DIR>/Magnet1.json"
-    print(abs_file_path(file, is_check=False))
-
-    file = "MATLIB_DIR>/Magnet1.json"
-    print(abs_file_path(file, is_check=False))
-
-    file = join(MATLIB_DIR, "test.json")
-    print(rel_file_path(file, "MATLIB_DIR"))
-
-    file = "c:/test.json"
-    print(rel_file_path(file, "MATLIB_DIR"))
-
-    file = join(MATLIB_DIR, "test.json")
-    print(rel_file_path(file, "invalid_DIR"))

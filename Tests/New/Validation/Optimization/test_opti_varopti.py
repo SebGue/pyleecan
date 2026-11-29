@@ -153,7 +153,7 @@ def test_opti_varopti():
         solver=solver,
         var_simu=simu_ref.var_simu,
     )
-    simu_ref.var_simu.check()
+    simu_ref.var_simu.check(simu=simu_ref)
     res = simu_ref.run()
 
     # Create a figure containing 4 subfigures (axes)

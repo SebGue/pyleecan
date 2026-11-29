@@ -1,4 +1,4 @@
-"""Saving of the user config file (Functions/init_environment.save_config_dict).
+"""Saving of the user config file (init_environment.save_config_dict).
 
 get_config_dict saves the config at each import of pyleecan.definitions: the
 file is written only when its content changes, atomically, with the same
@@ -13,7 +13,7 @@ from os.path import getmtime
 import pytest
 
 import pyleecan.definitions
-from pyleecan.Functions.init_environment import save_config_dict
+from pyleecan.Functions_pydantic.utils.init_environment import save_config_dict
 
 
 @pytest.fixture

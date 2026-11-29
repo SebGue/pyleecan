@@ -13,9 +13,9 @@ from Tests.New._test_paths import save_plot_path
 from pyleecan.Classes_pydantic.magnetics.mag_elmer import MagElmer
 
 try:
-    from pyleecan.Functions_pydantic.GMSH.draw_gmsh import draw_GMSH
+    from pyleecan.Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
 except:
-    draw_GMSH = ImportError
+    gmsh_pyleecan = ImportError
 
 MagElmer_BP_dict = MagElmer._get_BP_dict()
 
@@ -46,7 +46,7 @@ mesh_dict = {
 @pytest.mark.SingleOP
 def test_gmsh_ipm():
     """Check generation of the 2D mesh with gmsh"""
-    if isinstance(draw_GMSH, ImportError):
+    if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 
     # Import the machine from a script
@@ -62,7 +62,7 @@ def test_gmsh_ipm():
     mySimu = Simu1(name="test_gmsh_ipm", machine=Toyota_Prius)
     myResults = Output(simu=mySimu)
 
-    gmsh_dict = draw_GMSH(
+    gmsh_dict = gmsh_pyleecan.draw_GMSH(
         output=myResults,
         sym=8,
         boundary_prop=MagElmer_BP_dict,
@@ -86,7 +86,7 @@ def test_gmsh_ipm():
 @pytest.mark.SingleOP
 def test_gmsh_spm():
     """Check generation of the 2D mesh with gmsh"""
-    if isinstance(draw_GMSH, ImportError):
+    if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 
     # Import the machine from a script
@@ -103,7 +103,7 @@ def test_gmsh_spm():
     myResults = Output(simu=mySimu)
     mesh_dict["Lamination_Rotor_Bore_Radius_Ext"] = 20
 
-    gmsh_dict = draw_GMSH(
+    gmsh_dict = gmsh_pyleecan.draw_GMSH(
         output=myResults,
         sym=4,
         boundary_prop=MagElmer_BP_dict,
@@ -127,7 +127,7 @@ def test_gmsh_spm():
 @pytest.mark.SingleOP
 def test_gmsh_benchmark():
     """Check generation of the 2D mesh with gmsh"""
-    if isinstance(draw_GMSH, ImportError):
+    if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 
     # Import the machine from a script
@@ -143,7 +143,7 @@ def test_gmsh_benchmark():
     mySimu = Simu1(name="test_gmsh_benchmark", machine=Benchmark)
     myResults = Output(simu=mySimu)
 
-    gmsh_dict = draw_GMSH(
+    gmsh_dict = gmsh_pyleecan.draw_GMSH(
         output=myResults,
         sym=1,
         boundary_prop=MagElmer_BP_dict,
