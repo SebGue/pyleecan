@@ -2616,5 +2616,26 @@ do not block the other Phase 2 increments.
       (noted 2026-11-29; phase2_release.md Step 3): the scope, the exceptions
       and the check are there.
 - [ ] Tests refactored, single `pyproject.toml` configuration (noted
-      2026-11-29; phase2_release.md Step 7). To decide: tox kept or not (one
-      supported Python version today), list of the markers kept.
+      2026-11-29; phase2_release.md Step 7). To decide: list of the markers
+      kept.
+- [ ] As many Python versions as possible (decided 2026-11-29). First check:
+  - dependencies (required ones, `uv pip compile`): resolve for 3.11, 3.12,
+    3.13; 3.10 blocked by `imageio>=2.38.1`, 3.9 by `ezdxf>=1.4.4` (others
+    may follow). To do: lower the minimum versions that are not needed, same
+    check with the optional groups (`smt`, `gmsh`, `pyvista`...);
+  - syntax: only `except A, B:` without parentheses (3.14), 5 places
+    (`mesh_mat`, `opti_bayes_alg_smoot`, `opti_gen_alg_nsga2_deap`,
+    `class_info` twice): parentheses, in `Methods_new` or the generator;
+  - main work: the lazy annotations of 3.14. 522 modules name classes
+    imported under `if TYPE_CHECKING:` only; before 3.14 the annotations are
+    evaluated when the function or class is defined (`NameError`). Lead: `from
+    __future__ import annotations` in these modules, after checking how the
+    pydantic fields find their types; `class_info` reads `annotationlib` on
+    3.14 only (fallback present, not tested). To settle before the switch:
+    the import would be written by the class generator;
+  - `ruff` `target-version` set to the oldest version (new syntax refused);
+    tox environments of `pyproject.toml` and CI for each version; GUI and
+    FEMM tests on one version if too long; results and machine files the
+    same on each version;
+  - cost of the oldest version to weigh at each release (end of life:
+    3.10 in October 2026, 3.11 in October 2027).
