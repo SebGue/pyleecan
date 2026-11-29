@@ -14,7 +14,8 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 - Branch `switch_to_dataclass`: migration of the classes from the legacy
   CSV-generated classes to dataclass and pydantic classes.
   Overview (text of the v2 pull request): [docs/v2/roadmap.md](docs/v2/roadmap.md).
-  Phase 1 steps (done): [docs/v2/phase1_benchmark.md](docs/v2/phase1_benchmark.md);
+  Phase 1 steps (done, closed file: do not edit):
+  [docs/v2/phase1_benchmark.md](docs/v2/phase1_benchmark.md);
   Phase 2 steps: [docs/v2/phase2_release.md](docs/v2/phase2_release.md).
   Detailed tasks (review lists, findings): [docs/v2/backlog.md](docs/v2/backlog.md).
   History: [CHANGELOG.md](CHANGELOG.md). "PLAN.md Step N" in a comment is

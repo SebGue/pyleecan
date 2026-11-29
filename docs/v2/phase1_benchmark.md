@@ -4,6 +4,9 @@ Status: **done** (November 2026, branch `switch_to_dataclass`).
 Overview: [roadmap.md](roadmap.md). Next: [phase2_release.md](phase2_release.md).
 Details, findings and Step 18 report: [backlog.md](backlog.md).
 
+**Closed file:** Phase 1 is over and every step is done; this file no longer
+changes. New work goes in [phase2_release.md](phase2_release.md).
+
 This file was `PLAN.md`: "PLAN.md Step N" in a code comment is Step N below.
 
 Phase 1 builds two implementations of the pyleecan classes from the legacy
