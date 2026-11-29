@@ -470,11 +470,18 @@ def ui_headers(text, modules):
     return re.sub(r"<header[^>]*>((?:\.+|pyleecan/)GUI[^<]*)</header>", header, text)
 
 
-GEN_HEADER = (
-    "WARNING! All changes made in this file will be lost!\n",
-    "Edited by hand, until the widgets read ClassInfo (Phase 2 Step 6).\n",
-)
-"""Header of the gen_*.py modules of the GUI: not generated after the switch"""
+def gen_header(text):
+    """Header of the gen_*.py modules of the GUI: not generated after the switch."""
+    text, count = re.subn(
+        r'^"""File generated according to .*?"""',
+        '"""Limits and help texts of the widgets of gen_list.json.\n\n'
+        'Edited by hand, until the widgets read ClassInfo (Phase 2 Step 6).\n"""',
+        text,
+        flags=re.S,
+    )
+    if count != 1:
+        raise ValueError("gen header")
+    return text
 
 
 def build_tree():
@@ -518,7 +525,7 @@ def build_tree():
                 text = rewriter.rewrite(text)
                 text = data_paths(text)
                 if re.search(r"/gui/.*/gen_[^/]+\.py$", final):
-                    text = _edit(text, GEN_HEADER)
+                    text = gen_header(text)
                 if final.startswith("tests/"):
                     text = test_names.sub(lambda m: tests.get(m.group(0), m.group(0)), text)
             elif final.endswith(".ui"):

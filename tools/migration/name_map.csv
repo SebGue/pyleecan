@@ -1682,6 +1682,7 @@ methods,src/pyleecan/Functions/Simulation/VarSimu/run_multisim_step.py,src/pylee
 methods,src/pyleecan/Functions/Winding/comp_cond_function.py,src/pyleecan/Methods_new/machine/Conductor/comp_cond_function.py,src/pyleecan/machine/conductor.py,inline
 methods,src/pyleecan/Functions/Winding/find_wind_phase_color.py,src/pyleecan/Methods_new/machine/Winding/_find_wind_phase_color.py,src/pyleecan/machine/winding.py,inline
 methods,src/pyleecan/Functions/Winding/find_wind_phase_color.py,src/pyleecan/Methods_new/machine/Winding/_get_phase_id.py,src/pyleecan/machine/winding.py,inline
+methods,src/pyleecan/Functions/Winding/find_wind_phase_color.py,src/pyleecan/Methods_new/machine/Winding/find_wind_phase_color.py,src/pyleecan/machine/winding.py,inline
 methods,src/pyleecan/Functions/Winding/find_wind_phase_color.py,src/pyleecan/Methods_new/machine/Winding/get_phase_id.py,src/pyleecan/machine/winding.py,inline
 methods,src/pyleecan/Functions/Winding/reverse_wind_mat.py,src/pyleecan/Methods_new/machine/Winding/change_layer.py,src/pyleecan/machine/winding.py,inline
 methods,src/pyleecan/Functions/Winding/reverse_wind_mat.py,src/pyleecan/Methods_new/machine/Winding/permute_B_C.py,src/pyleecan/machine/winding.py,inline
