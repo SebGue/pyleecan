@@ -1,0 +1,68 @@
+# CLAUDE.md
+
+Guide to the pyleecan code base for Claude Code. Keep it up to date when the
+structure changes; the plan stays in `docs/v2/`.
+
+## Project
+
+Pyleecan (Python Library for Electrical Engineering Computational Analysis):
+electrical machine design and simulation (machines, slots, windings, magnetics
+with FEMM, forces, losses, structural, optimization, GUI in PySide6).
+
+- Python 3.11 to 3.14 (tests: `uvx --with tox-uv tox -e 3.11`), managed with `uv` (`uv.lock`), build backend `uv_build`.
+- Source in `src/pyleecan/`, tests in `tests/`, tutorials in `tutorials/`.
+- Pyleecan v2: the classes are pydantic models, with their methods, written by hand
+  (no generator, no CSV). v1 is in the branch `legacy`.
+- Plan: [docs/v2/phase2_release.md](docs/v2/phase2_release.md), overview
+  [docs/v2/roadmap.md](docs/v2/roadmap.md), tasks and findings
+  [docs/v2/backlog.md](docs/v2/backlog.md), history [CHANGELOG.md](CHANGELOG.md).
+  Phase 1 is closed: do not edit `docs/v2/phase1_benchmark.md`. These files name the
+  paths of before the switch; old and new paths: `tools/migration/name_map.csv`.
+
+## Package layout (`src/pyleecan/`)
+
+| Folder | Role |
+|---|---|
+| `converter/`, `electrical/`, `elmer/`, `force/`, `geometry/`, `gui_option/`, `import_data/`, `loss/`, `machine/`, `magnetics/`, `material/`, `mesh/`, `optimization/`, `output/`, `post/`, `scidatatool/`, `simulation/`, `slot/`, `structural/` | Classes, one module per class (`slot/slot_w11.py`); functions of the package in `<package>/utils/` |
+| `_core/` | Base classes (`PyleecanModel`, `LegacyModel`), class lookup, `ClassInfo`, errors, checks, equality; `_core/io/`: load, save, retrocompatibility |
+| `interfaces/` | `femm/`, `gmsh/`, `pyvista/` |
+| `gui/` | PySide6 GUI; `gen_*` modules and `ui_*` written from the `.ui` files |
+| `utils/` | Functions without classes (never imports the class packages) |
+| `data/` | Reference machines, materials, configuration |
+| `_vendor/` | Vendored smoot and swat_em (see `VENDORED.md`), edited as little as possible |
+
+- Public imports (users, tutorials): `from pyleecan.slot import SlotW11`,
+  `from pyleecan import load`, `from pyleecan.errors import SlotCheckError`.
+  The package itself imports from the module of the class.
+- No parent links: the methods get their containers as arguments
+  (`slot.comp_height(lam=lam)`, `eec.comp_parameters(machine=machine)`).
+- The legacy layer (`LegacyModel`, `_core/parents.py`, `as_dict`, `compare`, `copy`...)
+  is removed in Phase 2 Step 5; target API: `model_dump`, `model_validate`,
+  `model_copy`, `==`.
+- A module loaded lazily or inside a function says why in a comment (circular import,
+  heavy optional dependency).
+
+## Tests
+
+```
+uv run pytest tests/core tests/slot tests/machine
+uv run pytest tests/gui
+```
+
+- Run them headless: `MPLBACKEND=Agg QT_QPA_PLATFORM=offscreen`.
+- The long tests (`long_5s`, `long_1m`, `long_10m`, FEMM) are not the usual scope.
+- Data in `tests/data`, paths in `tests/_test_paths.py`.
+- Lint and types: `ruff`, `ty`.
+
+## Migration from v1
+
+`tools/migration/pyleecan_migration` (`pyleecan-migrate`): conversion tool and `GUIDE.md`.
+
+## Conventions
+
+- Absolute imports (`ruff` TID252, `tests/repository/test_absolute_imports.py`),
+  relative ones only in `_vendor`.
+- Packages and modules in lowercase snake_case, without `_` before a number.
+- A test for each fix or feature; CHANGELOG and `docs/v2` up to date.
+- White space or renames of whole files: commit apart, listed in
+  `.git-blame-ignore-revs` (`git config blame.ignoreRevsFile .git-blame-ignore-revs`).

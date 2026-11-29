@@ -40,15 +40,10 @@ def test_import(module):
     sorted(glob(join(DATA_DIR, "Machine", "*.json"))),
     ids=lambda path: basename(path),
 )
-def test_load_machine_like_legacy(path):
-    """A machine file loads the same with the legacy and the pydantic load"""
-    load_legacy = pytest.importorskip("pyleecan.Functions.load").load
-    from pyleecan.Functions_pydantic.load import load as load_pydantic
+def test_load_machine(path):
+    from pyleecan.Functions_pydantic.load import load
 
-    reference = load_legacy(path).as_dict()
-    pydantic_machine = load_pydantic(path)
-    assert isinstance(pydantic_machine, PyleecanModel)
-    assert values_equal(pydantic_machine.as_dict(), reference)
+    assert isinstance(load(path), PyleecanModel)
 
 
 def test_save_load_round_trip(tmp_path):

@@ -1,7 +1,7 @@
 """Tree of the repository in the v2 layout (switch, Phase 2 Step 4).
 
 ``build_tree()`` gives {path: content} of the files after the switch, from the files
-of the branch (``name_map.csv``): files moved, module names rewritten, the few modules
+of the last commit (``name_map.csv``): files moved, module names rewritten, the few modules
 depending on the layout edited (``EDITS``, ``REPLACED``), legacy code dropped.
 
     uv run python tools/migration/switch_tree.py <empty folder>   # write the tree
@@ -11,13 +11,17 @@ The history (rename-only commits) is built by ``switch_history.py``.
 
 import ast
 import csv
+import io
 import re
 import subprocess
 import sys
+from functools import cache
 from pathlib import Path
 
+from pyleecan_migration.convert import MigrationMap, convert_notebook
+
 ROOT = Path(__file__).resolve().parents[2]
-NAMES = Path(__file__).with_name("name_map.csv")
+NAMES = "tools/migration/name_map.csv"
 PKG = "src/pyleecan/"
 OLD_MODULES = (
     "pyleecan.Classes_pydantic",
@@ -29,9 +33,46 @@ OLD_MODULES = (
 
 
 
+def git(*args, data=None, cwd=ROOT, **kwargs):
+    """Output (bytes) of a git command."""
+    return subprocess.run(
+        ["git", *args], cwd=cwd, input=data, capture_output=True, check=True, **kwargs
+    ).stdout
+
+
+def list_tree(revision="HEAD", cwd=ROOT):
+    """{path: blob} of a commit."""
+    entries = git("ls-tree", "-r", "-z", revision, cwd=cwd).decode("utf-8").split("\0")
+    return {entry.split("\t")[1]: entry.split()[2] for entry in entries if entry}
+
+
+def read_blobs(blobs, cwd=ROOT):
+    """{blob: content} as stored by git (no conversion of the line endings)."""
+    blobs = sorted(set(blobs))
+    data = git("cat-file", "--batch", data="\n".join(blobs).encode() + b"\n", cwd=cwd)
+    contents, position = {}, 0
+    for blob in blobs:
+        end = data.index(b"\n", position)
+        size = int(data[position:end].split()[2])
+        contents[blob] = data[end + 1 : end + 1 + size]
+        position = end + size + 2
+    return contents
+
+
+@cache
+def committed_files():
+    """{path: content} of the last commit."""
+    tree = list_tree()
+    contents = read_blobs(tree.values())
+    return {path: contents[blob] for path, blob in tree.items()}
+
+
+def read_text(path):
+    return committed_files()[path].decode("utf-8").replace("\r\n", "\n")
+
+
 def rows():
-    with open(NAMES, encoding="utf-8") as file:
-        return list(csv.DictReader(file))
+    return list(csv.DictReader(io.StringIO(read_text(NAMES))))
 
 
 def module_name(path):
@@ -345,6 +386,23 @@ EDITS = {
     ),
     "tests/_test_paths.py": _test_paths,
     "tests/conftest.py": _conftest,
+    ".gitattributes": lambda text: text.replace("Tests/", "/tests/").replace(
+        "Tutorials/", "/tutorials/"
+    ),
+    "README.md": lambda text: text.replace(
+        "src/pyleecan/GUI/Resources/", "src/pyleecan/gui/resources/"
+    ),
+    "CLAUDE.md": lambda text: read_text("tools/migration/CLAUDE_v2.md"),
+    "tools/exe/pyleecan.spec": lambda text: _edit(
+        text,
+        ("GUI.Dialog.DMachineSetup.DMachineSetup", "gui.dialog.d_machine_setup.d_machine_setup"),
+        ("GUI.Dialog.DMatLib.DMatLib", "gui.dialog.d_mat_lib.d_mat_lib"),
+        ("GUI.Tools.SidebarWindow", "gui.tools.sidebar_window"),
+        ("GUI.Tools.MachinePlotWidget", "gui.tools.machine_plot_widget"),
+        ("Functions.GMSH.draw_GMSH", "interfaces.gmsh.gmsh_pyleecan"),
+        ("GUI.Tools.WTreeEdit.WTreeEdit", "gui.tools.w_tree_edit.w_tree_edit"),
+        ("GUI.Tools.GuiOption.WGuiOption", "gui.tools.gui_option.w_gui_option"),
+    ),
     "tests/data/example_post3.py": lambda text: re.sub(
         r"pyleecan.Classes.HoleM([0-9]+) import",
         lambda m: f"pyleecan.slot.hole_m{m.group(1)} import",
@@ -396,13 +454,13 @@ def ui_headers(text, modules):
     """Widgets of the Qt Designer files: module of the v2 layout."""
 
     def header(match):
-        path = re.sub(r"^\.+", "", match.group(1)).removesuffix(".h").replace("/", ".")
+        path = re.sub(r"^(\.+|pyleecan/)", "", match.group(1)).removesuffix(".h").replace("/", ".")
         module = "pyleecan." + path.replace("GUI.", "GUI_pydantic.", 1)
         if module in modules:
             return f"<header>{modules[module]}</header>"
         return match.group(0)
 
-    return re.sub(r"<header>(\.+GUI[^<]*)</header>", header, text)
+    return re.sub(r"<header>((?:\.+|pyleecan/)GUI[^<]*)</header>", header, text)
 
 
 def build_tree():
@@ -411,25 +469,42 @@ def build_tree():
     modules = module_map(table)
     rewriter = Rewriter(modules)
     version = re.search(
-        r'__version__ = "([^"]+)"', (ROOT / PKG / "__init__.py").read_text(encoding="utf-8")
+        r'__version__ = "([^"]+)"', read_text(PKG + "__init__.py")
     ).group(1)
     for row in table:
         if row["category"] == "tests" and row["final"].startswith("tests/data/"):
             old = row["current"][len("Tests/Data/") :].split("/")[:-1]
             new = row["final"][len("tests/data/") :].split("/")[:-1]
             TEST_FOLDERS.update(zip(old, new, strict=True))
+    migration_map = MigrationMap()
+    # Tests named in the comments
+    test_names = re.compile(r"\bTests/[\w/]+\.py\b")
+    tests = {
+        row[name]: row["final"]
+        for row in table
+        if row["final"].startswith("tests/")
+        for name in ("legacy", "current")
+    }
     tree = {}
     for row in table:
         final = row["final"]
         if not final or row["action"] in ("inline", "absorb"):
             continue
         source = LEGACY_CONTENT.get(final) or row["current"] or row["legacy"].split(" + ")[0]
-        content = (ROOT / source).read_bytes()
-        if final.endswith((".py", ".ui", ".md", ".toml", ".ipynb")):
+        content = committed_files()[source]
+        if final.startswith("tutorials/") and final.endswith(".ipynb"):
+            text = content.decode("utf-8").replace("\r\n", "\n")
+            tree[final] = convert_notebook(text, migration_map)[0].encode("utf-8")
+            continue
+        if final == ".vscode/launch.json":
+            content = launch(content.decode("utf-8"), table).encode("utf-8")
+        if final.endswith((".py", ".ui", ".md", ".toml", ".spec", ".gitattributes")):
             text = content.decode("utf-8").replace("\r\n", "\n")
             if final.endswith(".py") and "/_vendor/" not in final:
                 text = rewriter.rewrite(text)
                 text = data_paths(text)
+                if final.startswith("tests/"):
+                    text = test_names.sub(lambda m: tests.get(m.group(0), m.group(0)), text)
             elif final.endswith(".ui"):
                 text = ui_headers(text, modules)
             if final in EDITS:
@@ -452,6 +527,7 @@ DROPPED_TOOLS = (
     "build_migration_map.py",
     "switch_tree.py",
     "switch_history.py",
+    "CLAUDE_v2.md",
 )
 """Scripts of the switch, not working after it (in the history and the legacy branch);
 name_map.csv is kept as the table old path -> new path"""
@@ -461,7 +537,7 @@ def pyproject(text):
     """Configuration of pytest, tox and ruff with the v2 paths."""
     markers = [
         line.strip()
-        for line in (ROOT / "pytest.ini").read_text(encoding="utf-8").splitlines()
+        for line in read_text("pytest.ini").splitlines()
         if line.startswith("    ")
     ]
     pytest_table = (
@@ -482,11 +558,28 @@ def pyproject(text):
     )
 
 
+def launch(text, table):
+    """Configurations of VS Code whose program is kept."""
+    finals = {row["current"]: row["final"] for row in table if row["current"]}
+
+    def configuration(match):
+        program = re.search(r'"program": "\$\{workspaceFolder\}/([^"]+)"', match.group(0))
+        if program is None:
+            return match.group(0)
+        final = finals.get(program.group(1))
+        return match.group(0).replace(program.group(1), final) if final else ""
+
+    text = text.replace("\r\n", "\n")
+    return re.sub(r"        \{\n(?:            .*\n)*?        \},?\n", configuration, text)
+
+
 def gitignore(text):
     return (
         text.replace("src/pyleecan/Results", "/src/pyleecan/Results")
         .replace("/Tests/New/Results", "/tests/Results")
         .replace("/Tests/Results", "/tests/Results")
+        .replace("/Tests/Validation/Simulation/.cache/v/cache\n", "")
+        .replace("/Tests/logtest.txt\n", "")
     )
 
 

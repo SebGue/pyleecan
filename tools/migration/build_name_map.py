@@ -298,6 +298,7 @@ TEST_FILES = {
     "Cross/__init__.py": "",
     "Cross/test_cross_implementations.py": "",
     "Cross/test_validation_errors.py": "",
+    "Cross/test_load_legacy.py": "",
     "test_logger_context.py": "core/test_logger_context.py",
     "test_legacy_layers.py": "core/test_legacy_layers.py",
     "test_classes_common.py": "core/test_classes_common.py",
