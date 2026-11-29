@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from typing import TYPE_CHECKING
 
 from pyleecan.Functions_pydantic.SciDataTool.Plot import fft_dict, ifft_dict

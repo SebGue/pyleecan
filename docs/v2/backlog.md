@@ -2677,24 +2677,24 @@ do not block the other Phase 2 increments.
 - [ ] Tests refactored, single `pyproject.toml` configuration (noted
       2026-11-29; phase2_release.md Step 7). To decide: list of the markers
       kept.
-- [ ] Python 3.11 to 3.14 (decided 2026-11-29; `requires-python >= 3.11` once
-      the tests pass on the four versions). First check:
-  - dependencies (required ones, `uv pip compile`): resolve for 3.11, 3.12,
-    3.13 (3.10, out of scope, blocked by `imageio>=2.38.1`). To do: the same
-    check with the optional groups (`smt`, `gmsh`, `pyvista`...);
-  - syntax: only `except A, B:` without parentheses (3.14), 5 places
-    (`mesh_mat`, `opti_bayes_alg_smoot`, `opti_gen_alg_nsga2_deap`,
-    `class_info` twice): parentheses, in `Methods_new` or the generator;
-  - main work: the lazy annotations of 3.14. 522 modules name classes
-    imported under `if TYPE_CHECKING:` only; before 3.14 the annotations are
-    evaluated when the function or class is defined (`NameError`). Lead: `from
-    __future__ import annotations` in these modules, after checking how the
-    pydantic fields find their types; `class_info` reads `annotationlib` on
-    3.14 only (fallback present, not tested). To settle before the switch:
-    the import would be written by the class generator;
-  - `ruff` `target-version = "py311"` (newer syntax refused);
-    tox environments of `pyproject.toml` and CI for each version; GUI and
-    FEMM tests on one version if too long; results and machine files the
-    same on each version;
+- [x] (2026-11-29) Python 3.11 to 3.14 (`requires-python = ">=3.11"`):
+  - dependencies: `uv lock` resolves all the groups for the four versions;
+  - annotations: `from __future__ import annotations` in the 281 classes (class
+    generator, `_postpone_annotations`) and the 48 functions modules naming
+    classes under `TYPE_CHECKING` (the pydantic fields use runtime imports, so
+    pydantic finds their types);
+  - syntax: `except A, B:` without parentheses (written by `ruff format` for 3.14)
+    gone with `requires-python`;
+  - checks: 878 modules imported on each version; classes, cross, generator,
+    methods, functions, simulation tests the same on each version (known failure
+    only); GUI (653) and plots (261) on 3.11; the 37 machine files give the same
+    dumps, masses, surfaces and windings on the four versions;
+  - `tox.toml` replaced by `[tool.tox]` in `pyproject.toml` (`tox-uv`, locked
+    dependencies): `uvx --with tox-uv tox -e 3.11`;
+  - `Tests/New/test_python_versions.py`: no module evaluating such annotations;
+    3 generator tests skipped before 3.14 (`Methods_new` is never imported);
+  - the legacy code is not concerned (`Tests/Validation/Loss/
+    test_efficiency_map.py` has a 3.14 `except`, left as is until the switch);
   - the oldest version reviewed at each release (end of life of 3.11:
-    October 2027).
+    October 2027);
+  - [ ] CI on the four versions, Ubuntu and macOS not tested yet.

@@ -1,6 +1,8 @@
 # Experimental pydantic model generated from Generator/ClassesRef/Mesh/Interpolation/RefSegmentP1.csv
 """Generated experimental pydantic model; do not edit by hand."""
 
+from __future__ import annotations
+
 from typing import ClassVar, Optional, Tuple
 
 import numpy as np

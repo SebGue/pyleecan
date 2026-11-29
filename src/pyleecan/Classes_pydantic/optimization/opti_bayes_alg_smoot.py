@@ -1,6 +1,8 @@
 # Experimental pydantic model generated from Generator/ClassesRef/Optimization/OptiBayesAlgSmoot.csv
 """Generated experimental pydantic model; do not edit by hand."""
 
+from __future__ import annotations
+
 from datetime import datetime
 from typing import TYPE_CHECKING, ClassVar
 
@@ -332,7 +334,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                     datetime.now().strftime("%H:%M:%S"), filename, self.nb_iter
                 )
             )
-        except AttributeError, IndexError:
+        except (AttributeError, IndexError):
             print(
                 "{} Starting optimization...\n\tNumber of iterations: {}\n\t".format(
                     datetime.now().strftime("%H:%M:%S"), self.nb_iter

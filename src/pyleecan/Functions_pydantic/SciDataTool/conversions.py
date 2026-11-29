@@ -1,5 +1,7 @@
 """Functions merged from SciDataTool.conversions, Structural.conversions (PLAN.md Step 8)."""
 
+from __future__ import annotations
+
 from typing import TYPE_CHECKING
 
 import numpy as np

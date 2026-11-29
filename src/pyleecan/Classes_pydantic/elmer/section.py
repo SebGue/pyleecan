@@ -1,6 +1,8 @@
 # Experimental pydantic model generated from Generator/ClassesRef/Elmer/Section.csv
 """Generated experimental pydantic model; do not edit by hand."""
 
+from __future__ import annotations
+
 from io import StringIO
 from typing import Any, ClassVar
 

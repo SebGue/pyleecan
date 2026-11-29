@@ -1,7 +1,10 @@
 """Tests of the FEMM interface object generator (femm_object.py)."""
 
 import ast
+import sys
 import warnings
+
+import pytest
 
 from pyleecan.Generator.ClassGenerator.New.femm_object import (
     femm_alias_source,
@@ -68,6 +71,10 @@ def make_class():
     return namespace["femm_pyleecan"], source
 
 
+@pytest.mark.skipif(
+    sys.version_info < (3, 14),
+    reason="generator sources (lazy annotations), not imported by pyleecan",
+)
 def test_femm_object_methods():
     """Handler functions become methods, the others static methods."""
     femm_pyleecan, source = make_class()
@@ -83,6 +90,10 @@ def test_femm_object_methods():
     assert femm_pyleecan.mesh(2) == 4
 
 
+@pytest.mark.skipif(
+    sys.version_info < (3, 14),
+    reason="generator sources (lazy annotations), not imported by pyleecan",
+)
 def test_femm_aliases():
     """The aliases accept a handler or a femm_pyleecan object."""
     signatures = femm_signatures(MODULES)

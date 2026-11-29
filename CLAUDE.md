@@ -9,7 +9,7 @@ Pyleecan (Python Library for Electrical Engineering Computational Analysis):
 electrical machine design and simulation (machines, slots, windings, magnetics
 with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 
-- Python >= 3.14, managed with `uv` (`uv.lock`), build backend `uv_build`.
+- Python 3.11 to 3.14 (tests: `uvx --with tox-uv tox -e 3.11`), managed with `uv` (`uv.lock`), build backend `uv_build`.
 - Source in `src/pyleecan/`, tests in `Tests/`, tutorials in `Tutorials/`.
 - Branch `switch_to_dataclass`: migration of the classes from the legacy
   CSV-generated classes to dataclass and pydantic classes.

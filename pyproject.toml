@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Pyleecan Developers", email = "pyleecan@framalistes.org"}
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.11"
 dependencies = [
     "black>=24.0.0,<25.0.0",
     "cloudpickle>=1.3",
@@ -67,6 +67,28 @@ optimization = [
     "deap>=1.3.1",
     "pymoo>=0.6.2",
     "smt>=2.15.0",
+]
+
+[tool.tox]
+requires = ["tox>=4.21", "tox-uv>=1.11"]
+env_list = ["3.11", "3.12", "3.13", "3.14"]
+
+[tool.tox.env_run_base]
+description = "Tests of the pydantic classes with {base_python}: tox -e 3.11 -- <pytest arguments>"
+runner = "uv-venv-lock-runner"
+dependency_groups = ["dev", "mesh", "omp", "optimization"]
+set_env = { MPLBACKEND = "Agg", QT_QPA_PLATFORM = "offscreen" }
+pass_env = ["APPDATA", "HOME"]
+commands = [
+    [
+        "pytest",
+        { replace = "posargs", extend = true, default = [
+            "Tests/New/Classes",
+            "Tests/New/Cross",
+            "Tests/New/Functions",
+            "Tests/New/Methods",
+        ] },
+    ],
 ]
 
 [tool.ruff.lint]

@@ -1,6 +1,8 @@
 # Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/RequestedAxis.csv
 """Generated experimental pydantic model; do not edit by hand."""
 
+from __future__ import annotations
+
 from importlib import import_module
 from typing import Any, ClassVar
 

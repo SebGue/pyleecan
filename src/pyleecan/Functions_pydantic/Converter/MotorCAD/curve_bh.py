@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from typing import TYPE_CHECKING
 
 from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal

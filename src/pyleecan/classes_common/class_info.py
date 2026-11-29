@@ -270,7 +270,7 @@ def _attribute_docstrings(cls):
         path = getsourcefile(cls)
         with open(path, encoding="utf-8") as source_file:
             module = ast.parse(source_file.read())
-    except OSError, TypeError, SyntaxError:  # no source (e.g. frozen app)
+    except (OSError, TypeError, SyntaxError):  # no source (e.g. frozen app)
         return {}
     class_node = next(
         (
@@ -409,7 +409,7 @@ def _resolve_annotation(cls, annotation):
     namespace.setdefault(cls.__name__, cls)
     try:
         return eval(annotation, namespace)
-    except NameError, AttributeError, SyntaxError, TypeError:
+    except (NameError, AttributeError, SyntaxError, TypeError):
         return annotation
 
 

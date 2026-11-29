@@ -1,6 +1,8 @@
 # Experimental pydantic model generated from Generator/ClassesRef/Output/OutStruct.csv
 """Generated experimental pydantic model; do not edit by hand."""
 
+from __future__ import annotations
+
 from typing import Any, ClassVar
 
 from pydantic import Field

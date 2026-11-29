@@ -2,6 +2,8 @@
 generator from the modules of Functions/GMSH (PLAN.md Step 8).
 """
 
+from __future__ import annotations
+
 import cmath
 import os
 import sys

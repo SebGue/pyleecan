@@ -1914,7 +1914,7 @@ def _get_method_source(
             if len(names) == 1 and len(targets) == 1:
                 try:
                     ast.literal_eval(node.value)
-                except ValueError, TypeError, SyntaxError:
+                except (ValueError, TypeError, SyntaxError):
                     pass
                 else:
                     name = next(iter(names))
@@ -2600,7 +2600,7 @@ def _find_repeated_method_assignments(path_to_gen, class_pack, class_name, metho
                 continue
             try:
                 ast.literal_eval(value)
-            except ValueError, TypeError, SyntaxError:
+            except (ValueError, TypeError, SyntaxError):
                 assigned_names.add(name)
                 assignment_methods.setdefault(name, set()).add(meth)
                 if name in direct_default_names:
@@ -3699,37 +3699,22 @@ def _remove_experimental_self_imports(source, soft_name, class_name, output_name
     return encoded.decode("utf-8")
 
 
-def _postpone_experimental_self_annotations(source, class_name):
-    """Postpone annotation evaluation when the class refers to itself."""
-    tree = ast.parse(source)
-    class_node = next(
-        node for node in tree.body
-        if isinstance(node, ast.ClassDef) and node.name == class_name
-    )
-    annotations = []
-    for node in ast.walk(class_node):
-        if isinstance(node, (ast.arg, ast.AnnAssign)):
-            annotations.append(node.annotation)
-        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            annotations.append(node.returns)
+def _postpone_annotations(source, class_name):
+    """Postpone the evaluation of the annotations (Python before 3.14).
 
-    for annotation in annotations:
-        if annotation is None or not any(
-            isinstance(node, ast.Name) and node.id == class_name
-            for node in ast.walk(annotation)
-        ):
-            continue
-        lines = source.splitlines(keepends=True)
-        docstring = tree.body[0]
-        if not (
-            isinstance(docstring, ast.Expr)
-            and isinstance(docstring.value, ast.Constant)
-            and isinstance(docstring.value.value, str)
-        ):
-            raise ValueError(f"Missing generated module docstring for {class_name}")
-        lines.insert(docstring.end_lineno, "\nfrom __future__ import annotations\n")
-        return "".join(lines)
-    return source
+    The type hints name classes imported for the type checkers only
+    (``TYPE_CHECKING``) and the class itself.
+    """
+    docstring = ast.parse(source).body[0]
+    if not (
+        isinstance(docstring, ast.Expr)
+        and isinstance(docstring.value, ast.Constant)
+        and isinstance(docstring.value.value, str)
+    ):
+        raise ValueError(f"Missing generated module docstring for {class_name}")
+    lines = source.splitlines(keepends=True)
+    lines.insert(docstring.end_lineno, "\nfrom __future__ import annotations\n")
+    return "".join(lines)
 
 
 def _rename_experimental_normalizations(source, soft_name, import_style="absolute"):
@@ -5808,7 +5793,7 @@ def _generate_class_module(
     )
     source = _remove_redundant_experimental_class_imports(source, soft_name, gen_dict)
     source = _rename_experimental_normalizations(source, soft_name)
-    source = _postpone_experimental_self_annotations(source, generated_name)
+    source = _postpone_annotations(source, generated_name)
     source = _redirect_experimental_loader_imports(source, soft_name)
     # Static local imports instead of import_class for the known class names
     source = _static_local_class_imports(source, soft_name, gen_dict, generated_name)

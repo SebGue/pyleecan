@@ -178,7 +178,7 @@ def test_efficiency_map():
     try:
         LUT_enforced = load(path_to_LUT)
         simu.elec.LUT_enforced = LUT_enforced
-    except FileNotFoundError, LoadMissingFileError:
+    except (FileNotFoundError, LoadMissingFileError):
         print("The LUT could not be loaded, so it will be computed.")
         LUT_enforced = None
 

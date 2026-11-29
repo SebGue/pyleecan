@@ -106,10 +106,11 @@ Branch `release_v2`. Steps and status: [phase2_release.md](phase2_release.md).
 | Import form, module names, git history procedure | done |
 | Dataclass backend deleted | done |
 | Absolute imports | done |
+| Python 3.11 to 3.14 | done (Windows) |
 | Switch to the final layout, legacy deleted | to do |
 | Legacy compatibility layer removed | to do |
 | Type hints, GUI validation (from Phase 1) | to do |
-| Tests refactored, one configuration file, Python 3.11 to 3.14 | to do |
+| Tests refactored, one configuration file | to do |
 | Data, packaging, executables | to do |
 | Documentation, tutorials, migration tool | to do |
 

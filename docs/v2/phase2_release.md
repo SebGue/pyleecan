@@ -128,10 +128,10 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 
 Today (2026-11-29, `Tests/New`): 445 files; 46 markers declared in `pytest.ini`, several used once or not
 at all, one misspelled (`DEV` for `dev`); 44 `skip` and 6 `failed` marks; 2
-collection errors in `Functions`; 136 failures of the older generator tests
+collection errors in `Functions` (fixed since); 136 failures of the older generator tests
 (removed since, Step 1);
-no coverage measure, no parallel run, no CI. `tox.toml` lists Python 3.9 to
-3.13 (the project requires 3.14) and installs an external SciDataTool.
+no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
+3.13 and installed an external SciDataTool (replaced since).
 
 - [ ] Coverage measured first (`pytest-cov`), per package: what is tested,
       what is not, what is tested several times.
@@ -151,12 +151,10 @@ no coverage measure, no parallel run, no CI. `tox.toml` lists Python 3.9 to
       (not modified by a test), no figure or window left open; memory of a
       full run (stopped at 2 GB, backlog).
 - [ ] `pyproject.toml` as the single configuration file: pytest, coverage,
-      ruff, `ty` and tox (`[tool.tox]`); `pytest.ini`, `tox.toml` and
-      `.pylintrc` deleted.
-- [ ] **Python 3.11 to 3.14** (decided 2026-11-29): the code and tox evolve to
-      support and test these four versions (3.14 only today); work list in the
-      backlog. The annotations part is done before the switch (Step 4), while
-      the class generator can apply it.
+      ruff, `ty` and tox (`[tool.tox]`, done); `pytest.ini` and `.pylintrc`
+      deleted.
+- [x] **Python 3.11 to 3.14** (2026-11-29): code, dependencies and tox; same
+      results on the four versions (details in the backlog).
 - [ ] CI: lint, types and fast tests on each push; long tests (FEMM, GUI) on
       demand or nightly.
 - [ ] The tests are moved once: the rename-only commits of the switch first

@@ -2,6 +2,7 @@
 
 import ast
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -184,6 +185,10 @@ def test_new_names():
     assert back == expected
 
 
+@pytest.mark.skipif(
+    sys.version_info < (3, 14),
+    reason="generator sources (lazy annotations), not imported by pyleecan",
+)
 def test_methods_new_imports():
     """Every module of Methods_new can be imported (and type-checked)"""
     import importlib

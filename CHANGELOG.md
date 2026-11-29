@@ -214,6 +214,8 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Changed
 
+- Python 3.11 to 3.14 supported (3.14 only during the migration); tox configured
+  in `pyproject.toml`.
 - Absolute imports in the classes, functions and GUI (Phase 2 Step 2).
 - Dataclass backend removed (Phase 2): `Classes_new`, `Functions_new`, `GUI_new`,
   the `dacite` dependency and the `--backend` option of the tests.

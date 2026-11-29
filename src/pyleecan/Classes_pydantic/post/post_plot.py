@@ -1,6 +1,8 @@
 # Experimental pydantic model generated from Generator/ClassesRef/Post/PostPlot.csv
 """Generated experimental pydantic model; do not edit by hand."""
 
+from __future__ import annotations
+
 import os
 from inspect import signature
 from typing import TYPE_CHECKING, Any, ClassVar

@@ -1,6 +1,8 @@
 # Experimental pydantic model generated from Generator/ClassesRef/Optimization/OptiGenAlgNsga2Deap.csv
 """Generated experimental pydantic model; do not edit by hand."""
 
+from __future__ import annotations
+
 import random
 import traceback
 from collections.abc import Iterable
@@ -580,7 +582,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                     self.size_pop,
                 )
             )
-        except AttributeError, IndexError:
+        except (AttributeError, IndexError):
             print(
                 "{} Starting optimization...\n\tNumber of generations: {}\n\tPopulation size: {}\n".format(
                     datetime.now().strftime("%H:%M:%S"), self.nb_gen, self.size_pop

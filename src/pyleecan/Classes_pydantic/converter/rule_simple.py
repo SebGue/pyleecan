@@ -1,6 +1,8 @@
 # Experimental pydantic model generated from Generator/ClassesRef/Converter/RuleSimple.csv
 """Generated experimental pydantic model; do not edit by hand."""
 
+from __future__ import annotations
+
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from pyleecan.Classes_pydantic.converter.rule import Rule

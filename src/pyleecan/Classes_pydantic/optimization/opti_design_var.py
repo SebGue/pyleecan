@@ -1,6 +1,8 @@
 # Experimental pydantic model generated from Generator/ClassesRef/Optimization/OptiDesignVar.csv
 """Generated experimental pydantic model; do not edit by hand."""
 
+from __future__ import annotations
+
 from copy import deepcopy
 from functools import partial
 from typing import Any, Callable, ClassVar

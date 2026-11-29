@@ -1,6 +1,8 @@
 # Experimental pydantic model generated from Generator/ClassesRef/Mesh/MeshMat.csv
 """Generated experimental pydantic model; do not edit by hand."""
 
+from __future__ import annotations
+
 import copy
 import os
 from itertools import repeat
@@ -492,7 +494,7 @@ class MeshMat(Mesh):
                         element_coordinate
                     )
 
-                except AttributeError, NotImplementedError:
+                except (AttributeError, NotImplementedError):
                     logger.warning(
                         (
                             f'MeshMat: Reference element for "{element_name}" of type "{type(self.element_dict[element_name])}" not found. ',

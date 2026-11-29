@@ -1,6 +1,8 @@
 # Experimental pydantic model generated from Generator/ClassesRef/Simulation/MagElmer.csv
 """Generated experimental pydantic model; do not edit by hand."""
 
+from __future__ import annotations
+
 import os
 import subprocess
 from typing import TYPE_CHECKING, Any, ClassVar
