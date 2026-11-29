@@ -80,7 +80,7 @@ def plot_mmf_unit(self, save_path: str | None = None, is_show_fig: bool = False,
         **dict_2D_0,
     )
     # Local import (circular: the GUI imports the classes)
-    from ....GUI_new.Tools.set_plot_gui_icon import set_plot_gui_icon
+    from ....GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
 
     set_plot_gui_icon()
 

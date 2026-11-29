@@ -52,7 +52,7 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
       backlog): (A) vendored code to `src/pyleecan/_vendor/` (done
       2026-11-29); (B)
       `Functions_pydantic` hand-written (done 2026-11-29); (C) `GUI_pydantic` hand-written,
-      its `Gen_*` modules generated; (D) the class generator builds
+      its `Gen_*` modules generated (done 2026-11-29); (D) the class generator builds
       `Classes_pydantic` only, `Methods_new` imports the pydantic names;
       (E) tests: one backend, no `--backend`, cross tests and dataclass
       generator tests removed (the pydantic / legacy cross tests: open

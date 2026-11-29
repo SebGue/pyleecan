@@ -1,19 +1,10 @@
-"""Generate GUI_new and GUI_pydantic from the legacy GUI (PLAN.md Step 10).
+"""GUI of the pydantic classes: Gen_ modules, and legacy GUI conversion passes.
 
-``GUI_new`` is the legacy GUI (``GUI``) on the dataclass classes: every module
-goes through the shared modernization pipeline of the methods (FEMM interface
-object, moved functions, loggers, ``Methods`` imports, class and function
-imports with their new names, keyword constructors, shared errors), then the
-imports of the GUI itself are redirected to ``GUI_new``. The other files (Qt
-Designer ``.ui``, images, resources) are copied.
-
-``GUI_pydantic`` is ``GUI_new`` on the pydantic classes, by import rewriting
-only (``Classes_new`` -> ``Classes_pydantic``, ``Functions_new`` ->
-``Functions_pydantic``, ``GUI_new`` -> ``GUI_pydantic``).
-
-Run ``python -m pyleecan.Generator.ClassGenerator.New.generate_gui_new``
-after generating the classes and the functions. Both folders are deleted and
-written again: do not edit them by hand (until the freeze of Step 12).
+``GUI_pydantic`` is hand-written since Phase 2 (increment C, 2026-11-29): the run
+writes only its ``Gen_*`` modules (widget limits and help texts, from
+``ClassInfo``). It was generated from the legacy GUI (PLAN.md Step 10) with the
+passes of this module, kept for the conversion of other GUI code (imports,
+FEMM interface object, moved functions, keyword constructors, shared errors).
 """
 
 import ast
@@ -26,6 +17,10 @@ GUI_PACKAGES = {"dataclass": "GUI_new", "pydantic": "GUI_pydantic"}
 """GUI package of each class backend"""
 
 LEGACY_GUI_PACKAGE = "GUI"
+
+GUI_PACKAGE = "GUI_pydantic"
+"""GUI kept in v2: hand-written since Phase 2 (increment C, 2026-11-29), except its
+Gen_ modules"""
 
 MODULE_REDIRECTS = {
     "pyleecan.Classes._ClassInfo": "pyleecan.Classes_new._class_info",
@@ -413,82 +408,26 @@ def _write_tree(source_dir, target_dir, convert, fixes=None):
     return written
 
 
-GUI_NEW_FROZEN = True
-"""Step 12 freeze (2026-11-22): GUI_new is edited by hand. The generator
-writes only its Gen_ modules (from ClassInfo, never edited by hand) and
-GUI_pydantic (import rewriting of GUI_new)"""
-
-
-def generate_gui(root=None, gen_dict=None, frozen=GUI_NEW_FROZEN):
-    """Write GUI_new from GUI, then GUI_pydantic from GUI_new.
+def generate_gui(root=None):
+    """Write the Gen_ modules of GUI_pydantic (the other modules are hand-written).
 
     Parameters
     ----------
     root : str or Path, optional
         Folder of the pyleecan package (default: MAIN_DIR)
-    gen_dict : dict, optional
-        Generation dictionary (default: the one of the CSV files)
-    frozen : bool
-        GUI_new written by hand: only its Gen_ modules are written
 
     Returns
     -------
-    written : dict
-        {GUI package: number of Python modules written}
+    written : list
+        Paths of the Gen_ modules written
     """
     from pyleecan.definitions import MAIN_DIR
 
-    from .source_names import name_maps
-
     root = Path(root) if root is not None else Path(MAIN_DIR)
-    gen_dict = gen_dict if gen_dict is not None else name_maps().gen_dict
-    from .legacy_fixes import GUI_LEGACY_FIXES
-    from .moved_functions import GUI_TARGET, MOVED_MODULES
-
-    dataclass_dir = root / GUI_PACKAGES["dataclass"]
-    pydantic_dir = root / GUI_PACKAGES["pydantic"]
-    if frozen:
-        if not dataclass_dir.is_dir():
-            raise FileNotFoundError(f"Frozen {dataclass_dir} not found")
-        gen_modules = write_gen_classes(root / LEGACY_GUI_PACKAGE, dataclass_dir)
-        return {
-            dataclass_dir.name: len(gen_modules),
-            pydantic_dir.name: _write_tree(
-                dataclass_dir, pydantic_dir, pydantic_gui_source
-            ),
-        }
-    written = {
-        dataclass_dir.name: _write_tree(
-            root / LEGACY_GUI_PACKAGE,
-            dataclass_dir,
-            lambda source, package: modernize_gui_source(
-                source, package, root, gen_dict
-            ),
-            fixes=GUI_LEGACY_FIXES,
-        )
-    }
-    # The Gen_ modules (widget limits and help) from ClassInfo, not from the
-    # CSV files of the legacy GUI generator (removed in Phase 2)
-    write_gen_classes(root / LEGACY_GUI_PACKAGE, dataclass_dir)
-    # Functions moved to the GUI (moved_functions.MOVED_MODULES)
-    for legacy, new in sorted(MOVED_MODULES.items()):
-        if not new.startswith(GUI_TARGET):
-            continue
-        parts = new.split(".")
-        target = root.joinpath(*parts).with_suffix(".py")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        legacy_path = root.joinpath("Functions", *legacy.split(".")).with_suffix(".py")
-        with tokenize.open(legacy_path) as file:
-            source = file.read()
-        package = ".".join(["pyleecan", *parts[:-1]])
-        target.write_text(
-            modernize_gui_source(source, package, root, gen_dict), encoding="utf-8"
-        )
-        written[dataclass_dir.name] += 1
-    written[pydantic_dir.name] = _write_tree(
-        dataclass_dir, pydantic_dir, pydantic_gui_source
-    )
-    return written
+    target = root / GUI_PACKAGE
+    if not target.is_dir():
+        raise FileNotFoundError(f"Hand-written {target} not found")
+    return write_gen_classes(root / LEGACY_GUI_PACKAGE, target)
 
 
 GEN_LIST = "gen_list.json"
@@ -501,7 +440,7 @@ MAX_SPIN = 999999
 
 _WIDGET_METADATA_SCRIPT = """
 import json, sys
-from pyleecan.Classes_new._class_info import ClassInfo
+from pyleecan.Classes_pydantic._class_info import ClassInfo
 class_dict = ClassInfo().get_dict()
 wanted = json.loads(sys.stdin.read())
 result = {}
@@ -618,14 +557,14 @@ def gen_class_source(ui_name, ui_module, gen_list, metadata):
 
 
 def write_gen_classes(legacy_dir, target_dir, metadata=None):
-    """Write the Gen_ modules of GUI_new from the gen_list.json files.
+    """Write the Gen_ modules of the GUI from the gen_list.json files.
 
     Parameters
     ----------
     legacy_dir : Path
         Legacy GUI folder (gen_list.json files, next to the .ui modules)
     target_dir : Path
-        GUI_new folder
+        Folder of the GUI
     metadata : dict, optional
         Property metadata (default: widget_metadata of the listed properties)
 

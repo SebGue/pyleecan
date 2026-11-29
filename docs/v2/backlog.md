@@ -2422,9 +2422,10 @@ do not block the other Phase 2 increments.
     tests a legacy change is ported by hand. The generator modules stay for
     the migration map. `Functions_new` is no longer generated and is deleted
     with the dataclass classes (D);
-  - (C) GUI: `GUI_new` moved to `GUI_pydantic` with the import rewriting
-    applied once (hand-written from then on, `GUI_NEW_FROZEN` applies to
-    it), the `Gen_*` modules written into `GUI_pydantic`;
+  - [x] (C) (2026-11-29) GUI: `GUI_new` deleted, `GUI_pydantic` hand-written
+    except its `Gen_*` modules (`generate_gui`, from the pydantic `ClassInfo`:
+    same modules as before). The conversion passes of `generate_gui_new.py`
+    stay for the migration tool. GUI tests (pydantic): 653 passed, 3 skipped;
   - (D) classes: `BACKENDS` reduced to pydantic, `Classes_new`,
     `_pyleecan_class.py`, `_legacy_class.py`, `_validation.py` and the
     dacite dependency removed; `Methods_new` imports `Classes_pydantic`

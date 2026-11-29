@@ -1,8 +1,8 @@
-"""Qt resources of the GUI (generated, see generate_gui_new.py).
+"""Qt resources of the GUI (shared with the legacy GUI).
 
 The compiled resources of the legacy GUI are loaded from their file, without
-importing the legacy GUI package (and its classes); GUI_new and GUI_pydantic
-register them once.
+importing the legacy GUI package (and its classes); registered
+once.
 """
 
 import sys

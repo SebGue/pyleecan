@@ -598,7 +598,7 @@ if __name__ == "__main__":
         )
 
     # The functions are frozen (Functions_pydantic hand-written, Phase 2)
-    generate_gui()  # GUI_new from GUI, GUI_pydantic from GUI_new
+    generate_gui()  # Gen_ modules of GUI_pydantic (hand-written otherwise)
 
     generate_tests()
     shutdown_pool()  # Workers of the class generation

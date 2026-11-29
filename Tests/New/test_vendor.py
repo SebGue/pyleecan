@@ -39,7 +39,6 @@ def test_one_copy():
         "Classes_pydantic",
         "Functions_new",
         "Functions_pydantic",
-        "GUI_new",
         "GUI_pydantic",
         "Methods_new",
     )

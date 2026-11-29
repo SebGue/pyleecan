@@ -66,26 +66,26 @@ def test_functions_are_frozen(monkeypatch):
     assert generate_function_pydantic.generate_functions_pydantic() == 0
 
 
-def test_frozen_gui_writes_only_gen_modules_and_pydantic(tmp_path, monkeypatch):
+def test_gui_generator_writes_only_gen_modules(tmp_path, monkeypatch):
+    """Phase 2, increment C: GUI_pydantic is hand-written"""
     from pyleecan.Generator.ClassGenerator.New import generate_gui_new
 
-    root = tmp_path
-    (root / "GUI" / "Page").mkdir(parents=True)
-    (root / "GUI" / "Page" / "Page.py").write_text("# legacy\n")
-    gui_new = root / "GUI_new" / "Page"
-    gui_new.mkdir(parents=True)
-    (gui_new / "Page.py").write_text("# Hand-written\n")
+    (tmp_path / "GUI" / "Page").mkdir(parents=True)
+    (tmp_path / "GUI" / "Page" / "Page.py").write_text("# legacy")
+    with pytest.raises(FileNotFoundError):
+        generate_gui_new.generate_gui(root=tmp_path)
+    page = tmp_path / "GUI_pydantic" / "Page" / "Page.py"
+    page.parent.mkdir(parents=True)
+    page.write_text("# Hand-written")
     calls = []
     monkeypatch.setattr(
         generate_gui_new,
         "write_gen_classes",
         lambda legacy, target: calls.append((legacy, target)) or [],
     )
-    written = generate_gui_new.generate_gui(root=root, gen_dict={}, frozen=True)
-    assert (gui_new / "Page.py").read_text() == "# Hand-written\n"
-    assert calls == [(root / "GUI", root / "GUI_new")]
-    assert (root / "GUI_pydantic" / "Page" / "Page.py").is_file()
-    assert written["GUI_pydantic"] == 1
+    assert generate_gui_new.generate_gui(root=tmp_path) == []
+    assert page.read_text() == "# Hand-written"
+    assert calls == [(tmp_path / "GUI", tmp_path / "GUI_pydantic")]
 
 
 def test_frozen_tests_new_tree_is_left_unchanged(tmp_path):

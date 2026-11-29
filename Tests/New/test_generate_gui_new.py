@@ -1,4 +1,4 @@
-"""GUI_new / GUI_pydantic generator (PLAN.md Step 10)."""
+"""GUI conversion passes and Gen_ modules (PLAN.md Step 10)."""
 
 import ast
 
