@@ -8,17 +8,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import FancyArrowPatch, Patch, Rectangle
 
+from ..._vendor.swat_em import datamodel
+from ..._vendor.swat_em.config import config
 from ...classes_common.errors import WindingError
 from ...classes_common.logger_context import get_logger
 from ...classes_common.parents import container_or_parent
 from ...definitions import config_dict
-from ...Functions_new._swat_em.config import config
 from ...Functions_new.utils.geometry import inter_line_line
 from ...Functions_new.utils.init_fig import init_fig
 from ...Functions_new.utils.labels import decode_label
 from ...Functions_new.Winding.gen_phase_list import gen_name
 from .._legacy_class import LegacyClass
-from .._swat_em import datamodel
 from .conductor import Conductor
 from .end_winding import EndWinding
 
@@ -1292,7 +1292,7 @@ class Winding(LegacyClass):
             ]
         # The swat_em plots load PySide6 (Qt), not needed by the other Winding
         # methods (lazy import)
-        from ...Functions_new._swat_em import plots
+        from ..._vendor.swat_em import plots
 
         plt = plots._polar_layout_plot(None, None, wdg)
         plt.plot(show=is_show_fig, optimize_overhang=False)

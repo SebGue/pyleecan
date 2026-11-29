@@ -8,10 +8,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
+from ..._vendor.smoot.smoot import MOO
 from ...classes_common.errors import OptimizationAttributeError
 from ...classes_common.logger_context import get_logger
 from ...classes_common.parents import container_or_parent
-from ...Classes_new._smoot.smoot import MOO
 from ..output.output import Output
 from ..output.xoutput import XOutput
 from ..simulation.data_keeper import DataKeeper

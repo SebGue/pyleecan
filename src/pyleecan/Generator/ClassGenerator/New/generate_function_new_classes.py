@@ -23,7 +23,7 @@ from pathlib import Path
 
 from pyleecan.definitions import DOC_DIR, MAIN_DIR
 from pyleecan.classes_common.class_lookup import NORMALIZATION_CLASS_NAMES
-from pyleecan.Generator.ClassGenerator.New.class_generator import VENDORED_CLASS_PACKAGES, _format_source_with_ruff, _static_local_class_imports, class_module_name, common_dir, generated_module_paths, relocate_class_imports
+from pyleecan.Generator.ClassGenerator.New.class_generator import VENDORED_CLASS_PACKAGES, _format_source_with_ruff, _static_local_class_imports, class_module_name, common_dir, generated_module_paths, relocate_class_imports, vendored_module
 from pyleecan.Generator.ClassGenerator.New.modernize import _keyword_geometry_calls, _replace_empty_containers
 from pyleecan.Generator.ClassGenerator.New.legacy_fixes import (
     FUNCTION_LEGACY_FIXES,
@@ -692,14 +692,8 @@ def _rewrite_source(source, path, relative_path, class_dir):
             if module == "pyleecan.Classes" or module.startswith("pyleecan.Classes."):
                 name = module.removeprefix("pyleecan.Classes.")
                 if name.split(".")[0] in VENDORED_CLASS_PACKAGES:
-                    module_path = class_dir.joinpath(*name.split("."))
-                    if not module_path.with_suffix(".py").is_file() and not (
-                        module_path / "__init__.py"
-                    ).is_file():
-                        issues.append((node.lineno, f"legacy import: {module}"))
-                        continue
                     replacement = ast.ImportFrom(
-                        module="pyleecan.Classes_new." + name,
+                        module="pyleecan." + vendored_module(name),
                         names=node.names,
                         level=0,
                     )
@@ -922,6 +916,8 @@ def generate_functions(
     ]
     for path, removed_alias in entries:
         relative = path.relative_to(source_dir)
+        if relative.parts[0] in VENDORED_CLASS_PACKAGES:
+            continue  # Vendored code: hand-maintained in pyleecan._vendor
         output_relative = relative.with_name(function_module_name(relative.stem) + ".py") if path.suffix == ".py" else relative
         if path in moved_module_paths and removed_alias is None:
             if moved_module_paths[path].startswith("GUI_new."):
@@ -1068,10 +1064,9 @@ def generate_functions(
             legacy_name = relative.with_suffix("").as_posix().replace("/", ".")
             if legacy_name in HINTED_FUNCTION_MODULES or (
                 # The modules that stay utilities (Step 8): not the deprecated
-                # aliases, not the vendored code
+                # aliases
                 removed_alias is None
                 and moved is None
-                and relative.parts[0] not in VENDORED_CLASS_PACKAGES
                 # Split into classes_common below by text (legacy signatures)
                 and relative != RETROCOMPATIBILITY_MODULE
             ):

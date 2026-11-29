@@ -8,12 +8,12 @@ import numpy as np
 from matplotlib.patches import FancyArrowPatch, Patch, Rectangle
 from pydantic import Field
 
+from ..._vendor.swat_em import datamodel
+from ..._vendor.swat_em.config import config
 from ...classes_common.errors import WindingError
 from ...classes_common.logger_context import get_logger
 from ...classes_common.parents import container_or_parent
-from ...Classes_new._swat_em import datamodel
 from ...definitions import config_dict
-from ...Functions_new._swat_em.config import config
 from ...Functions_pydantic.utils.geometry import inter_line_line
 from ...Functions_pydantic.utils.init_fig import init_fig
 from ...Functions_pydantic.utils.labels import decode_label
@@ -1290,7 +1290,7 @@ class Winding(LegacyModel):
             ]
         # The swat_em plots load PySide6 (Qt), not needed by the other Winding
         # methods (lazy import)
-        from ...Functions_new._swat_em import plots
+        from ..._vendor.swat_em import plots
 
         plt = plots._polar_layout_plot(None, None, wdg)
         plt.plot(show=is_show_fig, optimize_overhang=False)

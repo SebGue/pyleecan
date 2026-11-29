@@ -2404,10 +2404,17 @@ do not block the other Phase 2 increments.
       `Functions_new/_smoot`, `Functions_new/_swat_em` (copies of the
       legacy folders; `Classes_new/_swat_em/datamodel.py` imports the
       legacy `Functions._swat_em`). Increments, one commit each:
-  - (A) vendored code: `src/pyleecan/_vendor/smoot/` and
+  - [x] (A) (2026-11-29) vendored code: `src/pyleecan/_vendor/smoot/` and
     `src/pyleecan/_vendor/swat_em/` (the Phase 2 layout), the class and
     function parts merged, self-contained imports, `LICENSE` kept,
-    `VENDORED.md`; the generators and `Methods_new` import it from there;
+    `VENDORED.md`; the generators and `Methods_new` import it from there. In
+    the generated code only the import lines of `LamSlotWind`, `Winding` and
+    `OptiBayesAlgSmoot` change. Found: the new `datamodel` imported the legacy
+    `Functions._swat_em`; the commits of the two forks were not recorded.
+    Test: `Tests/New/test_vendor.py`. The legacy copies stay until the switch
+    (history); a path already existing at its final name (`_vendor`) is
+    deleted in a commit before the rename-only commit, git does not see a
+    rename to an existing file;
   - (B) functions: the functions generator writes `Functions_pydantic`
     (the `Functions_new` pass and the import rewriting chained, the
     intermediate tree not kept); the hand-written modules move to

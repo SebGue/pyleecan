@@ -34,7 +34,10 @@ from ....Generator.read_fct import (
     is_list_pyleecan_type,
 )
 CLASS_ERROR_NAMES = {"FieldMissingError", "NotImplementedYetError", "ParentMissingError"}
-VENDORED_CLASS_PACKAGES = {"_smoot", "_swat_em"}
+VENDORED_CLASS_PACKAGES = {"_smoot": "smoot", "_swat_em": "swat_em"}
+"""Vendored code: legacy folder (Classes and Functions) -> VENDOR_PACKAGE folder"""
+VENDOR_PACKAGE = "_vendor"
+"""Package of the vendored code (see its VENDORED.md), hand-maintained"""
 MISSING_METHOD_REASONS = {"method source file is missing", "method function is missing"}
 
 
@@ -99,8 +102,11 @@ FUNCTION_PACKAGES = {"dataclass": "Functions_new", "pydantic": "Functions_pydant
 """Function package used by the classes of each backend (Functions_pydantic is
 generated from Functions_new, see generate_function_pydantic.py)"""
 
-VENDORED_SOURCE_PACKAGE = "Classes_new"
-"""Package holding the vendored code (_smoot, _swat_em) for every backend"""
+
+def vendored_module(legacy_module):
+    """Module of the vendored code ("_smoot.smoot" -> "_vendor.smoot.smoot")."""
+    first, dot, rest = legacy_module.partition(".")
+    return f"{VENDOR_PACKAGE}.{VENDORED_CLASS_PACKAGES[first]}{dot}{rest}"
 
 
 def backend_package(backend):
@@ -390,13 +396,12 @@ def relocate_class_imports(
     naming a class module (e.g. for import_module) are updated the same way.
     The shared support modules (SHARED_SUPPORT_MODULES, e.g. ``_error``) go to
     COMMON_PACKAGE (``pyleecan.classes_common.errors``); the other support
-    modules (``_import``, ``_pyleecan_class``...) and vendored packages are kept.
+    modules (``_import``, ``_pyleecan_class``...) are kept.
     Relative imports are not modified: apply the absolute style first.
     With target_package (e.g. "Classes_pydantic"), the class modules and the
-    other support modules move to that package; vendored code stays in
-    class_package. With function_packages (source, target), e.g.
-    ("Functions_new", "Functions_pydantic"), the function imports move too
-    (vendored function code stays in the source package).
+    other support modules move to that package. With function_packages
+    (source, target), e.g. ("Functions_new", "Functions_pydantic"), the function
+    imports move too.
     """
     prefix = f"{soft_name}.{class_package}."
     target_prefix = f"{soft_name}.{target_package or class_package}."
@@ -408,9 +413,6 @@ def relocate_class_imports(
 
     def relocate(module):
         if function_prefix is not None and module.startswith(function_prefix):
-            first = module[len(function_prefix) :].partition(".")[0]
-            if first in VENDORED_CLASS_PACKAGES:
-                return None
             return function_target + module[len(function_prefix) :]
         if not module.startswith(prefix):
             return None
@@ -420,7 +422,7 @@ def relocate_class_imports(
             return f"{soft_name}.{COMMON_PACKAGE}.{SHARED_SUPPORT_MODULES[first]}{rest}"
         if first in module_paths:
             return target_prefix + module_paths[first] + rest
-        if first in VENDORED_CLASS_PACKAGES or target_prefix == prefix:
+        if target_prefix == prefix:
             return None
         return target_prefix + first + rest  # other support modules (_import...)
 

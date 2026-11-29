@@ -12,6 +12,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, Patch
 from matplotlib.pyplot import plot, subplots
 
+from ..._vendor.swat_em import datamodel
 from ...classes_common.errors import LWC_SlotTooLong
 from ...classes_common.parents import container_or_parent
 from ...definitions import config_dict
@@ -29,7 +30,6 @@ from ...Functions_new.utils.labels import (
     update_RTS_index,
 )
 from ...Functions_new.Winding.gen_phase_list import gen_color, gen_name
-from .._swat_em import datamodel
 from ..scidatatool.data_1d import Data1D
 from ..scidatatool.data_freq import DataFreq
 from ..scidatatool.data_time import DataTime

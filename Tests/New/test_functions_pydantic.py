@@ -15,15 +15,14 @@ from pyleecan.Generator.ClassGenerator.New.generate_function_pydantic import (
 )
 
 ROOT = Path(MAIN_DIR)
-VENDORED = ("_smoot", "_swat_em")
 
 
 def _modules(package):
-    """Python modules of a function package (vendored code excluded)."""
+    """Python modules of a function package."""
     modules = []
     for path in sorted((ROOT / package).rglob("*.py")):
         relative = path.relative_to(ROOT / package)
-        if relative.parts[0] in VENDORED or "__pycache__" in relative.parts:
+        if "__pycache__" in relative.parts:
             continue
         parts = list(relative.with_suffix("").parts)
         if parts[-1] == "__init__":
@@ -36,10 +35,10 @@ def test_rewrite_function_source():
     source = (
         "from ...Classes_new.geometry.segment import Segment\n"
         "from ...Classes_new._import import import_class\n"
-        "from ...Classes_new._swat_em import datamodel\n"
+        "from ..._vendor.swat_em import datamodel\n"
         "from ...classes_common.errors import CheckTypeError\n"
         "from ..init_fig import init_fig\n"
-        "from .._swat_em.config import config\n"
+        "from ..._vendor.swat_em.config import config\n"
         "\n"
         "\n"
         "def f():\n"
@@ -50,10 +49,10 @@ def test_rewrite_function_source():
     expected = (
         "from ...Classes_pydantic.geometry.segment import Segment\n"
         "from ...Classes_pydantic._import import import_class\n"
-        "from ...Classes_new._swat_em import datamodel\n"  # vendored: kept
+        "from ..._vendor.swat_em import datamodel\n"  # vendored: kept
         "from ...classes_common.errors import CheckTypeError\n"
         "from ..init_fig import init_fig\n"  # relative: same package tree
-        "from ...Functions_new._swat_em.config import config\n"  # vendored: kept
+        "from ..._vendor.swat_em.config import config\n"  # vendored: kept
         "\n"
         "\n"
         "def f():\n"
@@ -70,8 +69,8 @@ def test_same_module_tree():
 
 @pytest.mark.parametrize("package", ["Functions_pydantic", "Classes_pydantic"])
 def test_no_dataclass_reference(package):
-    """The pydantic packages only use Classes_new/Functions_new for vendored code"""
-    pattern = re.compile(r"(Classes_new|Functions_new)\.(?!_smoot|_swat_em)\w")
+    """The pydantic packages do not use Classes_new / Functions_new"""
+    pattern = re.compile(r"(Classes_new|Functions_new)\.\w")
     found = [
         f"{path.relative_to(ROOT)}:{number}"
         for path in (ROOT / package).rglob("*.py")

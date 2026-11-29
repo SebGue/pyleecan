@@ -84,7 +84,7 @@ def test_relocate_class_imports():
     source = (
         "from pyleecan.Classes_new.arc1 import Arc1\n"
         "from pyleecan.Classes_new._error import CheckTypeError\n"
-        "from pyleecan.Classes_new._swat_em import datamodel\n"
+        "from pyleecan._vendor.swat_em import datamodel\n"
         "from pyleecan.Functions_new.init_fig import init_fig\n"
         "from pyleecan.Classes_new.arc_10 import Arc10\n"  # unknown module
         "import pyleecan.Classes_new.lam_slot as lam_slot\n"
@@ -98,7 +98,7 @@ def test_relocate_class_imports():
     expected = (
         "from pyleecan.Classes_new.geometry.arc1 import Arc1\n"
         "from pyleecan.classes_common.errors import CheckTypeError\n"
-        "from pyleecan.Classes_new._swat_em import datamodel\n"
+        "from pyleecan._vendor.swat_em import datamodel\n"
         "from pyleecan.Functions_new.init_fig import init_fig\n"
         "from pyleecan.Classes_new.arc_10 import Arc10\n"
         "import pyleecan.Classes_new.machine.lam_slot as lam_slot\n"

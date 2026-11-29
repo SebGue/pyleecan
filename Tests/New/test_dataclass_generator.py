@@ -443,9 +443,9 @@ def test_vendored_class_imports_are_redirected(import_style):
     result = class_generator._apply_import_style(
         result, "pyleecan", import_style, "Classes_new"
     )
-    prefix = "pyleecan.Classes_new." if import_style == "absolute" else "."
-    assert f"from {prefix}_smoot.smoot import MOO as Optimizer" in result
-    assert f"from {prefix}_swat_em import datamodel" in result
+    prefix = "pyleecan." if import_style == "absolute" else ".."
+    assert f"from {prefix}_vendor.smoot.smoot import MOO as Optimizer" in result
+    assert f"from {prefix}_vendor.swat_em import datamodel" in result
     assert "Classes._other import untouched" in result
 
 

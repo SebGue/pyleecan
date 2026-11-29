@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, Patch
 import numpy as np
 
-from ....Classes_new._swat_em import datamodel
+from ...._vendor.swat_em import datamodel
 from ....Classes_new.machine.winding_sc import WindingSC
 from ....Classes_new.machine.winding_ud import WindingUD
 from ....definitions import config_dict

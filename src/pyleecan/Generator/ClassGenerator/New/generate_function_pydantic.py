@@ -6,9 +6,8 @@ using the pydantic classes (``Classes_pydantic``):
 
 - ``Classes_new`` imports become ``Classes_pydantic`` imports,
 - ``Functions_new`` imports become ``Functions_pydantic`` imports,
-- the vendored code (``_smoot``, ``_swat_em``) is not copied: its imports keep
-  pointing to ``Classes_new`` / ``Functions_new``,
-- the shared support (``classes_common``) is unchanged.
+- the shared support (``classes_common``) and the vendored code (``_vendor``)
+  are unchanged.
 
 Run ``python -m pyleecan.Generator.ClassGenerator.New.generate_function_pydantic``
 after generating Functions_new. Functions_pydantic is deleted and written again:
@@ -24,7 +23,6 @@ from pyleecan.definitions import MAIN_DIR
 from pyleecan.Generator.ClassGenerator.New.class_generator import (
     BACKENDS,
     FUNCTION_PACKAGES,
-    VENDORED_CLASS_PACKAGES,
     _format_source_with_ruff,
     _sort_imports_with_ruff,
     relocate_class_imports,
@@ -107,7 +105,6 @@ def generate_functions_pydantic(
             not path.is_file()
             or "__pycache__" in relative.parts
             or path.suffix == ".pyc"
-            or relative.parts[0] in VENDORED_CLASS_PACKAGES
         ):
             continue
         destination = output_dir / relative

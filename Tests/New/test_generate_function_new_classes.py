@@ -335,12 +335,6 @@ def test_rewrite_frozen_class_to_pyleecan_class(tmp_path):
 
 
 def test_rewrite_vendored_class_packages(tmp_path):
-    smoot = tmp_path / "_smoot"
-    swat = tmp_path / "_swat_em"
-    smoot.mkdir()
-    swat.mkdir()
-    (smoot / "__init__.py").touch()
-    (swat / "datamodel.py").touch()
     source = (
         "from pyleecan.Classes._smoot import MOO as Optimizer\n"
         "from ...Classes._swat_em.datamodel import datamodel\n"
@@ -349,8 +343,8 @@ def test_rewrite_vendored_class_packages(tmp_path):
     result, issues = _rewrite_source(
         source, Path("sample.py"), Path("_smoot") / "sample.py", tmp_path
     )
-    assert "from pyleecan.Classes_new._smoot import MOO as Optimizer" in result
-    assert "from pyleecan.Classes_new._swat_em.datamodel import datamodel" in result
+    assert "from pyleecan._vendor.smoot import MOO as Optimizer" in result
+    assert "from pyleecan._vendor.swat_em.datamodel import datamodel" in result
     assert issues == [(3, "legacy import: pyleecan.Classes._other")]
 
 

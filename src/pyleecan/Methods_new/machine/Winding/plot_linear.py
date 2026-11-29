@@ -3,9 +3,9 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, Patch, Rectangle
 import numpy as np
 
-from ....Classes_new._swat_em import datamodel
+from ...._vendor.swat_em import datamodel
 from ....definitions import config_dict
-from ....Functions_new._swat_em.config import config
+from ...._vendor.swat_em.config import config
 from ....Functions_new.utils.geometry import inter_line_line
 from ....Functions_new.utils.init_fig import init_fig
 from ....Functions_new.Winding.gen_phase_list import gen_name

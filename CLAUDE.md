@@ -70,6 +70,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 | `Methods_new/` | Methods shared by both backends, written by the method generator from `Methods/` until the freeze | Hand-written since Step 12 (all sub-packages frozen); regenerate the classes after an edit |
 | `Functions_new/` | Functions for `Classes_new`, written by the functions generator from `Functions` | Generated, except `HAND_WRITTEN_FUNCTION_MODULES` (hand-written since Step 12) |
 | `Functions_pydantic/` | Generated from `Functions_new` by import rewriting | Never by hand |
+| `_vendor/` | Vendored smoot and swat_em (see its `VENDORED.md`) | Hand-maintained, as little as possible |
 | `classes_common/` | Backend-agnostic support: class lookup, `ClassInfo`, errors, checks, legacy dump/values, equality, custom setters, parent types | Hand-written (incl. `logger_context.py`: loggers without parents; `parents.py`: `container_or_parent` / `ancestor_with`, the only parent reads left in `Methods_new` / `Functions_new` / `GUI_new` since Steps 16-17, emitting `ContainerFallbackWarning` when the parent gives the container), except `errors.py`, `parent_types.py` and `retrocompatibility.py` (generated) |
 | `Generator/` | Legacy generators (`ClassGenerator/*.py`, GUI, UML) and the CSV class definitions (`ClassesRef/`) | Legacy generator: never |
 | `Generator/ClassGenerator/New/` | New generators (classes, methods, functions, tests) | Yes: this is where changes go |
@@ -100,8 +101,9 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   ndarray-aware `==`. No parent links in the target model.
 - Dataclass validation (type/min/max): `Classes_new/_validation.py`.
 - `ClassInfo` (`_class_info.py`) is built from the classes, not from CSV/JSON.
-- `_smoot/`, `_swat_em/` are vendored; `Classes_pydantic` imports them from
-  `Classes_new`.
+- The vendored code (smoot, swat_em) is in `pyleecan/_vendor` (hand-maintained,
+  self-contained, `VENDORED.md`), shared by the backends; the legacy copies
+  (`Classes/_smoot`, ...) stay until the switch.
 - Method errors are generated once in `classes_common/errors.py`; classes keep
   an alias attribute (`Segment.PointSegmentError`).
 

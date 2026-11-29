@@ -104,7 +104,7 @@ Branch `release_v2`. Steps and status: [phase2_release.md](phase2_release.md).
 | Parent links removed from the pydantic classes | done |
 | Benchmark acceptance | done |
 | Import form, module names, git history procedure | done |
-| Dataclass backend deleted | next |
+| Dataclass backend deleted | in progress |
 | Absolute imports | to do |
 | Switch to the final layout, legacy deleted | to do |
 | Legacy compatibility layer removed | to do |

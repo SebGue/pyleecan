@@ -19,7 +19,7 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 | Step | Status |
 |---|---|
 | 0. Pydantic backend accepted | done |
-| 1. Dataclass backend deleted | next |
+| 1. Dataclass backend deleted | in progress |
 | 2. Absolute imports | to do |
 | 3. Names | in progress (class modules done) |
 | 4. Switch to the final layout | to do (history procedure tested) |
@@ -49,7 +49,8 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 - [ ] Delete the dataclass backend: `Classes_new`, `Functions_new`,
       `GUI_new`, `_validation.py`, dacite and the `--backend` option. The
       pydantic packages become the sources; increments (details in the
-      backlog): (A) vendored code to `src/pyleecan/_vendor/`; (B)
+      backlog): (A) vendored code to `src/pyleecan/_vendor/` (done
+      2026-11-29); (B)
       `Functions_pydantic` written by the functions generator, the
       hand-written modules moved into it; (C) `GUI_pydantic` hand-written,
       its `Gen_*` modules generated; (D) the class generator builds

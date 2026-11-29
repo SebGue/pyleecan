@@ -2,7 +2,7 @@ from ....classes_common.parents import container_or_parent
 from ....classes_common.logger_context import get_logger
 import numpy as np
 
-from ....Classes_new._swat_em import datamodel
+from ...._vendor.swat_em import datamodel
 from . import WindingError
 from typing import TYPE_CHECKING
 

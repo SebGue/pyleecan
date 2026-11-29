@@ -1027,7 +1027,12 @@ def _replace_empty_containers(source, blocked_names=(), include_tuple=False):
 
 def _redirect_experimental_class_imports(source, soft_name, gen_dict):
     """Redirect generated classes and selected support imports to Classes_new."""
-    from .class_generator import CLASS_ERROR_NAMES, VENDORED_CLASS_PACKAGES, _check_error_definitions
+    from .class_generator import (
+        CLASS_ERROR_NAMES,
+        VENDORED_CLASS_PACKAGES,
+        _check_error_definitions,
+        vendored_module,
+    )
 
     source_bytes = source.encode("utf-8")
     offsets = [0]
@@ -1091,7 +1096,7 @@ def _redirect_experimental_class_imports(source, soft_name, gen_dict):
         ):
             replacement = ast.unparse(
                 ast.ImportFrom(
-                    module=f"{soft_name}.Classes_new.{node.module[len(prefix):]}",
+                    module=f"{soft_name}.{vendored_module(node.module[len(prefix) :])}",
                     names=node.names,
                     level=0,
                 )

@@ -34,14 +34,14 @@ def test_relocate_to_backend_package():
         "from pyleecan.Classes_new._import import import_class\n"
         "from pyleecan.Classes_new._pyleecan_model import PyleecanModel\n"
         "from pyleecan.Classes_new._error import CheckTypeError\n"
-        "from pyleecan.Classes_new._swat_em import datamodel\n"
+        "from pyleecan._vendor.swat_em import datamodel\n"
     )
     expected = (
         "from pyleecan.Classes_pydantic.geometry.arc1 import Arc1\n"
         "from pyleecan.Classes_pydantic._import import import_class\n"
         "from pyleecan.Classes_pydantic._pyleecan_model import PyleecanModel\n"
         "from pyleecan.classes_common.errors import CheckTypeError\n"
-        "from pyleecan.Classes_new._swat_em import datamodel\n"  # vendored: kept
+        "from pyleecan._vendor.swat_em import datamodel\n"  # vendored: kept
     )
     assert (
         relocate_class_imports(

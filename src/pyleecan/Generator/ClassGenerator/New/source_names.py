@@ -27,7 +27,6 @@ from pyleecan.classes_common.class_lookup import (
     class_module_name,
 )
 from pyleecan.Generator.ClassGenerator.New.class_generator import (
-    VENDORED_CLASS_PACKAGES,
     class_subpackage,
 )
 from pyleecan.Generator.ClassGenerator.New.function_module_names import (
@@ -89,7 +88,7 @@ def to_legacy_names(source, package, maps=None):
         if module.startswith(NEW_CLASSES + "."):
             class_module = module[len(NEW_CLASSES) + 1 :]
             if class_module not in maps.module_classes:
-                return None  # Support module or vendored
+                return None  # Support module
             legacy_names = []
             for alias in names:
                 name = legacy_class_names.get(alias.name, alias.name)
@@ -98,8 +97,6 @@ def to_legacy_names(source, package, maps=None):
             return f"{LEGACY_CLASSES}.{maps.module_classes[class_module]}", legacy_names
         if module == NEW_FUNCTIONS or module.startswith(NEW_FUNCTIONS + "."):
             path = module[len(NEW_FUNCTIONS) + 1 :]
-            if path.split(".")[0] in VENDORED_CLASS_PACKAGES:
-                return f"{LEGACY_FUNCTIONS}.{path}", names
             legacy_path = maps.legacy_function_modules.get(path, path)
             legacy_names = []
             for alias in names:

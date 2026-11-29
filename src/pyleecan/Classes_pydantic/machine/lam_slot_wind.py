@@ -12,9 +12,9 @@ from matplotlib.patches import FancyArrowPatch, Patch
 from matplotlib.pyplot import plot, subplots
 from pydantic import Field
 
+from ..._vendor.swat_em import datamodel
 from ...classes_common.errors import LWC_SlotTooLong
 from ...classes_common.parents import container_or_parent
-from ...Classes_new._swat_em import datamodel
 from ...definitions import config_dict
 from ...Functions_pydantic.Plot import dict_2D
 from ...Functions_pydantic.SciDataTool.dqh_transformation import dqh2n
