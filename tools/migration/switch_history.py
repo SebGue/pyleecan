@@ -9,8 +9,8 @@ Git finds the renames commit by commit: renames and content changes are separate
 
 - Legacy side: branch k renames the k-th legacy file of every v2 file (methods of a
   class, functions gathered in a module; only k=0 for the files kept one to one), then a
-  commit changes the white space only (indentation of the methods, line endings); octopus
-  merge of these branches, with the files of each module put together.
+  commit changes the white space only (indentation of the methods, line endings); these
+  branches are merged two by two, with the files of each module put together.
 - Migration side: the files of the branch renamed, then a marker line in the files with a
   legacy counterpart (a parent identical to the result takes the whole blame).
 - Merge of both sides with the final tree (``switch_tree.py``), the white space commits
@@ -34,6 +34,8 @@ from switch_tree import ROOT, git, list_tree, read_blobs, rows, write_tree
 
 IGNORE_REVS = ".git-blame-ignore-revs"
 MARKER = {".py": "# v2\n", ".ui": "<!-- v2 -->\n"}
+GROUP = 2
+"""Number of branches merged together"""
 TRAILER = os.environ.get("SWITCH_TRAILER", "")
 
 
@@ -142,18 +144,38 @@ def legacy_side(history, sources):
             commit = history.commit({**renamed, **edits}, [commit], message)
             ignored.append(commit)
         branches.append(commit)
+    # Files put together by small groups: compared to a whole class, the lines of one
+    # method are not all found by the default diff of git blame
+    nodes = [(rank, rank + 1, commit) for rank, commit in enumerate(branches)]
+    while len(nodes) > 1:
+        groups = [nodes[n : n + GROUP] for n in range(0, len(nodes), GROUP)]
+        nodes = []
+        for group in groups:
+            start, stop = group[0][0], group[-1][1]
+            commit = group[0][2]
+            if len(group) > 1:
+                merged = put_together(history, tree, sources, start, stop)
+                message = "v2 layout: legacy files put together"
+                parents = [parent for _, _, parent in group]
+                commit = history.commit(merged, parents, message)
+            nodes.append((start, stop, commit))
+    return nodes[0][2], ignored
+
+
+def put_together(history, tree, sources, start, stop):
+    """Tree with the files of the ranks [start, stop[ of every module put together."""
     merged = dict(tree)
     for target, files in sources.items():
         parts = []
-        for legacy, indented in files:
+        for legacy, indented in files[start:stop]:
             content = history.content[tree[legacy]]
             merged.pop(legacy, None)
             if legacy.endswith(tuple(MARKER)):
                 content = white_space(content, indented)
             parts.append(content)
-        merged[target] = history.blob(b"".join(parts))
-    message = "v2 layout: legacy files put together"
-    return history.commit(merged, branches, message), ignored
+        if parts:
+            merged[target] = history.blob(b"".join(parts))
+    return merged
 
 
 def migration_side(history, table, sources):

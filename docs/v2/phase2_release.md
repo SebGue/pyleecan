@@ -85,9 +85,11 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 
 - [x] Git history procedure: octopus merge, tested locally and on GitHub
       (2026-11-29, backlog).
-- [ ] Script doing the switch (rename-only commits, octopus merge, final
-      content) from the name mapping; legacy code tagged, then deleted with the
-      CSV files and the generator.
+- [x] Scripts of the switch, from the name mapping (2026-11-29): final tree
+      (`switch_tree.py`) and commits (`switch_history.py`), tried in throwaway clones
+      (backlog).
+- [ ] Switch done on the branch: legacy code tagged, then deleted with the CSV files
+      and the generator.
 - [ ] Branch `legacy`, created at the switch from upstream `master` (last v1
       fixes included), kept as it is (no planned maintenance).
 - [x] Migration map (old -> new) extracted from the generator tables

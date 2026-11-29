@@ -2635,6 +2635,26 @@ do not block the other Phase 2 increments.
       of the tests exists (local ones included), tests run from the v2 tree: core,
       slot, machine and others 5318, GUI 653, plots 254, simulation and validation
       (tests under 5 s) 159 passed; failures: those of the branch only.
+- [x] (2026-11-29) History of the switch: `tools/migration/switch_history.py <branch>`
+      writes the commits on a new branch (about 200 commits, 5 min), the working tree and
+      the current branch are not touched. Tried in throwaway clones:
+      - checkout on Windows clean (lowercase folders), wheel built (1334 files), tests of
+        the branch pass (5392, short ones without GUI and plots);
+      - one octopus merge of the 64 branches loses lines in the largest classes (the default
+        diff does not find the lines of one method in a whole class, `--minimal` does):
+        the branches are merged **two by two** instead. Blame with `--ignore-revs-file`
+        of 18 class modules, the 12 largest included: legacy 72 % (octopus 50 %),
+        migration 21 %, switch 7 % (octopus 29 %);
+      - other files (octopus run, they do not change): functions 78 % legacy, GUI 97 %,
+        tests 89 %, tutorials 100 %;
+      - `_vendor`: 100 % migration (vendored in November 2026, no v1 history);
+      - tutorials converted by the migration tool, imports only (the rest is Step 9);
+      - `CLAUDE.md` replaced by `tools/migration/CLAUDE_v2.md`.
+      Left for the real switch: go of the maintainer; tag of the last legacy commit and
+      branch `legacy`; `git config blame.ignoreRevsFile .git-blame-ignore-revs` for the
+      contributors; blame checked once on GitHub (two by two merges); the 16 generator
+      modules to sort (`review` of name_map.csv: absent from the v2 tree today, but kept
+      by the history).
 - [ ] Optimization, bugs found by running the validation tests from the v2 tree (also on
       the branch, not caused by the switch; the long tests were not run before):
       - [x] `OptiGenAlgNsga2Deap.solve` read `_setter_str` (removed): `setter`;

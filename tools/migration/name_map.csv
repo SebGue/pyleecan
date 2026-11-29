@@ -3826,6 +3826,7 @@ tests,,Tests/New/test_python_versions.py,tests/repository/test_python_versions.p
 tests,,Tests/New/test_pyvista_import_generator.py,,delete
 tests,,Tests/New/test_rename_rule_self.py,,delete
 tests,,Tests/New/test_ruff_encoding.py,,delete
+tests,,Tests/New/test_switch_scripts.py,,delete
 tests,,Tests/New/test_type_checking_members.py,,delete
 tests,,Tests/New/test_type_hints.py,,delete
 tests,,Tests/New/test_undefined_names.py,,delete
