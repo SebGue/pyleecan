@@ -2603,9 +2603,16 @@ do not block the other Phase 2 increments.
     a complex array as strings (`save` goes through the legacy `as_dict`,
     not concerned): to fix whatever the format, test of exact round trip
     (NaN, infinity, complex, integer, empty and N-D arrays).
-  - Proposal: `.json` by pydantic (or orjson after the NaN and complex
-    encoding) for the designs; one zip file (`data.json` and one `.npy` per
-    large array) for the results, exact values, no `h5py` dependency.
+  - binary arrays, second measure (file written and read, 32 MB array, real
+    or complex with NaN: exact in each case; write / read ms, size): orjson +
+    base64 94 / 66, 43 MB; `json` + base64 141 / 75, 43 MB; `ormsgpack` with raw
+    bytes 22 / 10, 32 MB; zip of `.npy` 12 / 8, 32 MB; 37 machine files (text
+    part only): `json` 5.0 / 5.3, orjson 0.9 / 1.6, `ormsgpack` 0.5 / 1.5;
+  - Proposal (revised): one format, `.json` written with orjson; small arrays
+    as lists (readable), arrays above a size in base64 (`dtype`, `shape`,
+    `data`); NaN, infinity and complex scalars encoded explicitly. A zip of
+    `.npy` only if results of several GB make the base64 too slow (3 s per
+    GB to write).
     `SSimu` (GUI) saves `Result.h5` today, about 10 tests use `.h5`;
     also to keep or drop: `.json.gz`, the folder mode (`is_folder`).
 - [ ] Contributors' migration tool, `tools/migration/` (decided 2026-11-29),
