@@ -2321,6 +2321,7 @@ do not block the other Phase 2 increments.
 - [ ] `path_tools.rel_file_path`: fixing it changes the saved paths (Step 8).
 - [ ] Loss names of `LossFEA.run` and `LUTdq` / `ElecLUTdq` (Step 7, #751).
 - [ ] GUI input validation design (Step 17).
+- [ ] Names of the v2 files: points to decide in [names.md](names.md).
 - [ ] Executables for Windows, Ubuntu and macOS: how to build them (below).
 
 ### Tasks

@@ -68,6 +68,12 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 | `GUI/`, `Data/`, `Results/` | Legacy GUI, reference machines/materials, outputs | GUI: never (legacy) |
 | `GUI_pydantic/` | GUI on the pydantic classes; `Resources/pyleecan_rc.py` is a shim loading the legacy compiled resources | Hand-written since Phase 2, except the `Gen_*` modules (generated from `ClassInfo`) |
 
+### Names of the v2 files
+
+`tools/migration/name_map.csv` (written by `build_name_map.py`, rules at its top)
+gives the v1 path, the path on the branch and the v2 path of every file; run the
+script after adding or removing a file (`Tests/New/test_name_map.py`).
+
 ### New classes
 
 - Sub-packages are snake_case, from the legacy packages: `converter`, `elmer`,

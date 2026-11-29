@@ -71,6 +71,9 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
       `tutorials/`, `data/`, GUI resources. Kept: class names, names of the
       machine and material files (known to the users), folders of the user
       directory.
+- [x] Table old -> new of every file prepared (2026-11-29):
+      [names.md](names.md), `tools/migration/name_map.csv`; nothing renamed yet,
+      names to review.
 - [ ] Functions, methods and GUI packages and modules: one mapping old -> new
       name, used for the migration map, the release note and the rename
       commits.
