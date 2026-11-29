@@ -59,6 +59,7 @@ classes, with their own setters, type checks, serialization and parent links:
 | Class sub-packages at the root of `pyleecan` | short imports, one sub-package per physics |
 | No fallback of the v1 imports | it would be incomplete (the method signatures change too) and heavy; a map, a conversion tool and a guide for AI agents convert the user code instead |
 | v1 `.json` files still load | the designs of the users must not be lost |
+| One file format: `.json` (orjson, large arrays in base64) | one format to maintain, readable, exact values; no `.h5` nor pickle |
 | Lazy sub-package imports | `from pyleecan.slot import SlotW11` without import cycles or slow imports |
 | `_core/`, `interfaces/`, `utils/` | class machinery, external tools and shared functions separated |
 | Data inside the package, read-only | available after `pip install`; the files of the users are never overwritten |

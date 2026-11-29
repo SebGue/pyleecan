@@ -2321,7 +2321,6 @@ do not block the other Phase 2 increments.
       model (Step 14).
 - [ ] `path_tools.rel_file_path`: fixing it changes the saved paths (Step 8).
 - [ ] Loss names of `LossFEA.run` and `LUTdq` / `ElecLUTdq` (Step 7, #751).
-- [ ] Format of the v2 files: orjson or pydantic JSON, large arrays (below).
 - [ ] GUI input validation design (Step 17).
 - [ ] Comparison of the method results (Step 12): not done between backends;
       once the dataclass backend is deleted, pydantic against legacy only.
@@ -2587,7 +2586,7 @@ do not block the other Phase 2 increments.
       needed by the workflow; a pickle runs code when it is opened, and depends
       on the module paths), objects kept picklable in memory (processes of FEMM
       5.0, `init_fig` copies a figure with it); `.h5` read by the migration
-      tool only. **To decide**: the JSON library and the large arrays.
+      tool only; one format, orjson with the large arrays in base64.
       Measured 2026-11-29 (pydantic classes):
   - 37 machine files [ms]: `model_dump` 18.5 + orjson 0.7, against
     `model_dump_json` 13.6; orjson loads 1.7 + `model_validate` 53.5, against
@@ -2608,13 +2607,16 @@ do not block the other Phase 2 increments.
     base64 94 / 66, 43 MB; `json` + base64 141 / 75, 43 MB; `ormsgpack` with raw
     bytes 22 / 10, 32 MB; zip of `.npy` 12 / 8, 32 MB; 37 machine files (text
     part only): `json` 5.0 / 5.3, orjson 0.9 / 1.6, `ormsgpack` 0.5 / 1.5;
-  - Proposal (revised): one format, `.json` written with orjson; small arrays
+  - Decided (2026-11-29): one format, `.json` written with orjson; small arrays
     as lists (readable), arrays above a size in base64 (`dtype`, `shape`,
     `data`); NaN, infinity and complex scalars encoded explicitly. A zip of
     `.npy` only if results of several GB make the base64 too slow (3 s per
     GB to write).
     `SSimu` (GUI) saves `Result.h5` today, about 10 tests use `.h5`;
-    also to keep or drop: `.json.gz`, the folder mode (`is_folder`).
+    Folder mode kept (it splits the dictionaries before the writing: only
+    the two `dump` calls of `save_json` change); `.json.gz` read, no longer
+    written. `orjson` becomes a dependency (wheels to check for Python 3.11
+    to 3.14 on the three systems).
 - [ ] Contributors' migration tool, `tools/migration/` (decided 2026-11-29),
       with its own `pyproject.toml` so that it runs without cloning the
       repository (`uvx --from "git+<repository>#subdirectory=tools/migration"`):

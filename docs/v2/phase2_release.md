@@ -86,7 +86,8 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 - [ ] Script doing the switch (rename-only commits, octopus merge, final
       content) from the name mapping; legacy code tagged, then deleted with the
       CSV files and the generator.
-- [ ] Branch `legacy`: last v1 code, kept as it is (no planned maintenance).
+- [ ] Branch `legacy`, created at the switch from upstream `master` (last v1
+      fixes included), kept as it is (no planned maintenance).
 - [ ] Migration map (old -> new) extracted from the generator tables and
       committed **before** the generator is deleted (Step 9).
 - [ ] Load and save: one class each, in `_core/` (Step 8, files).
@@ -166,11 +167,19 @@ no coverage measure, no parallel run, no CI. `tox.toml` lists Python 3.9 to
 - [ ] Data: package library and user files separated. **Release blocker**:
       today a version change deletes the machines and materials saved by the
       users in their pyleecan folder.
-- [ ] Files: v1 `.json` machine and simulation files load in v2 (converters
-      kept in the package, the GUI users need them; tested on the v1 files);
-      `.h5` read by the migration tool only, no `.h5` saving; pickle files
-      (`.pkl`) dropped. Format of the v2 files (orjson, large arrays): see the
-      backlog.
+- [ ] Files: one v2 format, `.json` written and read with orjson (decided
+      2026-11-29; measures in the backlog):
+  - [ ] first, exact round trip of NaN, infinity, complex and arrays (the
+        pydantic JSON export loses them today), with its test;
+  - [ ] small arrays as lists, large arrays in base64 (`dtype`, `shape`,
+        `data`; limit to set, about 1000 values);
+  - [ ] folder mode (`is_folder`) kept;
+  - [ ] v1 `.json` and `.json.gz` files load (converters kept in the package,
+        the GUI users need them; tested on the v1 files); `.json.gz` no longer
+        written;
+  - [ ] `.h5` read by the migration tool only; pickle files (`.pkl`) dropped;
+        the GUI saves `Result.json`; `h5py` and `cloudpickle` dependencies
+        reviewed.
 - [ ] Packaging: content of the wheel and sdist set in `pyproject.toml`,
       `MANIFEST.in` deleted.
 - [ ] Executables for Windows, Ubuntu and macOS: to discuss.
@@ -204,6 +213,7 @@ Decisions shared with Phase 1: [phase1_benchmark.md](phase1_benchmark.md#decisio
 |---|---|
 | Repository layout | Python packaging standards, applied in Phase 2 (see below), snake_case package and module names included; class sub-packages at the root of `pyleecan`, `_core/`, `interfaces/` (decided 2026-11-29) |
 | Imports | absolute in `src/pyleecan` (relative in `_vendor/` only), done after increment (E), before the switch (decided 2026-11-29) |
+| File format | `.json` with orjson, large arrays in base64; folder mode kept (decided 2026-11-29) |
 | Compatibility with v1 | files only (`.json`); no import or function fallback: migration map, tool, agent guide and clear errors (decided 2026-11-29) |
 | Legacy code | branch `legacy` (decided 2026-11-29) |
 | Python versions | 3.11 to 3.14, tested with tox (decided 2026-11-29; 3.14 only in Phase 1) |
