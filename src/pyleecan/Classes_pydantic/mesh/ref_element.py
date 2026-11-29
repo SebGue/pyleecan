@@ -6,7 +6,7 @@ from typing import ClassVar
 import numpy as np
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
 
 
 class RefElement(LegacyModel):

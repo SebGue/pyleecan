@@ -8,20 +8,20 @@ import numpy as np
 from meshio import read
 from pydantic import Field
 
-from ...classes_common.errors import ElmerResultsVTUError
-from ...classes_common.logger_context import get_logger
-from ..mesh.mesh_solution import MeshSolution
-from ..mesh.mesh_vtk import MeshVTK
-from ..mesh.solution_data import SolutionData
-from ..mesh.solution_vector import SolutionVector
-from ..scidatatool.data_1d import Data1D
-from ..scidatatool.data_time import DataTime
-from ..scidatatool.norm_ref import NormRef
-from ..scidatatool.vector_field import VectorField
-from .elmer import Elmer
+from pyleecan.classes_common.errors import ElmerResultsVTUError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic.elmer.elmer import Elmer
+from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
+from pyleecan.Classes_pydantic.mesh.mesh_vtk import MeshVTK
+from pyleecan.Classes_pydantic.mesh.solution_data import SolutionData
+from pyleecan.Classes_pydantic.mesh.solution_vector import SolutionVector
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
+from pyleecan.Classes_pydantic.scidatatool.norm_ref import NormRef
+from pyleecan.Classes_pydantic.scidatatool.vector_field import VectorField
 
 if TYPE_CHECKING:
-    from ..scidatatool.data_nd import DataND
+    from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
 
 
 class ElmerResultsVTU(Elmer):

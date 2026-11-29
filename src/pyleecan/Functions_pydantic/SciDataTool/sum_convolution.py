@@ -1,6 +1,6 @@
 import numpy as np
 
-from .set_routines import unique_tol
+from pyleecan.Functions_pydantic.SciDataTool.set_routines import unique_tol
 
 
 def get_conv_indices(

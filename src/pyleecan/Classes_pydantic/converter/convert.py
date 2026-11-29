@@ -6,48 +6,48 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from pydantic import Field
 
-from ... import __version__
-from ...classes_common.errors import ConvertionError
-from ...classes_common.logger_context import get_logger
-from .._legacy_model import LegacyModel
-from ..machine.cond_type11 import CondType11
-from ..machine.cond_type12 import CondType12
-from ..machine.machine import Machine
-from ..machine.machine_ipmsm import MachineIPMSM
-from ..machine.machine_scim import MachineSCIM
-from ..machine.machine_sipmsm import MachineSIPMSM
-from ..machine.machine_wrsm import MachineWRSM
-from ..machine.skew import Skew
-from ..material.material import Material
-from ..slot.hole_m52 import HoleM52
-from ..slot.hole_m57 import HoleM57
-from ..slot.hole_m60 import HoleM60
-from ..slot.hole_m61 import HoleM61
-from ..slot.hole_m62 import HoleM62
-from ..slot.hole_m63 import HoleM63
-from ..slot.slot_m11 import SlotM11
-from ..slot.slot_m12 import SlotM12
-from ..slot.slot_m13 import SlotM13
-from ..slot.slot_m14 import SlotM14
-from ..slot.slot_m15 import SlotM15
-from ..slot.slot_m16 import SlotM16
-from ..slot.slot_m19 import SlotM19
-from ..slot.slot_w11 import SlotW11
-from ..slot.slot_w11_2 import SlotW11_2
-from ..slot.slot_w14 import SlotW14
-from ..slot.slot_w21 import SlotW21
-from ..slot.slot_w23 import SlotW23
-from ..slot.slot_w26 import SlotW26
-from ..slot.slot_w29 import SlotW29
-from ..slot.slot_w30 import SlotW30
-from ..slot.slot_w62 import SlotW62
-from ..slot.slot_w63 import SlotW63
-from ..slot.ventilation_circ import VentilationCirc
-from ..slot.ventilation_polar import VentilationPolar
-from ..slot.ventilation_trap import VentilationTrap
+from pyleecan import __version__
+from pyleecan.classes_common.errors import ConvertionError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.machine.cond_type11 import CondType11
+from pyleecan.Classes_pydantic.machine.cond_type12 import CondType12
+from pyleecan.Classes_pydantic.machine.machine import Machine
+from pyleecan.Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.Classes_pydantic.machine.machine_scim import MachineSCIM
+from pyleecan.Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.Classes_pydantic.machine.machine_wrsm import MachineWRSM
+from pyleecan.Classes_pydantic.machine.skew import Skew
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.Classes_pydantic.slot.hole_m52 import HoleM52
+from pyleecan.Classes_pydantic.slot.hole_m57 import HoleM57
+from pyleecan.Classes_pydantic.slot.hole_m60 import HoleM60
+from pyleecan.Classes_pydantic.slot.hole_m61 import HoleM61
+from pyleecan.Classes_pydantic.slot.hole_m62 import HoleM62
+from pyleecan.Classes_pydantic.slot.hole_m63 import HoleM63
+from pyleecan.Classes_pydantic.slot.slot_m11 import SlotM11
+from pyleecan.Classes_pydantic.slot.slot_m12 import SlotM12
+from pyleecan.Classes_pydantic.slot.slot_m13 import SlotM13
+from pyleecan.Classes_pydantic.slot.slot_m14 import SlotM14
+from pyleecan.Classes_pydantic.slot.slot_m15 import SlotM15
+from pyleecan.Classes_pydantic.slot.slot_m16 import SlotM16
+from pyleecan.Classes_pydantic.slot.slot_m19 import SlotM19
+from pyleecan.Classes_pydantic.slot.slot_w11 import SlotW11
+from pyleecan.Classes_pydantic.slot.slot_w11_2 import SlotW11_2
+from pyleecan.Classes_pydantic.slot.slot_w14 import SlotW14
+from pyleecan.Classes_pydantic.slot.slot_w21 import SlotW21
+from pyleecan.Classes_pydantic.slot.slot_w23 import SlotW23
+from pyleecan.Classes_pydantic.slot.slot_w26 import SlotW26
+from pyleecan.Classes_pydantic.slot.slot_w29 import SlotW29
+from pyleecan.Classes_pydantic.slot.slot_w30 import SlotW30
+from pyleecan.Classes_pydantic.slot.slot_w62 import SlotW62
+from pyleecan.Classes_pydantic.slot.slot_w63 import SlotW63
+from pyleecan.Classes_pydantic.slot.ventilation_circ import VentilationCirc
+from pyleecan.Classes_pydantic.slot.ventilation_polar import VentilationPolar
+from pyleecan.Classes_pydantic.slot.ventilation_trap import VentilationTrap
 
 if TYPE_CHECKING:
-    from ..machine.machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class Convert(LegacyModel):

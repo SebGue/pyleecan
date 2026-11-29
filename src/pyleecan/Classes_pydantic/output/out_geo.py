@@ -5,9 +5,9 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
-from ..scidatatool.data import Data
-from .out_geo_lam import OutGeoLam
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.output.out_geo_lam import OutGeoLam
+from pyleecan.Classes_pydantic.scidatatool.data import Data
 
 
 class OutGeo(LegacyModel):

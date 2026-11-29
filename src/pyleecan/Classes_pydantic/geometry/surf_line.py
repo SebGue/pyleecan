@@ -7,10 +7,10 @@ import numpy as np
 from matplotlib.patches import Polygon
 from pydantic import Field
 
-from ...Functions_pydantic.utils.geometry import comp_surface_num
-from ...Functions_pydantic.utils.init_fig import init_fig
-from .line import Line
-from .surface import Surface
+from pyleecan.Classes_pydantic.geometry.line import Line
+from pyleecan.Classes_pydantic.geometry.surface import Surface
+from pyleecan.Functions_pydantic.utils.geometry import comp_surface_num
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

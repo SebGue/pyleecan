@@ -1,8 +1,8 @@
-from ....GUI_pydantic.Tools.WPathSelector.Ui_WPathSelector import Ui_WPathSelector
+from pyleecan.GUI_pydantic.Tools.WPathSelector.Ui_WPathSelector import Ui_WPathSelector
 from PySide6.QtWidgets import QWidget, QMessageBox, QDialog, QFileDialog
 from os.path import isfile, isdir
 from PySide6.QtCore import Signal
-from ....definitions import config_dict
+from pyleecan.definitions import config_dict
 
 
 class WPathSelector(Ui_WPathSelector, QWidget):

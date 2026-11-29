@@ -5,7 +5,7 @@ from warnings import warn
 
 def get_color_legend_from_surface(*args, **kwargs):
     """Deprecated: use Machine.get_color_legend_from_surface"""
-    from ...Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
     warn(
         "get_color_legend_from_surface is deprecated, use Machine.get_color_legend_from_surface (removed in Phase 2)",

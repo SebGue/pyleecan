@@ -5,15 +5,15 @@ from typing import TYPE_CHECKING, ClassVar
 
 from pydantic import Field
 
-from ...classes_common.errors import InputError
-from ...classes_common.parents import container_or_parent
-from ..import_data.import_vector_field import ImportVectorField
-from ..output.out_force import OutForce
-from .input import Input
+from pyleecan.classes_common.errors import InputError
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.import_data.import_vector_field import ImportVectorField
+from pyleecan.Classes_pydantic.output.out_force import OutForce
+from pyleecan.Classes_pydantic.simulation.input import Input
 
 if TYPE_CHECKING:
-    from ..output.output import Output
-    from .simulation import Simulation
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 
 class InputForce(Input):

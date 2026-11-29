@@ -4,8 +4,8 @@ from datetime import datetime
 import numpy as np
 from h5py import File as FileH5
 
-from ... import __version__
-from ...definitions import PACKAGE_NAME
+from pyleecan import __version__
+from pyleecan.definitions import PACKAGE_NAME
 
 
 def save_hdf5(obj, save_path: str, obj_dict: dict | None = None) -> None:

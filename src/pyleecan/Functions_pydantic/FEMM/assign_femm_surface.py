@@ -5,7 +5,7 @@ from warnings import warn
 
 def assign_FEMM_surface(*args, **kwargs):
     """Deprecated: use femm_pyleecan.assign_FEMM_surface"""
-    from .femm_pyleecan import femm_pyleecan
+    from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
     warn(
         "assign_FEMM_surface is deprecated, use femm_pyleecan.assign_FEMM_surface (removed in Phase 2)",

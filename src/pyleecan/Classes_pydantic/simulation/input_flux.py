@@ -6,20 +6,20 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from .._pyleecan_model import NDArray
-from ..import_data.import_matrix_val import ImportMatrixVal
-from ..import_data.import_matrix_xls import ImportMatrixXls
-from ..output.out_mag import OutMag
-from ..scidatatool.data_pattern import DataPattern
-from ..scidatatool.vector_field import VectorField
-from .input import Input
-from .input_current import InputCurrent
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.Classes_pydantic.import_data.import_matrix_xls import ImportMatrixXls
+from pyleecan.Classes_pydantic.output.out_mag import OutMag
+from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
+from pyleecan.Classes_pydantic.scidatatool.vector_field import VectorField
+from pyleecan.Classes_pydantic.simulation.input import Input
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
 
 if TYPE_CHECKING:
-    from ..output.output import Output
-    from .simulation import Simulation
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 
 class InputFlux(InputCurrent):

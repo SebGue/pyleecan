@@ -5,7 +5,7 @@ from typing import ClassVar, Optional, Tuple
 
 import numpy as np
 
-from .ref_element import RefElement
+from pyleecan.Classes_pydantic.mesh.ref_element import RefElement
 
 
 class RefSegmentP1(RefElement):

@@ -1,5 +1,5 @@
-from ....Classes_pydantic._class_info import ClassInfo
-from .TreeEditModelItems import ObjectItem, UnknownItem
+from pyleecan.Classes_pydantic._class_info import ClassInfo
+from pyleecan.GUI_pydantic.Tools.WTreeEdit.TreeEditModelItems import ObjectItem, UnknownItem
 
 from PySide6.QtCore import Qt, QAbstractItemModel, QModelIndex, Signal
 from PySide6.QtGui import QColor, QBrush, QFont

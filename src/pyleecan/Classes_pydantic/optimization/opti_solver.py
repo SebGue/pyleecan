@@ -5,9 +5,9 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
-from ..output.xoutput import XOutput
-from .opti_problem import OptiProblem
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.optimization.opti_problem import OptiProblem
+from pyleecan.Classes_pydantic.output.xoutput import XOutput
 
 
 class OptiSolver(LegacyModel):

@@ -19,7 +19,7 @@ from typing import Union, get_args, get_origin
 
 import numpy as np
 
-from .base import PyleecanBase
+from pyleecan.classes_common.base import PyleecanBase
 
 
 _LOAD_FOLDER = ContextVar("pyleecan_load_folder", default="")
@@ -98,8 +98,8 @@ def _file_dict(path):
 
     While loading a folder, a missing file gives None, as legacy (logged).
     """
-    from ..Functions_pydantic.load import load_init_dict
-    from .errors import LoadMissingFileError
+    from pyleecan.Functions_pydantic.load import load_init_dict
+    from pyleecan.classes_common.errors import LoadMissingFileError
 
     folder = _LOAD_FOLDER.get()
     in_folder = os.path.join(folder, path)

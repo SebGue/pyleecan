@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
 
 
 class Solution(LegacyModel):

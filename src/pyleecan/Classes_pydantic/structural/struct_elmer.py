@@ -9,11 +9,15 @@ import gmsh
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import InputError
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from ...Functions_pydantic.utils.get_path_binary import get_path_binary
-from ...Functions_pydantic.utils.labels import (
+from pyleecan.classes_common.errors import InputError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.elmer.elmer_results_vtu import ElmerResultsVTU
+from pyleecan.Classes_pydantic.elmer.section import MATC, File, Section, Variable
+from pyleecan.Classes_pydantic.elmer.solver_input_file import SolverInputFile
+from pyleecan.Classes_pydantic.structural.structural import Structural
+from pyleecan.Functions_pydantic.utils.get_path_binary import get_path_binary
+from pyleecan.Functions_pydantic.utils.labels import (
     AIRBOX_R_LAB,
     AIRBOX_SL_LAB,
     AIRBOX_SR_LAB,
@@ -45,15 +49,11 @@ from ...Functions_pydantic.utils.labels import (
     YSR_LAB,
     decode_label,
 )
-from ..elmer.elmer_results_vtu import ElmerResultsVTU
-from ..elmer.section import MATC, File, Section, Variable
-from ..elmer.solver_input_file import SolverInputFile
-from .structural import Structural
 
 if TYPE_CHECKING:
-    from ..material.material import Material
-    from ..output.output import Output
-    from ..simulation.simulation import Simulation
+    from pyleecan.Classes_pydantic.material.material import Material
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 
 class StructElmer(Structural):
@@ -483,7 +483,7 @@ class StructElmer(Structural):
         """
         # readability
         # Local import: circular import with the class module
-        from ...Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
+        from pyleecan.Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
 
         machine = output.simu.machine
         sym_r, is_antipert_r = machine.comp_periodicity_spatial()

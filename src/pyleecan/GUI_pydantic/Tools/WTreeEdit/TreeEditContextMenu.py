@@ -1,9 +1,9 @@
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QMenu, QInputDialog
 
-from ....Classes_pydantic._import import import_class
-from ....Functions_pydantic.load import load
+from pyleecan.Classes_pydantic._import import import_class
+from pyleecan.Functions_pydantic.load import load
 
-from ..ClassTreeWidget import ClassTreeWidget
+from pyleecan.GUI_pydantic.Tools.ClassTreeWidget import ClassTreeWidget
 
 FILE_TYPES = "Json (*.json);;HDF5 (*.h5)"
 

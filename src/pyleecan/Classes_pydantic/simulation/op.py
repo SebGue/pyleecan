@@ -6,12 +6,12 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import OPMatrixException
-from ...classes_common.parents import ancestor_with
-from .._legacy_model import LegacyModel
+from pyleecan.classes_common.errors import OPMatrixException
+from pyleecan.classes_common.parents import ancestor_with
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
 
 if TYPE_CHECKING:
-    from ..machine.machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class OP(LegacyModel):

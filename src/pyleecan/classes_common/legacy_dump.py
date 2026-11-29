@@ -18,7 +18,7 @@ from typing import Annotated, Union, get_args, get_origin
 
 import numpy as np
 
-from .functions import SourceFunction
+from pyleecan.classes_common.functions import SourceFunction
 
 
 def is_complex_annotation(annotation):

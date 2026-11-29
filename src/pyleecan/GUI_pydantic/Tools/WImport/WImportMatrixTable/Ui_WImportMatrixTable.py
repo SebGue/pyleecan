@@ -43,7 +43,7 @@ from PySide6.QtWidgets import (
     QSizePolicy,
     QWidget,
 )
-from .....GUI_pydantic.Resources import pyleecan_rc
+from pyleecan.GUI_pydantic.Resources import pyleecan_rc
 
 
 class Ui_WImportMatrixTable(object):

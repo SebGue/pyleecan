@@ -5,7 +5,7 @@ of this package; see that module for the rules. Only for the class names known
 at runtime (e.g. the ``"__class__"`` key of a serialized object).
 """
 
-from ..classes_common.class_lookup import ClassLookup, class_module_name
+from pyleecan.classes_common.class_lookup import ClassLookup, class_module_name
 
 LOOKUP = ClassLookup(__package__)
 """Lookup of the classes of this package"""

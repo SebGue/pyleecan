@@ -3,7 +3,7 @@
 
 from typing import ClassVar
 
-from .machine import Machine
+from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class MachineAsync(Machine):

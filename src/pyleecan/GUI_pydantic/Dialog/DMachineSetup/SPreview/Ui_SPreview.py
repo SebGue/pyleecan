@@ -45,9 +45,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .....GUI_pydantic.Dialog.DMachineSetup.SPreview.WMachineTable.WMachineTable import WMachineTable
-from .....GUI_pydantic.Tools.MPLCanvas import MPLCanvas
-from .....GUI_pydantic.Resources import pyleecan_rc
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SPreview.WMachineTable.WMachineTable import WMachineTable
+from pyleecan.GUI_pydantic.Tools.MPLCanvas import MPLCanvas
+from pyleecan.GUI_pydantic.Resources import pyleecan_rc
 
 
 class Ui_SPreview(object):

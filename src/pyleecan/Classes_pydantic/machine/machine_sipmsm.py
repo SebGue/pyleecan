@@ -5,16 +5,16 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from ...classes_common.errors import (
+from pyleecan.classes_common.errors import (
     M2C_MagnetTooLarge,
     M2C_PError,
     M2C_WrongRotor,
     M2C_WrongStator,
 )
-from .lam_slot_m import LamSlotM
-from .lam_slot_wind import LamSlotWind
-from .lamination import Lamination
-from .machine_sync import MachineSync
+from pyleecan.Classes_pydantic.machine.lam_slot_m import LamSlotM
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.machine.machine_sync import MachineSync
 
 
 class MachineSIPMSM(MachineSync):

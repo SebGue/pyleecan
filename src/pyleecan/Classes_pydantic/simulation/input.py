@@ -6,23 +6,23 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.parents import container_or_parent
-from .._legacy_model import LegacyModel
-from ..import_data.import_matrix import ImportMatrix
-from ..scidatatool.data_1d import Data1D
-from ..scidatatool.data_linspace import DataLinspace
-from ..scidatatool.norm_affine import NormAffine
-from ..scidatatool.norm_indices import NormIndices
-from ..scidatatool.norm_ref import NormRef
-from .op import OP as _field_type_OP
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.import_data.import_matrix import ImportMatrix
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_linspace import DataLinspace
+from pyleecan.Classes_pydantic.scidatatool.norm_affine import NormAffine
+from pyleecan.Classes_pydantic.scidatatool.norm_indices import NormIndices
+from pyleecan.Classes_pydantic.scidatatool.norm_ref import NormRef
+from pyleecan.Classes_pydantic.simulation.op import OP as _field_type_OP
 
 if TYPE_CHECKING:
-    from ..machine.lamination import Lamination
-    from ..machine.machine import Machine
-    from ..output.output import Output
-    from ..scidatatool.data import Data
-    from ..scidatatool.normalization import Normalization
-    from .simulation import Simulation
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
+    from pyleecan.Classes_pydantic.scidatatool.normalization import Normalization
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 ROT_DIR_REF = -1
 CURRENT_DIR_REF = -1

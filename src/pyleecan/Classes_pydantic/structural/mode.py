@@ -6,13 +6,17 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.parents import container_or_parent
-from ...Functions_pydantic.SciDataTool.conversions import cart2pol_points as cart2pol
-from ...Functions_pydantic.SciDataTool.conversions import pol2cart_points as pol2cart
-from ..mesh.solution_mat import SolutionMat
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.mesh.solution_mat import SolutionMat
+from pyleecan.Functions_pydantic.SciDataTool.conversions import (
+    cart2pol_points as cart2pol,
+)
+from pyleecan.Functions_pydantic.SciDataTool.conversions import (
+    pol2cart_points as pol2cart,
+)
 
 if TYPE_CHECKING:
-    from ..mesh.mesh_solution import MeshSolution
+    from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
 
 
 class Mode(SolutionMat):

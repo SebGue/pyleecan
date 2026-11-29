@@ -6,14 +6,14 @@ cycles: ``from pyleecan.Classes_pydantic.elmer import Elmer``.
 
 from typing import TYPE_CHECKING
 
-from ...classes_common.lazy_classes import lazy_classes
+from pyleecan.classes_common.lazy_classes import lazy_classes
 
 if TYPE_CHECKING:
-    from .elmer import Elmer as Elmer
-    from .elmer_results import ElmerResults as ElmerResults
-    from .elmer_results_vtu import ElmerResultsVTU as ElmerResultsVTU
-    from .section import Section as Section
-    from .solver_input_file import SolverInputFile as SolverInputFile
+    from pyleecan.Classes_pydantic.elmer.elmer import Elmer as Elmer
+    from pyleecan.Classes_pydantic.elmer.elmer_results import ElmerResults as ElmerResults
+    from pyleecan.Classes_pydantic.elmer.elmer_results_vtu import ElmerResultsVTU as ElmerResultsVTU
+    from pyleecan.Classes_pydantic.elmer.section import Section as Section
+    from pyleecan.Classes_pydantic.elmer.solver_input_file import SolverInputFile as SolverInputFile
 
 __all__ = [
     "Elmer",

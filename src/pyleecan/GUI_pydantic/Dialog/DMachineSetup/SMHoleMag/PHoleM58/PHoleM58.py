@@ -3,12 +3,12 @@ from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_pydantic.slot.hole_m58 import HoleM58
-from ......GUI_pydantic import gui_option
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag import DEFAULT_MAG_MAT
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM58.Gen_PHoleM58 import Gen_PHoleM58
-from ......GUI_pydantic.Resources import pixmap_dict
-from ......classes_common.errors import SlotCheckError
+from pyleecan.Classes_pydantic.slot.hole_m58 import HoleM58
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag import DEFAULT_MAG_MAT
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM58.Gen_PHoleM58 import Gen_PHoleM58
+from pyleecan.GUI_pydantic.Resources import pixmap_dict
+from pyleecan.classes_common.errors import SlotCheckError
 
 
 class PHoleM58(Gen_PHoleM58, QWidget):

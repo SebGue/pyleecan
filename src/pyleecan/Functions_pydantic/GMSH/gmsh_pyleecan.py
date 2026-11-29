@@ -11,19 +11,19 @@ from typing import TYPE_CHECKING
 import gmsh
 import numpy as np
 
-from ...classes_common.errors import GMSHInputError as InputError
-from ...classes_common.logger_context import get_logger
-from ...Classes_pydantic.geometry.arc import Arc
-from ...Classes_pydantic.geometry.arc1 import Arc1
-from ...Classes_pydantic.geometry.arc2 import Arc2
-from ...Classes_pydantic.geometry.circle import Circle
-from ...Classes_pydantic.geometry.segment import Segment
-from ...Classes_pydantic.geometry.surf_line import SurfLine
-from ...Classes_pydantic.geometry.surf_ring import SurfRing
-from ...Classes_pydantic.machine.machine_scim import MachineSCIM
-from ...Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
-from ...Classes_pydantic.machine.machine_wrsm import MachineWRSM
-from ..utils.labels import (
+from pyleecan.classes_common.errors import GMSHInputError as InputError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic.geometry.arc import Arc
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.arc2 import Arc2
+from pyleecan.Classes_pydantic.geometry.circle import Circle
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.geometry.surf_ring import SurfRing
+from pyleecan.Classes_pydantic.machine.machine_scim import MachineSCIM
+from pyleecan.Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.Classes_pydantic.machine.machine_wrsm import MachineWRSM
+from pyleecan.Functions_pydantic.utils.labels import (
     AIRBOX_LAB,
     AIRBOX_R_LAB,
     AIRBOX_SL_LAB,
@@ -61,11 +61,11 @@ from ..utils.labels import (
 if TYPE_CHECKING:
     from typing import Any
 
-    from ...Classes_pydantic.geometry.line import Line
-    from ...Classes_pydantic.geometry.surface import Surface
-    from ...Classes_pydantic.machine.lam_slot import LamSlot
-    from ...Classes_pydantic.machine.machine import Machine
-    from ...Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.geometry.line import Line
+    from pyleecan.Classes_pydantic.geometry.surface import Surface
+    from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+    from pyleecan.Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.output.output import Output
 
 
 tol = 1e-6

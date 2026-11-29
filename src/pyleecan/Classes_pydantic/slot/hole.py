@@ -7,11 +7,13 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
-from ...classes_common.errors import MagnetIndexError, ParentMissingError
-from ...classes_common.parents import container_or_parent
-from ...definitions import config_dict
-from ...Functions_pydantic.utils.init_fig import init_fig
-from ...Functions_pydantic.utils.labels import (
+from pyleecan.classes_common.errors import MagnetIndexError, ParentMissingError
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
+from pyleecan.Functions_pydantic.utils.labels import (
     BOUNDARY_PROP_LAB,
     HOLEM_LAB,
     HOLEV_LAB,
@@ -21,15 +23,13 @@ from ...Functions_pydantic.utils.labels import (
     decode_label,
     update_RTS_index,
 )
-from .._legacy_model import LegacyModel
-from ..material.material import Material
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ..machine.lamination import Lamination
-    from ..machine.magnet import Magnet
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.magnet import Magnet
 
 
 class Hole(LegacyModel):
@@ -191,7 +191,7 @@ class Hole(LegacyModel):
             the machine holding the lamination)
         """
         # Local import: avoids circular imports
-        from .hole_ud import HoleUD
+        from pyleecan.Classes_pydantic.slot.hole_ud import HoleUD
 
         surf_list = self.build_geometry(lam=lam, lam_label=lam_label)
         magnet_dict = self.get_magnet_dict()

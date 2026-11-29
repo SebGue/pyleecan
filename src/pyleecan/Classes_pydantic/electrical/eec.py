@@ -6,23 +6,23 @@ from typing import TYPE_CHECKING, ClassVar
 
 from pydantic import Field
 
-from ...classes_common.errors import AbstractClassError, FieldMissingError
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import ancestor_with, container_or_parent
-from .._legacy_model import LegacyModel
-from ..magnetics.magnetics import Magnetics
-from ..simulation.op import OP
-from ..simulation.op import OP as _field_type_OP
+from pyleecan.classes_common.errors import AbstractClassError, FieldMissingError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import ancestor_with, container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.magnetics.magnetics import Magnetics
+from pyleecan.Classes_pydantic.simulation.op import OP
+from pyleecan.Classes_pydantic.simulation.op import OP as _field_type_OP
 
 if TYPE_CHECKING:
     import numpy as np
 
-    from ..machine.machine import Machine
-    from ..output.lut_dq import LUTdq
-    from ..output.output import Output
-    from ..scidatatool.data_freq import DataFreq
-    from ..scidatatool.data_nd import DataND
-    from ..simulation.op import OP
+    from pyleecan.Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.output.lut_dq import LUTdq
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+    from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
+    from pyleecan.Classes_pydantic.simulation.op import OP
 
 
 class EEC(LegacyModel):
@@ -112,9 +112,9 @@ class EEC(LegacyModel):
         """
 
         # Local import: avoids circular imports
-        from ..magnetics.mag_femm import MagFEMM
-        from ..simulation.input_current import InputCurrent
-        from ..simulation.simu1 import Simu1
+        from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+        from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+        from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
 
         if self.fluxlink is None:
             mag_model = MagFEMM()

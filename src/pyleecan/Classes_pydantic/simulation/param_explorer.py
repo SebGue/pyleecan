@@ -3,11 +3,11 @@
 
 from typing import TYPE_CHECKING, Any, Callable, ClassVar
 
-from ...classes_common.functions import legacy_function_source
-from .._legacy_model import LegacyModel
+from pyleecan.classes_common.functions import legacy_function_source
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
 
 if TYPE_CHECKING:
-    from .simulation import Simulation
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 
 class ParamExplorer(LegacyModel):

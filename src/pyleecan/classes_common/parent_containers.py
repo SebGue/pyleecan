@@ -13,7 +13,7 @@ copied); the legacy layer wraps them again when they are assigned to a field.
 
 from weakref import ref
 
-from .base import PyleecanBase
+from pyleecan.classes_common.base import PyleecanBase
 
 
 def set_parent(item, owner):

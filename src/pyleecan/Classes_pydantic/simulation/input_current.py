@@ -6,21 +6,21 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import InputError
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from ...Functions_pydantic.SciDataTool.dqh_transformation import get_phase_dir
-from ..electrical.elec_lut_dq import ElecLUTdq
-from ..import_data.import_data import ImportData
-from ..import_data.import_matrix import ImportMatrix
-from ..scidatatool.data_1d import Data1D
-from ..scidatatool.data_freq import DataFreq
-from ..scidatatool.data_time import DataTime
-from .input_voltage import InputVoltage
+from pyleecan.classes_common.errors import InputError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.electrical.elec_lut_dq import ElecLUTdq
+from pyleecan.Classes_pydantic.import_data.import_data import ImportData
+from pyleecan.Classes_pydantic.import_data.import_matrix import ImportMatrix
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
+from pyleecan.Classes_pydantic.simulation.input_voltage import InputVoltage
+from pyleecan.Functions_pydantic.SciDataTool.dqh_transformation import get_phase_dir
 
 if TYPE_CHECKING:
-    from ..output.output import Output
-    from .simulation import Simulation
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 
 class InputCurrent(InputVoltage):

@@ -1,10 +1,10 @@
-from ...Classes_pydantic.geometry.segment import Segment
-from ...Classes_pydantic.geometry.arc1 import Arc1
-from ...Classes_pydantic.geometry.arc2 import Arc2
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.arc2 import Arc2
 from math import cos, sin, pi
 from logging import getLogger
-from ...loggers import GUI_LOG_NAME
-from ...classes_common.femm_handler import _FEMMHandler
+from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan.classes_common.femm_handler import _FEMMHandler
 from PySide6.QtWidgets import QMessageBox
 
 
@@ -67,7 +67,7 @@ def convert_dxf_with_FEMM(self, file_path, tol):
         Tolerance to merge point [local unit]
     """
     # Local import: circular import with the class module
-    from ...Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
+    from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
     conv_path = file_path[:-4] + "_converted.dxf"
     # Read/convert DXF file

@@ -14,23 +14,23 @@ from meshio import read
 from pydantic import Field
 from vtk import vtkPointSet
 
-from ...classes_common.logger_context import get_logger
-from ...definitions import RESULT_DIR
-from .._pyleecan_model import NDArray
-from .element_mat import ElementMat
-from .fpgn_seg import FPGNSeg
-from .fpgn_tri import FPGNTri
-from .mesh import Mesh
-from .mesh_mat import MeshMat
-from .node_mat import NodeMat
-from .ref_line3 import RefLine3
-from .ref_quad9 import RefQuad9
-from .ref_segment_p1 import RefSegmentP1
-from .ref_triangle3 import RefTriangle3
-from .scalar_product_l2 import ScalarProductL2
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.mesh.element_mat import ElementMat
+from pyleecan.Classes_pydantic.mesh.fpgn_seg import FPGNSeg
+from pyleecan.Classes_pydantic.mesh.fpgn_tri import FPGNTri
+from pyleecan.Classes_pydantic.mesh.mesh import Mesh
+from pyleecan.Classes_pydantic.mesh.mesh_mat import MeshMat
+from pyleecan.Classes_pydantic.mesh.node_mat import NodeMat
+from pyleecan.Classes_pydantic.mesh.ref_line3 import RefLine3
+from pyleecan.Classes_pydantic.mesh.ref_quad9 import RefQuad9
+from pyleecan.Classes_pydantic.mesh.ref_segment_p1 import RefSegmentP1
+from pyleecan.Classes_pydantic.mesh.ref_triangle3 import RefTriangle3
+from pyleecan.Classes_pydantic.mesh.scalar_product_l2 import ScalarProductL2
+from pyleecan.definitions import RESULT_DIR
 
 if TYPE_CHECKING:
-    from .mesh_vtk import MeshVTK
+    from pyleecan.Classes_pydantic.mesh.mesh_vtk import MeshVTK
 
 
 class MeshVTK(Mesh):
@@ -124,7 +124,7 @@ class MeshVTK(Mesh):
             new_mesh.node.coordinate *= scale
         elif meshtype == "MeshMat":
             # Avoid circular import
-            from .mesh_mat import MeshMat
+            from pyleecan.Classes_pydantic.mesh.mesh_mat import MeshMat
 
             new_mesh = MeshMat(dimension=self.dimension)
 

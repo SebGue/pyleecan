@@ -11,17 +11,31 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
-from ...classes_common.errors import (
+from pyleecan.classes_common.errors import (
     LC_RadiusError,
     LC_VentYokeIn,
     LC_VentYokeOut,
     NotchError,
     NotImplementedYetError,
 )
-from ...classes_common.parents import container_or_parent
-from ...definitions import config_dict
-from ...Functions_pydantic.utils.init_fig import init_fig
-from ...Functions_pydantic.utils.labels import (
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.arc3 import Arc3
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.geometry.surf_ring import SurfRing
+from pyleecan.Classes_pydantic.machine.bore import Bore
+from pyleecan.Classes_pydantic.machine.machine import Machine
+from pyleecan.Classes_pydantic.machine.notch import Notch
+from pyleecan.Classes_pydantic.machine.notch_even_dist import NotchEvenDist
+from pyleecan.Classes_pydantic.machine.skew import Skew
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.Classes_pydantic.output.out_geo_lam import OutGeoLam
+from pyleecan.Classes_pydantic.slot.hole import Hole
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
+from pyleecan.Functions_pydantic.utils.labels import (
     BORE_LAB,
     BOUNDARY_PROP_LAB,
     LAM_LAB,
@@ -36,21 +50,7 @@ from ...Functions_pydantic.utils.labels import (
     YSNR_LAB,
     YSR_LAB,
 )
-from ...Functions_pydantic.Winding.gen_phase_list import gen_name
-from .._legacy_model import LegacyModel
-from ..geometry.arc1 import Arc1
-from ..geometry.arc3 import Arc3
-from ..geometry.segment import Segment
-from ..geometry.surf_line import SurfLine
-from ..geometry.surf_ring import SurfRing
-from ..material.material import Material
-from ..output.out_geo_lam import OutGeoLam
-from ..slot.hole import Hole
-from .bore import Bore
-from .machine import Machine
-from .notch import Notch
-from .notch_even_dist import NotchEvenDist
-from .skew import Skew
+from pyleecan.Functions_pydantic.Winding.gen_phase_list import gen_name
 
 if TYPE_CHECKING:
     from typing import Any
@@ -58,8 +58,8 @@ if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ..geometry.line import Line
-    from .machine import Machine
+    from pyleecan.Classes_pydantic.geometry.line import Line
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class Lamination(LegacyModel):
@@ -152,9 +152,9 @@ class Lamination(LegacyModel):
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
         # (not defined at runtime: no field, no method)
-        from ..slot.hole import Hole
-        from ..slot.slot import Slot
-        from .winding import Winding
+        from pyleecan.Classes_pydantic.machine.winding import Winding
+        from pyleecan.Classes_pydantic.slot.hole import Hole
+        from pyleecan.Classes_pydantic.slot.slot import Slot
 
         @property
         def winding(self) -> Winding: ...
@@ -1723,7 +1723,7 @@ class Lamination(LegacyModel):
         """
 
         # Local import: avoids circular imports
-        from .lam_slot import LamSlot
+        from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
 
         if self.notch is None:
             raise Exception("No notch set")

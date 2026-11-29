@@ -7,7 +7,7 @@ first argument is the rule).
 
 from importlib import import_module
 
-from .MotorCAD import (
+from pyleecan.Functions_pydantic.Converter.MotorCAD import (
     add_notch_slotm19,
     arc_duct_polar,
     curve_bh,

@@ -9,27 +9,27 @@ import numpy as np
 from pydantic import Field
 from scipy.io import savemat
 
-from ...classes_common.errors import GetOutError
-from ...classes_common.logger_context import get_logger
-from ...definitions import RESULT_DIR, config_dict
-from ...Functions_pydantic.Plot import fft_dict
-from .._legacy_model import LegacyModel
-from ..scidatatool.norm_affine import NormAffine
-from ..scidatatool.norm_vector import NormVector
-from ..simulation.simulation import Simulation
-from .out_elec import OutElec
-from .out_force import OutForce
-from .out_geo import OutGeo
-from .out_geo_lam import OutGeoLam
-from .out_loss import OutLoss
-from .out_mag import OutMag
-from .out_post import OutPost
-from .out_struct import OutStruct
+from pyleecan.classes_common.errors import GetOutError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.output.out_elec import OutElec
+from pyleecan.Classes_pydantic.output.out_force import OutForce
+from pyleecan.Classes_pydantic.output.out_geo import OutGeo
+from pyleecan.Classes_pydantic.output.out_geo_lam import OutGeoLam
+from pyleecan.Classes_pydantic.output.out_loss import OutLoss
+from pyleecan.Classes_pydantic.output.out_mag import OutMag
+from pyleecan.Classes_pydantic.output.out_post import OutPost
+from pyleecan.Classes_pydantic.output.out_struct import OutStruct
+from pyleecan.Classes_pydantic.scidatatool.norm_affine import NormAffine
+from pyleecan.Classes_pydantic.scidatatool.norm_vector import NormVector
+from pyleecan.Classes_pydantic.simulation.simulation import Simulation
+from pyleecan.definitions import RESULT_DIR, config_dict
+from pyleecan.Functions_pydantic.Plot import fft_dict
 
 if TYPE_CHECKING:
-    from ..mesh.mesh_solution import MeshSolution
-    from ..scidatatool.data import Data
-    from ..scidatatool.data_nd import DataND
+    from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
+    from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
 
 
 class Output(LegacyModel):
@@ -632,7 +632,7 @@ class Output(LegacyModel):
 
         """
         # Local import: circular import with the class module
-        from ...Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import (
+        from pyleecan.Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import (
             pv_plotter_pyleecan,
         )
 

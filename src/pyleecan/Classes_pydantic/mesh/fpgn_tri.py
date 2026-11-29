@@ -3,7 +3,7 @@
 
 from typing import ClassVar
 
-from .gauss_point import GaussPoint
+from pyleecan.Classes_pydantic.mesh.gauss_point import GaussPoint
 
 
 class FPGNTri(GaussPoint):

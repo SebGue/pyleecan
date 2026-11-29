@@ -52,7 +52,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from .....GUI_pydantic.Resources import pyleecan_rc
+from pyleecan.GUI_pydantic.Resources import pyleecan_rc
 
 
 class Ui_SMachineType(object):

@@ -2,7 +2,7 @@ from typing import TYPE_CHECKING
 from warnings import warn
 
 if TYPE_CHECKING:
-    from .femm_pyleecan import femm_pyleecan
+    from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
 
 # -*- coding: utf-8 -*-

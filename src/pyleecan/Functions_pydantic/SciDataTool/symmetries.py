@@ -2,7 +2,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from ...classes_common.errors import AxisError
+from pyleecan.classes_common.errors import AxisError
 
 if TYPE_CHECKING:
     pass

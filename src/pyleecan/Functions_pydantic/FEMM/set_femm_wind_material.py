@@ -5,7 +5,7 @@ from warnings import warn
 
 def set_FEMM_wind_material(*args, **kwargs):
     """Deprecated: use femm_pyleecan.set_FEMM_wind_material"""
-    from .femm_pyleecan import femm_pyleecan
+    from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
     warn(
         "set_FEMM_wind_material is deprecated, use femm_pyleecan.set_FEMM_wind_material (removed in Phase 2)",

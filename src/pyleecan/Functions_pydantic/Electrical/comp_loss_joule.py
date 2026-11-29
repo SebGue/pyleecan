@@ -2,8 +2,8 @@ from typing import TYPE_CHECKING
 from warnings import warn
 
 if TYPE_CHECKING:
-    from ...Classes_pydantic.machine.lam_slot_wind import LamSlotWind
-    from ...Classes_pydantic.simulation.op_dq import OPdq
+    from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+    from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
 
 
 def comp_loss_joule(

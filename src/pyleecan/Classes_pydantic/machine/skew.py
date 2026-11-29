@@ -6,18 +6,18 @@ from typing import TYPE_CHECKING, Any, Callable, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from ...Functions_pydantic.Plot import dict_2D
-from ...Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
-from .._legacy_model import LegacyModel
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Functions_pydantic.Plot import dict_2D
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from .lamination import Lamination
-    from .machine import Machine
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 TYPE_SKEW_LIST = ["linear", "vshape", "zig-zag", "user-defined", "function"]
 
@@ -325,8 +325,8 @@ class Skew(LegacyModel):
         lam = container_or_parent(self, lam, "lam")
 
         # Local import: avoids circular imports
-        from .lam_h import LamH
-        from .lam_slot_m import LamSlotM
+        from pyleecan.Classes_pydantic.machine.lam_h import LamH
+        from pyleecan.Classes_pydantic.machine.lam_slot_m import LamSlotM
 
         angle_list, z_list = self.comp_pattern(lam=lam, machine=machine)
 

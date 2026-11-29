@@ -6,7 +6,7 @@ from typing import ClassVar
 import numpy as np
 from pydantic import Field
 
-from .param_explorer import ParamExplorer
+from pyleecan.Classes_pydantic.simulation.param_explorer import ParamExplorer
 
 
 class ParamExplorerInterval(ParamExplorer):

@@ -7,19 +7,19 @@ import numpy as np
 from pydantic import Field
 from scipy.stats import norm
 
-from ...classes_common.errors import InputError
-from ...Functions_pydantic.Plot import dict_2D
-from ...Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
-from .._legacy_model import LegacyModel
-from .._pyleecan_model import NDArray
-from ..scidatatool.data_pattern import DataPattern
-from ..scidatatool.norm_ref import NormRef
+from pyleecan.classes_common.errors import InputError
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
+from pyleecan.Classes_pydantic.scidatatool.norm_ref import NormRef
+from pyleecan.Functions_pydantic.Plot import dict_2D
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ..scidatatool.normalization import Normalization
+    from pyleecan.Classes_pydantic.scidatatool.normalization import Normalization
 
 
 class SliceModel(LegacyModel):

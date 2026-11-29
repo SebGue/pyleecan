@@ -2,7 +2,7 @@
 
 from warnings import warn
 
-from .utils.labels import (
+from pyleecan.Functions_pydantic.utils.labels import (
     AIRBOX_LAB,
     AIRBOX_R_LAB,
     AIRBOX_S_LAB,

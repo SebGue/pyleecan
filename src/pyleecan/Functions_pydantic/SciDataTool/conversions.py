@@ -4,8 +4,12 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from ...classes_common.errors import DimError, UnitError
-from .fft_functions import comp_fft_freqs, comp_fft_time, comp_nthoctave_axis
+from pyleecan.classes_common.errors import DimError, UnitError
+from pyleecan.Functions_pydantic.SciDataTool.fft_functions import (
+    comp_fft_freqs,
+    comp_fft_time,
+    comp_nthoctave_axis,
+)
 
 if TYPE_CHECKING:
     pass

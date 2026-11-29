@@ -7,10 +7,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import ParentMissingError
-from ...classes_common.parents import container_or_parent
-from ...definitions import config_dict
-from ...Functions_pydantic.Plot import (
+from pyleecan.classes_common.errors import ParentMissingError
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.machine.bore import Bore
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.Plot import (
     ARROW_COLOR,
     ARROW_WIDTH,
     MAIN_LINE_COLOR,
@@ -18,17 +22,13 @@ from ...Functions_pydantic.Plot import (
     MAIN_LINE_WIDTH,
     SC_FONT_SIZE,
 )
-from ...Functions_pydantic.utils.geometry import comp_flower_arc
-from ..geometry.arc1 import Arc1
-from ..geometry.segment import Segment
-from .bore import Bore
-from .lamination import Lamination
+from pyleecan.Functions_pydantic.utils.geometry import comp_flower_arc
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from .lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
 
 class BoreFlower(Bore):

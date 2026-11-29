@@ -6,23 +6,23 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.parents import container_or_parent
-from .._legacy_model import LegacyModel
-from ..electrical.eec import EEC
-from ..import_data.import_gen_pwm import ImportGenPWM
-from ..scidatatool.data import Data
-from ..scidatatool.data_1d import Data1D
-from ..scidatatool.data_freq import DataFreq
-from ..scidatatool.data_nd import DataND
-from ..scidatatool.data_time import DataTime
-from ..simulation.op import OP as _field_type_OP
-from .out_internal import OutInternal
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.electrical.eec import EEC
+from pyleecan.Classes_pydantic.import_data.import_gen_pwm import ImportGenPWM
+from pyleecan.Classes_pydantic.output.out_internal import OutInternal
+from pyleecan.Classes_pydantic.scidatatool.data import Data
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
+from pyleecan.Classes_pydantic.simulation.op import OP as _field_type_OP
 
 if TYPE_CHECKING:
-    from ..scidatatool.data import Data
-    from ..scidatatool.data_nd import DataND
-    from ..scidatatool.normalization import Normalization
-    from .output import Output
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
+    from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
+    from pyleecan.Classes_pydantic.scidatatool.normalization import Normalization
 
 
 class OutElec(LegacyModel):

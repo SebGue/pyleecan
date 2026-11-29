@@ -9,15 +9,15 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import AxisError, NormError
-from ...Functions_pydantic.SciDataTool.conversions import convert
-from ...Functions_pydantic.SciDataTool.symmetries import rebuild_symmetries_axis
-from .._pyleecan_model import NDArray
-from .data import Data
-from .norm_vector import NormVector
+from pyleecan.classes_common.errors import AxisError, NormError
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.scidatatool.data import Data
+from pyleecan.Classes_pydantic.scidatatool.norm_vector import NormVector
+from pyleecan.Functions_pydantic.SciDataTool.conversions import convert
+from pyleecan.Functions_pydantic.SciDataTool.symmetries import rebuild_symmetries_axis
 
 if TYPE_CHECKING:
-    from .data_1d import Data1D
+    from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
 
 
 class Data1D(Data):
@@ -421,7 +421,7 @@ class Data1D(Data):
         """
 
         # Local import: avoids circular imports
-        from .data_linspace import DataLinspace
+        from pyleecan.Classes_pydantic.scidatatool.data_linspace import DataLinspace
 
         values = self.values
         number = values.size

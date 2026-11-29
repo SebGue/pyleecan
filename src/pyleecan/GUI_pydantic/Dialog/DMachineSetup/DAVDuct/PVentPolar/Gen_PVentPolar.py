@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_PVentPolar import Ui_PVentPolar
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentPolar.Ui_PVentPolar import Ui_PVentPolar
 
 
 class Gen_PVentPolar(Ui_PVentPolar):

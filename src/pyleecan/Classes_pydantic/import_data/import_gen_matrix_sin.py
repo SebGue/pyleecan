@@ -6,14 +6,14 @@ from typing import ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import (
+from pyleecan.classes_common.errors import (
     GenSinDimError,
     GenSinEmptyError,
     GenSinTransposeError,
     InitSinMatDimError,
 )
-from .import_gen_vect_sin import ImportGenVectSin
-from .import_matrix import ImportMatrix
+from pyleecan.Classes_pydantic.import_data.import_gen_vect_sin import ImportGenVectSin
+from pyleecan.Classes_pydantic.import_data.import_matrix import ImportMatrix
 
 
 class ImportGenMatrixSin(ImportMatrix):

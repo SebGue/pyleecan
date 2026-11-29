@@ -9,11 +9,24 @@ import numpy as np
 from meshio import read
 from pydantic import Field
 
-from ... import __version__
-from ...classes_common.errors import FieldMissingError, NotImplementedYetError
-from ...classes_common.logger_context import get_logger
-from ...Functions_pydantic.utils.get_path_binary import get_path_binary
-from ...Functions_pydantic.utils.labels import (
+from pyleecan import __version__
+from pyleecan.classes_common.errors import FieldMissingError, NotImplementedYetError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.Classes_pydantic.magnetics.magnetics import Magnetics
+from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
+from pyleecan.Classes_pydantic.mesh.mesh_vtk import MeshVTK
+from pyleecan.Classes_pydantic.mesh.solution_data import SolutionData
+from pyleecan.Classes_pydantic.mesh.solution_vector import SolutionVector
+from pyleecan.Classes_pydantic.output.out_mag_elmer import OutMagElmer
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
+from pyleecan.Classes_pydantic.scidatatool.norm_ref import NormRef
+from pyleecan.Classes_pydantic.scidatatool.vector_field import VectorField
+from pyleecan.Classes_pydantic.simulation.dxf_import import DXFImport
+from pyleecan.Functions_pydantic.utils.get_path_binary import get_path_binary
+from pyleecan.Functions_pydantic.utils.labels import (
     AIRBOX_R_LAB,
     AIRBOX_SL_LAB,
     AIRBOX_SR_LAB,
@@ -50,24 +63,11 @@ from ...Functions_pydantic.utils.labels import (
     get_obj_from_label,
     short_label,
 )
-from ..machine.machine_ipmsm import MachineIPMSM
-from ..machine.machine_sipmsm import MachineSIPMSM
-from ..mesh.mesh_solution import MeshSolution
-from ..mesh.mesh_vtk import MeshVTK
-from ..mesh.solution_data import SolutionData
-from ..mesh.solution_vector import SolutionVector
-from ..output.out_mag_elmer import OutMagElmer
-from ..scidatatool.data_1d import Data1D
-from ..scidatatool.data_time import DataTime
-from ..scidatatool.norm_ref import NormRef
-from ..scidatatool.vector_field import VectorField
-from ..simulation.dxf_import import DXFImport
-from .magnetics import Magnetics
 
 if TYPE_CHECKING:
-    from ..output.output import Output
-    from ..scidatatool.data import Data
-    from ..scidatatool.data_nd import DataND
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
+    from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
 
 
 class MagElmer(Magnetics):
@@ -154,7 +154,7 @@ class MagElmer(Magnetics):
 
         # Init output dict
         # Local import: circular import with the class module
-        from ...Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
+        from pyleecan.Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
 
         out_dict = {}
         if output.mag.internal is None:

@@ -6,14 +6,14 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.parents import container_or_parent
-from ...definitions import config_dict
-from .._legacy_model import LegacyModel
-from ..material.material import Material
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.definitions import config_dict
 
 if TYPE_CHECKING:
-    from .lamination import Lamination
-    from .winding import Winding
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.winding import Winding
 
 
 class Conductor(LegacyModel):

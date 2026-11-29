@@ -2,20 +2,20 @@ from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from .....Classes_pydantic.machine.lam_slot_wind import LamSlotWind
-from .....Classes_pydantic.slot.slot import Slot
-from .....Classes_pydantic.slot.slot_w29 import SlotW29
-from .....Classes_pydantic.slot.slot_w60 import SlotW60
-from .....Classes_pydantic.slot.slot_w61 import SlotW61
-from .....Classes_pydantic.slot.slot_w62 import SlotW62
-from .....Classes_pydantic.slot.slot_w63 import SlotW63
-from .....GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI_pydantic.Dialog.DMachineSetup.SWPole.PWSlot60.PWSlot60 import PWSlot60
-from .....GUI_pydantic.Dialog.DMachineSetup.SWPole.PWSlot61.PWSlot61 import PWSlot61
-from .....GUI_pydantic.Dialog.DMachineSetup.SWPole.PWSlot62.PWSlot62 import PWSlot62
-from .....GUI_pydantic.Dialog.DMachineSetup.SWPole.PWSlot63.PWSlot63 import PWSlot63
-from .....GUI_pydantic.Dialog.DMachineSetup.SWPole.Ui_SWPole import Ui_SWPole
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot29.PWSlot29 import PWSlot29
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.slot.slot import Slot
+from pyleecan.Classes_pydantic.slot.slot_w29 import SlotW29
+from pyleecan.Classes_pydantic.slot.slot_w60 import SlotW60
+from pyleecan.Classes_pydantic.slot.slot_w61 import SlotW61
+from pyleecan.Classes_pydantic.slot.slot_w62 import SlotW62
+from pyleecan.Classes_pydantic.slot.slot_w63 import SlotW63
+from pyleecan.GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWPole.PWSlot60.PWSlot60 import PWSlot60
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWPole.PWSlot61.PWSlot61 import PWSlot61
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWPole.PWSlot62.PWSlot62 import PWSlot62
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWPole.PWSlot63.PWSlot63 import PWSlot63
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWPole.Ui_SWPole import Ui_SWPole
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot29.PWSlot29 import PWSlot29
 
 # List to convert index of combobox to slot type
 INIT_INDEX = [SlotW60, SlotW61, SlotW62, SlotW63, SlotW29]

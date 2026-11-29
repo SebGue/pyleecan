@@ -7,10 +7,10 @@ import numpy as np
 from matplotlib.patches import Polygon
 from pydantic import Field
 
-from ...classes_common.errors import AnglePolarArcError, NbPointPolarArcError
-from .arc1 import Arc1
-from .segment import Segment
-from .surface import Surface
+from pyleecan.classes_common.errors import AnglePolarArcError, NbPointPolarArcError
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surface import Surface
 
 
 class PolarArc(Surface):

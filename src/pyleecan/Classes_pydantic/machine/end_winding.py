@@ -5,11 +5,11 @@ from typing import TYPE_CHECKING, ClassVar
 
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
 
 if TYPE_CHECKING:
-    from .lamination import Lamination
-    from .winding import Winding
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.winding import Winding
 
 
 class EndWinding(LegacyModel):

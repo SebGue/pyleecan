@@ -5,17 +5,17 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from pydantic import Field
 
-from ...classes_common.check import check_var
-from ...classes_common.errors import SlotCheckError
-from .._import import import_class
-from ..geometry.line import Line
-from ..geometry.surface import Surface
-from .slot import Slot
+from pyleecan.classes_common.check import check_var
+from pyleecan.classes_common.errors import SlotCheckError
+from pyleecan.Classes_pydantic._import import import_class
+from pyleecan.Classes_pydantic.geometry.line import Line
+from pyleecan.Classes_pydantic.geometry.surface import Surface
+from pyleecan.Classes_pydantic.slot.slot import Slot
 
 if TYPE_CHECKING:
-    from ..geometry.surface import Surface
-    from ..machine.lamination import Lamination
-    from ..machine.notch import Notch
+    from pyleecan.Classes_pydantic.geometry.surface import Surface
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.notch import Notch
 
 
 class SlotUD2(Slot):

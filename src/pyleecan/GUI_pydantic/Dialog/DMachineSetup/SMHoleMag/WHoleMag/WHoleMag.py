@@ -1,20 +1,20 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM50.PHoleM50 import PHoleM50
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM51.PHoleM51 import PHoleM51
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM52.PHoleM52 import PHoleM52
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM52R.PHoleM52R import PHoleM52R
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM53.PHoleM53 import PHoleM53
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM54.PHoleM54 import PHoleM54
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM57.PHoleM57 import PHoleM57
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM58.PHoleM58 import PHoleM58
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM60.PHoleM60 import PHoleM60
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM61.PHoleM61 import PHoleM61
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM62.PHoleM62 import PHoleM62
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM63.PHoleM63 import PHoleM63
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleMUD.PHoleMUD import PHoleMUD
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.WHoleMag.Ui_WHoleMag import Ui_WHoleMag
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM50.PHoleM50 import PHoleM50
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM51.PHoleM51 import PHoleM51
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM52.PHoleM52 import PHoleM52
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM52R.PHoleM52R import PHoleM52R
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM53.PHoleM53 import PHoleM53
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM54.PHoleM54 import PHoleM54
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM57.PHoleM57 import PHoleM57
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM58.PHoleM58 import PHoleM58
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM60.PHoleM60 import PHoleM60
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM61.PHoleM61 import PHoleM61
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM62.PHoleM62 import PHoleM62
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM63.PHoleM63 import PHoleM63
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleMUD.PHoleMUD import PHoleMUD
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.WHoleMag.Ui_WHoleMag import Ui_WHoleMag
 
 
 class WHoleMag(Ui_WHoleMag, QWidget):

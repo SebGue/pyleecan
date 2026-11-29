@@ -2,9 +2,9 @@ import PySide6.QtCore
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from ......GUI_pydantic import gui_option
-from ......GUI_pydantic.Dialog.DMachineSetup.SWPole.PWSlot60.Gen_PWSlot60 import Gen_PWSlot60
-from ......classes_common.errors import SlotCheckError
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWPole.PWSlot60.Gen_PWSlot60 import Gen_PWSlot60
+from pyleecan.classes_common.errors import SlotCheckError
 
 translate = PySide6.QtCore.QCoreApplication.translate
 

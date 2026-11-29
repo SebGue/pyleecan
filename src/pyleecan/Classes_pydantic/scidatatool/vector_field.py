@@ -11,25 +11,25 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import AxisError
-from ...Functions_pydantic.SciDataTool.conversions import (
+from pyleecan.classes_common.errors import AxisError
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
+from pyleecan.Functions_pydantic.SciDataTool.conversions import (
     cart2pol,
     pol2cart,
     rphiz_to_xyz,
     rphiz_to_xyz_field,
     xyz_to_rphiz,
 )
-from ...Functions_pydantic.SciDataTool.Plot import REV_COMP_DICT
-from ...Functions_pydantic.SciDataTool.Plot.init_fig import copy_fig, init_fig
-from ...Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
-from .._legacy_model import LegacyModel
-from .data_nd import DataND
+from pyleecan.Functions_pydantic.SciDataTool.Plot import REV_COMP_DICT
+from pyleecan.Functions_pydantic.SciDataTool.Plot.init_fig import copy_fig, init_fig
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from .data_nd import DataND
+    from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
 
 
 class VectorField(LegacyModel):
@@ -88,8 +88,8 @@ class VectorField(LegacyModel):
         """
 
         # Local import: avoids circular imports
-        from .data_linspace import DataLinspace
-        from .data_pattern import DataPattern
+        from pyleecan.Classes_pydantic.scidatatool.data_linspace import DataLinspace
+        from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
 
         # Get axes list in original VectorField
         # Assumes axes are the following: time, angle, z and z is DataPattern or radius
@@ -1847,7 +1847,7 @@ class VectorField(LegacyModel):
         """
 
         # Local import: avoids circular imports
-        from .data_pattern import DataPattern
+        from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
 
         # Special case of quiver plot
         if type_plot == "quiver":

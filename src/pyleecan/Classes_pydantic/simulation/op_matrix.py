@@ -6,15 +6,15 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import OPMatrixException
-from .._legacy_model import LegacyModel
-from .._pyleecan_model import NDArray
-from .op_dq import OPdq
-from .op_dqf import OPdqf
-from .op_slip import OPslip
+from pyleecan.classes_common.errors import OPMatrixException
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.op_dqf import OPdqf
+from pyleecan.Classes_pydantic.simulation.op_slip import OPslip
 
 if TYPE_CHECKING:
-    from .op import OP
+    from pyleecan.Classes_pydantic.simulation.op import OP
 
 
 class OPMatrix(LegacyModel):

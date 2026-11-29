@@ -5,15 +5,15 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
-from ...classes_common.errors import FieldMissingError
-from ...classes_common.parents import container_or_parent
-from .loss_model import LossModel
+from pyleecan.classes_common.errors import FieldMissingError
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.loss.loss_model import LossModel
 
 if TYPE_CHECKING:
-    from ..mesh.mesh_solution import MeshSolution
-    from ..output.output import Output
-    from ..scidatatool.data import Data
-    from .loss import Loss
+    from pyleecan.Classes_pydantic.loss.loss import Loss
+    from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
 
 
 class LossModelJoule(LossModel):

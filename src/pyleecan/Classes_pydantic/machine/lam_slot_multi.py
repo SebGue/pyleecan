@@ -7,19 +7,19 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
-from ...classes_common.errors import LamSlotMultiAlphaError
-from ...classes_common.logger_context import get_logger
-from ...Functions_pydantic.utils.init_fig import init_fig
-from .._pyleecan_model import NDArray
-from ..slot.slot import Slot
-from .lamination import Lamination
-from .machine import Machine
+from pyleecan.classes_common.errors import LamSlotMultiAlphaError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.machine.machine import Machine
+from pyleecan.Classes_pydantic.slot.slot import Slot
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from .machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class LamSlotMulti(Lamination):

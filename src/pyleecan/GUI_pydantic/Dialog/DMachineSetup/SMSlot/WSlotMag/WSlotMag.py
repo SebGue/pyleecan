@@ -1,17 +1,17 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11 import PMSlot11
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot12.PMSlot12 import PMSlot12
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot13.PMSlot13 import PMSlot13
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot14.PMSlot14 import PMSlot14
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot15.PMSlot15 import PMSlot15
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot16.PMSlot16 import PMSlot16
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot17.PMSlot17 import PMSlot17
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot18.PMSlot18 import PMSlot18
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19 import PMSlot19
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.WSlotMag.Ui_WSlotMag import Ui_WSlotMag
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11 import PMSlot11
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot12.PMSlot12 import PMSlot12
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot13.PMSlot13 import PMSlot13
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot14.PMSlot14 import PMSlot14
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot15.PMSlot15 import PMSlot15
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot16.PMSlot16 import PMSlot16
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot17.PMSlot17 import PMSlot17
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot18.PMSlot18 import PMSlot18
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19 import PMSlot19
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.WSlotMag.Ui_WSlotMag import Ui_WSlotMag
 
 # List to convert index of combobox to slot type
 WIDGET_LIST = [

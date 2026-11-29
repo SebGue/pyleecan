@@ -8,7 +8,7 @@ import numpy as np
 from pydantic import Field
 from scipy import integrate, signal
 
-from .import_matrix import ImportMatrix
+from pyleecan.Classes_pydantic.import_data.import_matrix import ImportMatrix
 
 
 class ImportGenPWM(ImportMatrix):

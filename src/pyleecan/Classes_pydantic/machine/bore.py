@@ -6,21 +6,21 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import ParentMissingError
-from ...classes_common.parents import container_or_parent
-from ...definitions import config_dict
-from ...Functions_pydantic.utils.geometry import cut_lines_between_angles
-from ...Functions_pydantic.utils.init_fig import init_fig
-from .._legacy_model import LegacyModel
-from ..geometry.segment import Segment
-from ..geometry.surf_line import SurfLine
+from pyleecan.classes_common.errors import ParentMissingError
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.utils.geometry import cut_lines_between_angles
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ..geometry.surface import Surface
-    from .lamination import Lamination
+    from pyleecan.Classes_pydantic.geometry.surface import Surface
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
 
 class Bore(LegacyModel):

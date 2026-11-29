@@ -7,14 +7,19 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.check import check_var
-from ...classes_common.errors import (
+from pyleecan.classes_common.check import check_var
+from pyleecan.classes_common.errors import (
     ParentMissingError,
     S23_H1rCheckError,
     S23_W01CheckError,
 )
-from ...classes_common.parents import container_or_parent
-from ...Functions_pydantic.Plot import (
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.slot.slot import Slot
+from pyleecan.Functions_pydantic.Plot import (
     ARROW_COLOR,
     ARROW_WIDTH,
     MAIN_LINE_COLOR,
@@ -25,22 +30,17 @@ from ...Functions_pydantic.Plot import (
     TEXT_BOX,
     plot_quote,
 )
-from ...Functions_pydantic.utils.geometry import inter_line_line
-from ...Functions_pydantic.utils.labels import DRAW_PROP_LAB, SOP_LAB, WIND_LAB
-from ..geometry.arc1 import Arc1
-from ..geometry.segment import Segment
-from ..geometry.surf_line import SurfLine
-from ..machine.lam_slot import LamSlot
-from .slot import Slot
+from pyleecan.Functions_pydantic.utils.geometry import inter_line_line
+from pyleecan.Functions_pydantic.utils.labels import DRAW_PROP_LAB, SOP_LAB, WIND_LAB
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ..geometry.line import Line
-    from ..geometry.surface import Surface
-    from ..machine.lamination import Lamination
-    from ..machine.notch import Notch
+    from pyleecan.Classes_pydantic.geometry.line import Line
+    from pyleecan.Classes_pydantic.geometry.surface import Surface
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.notch import Notch
 
 
 class SlotW23(Slot):

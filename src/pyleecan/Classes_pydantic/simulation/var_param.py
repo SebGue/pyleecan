@@ -5,8 +5,8 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from .param_explorer import ParamExplorer
-from .var_simu import VarSimu
+from pyleecan.Classes_pydantic.simulation.param_explorer import ParamExplorer
+from pyleecan.Classes_pydantic.simulation.var_simu import VarSimu
 
 
 class VarParam(VarSimu):

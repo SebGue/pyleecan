@@ -17,18 +17,18 @@ from PySide6.QtWidgets import (
     QPushButton,
     QHeaderView,
 )
-from ...Classes_pydantic.slot.hole_ud import HoleUD
-from ...Classes_pydantic.machine.magnet import Magnet
-from ...Classes_pydantic.geometry.surf_line import SurfLine
-from ...GUI_pydantic.Dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
-from ...GUI_pydantic.Resources import pixmap_dict
-from ...GUI_pydantic.Tools.MPLCanvas import MPLCanvas
-from ...GUI_pydantic.Tools.FloatEdit import FloatEdit
-from ...GUI_pydantic import gui_option
-from ...loggers import GUI_LOG_NAME
-from .Ui_DXF_Hole import Ui_DXF_Hole
-from ...Functions_pydantic.utils.labels import HOLEM_LAB, HOLEV_LAB
-from ...Functions_pydantic.utils.init_fig import init_fig
+from pyleecan.Classes_pydantic.slot.hole_ud import HoleUD
+from pyleecan.Classes_pydantic.machine.magnet import Magnet
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.GUI_pydantic.Dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
+from pyleecan.GUI_pydantic.Resources import pixmap_dict
+from pyleecan.GUI_pydantic.Tools.MPLCanvas import MPLCanvas
+from pyleecan.GUI_pydantic.Tools.FloatEdit import FloatEdit
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan.GUI_pydantic.Dxf.Ui_DXF_Hole import Ui_DXF_Hole
+from pyleecan.Functions_pydantic.utils.labels import HOLEM_LAB, HOLEV_LAB
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
 
 # Column index for table
 

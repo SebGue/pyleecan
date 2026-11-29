@@ -47,11 +47,11 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ......GUI_pydantic.Dialog.DMachineSetup.SWSlot.WWSlotOut.WWSlotOut import WWSlotOut
-from ......GUI_pydantic.Dialog.DMatLib.WMatSelect.WMatSelectV import WMatSelectV
-from ......GUI_pydantic.Tools.MPLCanvas import MPLCanvas
-from ......GUI_pydantic.Tools.WPathSelector.WPathSelectorV import WPathSelectorV
-from ......GUI_pydantic.Resources import pyleecan_rc
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.WWSlotOut.WWSlotOut import WWSlotOut
+from pyleecan.GUI_pydantic.Dialog.DMatLib.WMatSelect.WMatSelectV import WMatSelectV
+from pyleecan.GUI_pydantic.Tools.MPLCanvas import MPLCanvas
+from pyleecan.GUI_pydantic.Tools.WPathSelector.WPathSelectorV import WPathSelectorV
+from pyleecan.GUI_pydantic.Resources import pyleecan_rc
 
 
 class Ui_PWSlotUD(object):

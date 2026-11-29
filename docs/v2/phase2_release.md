@@ -20,7 +20,7 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 |---|---|
 | 0. Pydantic backend accepted | done |
 | 1. Dataclass backend deleted | done |
-| 2. Absolute imports | next |
+| 2. Absolute imports | done |
 | 3. Names | in progress (class modules done) |
 | 4. Switch to the final layout | to do (history procedure tested) |
 | 5. Legacy compatibility layer removed | to do |
@@ -55,9 +55,11 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
       are unchanged; folder-mode loading fixed on the way (details in the
       backlog).
 
-### Step 2: absolute imports
+### Step 2: absolute imports — done
 
-- [ ] After increment (E), before the switch (details in the backlog).
+- [x] (2026-11-29) Classes, functions, GUI and `classes_common`; enforced by `ruff`
+      (`TID252`) and a test. `Methods_new` (inlined at the switch) and `_vendor`
+      keep relative imports.
 
 ### Step 3: names
 

@@ -4,12 +4,12 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from ..Winding.gen_phase_list import gen_name
-from .set_routines import union1d_tol
+from pyleecan.Functions_pydantic.SciDataTool.set_routines import union1d_tol
+from pyleecan.Functions_pydantic.Winding.gen_phase_list import gen_name
 
 if TYPE_CHECKING:
-    from ...Classes_pydantic.scidatatool.data_freq import DataFreq
-    from ...Classes_pydantic.scidatatool.data_time import DataTime
+    from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+    from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
 
 
 def n2dqh(
@@ -366,8 +366,8 @@ def abc2dqh_freq(
     """
 
     # Create Frequency axes
-    from ...Classes_pydantic.scidatatool.data_1d import Data1D
-    from ...Classes_pydantic.scidatatool.data_freq import DataFreq
+    from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+    from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
 
     Freqs = Data1D(name="freqs", unit="Hz", values=freqs)
     Freqs0 = Data1D(name="freqs", unit="Hz", values=np.array([felec]))
@@ -477,8 +477,8 @@ def dqh2abc_freq(
     """
 
     # Create Frequency axes
-    from ...Classes_pydantic.scidatatool.data_1d import Data1D
-    from ...Classes_pydantic.scidatatool.data_freq import DataFreq
+    from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+    from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
 
     Freqs = Data1D(name="freqs", unit="Hz", values=freqs)
     Freqs0 = Data1D(name="freqs", unit="Hz", values=np.array([felec]))

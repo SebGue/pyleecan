@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...Functions_pydantic.utils.init_fig import init_fig
-from .surface import Surface
+from pyleecan.Classes_pydantic.geometry.surface import Surface
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

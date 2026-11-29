@@ -5,10 +5,10 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from ...classes_common.errors import MSy_PError, MSy_WrongRotor, MSy_WrongStator
-from .lam_hole import LamHole
-from .lam_slot_wind import LamSlotWind
-from .machine_sync import MachineSync
+from pyleecan.classes_common.errors import MSy_PError, MSy_WrongRotor, MSy_WrongStator
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.machine_sync import MachineSync
 
 
 class MachineSyRM(MachineSync):

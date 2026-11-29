@@ -2,12 +2,12 @@ from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QApplication, QWidget
 
-from ......GUI_pydantic.Tools.log_error import log_error
-from ......GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentCirc.PVentCirc import PVentCirc
-from ......GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentPolar.PVentPolar import PVentPolar
-from ......GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentTrap.PVentTrap import PVentTrap
-from ......GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentUD.PVentUD import PVentUD
-from ......GUI_pydantic.Dialog.DMachineSetup.DAVDuct.WVent.Gen_WVent import Gen_WVent
+from pyleecan.GUI_pydantic.Tools.log_error import log_error
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentCirc.PVentCirc import PVentCirc
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentPolar.PVentPolar import PVentPolar
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentTrap.PVentTrap import PVentTrap
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentUD.PVentUD import PVentUD
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.WVent.Gen_WVent import Gen_WVent
 
 # List to convert index of combobox to slot type
 PAGE_INDEX = [PVentCirc, PVentTrap, PVentPolar, PVentUD]

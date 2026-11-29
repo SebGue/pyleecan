@@ -5,7 +5,7 @@ from warnings import warn
 
 def tournamentDCD(*args, **kwargs):
     """Deprecated: use OptiGenAlgNsga2Deap.tournamentDCD"""
-    from ...Classes_pydantic.optimization.opti_gen_alg_nsga2_deap import (
+    from pyleecan.Classes_pydantic.optimization.opti_gen_alg_nsga2_deap import (
         OptiGenAlgNsga2Deap,
     )
 

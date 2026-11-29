@@ -5,18 +5,21 @@ from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 import numpy as np
 
-from ...Functions_pydantic.Plot import TEXT_BOX
-from ...Functions_pydantic.utils.geometry import inter_circle_circle, inter_line_circle
-from ...Functions_pydantic.utils.init_fig import init_fig
-from .line import Line
-from .segment import Segment
+from pyleecan.Classes_pydantic.geometry.line import Line
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Functions_pydantic.Plot import TEXT_BOX
+from pyleecan.Functions_pydantic.utils.geometry import (
+    inter_circle_circle,
+    inter_line_circle,
+)
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ...Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
-    from .line import Line
+    from pyleecan.Classes_pydantic.geometry.line import Line
+    from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
 
 class Arc(Line):
@@ -484,7 +487,7 @@ class Arc(Line):
         """
 
         # Local import: avoids circular imports
-        from .arc1 import Arc1
+        from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
 
         # Get the intersection point
         Z_int = self.intersect_line(Z1, Z2)

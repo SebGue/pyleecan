@@ -7,18 +7,18 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
 
-from ...classes_common.parents import container_or_parent
-from .._legacy_model import LegacyModel
-from .._pyleecan_model import NDArray
-from ..mesh.mesh_solution import MeshSolution
-from ..mesh.solution_data import SolutionData
-from ..scidatatool.data_freq import DataFreq
-from ..scidatatool.data_nd import DataND
-from ..scidatatool.data_time import DataTime
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
+from pyleecan.Classes_pydantic.mesh.solution_data import SolutionData
+from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
 
 if TYPE_CHECKING:
-    from .out_loss import OutLoss
-    from .output import Output
+    from pyleecan.Classes_pydantic.output.out_loss import OutLoss
+    from pyleecan.Classes_pydantic.output.output import Output
 
 
 class OutLossModel(LegacyModel):

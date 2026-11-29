@@ -7,12 +7,17 @@ import numpy as np
 from matplotlib.patches import Patch, Polygon
 from pydantic import Field
 
-from ...classes_common.errors import ParentMissingError
-from ...classes_common.parents import container_or_parent
-from ...definitions import config_dict
-from ...Functions_pydantic.Plot import dict_2D
-from ...Functions_pydantic.utils.init_fig import init_fig
-from ...Functions_pydantic.utils.labels import (
+from pyleecan.classes_common.errors import ParentMissingError
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.Plot import dict_2D
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
+from pyleecan.Functions_pydantic.utils.labels import (
     BORE_LAB,
     BOUNDARY_PROP_LAB,
     DRAW_PROP_LAB,
@@ -24,22 +29,17 @@ from ...Functions_pydantic.utils.labels import (
     YSL_LAB,
     YSR_LAB,
 )
-from ...Functions_pydantic.Winding.gen_phase_list import gen_name
-from .._legacy_model import LegacyModel
-from ..geometry.arc1 import Arc1
-from ..geometry.segment import Segment
-from ..geometry.surf_line import SurfLine
-from ..material.material import Material
+from pyleecan.Functions_pydantic.Winding.gen_phase_list import gen_name
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ..geometry.line import Line
-    from ..geometry.surface import Surface
-    from ..machine.lamination import Lamination
-    from ..machine.notch import Notch
-    from .slot_ud2 import SlotUD2
+    from pyleecan.Classes_pydantic.geometry.line import Line
+    from pyleecan.Classes_pydantic.geometry.surface import Surface
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.notch import Notch
+    from pyleecan.Classes_pydantic.slot.slot_ud2 import SlotUD2
 
 
 class Slot(LegacyModel):
@@ -716,7 +716,7 @@ class Slot(LegacyModel):
             SlotUD2 version of the Slot
         """
         # Local import: avoids circular imports
-        from .slot_ud2 import SlotUD2
+        from pyleecan.Classes_pydantic.slot.slot_ud2 import SlotUD2
 
         new_slot = SlotUD2()
         new_slot.Zs = self.Zs

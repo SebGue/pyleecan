@@ -12,14 +12,22 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.check import check_dimensions, check_var
-from ...classes_common.errors import AxisError, NormError, UnitError
-from ...Functions_pydantic.SciDataTool import axes_dict_transformation, rev_axes_dict
-from ...Functions_pydantic.SciDataTool.change_referential import (
+from pyleecan.classes_common.check import check_dimensions, check_var
+from pyleecan.classes_common.errors import AxisError, NormError, UnitError
+from pyleecan.Classes_pydantic._import import import_class
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.scidatatool.data import Data
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.norm_indices import NormIndices
+from pyleecan.Functions_pydantic.SciDataTool import (
+    axes_dict_transformation,
+    rev_axes_dict,
+)
+from pyleecan.Functions_pydantic.SciDataTool.change_referential import (
     change_referential_spectrum,
     change_referential_waveform,
 )
-from ...Functions_pydantic.SciDataTool.conversions import (
+from pyleecan.Functions_pydantic.SciDataTool.conversions import (
     convert,
     get_unit_derivate,
     get_unit_integrate,
@@ -27,27 +35,27 @@ from ...Functions_pydantic.SciDataTool.conversions import (
     to_dBA,
     to_noct,
 )
-from ...Functions_pydantic.SciDataTool.conversions import convert as convert_unit
-from ...Functions_pydantic.SciDataTool.derivation_integration import (
+from pyleecan.Functions_pydantic.SciDataTool.conversions import convert as convert_unit
+from pyleecan.Functions_pydantic.SciDataTool.derivation_integration import (
     antiderivate,
     derivate,
     integrate,
     integrate_local,
     integrate_local_pattern,
 )
-from ...Functions_pydantic.SciDataTool.fft_functions import comp_fftn, comp_ifftn
-from ...Functions_pydantic.SciDataTool.filter_spectral_leakage import (
+from pyleecan.Functions_pydantic.SciDataTool.fft_functions import comp_fftn, comp_ifftn
+from pyleecan.Functions_pydantic.SciDataTool.filter_spectral_leakage import (
     filter_spectral_leakage as filter_spectral_leakage_fct,
 )
-from ...Functions_pydantic.SciDataTool.fix_axes_order import fix_axes_order
-from ...Functions_pydantic.SciDataTool.interpolations import (
+from pyleecan.Functions_pydantic.SciDataTool.fix_axes_order import fix_axes_order
+from pyleecan.Functions_pydantic.SciDataTool.interpolations import (
     get_common_base,
     get_interpolation,
     get_interpolation_step,
 )
-from ...Functions_pydantic.SciDataTool.omp import comp_undersampled_axe, omp
-from ...Functions_pydantic.SciDataTool.parser import read_input_strings
-from ...Functions_pydantic.SciDataTool.Plot import (
+from pyleecan.Functions_pydantic.SciDataTool.omp import comp_undersampled_axe, omp
+from pyleecan.Functions_pydantic.SciDataTool.parser import read_input_strings
+from pyleecan.Functions_pydantic.SciDataTool.Plot import (
     COLORS,
     PARAM_2D,
     PARAM_3D,
@@ -57,30 +65,25 @@ from ...Functions_pydantic.SciDataTool.Plot import (
     norm_dict,
     unit_dict,
 )
-from ...Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
-from ...Functions_pydantic.SciDataTool.Plot.plot_3d import plot_3D
-from ...Functions_pydantic.SciDataTool.Plot.plot_4d import plot_4D
-from ...Functions_pydantic.SciDataTool.sum_mean import (
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_3d import plot_3D
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_4d import plot_4D
+from pyleecan.Functions_pydantic.SciDataTool.sum_mean import (
     my_mean,
     my_sum,
     root_mean_square,
     root_sum_square,
 )
-from ...Functions_pydantic.SciDataTool.symmetries import rebuild_symmetries
-from ...Functions_pydantic.SciDataTool.symmetries import (
+from pyleecan.Functions_pydantic.SciDataTool.symmetries import rebuild_symmetries
+from pyleecan.Functions_pydantic.SciDataTool.symmetries import (
     rebuild_symmetries as rebuild_symmetries_fct,
 )
-from .._import import import_class
-from .._pyleecan_model import NDArray
-from .data import Data
-from .data_1d import Data1D
-from .norm_indices import NormIndices
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from .data import Data
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
 
 
 class DataND(Data):
@@ -787,15 +790,19 @@ class DataND(Data):
         """
 
         # Local import: avoids circular imports
-        from .data_linspace import DataLinspace
-        from .data_pattern import DataPattern
+        from pyleecan.Classes_pydantic.scidatatool.data_linspace import DataLinspace
+        from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
 
         if is_waveform:
             # Local import: avoids circular imports
-            from .data_time import DataTime as DataClass
+            from pyleecan.Classes_pydantic.scidatatool.data_time import (
+                DataTime as DataClass,
+            )
         else:
             # Local import: avoids circular imports
-            from .data_freq import DataFreq as DataClass
+            from pyleecan.Classes_pydantic.scidatatool.data_freq import (
+                DataFreq as DataClass,
+            )
 
         # Get axes list
         axes_list = self.get_axes()
@@ -1221,7 +1228,7 @@ class DataND(Data):
         if args == tuple():
             # Dynamic import to avoid loop
             # Local import: avoids circular imports
-            from .data_pattern import DataPattern
+            from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
 
             arg_list = []
             for axis in self.get_axes():
@@ -1476,8 +1483,8 @@ class DataND(Data):
         """
 
         # Local import: avoids circular imports
-        from .data_freq import DataFreq
-        from .data_pattern import DataPattern
+        from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+        from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
 
         if len(axes_list_filt) == 0 or len(arg_list) == 0:
             # Get fft along frequency axis (keep other axes)
@@ -2472,7 +2479,7 @@ class DataND(Data):
         """
 
         # Local import: avoids circular imports
-        from .data_pattern import DataPattern
+        from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
 
         # Extract arg_list it the function called from another script with *arg_list
         if len(arg_list) == 1 and type(arg_list[0]) == tuple:
@@ -3226,7 +3233,7 @@ class DataND(Data):
             frames displayed per second
         """
         # Local import: avoids circular imports
-        from .data_pattern import DataPattern
+        from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
 
         # Making sure that we have the right argument for a plot2D
         plot_options = param_dict.copy()
@@ -3427,7 +3434,7 @@ class DataND(Data):
         """
 
         # Local import: avoids circular imports
-        from .data_pattern import DataPattern
+        from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
 
         if len(arg_list) == 1 and type(arg_list[0]) == tuple:
             arg_list = arg_list[0]  # if called from another script with *arg_list
@@ -4069,7 +4076,7 @@ class DataND(Data):
         """
 
         # Local import: avoids circular imports
-        from .data_pattern import DataPattern
+        from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
 
         # Making sure that we have the right argument for a plot3D
         plot_options = param_dict.copy()

@@ -5,7 +5,7 @@ from typing import ClassVar
 
 import numpy as np
 
-from .normalization import Normalization
+from pyleecan.Classes_pydantic.scidatatool.normalization import Normalization
 
 
 class NormIndices(Normalization):

@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_PHoleM62 import Ui_PHoleM62
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM62.Ui_PHoleM62 import Ui_PHoleM62
 
 
 class Gen_PHoleM62(Ui_PHoleM62):

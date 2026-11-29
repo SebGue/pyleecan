@@ -3,7 +3,7 @@
 
 from typing import ClassVar
 
-from .lut import LUT
+from pyleecan.Classes_pydantic.output.lut import LUT
 
 
 class LUTslip(LUT):

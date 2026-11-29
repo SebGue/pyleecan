@@ -3,14 +3,14 @@ from os.path import isdir, join
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFileDialog, QListView, QMessageBox, QWidget
 
-from .....Classes_pydantic.machine.machine_srm import MachineSRM
-from .....Classes_pydantic.machine.machine_wrsm import MachineWRSM
-from .....Classes_pydantic.machine.winding import Winding
-from .....Classes_pydantic.machine.winding_ud import WindingUD
-from .....GUI_pydantic.Tools.log_error import log_error
-from .....Functions_pydantic.utils.init_fig import init_fig
-from .....GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI_pydantic.Dialog.DMachineSetup.SWinding.Gen_SWinding import Gen_SWinding
+from pyleecan.Classes_pydantic.machine.machine_srm import MachineSRM
+from pyleecan.Classes_pydantic.machine.machine_wrsm import MachineWRSM
+from pyleecan.Classes_pydantic.machine.winding import Winding
+from pyleecan.Classes_pydantic.machine.winding_ud import WindingUD
+from pyleecan.GUI_pydantic.Tools.log_error import log_error
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
+from pyleecan.GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWinding.Gen_SWinding import Gen_SWinding
 
 IDX_SINGLE_LAYER = 0
 IDX_DOUBLE_LAYER_RAD = 1

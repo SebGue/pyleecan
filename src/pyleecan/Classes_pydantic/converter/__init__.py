@@ -6,15 +6,15 @@ cycles: ``from pyleecan.Classes_pydantic.converter import Convert``.
 
 from typing import TYPE_CHECKING
 
-from ...classes_common.lazy_classes import lazy_classes
+from pyleecan.classes_common.lazy_classes import lazy_classes
 
 if TYPE_CHECKING:
-    from .convert import Convert as Convert
-    from .convert_mc import ConvertMC as ConvertMC
-    from .rule import Rule as Rule
-    from .rule_complex import RuleComplex as RuleComplex
-    from .rule_equation import RuleEquation as RuleEquation
-    from .rule_simple import RuleSimple as RuleSimple
+    from pyleecan.Classes_pydantic.converter.convert import Convert as Convert
+    from pyleecan.Classes_pydantic.converter.convert_mc import ConvertMC as ConvertMC
+    from pyleecan.Classes_pydantic.converter.rule import Rule as Rule
+    from pyleecan.Classes_pydantic.converter.rule_complex import RuleComplex as RuleComplex
+    from pyleecan.Classes_pydantic.converter.rule_equation import RuleEquation as RuleEquation
+    from pyleecan.Classes_pydantic.converter.rule_simple import RuleSimple as RuleSimple
 
 __all__ = [
     "Convert",

@@ -6,10 +6,10 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from scipy import linalg
 
-from .eec import EEC
+from pyleecan.Classes_pydantic.electrical.eec import EEC
 
 if TYPE_CHECKING:
-    from ..output.output import Output
+    from pyleecan.Classes_pydantic.output.output import Output
 
 
 class EEC_LSRPM(EEC):

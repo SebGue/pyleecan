@@ -3,8 +3,8 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 if TYPE_CHECKING:
-    from ....Classes_pydantic.converter.rule_complex import RuleComplex
-    from ....Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.converter.rule_complex import RuleComplex
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 def other_to_P(
@@ -42,7 +42,7 @@ def other_to_P(
     slot_width = (Rbo - H1) * np.sin(W1 / 2)
     from typing import cast
 
-    from ....Classes_pydantic.slot.slot_m12 import SlotM12
+    from pyleecan.Classes_pydantic.slot.slot_m12 import SlotM12
 
     # Typing only: the rule also converts slots of other classes having
     # the same fields (the SlotM12 rule on a SlotM15)

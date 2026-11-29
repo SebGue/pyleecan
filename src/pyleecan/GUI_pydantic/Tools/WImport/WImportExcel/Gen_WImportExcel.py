@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_WImportExcel import Ui_WImportExcel
+from pyleecan.GUI_pydantic.Tools.WImport.WImportExcel.Ui_WImportExcel import Ui_WImportExcel
 
 
 class Gen_WImportExcel(Ui_WImportExcel):

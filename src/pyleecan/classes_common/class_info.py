@@ -27,8 +27,8 @@ import numpy as np
 from annotated_types import Ge, Le
 from pydantic_core import PydanticUndefined
 
-from .base import PyleecanBase, is_generated_class
-from .class_lookup import ClassLookup, class_module_name
+from pyleecan.classes_common.base import PyleecanBase, is_generated_class
+from pyleecan.classes_common.class_lookup import ClassLookup, class_module_name
 
 BASE_TYPES = (bool, complex, float, int, str)
 """Python types reported by their plain name"""

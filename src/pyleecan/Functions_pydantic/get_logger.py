@@ -1,8 +1,8 @@
 from logging import getLogger
 from warnings import warn
 
-from ..classes_common.parents import container_or_parent
-from ..loggers import DEFAULT_LOG_NAME
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.loggers import DEFAULT_LOG_NAME
 
 
 def get_logger(obj):
@@ -26,7 +26,9 @@ def get_logger(obj):
     )
     if hasattr(obj, "logger_name"):  # Object logger
         return getLogger(obj.logger_name)
-    elif (parent := container_or_parent(obj, None, "parent")) is not None:  # Parent logger
+    elif (
+        parent := container_or_parent(obj, None, "parent")
+    ) is not None:  # Parent logger
         return parent.get_logger()
     else:  # Default logger
         return getLogger(DEFAULT_LOG_NAME)

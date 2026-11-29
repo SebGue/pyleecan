@@ -5,20 +5,20 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
 
-from ...classes_common.errors import FieldMissingError
-from ..mesh.mesh_mat import MeshMat
-from ..mesh.mesh_solution import MeshSolution
-from ..mesh.solution_vector import SolutionVector
-from ..scidatatool.data_1d import Data1D
-from ..scidatatool.data_time import DataTime
-from ..scidatatool.vector_field import VectorField
-from .force import Force
+from pyleecan.classes_common.errors import FieldMissingError
+from pyleecan.Classes_pydantic.force.force import Force
+from pyleecan.Classes_pydantic.mesh.mesh_mat import MeshMat
+from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
+from pyleecan.Classes_pydantic.mesh.solution_vector import SolutionVector
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
+from pyleecan.Classes_pydantic.scidatatool.vector_field import VectorField
 
 if TYPE_CHECKING:
-    from ..mesh.mesh_mat import MeshMat
-    from ..output.output import Output
-    from ..scidatatool.data import Data
-    from ..scidatatool.data_nd import DataND
+    from pyleecan.Classes_pydantic.mesh.mesh_mat import MeshMat
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
+    from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
 
 
 class ForceTensor(Force):

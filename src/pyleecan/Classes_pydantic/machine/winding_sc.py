@@ -5,13 +5,13 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
-from ...classes_common.errors import WindingError, WindingT10DefQsError
-from ...classes_common.parents import container_or_parent
-from .lamination import Lamination
-from .winding import Winding
+from pyleecan.classes_common.errors import WindingError, WindingT10DefQsError
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.machine.winding import Winding
 
 if TYPE_CHECKING:
-    from .lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
 
 class WindingSC(Winding):

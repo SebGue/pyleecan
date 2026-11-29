@@ -7,8 +7,8 @@ from typing import ClassVar
 import numpy as np
 from scipy.io import loadmat
 
-from ...classes_common.errors import MatFileError
-from .import_matrix import ImportMatrix
+from pyleecan.classes_common.errors import MatFileError
+from pyleecan.Classes_pydantic.import_data.import_matrix import ImportMatrix
 
 
 class ImportMatlab(ImportMatrix):

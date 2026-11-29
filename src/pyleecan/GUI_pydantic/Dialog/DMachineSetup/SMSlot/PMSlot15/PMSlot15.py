@@ -3,10 +3,10 @@ from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_pydantic.slot.slot_m15 import SlotM15
-from ......GUI_pydantic import gui_option
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot15.Gen_PMSlot15 import Gen_PMSlot15
-from ......classes_common.errors import SlotCheckError
+from pyleecan.Classes_pydantic.slot.slot_m15 import SlotM15
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot15.Gen_PMSlot15 import Gen_PMSlot15
+from pyleecan.classes_common.errors import SlotCheckError
 
 translate = PySide6.QtCore.QCoreApplication.translate
 

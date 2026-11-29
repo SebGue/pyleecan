@@ -5,7 +5,7 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
 
 
 class Unit(LegacyModel):

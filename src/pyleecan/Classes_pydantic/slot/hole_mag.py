@@ -3,11 +3,11 @@
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from ...classes_common.parents import container_or_parent
-from .hole import Hole
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.slot.hole import Hole
 
 if TYPE_CHECKING:
-    from ..machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
 
 class HoleMag(Hole):

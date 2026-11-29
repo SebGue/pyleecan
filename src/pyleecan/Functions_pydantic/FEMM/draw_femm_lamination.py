@@ -5,7 +5,7 @@ from warnings import warn
 
 def draw_FEMM_lamination(*args, **kwargs):
     """Deprecated: use femm_pyleecan.draw_FEMM_lamination"""
-    from .femm_pyleecan import femm_pyleecan
+    from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
     warn(
         "draw_FEMM_lamination is deprecated, use femm_pyleecan.draw_FEMM_lamination (removed in Phase 2)",

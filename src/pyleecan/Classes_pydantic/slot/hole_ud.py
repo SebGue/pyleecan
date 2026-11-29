@@ -6,15 +6,15 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import SlotCheckError
-from ...classes_common.parents import container_or_parent
-from ...Functions_pydantic.utils.labels import HOLEM_LAB, HOLEV_LAB, LAM_LAB
-from ..geometry.surface import Surface
-from ..machine.magnet import Magnet
-from .hole_mag import HoleMag
+from pyleecan.classes_common.errors import SlotCheckError
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.geometry.surface import Surface
+from pyleecan.Classes_pydantic.machine.magnet import Magnet
+from pyleecan.Classes_pydantic.slot.hole_mag import HoleMag
+from pyleecan.Functions_pydantic.utils.labels import HOLEM_LAB, HOLEV_LAB, LAM_LAB
 
 if TYPE_CHECKING:
-    from ..machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
 
 class HoleUD(HoleMag):

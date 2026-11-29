@@ -5,8 +5,8 @@ from typing import Any, ClassVar
 
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
-from .._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
 
 
 class OutGeoLam(LegacyModel):

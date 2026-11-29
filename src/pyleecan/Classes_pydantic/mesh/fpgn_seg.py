@@ -5,7 +5,7 @@ from typing import ClassVar
 
 import numpy as np
 
-from .gauss_point import GaussPoint
+from pyleecan.Classes_pydantic.mesh.gauss_point import GaussPoint
 
 
 class FPGNSeg(GaussPoint):

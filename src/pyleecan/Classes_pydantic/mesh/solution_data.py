@@ -5,17 +5,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
 
-from ...classes_common.logger_context import get_logger
-from ..scidatatool.data_1d import Data1D
-from ..scidatatool.data_freq import DataFreq
-from ..scidatatool.data_nd import DataND
-from ..scidatatool.data_time import DataTime
-from .solution import Solution
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic.mesh.solution import Solution
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
 
 if TYPE_CHECKING:
     import numpy as np
 
-    from .solution_mat import SolutionMat
+    from pyleecan.Classes_pydantic.mesh.solution_mat import SolutionMat
 
 
 class SolutionData(Solution):

@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 if TYPE_CHECKING:
-    from ...Classes_pydantic.geometry.line import Line
+    from pyleecan.Classes_pydantic.geometry.line import Line
 
 
 def inter_line_circle(Z1: complex, Z2: complex, R: float, Zc: complex = 0) -> list:

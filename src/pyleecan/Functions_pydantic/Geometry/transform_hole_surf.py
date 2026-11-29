@@ -5,7 +5,7 @@ from warnings import warn
 
 def transform_hole_surf(*args, **kwargs):
     """Deprecated: use Hole.transform_hole_surf"""
-    from ...Classes_pydantic.slot.hole import Hole
+    from pyleecan.Classes_pydantic.slot.hole import Hole
 
     warn(
         "transform_hole_surf is deprecated, use Hole.transform_hole_surf (removed in Phase 2)",

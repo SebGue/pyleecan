@@ -4,9 +4,9 @@ from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_pydantic.machine.bore_flower import BoreFlower
-from ......GUI_pydantic import gui_option
-from ......GUI_pydantic.Dialog.DMachineSetup.DBore.PBoreFlower.Gen_PBoreFlower import Gen_PBoreFlower
+from pyleecan.Classes_pydantic.machine.bore_flower import BoreFlower
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DBore.PBoreFlower.Gen_PBoreFlower import Gen_PBoreFlower
 
 translate = PySide6.QtCore.QCoreApplication.translate
 

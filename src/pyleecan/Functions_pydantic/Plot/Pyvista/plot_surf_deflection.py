@@ -2,12 +2,14 @@
 
 from warnings import warn
 
-from .pv_plotter_pyleecan import COLOR_MAP  # noqa: F401
+from pyleecan.Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import COLOR_MAP  # noqa: F401
 
 
 def plot_surf_deflection(*args, **kwargs):
     """Deprecated: use pv_plotter_pyleecan.plot_surf_deflection"""
-    from .pv_plotter_pyleecan import pv_plotter_pyleecan
+    from pyleecan.Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import (
+        pv_plotter_pyleecan,
+    )
 
     warn(
         "plot_surf_deflection is deprecated, use pv_plotter_pyleecan.plot_surf_deflection (removed in Phase 2)",

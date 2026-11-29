@@ -7,9 +7,9 @@ import numpy as np
 from matplotlib.patches import Polygon
 from pydantic import Field
 
-from ...classes_common.errors import TrapezeError
-from .segment import Segment
-from .surface import Surface
+from pyleecan.classes_common.errors import TrapezeError
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surface import Surface
 
 
 class Trapeze(Surface):

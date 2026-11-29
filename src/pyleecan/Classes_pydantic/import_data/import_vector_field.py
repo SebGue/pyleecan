@@ -5,12 +5,12 @@ from typing import TYPE_CHECKING, ClassVar
 
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
-from ..scidatatool.vector_field import VectorField
-from .import_data import ImportData
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.import_data.import_data import ImportData
+from pyleecan.Classes_pydantic.scidatatool.vector_field import VectorField
 
 if TYPE_CHECKING:
-    from ..scidatatool.data_nd import DataND
+    from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
 
 
 class ImportVectorField(LegacyModel):

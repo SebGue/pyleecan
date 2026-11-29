@@ -3,7 +3,7 @@
 
 from typing import Any, ClassVar
 
-from .out_internal import OutInternal
+from pyleecan.Classes_pydantic.output.out_internal import OutInternal
 
 
 class OutMagElmer(OutInternal):

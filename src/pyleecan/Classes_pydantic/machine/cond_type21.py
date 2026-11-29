@@ -6,15 +6,15 @@ from typing import TYPE_CHECKING, ClassVar
 from matplotlib.patches import Patch, Rectangle
 from pydantic import Field
 
-from ...Functions_pydantic.utils.init_fig import init_fig
-from .conductor import Conductor
+from pyleecan.Classes_pydantic.machine.conductor import Conductor
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from .lamination import Lamination
-    from .winding import Winding
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.winding import Winding
 
 
 class CondType21(Conductor):

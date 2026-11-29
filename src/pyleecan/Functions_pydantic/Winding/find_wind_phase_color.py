@@ -5,7 +5,7 @@ from warnings import warn
 
 def find_wind_phase_color(*args, **kwargs):
     """Deprecated: use Winding.find_wind_phase_color"""
-    from ...Classes_pydantic.machine.winding import Winding
+    from pyleecan.Classes_pydantic.machine.winding import Winding
 
     warn(
         "find_wind_phase_color is deprecated, use Winding.find_wind_phase_color (removed in Phase 2)",
@@ -17,7 +17,7 @@ def find_wind_phase_color(*args, **kwargs):
 
 def get_phase_id(*args, **kwargs):
     """Deprecated: use Winding.get_phase_id"""
-    from ...Classes_pydantic.machine.winding import Winding
+    from pyleecan.Classes_pydantic.machine.winding import Winding
 
     warn(
         "get_phase_id is deprecated, use Winding.get_phase_id (removed in Phase 2)",

@@ -1,8 +1,8 @@
 """Retrocompatibility of the pyleecan files with the classes of this backend
 (shared implementation: classes_common.retrocompatibility)."""
 
-from ...classes_common import retrocompatibility as _common
-from ...classes_common.retrocompatibility import (
+from pyleecan.classes_common import retrocompatibility as _common
+from pyleecan.classes_common.retrocompatibility import (
     NORMALIZATION_CLASS_NAMES,
     OBJECT_VERSION_DICT,
     OP_MAT_VERSION,
@@ -34,7 +34,7 @@ from ...classes_common.retrocompatibility import (
     move_yoke_notch,
     rename_varparam,
 )
-from ...Classes_pydantic._import import import_class
+from pyleecan.Classes_pydantic._import import import_class
 
 
 def convert_init_dict(init_dict):

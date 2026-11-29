@@ -2,11 +2,11 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from .....Classes_pydantic.machine.machine_srm import MachineSRM
-from .....Classes_pydantic.machine.machine_wrsm import MachineWRSM
-from .....Classes_pydantic.machine.winding import Winding
-from .....definitions import PACKAGE_NAME
-from .....GUI_pydantic.Dialog.DMachineSetup.SMachineType.Gen_SMachineType import Gen_SMachineType
+from pyleecan.Classes_pydantic.machine.machine_srm import MachineSRM
+from pyleecan.Classes_pydantic.machine.machine_wrsm import MachineWRSM
+from pyleecan.Classes_pydantic.machine.winding import Winding
+from pyleecan.definitions import PACKAGE_NAME
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMachineType.Gen_SMachineType import Gen_SMachineType
 
 
 class SMachineType(Gen_SMachineType, QWidget):

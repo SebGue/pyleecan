@@ -1,7 +1,7 @@
 import numpy as np
 import scipy.integrate as scp_int
 
-from ...classes_common.errors import AxisError
+from pyleecan.classes_common.errors import AxisError
 
 
 def antiderivate(

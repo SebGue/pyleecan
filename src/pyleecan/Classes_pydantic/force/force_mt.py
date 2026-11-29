@@ -5,12 +5,12 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
-from ...classes_common.errors import FieldMissingError, NotImplementedYetError
-from .force import Force
+from pyleecan.classes_common.errors import FieldMissingError, NotImplementedYetError
+from pyleecan.Classes_pydantic.force.force import Force
 
 if TYPE_CHECKING:
-    from ..output.output import Output
-    from ..scidatatool.data import Data
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
 
 
 class ForceMT(Force):

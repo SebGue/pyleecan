@@ -5,7 +5,7 @@ from warnings import warn
 
 def update_FEMM_simulation(*args, **kwargs):
     """Deprecated: use femm_pyleecan.update_FEMM_simulation"""
-    from .femm_pyleecan import femm_pyleecan
+    from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
     warn(
         "update_FEMM_simulation is deprecated, use femm_pyleecan.update_FEMM_simulation (removed in Phase 2)",

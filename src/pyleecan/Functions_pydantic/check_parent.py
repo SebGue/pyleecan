@@ -3,7 +3,7 @@ read with classes_common.parents.container_or_parent (removed in Phase 2)."""
 
 from warnings import warn
 
-from ..classes_common.parents import container_or_parent
+from pyleecan.classes_common.parents import container_or_parent
 
 
 def check_parent(obj, Nparent: int) -> bool:

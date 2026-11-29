@@ -6,8 +6,8 @@ from typing import Any, ClassVar
 
 from pydantic import Field
 
-from ...classes_common.errors import ElmerSectionError
-from .elmer import Elmer
+from pyleecan.classes_common.errors import ElmerSectionError
+from pyleecan.Classes_pydantic.elmer.elmer import Elmer
 
 
 class Section(Elmer):

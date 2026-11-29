@@ -7,17 +7,23 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import (
+from pyleecan.classes_common.errors import (
     ParentMissingError,
     S52R_H12CheckError,
     S52R_NoneError,
     S52R_R0CheckError,
     S52R_widthCheckError,
 )
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from ...definitions import config_dict
-from ...Functions_pydantic.Plot import (
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.machine.magnet import Magnet
+from pyleecan.Classes_pydantic.slot.hole_mag import HoleMag
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.Plot import (
     ARROW_COLOR,
     ARROW_WIDTH,
     MAIN_LINE_COLOR,
@@ -28,20 +34,14 @@ from ...Functions_pydantic.Plot import (
     TEXT_BOX,
     plot_quote,
 )
-from ...Functions_pydantic.utils.labels import HOLEM_LAB
-from ..geometry.arc1 import Arc1
-from ..geometry.segment import Segment
-from ..geometry.surf_line import SurfLine
-from ..machine.lam_hole import LamHole
-from ..machine.magnet import Magnet
-from .hole_mag import HoleMag
+from pyleecan.Functions_pydantic.utils.labels import HOLEM_LAB
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ..geometry.line import Line
-    from ..machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.geometry.line import Line
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
 
 class HoleM52R(HoleMag):

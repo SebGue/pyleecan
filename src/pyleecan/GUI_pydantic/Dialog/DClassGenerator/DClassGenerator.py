@@ -18,12 +18,12 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ....definitions import DOC_DIR, MAIN_DIR
-from ....Generator.read_fct import read_all, read_file
-from ....Generator.run_generate_classes import run_generate_classes
-from ....Generator.write_fct import MATCH_CONST_DICT, MATCH_META_DICT, MATCH_PROP_DICT, write_file
-from ...Resources import pixmap_dict
-from .Ui_DClassGenerator import Ui_DClassGenerator
+from pyleecan.definitions import DOC_DIR, MAIN_DIR
+from pyleecan.Generator.read_fct import read_all, read_file
+from pyleecan.Generator.run_generate_classes import run_generate_classes
+from pyleecan.Generator.write_fct import MATCH_CONST_DICT, MATCH_META_DICT, MATCH_PROP_DICT, write_file
+from pyleecan.GUI_pydantic.Resources import pixmap_dict
+from pyleecan.GUI_pydantic.Dialog.DClassGenerator.Ui_DClassGenerator import Ui_DClassGenerator
 
 
 class DClassGenerator(Ui_DClassGenerator, QWidget):

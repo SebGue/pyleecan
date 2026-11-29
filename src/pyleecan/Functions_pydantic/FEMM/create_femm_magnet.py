@@ -5,7 +5,7 @@ from warnings import warn
 
 def create_FEMM_magnet(*args, **kwargs):
     """Deprecated: use femm_pyleecan.create_FEMM_magnet"""
-    from .femm_pyleecan import femm_pyleecan
+    from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
     warn(
         "create_FEMM_magnet is deprecated, use femm_pyleecan.create_FEMM_magnet (removed in Phase 2)",

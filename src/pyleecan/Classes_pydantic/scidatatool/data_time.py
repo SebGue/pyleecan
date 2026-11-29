@@ -7,20 +7,26 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
-from ...classes_common.errors import AxisError
-from ...Functions_pydantic.SciDataTool.dqh_transformation import dqh2n as dqh2n_fct
-from ...Functions_pydantic.SciDataTool.dqh_transformation import get_phase_dir_DataTime
-from ...Functions_pydantic.SciDataTool.dqh_transformation import n2dqh as n2dqh_fct
-from ...Functions_pydantic.Winding.gen_phase_list import gen_name
-from .data import Data
-from .data_1d import Data1D
-from .data_nd import DataND
-from .normalization import Normalization
+from pyleecan.classes_common.errors import AxisError
+from pyleecan.Classes_pydantic.scidatatool.data import Data
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
+from pyleecan.Classes_pydantic.scidatatool.normalization import Normalization
+from pyleecan.Functions_pydantic.SciDataTool.dqh_transformation import (
+    dqh2n as dqh2n_fct,
+)
+from pyleecan.Functions_pydantic.SciDataTool.dqh_transformation import (
+    get_phase_dir_DataTime,
+)
+from pyleecan.Functions_pydantic.SciDataTool.dqh_transformation import (
+    n2dqh as n2dqh_fct,
+)
+from pyleecan.Functions_pydantic.Winding.gen_phase_list import gen_name
 
 if TYPE_CHECKING:
-    from .data import Data
-    from .data_freq import DataFreq
-    from .normalization import Normalization
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
+    from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+    from pyleecan.Classes_pydantic.scidatatool.normalization import Normalization
 
 
 class DataTime(DataND):
@@ -46,8 +52,8 @@ class DataTime(DataND):
         """
 
         # Local import: avoids circular imports
-        from .data_freq import DataFreq
-        from .data_pattern import DataPattern
+        from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+        from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
 
         axes_str = []
         for i, axis in enumerate(self.axes):
@@ -125,7 +131,7 @@ class DataTime(DataND):
         """
 
         # Local import: avoids circular imports
-        from .data_dual import DataDual
+        from pyleecan.Classes_pydantic.scidatatool.data_dual import DataDual
 
         # Fill DataDual object with time/space data
         datadual = DataDual(

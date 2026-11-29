@@ -5,7 +5,7 @@ from warnings import warn
 
 def comp_cond_function(*args, **kwargs):
     """Deprecated: use Conductor.comp_cond_function"""
-    from ...Classes_pydantic.machine.conductor import Conductor
+    from pyleecan.Classes_pydantic.machine.conductor import Conductor
 
     warn(
         "comp_cond_function is deprecated, use Conductor.comp_cond_function (removed in Phase 2)",

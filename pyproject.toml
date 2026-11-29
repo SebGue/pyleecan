@@ -68,3 +68,17 @@ optimization = [
     "pymoo>=0.6.2",
     "smt>=2.15.0",
 ]
+
+[tool.ruff.lint]
+extend-select = ["TID252"]  # Absolute imports (Phase 2 Step 2)
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.per-file-ignores]
+# Vendored code: self-contained. The others: deleted or rewritten at the switch
+"src/pyleecan/_vendor/**" = ["TID252"]
+"src/pyleecan/{Classes,Methods,Functions,GUI,Generator,Methods_new}/**" = ["TID252"]
+"src/pyleecan/{__init__,__main__,definitions,run_GUI}.py" = ["TID252"]
+"Tests/**" = ["TID252"]
+"Tutorials/**" = ["TID252"]

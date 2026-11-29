@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_PMSlot16 import Ui_PMSlot16
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot16.Ui_PMSlot16 import Ui_PMSlot16
 
 
 class Gen_PMSlot16(Ui_PMSlot16):

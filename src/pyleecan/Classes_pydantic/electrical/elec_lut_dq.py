@@ -6,20 +6,20 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import InputError
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from ..output.lut_dq import LUTdq
-from ..output.out_loss import OutLoss
-from ..output.out_loss_model import OutLossModel
-from ..simulation.simulation import Simulation
-from .eec_pmsm import EEC_PMSM
-from .electrical import Electrical
+from pyleecan.classes_common.errors import InputError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.electrical.eec_pmsm import EEC_PMSM
+from pyleecan.Classes_pydantic.electrical.electrical import Electrical
+from pyleecan.Classes_pydantic.output.lut_dq import LUTdq
+from pyleecan.Classes_pydantic.output.out_loss import OutLoss
+from pyleecan.Classes_pydantic.output.out_loss_model import OutLossModel
+from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 if TYPE_CHECKING:
-    from ..output.lut_dq import LUTdq
-    from ..output.output import Output
-    from ..simulation.simulation import Simulation
+    from pyleecan.Classes_pydantic.output.lut_dq import LUTdq
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 
 class ElecLUTdq(Electrical):

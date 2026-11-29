@@ -2,7 +2,7 @@
 
 from warnings import warn
 
-from .utils.init_environment import (
+from pyleecan.Functions_pydantic.utils.init_environment import (
     REPLACE_ATTEMPTS,
     REPLACE_DELAY,
     get_config_dict,

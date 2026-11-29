@@ -6,20 +6,20 @@ cycles: ``from pyleecan.Classes_pydantic.optimization import OptiBayesAlg``.
 
 from typing import TYPE_CHECKING
 
-from ...classes_common.lazy_classes import lazy_classes
+from pyleecan.classes_common.lazy_classes import lazy_classes
 
 if TYPE_CHECKING:
-    from .opti_bayes_alg import OptiBayesAlg as OptiBayesAlg
-    from .opti_bayes_alg_smoot import OptiBayesAlgSmoot as OptiBayesAlgSmoot
-    from .opti_constraint import OptiConstraint as OptiConstraint
-    from .opti_design_var import OptiDesignVar as OptiDesignVar
-    from .opti_design_var_interval import OptiDesignVarInterval as OptiDesignVarInterval
-    from .opti_design_var_set import OptiDesignVarSet as OptiDesignVarSet
-    from .opti_gen_alg import OptiGenAlg as OptiGenAlg
-    from .opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap as OptiGenAlgNsga2Deap
-    from .opti_objective import OptiObjective as OptiObjective
-    from .opti_problem import OptiProblem as OptiProblem
-    from .opti_solver import OptiSolver as OptiSolver
+    from pyleecan.Classes_pydantic.optimization.opti_bayes_alg import OptiBayesAlg as OptiBayesAlg
+    from pyleecan.Classes_pydantic.optimization.opti_bayes_alg_smoot import OptiBayesAlgSmoot as OptiBayesAlgSmoot
+    from pyleecan.Classes_pydantic.optimization.opti_constraint import OptiConstraint as OptiConstraint
+    from pyleecan.Classes_pydantic.optimization.opti_design_var import OptiDesignVar as OptiDesignVar
+    from pyleecan.Classes_pydantic.optimization.opti_design_var_interval import OptiDesignVarInterval as OptiDesignVarInterval
+    from pyleecan.Classes_pydantic.optimization.opti_design_var_set import OptiDesignVarSet as OptiDesignVarSet
+    from pyleecan.Classes_pydantic.optimization.opti_gen_alg import OptiGenAlg as OptiGenAlg
+    from pyleecan.Classes_pydantic.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap as OptiGenAlgNsga2Deap
+    from pyleecan.Classes_pydantic.optimization.opti_objective import OptiObjective as OptiObjective
+    from pyleecan.Classes_pydantic.optimization.opti_problem import OptiProblem as OptiProblem
+    from pyleecan.Classes_pydantic.optimization.opti_solver import OptiSolver as OptiSolver
 
 __all__ = [
     "OptiBayesAlg",

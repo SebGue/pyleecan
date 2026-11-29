@@ -3,7 +3,7 @@
 
 from typing import TYPE_CHECKING, ClassVar
 
-from .ref_element import RefElement
+from pyleecan.Classes_pydantic.mesh.ref_element import RefElement
 
 if TYPE_CHECKING:
     import numpy as np

@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_PWSlot62 import Ui_PWSlot62
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWPole.PWSlot62.Ui_PWSlot62 import Ui_PWSlot62
 
 
 class Gen_PWSlot62(Ui_PWSlot62):

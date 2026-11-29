@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Signal, Qt
 
-from .WTableParameterModel import WTableParameterModel
+from pyleecan.GUI_pydantic.Tools.WTableParameterEdit.WTableParameterModel import WTableParameterModel
 
 # TODO change to QTableWidget to enable Excel like editing ???
 #      see. https://pohlondrej.com/qtableview-excel-like-editing/

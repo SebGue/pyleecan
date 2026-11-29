@@ -5,12 +5,12 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
-from .mat_economical import MatEconomical
-from .mat_electrical import MatElectrical
-from .mat_ht import MatHT
-from .mat_magnetics import MatMagnetics
-from .mat_structural import MatStructural
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.material.mat_economical import MatEconomical
+from pyleecan.Classes_pydantic.material.mat_electrical import MatElectrical
+from pyleecan.Classes_pydantic.material.mat_ht import MatHT
+from pyleecan.Classes_pydantic.material.mat_magnetics import MatMagnetics
+from pyleecan.Classes_pydantic.material.mat_structural import MatStructural
 
 
 class Material(LegacyModel):

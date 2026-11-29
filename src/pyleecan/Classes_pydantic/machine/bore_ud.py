@@ -5,11 +5,11 @@ from typing import TYPE_CHECKING, ClassVar
 
 from pydantic import Field
 
-from ..geometry.line import Line
-from .bore import Bore
+from pyleecan.Classes_pydantic.geometry.line import Line
+from pyleecan.Classes_pydantic.machine.bore import Bore
 
 if TYPE_CHECKING:
-    from .lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
 
 class BoreUD(Bore):

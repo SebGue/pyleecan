@@ -1,7 +1,7 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 
-from .MPLCanvas import MPLCanvas
+from pyleecan.GUI_pydantic.Tools.MPLCanvas import MPLCanvas
 
 from matplotlib.backends.backend_qt5agg import NavigationToolbar2QT
 

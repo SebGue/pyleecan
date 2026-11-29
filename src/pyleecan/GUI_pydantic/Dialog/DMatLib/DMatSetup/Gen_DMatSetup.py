@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_DMatSetup import Ui_DMatSetup
+from pyleecan.GUI_pydantic.Dialog.DMatLib.DMatSetup.Ui_DMatSetup import Ui_DMatSetup
 
 
 class Gen_DMatSetup(Ui_DMatSetup):

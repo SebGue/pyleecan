@@ -3,13 +3,13 @@
 
 from typing import TYPE_CHECKING, ClassVar
 
-from .._pyleecan_model import NDArray
-from .data import Data
-from .data_nd import DataND
-from .data_time import DataTime
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.scidatatool.data import Data
+from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
 
 if TYPE_CHECKING:
-    from .data_time import DataTime
+    from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
 
 
 class DataDual(DataND):

@@ -7,18 +7,18 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Patch
 
-from ...classes_common.parents import container_or_parent
-from ...Functions_pydantic.utils.init_fig import init_fig
-from ...Functions_pydantic.utils.labels import MAG_LAB, decode_label
-from .._pyleecan_model import NDArray
-from .lam_slot import LamSlot
-from .machine import Machine
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.machine.machine import Machine
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
+from pyleecan.Functions_pydantic.utils.labels import MAG_LAB, decode_label
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from .machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class LamSlotM(LamSlot):

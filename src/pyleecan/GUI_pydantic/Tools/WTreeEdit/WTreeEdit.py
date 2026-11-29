@@ -5,18 +5,18 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QLabel, QSplitter, QStatusBar, QTreeView, QWidget
 from PySide6.QtWidgets import QVBoxLayout, QSizePolicy
 
-from ....Classes_pydantic._class_info import ClassInfo
+from pyleecan.Classes_pydantic._class_info import ClassInfo
 
 # from ....definitions import config_dict
 # from ....GUI.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
 # from ...Dialog.DMatLib.DMatLib import DMatLib
 # from ...Dialog.DMatLib.MatLib import MatLib
 
-from ..WTableParameterEdit.WTableParameterEdit import WTableParameterEdit
-from ..WTableData.WTableData import WTableData
-from .TreeEditContextMenu import TreeEditContextMenu
-from .TreeEditModel import TreeEditModel
-from ..WMeshSolution.WMeshSolution import WMeshSolution
+from pyleecan.GUI_pydantic.Tools.WTableParameterEdit.WTableParameterEdit import WTableParameterEdit
+from pyleecan.GUI_pydantic.Tools.WTableData.WTableData import WTableData
+from pyleecan.GUI_pydantic.Tools.WTreeEdit.TreeEditContextMenu import TreeEditContextMenu
+from pyleecan.GUI_pydantic.Tools.WTreeEdit.TreeEditModel import TreeEditModel
+from pyleecan.GUI_pydantic.Tools.WMeshSolution.WMeshSolution import WMeshSolution
 
 # from ....Functions.Save.save_json import JSON_SETTINGS
 

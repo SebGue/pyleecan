@@ -5,10 +5,10 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from sympy.solvers import solve
 
-from .rule import Rule
+from pyleecan.Classes_pydantic.converter.rule import Rule
 
 if TYPE_CHECKING:
-    from ..machine.machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class RuleEquation(Rule):

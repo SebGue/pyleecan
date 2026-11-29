@@ -5,7 +5,7 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from .model_bh import ModelBH
+from pyleecan.Classes_pydantic.material.model_bh import ModelBH
 
 
 class ModelBH_arctangent(ModelBH):

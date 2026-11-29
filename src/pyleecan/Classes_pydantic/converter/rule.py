@@ -3,10 +3,10 @@
 
 from typing import TYPE_CHECKING, ClassVar
 
-from .._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
 
 if TYPE_CHECKING:
-    from ..machine.machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class Rule(LegacyModel):

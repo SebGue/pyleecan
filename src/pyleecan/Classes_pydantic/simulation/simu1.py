@@ -3,18 +3,18 @@
 
 from typing import TYPE_CHECKING, ClassVar
 
-from ...classes_common.errors import InputError
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from ..electrical.electrical import Electrical
-from ..force.force import Force
-from ..loss.loss import Loss
-from ..magnetics.magnetics import Magnetics
-from ..structural.structural import Structural
-from .simulation import Simulation
+from pyleecan.classes_common.errors import InputError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.electrical.electrical import Electrical
+from pyleecan.Classes_pydantic.force.force import Force
+from pyleecan.Classes_pydantic.loss.loss import Loss
+from pyleecan.Classes_pydantic.magnetics.magnetics import Magnetics
+from pyleecan.Classes_pydantic.simulation.simulation import Simulation
+from pyleecan.Classes_pydantic.structural.structural import Structural
 
 if TYPE_CHECKING:
-    from ..output.output import Output
+    from pyleecan.Classes_pydantic.output.output import Output
 
 
 class Simu1(Simulation):

@@ -11,22 +11,26 @@ import numpy as np
 from pydantic import Field
 from scipy.io import savemat
 
-from ...classes_common.errors import DimError
-from ...classes_common.logger_context import get_logger
-from ...definitions import config_dict
-from ...Functions_pydantic.SciDataTool.conversions import cart2pol_points as cart2pol
-from ...Functions_pydantic.SciDataTool.conversions import pol2cart_points as pol2cart
-from .._legacy_model import LegacyModel
-from .element_mat import ElementMat
-from .mesh import Mesh
-from .mesh_mat import MeshMat
-from .mesh_vtk import MeshVTK
-from .node_mat import NodeMat
-from .solution import Solution
-from .solution_vector import SolutionVector
+from pyleecan.classes_common.errors import DimError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.mesh.element_mat import ElementMat
+from pyleecan.Classes_pydantic.mesh.mesh import Mesh
+from pyleecan.Classes_pydantic.mesh.mesh_mat import MeshMat
+from pyleecan.Classes_pydantic.mesh.mesh_vtk import MeshVTK
+from pyleecan.Classes_pydantic.mesh.node_mat import NodeMat
+from pyleecan.Classes_pydantic.mesh.solution import Solution
+from pyleecan.Classes_pydantic.mesh.solution_vector import SolutionVector
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.SciDataTool.conversions import (
+    cart2pol_points as cart2pol,
+)
+from pyleecan.Functions_pydantic.SciDataTool.conversions import (
+    pol2cart_points as pol2cart,
+)
 
 if TYPE_CHECKING:
-    from .mesh_solution import MeshSolution
+    from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
 
 
 class MeshSolution(LegacyModel):
@@ -1054,7 +1058,7 @@ class MeshSolution(LegacyModel):
 
         # Init figure
         # Local import: circular import with the class module
-        from ...Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import (
+        from pyleecan.Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import (
             pv_plotter_pyleecan,
         )
 
@@ -1227,7 +1231,7 @@ class MeshSolution(LegacyModel):
         """
         # Init figure
         # Local import: circular import with the class module
-        from ...Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import (
+        from pyleecan.Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import (
             pv_plotter_pyleecan,
         )
 
@@ -1415,7 +1419,7 @@ class MeshSolution(LegacyModel):
         """
         # Init figure
         # Local import: circular import with the class module
-        from ...Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import (
+        from pyleecan.Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import (
             pv_plotter_pyleecan,
         )
 
@@ -1561,7 +1565,7 @@ class MeshSolution(LegacyModel):
         """
 
         # Local import: circular import with the class module
-        from ...Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import (
+        from pyleecan.Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import (
             pv_plotter_pyleecan,
         )
 

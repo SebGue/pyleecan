@@ -2,11 +2,11 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from ....classes_common.errors import ConvertionError
+from pyleecan.classes_common.errors import ConvertionError
 
 if TYPE_CHECKING:
-    from ....Classes_pydantic.converter.rule_complex import RuleComplex
-    from ....Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.converter.rule_complex import RuleComplex
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 def other_to_P(

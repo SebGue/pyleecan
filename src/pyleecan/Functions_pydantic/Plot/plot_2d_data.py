@@ -1,13 +1,13 @@
 from typing import TYPE_CHECKING
 from warnings import warn
 
-from ...definitions import config_dict
+from pyleecan.definitions import config_dict
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ...Classes_pydantic.scidatatool.data import Data
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
 
 # Import values from config dict
 COLOR_LIST = config_dict["PLOT"]["COLOR_DICT"]["COLOR_LIST"]

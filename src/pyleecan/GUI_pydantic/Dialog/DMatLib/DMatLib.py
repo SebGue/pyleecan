@@ -6,10 +6,10 @@ from re import match
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from ....Classes_pydantic.material.material import Material
-from ....Functions_pydantic.load import LIB_KEY, MACH_KEY, PATH_KEY, load_machine_materials
-from ....GUI_pydantic.Dialog.DMatLib.Ui_DMatLib import Ui_DMatLib
-from ....loggers import GUI_LOG_NAME
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.Functions_pydantic.load import LIB_KEY, MACH_KEY, PATH_KEY, load_machine_materials
+from pyleecan.GUI_pydantic.Dialog.DMatLib.Ui_DMatLib import Ui_DMatLib
+from pyleecan.loggers import GUI_LOG_NAME
 
 
 class DMatLib(Ui_DMatLib, QDialog):

@@ -20,7 +20,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from logging import Logger, getLogger
 
-from ..loggers import DEFAULT_LOG_NAME
+from pyleecan.loggers import DEFAULT_LOG_NAME
 
 _CONTEXT = ContextVar("pyleecan_logger_context", default=None)
 """Object giving the logger name of the simulation in progress"""

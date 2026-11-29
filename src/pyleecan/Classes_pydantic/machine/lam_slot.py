@@ -7,18 +7,18 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
-from ...classes_common.errors import LSC_SlotTooLong
-from ...Functions_pydantic.utils.init_fig import init_fig
-from ...Functions_pydantic.utils.labels import update_RTS_index
-from ..slot.slot import Slot
-from .lamination import Lamination
-from .machine import Machine
+from pyleecan.classes_common.errors import LSC_SlotTooLong
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.machine.machine import Machine
+from pyleecan.Classes_pydantic.slot.slot import Slot
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
+from pyleecan.Functions_pydantic.utils.labels import update_RTS_index
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from .machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class LamSlot(Lamination):

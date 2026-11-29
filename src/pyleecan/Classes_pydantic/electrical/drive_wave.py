@@ -6,16 +6,16 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.parents import container_or_parent
-from ...Functions_pydantic.Winding.gen_phase_list import gen_name
-from ..import_data.import_ import Import
-from ..scidatatool.data_1d import Data1D
-from ..scidatatool.data_linspace import DataLinspace
-from ..scidatatool.data_time import DataTime
-from .drive import Drive
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.electrical.drive import Drive
+from pyleecan.Classes_pydantic.import_data.import_ import Import
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_linspace import DataLinspace
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
+from pyleecan.Functions_pydantic.Winding.gen_phase_list import gen_name
 
 if TYPE_CHECKING:
-    from ..output.output import Output
+    from pyleecan.Classes_pydantic.output.output import Output
 
 
 class DriveWave(Drive):

@@ -4,26 +4,26 @@ from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
-from .....Classes_pydantic.machine.lam_slot_mag import LamSlotMag
-from .....Classes_pydantic.machine.lam_slot_mag_ns import LamSlotMagNS
-from .....Classes_pydantic.slot.slot import Slot
-from .....Classes_pydantic.slot.slot_m10 import SlotM10
-from .....GUI_pydantic.Tools.log_error import log_error
-from .....GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10
-from .....GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11 import PMSlot11
-from .....GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot12.PMSlot12 import PMSlot12
-from .....GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot13.PMSlot13 import PMSlot13
-from .....GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot14.PMSlot14 import PMSlot14
-from .....GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot15.PMSlot15 import PMSlot15
-from .....GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot16.PMSlot16 import PMSlot16
-from .....GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot17.PMSlot17 import PMSlot17
-from .....GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot18.PMSlot18 import PMSlot18
-from .....GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19 import PMSlot19
-from .....GUI_pydantic.Dialog.DMachineSetup.SMSlot.Ui_SMSlot import Ui_SMSlot
-from .....GUI_pydantic.Dialog.DMachineSetup.SMSlot.WSlotMag.WSlotMag import WSlotMag
-from .....loggers import GUI_LOG_NAME
-from .....classes_common.errors import SlotCheckError
+from pyleecan.Classes_pydantic.machine.lam_slot_mag import LamSlotMag
+from pyleecan.Classes_pydantic.machine.lam_slot_mag_ns import LamSlotMagNS
+from pyleecan.Classes_pydantic.slot.slot import Slot
+from pyleecan.Classes_pydantic.slot.slot_m10 import SlotM10
+from pyleecan.GUI_pydantic.Tools.log_error import log_error
+from pyleecan.GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11 import PMSlot11
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot12.PMSlot12 import PMSlot12
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot13.PMSlot13 import PMSlot13
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot14.PMSlot14 import PMSlot14
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot15.PMSlot15 import PMSlot15
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot16.PMSlot16 import PMSlot16
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot17.PMSlot17 import PMSlot17
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot18.PMSlot18 import PMSlot18
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19 import PMSlot19
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.Ui_SMSlot import Ui_SMSlot
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.WSlotMag.WSlotMag import WSlotMag
+from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan.classes_common.errors import SlotCheckError
 
 # List to convert index of combobox to slot type
 WIDGET_LIST = [

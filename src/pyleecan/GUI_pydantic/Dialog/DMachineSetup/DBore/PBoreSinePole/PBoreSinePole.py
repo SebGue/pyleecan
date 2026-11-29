@@ -4,9 +4,9 @@ from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_pydantic.machine.bore_sine_pole import BoreSinePole
-from ......GUI_pydantic import gui_option
-from ......GUI_pydantic.Dialog.DMachineSetup.DBore.PBoreSinePole.Gen_PBoreSinePole import Gen_PBoreSinePole
+from pyleecan.Classes_pydantic.machine.bore_sine_pole import BoreSinePole
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DBore.PBoreSinePole.Gen_PBoreSinePole import Gen_PBoreSinePole
 
 translate = PySide6.QtCore.QCoreApplication.translate
 

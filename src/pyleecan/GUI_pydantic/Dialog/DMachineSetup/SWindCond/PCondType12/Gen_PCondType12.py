@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_PCondType12 import Ui_PCondType12
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWindCond.PCondType12.Ui_PCondType12 import Ui_PCondType12
 
 
 class Gen_PCondType12(Ui_PCondType12):

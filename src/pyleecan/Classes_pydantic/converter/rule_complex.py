@@ -5,11 +5,11 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from pydantic import Field
 
-from ...classes_common.check import check_var
-from .rule import Rule
+from pyleecan.classes_common.check import check_var
+from pyleecan.Classes_pydantic.converter.rule import Rule
 
 if TYPE_CHECKING:
-    from ..machine.machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class RuleComplex(Rule):
@@ -77,7 +77,9 @@ class RuleComplex(Rule):
             dict with unit to make conversion (key: unit family, value: factor)
         """
         # Local import (circular: the registry imports the rule modules)
-        from ...Functions_pydantic.Converter.rule_functions import rule_function_module
+        from pyleecan.Functions_pydantic.Converter.rule_functions import (
+            rule_function_module,
+        )
 
         other_dict = rule_function_module(self.fct_name).P_to_other(
             self, machine, other_dict
@@ -101,7 +103,9 @@ class RuleComplex(Rule):
             dict with unit to make conversion (key: unit family, value: factor)
         """
         # Local import (circular: the registry imports the rule modules)
-        from ...Functions_pydantic.Converter.rule_functions import rule_function_module
+        from pyleecan.Functions_pydantic.Converter.rule_functions import (
+            rule_function_module,
+        )
 
         machine = rule_function_module(self.fct_name).other_to_P(
             self, machine, other_dict, other_unit_dict

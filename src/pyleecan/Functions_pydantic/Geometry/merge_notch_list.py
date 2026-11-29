@@ -5,7 +5,7 @@ from warnings import warn
 
 def merge_notch_list(*args, **kwargs):
     """Deprecated: use Lamination.merge_notch_list"""
-    from ...Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
     warn(
         "merge_notch_list is deprecated, use Lamination.merge_notch_list (removed in Phase 2)",
@@ -15,4 +15,4 @@ def merge_notch_list(*args, **kwargs):
     return Lamination.merge_notch_list(*args, **kwargs)
 
 
-from ...classes_common.errors import NotchError  # noqa: F401, E402
+from pyleecan.classes_common.errors import NotchError  # noqa: F401, E402

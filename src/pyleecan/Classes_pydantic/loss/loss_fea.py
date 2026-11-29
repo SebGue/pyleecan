@@ -6,24 +6,26 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import FieldMissingError, InputError
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from ..output.out_loss_model import OutLossModel
-from ..scidatatool.data_1d import Data1D
-from ..scidatatool.data_freq import DataFreq
-from ..scidatatool.data_time import DataTime
-from .loss import Loss
-from .loss_model_bertotti import LossModelBertotti
-from .loss_model_joule import LossModelJoule
-from .loss_model_magnet import LossModelMagnet
-from .loss_model_proximity import LossModelProximity
-from .loss_model_steinmetz import LossModelSteinmetz
-from .loss_model_windage_pyrhonen import LossModelWindagePyrhonen
+from pyleecan.classes_common.errors import FieldMissingError, InputError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.loss.loss import Loss
+from pyleecan.Classes_pydantic.loss.loss_model_bertotti import LossModelBertotti
+from pyleecan.Classes_pydantic.loss.loss_model_joule import LossModelJoule
+from pyleecan.Classes_pydantic.loss.loss_model_magnet import LossModelMagnet
+from pyleecan.Classes_pydantic.loss.loss_model_proximity import LossModelProximity
+from pyleecan.Classes_pydantic.loss.loss_model_steinmetz import LossModelSteinmetz
+from pyleecan.Classes_pydantic.loss.loss_model_windage_pyrhonen import (
+    LossModelWindagePyrhonen,
+)
+from pyleecan.Classes_pydantic.output.out_loss_model import OutLossModel
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
 
 if TYPE_CHECKING:
-    from ..output.output import Output
-    from ..scidatatool.data import Data
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
 
 
 class LossFEA(Loss):

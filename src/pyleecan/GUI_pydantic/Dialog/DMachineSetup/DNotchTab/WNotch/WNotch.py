@@ -4,15 +4,15 @@ from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
 
-from ......Classes_pydantic.machine.lam_slot import LamSlot
-from ......GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
-from ......GUI_pydantic.Dialog.DMachineSetup.DNotchTab.WNotch.Ui_WNotch import Ui_WNotch
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11 import PMSlot11
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19 import PMSlot19
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.WSlotCirc.WSlotCirc import WSlotCirc
-from ......GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlotUD.PWSlotUD import PWSlotUD
-from ......loggers import GUI_LOG_NAME
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DNotchTab.WNotch.Ui_WNotch import Ui_WNotch
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11 import PMSlot11
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19 import PMSlot19
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.WSlotCirc.WSlotCirc import WSlotCirc
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlotUD.PWSlotUD import PWSlotUD
+from pyleecan.loggers import GUI_LOG_NAME
 
 
 class WNotch(Ui_WNotch, QWidget):

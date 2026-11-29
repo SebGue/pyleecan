@@ -3,15 +3,15 @@
 
 from typing import TYPE_CHECKING, ClassVar
 
-from ...classes_common.functions import SourceFunction
-from ...classes_common.parents import ancestor_with, container_or_parent
-from .input_voltage import InputVoltage
-from .param_explorer_set import ParamExplorerSet
-from .simulation import Simulation
-from .var_load import VarLoad
+from pyleecan.classes_common.functions import SourceFunction
+from pyleecan.classes_common.parents import ancestor_with, container_or_parent
+from pyleecan.Classes_pydantic.simulation.input_voltage import InputVoltage
+from pyleecan.Classes_pydantic.simulation.param_explorer_set import ParamExplorerSet
+from pyleecan.Classes_pydantic.simulation.simulation import Simulation
+from pyleecan.Classes_pydantic.simulation.var_load import VarLoad
 
 if TYPE_CHECKING:
-    from .simulation import Simulation
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 
 class VarLoadVoltage(VarLoad):

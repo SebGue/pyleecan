@@ -5,12 +5,12 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from ...classes_common.errors import M3C_PError, M3C_WrongRotor, M3C_WrongStator
-from .lam_h import LamH
-from .lam_hole import LamHole
-from .lam_slot_wind import LamSlotWind
-from .lamination import Lamination
-from .machine_sync import MachineSync
+from pyleecan.classes_common.errors import M3C_PError, M3C_WrongRotor, M3C_WrongStator
+from pyleecan.Classes_pydantic.machine.lam_h import LamH
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.machine.machine_sync import MachineSync
 
 
 class MachineIPMSM(MachineSync):

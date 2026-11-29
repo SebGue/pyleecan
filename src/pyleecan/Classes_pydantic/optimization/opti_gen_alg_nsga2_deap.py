@@ -16,18 +16,20 @@ from deap import base, creator, tools
 from deap.base import Toolbox
 from deap.tools import cxOnePoint, mutPolynomialBounded, selNSGA2
 
-from ...classes_common.errors import OptimizationAttributeError
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from ..output.output import Output
-from ..output.xoutput import XOutput
-from ..simulation.data_keeper import DataKeeper
-from ..simulation.param_explorer_set import ParamExplorerSet
-from ..simulation.var_simu import VarSimu
-from .opti_design_var_interval import OptiDesignVarInterval
-from .opti_design_var_set import OptiDesignVarSet
-from .opti_gen_alg import OptiGenAlg
-from .opti_objective import OptiObjective
+from pyleecan.classes_common.errors import OptimizationAttributeError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.optimization.opti_design_var_interval import (
+    OptiDesignVarInterval,
+)
+from pyleecan.Classes_pydantic.optimization.opti_design_var_set import OptiDesignVarSet
+from pyleecan.Classes_pydantic.optimization.opti_gen_alg import OptiGenAlg
+from pyleecan.Classes_pydantic.optimization.opti_objective import OptiObjective
+from pyleecan.Classes_pydantic.output.output import Output
+from pyleecan.Classes_pydantic.output.xoutput import XOutput
+from pyleecan.Classes_pydantic.simulation.data_keeper import DataKeeper
+from pyleecan.Classes_pydantic.simulation.param_explorer_set import ParamExplorerSet
+from pyleecan.Classes_pydantic.simulation.var_simu import VarSimu
 
 if TYPE_CHECKING:
     from typing import Any

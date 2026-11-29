@@ -6,21 +6,21 @@ cycles: ``from pyleecan.Classes_pydantic.geometry import Arc``.
 
 from typing import TYPE_CHECKING
 
-from ...classes_common.lazy_classes import lazy_classes
+from pyleecan.classes_common.lazy_classes import lazy_classes
 
 if TYPE_CHECKING:
-    from .arc import Arc as Arc
-    from .arc1 import Arc1 as Arc1
-    from .arc2 import Arc2 as Arc2
-    from .arc3 import Arc3 as Arc3
-    from .circle import Circle as Circle
-    from .line import Line as Line
-    from .polar_arc import PolarArc as PolarArc
-    from .segment import Segment as Segment
-    from .surf_line import SurfLine as SurfLine
-    from .surf_ring import SurfRing as SurfRing
-    from .surface import Surface as Surface
-    from .trapeze import Trapeze as Trapeze
+    from pyleecan.Classes_pydantic.geometry.arc import Arc as Arc
+    from pyleecan.Classes_pydantic.geometry.arc1 import Arc1 as Arc1
+    from pyleecan.Classes_pydantic.geometry.arc2 import Arc2 as Arc2
+    from pyleecan.Classes_pydantic.geometry.arc3 import Arc3 as Arc3
+    from pyleecan.Classes_pydantic.geometry.circle import Circle as Circle
+    from pyleecan.Classes_pydantic.geometry.line import Line as Line
+    from pyleecan.Classes_pydantic.geometry.polar_arc import PolarArc as PolarArc
+    from pyleecan.Classes_pydantic.geometry.segment import Segment as Segment
+    from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine as SurfLine
+    from pyleecan.Classes_pydantic.geometry.surf_ring import SurfRing as SurfRing
+    from pyleecan.Classes_pydantic.geometry.surface import Surface as Surface
+    from pyleecan.Classes_pydantic.geometry.trapeze import Trapeze as Trapeze
 
 __all__ = [
     "Arc",

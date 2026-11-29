@@ -5,14 +5,14 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from .end_winding import EndWinding
-from .lam_slot_wind import LamSlotWind
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.machine.end_winding import EndWinding
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
 
 if TYPE_CHECKING:
-    from .lamination import Lamination
-    from .winding import Winding
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.winding import Winding
 
 
 class EndWindingCirc(EndWinding):

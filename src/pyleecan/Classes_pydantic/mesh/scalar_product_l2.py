@@ -5,7 +5,7 @@ from typing import ClassVar
 
 import numpy as np
 
-from .scalar_product import ScalarProduct
+from pyleecan.Classes_pydantic.mesh.scalar_product import ScalarProduct
 
 
 class ScalarProductL2(ScalarProduct):

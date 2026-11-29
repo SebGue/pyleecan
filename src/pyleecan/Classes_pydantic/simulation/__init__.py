@@ -6,34 +6,34 @@ cycles: ``from pyleecan.Classes_pydantic.simulation import DXFImport``.
 
 from typing import TYPE_CHECKING
 
-from ...classes_common.lazy_classes import lazy_classes
+from pyleecan.classes_common.lazy_classes import lazy_classes
 
 if TYPE_CHECKING:
-    from .data_keeper import DataKeeper as DataKeeper
-    from .dxf_import import DXFImport as DXFImport
-    from .input import Input as Input
-    from .input_current import InputCurrent as InputCurrent
-    from .input_flux import InputFlux as InputFlux
-    from .input_force import InputForce as InputForce
-    from .input_voltage import InputVoltage as InputVoltage
-    from .op import OP as OP
-    from .op_dq import OPdq as OPdq
-    from .op_dqf import OPdqf as OPdqf
-    from .op_matrix import OPMatrix as OPMatrix
-    from .op_slip import OPslip as OPslip
-    from .param_explorer import ParamExplorer as ParamExplorer
-    from .param_explorer_interval import ParamExplorerInterval as ParamExplorerInterval
-    from .param_explorer_set import ParamExplorerSet as ParamExplorerSet
-    from .simu1 import Simu1 as Simu1
-    from .simulation import Simulation as Simulation
-    from .slice_model import SliceModel as SliceModel
-    from .var_load import VarLoad as VarLoad
-    from .var_load_current import VarLoadCurrent as VarLoadCurrent
-    from .var_load_voltage import VarLoadVoltage as VarLoadVoltage
-    from .var_opti import VarOpti as VarOpti
-    from .var_param import VarParam as VarParam
-    from .var_param_sweep import VarParamSweep as VarParamSweep
-    from .var_simu import VarSimu as VarSimu
+    from pyleecan.Classes_pydantic.simulation.data_keeper import DataKeeper as DataKeeper
+    from pyleecan.Classes_pydantic.simulation.dxf_import import DXFImport as DXFImport
+    from pyleecan.Classes_pydantic.simulation.input import Input as Input
+    from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent as InputCurrent
+    from pyleecan.Classes_pydantic.simulation.input_flux import InputFlux as InputFlux
+    from pyleecan.Classes_pydantic.simulation.input_force import InputForce as InputForce
+    from pyleecan.Classes_pydantic.simulation.input_voltage import InputVoltage as InputVoltage
+    from pyleecan.Classes_pydantic.simulation.op import OP as OP
+    from pyleecan.Classes_pydantic.simulation.op_dq import OPdq as OPdq
+    from pyleecan.Classes_pydantic.simulation.op_dqf import OPdqf as OPdqf
+    from pyleecan.Classes_pydantic.simulation.op_matrix import OPMatrix as OPMatrix
+    from pyleecan.Classes_pydantic.simulation.op_slip import OPslip as OPslip
+    from pyleecan.Classes_pydantic.simulation.param_explorer import ParamExplorer as ParamExplorer
+    from pyleecan.Classes_pydantic.simulation.param_explorer_interval import ParamExplorerInterval as ParamExplorerInterval
+    from pyleecan.Classes_pydantic.simulation.param_explorer_set import ParamExplorerSet as ParamExplorerSet
+    from pyleecan.Classes_pydantic.simulation.simu1 import Simu1 as Simu1
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation as Simulation
+    from pyleecan.Classes_pydantic.simulation.slice_model import SliceModel as SliceModel
+    from pyleecan.Classes_pydantic.simulation.var_load import VarLoad as VarLoad
+    from pyleecan.Classes_pydantic.simulation.var_load_current import VarLoadCurrent as VarLoadCurrent
+    from pyleecan.Classes_pydantic.simulation.var_load_voltage import VarLoadVoltage as VarLoadVoltage
+    from pyleecan.Classes_pydantic.simulation.var_opti import VarOpti as VarOpti
+    from pyleecan.Classes_pydantic.simulation.var_param import VarParam as VarParam
+    from pyleecan.Classes_pydantic.simulation.var_param_sweep import VarParamSweep as VarParamSweep
+    from pyleecan.Classes_pydantic.simulation.var_simu import VarSimu as VarSimu
 
 __all__ = [
     "DXFImport",

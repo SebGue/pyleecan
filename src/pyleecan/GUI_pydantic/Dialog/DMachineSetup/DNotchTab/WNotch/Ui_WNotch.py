@@ -48,7 +48,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ......GUI_pydantic.Tools.FloatEdit import FloatEdit
+from pyleecan.GUI_pydantic.Tools.FloatEdit import FloatEdit
 
 
 class Ui_WNotch(object):

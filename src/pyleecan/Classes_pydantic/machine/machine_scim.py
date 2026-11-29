@@ -3,15 +3,15 @@
 
 from typing import ClassVar
 
-from ...classes_common.errors import (
+from pyleecan.classes_common.errors import (
     M1C_RingTooLarge,
     M1C_SquirrelCagePError,
     M1C_WrongRotor,
     M1C_WrongStator,
 )
-from .lam_slot_wind import LamSlotWind
-from .lam_squirrel_cage import LamSquirrelCage
-from .machine_dfim import MachineDFIM
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.Classes_pydantic.machine.machine_dfim import MachineDFIM
 
 
 class MachineSCIM(MachineDFIM):

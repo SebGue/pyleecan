@@ -6,14 +6,14 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import ParentMissingError
-from ...classes_common.parents import container_or_parent
-from ..geometry.arc1 import Arc1
-from ..geometry.segment import Segment
-from .bore import Bore
+from pyleecan.classes_common.errors import ParentMissingError
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.machine.bore import Bore
 
 if TYPE_CHECKING:
-    from .lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
 
 class BoreLSRPM(Bore):

@@ -6,25 +6,25 @@ cycles: ``from pyleecan.Classes_pydantic.scidatatool import Data``.
 
 from typing import TYPE_CHECKING
 
-from ...classes_common.lazy_classes import lazy_classes
+from pyleecan.classes_common.lazy_classes import lazy_classes
 
 if TYPE_CHECKING:
-    from .data import Data as Data
-    from .data_1d import Data1D as Data1D
-    from .data_dual import DataDual as DataDual
-    from .data_freq import DataFreq as DataFreq
-    from .data_linspace import DataLinspace as DataLinspace
-    from .data_nd import DataND as DataND
-    from .data_pattern import DataPattern as DataPattern
-    from .data_time import DataTime as DataTime
-    from .norm_affine import NormAffine as NormAffine
-    from .norm_func import NormFunc as NormFunc
-    from .norm_indices import NormIndices as NormIndices
-    from .norm_ref import NormRef as NormRef
-    from .norm_vector import NormVector as NormVector
-    from .normalization import Normalization as Normalization
-    from .requested_axis import RequestedAxis as RequestedAxis
-    from .vector_field import VectorField as VectorField
+    from pyleecan.Classes_pydantic.scidatatool.data import Data as Data
+    from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D as Data1D
+    from pyleecan.Classes_pydantic.scidatatool.data_dual import DataDual as DataDual
+    from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq as DataFreq
+    from pyleecan.Classes_pydantic.scidatatool.data_linspace import DataLinspace as DataLinspace
+    from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND as DataND
+    from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern as DataPattern
+    from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime as DataTime
+    from pyleecan.Classes_pydantic.scidatatool.norm_affine import NormAffine as NormAffine
+    from pyleecan.Classes_pydantic.scidatatool.norm_func import NormFunc as NormFunc
+    from pyleecan.Classes_pydantic.scidatatool.norm_indices import NormIndices as NormIndices
+    from pyleecan.Classes_pydantic.scidatatool.norm_ref import NormRef as NormRef
+    from pyleecan.Classes_pydantic.scidatatool.norm_vector import NormVector as NormVector
+    from pyleecan.Classes_pydantic.scidatatool.normalization import Normalization as Normalization
+    from pyleecan.Classes_pydantic.scidatatool.requested_axis import RequestedAxis as RequestedAxis
+    from pyleecan.Classes_pydantic.scidatatool.vector_field import VectorField as VectorField
 
 __all__ = [
     "Data",

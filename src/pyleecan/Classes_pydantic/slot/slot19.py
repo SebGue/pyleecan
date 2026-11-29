@@ -6,14 +6,14 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import S19_W1CheckError
-from ..geometry.arc1 import Arc1
-from ..geometry.segment import Segment
-from .slot import Slot
+from pyleecan.classes_common.errors import S19_W1CheckError
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.slot.slot import Slot
 
 if TYPE_CHECKING:
-    from ..machine.lamination import Lamination
-    from ..machine.notch import Notch
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.notch import Notch
 
 
 class Slot19(Slot):

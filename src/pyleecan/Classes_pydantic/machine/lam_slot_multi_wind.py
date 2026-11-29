@@ -8,24 +8,24 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
-from ...classes_common.parents import container_or_parent
-from ...definitions import config_dict
-from ...Functions_pydantic.utils.init_fig import init_fig
-from ...Functions_pydantic.utils.labels import BAR_LAB, WIND_LAB, decode_label
-from ...Functions_pydantic.Winding.gen_phase_list import gen_name
-from .conductor import Conductor
-from .lam_slot import LamSlot
-from .lam_slot_multi import LamSlotMulti
-from .machine import Machine
-from .winding import Winding
-from .winding_sc import WindingSC
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.machine.conductor import Conductor
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.machine.lam_slot_multi import LamSlotMulti
+from pyleecan.Classes_pydantic.machine.machine import Machine
+from pyleecan.Classes_pydantic.machine.winding import Winding
+from pyleecan.Classes_pydantic.machine.winding_sc import WindingSC
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
+from pyleecan.Functions_pydantic.utils.labels import BAR_LAB, WIND_LAB, decode_label
+from pyleecan.Functions_pydantic.Winding.gen_phase_list import gen_name
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ..scidatatool.data_nd import DataND
-    from .machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
 
 
 class LamSlotMultiWind(LamSlotMulti):
@@ -157,7 +157,7 @@ class LamSlotMultiWind(LamSlotMulti):
         """
 
         # Local import: avoids circular imports
-        from .lam_slot_wind import LamSlotWind
+        from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
 
         d_angle = LamSlotWind.comp_angle_d_axis(self, is_plot=is_plot, machine=machine)
 
@@ -195,7 +195,7 @@ class LamSlotMultiWind(LamSlotMulti):
         """
 
         # Local import: avoids circular imports
-        from .lam_slot_wind import LamSlotWind
+        from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
 
         rot_dir = LamSlotWind.comp_mmf_dir(self, current_dir, phase_dir, is_plot)
 
@@ -240,7 +240,7 @@ class LamSlotMultiWind(LamSlotMulti):
         """
 
         # Local import: avoids circular imports
-        from .lam_slot_wind import LamSlotWind
+        from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
 
         MMF_U, WF = LamSlotWind.comp_mmf_unit(
             self,
@@ -606,7 +606,7 @@ class LamSlotMultiWind(LamSlotMulti):
         """
 
         # Local import: avoids circular imports
-        from .lam_slot_wind import LamSlotWind
+        from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
 
         return LamSlotWind.plot_mmf_unit(
             self, save_path=save_path, is_show_fig=is_show_fig, machine=machine

@@ -4,13 +4,13 @@
 import itertools
 from typing import TYPE_CHECKING, ClassVar
 
-from ...classes_common.errors import DataKeeperError, ParamExplorerError
-from ...classes_common.logger_context import get_logger
-from .param_explorer_set import ParamExplorerSet
-from .var_param import VarParam
+from pyleecan.classes_common.errors import DataKeeperError, ParamExplorerError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic.simulation.param_explorer_set import ParamExplorerSet
+from pyleecan.Classes_pydantic.simulation.var_param import VarParam
 
 if TYPE_CHECKING:
-    from .simulation import Simulation
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 
 class VarParamSweep(VarParam):

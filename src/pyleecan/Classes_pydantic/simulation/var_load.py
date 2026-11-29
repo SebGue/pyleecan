@@ -5,15 +5,15 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import ancestor_with
-from ...Functions_pydantic.load import load_init_dict
-from .._import import import_class
-from .op_matrix import OPMatrix
-from .var_simu import VarSimu
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import ancestor_with
+from pyleecan.Classes_pydantic._import import import_class
+from pyleecan.Classes_pydantic.simulation.op_matrix import OPMatrix
+from pyleecan.Classes_pydantic.simulation.var_simu import VarSimu
+from pyleecan.Functions_pydantic.load import load_init_dict
 
 if TYPE_CHECKING:
-    from .simulation import Simulation
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 
 class VarLoad(VarSimu):
@@ -55,7 +55,9 @@ class VarLoad(VarSimu):
         elif isinstance(value, np.ndarray):
             # Conver matrix to OP_matrix object
             # Local import: avoids circular imports
-            from .op_matrix import OPMatrix as class_obj
+            from pyleecan.Classes_pydantic.simulation.op_matrix import (
+                OPMatrix as class_obj,
+            )
 
             value_obj = class_obj()
             value_obj._set_None()
@@ -69,7 +71,9 @@ class VarLoad(VarSimu):
             value = value_obj
         elif type(value) is int and value == -1:  # Default constructor
             # Local import: avoids circular imports
-            from .op_matrix import OPMatrix as OP_matrix
+            from pyleecan.Classes_pydantic.simulation.op_matrix import (
+                OPMatrix as OP_matrix,
+            )
 
             value = OP_matrix()
         # Validated and stored by the field (the legacy layer sets the parent)

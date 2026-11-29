@@ -12,17 +12,17 @@ import pyvista as pv
 import pyvista.core  # noqa: F401 (loaded on demand)
 from pydantic import Field
 
-from ...classes_common.logger_context import get_logger
-from ...definitions import RESULT_DIR
-from .element_mat import ElementMat
-from .fpgn_seg import FPGNSeg
-from .mesh import Mesh
-from .node_mat import NodeMat
-from .ref_quad4 import RefQuad4
-from .ref_quad9 import RefQuad9
-from .ref_segment_p1 import RefSegmentP1
-from .ref_triangle3 import RefTriangle3
-from .ref_triangle6 import RefTriangle6
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic.mesh.element_mat import ElementMat
+from pyleecan.Classes_pydantic.mesh.fpgn_seg import FPGNSeg
+from pyleecan.Classes_pydantic.mesh.mesh import Mesh
+from pyleecan.Classes_pydantic.mesh.node_mat import NodeMat
+from pyleecan.Classes_pydantic.mesh.ref_quad4 import RefQuad4
+from pyleecan.Classes_pydantic.mesh.ref_quad9 import RefQuad9
+from pyleecan.Classes_pydantic.mesh.ref_segment_p1 import RefSegmentP1
+from pyleecan.Classes_pydantic.mesh.ref_triangle3 import RefTriangle3
+from pyleecan.Classes_pydantic.mesh.ref_triangle6 import RefTriangle6
+from pyleecan.definitions import RESULT_DIR
 
 
 class MeshMat(Mesh):
@@ -190,7 +190,7 @@ class MeshMat(Mesh):
             return new_mesh
 
         # Avoiding circular import
-        from .mesh_vtk import MeshVTK
+        from pyleecan.Classes_pydantic.mesh.mesh_vtk import MeshVTK
 
         elements_ = []
         element_types = []

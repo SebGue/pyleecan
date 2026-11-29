@@ -6,11 +6,11 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import BHShapeError
-from ...Functions_pydantic.utils.init_fig import init_fig
-from .._legacy_model import LegacyModel
-from ..import_data.import_matrix import ImportMatrix
-from .model_bh import ModelBH as _field_type_ModelBH
+from pyleecan.classes_common.errors import BHShapeError
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.import_data.import_matrix import ImportMatrix
+from pyleecan.Classes_pydantic.material.model_bh import ModelBH as _field_type_ModelBH
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.figure import Figure

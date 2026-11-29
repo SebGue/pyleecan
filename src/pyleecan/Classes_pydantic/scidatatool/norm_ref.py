@@ -3,7 +3,7 @@
 
 from typing import TYPE_CHECKING, ClassVar
 
-from .normalization import Normalization
+from pyleecan.Classes_pydantic.scidatatool.normalization import Normalization
 
 if TYPE_CHECKING:
     import numpy as np

@@ -7,7 +7,7 @@ from typing import Any, Callable, ClassVar
 
 from pydantic import Field
 
-from ..simulation.param_explorer import ParamExplorer
+from pyleecan.Classes_pydantic.simulation.param_explorer import ParamExplorer
 
 
 class OptiDesignVar(ParamExplorer):

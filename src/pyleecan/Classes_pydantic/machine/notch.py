@@ -3,13 +3,13 @@
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from ...classes_common.errors import ParentMissingError
-from ...classes_common.parents import container_or_parent
-from .._legacy_model import LegacyModel
-from ..material.material import Material
+from pyleecan.classes_common.errors import ParentMissingError
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.material.material import Material
 
 if TYPE_CHECKING:
-    from .lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
 
 class Notch(LegacyModel):

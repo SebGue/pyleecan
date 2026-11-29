@@ -215,7 +215,7 @@ class ClassLookup:
         if cls is None and class_name in NORMALIZATION_CLASS_NAMES:
             cls = self.find_class(NORMALIZATION_CLASS_NAMES[class_name])
         if cls is None:
-            from .errors import InitUnKnowClassError
+            from pyleecan.classes_common.errors import InitUnKnowClassError
 
             message = "Unknow class name " + str(class_name)
             if prop_name:

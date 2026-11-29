@@ -2445,20 +2445,21 @@ do not block the other Phase 2 increments.
   Kept as is for now (Phase 2 layout, later): the names `Classes_pydantic`,
   `Functions_pydantic`, `GUI_pydantic`, `Methods_new` (renamed with the
   lowercase packages of the layout).
-- [ ] Absolute imports (decided 2026-11-29), one commit after increment (E),
-      before the switch: one backend to convert, and the switch then
-      replaces the package prefixes instead of recounting the dots.
+- [x] (2026-11-29) Absolute imports: `Classes_pydantic` (class generator,
+      `import_style="absolute"`: the 281 classes are the former ones with their
+      imports converted), `Functions_pydantic`, `GUI_pydantic` and
+      `classes_common` (import lines only, 709 files).
   - the library imports a class from its module
-    (`from pyleecan.slot.slot_w11 import SlotW11`); the short form
-    (`from pyleecan.slot import SlotW11`) is for the users;
-  - `_vendor/` keeps relative imports (self-contained);
-  - classes: `import_style="absolute"` of the class generator, to check
-    first (`test_runner_generates_requested_import_style` fails today with
-    both styles); functions and GUI: a conversion pass to write (relative
-    imports of a parent folder, 2026-11-29: `Classes_pydantic` 1683,
-    `GUI_pydantic` 912, `Functions_pydantic` 226);
-  - enforced by `ruff` (`TID252`, `ban-relative-imports = "all"`, except
-    `_vendor/`).
+    (`from pyleecan.Classes_pydantic.slot.slot_w11 import SlotW11`); the short
+    form is for the users;
+  - `_vendor/` keeps relative imports (self-contained); `Methods_new` too: it
+    is inlined at the switch and the generator passes rely on its import
+    forms; the modules at the root of `pyleecan` are rewritten at the switch;
+  - enforced by `ruff` (`TID252`, `pyproject.toml`) and
+    `Tests/New/test_absolute_imports.py`;
+  - [ ] the `.ui` files still name the legacy widgets by relative headers
+    (`......GUI/Tools/FloatEdit.h`): compiling one again writes a relative legacy
+    import in its `Ui_*` module. To change with the GUI renames (Step 3).
 - [ ] FEMM 5.0 instead of FEMM 4.2 (noted 2026-11-21, phase2_release.md
       Challenges): new `femm_pyleecan.handler` (today the COM interface
       `win32com` on Windows, wine on Linux); parallel runs on Linux;

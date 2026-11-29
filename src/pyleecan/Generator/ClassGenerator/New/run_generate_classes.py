@@ -67,7 +67,7 @@ cycles: ``from {package}.{subpackage} import {example}``.
 
 from typing import TYPE_CHECKING
 
-from ...classes_common.lazy_classes import lazy_classes
+from pyleecan.classes_common.lazy_classes import lazy_classes
 
 if TYPE_CHECKING:
 {imports}
@@ -256,7 +256,8 @@ def subpackage_init(subpackage, class_names, package):
         package=package,
         example=names[0],
         imports="\n".join(
-            f"    from .{module} import {name} as {name}" for module, name in modules
+            f"    from {package}.{subpackage}.{module} import {name} as {name}"
+            for module, name in modules
         ),
         names="\n".join(f'    "{name}",' for name in names),
         modules="\n".join(
@@ -570,7 +571,7 @@ if __name__ == "__main__":
     generate_methods()
 
     # To generate all classes
-    run_generate_classes(max_workers=cpu_count(), import_style="relative")
+    run_generate_classes(max_workers=cpu_count(), import_style="absolute")
 
     # The functions are frozen (Functions_pydantic hand-written, Phase 2)
     generate_gui()  # Gen_ modules of GUI_pydantic (hand-written otherwise)

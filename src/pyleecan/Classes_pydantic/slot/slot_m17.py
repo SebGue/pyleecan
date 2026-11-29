@@ -6,9 +6,14 @@ from typing import TYPE_CHECKING, ClassVar
 import matplotlib.pyplot as plt
 import numpy as np
 
-from ...classes_common.errors import ParentMissingError, SlotCheckError
-from ...classes_common.parents import container_or_parent
-from ...Functions_pydantic.Plot import (
+from pyleecan.classes_common.errors import ParentMissingError, SlotCheckError
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.slot.slot import Slot
+from pyleecan.Functions_pydantic.Plot import (
     ARROW_COLOR,
     ARROW_WIDTH,
     MAIN_LINE_COLOR,
@@ -16,20 +21,15 @@ from ...Functions_pydantic.Plot import (
     MAIN_LINE_WIDTH,
     SC_FONT_SIZE,
 )
-from ..geometry.arc1 import Arc1
-from ..geometry.segment import Segment
-from ..geometry.surf_line import SurfLine
-from ..machine.lam_slot import LamSlot
-from .slot import Slot
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ..geometry.line import Line
-    from ..geometry.surface import Surface
-    from ..machine.lamination import Lamination
-    from ..machine.notch import Notch
+    from pyleecan.Classes_pydantic.geometry.line import Line
+    from pyleecan.Classes_pydantic.geometry.surface import Surface
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.notch import Notch
 
 
 class SlotM17(Slot):

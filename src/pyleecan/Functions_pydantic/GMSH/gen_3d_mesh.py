@@ -5,7 +5,7 @@ from warnings import warn
 
 def gen_3D_mesh(*args, **kwargs):
     """Deprecated: use gmsh_pyleecan.gen_3D_mesh"""
-    from .gmsh_pyleecan import gmsh_pyleecan
+    from pyleecan.Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
 
     warn(
         "gen_3D_mesh is deprecated, use gmsh_pyleecan.gen_3D_mesh (removed in Phase 2)",

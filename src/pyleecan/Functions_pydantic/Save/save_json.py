@@ -8,11 +8,11 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from ... import __version__
-from ...classes_common.base import PyleecanBase
-from ...classes_common.logger_context import get_logger
-from ...Classes_pydantic._class_info import ClassInfo
-from ...definitions import PACKAGE_NAME
+from pyleecan import __version__
+from pyleecan.classes_common.base import PyleecanBase
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic._class_info import ClassInfo
+from pyleecan.definitions import PACKAGE_NAME
 
 if TYPE_CHECKING:
     from typing import Any

@@ -5,9 +5,9 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
-from ...classes_common.errors import NormError
-from .._pyleecan_model import NDArray
-from .normalization import Normalization
+from pyleecan.classes_common.errors import NormError
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.scidatatool.normalization import Normalization
 
 if TYPE_CHECKING:
     pass

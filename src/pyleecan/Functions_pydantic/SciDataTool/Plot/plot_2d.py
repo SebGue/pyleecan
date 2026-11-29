@@ -3,8 +3,8 @@ from typing import TYPE_CHECKING
 import matplotlib.pyplot as plt
 import numpy as np
 
-from . import COLORS, LINESTYLES
-from .init_fig import init_fig
+from pyleecan.Functions_pydantic.SciDataTool.Plot import COLORS, LINESTYLES
+from pyleecan.Functions_pydantic.SciDataTool.Plot.init_fig import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

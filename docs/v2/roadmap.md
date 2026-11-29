@@ -105,7 +105,7 @@ Branch `release_v2`. Steps and status: [phase2_release.md](phase2_release.md).
 | Benchmark acceptance | done |
 | Import form, module names, git history procedure | done |
 | Dataclass backend deleted | done |
-| Absolute imports | next |
+| Absolute imports | done |
 | Switch to the final layout, legacy deleted | to do |
 | Legacy compatibility layer removed | to do |
 | Type hints, GUI validation (from Phase 1) | to do |

@@ -6,18 +6,18 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import InputError
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from .._legacy_model import LegacyModel
-from ..mesh.mesh_solution import MeshSolution
-from ..simulation.slice_model import SliceModel
+from pyleecan.classes_common.errors import InputError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
+from pyleecan.Classes_pydantic.simulation.slice_model import SliceModel
 
 if TYPE_CHECKING:
-    from ..output.output import Output
-    from ..scidatatool.data import Data
-    from ..scidatatool.data_pattern import DataPattern
-    from ..simulation.simulation import Simulation
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
+    from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 
 class Magnetics(LegacyModel):

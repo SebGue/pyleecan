@@ -7,21 +7,21 @@ from typing import TYPE_CHECKING, ClassVar
 
 from pydantic import Field
 
-from ...classes_common.logger_context import get_logger, logger_context
-from ...classes_common.parents import container_or_parent
-from ...loggers import DEFAULT_LOG_NAME, gen_logger_config_dict
-from .._legacy_model import LegacyModel
-from ..machine.machine import Machine
-from ..post.post import Post
-from .input import Input
-from .var_load import VarLoad
-from .var_simu import VarSimu
+from pyleecan.classes_common.logger_context import get_logger, logger_context
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.machine.machine import Machine
+from pyleecan.Classes_pydantic.post.post import Post
+from pyleecan.Classes_pydantic.simulation.input import Input
+from pyleecan.Classes_pydantic.simulation.var_load import VarLoad
+from pyleecan.Classes_pydantic.simulation.var_simu import VarSimu
+from pyleecan.loggers import DEFAULT_LOG_NAME, gen_logger_config_dict
 
 if TYPE_CHECKING:
     import numpy as np
 
-    from ..output.output import Output
-    from ..output.xoutput import XOutput
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.output.xoutput import XOutput
 
 
 class Simulation(LegacyModel):
@@ -93,11 +93,11 @@ class Simulation(LegacyModel):
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
         # (not defined at runtime: no field, no method)
-        from ..electrical.electrical import Electrical
-        from ..force.force import Force
-        from ..loss.loss import Loss
-        from ..magnetics.magnetics import Magnetics
-        from ..structural.structural import Structural
+        from pyleecan.Classes_pydantic.electrical.electrical import Electrical
+        from pyleecan.Classes_pydantic.force.force import Force
+        from pyleecan.Classes_pydantic.loss.loss import Loss
+        from pyleecan.Classes_pydantic.magnetics.magnetics import Magnetics
+        from pyleecan.Classes_pydantic.structural.structural import Structural
 
         @property
         def elec(self) -> Electrical | None: ...
@@ -242,8 +242,8 @@ class Simulation(LegacyModel):
         # The objects without logger_name use the logger of the simulation
         with logger_context(self):
             # In-function import to avoid ImportError
-            from ..output.output import Output
-            from ..output.xoutput import XOutput
+            from pyleecan.Classes_pydantic.output.output import Output
+            from pyleecan.Classes_pydantic.output.xoutput import XOutput
 
             if self.layer is None:
                 self.layer = 0  # Top simulation

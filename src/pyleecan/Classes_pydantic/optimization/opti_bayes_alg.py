@@ -5,7 +5,7 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from .opti_solver import OptiSolver
+from pyleecan.Classes_pydantic.optimization.opti_solver import OptiSolver
 
 
 class OptiBayesAlg(OptiSolver):

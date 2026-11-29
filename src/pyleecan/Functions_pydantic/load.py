@@ -1,19 +1,19 @@
 import os
 from typing import TYPE_CHECKING
 
-from ..classes_common.errors import (
+from pyleecan.classes_common.errors import (
     LoadMissingFolderError,
     LoadWrongDictClassError,
     LoadWrongTypeError,
 )
-from ..Classes_pydantic._import import import_class
-from .Load.load_hdf5 import load_hdf5
-from .Load.load_json import load_json
-from .Load.load_pkl import load_pkl
-from .Load.retrocompatibility import convert_init_dict
+from pyleecan.Classes_pydantic._import import import_class
+from pyleecan.Functions_pydantic.Load.load_hdf5 import load_hdf5
+from pyleecan.Functions_pydantic.Load.load_json import load_json
+from pyleecan.Functions_pydantic.Load.load_pkl import load_pkl
+from pyleecan.Functions_pydantic.Load.retrocompatibility import convert_init_dict
 
 if TYPE_CHECKING:
-    from ..Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 # Matlib Keys
 LIB_KEY = "RefMatLib"
@@ -174,7 +174,7 @@ def load_matlib_folder(matlib_path: str) -> list:
         List of Material object from the Library
     """
 
-    from ..Classes_pydantic.material.material import Material
+    from pyleecan.Classes_pydantic.material.material import Material
 
     # Check that the dir exist
     if not os.path.isdir(matlib_path):

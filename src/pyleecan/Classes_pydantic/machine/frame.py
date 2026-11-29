@@ -7,22 +7,22 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
-from ...definitions import config_dict
-from ...Functions_pydantic.utils.init_fig import init_fig
-from .._legacy_model import LegacyModel
-from ..geometry.arc1 import Arc1
-from ..geometry.circle import Circle
-from ..geometry.segment import Segment
-from ..geometry.surf_line import SurfLine
-from ..geometry.surf_ring import SurfRing
-from ..material.material import Material
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.circle import Circle
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.geometry.surf_ring import SurfRing
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ..geometry.line import Line
-    from .machine import Machine
+    from pyleecan.Classes_pydantic.geometry.line import Line
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class Frame(LegacyModel):

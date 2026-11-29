@@ -8,16 +8,16 @@ import numpy as np
 from pydantic import Field
 from scipy.optimize import curve_fit
 
-from ...classes_common.errors import FieldMissingError
-from ...classes_common.parents import container_or_parent
-from .loss_model import LossModel
+from pyleecan.classes_common.errors import FieldMissingError
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.loss.loss_model import LossModel
 
 if TYPE_CHECKING:
-    from ..material.material import Material
-    from ..mesh.mesh_solution import MeshSolution
-    from ..output.output import Output
-    from ..scidatatool.data import Data
-    from .loss import Loss
+    from pyleecan.Classes_pydantic.loss.loss import Loss
+    from pyleecan.Classes_pydantic.material.material import Material
+    from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
 
 
 class LossModelSteinmetz(LossModel):

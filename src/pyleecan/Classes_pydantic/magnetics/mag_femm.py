@@ -10,33 +10,33 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import FieldMissingError
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from ...definitions import MAIN_DIR
-from ...Functions_pydantic.FEMM import FEMM_GROUPS
-from ...Functions_pydantic.utils.labels import STATOR_LAB
-from ..mesh.element_mat import ElementMat
-from ..mesh.fpgn_tri import FPGNTri
-from ..mesh.mesh_mat import MeshMat
-from ..mesh.mesh_solution import MeshSolution
-from ..mesh.node_mat import NodeMat
-from ..mesh.ref_triangle3 import RefTriangle3
-from ..mesh.scalar_product_l2 import ScalarProductL2
-from ..mesh.solution_data import SolutionData
-from ..mesh.solution_vector import SolutionVector
-from ..output.out_mag_femm import OutMagFEMM
-from ..scidatatool.data_1d import Data1D
-from ..simulation.dxf_import import DXFImport
-from .magnetics import Magnetics
+from pyleecan.classes_common.errors import FieldMissingError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.magnetics.magnetics import Magnetics
+from pyleecan.Classes_pydantic.mesh.element_mat import ElementMat
+from pyleecan.Classes_pydantic.mesh.fpgn_tri import FPGNTri
+from pyleecan.Classes_pydantic.mesh.mesh_mat import MeshMat
+from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
+from pyleecan.Classes_pydantic.mesh.node_mat import NodeMat
+from pyleecan.Classes_pydantic.mesh.ref_triangle3 import RefTriangle3
+from pyleecan.Classes_pydantic.mesh.scalar_product_l2 import ScalarProductL2
+from pyleecan.Classes_pydantic.mesh.solution_data import SolutionData
+from pyleecan.Classes_pydantic.mesh.solution_vector import SolutionVector
+from pyleecan.Classes_pydantic.output.out_mag_femm import OutMagFEMM
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.simulation.dxf_import import DXFImport
+from pyleecan.definitions import MAIN_DIR
+from pyleecan.Functions_pydantic.FEMM import FEMM_GROUPS
+from pyleecan.Functions_pydantic.utils.labels import STATOR_LAB
 
 if TYPE_CHECKING:
-    from ...Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
-    from ..mesh.mesh_mat import MeshMat
-    from ..mesh.solution import Solution
-    from ..output.output import Output
-    from ..scidatatool.data import Data
-    from ..simulation.simulation import Simulation
+    from pyleecan.Classes_pydantic.mesh.mesh_mat import MeshMat
+    from pyleecan.Classes_pydantic.mesh.solution import Solution
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
+    from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
 
 class MagFEMM(Magnetics):
@@ -550,7 +550,7 @@ class MagFEMM(Magnetics):
         """
 
         # Local import: circular import with the class module
-        from ...Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
+        from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
         logger = get_logger(self)
 
@@ -1051,7 +1051,7 @@ class MagFEMM(Magnetics):
         """
 
         # Local import: circular import with the class module
-        from ...Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
+        from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
         logger = get_logger(self)
         is_sliding_band = self.is_sliding_band
@@ -1366,7 +1366,7 @@ class MagFEMM(Magnetics):
         # The following function must be in solve_FEMM_parallel to access
         # to its variable without passing them in arguments
         # Local import: circular import with the class module
-        from ...Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
+        from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
         def solve_FEMM_single(femm_handler, filename, start_t, end_t):
             """

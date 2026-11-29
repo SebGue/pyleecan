@@ -4,15 +4,15 @@ from re import match
 
 from PySide6.QtWidgets import QDialog, QFileDialog, QMessageBox
 
-from ....Functions_pydantic.load import load_matlib
-from ....GUI_pydantic.Tools.GuiOption.Ui_GuiOption import Ui_GUIOption
-from ....GUI_pydantic.Dialog.DMatLib.DMatSetup.DMatSetup import DMatSetup
-from ....GUI_pydantic import gui_option
-from ....Functions_pydantic.utils.path_tools import abs_file_path
-from ....Functions_pydantic.utils.init_environment import save_config_dict
-from ....definitions import config_dict
-from ....Functions_pydantic.load import load_matlib
-from ....Classes_pydantic.material.material import Material
+from pyleecan.Functions_pydantic.load import load_matlib
+from pyleecan.GUI_pydantic.Tools.GuiOption.Ui_GuiOption import Ui_GUIOption
+from pyleecan.GUI_pydantic.Dialog.DMatLib.DMatSetup.DMatSetup import DMatSetup
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.Functions_pydantic.utils.path_tools import abs_file_path
+from pyleecan.Functions_pydantic.utils.init_environment import save_config_dict
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.load import load_matlib
+from pyleecan.Classes_pydantic.material.material import Material
 
 
 class WGuiOption(Ui_GUIOption, QDialog):

@@ -75,7 +75,7 @@ def resolve_wildcard_path(path):
     match = re.match(r"<([A-Za-z0-9_]+)>/(.*)", path)
     if match is None:
         return path
-    from .. import definitions
+    from pyleecan import definitions
 
     root = getattr(definitions, match.group(1), None)
     if root is None:

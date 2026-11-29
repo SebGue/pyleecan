@@ -8,19 +8,19 @@ import numpy as np
 from pydantic import Field
 from pylab import False_
 
-from ...classes_common.errors import FieldMissingError
-from ...classes_common.logger_context import get_logger
-from ..scidatatool.data_1d import Data1D
-from ..scidatatool.data_freq import DataFreq
-from ..scidatatool.data_linspace import DataLinspace
-from ..scidatatool.data_time import DataTime
-from .eec import EEC
+from pyleecan.classes_common.errors import FieldMissingError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic.electrical.eec import EEC
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+from pyleecan.Classes_pydantic.scidatatool.data_linspace import DataLinspace
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
 
 if TYPE_CHECKING:
-    from ..machine.machine import Machine
-    from ..output.lut_dq import LUTdq
-    from ..output.output import Output
-    from ..scidatatool.normalization import Normalization
+    from pyleecan.Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.output.lut_dq import LUTdq
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.normalization import Normalization
 
 
 class EEC_PMSM(EEC):

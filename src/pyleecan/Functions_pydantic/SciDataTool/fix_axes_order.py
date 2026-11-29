@@ -1,6 +1,6 @@
 import numpy as np
 
-from .Plot import fft_dict, ifft_dict
+from pyleecan.Functions_pydantic.SciDataTool.Plot import fft_dict, ifft_dict
 
 
 def fix_axes_order(axes_list, args):

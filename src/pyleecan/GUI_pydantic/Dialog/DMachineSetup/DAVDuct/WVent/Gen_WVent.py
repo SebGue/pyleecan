@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_WVent import Ui_WVent
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.WVent.Ui_WVent import Ui_WVent
 
 
 class Gen_WVent(Ui_WVent):

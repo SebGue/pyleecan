@@ -166,6 +166,9 @@ uv run pytest Tests/Classes
 - One commit per increment; `[WiP]` prefix during the migration.
 - Each new generator feature gets small unit tests.
 - New packages and sub-packages are lowercase (PEP 8).
+- Absolute imports (`ruff` TID252, `Tests/New/test_absolute_imports.py`), from the
+  module of the class; relative ones only in `_vendor` and `Methods_new` (read by
+  the generator, inlined at the switch).
 - Keep the checkboxes of `docs/v2/phase2_release.md` and `docs/v2/backlog.md`
   and the CHANGELOG up to date: details and findings go in the backlog, the
   plan stays a short checklist. `roadmap.md` changes with the main decisions

@@ -6,12 +6,12 @@ from typing import ClassVar, Optional, Union
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.logger_context import get_logger
-from .._legacy_model import LegacyModel
-from .._pyleecan_model import NDArray
-from .gauss_point import GaussPoint
-from .ref_element import RefElement
-from .scalar_product_l2 import ScalarProductL2
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.mesh.gauss_point import GaussPoint
+from pyleecan.Classes_pydantic.mesh.ref_element import RefElement
+from pyleecan.Classes_pydantic.mesh.scalar_product_l2 import ScalarProductL2
 
 
 class ElementMat(LegacyModel):

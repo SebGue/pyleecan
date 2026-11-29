@@ -3,7 +3,7 @@
 
 from typing import ClassVar
 
-from .opti_design_var import OptiDesignVar
+from pyleecan.Classes_pydantic.optimization.opti_design_var import OptiDesignVar
 
 
 class OptiDesignVarInterval(OptiDesignVar):

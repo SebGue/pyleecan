@@ -1,9 +1,9 @@
 from typing import TYPE_CHECKING
 
-from .Plot import fft_dict, ifft_dict
+from pyleecan.Functions_pydantic.SciDataTool.Plot import fft_dict, ifft_dict
 
 if TYPE_CHECKING:
-    from ...Classes_pydantic.scidatatool.data import Data
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
 
 
 def is_axes_in_order(axes_selected: list, data: Data):

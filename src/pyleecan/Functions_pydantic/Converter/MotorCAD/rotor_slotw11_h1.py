@@ -1,8 +1,8 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_pydantic.converter.rule_complex import RuleComplex
-    from ....Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.converter.rule_complex import RuleComplex
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 def other_to_P(
@@ -32,7 +32,7 @@ def other_to_P(
     # H1 has already been defined in [rad] with a RuleSimple
     from typing import cast
 
-    from ....Classes_pydantic.slot.slot_w11 import SlotW11
+    from pyleecan.Classes_pydantic.slot.slot_w11 import SlotW11
 
     # Typing only: the rule also converts slots of other classes having
     # the same fields (the SlotM12 rule on a SlotM15)

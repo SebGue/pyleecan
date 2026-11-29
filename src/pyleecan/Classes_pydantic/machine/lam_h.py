@@ -7,17 +7,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Patch
 
-from ...classes_common.parents import container_or_parent
-from ...Functions_pydantic.utils.init_fig import init_fig
-from ..slot.hole import Hole
-from .lamination import Lamination
-from .machine import Machine
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.machine.machine import Machine
+from pyleecan.Classes_pydantic.slot.hole import Hole
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from .machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class LamH(Lamination):

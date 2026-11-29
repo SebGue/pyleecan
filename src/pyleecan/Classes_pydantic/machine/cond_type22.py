@@ -6,12 +6,12 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.parents import container_or_parent
-from .conductor import Conductor
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.machine.conductor import Conductor
 
 if TYPE_CHECKING:
-    from .lamination import Lamination
-    from .winding import Winding
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.winding import Winding
 
 
 class CondType22(Conductor):

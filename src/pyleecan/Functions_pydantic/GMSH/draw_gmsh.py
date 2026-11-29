@@ -5,7 +5,7 @@ from warnings import warn
 
 def draw_GMSH(*args, **kwargs):
     """Deprecated: use gmsh_pyleecan.draw_GMSH"""
-    from .gmsh_pyleecan import gmsh_pyleecan
+    from pyleecan.Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
 
     warn(
         "draw_GMSH is deprecated, use gmsh_pyleecan.draw_GMSH (removed in Phase 2)",

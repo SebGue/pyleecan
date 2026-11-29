@@ -5,25 +5,25 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
-from ...classes_common.errors import FieldMissingError
-from ...classes_common.parents import container_or_parent
-from ..machine.lam_hole import LamHole
-from ..machine.lam_slot_mag import LamSlotMag
-from ..slot.hole_m50 import HoleM50
-from ..slot.hole_m51 import HoleM51
-from ..slot.hole_m52 import HoleM52
-from ..slot.hole_m53 import HoleM53
-from ..slot.hole_m57 import HoleM57
-from ..slot.hole_m58 import HoleM58
-from ..slot.hole_mag import HoleMag
-from .loss_model import LossModel
+from pyleecan.classes_common.errors import FieldMissingError
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.loss.loss_model import LossModel
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.machine.lam_slot_mag import LamSlotMag
+from pyleecan.Classes_pydantic.slot.hole_m50 import HoleM50
+from pyleecan.Classes_pydantic.slot.hole_m51 import HoleM51
+from pyleecan.Classes_pydantic.slot.hole_m52 import HoleM52
+from pyleecan.Classes_pydantic.slot.hole_m53 import HoleM53
+from pyleecan.Classes_pydantic.slot.hole_m57 import HoleM57
+from pyleecan.Classes_pydantic.slot.hole_m58 import HoleM58
+from pyleecan.Classes_pydantic.slot.hole_mag import HoleMag
 
 if TYPE_CHECKING:
-    from ..machine.machine import Machine
-    from ..mesh.mesh_solution import MeshSolution
-    from ..output.output import Output
-    from ..scidatatool.data import Data
-    from .loss import Loss
+    from pyleecan.Classes_pydantic.loss.loss import Loss
+    from pyleecan.Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
 
 
 class LossModelMagnet(LossModel):

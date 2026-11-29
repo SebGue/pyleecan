@@ -1,8 +1,8 @@
 import re
 from os.path import isfile, join
 
-from ...classes_common.errors import FileError
-from ...classes_common.errors import PathImportError as ImportError
+from pyleecan.classes_common.errors import FileError
+from pyleecan.classes_common.errors import PathImportError as ImportError
 
 
 def importName(modulename, name, ignore_error: bool = False):
@@ -58,7 +58,7 @@ if __name__ == "__main__":
 
     sys.path.insert(0, ROOT_DIR)
 
-    from ...definitions import MATLIB_DIR
+    from pyleecan.definitions import MATLIB_DIR
 
     file = "<MATLIB_DIR>/Magnet1.json"
     print(abs_file_path(file, is_check=False))

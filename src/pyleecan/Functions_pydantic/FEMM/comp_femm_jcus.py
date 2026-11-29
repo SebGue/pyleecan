@@ -4,7 +4,7 @@ from warnings import warn
 if TYPE_CHECKING:
     import numpy as np
 
-    from ...Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+    from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
 
 
 def comp_FEMM_Jcus(

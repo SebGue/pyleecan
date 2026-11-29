@@ -1,9 +1,9 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_pydantic.slot.ventilation_circ import VentilationCirc
-from ......GUI_pydantic import gui_option
-from ......GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentCirc.Gen_PVentCirc import Gen_PVentCirc
+from pyleecan.Classes_pydantic.slot.ventilation_circ import VentilationCirc
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentCirc.Gen_PVentCirc import Gen_PVentCirc
 
 
 class PVentCirc(Gen_PVentCirc, QWidget):

@@ -6,8 +6,8 @@ from typing import ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import InputError
-from .op import OP
+from pyleecan.classes_common.errors import InputError
+from pyleecan.Classes_pydantic.simulation.op import OP
 
 
 class OPdq(OP):

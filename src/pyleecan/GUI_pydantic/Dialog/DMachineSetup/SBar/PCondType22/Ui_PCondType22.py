@@ -37,8 +37,8 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import QApplication, QSizePolicy, QVBoxLayout, QWidget
 
-from ......GUI_pydantic.Dialog.DMachineSetup.SBar.WBarOut.WBarOut import WBarOut
-from ......GUI_pydantic.Dialog.DMatLib.WMatSelect.WMatSelectV import WMatSelectV
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SBar.WBarOut.WBarOut import WBarOut
+from pyleecan.GUI_pydantic.Dialog.DMatLib.WMatSelect.WMatSelectV import WMatSelectV
 
 
 class Ui_PCondType22(object):

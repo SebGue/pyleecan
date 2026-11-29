@@ -7,15 +7,21 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import (
+from pyleecan.classes_common.errors import (
     H54_R1CheckError,
     H54_W0CheckError,
     ParentMissingError,
     S54_NoneError,
 )
-from ...classes_common.parents import container_or_parent
-from ...definitions import config_dict
-from ...Functions_pydantic.Plot import (
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.arc3 import Arc3
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.slot.hole import Hole
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.Plot import (
     ARROW_COLOR,
     ARROW_WIDTH,
     MAIN_LINE_COLOR,
@@ -25,19 +31,13 @@ from ...Functions_pydantic.Plot import (
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from ..geometry.arc1 import Arc1
-from ..geometry.arc3 import Arc3
-from ..geometry.segment import Segment
-from ..geometry.surf_line import SurfLine
-from ..machine.lam_hole import LamHole
-from .hole import Hole
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ..geometry.line import Line
-    from ..machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.geometry.line import Line
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
 
 class HoleM54(Hole):

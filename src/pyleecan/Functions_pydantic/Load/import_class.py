@@ -1,6 +1,6 @@
 from importlib import import_module
 
-from ...classes_common.errors import InitUnKnowClassError
+from pyleecan.classes_common.errors import InitUnKnowClassError
 
 
 def import_class(mod_name, class_name, prop_name="", *, module_name=None):

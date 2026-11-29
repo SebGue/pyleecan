@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING
 
-from ...definitions import config_dict
+from pyleecan.definitions import config_dict
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -87,7 +87,7 @@ def plot_quote(
     label=None,
 ) -> None:
     """Function to plot a "quote" for the scematics"""
-    from ...Classes_pydantic.geometry.segment import Segment
+    from pyleecan.Classes_pydantic.geometry.segment import Segment
 
     line1 = Segment(begin=Z1, end=Zlim1)
     line2 = Segment(begin=Zlim1, end=Zlim2)

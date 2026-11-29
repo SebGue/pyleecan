@@ -3,14 +3,14 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QDialog, QMessageBox, QWidget
 
-from ......Classes_pydantic.slot.hole_ud import HoleUD
-from ......GUI_pydantic.Tools.log_error import log_error
-from ......Functions_pydantic.load import load
-from ......GUI_pydantic import gui_option
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleMUD.Ui_PHoleMUD import Ui_PHoleMUD
-from ......GUI_pydantic.Dialog.DMatLib.WMatSelect.WMatSelect import WMatSelect
-from ......GUI_pydantic.Dxf.DXF_Hole import DXF_Hole
-from ......classes_common.errors import SlotCheckError
+from pyleecan.Classes_pydantic.slot.hole_ud import HoleUD
+from pyleecan.GUI_pydantic.Tools.log_error import log_error
+from pyleecan.Functions_pydantic.load import load
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleMUD.Ui_PHoleMUD import Ui_PHoleMUD
+from pyleecan.GUI_pydantic.Dialog.DMatLib.WMatSelect.WMatSelect import WMatSelect
+from pyleecan.GUI_pydantic.Dxf.DXF_Hole import DXF_Hole
+from pyleecan.classes_common.errors import SlotCheckError
 
 
 class PHoleMUD(Ui_PHoleMUD, QWidget):

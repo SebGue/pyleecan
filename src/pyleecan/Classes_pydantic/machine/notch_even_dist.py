@@ -6,14 +6,14 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.parents import container_or_parent
-from ...Functions_pydantic.utils.labels import KEY_LAB, YSNL_LAB, YSNR_LAB
-from ..slot.hole import Hole
-from ..slot.slot import Slot
-from .notch import Notch
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.machine.notch import Notch
+from pyleecan.Classes_pydantic.slot.hole import Hole
+from pyleecan.Classes_pydantic.slot.slot import Slot
+from pyleecan.Functions_pydantic.utils.labels import KEY_LAB, YSNL_LAB, YSNR_LAB
 
 if TYPE_CHECKING:
-    from .lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
 
 class NotchEvenDist(Notch):

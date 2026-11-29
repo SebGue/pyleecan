@@ -2,12 +2,16 @@
 
 from warnings import warn
 
-from .pv_plotter_pyleecan import FONT_FAMILY_PYVISTA  # noqa: F401
+from pyleecan.Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import (
+    FONT_FAMILY_PYVISTA,  # noqa: F401
+)
 
 
 def configure_plot(*args, **kwargs):
     """Deprecated: use pv_plotter_pyleecan.configure_plot"""
-    from .pv_plotter_pyleecan import pv_plotter_pyleecan
+    from pyleecan.Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import (
+        pv_plotter_pyleecan,
+    )
 
     warn(
         "configure_plot is deprecated, use pv_plotter_pyleecan.configure_plot (removed in Phase 2)",

@@ -8,27 +8,27 @@ import numpy as np
 from matplotlib.patches import FancyArrowPatch, Patch, Rectangle
 from pydantic import Field
 
-from ..._vendor.swat_em import datamodel
-from ..._vendor.swat_em.config import config
-from ...classes_common.errors import WindingError
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from ...definitions import config_dict
-from ...Functions_pydantic.utils.geometry import inter_line_line
-from ...Functions_pydantic.utils.init_fig import init_fig
-from ...Functions_pydantic.utils.labels import decode_label
-from ...Functions_pydantic.Winding.gen_phase_list import gen_name
-from .._legacy_model import LegacyModel
-from .._pyleecan_model import NDArray
-from .conductor import Conductor
-from .end_winding import EndWinding
+from pyleecan._vendor.swat_em import datamodel
+from pyleecan._vendor.swat_em.config import config
+from pyleecan.classes_common.errors import WindingError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.machine.conductor import Conductor
+from pyleecan.Classes_pydantic.machine.end_winding import EndWinding
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.utils.geometry import inter_line_line
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
+from pyleecan.Functions_pydantic.utils.labels import decode_label
+from pyleecan.Functions_pydantic.Winding.gen_phase_list import gen_name
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from .lamination import Lamination
-    from .machine import Machine
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class Winding(LegacyModel):
@@ -1290,7 +1290,7 @@ class Winding(LegacyModel):
             ]
         # The swat_em plots load PySide6 (Qt), not needed by the other Winding
         # methods (lazy import)
-        from ..._vendor.swat_em import plots
+        from pyleecan._vendor.swat_em import plots
 
         plt = plots._polar_layout_plot(None, None, wdg)
         plt.plot(show=is_show_fig, optimize_overhang=False)

@@ -3,14 +3,14 @@ from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_pydantic.slot.hole_m51 import HoleM51
-from ......Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
-from ......Classes_pydantic.machine.magnet import Magnet
-from ......GUI_pydantic import gui_option
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag import DEFAULT_MAG_MAT
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM51.Gen_PHoleM51 import Gen_PHoleM51
-from ......GUI_pydantic.Resources import pixmap_dict
-from ......classes_common.errors import SlotCheckError
+from pyleecan.Classes_pydantic.slot.hole_m51 import HoleM51
+from pyleecan.Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.Classes_pydantic.machine.magnet import Magnet
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag import DEFAULT_MAG_MAT
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM51.Gen_PHoleM51 import Gen_PHoleM51
+from pyleecan.GUI_pydantic.Resources import pixmap_dict
+from pyleecan.classes_common.errors import SlotCheckError
 
 
 class PHoleM51(Gen_PHoleM51, QWidget):

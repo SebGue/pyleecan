@@ -3,13 +3,13 @@
 
 from typing import TYPE_CHECKING, ClassVar
 
-from ...classes_common.errors import FieldMissingError, InputError
-from ...classes_common.parents import container_or_parent
-from .._legacy_model import LegacyModel
-from ..output.out_struct import OutStruct
+from pyleecan.classes_common.errors import FieldMissingError, InputError
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.output.out_struct import OutStruct
 
 if TYPE_CHECKING:
-    from ..output.output import Output
+    from pyleecan.Classes_pydantic.output.output import Output
 
 
 class Structural(LegacyModel):

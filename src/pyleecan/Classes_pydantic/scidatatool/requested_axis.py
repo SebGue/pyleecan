@@ -6,11 +6,11 @@ from typing import Any, ClassVar
 
 import numpy as np
 
-from ...classes_common.errors import AxisError
-from ...Functions_pydantic.SciDataTool.symmetries import rebuild_symmetries_axis
-from .._legacy_model import LegacyModel
-from .._pyleecan_model import NDArray
-from .data_pattern import DataPattern
+from pyleecan.classes_common.errors import AxisError
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
+from pyleecan.Functions_pydantic.SciDataTool.symmetries import rebuild_symmetries_axis
 
 
 class RequestedAxis(LegacyModel):

@@ -5,8 +5,8 @@ from typing import ClassVar, Optional, Union
 
 import numpy as np
 
-from .._legacy_model import LegacyModel
-from .._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
 
 
 class NodeMat(LegacyModel):

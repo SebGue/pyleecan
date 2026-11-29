@@ -6,7 +6,7 @@ from typing import ClassVar
 import numpy as np
 import pyuff
 
-from .import_ import Import
+from pyleecan.Classes_pydantic.import_data.import_ import Import
 
 
 class ImportMeshUnv(Import):

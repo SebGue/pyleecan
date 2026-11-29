@@ -6,26 +6,26 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.parents import container_or_parent
-from ...Functions_pydantic.SciDataTool.derivation_integration import integrate
-from ...Functions_pydantic.utils.labels import STATOR_LAB
-from .._legacy_model import LegacyModel
-from ..mesh.mesh_solution import MeshSolution
-from ..mesh.solution_data import SolutionData
-from ..mesh.solution_vector import SolutionVector
-from ..scidatatool.data import Data
-from ..scidatatool.data_nd import DataND
-from ..scidatatool.data_time import DataTime
-from ..scidatatool.norm_ref import NormRef
-from ..scidatatool.vector_field import VectorField
-from ..simulation.slice_model import SliceModel
-from .out_internal import OutInternal
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
+from pyleecan.Classes_pydantic.mesh.solution_data import SolutionData
+from pyleecan.Classes_pydantic.mesh.solution_vector import SolutionVector
+from pyleecan.Classes_pydantic.output.out_internal import OutInternal
+from pyleecan.Classes_pydantic.scidatatool.data import Data
+from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
+from pyleecan.Classes_pydantic.scidatatool.norm_ref import NormRef
+from pyleecan.Classes_pydantic.scidatatool.vector_field import VectorField
+from pyleecan.Classes_pydantic.simulation.slice_model import SliceModel
+from pyleecan.Functions_pydantic.SciDataTool.derivation_integration import integrate
+from pyleecan.Functions_pydantic.utils.labels import STATOR_LAB
 
 if TYPE_CHECKING:
-    from ..mesh.solution import Solution
-    from ..scidatatool.data import Data
-    from ..scidatatool.data_1d import Data1D
-    from .output import Output
+    from pyleecan.Classes_pydantic.mesh.solution import Solution
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
+    from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
 
 
 class OutMag(LegacyModel):

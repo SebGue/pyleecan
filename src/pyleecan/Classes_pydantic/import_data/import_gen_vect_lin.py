@@ -5,8 +5,8 @@ from typing import ClassVar
 
 import numpy as np
 
-from ...classes_common.errors import PyleecanImportError as ImportError
-from .import_matrix import ImportMatrix
+from pyleecan.classes_common.errors import PyleecanImportError as ImportError
+from pyleecan.Classes_pydantic.import_data.import_matrix import ImportMatrix
 
 
 class ImportGenVectLin(ImportMatrix):

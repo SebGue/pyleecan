@@ -7,8 +7,8 @@ from typing import Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.logger_context import get_logger
-from .elmer import Elmer
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic.elmer.elmer import Elmer
 
 
 class ElmerResults(Elmer):

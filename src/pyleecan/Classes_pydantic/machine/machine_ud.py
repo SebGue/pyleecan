@@ -5,8 +5,8 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from .lamination import Lamination
-from .machine import Machine
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class MachineUD(Machine):

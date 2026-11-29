@@ -23,8 +23,8 @@ except Exception as e:
 from matplotlib.colors import ListedColormap
 from numpy import load as np_load
 
-from ...default_config_dict import default_config_dict
-from ...loggers import GUI_LOG_NAME
+from pyleecan.default_config_dict import default_config_dict
+from pyleecan.loggers import GUI_LOG_NAME
 
 
 def save_config_dict(config_dict: dict) -> None:

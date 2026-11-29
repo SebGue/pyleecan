@@ -2,8 +2,8 @@ import gzip
 import os
 from json import load as jload
 
-from ...classes_common.errors import LoadMissingFileError
-from ...definitions import PYTHON_DEFAULT_ENCODING
+from pyleecan.classes_common.errors import LoadMissingFileError
+from pyleecan.definitions import PYTHON_DEFAULT_ENCODING
 
 
 def load_json(file_path: str):

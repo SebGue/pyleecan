@@ -4,12 +4,12 @@
 import os
 from typing import TYPE_CHECKING, ClassVar
 
-from ...classes_common.errors import FieldMissingError
-from ...classes_common.logger_context import get_logger
-from .post_method import PostMethod
+from pyleecan.classes_common.errors import FieldMissingError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic.post.post_method import PostMethod
 
 if TYPE_CHECKING:
-    from ..output.lut import LUT
+    from pyleecan.Classes_pydantic.output.lut import LUT
 
 
 class PostLUT(PostMethod):

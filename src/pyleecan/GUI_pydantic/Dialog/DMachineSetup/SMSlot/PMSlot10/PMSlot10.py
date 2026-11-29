@@ -4,11 +4,11 @@ from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
-from ......Classes_pydantic.slot.slot_m10 import SlotM10
-from ......GUI_pydantic import gui_option
-from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot10.Gen_PMSlot10 import Gen_PMSlot10
-from ......GUI_pydantic.Resources import pixmap_dict
-from ......classes_common.errors import SlotCheckError
+from pyleecan.Classes_pydantic.slot.slot_m10 import SlotM10
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot10.Gen_PMSlot10 import Gen_PMSlot10
+from pyleecan.GUI_pydantic.Resources import pixmap_dict
+from pyleecan.classes_common.errors import SlotCheckError
 
 translate = PySide6.QtCore.QCoreApplication.translate
 

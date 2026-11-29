@@ -6,17 +6,17 @@ cycles: ``from pyleecan.Classes_pydantic.electrical import Drive``.
 
 from typing import TYPE_CHECKING
 
-from ...classes_common.lazy_classes import lazy_classes
+from pyleecan.classes_common.lazy_classes import lazy_classes
 
 if TYPE_CHECKING:
-    from .drive import Drive as Drive
-    from .drive_wave import DriveWave as DriveWave
-    from .eec import EEC as EEC
-    from .eec_lsrpm import EEC_LSRPM as EEC_LSRPM
-    from .eec_pmsm import EEC_PMSM as EEC_PMSM
-    from .eec_scim import EEC_SCIM as EEC_SCIM
-    from .elec_lut_dq import ElecLUTdq as ElecLUTdq
-    from .electrical import Electrical as Electrical
+    from pyleecan.Classes_pydantic.electrical.drive import Drive as Drive
+    from pyleecan.Classes_pydantic.electrical.drive_wave import DriveWave as DriveWave
+    from pyleecan.Classes_pydantic.electrical.eec import EEC as EEC
+    from pyleecan.Classes_pydantic.electrical.eec_lsrpm import EEC_LSRPM as EEC_LSRPM
+    from pyleecan.Classes_pydantic.electrical.eec_pmsm import EEC_PMSM as EEC_PMSM
+    from pyleecan.Classes_pydantic.electrical.eec_scim import EEC_SCIM as EEC_SCIM
+    from pyleecan.Classes_pydantic.electrical.elec_lut_dq import ElecLUTdq as ElecLUTdq
+    from pyleecan.Classes_pydantic.electrical.electrical import Electrical as Electrical
 
 __all__ = [
     "Drive",

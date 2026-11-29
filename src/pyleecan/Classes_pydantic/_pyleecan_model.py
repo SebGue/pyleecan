@@ -35,14 +35,14 @@ from pydantic import (
 )
 from pydantic_core import PydanticCustomError
 
-from ..classes_common.base import PyleecanBase
-from ..classes_common.equality import values_equal
-from ._import import import_class
+from pyleecan.classes_common.base import PyleecanBase
+from pyleecan.classes_common.equality import values_equal
+from pyleecan.Classes_pydantic._import import import_class
 
 
 def _import_model(class_name):
     """Class of serialized data ("__class__" key), only known at runtime."""
-    from ..classes_common.errors import InitUnKnowClassError
+    from pyleecan.classes_common.errors import InitUnKnowClassError
 
     try:
         return import_class(class_name)
@@ -134,11 +134,11 @@ class PyleecanModel(BaseModel, PyleecanBase):
     __hash__ = None
 
     def get_logger(self):
-        from ..classes_common.logger_context import get_logger
+        from pyleecan.classes_common.logger_context import get_logger
 
         return get_logger(self)
 
     def save(self, *args, **kwargs):
-        from ..Functions_pydantic.save import save
+        from pyleecan.Functions_pydantic.save import save
 
         return save(self, *args, **kwargs)

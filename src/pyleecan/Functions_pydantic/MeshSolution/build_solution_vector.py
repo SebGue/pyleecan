@@ -5,7 +5,7 @@ from warnings import warn
 
 def build_solution_vector(*args, **kwargs):
     """Deprecated: use SolutionVector.build_solution_vector"""
-    from ...Classes_pydantic.mesh.solution_vector import SolutionVector
+    from pyleecan.Classes_pydantic.mesh.solution_vector import SolutionVector
 
     warn(
         "build_solution_vector is deprecated, use SolutionVector.build_solution_vector (removed in Phase 2)",

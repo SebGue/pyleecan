@@ -8,19 +8,19 @@ import numpy as np
 import scipy.interpolate as scp_int
 from pydantic import Field
 
-from ...classes_common.errors import FieldMissingError
-from ...classes_common.logger_context import get_logger
-from ...Functions_pydantic.SciDataTool.dqh_transformation import abc2n, n2abc
-from ...Functions_pydantic.utils.labels import ROTOR_LAB, STATOR_LAB
-from .._pyleecan_model import Complex, NDArray
-from ..import_data.import_gen_vect_lin import ImportGenVectLin
-from ..import_data.import_matrix_val import ImportMatrixVal
-from .eec import EEC
+from pyleecan.classes_common.errors import FieldMissingError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic._pyleecan_model import Complex, NDArray
+from pyleecan.Classes_pydantic.electrical.eec import EEC
+from pyleecan.Classes_pydantic.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.Functions_pydantic.SciDataTool.dqh_transformation import abc2n, n2abc
+from pyleecan.Functions_pydantic.utils.labels import ROTOR_LAB, STATOR_LAB
 
 if TYPE_CHECKING:
-    from ..machine.machine import Machine
-    from ..output.lut_slip import LUTslip
-    from ..output.output import Output
+    from pyleecan.Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.output.lut_slip import LUTslip
+    from pyleecan.Classes_pydantic.output.output import Output
 
 
 class EEC_SCIM(EEC):
@@ -226,10 +226,10 @@ class EEC_SCIM(EEC):
         """
 
         # Local import: avoids circular imports
-        from ..magnetics.mag_femm import MagFEMM
-        from ..simulation.input_current import InputCurrent
-        from ..simulation.op_dq import OPdq
-        from ..simulation.simu1 import Simu1
+        from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+        from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+        from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+        from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
 
         p = machine.get_pole_pair_number()
 

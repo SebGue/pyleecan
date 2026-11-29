@@ -7,9 +7,9 @@ from typing import TYPE_CHECKING, Any, ClassVar
 from pandas import ExcelFile, read_excel
 from pydantic import Field
 
-from ...classes_common.errors import XlsFileError
-from ...Functions_pydantic.utils.path_tools import abs_file_path
-from .import_matrix import ImportMatrix
+from pyleecan.classes_common.errors import XlsFileError
+from pyleecan.Classes_pydantic.import_data.import_matrix import ImportMatrix
+from pyleecan.Functions_pydantic.utils.path_tools import abs_file_path
 
 if TYPE_CHECKING:
     import numpy as np

@@ -1,11 +1,11 @@
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QWidget
 
-from ....Classes_pydantic.import_data.import_gen_vect_lin import ImportGenVectLin
-from ....GUI_pydantic.Tools.WImport.Ui_WImport import Ui_WImport
-from ....GUI_pydantic.Tools.WImport.WImportExcel.WImportExcel import WImportExcel
-from ....GUI_pydantic.Tools.WImport.WImportLinspace.WImportLinspace import WImportLinspace
-from ....GUI_pydantic.Tools.WImport.WImportMatrixTable.WImportMatrixTable import WImportMatrixTable
+from pyleecan.Classes_pydantic.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.GUI_pydantic.Tools.WImport.Ui_WImport import Ui_WImport
+from pyleecan.GUI_pydantic.Tools.WImport.WImportExcel.WImportExcel import WImportExcel
+from pyleecan.GUI_pydantic.Tools.WImport.WImportLinspace.WImportLinspace import WImportLinspace
+from pyleecan.GUI_pydantic.Tools.WImport.WImportMatrixTable.WImportMatrixTable import WImportMatrixTable
 
 
 class WImport(Ui_WImport, QWidget):

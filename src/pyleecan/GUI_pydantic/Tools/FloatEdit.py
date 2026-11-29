@@ -4,7 +4,7 @@ from PySide6 import QtGui
 from PySide6.QtGui import QDoubleValidator
 from PySide6.QtWidgets import QLineEdit
 
-from ...GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic import gui_option
 
 _float_re = compile(r"(([+-]?\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?)")
 

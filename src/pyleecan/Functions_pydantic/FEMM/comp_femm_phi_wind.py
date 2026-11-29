@@ -5,7 +5,7 @@ from warnings import warn
 
 def comp_FEMM_Phi_wind(*args, **kwargs):
     """Deprecated: use femm_pyleecan.comp_FEMM_Phi_wind"""
-    from .femm_pyleecan import femm_pyleecan
+    from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
     warn(
         "comp_FEMM_Phi_wind is deprecated, use femm_pyleecan.comp_FEMM_Phi_wind (removed in Phase 2)",

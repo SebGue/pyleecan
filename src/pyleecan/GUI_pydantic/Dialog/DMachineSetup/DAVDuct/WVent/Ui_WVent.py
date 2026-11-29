@@ -46,8 +46,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ......GUI_pydantic.Tools.FloatEdit import FloatEdit
-from ......GUI_pydantic.Tools.HelpButton import HelpButton
+from pyleecan.GUI_pydantic.Tools.FloatEdit import FloatEdit
+from pyleecan.GUI_pydantic.Tools.HelpButton import HelpButton
 
 
 class Ui_WVent(object):

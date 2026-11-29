@@ -4,9 +4,15 @@
 from math import ceil
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from ...definitions import config_dict
-from ...Functions_pydantic.utils.init_fig import init_fig
-from ...Functions_pydantic.utils.labels import (
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._pyleecan_model import Complex
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.arc2 import Arc2
+from pyleecan.Classes_pydantic.geometry.arc3 import Arc3
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
+from pyleecan.Functions_pydantic.utils.labels import (
     BORE_LAB,
     BOUNDARY_PROP_LAB,
     DRAW_PROP_LAB,
@@ -15,19 +21,13 @@ from ...Functions_pydantic.utils.labels import (
     YOKE_LAB,
     decode_label,
 )
-from .._legacy_model import LegacyModel
-from .._pyleecan_model import Complex
-from .arc1 import Arc1
-from .arc2 import Arc2
-from .arc3 import Arc3
-from .segment import Segment
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ...Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
-    from .line import Line
+    from pyleecan.Classes_pydantic.geometry.line import Line
+    from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
 
 class Surface(LegacyModel):
@@ -59,7 +59,7 @@ class Surface(LegacyModel):
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
         # (not defined at runtime: no field, no method)
-        from .line import Line
+        from pyleecan.Classes_pydantic.geometry.line import Line
 
         def get_lines(self, *args: Any, **kwargs: Any) -> list[Line]: ...
 
@@ -140,7 +140,7 @@ class Surface(LegacyModel):
         """
         # Check if the Surface is correct
         # Local import: circular import with the class module
-        from ...Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
+        from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
         self.check()
         if FEMM_dict is None:
@@ -420,7 +420,7 @@ class Surface(LegacyModel):
         """
 
         # Local import: avoids circular imports
-        from .surf_line import SurfLine
+        from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
 
         # Split all the lines of the surface
         lines = self.get_lines()

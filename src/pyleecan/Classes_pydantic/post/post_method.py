@@ -3,7 +3,7 @@
 
 from typing import ClassVar
 
-from .post import Post
+from pyleecan.Classes_pydantic.post.post import Post
 
 
 class PostMethod(Post):

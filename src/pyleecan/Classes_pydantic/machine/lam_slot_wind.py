@@ -12,14 +12,31 @@ from matplotlib.patches import FancyArrowPatch, Patch
 from matplotlib.pyplot import plot, subplots
 from pydantic import Field
 
-from ..._vendor.swat_em import datamodel
-from ...classes_common.errors import LWC_SlotTooLong
-from ...classes_common.parents import container_or_parent
-from ...definitions import config_dict
-from ...Functions_pydantic.Plot import dict_2D
-from ...Functions_pydantic.SciDataTool.dqh_transformation import dqh2n
-from ...Functions_pydantic.utils.init_fig import init_fig
-from ...Functions_pydantic.utils.labels import (
+from pyleecan._vendor.swat_em import datamodel
+from pyleecan.classes_common.errors import LWC_SlotTooLong
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.machine.conductor import Conductor
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.machine.machine import Machine
+from pyleecan.Classes_pydantic.machine.winding import Winding
+from pyleecan.Classes_pydantic.machine.winding_sc import WindingSC
+from pyleecan.Classes_pydantic.machine.winding_ud import WindingUD
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
+from pyleecan.Classes_pydantic.simulation.input import (
+    CURRENT_DIR_REF,
+    PHASE_DIR_REF,
+    ROT_DIR_REF,
+)
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.slot.slot_w22 import SlotW22
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.Plot import dict_2D
+from pyleecan.Functions_pydantic.SciDataTool.dqh_transformation import dqh2n
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
+from pyleecan.Functions_pydantic.utils.labels import (
     BAR_LAB,
     BOUNDARY_PROP_LAB,
     COND_BOUNDARY_PROP_LAB,
@@ -29,20 +46,7 @@ from ...Functions_pydantic.utils.labels import (
     decode_label,
     update_RTS_index,
 )
-from ...Functions_pydantic.Winding.gen_phase_list import gen_color, gen_name
-from ..scidatatool.data_1d import Data1D
-from ..scidatatool.data_freq import DataFreq
-from ..scidatatool.data_time import DataTime
-from ..simulation.input import CURRENT_DIR_REF, PHASE_DIR_REF, ROT_DIR_REF
-from ..simulation.op_dq import OPdq
-from ..slot.slot_w22 import SlotW22
-from .conductor import Conductor
-from .lam_slot import LamSlot
-from .lamination import Lamination
-from .machine import Machine
-from .winding import Winding
-from .winding_sc import WindingSC
-from .winding_ud import WindingUD
+from pyleecan.Functions_pydantic.Winding.gen_phase_list import gen_color, gen_name
 
 if TYPE_CHECKING:
     from typing import Any
@@ -50,8 +54,8 @@ if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ..output.out_geo_lam import OutGeoLam
-    from .machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.output.out_geo_lam import OutGeoLam
 
 
 class LamSlotWind(LamSlot):
@@ -577,7 +581,7 @@ class LamSlotWind(LamSlot):
         machine = container_or_parent(self, machine, "machine")
 
         # Local import: avoids circular imports
-        from ..simulation.input_voltage import InputVoltage
+        from pyleecan.Classes_pydantic.simulation.input_voltage import InputVoltage
 
         # Check that parent machine is not None
         if machine is None:
@@ -1512,7 +1516,7 @@ class LamSlotWind(LamSlot):
             **dict_2D_0,
         )
         # Local import (circular: the GUI imports the classes)
-        from ...GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
+        from pyleecan.GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
 
         set_plot_gui_icon()
 

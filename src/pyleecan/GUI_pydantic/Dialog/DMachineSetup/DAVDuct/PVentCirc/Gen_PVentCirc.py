@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_PVentCirc import Ui_PVentCirc
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentCirc.Ui_PVentCirc import Ui_PVentCirc
 
 
 class Gen_PVentCirc(Ui_PVentCirc):

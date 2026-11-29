@@ -1,7 +1,7 @@
 import string
 from random import choice
 
-from ...definitions import config_dict
+from pyleecan.definitions import config_dict
 
 PHASE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
 

@@ -4,13 +4,13 @@ from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from .....Classes_pydantic.machine.bore_flower import BoreFlower
-from .....GUI_pydantic.Tools.log_error import log_error
-from .....GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI_pydantic.Dialog.DMachineSetup.DBore.PBoreFlower.PBoreFlower import PBoreFlower
-from .....GUI_pydantic.Dialog.DMachineSetup.DBore.PBoreSinePole.PBoreSinePole import PBoreSinePole
-from .....GUI_pydantic.Dialog.DMachineSetup.DBore.Ui_DBore import Ui_DBore
-from .....loggers import GUI_LOG_NAME
+from pyleecan.Classes_pydantic.machine.bore_flower import BoreFlower
+from pyleecan.GUI_pydantic.Tools.log_error import log_error
+from pyleecan.GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DBore.PBoreFlower.PBoreFlower import PBoreFlower
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DBore.PBoreSinePole.PBoreSinePole import PBoreSinePole
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DBore.Ui_DBore import Ui_DBore
+from pyleecan.loggers import GUI_LOG_NAME
 
 # List to convert index of combobox to bore type
 WIDGET_LIST = [

@@ -6,14 +6,14 @@ cycles: ``from pyleecan.Classes_pydantic.post import Post``.
 
 from typing import TYPE_CHECKING
 
-from ...classes_common.lazy_classes import lazy_classes
+from pyleecan.classes_common.lazy_classes import lazy_classes
 
 if TYPE_CHECKING:
-    from .post import Post as Post
-    from .post_function import PostFunction as PostFunction
-    from .post_lut import PostLUT as PostLUT
-    from .post_method import PostMethod as PostMethod
-    from .post_plot import PostPlot as PostPlot
+    from pyleecan.Classes_pydantic.post.post import Post as Post
+    from pyleecan.Classes_pydantic.post.post_function import PostFunction as PostFunction
+    from pyleecan.Classes_pydantic.post.post_lut import PostLUT as PostLUT
+    from pyleecan.Classes_pydantic.post.post_method import PostMethod as PostMethod
+    from pyleecan.Classes_pydantic.post.post_plot import PostPlot as PostPlot
 
 __all__ = [
     "Post",

@@ -12,7 +12,7 @@ from matplotlib.patches import Patch, Polygon
 from matplotlib.pyplot import subplots
 from pydantic import Field
 
-from ...classes_common.errors import (
+from pyleecan.classes_common.errors import (
     KeyInputError,
     LabelInputError,
     MC_AbstractError,
@@ -26,9 +26,14 @@ from ...classes_common.errors import (
     MC_StatorDontFit,
     MC_StatorNotStator,
 )
-from ...definitions import config_dict
-from ...Functions_pydantic.utils.init_fig import init_fig
-from ...Functions_pydantic.utils.labels import (
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.machine.frame import Frame
+from pyleecan.Classes_pydantic.machine.shaft import Shaft
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.Classes_pydantic.output.out_geo import OutGeo
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
+from pyleecan.Functions_pydantic.utils.labels import (
     BAR_LAB,
     HOLEM_LAB,
     HOLEV_LAB,
@@ -43,18 +48,13 @@ from ...Functions_pydantic.utils.labels import (
     WEDGE_LAB,
     decode_label,
 )
-from .._legacy_model import LegacyModel
-from ..material.material import Material
-from ..output.out_geo import OutGeo
-from .frame import Frame
-from .shaft import Shaft
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ..geometry.surface import Surface
-    from .lamination import Lamination
+    from pyleecan.Classes_pydantic.geometry.surface import Surface
+    from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
 
 class Machine(LegacyModel):
@@ -103,7 +103,7 @@ class Machine(LegacyModel):
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
         # (not defined at runtime: no field, no method)
-        from .lamination import Lamination
+        from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
         @property
         def stator(self) -> Lamination: ...

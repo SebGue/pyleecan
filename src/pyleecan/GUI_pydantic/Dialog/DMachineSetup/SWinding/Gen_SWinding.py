@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_SWinding import Ui_SWinding
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWinding.Ui_SWinding import Ui_SWinding
 
 
 class Gen_SWinding(Ui_SWinding):

@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pyvista as pv
 
-from ....Classes_pydantic.mesh.mesh_solution import MeshSolution
+from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
 
 
 def get_arrows_plt(

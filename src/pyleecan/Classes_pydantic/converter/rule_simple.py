@@ -3,10 +3,10 @@
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from .rule import Rule
+from pyleecan.Classes_pydantic.converter.rule import Rule
 
 if TYPE_CHECKING:
-    from ..machine.machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class RuleSimple(Rule):

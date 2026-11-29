@@ -1,10 +1,10 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_pydantic.slot.hole_m54 import HoleM54
-from ......GUI_pydantic import gui_option
-from ......GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM54.Gen_PHoleM54 import Gen_PHoleM54
-from ......classes_common.errors import SlotCheckError
+from pyleecan.Classes_pydantic.slot.hole_m54 import HoleM54
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM54.Gen_PHoleM54 import Gen_PHoleM54
+from pyleecan.classes_common.errors import SlotCheckError
 
 
 class PHoleM54(Gen_PHoleM54, QWidget):

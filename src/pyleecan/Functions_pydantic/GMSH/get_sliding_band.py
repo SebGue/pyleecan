@@ -5,7 +5,7 @@ from warnings import warn
 
 def get_sliding_band(*args, **kwargs):
     """Deprecated: use gmsh_pyleecan.get_sliding_band"""
-    from .gmsh_pyleecan import gmsh_pyleecan
+    from pyleecan.Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
 
     warn(
         "get_sliding_band is deprecated, use gmsh_pyleecan.get_sliding_band (removed in Phase 2)",

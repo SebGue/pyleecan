@@ -3,16 +3,16 @@ from logging import getLogger
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 
-from .....Classes_pydantic.machine.lam_slot_wind import LamSlotWind
-from .....Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
-from .....Classes_pydantic.machine.machine_wrsm import MachineWRSM
-from .....GUI_pydantic.Tools.log_error import log_error
-from .....GUI_pydantic import gui_option
-from .....GUI_pydantic.Dialog.DMachineSetup.DAVDuct.DAVDuct import DAVDuct
-from .....GUI_pydantic.Dialog.DMachineSetup.DBore.DBore import DBore
-from .....GUI_pydantic.Dialog.DMachineSetup.DNotchTab.DNotchTab import DNotchTab
-from .....GUI_pydantic.Dialog.DMachineSetup.SLamShape.Gen_SLamShape import Gen_SLamShape
-from .....loggers import GUI_LOG_NAME
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.Classes_pydantic.machine.machine_wrsm import MachineWRSM
+from pyleecan.GUI_pydantic.Tools.log_error import log_error
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.DAVDuct import DAVDuct
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DBore.DBore import DBore
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DNotchTab.DNotchTab import DNotchTab
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SLamShape.Gen_SLamShape import Gen_SLamShape
+from pyleecan.loggers import GUI_LOG_NAME
 
 
 class SLamShape(Gen_SLamShape, QWidget):

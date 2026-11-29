@@ -47,10 +47,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ......GUI_pydantic.Dialog.DMachineSetup.DAVDuct.WVentOut.WVentOut import WVentOut
-from ......GUI_pydantic.Tools.FloatEdit import FloatEdit
-from ......GUI_pydantic.Tools.SpinBox import SpinBox
-from ......GUI_pydantic.Resources import pyleecan_rc
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.WVentOut.WVentOut import WVentOut
+from pyleecan.GUI_pydantic.Tools.FloatEdit import FloatEdit
+from pyleecan.GUI_pydantic.Tools.SpinBox import SpinBox
+from pyleecan.GUI_pydantic.Resources import pyleecan_rc
 
 
 class Ui_PVentTrap(object):

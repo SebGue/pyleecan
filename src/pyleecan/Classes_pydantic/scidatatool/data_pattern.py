@@ -7,10 +7,10 @@ from typing import Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import NormError
-from ...Functions_pydantic.SciDataTool.conversions import convert
-from .._pyleecan_model import NDArray
-from .data import Data
+from pyleecan.classes_common.errors import NormError
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.scidatatool.data import Data
+from pyleecan.Functions_pydantic.SciDataTool.conversions import convert
 
 
 class DataPattern(Data):

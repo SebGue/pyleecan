@@ -5,9 +5,9 @@ from typing import Any, ClassVar
 
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
-from ..mesh.mesh_solution import MeshSolution
-from ..scidatatool.data import Data
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
+from pyleecan.Classes_pydantic.scidatatool.data import Data
 
 
 class OutStruct(LegacyModel):

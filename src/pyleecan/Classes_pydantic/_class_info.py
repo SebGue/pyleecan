@@ -4,8 +4,8 @@ Binding of the shared ``classes_common.class_info.ClassInfo`` to the classes of
 this package.
 """
 
-from ..classes_common.class_info import ClassInfo as _ClassInfo
-from ._pyleecan_model import PyleecanModel
+from pyleecan.classes_common.class_info import ClassInfo as _ClassInfo
+from pyleecan.Classes_pydantic._pyleecan_model import PyleecanModel
 
 PYLEECAN_BASES = (PyleecanModel,)
 """Bases of the classes of this package"""

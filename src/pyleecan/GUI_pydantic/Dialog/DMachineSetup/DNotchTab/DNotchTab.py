@@ -3,14 +3,14 @@ from logging import getLogger
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from .....Classes_pydantic.machine.notch_even_dist import NotchEvenDist
-from .....Classes_pydantic.slot.slot_m10 import SlotM10
-from .....classes_common.errors import NotchError
-from .....GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI_pydantic.Dialog.DMachineSetup.DNotchTab.Ui_DNotchTab import Ui_DNotchTab
-from .....GUI_pydantic.Dialog.DMachineSetup.DNotchTab.WNotch.WNotch import WNotch
-from .....loggers import GUI_LOG_NAME
-from .....classes_common.errors import SlotCheckError
+from pyleecan.Classes_pydantic.machine.notch_even_dist import NotchEvenDist
+from pyleecan.Classes_pydantic.slot.slot_m10 import SlotM10
+from pyleecan.classes_common.errors import NotchError
+from pyleecan.GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DNotchTab.Ui_DNotchTab import Ui_DNotchTab
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DNotchTab.WNotch.WNotch import WNotch
+from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan.classes_common.errors import SlotCheckError
 
 
 class DNotchTab(Ui_DNotchTab, QDialog):

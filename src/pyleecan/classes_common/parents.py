@@ -8,7 +8,7 @@ import warnings
 from functools import cache
 from importlib import import_module
 
-from .parent_types import PARENT_TYPES
+from pyleecan.classes_common.parent_types import PARENT_TYPES
 
 
 def assert_parent_type(obj, parent, lookup):

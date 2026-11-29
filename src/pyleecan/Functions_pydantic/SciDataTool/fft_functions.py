@@ -2,8 +2,12 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from .nudft_functions import inudftn, is_uniform, nudftn
-from .Plot import fft_dict
+from pyleecan.Functions_pydantic.SciDataTool.nudft_functions import (
+    inudftn,
+    is_uniform,
+    nudftn,
+)
+from pyleecan.Functions_pydantic.SciDataTool.Plot import fft_dict
 
 if TYPE_CHECKING:
     pass

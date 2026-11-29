@@ -5,8 +5,8 @@ from typing import Any, ClassVar
 
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
-from ..geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
 
 
 class DXFImport(LegacyModel):

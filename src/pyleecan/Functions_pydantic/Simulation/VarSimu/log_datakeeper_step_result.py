@@ -5,7 +5,7 @@ from warnings import warn
 
 def log_datakeeper_step_result(*args, **kwargs):
     """Deprecated: use VarSimu.log_datakeeper_step_result"""
-    from ....Classes_pydantic.simulation.var_simu import VarSimu
+    from pyleecan.Classes_pydantic.simulation.var_simu import VarSimu
 
     warn(
         "log_datakeeper_step_result is deprecated, use VarSimu.log_datakeeper_step_result (removed in Phase 2)",

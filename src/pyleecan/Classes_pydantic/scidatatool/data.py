@@ -12,10 +12,10 @@ import numpy as np
 from matplotlib.pyplot import subplots
 from pydantic import Field
 
-from ...classes_common.check import check_var
-from .._import import import_class
-from .._legacy_model import LegacyModel
-from .normalization import Normalization
+from pyleecan.classes_common.check import check_var
+from pyleecan.Classes_pydantic._import import import_class
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.scidatatool.normalization import Normalization
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -88,12 +88,14 @@ class Data(LegacyModel):
                     obj, (float, int, np.int32, np.int64, np.float32, np.float64)
                 ):
                     # Local import: avoids circular imports
-                    from .norm_ref import NormRef
+                    from pyleecan.Classes_pydantic.scidatatool.norm_ref import NormRef
 
                     value[key] = NormRef(ref=obj)
                 elif isinstance(obj, (np.ndarray, list)):
                     # Local import: avoids circular imports
-                    from .norm_vector import NormVector
+                    from pyleecan.Classes_pydantic.scidatatool.norm_vector import (
+                        NormVector,
+                    )
 
                     value[key] = NormVector(vector=np.asarray(obj))
         if type(value) is int and value == -1:
@@ -139,7 +141,7 @@ class Data(LegacyModel):
         """
 
         # Local import: circular import with the class module
-        from .vector_field import VectorField
+        from pyleecan.Classes_pydantic.scidatatool.vector_field import VectorField
 
         with imageio.get_writer(os.path.join(save_path, file_name), mode="I") as writer:
             if isinstance(data_list, list):

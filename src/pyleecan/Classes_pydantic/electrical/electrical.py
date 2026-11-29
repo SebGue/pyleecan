@@ -6,22 +6,22 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import FieldMissingError, InputError
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from .._legacy_model import LegacyModel
-from ..machine.machine_ipmsm import MachineIPMSM
-from ..machine.machine_scim import MachineSCIM
-from ..machine.machine_sipmsm import MachineSIPMSM
-from ..output.lut import LUT
-from ..scidatatool.data_1d import Data1D
-from ..scidatatool.data_time import DataTime
-from .eec import EEC
-from .eec_pmsm import EEC_PMSM
-from .eec_scim import EEC_SCIM
+from pyleecan.classes_common.errors import FieldMissingError, InputError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.electrical.eec import EEC
+from pyleecan.Classes_pydantic.electrical.eec_pmsm import EEC_PMSM
+from pyleecan.Classes_pydantic.electrical.eec_scim import EEC_SCIM
+from pyleecan.Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.Classes_pydantic.machine.machine_scim import MachineSCIM
+from pyleecan.Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.Classes_pydantic.output.lut import LUT
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
 
 if TYPE_CHECKING:
-    from ..output.output import Output
+    from pyleecan.Classes_pydantic.output.output import Output
 
 
 class Electrical(LegacyModel):

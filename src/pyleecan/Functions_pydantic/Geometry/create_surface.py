@@ -1,14 +1,14 @@
 from typing import TYPE_CHECKING
 from warnings import warn
 
-from ...classes_common.errors import SurfaceError
-from ...Classes_pydantic.geometry.arc import Arc
-from ...Classes_pydantic.geometry.arc2 import Arc2
-from ...Classes_pydantic.geometry.segment import Segment
-from ...Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.classes_common.errors import SurfaceError
+from pyleecan.Classes_pydantic.geometry.arc import Arc
+from pyleecan.Classes_pydantic.geometry.arc2 import Arc2
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
 
 if TYPE_CHECKING:
-    from ...Classes_pydantic.geometry.line import Line
+    from pyleecan.Classes_pydantic.geometry.line import Line
 
 
 def create_surface(line_list: list) -> SurfLine:

@@ -1,12 +1,12 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QWidget
 
-from .....GUI_pydantic.Tools.log_error import log_error
-from .....GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI_pydantic import gui_option
-from .....GUI_pydantic.Dialog.DMachineSetup.SBar.Gen_SBar import Gen_SBar
-from .....GUI_pydantic.Dialog.DMachineSetup.SBar.PCondType21.PCondType21 import PCondType21
-from .....GUI_pydantic.Dialog.DMachineSetup.SBar.PCondType22.PCondType22 import PCondType22
+from pyleecan.GUI_pydantic.Tools.log_error import log_error
+from pyleecan.GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SBar.Gen_SBar import Gen_SBar
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SBar.PCondType21.PCondType21 import PCondType21
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SBar.PCondType22.PCondType22 import PCondType22
 
 # Information to fill the conductor type combobox
 WIDGET_LIST = [PCondType21, PCondType22]

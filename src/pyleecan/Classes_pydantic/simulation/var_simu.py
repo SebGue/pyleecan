@@ -9,24 +9,24 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import FieldMissingError, VarSimuError
-from ...classes_common.functions import SourceFunction
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from ...loggers import CONSOLE_LEVEL
-from .._legacy_model import LegacyModel
-from ..magnetics.mag_femm import MagFEMM
-from ..post.post import Post
-from ..scidatatool.data import Data
-from ..scidatatool.vector_field import VectorField
-from .data_keeper import DataKeeper
+from pyleecan.classes_common.errors import FieldMissingError, VarSimuError
+from pyleecan.classes_common.functions import SourceFunction
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.post.post import Post
+from pyleecan.Classes_pydantic.scidatatool.data import Data
+from pyleecan.Classes_pydantic.scidatatool.vector_field import VectorField
+from pyleecan.Classes_pydantic.simulation.data_keeper import DataKeeper
+from pyleecan.loggers import CONSOLE_LEVEL
 
 if TYPE_CHECKING:
     from logging import Logger
 
-    from ..output.output import Output
-    from ..output.xoutput import XOutput
-    from .simulation import Simulation
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.output.xoutput import XOutput
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 
 class VarSimu(LegacyModel):
@@ -113,7 +113,7 @@ class VarSimu(LegacyModel):
         """
         simu = container_or_parent(self, simu, "simu")
         # Local import: avoids circular imports
-        from .simulation import Simulation
+        from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
         if type(self).__name__ == "VarSimu":
             raise VarSimuError(
@@ -128,7 +128,7 @@ class VarSimu(LegacyModel):
     def gen_datakeeper_list(self, ref_simu) -> None:
         """Generate default DataKeepers according the reference simulation type"""
         # Local import: avoids circular imports
-        from .input_current import InputCurrent
+        from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
 
         datakeeper_list = []
 
@@ -484,7 +484,7 @@ class VarSimu(LegacyModel):
         xoutput = container_or_parent(self, xoutput, "xoutput", depth=2)
 
         # Local import: avoids circular imports
-        from ..output.output import Output
+        from pyleecan.Classes_pydantic.output.output import Output
 
         logger = get_logger(self)
 
@@ -640,8 +640,8 @@ class VarSimu(LegacyModel):
         """
 
         # Local import: avoids circular imports
-        from .input_current import InputCurrent
-        from .input_voltage import InputVoltage
+        from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+        from pyleecan.Classes_pydantic.simulation.input_voltage import InputVoltage
 
         if layer == 2:
             msg = "    "
@@ -726,7 +726,7 @@ class VarSimu(LegacyModel):
             Name of the multi-simulation kind
         """
 
-        from ..electrical.elec_lut_dq import ElecLUTdq
+        from pyleecan.Classes_pydantic.electrical.elec_lut_dq import ElecLUTdq
 
         if simu.layer == 2:
             TAB = "    "

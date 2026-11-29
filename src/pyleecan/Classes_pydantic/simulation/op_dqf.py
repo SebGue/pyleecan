@@ -5,7 +5,7 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from .op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
 
 
 class OPdqf(OPdq):

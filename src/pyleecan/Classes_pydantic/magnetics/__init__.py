@@ -6,12 +6,12 @@ cycles: ``from pyleecan.Classes_pydantic.magnetics import MagElmer``.
 
 from typing import TYPE_CHECKING
 
-from ...classes_common.lazy_classes import lazy_classes
+from pyleecan.classes_common.lazy_classes import lazy_classes
 
 if TYPE_CHECKING:
-    from .mag_elmer import MagElmer as MagElmer
-    from .mag_femm import MagFEMM as MagFEMM
-    from .magnetics import Magnetics as Magnetics
+    from pyleecan.Classes_pydantic.magnetics.mag_elmer import MagElmer as MagElmer
+    from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM as MagFEMM
+    from pyleecan.Classes_pydantic.magnetics.magnetics import Magnetics as Magnetics
 
 __all__ = [
     "MagElmer",

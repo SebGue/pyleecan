@@ -5,7 +5,7 @@ from typing import Any, ClassVar
 
 from pydantic import Field
 
-from .out_internal import OutInternal
+from pyleecan.Classes_pydantic.output.out_internal import OutInternal
 
 
 class OutMagFEMM(OutInternal):

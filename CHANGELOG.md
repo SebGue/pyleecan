@@ -214,6 +214,7 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Changed
 
+- Absolute imports in the classes, functions and GUI (Phase 2 Step 2).
 - Dataclass backend removed (Phase 2): `Classes_new`, `Functions_new`, `GUI_new`,
   the `dacite` dependency and the `--backend` option of the tests.
 - Vendored code (smoot, SWAT-EM) in `pyleecan._vendor`, one self-contained
@@ -497,7 +498,7 @@ Phase 1 progress (see [phase1_benchmark.md](docs/v2/phase1_benchmark.md)):
 | 18. Backend comparison (benchmark) | done (2026-11-28: pydantic kept for Phase 2) |
 
 Phase 2 progress (branch `release_v2`): parent links removed from the pydantic
-classes, benchmark acceptance met, dataclass backend deleted; next, absolute
+classes, benchmark acceptance met, dataclass backend deleted, absolute
 imports.
 
 Class tests (`Tests/New/Classes`, 2026-11-29) and cross tests with legacy

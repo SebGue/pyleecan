@@ -5,10 +5,10 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from ...classes_common.errors import MachineCheckError
-from .lam_slot_wind import LamSlotWind
-from .lam_squirrel_cage_mag import LamSquirrelCageMag
-from .machine_sync import MachineSync
+from pyleecan.classes_common.errors import MachineCheckError
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.lam_squirrel_cage_mag import LamSquirrelCageMag
+from pyleecan.Classes_pydantic.machine.machine_sync import MachineSync
 
 
 class MachineLSPM(MachineSync):

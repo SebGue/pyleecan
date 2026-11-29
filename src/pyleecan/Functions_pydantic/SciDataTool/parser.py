@@ -1,7 +1,7 @@
 from numpy import inf, pi  # import pi for eval  # noqa: F401
 
-from ...classes_common.errors import AxisError
-from ...Classes_pydantic.scidatatool.requested_axis import RequestedAxis
+from pyleecan.classes_common.errors import AxisError
+from pyleecan.Classes_pydantic.scidatatool.requested_axis import RequestedAxis
 
 
 def read_input_strings(args: list, axis_data: dict):

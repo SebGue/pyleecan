@@ -8,17 +8,19 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
-from ..._vendor.smoot.smoot import MOO
-from ...classes_common.errors import OptimizationAttributeError
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from ..output.output import Output
-from ..output.xoutput import XOutput
-from ..simulation.data_keeper import DataKeeper
-from .opti_bayes_alg import OptiBayesAlg
-from .opti_design_var_interval import OptiDesignVarInterval
-from .opti_design_var_set import OptiDesignVarSet
-from .opti_objective import OptiObjective
+from pyleecan._vendor.smoot.smoot import MOO
+from pyleecan.classes_common.errors import OptimizationAttributeError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.optimization.opti_bayes_alg import OptiBayesAlg
+from pyleecan.Classes_pydantic.optimization.opti_design_var_interval import (
+    OptiDesignVarInterval,
+)
+from pyleecan.Classes_pydantic.optimization.opti_design_var_set import OptiDesignVarSet
+from pyleecan.Classes_pydantic.optimization.opti_objective import OptiObjective
+from pyleecan.Classes_pydantic.output.output import Output
+from pyleecan.Classes_pydantic.output.xoutput import XOutput
+from pyleecan.Classes_pydantic.simulation.data_keeper import DataKeeper
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

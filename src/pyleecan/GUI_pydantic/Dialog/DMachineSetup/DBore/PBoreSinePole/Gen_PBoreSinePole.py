@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_PBoreSinePole import Ui_PBoreSinePole
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DBore.PBoreSinePole.Ui_PBoreSinePole import Ui_PBoreSinePole
 
 
 class Gen_PBoreSinePole(Ui_PBoreSinePole):

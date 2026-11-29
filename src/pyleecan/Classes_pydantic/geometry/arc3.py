@@ -5,16 +5,16 @@ from typing import ClassVar
 
 import numpy as np
 
-from ...classes_common.errors import (
+from pyleecan.classes_common.errors import (
     AngleRotationArc3Error,
     NbPointArc3DError,
     PointArc3Error,
     PointTranslateArc3Error,
 )
-from .._pyleecan_model import Complex
-from .arc import Arc
-from .arc1 import Arc1
-from .arc2 import Arc2
+from pyleecan.Classes_pydantic._pyleecan_model import Complex
+from pyleecan.Classes_pydantic.geometry.arc import Arc
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.arc2 import Arc2
 
 
 class Arc3(Arc):

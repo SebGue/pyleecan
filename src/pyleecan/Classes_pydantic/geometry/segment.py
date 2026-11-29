@@ -5,24 +5,27 @@ from typing import TYPE_CHECKING, ClassVar, cast
 
 import numpy as np
 
-from ...classes_common.errors import (
+from pyleecan.classes_common.errors import (
     AngleRotationSegmentError,
     NbPointSegmentDError,
     PointSegmentError,
     PointTranslateSegmentError,
 )
-from ...Functions_pydantic.Plot import TEXT_BOX
-from ...Functions_pydantic.utils.geometry import inter_line_circle, inter_line_line
-from ...Functions_pydantic.utils.init_fig import init_fig
-from .._pyleecan_model import Complex
-from .line import Line
+from pyleecan.Classes_pydantic._pyleecan_model import Complex
+from pyleecan.Classes_pydantic.geometry.line import Line
+from pyleecan.Functions_pydantic.Plot import TEXT_BOX
+from pyleecan.Functions_pydantic.utils.geometry import (
+    inter_line_circle,
+    inter_line_line,
+)
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from ...Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
-    from .line import Line
+    from pyleecan.Classes_pydantic.geometry.line import Line
+    from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
 
 class Segment(Line):

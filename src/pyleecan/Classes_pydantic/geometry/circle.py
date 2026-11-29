@@ -9,14 +9,14 @@ import numpy as np
 from matplotlib.patches import Circle as Circle_patches
 from pydantic import Field
 
-from ...classes_common.errors import (
+from pyleecan.classes_common.errors import (
     AngleRotationCircleError,
     PointTranslateCircleError,
     RadiusCircleError,
 )
-from .._pyleecan_model import Complex
-from .arc3 import Arc3
-from .surface import Surface
+from pyleecan.Classes_pydantic._pyleecan_model import Complex
+from pyleecan.Classes_pydantic.geometry.arc3 import Arc3
+from pyleecan.Classes_pydantic.geometry.surface import Surface
 
 if TYPE_CHECKING:
     from matplotlib.patches import Circle

@@ -7,7 +7,7 @@ import numpy as np
 from pydantic import Field
 from scipy.optimize import curve_fit
 
-from .._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
 
 
 class ModelBH(LegacyModel):

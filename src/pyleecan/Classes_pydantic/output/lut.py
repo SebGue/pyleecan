@@ -3,14 +3,14 @@
 
 from typing import TYPE_CHECKING, ClassVar
 
-from .xoutput import XOutput
+from pyleecan.Classes_pydantic.output.xoutput import XOutput
 
 if TYPE_CHECKING:
     import numpy as np
 
-    from ..electrical.eec import EEC
-    from ..machine.machine import Machine
-    from ..simulation.op_matrix import OPMatrix
+    from pyleecan.Classes_pydantic.electrical.eec import EEC
+    from pyleecan.Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.simulation.op_matrix import OPMatrix
 
 
 class LUT(XOutput):
@@ -123,12 +123,12 @@ class LUT(XOutput):
         """
 
         # Local import: avoids circular imports
-        from ..magnetics.mag_femm import MagFEMM
-        from ..post.post_lut import PostLUT
-        from ..simulation.input_current import InputCurrent
-        from ..simulation.op_dq import OPdq
-        from ..simulation.simu1 import Simu1
-        from ..simulation.var_load_current import VarLoadCurrent
+        from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+        from pyleecan.Classes_pydantic.post.post_lut import PostLUT
+        from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+        from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+        from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+        from pyleecan.Classes_pydantic.simulation.var_load_current import VarLoadCurrent
 
         if name is None:
             name = "comp_LUT_" + machine.name

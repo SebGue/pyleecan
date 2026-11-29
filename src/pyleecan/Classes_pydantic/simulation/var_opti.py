@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, ClassVar
 
 from pydantic import Field
 
-from ...classes_common.errors import (
+from pyleecan.classes_common.errors import (
     VarOptiConstraintError,
     VarOptiDataKeeperError,
     VarOptiDesignVarError,
@@ -13,17 +13,17 @@ from ...classes_common.errors import (
     VarOptiObjectiveError,
     VarOptiSolverError,
 )
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from ..optimization.opti_constraint import OptiConstraint
-from ..optimization.opti_objective import OptiObjective
-from ..optimization.opti_problem import OptiProblem
-from ..optimization.opti_solver import OptiSolver
-from .var_param import VarParam
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.optimization.opti_constraint import OptiConstraint
+from pyleecan.Classes_pydantic.optimization.opti_objective import OptiObjective
+from pyleecan.Classes_pydantic.optimization.opti_problem import OptiProblem
+from pyleecan.Classes_pydantic.optimization.opti_solver import OptiSolver
+from pyleecan.Classes_pydantic.simulation.var_param import VarParam
 
 if TYPE_CHECKING:
-    from ..output.xoutput import XOutput
-    from .simulation import Simulation
+    from pyleecan.Classes_pydantic.output.xoutput import XOutput
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 
 class VarOpti(VarParam):
@@ -68,11 +68,19 @@ class VarOpti(VarParam):
         simu = container_or_parent(self, simu, "simu")
 
         # Local import: avoids circular imports
-        from ..optimization.opti_bayes_alg_smoot import OptiBayesAlgSmoot
-        from ..optimization.opti_design_var_interval import OptiDesignVarInterval
-        from ..optimization.opti_design_var_set import OptiDesignVarSet
-        from ..optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
-        from .simu1 import Simu1
+        from pyleecan.Classes_pydantic.optimization.opti_bayes_alg_smoot import (
+            OptiBayesAlgSmoot,
+        )
+        from pyleecan.Classes_pydantic.optimization.opti_design_var_interval import (
+            OptiDesignVarInterval,
+        )
+        from pyleecan.Classes_pydantic.optimization.opti_design_var_set import (
+            OptiDesignVarSet,
+        )
+        from pyleecan.Classes_pydantic.optimization.opti_gen_alg_nsga2_deap import (
+            OptiGenAlgNsga2Deap,
+        )
+        from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
 
         # Check that VarOpti is always in the first layer of var_simu
         if not isinstance(simu, Simu1):

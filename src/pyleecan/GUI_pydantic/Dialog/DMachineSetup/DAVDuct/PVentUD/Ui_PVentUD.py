@@ -48,11 +48,11 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ......GUI_pydantic.Dialog.DMachineSetup.DAVDuct.WVentOut.WVentOut import WVentOut
-from ......GUI_pydantic.Tools.MPLCanvas import MPLCanvas
-from ......GUI_pydantic.Tools.SpinBox import SpinBox
-from ......GUI_pydantic.Tools.WPathSelector.WPathSelectorV import WPathSelectorV
-from ......GUI_pydantic.Resources import pyleecan_rc
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.WVentOut.WVentOut import WVentOut
+from pyleecan.GUI_pydantic.Tools.MPLCanvas import MPLCanvas
+from pyleecan.GUI_pydantic.Tools.SpinBox import SpinBox
+from pyleecan.GUI_pydantic.Tools.WPathSelector.WPathSelectorV import WPathSelectorV
+from pyleecan.GUI_pydantic.Resources import pyleecan_rc
 
 
 class Ui_PVentUD(object):

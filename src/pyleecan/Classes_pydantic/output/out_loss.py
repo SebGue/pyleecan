@@ -6,16 +6,16 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.parents import container_or_parent
-from ...Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
-from .._legacy_model import LegacyModel
-from ..mesh.mesh_solution import MeshSolution
-from ..mesh.solution_data import SolutionData
-from ..scidatatool.data import Data
-from .out_loss_model import OutLossModel
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
+from pyleecan.Classes_pydantic.mesh.solution_data import SolutionData
+from pyleecan.Classes_pydantic.output.out_loss_model import OutLossModel
+from pyleecan.Classes_pydantic.scidatatool.data import Data
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
 
 if TYPE_CHECKING:
-    from .output import Output
+    from pyleecan.Classes_pydantic.output.output import Output
 
 
 class OutLoss(LegacyModel):

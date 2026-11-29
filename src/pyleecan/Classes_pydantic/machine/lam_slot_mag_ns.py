@@ -6,8 +6,13 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import LMC_SlotTooLong
-from ...Functions_pydantic.utils.labels import (
+from pyleecan.classes_common.errors import LMC_SlotTooLong
+from pyleecan.Classes_pydantic._import import import_class
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.machine.lam_slot_m import LamSlotM
+from pyleecan.Classes_pydantic.machine.magnet import Magnet
+from pyleecan.Classes_pydantic.slot.slot import Slot
+from pyleecan.Functions_pydantic.utils.labels import (
     BOUNDARY_PROP_LAB,
     COND_BOUNDARY_PROP_LAB,
     LAM_LAB,
@@ -18,15 +23,10 @@ from ...Functions_pydantic.utils.labels import (
     decode_label,
     update_RTS_index,
 )
-from .._import import import_class
-from ..slot.slot import Slot
-from .lam_slot import LamSlot
-from .lam_slot_m import LamSlotM
-from .magnet import Magnet
 
 if TYPE_CHECKING:
-    from .machine import Machine
-    from .magnet import Magnet
+    from pyleecan.Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.machine.magnet import Magnet
 
 
 class LamSlotMagNS(LamSlotM):

@@ -5,7 +5,9 @@ from warnings import warn
 
 def cut_lines_between_angles(*args, **kwargs):
     """Deprecated: use utils.geometry.cut_lines_between_angles"""
-    from ..utils.geometry import cut_lines_between_angles as function
+    from pyleecan.Functions_pydantic.utils.geometry import (
+        cut_lines_between_angles as function,
+    )
 
     warn(
         "cut_lines_between_angles is deprecated, use utils.geometry.cut_lines_between_angles (removed in Phase 2)",

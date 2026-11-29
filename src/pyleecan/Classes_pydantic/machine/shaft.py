@@ -7,9 +7,15 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
-from ...definitions import config_dict
-from ...Functions_pydantic.utils.init_fig import init_fig
-from ...Functions_pydantic.utils.labels import (
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.circle import Circle
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
+from pyleecan.Functions_pydantic.utils.labels import (
     BOUNDARY_PROP_LAB,
     NO_LAM_LAB,
     SHAFT_LAB,
@@ -17,12 +23,6 @@ from ...Functions_pydantic.utils.labels import (
     SHAFTSL_LAB,
     SHAFTSR_LAB,
 )
-from .._legacy_model import LegacyModel
-from ..geometry.arc1 import Arc1
-from ..geometry.circle import Circle
-from ..geometry.segment import Segment
-from ..geometry.surf_line import SurfLine
-from ..material.material import Material
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

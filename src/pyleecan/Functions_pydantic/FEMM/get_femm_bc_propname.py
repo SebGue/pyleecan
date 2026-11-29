@@ -5,7 +5,7 @@ from warnings import warn
 
 def get_FEMM_BC_propname(*args, **kwargs):
     """Deprecated: use femm_pyleecan.get_FEMM_BC_propname"""
-    from .femm_pyleecan import femm_pyleecan
+    from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
     warn(
         "get_FEMM_BC_propname is deprecated, use femm_pyleecan.get_FEMM_BC_propname (removed in Phase 2)",

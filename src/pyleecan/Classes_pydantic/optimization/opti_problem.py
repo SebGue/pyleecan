@@ -5,12 +5,12 @@ from typing import Any, Callable, ClassVar
 
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
-from ..simulation.data_keeper import DataKeeper
-from ..simulation.simulation import Simulation
-from .opti_constraint import OptiConstraint
-from .opti_design_var import OptiDesignVar
-from .opti_objective import OptiObjective
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.optimization.opti_constraint import OptiConstraint
+from pyleecan.Classes_pydantic.optimization.opti_design_var import OptiDesignVar
+from pyleecan.Classes_pydantic.optimization.opti_objective import OptiObjective
+from pyleecan.Classes_pydantic.simulation.data_keeper import DataKeeper
+from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 
 class OptiProblem(LegacyModel):

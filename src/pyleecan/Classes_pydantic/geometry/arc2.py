@@ -6,15 +6,15 @@ from typing import ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import (
+from pyleecan.classes_common.errors import (
     AngleArc2Error,
     AngleRotationArc2Error,
     NbPointArc2DError,
     PointArc2Error,
     PointTranslateArc2Error,
 )
-from .._pyleecan_model import Complex
-from .arc import Arc
+from pyleecan.Classes_pydantic._pyleecan_model import Complex
+from pyleecan.Classes_pydantic.geometry.arc import Arc
 
 
 class Arc2(Arc):

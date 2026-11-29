@@ -1,4 +1,4 @@
-from .....classes_common.logger_context import get_logger
+from pyleecan.classes_common.logger_context import get_logger
 from datetime import datetime
 from logging import getLogger
 from multiprocessing import cpu_count
@@ -7,22 +7,22 @@ from os.path import join
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from .....classes_common.femm_handler import _FEMMHandler
-from .....Classes_pydantic.simulation.input_current import InputCurrent
-from .....Classes_pydantic.loss.loss_fea import LossFEA
-from .....Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
-from .....Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
-from .....Classes_pydantic.machine.machine_wrsm import MachineWRSM
-from .....Classes_pydantic.magnetics.mag_femm import MagFEMM
-from .....Classes_pydantic.simulation.op_dq import OPdq
-from .....Classes_pydantic.simulation.op_dqf import OPdqf
-from .....Classes_pydantic.simulation.simu1 import Simu1
-from .....definitions import config_dict
-from .....GUI_pydantic.Tools.log_error import log_error
-from .....Functions_pydantic.utils.init_environment import save_config_dict
-from .....GUI_pydantic import gui_option
-from .....GUI_pydantic.Dialog.DMachineSetup.SSimu.Gen_SSimu import Gen_SSimu
-from .....loggers import GUI_LOG_NAME
+from pyleecan.classes_common.femm_handler import _FEMMHandler
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.loss.loss_fea import LossFEA
+from pyleecan.Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.Classes_pydantic.machine.machine_wrsm import MachineWRSM
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.op_dqf import OPdqf
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.definitions import config_dict
+from pyleecan.GUI_pydantic.Tools.log_error import log_error
+from pyleecan.Functions_pydantic.utils.init_environment import save_config_dict
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SSimu.Gen_SSimu import Gen_SSimu
+from pyleecan.loggers import GUI_LOG_NAME
 
 
 class SSimu(Gen_SSimu, QWidget):
@@ -182,7 +182,7 @@ class SSimu(Gen_SSimu, QWidget):
     def run(self):
         """Run the current simulation"""
         # Local import: circular import with the class module
-        from .....Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
+        from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
         if self.w_path_result.get_path() in [None, ""]:
             QMessageBox().critical(

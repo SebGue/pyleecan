@@ -5,7 +5,7 @@ from warnings import warn
 
 def build_meshsolution(solution_dict, mesh, label="", dimension=2, group=None):
     """Deprecated: use MeshSolution(label=, mesh=, solution_dict=, dimension=, group=)"""
-    from ...Classes_pydantic.mesh.mesh_solution import MeshSolution
+    from pyleecan.Classes_pydantic.mesh.mesh_solution import MeshSolution
 
     warn(
         "build_meshsolution is deprecated, use MeshSolution(label=..., mesh=..., "

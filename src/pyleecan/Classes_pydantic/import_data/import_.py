@@ -3,7 +3,7 @@
 
 from typing import ClassVar
 
-from .._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
 
 
 class Import(LegacyModel):

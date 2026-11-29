@@ -4,8 +4,8 @@ from os.path import abspath, dirname, join, normpath
 
 from matplotlib import use
 
-from ..Classes_pydantic.gui_option.gui_option import GUIOption
-from ..definitions import config_dict
+from pyleecan.Classes_pydantic.gui_option.gui_option import GUIOption
+from pyleecan.definitions import config_dict
 
 # Set Matplotlib backend ONLY if pyplot was not loaded since it cannot be changed savely
 if "matplotlib.pyplot" not in sys.modules:

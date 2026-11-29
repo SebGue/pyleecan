@@ -5,8 +5,8 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
-from .unit import Unit
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.gui_option.unit import Unit
 
 
 class GUIOption(LegacyModel):

@@ -5,8 +5,8 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
-from ..material.material import Material
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.material.material import Material
 
 
 class Magnet(LegacyModel):

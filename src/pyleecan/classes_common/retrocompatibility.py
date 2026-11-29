@@ -9,9 +9,9 @@ from logging import getLogger
 
 import numpy as np
 
-from ..Functions_pydantic.utils.labels import HOLEM_LAB, HOLEV_LAB
-from ..loggers import GUI_LOG_NAME
-from .errors import RetroCompatibilityError
+from pyleecan.Functions_pydantic.utils.labels import HOLEM_LAB, HOLEV_LAB
+from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan.classes_common.errors import RetroCompatibilityError
 
 _IMPORT_CLASS = ContextVar("import_class", default=None)
 """Class lookup of the backend during convert_init_dict"""

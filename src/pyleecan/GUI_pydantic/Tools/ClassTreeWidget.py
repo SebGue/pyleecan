@@ -12,8 +12,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from ...Classes_pydantic._class_info import ClassInfo
-from ...definitions import ROOT_DIR
+from pyleecan.Classes_pydantic._class_info import ClassInfo
+from pyleecan.definitions import ROOT_DIR
 
 ICON = join(ROOT_DIR, "src/pyleecan/GUI/Resources/images/icon/pyleecan_64.png")
 

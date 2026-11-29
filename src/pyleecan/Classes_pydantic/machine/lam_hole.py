@@ -7,16 +7,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
-from ...Functions_pydantic.utils.labels import HOLEM_LAB, decode_label
-from ..slot.hole import Hole
-from .lam_h import LamH
-from .lamination import Lamination
+from pyleecan.Classes_pydantic.machine.lam_h import LamH
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.slot.hole import Hole
+from pyleecan.Functions_pydantic.utils.labels import HOLEM_LAB, decode_label
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
 
-    from ..slot.hole import Hole
-    from .machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.slot.hole import Hole
 
 
 class LamHole(LamH):

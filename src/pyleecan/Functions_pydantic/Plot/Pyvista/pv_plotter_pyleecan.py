@@ -8,7 +8,7 @@ import numpy as np
 import pyvista as pv
 import pyvista.plotting  # noqa: F401 (loaded on demand)
 
-from ....definitions import config_dict
+from pyleecan.definitions import config_dict
 
 FONT_FAMILY_PYVISTA = config_dict["PLOT"]["FONT_FAMILY_PYVISTA"]
 

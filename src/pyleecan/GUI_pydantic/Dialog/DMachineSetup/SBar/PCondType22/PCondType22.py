@@ -1,9 +1,9 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_pydantic.machine.cond_type22 import CondType22
-from ......GUI_pydantic import gui_option
-from ......GUI_pydantic.Dialog.DMachineSetup.SBar.PCondType22.Gen_PCondType22 import Gen_PCondType22
+from pyleecan.Classes_pydantic.machine.cond_type22 import CondType22
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SBar.PCondType22.Gen_PCondType22 import Gen_PCondType22
 
 
 class PCondType22(Gen_PCondType22, QWidget):

@@ -7,16 +7,16 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.parents import container_or_parent
-from ..geometry.arc1 import Arc1
-from ..geometry.arc2 import Arc2
-from ..geometry.segment import Segment
-from ..geometry.surf_line import SurfLine
-from .frame import Frame
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.arc2 import Arc2
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.machine.frame import Frame
 
 if TYPE_CHECKING:
-    from ..geometry.line import Line
-    from .machine import Machine
+    from pyleecan.Classes_pydantic.geometry.line import Line
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class FrameBar(Frame):

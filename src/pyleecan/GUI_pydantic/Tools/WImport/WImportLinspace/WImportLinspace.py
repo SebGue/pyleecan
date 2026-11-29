@@ -1,7 +1,7 @@
 from PySide6.QtWidgets import QWidget
 
-from .....Classes_pydantic.import_data.import_gen_vect_lin import ImportGenVectLin
-from .....GUI_pydantic.Tools.WImport.WImportLinspace.Ui_WImportLinspace import Ui_WImportLinspace
+from pyleecan.Classes_pydantic.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.GUI_pydantic.Tools.WImport.WImportLinspace.Ui_WImportLinspace import Ui_WImportLinspace
 from PySide6.QtCore import Qt
 from PySide6.QtCore import Signal
 

@@ -6,11 +6,11 @@ cycles: ``from pyleecan.Classes_pydantic.gui_option import GUIOption``.
 
 from typing import TYPE_CHECKING
 
-from ...classes_common.lazy_classes import lazy_classes
+from pyleecan.classes_common.lazy_classes import lazy_classes
 
 if TYPE_CHECKING:
-    from .gui_option import GUIOption as GUIOption
-    from .unit import Unit as Unit
+    from pyleecan.Classes_pydantic.gui_option.gui_option import GUIOption as GUIOption
+    from pyleecan.Classes_pydantic.gui_option.unit import Unit as Unit
 
 __all__ = [
     "GUIOption",

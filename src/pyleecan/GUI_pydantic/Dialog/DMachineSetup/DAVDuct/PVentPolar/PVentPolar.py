@@ -2,9 +2,9 @@ from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_pydantic.slot.ventilation_polar import VentilationPolar
-from ......GUI_pydantic import gui_option
-from ......GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentPolar.Gen_PVentPolar import Gen_PVentPolar
+from pyleecan.Classes_pydantic.slot.ventilation_polar import VentilationPolar
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentPolar.Gen_PVentPolar import Gen_PVentPolar
 
 
 class PVentPolar(Gen_PVentPolar, QWidget):

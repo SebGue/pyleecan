@@ -6,17 +6,22 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from ...classes_common.errors import InputError
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from ..import_data.import_gen_pwm import ImportGenPWM
-from ..output.out_elec import OutElec
-from .input import CURRENT_DIR_REF, PHASE_DIR_REF, ROT_DIR_REF, Input
-from .simulation import Simulation
+from pyleecan.classes_common.errors import InputError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic.import_data.import_gen_pwm import ImportGenPWM
+from pyleecan.Classes_pydantic.output.out_elec import OutElec
+from pyleecan.Classes_pydantic.simulation.input import (
+    CURRENT_DIR_REF,
+    PHASE_DIR_REF,
+    ROT_DIR_REF,
+    Input,
+)
+from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 if TYPE_CHECKING:
-    from ..output.output import Output
-    from .simulation import Simulation
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.simulation.simulation import Simulation
 
 
 class InputVoltage(Input):

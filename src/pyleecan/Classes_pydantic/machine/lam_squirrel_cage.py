@@ -8,9 +8,15 @@ import numpy as np
 from matplotlib.patches import Patch, Rectangle, Wedge
 from pydantic import Field
 
-from ...classes_common.errors import SCC_NotARotor, SCC_WrongCond
-from ...definitions import config_dict
-from ...Functions_pydantic.Plot import (
+from pyleecan.classes_common.errors import SCC_NotARotor, SCC_WrongCond
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.machine.cond_type21 import CondType21
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.Classes_pydantic.slot.slot_w22 import SlotW22
+from pyleecan.definitions import config_dict
+from pyleecan.Functions_pydantic.Plot import (
     ARROW_COLOR,
     ARROW_WIDTH,
     MAIN_LINE_COLOR,
@@ -19,20 +25,14 @@ from ...Functions_pydantic.Plot import (
     SC_FONT_SIZE,
     plot_quote,
 )
-from ...Functions_pydantic.utils.init_fig import init_fig
-from ...Functions_pydantic.utils.labels import BAR_LAB, WIND_LAB
-from ..geometry.segment import Segment
-from ..material.material import Material
-from ..slot.slot_w22 import SlotW22
-from .cond_type21 import CondType21
-from .lam_slot import LamSlot
-from .lam_slot_wind import LamSlotWind
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
+from pyleecan.Functions_pydantic.utils.labels import BAR_LAB, WIND_LAB
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from .machine import Machine
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 class LamSquirrelCage(LamSlotWind):
@@ -282,7 +282,7 @@ class LamSquirrelCage(LamSlotWind):
         """
 
         # Local import: avoids circular imports
-        from .lamination import Lamination
+        from pyleecan.Classes_pydantic.machine.lamination import Lamination
 
         per_a, is_antiper_a = Lamination.comp_periodicity_spatial(self)
 

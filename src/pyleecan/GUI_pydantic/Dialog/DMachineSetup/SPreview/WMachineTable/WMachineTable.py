@@ -3,26 +3,26 @@ from os.path import join
 
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QTableWidgetItem, QWidget
 
-from ......classes_common.femm_handler import _FEMMHandler
-from ......Classes_pydantic.simulation.input_current import InputCurrent
-from ......Classes_pydantic.simulation.op_dq import OPdq
-from ......Classes_pydantic.simulation.op_slip import OPslip
-from ......Classes_pydantic.output.output import Output
-from ......Classes_pydantic.simulation.simu1 import Simu1
-from ......definitions import config_dict
-from ......GUI_pydantic.Tools.log_error import log_error
-from ......GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
-from ......GUI_pydantic.Dialog.DMachineSetup.SPreview.WMachineTable.Ui_WMachineTable import Ui_WMachineTable
-from ......loggers import GUI_LOG_NAME
-from ......Methods_new.magnetics.MagElmer import MagElmer_BP_dict
+from pyleecan.classes_common.femm_handler import _FEMMHandler
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.op_slip import OPslip
+from pyleecan.Classes_pydantic.output.output import Output
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.definitions import config_dict
+from pyleecan.GUI_pydantic.Tools.log_error import log_error
+from pyleecan.GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SPreview.WMachineTable.Ui_WMachineTable import Ui_WMachineTable
+from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan.Methods_new.magnetics.MagElmer import MagElmer_BP_dict
 
 try:
-    from ......Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
+    from pyleecan.Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
     draw_GMSH = gmsh_pyleecan.draw_GMSH
 except Exception as e:
     draw_GMSH = e
 try:
-    from ......Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
+    from pyleecan.Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
     gen_3D_mesh = gmsh_pyleecan.gen_3D_mesh
 except Exception as e:
     gen_3D_mesh = e
@@ -117,7 +117,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
         """Draw the Machine in FEMM"""
 
         # Local import: circular import with the class module
-        from ......Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
+        from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
         save_file_path = self.get_save_path(ext=".fem", file_type="FEMM (*.fem)")
         # Avoid bug due to user closing the popup witout selecting a file
@@ -204,7 +204,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
 
     def draw_GMSH(self):
         # Local import: circular import with the class module
-        from ......Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
+        from pyleecan.Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
 
         save_file_path = self.get_save_path(ext=".msh", file_type="GMSH (*.msh)")
         # Avoid bug due to user closing the popup witout selecting a file
@@ -239,7 +239,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
 
     def draw_GMSH_3D(self):
         # Local import: circular import with the class module
-        from ......Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
+        from pyleecan.Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
 
         save_file_path = self.get_save_path(ext="_stator.msh", file_type="GMSH (*.msh)")
         # Avoid bug due to user closing the popup witout selecting a file

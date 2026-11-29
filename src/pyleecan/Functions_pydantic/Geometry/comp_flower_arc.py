@@ -5,7 +5,7 @@ from warnings import warn
 
 def comp_flower_arc(*args, **kwargs):
     """Deprecated: use utils.geometry.comp_flower_arc"""
-    from ..utils.geometry import comp_flower_arc as function
+    from pyleecan.Functions_pydantic.utils.geometry import comp_flower_arc as function
 
     warn(
         "comp_flower_arc is deprecated, use utils.geometry.comp_flower_arc (removed in Phase 2)",

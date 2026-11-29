@@ -6,20 +6,20 @@ cycles: ``from pyleecan.Classes_pydantic.material import MatEconomical``.
 
 from typing import TYPE_CHECKING
 
-from ...classes_common.lazy_classes import lazy_classes
+from pyleecan.classes_common.lazy_classes import lazy_classes
 
 if TYPE_CHECKING:
-    from .mat_economical import MatEconomical as MatEconomical
-    from .mat_electrical import MatElectrical as MatElectrical
-    from .mat_ht import MatHT as MatHT
-    from .mat_magnetics import MatMagnetics as MatMagnetics
-    from .mat_structural import MatStructural as MatStructural
-    from .material import Material as Material
-    from .model_bh import ModelBH as ModelBH
-    from .model_bh_arctangent import ModelBH_arctangent as ModelBH_arctangent
-    from .model_bh_exponential import ModelBH_exponential as ModelBH_exponential
-    from .model_bh_langevin import ModelBH_Langevin as ModelBH_Langevin
-    from .model_bh_linear_sat import ModelBH_linear_sat as ModelBH_linear_sat
+    from pyleecan.Classes_pydantic.material.mat_economical import MatEconomical as MatEconomical
+    from pyleecan.Classes_pydantic.material.mat_electrical import MatElectrical as MatElectrical
+    from pyleecan.Classes_pydantic.material.mat_ht import MatHT as MatHT
+    from pyleecan.Classes_pydantic.material.mat_magnetics import MatMagnetics as MatMagnetics
+    from pyleecan.Classes_pydantic.material.mat_structural import MatStructural as MatStructural
+    from pyleecan.Classes_pydantic.material.material import Material as Material
+    from pyleecan.Classes_pydantic.material.model_bh import ModelBH as ModelBH
+    from pyleecan.Classes_pydantic.material.model_bh_arctangent import ModelBH_arctangent as ModelBH_arctangent
+    from pyleecan.Classes_pydantic.material.model_bh_exponential import ModelBH_exponential as ModelBH_exponential
+    from pyleecan.Classes_pydantic.material.model_bh_langevin import ModelBH_Langevin as ModelBH_Langevin
+    from pyleecan.Classes_pydantic.material.model_bh_linear_sat import ModelBH_linear_sat as ModelBH_linear_sat
 
 __all__ = [
     "MatEconomical",

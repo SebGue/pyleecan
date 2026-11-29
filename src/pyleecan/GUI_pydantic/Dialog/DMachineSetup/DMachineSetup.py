@@ -4,16 +4,16 @@ from os.path import basename, dirname, isfile, join
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 
-from ....Classes_pydantic.converter.convert_mc import ConvertMC
-from ....Classes_pydantic.machine.machine import Machine
-from ....definitions import config_dict
-from ....GUI_pydantic.Tools.log_error import log_error
-from ....Functions_pydantic.load import load, load_machine_materials
-from ....GUI_pydantic.Dialog.DMachineSetup import mach_index, mach_list
-from ....GUI_pydantic.Dialog.DMachineSetup.SPreview.SPreview import SPreview
-from ....GUI_pydantic.Dialog.DMachineSetup.SSimu.SSimu import SSimu
-from ....GUI_pydantic.Dialog.DMachineSetup.Ui_DMachineSetup import Ui_DMachineSetup
-from ....loggers import GUI_LOG_NAME
+from pyleecan.Classes_pydantic.converter.convert_mc import ConvertMC
+from pyleecan.Classes_pydantic.machine.machine import Machine
+from pyleecan.definitions import config_dict
+from pyleecan.GUI_pydantic.Tools.log_error import log_error
+from pyleecan.Functions_pydantic.load import load, load_machine_materials
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup import mach_index, mach_list
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SPreview.SPreview import SPreview
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SSimu.SSimu import SSimu
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.Ui_DMachineSetup import Ui_DMachineSetup
+from pyleecan.loggers import GUI_LOG_NAME
 
 # Flag for set the enable property of w_nav (List_Widget)
 DISABLE_ITEM = Qt.NoItemFlags

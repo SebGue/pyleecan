@@ -5,35 +5,35 @@ from numpy import floor, pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
 
-from .....Classes_pydantic.machine.lam_slot_wind import LamSlotWind
-from .....Classes_pydantic.machine.lam_squirrel_cage import LamSquirrelCage
-from .....Classes_pydantic.slot.slot import Slot
-from .....Classes_pydantic.slot.slot_ud import SlotUD
-from .....Classes_pydantic.slot.slot_ud2 import SlotUD2
-from .....Classes_pydantic.slot.slot_w11 import SlotW11
-from .....Classes_pydantic.slot.slot_w11_2 import SlotW11_2
-from .....Classes_pydantic._import import import_class
-from .....GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.Gen_SWSlot import Gen_SWSlot
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot10.PWSlot10 import PWSlot10
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot11.PWSlot11 import PWSlot11
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot12.PWSlot12 import PWSlot12
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot13.PWSlot13 import PWSlot13
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot14.PWSlot14 import PWSlot14
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot15.PWSlot15 import PWSlot15
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot16.PWSlot16 import PWSlot16
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot21.PWSlot21 import PWSlot21
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot22.PWSlot22 import PWSlot22
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot23.PWSlot23 import PWSlot23
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot24.PWSlot24 import PWSlot24
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot25.PWSlot25 import PWSlot25
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot26.PWSlot26 import PWSlot26
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot27.PWSlot27 import PWSlot27
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot28.PWSlot28 import PWSlot28
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot29.PWSlot29 import PWSlot29
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot30.PWSlot30 import PWSlot30
-from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlotUD.PWSlotUD import PWSlotUD
-from .....loggers import GUI_LOG_NAME
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.Classes_pydantic.slot.slot import Slot
+from pyleecan.Classes_pydantic.slot.slot_ud import SlotUD
+from pyleecan.Classes_pydantic.slot.slot_ud2 import SlotUD2
+from pyleecan.Classes_pydantic.slot.slot_w11 import SlotW11
+from pyleecan.Classes_pydantic.slot.slot_w11_2 import SlotW11_2
+from pyleecan.Classes_pydantic._import import import_class
+from pyleecan.GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.Gen_SWSlot import Gen_SWSlot
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot10.PWSlot10 import PWSlot10
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot11.PWSlot11 import PWSlot11
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot12.PWSlot12 import PWSlot12
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot13.PWSlot13 import PWSlot13
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot14.PWSlot14 import PWSlot14
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot15.PWSlot15 import PWSlot15
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot16.PWSlot16 import PWSlot16
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot21.PWSlot21 import PWSlot21
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot22.PWSlot22 import PWSlot22
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot23.PWSlot23 import PWSlot23
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot24.PWSlot24 import PWSlot24
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot25.PWSlot25 import PWSlot25
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot26.PWSlot26 import PWSlot26
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot27.PWSlot27 import PWSlot27
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot28.PWSlot28 import PWSlot28
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot29.PWSlot29 import PWSlot29
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot30.PWSlot30 import PWSlot30
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlotUD.PWSlotUD import PWSlotUD
+from pyleecan.loggers import GUI_LOG_NAME
 
 # List to convert index of combobox to slot type
 WIDGET_LIST = [

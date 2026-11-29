@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_WSlotCirc import Ui_WSlotCirc
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.WSlotCirc.Ui_WSlotCirc import Ui_WSlotCirc
 
 
 class Gen_WSlotCirc(Ui_WSlotCirc):

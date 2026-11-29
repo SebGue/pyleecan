@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
-from .._pyleecan_model import NDArray
-from .import_matrix import ImportMatrix
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.import_data.import_matrix import ImportMatrix
 
 if TYPE_CHECKING:
     pass

@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_SSimu import Ui_SSimu
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SSimu.Ui_SSimu import Ui_SSimu
 
 
 class Gen_SSimu(Ui_SSimu):

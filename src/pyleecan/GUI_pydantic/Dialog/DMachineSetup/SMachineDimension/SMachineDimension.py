@@ -2,12 +2,12 @@ from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from .....Classes_pydantic.machine.frame import Frame
-from .....Classes_pydantic.machine.lam_slot_mag import LamSlotMag
-from .....Classes_pydantic.machine.shaft import Shaft
-from .....GUI_pydantic import gui_option
-from .....GUI_pydantic.Dialog.DMachineSetup.SMachineDimension.Ui_SMachineDimension import Ui_SMachineDimension
-from .....GUI_pydantic.Resources import pixmap_dict
+from pyleecan.Classes_pydantic.machine.frame import Frame
+from pyleecan.Classes_pydantic.machine.lam_slot_mag import LamSlotMag
+from pyleecan.Classes_pydantic.machine.shaft import Shaft
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMachineDimension.Ui_SMachineDimension import Ui_SMachineDimension
+from pyleecan.GUI_pydantic.Resources import pixmap_dict
 
 
 class SMachineDimension(Ui_SMachineDimension, QWidget):

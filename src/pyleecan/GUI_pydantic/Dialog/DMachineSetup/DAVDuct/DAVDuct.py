@@ -2,11 +2,11 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from .....Classes_pydantic.machine.lamination import Lamination
-from .....Classes_pydantic.slot.ventilation_circ import VentilationCirc
-from .....GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI_pydantic.Dialog.DMachineSetup.DAVDuct.Ui_DAVDuct import Ui_DAVDuct
-from .....GUI_pydantic.Dialog.DMachineSetup.DAVDuct.WVent.WVent import WVent
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.slot.ventilation_circ import VentilationCirc
+from pyleecan.GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.Ui_DAVDuct import Ui_DAVDuct
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.WVent.WVent import WVent
 
 
 class DAVDuct(Ui_DAVDuct, QDialog):

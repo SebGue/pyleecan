@@ -61,7 +61,7 @@ def test_subpackage_init():
     """Names sorted, generated name of the renamed classes"""
     source = subpackage_init("scidatatool", ["Norm_ref", "Data1D"], "pyleecan.Classes")
     assert "from pyleecan.Classes.scidatatool import Data1D" in source
-    assert "    from .data_1d import Data1D as Data1D\n" in source
-    assert "    from .norm_ref import NormRef as NormRef\n" in source
+    assert "    from pyleecan.Classes.scidatatool.data_1d import Data1D as Data1D\n" in source
+    assert "    from pyleecan.Classes.scidatatool.norm_ref import NormRef as NormRef\n" in source
     assert '__all__ = [\n    "Data1D",\n    "NormRef",\n]\n' in source
     compile(source, "__init__.py", "exec")

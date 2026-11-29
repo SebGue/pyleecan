@@ -5,8 +5,8 @@ from typing import Any, Callable, ClassVar
 
 from pydantic import Field
 
-from ...classes_common.functions import legacy_function_source
-from .._legacy_model import LegacyModel
+from pyleecan.classes_common.functions import legacy_function_source
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
 
 
 class DataKeeper(LegacyModel):

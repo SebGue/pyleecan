@@ -5,7 +5,7 @@ from warnings import warn
 
 def animate_as_gif(*args, **kwargs):
     """Deprecated: use Data.animate_as_gif"""
-    from ...Classes_pydantic.scidatatool.data import Data
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
 
     warn(
         "animate_as_gif is deprecated, use Data.animate_as_gif (removed in Phase 2)",

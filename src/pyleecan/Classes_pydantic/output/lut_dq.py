@@ -8,19 +8,19 @@ import numpy as np
 import scipy.interpolate as scp_int
 from pydantic import Field
 
-from ...classes_common.errors import FieldMissingError
-from ...Functions_pydantic.SciDataTool.Plot.plot_3d import plot_3D
-from .._pyleecan_model import NDArray
-from ..electrical.eec_pmsm import EEC_PMSM
-from ..electrical.electrical import Electrical
-from ..scidatatool.data_nd import DataND
-from .lut import LUT
+from pyleecan.classes_common.errors import FieldMissingError
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.electrical.eec_pmsm import EEC_PMSM
+from pyleecan.Classes_pydantic.electrical.electrical import Electrical
+from pyleecan.Classes_pydantic.output.lut import LUT
+from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_3d import plot_3D
 
 if TYPE_CHECKING:
     from typing import Any
 
-    from ..machine.machine import Machine
-    from ..scidatatool.data_nd import DataND
+    from pyleecan.Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
 
 
 class LUTdq(LUT):
@@ -697,11 +697,11 @@ class LUTdq(LUT):
 
         # Speed vector
         # Local import: circular import with the class module
-        from ..electrical.eec_pmsm import EEC_PMSM
-        from ..electrical.electrical import Electrical
-        from ..simulation.input_current import InputCurrent
-        from ..simulation.op_dq import OPdq
-        from ..simulation.simu1 import Simu1
+        from pyleecan.Classes_pydantic.electrical.eec_pmsm import EEC_PMSM
+        from pyleecan.Classes_pydantic.electrical.electrical import Electrical
+        from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+        from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+        from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
 
         N0_vect = np.linspace(N0_min, N0_max, Nspeed)
 

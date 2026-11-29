@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_PBoreFlower import Ui_PBoreFlower
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DBore.PBoreFlower.Ui_PBoreFlower import Ui_PBoreFlower
 
 
 class Gen_PBoreFlower(Ui_PBoreFlower):

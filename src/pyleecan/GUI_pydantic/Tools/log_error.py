@@ -2,7 +2,7 @@ import traceback
 from logging import getLogger
 
 from PySide6.QtWidgets import QMessageBox, QWidget
-from ...loggers import GUI_LOG_NAME
+from pyleecan.loggers import GUI_LOG_NAME
 
 
 def log_error(widget, error_message, logger=None, is_popup=True, is_warning=False):

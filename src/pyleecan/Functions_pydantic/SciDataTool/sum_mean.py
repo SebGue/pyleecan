@@ -1,6 +1,6 @@
 import numpy as np
 
-from .derivation_integration import integrate
+from pyleecan.Functions_pydantic.SciDataTool.derivation_integration import integrate
 
 
 def my_sum(

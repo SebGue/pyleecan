@@ -3,7 +3,7 @@
 
 from typing import Any, ClassVar
 
-from .._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
 
 
 class LossModel(LegacyModel):

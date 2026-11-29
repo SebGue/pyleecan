@@ -44,9 +44,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ......GUI_pydantic.Dialog.DMachineSetup.SBar.WBarOut.WBarOut import WBarOut
-from ......GUI_pydantic.Dialog.DMatLib.WMatSelect.WMatSelectV import WMatSelectV
-from ......GUI_pydantic.Tools.FloatEdit import FloatEdit
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SBar.WBarOut.WBarOut import WBarOut
+from pyleecan.GUI_pydantic.Dialog.DMatLib.WMatSelect.WMatSelectV import WMatSelectV
+from pyleecan.GUI_pydantic.Tools.FloatEdit import FloatEdit
 
 
 class Ui_PCondType21(object):

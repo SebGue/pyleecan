@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
 
-from .import_ import Import
+from pyleecan.Classes_pydantic.import_data.import_ import Import
 
 
 class ImportMatrix(Import):

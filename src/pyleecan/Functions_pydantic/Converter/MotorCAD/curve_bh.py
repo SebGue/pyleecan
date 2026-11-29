@@ -1,10 +1,10 @@
 from typing import TYPE_CHECKING
 
-from ....Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
 
 if TYPE_CHECKING:
-    from ....Classes_pydantic.converter.rule_complex import RuleComplex
-    from ....Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.converter.rule_complex import RuleComplex
+    from pyleecan.Classes_pydantic.machine.machine import Machine
 
 
 def other_to_P(

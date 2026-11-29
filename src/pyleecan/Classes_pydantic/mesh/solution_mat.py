@@ -7,12 +7,12 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
 
-from ...classes_common.logger_context import get_logger
-from .._pyleecan_model import NDArray
-from .solution import Solution
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic._pyleecan_model import NDArray
+from pyleecan.Classes_pydantic.mesh.solution import Solution
 
 if TYPE_CHECKING:
-    from .solution_mat import SolutionMat
+    from pyleecan.Classes_pydantic.mesh.solution_mat import SolutionMat
 
 
 class SolutionMat(Solution):

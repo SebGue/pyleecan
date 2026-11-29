@@ -3,7 +3,7 @@
 
 from typing import ClassVar
 
-from ..simulation.data_keeper import DataKeeper
+from pyleecan.Classes_pydantic.simulation.data_keeper import DataKeeper
 
 
 class OptiConstraint(DataKeeper):

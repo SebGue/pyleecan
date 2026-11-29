@@ -40,19 +40,19 @@ from typing import ClassVar, Union, get_args, get_origin
 import numpy as np
 from pydantic import BaseModel, ValidationError, field_validator
 
-from ..classes_common.custom_setters import call_custom_setter, in_custom_setter
-from ..classes_common.equality import compare_values
-from ..classes_common.errors import CheckMaxError, CheckMinError, CheckTypeError
-from ..classes_common.functions import SourceFunction, is_function_annotation
-from ..classes_common.legacy_dump import is_complex_annotation, legacy_field
-from ..classes_common.legacy_values import (
+from pyleecan.classes_common.custom_setters import call_custom_setter, in_custom_setter
+from pyleecan.classes_common.equality import compare_values
+from pyleecan.classes_common.errors import CheckMaxError, CheckMinError, CheckTypeError
+from pyleecan.classes_common.functions import SourceFunction, is_function_annotation
+from pyleecan.classes_common.legacy_dump import is_complex_annotation, legacy_field
+from pyleecan.classes_common.legacy_values import (
     annotation_classes,
     holds_pyleecan_objects,
     legacy_object_value,
     load_folder,
     load_serialized_items,
 )
-from ._pyleecan_model import PyleecanModel
+from pyleecan.Classes_pydantic._pyleecan_model import PyleecanModel
 
 
 _DEFERRED_SETTERS = ContextVar("_DEFERRED_SETTERS", default=frozenset())
@@ -92,7 +92,7 @@ class LegacyModel(PyleecanModel):
         is the class called ("__class__" and the unknown keys are ignored).
         """
         if init_str is not None:  # Load from a file
-            from ..Functions_pydantic.load import load_init_dict
+            from pyleecan.Functions_pydantic.load import load_init_dict
 
             init_dict = load_init_dict(init_str)[1]
         if init_dict is not None:
@@ -201,13 +201,13 @@ class LegacyModel(PyleecanModel):
         elif isinstance(value, (list, tuple, dict)) and not holds_pyleecan_objects(
             field_info.annotation
         ):
-            from ._import import import_class
+            from pyleecan.Classes_pydantic._import import import_class
 
             # Dumps of objects in a list of plain values: the objects (as
             # the dataclass layer)
             value = load_serialized_items(value, import_class)
         else:
-            from ._import import import_class
+            from pyleecan.Classes_pydantic._import import import_class
 
             value = legacy_object_value(value, field_info.annotation, import_class)
             if value is None:

@@ -4,13 +4,13 @@ from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QSizePolicy, QWidget
 
-from .....Classes_pydantic.slot.hole_m50 import HoleM50
-from .....Classes_pydantic.material.material import Material
-from .....GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.Ui_SMHoleMag import Ui_SMHoleMag
-from .....GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.WHoleMag.WHoleMag import WHoleMag
-from .....loggers import GUI_LOG_NAME
-from .....classes_common.errors import SlotCheckError
+from pyleecan.Classes_pydantic.slot.hole_m50 import HoleM50
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.Ui_SMHoleMag import Ui_SMHoleMag
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.WHoleMag.WHoleMag import WHoleMag
+from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan.classes_common.errors import SlotCheckError
 
 
 class SMHoleMag(Ui_SMHoleMag, QWidget):

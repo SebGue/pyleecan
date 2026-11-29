@@ -1,7 +1,7 @@
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QGroupBox, QLabel, QVBoxLayout, QWidget
 
-from ......GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic import gui_option
 
 
 class WCondOut(QGroupBox):

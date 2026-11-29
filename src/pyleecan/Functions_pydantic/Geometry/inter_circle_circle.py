@@ -5,7 +5,9 @@ from warnings import warn
 
 def inter_circle_circle(*args, **kwargs):
     """Deprecated: use utils.geometry.inter_circle_circle"""
-    from ..utils.geometry import inter_circle_circle as function
+    from pyleecan.Functions_pydantic.utils.geometry import (
+        inter_circle_circle as function,
+    )
 
     warn(
         "inter_circle_circle is deprecated, use utils.geometry.inter_circle_circle (removed in Phase 2)",

@@ -1,9 +1,9 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_pydantic.slot.ventilation_trap import VentilationTrap
-from ......GUI_pydantic import gui_option
-from ......GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentTrap.Gen_PVentTrap import Gen_PVentTrap
+from pyleecan.Classes_pydantic.slot.ventilation_trap import VentilationTrap
+from pyleecan.GUI_pydantic import gui_option
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentTrap.Gen_PVentTrap import Gen_PVentTrap
 
 
 class PVentTrap(Gen_PVentTrap, QWidget):

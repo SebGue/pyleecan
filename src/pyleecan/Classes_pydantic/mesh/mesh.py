@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Optional
 import numpy as np
 from pydantic import Field
 
-from .._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
 
 
 class Mesh(LegacyModel):

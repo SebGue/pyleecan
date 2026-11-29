@@ -483,7 +483,7 @@ def gen_class_source(ui_name, ui_module, gen_list, metadata):
     ui_name : str
         Name of the Qt Designer module, without "Ui_" (e.g. "PVentCirc")
     ui_module : str
-        Module of the Ui_ class, relative import (e.g. ".Ui_PVentCirc")
+        Module of the Ui_ class (e.g. "pyleecan.GUI_pydantic...Ui_PVentCirc")
     gen_list : list
         Content of gen_list.json: {"cls", "name", "widget"}
     metadata : dict
@@ -568,9 +568,13 @@ def write_gen_classes(legacy_dir, target_dir, metadata=None):
         if len(ui_names) != 1:
             raise ValueError(f"{path}: one Ui_ module expected, {ui_names} found")
         ui_name = ui_names[0]
-        target = Path(target_dir) / path.parent.relative_to(legacy_dir) / f"Gen_{ui_name}.py"
+        relative = path.parent.relative_to(legacy_dir)
+        target = Path(target_dir) / relative / f"Gen_{ui_name}.py"
+        ui_module = ".".join(
+            ["pyleecan", Path(target_dir).name, *relative.parts, f"Ui_{ui_name}"]
+        )
         target.write_text(
-            gen_class_source(ui_name, f".Ui_{ui_name}", gen_list, metadata),
+            gen_class_source(ui_name, ui_module, gen_list, metadata),
             encoding="utf-8",
         )
         written.append(target)

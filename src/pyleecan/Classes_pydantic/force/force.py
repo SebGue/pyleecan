@@ -5,17 +5,17 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
-from ...classes_common.errors import FieldMissingError, InputError
-from ...classes_common.logger_context import get_logger
-from ...classes_common.parents import container_or_parent
-from .._legacy_model import LegacyModel
-from ..scidatatool.data_1d import Data1D
-from ..scidatatool.data_freq import DataFreq
-from ..scidatatool.vector_field import VectorField
+from pyleecan.classes_common.errors import FieldMissingError, InputError
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.classes_common.parents import container_or_parent
+from pyleecan.Classes_pydantic._legacy_model import LegacyModel
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+from pyleecan.Classes_pydantic.scidatatool.vector_field import VectorField
 
 if TYPE_CHECKING:
-    from ..output.output import Output
-    from ..scidatatool.data import Data
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data import Data
 
 
 class Force(LegacyModel):

@@ -7,13 +7,13 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from pydantic import Field
 
-from ...classes_common.logger_context import get_logger
-from ...Functions_pydantic.Plot import dict_2D, dict_3D
-from ..scidatatool.data_nd import DataND
-from .post_method import PostMethod
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic.post.post_method import PostMethod
+from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
+from pyleecan.Functions_pydantic.Plot import dict_2D, dict_3D
 
 if TYPE_CHECKING:
-    from ..output.output import Output
+    from pyleecan.Classes_pydantic.output.output import Output
 
 
 class PostPlot(PostMethod):

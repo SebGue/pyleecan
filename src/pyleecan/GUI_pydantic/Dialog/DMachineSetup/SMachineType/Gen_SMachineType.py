@@ -2,7 +2,7 @@
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!
 """
-from .Ui_SMachineType import Ui_SMachineType
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMachineType.Ui_SMachineType import Ui_SMachineType
 
 
 class Gen_SMachineType(Ui_SMachineType):

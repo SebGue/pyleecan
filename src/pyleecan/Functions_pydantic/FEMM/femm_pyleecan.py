@@ -6,24 +6,33 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from ...classes_common.errors import (
+from pyleecan.classes_common.errors import (
     FEMMError,
     FieldMissingError,
     NotImplementedYetError,
 )
-from ...classes_common.logger_context import get_logger
-from ...Classes_pydantic.geometry.arc1 import Arc1
-from ...Classes_pydantic.geometry.circle import Circle
-from ...Classes_pydantic.geometry.segment import Segment
-from ...Classes_pydantic.geometry.surf_line import SurfLine
-from ...Classes_pydantic.import_data.import_matrix import ImportMatrix
-from ...Classes_pydantic.machine.lam_h import LamH
-from ...Classes_pydantic.machine.lam_hole import LamHole
-from ...Classes_pydantic.machine.lam_hole_ns import LamHoleNS
-from ...Classes_pydantic.machine.lam_slot_m import LamSlotM
-from ...Classes_pydantic.machine.lamination import Lamination
-from ...Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
-from ..utils.labels import (
+from pyleecan.classes_common.logger_context import get_logger
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.circle import Circle
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.import_data.import_matrix import ImportMatrix
+from pyleecan.Classes_pydantic.machine.lam_h import LamH
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.machine.lam_hole_ns import LamHoleNS
+from pyleecan.Classes_pydantic.machine.lam_slot_m import LamSlotM
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.Functions_pydantic.FEMM import (
+    FEMM_GROUPS,
+    LAM_MAT_NAME,
+    acsolver,
+    is_eddies,
+    minangle,
+    pbtype,
+    precision,
+)
+from pyleecan.Functions_pydantic.utils.labels import (
     AIRGAP_LAB,
     AS_BL_LAB,
     AS_BR_LAB,
@@ -64,27 +73,18 @@ from ..utils.labels import (
     decode_label,
     get_obj_from_label,
 )
-from . import (
-    FEMM_GROUPS,
-    LAM_MAT_NAME,
-    acsolver,
-    is_eddies,
-    minangle,
-    pbtype,
-    precision,
-)
 
 if TYPE_CHECKING:
-    from ...classes_common.femm_handler import _FEMMHandler
-    from ...Classes_pydantic.geometry.line import Line
-    from ...Classes_pydantic.geometry.surface import Surface
-    from ...Classes_pydantic.machine.lam_slot import LamSlot
-    from ...Classes_pydantic.machine.lam_slot_wind import LamSlotWind
-    from ...Classes_pydantic.machine.machine import Machine
-    from ...Classes_pydantic.machine.magnet import Magnet
-    from ...Classes_pydantic.output.output import Output
-    from ...Classes_pydantic.scidatatool.data_nd import DataND
-    from ...Classes_pydantic.simulation.dxf_import import DXFImport
+    from pyleecan.classes_common.femm_handler import _FEMMHandler
+    from pyleecan.Classes_pydantic.geometry.line import Line
+    from pyleecan.Classes_pydantic.geometry.surface import Surface
+    from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+    from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+    from pyleecan.Classes_pydantic.machine.machine import Machine
+    from pyleecan.Classes_pydantic.machine.magnet import Magnet
+    from pyleecan.Classes_pydantic.output.output import Output
+    from pyleecan.Classes_pydantic.scidatatool.data_nd import DataND
+    from pyleecan.Classes_pydantic.simulation.dxf_import import DXFImport
 
 
 class femm_pyleecan:
@@ -97,7 +97,7 @@ class femm_pyleecan:
     def __init__(self, handler: _FEMMHandler | None = None) -> None:
         """Create the object, with a new handler if none is given."""
         if handler is None:
-            from ...classes_common.femm_handler import _FEMMHandler
+            from pyleecan.classes_common.femm_handler import _FEMMHandler
 
             handler = _FEMMHandler()
         self.handler = handler

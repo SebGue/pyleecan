@@ -2,12 +2,12 @@
 
 from warnings import warn
 
-from ...classes_common.errors import FEMMError  # noqa: F401
+from pyleecan.classes_common.errors import FEMMError  # noqa: F401
 
 
 def draw_FEMM(*args, **kwargs):
     """Deprecated: use femm_pyleecan.draw_FEMM"""
-    from .femm_pyleecan import femm_pyleecan
+    from pyleecan.Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
     warn(
         "draw_FEMM is deprecated, use femm_pyleecan.draw_FEMM (removed in Phase 2)",

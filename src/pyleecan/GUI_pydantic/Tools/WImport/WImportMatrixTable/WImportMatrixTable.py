@@ -5,12 +5,12 @@ from pandas import DataFrame
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 
-from .....GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
-from .....Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
-from .....Classes_pydantic.import_data.import_matrix_xls import ImportMatrixXls
-from .....definitions import USER_DIR
-from .....GUI_pydantic.Tools.WImport.WImportMatrixTable.Ui_WImportMatrixTable import Ui_WImportMatrixTable
-from .....GUI_pydantic.Tools.WTableData.DTableData import DTableData
+from pyleecan.GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.Classes_pydantic.import_data.import_matrix_xls import ImportMatrixXls
+from pyleecan.definitions import USER_DIR
+from pyleecan.GUI_pydantic.Tools.WImport.WImportMatrixTable.Ui_WImportMatrixTable import Ui_WImportMatrixTable
+from pyleecan.GUI_pydantic.Tools.WTableData.DTableData import DTableData
 
 
 class WImportMatrixTable(Ui_WImportMatrixTable, QWidget):
