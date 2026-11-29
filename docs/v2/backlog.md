@@ -2321,7 +2321,8 @@ do not block the other Phase 2 increments.
 - [ ] `path_tools.rel_file_path`: fixing it changes the saved paths (Step 8).
 - [ ] Loss names of `LossFEA.run` and `LUTdq` / `ElecLUTdq` (Step 7, #751).
 - [ ] GUI input validation design (Step 17).
-- [ ] Names of the v2 files: points to decide in [names.md](names.md).
+- [ ] Public imports of the support code (`from pyleecan import load`,
+      `pyleecan.errors`) and generators kept: [names.md](names.md).
 - [ ] Executables for Windows, Ubuntu and macOS: how to build them (below).
 
 ### Tasks
@@ -2594,6 +2595,23 @@ do not block the other Phase 2 increments.
       `slot_w_lsrpm`, `hole_m_lsrpm` (`SPECIAL_MODULE_NAMES`).
 - [ ] User documentation, tutorials and release note with the public import
       form (at the switch).
+- [x] (2026-11-29) Migration map: `tools/migration/migration_map.json`
+      (`build_migration_map.py`): 1678 imported names (classes, functions, errors,
+      constants, SciDataTool as an external package), 374 modules, 281 classes
+      (positional order of the v1 constructors), 857 methods with other
+      parameters (containers, and 6 made required), the behaviours changed.
+      Every target is checked in the current code; 3000 of the 3024 imports of the
+      legacy tests and tutorials are covered (the others: classes no longer
+      existing in v1, generators). Found while building it:
+      - [x] `StructElmer` crashed when meshing with the new classes (`self` in a
+            static helper) and raised an undefined `ElmerProcessError` (now
+            `RuntimeError`); `LamSlotMag.get_all_mag_obj` with `Brm20_matrix` only
+            (legacy bug); `Tests/New/test_undefined_names.py`;
+      - [ ] `EEC_PMSM.comp_BEMF_harmonics(is_test=True)` calls itself by an
+            undefined name and has no `self` (developer code, legacy too);
+      - [ ] constants of the method modules given as keyword-only defaults by the
+            generator (`MAXSEG_default=5`, `CHAR_LIST=[...]`): to write as class
+            or module constants once the classes are hand-written.
 - [ ] Migration from v1 without fallback (decided 2026-11-29; phase2_release.md
       Step 9). Sources of the map: the class locations (`class_module_paths`),
       `MOVED_FUNCTIONS`, `MERGED_MODULES`, `MOVED_MODULES`,

@@ -330,7 +330,6 @@ class LamSlotMag(LamSlotM):
                 mag_list.append(self.magnet.copy())
                 mag_list[-1].mat_type.mag.Brm20 = Brm20
                 mag_list[-1].mat_type.name = "Magnet_" + str(ii + 1)
-                name_index += 1
 
         return mag_list
 

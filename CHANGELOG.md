@@ -331,6 +331,8 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Fixed
 
+- `StructElmer` meshing and Elmer errors with the new classes (undefined names);
+  `LamSlotMag.get_all_mag_obj` with `Brm20_matrix` only (also in legacy).
 - Loading an object saved in folder mode (`save(..., is_folder=True)`) with the
   pydantic classes: the files are read in the folder of the loaded object.
 - **`HoleMLSRPM` magnet totals**: `comp_surface_magnets`,

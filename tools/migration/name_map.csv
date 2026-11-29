@@ -559,7 +559,7 @@ functions,src/pyleecan/Functions/Converter/MotorCAD/arc_duct_polar.py,src/pyleec
 functions,src/pyleecan/Functions/Converter/MotorCAD/curve_B(H).py,src/pyleecan/Functions_pydantic/Converter/MotorCAD/curve_bh.py,src/pyleecan/converter/utils/motorcad/curve_bh.py,rename
 functions,src/pyleecan/Functions/Converter/MotorCAD/embedded_breadloaf_holeM63.py,src/pyleecan/Functions_pydantic/Converter/MotorCAD/embedded_breadloaf_holem63.py,src/pyleecan/converter/utils/motorcad/embedded_breadloaf_holem63.py,rename
 functions,src/pyleecan/Functions/Converter/MotorCAD/embedded_parallel_holeM62.py,src/pyleecan/Functions_pydantic/Converter/MotorCAD/embedded_parallel_holem62.py,src/pyleecan/converter/utils/motorcad/embedded_parallel_holem62.py,rename
-functions,src/pyleecan/Functions/Converter/MotorCAD/end_winding_lenght.py,src/pyleecan/Functions_pydantic/Converter/MotorCAD/end_winding_lenght.py,src/pyleecan/converter/utils/motorcad/end_winding_lenght.py,rename
+functions,src/pyleecan/Functions/Converter/MotorCAD/end_winding_lenght.py,src/pyleecan/Functions_pydantic/Converter/MotorCAD/end_winding_lenght.py,src/pyleecan/converter/utils/motorcad/end_winding_length.py,rename
 functions,src/pyleecan/Functions/Converter/MotorCAD/inset_breadloaf_slotM12.py,src/pyleecan/Functions_pydantic/Converter/MotorCAD/inset_breadloaf_slotm12.py,src/pyleecan/converter/utils/motorcad/inset_breadloaf_slotm12.py,rename
 functions,src/pyleecan/Functions/Converter/MotorCAD/inset_parallel_slotM15.py,src/pyleecan/Functions_pydantic/Converter/MotorCAD/inset_parallel_slotm15.py,src/pyleecan/converter/utils/motorcad/inset_parallel_slotm15.py,rename
 functions,src/pyleecan/Functions/Converter/MotorCAD/interior_U_shape_holeM61.py,src/pyleecan/Functions_pydantic/Converter/MotorCAD/interior_u_shape_holem61.py,src/pyleecan/converter/utils/motorcad/interior_u_shape_holem61.py,rename
@@ -3822,6 +3822,7 @@ tests,,Tests/New/test_legacy_layers.py,tests/core/test_legacy_layers.py,new
 tests,,Tests/New/test_logger_context.py,tests/core/test_logger_context.py,new
 tests,,Tests/New/test_methods_new.py,,delete
 tests,,Tests/New/test_methods_new_final_code.py,,delete
+tests,,Tests/New/test_migration_map.py,,delete
 tests,,Tests/New/test_moved_functions.py,,delete
 tests,,Tests/New/test_name_map.py,,delete
 tests,,Tests/New/test_normalization_retrocompatibility.py,tests/scidatatool/test_normalization_retrocompatibility.py,new
@@ -3835,6 +3836,7 @@ tests,,Tests/New/test_rename_rule_self.py,,delete
 tests,,Tests/New/test_ruff_encoding.py,,delete
 tests,,Tests/New/test_type_checking_members.py,,delete
 tests,,Tests/New/test_type_hints.py,,delete
+tests,,Tests/New/test_undefined_names.py,,delete
 tests,,Tests/New/test_vendor.py,tests/repository/test_vendor.py,new
 tests,Tests/Classes/__init__.py,,,delete
 tests,Tests/Classes/test_classes.py,Tests/New/Classes/test_classes.py,tests/core/test_classes.py,rename
@@ -4015,7 +4017,7 @@ tests,Tests/GUI/Dialog/DMachineSetup/test_SWindCond.py,Tests/New/GUI/Dialog/DMac
 tests,Tests/GUI/Dialog/DMachineSetup/test_SWinding.py,Tests/New/GUI/Dialog/DMachineSetup/test_SWinding.py,tests/gui/dialog/d_machine_setup/test_s_winding.py,rename
 tests,Tests/GUI/Dialog/DMachineSetup/test_SaveEmit.py,Tests/New/GUI/Dialog/DMachineSetup/test_SaveEmit.py,tests/gui/dialog/d_machine_setup/test_save_emit.py,rename
 tests,Tests/GUI/Dialog/DMachineSetup/test_bore_addition.py,Tests/New/GUI/Dialog/DMachineSetup/test_bore_addition.py,tests/gui/dialog/d_machine_setup/test_bore_addition.py,rename
-tests,Tests/GUI/Dialog/DMachineSetup/test_notche_addition.py,Tests/New/GUI/Dialog/DMachineSetup/test_notche_addition.py,tests/gui/dialog/d_machine_setup/test_notche_addition.py,rename
+tests,Tests/GUI/Dialog/DMachineSetup/test_notche_addition.py,Tests/New/GUI/Dialog/DMachineSetup/test_notche_addition.py,tests/gui/dialog/d_machine_setup/test_notch_addition.py,rename
 tests,Tests/GUI/Dialog/DMatLib/__init__.py,,,delete
 tests,Tests/GUI/Dialog/DMatLib/test_DMatSetup.py,Tests/New/GUI/Dialog/DMatLib/test_DMatSetup.py,tests/gui/dialog/d_mat_lib/test_d_mat_setup.py,rename
 tests,Tests/GUI/Dialog/DMatLib/test_Workflow_Matlib.py,Tests/New/GUI/Dialog/DMatLib/test_Workflow_Matlib.py,tests/gui/dialog/d_mat_lib/test_workflow_matlib.py,rename
@@ -4314,7 +4316,9 @@ tests,Tests/Validation/__init__.py,,,delete
 tests,Tests/__init__.py,Tests/New/__init__.py,tests/__init__.py,rename
 tests,Tests/excel_report_post_process.py,,,delete
 tests,Tests/find.py,,,delete
+tools,,tools/migration/build_migration_map.py,tools/migration/build_migration_map.py,keep
 tools,,tools/migration/build_name_map.py,tools/migration/build_name_map.py,keep
+tools,,tools/migration/migration_map.json,tools/migration/migration_map.json,keep
 tools,,tools/migration/name_map.csv,tools/migration/name_map.csv,keep
 tools,Exe_gen/generate_pyleecan_exe.py,Exe_gen/generate_pyleecan_exe.py,tools/exe/generate_pyleecan_exe.py,rename
 tools,Exe_gen/pyleecan.iss,Exe_gen/pyleecan.iss,tools/exe/pyleecan.iss,rename

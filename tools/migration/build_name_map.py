@@ -39,6 +39,9 @@ PKG = "src/pyleecan/"
 SPECIAL_NAMES = {
     # GUI
     "PHoleMUD": "p_hole_ud",  # Page of the class HoleUD
+    # Spelling mistakes of v1
+    "end_winding_lenght": "end_winding_length",
+    "test_notche_addition": "test_notch_addition",
     "MPLCanvas": "mpl_canvas",
     "MPLWidget": "mpl_widget",
 }

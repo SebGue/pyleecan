@@ -1,6 +1,6 @@
 # Names of the v2 files
 
-Proposal to review. Nothing is renamed yet: the switch (Step 4 of
+Names decided on 2026-11-29. Nothing is renamed yet: the switch (Step 4 of
 [phase2_release.md](phase2_release.md)) applies the table once.
 
 - Full table, one row per file (v1 path, path on the branch, v2 path, action):
@@ -55,25 +55,24 @@ Proposal to review. Nothing is renamed yet: the switch (Step 4 of
 | the legacy tests without counterpart, `find.py`, `excel_report_post_process.py` | |
 | `pytest.ini`, `.pylintrc`, `MANIFEST.in` | `pyproject.toml` |
 
+## Decisions (2026-11-29)
+
+1. GUI names by the rule (`SWSlot` -> `sw_slot`, `SWinding` -> `s_winding`).
+2. `PHoleMUD` -> `p_hole_ud`, as its class `HoleUD`.
+3. The MotorCAD rules keep their names (`slotw11_h1`).
+4. Spelling mistakes of v1 corrected with the rename: `end_winding_lenght` ->
+   `end_winding_length`, `test_notche_addition` -> `test_notch_addition`.
+5. `utils/plot.py` for the shared colors, hatches and text boxes.
+6. Plot tests kept together in `tests/plot/`.
+7. Tutorials in lowercase, not renumbered.
+8. GUI dialog `DClassGenerator` deleted.
+
 ## To decide
 
-1. **GUI prefixes.** The pages keep their letters (D dialog, S step, P page, W
-   widget): `SWSlot` -> `sw_slot`, `PMSlot10` -> `pm_slot10`, `DMachineSetup` ->
-   `d_machine_setup`. The rule keeps two capitals together, so `SWSlot` (step,
-   winding slot) is `sw_slot` but `SWinding` is `s_winding`. Alternative: full
-   words (`step_slot`, `page_slot_w10`), clearer but a much larger change.
-2. **`PHoleMUD`** -> `p_hole_ud`, as its class `HoleUD` (the rule gives
-   `p_hole_mud`).
-3. **MotorCAD rules** keep their names (`slotw11_h1`, `embedded_breadloaf_holem63`):
-   they are the names of the rules. Alternative: `slot_w11_h1`.
-4. **`end_winding_lenght`**, `test_notche_addition`: spelling mistakes of v1,
-   kept. To correct with the rename?
-5. **`utils/plot.py`** (colors, hatches and text boxes of
-   `Functions_pydantic/Plot/__init__.py`): name.
-6. **Tests of the plots** kept apart (`tests/plot/`), or with their package
-   (`tests/slot/`).
-7. **Tutorials**: `tuto1_Create`, `tuto_4_Omp`, `tuto_Skew`... keep their unnumbered
-   names in lowercase; the numbered series goes from 01 to 09.
-8. **Generators** (16 modules, `review` in the table): the passes useful to
+1. **Public imports of the support code.** `_core` is private, but the users import
+   `load` and the errors. Proposal (used by the migration map): `from pyleecan
+   import load` and `from pyleecan.errors import SlotCheckError` (a public module
+   giving the shared errors).
+2. **Generators** (16 modules, `review` in the table): the passes useful to
    convert the classes of the contributors go to `tools/migration/`, the others
    are deleted (to sort when the tool is written).

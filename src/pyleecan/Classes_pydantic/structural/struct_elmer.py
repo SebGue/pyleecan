@@ -434,7 +434,7 @@ class StructElmer(Structural):
         stdout.close()
         return_code = popen.wait()
         if return_code:
-            raise ElmerProcessError(
+            raise RuntimeError(
                 f"Elmer Process Error while executing {' '.join(cmd)}: Return Code [{return_code}]"
             )
 
@@ -533,20 +533,24 @@ class StructElmer(Structural):
             )
 
         # convert to ElmerGrid mesh
-        self._gen_mesh(save_dir, "Mesh", lam_name, mag_name, get_logger(self))
+        self._gen_mesh(
+            self._execute, save_dir, "Mesh", lam_name, mag_name, get_logger(self)
+        )
 
         return names
 
     @staticmethod
-    def _gen_mesh(cwd, out_name, lam_name, mag_name=None, logger=None):
+    def _gen_mesh(execute, cwd, out_name, lam_name, mag_name=None, logger=None):
         """Convert the mesh from GMSH format to ElmerGrid format
 
         Parameters
         ----------
+        execute : callable
+            Function executing an Elmer binary (StructElmer._execute)
 
         Returns
         -------
-
+        True when the mesh is converted
         """
         # command line parameter to ElmerGrid
         parameter = []
@@ -564,7 +568,7 @@ class StructElmer(Structural):
         parameter.append("-names")
 
         # execute ElmerGrid
-        for info in self._execute("ElmerGrid", cwd, logger, parameter=parameter):
+        for info in execute("ElmerGrid", cwd, logger, parameter=parameter):
             print(info, end="")
 
         return True

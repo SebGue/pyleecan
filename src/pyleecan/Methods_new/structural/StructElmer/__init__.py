@@ -5,12 +5,6 @@ from ....Functions_pydantic.utils.get_path_binary import get_path_binary
 from ....Functions_pydantic.utils.labels import AIRBOX_R_LAB, AIRBOX_SR_LAB, SHAFTSR_LAB, SHAFTSL_LAB, YSR_LAB, YSL_LAB, ROTOR_LAB, STATOR_LAB, SBS_TR_LAB, SBS_TL_LAB, SBS_BR_LAB, SBS_BL_LAB, SBR_B_LAB, SBR_T_LAB, AS_TR_LAB, AS_TL_LAB, AS_BR_LAB, AS_BL_LAB, AR_T_LAB, AIRBOX_SL_LAB, AIRBOX_SR_LAB, AIRBOX_R_LAB, LAM_LAB, BORE_LAB
 
 
-class ElmerProcessError(Exception):
-    """Raised when there is an Elmer Binary process error"""
-
-    pass
-
-
 def _execute(binary_name, cwd, logger, parameter=None):
     """Function to execute Elmer Binaries in the current working directory 'cwd'"""
     # Elmer must be installed and in the PATH
@@ -37,7 +31,7 @@ def _execute(binary_name, cwd, logger, parameter=None):
     stdout.close()
     return_code = popen.wait()
     if return_code:
-        raise ElmerProcessError(
+        raise RuntimeError(
             f"Elmer Process Error while executing {' '.join(cmd)}: Return Code [{return_code}]"
         )
 

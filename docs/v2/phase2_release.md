@@ -73,7 +73,7 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
       directory.
 - [x] Table old -> new of every file prepared (2026-11-29):
       [names.md](names.md), `tools/migration/name_map.csv`; nothing renamed yet,
-      names to review.
+      names decided.
 - [ ] Functions, methods and GUI packages and modules: one mapping old -> new
       name, used for the migration map, the release note and the rename
       commits.
@@ -90,8 +90,9 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
       CSV files and the generator.
 - [ ] Branch `legacy`, created at the switch from upstream `master` (last v1
       fixes included), kept as it is (no planned maintenance).
-- [ ] Migration map (old -> new) extracted from the generator tables and
-      committed **before** the generator is deleted (Step 9).
+- [x] Migration map (old -> new) extracted from the generator tables
+      (2026-11-29): `tools/migration/migration_map.json`, rebuilt and checked
+      against the code by `build_migration_map.py` until the switch.
 - [ ] Load and save: one class each, in `_core/` (Step 8, files).
 - [ ] No alias of the old imports: the deprecated functions, modules and
       aliases are deleted; an old import raises an error naming the new one.
@@ -189,8 +190,8 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 
 - [ ] User documentation, tutorials and release note with the v2 imports.
 - [ ] Migration from v1 (no import fallback in the code, decided 2026-11-29):
-  - [ ] map old -> new of every class, function and method (data file): new
-        location, new arguments, renamed or removed;
+  - [x] map old -> new of every class, function and method (data file): new
+        location, new arguments, renamed or removed (2026-11-29);
   - [ ] conversion tool (`tools/migration/`): imports, class names, keyword
         calls, CSV classes of the contributors, `.h5` files; without AI;
   - [ ] guide for AI agents (and people), in the package and in `docs/`:

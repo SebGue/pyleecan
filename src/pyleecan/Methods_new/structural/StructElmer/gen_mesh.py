@@ -73,20 +73,22 @@ def gen_mesh(self, output: Output):
         )
 
     # convert to ElmerGrid mesh
-    _gen_mesh(save_dir, "Mesh", lam_name, mag_name, get_logger(self))
+    _gen_mesh(_execute, save_dir, "Mesh", lam_name, mag_name, get_logger(self))
 
     return names
 
 
-def _gen_mesh(cwd, out_name, lam_name, mag_name=None, logger=None):
+def _gen_mesh(execute, cwd, out_name, lam_name, mag_name=None, logger=None):
     """Convert the mesh from GMSH format to ElmerGrid format
 
     Parameters
     ----------
+    execute : callable
+        Function executing an Elmer binary (StructElmer._execute)
 
     Returns
     -------
-
+    True when the mesh is converted
     """
     # command line parameter to ElmerGrid
     parameter = []
@@ -104,7 +106,7 @@ def _gen_mesh(cwd, out_name, lam_name, mag_name=None, logger=None):
     parameter.append("-names")
 
     # execute ElmerGrid
-    for info in _execute("ElmerGrid", cwd, logger, parameter=parameter):
+    for info in execute("ElmerGrid", cwd, logger, parameter=parameter):
         print(info, end="")
 
     return True
