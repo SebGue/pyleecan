@@ -81,7 +81,9 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   `force`, `structural` taken out of `Simulation`. Same tree in
   `Classes_pydantic/` and `Methods_new/`.
 - Module names are snake_case (`geometry/arc_1.py`) and unique across
-  sub-packages. Sub-package `__init__.py` files do not import their classes.
+  sub-packages. Sub-package `__init__.py` files (generated) give their classes
+  lazily (`from pyleecan.Classes_pydantic.slot import SlotW11`,
+  `classes_common/lazy_classes.py`), without importing them.
 - `_package` keeps the legacy package name during Phase 1.
 - Bases: target `PyleecanClass` (`Classes_new/_pyleecan_class.py`) /
   `PyleecanModel` (`Classes_pydantic/_pyleecan_model.py`), and the legacy

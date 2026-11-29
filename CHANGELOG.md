@@ -206,6 +206,11 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
   that raises it. Each class package binds the lookup and `ClassInfo` to its
   own classes (`_import.py`, `_class_info.py`).
 
+- **Classes imported from their sub-package**: `from
+  pyleecan.Classes_pydantic.slot import SlotW11` (Phase 2 layout:
+  `pyleecan.slot`); the class module is loaded on first access, so importing
+  a sub-package imports no class.
+
 ### Changed
 
 - Phase 2 (branch `release_v2`): the pydantic classes keep no parent

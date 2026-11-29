@@ -5,6 +5,10 @@ from os import cpu_count, listdir, makedirs, remove
 from os.path import basename, isdir, isfile, join
 from shutil import rmtree
 
+from pyleecan.classes_common.class_lookup import (
+    NORMALIZATION_CLASS_NAMES,
+    class_module_name,
+)
 from pyleecan.definitions import DOC_DIR, INT_DIR, MAIN_DIR, PACKAGE_NAME
 from pyleecan.Generator.ClassGenerator.New.class_generator import (
     RUFF_REQUEST_ORDER,
@@ -77,10 +81,29 @@ BACKEND_SUPPORT_MODULES = {
 
 SUBPACKAGE_INIT = '''"""Generated classes of the {subpackage} sub-package.
 
-Import a class from its module: this file does not import the classes, to
-avoid import cycles.
+The classes are imported from their module on first access, to avoid import
+cycles: ``from {package}.{subpackage} import {example}``.
 """
+
+from typing import TYPE_CHECKING
+
+from ...classes_common.lazy_classes import lazy_classes
+
+if TYPE_CHECKING:
+{imports}
+
+__all__ = [
+{names}
+]
+
+__getattr__, __dir__ = lazy_classes(
+    __name__,
+    {{
+{modules}
+    }},
+)
 '''
+"""``__init__.py`` of a class sub-package: lazy access to its classes"""
 
 
 def _validate_import_style(import_style):
@@ -210,7 +233,9 @@ def generate_code(
                     rmtree(path)
                 else:
                     remove(path)
-    _write_subpackages(CLASS_DIR, gen_dict, generation_names)
+    _write_subpackages(
+        CLASS_DIR, gen_dict, generation_names, f"{soft_name}.{backend_package(backend)}"
+    )
     _generate_classes(
         gen_dict,
         generation_names,
@@ -226,8 +251,49 @@ def generate_code(
     _write_experimental_bookkeeping(CLASS_DIR, gen_dict, backend)
 
 
-def _write_subpackages(class_dir, gen_dict, generation_names):
-    """Create the sub-packages of the generated classes (before the threads)."""
+def subpackage_init(subpackage, class_names, package):
+    """Source of the ``__init__.py`` of a class sub-package.
+
+    Parameters
+    ----------
+    subpackage : str
+        Name of the sub-package (e.g. "slot")
+    class_names : iterable of str
+        Names of all the classes of the sub-package (legacy names accepted)
+    package : str
+        Name of the class package (e.g. "pyleecan.Classes_pydantic")
+
+    Returns
+    -------
+    source : str
+        Source of the module
+    """
+    class_names = [NORMALIZATION_CLASS_NAMES.get(name, name) for name in class_names]
+    modules = sorted((class_module_name(name), name) for name in class_names)
+    names = sorted(name for _, name in modules)
+    return SUBPACKAGE_INIT.format(
+        subpackage=subpackage,
+        package=package,
+        example=names[0],
+        imports="\n".join(
+            f"    from .{module} import {name} as {name}" for module, name in modules
+        ),
+        names="\n".join(f'    "{name}",' for name in names),
+        modules="\n".join(
+            f'        "{name}": "{module}",' for module, name in modules
+        ),
+    )
+
+
+def _write_subpackages(class_dir, gen_dict, generation_names, package):
+    """Create the sub-packages of the generated classes (before the threads).
+
+    The ``__init__.py`` gives all the classes of its sub-package, also when a
+    part of them only is generated.
+    """
+    classes = {}
+    for name in gen_dict:
+        classes.setdefault(class_subpackage(name, gen_dict), []).append(name)
     for subpackage in sorted(
         {class_subpackage(name, gen_dict) for name in generation_names}
     ):
@@ -235,7 +301,7 @@ def _write_subpackages(class_dir, gen_dict, generation_names):
         with open(
             join(class_dir, subpackage, "__init__.py"), "w", encoding="utf-8"
         ) as init_file:
-            init_file.write(SUBPACKAGE_INIT.format(subpackage=subpackage))
+            init_file.write(subpackage_init(subpackage, classes[subpackage], package))
 
 
 def _write_experimental_bookkeeping(class_dir, gen_dict, backend):

@@ -1,5 +1,29 @@
 """Generated classes of the structural sub-package.
 
-Import a class from its module: this file does not import the classes, to
-avoid import cycles.
+The classes are imported from their module on first access, to avoid import
+cycles: ``from pyleecan.Classes_new.structural import Mode``.
 """
+
+from typing import TYPE_CHECKING
+
+from ...classes_common.lazy_classes import lazy_classes
+
+if TYPE_CHECKING:
+    from .mode import Mode as Mode
+    from .struct_elmer import StructElmer as StructElmer
+    from .structural import Structural as Structural
+
+__all__ = [
+    "Mode",
+    "StructElmer",
+    "Structural",
+]
+
+__getattr__, __dir__ = lazy_classes(
+    __name__,
+    {
+        "Mode": "mode",
+        "StructElmer": "struct_elmer",
+        "Structural": "structural",
+    },
+)

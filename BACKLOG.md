@@ -2330,9 +2330,6 @@ do not block the other Phase 2 increments.
       once the dataclass backend is deleted, pydantic against legacy only.
 - [ ] `Tests/New/Cross`: keep the pydantic / legacy part until the legacy
       code is removed, or delete it with increment (E).
-- [ ] Public import form: `from pyleecan.slot import SlotW11` (lazy
-      `__getattr__` in the sub-package `__init__.py`, no import cycle;
-      recommended) or `from pyleecan.slot.slot_w11 import SlotW11`.
 - [ ] Executables for Windows, Ubuntu and macOS: how to build them (below).
 
 ### Tasks
@@ -2549,6 +2546,16 @@ do not block the other Phase 2 increments.
   - `gui_option`: class package kept, or `gui/option` if importing it does
     not load Qt;
   - `class_lookup` walks the explicit list of the class packages.
+- [x] (2026-11-29) Public import form `from pyleecan.slot import SlotW11`
+      (today `from pyleecan.Classes_pydantic.slot import SlotW11`): the class
+      generator writes lazy sub-package `__init__.py` files
+      (`subpackage_init`, `classes_common/lazy_classes.py`; `__all__` and
+      `TYPE_CHECKING` imports for the checkers). The generated classes are
+      unchanged and keep importing each other by module. Checked: the 281
+      classes, each as the first import of a new process; test
+      `Tests/New/test_lazy_classes.py`.
+- [ ] User documentation, tutorials and release note with the public import
+      form (at the switch).
 - [ ] Contributors' migration tool, `tools/migration/` (decided 2026-11-29),
       with its own `pyproject.toml` so that it runs without cloning the
       repository (`uvx --from "git+<repository>#subdirectory=tools/migration"`):

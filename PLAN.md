@@ -100,7 +100,8 @@ Classes_new/                 (same tree in Classes_pydantic/)
 - The module name inside a sub-package is snake_case (`geometry/arc_1.py`), and
   stays unique across sub-packages.
 - Sub-package `__init__.py` files do not import their classes, to avoid import
-  cycles and slow imports; classes are imported from their module.
+  cycles and slow imports; they give them on first access (lazy `__getattr__`,
+  2026-11-29): `from ...slot import SlotW11` is the public import form.
 - `_package` keeps the legacy package name during Phase 1 (`ClassInfo` is checked
   against the CSV files); the new location is given by the module path. Phase 2
   drops `_package`.
