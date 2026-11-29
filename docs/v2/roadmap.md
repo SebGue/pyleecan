@@ -30,8 +30,8 @@ classes, with their own setters, type checks, serialization and parent links:
    the single source (no CSV file, no generator).
 2. Same results as legacy; machine files saved with v1 still load.
 3. Explicit inputs: the methods receive their containers as arguments.
-4. Standard repository layout, names, packaging, tests and type hints; as many
-   Python versions as possible.
+4. Standard repository layout, names, packaging, tests and type hints; Python
+   3.11 to 3.14.
 5. Git history kept: the author and date of the v1 lines stay visible.
 
 ## From legacy to v2
@@ -106,7 +106,7 @@ Branch `release_v2`. Steps and status: [phase2_release.md](phase2_release.md).
 | Switch to the final layout, legacy deleted | to do |
 | Legacy compatibility layer removed | to do |
 | Type hints, GUI validation (from Phase 1) | to do |
-| Tests refactored, one configuration file, several Python versions | to do |
+| Tests refactored, one configuration file, Python 3.11 to 3.14 | to do |
 | Data, packaging, executables | to do |
 | Documentation, tutorials, migration tool | to do |
 

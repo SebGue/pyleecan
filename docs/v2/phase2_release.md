@@ -147,10 +147,10 @@ no coverage measure, no parallel run, no CI. `tox.toml` lists Python 3.9 to
 - [ ] `pyproject.toml` as the single configuration file: pytest, coverage,
       ruff, `ty` and tox (`[tool.tox]`); `pytest.ini`, `tox.toml` and
       `.pylintrc` deleted.
-- [ ] **As many Python versions as possible** (decided 2026-11-29): the code
-      and tox evolve to support and test the versions older than 3.14 too.
-      Realistic range today: 3.11 to 3.14 (3.10 if `imageio` can be lowered);
-      blockers in the backlog.
+- [ ] **Python 3.11 to 3.14** (decided 2026-11-29): the code and tox evolve to
+      support and test these four versions (3.14 only today); work list in the
+      backlog. The annotations part is done before the switch (Step 4), while
+      the class generator can apply it.
 - [ ] CI: lint, types and fast tests on each push; long tests (FEMM, GUI) on
       demand or nightly.
 - [ ] The tests are moved once: the rename-only commits of the switch first
@@ -182,7 +182,7 @@ Decisions shared with Phase 1: [phase1_benchmark.md](phase1_benchmark.md#decisio
 |---|---|
 | Repository layout | Python packaging standards, applied in Phase 2 (see below), snake_case package and module names included; class sub-packages at the root of `pyleecan`, `_core/`, `interfaces/` (decided 2026-11-29) |
 | Imports | absolute in `src/pyleecan` (relative in `_vendor/` only), done after increment (E), before the switch (decided 2026-11-29) |
-| Python versions | as many as possible, tested with tox (decided 2026-11-29; 3.14 only in Phase 1) |
+| Python versions | 3.11 to 3.14, tested with tox (decided 2026-11-29; 3.14 only in Phase 1) |
 | Data | in the package (`src/pyleecan/data/`), read-only; the user folder holds the files of the user only (decided 2026-11-29) |
 | smoot, swat_em | vendored unmodified under `pyleecan/_vendor/` (Phase 2) |
 | SciDataTool | a pyleecan subpackage sharing the class system; no longer a separate library (Phase 2) |

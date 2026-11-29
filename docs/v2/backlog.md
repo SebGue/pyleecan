@@ -2618,10 +2618,10 @@ do not block the other Phase 2 increments.
 - [ ] Tests refactored, single `pyproject.toml` configuration (noted
       2026-11-29; phase2_release.md Step 7). To decide: list of the markers
       kept.
-- [ ] As many Python versions as possible (decided 2026-11-29). First check:
+- [ ] Python 3.11 to 3.14 (decided 2026-11-29; `requires-python >= 3.11` once
+      the tests pass on the four versions). First check:
   - dependencies (required ones, `uv pip compile`): resolve for 3.11, 3.12,
-    3.13; 3.10 blocked by `imageio>=2.38.1`, 3.9 by `ezdxf>=1.4.4` (others
-    may follow). To do: lower the minimum versions that are not needed, same
+    3.13 (3.10, out of scope, blocked by `imageio>=2.38.1`). To do: the same
     check with the optional groups (`smt`, `gmsh`, `pyvista`...);
   - syntax: only `except A, B:` without parentheses (3.14), 5 places
     (`mesh_mat`, `opti_bayes_alg_smoot`, `opti_gen_alg_nsga2_deap`,
@@ -2633,9 +2633,9 @@ do not block the other Phase 2 increments.
     pydantic fields find their types; `class_info` reads `annotationlib` on
     3.14 only (fallback present, not tested). To settle before the switch:
     the import would be written by the class generator;
-  - `ruff` `target-version` set to the oldest version (new syntax refused);
+  - `ruff` `target-version = "py311"` (newer syntax refused);
     tox environments of `pyproject.toml` and CI for each version; GUI and
     FEMM tests on one version if too long; results and machine files the
     same on each version;
-  - cost of the oldest version to weigh at each release (end of life:
-    3.10 in October 2026, 3.11 in October 2027).
+  - the oldest version reviewed at each release (end of life of 3.11:
+    October 2027).
