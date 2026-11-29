@@ -10,7 +10,7 @@ The roadmap of the ongoing refactoring is in
 ## [Unreleased]
 
 Refactoring of the pyleecan classes onto standard Python class models
-(branch `switch_to_dataclass`). The new implementations live next to the
+(branches `switch_to_dataclass` and `release_v2`). The new implementations live next to the
 legacy code (`Classes`, `Functions`, `Methods`), which is unchanged, and are
 validated against it (Phase 1). The legacy code is removed in Phase 2.
 
@@ -464,8 +464,8 @@ Phase 1 progress (see [PLAN.md](PLAN.md)):
 | 1. Split the bases (target / legacy layer) | done |
 | 2. Type, min and max validation for dataclasses | done |
 | 3. `Functions_pydantic` | done |
-| 4. Phase 1 test architecture (`--backend`) | done (method results compared at the freeze, Step 12) |
-| 5. `Methods_new` generator and type hints, first pass | done for all packages; legacy bugs found by `ty` to fix |
+| 4. Phase 1 test architecture (`--backend`) | done |
+| 5. `Methods_new` generator and type hints, first pass | done |
 | 6. Class-specific functions moved to their class | done (3 functions) |
 | 7. Integrate the open legacy pull requests (#748, #749, #751, #752) | done |
 | 8. Refactor the remaining `Functions` modules (generator) | done |
@@ -475,11 +475,13 @@ Phase 1 progress (see [PLAN.md](PLAN.md)):
 | 12. Freeze | done |
 | 13. Custom property setters and getters (frozen) | done |
 | 14. Type hints, second pass (frozen) | in progress |
-| 15. Utility functions (frozen) | to do |
+| 15. Utility functions (frozen) | in progress |
 | 16. Parent links, second pass (frozen) | done |
 | 17. GUI, second pass (frozen) | in progress (parent reads done; validation design left) |
-| 18. Backend comparison (benchmark) | in progress (benchmark suite done: micro benchmarks, machine files, methods and simulations, GUI scenarios; report drafted, Phase 2 decision left) |
+| 18. Backend comparison (benchmark) | done (2026-11-28: pydantic kept for Phase 2) |
 
-Legacy class tests (`Tests/New/Classes`), with each backend: 2855 passed,
-1 failed (`test_copy_out`: custom property setter of `ParamExplorer`, planned
-in Step 13). Cross tests (`Tests/New/Cross`): 1405 passed.
+Phase 2 progress (branch `release_v2`): parent links removed from the pydantic
+classes, benchmark acceptance met; next, the deletion of the dataclass backend.
+
+Class tests (`Tests/New/Classes`, 2026-11-29): 2865 passed with each backend.
+Cross tests (`Tests/New/Cross`): 2321 passed.

@@ -1,7 +1,8 @@
 # Pyleecan class refactoring plan
 
 Status of the migration from the legacy CSV-generated classes to modern Python
-class models. Branch: `switch_to_dataclass`. Last update: 2026-11-28.
+class models. Branches: `switch_to_dataclass` (Phase 1), `release_v2`
+(Phase 2, current work, from 2026-11-28). Last update: 2026-11-29.
 
 - Detailed tasks of the remaining steps: [BACKLOG.md](BACKLOG.md).
 - What is done, in release-note form: [CHANGELOG.md](CHANGELOG.md).
@@ -22,11 +23,12 @@ release replaces them with classes built on standard libraries:
 
 The migration is done in two phases:
 
-- **Phase 1 (current scope):** a new generator produces both implementations from
+- **Phase 1:** a new generator produces both implementations from
   the legacy sources. They are validated against the legacy classes: same
   defaults, same serialization, same method results. Legacy behaviours are kept
   in a dedicated compatibility layer.
-- **Phase 2 (later):** the CSV files and the legacy compatibility layer are removed.
+- **Phase 2 (started 2026-11-28, pydantic kept; Steps 14, 15 and 17 of Phase 1
+  still have open items):** the CSV files and the legacy compatibility layer are removed.
   The class definitions become the single source of truth, and the tests are
   aligned on the runtime class metadata (`ClassInfo`).
 
@@ -136,7 +138,7 @@ containers) are written once in `pyleecan/classes_common`.
 
 | Decision | Choice |
 |---|---|
-| Reference implementation | pydantic; the dataclass implementation is kept and compared |
+| Reference implementation | pydantic (decided 2026-11-28, Step 18); the dataclass implementation, kept and compared in Phase 1, is deleted in Phase 2 |
 | Class folders | `Classes` (legacy), `Classes_new` (dataclass), `Classes_pydantic` (pydantic) |
 | Legacy compatibility | in a separate layer (`LegacyClass`/`LegacyModel`) above the target bases |
 | Target API | pydantic names on both target bases: `model_dump(mode=)`, `model_validate`, `model_copy`, `==` |
@@ -181,7 +183,7 @@ Methods receive their context explicitly instead, for example
 | 2. Type, min and max validation for dataclasses | generator | done |
 | 3. `Functions_pydantic` | generator | done |
 | 4. Phase 1 test architecture (`--backend`) | generator | done |
-| 5. `Methods_new` generator and type hints, first pass | generator | legacy bugs to fix |
+| 5. `Methods_new` generator and type hints, first pass | generator | done |
 | 6. Class-specific functions moved to their class | generator | done |
 | 7. Integrate the open legacy pull requests (#748, #749, #751, #752) | merge + generator | done (open points in the backlog) |
 | 8. Refactor the remaining `Functions` modules | generator | done |
@@ -191,10 +193,10 @@ Methods receive their context explicitly instead, for example
 | 12. Freeze | gate | done (2026-11-22; shim kept) |
 | 13. Custom property setters and getters | frozen | done (2026-11-22) |
 | 14. Type hints, second pass | frozen | in progress |
-| 15. Utility functions | frozen | to do |
+| 15. Utility functions | frozen | in progress |
 | 16. Parent links, second pass | frozen | done |
 | 17. GUI, second pass | frozen | in progress (validation design left) |
-| 18. Backend comparison (benchmark) | frozen | in progress |
+| 18. Backend comparison (benchmark) | frozen | done (2026-11-28: pydantic kept) |
 
 ### Step 0: separate the implementations in the generator — done
 
@@ -237,7 +239,7 @@ Creation time with validation (GC on, 2026-11-15): `Segment` 1.8 us (legacy),
 - Moved: the method results compared between backends go to Step 12, the CI
   to the backlog (infrastructure).
 
-### Step 5: `Methods_new` generator and type hints, first pass
+### Step 5: `Methods_new` generator and type hints, first pass — done
 
 - [x] Method generator (`generate_methods_new.py`): `Methods_new` for the 247
       classes with methods, self-contained and importable, new import names.
@@ -262,7 +264,7 @@ Creation time with validation (GC on, 2026-11-15): `Segment` 1.8 us (legacy),
       (static); deprecated aliases at the old paths. The other single-class
       functions stay utilities (decision 2026-11-17, in the backlog).
 
-### Step 7: integrate the open legacy pull requests
+### Step 7: integrate the open legacy pull requests — done
 
 Four pull requests on the legacy code are merged before the freeze, so their
 changes go through the generators (methods, functions, classes, tests) like
@@ -280,7 +282,7 @@ the rest of the legacy code, instead of being ported by hand afterwards.
 - [x] First-pass type hints and `ty` diagnostics of the packages touched
       updated in the backlog.
 
-### Step 8: refactor the remaining `Functions` modules
+### Step 8: refactor the remaining `Functions` modules — done
 
 Drastically reduce the number of utility functions left for Phase 2, module
 by module, through the generators (moved to a class, merged, or removed).
@@ -299,7 +301,7 @@ The plan per module is given in the backlog.
 - [x] Type hints drafted for the functions that stay utilities, with the same
       pass (`type_hints.py`) in the functions generator; corrections in Step 15.
 
-### Step 9: logger chain (generator)
+### Step 9: logger chain (generator) — done
 
 Replace the `get_logger` chain (walks the parents to find a `logger_name`;
 175 calls: 169 in 94 `Methods_new` modules, 6 in `Functions_new`) by a
@@ -390,7 +392,7 @@ can be automated is left to the frozen steps.
       not apply.
 - [ ] Complete the type hints of the utility functions.
 
-### Step 16: parent links, second pass (frozen)
+### Step 16: parent links, second pass (frozen) — done
 
 - [x] Remove the parent reads left by Step 11, package by package; the GUI
       calls of a refactored package are updated in the same increment
@@ -424,7 +426,7 @@ can be automated is left to the frozen steps.
 - [ ] GUI tests hand-maintained (done: `Tests/New` frozen); the machines
       built with the GUI give the same dump as with the legacy GUI.
 
-### Step 18: backend comparison (benchmark)
+### Step 18: backend comparison (benchmark) — done
 
 The end of Phase 1: pydantic (reference) and dataclass + dacite are compared
 on the same code paths, `Methods_new` / `Functions_new` / `GUI_new` against

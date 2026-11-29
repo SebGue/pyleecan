@@ -200,11 +200,11 @@ moved to a class (`MOVED_FUNCTIONS`), merged with another module, kept as a
 utility (`utils/` in Phase 2), or removed (dead code, deprecated first).
 
 - [x] Inventory (2026-11-21, below).
-- [ ] Plan per module: decided with the maintainer, one group at a time
+- [x] Plan per module: decided with the maintainer, one group at a time
       (Decision column); each group done is listed in the CHANGELOG.
-- [ ] Generator support for the targets the Step 6 mechanism does not cover
+- [x] Generator support for the targets the Step 6 mechanism does not cover
       yet (e.g. merging modules, functions moved together as a group).
-- [ ] Apply the plan, one module or group per increment: deprecated aliases
+- [x] Apply the plan, one module or group per increment: deprecated aliases
       at the old paths, callers in `Methods_new` and `Functions_new` updated,
       test generator redirects, tests unchanged.
 - [x] (2026-11-21) every module that stays a utility gets the hints
@@ -306,10 +306,11 @@ Proposed targets are a starting point; the decision is the maintainer's.
   `Machine.rotor`, optional fields, legacy 0/1 for bool, `init_dict`);
   Methods_new optimization 64, scidatatool 41, output 107.
 - Legacy bugs found: `animate_as_gif` used an undefined `data` (NameError,
-  fixed in `legacy_fixes.py`); [ ] `comp_MTPA` (no caller) calls
+  fixed in `legacy_fixes.py`); [x] `comp_MTPA` (no caller; deprecated
+  2026-11-22, Step 15) calls
   `EEC.comp_parameters` with arguments that no longer exist (`Trot`,
-  `Id_array`, `Iq_array`) and `EEC.solve` with too many arguments: to
-  update to the current EEC API.
+  `Id_array`, `Iq_array`) and `EEC.solve` with too many arguments: not
+  updated to the current EEC API.
 
 ### PyVista object (2026-11-21)
 
@@ -905,7 +906,7 @@ def comp_height(self, lam: "Lamination | None" = None) -> float:
       (`classes_common/parents.py`, both backends): the given container,
       else the ancestor at `depth` (2 for `self.parent.parent`), None if the
       chain is broken. Tests: `Tests/New/test_container_or_parent.py`.
-- [ ] Generator passes, one pattern per increment (method, function and test
+- [x] Generator passes, one pattern per increment (method, function and test
       generators), with unit tests and the parity tests unchanged; each pass
       reports the methods given a fallback argument (generated list, copied
       to [Phase 2 deprecations](#phase-2-deprecations)).
@@ -995,7 +996,7 @@ def comp_height(self, lam: "Lamination | None" = None) -> float:
           (`get_Rbo`, `build_geometry` of `Lamination`) or the simulation,
           except `DXF_Slot` (`slot.get_surface_active()` with the lamination
           in a local `lam`): one site, by hand in Step 17.
-  - [ ] Left for Step 16 (not mechanical): the `plot_schematics` of the
+  - [x] Left for Step 16 (done 2026-11-22; not mechanical): the `plot_schematics` of the
         slots (51, user entry points, no caller with the container), the
         machine package (winding, conductor, notch, bore, end winding: user
         entry points and calls on unknown receivers), the inputs'
@@ -1696,7 +1697,7 @@ Same signature rule as Step 11 (optional container argument, fallback through
       with `container_or_parent`) is a deprecated alias on
       `container_or_parent` (it warns; Phase 2 register); the deprecated
       `Functions_new/get_logger.py` walks with `container_or_parent`.
-- [ ] Tests of a refactored package hand-maintained; numerical parity against
+- [x] (2026-11-28) Tests of a refactored package hand-maintained; numerical parity against
       legacy, from the Step 12 baseline.
   - [x] (2026-11-22) Parity after the Step 16 packages, `Tests/New/Methods`
         per package (both backends the same): Converter 49, Frame 5,
@@ -2060,7 +2061,7 @@ First figures: creation time in Step 2 of the plan (`Segment`, `LamSlotWind`).
       geometry bulk creation sped up first). Phase 2 work on the branch
       `release_v2`.
 
-### Step 18 report (draft, 2026-11-28)
+### Step 18 report (2026-11-28, recommendation accepted)
 
 **Question.** Phase 1 built two implementations of the same classes from one
 generator and one method source: `Classes_new` (stdlib dataclasses, dacite
@@ -2217,7 +2218,7 @@ small objects only (`Segment`). Why not keep both: no scenario needs both,
 and each change of the class generator, the methods or the GUI is then
 written and tested twice.
 
-Open points for the decision: strict mode (refuse integers in `float`
+Open points at the time of the decision: strict mode (refuse integers in `float`
 fields, or keep the lax coercion: recommended, the files of the users hold
 both); the memory (pydantic 2.4 times dataclass, 10 MB for the 37 machines:
 not a constraint for machines, to be checked on large outputs with mesh

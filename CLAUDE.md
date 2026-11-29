@@ -18,8 +18,9 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   History: [CHANGELOG.md](CHANGELOG.md).
 - Branch `release_v2` (from `switch_to_dataclass`, 2026-11-28): Phase 2.
   Pydantic is the reference backend (Step 18 decision); the dataclass
-  backend (`Classes_new`, `Functions_new`, `GUI_new`) is deleted once the
-  benchmark meets its acceptance figures (PLAN.md Phase 2 "Performance").
+  backend (`Classes_new`, `Functions_new`, `GUI_new`) is the next deletion:
+  the benchmark acceptance is met (2026-11-28; PLAN.md Phase 2
+  "Performance", increments A-E in BACKLOG.md).
   The pydantic classes have no parent links: the methods get their
   containers as arguments (`slot.comp_height(lam=lam)`,
   `lam.get_label(machine=machine)`, `eec.comp_parameters(machine=machine)`);
