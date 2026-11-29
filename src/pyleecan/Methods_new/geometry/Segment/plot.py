@@ -1,6 +1,6 @@
 import numpy as np
-from ....Functions_new.utils.init_fig import init_fig
-from ....Functions_new.Plot import TEXT_BOX
+from ....Functions_pydantic.utils.init_fig import init_fig
+from ....Functions_pydantic.Plot import TEXT_BOX
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:

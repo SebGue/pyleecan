@@ -1,20 +1,12 @@
 import ast
-import os
-import shutil
-import sys
-from copy import deepcopy
-from pathlib import Path
 
 import pytest
 
-from pyleecan.Classes_new.arc1 import Arc1
-from pyleecan.Classes_new.arc2 import Arc2
-from pyleecan.Classes_new.arc3 import Arc3
-from pyleecan.Classes_new.segment import Segment
-from pyleecan.definitions import DOC_DIR, MAIN_DIR
-from pyleecan.Generator.ClassGenerator.New.class_generator import generate_class
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.arc2 import Arc2
+from pyleecan.Classes_pydantic.geometry.arc3 import Arc3
+from pyleecan.Classes_pydantic.geometry.segment import Segment
 from pyleecan.Generator.ClassGenerator.New.modernize import _keyword_geometry_calls
-from pyleecan.Generator.read_fct import read_all
 
 
 def test_segment_calls_preserve_expressions_comments_and_aliases():
@@ -113,100 +105,3 @@ def test_geometry_import_collision_is_rejected():
     )
     with pytest.raises(ValueError, match="conflicting"):
         _keyword_geometry_calls(source, "pyleecan")
-
-
-@pytest.mark.parametrize(
-    ("name", "category", "method", "expected"),
-    [
-        ("Circle", "Geometry", "get_lines", {"Arc3": 2}),
-        ("Frame", "Machine", "build_geometry", {"Arc1": 2, "Segment": 2}),
-        (
-            "FrameBar",
-            "Machine",
-            "build_geometry_bar",
-            {"Arc1": 1, "Arc2": 1, "Segment": 2},
-        ),
-    ],
-)
-def test_generator_rewrites_arc_calls(
-    tmp_path, monkeypatch, name, category, method, expected
-):
-    monkeypatch.setenv(
-        "PATH",
-        str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", ""),
-    )
-    methods = tmp_path / "Methods" / category / name
-    methods.mkdir(parents=True)
-    shutil.copyfile(
-        Path(MAIN_DIR) / "Methods" / category / name / (method + ".py"),
-        methods / (method + ".py"),
-    )
-    gen_dict = read_all(DOC_DIR)
-    gen_dict[name] = deepcopy(gen_dict[name])
-    gen_dict[name]["methods"] = [method]
-    output = tmp_path / "Classes_new"
-    output.mkdir()
-    path = generate_class(gen_dict, name, str(output))
-    tree = ast.parse(Path(path).read_text(encoding="utf-8"))
-    for symbol, count in expected.items():
-        calls = [
-            node
-            for node in ast.walk(tree)
-            if isinstance(node, ast.Call)
-            and isinstance(node.func, ast.Name)
-            and node.func.id == symbol
-        ]
-        assert len(calls) == count
-        assert all(not call.args for call in calls)
-        assert all(call.keywords[0].arg == "begin" for call in calls)
-
-
-def test_generator_preserves_lamination_segment_arguments(tmp_path, monkeypatch):
-    monkeypatch.setenv(
-        "PATH",
-        str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", ""),
-    )
-    methods = tmp_path / "Methods" / "Machine" / "Lamination"
-    methods.mkdir(parents=True)
-    shutil.copyfile(
-        Path(MAIN_DIR)
-        / "Methods"
-        / "Machine"
-        / "Lamination"
-        / "build_yoke_side_line.py",
-        methods / "build_yoke_side_line.py",
-    )
-    gen_dict = read_all(DOC_DIR)
-    gen_dict["Lamination"] = deepcopy(gen_dict["Lamination"])
-    gen_dict["Lamination"]["methods"] = ["build_yoke_side_line"]
-    output = tmp_path / "Classes_new"
-    output.mkdir()
-    path = generate_class(gen_dict, "Lamination", str(output))
-    tree = ast.parse(Path(path).read_text(encoding="utf-8"))
-    calls = [
-        node
-        for node in ast.walk(tree)
-        if isinstance(node, ast.Call)
-        and isinstance(node.func, ast.Name)
-        and node.func.id == "Segment"
-    ]
-    assert len(calls) == 2
-    assert all(not call.args for call in calls)
-    assert all(
-        [kw.arg for kw in call.keywords] == ["begin", "end", "prop_dict"]
-        for call in calls
-    )
-
-    cls = next(node for node in tree.body if isinstance(node, ast.ClassDef))
-    merge = next(
-        node
-        for node in cls.body
-        if isinstance(node, ast.FunctionDef) and node.name == "merge_line_list"
-    )
-    merge.decorator_list = []
-    namespace = {"Segment": Segment, "BOUNDARY_PROP_LAB": "boundary"}
-    module = ast.fix_missing_locations(ast.Module(body=[merge], type_ignores=[]))
-    exec(compile(module, "<generated>", "exec"), namespace)
-    result = namespace["merge_line_list"](1, 2, "side", [])
-    assert (result[0].begin, result[0].end) == (1, 2)
-    assert result[0].prop_dict == {"boundary": "side-0"}

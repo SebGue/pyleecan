@@ -2,12 +2,12 @@ from ....classes_common.parents import container_or_parent
 from ....classes_common.logger_context import get_logger
 import numpy as np
 
-from ....Classes_new.machine.lam_slot_wind import LamSlotWind
+from ....Classes_pydantic.machine.lam_slot_wind import LamSlotWind
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.machine.winding import Winding
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.winding import Winding
 
 
 def comp_inductance(self, winding: Winding | None = None, lam: Lamination | None = None) -> float:

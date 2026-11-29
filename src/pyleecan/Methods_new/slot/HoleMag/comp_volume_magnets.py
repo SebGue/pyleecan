@@ -2,7 +2,7 @@ from ....classes_common.parents import container_or_parent
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def comp_volume_magnets(self, lam: Lamination | None = None) -> float:

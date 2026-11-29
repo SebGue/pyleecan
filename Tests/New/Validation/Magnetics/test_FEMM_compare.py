@@ -5,16 +5,16 @@ from multiprocessing import cpu_count
 import pytest
 
 from Tests.New._test_paths import save_validation_path as save_path
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.simulation.input_flux import InputFlux
-from backend_classes.import_data.import_matlab import ImportMatlab
-from backend_classes.import_data.import_gen_vect_lin import ImportGenVectLin
-from backend_classes.import_data.import_matrix_val import ImportMatrixVal
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_functions.load import load
-from backend_functions.Plot import dict_2D
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.simulation.input_flux import InputFlux
+from pyleecan.Classes_pydantic.import_data.import_matlab import ImportMatlab
+from pyleecan.Classes_pydantic.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Functions_pydantic.load import load
+from pyleecan.Functions_pydantic.Plot import dict_2D
 from pyleecan.definitions import DATA_DIR
 from Tests import TEST_DATA_DIR
 

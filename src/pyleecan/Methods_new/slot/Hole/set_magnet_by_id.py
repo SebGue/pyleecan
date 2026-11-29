@@ -2,7 +2,7 @@ from . import MagnetIndexError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.magnet import Magnet
+    from ....Classes_pydantic.machine.magnet import Magnet
 
 
 def set_magnet_by_id(self, index: int, magnet: Magnet) -> None:

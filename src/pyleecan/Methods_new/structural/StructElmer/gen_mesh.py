@@ -5,7 +5,7 @@ from . import _execute, _get_BP_dict
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def gen_mesh(self, output: Output):
@@ -25,7 +25,7 @@ def gen_mesh(self, output: Output):
     """
     # readability
     # Local import: circular import with the class module
-    from ....Functions_new.GMSH.gmsh_pyleecan import gmsh_pyleecan
+    from ....Functions_pydantic.GMSH.gmsh_pyleecan import gmsh_pyleecan
 
     machine = output.simu.machine
     sym_r, is_antipert_r = machine.comp_periodicity_spatial()

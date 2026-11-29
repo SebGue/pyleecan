@@ -1,11 +1,11 @@
 import numpy as np
 
-from ....Functions_new.SciDataTool.change_referential import change_referential_spectrum, change_referential_waveform
+from ....Functions_pydantic.SciDataTool.change_referential import change_referential_spectrum, change_referential_waveform
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data import Data
-    from ....Classes_new.scidatatool.data_nd import DataND
+    from ....Classes_pydantic.scidatatool.data import Data
+    from ....Classes_pydantic.scidatatool.data_nd import DataND
 
 
 def change_referential(
@@ -74,17 +74,17 @@ def change_referential(
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.scidatatool.data_1d import Data1D
-    from ....Classes_new.scidatatool.data_linspace import DataLinspace
-    from ....Classes_new.scidatatool.data_pattern import DataPattern
+    from ....Classes_pydantic.scidatatool.data_1d import Data1D
+    from ....Classes_pydantic.scidatatool.data_linspace import DataLinspace
+    from ....Classes_pydantic.scidatatool.data_pattern import DataPattern
 
 
     if is_waveform:
         # Local import: avoids circular imports
-        from ....Classes_new.scidatatool.data_time import DataTime as DataClass
+        from ....Classes_pydantic.scidatatool.data_time import DataTime as DataClass
     else:
         # Local import: avoids circular imports
-        from ....Classes_new.scidatatool.data_freq import DataFreq as DataClass
+        from ....Classes_pydantic.scidatatool.data_freq import DataFreq as DataClass
 
     # Get axes list
     axes_list = self.get_axes()

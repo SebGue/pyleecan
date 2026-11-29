@@ -1,7 +1,7 @@
 from os.path import join
 import pytest
 
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 from pyleecan.definitions import DATA_DIR
 
 

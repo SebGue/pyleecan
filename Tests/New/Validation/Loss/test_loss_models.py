@@ -1,15 +1,15 @@
 import numpy as np
 import pytest
 
-from backend_classes.scidatatool.data_1d import Data1D
-from backend_classes.scidatatool.data_linspace import DataLinspace
-from backend_classes.scidatatool.data_time import DataTime
-from backend_classes.import_data.import_matrix_val import ImportMatrixVal
-from backend_classes.loss.loss_model_bertotti import LossModelBertotti
-from backend_classes.loss.loss_model_steinmetz import LossModelSteinmetz
-from backend_classes.material.material import Material
-from backend_classes.material.mat_magnetics import MatMagnetics
-from backend_classes.scidatatool.vector_field import VectorField
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_linspace import DataLinspace
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
+from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.Classes_pydantic.loss.loss_model_bertotti import LossModelBertotti
+from pyleecan.Classes_pydantic.loss.loss_model_steinmetz import LossModelSteinmetz
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.Classes_pydantic.material.mat_magnetics import MatMagnetics
+from pyleecan.Classes_pydantic.scidatatool.vector_field import VectorField
 
 BERTOTTI_PARAMETERS = {
     "k_hy": 0.25,

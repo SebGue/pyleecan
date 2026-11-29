@@ -1,8 +1,8 @@
-from ....Functions_new.Winding.gen_phase_list import gen_name
+from ....Functions_pydantic.Winding.gen_phase_list import gen_name
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 ZS_NAME = "Slot Id"
 COIL_NAME = "Ntcoil"

@@ -1,5 +1,5 @@
-from backend_classes.geometry.segment import Segment
-from backend_classes.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
 import pytest
 
 line_list = list()

@@ -3,12 +3,12 @@ from numpy import abs as np_abs
 from numpy import angle, array, cos, exp, linspace, pi, zeros
 from numpy.testing import assert_array_almost_equal
 
-from backend_classes.scidatatool.data_1d import Data1D
-from backend_classes.scidatatool.data_time import DataTime
-from backend_classes.scidatatool.norm_ref import NormRef as Norm_ref
-from backend_functions.Electrical.dqh_transformation import n2dqh_DataTime
-from backend_functions.Electrical.dqh_transformation_freq import dqh2n_DataFreq, get_phase_dir, get_phase_dir_DataFreq, n2dqh_DataFreq
-from backend_functions.Winding.gen_phase_list import gen_name
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
+from pyleecan.Classes_pydantic.scidatatool.norm_ref import NormRef as Norm_ref
+from pyleecan.Functions_pydantic.Electrical.dqh_transformation import n2dqh_DataTime
+from pyleecan.Functions_pydantic.Electrical.dqh_transformation_freq import dqh2n_DataFreq, get_phase_dir, get_phase_dir_DataFreq, n2dqh_DataFreq
+from pyleecan.Functions_pydantic.Winding.gen_phase_list import gen_name
 
 param_list = [
     {"qs": 3, "current_dir": -1, "phase_dir": -1},  # pyleecan convention, 3 phases

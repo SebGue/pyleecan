@@ -1,7 +1,7 @@
 from .....classes_common.logger_context import get_logger
-from .....Classes_new.slot.ventilation_circ import VentilationCirc
-from .....Classes_new.slot.ventilation_polar import VentilationPolar
-from .....Classes_new.slot.ventilation_trap import VentilationTrap
+from .....Classes_pydantic.slot.ventilation_circ import VentilationCirc
+from .....Classes_pydantic.slot.ventilation_polar import VentilationPolar
+from .....Classes_pydantic.slot.ventilation_trap import VentilationTrap
 
 
 def convert_duct_to_other(self, is_stator: bool) -> None:

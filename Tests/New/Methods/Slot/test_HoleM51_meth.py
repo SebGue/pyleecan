@@ -2,13 +2,13 @@
 
 import pytest
 
-from backend_classes.geometry.segment import Segment
-from backend_classes.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
 
-from backend_classes.machine.lam_hole import LamHole
-from backend_classes.slot.hole_m51 import HoleM51
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.slot.hole_m51 import HoleM51
 
-from backend_classes.machine.magnet import Magnet
+from pyleecan.Classes_pydantic.machine.magnet import Magnet
 from numpy import exp, arcsin, ndarray, pi
 
 # For AlmostEqual

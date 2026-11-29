@@ -2,8 +2,8 @@ from ....classes_common.logger_context import get_logger
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data import Data
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.scidatatool.data import Data
+    from ....Classes_pydantic.output.output import Output
 
 
 def comp_axes(self, output: Output) -> dict[str, Data]:

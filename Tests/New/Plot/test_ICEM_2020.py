@@ -6,52 +6,52 @@ import matplotlib.pyplot as plt
 import pytest
 from numpy import array, linspace, ones, pi, zeros
 
-from backend_classes.machine.bore_flower import BoreFlower
-from backend_classes.machine.frame import Frame
-from backend_classes.slot.hole_m50 import HoleM50
-from backend_classes.machine.lam_hole import LamHole
-from backend_classes.machine.lam_slot import LamSlot
-from backend_classes.machine.lam_slot_multi import LamSlotMulti
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.machine.machine_dfim import MachineDFIM
-from backend_classes.machine.machine_srm import MachineSRM
-from backend_classes.machine.machine_ud import MachineUD
-from backend_classes.material.mat_magnetics import MatMagnetics
-from backend_classes.machine.notch_even_dist import NotchEvenDist
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.machine.shaft import Shaft
-from backend_classes.slot.slot_ud import SlotUD
-from backend_classes.slot.slot_w10 import SlotW10
-from backend_classes.slot.slot_w11 import SlotW11
-from backend_classes.slot.slot_w12 import SlotW12
-from backend_classes.slot.slot_w21 import SlotW21
-from backend_classes.slot.slot_w22 import SlotW22
-from backend_classes.slot.ventilation_circ import VentilationCirc
-from backend_classes.slot.ventilation_polar import VentilationPolar
-from backend_classes.slot.ventilation_trap import VentilationTrap
-from backend_classes.machine.winding_ud import WindingUD
+from pyleecan.Classes_pydantic.machine.bore_flower import BoreFlower
+from pyleecan.Classes_pydantic.machine.frame import Frame
+from pyleecan.Classes_pydantic.slot.hole_m50 import HoleM50
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.machine.lam_slot_multi import LamSlotMulti
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.machine_dfim import MachineDFIM
+from pyleecan.Classes_pydantic.machine.machine_srm import MachineSRM
+from pyleecan.Classes_pydantic.machine.machine_ud import MachineUD
+from pyleecan.Classes_pydantic.material.mat_magnetics import MatMagnetics
+from pyleecan.Classes_pydantic.machine.notch_even_dist import NotchEvenDist
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.machine.shaft import Shaft
+from pyleecan.Classes_pydantic.slot.slot_ud import SlotUD
+from pyleecan.Classes_pydantic.slot.slot_w10 import SlotW10
+from pyleecan.Classes_pydantic.slot.slot_w11 import SlotW11
+from pyleecan.Classes_pydantic.slot.slot_w12 import SlotW12
+from pyleecan.Classes_pydantic.slot.slot_w21 import SlotW21
+from pyleecan.Classes_pydantic.slot.slot_w22 import SlotW22
+from pyleecan.Classes_pydantic.slot.ventilation_circ import VentilationCirc
+from pyleecan.Classes_pydantic.slot.ventilation_polar import VentilationPolar
+from pyleecan.Classes_pydantic.slot.ventilation_trap import VentilationTrap
+from pyleecan.Classes_pydantic.machine.winding_ud import WindingUD
 
 try:
-    from backend_functions.GMSH.gen_3d_mesh import gen_3D_mesh
+    from pyleecan.Functions_pydantic.GMSH.gen_3d_mesh import gen_3D_mesh
 except ImportError as error:
     gen_3D_mesh = error
 import random
 
 import numpy as np
 
-from backend_classes.import_data.import_gen_vect_lin import ImportGenVectLin
-from backend_classes.import_data.import_matrix_val import ImportMatrixVal
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.optimization.opti_design_var_interval import OptiDesignVarInterval
-from backend_classes.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
-from backend_classes.optimization.opti_objective import OptiObjective
-from backend_classes.optimization.opti_problem import OptiProblem
-from backend_classes.output.output import Output
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.slot.slot_ud2 import SlotUD2
+from pyleecan.Classes_pydantic.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.optimization.opti_design_var_interval import OptiDesignVarInterval
+from pyleecan.Classes_pydantic.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
+from pyleecan.Classes_pydantic.optimization.opti_objective import OptiObjective
+from pyleecan.Classes_pydantic.optimization.opti_problem import OptiProblem
+from pyleecan.Classes_pydantic.output.output import Output
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.slot.slot_ud2 import SlotUD2
 from pyleecan.definitions import DATA_DIR
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 from Tests.New._test_paths import save_plot_path
 from Tests.New.Plot.LamWind import wind_mat
 

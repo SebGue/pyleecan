@@ -2,17 +2,17 @@
 from os.path import isfile, join
 import pytest
 
-from backend_classes.slot.hole_ud import HoleUD
-from backend_classes.machine.lam_hole import LamHole
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.slot.hole_ud import HoleUD
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
 from pyleecan.definitions import DATA_DIR
-from backend_functions.load import load
-from backend_functions.Plot import dict_2D
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.machine.magnet import Magnet
+from pyleecan.Functions_pydantic.load import load
+from pyleecan.Functions_pydantic.Plot import dict_2D
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.machine.magnet import Magnet
 from Tests.New._test_paths import save_validation_path as save_path
 import matplotlib.pyplot as plt
 

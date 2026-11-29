@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.op_matrix import OPMatrix
+    from ....Classes_pydantic.simulation.op_matrix import OPMatrix
 
 
 def get_OP_matrix_obj(self) -> OPMatrix | None:

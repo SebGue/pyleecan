@@ -3,10 +3,10 @@ from os.path import join
 import matplotlib.pyplot as plt
 import pytest
 from numpy import linspace, pi
-from backend_classes.machine.lam_slot_multi_wind import LamSlotMultiWind
+from pyleecan.Classes_pydantic.machine.lam_slot_multi_wind import LamSlotMultiWind
 from numpy.testing import assert_array_almost_equal
 from pyleecan.definitions import DATA_DIR
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 from Tests.New._test_paths import save_plot_path as save_path
 
 

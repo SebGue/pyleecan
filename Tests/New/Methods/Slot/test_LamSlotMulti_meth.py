@@ -3,9 +3,9 @@
 import sys
 
 from numpy import pi, array
-from backend_classes.machine.lam_slot_multi import LamSlotMulti
-from backend_classes.slot.slot_w10 import SlotW10
-from backend_classes.slot.slot_w22 import SlotW22
+from pyleecan.Classes_pydantic.machine.lam_slot_multi import LamSlotMulti
+from pyleecan.Classes_pydantic.slot.slot_w10 import SlotW10
+from pyleecan.Classes_pydantic.slot.slot_w22 import SlotW22
 
 import pytest
 

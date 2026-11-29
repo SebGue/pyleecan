@@ -1,9 +1,9 @@
 from ....classes_common.logger_context import get_logger
 from logging import Logger, FileHandler, Formatter, INFO, NOTSET
 from datetime import datetime
-from ....Classes_new.optimization.opti_objective import OptiObjective
-from ....Classes_new.optimization.opti_design_var_set import OptiDesignVarSet
-from ....Classes_new.optimization.opti_design_var_interval import OptiDesignVarInterval
+from ....Classes_pydantic.optimization.opti_objective import OptiObjective
+from ....Classes_pydantic.optimization.opti_design_var_set import OptiDesignVarSet
+from ....Classes_pydantic.optimization.opti_design_var_interval import OptiDesignVarInterval
 
 
 class OptimizationAttributeError(Exception):

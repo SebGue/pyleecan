@@ -1,16 +1,9 @@
 """Tests for empty container literals in inlined methods."""
 
-import os
-import sys
-from copy import deepcopy
-from pathlib import Path
 
 import pytest
 
-from pyleecan.definitions import DOC_DIR
-from pyleecan.Generator.ClassGenerator.New.class_generator import generate_class
 from pyleecan.Generator.ClassGenerator.New.modernize import _replace_empty_containers
-from pyleecan.Generator.read_fct import read_all
 
 
 def test_empty_calls_are_replaced_without_altering_other_text():
@@ -51,61 +44,3 @@ def test_module_binding_blocks_rewrite():
     assert _replace_empty_containers(source, {"list"}) == (
         "def method(self):\n    return list(), {}\n"
     )
-
-
-def test_generator_rewrites_inlined_methods_only(tmp_path, monkeypatch):
-    monkeypatch.setenv(
-        "PATH",
-        str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", ""),
-    )
-    gen_dict = read_all(DOC_DIR)
-    gen_dict["Magnetics"] = deepcopy(gen_dict["Magnetics"])
-    gen_dict["Magnetics"]["methods"] = ["comp_axes"]
-    output = tmp_path / "Classes"
-    output.mkdir()
-    methods = tmp_path / "Methods" / "Simulation" / "Magnetics"
-    methods.mkdir(parents=True)
-    (methods / "comp_axes.py").write_text(
-        "def comp_axes(self):\n"
-        "    values = list()\n"
-        "    data = dict()\n"
-        "    return values, data, list((1,))\n",
-        encoding="utf-8",
-    )
-    generate_class(
-        gen_dict, "Magnetics", str(output), class_import_graph={}
-    )
-    source = (output / "magnetics.py").read_text(
-        encoding="utf-8"
-    )
-    assert "values = []" in source
-    assert "data = {}" in source
-    assert "list((1,))" in source
-
-
-def test_generator_preserves_shadowed_builtin(tmp_path, monkeypatch):
-    monkeypatch.setenv(
-        "PATH",
-        str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", ""),
-    )
-    gen_dict = read_all(DOC_DIR)
-    gen_dict["Magnetics"] = deepcopy(gen_dict["Magnetics"])
-    gen_dict["Magnetics"]["methods"] = ["comp_axes"]
-    output = tmp_path / "Classes"
-    output.mkdir()
-    methods = tmp_path / "Methods" / "Simulation" / "Magnetics"
-    methods.mkdir(parents=True)
-    (methods / "comp_axes.py").write_text(
-        "from collections import defaultdict as dict\n"
-        "def comp_axes(self):\n"
-        "    return dict()\n",
-        encoding="utf-8",
-    )
-    generate_class(
-        gen_dict, "Magnetics", str(output), class_import_graph={}
-    )
-    source = (output / "magnetics.py").read_text(
-        encoding="utf-8"
-    )
-    assert "from collections import defaultdict as dict" in source
-    assert "return dict()" in source

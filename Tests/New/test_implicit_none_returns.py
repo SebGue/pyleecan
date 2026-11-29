@@ -2,12 +2,12 @@
 
 import pytest
 
-from pyleecan.Classes_new.machine.lam_hole import LamHole
-from pyleecan.Classes_new.machine.lam_slot import LamSlot
-from pyleecan.Classes_new.slot.hole_ud import HoleUD
-from pyleecan.Classes_new.slot.slot_w14 import SlotW14
-from pyleecan.Classes_new.slot.slot_w15 import SlotW15
-from pyleecan.Classes_new.slot.slot_w29 import SlotW29
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.slot.hole_ud import HoleUD
+from pyleecan.Classes_pydantic.slot.slot_w14 import SlotW14
+from pyleecan.Classes_pydantic.slot.slot_w15 import SlotW15
+from pyleecan.Classes_pydantic.slot.slot_w29 import SlotW29
 from pyleecan.classes_common.errors import S15InnerError
 
 
@@ -19,18 +19,18 @@ from pyleecan.classes_common.errors import S15InnerError
     ],
 )
 def test_unknown_wedge_type_raises(slot):
-    LamSlot(Rint=0.1, Rext=0.2, is_internal=True, is_stator=False, slot=slot)
+    lam = LamSlot(Rint=0.1, Rext=0.2, is_internal=True, is_stator=False, slot=slot)
     with pytest.raises(NotImplementedError, match="wedge_type must be 0 or 1"):
-        slot.comp_surface_opening()
+        slot.comp_surface_opening(lam=lam)
     with pytest.raises(NotImplementedError, match="wedge_type must be 0 or 1"):
-        slot.comp_surface_wedge()
+        slot.comp_surface_wedge(lam=lam)
 
 
 def test_slot_w15_inward_opening_raises():
     slot = SlotW15(Zs=6, H0=5e-3, H1=5e-3, H2=20e-3, W0=5e-3, W3=10e-3, R1=1e-3)
-    LamSlot(Rint=0.1, Rext=0.2, is_internal=True, is_stator=False, slot=slot)
+    lam = LamSlot(Rint=0.1, Rext=0.2, is_internal=True, is_stator=False, slot=slot)
     with pytest.raises(S15InnerError):
-        slot.comp_surface_opening()
+        slot.comp_surface_opening(lam=lam)
 
 
 def test_hole_ud_unknown_magnet_index_raises():

@@ -4,13 +4,13 @@ import numpy as np
 
 
 
-from ....Functions_new.Electrical.comp_loss_joule import comp_loss_joule
+from ....Functions_pydantic.Electrical.comp_loss_joule import comp_loss_joule
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.loss.loss import Loss
-    from ....Classes_new.mesh.mesh_solution import MeshSolution
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.loss.loss import Loss
+    from ....Classes_pydantic.mesh.mesh_solution import MeshSolution
+    from ....Classes_pydantic.output.output import Output
 
 
 def comp_loss(self, meshsol: MeshSolution | None = None, loss: Loss | None = None, output: Output | None = None) -> tuple[np.ndarray, np.ndarray]:

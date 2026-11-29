@@ -1,4 +1,4 @@
-from ....Classes_new.import_data.import_gen_vect_sin import ImportGenVectSin
+from ....Classes_pydantic.import_data.import_gen_vect_sin import ImportGenVectSin
 from . import InitSinMatDimError
 
 

@@ -4,10 +4,10 @@ from copy import deepcopy
 from datetime import datetime
 import numpy as np
 
-from ....Classes_new.output.output import Output
-from ....Classes_new.output.xoutput import XOutput
-from ....Classes_new.simulation.data_keeper import DataKeeper
-from ....Classes_new.simulation.param_explorer_set import ParamExplorerSet
+from ....Classes_pydantic.output.output import Output
+from ....Classes_pydantic.output.xoutput import XOutput
+from ....Classes_pydantic.simulation.data_keeper import DataKeeper
+from ....Classes_pydantic.simulation.param_explorer_set import ParamExplorerSet
 
 
 def create_setter(accessor, attribute):

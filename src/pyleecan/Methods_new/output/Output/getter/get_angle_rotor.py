@@ -3,7 +3,7 @@ import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from .....Classes_new.scidatatool.data import Data
+    from .....Classes_pydantic.scidatatool.data import Data
 
 
 def get_angle_rotor(self, Time: Data | None = None) -> np.ndarray:

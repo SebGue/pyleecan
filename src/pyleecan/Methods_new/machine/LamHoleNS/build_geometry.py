@@ -1,10 +1,10 @@
 import numpy as np
 
-from ....Classes_new.machine.lamination import Lamination
+from ....Classes_pydantic.machine.lamination import Lamination
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0, is_circular_radius: bool = False, machine: Machine | None = None) -> list:
@@ -33,7 +33,7 @@ def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0, is_
     """
 
     # getting the Lamination surface
-    from ....Classes_new.slot.hole import Hole
+    from ....Classes_pydantic.slot.hole import Hole
     surf_list = Lamination.build_geometry(
         self, sym=sym, alpha=alpha, delta=delta, is_circular_radius=is_circular_radius, machine=machine
     )

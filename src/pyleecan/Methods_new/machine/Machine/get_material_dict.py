@@ -1,4 +1,4 @@
-from ....Classes_new.material.material import Material
+from ....Classes_pydantic.material.material import Material
 
 
 def get_material_dict(self, path: str = "self", is_unique: bool = False) -> dict:

@@ -1,8 +1,8 @@
 from .....classes_common.logger_context import get_logger
-from .....Classes_new.machine.machine_sipmsm import MachineSIPMSM
-from .....Classes_new.machine.machine_ipmsm import MachineIPMSM
-from .....Classes_new.machine.machine_scim import MachineSCIM
-from .....Classes_new.machine.machine_wrsm import MachineWRSM
+from .....Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from .....Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from .....Classes_pydantic.machine.machine_scim import MachineSCIM
+from .....Classes_pydantic.machine.machine_wrsm import MachineWRSM
 
 
 def convert_machine_to_other(self) -> None:  # conversion to MotorCAD

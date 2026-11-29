@@ -4,15 +4,15 @@ import numpy as np
 import pytest
 from numpy.testing import assert_almost_equal
 
-from backend_classes.electrical.eec_scim import EEC_SCIM
-from backend_classes.electrical.electrical import Electrical
-from backend_classes.import_data.import_matlab import ImportMatlab
-from backend_classes.simulation.input_voltage import InputVoltage
-from backend_classes.output.lut_slip import LUTslip
-from backend_classes.simulation.op_slip import OPslip
-from backend_classes.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.electrical.eec_scim import EEC_SCIM
+from pyleecan.Classes_pydantic.electrical.electrical import Electrical
+from pyleecan.Classes_pydantic.import_data.import_matlab import ImportMatlab
+from pyleecan.Classes_pydantic.simulation.input_voltage import InputVoltage
+from pyleecan.Classes_pydantic.output.lut_slip import LUTslip
+from pyleecan.Classes_pydantic.simulation.op_slip import OPslip
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR, TEST_DIR
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 
 is_show_fig = True
 

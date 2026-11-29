@@ -8,18 +8,18 @@ from PySide6 import QtWidgets
 from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 
-from backend_classes.slot.hole_m50 import HoleM50
-from backend_classes.machine.lam_hole import LamHole
-from backend_classes.machine.lam_slot_mag import LamSlotMag
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.machine.lam_squirrel_cage import LamSquirrelCage
-from backend_classes.machine.machine_dfim import MachineDFIM
-from backend_classes.machine.machine_ipmsm import MachineIPMSM
-from backend_classes.machine.machine_scim import MachineSCIM
-from backend_classes.machine.machine_sipmsm import MachineSIPMSM
-from backend_classes.machine.machine_syrm import MachineSyRM
-from backend_classes.machine.machine_wrsm import MachineWRSM
-from backend_gui.Dialog.DMachineSetup.SMachineType.SMachineType import SMachineType
+from pyleecan.Classes_pydantic.slot.hole_m50 import HoleM50
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.machine.lam_slot_mag import LamSlotMag
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.Classes_pydantic.machine.machine_dfim import MachineDFIM
+from pyleecan.Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.Classes_pydantic.machine.machine_scim import MachineSCIM
+from pyleecan.Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.Classes_pydantic.machine.machine_syrm import MachineSyRM
+from pyleecan.Classes_pydantic.machine.machine_wrsm import MachineWRSM
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMachineType.SMachineType import SMachineType
 
 
 class TestSMachineType(object):

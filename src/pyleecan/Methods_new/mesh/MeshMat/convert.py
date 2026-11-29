@@ -4,12 +4,12 @@ from typing import Literal
 import numpy as np
 import pyvista as pv
 
-from ....Classes_new.mesh.mesh import Mesh
-from ....Classes_new.mesh.ref_line3 import RefLine3
-from ....Classes_new.mesh.ref_quad4 import RefQuad4
-from ....Classes_new.mesh.ref_quad9 import RefQuad9
-from ....Classes_new.mesh.ref_triangle3 import RefTriangle3
-from ....Classes_new.mesh.ref_triangle6 import RefTriangle6
+from ....Classes_pydantic.mesh.mesh import Mesh
+from ....Classes_pydantic.mesh.ref_line3 import RefLine3
+from ....Classes_pydantic.mesh.ref_quad4 import RefQuad4
+from ....Classes_pydantic.mesh.ref_quad9 import RefQuad9
+from ....Classes_pydantic.mesh.ref_triangle3 import RefTriangle3
+from ....Classes_pydantic.mesh.ref_triangle6 import RefTriangle6
 
 
 def convert(
@@ -45,7 +45,7 @@ def convert(
         return new_mesh
 
     # Avoiding circular import
-    from ....Classes_new.mesh.mesh_vtk import MeshVTK
+    from ....Classes_pydantic.mesh.mesh_vtk import MeshVTK
 
     elements_ = []
     element_types = []

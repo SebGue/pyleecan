@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.magnet import Magnet
+    from ....Classes_pydantic.machine.magnet import Magnet
 
 
 def get_magnet_dict(self) -> dict[str, Magnet]:

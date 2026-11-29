@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from ....Classes_new.optimization.opti_objective import OptiObjective
+from ....Classes_pydantic.optimization.opti_objective import OptiObjective
 from ...output.XOutput import _get_symbol_data_
 from typing import TYPE_CHECKING
 

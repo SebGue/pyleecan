@@ -43,7 +43,7 @@ def test_parent_fallback():
 
 
 def test_check_parent_deprecated():
-    from pyleecan.Functions_new.check_parent import check_parent
+    from pyleecan.Functions_pydantic.check_parent import check_parent
 
     obj = Obj(parent=Obj(parent=Obj()))
     with (

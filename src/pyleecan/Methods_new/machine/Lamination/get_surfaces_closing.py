@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def get_surfaces_closing(self, sym: int = 1, machine: Machine | None = None) -> list:

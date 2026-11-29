@@ -5,9 +5,9 @@ import pytest
 from numpy import pi
 from numpy.testing import assert_array_almost_equal, assert_almost_equal
 
-from backend_classes.machine.skew import Skew
+from pyleecan.Classes_pydantic.machine.skew import Skew
 
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 
 from pyleecan.definitions import DATA_DIR
 

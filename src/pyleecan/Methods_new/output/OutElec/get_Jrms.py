@@ -3,7 +3,7 @@ import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def get_Jrms(self, output: Output | None = None) -> float:

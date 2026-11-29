@@ -5,12 +5,12 @@ import pytest
 
 import matplotlib.pyplot as plt
 from numpy import pi
-from backend_classes.machine.lamination import Lamination
-from backend_classes.slot.ventilation_circ import VentilationCirc
-from backend_classes.slot.hole_ud import HoleUD
-from backend_classes.geometry.segment import Segment
-from backend_classes.geometry.surf_line import SurfLine
-from backend_functions.utils.labels import HOLEV_LAB
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.slot.ventilation_circ import VentilationCirc
+from pyleecan.Classes_pydantic.slot.hole_ud import HoleUD
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.Functions_pydantic.utils.labels import HOLEV_LAB
 from Tests.New._test_paths import save_plot_path as save_path
 
 

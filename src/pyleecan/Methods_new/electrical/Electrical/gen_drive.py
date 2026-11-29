@@ -2,12 +2,12 @@ from ....classes_common.errors import FieldMissingError
 from ....classes_common.logger_context import get_logger
 import numpy as np
 
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Classes_new.scidatatool.data_time import DataTime
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_time import DataTime
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def gen_drive(self, output: Output) -> None:

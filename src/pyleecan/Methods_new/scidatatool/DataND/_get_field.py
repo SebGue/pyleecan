@@ -1,6 +1,6 @@
 import numpy as np
 
-from ....Functions_new.SciDataTool.symmetries import rebuild_symmetries
+from ....Functions_pydantic.SciDataTool.symmetries import rebuild_symmetries
 
 
 def _get_field(self, axes_list: list) -> np.ndarray:

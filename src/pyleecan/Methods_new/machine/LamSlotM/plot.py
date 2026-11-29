@@ -2,14 +2,14 @@ from ....classes_common.parents import container_or_parent
 from matplotlib.patches import Patch
 import matplotlib.pyplot as plt
 import numpy as np
-from ....Functions_new.utils.init_fig import init_fig
-from ....Functions_new.utils.labels import decode_label, MAG_LAB, LAM_LAB
+from ....Functions_pydantic.utils.init_fig import init_fig
+from ....Functions_pydantic.utils.labels import decode_label, MAG_LAB, LAM_LAB
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def plot(
@@ -73,7 +73,7 @@ def plot(
     """
     machine = container_or_parent(self, machine, "machine")
 
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
     if self.is_stator:
         lam_name = "Stator"
     else:

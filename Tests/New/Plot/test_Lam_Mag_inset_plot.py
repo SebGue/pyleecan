@@ -5,20 +5,20 @@ import pytest
 import matplotlib.pyplot as plt
 from numpy import pi
 
-from backend_classes.machine.frame import Frame
-from backend_classes.machine.lam_slot_mag import LamSlotMag
-from backend_classes.machine.lamination import Lamination
-from backend_classes.slot.slot_m10 import SlotM10
-from backend_classes.slot.slot_m11 import SlotM11
-from backend_classes.slot.slot_m12 import SlotM12
-from backend_classes.slot.slot_m13 import SlotM13
-from backend_classes.slot.slot_m14 import SlotM14
-from backend_classes.slot.slot_m15 import SlotM15
-from backend_classes.slot.slot_m16 import SlotM16
-from backend_classes.machine.shaft import Shaft
-from backend_classes.slot.ventilation_circ import VentilationCirc
-from backend_classes.slot.ventilation_trap import VentilationTrap
-from backend_classes.material.mat_magnetics import MatMagnetics
+from pyleecan.Classes_pydantic.machine.frame import Frame
+from pyleecan.Classes_pydantic.machine.lam_slot_mag import LamSlotMag
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.slot.slot_m10 import SlotM10
+from pyleecan.Classes_pydantic.slot.slot_m11 import SlotM11
+from pyleecan.Classes_pydantic.slot.slot_m12 import SlotM12
+from pyleecan.Classes_pydantic.slot.slot_m13 import SlotM13
+from pyleecan.Classes_pydantic.slot.slot_m14 import SlotM14
+from pyleecan.Classes_pydantic.slot.slot_m15 import SlotM15
+from pyleecan.Classes_pydantic.slot.slot_m16 import SlotM16
+from pyleecan.Classes_pydantic.machine.shaft import Shaft
+from pyleecan.Classes_pydantic.slot.ventilation_circ import VentilationCirc
+from pyleecan.Classes_pydantic.slot.ventilation_trap import VentilationTrap
+from pyleecan.Classes_pydantic.material.mat_magnetics import MatMagnetics
 from Tests.New._test_paths import save_plot_path as save_path
 
 

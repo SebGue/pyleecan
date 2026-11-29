@@ -1,8 +1,8 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.out_loss import OutLoss
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.out_loss import OutLoss
+    from ....Classes_pydantic.output.output import Output
 
 
 def plot_mesh(

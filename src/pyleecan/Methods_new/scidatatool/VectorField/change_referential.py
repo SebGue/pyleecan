@@ -2,7 +2,7 @@ import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.vector_field import VectorField
+    from ....Classes_pydantic.scidatatool.vector_field import VectorField
 
 
 def change_referential(

@@ -3,7 +3,7 @@
 ``Methods_new`` holds the methods of the new classes, one module per method as
 in the legacy ``Methods``, in the class sub-packages:
 ``Methods_new/<sub-package>/<Class>/<method>.py``. The class generator inlines
-them in the classes of each implementation (``Classes_new``,
+them in the classes of each implementation (``Classes_pydantic``,
 ``Classes_pydantic``).
 
 The method generator modernizes the method modules (PLAN.md Step 5): the
@@ -266,7 +266,7 @@ def generate_methods(
 
     # Modernization of the generated modules (frozen packages excluded)
     UNRECOGNIZED_TYPES.clear()
-    class_dir = str(root / "Classes_new")
+    class_dir = str(root / "Classes_pydantic")
     modules = []
     for path in sorted(target_root.rglob("*.py")):
         relative = path.relative_to(target_root)
@@ -300,7 +300,7 @@ def _modernize_modules_task(state, modules):
     Parameters
     ----------
     state : dict
-        gen_dict and class_dir (Classes_new folder)
+        gen_dict and class_dir (Classes_pydantic folder)
     modules : list
         (path, package) of the modules
 
@@ -336,7 +336,7 @@ def modernize_method_source(source, package, class_dir, gen_dict=None):
     package : str
         Package of the module (e.g. "pyleecan.Methods_new.geometry.Segment")
     class_dir : str
-        Folder of the class package (Classes_new), to locate Methods_new
+        Folder of the class package (Classes_pydantic), to locate Methods_new
     gen_dict : dict, optional
         Generation dictionary (default: the one of the CSV files)
 

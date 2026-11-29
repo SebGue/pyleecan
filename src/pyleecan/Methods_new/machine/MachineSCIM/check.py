@@ -1,5 +1,5 @@
-from ....Classes_new.machine.lam_slot_wind import LamSlotWind
-from ....Classes_new.machine.lam_squirrel_cage import LamSquirrelCage
+from ....Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from ....Classes_pydantic.machine.lam_squirrel_cage import LamSquirrelCage
 from .. import MachineCheckError
 
 

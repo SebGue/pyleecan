@@ -1,6 +1,6 @@
 from ....classes_common.logger_context import get_logger
-from ....Functions_new.load import load_init_dict
-from ....Classes_new._import import import_class
+from ....Functions_pydantic.load import load_init_dict
+from ....Classes_pydantic._import import import_class
 import numpy as np
 
 
@@ -22,7 +22,7 @@ def _set_OP_matrix(self, value) -> None:
     elif isinstance(value, np.ndarray):
         # Conver matrix to OP_matrix object
         # Local import: avoids circular imports
-        from ....Classes_new.simulation.op_matrix import OPMatrix as class_obj
+        from ....Classes_pydantic.simulation.op_matrix import OPMatrix as class_obj
         value_obj = class_obj()
         value_obj._set_None()
         # N0, Id, Iq, Tem, Pem is the most commun OP_matrix format
@@ -35,7 +35,7 @@ def _set_OP_matrix(self, value) -> None:
         value = value_obj
     elif type(value) is int and value == -1:  # Default constructor
         # Local import: avoids circular imports
-        from ....Classes_new.simulation.op_matrix import OPMatrix as OP_matrix
+        from ....Classes_pydantic.simulation.op_matrix import OPMatrix as OP_matrix
         value = OP_matrix()
     # Validated and stored by the field (the legacy layer sets the parent)
     self.OP_matrix = value

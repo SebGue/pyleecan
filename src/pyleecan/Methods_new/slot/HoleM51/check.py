@@ -3,7 +3,7 @@ from . import S51_AlphaCheckError, S51_NoneError, S51_RHCheckError, S51_WCheckEr
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def check(self, lam: Lamination | None = None) -> None:

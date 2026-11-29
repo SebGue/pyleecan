@@ -1,14 +1,14 @@
 import numpy as np
 
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Classes_new.scidatatool.data_freq import DataFreq
-from ....Functions_new.SciDataTool.dqh_transformation import abc2n, n2abc
-from ....Functions_new.SciDataTool.set_routines import union1d_tol
-from ....Functions_new.Winding.gen_phase_list import gen_name
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_freq import DataFreq
+from ....Functions_pydantic.SciDataTool.dqh_transformation import abc2n, n2abc
+from ....Functions_pydantic.SciDataTool.set_routines import union1d_tol
+from ....Functions_pydantic.Winding.gen_phase_list import gen_name
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.normalization import Normalization
+    from ....Classes_pydantic.scidatatool.normalization import Normalization
 
 
 def n2dqh(self, current_dir: int, felec: float, is_dqh_rms: bool = True, phase_dir: int | None = None) -> DataFreq:
@@ -34,7 +34,7 @@ def n2dqh(self, current_dir: int, felec: float, is_dqh_rms: bool = True, phase_d
 
     """
 
-    from ....Functions_new.SciDataTool.dqh_transformation import get_phase_dir_DataFreq, n2dqh_freq as n2dqh_fct
+    from ....Functions_pydantic.SciDataTool.dqh_transformation import get_phase_dir_DataFreq, n2dqh_freq as n2dqh_fct
 
     if phase_dir is None:
         # Check if input data object is compliant with dqh transformation

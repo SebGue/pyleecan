@@ -1,8 +1,8 @@
-from ....Functions_new.utils.labels import WIND_LAB
+from ....Functions_pydantic.utils.labels import WIND_LAB
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.geometry.surface import Surface
+    from ....Classes_pydantic.geometry.surface import Surface
 
 
 def set_label(self, surf_list: list[Surface], Nrad: int, Ntan: int, lam_label: str) -> None:

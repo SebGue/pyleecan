@@ -8,9 +8,8 @@ Not a test module (not collected by pytest). Run from the repository root:
 Each backend is timed in its own subprocess (no shared import cache),
 started from the file path: importing the ``Tests`` package loads PySide6,
 whose import hook slows down every import statement run by the code timed.
-``legacy`` (the CSV-generated classes, reference), ``dataclass``
-(``Classes_new`` + dacite) and ``pydantic`` (``Classes_pydantic``). The
-result is a Markdown table on stdout (median of the repeats, in
+``legacy`` (the CSV-generated classes, reference) and ``pydantic``
+(``Classes_pydantic``). The result is a Markdown table on stdout (median of the repeats, in
 microseconds per call unless stated).
 
     ... benchmark_backends --methods
@@ -20,8 +19,8 @@ FEMM instead (milliseconds per call).
 
     ... benchmark_backends --gui
 
-runs the same scripted machine setup with each GUI (legacy ``GUI``,
-``GUI_new``, ``GUI_pydantic``, Qt offscreen): times and behaviour.
+runs the same scripted machine setup with each GUI (legacy ``GUI`` and
+``GUI_pydantic``, Qt offscreen): times and behaviour.
 """
 
 import json
@@ -32,7 +31,6 @@ import timeit
 
 BACKENDS = {
     "legacy": ("pyleecan.Classes", "pyleecan.Functions.load"),
-    "dataclass": ("pyleecan.Classes_new", "pyleecan.Functions_new.load"),
     "pydantic": ("pyleecan.Classes_pydantic", "pyleecan.Functions_pydantic.load"),
 }
 MACHINES = ("Toyota_Prius", "IPMSM_B", "SCIM_006", "SPMSM_001", "Railway_Traction")
@@ -252,7 +250,6 @@ def run_methods(name):
 
 GUI_PACKAGES = {
     "legacy": "pyleecan.GUI",
-    "dataclass": "pyleecan.GUI_new",
     "pydantic": "pyleecan.GUI_pydantic",
 }
 
@@ -402,7 +399,7 @@ def run_gui(name):
 
 def _as_float(value):
     """JSON content with the integers as floats (pydantic saves the integers
-    given to a float field as floats, legacy and dataclass keep them)."""
+    given to a float field as floats, legacy keeps them)."""
     if isinstance(value, dict):
         return {key: _as_float(item) for key, item in value.items()}
     if isinstance(value, list):

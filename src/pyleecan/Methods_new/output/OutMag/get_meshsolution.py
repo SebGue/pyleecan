@@ -1,13 +1,13 @@
 import numpy as np
 
-from ....Classes_new.mesh.mesh_solution import MeshSolution
-from ....Classes_new.mesh.solution_data import SolutionData
-from ....Classes_new.mesh.solution_vector import SolutionVector
+from ....Classes_pydantic.mesh.mesh_solution import MeshSolution
+from ....Classes_pydantic.mesh.solution_data import SolutionData
+from ....Classes_pydantic.mesh.solution_vector import SolutionVector
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data_1d import Data1D
-    from ....Classes_new.mesh.solution import Solution
+    from ....Classes_pydantic.scidatatool.data_1d import Data1D
+    from ....Classes_pydantic.mesh.solution import Solution
 
 
 def get_meshsolution(self, Time: Data1D | None = None) -> MeshSolution | None:
@@ -31,8 +31,8 @@ def get_meshsolution(self, Time: Data1D | None = None) -> MeshSolution | None:
         MeshSolution containing magnetic quantities for both stator and rotor elements
     """
 
-    from ....Classes_new.mesh.solution_data import SolutionData
-    from ....Classes_new.mesh.solution_vector import SolutionVector
+    from ....Classes_pydantic.mesh.solution_data import SolutionData
+    from ....Classes_pydantic.mesh.solution_vector import SolutionVector
     if self.meshsolution is None:
         return None
 

@@ -1,8 +1,8 @@
 import numpy as np
 
 
-from ....Functions_new.SciDataTool.derivation_integration import antiderivate, derivate, integrate, integrate_local, integrate_local_pattern
-from ....Functions_new.SciDataTool.sum_mean import my_mean, my_sum, root_mean_square, root_sum_square
+from ....Functions_pydantic.SciDataTool.derivation_integration import antiderivate, derivate, integrate, integrate_local, integrate_local_pattern
+from ....Functions_pydantic.SciDataTool.sum_mean import my_mean, my_sum, root_mean_square, root_sum_square
 
 
 def _apply_operations(self, values: np.ndarray, axes_list, is_magnitude, unit, corr_unit) -> np.ndarray:

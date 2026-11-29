@@ -1,4 +1,4 @@
-from ....Functions_new.SciDataTool.interpolations import get_interpolation, get_interpolation_step
+from ....Functions_pydantic.SciDataTool.interpolations import get_interpolation, get_interpolation_step
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:

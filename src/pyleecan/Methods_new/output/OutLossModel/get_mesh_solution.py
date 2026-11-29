@@ -1,15 +1,15 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 
-from ....Classes_new.scidatatool.data_freq import DataFreq
+from ....Classes_pydantic.scidatatool.data_freq import DataFreq
 
-from ....Classes_new.mesh.mesh_solution import MeshSolution
-from ....Classes_new.mesh.solution_data import SolutionData
+from ....Classes_pydantic.mesh.mesh_solution import MeshSolution
+from ....Classes_pydantic.mesh.solution_data import SolutionData
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.out_loss import OutLoss
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.out_loss import OutLoss
+    from ....Classes_pydantic.output.output import Output
 
 
 def get_mesh_solution(self, out_loss: OutLoss | None = None, output: Output | None = None) -> MeshSolution:
@@ -100,7 +100,7 @@ def get_mesh_solution(self, out_loss: OutLoss | None = None, output: Output | No
             axes=[axes_dict["freqs"], Indice_Element],
         )
     else:  # Time model
-        from ....Classes_new.scidatatool.data_time import DataTime
+        from ....Classes_pydantic.scidatatool.data_time import DataTime
 
         Loss_density_df = DataTime(
             name=label,

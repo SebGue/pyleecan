@@ -1,14 +1,14 @@
 import numpy as np
 
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Classes_new.scidatatool.data_linspace import DataLinspace
-from ....Classes_new.scidatatool.norm_affine import NormAffine as Norm_affine
-from ....Classes_new.scidatatool.norm_ref import NormRef as Norm_ref
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_linspace import DataLinspace
+from ....Classes_pydantic.scidatatool.norm_affine import NormAffine as Norm_affine
+from ....Classes_pydantic.scidatatool.norm_ref import NormRef as Norm_ref
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data import Data
-    from ....Classes_new.scidatatool.normalization import Normalization
+    from ....Classes_pydantic.scidatatool.data import Data
+    from ....Classes_pydantic.scidatatool.normalization import Normalization
 
 
 def comp_axis_time(self, p: int, per_t: int | None = None, is_antiper_t: bool | None = None, Time_in: Data | None = None) -> Data:

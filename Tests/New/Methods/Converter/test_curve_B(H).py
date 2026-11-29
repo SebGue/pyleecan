@@ -1,8 +1,8 @@
 import pytest
 
-from backend_classes.converter.rule_complex import RuleComplex
-from backend_classes.machine.machine_sipmsm import MachineSIPMSM
-from backend_classes.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.Classes_pydantic.converter.rule_complex import RuleComplex
+from pyleecan.Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
 
 
 material_l = list()

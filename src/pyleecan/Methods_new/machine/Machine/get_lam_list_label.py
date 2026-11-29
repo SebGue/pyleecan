@@ -1,4 +1,4 @@
-from ....Functions_new.utils.labels import STATOR_LAB, ROTOR_LAB
+from ....Functions_pydantic.utils.labels import STATOR_LAB, ROTOR_LAB
 
 
 def get_lam_list_label(self) -> list:

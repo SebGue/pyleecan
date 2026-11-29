@@ -3,12 +3,12 @@ from os.path import isfile, join
 import pytest
 
 try:
-    from backend_functions.GMSH.gen_3d_mesh import gen_3D_mesh
+    from pyleecan.Functions_pydantic.GMSH.gen_3d_mesh import gen_3D_mesh
 except:
     gen_3D_mesh = ImportError
 
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.slot.slot_w10 import SlotW10
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.slot.slot_w10 import SlotW10
 from Tests.New._test_paths import save_validation_path as save_path
 
 

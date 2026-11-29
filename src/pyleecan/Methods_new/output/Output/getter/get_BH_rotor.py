@@ -1,5 +1,5 @@
 from . import GetOutError
-from .....Classes_new.output.out_geo_lam import OutGeoLam
+from .....Classes_pydantic.output.out_geo_lam import OutGeoLam
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:

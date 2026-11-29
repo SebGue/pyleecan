@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def comp_parameters(self, output: Output, Tsta=None, Trot=None) -> None:

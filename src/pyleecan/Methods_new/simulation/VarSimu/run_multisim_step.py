@@ -5,8 +5,8 @@ from ....loggers import CONSOLE_LEVEL
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.output.output import Output
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 @staticmethod
@@ -33,7 +33,7 @@ def run_multisim_step(
         To adapt the text ex: "Variable Load Results"
     """
     # Change console logger level from a specific layer (if requested)
-    from ....Classes_new.simulation.var_simu import VarSimu
+    from ....Classes_pydantic.simulation.var_simu import VarSimu
     if (
         simulation.layer_log_warn is not None
         and simulation.layer is not None

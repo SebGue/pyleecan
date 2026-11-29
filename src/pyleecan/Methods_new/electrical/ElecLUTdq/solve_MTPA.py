@@ -4,9 +4,9 @@ import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.lut_dq import LUTdq
-    from ....Classes_new.output.output import Output
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.output.lut_dq import LUTdq
+    from ....Classes_pydantic.output.output import Output
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def solve_MTPA(self, LUT: LUTdq, Rs: float, simu: Simulation | None = None, output: Output | None = None) -> dict:

@@ -1,11 +1,11 @@
 from matplotlib.patches import Patch
 
-from ....Functions_new.utils.init_fig import init_fig
+from ....Functions_pydantic.utils.init_fig import init_fig
 from ....definitions import config_dict
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 

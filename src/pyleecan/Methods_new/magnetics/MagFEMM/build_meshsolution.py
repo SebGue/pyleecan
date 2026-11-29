@@ -1,14 +1,14 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 
-from ....Classes_new.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
 
-from ....Classes_new.mesh.mesh_solution import MeshSolution
+from ....Classes_pydantic.mesh.mesh_solution import MeshSolution
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data import Data
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.scidatatool.data import Data
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def build_meshsolution(
@@ -45,8 +45,8 @@ def build_meshsolution(
     """
     simu = container_or_parent(self, simu, "simu")
 
-    from ....Classes_new.mesh.solution_data import SolutionData
-    from ....Classes_new.mesh.solution_vector import SolutionVector
+    from ....Classes_pydantic.mesh.solution_data import SolutionData
+    from ....Classes_pydantic.mesh.solution_vector import SolutionVector
     machine = simu.machine
 
     # Get the angular symmetry factor

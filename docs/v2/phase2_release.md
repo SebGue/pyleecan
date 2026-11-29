@@ -19,8 +19,8 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 | Step | Status |
 |---|---|
 | 0. Pydantic backend accepted | done |
-| 1. Dataclass backend deleted | in progress |
-| 2. Absolute imports | to do |
+| 1. Dataclass backend deleted | done |
+| 2. Absolute imports | next |
 | 3. Names | in progress (class modules done) |
 | 4. Switch to the final layout | to do (history procedure tested) |
 | 5. Legacy compatibility layer removed | to do |
@@ -44,19 +44,16 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 - [x] Public import form: `from ...slot import SlotW11` (lazy sub-package
       `__init__.py`, 2026-11-29).
 
-### Step 1: dataclass backend deleted
+### Step 1: dataclass backend deleted — done
 
-- [ ] Delete the dataclass backend: `Classes_new`, `Functions_new`,
-      `GUI_new`, `_validation.py`, dacite and the `--backend` option. The
-      pydantic packages become the sources; increments (details in the
-      backlog): (A) vendored code to `src/pyleecan/_vendor/` (done
-      2026-11-29); (B)
-      `Functions_pydantic` hand-written (done 2026-11-29); (C) `GUI_pydantic` hand-written,
-      its `Gen_*` modules generated (done 2026-11-29); (D) the class generator builds
-      `Classes_pydantic` only, `Methods_new` imports the pydantic names;
-      (E) tests: one backend, no `--backend`, cross tests and dataclass
-      generator tests removed (the pydantic / legacy cross tests: open
-      decision).
+- [x] (2026-11-29) `Classes_new`, `Functions_new`, `GUI_new`, dacite and the
+      `--backend` option deleted: (A) vendored code in `src/pyleecan/_vendor/`;
+      (B) `Functions_pydantic` hand-written; (C) `GUI_pydantic` hand-written, its
+      `Gen_*` modules generated; (D) the class generator builds
+      `Classes_pydantic` only, `Methods_new` imports the pydantic names; (E) one
+      backend in the tests, dead generator tests removed. The generated classes
+      are unchanged; folder-mode loading fixed on the way (details in the
+      backlog).
 
 ### Step 2: absolute imports
 
@@ -129,7 +126,8 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 
 Today (2026-11-29, `Tests/New`): 445 files; 46 markers declared in `pytest.ini`, several used once or not
 at all, one misspelled (`DEV` for `dev`); 44 `skip` and 6 `failed` marks; 2
-collection errors in `Functions`; 136 failures of the older generator tests;
+collection errors in `Functions`; 136 failures of the older generator tests
+(removed since, Step 1);
 no coverage measure, no parallel run, no CI. `tox.toml` lists Python 3.9 to
 3.13 (the project requires 3.14) and installs an external SciDataTool.
 

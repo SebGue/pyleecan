@@ -1,8 +1,8 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.machine.notch import Notch
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.notch import Notch
 
 
 def build_geometry_active(self, Nrad: int, Ntan: int, is_simplified: bool = False, alpha: float = 0, delta: complex = 0, lam: Lamination | Notch | None = None, lam_label: str | None = None):
@@ -37,7 +37,7 @@ def build_geometry_active(self, Nrad: int, Ntan: int, is_simplified: bool = Fals
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.slot.slot import Slot
+    from ....Classes_pydantic.slot.slot import Slot
 
 
     key = "Nrad=" + str(Nrad) + ", Ntan=" + str(Ntan)

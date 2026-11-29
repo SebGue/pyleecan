@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data_time import DataTime
+    from ....Classes_pydantic.scidatatool.data_time import DataTime
 
 
 def n2dqh(self, is_dqh_rms: bool = True, phase_dir: int | None = None) -> DataTime:
@@ -21,7 +21,7 @@ def n2dqh(self, is_dqh_rms: bool = True, phase_dir: int | None = None) -> DataTi
     data_dqh : DataTime
         data object transformed in dqh frame
     """
-    from ....Classes_new.scidatatool.data_time import DataTime
+    from ....Classes_pydantic.scidatatool.data_time import DataTime
 
     data_time = DataTime(
         name=self.name,

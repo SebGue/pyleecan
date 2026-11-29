@@ -1,25 +1,25 @@
 import pytest
 from os.path import join
 from numpy import pi
-from backend_classes.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
 import matplotlib.pyplot as plt
 
-from backend_classes.machine.machine_dfim import MachineDFIM
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.machine.winding import Winding
-from backend_classes.slot.slot_w11 import SlotW11
-from backend_classes.slot.slot_w14 import SlotW14
-from backend_classes.slot.slot_w21 import SlotW21
-from backend_classes.slot.slot_w22 import SlotW22
-from backend_classes.slot.slot_w23 import SlotW23
-from backend_classes.slot.slot_w25 import SlotW25
-from backend_classes.slot.slot_w29 import SlotW29
-from backend_classes.machine.cond_type11 import CondType11
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.machine.machine_dfim import MachineDFIM
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.winding import Winding
+from pyleecan.Classes_pydantic.slot.slot_w11 import SlotW11
+from pyleecan.Classes_pydantic.slot.slot_w14 import SlotW14
+from pyleecan.Classes_pydantic.slot.slot_w21 import SlotW21
+from pyleecan.Classes_pydantic.slot.slot_w22 import SlotW22
+from pyleecan.Classes_pydantic.slot.slot_w23 import SlotW23
+from pyleecan.Classes_pydantic.slot.slot_w25 import SlotW25
+from pyleecan.Classes_pydantic.slot.slot_w29 import SlotW29
+from pyleecan.Classes_pydantic.machine.cond_type11 import CondType11
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
 
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 from pyleecan.definitions import DATA_DIR
 
 M400_50A = load(join(DATA_DIR, "Material", "M400-50A.json"))

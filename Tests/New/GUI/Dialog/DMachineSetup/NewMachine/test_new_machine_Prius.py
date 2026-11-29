@@ -9,29 +9,29 @@ from numpy import max as np_max
 from PySide6 import QtWidgets
 import mock
 import pytest
-from backend_classes.machine.machine_ipmsm import MachineIPMSM
-from backend_classes.machine.shaft import Shaft
-from backend_gui.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
-from backend_gui.Dialog.DMachineSetup.SLamShape.SLamShape import SLamShape
-from backend_gui.Dialog.DMachineSetup.SMachineDimension.SMachineDimension import SMachineDimension
-from backend_gui.Dialog.DMachineSetup.SMachineType.SMachineType import SMachineType
-from backend_gui.Dialog.DMachineSetup.SMHoleMag.SMHoleMag import SMHoleMag
-from backend_gui.Dialog.DMachineSetup.SMHoleMag.WHoleMag.WHoleMag import WHoleMag
-from backend_gui.Dialog.DMachineSetup.SMHoleMag.PHoleM50.PHoleM50 import PHoleM50
-from backend_gui.Dialog.DMachineSetup.SSimu.SSimu import SSimu
-from backend_gui.Dialog.DMachineSetup.SWindCond.SWindCond import SWindCond
-from backend_gui.Dialog.DMachineSetup.SWindCond.PCondType11.PCondType11 import PCondType11
-from backend_gui.Dialog.DMachineSetup.SWindCond.PCondType12.PCondType12 import PCondType12
-from backend_classes.machine.cond_type11 import CondType11
-from backend_classes.machine.cond_type12 import CondType12
-from backend_gui.Dialog.DMachineSetup.SWinding.SWinding import SWinding
-from backend_gui.Dialog.DMachineSetup.SPreview.SPreview import SPreview
-from backend_gui.Dialog.DMachineSetup.SWSlot.SWSlot import SWSlot
-from backend_gui.Dialog.DMachineSetup.SSkew.SSkew import SSkew
+from pyleecan.Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.Classes_pydantic.machine.shaft import Shaft
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SLamShape.SLamShape import SLamShape
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMachineDimension.SMachineDimension import SMachineDimension
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMachineType.SMachineType import SMachineType
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.SMHoleMag import SMHoleMag
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.WHoleMag.WHoleMag import WHoleMag
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM50.PHoleM50 import PHoleM50
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SSimu.SSimu import SSimu
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWindCond.SWindCond import SWindCond
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWindCond.PCondType11.PCondType11 import PCondType11
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWindCond.PCondType12.PCondType12 import PCondType12
+from pyleecan.Classes_pydantic.machine.cond_type11 import CondType11
+from pyleecan.Classes_pydantic.machine.cond_type12 import CondType12
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWinding.SWinding import SWinding
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SPreview.SPreview import SPreview
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.SWSlot import SWSlot
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SSkew.SSkew import SSkew
 
 from Tests.New.GUI import gui_option  # Set unit as [m]
 
-from backend_functions.load import load_matlib
+from pyleecan.Functions_pydantic.load import load_matlib
 from Tests.New._test_paths import save_gui_path as save_path
 
 from pyleecan.definitions import DATA_DIR

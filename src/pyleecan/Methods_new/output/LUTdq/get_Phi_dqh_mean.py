@@ -1,6 +1,6 @@
 import numpy as np
 
-from ....Classes_new.electrical.eec_pmsm import EEC_PMSM
+from ....Classes_pydantic.electrical.eec_pmsm import EEC_PMSM
 
 
 

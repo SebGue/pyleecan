@@ -1,8 +1,8 @@
-from ....Functions_new.utils.labels import decode_label
+from ....Functions_pydantic.utils.labels import decode_label
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.magnet import Magnet
+    from ....Classes_pydantic.machine.magnet import Magnet
 
 
 def get_magnet_by_label(self, label: str | None = None, label_dict: dict | None = None) -> Magnet:

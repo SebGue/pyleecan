@@ -10,7 +10,7 @@ and type checkers can follow::
 The module of a class is derived from its name by ``class_module_name``
 (``LamSlotWind`` -> ``lam_slot_wind``): a class must be defined in the module
 named accordingly, in one of the sub-packages of its implementation package
-(``Classes_new/machine/lam_slot_wind.py``). The sub-package of a module is
+(``Classes_pydantic/machine/lam_slot_wind.py``). The sub-package of a module is
 found by walking the sub-packages, no generated table is needed.
 
 Each implementation package binds a ``ClassLookup`` to itself in its
@@ -97,7 +97,7 @@ def find_module_paths(package_dir):
     Parameters
     ----------
     package_dir : str or Path
-        Folder of the class package (e.g. ``Classes_new``)
+        Folder of the class package (e.g. ``Classes_pydantic``)
 
     Returns
     -------
@@ -136,7 +136,7 @@ class ClassLookup:
     Parameters
     ----------
     package : str
-        Name of the class package (e.g. "pyleecan.Classes_new")
+        Name of the class package (e.g. "pyleecan.Classes_pydantic")
     """
 
     def __init__(self, package):

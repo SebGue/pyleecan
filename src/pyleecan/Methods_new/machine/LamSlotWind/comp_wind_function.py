@@ -26,7 +26,7 @@ def comp_wind_function(self, angle: np.ndarray | None = None, Na: int = 2048, al
     """
 
     # Space discretization
-    from ....Classes_new.machine.conductor import Conductor
+    from ....Classes_pydantic.machine.conductor import Conductor
     if angle is None:
         angle = np.linspace(0, np.pi * 2 / per_a, Na, endpoint=False)
     else:

@@ -1,11 +1,11 @@
 from ....classes_common.logger_context import get_logger
 import subprocess
 
-from ....Functions_new.utils.get_path_binary import get_path_binary
+from ....Functions_pydantic.utils.get_path_binary import get_path_binary
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def gen_elmer_mesh(self, output: Output) -> bool:

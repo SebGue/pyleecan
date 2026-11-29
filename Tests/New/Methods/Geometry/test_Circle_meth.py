@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-from backend_classes.geometry.circle import Circle
-from backend_classes.geometry.arc3 import Arc3
+from pyleecan.Classes_pydantic.geometry.circle import Circle
+from pyleecan.Classes_pydantic.geometry.arc3 import Arc3
 from pyleecan.classes_common.errors import AngleRotationCircleError, PointTranslateCircleError
 from numpy import pi, sqrt, exp, linspace
 import pytest

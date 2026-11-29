@@ -5,7 +5,7 @@ from ...._vendor.swat_em.config import config
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def plot_radial(self, is_show_fig: bool = True, lam: Lamination | None = None) -> None:

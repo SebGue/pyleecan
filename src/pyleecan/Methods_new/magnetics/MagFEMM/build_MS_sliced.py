@@ -1,12 +1,12 @@
 import numpy as np
-from ....Classes_new.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
 
-from ....Classes_new.mesh.mesh_solution import MeshSolution
+from ....Classes_pydantic.mesh.mesh_solution import MeshSolution
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data import Data
-    from ....Classes_new.mesh.solution import Solution
+    from ....Classes_pydantic.scidatatool.data import Data
+    from ....Classes_pydantic.mesh.solution import Solution
 
 
 def build_MS_sliced(self, MS_sliced, MS, axes_dict: dict[str, Data], Nslices, ii) -> MeshSolution:
@@ -41,8 +41,8 @@ def build_MS_sliced(self, MS_sliced, MS, axes_dict: dict[str, Data], Nslices, ii
                 MeshSolution object containing magnetic quantities B, H, mu for each time step
     """
 
-    from ....Classes_new.mesh.solution_data import SolutionData
-    from ....Classes_new.mesh.solution_vector import SolutionVector
+    from ....Classes_pydantic.mesh.solution_data import SolutionData
+    from ....Classes_pydantic.mesh.solution_vector import SolutionVector
     solution_dict: dict[str, Solution] = {}
 
     for key, solution in MS_sliced.items():

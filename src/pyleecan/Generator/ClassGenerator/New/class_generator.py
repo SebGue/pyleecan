@@ -75,32 +75,25 @@ SIMULATION_SUBPACKAGES = {
 with their child classes"""
 
 
-BACKENDS = {"dataclass": "Classes_new", "pydantic": "Classes_pydantic"}
-"""Class implementation -> class package written by the generator
+BACKENDS = {"pydantic": "Classes_pydantic"}
+"""Class implementation -> class package written by the generator: pydantic
+models, base ``PyleecanModel`` (``Classes_pydantic/_pyleecan_model.py``). The
+dataclass implementation (``Classes_new``) was deleted in Phase 2.
 
-- "dataclass": stdlib dataclasses (+ dacite), base ``PyleecanClass``
-  (``Classes_new/_pyleecan_class.py``)
-- "pydantic": pydantic models, base ``PyleecanModel``
-  (``Classes_pydantic/_pyleecan_model.py``)
-
-The generation pipeline works on ``Classes_new`` module names; the last pass
-(relocate_class_imports) moves the imports to the package of the backend.
+The generation pipeline works on ``Classes_new`` / ``Functions_new`` module names
+(internal names, no such package); the last pass (relocate_class_imports) moves
+the imports to the package of the backend.
 """
 
-ROOT_BASES = {
-    "dataclass": ("_legacy_class", "LegacyClass"),
-    "pydantic": ("_legacy_model", "LegacyModel"),
-}
+ROOT_BASES = {"pydantic": ("_legacy_model", "LegacyModel")}
 """(module, class) of the base of the generated root classes, by backend
 
-Phase 1: the legacy layer (LegacyClass/LegacyModel) above the target bases
-(PyleecanClass/PyleecanModel). Phase 2 switches to the target bases and
-deletes the legacy layer.
+The legacy layer (LegacyModel) above the target base (PyleecanModel), until
+Phase 2 switches to the target base and deletes the legacy layer.
 """
 
-FUNCTION_PACKAGES = {"dataclass": "Functions_new", "pydantic": "Functions_pydantic"}
-"""Function package used by the classes of each backend (Functions_pydantic is
-generated from Functions_new, see generate_function_pydantic.py)"""
+FUNCTION_PACKAGES = {"pydantic": "Functions_pydantic"}
+"""Function package used by the classes of each backend (hand-written)"""
 
 
 def vendored_module(legacy_module):
@@ -110,7 +103,7 @@ def vendored_module(legacy_module):
 
 
 def backend_package(backend):
-    """Class package of a backend ("dataclass" -> "Classes_new")."""
+    """Class package of a backend ("pydantic" -> "Classes_pydantic")."""
     if backend not in BACKENDS:
         raise ValueError(f"backend must be one of {sorted(BACKENDS)}: {backend!r}")
     return BACKENDS[backend]
@@ -3952,7 +3945,7 @@ def _rename_experimental_normalizations(source, soft_name, import_style="absolut
                     and len(call.keywords) == 1
                     and call.keywords[0].arg == "init_dict"
                 ):
-                    # Normalizations are generated dataclasses
+                    # Normalizations are generated classes
                     replace(
                         call,
                         f"class_obj.from_dict({ast.unparse(call.keywords[0].value)})",
@@ -4651,7 +4644,7 @@ def generate_class(
     class_import_graph=None,
     output_name=None,
     shared_error_definitions=None,
-    backend="dataclass",
+    backend="pydantic",
     prepared_methods=None,
     format_output=True,
     return_draft=False,
@@ -4680,7 +4673,7 @@ def generate_class(
     class_import_graph : dict, optional
         Snapshot of class imports used to detect circular imports.
     output_name : str, optional
-        Output module name for the dataclass version, without the .py extension.
+        Output module name, without the .py extension.
         Defaults to the snake_case class name.
     shared_error_definitions : dict, optional
         Precomputed shared exceptions for experimental generation. If omitted,
@@ -4703,7 +4696,7 @@ def generate_class(
     Returns
     -------
     str
-        The generated dataclass path.
+        The generated module path.
 
     """
 
@@ -4739,7 +4732,7 @@ def generate_class(
         class_error_definitions,
     ) = prepared
 
-    return _generate_dataclass_class(
+    return _generate_class_module(
         gen_dict,
         class_name,
         path_to_gen,
@@ -5018,7 +5011,7 @@ def _property_metadata(prop):
     """Return the runtime metadata of a CSV property, omitting empty cells.
 
     The keys are read back by ``Classes_new._class_info.ClassInfo`` so that the
-    class information can be rebuilt from the dataclasses alone. The
+    class information can be rebuilt from the classes alone. The
     description is not stored: it is the attribute docstring written below the
     field, which ClassInfo reads from the module source. The unit "-" means
     "no unit" and is not stored either.
@@ -5041,11 +5034,10 @@ def _with_field_alias(default, field_name, alias):
     return f"{prefix}default={default}, alias={alias!r})"
 
 
-def _field_default(prop, field_name="field", gen_dict=None, pydantic=False):
-    """Format a field default, using field() only when it is required.
+def _field_default(prop, field_name="Field", gen_dict=None):
+    """Format a field default, using Field() only when it is required.
 
-    With pydantic=True, the default of a pydantic model field: the metadata are
-    ``Field`` arguments (``ge``/``le`` for min/max, the other keys in
+    The metadata are ``Field`` arguments (``ge``/``le`` for min/max, the other keys in
     ``json_schema_extra``) and no ``default_class`` is needed (``-1`` uses the
     ``default_factory``, see ``PyleecanModel``).
     """
@@ -5056,8 +5048,6 @@ def _field_default(prop, field_name="field", gen_dict=None, pydantic=False):
         metadata["as_dict"] = prop["as_dict"]
 
     is_class = gen_dict is not None and prop_type in gen_dict
-    if is_class and not pydantic:
-        metadata["default_class"] = NORMALIZATION_CLASS_NAMES.get(prop_type, prop_type)
 
     requires_field = False
     if is_class and value == "":
@@ -5128,14 +5118,11 @@ def _field_default(prop, field_name="field", gen_dict=None, pydantic=False):
     field_args = (
         default if default.startswith("default_factory=") else f"default={default}"
     )
-    if pydantic:
-        for key, argument in (("min", "ge"), ("max", "le")):
-            if key in metadata:
-                field_args += f", {argument}={metadata.pop(key)!r}"
-        if metadata:
-            field_args += f", json_schema_extra={metadata!r}"
-    elif metadata:
-        field_args += f", metadata={metadata!r}"
+    for key, argument in (("min", "ge"), ("max", "le")):
+        if key in metadata:
+            field_args += f", {argument}={metadata.pop(key)!r}"
+    if metadata:
+        field_args += f", json_schema_extra={metadata!r}"
     return f"{field_name}({field_args})"
 
 
@@ -5266,15 +5253,14 @@ def _use_static_default_factories(source, soft_name, gen_dict, class_name):
     return encoded.decode("utf-8")
 
 
-def _class_attribute_source(assignment, is_pydantic):
+def _class_attribute_source(assignment):
     """Source of a class body assignment.
 
     A pydantic model requires the class constants to be annotated ClassVar
     (otherwise they are rejected as non-annotated fields).
     """
     if (
-        is_pydantic
-        and isinstance(assignment, ast.Assign)
+        isinstance(assignment, ast.Assign)
         and len(assignment.targets) == 1
         and isinstance(assignment.targets[0], ast.Name)
     ):
@@ -5418,7 +5404,7 @@ def _class_docstring(class_dict, gen_dict=None):
     return '"""' + "\n".join(lines) + '\n"""'
 
 
-def _generate_dataclass_class(
+def _generate_class_module(
     gen_dict,
     class_name,
     path_to_gen,
@@ -5432,7 +5418,7 @@ def _generate_dataclass_class(
     method_default_overrides,
     class_error_definitions,
     shared_error_definitions,
-    backend="dataclass",
+    backend="pydantic",
     format_output=True,
     return_draft=False,
 ):
@@ -5485,24 +5471,15 @@ def _generate_dataclass_class(
     generated_name = NORMALIZATION_CLASS_NAMES.get(class_name, class_name)
     output_module_name = output_name or class_module_name(class_name)
     class_pack = class_dict["package"]
-    # Pydantic model or stdlib dataclass (backend)
-    is_pydantic = backend_package(backend) == BACKENDS["pydantic"]
 
     subpackage = class_subpackage(class_name, gen_dict)
     class_path = join(path_to_gen, subpackage, output_module_name + ".py")
     makedirs(dirname(class_path), exist_ok=True)
-    if is_pydantic:
-        field_name = (
-            "PydanticField"
-            if any(prop["name"] == "Field" for prop in class_dict["properties"])
-            else "Field"
-        )
-    else:
-        field_name = (
-            "dataclass_field"
-            if any(prop["name"] == "field" for prop in class_dict["properties"])
-            else "field"
-        )
+    field_name = (
+        "PydanticField"
+        if any(prop["name"] == "Field" for prop in class_dict["properties"])
+        else "Field"
+    )
     mother = class_dict["mother"]
     if mother in gen_dict:
         parent_class = NORMALIZATION_CLASS_NAMES.get(mother, mother)
@@ -5558,29 +5535,19 @@ def _generate_dataclass_class(
             prop["type"], prop["value"], gen_dict, soft_name, class_name, prop["name"]
         )
         imports.update(type_imports)
-        if is_pydantic:
-            pydantic_types.update(_pydantic_annotation(annotation)[1])
+        pydantic_types.update(_pydantic_annotation(annotation)[1])
     if pydantic_types:
         imports.add(
             f"from {soft_name}.Classes_new._pyleecan_model import "
             + ", ".join(sorted(pydantic_types))
         )
-    if is_pydantic:
-        if any(
-            _field_default(prop, field_name, gen_dict, pydantic=True).startswith(
-                field_name + "("
-            )
-            for prop in class_dict["properties"]
-        ):
-            imports.add(
-                "from pydantic import Field"
-                + (" as PydanticField" if field_name == "PydanticField" else "")
-            )
-    else:
+    if any(
+        _field_default(prop, field_name, gen_dict).startswith(field_name + "(")
+        for prop in class_dict["properties"]
+    ):
         imports.add(
-            "from dataclasses import dataclass, field as dataclass_field"
-            if field_name == "dataclass_field"
-            else "from dataclasses import dataclass, field"
+            "from pydantic import Field"
+            + (" as PydanticField" if field_name == "PydanticField" else "")
         )
     imports.update(_class_constant_imports(own_constants, soft_name))
     if any(
@@ -5616,12 +5583,11 @@ def _generate_dataclass_class(
         if any("np." in line for line in TYPE_CHECKING_MEMBERS[class_name]["lines"]):
             imports.add("import numpy as np")
 
-    kind = "pydantic model" if is_pydantic else "dataclass"
     chunks = [
-        f"# Experimental {kind} generated from "
+        "# Experimental pydantic model generated from "
         + class_dict["path"][class_dict["path"].find("Generator") :]
         + "\n",
-        f'"""Generated experimental {kind}; do not edit by hand."""\n\n',
+        '"""Generated experimental pydantic model; do not edit by hand."""\n\n',
         "\n".join(sorted(line for line in imports if not line.startswith("if ")))
         + "\n\n"
         # The imports for the type hints only, after the other imports
@@ -5640,13 +5606,12 @@ def _generate_dataclass_class(
             if name != "VERSION"
         ),
         "\n",
-        ("" if is_pydantic else "@dataclass(eq=False)\n")
-        + f"class {generated_name}({parent_class}):\n",
+        f"class {generated_name}({parent_class}):\n",
         indent(_class_docstring(class_dict, gen_dict), TAB) + "\n\n",
     ]
 
     # Attributes are written in three groups separated by a blank line:
-    # class attributes (ClassVar), dataclass fields, then the attributes whose
+    # class attributes (ClassVar), fields, then the attributes whose
     # name begins with "_" (private fields, and _package at the very end).
     class_level = []  # (name, source) of the ClassVar and class attributes
     class_level.extend(
@@ -5675,22 +5640,21 @@ def _generate_dataclass_class(
     class_level.extend(
         (
             _assigned_name(assignment),
-            f"{TAB}{_class_attribute_source(assignment, is_pydantic)}\n",
+            f"{TAB}{_class_attribute_source(assignment)}\n",
         )
         for assignment in class_attributes
     )
 
-    fields_source = []  # (name, source) of the dataclass fields
+    fields_source = []  # (name, source) of the fields
     legacy_names = []  # (legacy name, field name) of the renamed pydantic fields
     for prop in class_dict["properties"]:
         annotation, _ = _field_type(
             prop["type"], prop["value"], gen_dict, soft_name, class_name, prop["name"]
         )
-        if is_pydantic:
-            annotation = _pydantic_annotation(annotation)[0]
+        annotation = _pydantic_annotation(annotation)[0]
         name = prop["name"]
-        default = _field_default(prop, field_name, gen_dict, pydantic=is_pydantic)
-        if is_pydantic and name.startswith("_"):
+        default = _field_default(prop, field_name, gen_dict)
+        if name.startswith("_"):
             # A pydantic field cannot start with "_": public field name, with the
             # legacy name as alias (loading, serialization) and as a property
             name = name.lstrip("_")
@@ -5736,7 +5700,7 @@ def _generate_dataclass_class(
                 block += f"{TAB}{TAB}{line}\n"
                 continue
             # An attribute as a property: a type checker takes an annotation
-            # of a dataclass body for a field (constructor argument)
+            # of a model body for a field (constructor argument)
             name, _, annotation = line.partition(": ")
             block += (
                 f"{TAB}{TAB}@property\n"

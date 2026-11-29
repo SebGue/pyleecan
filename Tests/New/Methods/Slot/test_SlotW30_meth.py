@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-from backend_classes.slot.slot_w30 import SlotW30
+from pyleecan.Classes_pydantic.slot.slot_w30 import SlotW30
 from numpy import arcsin, exp, pi
-from backend_classes.machine.lam_slot import LamSlot
-from backend_classes.slot.slot import Slot
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.slot.slot import Slot
 from pyleecan.classes_common.errors import S30_R1Error, S30_R2Error, S30_W3Error, S30_W0Error
 
 # For AlmostEqual

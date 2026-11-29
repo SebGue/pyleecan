@@ -1,12 +1,12 @@
 import numpy as np
 
 
-from ....Functions_new.SciDataTool.sum_convolution import get_conv_amplitudes, get_conv_indices
+from ....Functions_pydantic.SciDataTool.sum_convolution import get_conv_amplitudes, get_conv_indices
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data_freq import DataFreq
-    from ....Classes_new.scidatatool.normalization import Normalization
+    from ....Classes_pydantic.scidatatool.data_freq import DataFreq
+    from ....Classes_pydantic.scidatatool.normalization import Normalization
 
 
 def conv(

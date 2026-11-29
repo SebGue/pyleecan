@@ -3,19 +3,19 @@ from typing import TYPE_CHECKING
 from ....classes_common.logger_context import get_logger
 import numpy as np
 
-from ....Classes_new.scidatatool.data_pattern import DataPattern
-from ....Classes_new.import_data.import_matrix_val import ImportMatrixVal
-from ....Classes_new.import_data.import_matrix_xls import ImportMatrixXls
-from ....Classes_new.simulation.input import Input
-from ....Classes_new.simulation.input_current import InputCurrent
-from ....Classes_new.output.out_mag import OutMag
+from ....Classes_pydantic.scidatatool.data_pattern import DataPattern
+from ....Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
+from ....Classes_pydantic.import_data.import_matrix_xls import ImportMatrixXls
+from ....Classes_pydantic.simulation.input import Input
+from ....Classes_pydantic.simulation.input_current import InputCurrent
+from ....Classes_pydantic.output.out_mag import OutMag
 
 VERBOSE_KEY = {"B_{rad}": "Radial", "B_{circ}": "Tangential", "B_{ax}": "Axial"}
 
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.output.output import Output
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def gen_input(self, simu: Simulation | None = None, output: Output | None = None) -> None:

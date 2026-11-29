@@ -68,7 +68,7 @@ def plot_B_mesh(
 
     """
     # Local import: circular import with the class module
-    from ......Functions_new.Plot.Pyvista.pv_plotter_pyleecan import pv_plotter_pyleecan
+    from ......Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import pv_plotter_pyleecan
 
     MS_B = self.mag.get_meshsolution()
 

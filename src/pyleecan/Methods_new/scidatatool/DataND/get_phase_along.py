@@ -1,7 +1,7 @@
 import numpy as np
 
 from ....classes_common.errors import NormError
-from ....Functions_new.SciDataTool.conversions import convert
+from ....Functions_pydantic.SciDataTool.conversions import convert
 
 
 def get_phase_along(self, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}):

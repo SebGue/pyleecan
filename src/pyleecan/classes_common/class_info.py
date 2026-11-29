@@ -1,7 +1,7 @@
 """Runtime information on the generated Pyleecan classes.
 
 Shared by the class implementations: each implementation package binds
-``ClassInfo`` to its own classes (e.g. ``Classes_new/_class_info.py``).
+``ClassInfo`` to its own classes (e.g. ``Classes_pydantic/_class_info.py``).
 
 The class information (name, description, inheritance, properties, methods...)
 is rebuilt from the classes themselves (stdlib dataclasses or pydantic models):
@@ -82,7 +82,7 @@ class ClassInfo:
     Parameters
     ----------
     package : str
-        Name of the class package (e.g. "pyleecan.Classes_new")
+        Name of the class package (e.g. "pyleecan.Classes_pydantic")
     """
 
     def __init__(self, package):

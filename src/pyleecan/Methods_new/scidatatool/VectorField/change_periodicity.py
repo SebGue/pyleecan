@@ -2,7 +2,7 @@ import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.vector_field import VectorField
+    from ....Classes_pydantic.scidatatool.vector_field import VectorField
 
 
 
@@ -31,8 +31,8 @@ def change_periodicity(
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.scidatatool.data_linspace import DataLinspace
-    from ....Classes_new.scidatatool.data_pattern import DataPattern
+    from ....Classes_pydantic.scidatatool.data_linspace import DataLinspace
+    from ....Classes_pydantic.scidatatool.data_pattern import DataPattern
 
 
     # Get axes list in original VectorField

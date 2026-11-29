@@ -4,27 +4,27 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from numpy import exp, linspace, ones, pi, sqrt, zeros
-from backend_classes.simulation.data_keeper import DataKeeper
-from backend_classes.electrical.drive_wave import DriveWave
-from backend_classes.electrical.eec_pmsm import EEC_PMSM
-from backend_classes.force.force_mt import ForceMT
-from backend_classes.import_data.import_gen_matrix_sin import ImportGenMatrixSin
-from backend_classes.import_data.import_gen_vect_lin import ImportGenVectLin
-from backend_classes.import_data.import_gen_vect_sin import ImportGenVectSin
-from backend_classes.import_data.import_matrix_val import ImportMatrixVal
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.output.output import Output
-from backend_classes.simulation.param_explorer_interval import ParamExplorerInterval
-from backend_classes.simulation.param_explorer_set import ParamExplorerSet
-from backend_classes.post.post_function import PostFunction
-from backend_classes.post.post_plot import PostPlot
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.simulation.var_load_current import VarLoadCurrent
-from backend_classes.simulation.var_param_sweep import VarParamSweep
+from pyleecan.Classes_pydantic.simulation.data_keeper import DataKeeper
+from pyleecan.Classes_pydantic.electrical.drive_wave import DriveWave
+from pyleecan.Classes_pydantic.electrical.eec_pmsm import EEC_PMSM
+from pyleecan.Classes_pydantic.force.force_mt import ForceMT
+from pyleecan.Classes_pydantic.import_data.import_gen_matrix_sin import ImportGenMatrixSin
+from pyleecan.Classes_pydantic.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.Classes_pydantic.import_data.import_gen_vect_sin import ImportGenVectSin
+from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.output.output import Output
+from pyleecan.Classes_pydantic.simulation.param_explorer_interval import ParamExplorerInterval
+from pyleecan.Classes_pydantic.simulation.param_explorer_set import ParamExplorerSet
+from pyleecan.Classes_pydantic.post.post_function import PostFunction
+from pyleecan.Classes_pydantic.post.post_plot import PostPlot
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.simulation.var_load_current import VarLoadCurrent
+from pyleecan.Classes_pydantic.simulation.var_param_sweep import VarParamSweep
 from pyleecan.definitions import DATA_DIR
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 from Tests.New._test_paths import save_validation_path as save_path
 
 # Prius MTPA

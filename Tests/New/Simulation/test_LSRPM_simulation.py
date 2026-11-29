@@ -5,12 +5,12 @@ import matplotlib.pyplot as plt
 import pytest
 from numpy import array, cos, linspace, ones, pi, sqrt, zeros
 
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 
 is_show_fig = False
 

@@ -2,10 +2,10 @@
 
 import pytest
 
-from backend_classes.machine.lam_slot_mag import LamSlotMag
-from backend_classes.slot.slot_m13 import SlotM13
+from pyleecan.Classes_pydantic.machine.lam_slot_mag import LamSlotMag
+from pyleecan.Classes_pydantic.slot.slot_m13 import SlotM13
 from numpy import pi, exp, sqrt
-from backend_classes.slot.slot import Slot
+from pyleecan.Classes_pydantic.slot.slot import Slot
 
 Mag13_test = list()
 # Internal Slot inset

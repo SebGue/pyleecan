@@ -1,13 +1,13 @@
 from ....classes_common.parents import container_or_parent
 from typing import TYPE_CHECKING
-from ....Classes_new.output.out_force import OutForce
-from ....Classes_new.simulation.input_current import InputCurrent
+from ....Classes_pydantic.output.out_force import OutForce
+from ....Classes_pydantic.simulation.input_current import InputCurrent
 from ..Input import InputError
 
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.output.output import Output
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def gen_input(self, simu: Simulation | None = None, output: Output | None = None) -> None:

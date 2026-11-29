@@ -4,7 +4,7 @@ import os
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.lut import LUT
+    from ....Classes_pydantic.output.lut import LUT
 
 
 def run(self, LUT: LUT) -> None:

@@ -17,7 +17,7 @@ def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 
     per_a, is_antiper_a = Lamination.comp_periodicity_spatial(self)

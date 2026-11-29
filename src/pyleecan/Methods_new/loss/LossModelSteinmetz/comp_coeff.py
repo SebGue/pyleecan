@@ -3,7 +3,7 @@ from scipy.optimize import curve_fit
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.material.material import Material
+    from ....Classes_pydantic.material.material import Material
 
 
 @staticmethod

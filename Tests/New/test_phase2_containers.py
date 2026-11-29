@@ -11,14 +11,14 @@ from os.path import join
 
 import pytest
 
-from backend_classes.electrical.eec_pmsm import EEC_PMSM
-from backend_classes.electrical.electrical import Electrical
-from backend_classes.machine.frame_bar import FrameBar
-from backend_classes.simulation.input_voltage import InputVoltage
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.slot.slot_w11 import SlotW11
-from backend_functions.load import load
+from pyleecan.Classes_pydantic.electrical.eec_pmsm import EEC_PMSM
+from pyleecan.Classes_pydantic.electrical.electrical import Electrical
+from pyleecan.Classes_pydantic.machine.frame_bar import FrameBar
+from pyleecan.Classes_pydantic.simulation.input_voltage import InputVoltage
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.slot.slot_w11 import SlotW11
+from pyleecan.Functions_pydantic.load import load
 from pyleecan.definitions import DATA_DIR
 
 
@@ -27,9 +27,7 @@ def prius():
     return load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
 
 
-def test_pydantic_objects_have_no_parent(prius, request):
-    if request.config.getoption("--backend") != "pydantic":
-        pytest.skip("Phase 2 change of the pydantic classes")
+def test_pydantic_objects_have_no_parent(prius):
     assert not hasattr(prius.stator.slot, "parent")
     assert not hasattr(prius.rotor.hole[0], "parent")
 

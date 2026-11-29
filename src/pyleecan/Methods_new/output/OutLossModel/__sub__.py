@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.out_loss_model import OutLossModel
+    from ....Classes_pydantic.output.out_loss_model import OutLossModel
 
 
 def __sub__(self, other: OutLossModel | dict | int) -> OutLossModel:

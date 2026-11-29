@@ -3,18 +3,18 @@ import os
 
 import numpy as np
 
-from ....Classes_new.mesh.element_mat import ElementMat
-from ....Classes_new.mesh.fpgn_tri import FPGNTri
-from ....Classes_new.mesh.mesh_mat import MeshMat
-from ....Classes_new.mesh.node_mat import NodeMat
-from ....Classes_new.mesh.ref_triangle3 import RefTriangle3
-from ....Classes_new.mesh.scalar_product_l2 import ScalarProductL2
+from ....Classes_pydantic.mesh.element_mat import ElementMat
+from ....Classes_pydantic.mesh.fpgn_tri import FPGNTri
+from ....Classes_pydantic.mesh.mesh_mat import MeshMat
+from ....Classes_pydantic.mesh.node_mat import NodeMat
+from ....Classes_pydantic.mesh.ref_triangle3 import RefTriangle3
+from ....Classes_pydantic.mesh.scalar_product_l2 import ScalarProductL2
 from ....definitions import MAIN_DIR
-from ....Functions_new.FEMM import FEMM_GROUPS
+from ....Functions_pydantic.FEMM import FEMM_GROUPS
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Functions_new.FEMM.femm_pyleecan import femm_pyleecan
+    from ....Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
 
 def get_FEMM_mesh_results(

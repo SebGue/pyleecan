@@ -2,12 +2,12 @@ from ....classes_common.parents import container_or_parent
 from ....classes_common.logger_context import get_logger
 import numpy as np
 
-from ....Classes_new.simulation.slice_model import SliceModel
+from ....Classes_pydantic.simulation.slice_model import SliceModel
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data_pattern import DataPattern
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.scidatatool.data_pattern import DataPattern
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def get_slice_model(self, simu: Simulation | None = None) -> DataPattern:

@@ -5,18 +5,18 @@ from os.path import join
 import matplotlib.pyplot as plt
 from numpy import array, pi, zeros
 
-from backend_classes.machine.frame import Frame
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.machine.lam_squirrel_cage import LamSquirrelCage
-from backend_classes.machine.machine_dfim import MachineDFIM
-from backend_classes.machine.shaft import Shaft
-from backend_classes.slot.ventilation_circ import VentilationCirc
-from backend_classes.slot.ventilation_polar import VentilationPolar
-from backend_classes.slot.ventilation_trap import VentilationTrap
-from backend_classes.machine.winding import Winding
-from backend_classes.machine.winding_ud import WindingUD
-from backend_classes.slot.slot_w10 import SlotW10
-from backend_classes.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.machine.frame import Frame
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.Classes_pydantic.machine.machine_dfim import MachineDFIM
+from pyleecan.Classes_pydantic.machine.shaft import Shaft
+from pyleecan.Classes_pydantic.slot.ventilation_circ import VentilationCirc
+from pyleecan.Classes_pydantic.slot.ventilation_polar import VentilationPolar
+from pyleecan.Classes_pydantic.slot.ventilation_trap import VentilationTrap
+from pyleecan.Classes_pydantic.machine.winding import Winding
+from pyleecan.Classes_pydantic.machine.winding_ud import WindingUD
+from pyleecan.Classes_pydantic.slot.slot_w10 import SlotW10
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
 
 from pyleecan.classes_common.errors import ParentMissingError, NotImplementedYetError
 

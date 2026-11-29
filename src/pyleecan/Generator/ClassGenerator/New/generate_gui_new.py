@@ -310,29 +310,6 @@ def modernize_gui_source(source, package, root, gen_dict):
     )
 
 
-def pydantic_gui_source(source, package):
-    """GUI_new module -> GUI_pydantic module (imports only)."""
-    from .class_generator import BACKENDS, FUNCTION_PACKAGES
-
-    redirects = [
-        package_redirect(BACKENDS["dataclass"], BACKENDS["pydantic"]),
-        package_redirect(FUNCTION_PACKAGES["dataclass"], FUNCTION_PACKAGES["pydantic"]),
-        package_redirect(GUI_PACKAGES["dataclass"], GUI_PACKAGES["pydantic"]),
-    ]
-
-    def redirect(module):
-        for rule in redirects:
-            new = rule(module)
-            if new is not None:
-                return new
-        return None
-
-    source = redirect_dynamic_imports(
-        source, GUI_PACKAGES["dataclass"], GUI_PACKAGES["pydantic"]
-    )
-    return redirect_imports(source, package, redirect)
-
-
 RESOURCES = "Resources"
 """Sub-package of the Qt resources: images and compiled resources (28 MB) are
 not copied, the GUI_new modules use the legacy ones (RESOURCES_SHIM)"""

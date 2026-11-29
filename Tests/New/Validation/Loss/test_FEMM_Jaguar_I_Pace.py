@@ -3,17 +3,17 @@ from os.path import join
 import numpy as np
 import pytest
 
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.loss.loss import Loss
-from backend_classes.loss.loss_model_joule import LossModelJoule
-from backend_classes.loss.loss_model_magnet import LossModelMagnet
-from backend_classes.loss.loss_model_proximity import LossModelProximity
-from backend_classes.loss.loss_model_steinmetz import LossModelSteinmetz
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.loss.loss import Loss
+from pyleecan.Classes_pydantic.loss.loss_model_joule import LossModelJoule
+from pyleecan.Classes_pydantic.loss.loss_model_magnet import LossModelMagnet
+from pyleecan.Classes_pydantic.loss.loss_model_proximity import LossModelProximity
+from pyleecan.Classes_pydantic.loss.loss_model_steinmetz import LossModelSteinmetz
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 
 is_show_fig = False
 
@@ -21,7 +21,7 @@ is_show_fig = False
 def find_best_phi0_jaguar():
     from numpy import array, linspace, ones, pi, sqrt, zeros
 
-    from backend_classes.simulation.var_load_current import VarLoadCurrent
+    from pyleecan.Classes_pydantic.simulation.var_load_current import VarLoadCurrent
 
     Tem_av_ref = array(
         [79, 125, 160, 192, 237, 281, 319, 343, 353, 332, 266, 164, 22]

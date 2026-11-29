@@ -1,12 +1,12 @@
 from ....classes_common.errors import FieldMissingError
 from ....classes_common.logger_context import get_logger
-from ....Classes_new.magnetics.mag_femm import MagFEMM
-from ....Classes_new.electrical.elec_lut_dq import ElecLUTdq
+from ....Classes_pydantic.magnetics.mag_femm import MagFEMM
+from ....Classes_pydantic.electrical.elec_lut_dq import ElecLUTdq
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.output.output import Output
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def set_reused_data(self, simu: Simulation, output: Output, is_log: bool = True, simu_type: str = "VarSimu") -> None:

@@ -1,8 +1,7 @@
-"""Retrocompatibility of the pyleecan files, shared by the class backends.
+"""Retrocompatibility of the pyleecan files, on the class lookup given.
 
 From the legacy Functions/Load/retrocompatibility.py, hand-written since
-Phase 2. Functions_new and Functions_pydantic bind convert_init_dict to their
-classes.
+Phase 2. Functions_pydantic binds convert_init_dict to its classes.
 """
 
 from contextvars import ContextVar
@@ -10,7 +9,7 @@ from logging import getLogger
 
 import numpy as np
 
-from ..Functions_new.utils.labels import HOLEM_LAB, HOLEV_LAB
+from ..Functions_pydantic.utils.labels import HOLEM_LAB, HOLEV_LAB
 from ..loggers import GUI_LOG_NAME
 from .errors import RetroCompatibilityError
 

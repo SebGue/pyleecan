@@ -1,5 +1,5 @@
-from ....Classes_new.mesh.solution_vector import SolutionVector
-from ....Classes_new.mesh.mesh_vtk import MeshVTK
+from ....Classes_pydantic.mesh.solution_vector import SolutionVector
+from ....Classes_pydantic.mesh.mesh_vtk import MeshVTK
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:

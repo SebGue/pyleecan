@@ -2,9 +2,9 @@ from importlib import import_module
 
 import numpy as np
 
-from ....Classes_new.scidatatool.data_pattern import DataPattern
+from ....Classes_pydantic.scidatatool.data_pattern import DataPattern
 from ....classes_common.errors import AxisError
-from ....Functions_new.SciDataTool.symmetries import rebuild_symmetries_axis
+from ....Functions_pydantic.SciDataTool.symmetries import rebuild_symmetries_axis
 
 operation_list = [
     "max",
@@ -31,7 +31,7 @@ def get_axis(self, axis, is_real) -> None:
     """
 
     if self.operation is not None:
-        module = import_module("pyleecan.Functions_new.SciDataTool.conversions")
+        module = import_module("pyleecan.Functions_pydantic.SciDataTool.conversions")
         func = getattr(module, self.operation)  # Conversion function
     if isinstance(axis, DataPattern):
         self.is_pattern = True

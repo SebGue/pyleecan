@@ -1,5 +1,5 @@
 import numpy as np
-from ....Classes_new.machine.lam_h import LamH
+from ....Classes_pydantic.machine.lam_h import LamH
 
 
 def comp_volumes(self) -> dict:

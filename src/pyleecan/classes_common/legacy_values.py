@@ -10,12 +10,33 @@ The functions given by their source are in ``functions.py``. The conversion
 of a dict into an object is done by the validation of both implementations.
 """
 
+import os
+from contextlib import contextmanager
+from contextvars import ContextVar
+from logging import getLogger
 from types import NoneType, UnionType
 from typing import Union, get_args, get_origin
 
 import numpy as np
 
 from .base import PyleecanBase
+
+
+_LOAD_FOLDER = ContextVar("pyleecan_load_folder", default="")
+
+
+@contextmanager
+def load_folder(path):
+    """Folder of the file being loaded: the files it names are read there.
+
+    An object saved in several files (folder mode) names them by their file
+    name (the legacy load changed the working directory).
+    """
+    token = _LOAD_FOLDER.set(path or "")
+    try:
+        yield
+    finally:
+        _LOAD_FOLDER.reset(token)
 
 
 def annotation_classes(annotation):
@@ -72,6 +93,25 @@ def load_serialized_items(value, import_class):
     return value
 
 
+def _file_dict(path):
+    """init_dict of a file, named in the folder being loaded or by its path.
+
+    While loading a folder, a missing file gives None, as legacy (logged).
+    """
+    from ..Functions_pydantic.load import load_init_dict
+    from .errors import LoadMissingFileError
+
+    folder = _LOAD_FOLDER.get()
+    in_folder = os.path.join(folder, path)
+    try:
+        return load_init_dict(in_folder if os.path.exists(in_folder) else path)[1]
+    except LoadMissingFileError:
+        if not folder:
+            raise
+        getLogger("Pyleecan").error("Load: file %s not found in %s", path, folder)
+        return None
+
+
 def legacy_object_value(value, annotation, import_class):
     """Convert a value given to an object property, like the legacy setters.
 
@@ -82,7 +122,7 @@ def legacy_object_value(value, annotation, import_class):
     annotation : object
         Annotation of the property
     import_class : callable
-        Class lookup of the class package (e.g. Classes_new._import.import_class)
+        Class lookup of the class package (e.g. Classes_pydantic._import.import_class)
 
     Returns
     -------
@@ -93,11 +133,15 @@ def legacy_object_value(value, annotation, import_class):
     """
     classes = annotation_classes(annotation)
     if not classes:
+        if (
+            isinstance(value, list)
+            and any(isinstance(item, str) for item in value)
+            and holds_pyleecan_objects(annotation)
+        ):  # Files of the objects of a list
+            return [_file_dict(item) if isinstance(item, str) else item for item in value]
         return value
     if isinstance(value, str):  # Path of a file to load
-        from ..Functions_new.load import load_init_dict
-
-        return load_init_dict(value)[1]
+        return _file_dict(value)
     if isinstance(value, (np.ndarray, list)) and any(
         cls.__name__ == "ImportMatrix" for cls in classes
     ):

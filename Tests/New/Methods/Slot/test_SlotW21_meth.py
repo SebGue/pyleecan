@@ -1,9 +1,9 @@
 import pytest
 from numpy import arcsin, pi
 
-from backend_classes.machine.lam_slot import LamSlot
-from backend_classes.slot.slot import Slot
-from backend_classes.slot.slot_w21 import SlotW21
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.slot.slot import Slot
+from pyleecan.Classes_pydantic.slot.slot_w21 import SlotW21
 from pyleecan.classes_common.errors import S21_H1rCheckError
 
 # For AlmostEqual

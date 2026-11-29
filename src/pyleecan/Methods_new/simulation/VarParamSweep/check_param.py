@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING
 from ....classes_common.logger_context import get_logger
-from ....Classes_new.simulation.param_explorer_set import ParamExplorerSet
+from ....Classes_pydantic.simulation.param_explorer_set import ParamExplorerSet
 
 
 class ParamExplorerError(Exception):
@@ -16,7 +16,7 @@ class DataKeeperError(Exception):
 
 
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def check_param(self, simu: Simulation | None = None) -> None:

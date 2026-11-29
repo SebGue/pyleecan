@@ -6,16 +6,16 @@ import numpy as np
 from ...._vendor.swat_em import datamodel
 from ....definitions import config_dict
 from ...._vendor.swat_em.config import config
-from ....Functions_new.utils.geometry import inter_line_line
-from ....Functions_new.utils.init_fig import init_fig
-from ....Functions_new.Winding.gen_phase_list import gen_name
+from ....Functions_pydantic.utils.geometry import inter_line_line
+from ....Functions_pydantic.utils.init_fig import init_fig
+from ....Functions_pydantic.Winding.gen_phase_list import gen_name
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.machine import Machine
 
 PHASE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
 ROTOR_COLOR = config_dict["PLOT"]["COLOR_DICT"]["ROTOR_COLOR"]

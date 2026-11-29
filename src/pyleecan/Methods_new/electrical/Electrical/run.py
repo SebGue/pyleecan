@@ -2,17 +2,17 @@ from ....classes_common.parents import container_or_parent
 from ....classes_common.logger_context import get_logger
 import numpy as np
 
-from ....Classes_new.electrical.eec_scim import EEC_SCIM
-from ....Classes_new.electrical.eec_pmsm import EEC_PMSM
-from ....Classes_new.machine.machine_scim import MachineSCIM
-from ....Classes_new.machine.machine_sipmsm import MachineSIPMSM
-from ....Classes_new.machine.machine_ipmsm import MachineIPMSM
+from ....Classes_pydantic.electrical.eec_scim import EEC_SCIM
+from ....Classes_pydantic.electrical.eec_pmsm import EEC_PMSM
+from ....Classes_pydantic.machine.machine_scim import MachineSCIM
+from ....Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from ....Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
 
 from ...simulation.Input import InputError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def run(self, output: Output | None = None) -> None:

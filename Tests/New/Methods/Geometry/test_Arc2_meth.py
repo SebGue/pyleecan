@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from backend_classes.geometry.arc2 import Arc2
+from pyleecan.Classes_pydantic.geometry.arc2 import Arc2
 
 from pyleecan.classes_common.errors import PointArc2Error, AngleArc2Error, NbPointArc2DError, AngleRotationArc2Error, PointTranslateArc2Error
 from numpy import pi, array, sqrt, exp, angle

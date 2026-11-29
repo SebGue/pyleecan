@@ -4,7 +4,7 @@ import numpy as np
 
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def comp_coeff(

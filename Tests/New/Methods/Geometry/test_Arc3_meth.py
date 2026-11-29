@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from backend_classes.geometry.arc3 import Arc3
-from backend_classes.geometry.arc2 import Arc2
+from pyleecan.Classes_pydantic.geometry.arc3 import Arc3
+from pyleecan.Classes_pydantic.geometry.arc2 import Arc2
 from pyleecan.classes_common.errors import AngleRotationArc3Error, NbPointArc3DError, PointTranslateArc3Error, PointArc3Error
 from numpy import pi, exp, sqrt, linspace
 

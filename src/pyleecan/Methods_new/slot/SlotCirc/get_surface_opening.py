@@ -1,10 +1,10 @@
-from ....Classes_new.geometry.surf_line import SurfLine
-from ....Functions_new.utils.labels import SOP_LAB, DRAW_PROP_LAB
+from ....Classes_pydantic.geometry.surf_line import SurfLine
+from ....Functions_pydantic.utils.labels import SOP_LAB, DRAW_PROP_LAB
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.machine.notch import Notch
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.notch import Notch
 
 
 def get_surface_opening(self, alpha: float = 0, delta: complex = 0, lam: Lamination | Notch | None = None, lam_label: str | None = None) -> list:

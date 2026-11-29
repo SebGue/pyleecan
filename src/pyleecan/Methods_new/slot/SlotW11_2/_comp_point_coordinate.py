@@ -1,11 +1,11 @@
 import numpy as np
-from ....Functions_new.utils.geometry import inter_line_line
-from ....Functions_new.utils.geometry import inter_line_circle
+from ....Functions_pydantic.utils.geometry import inter_line_line
+from ....Functions_pydantic.utils.geometry import inter_line_circle
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.machine.notch import Notch
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.notch import Notch
 
 
 def _comp_point_coordinate(self, lam: Lamination | Notch | None = None) -> dict:

@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.electrical.eec import EEC
+    from ....Classes_pydantic.electrical.eec import EEC
 
 
 def get_eec(self) -> EEC | None:

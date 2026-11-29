@@ -1,6 +1,6 @@
 """The legacy layers of both implementations apply the same legacy rules.
 
-LegacyClass (Classes_new) and LegacyModel (Classes_pydantic) are checked on
+LegacyClass (Classes_pydantic) and LegacyModel (Classes_pydantic) are checked on
 the same generated classes: Phase 1 compares both implementations to legacy.
 """
 
@@ -9,7 +9,7 @@ import pytest
 
 from pyleecan.classes_common.errors import CheckError
 from pyleecan.classes_common.functions import SourceFunction
-from pyleecan.Classes_new._import import LOOKUP as DATACLASS_LOOKUP
+from pyleecan.Classes_pydantic._import import LOOKUP as DATACLASS_LOOKUP
 from pyleecan.Classes_pydantic._import import LOOKUP as PYDANTIC_LOOKUP
 
 INVALID = (ValueError, TypeError, CheckError)

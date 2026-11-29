@@ -1,10 +1,10 @@
 import pytest
 from numpy import pi
 
-from backend_classes.converter.rule_complex import RuleComplex
-from backend_classes.machine.machine_sipmsm import MachineSIPMSM
-from backend_classes.machine.lam_slot_mag import LamSlotMag
-from backend_classes.slot.slot_m13 import SlotM13
+from pyleecan.Classes_pydantic.converter.rule_complex import RuleComplex
+from pyleecan.Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.Classes_pydantic.machine.lam_slot_mag import LamSlotMag
+from pyleecan.Classes_pydantic.slot.slot_m13 import SlotM13
 
 slotM13_test = list()
 

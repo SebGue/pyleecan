@@ -6,11 +6,11 @@ import pytest
 from PySide6 import QtWidgets
 
 from Tests.New._test_paths import save_gui_path
-from backend_gui.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
-from backend_gui.Dialog.DMachineSetup.SSimu.SSimu import SSimu
-from backend_gui.Dialog.DMachineSetup.SPreview.SPreview import SPreview
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SSimu.SSimu import SSimu
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SPreview.SPreview import SPreview
 from pyleecan.definitions import DATA_DIR as data_test, MAIN_DIR
-from backend_functions.load import load_matlib
+from pyleecan.Functions_pydantic.load import load_matlib
 
 matlib_path = join(data_test, "Material")
 machine_path = join(MAIN_DIR, "Data", "Machine")

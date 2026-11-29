@@ -1,14 +1,14 @@
 import numpy as np
 from multiprocessing import cpu_count
 
-from ....Classes_new.import_data.import_gen_vect_lin import ImportGenVectLin
-from ....Classes_new.import_data.import_matrix_val import ImportMatrixVal
+from ....Classes_pydantic.import_data.import_gen_vect_lin import ImportGenVectLin
+from ....Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
 
-from ....Functions_new.SciDataTool.dqh_transformation import abc2n
+from ....Functions_pydantic.SciDataTool.dqh_transformation import abc2n
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 
@@ -35,10 +35,10 @@ def _comp_Lm_FEA(self, machine: Machine, K21Z: float, Xke_skinS: float) -> tuple
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.simulation.simu1 import Simu1
-    from ....Classes_new.simulation.input_current import InputCurrent
-    from ....Classes_new.simulation.op_dq import OPdq
-    from ....Classes_new.magnetics.mag_femm import MagFEMM
+    from ....Classes_pydantic.simulation.simu1 import Simu1
+    from ....Classes_pydantic.simulation.input_current import InputCurrent
+    from ....Classes_pydantic.simulation.op_dq import OPdq
+    from ....Classes_pydantic.magnetics.mag_femm import MagFEMM
 
 
     p = machine.get_pole_pair_number()

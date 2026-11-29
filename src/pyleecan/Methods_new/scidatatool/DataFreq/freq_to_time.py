@@ -1,9 +1,9 @@
-from ....Classes_new.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
 from ....classes_common.errors import AxisError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data import Data
+    from ....Classes_pydantic.scidatatool.data import Data
 
 
 def freq_to_time(self):
@@ -18,8 +18,8 @@ def freq_to_time(self):
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.scidatatool.data_time import DataTime
-    from ....Classes_new.scidatatool.data_pattern import DataPattern
+    from ....Classes_pydantic.scidatatool.data_time import DataTime
+    from ....Classes_pydantic.scidatatool.data_pattern import DataPattern
 
 
     axes_str = []

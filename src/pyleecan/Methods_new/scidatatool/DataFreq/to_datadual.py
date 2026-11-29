@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data_time import DataTime
+    from ....Classes_pydantic.scidatatool.data_time import DataTime
 
 
 def to_datadual(self, datatime: DataTime | None = None):
@@ -18,7 +18,7 @@ def to_datadual(self, datatime: DataTime | None = None):
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.scidatatool.data_dual import DataDual
+    from ....Classes_pydantic.scidatatool.data_dual import DataDual
 
 
     # Fill DataDual object with fourier data

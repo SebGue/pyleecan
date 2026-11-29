@@ -1,5 +1,5 @@
 from ....definitions import config_dict
-from ....Functions_new.utils.labels import decode_label
+from ....Functions_pydantic.utils.labels import decode_label
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -27,7 +27,7 @@ def _find_wind_phase_color(label: str, wind_mat: np.ndarray | None) -> tuple[str
         Color of the zone
 
     """
-    from ....Classes_new.machine.winding import Winding
+    from ....Classes_pydantic.machine.winding import Winding
     label_dict = decode_label(label)
     Nrad = label_dict["R_id"]
     Ntan = label_dict["T_id"]

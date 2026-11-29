@@ -3,14 +3,14 @@ from typing import TYPE_CHECKING
 from ....classes_common.logger_context import get_logger
 import numpy as np
 
-from ....Classes_new.output.out_elec import OutElec
+from ....Classes_pydantic.output.out_elec import OutElec
 
 from ..Input import CURRENT_DIR_REF, ROT_DIR_REF, InputError, PHASE_DIR_REF
 
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.output.output import Output
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def gen_input(self, simu: Simulation | None = None, output: Output | None = None) -> None:
@@ -28,7 +28,7 @@ def gen_input(self, simu: Simulation | None = None, output: Output | None = None
     simu = container_or_parent(self, simu, "simu")
     output = container_or_parent(self, output, "output", depth=2)
 
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
     # Get the simulation
     if not isinstance(simu, Simulation):

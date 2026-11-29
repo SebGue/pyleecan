@@ -3,12 +3,12 @@ from warnings import warn
 
 import numpy as np
 
-from ....Functions_new.SciDataTool.Plot.plot_3d import plot_3D
+from ....Functions_pydantic.SciDataTool.Plot.plot_3d import plot_3D
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from typing import Any
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def comp_MTPA(
@@ -73,11 +73,11 @@ def comp_MTPA(
 
     # Speed vector
     # Local import: circular import with the class module
-    from ....Classes_new.electrical.eec_pmsm import EEC_PMSM
-    from ....Classes_new.electrical.electrical import Electrical
-    from ....Classes_new.simulation.input_current import InputCurrent
-    from ....Classes_new.simulation.op_dq import OPdq
-    from ....Classes_new.simulation.simu1 import Simu1
+    from ....Classes_pydantic.electrical.eec_pmsm import EEC_PMSM
+    from ....Classes_pydantic.electrical.electrical import Electrical
+    from ....Classes_pydantic.simulation.input_current import InputCurrent
+    from ....Classes_pydantic.simulation.op_dq import OPdq
+    from ....Classes_pydantic.simulation.simu1 import Simu1
 
     N0_vect = np.linspace(N0_min, N0_max, Nspeed)
 

@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from collections.abc import Callable
-    from ....Classes_new.scidatatool.data import Data
+    from ....Classes_pydantic.scidatatool.data import Data
 
 
 
@@ -49,7 +49,7 @@ def animate_as_gif(
     """
 
     # Local import: circular import with the class module
-    from ....Classes_new.scidatatool.vector_field import VectorField
+    from ....Classes_pydantic.scidatatool.vector_field import VectorField
 
     with imageio.get_writer(os.path.join(save_path, file_name), mode="I") as writer:
         if isinstance(data_list, list):

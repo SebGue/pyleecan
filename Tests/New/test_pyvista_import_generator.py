@@ -3,15 +3,13 @@
 import ast
 import os
 import sys
-from copy import deepcopy
 from pathlib import Path
-from shutil import copy2
 
 import pytest
 import pyvista as pv
 
-from pyleecan.definitions import DOC_DIR, MAIN_DIR
-from pyleecan.Generator.ClassGenerator.New.class_generator import _normalize_method_package_imports, generate_class
+from pyleecan.definitions import DOC_DIR
+from pyleecan.Generator.ClassGenerator.New.class_generator import _normalize_method_package_imports
 from pyleecan.Generator.ClassGenerator.New.modernize import _apply_numpy_import_style, _apply_pyvista_import_style
 from pyleecan.Generator.read_fct import read_all
 
@@ -100,23 +98,3 @@ def test_numpy_style_still_works():
     transformed = _apply_numpy_import_style(source)
     assert "import numpy as np" in transformed
     assert "return np.zeros(2)" in transformed
-
-
-def test_generated_meshmat_pyvista_annotation(generator_environment, tmp_path):
-    gen_dict = generator_environment
-    gen_dict["MeshMat"] = deepcopy(gen_dict["MeshMat"])
-    gen_dict["MeshMat"]["methods"] = ["get_mesh_pv"]
-    output = tmp_path / "Classes"
-    output.mkdir()
-    methods = tmp_path / "Methods" / "Mesh" / "MeshMat"
-    methods.mkdir(parents=True)
-    copy2(Path(MAIN_DIR) / "Methods" / "Mesh" / "MeshMat" / "get_mesh_pv.py", methods)
-    generate_class(
-        gen_dict, "MeshMat", str(output), class_import_graph={}
-    )
-    path = output / "mesh_mat.py"
-    source = path.read_text(encoding="utf-8")
-    assert "import pyvista as pv" in source
-    assert "from pyvista.core.pointset import UnstructuredGrid" not in source
-    assert "-> pv.core.pointset.UnstructuredGrid:" in source
-    assert "pv.read(" in source

@@ -1,15 +1,15 @@
 import numpy as np
 
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Classes_new.scidatatool.data_dual import DataDual
-from ....Classes_new.scidatatool.data_freq import DataFreq
-from ....Classes_new.scidatatool.data_nd import DataND
-from ....Classes_new.scidatatool.data_time import DataTime
-from ....Functions_new.Winding.gen_phase_list import gen_name
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_dual import DataDual
+from ....Classes_pydantic.scidatatool.data_freq import DataFreq
+from ....Classes_pydantic.scidatatool.data_nd import DataND
+from ....Classes_pydantic.scidatatool.data_time import DataTime
+from ....Functions_pydantic.Winding.gen_phase_list import gen_name
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.normalization import Normalization
+    from ....Classes_pydantic.scidatatool.normalization import Normalization
 
 
 def n2dqh(self, is_dqh_rms: bool = True, phase_dir: int | None = None) -> DataTime:
@@ -31,7 +31,7 @@ def n2dqh(self, is_dqh_rms: bool = True, phase_dir: int | None = None) -> DataTi
 
     """
 
-    from ....Functions_new.SciDataTool.dqh_transformation import get_phase_dir_DataTime, n2dqh as n2dqh_fct
+    from ....Functions_pydantic.SciDataTool.dqh_transformation import get_phase_dir_DataTime, n2dqh as n2dqh_fct
 
     if phase_dir is None:
         # Check if input data object is compliant with dqh transformation

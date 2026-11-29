@@ -1,8 +1,8 @@
 from typing import TYPE_CHECKING
 from ....classes_common.parents import container_or_parent
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.simulation import Simulation
-    from ....Classes_new.output.xoutput import XOutput
+    from ....Classes_pydantic.simulation.simulation import Simulation
+    from ....Classes_pydantic.output.xoutput import XOutput
 
 
 def run(self, simu: Simulation | None = None, xoutput: XOutput | None = None):

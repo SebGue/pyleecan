@@ -1,9 +1,9 @@
-from ....Classes_new.geometry.segment import Segment
+from ....Classes_pydantic.geometry.segment import Segment
 from ....definitions import PACKAGE_NAME
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.geometry.line import Line
+    from ....Classes_pydantic.geometry.line import Line
 
 
 def split_line(self, Z1: complex, Z2: complex, is_join: bool = False, prop_dict_join: dict | None = None):
@@ -31,7 +31,7 @@ def split_line(self, Z1: complex, Z2: complex, is_join: bool = False, prop_dict_
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.geometry.surf_line import SurfLine
+    from ....Classes_pydantic.geometry.surf_line import SurfLine
 
 
     # Split all the lines of the surface

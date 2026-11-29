@@ -2,15 +2,15 @@ from ....classes_common.parents import container_or_parent
 from ....classes_common.logger_context import get_logger
 import numpy as np
 
-from ....Classes_new.electrical.eec_pmsm import EEC_PMSM
-from ....Classes_new.output.out_loss import OutLoss
-from ....Classes_new.output.out_loss_model import OutLossModel
+from ....Classes_pydantic.electrical.eec_pmsm import EEC_PMSM
+from ....Classes_pydantic.output.out_loss import OutLoss
+from ....Classes_pydantic.output.out_loss_model import OutLossModel
 
 from ...simulation.Input import InputError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def run(self, output: Output | None = None) -> None:

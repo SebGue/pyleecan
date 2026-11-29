@@ -7,9 +7,9 @@ their legacy names, the new sources with the new ones.
 ========================================  ===============================================
 legacy                                    new
 ========================================  ===============================================
-``pyleecan.Classes.Segment``              ``pyleecan.Classes_new.geometry.segment``
-``pyleecan.Classes.Norm_ref.Norm_ref``    ``pyleecan.Classes_new.scidatatool.norm_ref.NormRef``
-``pyleecan.Functions.FEMM.comp_FEMM_dict``  ``pyleecan.Functions_new.FEMM.comp_femm_dict``
+``pyleecan.Classes.Segment``              ``pyleecan.Classes_pydantic.geometry.segment``
+``pyleecan.Classes.Norm_ref.Norm_ref``    ``pyleecan.Classes_pydantic.scidatatool.norm_ref.NormRef``
+``pyleecan.Functions.FEMM.comp_FEMM_dict``  ``pyleecan.Functions_pydantic.FEMM.comp_femm_dict``
 ========================================  ===============================================
 
 The new names are written by the modernization passes (``modernize.py``,
@@ -34,9 +34,9 @@ from pyleecan.Generator.ClassGenerator.New.function_module_names import (
 )
 
 LEGACY_CLASSES = "pyleecan.Classes"
-NEW_CLASSES = "pyleecan.Classes_new"
+NEW_CLASSES = "pyleecan.Classes_pydantic"
 LEGACY_FUNCTIONS = "pyleecan.Functions"
-NEW_FUNCTIONS = "pyleecan.Functions_new"
+NEW_FUNCTIONS = "pyleecan.Functions_pydantic"
 
 
 class NameMaps:

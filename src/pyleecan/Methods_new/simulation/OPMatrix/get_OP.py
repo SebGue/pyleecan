@@ -1,10 +1,10 @@
-from ....Classes_new.simulation.op_dq import OPdq
-from ....Classes_new.simulation.op_dqf import OPdqf
-from ....Classes_new.simulation.op_slip import OPslip
+from ....Classes_pydantic.simulation.op_dq import OPdq
+from ....Classes_pydantic.simulation.op_dqf import OPdqf
+from ....Classes_pydantic.simulation.op_slip import OPslip
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.op import OP
+    from ....Classes_pydantic.simulation.op import OP
 
 
 def get_OP(self, index: int) -> OP:

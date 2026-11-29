@@ -3,7 +3,7 @@ import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 class VarSimuError(Exception):

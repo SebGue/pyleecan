@@ -9,8 +9,8 @@ from ....classes_common.femm_handler import _FEMMHandler
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.mesh.mesh_mat import MeshMat
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.mesh.mesh_mat import MeshMat
+    from ....Classes_pydantic.output.output import Output
 
 
 def solve_FEMM(
@@ -96,7 +96,7 @@ def solve_FEMM(
     """
 
     # Local import: circular import with the class module
-    from ....Functions_new.FEMM.femm_pyleecan import femm_pyleecan
+    from ....Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
     logger = get_logger(self)
     is_sliding_band = self.is_sliding_band

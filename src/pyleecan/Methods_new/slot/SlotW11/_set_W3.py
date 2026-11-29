@@ -2,8 +2,8 @@ from ....classes_common.check import check_var, raise_
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.machine.notch import Notch
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.notch import Notch
 
 
 def _set_W3(self, value, lam: Lamination | Notch | None = None) -> None:

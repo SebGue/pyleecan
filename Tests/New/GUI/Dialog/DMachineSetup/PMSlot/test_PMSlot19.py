@@ -6,11 +6,11 @@ from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from numpy import pi
 from Tests.New.GUI import gui_option  # Set unit as [m]
-from backend_classes.machine.lam_slot_mag import LamSlotMag
-from backend_classes.slot.slot_m19 import SlotM19
-from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19 import PMSlot19
-from backend_classes.material.material import Material
-from backend_gui.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
+from pyleecan.Classes_pydantic.machine.lam_slot_mag import LamSlotMag
+from pyleecan.Classes_pydantic.slot.slot_m19 import SlotM19
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19 import PMSlot19
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.GUI_pydantic.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
 
 
 import pytest

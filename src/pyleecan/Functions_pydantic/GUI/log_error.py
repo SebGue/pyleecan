@@ -1,4 +1,4 @@
-"""Deprecated module: moved to GUI_new.Tools.log_error (removed in Phase 2)."""
+"""Deprecated module: moved to GUI.Tools.log_error (removed in Phase 2)."""
 
 from warnings import warn
 

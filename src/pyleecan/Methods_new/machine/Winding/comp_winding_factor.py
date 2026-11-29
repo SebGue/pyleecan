@@ -4,7 +4,7 @@ from . import WindingError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def comp_winding_factor(self, Harmonics: list[float] = [1], lam: Lamination | None = None) -> np.ndarray:

@@ -1,4 +1,4 @@
-from ....Classes_new.geometry.surf_line import SurfLine
+from ....Classes_pydantic.geometry.surf_line import SurfLine
 
 
 def get_surfaces(self):

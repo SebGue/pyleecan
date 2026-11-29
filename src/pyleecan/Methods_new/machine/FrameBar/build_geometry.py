@@ -1,9 +1,9 @@
-from ....Classes_new.machine.frame import Frame
+from ....Classes_pydantic.machine.frame import Frame
 
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0, machine: Machine | None = None) -> list:

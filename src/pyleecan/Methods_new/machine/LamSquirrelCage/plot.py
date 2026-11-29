@@ -1,13 +1,13 @@
 from matplotlib.patches import Patch, Wedge
-from ....Classes_new.machine.lam_slot_wind import LamSlotWind
-from ....Functions_new.utils.init_fig import init_fig
+from ....Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from ....Functions_pydantic.utils.init_fig import init_fig
 from ....definitions import config_dict
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 SCR_COLOR = config_dict["PLOT"]["COLOR_DICT"]["SCR_COLOR"]
 

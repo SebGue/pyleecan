@@ -1,7 +1,7 @@
 import numpy as np
 from numpy.testing import assert_array_almost_equal
 
-from backend_functions.SciDataTool.set_routines import intersect1d_tol, union1d_tol, unique_tol
+from pyleecan.Functions_pydantic.SciDataTool.set_routines import intersect1d_tol, union1d_tol, unique_tol
 
 
 def test_set_routines():

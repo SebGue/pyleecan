@@ -3,8 +3,8 @@ from importlib import import_module
 import numpy as np
 
 from ....classes_common.errors import AxisError, NormError
-from ....Functions_new.SciDataTool.conversions import convert
-from ....Functions_new.SciDataTool.symmetries import rebuild_symmetries_axis
+from ....Functions_pydantic.SciDataTool.conversions import convert
+from ....Functions_pydantic.SciDataTool.symmetries import rebuild_symmetries_axis
 
 
 def get_values(
@@ -41,7 +41,7 @@ def get_values(
     Vector of axis values
     """
     # Local import to avoid an import loop
-    from ....Classes_new.scidatatool.norm_vector import NormVector as Norm_vector
+    from ....Classes_pydantic.scidatatool.norm_vector import NormVector as Norm_vector
 
     if unit != "SI" and unit != self.unit:
         if unit in self.normalizations and normalization is None:
@@ -98,7 +98,7 @@ def get_values(
 
     # fft/ifft
     if operation is not None:
-        module = import_module("pyleecan.Functions_new.SciDataTool.conversions")
+        module = import_module("pyleecan.Functions_pydantic.SciDataTool.conversions")
         func = getattr(module, operation)  # Conversion function
         values = np.array(func(values, is_real=is_real))
         if is_full and (self.name == "freqs" or self.name == "wavenumber"):

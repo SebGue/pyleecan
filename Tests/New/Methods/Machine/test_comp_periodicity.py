@@ -1,10 +1,10 @@
 import pytest
 from os.path import join
 
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 from pyleecan.definitions import DATA_DIR
-from backend_classes.slot.ventilation_circ import VentilationCirc
-from backend_classes.machine.bore_flower import BoreFlower
+from pyleecan.Classes_pydantic.slot.ventilation_circ import VentilationCirc
+from pyleecan.Classes_pydantic.machine.bore_flower import BoreFlower
 
 test_per_list = [
     {"machine": "Toyota_Prius", "exp": (4, True, 4, True)},

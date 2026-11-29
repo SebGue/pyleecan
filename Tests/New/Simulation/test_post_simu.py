@@ -1,13 +1,13 @@
 import pytest
 from os.path import join
-from backend_classes.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
 
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 from pyleecan.definitions import DATA_DIR
-from backend_classes.post.post_function import PostFunction
-from backend_classes.post.post_method import PostMethod
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.post.post_function import PostFunction
+from pyleecan.Classes_pydantic.post.post_method import PostMethod
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
 
 
 class ExamplePostMethod(PostMethod):

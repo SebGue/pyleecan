@@ -2,7 +2,7 @@ from .check_param import VarSimuError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def generate_simulation_list(self, ref_simu: Simulation) -> dict:

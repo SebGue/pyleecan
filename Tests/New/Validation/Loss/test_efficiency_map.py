@@ -3,24 +3,24 @@ from os.path import exists, join, split
 import numpy as np
 import pytest
 
-from backend_classes.simulation.data_keeper import DataKeeper
-from backend_classes.electrical.elec_lut_dq import ElecLUTdq
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.loss.loss import Loss
-from backend_classes.loss.loss_model_joule import LossModelJoule
-from backend_classes.loss.loss_model_magnet import LossModelMagnet
-from backend_classes.loss.loss_model_proximity import LossModelProximity
-from backend_classes.loss.loss_model_steinmetz import LossModelSteinmetz
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.post.post_lut import PostLUT
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.simulation.var_load_current import VarLoadCurrent
+from pyleecan.Classes_pydantic.simulation.data_keeper import DataKeeper
+from pyleecan.Classes_pydantic.electrical.elec_lut_dq import ElecLUTdq
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.loss.loss import Loss
+from pyleecan.Classes_pydantic.loss.loss_model_joule import LossModelJoule
+from pyleecan.Classes_pydantic.loss.loss_model_magnet import LossModelMagnet
+from pyleecan.Classes_pydantic.loss.loss_model_proximity import LossModelProximity
+from pyleecan.Classes_pydantic.loss.loss_model_steinmetz import LossModelSteinmetz
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.post.post_lut import PostLUT
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR, RESULT_DIR
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 from pyleecan.classes_common.errors import LoadMissingFileError
-from backend_functions.SciDataTool.Plot.plot_2d import plot_2D
-from backend_functions.SciDataTool.Plot.plot_3d import plot_3D
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_3d import plot_3D
 
 is_show_fig = True
 

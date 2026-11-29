@@ -1,5 +1,5 @@
 import numpy as np
-from ....Classes_new.machine.lamination import Lamination
+from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def comp_masses(self) -> dict:

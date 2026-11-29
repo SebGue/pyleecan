@@ -1,4 +1,4 @@
-from ....Classes_new._import import import_class
+from ....Classes_pydantic._import import import_class
 from ....classes_common.check import check_var
 
 

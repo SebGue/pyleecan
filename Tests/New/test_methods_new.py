@@ -24,7 +24,7 @@ ROOT = Path(MAIN_DIR)
 
 def test_classes_read_from_methods_new():
     method_dir, package = method_source_location(
-        str(ROOT / "Classes_new"), "Simulation", "MagFEMM"
+        str(ROOT / "Classes_pydantic"), "Simulation", "MagFEMM"
     )
     assert Path(method_dir) == ROOT / "Methods_new" / "magnetics" / "MagFEMM"
     assert package == ["Methods_new", "magnetics", "MagFEMM"]
@@ -55,10 +55,10 @@ def test_legacy_names_for_the_tables():
         _legacy_methods_module("Methods_new.magnetics.MagFEMM.comp_flux")
         == "Methods.Simulation.MagFEMM.comp_flux"
     )
-    assert _legacy_methods_module("Functions_new.x") == "Functions_new.x"
+    assert _legacy_methods_module("Functions_pydantic.x") == "Functions_pydantic.x"
 
 
-@pytest.mark.parametrize("package", ["Classes_new", "Classes_pydantic"])
+@pytest.mark.parametrize("package", ["Classes_pydantic", "Classes_pydantic"])
 def test_no_runtime_import_of_method_sources(package):
     """The methods are inlined: no generated class imports Methods or Methods_new"""
     pattern = re.compile(r"^\s*(from|import)\s+[.\w]*\bMethods(_new)?\b", re.M)
@@ -83,7 +83,7 @@ def _fake_tree(root):
         "from . import SegmentError\n"
         "\n\ndef comp_length(self):\n    return NB\n"
     )
-    (root / "Classes_new").mkdir()
+    (root / "Classes_pydantic").mkdir()
     return {
         "Segment": {
             "package": "Geometry",
@@ -144,7 +144,7 @@ def test_modernize_is_idempotent():
     path = ROOT / "Methods_new" / "geometry" / "Segment" / "translate.py"
     source = path.read_text(encoding="utf-8")
     package = "pyleecan.Methods_new.geometry.Segment"
-    assert modernize_method_source(source, package, str(ROOT / "Classes_new")) == source
+    assert modernize_method_source(source, package, str(ROOT / "Classes_pydantic")) == source
 
 
 def test_new_names():
@@ -164,14 +164,17 @@ def test_new_names():
         "from pyleecan.Functions.init_fig import init_fig\n"
     )
     new = (
-        "from ....Classes_new.geometry.segment import Segment\n"
-        "from ....Classes_new.scidatatool.norm_ref import NormRef as Norm_ref\n"
+        "from ....Classes_pydantic.geometry.segment import Segment\n"
+        "from ....Classes_pydantic.scidatatool.norm_ref import NormRef as Norm_ref\n"
         "from ....classes_common.check import check_var\n"  # Shared support
-        "from ....Functions_new.FEMM.comp_femm_dict import comp_FEMM_dict\n"
-        "from ....Functions_new.FEMM import comp_femm_dict as femm\n"
-        "from ....Functions_new.init_fig import init_fig\n"  # Made relative
+        "from ....Functions_pydantic.FEMM.comp_femm_dict import comp_FEMM_dict\n"
+        "from ....Functions_pydantic.FEMM import comp_femm_dict as femm\n"
+        "from ....Functions_pydantic.init_fig import init_fig\n"  # Made relative
     )
     modernized = modernize_names(legacy, package, name_maps().gen_dict, "Segment")
+    # Internal names of the pipeline -> names of the pydantic packages
+    for internal in ("Classes", "Functions"):
+        modernized = modernized.replace(f"{internal}_new", f"{internal}_pydantic")
     assert ast.dump(ast.parse(modernized)) == ast.dump(ast.parse(new))
     # Back to the legacy names (the relative form is kept)
     back = to_legacy_names(modernized, package).splitlines()
@@ -276,7 +279,7 @@ def test_remove_sibling_helper_imports(tmp_path):
     assert _remove_sibling_helper_imports(unknown, ast.parse(unknown), str(tmp_path), "plot_fitting") == (unknown, set())
 
 
-@pytest.mark.parametrize("package", ["Classes_new", "Classes_pydantic"])
+@pytest.mark.parametrize("package", ["Classes_pydantic", "Classes_pydantic"])
 def test_static_method_calls_its_helpers_on_the_class(package):
     """A helper of a static method module is called on the class (no self)."""
     import importlib
@@ -290,7 +293,7 @@ def test_static_method_calls_its_helpers_on_the_class(package):
     assert "self." not in source
 
 
-@pytest.mark.parametrize("package", ["Classes_new", "Classes_pydantic"])
+@pytest.mark.parametrize("package", ["Classes_pydantic", "Classes_pydantic"])
 def test_static_method_reads_hoisted_constants_on_the_class(package):
     """A module constant of a static method module is read on the class."""
     import importlib
@@ -338,14 +341,14 @@ def test_alias_external_class_names():
 
     source = (
         "from matplotlib.patches import Circle, Patch\n"
-        "from ....Classes_new.geometry.arc import Arc\n\n\n"
+        "from ....Classes_pydantic.geometry.arc import Arc\n\n\n"
         "def get_patches(self):\n"
         "    return [Circle(xy=(0, 0), radius=1), Patch()]\n"
     )
     result = alias_external_class_names(source, {"Circle", "Arc", "Patch2"})
     assert result == (
         "from matplotlib.patches import Circle as Circle_patches, Patch\n"
-        "from ....Classes_new.geometry.arc import Arc\n\n\n"
+        "from ....Classes_pydantic.geometry.arc import Arc\n\n\n"
         "def get_patches(self):\n"
         "    return [Circle_patches(xy=(0, 0), radius=1), Patch()]\n"
     )

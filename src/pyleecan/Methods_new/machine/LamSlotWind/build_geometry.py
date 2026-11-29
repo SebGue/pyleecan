@@ -1,12 +1,12 @@
 import numpy as np
 
-from ....Classes_new.machine.lam_slot import LamSlot
-from ....Functions_new.utils.labels import update_RTS_index
-from ....Functions_new.utils.labels import BOUNDARY_PROP_LAB, COND_BOUNDARY_PROP_LAB, WIND_LAB, YSMR_LAB, YSML_LAB, decode_label
+from ....Classes_pydantic.machine.lam_slot import LamSlot
+from ....Functions_pydantic.utils.labels import update_RTS_index
+from ....Functions_pydantic.utils.labels import BOUNDARY_PROP_LAB, COND_BOUNDARY_PROP_LAB, WIND_LAB, YSMR_LAB, YSML_LAB, decode_label
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0, is_circular_radius: bool = False, machine: Machine | None = None) -> list:

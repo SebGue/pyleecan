@@ -1,15 +1,15 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 
-from ....Classes_new.geometry.segment import Segment
-from ....Classes_new.geometry.surf_line import SurfLine
-from ....Functions_new.utils.geometry import inter_line_line
-from ....Functions_new.utils.labels import HOLEV_LAB, HOLEM_LAB
+from ....Classes_pydantic.geometry.segment import Segment
+from ....Classes_pydantic.geometry.surf_line import SurfLine
+from ....Functions_pydantic.utils.geometry import inter_line_line
+from ....Functions_pydantic.utils.labels import HOLEV_LAB, HOLEM_LAB
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.geometry.line import Line
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.geometry.line import Line
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def build_geometry(self, alpha: float = 0, delta: complex = 0, is_simplified: bool = False, lam: Lamination | None = None, lam_label: str | None = None) -> list:

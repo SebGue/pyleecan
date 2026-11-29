@@ -2,7 +2,7 @@ from ....classes_common.parents import ancestor_with
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def get_machine_from_parent(self) -> Machine | None:

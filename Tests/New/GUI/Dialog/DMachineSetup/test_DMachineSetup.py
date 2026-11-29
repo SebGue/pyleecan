@@ -8,21 +8,21 @@ import sys
 import mock  # for unittest of raw_input
 from PySide6 import QtWidgets
 
-from backend_classes.machine.machine_syrm import MachineSyRM
-from backend_classes.machine.machine_ipmsm import MachineIPMSM
-from backend_classes.machine.machine_dfim import MachineDFIM
-from backend_classes.machine.machine_scim import MachineSCIM
-from backend_classes.machine.machine_sipmsm import MachineSIPMSM
-from backend_classes.machine.machine_wrsm import MachineWRSM
-from backend_classes.machine.machine_srm import MachineSRM
-from backend_classes.machine.machine_lspm import MachineLSPM
-from backend_gui.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
-from backend_functions.load import load_matlib
+from pyleecan.Classes_pydantic.machine.machine_syrm import MachineSyRM
+from pyleecan.Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.Classes_pydantic.machine.machine_dfim import MachineDFIM
+from pyleecan.Classes_pydantic.machine.machine_scim import MachineSCIM
+from pyleecan.Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.Classes_pydantic.machine.machine_wrsm import MachineWRSM
+from pyleecan.Classes_pydantic.machine.machine_srm import MachineSRM
+from pyleecan.Classes_pydantic.machine.machine_lspm import MachineLSPM
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
+from pyleecan.Functions_pydantic.load import load_matlib
 from Tests.New._test_paths import save_gui_path as save_path
 from Tests import TEST_DATA_DIR
 from pyleecan.definitions import DATA_DIR
 
-from backend_gui.Dialog.DMachineSetup.SMachineType.SMachineType import SMachineType
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMachineType.SMachineType import SMachineType
 
 load_test = list()
 load_test.append({"type": "SCIM", "index": 0, "name": "SCIM_001", "p": 1, "count": 12})

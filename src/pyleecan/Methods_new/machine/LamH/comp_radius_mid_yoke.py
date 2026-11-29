@@ -1,4 +1,4 @@
-from ....Classes_new.slot.hole import Hole
+from ....Classes_pydantic.slot.hole import Hole
 
 
 def comp_radius_mid_yoke(self) -> float:

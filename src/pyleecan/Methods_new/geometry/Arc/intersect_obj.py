@@ -1,9 +1,9 @@
-from ....Functions_new.utils.geometry import inter_circle_circle
+from ....Functions_pydantic.utils.geometry import inter_circle_circle
 from typing import TYPE_CHECKING, cast
 
 if TYPE_CHECKING:
-    from ....Classes_new.geometry.arc import Arc
-    from ....Classes_new.geometry.line import Line
+    from ....Classes_pydantic.geometry.arc import Arc
+    from ....Classes_pydantic.geometry.line import Line
 
 # import matplotlib.pyplot as plt
 

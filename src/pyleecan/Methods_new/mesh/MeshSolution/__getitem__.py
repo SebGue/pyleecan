@@ -1,4 +1,4 @@
-from ....Classes_new.mesh.solution import Solution
+from ....Classes_pydantic.mesh.solution import Solution
 from typing import Hashable
 
 

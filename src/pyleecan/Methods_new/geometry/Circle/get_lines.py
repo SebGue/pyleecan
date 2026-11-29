@@ -1,4 +1,4 @@
-from ....Classes_new.geometry.arc3 import Arc3
+from ....Classes_pydantic.geometry.arc3 import Arc3
 
 
 def get_lines(self) -> list:

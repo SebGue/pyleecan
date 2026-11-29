@@ -13,10 +13,10 @@ import numpy as np
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
-from backend_gui.Dialog.DMachineSetup.SSimu.SSimu import SSimu
-from backend_functions.load import load
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SSimu.SSimu import SSimu
+from pyleecan.Functions_pydantic.load import load
 from pyleecan.definitions import DATA_DIR
-from backend_classes.loss.loss_fea import LossFEA
+from pyleecan.Classes_pydantic.loss.loss_fea import LossFEA
 
 from Tests.New._test_paths import save_gui_path as save_path
 

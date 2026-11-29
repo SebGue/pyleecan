@@ -1,13 +1,13 @@
 from ....classes_common.parents import container_or_parent
-from ....Classes_new.geometry.surf_line import SurfLine
+from ....Classes_pydantic.geometry.surf_line import SurfLine
 from . import S63_WindError
-from ....Functions_new.utils.labels import WIND_LAB
+from ....Functions_pydantic.utils.labels import WIND_LAB
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.geometry.line import Line
-    from ....Classes_new.machine.notch import Notch
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.geometry.line import Line
+    from ....Classes_pydantic.machine.notch import Notch
 
 
 def build_geometry_active(self, Nrad: int, Ntan: int, is_simplified: bool = False, alpha: float = 0, delta: complex = 0, lam: Lamination | Notch | None = None, lam_label: str | None = None) -> list:

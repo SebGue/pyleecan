@@ -1,9 +1,9 @@
 from ....classes_common.logger_context import get_logger
-from ....Classes_new.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.mesh.solution_mat import SolutionMat
+    from ....Classes_pydantic.mesh.solution_mat import SolutionMat
 
 
 def get_solution(self, indice: list | None = None) -> SolutionMat:

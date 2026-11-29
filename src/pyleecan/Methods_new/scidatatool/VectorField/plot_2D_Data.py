@@ -1,8 +1,8 @@
 import numpy as np
 
-from ....Functions_new.SciDataTool.conversions import rphiz_to_xyz, rphiz_to_xyz_field, xyz_to_rphiz
-from ....Functions_new.SciDataTool.Plot import REV_COMP_DICT
-from ....Functions_new.SciDataTool.Plot.plot_2d import plot_2D
+from ....Functions_pydantic.SciDataTool.conversions import rphiz_to_xyz, rphiz_to_xyz_field, xyz_to_rphiz
+from ....Functions_pydantic.SciDataTool.Plot import REV_COMP_DICT
+from ....Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -127,7 +127,7 @@ def plot_2D_Data(
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.scidatatool.data_pattern import DataPattern
+    from ....Classes_pydantic.scidatatool.data_pattern import DataPattern
 
 
     # Special case of quiver plot

@@ -9,9 +9,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pytest  # noqa: E402
 
-from pyleecan.Functions_new.SciDataTool.Plot.plot_2d import plot_2D  # noqa: E402
-from pyleecan.Functions_new.SciDataTool.Plot.plot_3d import plot_3D  # noqa: E402
-from pyleecan.Functions_new.SciDataTool.Plot.plot_4d import plot_4D  # noqa: E402
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D  # noqa: E402
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_3d import plot_3D  # noqa: E402
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_4d import plot_4D  # noqa: E402
 from pyleecan.Generator.ClassGenerator.New.legacy_fixes import (  # noqa: E402
     FUNCTION_LEGACY_FIXES,
 )
@@ -64,7 +64,7 @@ def test_plot_4d_log_scale_x():
 
 def test_n2dqh_without_phase_dir_raises_explicit_error():
     # get_phase_dir was called without the current direction (TypeError)
-    from pyleecan.Functions_new.SciDataTool.dqh_transformation import n2dqh
+    from pyleecan.Functions_pydantic.SciDataTool.dqh_transformation import n2dqh
 
     angle = np.linspace(0, 2 * np.pi, 8, endpoint=False)
     Z_n = np.cos(angle[:, None] - np.array([0, 2, 4])[None, :] * np.pi / 3)

@@ -4,9 +4,9 @@ import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.loss.loss import Loss
-    from ....Classes_new.mesh.mesh_solution import MeshSolution
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.loss.loss import Loss
+    from ....Classes_pydantic.mesh.mesh_solution import MeshSolution
+    from ....Classes_pydantic.output.output import Output
 
 
 

@@ -1,10 +1,10 @@
 import numpy as np
-from ....Classes_new.machine.lam_squirrel_cage import LamSquirrelCage
-from ....Functions_new.utils.labels import HOLEV_LAB, HOLEM_LAB, update_RTS_index
+from ....Classes_pydantic.machine.lam_squirrel_cage import LamSquirrelCage
+from ....Functions_pydantic.utils.labels import HOLEV_LAB, HOLEM_LAB, update_RTS_index
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0, is_circular_radius: bool = False, machine: Machine | None = None) -> list:

@@ -1,8 +1,8 @@
-from ....Classes_new.scidatatool.data_freq import DataFreq
-from ....Classes_new.scidatatool.data_nd import DataND
-from ....Classes_new.scidatatool.data_time import DataTime
+from ....Classes_pydantic.scidatatool.data_freq import DataFreq
+from ....Classes_pydantic.scidatatool.data_nd import DataND
+from ....Classes_pydantic.scidatatool.data_time import DataTime
 
-from ....Classes_new.mesh.solution_data import SolutionData
+from ....Classes_pydantic.mesh.solution_data import SolutionData
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:

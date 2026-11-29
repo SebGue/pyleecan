@@ -2,9 +2,9 @@
 import numpy as np
 import pytest
 
-from backend_classes.mesh.element_mat import ElementMat
-from backend_classes.mesh.mesh_mat import MeshMat
-from backend_classes.mesh.node_mat import NodeMat
+from pyleecan.Classes_pydantic.mesh.element_mat import ElementMat
+from pyleecan.Classes_pydantic.mesh.mesh_mat import MeshMat
+from pyleecan.Classes_pydantic.mesh.node_mat import NodeMat
 
 
 @pytest.mark.MeshSol

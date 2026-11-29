@@ -1,12 +1,12 @@
-from ....Functions_new.utils.labels import BOUNDARY_PROP_LAB, YS_LAB, YSR_LAB, YSL_LAB
+from ....Functions_pydantic.utils.labels import BOUNDARY_PROP_LAB, YS_LAB, YSR_LAB, YSL_LAB
 import numpy as np
 
 DELTA = 1e-6
-from ....Classes_new.geometry.segment import Segment
+from ....Classes_pydantic.geometry.segment import Segment
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def build_yoke_side_line(

@@ -16,7 +16,7 @@ from pyleecan.Generator.ClassGenerator.New.run_generate_classes import subpackag
 from pyleecan.Generator.read_fct import read_all
 
 GEN_DICT = read_all(DOC_DIR)
-PACKAGES = ("pyleecan.Classes_new", "pyleecan.Classes_pydantic")
+PACKAGES = ("pyleecan.Classes_pydantic",)
 
 
 @pytest.mark.parametrize("package", PACKAGES)

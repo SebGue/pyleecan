@@ -2,17 +2,17 @@ from ....classes_common.parents import container_or_parent
 from matplotlib.patches import Patch
 import matplotlib.pyplot as plt
 
-from ....Functions_new.utils.labels import decode_label, WIND_LAB, BAR_LAB
-from ....Functions_new.Winding.gen_phase_list import gen_name
-from ....Functions_new.utils.init_fig import init_fig
+from ....Functions_pydantic.utils.labels import decode_label, WIND_LAB, BAR_LAB
+from ....Functions_pydantic.Winding.gen_phase_list import gen_name
+from ....Functions_pydantic.utils.init_fig import init_fig
 from ....definitions import config_dict
-from ....Classes_new.machine.winding_sc import WindingSC
+from ....Classes_pydantic.machine.winding_sc import WindingSC
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 PHASE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
 PLUS_HATCH = "++"
@@ -79,8 +79,8 @@ def plot(
     """
     machine = container_or_parent(self, machine, "machine")
 
-    from ....Classes_new.machine.machine import Machine
-    from ....Classes_new.machine.winding import Winding
+    from ....Classes_pydantic.machine.machine import Machine
+    from ....Classes_pydantic.machine.winding import Winding
     (fig, ax, patch_leg, label_leg) = init_fig(fig=fig, ax=ax, shape="rectangle")
 
     # getting the number of phases and winding connection matrix

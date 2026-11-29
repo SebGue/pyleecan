@@ -1,11 +1,11 @@
 import numpy as np
 
-from ....Functions_new.SciDataTool.filter_spectral_leakage import filter_spectral_leakage as filter_spectral_leakage_fct
+from ....Functions_pydantic.SciDataTool.filter_spectral_leakage import filter_spectral_leakage as filter_spectral_leakage_fct
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data import Data
-    from ....Classes_new.scidatatool.data_nd import DataND
+    from ....Classes_pydantic.scidatatool.data import Data
+    from ....Classes_pydantic.scidatatool.data_nd import DataND
 
 
 def filter_spectral_leakage(
@@ -53,9 +53,9 @@ def filter_spectral_leakage(
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.scidatatool.data_freq import DataFreq
-    from ....Classes_new.scidatatool.data_pattern import DataPattern
-    from ....Classes_new.scidatatool.data_1d import Data1D
+    from ....Classes_pydantic.scidatatool.data_freq import DataFreq
+    from ....Classes_pydantic.scidatatool.data_pattern import DataPattern
+    from ....Classes_pydantic.scidatatool.data_1d import Data1D
 
 
 

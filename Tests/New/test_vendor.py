@@ -35,9 +35,7 @@ def test_license(package):
 def test_one_copy():
     """The new packages hold no vendored code, and import the vendored one"""
     packages = (
-        "Classes_new",
         "Classes_pydantic",
-        "Functions_new",
         "Functions_pydantic",
         "GUI_pydantic",
         "Methods_new",

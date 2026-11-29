@@ -2,7 +2,7 @@ from logging import Logger
 
 import pytest
 
-from backend_classes._class_info import ClassInfo
+from pyleecan.Classes_pydantic._class_info import ClassInfo
 
 # Class information rebuilt from the dataclasses themselves
 class_list = list(ClassInfo().get_dict().values())

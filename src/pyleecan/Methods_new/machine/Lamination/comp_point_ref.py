@@ -1,5 +1,5 @@
 import numpy as np
-from ....Classes_new.geometry.arc import Arc
+from ....Classes_pydantic.geometry.arc import Arc
 
 
 def comp_point_ref(self, sym: int = 1):

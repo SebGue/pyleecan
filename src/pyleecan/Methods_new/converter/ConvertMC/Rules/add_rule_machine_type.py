@@ -1,4 +1,4 @@
-from .....Classes_new.converter.rule_complex import RuleComplex
+from .....Classes_pydantic.converter.rule_complex import RuleComplex
 
 
 def add_rule_machine_type(self) -> None:

@@ -8,9 +8,9 @@ from numpy.testing import assert_almost_equal
 
 from PySide6 import QtWidgets
 
-from backend_classes.machine.skew import Skew
-from backend_gui.Dialog.DMachineSetup.SSkew.SSkew import SSkew
-from backend_functions.load import load
+from pyleecan.Classes_pydantic.machine.skew import Skew
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SSkew.SSkew import SSkew
+from pyleecan.Functions_pydantic.load import load
 from pyleecan.definitions import DATA_DIR
 
 

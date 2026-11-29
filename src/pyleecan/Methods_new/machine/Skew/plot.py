@@ -1,15 +1,15 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 
-from ....Functions_new.Plot import dict_2D
-from ....Functions_new.SciDataTool.Plot.plot_2d import plot_2D
+from ....Functions_pydantic.Plot import dict_2D
+from ....Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def plot(
@@ -36,8 +36,8 @@ def plot(
     lam = container_or_parent(self, lam, "lam")
 
     # Local import: avoids circular imports
-    from ....Classes_new.machine.lam_slot_m import LamSlotM
-    from ....Classes_new.machine.lam_h import LamH
+    from ....Classes_pydantic.machine.lam_slot_m import LamSlotM
+    from ....Classes_pydantic.machine.lam_h import LamH
 
     angle_list, z_list = self.comp_pattern(lam=lam, machine=machine)
 

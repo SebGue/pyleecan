@@ -3,10 +3,10 @@ from os.path import join
 import matplotlib.pyplot as plt
 import pytest
 from numpy import pi
-from backend_classes.machine.notch_even_dist import NotchEvenDist
-from backend_classes.slot.slot_circ import SlotCirc
+from pyleecan.Classes_pydantic.machine.notch_even_dist import NotchEvenDist
+from pyleecan.Classes_pydantic.slot.slot_circ import SlotCirc
 from pyleecan.definitions import DATA_DIR
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 
 
 @pytest.mark.IPMSM

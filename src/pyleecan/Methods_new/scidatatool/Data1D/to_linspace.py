@@ -13,7 +13,7 @@ def to_linspace(self):
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.scidatatool.data_linspace import DataLinspace
+    from ....Classes_pydantic.scidatatool.data_linspace import DataLinspace
 
 
     values = self.values

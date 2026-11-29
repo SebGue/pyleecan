@@ -2,9 +2,9 @@
 
 import sys
 
-from backend_classes.slot.slot_w10 import SlotW10
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.machine.notch_even_dist import NotchEvenDist
+from pyleecan.Classes_pydantic.slot.slot_w10 import SlotW10
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.notch_even_dist import NotchEvenDist
 from pyleecan.classes_common.errors import ParentMissingError
 
 import pytest

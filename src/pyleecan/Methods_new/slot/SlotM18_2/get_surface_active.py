@@ -1,15 +1,15 @@
 import numpy as np
 
-from ....Classes_new.geometry.arc1 import Arc1
-from ....Classes_new.geometry.segment import Segment
-from ....Classes_new.geometry.surf_line import SurfLine
+from ....Classes_pydantic.geometry.arc1 import Arc1
+from ....Classes_pydantic.geometry.segment import Segment
+from ....Classes_pydantic.geometry.surf_line import SurfLine
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.geometry.line import Line
-    from ....Classes_new.machine.notch import Notch
-    from ....Classes_new.geometry.surface import Surface
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.geometry.line import Line
+    from ....Classes_pydantic.machine.notch import Notch
+    from ....Classes_pydantic.geometry.surface import Surface
 
 
 def get_surface_active(self, alpha: float = 0, delta: complex = 0, lam: Lamination | Notch | None = None, lam_label: str | None = None) -> Surface:

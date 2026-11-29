@@ -5,8 +5,8 @@ import itertools
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.simulation import Simulation
-    from ....Classes_new.output.xoutput import XOutput
+    from ....Classes_pydantic.simulation.simulation import Simulation
+    from ....Classes_pydantic.output.xoutput import XOutput
     from logging import Logger
 
 
@@ -27,7 +27,7 @@ def run(self, simu: Simulation | None = None, xoutput: XOutput | None = None) ->
     xoutput = container_or_parent(self, xoutput, "xoutput", depth=2)
 
     # Local import: avoids circular imports
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
     logger = get_logger(self)
 
@@ -179,8 +179,8 @@ def log_step_simu(index: int, nb_simu: int, paramexplorer_list: list, logger: Lo
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.simulation.input_current import InputCurrent
-    from ....Classes_new.simulation.input_voltage import InputVoltage
+    from ....Classes_pydantic.simulation.input_current import InputCurrent
+    from ....Classes_pydantic.simulation.input_voltage import InputVoltage
 
     if layer == 2:
         msg = "    "

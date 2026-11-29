@@ -4,9 +4,9 @@ import numpy as np
 import pytest
 from numpy.random import default_rng
 
-from backend_classes.scidatatool.data_1d import Data1D
-from backend_classes.scidatatool.data_freq import DataFreq
-from backend_classes.scidatatool.norm_ref import NormRef as Norm_ref
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+from pyleecan.Classes_pydantic.scidatatool.norm_ref import NormRef as Norm_ref
 from Tests import TEST_DATA_DIR
 from Tests.New._test_paths import save_validation_path
 

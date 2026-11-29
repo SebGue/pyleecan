@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def comp_R1(self, R1_ref: float | None = None, T_ref: float | None = None, machine: Machine | None = None) -> None:

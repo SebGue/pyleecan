@@ -2,16 +2,16 @@ from typing import Literal
 
 import numpy as np
 
-from ....Classes_new.mesh.element_mat import ElementMat
-from ....Classes_new.mesh.fpgn_seg import FPGNSeg
-from ....Classes_new.mesh.fpgn_tri import FPGNTri
-from ....Classes_new.mesh.mesh import Mesh
-from ....Classes_new.mesh.node_mat import NodeMat
-from ....Classes_new.mesh.ref_line3 import RefLine3
-from ....Classes_new.mesh.ref_quad9 import RefQuad9
-from ....Classes_new.mesh.ref_segment_p1 import RefSegmentP1
-from ....Classes_new.mesh.ref_triangle3 import RefTriangle3
-from ....Classes_new.mesh.scalar_product_l2 import ScalarProductL2
+from ....Classes_pydantic.mesh.element_mat import ElementMat
+from ....Classes_pydantic.mesh.fpgn_seg import FPGNSeg
+from ....Classes_pydantic.mesh.fpgn_tri import FPGNTri
+from ....Classes_pydantic.mesh.mesh import Mesh
+from ....Classes_pydantic.mesh.node_mat import NodeMat
+from ....Classes_pydantic.mesh.ref_line3 import RefLine3
+from ....Classes_pydantic.mesh.ref_quad9 import RefQuad9
+from ....Classes_pydantic.mesh.ref_segment_p1 import RefSegmentP1
+from ....Classes_pydantic.mesh.ref_triangle3 import RefTriangle3
+from ....Classes_pydantic.mesh.scalar_product_l2 import ScalarProductL2
 
 
 def convert(
@@ -41,7 +41,7 @@ def convert(
         new_mesh.node.coordinate *= scale
     elif meshtype == "MeshMat":
         # Avoid circular import
-        from ....Classes_new.mesh.mesh_mat import MeshMat
+        from ....Classes_pydantic.mesh.mesh_mat import MeshMat
 
         new_mesh = MeshMat(dimension=self.dimension)
 

@@ -8,7 +8,7 @@ from pyleecan.Generator.ClassGenerator.New import class_generator
 
 
 def test_field_missing_error_is_written_with_the_shared_errors(tmp_path):
-    class_dir = tmp_path / "Classes_new"
+    class_dir = tmp_path / "Classes_pydantic"
     class_dir.mkdir()
     (tmp_path / class_generator.COMMON_PACKAGE).mkdir()
     class_generator._write_shared_errors(str(class_dir), {})
@@ -21,8 +21,8 @@ def test_field_missing_error_is_written_with_the_shared_errors(tmp_path):
 
 def test_field_missing_error_raised_by_a_method():
     from pyleecan.classes_common.errors import FieldMissingError
-    from pyleecan.Classes_new.force.force_mt import ForceMT
-    from pyleecan.Classes_new.output.output import Output
+    from pyleecan.Classes_pydantic.force.force_mt import ForceMT
+    from pyleecan.Classes_pydantic.output.output import Output
 
     output = Output()
     assert output.force.AGSF is None

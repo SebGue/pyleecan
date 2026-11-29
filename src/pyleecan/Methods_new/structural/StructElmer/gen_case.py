@@ -2,14 +2,14 @@ from ....classes_common.parents import container_or_parent
 import os
 import numpy as np
 
-from ....Classes_new.elmer.section import Section
-from ....Classes_new.elmer.solver_input_file import SolverInputFile
+from ....Classes_pydantic.elmer.section import Section
+from ....Classes_pydantic.elmer.solver_input_file import SolverInputFile
 from ...elmer.Section import File, Variable, MATC
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.material.material import Material
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.material.material import Material
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 # constants

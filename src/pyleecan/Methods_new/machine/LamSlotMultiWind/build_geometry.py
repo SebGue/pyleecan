@@ -1,12 +1,12 @@
 import numpy as np
 
-from ....Classes_new.machine.winding import Winding
+from ....Classes_pydantic.machine.winding import Winding
 from ....classes_common.errors import NotImplementedYetError
-from ....Classes_new.machine.lam_slot import LamSlot
+from ....Classes_pydantic.machine.lam_slot import LamSlot
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def build_geometry(self, sym=1, alpha: float = 0, delta: complex = 0, is_circular_radius: bool = False, machine: Machine | None = None) -> list:

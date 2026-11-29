@@ -1,11 +1,11 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 
-from ....Functions_new.SciDataTool.Plot.plot_2d import plot_2D
+from ....Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def plot_losses(self, N0_array: np.ndarray | None = None, save_path: str | None = None, is_show_fig: bool = True, output: Output | None = None) -> None:

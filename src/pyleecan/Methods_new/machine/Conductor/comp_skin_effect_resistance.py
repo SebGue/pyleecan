@@ -3,8 +3,8 @@ import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.machine.winding import Winding
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.winding import Winding
 
 
 def comp_skin_effect_resistance(self, freq: float | np.ndarray, T_op: float = 20, T_ref: float = 20, b: float | None = None, zt: int | None = None, winding: Winding | None = None, lam: Lamination | None = None) -> float:

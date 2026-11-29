@@ -7,12 +7,12 @@ from numpy import pi
 import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
-from backend_classes.material.material import Material
-from backend_gui.Dialog.DMatLib.DMatLib import MACH_KEY, LIB_KEY
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.GUI_pydantic.Dialog.DMatLib.DMatLib import MACH_KEY, LIB_KEY
 from Tests.New.GUI import gui_option  # Set unit as [m]
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.slot.slot_w13 import SlotW13
-from backend_gui.Dialog.DMachineSetup.SWSlot.PWSlot13.PWSlot13 import PWSlot13
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.slot.slot_w13 import SlotW13
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot13.PWSlot13 import PWSlot13
 
 
 class TestPWSlot13(object):

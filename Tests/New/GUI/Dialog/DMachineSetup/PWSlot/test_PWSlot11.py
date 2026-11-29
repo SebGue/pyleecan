@@ -4,11 +4,11 @@ from numpy import pi
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.material.material import Material
-from backend_classes.slot.slot_w11 import SlotW11
-from backend_gui.Dialog.DMachineSetup.SWSlot.PWSlot11.PWSlot11 import PWSlot11
-from backend_gui.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.Classes_pydantic.slot.slot_w11 import SlotW11
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SWSlot.PWSlot11.PWSlot11 import PWSlot11
+from pyleecan.GUI_pydantic.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
 
 
 class TestPWSlot11:

@@ -1,11 +1,11 @@
 from ....classes_common.parents import container_or_parent
 from ....classes_common.errors import FieldMissingError
 from ...simulation.Input import InputError
-from ....Classes_new.output.out_struct import OutStruct
+from ....Classes_pydantic.output.out_struct import OutStruct
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def comp_axes(self, output: Output | None = None) -> None:

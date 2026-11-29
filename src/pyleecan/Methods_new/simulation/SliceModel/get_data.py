@@ -1,11 +1,11 @@
 import numpy as np
 
-from ....Classes_new.scidatatool.data_pattern import DataPattern
-from ....Classes_new.scidatatool.norm_ref import NormRef as Norm_ref
+from ....Classes_pydantic.scidatatool.data_pattern import DataPattern
+from ....Classes_pydantic.scidatatool.norm_ref import NormRef as Norm_ref
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.normalization import Normalization
+    from ....Classes_pydantic.scidatatool.normalization import Normalization
 
 
 def get_data(self) -> DataPattern:

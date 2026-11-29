@@ -4,15 +4,15 @@ import numpy as np
 import pytest
 from numpy.testing import assert_almost_equal, assert_array_less
 
-from backend_classes.electrical.eec_pmsm import EEC_PMSM
-from backend_classes.electrical.electrical import Electrical
-from backend_classes.import_data.import_gen_pwm import ImportGenPWM
-from backend_classes.simulation.input_voltage import InputVoltage
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.electrical.eec_pmsm import EEC_PMSM
+from pyleecan.Classes_pydantic.electrical.electrical import Electrical
+from pyleecan.Classes_pydantic.import_data.import_gen_pwm import ImportGenPWM
+from pyleecan.Classes_pydantic.simulation.input_voltage import InputVoltage
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
-from backend_functions.load import load
-from backend_functions.SciDataTool.Plot.plot_2d import plot_2D
+from pyleecan.Functions_pydantic.load import load
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
 
 is_show_fig = False
 

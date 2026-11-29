@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-from backend_classes.slot.slot_w27 import SlotW27
+from pyleecan.Classes_pydantic.slot.slot_w27 import SlotW27
 from numpy import ndarray, arcsin, exp
-from backend_classes.machine.lam_slot import LamSlot
-from backend_classes.geometry.segment import Segment
-from backend_classes.slot.slot import Slot
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.slot.slot import Slot
 from pyleecan.classes_common.errors import S27_W03CheckError
 
 # For AlmostEqual

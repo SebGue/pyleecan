@@ -1,10 +1,10 @@
 import numpy as np
-from ....Classes_new.scidatatool.data_freq import DataFreq
-from ....Classes_new.scidatatool.data_nd import DataND
-from ....Classes_new.scidatatool.data_time import DataTime
-from ....Classes_new.scidatatool.vector_field import VectorField
+from ....Classes_pydantic.scidatatool.data_freq import DataFreq
+from ....Classes_pydantic.scidatatool.data_nd import DataND
+from ....Classes_pydantic.scidatatool.data_time import DataTime
+from ....Classes_pydantic.scidatatool.vector_field import VectorField
 
-from ....Classes_new.mesh.solution_vector import SolutionVector
+from ....Classes_pydantic.mesh.solution_vector import SolutionVector
 
 
 @staticmethod

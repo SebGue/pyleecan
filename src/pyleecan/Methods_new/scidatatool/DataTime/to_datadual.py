@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data_freq import DataFreq
+    from ....Classes_pydantic.scidatatool.data_freq import DataFreq
 
 
 def to_datadual(self, datafreq: DataFreq | None = None):
@@ -18,7 +18,7 @@ def to_datadual(self, datafreq: DataFreq | None = None):
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.scidatatool.data_dual import DataDual
+    from ....Classes_pydantic.scidatatool.data_dual import DataDual
 
 
     # Fill DataDual object with time/space data

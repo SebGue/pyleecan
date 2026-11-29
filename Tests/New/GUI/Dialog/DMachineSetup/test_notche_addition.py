@@ -9,18 +9,18 @@ import logging
 from numpy import pi
 from numpy.testing import assert_almost_equal
 import matplotlib.pyplot as plt
-from backend_classes.slot.slot_m10 import SlotM10
-from backend_classes.slot.slot_m11 import SlotM11
-from backend_classes.slot.slot_circ import SlotCirc
+from pyleecan.Classes_pydantic.slot.slot_m10 import SlotM10
+from pyleecan.Classes_pydantic.slot.slot_m11 import SlotM11
+from pyleecan.Classes_pydantic.slot.slot_circ import SlotCirc
 from pyleecan.definitions import DATA_DIR
-from backend_functions.load import load_matlib, load
-from backend_gui.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
-from backend_gui.Dialog.DMachineSetup.DNotchTab.DNotchTab import DNotchTab
-from backend_gui.Dialog.DMachineSetup.DNotchTab.WNotch.WNotch import WNotch
-from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10
-from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11 import PMSlot11
-from backend_gui.Dialog.DMachineSetup.SMSlot.WSlotCirc.WSlotCirc import WSlotCirc
-from backend_gui.Dialog.DMachineSetup.SLamShape.SLamShape import SLamShape
+from pyleecan.Functions_pydantic.load import load_matlib, load
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DNotchTab.DNotchTab import DNotchTab
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DNotchTab.WNotch.WNotch import WNotch
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11 import PMSlot11
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.WSlotCirc.WSlotCirc import WSlotCirc
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SLamShape.SLamShape import SLamShape
 from Tests.New._test_paths import save_gui_path as save_path
 
 matlib_path = join(DATA_DIR, "Material")

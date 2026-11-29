@@ -1,5 +1,5 @@
-from ....Classes_new.machine.cond_type21 import CondType21
-from ....Classes_new.machine.lam_squirrel_cage import LamSquirrelCage
+from ....Classes_pydantic.machine.cond_type21 import CondType21
+from ....Classes_pydantic.machine.lam_squirrel_cage import LamSquirrelCage
 
 
 def check(self) -> None:

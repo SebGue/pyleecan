@@ -1,4 +1,4 @@
-from .....Classes_new.machine.machine_wrsm import MachineWRSM
+from .....Classes_pydantic.machine.machine_wrsm import MachineWRSM
 
 
 def select_winding_rules(self, is_stator: bool) -> None:

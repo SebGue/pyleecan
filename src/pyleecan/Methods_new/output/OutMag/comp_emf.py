@@ -2,7 +2,7 @@ from ....classes_common.parents import container_or_parent
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def comp_emf(self, output: Output | None = None) -> None:

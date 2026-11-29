@@ -1,9 +1,9 @@
-from ....Classes_new.scidatatool.norm_vector import NormVector as Norm_vector
+from ....Classes_pydantic.scidatatool.norm_vector import NormVector as Norm_vector
 from ....classes_common.errors import AxisError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data_1d import Data1D
+    from ....Classes_pydantic.scidatatool.data_1d import Data1D
 
 
 def get_axis_periodic(self, Nper: int, is_aper: bool = False) -> Data1D:

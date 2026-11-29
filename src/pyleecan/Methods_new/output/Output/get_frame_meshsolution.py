@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.mesh.mesh_solution import MeshSolution
+    from ....Classes_pydantic.mesh.mesh_solution import MeshSolution
 
 
 def get_frame_meshsolution(self, group: str, loss_name: str = "losses") -> tuple[MeshSolution, str]:

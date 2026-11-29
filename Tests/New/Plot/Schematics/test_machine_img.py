@@ -1,12 +1,12 @@
 import pytest
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 
 from Tests.New._test_paths import save_plot_path as save_path
 from pyleecan.definitions import DATA_DIR
 from os.path import join, isdir, isfile
 from os import makedirs, remove
 import matplotlib.pyplot as plt
-from backend_functions.utils.init_fig import init_fig
+from pyleecan.Functions_pydantic.utils.init_fig import init_fig
 
 
 SCHEMATICS_PATH = join(save_path, "Schematics")

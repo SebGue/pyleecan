@@ -1,11 +1,11 @@
 from ....classes_common.parents import container_or_parent
-from ....Functions_new.utils.labels import KEY_LAB, YSNR_LAB, YSNL_LAB
+from ....Functions_pydantic.utils.labels import KEY_LAB, YSNR_LAB, YSNL_LAB
 
 import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def build_geometry_key(self, index: int = 0, sym: int = 1, alpha: float = 0, delta: complex = 0, lam: Lamination | None = None, lam_label: str | None = None) -> list:
@@ -36,7 +36,7 @@ def build_geometry_key(self, index: int = 0, sym: int = 1, alpha: float = 0, del
 
     """
 
-    from ....Classes_new.slot.hole import Hole
+    from ....Classes_pydantic.slot.hole import Hole
     surf_list = list()
 
     # The notch shape gets the lamination of the notch as its container: the

@@ -2,22 +2,22 @@ from ....classes_common.errors import FieldMissingError
 from ....classes_common.parents import container_or_parent
 from ....classes_common.logger_context import get_logger
 import numpy as np
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Classes_new.scidatatool.data_freq import DataFreq
-from ....Classes_new.scidatatool.data_time import DataTime
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_freq import DataFreq
+from ....Classes_pydantic.scidatatool.data_time import DataTime
 
-from ....Classes_new.loss.loss_model_bertotti import LossModelBertotti
-from ....Classes_new.loss.loss_model_joule import LossModelJoule
-from ....Classes_new.loss.loss_model_magnet import LossModelMagnet
-from ....Classes_new.loss.loss_model_proximity import LossModelProximity
-from ....Classes_new.loss.loss_model_steinmetz import LossModelSteinmetz
-from ....Classes_new.loss.loss_model_windage_pyrhonen import LossModelWindagePyrhonen
-from ....Classes_new.output.out_loss_model import OutLossModel
+from ....Classes_pydantic.loss.loss_model_bertotti import LossModelBertotti
+from ....Classes_pydantic.loss.loss_model_joule import LossModelJoule
+from ....Classes_pydantic.loss.loss_model_magnet import LossModelMagnet
+from ....Classes_pydantic.loss.loss_model_proximity import LossModelProximity
+from ....Classes_pydantic.loss.loss_model_steinmetz import LossModelSteinmetz
+from ....Classes_pydantic.loss.loss_model_windage_pyrhonen import LossModelWindagePyrhonen
+from ....Classes_pydantic.output.out_loss_model import OutLossModel
 from ...simulation.Input import InputError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def run(self, output: Output | None = None) -> None:

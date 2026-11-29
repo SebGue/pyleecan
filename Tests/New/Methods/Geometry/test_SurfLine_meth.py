@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 import pytest
 from mock import MagicMock
-from backend_classes.geometry.arc1 import Arc1
-from backend_classes.geometry.arc2 import Arc2
-from backend_classes.geometry.segment import Segment
-from backend_classes.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.arc2 import Arc2
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
 from numpy import pi
 
 

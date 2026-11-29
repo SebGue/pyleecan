@@ -14,9 +14,9 @@ import pytest
 from pyleecan.classes_common.parents import ContainerFallbackWarning
 from pyleecan.definitions import DATA_DIR
 
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.slot.slot_w10 import SlotW10
-from backend_functions.load import load
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.slot.slot_w10 import SlotW10
+from pyleecan.Functions_pydantic.load import load
 
 
 def _lamination():

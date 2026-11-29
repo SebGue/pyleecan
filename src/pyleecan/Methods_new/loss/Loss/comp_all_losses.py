@@ -2,12 +2,12 @@ from ....classes_common.parents import container_or_parent
 from ....classes_common.errors import FieldMissingError
 import numpy as np
 
-from ....Classes_new.output.out_loss_model import OutLossModel
+from ....Classes_pydantic.output.out_loss_model import OutLossModel
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.mesh.mesh_solution import MeshSolution
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.mesh.mesh_solution import MeshSolution
+    from ....Classes_pydantic.output.output import Output
 
 
 def comp_all_losses(

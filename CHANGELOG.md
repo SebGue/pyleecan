@@ -214,6 +214,8 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Changed
 
+- Dataclass backend removed (Phase 2): `Classes_new`, `Functions_new`, `GUI_new`,
+  the `dacite` dependency and the `--backend` option of the tests.
 - Vendored code (smoot, SWAT-EM) in `pyleecan._vendor`, one self-contained
   copy for the class and function parts; the new classes no longer load the
   legacy `Functions` through it.
@@ -326,6 +328,8 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Fixed
 
+- Loading an object saved in folder mode (`save(..., is_folder=True)`) with the
+  pydantic classes: the files are read in the folder of the loaded object.
 - **`HoleMLSRPM` magnet totals**: `comp_surface_magnets`,
   `comp_volume_magnets` and `comp_mass_magnets` (from `HoleMag`) called a
   `comp_surface_magnet_id` that `HoleMLSRPM` did not define
@@ -493,7 +497,8 @@ Phase 1 progress (see [phase1_benchmark.md](docs/v2/phase1_benchmark.md)):
 | 18. Backend comparison (benchmark) | done (2026-11-28: pydantic kept for Phase 2) |
 
 Phase 2 progress (branch `release_v2`): parent links removed from the pydantic
-classes, benchmark acceptance met; next, the deletion of the dataclass backend.
+classes, benchmark acceptance met, dataclass backend deleted; next, absolute
+imports.
 
-Class tests (`Tests/New/Classes`, 2026-11-29): 2865 passed with each backend.
-Cross tests (`Tests/New/Cross`): 2321 passed.
+Class tests (`Tests/New/Classes`, 2026-11-29) and cross tests with legacy
+(`Tests/New/Cross`): 4324 passed.

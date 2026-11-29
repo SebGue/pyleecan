@@ -71,7 +71,7 @@ def plot_contour(
 
     # Init figure
     # Local import: circular import with the class module
-    from ....Functions_new.Plot.Pyvista.pv_plotter_pyleecan import pv_plotter_pyleecan
+    from ....Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import pv_plotter_pyleecan
 
     if pv_plotter is None:
         if title != "" and win_title == "":

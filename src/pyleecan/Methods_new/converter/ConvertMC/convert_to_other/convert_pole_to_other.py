@@ -1,7 +1,7 @@
 from .....classes_common.logger_context import get_logger
-from .....Classes_new.slot.slot_w61 import SlotW61
-from .....Classes_new.slot.slot_w62 import SlotW62
-from .....Classes_new.slot.slot_w29 import SlotW29
+from .....Classes_pydantic.slot.slot_w61 import SlotW61
+from .....Classes_pydantic.slot.slot_w62 import SlotW62
+from .....Classes_pydantic.slot.slot_w29 import SlotW29
 
 
 def convert_pole_to_other(self) -> None:

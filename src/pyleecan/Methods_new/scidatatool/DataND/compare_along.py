@@ -1,4 +1,4 @@
-from ....Functions_new.SciDataTool.interpolations import get_common_base, get_interpolation
+from ....Functions_pydantic.SciDataTool.interpolations import get_common_base, get_interpolation
 
 
 def compare_along(self, *args, data_list: list = [], unit: str = "SI", is_norm: bool = False):

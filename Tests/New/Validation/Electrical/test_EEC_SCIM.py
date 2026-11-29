@@ -5,12 +5,12 @@ import numpy as np
 import pytest
 from numpy.testing import assert_almost_equal
 
-from backend_classes.electrical.eec_scim import EEC_SCIM
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.electrical.eec_scim import EEC_SCIM
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
 from pyleecan.definitions import DATA_DIR
-from backend_functions.load import load
-from backend_functions.SciDataTool.Plot.plot_2d import plot_2D
+from pyleecan.Functions_pydantic.load import load
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
 
 is_show_fig = False
 

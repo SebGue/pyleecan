@@ -2,7 +2,7 @@ import copy
 
 import numpy as np
 
-from ....Classes_new.mesh.element_mat import ElementMat
+from ....Classes_pydantic.mesh.element_mat import ElementMat
 
 
 def renum(self) -> None:

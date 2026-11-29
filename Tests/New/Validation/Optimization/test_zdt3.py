@@ -5,26 +5,26 @@ Test Pyleecan optimization module using Zitzler–Deb–Thiele's function N. 3
 """
 from os.path import join
 import pytest
-from backend_classes.simulation.op_slip import OPslip
+from pyleecan.Classes_pydantic.simulation.op_slip import OPslip
 from pyleecan.definitions import PACKAGE_NAME
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.output.output import Output
-from backend_classes.optimization.opti_design_var_interval import OptiDesignVarInterval
-from backend_classes.optimization.opti_objective import OptiObjective
-from backend_classes.optimization.opti_constraint import OptiConstraint
-from backend_classes.optimization.opti_problem import OptiProblem
-from backend_classes.import_data.import_matrix_val import ImportMatrixVal
-from backend_classes.import_data.import_gen_vect_lin import ImportGenVectLin
-from backend_classes.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.output.output import Output
+from pyleecan.Classes_pydantic.optimization.opti_design_var_interval import OptiDesignVarInterval
+from pyleecan.Classes_pydantic.optimization.opti_objective import OptiObjective
+from pyleecan.Classes_pydantic.optimization.opti_constraint import OptiConstraint
+from pyleecan.Classes_pydantic.optimization.opti_problem import OptiProblem
+from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.Classes_pydantic.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.Classes_pydantic.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
 from Tests.New._test_paths import save_validation_path as save_path
 import matplotlib.pyplot as plt
 import matplotlib.image as img
 import numpy as np
 import random
 
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 from pyleecan.definitions import DATA_DIR, TEST_DIR
 
 

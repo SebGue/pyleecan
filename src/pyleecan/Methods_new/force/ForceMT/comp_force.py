@@ -3,8 +3,8 @@ import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data import Data
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.scidatatool.data import Data
+    from ....Classes_pydantic.output.output import Output
 
 
 def comp_force(self, output: Output, axes_dict: dict[str, Data]) -> dict:

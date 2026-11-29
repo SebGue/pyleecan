@@ -1,4 +1,4 @@
-from ....Classes_new.output.output import Output
+from ....Classes_pydantic.output.output import Output
 from deap import base, creator, tools
 
 

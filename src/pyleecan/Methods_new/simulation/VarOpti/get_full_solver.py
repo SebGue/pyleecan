@@ -1,10 +1,10 @@
 from typing import TYPE_CHECKING
 from ....classes_common.parents import container_or_parent
-from ....Classes_new.optimization.opti_problem import OptiProblem
+from ....Classes_pydantic.optimization.opti_problem import OptiProblem
 
 
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def get_full_solver(self, simu: Simulation | None = None):

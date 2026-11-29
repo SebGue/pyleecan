@@ -4,15 +4,15 @@ from os.path import join
 import pytest
 from numpy import array, ones, pi, sqrt, zeros
 
-from backend_classes.simulation.data_keeper import DataKeeper
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.simulation.var_load_current import VarLoadCurrent
+from pyleecan.Classes_pydantic.simulation.data_keeper import DataKeeper
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR, config_dict
-from backend_functions.load import load
-from backend_functions.SciDataTool.Plot.plot_2d import plot_2D
+from pyleecan.Functions_pydantic.load import load
+from pyleecan.Functions_pydantic.SciDataTool.Plot.plot_2d import plot_2D
 from Tests.New._test_paths import save_validation_path as save_path
 
 

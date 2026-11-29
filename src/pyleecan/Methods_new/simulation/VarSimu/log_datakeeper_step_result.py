@@ -5,12 +5,12 @@ import numpy as np
 
 
 
-from ....Classes_new.scidatatool.data import Data
-from ....Classes_new.scidatatool.vector_field import VectorField
+from ....Classes_pydantic.scidatatool.data import Data
+from ....Classes_pydantic.scidatatool.vector_field import VectorField
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 @staticmethod

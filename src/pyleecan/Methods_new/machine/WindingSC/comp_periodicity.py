@@ -1,5 +1,5 @@
 from ....classes_common.parents import container_or_parent
-from ....Classes_new.machine.lamination import Lamination
+from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def comp_periodicity(self, lam: Lamination | None = None) -> tuple[int | None, bool]:

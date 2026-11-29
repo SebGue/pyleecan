@@ -2,7 +2,7 @@ import imageio
 import matplotlib.pyplot as plt
 import numpy as np
 
-from ....Functions_new.SciDataTool.Plot import PARAM_3D, fft_dict, ifft_dict
+from ....Functions_pydantic.SciDataTool.Plot import PARAM_3D, fft_dict, ifft_dict
 
 
 def plot_2D_Data_Animated(
@@ -20,7 +20,7 @@ def plot_2D_Data_Animated(
         frames displayed per second
     """
     # Local import: avoids circular imports
-    from ....Classes_new.scidatatool.data_pattern import DataPattern
+    from ....Classes_pydantic.scidatatool.data_pattern import DataPattern
 
 
     # Making sure that we have the right argument for a plot2D

@@ -14,7 +14,7 @@ import pytest
 from pyleecan.classes_common.parents import ContainerFallbackWarning
 from pyleecan.definitions import DATA_DIR
 
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 
 NOTCH_MACHINES = ["Tesla_model_3", "SPMSM_LamSlotMultiWind"]
 

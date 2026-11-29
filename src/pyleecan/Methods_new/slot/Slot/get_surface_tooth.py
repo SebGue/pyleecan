@@ -1,16 +1,16 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 
-from ....Classes_new.geometry.arc1 import Arc1
-from ....Classes_new.geometry.segment import Segment
-from ....Classes_new.geometry.surf_line import SurfLine
+from ....Classes_pydantic.geometry.arc1 import Arc1
+from ....Classes_pydantic.geometry.segment import Segment
+from ....Classes_pydantic.geometry.surf_line import SurfLine
 from ....classes_common.errors import ParentMissingError
-from ....Functions_new.utils.labels import BOUNDARY_PROP_LAB, YSR_LAB, YSL_LAB, YOKE_LAB, NO_LAM_LAB, TOOTH_LAB
+from ....Functions_pydantic.utils.labels import BOUNDARY_PROP_LAB, YSR_LAB, YSL_LAB, YOKE_LAB, NO_LAM_LAB, TOOTH_LAB
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.geometry.line import Line
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.geometry.line import Line
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def get_surface_tooth(self, lam: Lamination | None = None, lam_label: str | None = None) -> SurfLine:

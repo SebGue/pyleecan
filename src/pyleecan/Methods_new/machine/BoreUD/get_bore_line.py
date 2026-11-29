@@ -1,11 +1,11 @@
-from ....Functions_new.utils.geometry import comp_flower_arc
-from ....Classes_new.geometry.arc1 import Arc1
+from ....Functions_pydantic.utils.geometry import comp_flower_arc
+from ....Classes_pydantic.geometry.arc1 import Arc1
 from ....classes_common.errors import ParentMissingError
 import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def get_bore_line(self, label=None, lam: Lamination | None = None) -> list:

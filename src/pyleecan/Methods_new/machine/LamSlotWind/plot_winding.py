@@ -4,11 +4,11 @@ import matplotlib.pyplot as plt
 from matplotlib.pyplot import plot, subplots
 import numpy as np
 
-from ....Functions_new.Winding.gen_phase_list import gen_color, gen_name
+from ....Functions_pydantic.Winding.gen_phase_list import gen_color, gen_name
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def plot_winding(

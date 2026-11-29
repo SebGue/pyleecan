@@ -3,8 +3,8 @@
 import pytest
 from os.path import join
 
-from backend_classes.machine.frame_bar import FrameBar
-from backend_functions.load import load
+from pyleecan.Classes_pydantic.machine.frame_bar import FrameBar
+from pyleecan.Functions_pydantic.load import load
 from pyleecan.definitions import DATA_DIR
 from Tests.New._test_paths import save_plot_path as save_path
 

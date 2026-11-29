@@ -1,4 +1,4 @@
-from ....Classes_new.machine.machine import Machine
+from ....Classes_pydantic.machine.machine import Machine
 
 
 def comp_desc_dict(self) -> list:

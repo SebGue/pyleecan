@@ -1,4 +1,4 @@
-from .....Classes_new.machine.skew import Skew
+from .....Classes_pydantic.machine.skew import Skew
 
 
 def convert_skew_to_other(self) -> None:

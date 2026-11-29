@@ -8,16 +8,16 @@ from Tests.New._test_paths import save_validation_path as save_path
 from numpy import exp, sqrt, pi, max as np_max
 from numpy.testing import assert_array_almost_equal
 
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.machine.lam_hole_ns import LamHoleNS
-from backend_classes.machine.notch_even_dist import NotchEvenDist
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.force.force_mt import ForceMT
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.machine.lam_hole_ns import LamHoleNS
+from pyleecan.Classes_pydantic.machine.notch_even_dist import NotchEvenDist
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.force.force_mt import ForceMT
 
-from backend_functions.load import load
-from backend_functions.Plot import dict_2D
+from pyleecan.Functions_pydantic.load import load
+from pyleecan.Functions_pydantic.Plot import dict_2D
 
 from pyleecan.definitions import DATA_DIR
 

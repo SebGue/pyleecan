@@ -34,9 +34,6 @@ from pyleecan.Generator.ClassGenerator.New.generate_gui_new import generate_gui
 from pyleecan.Generator.ClassGenerator.New.generate_methods_new import (
     generate_methods,
 )
-from pyleecan.Generator.ClassGenerator.New.generate_test_new_classes import (
-    generate_tests,
-)
 from pyleecan.Generator.ClassGenerator.New.worker_pool import (
     run_tasks,
     shutdown_pool,
@@ -45,25 +42,14 @@ from pyleecan.Generator.ClassGenerator.New.worker_pool import (
 from pyleecan.Generator.ClassGenerator.New.moved_functions import add_moved_methods
 from pyleecan.Generator.read_fct import read_all
 
-PACKAGE_INIT = '''"""Experimental Pyleecan classes based on {kind}.
+PACKAGE_INIT = '''"""Experimental Pyleecan classes based on pydantic models.
 
 Use ``{package}._class_info.ClassInfo().get_dict()`` to get the class
 information (built from the classes themselves).
 """
 '''
 
-PACKAGE_INIT_KINDS = {
-    "dataclass": "stdlib dataclasses (+ dacite)",
-    "pydantic": "pydantic models",
-}
-
 BACKEND_SUPPORT_MODULES = {
-    "dataclass": (
-        "_pyleecan_class.py",
-        "_legacy_class.py",
-        "_import.py",
-        "_class_info.py",
-    ),
     "pydantic": (
         "_pyleecan_model.py",
         "_legacy_model.py",
@@ -112,18 +98,18 @@ def generate_code(
     class_list=None,
     max_workers=None,
     import_style="absolute",
-    backend="dataclass",
+    backend="pydantic",
     prepared_methods=None,
 ):
     """Generate the classes of a backend without modifying legacy outputs.
 
-    backend "dataclass" writes Classes_new, "pydantic" writes Classes_pydantic.
+    backend "pydantic" writes Classes_pydantic.
 
     The initializer, class dictionary, parent mapping, and shared exceptions
     are generated from the full CSV dictionary and legacy Functions tree even
     during partial generation.
     A full run is required when upgrading from the old two-argument import
-    helper. Generate Functions_new before importing the generated classes.
+    helper.
     Class-valued fields with an empty CSV default construct the declared class;
     explicitly supplied None is preserved and -1 constructs the class.
 
@@ -142,10 +128,10 @@ def generate_code(
     import_style : str, optional
         "relative" or "absolute" imports from the generated package in class files.
     backend : str, optional
-        "dataclass" (Classes_new) or "pydantic" (Classes_pydantic)
+        "pydantic" (Classes_pydantic)
     prepared_methods : dict, optional
-        Prepared class methods, shared by the generations of a run (both
-        backends): filled by the first generation, reused by the next ones
+        Prepared class methods, shared by the generations of a run:
+        filled by the first generation, reused by the next ones
         (see class_generator._shared_error_definitions). Only valid while the
         method sources (Methods_new, Methods) are unchanged.
 
@@ -302,9 +288,7 @@ def _write_experimental_bookkeeping(class_dir, gen_dict, backend):
     """Write the experimental package API and full generated metadata."""
     with open(join(class_dir, "__init__.py"), "w", encoding="utf-8") as init_file:
         init_file.write(
-            PACKAGE_INIT.format(
-                kind=PACKAGE_INIT_KINDS[backend], package=backend_package(backend)
-            )
+            PACKAGE_INIT.format(package=backend_package(backend))
         )
     _write_parent_types(class_dir, gen_dict)
     # _import.py is hand-written: the module of a class is derived from its
@@ -493,7 +477,7 @@ def _generate_classes(
     max_workers,
     import_style="absolute",
     shared_error_definitions=None,
-    backend="dataclass",
+    backend="pydantic",
     prepared_methods=None,
 ):
     """Generate the classes (in parallel, worker_pool), then format them."""
@@ -540,25 +524,24 @@ def run_generate_classes(
     class_list=None,
     max_workers=None,
     import_style="absolute",
-    backend="dataclass",
+    backend="pydantic",
     prepared_methods=None,
 ):
     """Generate the experimental classes of a backend.
 
-    backend "dataclass" writes ``Classes_new``, "pydantic" writes
-    ``Classes_pydantic`` (see class_generator.BACKENDS).
+    backend "pydantic" writes ``Classes_pydantic`` (class_generator.BACKENDS).
 
-    Experimental generation writes only selected modules in ``Classes_new``
+    Experimental generation writes only selected modules in ``Classes_pydantic``
     with snake_case names and does not rewrite CSVs or legacy bookkeeping.
     It also writes an initializer, the full ``classes_common/parent_types.py``
     mapping and shared ``classes_common/errors.py`` definitions, even for
     partial generation. Existing
     classes need a full regeneration to use the shared exceptions.
     The class information is no longer written: it is rebuilt from the
-    dataclasses by ``Classes_new._class_info.ClassInfo``.
+    classes by ``Classes_pydantic._class_info.ClassInfo``.
     The experimental normalization classes use names such as ``NormVector``;
     their legacy names remain accepted when loading serialized data.
-    Dataclasses are formatted by the class generator. ``import_style`` selects "absolute"
+    Classes are formatted by the class generator. ``import_style`` selects "absolute"
     (the default) or "relative" imports in generated class files.
     """
 
@@ -586,21 +569,12 @@ if __name__ == "__main__":
     # Methods_new from the legacy Methods (read by the class generator)
     generate_methods()
 
-    # To generate all classes, for each backend (the class methods are
-    # prepared once, for both backends)
-    prepared_methods = {}
-    for backend in ("dataclass", "pydantic"):
-        run_generate_classes(
-            max_workers=cpu_count(),
-            import_style="relative",
-            backend=backend,
-            prepared_methods=prepared_methods,
-        )
+    # To generate all classes
+    run_generate_classes(max_workers=cpu_count(), import_style="relative")
 
     # The functions are frozen (Functions_pydantic hand-written, Phase 2)
     generate_gui()  # Gen_ modules of GUI_pydantic (hand-written otherwise)
 
-    generate_tests()
     shutdown_pool()  # Workers of the class generation
 
     # list_csv = [

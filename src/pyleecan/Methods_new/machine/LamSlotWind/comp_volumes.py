@@ -1,4 +1,4 @@
-from ....Classes_new.machine.lam_slot import LamSlot
+from ....Classes_pydantic.machine.lam_slot import LamSlot
 
 
 def comp_volumes(self) -> dict:

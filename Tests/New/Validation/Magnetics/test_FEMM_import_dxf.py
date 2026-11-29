@@ -2,16 +2,16 @@ from os.path import join
 import matplotlib.pyplot as plt
 from Tests.New._test_paths import save_validation_path as save_path
 from Tests import TEST_DATA_DIR
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
 
-from backend_classes.simulation.dxf_import import DXFImport
-from backend_classes.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.simulation.dxf_import import DXFImport
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
 
-from backend_classes.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
 import pytest
-from backend_functions.load import load
-from backend_functions.Plot import dict_2D
+from pyleecan.Functions_pydantic.load import load
+from pyleecan.Functions_pydantic.Plot import dict_2D
 from pyleecan.definitions import DATA_DIR
 
 

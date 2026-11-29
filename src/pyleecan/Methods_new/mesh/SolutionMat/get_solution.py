@@ -3,7 +3,7 @@ import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.mesh.solution_mat import SolutionMat
+    from ....Classes_pydantic.mesh.solution_mat import SolutionMat
 
 
 def get_solution(self, indice=None) -> SolutionMat:

@@ -5,13 +5,13 @@ from numpy import pi
 
 import pytest
 
-from backend_classes.machine.lam_hole import LamHole
-from backend_classes.slot.hole import Hole
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.machine.machine_ipmsm import MachineIPMSM
-from backend_classes.machine.magnet import Magnet
-from backend_classes.machine.shaft import Shaft
-from backend_classes.slot.hole_m58 import HoleM58
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.slot.hole import Hole
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.Classes_pydantic.machine.magnet import Magnet
+from pyleecan.Classes_pydantic.machine.shaft import Shaft
+from pyleecan.Classes_pydantic.slot.hole_m58 import HoleM58
 
 HoleM58_test = list()
 

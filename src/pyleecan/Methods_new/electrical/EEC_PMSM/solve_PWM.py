@@ -2,13 +2,13 @@ from ....classes_common.errors import FieldMissingError
 from ....classes_common.logger_context import get_logger
 import numpy as np
 
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Classes_new.scidatatool.data_freq import DataFreq
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_freq import DataFreq
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.normalization import Normalization
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.scidatatool.normalization import Normalization
+    from ....Classes_pydantic.output.output import Output
 
 
 def solve_PWM(self, output: Output, is_dqh_freq: bool = False, is_skin_effect_inductance: bool = False) -> DataFreq:

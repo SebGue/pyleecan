@@ -2,7 +2,7 @@
 
 import pytest
 
-from pyleecan.Classes_new.output.lut_dq import LUTdq
+from pyleecan.Classes_pydantic.output.lut_dq import LUTdq
 
 
 def test_comp_mtpa_warns():

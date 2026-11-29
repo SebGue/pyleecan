@@ -5,7 +5,7 @@ from .comp_coeff import comp_loss_val
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.material.material import Material
+    from ....Classes_pydantic.material.material import Material
 
 
 def plot_fitting(self, material: Material, is_show_fig: bool = True) -> None:

@@ -1,13 +1,13 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 
-from ....Classes_new.machine.lam_hole import LamHole
-from ....Classes_new.machine.lam_slot_mag import LamSlotMag
+from ....Classes_pydantic.machine.lam_hole import LamHole
+from ....Classes_pydantic.machine.lam_slot_mag import LamSlotMag
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.loss.loss import Loss
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.loss.loss import Loss
+    from ....Classes_pydantic.output.output import Output
 
 
 def comp_loss_freq(self, loss: Loss | None = None, output: Output | None = None) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:

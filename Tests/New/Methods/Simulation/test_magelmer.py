@@ -4,15 +4,15 @@ from os.path import isdir, join
 import pytest
 from numpy import array, cos, linspace, ones, pi, sqrt, zeros
 
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.magnetics.mag_elmer import MagElmer
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.output.output import Output
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.slot.slot_m10 import SlotM10
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.magnetics.mag_elmer import MagElmer
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.output.output import Output
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.slot.slot_m10 import SlotM10
 from pyleecan.definitions import DATA_DIR
-from backend_functions.load import load
-from backend_functions.Plot import dict_2D
+from pyleecan.Functions_pydantic.load import load
+from pyleecan.Functions_pydantic.Plot import dict_2D
 from Tests.New._test_paths import save_plot_path
 
 # Gather results in the same folder

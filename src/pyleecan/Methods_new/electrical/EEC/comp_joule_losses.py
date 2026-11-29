@@ -2,7 +2,7 @@ from . import AbstractClassError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def comp_joule_losses(self, out_dict: dict, machine: Machine) -> dict:

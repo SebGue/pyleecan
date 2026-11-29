@@ -11,9 +11,9 @@ from ....classes_common.femm_handler import _FEMMHandler
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.mesh.mesh_mat import MeshMat
-    from ....Classes_new.output.output import Output
-    from ....Functions_new.FEMM.femm_pyleecan import femm_pyleecan
+    from ....Classes_pydantic.mesh.mesh_mat import MeshMat
+    from ....Classes_pydantic.output.output import Output
+    from ....Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
 
 def solve_FEMM_parallel(
@@ -85,7 +85,7 @@ def solve_FEMM_parallel(
     # The following function must be in solve_FEMM_parallel to access
     # to its variable without passing them in arguments
     # Local import: circular import with the class module
-    from ....Functions_new.FEMM.femm_pyleecan import femm_pyleecan
+    from ....Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
     def solve_FEMM_single(femm_handler, filename, start_t, end_t):
         """

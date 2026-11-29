@@ -1,6 +1,6 @@
 from typing import Optional
 
-from ....Classes_new.mesh.solution import Solution
+from ....Classes_pydantic.mesh.solution import Solution
 
 
 def get_solution(self, label: Optional[str] = None) -> Solution:

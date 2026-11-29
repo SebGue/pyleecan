@@ -3,10 +3,10 @@
 import pytest
 from numpy import exp, arcsin
 
-from backend_classes.machine.lam_slot_mag import LamSlotMag
-from backend_classes.slot.slot_m10 import SlotM10
-from backend_classes.geometry.segment import Segment
-from backend_classes.slot.slot import Slot
+from pyleecan.Classes_pydantic.machine.lam_slot_mag import LamSlotMag
+from pyleecan.Classes_pydantic.slot.slot_m10 import SlotM10
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.slot.slot import Slot
 from pyleecan.classes_common.errors import ParentMissingError
 
 Mag10_test = list()

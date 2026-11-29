@@ -1,7 +1,7 @@
 import numpy as np
 
-from ....Classes_new.geometry.arc1 import Arc1
-from ....Classes_new.geometry.segment import Segment
+from ....Classes_pydantic.geometry.arc1 import Arc1
+from ....Classes_pydantic.geometry.segment import Segment
 
 
 def get_lines(self) -> list:

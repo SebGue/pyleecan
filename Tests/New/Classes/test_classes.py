@@ -4,8 +4,8 @@ import pytest
 from cloudpickle import dumps
 from pydantic import ValidationError
 
-from backend_classes._class_info import PYLEECAN_BASES
-from backend_classes._import import import_class
+from pyleecan.Classes_pydantic._class_info import PYLEECAN_BASES
+from pyleecan.Classes_pydantic._import import import_class
 from pyleecan.classes_common.errors import (
     CheckMaxError,
     CheckMinError,
@@ -46,8 +46,8 @@ class _ClassNamespace(Mapping):
 
 CLASSES = _ClassNamespace()
 
-# Errors raised by an invalid value: legacy check errors (dataclasses) or
-# pydantic ValidationError (Classes_pydantic, once the tests take --backend)
+# Errors raised by an invalid value: legacy check errors (legacy layer) or
+# pydantic ValidationError
 TYPE_ERRORS = (CheckTypeError, ValidationError)
 MIN_ERRORS = (CheckMinError, ValidationError)
 MAX_ERRORS = (CheckMaxError, ValidationError)

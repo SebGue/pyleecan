@@ -1,13 +1,13 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Classes_new.scidatatool.data_freq import DataFreq
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_freq import DataFreq
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.normalization import Normalization
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.scidatatool.normalization import Normalization
+    from ....Classes_pydantic.output.output import Output
 
 
 def store(self, out_dict: dict, output: Output | None = None) -> None:

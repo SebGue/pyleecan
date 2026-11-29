@@ -4,20 +4,20 @@ from matplotlib.patches import FancyArrowPatch, Patch
 import numpy as np
 
 from ...._vendor.swat_em import datamodel
-from ....Classes_new.machine.winding_sc import WindingSC
-from ....Classes_new.machine.winding_ud import WindingUD
+from ....Classes_pydantic.machine.winding_sc import WindingSC
+from ....Classes_pydantic.machine.winding_ud import WindingUD
 from ....definitions import config_dict
-from ....Functions_new.utils.init_fig import init_fig
-from ....Functions_new.utils.labels import BAR_LAB, WIND_LAB, decode_label
-from ....Functions_new.Plot import dict_2D
-from ....Functions_new.Winding.gen_phase_list import gen_name
+from ....Functions_pydantic.utils.init_fig import init_fig
+from ....Functions_pydantic.utils.labels import BAR_LAB, WIND_LAB, decode_label
+from ....Functions_pydantic.Plot import dict_2D
+from ....Functions_pydantic.Winding.gen_phase_list import gen_name
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from typing import Any
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 PHASE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
 PLUS_HATCH = "++"
@@ -98,8 +98,8 @@ def plot(
     """
     machine = container_or_parent(self, machine, "machine")
     # Arrow style
-    from ....Classes_new.machine.machine import Machine
-    from ....Classes_new.machine.winding import Winding
+    from ....Classes_pydantic.machine.machine import Machine
+    from ....Classes_pydantic.machine.winding import Winding
     head = None
     style = "Simple, tail_width=2, head_width=8, head_length=12"
     kw: dict[str, Any] = dict(arrowstyle=style, linewidth=0.8, edgecolor="k")

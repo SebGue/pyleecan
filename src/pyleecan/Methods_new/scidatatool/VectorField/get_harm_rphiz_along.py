@@ -1,7 +1,7 @@
 import numpy as np
 
 from ....classes_common.errors import AxisError
-from ....Functions_new.SciDataTool.conversions import cart2pol
+from ....Functions_pydantic.SciDataTool.conversions import cart2pol
 
 
 def get_harm_rphiz_along(self, N_harm, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}):

@@ -1,14 +1,14 @@
-from ....Functions_new.utils.labels import NOTCH_LAB, YSNR_LAB, YSNL_LAB
-from ....Classes_new.machine.notch_even_dist import NotchEvenDist
-from ....Classes_new.geometry.segment import Segment
-from ....Classes_new.geometry.surf_line import SurfLine
-from ....Functions_new.utils.labels import DRAW_PROP_LAB, BOUNDARY_PROP_LAB
+from ....Functions_pydantic.utils.labels import NOTCH_LAB, YSNR_LAB, YSNL_LAB
+from ....Classes_pydantic.machine.notch_even_dist import NotchEvenDist
+from ....Classes_pydantic.geometry.segment import Segment
+from ....Classes_pydantic.geometry.surf_line import SurfLine
+from ....Functions_pydantic.utils.labels import DRAW_PROP_LAB, BOUNDARY_PROP_LAB
 
 import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def get_notches_surf(self, sym: int, machine: Machine | None = None):
@@ -29,7 +29,7 @@ def get_notches_surf(self, sym: int, machine: Machine | None = None):
         list of surfaces needed for the notches
     """
 
-    from ....Classes_new.slot.hole import Hole
+    from ....Classes_pydantic.slot.hole import Hole
     if self.notch is None:
         self.notch = list()
 

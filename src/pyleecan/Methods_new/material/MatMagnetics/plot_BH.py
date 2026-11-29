@@ -1,4 +1,4 @@
-from ....Functions_new.utils.init_fig import init_fig
+from ....Functions_pydantic.utils.init_fig import init_fig
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:

@@ -1,5 +1,5 @@
 import matplotlib.pyplot as plt
-from ....Functions_new.utils.init_fig import init_fig
+from ....Functions_pydantic.utils.init_fig import init_fig
 from matplotlib.patches import Patch
 from ....definitions import config_dict
 from typing import TYPE_CHECKING
@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 REF_EDGE_COLOR = "k"
 COMP_EDGE_COLOR = "r--"

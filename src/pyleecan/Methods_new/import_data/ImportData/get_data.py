@@ -1,11 +1,11 @@
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Classes_new.scidatatool.data_freq import DataFreq
-from ....Classes_new.scidatatool.data_time import DataTime
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_freq import DataFreq
+from ....Classes_pydantic.scidatatool.data_time import DataTime
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data import Data
-    from ....Classes_new.scidatatool.data_nd import DataND
+    from ....Classes_pydantic.scidatatool.data import Data
+    from ....Classes_pydantic.scidatatool.data_nd import DataND
 
 
 def get_data(self) -> DataND:

@@ -1,8 +1,8 @@
-from .....Functions_new.Plot import fft_dict
+from .....Functions_pydantic.Plot import fft_dict
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from .....Classes_new.scidatatool.data_nd import DataND
+    from .....Classes_pydantic.scidatatool.data_nd import DataND
 
 
 def get_fund_harm(self, data: DataND) -> dict | None:

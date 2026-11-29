@@ -5,9 +5,9 @@ import os
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data_nd import DataND
-    from ....Classes_new.machine.machine import Machine
-    from ....Classes_new.simulation.op import OP
+    from ....Classes_pydantic.scidatatool.data_nd import DataND
+    from ....Classes_pydantic.machine.machine import Machine
+    from ....Classes_pydantic.simulation.op import OP
     import numpy as np
 
 
@@ -35,9 +35,9 @@ def comp_fluxlinkage(self, machine: Machine | None = None, OP: OP | None = None,
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.simulation.simu1 import Simu1
-    from ....Classes_new.simulation.input_current import InputCurrent
-    from ....Classes_new.magnetics.mag_femm import MagFEMM
+    from ....Classes_pydantic.simulation.simu1 import Simu1
+    from ....Classes_pydantic.simulation.input_current import InputCurrent
+    from ....Classes_pydantic.magnetics.mag_femm import MagFEMM
 
 
     if self.fluxlink is None:

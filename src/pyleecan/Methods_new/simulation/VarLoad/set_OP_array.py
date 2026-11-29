@@ -2,11 +2,11 @@ from typing import TYPE_CHECKING
 from ....classes_common.parents import ancestor_with
 from ....classes_common.logger_context import get_logger
 import numpy as np
-from ....Classes_new.simulation.op_matrix import OPMatrix
+from ....Classes_pydantic.simulation.op_matrix import OPMatrix
 
 
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def set_OP_array(

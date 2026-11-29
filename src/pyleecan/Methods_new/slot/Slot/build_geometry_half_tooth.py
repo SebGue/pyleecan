@@ -1,13 +1,13 @@
 import numpy as np
 
 
-from ....Classes_new.geometry.arc1 import Arc1
-from ....Functions_new.utils.labels import BORE_LAB, BOUNDARY_PROP_LAB
+from ....Classes_pydantic.geometry.arc1 import Arc1
+from ....Functions_pydantic.utils.labels import BORE_LAB, BOUNDARY_PROP_LAB
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.machine.notch import Notch
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.notch import Notch
 
 
 def build_geometry_half_tooth(self, is_top: bool = False, alpha: float = 0, delta: complex = 0, lam: Lamination | Notch | None = None) -> list:

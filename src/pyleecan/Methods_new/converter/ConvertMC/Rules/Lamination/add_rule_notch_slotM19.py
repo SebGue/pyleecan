@@ -1,6 +1,6 @@
-from ......Classes_new.converter.rule_simple import RuleSimple
-from ......Classes_new.converter.rule_equation import RuleEquation
-from ......Classes_new.converter.rule_complex import RuleComplex
+from ......Classes_pydantic.converter.rule_simple import RuleSimple
+from ......Classes_pydantic.converter.rule_equation import RuleEquation
+from ......Classes_pydantic.converter.rule_complex import RuleComplex
 
 
 def add_rule_notch_slotM19(self, is_stator: bool, nb_notch: int) -> None:

@@ -4,8 +4,8 @@ from . import S11_2_H1rCheckError, S11_2_R1CheckError, S11_2_RHCheckError, S11_2
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.machine.notch import Notch
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.notch import Notch
 
 
 def check(self, lam: Lamination | Notch | None = None):

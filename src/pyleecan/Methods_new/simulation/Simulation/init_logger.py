@@ -5,7 +5,7 @@ import os
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.xoutput import XOutput
+    from ....Classes_pydantic.output.xoutput import XOutput
 
 
 def init_logger(self, output: XOutput) -> None:

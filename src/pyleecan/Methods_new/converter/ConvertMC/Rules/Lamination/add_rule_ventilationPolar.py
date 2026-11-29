@@ -1,6 +1,6 @@
 from ......classes_common.logger_context import get_logger
-from ......Classes_new.converter.rule_simple import RuleSimple
-from ......Classes_new.converter.rule_complex import RuleComplex
+from ......Classes_pydantic.converter.rule_simple import RuleSimple
+from ......Classes_pydantic.converter.rule_complex import RuleComplex
 
 
 def add_rule_ventilationPolar(self, is_stator: bool, duct_id: int) -> None:

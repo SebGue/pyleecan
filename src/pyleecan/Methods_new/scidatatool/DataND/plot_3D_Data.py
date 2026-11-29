@@ -4,12 +4,12 @@ import numpy as np
 
 
 
-from ....Classes_new.scidatatool.norm_indices import NormIndices as Norm_indices
-from ....Functions_new.SciDataTool.fix_axes_order import fix_axes_order
-from ....Functions_new.SciDataTool.parser import read_input_strings
-from ....Functions_new.SciDataTool.Plot import axes_dict, norm_dict, unit_dict
-from ....Functions_new.SciDataTool.Plot.plot_3d import plot_3D
-from ....Functions_new.SciDataTool.Plot.plot_4d import plot_4D
+from ....Classes_pydantic.scidatatool.norm_indices import NormIndices as Norm_indices
+from ....Functions_pydantic.SciDataTool.fix_axes_order import fix_axes_order
+from ....Functions_pydantic.SciDataTool.parser import read_input_strings
+from ....Functions_pydantic.SciDataTool.Plot import axes_dict, norm_dict, unit_dict
+from ....Functions_pydantic.SciDataTool.Plot.plot_3d import plot_3D
+from ....Functions_pydantic.SciDataTool.Plot.plot_4d import plot_4D
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -125,7 +125,7 @@ def plot_3D_Data(
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.scidatatool.data_pattern import DataPattern
+    from ....Classes_pydantic.scidatatool.data_pattern import DataPattern
 
 
     if len(arg_list) == 1 and type(arg_list[0]) == tuple:

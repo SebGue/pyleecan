@@ -1,6 +1,6 @@
 import numpy as np
 
-from ....Functions_new.SciDataTool.symmetries import rebuild_symmetries as rebuild_symmetries_fct
+from ....Functions_pydantic.SciDataTool.symmetries import rebuild_symmetries as rebuild_symmetries_fct
 
 
 def _rebuild_symmetries(

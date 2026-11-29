@@ -1,8 +1,8 @@
-from ....Classes_new.scidatatool.vector_field import VectorField
+from ....Classes_pydantic.scidatatool.vector_field import VectorField
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data_nd import DataND
+    from ....Classes_pydantic.scidatatool.data_nd import DataND
 
 
 def get_data(self) -> VectorField:

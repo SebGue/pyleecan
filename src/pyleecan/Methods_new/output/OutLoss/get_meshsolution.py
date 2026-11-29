@@ -1,11 +1,11 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 
-from ....Classes_new.mesh.mesh_solution import MeshSolution
+from ....Classes_pydantic.mesh.mesh_solution import MeshSolution
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def get_meshsolution(self, output: Output | None = None) -> MeshSolution:
@@ -26,7 +26,7 @@ def get_meshsolution(self, output: Output | None = None) -> MeshSolution:
     """
     output = container_or_parent(self, output, "output")
 
-    from ....Classes_new.mesh.solution_data import SolutionData
+    from ....Classes_pydantic.mesh.solution_data import SolutionData
     if self.meshsolution is None:
         # Get magnetic output
         outmag = output.mag

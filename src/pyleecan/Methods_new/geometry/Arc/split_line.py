@@ -1,6 +1,6 @@
 import numpy as np
 
-from ....Classes_new.geometry.segment import Segment
+from ....Classes_pydantic.geometry.segment import Segment
 from ....definitions import PACKAGE_NAME
 
 DELTA = 1e-7  # To remove computing/DXF noise
@@ -30,7 +30,7 @@ def split_line(self, Z1: complex, Z2: complex, is_join: bool = False, prop_dict_
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.geometry.arc1 import Arc1
+    from ....Classes_pydantic.geometry.arc1 import Arc1
 
 
     # Get the intersection point

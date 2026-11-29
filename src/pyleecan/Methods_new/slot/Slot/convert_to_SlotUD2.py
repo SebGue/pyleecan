@@ -1,9 +1,9 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.slot.slot_ud2 import SlotUD2
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.machine.notch import Notch
+    from ....Classes_pydantic.slot.slot_ud2 import SlotUD2
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.notch import Notch
 
 
 def convert_to_SlotUD2(self, lam: Lamination | Notch | None = None, lam_label: str | None = None) -> SlotUD2:
@@ -25,7 +25,7 @@ def convert_to_SlotUD2(self, lam: Lamination | Notch | None = None, lam_label: s
         SlotUD2 version of the Slot
     """
     # Local import: avoids circular imports
-    from ....Classes_new.slot.slot_ud2 import SlotUD2
+    from ....Classes_pydantic.slot.slot_ud2 import SlotUD2
 
     new_slot = SlotUD2()
     new_slot.Zs = self.Zs

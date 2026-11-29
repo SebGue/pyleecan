@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def comp_mmf_dir(self, current_dir: int | None = None, phase_dir: int | None = None, is_plot: bool = False, machine: Machine | None = None) -> int:
@@ -29,7 +29,7 @@ def comp_mmf_dir(self, current_dir: int | None = None, phase_dir: int | None = N
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.machine.lam_slot_wind import LamSlotWind
+    from ....Classes_pydantic.machine.lam_slot_wind import LamSlotWind
 
 
     rot_dir = LamSlotWind.comp_mmf_dir(self, current_dir, phase_dir, is_plot)

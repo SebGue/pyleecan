@@ -28,7 +28,7 @@ class VarOptiDataKeeperError(Exception):
 
 
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def check(self, simu: Simulation | None = None) -> None:
@@ -44,13 +44,13 @@ def check(self, simu: Simulation | None = None) -> None:
     simu = container_or_parent(self, simu, "simu")
 
     # Local import: avoids circular imports
-    from ....Classes_new.simulation.simu1 import Simu1
-    from ....Classes_new.optimization.opti_objective import OptiObjective
-    from ....Classes_new.optimization.opti_constraint import OptiConstraint
-    from ....Classes_new.optimization.opti_design_var_set import OptiDesignVarSet
-    from ....Classes_new.optimization.opti_bayes_alg_smoot import OptiBayesAlgSmoot
-    from ....Classes_new.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
-    from ....Classes_new.optimization.opti_design_var_interval import OptiDesignVarInterval
+    from ....Classes_pydantic.simulation.simu1 import Simu1
+    from ....Classes_pydantic.optimization.opti_objective import OptiObjective
+    from ....Classes_pydantic.optimization.opti_constraint import OptiConstraint
+    from ....Classes_pydantic.optimization.opti_design_var_set import OptiDesignVarSet
+    from ....Classes_pydantic.optimization.opti_bayes_alg_smoot import OptiBayesAlgSmoot
+    from ....Classes_pydantic.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
+    from ....Classes_pydantic.optimization.opti_design_var_interval import OptiDesignVarInterval
 
 
     # Check that VarOpti is always in the first layer of var_simu

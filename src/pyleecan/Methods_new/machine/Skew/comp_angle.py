@@ -6,8 +6,8 @@ from . import TYPE_SKEW_LIST
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def comp_angle(self, lam: Lamination | None = None, machine: Machine | None = None) -> None:

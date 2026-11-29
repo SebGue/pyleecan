@@ -1,9 +1,9 @@
-from ....Functions_new.utils.labels import decode_label, STATOR_LAB, ROTOR_LAB, KEY_LAB, HOLEM_LAB, HOLEV_LAB, MAG_LAB, LAM_LAB, VENT_LAB, WEDGE_LAB, BAR_LAB
+from ....Functions_pydantic.utils.labels import decode_label, STATOR_LAB, ROTOR_LAB, KEY_LAB, HOLEM_LAB, HOLEV_LAB, MAG_LAB, LAM_LAB, VENT_LAB, WEDGE_LAB, BAR_LAB
 from ....definitions import config_dict
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.geometry.surface import Surface
+    from ....Classes_pydantic.geometry.surface import Surface
 
 
 

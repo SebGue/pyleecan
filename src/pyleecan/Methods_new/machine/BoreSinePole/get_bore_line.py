@@ -1,14 +1,14 @@
 from ....classes_common.parents import container_or_parent
 from ....classes_common.logger_context import get_logger
-from ....Classes_new.geometry.segment import Segment
+from ....Classes_pydantic.geometry.segment import Segment
 from ....classes_common.errors import ParentMissingError
 import numpy as np
 from scipy.optimize import fmin
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.bore_sine_pole import BoreSinePole
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.bore_sine_pole import BoreSinePole
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 NN = 30  # number of segments per half pole
 

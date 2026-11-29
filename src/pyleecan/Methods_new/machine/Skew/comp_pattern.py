@@ -1,8 +1,8 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def comp_pattern(self, is_reverse_z: bool = False, is_reverse_angle: bool = False, lam: Lamination | None = None, machine: Machine | None = None) -> tuple[list, list]:

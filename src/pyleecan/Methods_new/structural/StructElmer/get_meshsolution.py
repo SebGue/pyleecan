@@ -1,7 +1,7 @@
 from ....classes_common.logger_context import get_logger
 import os
 
-from ....Classes_new.elmer.elmer_results_vtu import ElmerResultsVTU
+from ....Classes_pydantic.elmer.elmer_results_vtu import ElmerResultsVTU
 
 # TODO define "Results" dir, etc. in __init__
 

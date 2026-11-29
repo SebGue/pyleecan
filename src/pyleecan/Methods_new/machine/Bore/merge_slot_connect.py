@@ -1,11 +1,11 @@
 import numpy as np
 
-from ....Functions_new.utils.geometry import cut_lines_between_angles
-from ....Classes_new.geometry.segment import Segment
+from ....Functions_pydantic.utils.geometry import cut_lines_between_angles
+from ....Classes_pydantic.geometry.segment import Segment
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def merge_slot_connect(self, radius_desc_list: list, prop_dict: dict, sym: int, lam: Lamination | None = None) -> list:

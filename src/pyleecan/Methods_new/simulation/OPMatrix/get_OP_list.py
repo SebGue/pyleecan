@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.op import OP
+    from ....Classes_pydantic.simulation.op import OP
 
 
 def get_OP_list(self) -> list[OP]:

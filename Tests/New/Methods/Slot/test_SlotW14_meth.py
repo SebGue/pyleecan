@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-from backend_classes.slot.slot_w14 import SlotW14
+from pyleecan.Classes_pydantic.slot.slot_w14 import SlotW14
 from numpy import arcsin, pi
-from backend_classes.machine.lam_slot import LamSlot
-from backend_classes.slot.slot import Slot
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.slot.slot import Slot
 from pyleecan.classes_common.errors import S14_Rbo1CheckError
 
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 from os.path import join
 from pyleecan.definitions import DATA_DIR
 

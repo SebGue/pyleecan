@@ -1,12 +1,12 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 import matplotlib.pyplot as plt
-from ....Classes_new.optimization.opti_objective import OptiObjective
+from ....Classes_pydantic.optimization.opti_objective import OptiObjective
 from . import _get_symbol_data_
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.optimization.opti_solver import OptiSolver
+    from ....Classes_pydantic.optimization.opti_solver import OptiSolver
     from matplotlib.axes import Axes
 
 

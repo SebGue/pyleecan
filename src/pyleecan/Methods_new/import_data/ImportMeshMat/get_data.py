@@ -2,12 +2,12 @@ import os
 
 import numpy as np
 
-from ....Classes_new.mesh.element_mat import ElementMat
-from ....Classes_new.import_data.import_mesh_unv import ImportMeshUnv
-from ....Classes_new.mesh.mesh_mat import MeshMat
-from ....Classes_new.mesh.node_mat import NodeMat
-from ....Classes_new.mesh.ref_quad4 import RefQuad4
-from ....Classes_new.mesh.ref_triangle3 import RefTriangle3
+from ....Classes_pydantic.mesh.element_mat import ElementMat
+from ....Classes_pydantic.import_data.import_mesh_unv import ImportMeshUnv
+from ....Classes_pydantic.mesh.mesh_mat import MeshMat
+from ....Classes_pydantic.mesh.node_mat import NodeMat
+from ....Classes_pydantic.mesh.ref_quad4 import RefQuad4
+from ....Classes_pydantic.mesh.ref_triangle3 import RefTriangle3
 
 
 def get_data(self) -> MeshMat:

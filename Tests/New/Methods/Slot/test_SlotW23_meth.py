@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-from backend_classes.slot.slot_w23 import SlotW23
+from pyleecan.Classes_pydantic.slot.slot_w23 import SlotW23
 from numpy import ndarray, arcsin, pi, exp
-from backend_classes.machine.lam_slot import LamSlot
-from backend_classes.slot.slot import Slot
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.slot.slot import Slot
 from pyleecan.classes_common.errors import S23_H1rCheckError
 
 # For AlmostEqual

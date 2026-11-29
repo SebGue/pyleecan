@@ -2,8 +2,8 @@ from . import AbstractClassError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
-    from ....Classes_new.output.lut_dq import LUTdq
+    from ....Classes_pydantic.machine.machine import Machine
+    from ....Classes_pydantic.output.lut_dq import LUTdq
 
 
 def update_from_ref(self, LUT_ref: LUTdq, machine: Machine | None = None):

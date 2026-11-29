@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-from backend_classes.geometry.segment import Segment
-from backend_classes.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
 
-from backend_classes.machine.lam_hole import LamHole
-from backend_classes.slot.hole_m53 import HoleM53
-from backend_classes.machine.magnet import Magnet
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.slot.hole_m53 import HoleM53
+from pyleecan.Classes_pydantic.machine.magnet import Magnet
 from numpy import exp, arcsin, ndarray, pi
 
 from pyleecan.classes_common.errors import Slot53InterError

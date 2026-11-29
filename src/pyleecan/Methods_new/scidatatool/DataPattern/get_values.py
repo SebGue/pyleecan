@@ -3,7 +3,7 @@ from importlib import import_module
 import numpy as np
 
 from ....classes_common.errors import NormError
-from ....Functions_new.SciDataTool.conversions import convert
+from ....Functions_pydantic.SciDataTool.conversions import convert
 
 
 def get_values(
@@ -55,7 +55,7 @@ def get_values(
 
     # fft/ifft
     if operation is not None:
-        module = import_module("pyleecan.Functions_new.SciDataTool.conversions")
+        module = import_module("pyleecan.Functions_pydantic.SciDataTool.conversions")
         func = getattr(module, operation)  # Conversion function
         values = np.array(func(values, is_real=is_real))
 

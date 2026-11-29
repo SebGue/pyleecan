@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.mesh.mesh_mat import MeshMat
+    from ....Classes_pydantic.mesh.mesh_mat import MeshMat
 
 
 

@@ -3,13 +3,13 @@ from ....classes_common.logger_context import get_logger
 import numpy as np
 
 from ....classes_common.femm_handler import _FEMMHandler
-from ....Classes_new.output.out_mag_femm import OutMagFEMM
-from ....Functions_new.utils.labels import STATOR_LAB
+from ....Classes_pydantic.output.out_mag_femm import OutMagFEMM
+from ....Functions_pydantic.utils.labels import STATOR_LAB
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data import Data
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.scidatatool.data import Data
+    from ....Classes_pydantic.output.output import Output
 
 
 def comp_flux_airgap(self, output: Output, axes_dict: dict[str, Data], Is_val=None, Ir_val=None) -> dict:
@@ -43,7 +43,7 @@ def comp_flux_airgap(self, output: Output, axes_dict: dict[str, Data], Is_val=No
     """
 
     # Local import: circular import with the class module
-    from ....Functions_new.FEMM.femm_pyleecan import femm_pyleecan
+    from ....Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
     logger = get_logger(self)
 

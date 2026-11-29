@@ -1,4 +1,4 @@
-from ......Classes_new.converter.rule_simple import RuleSimple
+from ......Classes_pydantic.converter.rule_simple import RuleSimple
 
 
 def add_rule_holeM52(self, hole_id: int) -> None:

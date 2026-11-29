@@ -6,8 +6,8 @@ from os.path import isfile, join
 import pytest
 from numpy import array_equal
 from pyleecan.definitions import DATA_DIR
-from backend_functions.load import load
-from backend_functions.Load.retrocompatibility import convert_init_dict, is_before_version, convert_Wmag_Hmag, is_Wmag_Hmag
+from pyleecan.Functions_pydantic.load import load
+from pyleecan.Functions_pydantic.Load.retrocompatibility import convert_init_dict, is_before_version, convert_Wmag_Hmag, is_Wmag_Hmag
 from Tests import TEST_DATA_DIR
 
 
@@ -243,8 +243,8 @@ def test_load_opti(file_dict):
     for ii in range(len(old.problem.constraint)):
         if hasattr(old.problem.constraint[ii], "keeper"):
             assert (
-                old.problem.constraint[ii]._keeper_str
-                == ref.problem.constraint[ii]._keeper_str
+                old.problem.constraint[ii].as_dict()["keeper"]
+                == ref.problem.constraint[ii].as_dict()["keeper"]
             )
         else:
             assert False, msg

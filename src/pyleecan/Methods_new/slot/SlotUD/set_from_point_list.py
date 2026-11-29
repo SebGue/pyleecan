@@ -1,6 +1,6 @@
-from ....Classes_new.geometry.arc1 import Arc1
-from ....Classes_new.geometry.arc3 import Arc3
-from ....Classes_new.geometry.segment import Segment
+from ....Classes_pydantic.geometry.arc1 import Arc1
+from ....Classes_pydantic.geometry.arc3 import Arc3
+from ....Classes_pydantic.geometry.segment import Segment
 
 
 def set_from_point_list(self, point_list: list[complex], is_sym: bool = False) -> None:

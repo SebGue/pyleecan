@@ -1,11 +1,11 @@
 import numpy as np
 
-from .....Classes_new.scidatatool.norm_affine import NormAffine as Norm_affine
-from .....Classes_new.scidatatool.norm_vector import NormVector as Norm_vector
+from .....Classes_pydantic.scidatatool.norm_affine import NormAffine as Norm_affine
+from .....Classes_pydantic.scidatatool.norm_vector import NormVector as Norm_vector
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from .....Classes_new.scidatatool.data import Data
+    from .....Classes_pydantic.scidatatool.data import Data
 
 
 def comp_angle_rotor(self, Time: Data) -> np.ndarray:

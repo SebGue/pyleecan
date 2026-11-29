@@ -35,7 +35,7 @@ def plot_preview_notch(self, index: int, fig: Figure | None = None, ax: Axes | N
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.machine.lam_slot import LamSlot
+    from ....Classes_pydantic.machine.lam_slot import LamSlot
 
     if self.notch is None:
         raise Exception("No notch set")

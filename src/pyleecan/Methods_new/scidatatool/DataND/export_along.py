@@ -3,7 +3,7 @@ import os
 
 import numpy as np
 
-from ....Functions_new.SciDataTool.Plot import unit_dict
+from ....Functions_pydantic.SciDataTool.Plot import unit_dict
 
 CHAR_LIST = ["$", "{", "}"]
 
@@ -43,7 +43,7 @@ def export_along(
     if args == tuple():
         # Dynamic import to avoid loop
         # Local import: avoids circular imports
-        from ....Classes_new.scidatatool.data_pattern import DataPattern
+        from ....Classes_pydantic.scidatatool.data_pattern import DataPattern
         arg_list = []
         for axis in self.get_axes():
             if isinstance(axis, DataPattern):

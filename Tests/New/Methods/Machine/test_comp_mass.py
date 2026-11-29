@@ -6,16 +6,16 @@ from os.path import join
 from mock import MagicMock
 from numpy import array, pi, zeros
 
-from backend_classes.machine.machine_ud import MachineUD
-from backend_classes.machine.machine_ipmsm import MachineIPMSM
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.machine.lam_hole import LamHole
-from backend_classes.slot.ventilation_circ import VentilationCirc
-from backend_classes.slot.ventilation_polar import VentilationPolar
-from backend_classes.slot.hole_m50 import HoleM50
-from backend_classes.machine.frame import Frame
-from backend_classes.machine.shaft import Shaft
-from backend_functions.load import load
+from pyleecan.Classes_pydantic.machine.machine_ud import MachineUD
+from pyleecan.Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.slot.ventilation_circ import VentilationCirc
+from pyleecan.Classes_pydantic.slot.ventilation_polar import VentilationPolar
+from pyleecan.Classes_pydantic.slot.hole_m50 import HoleM50
+from pyleecan.Classes_pydantic.machine.frame import Frame
+from pyleecan.Classes_pydantic.machine.shaft import Shaft
+from pyleecan.Functions_pydantic.load import load
 from pyleecan.definitions import DATA_DIR
 
 Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))

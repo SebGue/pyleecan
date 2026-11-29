@@ -1,13 +1,13 @@
 from ....classes_common.parents import container_or_parent
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
-from ....Functions_new.utils.init_fig import init_fig
+from ....Functions_pydantic.utils.init_fig import init_fig
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def plot(
@@ -74,7 +74,7 @@ def plot(
     machine = container_or_parent(self, machine, "machine")
 
     # Lamination bore
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
     if self.is_stator:
         lam_name = "Stator"
     else:

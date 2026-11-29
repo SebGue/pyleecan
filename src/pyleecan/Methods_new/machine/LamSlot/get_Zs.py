@@ -1,9 +1,9 @@
 import numpy as np
 
-from ....Classes_new.geometry.circle import Circle
-from ....Classes_new.geometry.surf_line import SurfLine
-from ....Classes_new.geometry.arc1 import Arc1
-from ....Classes_new.geometry.segment import Segment
+from ....Classes_pydantic.geometry.circle import Circle
+from ....Classes_pydantic.geometry.surf_line import SurfLine
+from ....Classes_pydantic.geometry.arc1 import Arc1
+from ....Classes_pydantic.geometry.segment import Segment
 
 
 def get_Zs(self) -> int:

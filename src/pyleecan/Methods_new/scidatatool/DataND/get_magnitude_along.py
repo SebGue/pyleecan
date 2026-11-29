@@ -1,8 +1,8 @@
 import numpy as np
 
 from ....classes_common.errors import AxisError, NormError, UnitError
-from ....Functions_new.SciDataTool.conversions import convert, to_dB, to_dBA, to_noct
-from ....Functions_new.SciDataTool.fix_axes_order import fix_axes_order
+from ....Functions_pydantic.SciDataTool.conversions import convert, to_dB, to_dBA, to_noct
+from ....Functions_pydantic.SciDataTool.fix_axes_order import fix_axes_order
 
 
 def get_magnitude_along(

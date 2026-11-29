@@ -1,11 +1,11 @@
 import numpy as np
-from ....Classes_new.geometry.segment import Segment
-from ....Classes_new.geometry.arc1 import Arc1
-from ....Classes_new.geometry.segment import Segment
+from ....Classes_pydantic.geometry.segment import Segment
+from ....Classes_pydantic.geometry.arc1 import Arc1
+from ....Classes_pydantic.geometry.segment import Segment
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def comp_magnetization_dict(self, is_north=True, lam: Lamination | None = None) -> dict:

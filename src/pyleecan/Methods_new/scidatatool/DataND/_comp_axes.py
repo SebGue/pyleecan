@@ -1,4 +1,4 @@
-from ....Functions_new.SciDataTool import axes_dict, rev_axes_dict
+from ....Functions_pydantic.SciDataTool import axes_dict, rev_axes_dict
 
 
 def _comp_axes(self, axes_list: list):

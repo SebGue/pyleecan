@@ -2,7 +2,7 @@ from ....classes_common.parents import container_or_parent
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def comp_height_gap(self, machine: Machine | None = None) -> float:

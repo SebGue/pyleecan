@@ -1,8 +1,8 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data_nd import DataND
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.scidatatool.data_nd import DataND
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def comp_mmf_unit(self, Na: int, Nt: int, felec: float = 1, current_dir: int | None = None, phase_dir: int | None = None, machine: Machine | None = None) -> tuple[DataND, DataND]:
@@ -35,7 +35,7 @@ def comp_mmf_unit(self, Na: int, Nt: int, felec: float = 1, current_dir: int | N
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.machine.lam_slot_wind import LamSlotWind
+    from ....Classes_pydantic.machine.lam_slot_wind import LamSlotWind
 
 
     MMF_U, WF = LamSlotWind.comp_mmf_unit(

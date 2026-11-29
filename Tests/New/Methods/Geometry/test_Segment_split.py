@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-from backend_classes.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.segment import Segment
 
 from pyleecan.classes_common.errors import PointSegmentError, NbPointSegmentDError
 from numpy import pi, array, exp

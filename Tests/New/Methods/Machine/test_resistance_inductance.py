@@ -4,10 +4,10 @@ import pytest
 
 from numpy.testing import assert_almost_equal
 
-from backend_classes.machine.end_winding_rect import EndWindingRect
-from backend_classes.machine.end_winding_circ import EndWindingCirc
+from pyleecan.Classes_pydantic.machine.end_winding_rect import EndWindingRect
+from pyleecan.Classes_pydantic.machine.end_winding_circ import EndWindingCirc
 
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 
 from pyleecan.definitions import DATA_DIR
 

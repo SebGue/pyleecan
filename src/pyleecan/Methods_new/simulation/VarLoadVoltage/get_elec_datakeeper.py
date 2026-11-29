@@ -1,6 +1,6 @@
 from ....classes_common.parents import ancestor_with
 import numpy as np
-from ....Classes_new.simulation.simulation import Simulation
+from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def get_elec_datakeeper(

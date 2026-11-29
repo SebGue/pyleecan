@@ -6,32 +6,32 @@ from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from numpy import pi
 
-from backend_classes.machine.lam_slot_mag import LamSlotMag
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.machine.machine_sipmsm import MachineSIPMSM
-from backend_classes.slot.slot_m10 import SlotM10
-from backend_classes.slot.slot_m11 import SlotM11
-from backend_classes.slot.slot_m12 import SlotM12
-from backend_classes.slot.slot_m13 import SlotM13
-from backend_classes.slot.slot_m14 import SlotM14
-from backend_classes.slot.slot_m15 import SlotM15
-from backend_classes.slot.slot_m16 import SlotM16
-from backend_classes.slot.slot_m17 import SlotM17
-from backend_classes.slot.slot_m18 import SlotM18
-from backend_classes.slot.slot_m19 import SlotM19
-from backend_classes.material.material import Material
-from backend_gui.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
-from backend_gui.Dialog.DMachineSetup.SMSlot.WSlotMag.WSlotMag import WSlotMag
-from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10
-from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11 import PMSlot11
-from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot12.PMSlot12 import PMSlot12
-from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot13.PMSlot13 import PMSlot13
-from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot14.PMSlot14 import PMSlot14
-from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot15.PMSlot15 import PMSlot15
-from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot16.PMSlot16 import PMSlot16
-from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot17.PMSlot17 import PMSlot17
-from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot18.PMSlot18 import PMSlot18
-from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19 import PMSlot19
+from pyleecan.Classes_pydantic.machine.lam_slot_mag import LamSlotMag
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.Classes_pydantic.slot.slot_m10 import SlotM10
+from pyleecan.Classes_pydantic.slot.slot_m11 import SlotM11
+from pyleecan.Classes_pydantic.slot.slot_m12 import SlotM12
+from pyleecan.Classes_pydantic.slot.slot_m13 import SlotM13
+from pyleecan.Classes_pydantic.slot.slot_m14 import SlotM14
+from pyleecan.Classes_pydantic.slot.slot_m15 import SlotM15
+from pyleecan.Classes_pydantic.slot.slot_m16 import SlotM16
+from pyleecan.Classes_pydantic.slot.slot_m17 import SlotM17
+from pyleecan.Classes_pydantic.slot.slot_m18 import SlotM18
+from pyleecan.Classes_pydantic.slot.slot_m19 import SlotM19
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.GUI_pydantic.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.WSlotMag.WSlotMag import WSlotMag
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11 import PMSlot11
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot12.PMSlot12 import PMSlot12
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot13.PMSlot13 import PMSlot13
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot14.PMSlot14 import PMSlot14
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot15.PMSlot15 import PMSlot15
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot16.PMSlot16 import PMSlot16
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot17.PMSlot17 import PMSlot17
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot18.PMSlot18 import PMSlot18
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19 import PMSlot19
 import pytest
 from Tests.New.GUI import gui_option  # Set unit as [m]
 

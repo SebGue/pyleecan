@@ -3,8 +3,8 @@ from ....classes_common.parents import container_or_parent
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
-    from ....Classes_new.output.xoutput import XOutput
+    from ....Classes_pydantic.output.output import Output
+    from ....Classes_pydantic.output.xoutput import XOutput
 
 
 def run(self, output: Output | XOutput | None = None) -> Output:
@@ -29,8 +29,8 @@ def run(self, output: Output | XOutput | None = None) -> Output:
     # The objects without logger_name use the logger of the simulation
     with logger_context(self):
         # In-function import to avoid ImportError
-        from ....Classes_new.output.xoutput import XOutput
-        from ....Classes_new.output.output import Output
+        from ....Classes_pydantic.output.xoutput import XOutput
+        from ....Classes_pydantic.output.output import Output
 
         if self.layer is None:
             self.layer = 0  # Top simulation

@@ -1,9 +1,9 @@
-from ....Classes_new.geometry.circle import Circle
-from ....Classes_new.geometry.arc1 import Arc1
-from ....Classes_new.geometry.segment import Segment
-from ....Classes_new.geometry.surf_line import SurfLine
+from ....Classes_pydantic.geometry.circle import Circle
+from ....Classes_pydantic.geometry.arc1 import Arc1
+from ....Classes_pydantic.geometry.segment import Segment
+from ....Classes_pydantic.geometry.surf_line import SurfLine
 import numpy as np
-from ....Functions_new.utils.labels import SHAFT_LAB, NO_LAM_LAB, BOUNDARY_PROP_LAB, SHAFTSR_LAB, SHAFTSL_LAB, SHAFTR_LAB
+from ....Functions_pydantic.utils.labels import SHAFT_LAB, NO_LAM_LAB, BOUNDARY_PROP_LAB, SHAFTSR_LAB, SHAFTSL_LAB, SHAFTR_LAB
 
 
 def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0) -> list:

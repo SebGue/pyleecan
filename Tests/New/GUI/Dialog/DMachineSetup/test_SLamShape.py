@@ -7,14 +7,14 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.slot.slot_w14 import SlotW14
-from backend_classes.machine.machine_scim import MachineSCIM
-from backend_classes.material.material import Material
-from backend_classes.slot.ventilation_circ import VentilationCirc
-from backend_classes.slot.ventilation_trap import VentilationTrap
-from backend_gui.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
-from backend_gui.Dialog.DMachineSetup.SLamShape.SLamShape import SLamShape
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.slot.slot_w14 import SlotW14
+from pyleecan.Classes_pydantic.machine.machine_scim import MachineSCIM
+from pyleecan.Classes_pydantic.material.material import Material
+from pyleecan.Classes_pydantic.slot.ventilation_circ import VentilationCirc
+from pyleecan.Classes_pydantic.slot.ventilation_trap import VentilationTrap
+from pyleecan.GUI_pydantic.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SLamShape.SLamShape import SLamShape
 
 
 class TestSLamShape(object):

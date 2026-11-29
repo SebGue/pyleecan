@@ -1,7 +1,7 @@
-from ....Classes_new._import import import_class
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Functions_new.SciDataTool import axes_dict, rev_axes_dict
-from ....Functions_new.SciDataTool.conversions import get_unit_derivate, get_unit_integrate
+from ....Classes_pydantic._import import import_class
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Functions_pydantic.SciDataTool import axes_dict, rev_axes_dict
+from ....Functions_pydantic.SciDataTool.conversions import get_unit_derivate, get_unit_integrate
 
 
 def get_data_along(self, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}):

@@ -1,4 +1,4 @@
-from ....Classes_new.output.out_geo_lam import OutGeoLam
+from ....Classes_pydantic.output.out_geo_lam import OutGeoLam
 
 
 def comp_output_geo(self) -> OutGeoLam:

@@ -1,8 +1,8 @@
 from matplotlib.patches import Patch
 import numpy as np
 
-from ....Functions_new.utils.init_fig import init_fig
-from ....Functions_new.utils.labels import HOLEM_LAB, decode_label
+from ....Functions_pydantic.utils.init_fig import init_fig
+from ....Functions_pydantic.utils.labels import HOLEM_LAB, decode_label
 from ....definitions import config_dict
 from ....classes_common.errors import ParentMissingError
 from typing import TYPE_CHECKING
@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 MAGNET_COLOR = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
 ARROW_COLOR = config_dict["PLOT"]["COLOR_DICT"]["STATOR_COLOR"]

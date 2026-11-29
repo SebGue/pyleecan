@@ -1,11 +1,11 @@
-from ....Classes_new.geometry.arc1 import Arc1
-from ....Classes_new.geometry.arc2 import Arc2
-from ....Classes_new.geometry.arc3 import Arc3
-from ....Functions_new.utils.labels import DRAW_PROP_LAB, decode_label, BOUNDARY_PROP_LAB, RADIUS_PROP_LAB, YOKE_LAB, BORE_LAB, LAM_LAB
+from ....Classes_pydantic.geometry.arc1 import Arc1
+from ....Classes_pydantic.geometry.arc2 import Arc2
+from ....Classes_pydantic.geometry.arc3 import Arc3
+from ....Functions_pydantic.utils.labels import DRAW_PROP_LAB, decode_label, BOUNDARY_PROP_LAB, RADIUS_PROP_LAB, YOKE_LAB, BORE_LAB, LAM_LAB
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Functions_new.FEMM.femm_pyleecan import femm_pyleecan
+    from ....Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
 
 def draw_FEMM(
@@ -50,7 +50,7 @@ def draw_FEMM(
     """
     # Check if the Surface is correct
     # Local import: circular import with the class module
-    from ....Functions_new.FEMM.femm_pyleecan import femm_pyleecan
+    from ....Functions_pydantic.FEMM.femm_pyleecan import femm_pyleecan
 
     self.check()
     if FEMM_dict is None:

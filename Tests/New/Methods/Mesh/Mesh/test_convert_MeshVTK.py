@@ -4,8 +4,8 @@ from os.path import join
 import pytest
 from numpy.testing import assert_array_almost_equal
 
-from backend_classes.import_data.import_mesh_mat import ImportMeshMat
-from backend_classes.mesh.mesh_vtk import MeshVTK
+from pyleecan.Classes_pydantic.import_data.import_mesh_mat import ImportMeshMat
+from pyleecan.Classes_pydantic.mesh.mesh_vtk import MeshVTK
 from Tests import TEST_DATA_DIR
 
 

@@ -5,19 +5,19 @@ from copy import copy
 
 from numpy import sqrt
 import numpy as np
-from backend_classes.slot.hole_m51 import HoleM51
-from backend_classes.slot.hole_m52 import HoleM52
-from backend_classes.slot.hole_m53 import HoleM53
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.post.post_function import PostFunction
-from backend_classes.post.post_method import PostMethod
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.simulation.var_param_sweep import VarParamSweep
-from backend_classes.simulation.param_explorer_set import ParamExplorerSet
-from backend_classes.simulation.data_keeper import DataKeeper
+from pyleecan.Classes_pydantic.slot.hole_m51 import HoleM51
+from pyleecan.Classes_pydantic.slot.hole_m52 import HoleM52
+from pyleecan.Classes_pydantic.slot.hole_m53 import HoleM53
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.post.post_function import PostFunction
+from pyleecan.Classes_pydantic.post.post_method import PostMethod
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.simulation.var_param_sweep import VarParamSweep
+from pyleecan.Classes_pydantic.simulation.param_explorer_set import ParamExplorerSet
+from pyleecan.Classes_pydantic.simulation.data_keeper import DataKeeper
 
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 from pyleecan.definitions import DATA_DIR
 
 from Tests import TEST_DATA_DIR

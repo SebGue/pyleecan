@@ -1,10 +1,10 @@
 from .....classes_common.logger_context import get_logger
-from .....Classes_new.slot.slot_m11 import SlotM11
-from .....Classes_new.slot.slot_m12 import SlotM12
-from .....Classes_new.slot.slot_m13 import SlotM13
-from .....Classes_new.slot.slot_m15 import SlotM15
-from .....Classes_new.slot.slot_m16 import SlotM16
-from .....Classes_new.slot.slot_m16 import SlotM16
+from .....Classes_pydantic.slot.slot_m11 import SlotM11
+from .....Classes_pydantic.slot.slot_m12 import SlotM12
+from .....Classes_pydantic.slot.slot_m13 import SlotM13
+from .....Classes_pydantic.slot.slot_m15 import SlotM15
+from .....Classes_pydantic.slot.slot_m16 import SlotM16
+from .....Classes_pydantic.slot.slot_m16 import SlotM16
 
 
 def convert_magnet_to_other(self) -> None:

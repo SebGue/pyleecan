@@ -2,12 +2,12 @@ from ....classes_common.logger_context import get_logger
 from inspect import signature
 import os
 
-from ....Classes_new.scidatatool.data_nd import DataND
-from ....Functions_new.Plot import dict_2D, dict_3D
+from ....Classes_pydantic.scidatatool.data_nd import DataND
+from ....Functions_pydantic.Plot import dict_2D, dict_3D
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def run(self, output: Output) -> None:

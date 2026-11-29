@@ -1,12 +1,12 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 
-from ....Classes_new.output.lut_dq import LUTdq
-from ....Classes_new.simulation.op_matrix import OPMatrix
+from ....Classes_pydantic.output.lut_dq import LUTdq
+from ....Classes_pydantic.simulation.op_matrix import OPMatrix
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def comp_LUTdq(self, simu: Simulation | None = None) -> LUTdq:

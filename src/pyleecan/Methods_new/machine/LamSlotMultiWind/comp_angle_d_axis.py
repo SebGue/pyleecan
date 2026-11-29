@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def comp_angle_d_axis(self, is_plot: bool = False, machine: Machine | None = None) -> float:
@@ -24,7 +24,7 @@ def comp_angle_d_axis(self, is_plot: bool = False, machine: Machine | None = Non
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.machine.lam_slot_wind import LamSlotWind
+    from ....Classes_pydantic.machine.lam_slot_wind import LamSlotWind
 
 
     d_angle = LamSlotWind.comp_angle_d_axis(self, is_plot=is_plot, machine=machine)

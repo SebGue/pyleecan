@@ -4,7 +4,7 @@ import imageio
 import matplotlib.pyplot as plt
 import numpy as np
 
-from ....Functions_new.SciDataTool.Plot.init_fig import copy_fig, init_fig
+from ....Functions_pydantic.SciDataTool.Plot.init_fig import copy_fig, init_fig
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:

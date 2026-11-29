@@ -1,11 +1,11 @@
 import numpy as np
 
-from ....Functions_new.utils.geometry import inter_line_circle
+from ....Functions_pydantic.utils.geometry import inter_line_circle
 from . import Slot53InterError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def comp_W5(self, lam: Lamination | None = None) -> float:

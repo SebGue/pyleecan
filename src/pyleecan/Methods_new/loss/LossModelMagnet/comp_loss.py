@@ -6,20 +6,20 @@ import numpy as np
 
 
 
-from ....Classes_new.slot.hole_m50 import HoleM50
-from ....Classes_new.slot.hole_m51 import HoleM51
-from ....Classes_new.slot.hole_m52 import HoleM52
-from ....Classes_new.slot.hole_m53 import HoleM53
-from ....Classes_new.slot.hole_m57 import HoleM57
-from ....Classes_new.slot.hole_m58 import HoleM58
-from ....Classes_new.machine.lam_hole import LamHole
-from ....Classes_new.machine.lam_slot_mag import LamSlotMag
+from ....Classes_pydantic.slot.hole_m50 import HoleM50
+from ....Classes_pydantic.slot.hole_m51 import HoleM51
+from ....Classes_pydantic.slot.hole_m52 import HoleM52
+from ....Classes_pydantic.slot.hole_m53 import HoleM53
+from ....Classes_pydantic.slot.hole_m57 import HoleM57
+from ....Classes_pydantic.slot.hole_m58 import HoleM58
+from ....Classes_pydantic.machine.lam_hole import LamHole
+from ....Classes_pydantic.machine.lam_slot_mag import LamSlotMag
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.loss.loss import Loss
-    from ....Classes_new.mesh.mesh_solution import MeshSolution
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.loss.loss import Loss
+    from ....Classes_pydantic.mesh.mesh_solution import MeshSolution
+    from ....Classes_pydantic.output.output import Output
 
 
 def comp_loss(self, meshsol: MeshSolution | None = None, loss: Loss | None = None, output: Output | None = None) -> tuple[np.ndarray, np.ndarray]:

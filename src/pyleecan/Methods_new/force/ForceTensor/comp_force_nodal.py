@@ -1,17 +1,17 @@
 from ....classes_common.errors import FieldMissingError
 import numpy as np
 
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Classes_new.scidatatool.data_time import DataTime
-from ....Classes_new.mesh.mesh_mat import MeshMat
-from ....Classes_new.mesh.mesh_solution import MeshSolution
-from ....Classes_new.mesh.solution_vector import SolutionVector
-from ....Classes_new.scidatatool.vector_field import VectorField
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_time import DataTime
+from ....Classes_pydantic.mesh.mesh_mat import MeshMat
+from ....Classes_pydantic.mesh.mesh_solution import MeshSolution
+from ....Classes_pydantic.mesh.solution_vector import SolutionVector
+from ....Classes_pydantic.scidatatool.vector_field import VectorField
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data_nd import DataND
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.scidatatool.data_nd import DataND
+    from ....Classes_pydantic.output.output import Output
 
 
 def comp_force_nodal(self, output: Output, axes_dict):

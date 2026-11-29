@@ -1,13 +1,13 @@
 import pytest
 
-from backend_classes.converter.rule_complex import RuleComplex
+from pyleecan.Classes_pydantic.converter.rule_complex import RuleComplex
 
-from backend_classes.machine.machine_sipmsm import MachineSIPMSM
-from backend_classes.machine.machine_ipmsm import MachineIPMSM
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.machine.lam_hole import LamHole
-from backend_classes.slot.slot_w11 import SlotW11
-from backend_classes.slot.hole_m50 import HoleM50
+from pyleecan.Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.slot.slot_w11 import SlotW11
+from pyleecan.Classes_pydantic.slot.hole_m50 import HoleM50
 
 
 class TestComplexRulePolePairNumber(object):

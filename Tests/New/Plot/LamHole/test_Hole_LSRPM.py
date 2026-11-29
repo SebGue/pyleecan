@@ -6,15 +6,15 @@ import pytest
 import matplotlib.pyplot as plt
 from numpy import pi
 
-from backend_classes.machine.frame import Frame
-from backend_classes.machine.lam_hole import LamHole
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.machine.machine_ipmsm import MachineIPMSM
-from backend_classes.machine.magnet import Magnet
-from backend_classes.machine.shaft import Shaft
-from backend_classes.slot.hole_m_lsrpm import HoleMLSRPM
+from pyleecan.Classes_pydantic.machine.frame import Frame
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.Classes_pydantic.machine.magnet import Magnet
+from pyleecan.Classes_pydantic.machine.shaft import Shaft
+from pyleecan.Classes_pydantic.slot.hole_m_lsrpm import HoleMLSRPM
 from Tests.New._test_paths import save_plot_path as save_path
-from backend_classes.slot.slot_w_lsrpm import SlotWLSRPM
+from pyleecan.Classes_pydantic.slot.slot_w_lsrpm import SlotWLSRPM
 
 
 """unittest for Lamination with Hole LSRPM plot"""

@@ -1,7 +1,7 @@
 import numpy as np
 
-from ....Classes_new.electrical.eec_pmsm import EEC_PMSM
-from ....Classes_new.electrical.electrical import Electrical
+from ....Classes_pydantic.electrical.eec_pmsm import EEC_PMSM
+from ....Classes_pydantic.electrical.electrical import Electrical
 
 
 def get_Phi_dqh_mag_mean(self) -> np.ndarray | None:

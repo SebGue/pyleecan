@@ -3,11 +3,11 @@ import time as exec_time
 import numpy as np
 from numpy.testing import assert_array_almost_equal
 
-from backend_classes.scidatatool.data_1d import Data1D
-from backend_classes.scidatatool.data_freq import DataFreq
-from backend_classes.scidatatool.data_linspace import DataLinspace
-from backend_classes.scidatatool.data_time import DataTime
-from backend_classes.scidatatool.vector_field import VectorField
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+from pyleecan.Classes_pydantic.scidatatool.data_linspace import DataLinspace
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
+from pyleecan.Classes_pydantic.scidatatool.vector_field import VectorField
 
 is_show_fig = False
 

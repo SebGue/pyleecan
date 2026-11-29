@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from backend_classes.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.segment import Segment
 
 from pyleecan.classes_common.errors import PointSegmentError, NbPointSegmentDError, AngleRotationSegmentError, PointTranslateSegmentError
 from numpy import pi, array, exp, sqrt

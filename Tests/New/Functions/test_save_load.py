@@ -6,29 +6,29 @@ from unittest.mock import patch  # for unittest of input
 
 import pytest
 from numpy import array, ones, pi
-from pyleecan.classes_common.check import InitUnKnowClassError
-from backend_classes.import_data.import_gen_vect_lin import ImportGenVectLin
-from backend_classes.import_data.import_matrix_val import ImportMatrixVal
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.machine.lam_slot_mag import LamSlotMag
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.machine.machine_sipmsm import MachineSIPMSM
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.output.xoutput import XOutput
-from backend_classes.simulation.data_keeper import DataKeeper
-from backend_classes.output.output import Output
-from backend_classes.post.post_function import PostFunction
-from backend_classes.machine.shaft import Shaft
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.slot.slot_m11 import SlotM11
-from backend_classes.slot.slot_w10 import SlotW10
-from backend_classes.slot.slot_ud import SlotUD
-from backend_classes.slot.hole_ud import HoleUD
-from backend_classes.machine.winding import Winding
-from backend_classes.simulation.op_dq import OPdq
-from backend_functions.load import load, load_dict, load_list; from pyleecan.classes_common.errors import LoadWrongDictClassError, LoadWrongTypeError
+from pyleecan.classes_common.errors import InitUnKnowClassError
+from pyleecan.Classes_pydantic.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.machine.lam_slot_mag import LamSlotMag
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.output.xoutput import XOutput
+from pyleecan.Classes_pydantic.simulation.data_keeper import DataKeeper
+from pyleecan.Classes_pydantic.output.output import Output
+from pyleecan.Classes_pydantic.post.post_function import PostFunction
+from pyleecan.Classes_pydantic.machine.shaft import Shaft
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.slot.slot_m11 import SlotM11
+from pyleecan.Classes_pydantic.slot.slot_w10 import SlotW10
+from pyleecan.Classes_pydantic.slot.slot_ud import SlotUD
+from pyleecan.Classes_pydantic.slot.hole_ud import HoleUD
+from pyleecan.Classes_pydantic.machine.winding import Winding
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Functions_pydantic.load import load, load_dict, load_list; from pyleecan.classes_common.errors import LoadWrongDictClassError, LoadWrongTypeError
 from pyleecan.classes_common.errors import LoadMissingFileError
-from backend_functions.Save.save_json import save_json
+from pyleecan.Functions_pydantic.Save.save_json import save_json
 from Tests import TEST_DATA_DIR
 from Tests.New._test_paths import save_load_path as save_path
 from Tests import x as logger
@@ -174,8 +174,8 @@ def test_save_load_folder_path():
     # Check load
     test_obj2 = load(loc_save_path)
     assert test_obj == test_obj2
-    assert callable(test_obj.simu.postproc_list[0]._run_func)
-    assert callable(test_obj.simu.postproc_list[1]._run_func)
+    assert callable(test_obj.simu.postproc_list[0].run)
+    assert callable(test_obj.simu.postproc_list[1].run)
     # Check that material name are still the same
     assert test_obj2.simu.machine.stator.mat_type.name == "M400-50A"
     assert test_obj2.simu.machine.rotor.mat_type.name == "M400-50A"

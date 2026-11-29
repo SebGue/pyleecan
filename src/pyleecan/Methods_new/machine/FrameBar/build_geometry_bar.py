@@ -1,17 +1,17 @@
 from ....classes_common.parents import container_or_parent
-from ....Classes_new.geometry.circle import Circle
-from ....Classes_new.geometry.arc1 import Arc1
-from ....Classes_new.geometry.arc2 import Arc2
-from ....Classes_new.geometry.segment import Segment
-from ....Classes_new.geometry.surf_line import SurfLine
-from ....Classes_new.geometry.surf_ring import SurfRing
+from ....Classes_pydantic.geometry.circle import Circle
+from ....Classes_pydantic.geometry.arc1 import Arc1
+from ....Classes_pydantic.geometry.arc2 import Arc2
+from ....Classes_pydantic.geometry.segment import Segment
+from ....Classes_pydantic.geometry.surf_line import SurfLine
+from ....Classes_pydantic.geometry.surf_ring import SurfRing
 import numpy as np
 from copy import deepcopy
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.geometry.line import Line
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.geometry.line import Line
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def build_geometry_bar(self, sym: int = 1, alpha: float = 0, delta: complex = 0, machine: Machine | None = None) -> list:

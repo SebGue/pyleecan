@@ -4,7 +4,7 @@ from typing import Any
 
 import pytest
 
-from backend_classes._import import import_class
+from pyleecan.Classes_pydantic._import import import_class
 from pyleecan.classes_common.functions import (
     SourceFunction,
     legacy_function_source,

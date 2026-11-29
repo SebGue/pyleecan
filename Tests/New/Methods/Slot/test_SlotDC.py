@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 import pytest
 from numpy import abs as np_abs
-from backend_classes.geometry.segment import Segment
-from backend_classes.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
 
-from backend_classes.machine.lam_slot import LamSlot
-from backend_classes.slot.slot_dc import SlotDC
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.slot.slot_dc import SlotDC
 from numpy import exp, arcsin, ndarray, pi
-from backend_classes.slot.slot import Slot
+from pyleecan.Classes_pydantic.slot.slot import Slot
 
 # For AlmostEqual
 DELTA = 1e-4

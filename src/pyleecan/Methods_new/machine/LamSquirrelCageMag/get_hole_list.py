@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.slot.hole import Hole
+    from ....Classes_pydantic.slot.hole import Hole
 
 
 def get_hole_list(self) -> list[Hole]:

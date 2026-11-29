@@ -1,6 +1,6 @@
-from ....Functions_new.SciDataTool.fft_functions import comp_fftn, comp_ifftn
-from ....Functions_new.SciDataTool.fix_axes_order import fix_axes_order
-from ....Functions_new.SciDataTool.parser import read_input_strings
+from ....Functions_pydantic.SciDataTool.fft_functions import comp_fftn, comp_ifftn
+from ....Functions_pydantic.SciDataTool.fix_axes_order import fix_axes_order
+from ....Functions_pydantic.SciDataTool.parser import read_input_strings
 
 
 def get_along(

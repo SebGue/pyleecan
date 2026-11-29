@@ -1,4 +1,4 @@
-from ....Functions_new.SciDataTool.interpolations import get_common_base, get_interpolation
+from ....Functions_pydantic.SciDataTool.interpolations import get_common_base, get_interpolation
 
 
 def compare_magnitude_along(self, *args, unit: str = "SI", data_list: list = [], is_norm: bool = False):

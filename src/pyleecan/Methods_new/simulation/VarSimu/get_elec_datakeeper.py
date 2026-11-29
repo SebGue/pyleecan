@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 def get_elec_datakeeper(
     self, symbol_list: list, is_multi: bool = False, simu: Simulation | None = None

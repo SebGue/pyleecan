@@ -5,7 +5,6 @@ import ast
 from pyleecan.Generator.ClassGenerator.New.generate_gui_new import (
     MODULE_REDIRECTS,
     package_redirect,
-    pydantic_gui_source,
     redirect_imports,
 )
 
@@ -54,22 +53,6 @@ def test_module_redirects():
     source = "from ...Classes._ClassInfo import ClassInfo\n"
     result = redirect_imports(source, "pyleecan.GUI_new.Tools", MODULE_REDIRECTS.get)
     assert result == "from ...Classes_new._class_info import ClassInfo\n"
-
-
-def test_pydantic_gui_source():
-    source = (
-        "from ....Classes_new.machine.lam_slot import LamSlot\n"
-        "from ....Functions_new.load import load\n"
-        "from ....GUI_new.Tools.FloatEdit import FloatEdit\n"
-        "from ....classes_common.errors import SlotCheckError\n"
-    )
-    result = pydantic_gui_source(source, "pyleecan.GUI_pydantic.Dialog.DMachineSetup")
-    assert result == (
-        "from ....Classes_pydantic.machine.lam_slot import LamSlot\n"
-        "from ....Functions_pydantic.load import load\n"
-        "from ....GUI_pydantic.Tools.FloatEdit import FloatEdit\n"
-        "from ....classes_common.errors import SlotCheckError\n"
-    )
 
 
 def test_redirect_dynamic_imports():

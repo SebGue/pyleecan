@@ -2,13 +2,13 @@
 import pytest
 
 from numpy import ndarray, arcsin, exp
-from backend_classes.machine.lam_slot import LamSlot
-from backend_classes.slot.slot_w12 import SlotW12
-from backend_classes.geometry.segment import Segment
-from backend_classes.geometry.surf_line import SurfLine
-from backend_classes.geometry.arc1 import Arc1
-from backend_classes.geometry.arc3 import Arc3
-from backend_classes.slot.slot import Slot
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.slot.slot_w12 import SlotW12
+from pyleecan.Classes_pydantic.geometry.segment import Segment
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Classes_pydantic.geometry.arc3 import Arc3
+from pyleecan.Classes_pydantic.slot.slot import Slot
 from pyleecan.classes_common.errors import S12_R20CheckError
 
 # For AlmostEqual

@@ -4,19 +4,19 @@ import os
 from meshio import read
 import numpy as np
 
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Classes_new.scidatatool.data_time import DataTime
-from ....Classes_new.mesh.mesh_solution import MeshSolution
-from ....Classes_new.mesh.mesh_vtk import MeshVTK
-from ....Classes_new.scidatatool.norm_ref import NormRef as Norm_ref
-from ....Classes_new.mesh.solution_data import SolutionData
-from ....Classes_new.mesh.solution_vector import SolutionVector
-from ....Classes_new.scidatatool.vector_field import VectorField
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_time import DataTime
+from ....Classes_pydantic.mesh.mesh_solution import MeshSolution
+from ....Classes_pydantic.mesh.mesh_vtk import MeshVTK
+from ....Classes_pydantic.scidatatool.norm_ref import NormRef as Norm_ref
+from ....Classes_pydantic.mesh.solution_data import SolutionData
+from ....Classes_pydantic.mesh.solution_vector import SolutionVector
+from ....Classes_pydantic.scidatatool.vector_field import VectorField
 from . import ElmerResultsVTUError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data_nd import DataND
+    from ....Classes_pydantic.scidatatool.data_nd import DataND
 
 # TODO add groups, see get_meshsolution of MagFEMM
 

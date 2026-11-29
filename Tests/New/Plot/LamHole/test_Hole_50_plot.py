@@ -6,16 +6,16 @@ import pytest
 import matplotlib.pyplot as plt
 from numpy import pi
 
-from backend_classes.machine.frame import Frame
-from backend_classes.machine.lam_hole import LamHole
-from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.machine.machine_ipmsm import MachineIPMSM
-from backend_classes.machine.magnet import Magnet
-from backend_classes.machine.shaft import Shaft
-from backend_classes.slot.ventilation_circ import VentilationCirc
-from backend_classes.slot.ventilation_polar import VentilationPolar
-from backend_classes.slot.hole_m50 import HoleM50
-from backend_classes.machine.bore_flower import BoreFlower
+from pyleecan.Classes_pydantic.machine.frame import Frame
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.machine.lam_slot_wind import LamSlotWind
+from pyleecan.Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.Classes_pydantic.machine.magnet import Magnet
+from pyleecan.Classes_pydantic.machine.shaft import Shaft
+from pyleecan.Classes_pydantic.slot.ventilation_circ import VentilationCirc
+from pyleecan.Classes_pydantic.slot.ventilation_polar import VentilationPolar
+from pyleecan.Classes_pydantic.slot.hole_m50 import HoleM50
+from pyleecan.Classes_pydantic.machine.bore_flower import BoreFlower
 from Tests.New._test_paths import save_plot_path as save_path
 
 from pyleecan.classes_common.errors import ParentMissingError

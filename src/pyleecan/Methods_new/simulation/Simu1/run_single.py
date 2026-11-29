@@ -1,12 +1,12 @@
 from ....classes_common.parents import container_or_parent
 from ....classes_common.logger_context import get_logger
 from ..Input import InputError
-from ....Classes_new.post.post_function import PostFunction
-from ....Classes_new.post.post_method import PostMethod
+from ....Classes_pydantic.post.post_function import PostFunction
+from ....Classes_pydantic.post.post_method import PostMethod
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def run_single(self, output: Output | None = None) -> None:

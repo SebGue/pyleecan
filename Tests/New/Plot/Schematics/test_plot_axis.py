@@ -3,17 +3,17 @@ from os.path import join
 import matplotlib.pyplot as plt
 import pytest
 from numpy import argmax, cos, abs as np_abs, angle as np_angle, exp, pi, array, zeros
-from backend_classes.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
 
 from Tests.New._test_paths import save_plot_path as save_path
-from backend_classes.import_data.import_gen_vect_lin import ImportGenVectLin
-from backend_classes.import_data.import_matrix_val import ImportMatrixVal
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.output.output import Output
-from backend_classes.simulation.simu1 import Simu1
-from backend_functions.load import load
-from backend_functions.Plot import dict_2D
+from pyleecan.Classes_pydantic.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.output.output import Output
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Functions_pydantic.load import load
+from pyleecan.Functions_pydantic.Plot import dict_2D
 from pyleecan.definitions import DATA_DIR
 from pyleecan.definitions import config_dict
 

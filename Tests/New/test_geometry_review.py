@@ -4,8 +4,8 @@ missing FEMM_dict of Surface.draw_FEMM."""
 import pytest
 from matplotlib.colors import to_rgba
 
-from pyleecan.Classes_new.geometry.circle import Circle
-from pyleecan.Classes_new.geometry.surf_line import SurfLine
+from pyleecan.Classes_pydantic.geometry.circle import Circle
+from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
 from pyleecan.definitions import config_dict
 
 COLOR_DICT = config_dict["PLOT"]["COLOR_DICT"]

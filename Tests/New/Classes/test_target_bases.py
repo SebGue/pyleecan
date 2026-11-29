@@ -1,52 +1,25 @@
-"""Contract of the target bases (Phase 2 design, see PLAN.md).
+"""Contract of the target base PyleecanModel (Phase 2 design).
 
-The same specification for the dataclass base (PyleecanClass) and the
-pydantic base (PyleecanModel), on small hand-written models: no legacy layer.
+On small hand-written models: no legacy layer.
 """
 
 import json
-from dataclasses import dataclass, field
 from typing import ClassVar
 
 import numpy as np
 import pytest
-from dacite import DaciteError
 from pydantic import Field
 
 from pyleecan.classes_common.errors import CheckError
-from pyleecan.Classes_new import _import as dataclass_import
-from pyleecan.Classes_new._pyleecan_class import PyleecanClass
-from pyleecan.Classes_pydantic import _import as pydantic_import
+from pyleecan.Classes_pydantic import _import
 from pyleecan.Classes_pydantic._pyleecan_model import Complex, NDArray, PyleecanModel
 
-INVALID = (ValueError, TypeError, DaciteError, CheckError)
-"""Errors of an invalid value or dump: pydantic ValidationError (a ValueError),
-dacite errors and the shared check errors (CheckTypeError, CheckMinError...)"""
+INVALID = (ValueError, TypeError, CheckError)
+"""Errors of an invalid value or dump: pydantic ValidationError (a ValueError)
+and the shared check errors (CheckTypeError, CheckMinError...)"""
 
 
-# Dataclass models
-@dataclass(eq=False)
-class DShape(PyleecanClass):
-    name: str = ""
-    _package: ClassVar[str] = "Test"
-
-
-@dataclass(eq=False)
-class DCircle(DShape):
-    radius: float = field(default=1.0, metadata={"min": 0})
-    center: complex = 0j
-    values: np.ndarray | None = None
-    _package: ClassVar[str] = "Test"
-
-
-@dataclass(eq=False)
-class DDrawing(PyleecanClass):
-    main: DShape | None = None
-    shapes: list[DShape] = field(default_factory=list)
-    _package: ClassVar[str] = "Test"
-
-
-# Pydantic models
+# Models
 class MShape(PyleecanModel):
     name: str = ""
     _package: ClassVar[str] = "Test"
@@ -65,16 +38,11 @@ class MDrawing(PyleecanModel):
     _package: ClassVar[str] = "Test"
 
 
-MODELS = {
-    "dataclass": (dataclass_import.LOOKUP, DShape, DCircle, DDrawing),
-    "pydantic": (pydantic_import.LOOKUP, MShape, MCircle, MDrawing),
-}
-
-
-@pytest.fixture(params=sorted(MODELS))
-def models(request, monkeypatch):
-    """(Shape, Circle, Drawing) of a backend, known by the class lookup"""
-    lookup, shape, circle, drawing = MODELS[request.param]
+@pytest.fixture
+def models(monkeypatch):
+    """(Shape, Circle, Drawing), known by the class lookup"""
+    lookup = _import.LOOKUP
+    shape, circle, drawing = MShape, MCircle, MDrawing
     registry = {cls.__name__: cls for cls in (shape, circle, drawing)}
     find_class = lookup.find_class
     monkeypatch.setattr(

@@ -3,10 +3,10 @@
 from os.path import join
 import pytest
 
-from backend_classes.machine.lamination import Lamination
-from backend_classes.slot.ventilation_circ import VentilationCirc
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.slot.ventilation_circ import VentilationCirc
 from pyleecan.classes_common.errors import CircleBuildGeometryError
-from backend_classes.slot.hole import Hole
+from pyleecan.Classes_pydantic.slot.hole import Hole
 
 """unittest for VentilationCirc"""
 

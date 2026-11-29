@@ -2,9 +2,9 @@
 import pytest
 
 
-from backend_classes.machine.lam_slot import LamSlot
-from backend_classes.slot.slot_w63 import SlotW63
-from backend_classes.slot.slot import Slot
+from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot
+from pyleecan.Classes_pydantic.slot.slot_w63 import SlotW63
+from pyleecan.Classes_pydantic.slot.slot import Slot
 from pyleecan.classes_common.errors import S63_InnerCheckError, S63_WindError, S63_W0CheckError, S63_H0CheckError
 
 

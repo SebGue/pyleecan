@@ -1,10 +1,10 @@
 from ....classes_common.parents import container_or_parent
-from ....Functions_new.utils.labels import STATOR_LAB, ROTOR_LAB
+from ....Functions_pydantic.utils.labels import STATOR_LAB, ROTOR_LAB
 from ....classes_common.errors import ParentMissingError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def get_label(self, is_add_id: bool = True, machine: Machine | None = None) -> str:

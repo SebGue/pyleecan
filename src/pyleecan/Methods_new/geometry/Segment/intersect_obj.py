@@ -1,9 +1,9 @@
-from ....Functions_new.utils.geometry import inter_line_circle
+from ....Functions_pydantic.utils.geometry import inter_line_circle
 from typing import TYPE_CHECKING, cast
 
 if TYPE_CHECKING:
-    from ....Classes_new.geometry.arc import Arc
-    from ....Classes_new.geometry.line import Line
+    from ....Classes_pydantic.geometry.arc import Arc
+    from ....Classes_pydantic.geometry.line import Line
 
 
 def intersect_obj(self, other: Line, is_on_line: bool = True) -> list:

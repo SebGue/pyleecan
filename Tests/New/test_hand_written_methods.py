@@ -15,7 +15,7 @@ from pyleecan.Generator.ClassGenerator.New.moved_functions import (
     all_moved_targets,
 )
 
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 
 
 def test_hand_written_methods_added_to_the_classes():

@@ -49,6 +49,7 @@ from ..classes_common.legacy_values import (
     annotation_classes,
     holds_pyleecan_objects,
     legacy_object_value,
+    load_folder,
     load_serialized_items,
 )
 from ._pyleecan_model import PyleecanModel
@@ -209,6 +210,13 @@ class LegacyModel(PyleecanModel):
             from ._import import import_class
 
             value = legacy_object_value(value, field_info.annotation, import_class)
+            if value is None:
+                return None  # Missing file (folder mode)
+            if isinstance(value, list) and any(item is None for item in value):
+                # A file of the list is missing (folder mode)
+                return [
+                    None if item is None else handler([item])[0] for item in value
+                ]
         return handler(value)
 
     @classmethod
@@ -230,11 +238,11 @@ class LegacyModel(PyleecanModel):
     def from_dict(cls, data, *, base_path=None):
         """Build an object from its as_dict serialization.
 
-        base_path (split JSON files) is not handled: a pydantic class does not
-        hold an object saved in a separate file.
+        base_path: folder of the objects saved in separate files (folder mode).
         """
         try:
-            return cls.model_validate(data)
+            with load_folder(base_path):
+                return cls.model_validate(data)
         except ValidationError as error:
             raise legacy_check_error(cls, error) from error
 
@@ -307,8 +315,7 @@ _MAX_ERRORS = {"less_than_equal": ("le", "<="), "less_than": ("lt", "<")}
 def legacy_check_error(cls, error, constructor=False):
     """Legacy error of the first error of a pydantic ValidationError.
 
-    Same errors and messages as the legacy classes and the dataclass backend
-    (``Classes_new/_validation.py``): ``CheckMinError`` / ``CheckMaxError``
+    Same errors and messages as the legacy classes: ``CheckMinError`` / ``CheckMaxError``
     ("W0 must be >= 0, -1.0 given"), ``CheckTypeError`` ("For W0 : float
     expected, str given"), named after the field (the last name of the error
     location, also for a nested object); ``TypeError`` for an unknown

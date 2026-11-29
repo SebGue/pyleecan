@@ -7,12 +7,12 @@ from os.path import join
 
 from multiprocessing import cpu_count
 
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
 
-from backend_functions.load import load
+from pyleecan.Functions_pydantic.load import load
 from pyleecan.Methods.Simulation.Input import CURRENT_DIR_REF
 
 from pyleecan.definitions import DATA_DIR

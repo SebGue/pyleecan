@@ -3,7 +3,7 @@ from ....classes_common.errors import ParentMissingError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def get_name_lam(self, lam: Lamination | None = None, lam_label: str | None = None) -> str:

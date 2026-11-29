@@ -1,6 +1,6 @@
 from .....classes_common.logger_context import get_logger
-from .....Classes_new.machine.notch_even_dist import NotchEvenDist
-from .....Classes_new.slot.slot_m19 import SlotM19
+from .....Classes_pydantic.machine.notch_even_dist import NotchEvenDist
+from .....Classes_pydantic.slot.slot_m19 import SlotM19
 
 
 def convert_notch_to_P(self, is_stator: bool) -> None:

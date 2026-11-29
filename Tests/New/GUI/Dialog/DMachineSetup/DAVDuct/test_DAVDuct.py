@@ -5,14 +5,14 @@ import matplotlib.pyplot as plt
 import pytest
 from PySide6 import QtWidgets
 
-from backend_classes.machine.lamination import Lamination
-from backend_classes.slot.ventilation_circ import VentilationCirc
-from backend_classes.slot.ventilation_polar import VentilationPolar
-from backend_classes.slot.ventilation_trap import VentilationTrap
-from backend_gui.Dialog.DMachineSetup.DAVDuct.DAVDuct import DAVDuct
-from backend_gui.Dialog.DMachineSetup.DAVDuct.PVentCirc.PVentCirc import PVentCirc
-from backend_gui.Dialog.DMachineSetup.DAVDuct.PVentPolar.PVentPolar import PVentPolar
-from backend_gui.Dialog.DMachineSetup.DAVDuct.PVentTrap.PVentTrap import PVentTrap
+from pyleecan.Classes_pydantic.machine.lamination import Lamination
+from pyleecan.Classes_pydantic.slot.ventilation_circ import VentilationCirc
+from pyleecan.Classes_pydantic.slot.ventilation_polar import VentilationPolar
+from pyleecan.Classes_pydantic.slot.ventilation_trap import VentilationTrap
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.DAVDuct import DAVDuct
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentCirc.PVentCirc import PVentCirc
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentPolar.PVentPolar import PVentPolar
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DAVDuct.PVentTrap.PVentTrap import PVentTrap
 from Tests.New.GUI.Dialog.DMachineSetup.DAVDuct import (
     VENT_CIRC_INDEX,
     VENT_POLAR_INDEX,

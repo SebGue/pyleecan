@@ -1,4 +1,4 @@
-from ....Classes_new.mesh.mesh_mat import MeshMat
+from ....Classes_pydantic.mesh.mesh_mat import MeshMat
 
 
 def plot_mesh(
@@ -37,7 +37,7 @@ def plot_mesh(
     """
 
     # Local import: circular import with the class module
-    from ....Functions_new.Plot.Pyvista.pv_plotter_pyleecan import pv_plotter_pyleecan
+    from ....Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import pv_plotter_pyleecan
 
     if pv_plotter is None:
         pv_plotter, _ = pv_plotter_pyleecan.configure_plot(

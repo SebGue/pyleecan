@@ -1,6 +1,6 @@
 import pytest
 
-from pyleecan.Functions_new.Load.retrocompatibility import (
+from pyleecan.Functions_pydantic.Load.retrocompatibility import (
     convert_init_dict,
     convert_normalization,
     create_update_dict,

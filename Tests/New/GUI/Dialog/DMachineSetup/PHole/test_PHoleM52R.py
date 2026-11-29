@@ -5,11 +5,11 @@ import sys
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
-from backend_classes.machine.lam_hole import LamHole
-from backend_classes.slot.hole_m52r import HoleM52R
-from backend_gui.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
-from backend_gui.Dialog.DMachineSetup.SMHoleMag.PHoleM52R.PHoleM52R import PHoleM52R
-from backend_classes.material.material import Material
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.slot.hole_m52r import HoleM52R
+from pyleecan.GUI_pydantic.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SMHoleMag.PHoleM52R.PHoleM52R import PHoleM52R
+from pyleecan.Classes_pydantic.material.material import Material
 from Tests.New.GUI import gui_option  # Set unit as [m]
 
 import pytest

@@ -1,12 +1,12 @@
 import numpy as np
 
 from ....classes_common.errors import FieldMissingError
-from ....Classes_new.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data import Data
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.scidatatool.data import Data
+    from ....Classes_pydantic.output.output import Output
 
 
 def comp_axes(self, output: Output) -> tuple[dict[str, Data], bool]:

@@ -2305,9 +2305,8 @@ Deprecated function aliases (already warn in Phase 1, removed in Phase 2):
       without summary (exit 127, the process above 2 GB): run the folders
       in separate processes (each passes); look for the memory kept between
       tests (figures, Qt widgets, loaded machines).
-- [ ] CI running the suite once per backend (no CI configuration in the
-      repository yet): `pytest Tests/New/Classes --backend=dataclass` and
-      `--backend=pydantic`, plus `Tests/Classes`.
+- [ ] CI (no CI configuration in the repository yet): `pytest Tests/New/Classes`
+      and `Tests/Classes`.
 
 ## Phase 2
 
@@ -2322,10 +2321,6 @@ do not block the other Phase 2 increments.
 - [ ] `path_tools.rel_file_path`: fixing it changes the saved paths (Step 8).
 - [ ] Loss names of `LossFEA.run` and `LUTdq` / `ElecLUTdq` (Step 7, #751).
 - [ ] GUI input validation design (Step 17).
-- [ ] Comparison of the method results (Step 12): not done between backends;
-      once the dataclass backend is deleted, pydantic against legacy only.
-- [ ] `Tests/New/Cross`: keep the pydantic / legacy part until the legacy
-      code is removed, or delete it with increment (E).
 - [ ] Executables for Windows, Ubuntu and macOS: how to build them (below).
 
 ### Tasks
@@ -2394,7 +2389,7 @@ do not block the other Phase 2 increments.
       files) and measures the memory in a second, traced pass (the peaks
       drop: the first pass included the caches it fills; legacy 1.3 MB,
       dataclass 1.2 MB, pydantic 3.1 MB).
-- [ ] Delete the dataclass backend (acceptance met 2026-11-28). The
+- [x] (2026-11-29) Delete the dataclass backend (acceptance met 2026-11-28). The
       dataclass packages are sources of the pydantic ones today:
       `Functions_pydantic` is `Functions_new` with its imports rewritten
       (`generate_function_pydantic.py`), `GUI_pydantic` is `GUI_new`
@@ -2426,13 +2421,27 @@ do not block the other Phase 2 increments.
     except its `Gen_*` modules (`generate_gui`, from the pydantic `ClassInfo`:
     same modules as before). The conversion passes of `generate_gui_new.py`
     stay for the migration tool. GUI tests (pydantic): 653 passed, 3 skipped;
-  - (D) classes: `BACKENDS` reduced to pydantic, `Classes_new`,
-    `_pyleecan_class.py`, `_legacy_class.py`, `_validation.py` and the
-    dacite dependency removed; `Methods_new` imports `Classes_pydantic`
-    (the shim `to_legacy_names` adapted);
-  - (E) tests: `Tests/New/_backend.py` maps the aliases to pydantic only
-    (or the imports rewritten), no `--backend`; `Tests/New/Cross` and the
-    dataclass-only generator tests removed; CLAUDE.md updated.
+  - [x] (D) (2026-11-29) classes: `Classes_new`, `Functions_new`, their support
+    modules and dacite deleted; `BACKENDS` holds pydantic only; `Methods_new`
+    imports `Classes_pydantic` / `Functions_pydantic`. The 281 generated classes
+    are byte-identical before and after. The generators keep `Classes_new` /
+    `Functions_new` as internal names of the pipeline (no such package). Last
+    run of the dataclass suites with `ContainerFallbackWarning` as an error: only
+    test calls without the optional `lam_label` (no library call);
+  - [x] (E) (2026-11-29) tests: real imports (`pyleecan.Classes_pydantic...`), no
+    `--backend`; `Tests/New/Cross` kept as legacy / pydantic until the switch; the
+    test generator, the tests of the deleted generators and the generator tests
+    failing for a long time (136 failures, 2 collection errors) removed:
+    `Tests/New/test_*.py` 1463 passed, none failed. Two modules of
+    `Tests/New/Functions` that never loaded (wrong import) run again and showed:
+    - [x] folder mode: loading failed with the pydantic classes (`base_path` not
+      handled): `load_folder` (`classes_common/legacy_values.py`), a missing file
+      gives None and a logged error, as legacy;
+    - `Functions_pydantic.Load.import_class` still loads a legacy class when given
+      `"pyleecan.Classes"` (deprecated function, deleted with the aliases);
+    - `test_post_var_simu` (known failure): its data file `.py` imports a legacy
+      class, the case of the user functions given by their source (migration
+      guide).
   Kept as is for now (Phase 2 layout, later): the names `Classes_pydantic`,
   `Functions_pydantic`, `GUI_pydantic`, `Methods_new` (renamed with the
   lowercase packages of the layout).

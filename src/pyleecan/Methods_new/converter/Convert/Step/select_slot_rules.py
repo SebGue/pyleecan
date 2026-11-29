@@ -1,9 +1,9 @@
-from .....Classes_new.slot.slot_w11 import SlotW11
-from .....Classes_new.slot.slot_w14 import SlotW14
-from .....Classes_new.slot.slot_w21 import SlotW21
-from .....Classes_new.slot.slot_w23 import SlotW23
-from .....Classes_new.slot.slot_w29 import SlotW29
-from .....Classes_new.material.material import Material
+from .....Classes_pydantic.slot.slot_w11 import SlotW11
+from .....Classes_pydantic.slot.slot_w14 import SlotW14
+from .....Classes_pydantic.slot.slot_w21 import SlotW21
+from .....Classes_pydantic.slot.slot_w23 import SlotW23
+from .....Classes_pydantic.slot.slot_w29 import SlotW29
+from .....Classes_pydantic.material.material import Material
 
 
 def select_slot_rules(self, is_stator: bool) -> None:

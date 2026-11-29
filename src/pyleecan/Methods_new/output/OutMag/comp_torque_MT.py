@@ -1,11 +1,11 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 
-from ....Functions_new.SciDataTool.derivation_integration import integrate
+from ....Functions_pydantic.SciDataTool.derivation_integration import integrate
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def comp_torque_MT(self, output: Output | None = None) -> np.ndarray | None:

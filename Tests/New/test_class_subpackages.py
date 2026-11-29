@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from pyleecan.Classes_new._import import class_module_name, import_class, module_path
+from pyleecan.Classes_pydantic._import import class_module_name, import_class, module_path
 from pyleecan.definitions import DOC_DIR, MAIN_DIR
 from pyleecan.Generator.ClassGenerator.New.class_generator import (
     _apply_import_style,
@@ -18,7 +18,7 @@ from pyleecan.Generator.ClassGenerator.New.class_generator import (
 from pyleecan.Generator.read_fct import read_all
 
 GEN_DICT = read_all(DOC_DIR)
-CLASS_DIR = Path(MAIN_DIR) / "Classes_new"
+CLASS_DIR = Path(MAIN_DIR) / "Classes_pydantic"
 
 
 def test_subpackage_class_counts():
@@ -82,49 +82,49 @@ def test_subpackage_names():
 def test_relocate_class_imports():
     module_paths = {"arc1": "geometry.arc1", "lam_slot": "machine.lam_slot"}
     source = (
-        "from pyleecan.Classes_new.arc1 import Arc1\n"
-        "from pyleecan.Classes_new._error import CheckTypeError\n"
+        "from pyleecan.Classes_pydantic.arc1 import Arc1\n"
+        "from pyleecan.Classes_pydantic._error import CheckTypeError\n"
         "from pyleecan._vendor.swat_em import datamodel\n"
-        "from pyleecan.Functions_new.init_fig import init_fig\n"
-        "from pyleecan.Classes_new.arc_10 import Arc10\n"  # unknown module
-        "import pyleecan.Classes_new.lam_slot as lam_slot\n"
+        "from pyleecan.Functions_pydantic.init_fig import init_fig\n"
+        "from pyleecan.Classes_pydantic.arc_10 import Arc10\n"  # unknown module
+        "import pyleecan.Classes_pydantic.lam_slot as lam_slot\n"
         "\n"
         "\n"
         "def f():\n"
-        "    from pyleecan.Classes_new.lam_slot import LamSlot\n"
+        "    from pyleecan.Classes_pydantic.lam_slot import LamSlot\n"
         "\n"
-        "    return import_module('pyleecan.Classes_new.arc1')\n"
+        "    return import_module('pyleecan.Classes_pydantic.arc1')\n"
     )
     expected = (
-        "from pyleecan.Classes_new.geometry.arc1 import Arc1\n"
+        "from pyleecan.Classes_pydantic.geometry.arc1 import Arc1\n"
         "from pyleecan.classes_common.errors import CheckTypeError\n"
         "from pyleecan._vendor.swat_em import datamodel\n"
-        "from pyleecan.Functions_new.init_fig import init_fig\n"
-        "from pyleecan.Classes_new.arc_10 import Arc10\n"
-        "import pyleecan.Classes_new.machine.lam_slot as lam_slot\n"
+        "from pyleecan.Functions_pydantic.init_fig import init_fig\n"
+        "from pyleecan.Classes_pydantic.arc_10 import Arc10\n"
+        "import pyleecan.Classes_pydantic.machine.lam_slot as lam_slot\n"
         "\n"
         "\n"
         "def f():\n"
-        "    from pyleecan.Classes_new.machine.lam_slot import LamSlot\n"
+        "    from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot\n"
         "\n"
-        "    return import_module('pyleecan.Classes_new.geometry.arc1')\n"
+        "    return import_module('pyleecan.Classes_pydantic.geometry.arc1')\n"
     )
     assert (
-        relocate_class_imports(source, "pyleecan", "Classes_new", module_paths)
+        relocate_class_imports(source, "pyleecan", "Classes_pydantic", module_paths)
         == expected
     )
     # Relative imports are kept (apply the absolute style first)
     assert relocate_class_imports(
-        "from .arc1 import Arc1\n", "pyleecan", "Classes_new", module_paths
+        "from .arc1 import Arc1\n", "pyleecan", "Classes_pydantic", module_paths
     ) == ("from .arc1 import Arc1\n")
 
 
 def test_relocate_unaliased_import_raises():
     with pytest.raises(ValueError):
         relocate_class_imports(
-            "import pyleecan.Classes_new.arc1\n",
+            "import pyleecan.Classes_pydantic.arc1\n",
             "pyleecan",
-            "Classes_new",
+            "Classes_pydantic",
             {"arc1": "geometry.arc1"},
         )
 
@@ -132,11 +132,11 @@ def test_relocate_unaliased_import_raises():
 def test_relative_style_in_subpackage():
     """Relative imports from a sub-package module"""
     source = (
-        "from pyleecan.Classes_new.geometry.line import Line\n"
-        "from pyleecan.Classes_new.machine.lam_slot import LamSlot\n"
-        "from pyleecan.Classes_new._import import import_class\n"
+        "from pyleecan.Classes_pydantic.geometry.line import Line\n"
+        "from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot\n"
+        "from pyleecan.Classes_pydantic._import import import_class\n"
         "from pyleecan.classes_common.errors import CheckTypeError\n"
-        "from pyleecan.Functions_new.init_fig import init_fig\n"
+        "from pyleecan.Functions_pydantic.init_fig import init_fig\n"
         "from pyleecan.definitions import config_dict\n"
     )
     expected = (
@@ -144,16 +144,16 @@ def test_relative_style_in_subpackage():
         "from ..machine.lam_slot import LamSlot\n"
         "from .._import import import_class\n"
         "from ...classes_common.errors import CheckTypeError\n"
-        "from ...Functions_new.init_fig import init_fig\n"
+        "from ...Functions_pydantic.init_fig import init_fig\n"
         "from ...definitions import config_dict\n"
     )
     styled = _apply_import_style(
-        source, "pyleecan", "relative", "Classes_new.geometry"
+        source, "pyleecan", "relative", "Classes_pydantic.geometry"
     )
     assert styled == expected
     # And back to absolute
     assert (
-        _apply_import_style(styled, "pyleecan", "absolute", "Classes_new.geometry")
+        _apply_import_style(styled, "pyleecan", "absolute", "Classes_pydantic.geometry")
         == source
     )
 
@@ -173,10 +173,10 @@ def test_generated_module_paths(tmp_path):
 
 
 def test_generated_tree_matches_rule():
-    """Classes_new holds every class in the sub-package given by the rule"""
+    """Classes_pydantic holds every class in the sub-package given by the rule"""
     generated_module_paths.cache_clear()
     assert generated_module_paths(CLASS_DIR) == class_module_paths(GEN_DICT)
-    # No class module left at the root of Classes_new
+    # No class module left at the root of Classes_pydantic
     assert not [
         path.name
         for path in CLASS_DIR.glob("*.py")
@@ -190,4 +190,4 @@ def test_runtime_lookup(class_name):
     cls = import_class(class_name)
     expected = class_module_paths(GEN_DICT)[class_module_name(class_name)]
     assert module_path(class_module_name(class_name)) == expected
-    assert cls.__module__ == f"pyleecan.Classes_new.{expected}"
+    assert cls.__module__ == f"pyleecan.Classes_pydantic.{expected}"

@@ -6,12 +6,12 @@ import pytest
 import matplotlib.pyplot as plt
 from numpy import pi, exp
 
-from backend_classes.machine.lam_hole import LamHole
-from backend_classes.machine.magnet import Magnet
-from backend_classes.geometry.arc1 import Arc1
-from backend_functions.load import load
-from backend_functions.utils.labels import HOLEM_LAB, decode_label
-from backend_classes.slot.hole_m51 import HoleM51
+from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
+from pyleecan.Classes_pydantic.machine.magnet import Magnet
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
+from pyleecan.Functions_pydantic.load import load
+from pyleecan.Functions_pydantic.utils.labels import HOLEM_LAB, decode_label
+from pyleecan.Classes_pydantic.slot.hole_m51 import HoleM51
 from pyleecan.definitions import DATA_DIR
 from Tests.New._test_paths import save_plot_path as save_path
 

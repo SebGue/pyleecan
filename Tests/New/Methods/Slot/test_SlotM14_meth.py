@@ -2,10 +2,10 @@
 
 import pytest
 
-from backend_classes.machine.lam_slot_mag import LamSlotMag
-from backend_classes.slot.slot_m14 import SlotM14
+from pyleecan.Classes_pydantic.machine.lam_slot_mag import LamSlotMag
+from pyleecan.Classes_pydantic.slot.slot_m14 import SlotM14
 from numpy import pi, exp, sqrt, angle
-from backend_classes.slot.slot import Slot
+from pyleecan.Classes_pydantic.slot.slot import Slot
 from pyleecan.classes_common.errors import ParentMissingError
 
 Mag14_test = list()

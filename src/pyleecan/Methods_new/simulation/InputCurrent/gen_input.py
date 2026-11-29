@@ -3,18 +3,18 @@ from typing import TYPE_CHECKING
 from ....classes_common.logger_context import get_logger
 import numpy as np
 
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Classes_new.scidatatool.data_freq import DataFreq
-from ....Classes_new.scidatatool.data_time import DataTime
-from ....Classes_new.electrical.elec_lut_dq import ElecLUTdq
-from ....Classes_new.simulation.input_voltage import InputVoltage
-from ....Functions_new.SciDataTool.dqh_transformation import get_phase_dir
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_freq import DataFreq
+from ....Classes_pydantic.scidatatool.data_time import DataTime
+from ....Classes_pydantic.electrical.elec_lut_dq import ElecLUTdq
+from ....Classes_pydantic.simulation.input_voltage import InputVoltage
+from ....Functions_pydantic.SciDataTool.dqh_transformation import get_phase_dir
 from ..Input import InputError
 
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.output.output import Output
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def gen_input(self, simu: Simulation | None = None, output: Output | None = None) -> None:

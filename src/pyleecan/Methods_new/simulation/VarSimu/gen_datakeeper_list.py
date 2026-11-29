@@ -1,11 +1,11 @@
 from ....classes_common.functions import SourceFunction
-from ....Classes_new.simulation.data_keeper import DataKeeper
+from ....Classes_pydantic.simulation.data_keeper import DataKeeper
 
 
 def gen_datakeeper_list(self, ref_simu) -> None:
     """Generate default DataKeepers according the reference simulation type"""
     # Local import: avoids circular imports
-    from ....Classes_new.simulation.input_current import InputCurrent
+    from ....Classes_pydantic.simulation.input_current import InputCurrent
 
     datakeeper_list = []
 

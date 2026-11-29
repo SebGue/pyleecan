@@ -1,16 +1,16 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Classes_new.scidatatool.data_freq import DataFreq
-from ....Classes_new.scidatatool.data_time import DataTime
-from ....Classes_new.simulation.op_dq import OPdq
-from ....Functions_new.SciDataTool.dqh_transformation import dqh2n
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_freq import DataFreq
+from ....Classes_pydantic.scidatatool.data_time import DataTime
+from ....Classes_pydantic.simulation.op_dq import OPdq
+from ....Functions_pydantic.SciDataTool.dqh_transformation import dqh2n
 from ...simulation.Input import CURRENT_DIR_REF, PHASE_DIR_REF, ROT_DIR_REF
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def comp_mmf_unit(self, Na: int | None = None, Nt: int | None = None, felec: float = 1, current_dir: int | None = None, phase_dir: int | None = None, machine: Machine | None = None) -> tuple[DataTime, DataTime]:
@@ -44,7 +44,7 @@ def comp_mmf_unit(self, Na: int | None = None, Nt: int | None = None, felec: flo
     machine = container_or_parent(self, machine, "machine")
 
     # Local import: avoids circular imports
-    from ....Classes_new.simulation.input_voltage import InputVoltage
+    from ....Classes_pydantic.simulation.input_voltage import InputVoltage
 
     # Check that parent machine is not None
     if machine is None:

@@ -2,7 +2,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from matplotlib.figure import Figure
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def plot_mmf_unit(self, r_max=100, fig: Figure | None = None, save_path: str | None = None, is_show_fig: bool = True, machine: Machine | None = None) -> Figure:
@@ -33,7 +33,7 @@ def plot_mmf_unit(self, r_max=100, fig: Figure | None = None, save_path: str | N
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.machine.lam_slot_wind import LamSlotWind
+    from ....Classes_pydantic.machine.lam_slot_wind import LamSlotWind
 
 
     return LamSlotWind.plot_mmf_unit(

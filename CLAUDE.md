@@ -21,35 +21,30 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   History: [CHANGELOG.md](CHANGELOG.md). "PLAN.md Step N" in a comment is
   Step N of `phase1_benchmark.md`, "BACKLOG.md" is `docs/v2/backlog.md`.
 - Branch `release_v2` (from `switch_to_dataclass`, 2026-11-28): Phase 2.
-  Pydantic is the reference backend (Step 18 decision); the dataclass
-  backend (`Classes_new`, `Functions_new`, `GUI_new`) is the next deletion:
-  the benchmark acceptance is met (2026-11-28; `phase2_release.md` Steps 0
-  and 1, increments A-E in the backlog).
+  Pydantic is the only backend: the dataclass backend (`Classes_new`,
+  `Functions_new`, `GUI_new`, `--backend`) was deleted on 2026-11-29
+  (increments A-E of the backlog).
   The pydantic classes have no parent links: the methods get their
   containers as arguments (`slot.comp_height(lam=lam)`,
   `lam.get_label(machine=machine)`, `eec.comp_parameters(machine=machine)`);
   without them `container_or_parent` / `ancestor_with` return None, and a
-  lamination label has no index (`Stator` instead of `Stator-0`). The
-  dataclass backend keeps its parent links until it is deleted: run its
-  tests with `-W error::pyleecan.classes_common.parents.ContainerFallbackWarning`
-  to find the calls that still rely on them.
+  lamination label has no index (`Stator` instead of `Stator-0`).
 - **Frozen since Step 12 (2026-11-22)**: `Methods_new` (every sub-package,
   `FROZEN_PACKAGES`) is edited by hand (Steps 13–17). The class generator
-  still builds `Classes_new` / `Classes_pydantic` from `Methods_new`, read
-  through the shim `to_legacy_names`: keep the import forms it translates
-  (imports of `Classes_new` / `Functions_new`, class loads as local imports).
+  builds `Classes_pydantic` from `Methods_new`, read through the shim
+  `to_legacy_names`: keep the import forms it translates (imports of
+  `Classes_pydantic` / `Functions_pydantic`, class loads as local imports).
+  `Classes_new` / `Functions_new` in the generators are internal module names of
+  the pipeline (no such package), replaced by its last pass.
   The class generator hoists the other method-level imports to the class
   module, except below a comment naming the reason ("circular",
   "ImportError" or "lazy import": a heavy optional dependency such as the
   swat_em plots, which load PySide6).
   After editing `Methods_new`, regenerate the classes.
-- **`Tests/New` frozen since Step 16 (2026-11-22)**: hand-maintained
-  (`TESTS_NEW_FROZEN` in `generate_test_new_classes.py`, the test generator
-  copies nothing); a change of a legacy test is ported by hand. The tests
-  pass the containers of the methods (`slot.comp_height(lam=lam)`): a
-  method called from a `Tests.New` module that falls back to the parent
-  links raises (`ContainerFallbackWarning` turned into an error by
-  `Tests/New/conftest.py`).
+- **`Tests/New` hand-maintained since Step 16 (2026-11-22)**: a change of a
+  legacy test is ported by hand. The tests pass the containers of the methods
+  (`slot.comp_height(lam=lam)`) and import the real packages
+  (`pyleecan.Classes_pydantic...`).
 - **`Functions_pydantic` and `GUI_pydantic` (except its `Gen_*` modules)
   frozen since 2026-11-29** (hand-written, Phase 2 increments B and C).
 - The legacy folders change only through merges of upstream pull requests
@@ -63,19 +58,17 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 | `Classes/` | Legacy classes, generated from the CSV files in `Generator/ClassesRef/` | Never |
 | `Methods/` | Legacy methods, inlined into the legacy classes | Never |
 | `Functions/` | Legacy functions | Never |
-| `Classes_new/` | Dataclass + dacite backend, generated | Never by hand: change the generator |
-| `Classes_pydantic/` | Pydantic v2 backend (reference target), generated | Never by hand: change the generator |
-| `Methods_new/` | Methods shared by both backends, written by the method generator from `Methods/` until the freeze | Hand-written since Step 12 (all sub-packages frozen); regenerate the classes after an edit |
-| `Functions_new/` | Functions of the dataclass classes, no longer generated; deleted with `Classes_new` | Never |
+| `Classes_pydantic/` | Pydantic v2 classes, generated | Never by hand: change the generator |
+| `Methods_new/` | Methods of the classes, written by the method generator from `Methods/` until the freeze | Hand-written since Step 12 (all sub-packages frozen); regenerate the classes after an edit |
 | `Functions_pydantic/` | Functions of the pydantic classes | Hand-written since Phase 2 (`FUNCTIONS_FROZEN`) |
 | `_vendor/` | Vendored smoot and swat_em (see its `VENDORED.md`) | Hand-maintained, as little as possible |
-| `classes_common/` | Backend-agnostic support: class lookup, `ClassInfo`, errors, checks, legacy dump/values, equality, custom setters, parent types | Hand-written (incl. `logger_context.py`: loggers without parents; `parents.py`: `container_or_parent` / `ancestor_with`, the only parent reads left in `Methods_new` / `Functions_new` / `GUI_new` since Steps 16-17, emitting `ContainerFallbackWarning` when the parent gives the container), except `errors.py` and `parent_types.py` (generated) |
+| `classes_common/` | Support of the classes: class lookup, `ClassInfo`, errors, checks, legacy dump/values, equality, custom setters, parent types | Hand-written (incl. `logger_context.py`: loggers without parents; `parents.py`: `container_or_parent` / `ancestor_with`, the only parent reads left since Steps 16-17, removed with the legacy layer; `legacy_values.load_folder`: folder of the file being loaded), except `errors.py` and `parent_types.py` (generated) |
 | `Generator/` | Legacy generators (`ClassGenerator/*.py`, GUI, UML) and the CSV class definitions (`ClassesRef/`) | Legacy generator: never |
 | `Generator/ClassGenerator/New/` | New generators (classes, methods, functions, tests) | Yes: this is where changes go |
 | `GUI/`, `Data/`, `Results/` | Legacy GUI, reference machines/materials, outputs | GUI: never (legacy) |
 | `GUI_pydantic/` | GUI on the pydantic classes; `Resources/pyleecan_rc.py` is a shim loading the legacy compiled resources | Hand-written since Phase 2, except the `Gen_*` modules (generated from `ClassInfo`) |
 
-### New class backends
+### New classes
 
 - Sub-packages are snake_case, from the legacy packages: `converter`, `elmer`,
   `geometry`, `gui_option` (legacy `GUI_Option`), `import_data` (legacy
@@ -89,18 +82,16 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   lazily (`from pyleecan.Classes_pydantic.slot import SlotW11`,
   `classes_common/lazy_classes.py`), without importing them.
 - `_package` keeps the legacy package name during Phase 1.
-- Bases: target `PyleecanClass` (`Classes_new/_pyleecan_class.py`) /
-  `PyleecanModel` (`Classes_pydantic/_pyleecan_model.py`), and the legacy
-  layer `LegacyClass` (`_legacy_class.py`) / `LegacyModel` (`_legacy_model.py`)
-  that generated root classes inherit in Phase 1. Legacy-only behaviours (None
+- Bases: target `PyleecanModel` (`Classes_pydantic/_pyleecan_model.py`), and the
+  legacy layer `LegacyModel` (`_legacy_model.py`) that the generated root classes
+  inherit until it is removed (Phase 2 Step 5). Legacy-only behaviours (None
   everywhere, `-1` default, `as_dict`/`from_dict`/`copy`/`compare`, unknown
-  keys ignored on load, parent links) live only in the legacy layer.
-- Target API (both backends): `model_dump`, `model_validate`, `model_copy`,
-  ndarray-aware `==`. No parent links in the target model.
-- Dataclass validation (type/min/max): `Classes_new/_validation.py`.
+  keys ignored on load) live only in the legacy layer.
+- Target API: `model_dump`, `model_validate`, `model_copy`, ndarray-aware `==`. No
+  parent links in the target model.
 - `ClassInfo` (`_class_info.py`) is built from the classes, not from CSV/JSON.
 - The vendored code (smoot, swat_em) is in `pyleecan/_vendor` (hand-maintained,
-  self-contained, `VENDORED.md`), shared by the backends; the legacy copies
+  self-contained, `VENDORED.md`); the legacy copies
   (`Classes/_smoot`, ...) stay until the switch.
 - Method errors are generated once in `classes_common/errors.py`; classes keep
   an alias attribute (`Segment.PointSegmentError`).
@@ -109,7 +100,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 
 | Module | Role |
 |---|---|
-| `run_generate_classes.py` | Entry point: methods, both class backends, functions, tests |
+| `run_generate_classes.py` | Entry point: classes, shared errors, sub-package `__init__`, `Gen_*` modules of the GUI |
 | `class_generator.py` | Class assembly (fields, inlining, imports, `BACKENDS`, `ROOT_BASES`, sub-packages) |
 | `generate_methods_new.py` | Wrote `Methods_new` from legacy `Methods` (modernization pipeline); since the freeze only its `__init__.py` (every package in `FROZEN_PACKAGES`) |
 | `modernize.py`, `source_names.py`, `function_module_names.py` | Shared modernization passes and name mappings for methods and functions |
@@ -118,9 +109,8 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 | `container_arguments.py`, `parent_reads.py` | Step 11: container arguments replacing the parent reads (`CONTAINER_ARGUMENTS`, fallback `classes_common.parents.container_or_parent`); classification report of the parent reads |
 | `femm_object.py` | Interface objects gathering the functions of a folder: `femm_pyleecan` (`Functions/FEMM`, with the handler), `gmsh_pyleecan` (`Functions/GMSH`), `pv_plotter_pyleecan` (`Functions/Plot/Pyvista`) (static methods); aliases, callers |
 | `moved_functions.py` | Legacy functions moved to a class as methods (`MOVED_FUNCTIONS`), deprecated aliases at the old paths; methods without legacy source (`NEW_METHODS`) and methods added by hand to the frozen `Methods_new` (`HAND_WRITTEN_METHODS`: a new module in a class folder is a method only once listed there, the method lists come from the CSV files) |
-| `generate_function_new_classes.py`, `generate_function_pydantic.py` | Wrote `Functions_new` / `Functions_pydantic`; frozen, kept for their tables (migration map) |
+| `generate_function_new_classes.py` | Wrote the functions; frozen, kept for its tables (migration map) |
 | `generate_gui_new.py` | Writes the `Gen_*` widget setup of `GUI_pydantic` (from `ClassInfo` and the `gen_list.json` files); conversion passes of the legacy GUI kept for the migration tool |
-| `generate_test_new_classes.py` | `Tests/New` tree from the legacy tests |
 
 Full regeneration:
 
@@ -154,19 +144,16 @@ Pitfalls:
 
 ## Tests
 
-- `Tests/` holds the legacy suites; `Tests/New/` holds the tree for the new
-  backends (copied from the legacy tests, hand-maintained since Step 16),
-  plus generator unit tests (`Tests/New/test_*.py`) and cross-backend tests
-  (`Tests/New/Cross`).
-- Backend selection: `pytest --backend=dataclass|pydantic` (default
-  `dataclass`). Tests import through the alias packages `backend_classes` /
-  `backend_functions` (`Tests/New/_backend.py`, `Tests/New/conftest.py`).
+- `Tests/` holds the legacy suites; `Tests/New/` holds the tests of the pydantic
+  classes (copied from the legacy tests, hand-maintained since Step 16), plus
+  generator unit tests (`Tests/New/test_*.py`) and the comparison with the legacy
+  classes (`Tests/New/Cross`, until the switch).
 - Usual scope: `Tests/Classes` and `Tests/New/Classes`, plus the small tests
   of the generator feature being worked on. Do not run the long legacy-derived
-  suites; the older generator tests are run for the final validation only.
+  suites.
 
 ```
-uv run pytest Tests/New/Classes --backend=pydantic
+uv run pytest Tests/New/Classes
 uv run pytest Tests/Classes
 ```
 

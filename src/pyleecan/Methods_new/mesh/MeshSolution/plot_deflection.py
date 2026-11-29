@@ -4,7 +4,7 @@ import numpy as np
 
 
 
-from ....Classes_new.mesh.mesh_vtk import MeshVTK
+from ....Classes_pydantic.mesh.mesh_vtk import MeshVTK
 from ....definitions import config_dict
 
 COLOR_MAP = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
@@ -57,7 +57,7 @@ def plot_deflection(
     """
     # Init figure
     # Local import: circular import with the class module
-    from ....Functions_new.Plot.Pyvista.pv_plotter_pyleecan import pv_plotter_pyleecan
+    from ....Functions_pydantic.Plot.Pyvista.pv_plotter_pyleecan import pv_plotter_pyleecan
 
     if pv_plotter is None:
         if title != "" and win_title == "":

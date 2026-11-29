@@ -1,11 +1,11 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 
-from ....Classes_new.geometry.segment import Segment
+from ....Classes_pydantic.geometry.segment import Segment
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.lamination import Lamination
 
 
 def get_notch_desc_list(self, sym: int = 1, lam: Lamination | None = None) -> list:

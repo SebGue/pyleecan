@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data_time import DataTime
+    from ....Classes_pydantic.scidatatool.data_time import DataTime
 
 
 def dqh2n(self, n: int, is_n_rms: bool = False, phase_dir: int | None = None) -> DataTime:
@@ -23,7 +23,7 @@ def dqh2n(self, n: int, is_n_rms: bool = False, phase_dir: int | None = None) ->
     data_n : DataTime
         data object containing values over time in n phase frame
     """
-    from ....Classes_new.scidatatool.data_time import DataTime
+    from ....Classes_pydantic.scidatatool.data_time import DataTime
 
     data_time = DataTime(
         name=self.name,

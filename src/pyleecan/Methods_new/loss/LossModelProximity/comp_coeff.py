@@ -4,8 +4,8 @@ import numpy as np
 
 
 if TYPE_CHECKING:
-    from ....Classes_new.loss.loss import Loss
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.loss.loss import Loss
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 def comp_coeff(self, loss: Loss | None = None, simu: Simulation | None = None) -> None:

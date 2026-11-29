@@ -2,9 +2,9 @@ import pytest
 from numpy import array, cos, linspace, meshgrid, nan, pi, repeat
 from numpy.testing import assert_array_almost_equal
 
-from backend_classes.scidatatool.data_linspace import DataLinspace
-from backend_classes.scidatatool.data_pattern import DataPattern
-from backend_classes.scidatatool.data_time import DataTime
+from pyleecan.Classes_pydantic.scidatatool.data_linspace import DataLinspace
+from pyleecan.Classes_pydantic.scidatatool.data_pattern import DataPattern
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
 
 
 @pytest.mark.scidatatool

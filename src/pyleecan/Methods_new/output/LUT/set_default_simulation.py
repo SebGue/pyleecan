@@ -1,8 +1,8 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
-    from ....Classes_new.simulation.op_matrix import OPMatrix
+    from ....Classes_pydantic.machine.machine import Machine
+    from ....Classes_pydantic.simulation.op_matrix import OPMatrix
     import numpy as np
 
 
@@ -22,12 +22,12 @@ def set_default_simulation(self, machine: Machine, OP_matrix: OPMatrix | np.ndar
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.simulation.simu1 import Simu1
-    from ....Classes_new.simulation.input_current import InputCurrent
-    from ....Classes_new.simulation.var_load_current import VarLoadCurrent
-    from ....Classes_new.simulation.op_dq import OPdq
-    from ....Classes_new.magnetics.mag_femm import MagFEMM
-    from ....Classes_new.post.post_lut import PostLUT
+    from ....Classes_pydantic.simulation.simu1 import Simu1
+    from ....Classes_pydantic.simulation.input_current import InputCurrent
+    from ....Classes_pydantic.simulation.var_load_current import VarLoadCurrent
+    from ....Classes_pydantic.simulation.op_dq import OPdq
+    from ....Classes_pydantic.magnetics.mag_femm import MagFEMM
+    from ....Classes_pydantic.post.post_lut import PostLUT
 
 
     if name is None:

@@ -1,18 +1,18 @@
 from matplotlib.patches import Patch, Polygon
 import numpy as np
 
-from ....Classes_new.material.material import Material
+from ....Classes_pydantic.material.material import Material
 from ....definitions import config_dict
-from ....Functions_new.utils.init_fig import init_fig
-from ....Functions_new.Plot import dict_2D
-from ....Functions_new.Winding.gen_phase_list import gen_name
+from ....Functions_pydantic.utils.init_fig import init_fig
+from ....Functions_pydantic.Plot import dict_2D
+from ....Functions_pydantic.Winding.gen_phase_list import gen_name
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
-    from ....Classes_new.machine.lamination import Lamination
-    from ....Classes_new.machine.notch import Notch
+    from ....Classes_pydantic.machine.lamination import Lamination
+    from ....Classes_pydantic.machine.notch import Notch
 
 PHASE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
 WEDGE_COLOR = config_dict["PLOT"]["COLOR_DICT"].get("WEDGE_COLOR", "y")

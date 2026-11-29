@@ -1,4 +1,4 @@
-"""Deprecated module: moved to GUI_new.Tools.set_plot_gui_icon (removed in Phase 2)."""
+"""Deprecated module: moved to GUI.Tools.set_plot_gui_icon (removed in Phase 2)."""
 
 from warnings import warn
 

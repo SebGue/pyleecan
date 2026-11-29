@@ -1,15 +1,15 @@
 import numpy as np
 
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Classes_new.scidatatool.data_dual import DataDual
-from ....Classes_new.scidatatool.data_freq import DataFreq
-from ....Classes_new.scidatatool.data_nd import DataND
-from ....Classes_new.scidatatool.data_time import DataTime
-from ....Functions_new.Winding.gen_phase_list import gen_name
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_dual import DataDual
+from ....Classes_pydantic.scidatatool.data_freq import DataFreq
+from ....Classes_pydantic.scidatatool.data_nd import DataND
+from ....Classes_pydantic.scidatatool.data_time import DataTime
+from ....Functions_pydantic.Winding.gen_phase_list import gen_name
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.normalization import Normalization
+    from ....Classes_pydantic.scidatatool.normalization import Normalization
 
 
 
@@ -41,7 +41,7 @@ def dqh2n(self, n: int, is_n_rms: bool = False, phase_dir: int | None = None) ->
     """
 
 
-    from ....Functions_new.SciDataTool.dqh_transformation import dqh2n as dqh2n_fct
+    from ....Functions_pydantic.SciDataTool.dqh_transformation import dqh2n as dqh2n_fct
 
     if "angle_elec" not in self.axes[0].normalizations:
         raise Exception("Time axis should contain angle_elec normalization")

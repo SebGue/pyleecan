@@ -2,10 +2,10 @@ from ....classes_common.parents import container_or_parent
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
-    from ....Classes_new.simulation.simulation import Simulation
-    from ....Classes_new.scidatatool.data import Data
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.output.output import Output
+    from ....Classes_pydantic.simulation.simulation import Simulation
+    from ....Classes_pydantic.scidatatool.data import Data
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def comp_axes(

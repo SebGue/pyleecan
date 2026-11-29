@@ -4,17 +4,17 @@ from numpy import pi
 import pytest
 from Tests import TEST_DATA_DIR
 from Tests.New._test_paths import save_validation_path as save_path
-from backend_classes.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
 from pyleecan.definitions import DATA_DIR
 
-from backend_classes.machine.lam_slot_mag import LamSlotMag
-from backend_classes.slot.slot_m11 import SlotM11
-from backend_classes.machine.machine_sipmsm import MachineSIPMSM
-from backend_classes.simulation.simu1 import Simu1
-from backend_classes.structural.struct_elmer import StructElmer
-from backend_classes.simulation.input_voltage import InputVoltage
-from backend_classes.output.output import Output
-from backend_functions.load import load
+from pyleecan.Classes_pydantic.machine.lam_slot_mag import LamSlotMag
+from pyleecan.Classes_pydantic.slot.slot_m11 import SlotM11
+from pyleecan.Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.structural.struct_elmer import StructElmer
+from pyleecan.Classes_pydantic.simulation.input_voltage import InputVoltage
+from pyleecan.Classes_pydantic.output.output import Output
+from pyleecan.Functions_pydantic.load import load
 
 
 # get the machine

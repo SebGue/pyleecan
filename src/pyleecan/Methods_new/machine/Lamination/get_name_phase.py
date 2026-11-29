@@ -1,4 +1,4 @@
-from ....Functions_new.Winding.gen_phase_list import gen_name
+from ....Functions_pydantic.Winding.gen_phase_list import gen_name
 
 
 def get_name_phase(self) -> list:

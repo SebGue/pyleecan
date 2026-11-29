@@ -1,6 +1,6 @@
 from .....classes_common.logger_context import get_logger
-from .....Classes_new.machine.cond_type12 import CondType12
-from .....Classes_new.machine.cond_type11 import CondType11
+from .....Classes_pydantic.machine.cond_type12 import CondType12
+from .....Classes_pydantic.machine.cond_type11 import CondType11
 
 
 def select_conductor_rules(self, is_stator: bool) -> None:

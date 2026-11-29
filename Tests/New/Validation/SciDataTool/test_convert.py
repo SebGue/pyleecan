@@ -5,15 +5,15 @@ import numpy as np
 import pytest
 from numpy.testing import assert_array_almost_equal
 
-from backend_classes.scidatatool.data import Data
-from backend_classes.scidatatool.data_1d import Data1D
-from backend_classes.scidatatool.data_freq import DataFreq
-from backend_classes.scidatatool.data_linspace import DataLinspace
-from backend_classes.scidatatool.data_time import DataTime
-from backend_classes.scidatatool.norm_func import NormFunc as Norm_func
-from backend_classes.scidatatool.norm_indices import NormIndices as Norm_indices
-from backend_classes.scidatatool.norm_ref import NormRef as Norm_ref
-from backend_classes.scidatatool.norm_vector import NormVector as Norm_vector
+from pyleecan.Classes_pydantic.scidatatool.data import Data
+from pyleecan.Classes_pydantic.scidatatool.data_1d import Data1D
+from pyleecan.Classes_pydantic.scidatatool.data_freq import DataFreq
+from pyleecan.Classes_pydantic.scidatatool.data_linspace import DataLinspace
+from pyleecan.Classes_pydantic.scidatatool.data_time import DataTime
+from pyleecan.Classes_pydantic.scidatatool.norm_func import NormFunc as Norm_func
+from pyleecan.Classes_pydantic.scidatatool.norm_indices import NormIndices as Norm_indices
+from pyleecan.Classes_pydantic.scidatatool.norm_ref import NormRef as Norm_ref
+from pyleecan.Classes_pydantic.scidatatool.norm_vector import NormVector as Norm_vector
 from pyleecan.classes_common.errors import NormError
 from Tests import TEST_DATA_DIR
 

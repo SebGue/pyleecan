@@ -1,10 +1,10 @@
-from ....Functions_new.utils.labels import WIND_LAB, BAR_LAB
+from ....Functions_pydantic.utils.labels import WIND_LAB, BAR_LAB
 
-from ....Classes_new.machine.lam_slot_wind import LamSlotWind
+from ....Classes_pydantic.machine.lam_slot_wind import LamSlotWind
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
+    from ....Classes_pydantic.machine.machine import Machine
 
 
 def build_geometry(self, sym: int = 1, alpha: float = 0, delta: complex = 0, is_circular_radius: bool = False, machine: Machine | None = None) -> list:

@@ -2,14 +2,14 @@ from ....classes_common.parents import container_or_parent
 from typing import TYPE_CHECKING
 import numpy as np
 
-from ....Classes_new.scidatatool.data_1d import Data1D
-from ....Classes_new.scidatatool.data_linspace import DataLinspace
-from ....Classes_new.scidatatool.data_time import DataTime
-from ....Functions_new.Winding.gen_phase_list import gen_name
+from ....Classes_pydantic.scidatatool.data_1d import Data1D
+from ....Classes_pydantic.scidatatool.data_linspace import DataLinspace
+from ....Classes_pydantic.scidatatool.data_time import DataTime
+from ....Functions_pydantic.Winding.gen_phase_list import gen_name
 
 
 if TYPE_CHECKING:
-    from ....Classes_new.output.output import Output
+    from ....Classes_pydantic.output.output import Output
 
 
 def get_wave(self, output: Output | None = None) -> DataTime:

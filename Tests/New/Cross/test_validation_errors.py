@@ -1,9 +1,8 @@
-"""Phase 1 error contract: a rejected value raises the legacy errors.
+"""Error contract: a rejected value raises the legacy errors.
 
-Legacy, dataclass and pydantic (legacy layer) implementations raise the same
-error class (``CheckMinError``, ``CheckMaxError``, ``CheckTypeError``) with the
-same message, on assignment and construction: the GUI and the user code catch
-``CheckError`` whatever the backend. Independent of ``--backend``.
+The pydantic classes (legacy layer) raise the same error class as the legacy ones
+(``CheckMinError``, ``CheckMaxError``, ``CheckTypeError``) with the same message, on
+assignment and construction: the GUI and the user code catch ``CheckError``.
 """
 
 import importlib
@@ -12,8 +11,7 @@ import pytest
 from pydantic import ValidationError
 
 from pyleecan.classes_common.class_lookup import NORMALIZATION_CLASS_NAMES
-from pyleecan.Classes_new._import import import_class as import_dataclass
-from pyleecan.Classes_pydantic._import import import_class as import_pydantic
+from pyleecan.Classes_pydantic._import import import_class
 from pyleecan.definitions import DOC_DIR
 from pyleecan.Generator.read_fct import read_all
 
@@ -63,16 +61,14 @@ def test_same_error_on_assignment(class_name, field, value):
     expected = _outcome(lambda: setattr(legacy_obj, field, value))
     assert expected is not None and expected[0].startswith("Check")
     new_name = NEW_NAMES.get(class_name, class_name)
-    for import_class in (import_dataclass, import_pydantic):
-        obj = import_class(new_name)()
-        name, message = _outcome(lambda obj=obj: setattr(obj, field, value))
-        assert name == expected[0]
-        if expected[0] != "CheckTypeError":  # Legacy type names: "Double"...
-            assert message == expected[1]
+    obj = import_class(new_name)()
+    name, message = _outcome(lambda: setattr(obj, field, value))
+    assert name == expected[0]
+    if expected[0] != "CheckTypeError":  # Legacy type names: "Double"...
+        assert message == expected[1]
 
 
-@pytest.mark.parametrize("backend", ["dataclass", "pydantic"])
-def test_error_contract(backend):
+def test_error_contract():
     from pyleecan.classes_common.errors import (
         CheckError,
         CheckMaxError,
@@ -80,7 +76,6 @@ def test_error_contract(backend):
         CheckTypeError,
     )
 
-    import_class = {"dataclass": import_dataclass, "pydantic": import_pydantic}[backend]
     SlotW10 = import_class("SlotW10")
     LamSlotWind = import_class("LamSlotWind")
     with pytest.raises(CheckMinError, match=r"^W0 must be >= 0, -1.0 given$"):
@@ -100,10 +95,9 @@ def test_error_contract(backend):
     with pytest.raises(TypeError, match="unexpected keyword argument 'foo'"):
         SlotW10(foo=1)
     assert issubclass(CheckMinError, CheckError)
-    if backend == "pydantic":  # The pydantic error chained
-        with pytest.raises(CheckMinError) as info:
-            SlotW10().W0 = -1.0
-        assert isinstance(info.value.__cause__, ValidationError)
+    with pytest.raises(CheckMinError) as info:  # The pydantic error chained
+        SlotW10().W0 = -1.0
+    assert isinstance(info.value.__cause__, ValidationError)
 
 
 def test_target_model_keeps_validation_error():
@@ -121,11 +115,9 @@ def test_target_model_keeps_validation_error():
         Target.model_validate({"x": -1.0})
 
 
-@pytest.mark.parametrize("backend", ["dataclass", "pydantic"])
-def test_unknown_attribute_rejected_like_legacy(backend):
+def test_unknown_attribute_rejected_like_legacy():
     from unittest.mock import MagicMock
 
-    import_class = {"dataclass": import_dataclass, "pydantic": import_pydantic}[backend]
     legacy = _legacy_class("Trapeze")()
     expected = _outcome(lambda: setattr(legacy, "unknown", 1))
     assert expected[0] == "FrozenError"

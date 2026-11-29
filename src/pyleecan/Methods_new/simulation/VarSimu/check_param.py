@@ -3,7 +3,7 @@ from ....classes_common.parents import container_or_parent
 
 
 if TYPE_CHECKING:
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
 
 class VarSimuError(Exception):
@@ -22,7 +22,7 @@ def check_param(self, simu: Simulation | None = None) -> None:
     """
     simu = container_or_parent(self, simu, "simu")
     # Local import: avoids circular imports
-    from ....Classes_new.simulation.simulation import Simulation
+    from ....Classes_pydantic.simulation.simulation import Simulation
 
     if type(self).__name__ == "VarSimu":
         raise VarSimuError(

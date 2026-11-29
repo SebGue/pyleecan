@@ -1,7 +1,7 @@
 from ....classes_common.parents import container_or_parent
-from ....Classes_new.simulation.input_voltage import InputVoltage
-from ....Classes_new.simulation.simulation import Simulation
-from ....Classes_new.simulation.op_dq import OPdq
+from ....Classes_pydantic.simulation.input_voltage import InputVoltage
+from ....Classes_pydantic.simulation.simulation import Simulation
+from ....Classes_pydantic.simulation.op_dq import OPdq
 
 
 def get_input_list(self, simu: Simulation | None = None):

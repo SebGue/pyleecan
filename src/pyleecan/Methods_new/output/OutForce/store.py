@@ -1,9 +1,9 @@
-from ....Classes_new.scidatatool.data_time import DataTime
-from ....Classes_new.scidatatool.vector_field import VectorField
+from ....Classes_pydantic.scidatatool.data_time import DataTime
+from ....Classes_pydantic.scidatatool.vector_field import VectorField
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.scidatatool.data import Data
+    from ....Classes_pydantic.scidatatool.data import Data
 
 
 def store(self, out_dict: dict, axes_dict: dict[str, Data]) -> None:

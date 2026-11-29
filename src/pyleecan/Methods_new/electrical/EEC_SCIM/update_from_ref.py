@@ -2,8 +2,8 @@ from ....classes_common.errors import FieldMissingError
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ....Classes_new.machine.machine import Machine
-    from ....Classes_new.output.lut_slip import LUTslip
+    from ....Classes_pydantic.machine.machine import Machine
+    from ....Classes_pydantic.output.lut_slip import LUTslip
 
 
 def update_from_ref(self, LUT_ref: LUTslip, machine: Machine | None = None) -> None:

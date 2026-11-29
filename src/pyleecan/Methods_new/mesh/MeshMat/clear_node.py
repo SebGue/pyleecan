@@ -1,6 +1,6 @@
 import numpy as np
 
-from ....Classes_new.mesh.node_mat import NodeMat
+from ....Classes_pydantic.mesh.node_mat import NodeMat
 
 
 def clear_node(self) -> None:

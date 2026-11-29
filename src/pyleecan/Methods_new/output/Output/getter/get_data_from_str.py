@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from .....Classes_new.scidatatool.data import Data
+    from .....Classes_pydantic.scidatatool.data import Data
 
 
 def get_data_from_str(self, data_str: str) -> Data:

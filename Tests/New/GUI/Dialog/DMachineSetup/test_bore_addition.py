@@ -8,15 +8,15 @@ from numpy import pi
 from numpy.testing import assert_almost_equal
 import pytest
 from Tests.New.GUI import gui_option  # Set unit as [m]
-from backend_classes.machine.bore_flower import BoreFlower
-from backend_classes.machine.bore_sine_pole import BoreSinePole
+from pyleecan.Classes_pydantic.machine.bore_flower import BoreFlower
+from pyleecan.Classes_pydantic.machine.bore_sine_pole import BoreSinePole
 from pyleecan.definitions import DATA_DIR
-from backend_functions.load import load_matlib, load
-from backend_gui.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
-from backend_gui.Dialog.DMachineSetup.DBore.DBore import DBore
-from backend_gui.Dialog.DMachineSetup.DBore.PBoreSinePole.PBoreSinePole import PBoreSinePole
-from backend_gui.Dialog.DMachineSetup.DBore.PBoreFlower.PBoreFlower import PBoreFlower
-from backend_gui.Dialog.DMachineSetup.SLamShape.SLamShape import SLamShape
+from pyleecan.Functions_pydantic.load import load_matlib, load
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DBore.DBore import DBore
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DBore.PBoreSinePole.PBoreSinePole import PBoreSinePole
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.DBore.PBoreFlower.PBoreFlower import PBoreFlower
+from pyleecan.GUI_pydantic.Dialog.DMachineSetup.SLamShape.SLamShape import SLamShape
 from Tests.New._test_paths import save_gui_path as save_path
 
 matlib_path = join(DATA_DIR, "Material")

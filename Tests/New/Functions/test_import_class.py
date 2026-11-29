@@ -2,13 +2,16 @@
 
 import pytest
 
-from pyleecan.classes_common.check import InitUnKnowClassError
-from backend_classes.magnetics.magnetics import Magnetics
-from backend_functions.Load.import_class import import_class
+from pyleecan.classes_common.errors import InitUnKnowClassError
+from pyleecan.Classes_pydantic.magnetics.magnetics import Magnetics
+from pyleecan.Functions_pydantic.Load.import_class import import_class
 
 
 def test_import_class_returns_class():
-    assert import_class("pyleecan.Classes", "Magnetics") is Magnetics
+    cls = import_class(
+        "pyleecan.Classes_pydantic.magnetics", "Magnetics", module_name="magnetics"
+    )
+    assert cls is Magnetics
 
 
 @pytest.mark.parametrize(

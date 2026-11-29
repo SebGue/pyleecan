@@ -1,9 +1,9 @@
 from .....classes_common.logger_context import get_logger
-from .....Classes_new.machine.lam_squirrel_cage import LamSquirrelCage
-from .....Classes_new.slot.slot_w11_2 import SlotW11_2
-from .....Classes_new.slot.slot_w30 import SlotW30
-from .....Classes_new.slot.slot_w23 import SlotW23
-from .....Classes_new.slot.slot_w26 import SlotW26
+from .....Classes_pydantic.machine.lam_squirrel_cage import LamSquirrelCage
+from .....Classes_pydantic.slot.slot_w11_2 import SlotW11_2
+from .....Classes_pydantic.slot.slot_w30 import SlotW30
+from .....Classes_pydantic.slot.slot_w23 import SlotW23
+from .....Classes_pydantic.slot.slot_w26 import SlotW26
 
 
 def convert_slot_rotor_to_P(self) -> None:

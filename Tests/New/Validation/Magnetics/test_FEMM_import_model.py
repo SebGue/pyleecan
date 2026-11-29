@@ -3,19 +3,19 @@ from os.path import join
 import matplotlib.pyplot as plt
 from Tests.New._test_paths import save_validation_path as save_path
 from numpy.testing import assert_array_almost_equal
-from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu1 import Simu1
+from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
+from pyleecan.Classes_pydantic.simulation.simu1 import Simu1
 
-from backend_classes.simulation.input_current import InputCurrent
-from backend_classes.import_data.import_gen_vect_lin import ImportGenVectLin
-from backend_classes.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.Classes_pydantic.simulation.input_current import InputCurrent
+from pyleecan.Classes_pydantic.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.Classes_pydantic.import_data.import_matrix_val import ImportMatrixVal
 
-from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.output.output import Output
+from pyleecan.Classes_pydantic.magnetics.mag_femm import MagFEMM
+from pyleecan.Classes_pydantic.output.output import Output
 import pytest
 
-from backend_functions.load import load
-from backend_functions.Plot import dict_2D
+from pyleecan.Functions_pydantic.load import load
+from pyleecan.Functions_pydantic.Plot import dict_2D
 from pyleecan.definitions import DATA_DIR
 
 IPMSM_xxx = load(join(DATA_DIR, "Machine", "IPMSM_xxx.json"))
