@@ -2330,6 +2330,9 @@ do not block the other Phase 2 increments.
       once the dataclass backend is deleted, pydantic against legacy only.
 - [ ] `Tests/New/Cross`: keep the pydantic / legacy part until the legacy
       code is removed, or delete it with increment (E).
+- [ ] Class module names: `slot_w_11.py` (today) or `slot_w11.py`
+      (recommended, closer to the class name); before the switch, each file
+      being renamed once.
 - [ ] Executables for Windows, Ubuntu and macOS: how to build them (below).
 
 ### Tasks
@@ -2430,6 +2433,20 @@ do not block the other Phase 2 increments.
   Kept as is for now (Phase 2 layout, later): the names `Classes_pydantic`,
   `Functions_pydantic`, `GUI_pydantic`, `Methods_new` (renamed with the
   lowercase packages of the layout).
+- [ ] Absolute imports (decided 2026-11-29), one commit after increment (E),
+      before the switch: one backend to convert, and the switch then
+      replaces the package prefixes instead of recounting the dots.
+  - the library imports a class from its module
+    (`from pyleecan.slot.slot_w_11 import SlotW11`); the short form
+    (`from pyleecan.slot import SlotW11`) is for the users;
+  - `_vendor/` keeps relative imports (self-contained);
+  - classes: `import_style="absolute"` of the class generator, to check
+    first (`test_runner_generates_requested_import_style` fails today with
+    both styles); functions and GUI: a conversion pass to write (relative
+    imports of a parent folder, 2026-11-29: `Classes_pydantic` 1683,
+    `GUI_pydantic` 912, `Functions_pydantic` 226);
+  - enforced by `ruff` (`TID252`, `ban-relative-imports = "all"`, except
+    `_vendor/`).
 - [ ] FEMM 5.0 instead of FEMM 4.2 (noted 2026-11-21, PLAN.md
       Challenges): new `femm_pyleecan.handler` (today the COM interface
       `win32com` on Windows, wine on Linux); parallel runs on Linux;

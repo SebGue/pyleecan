@@ -154,6 +154,7 @@ containers) are written once in `pyleecan/classes_common`.
 | Legacy bugs found on the way | fixed (not kept for parity), each listed under "Fixed" in the CHANGELOG |
 | Class organization | sub-packages following the legacy packages, lowercase; electrical, magnetics, force and structural taken out of simulation |
 | Repository layout | Python packaging standards, applied in Phase 2 (see below), snake_case package and module names included; class sub-packages at the root of `pyleecan`, `_core/`, `interfaces/` (decided 2026-11-29) |
+| Imports | absolute in `src/pyleecan` (relative in `_vendor/` only), done after increment (E), before the switch (decided 2026-11-29) |
 | Data | in the package (`src/pyleecan/data/`), read-only; the user folder holds the files of the user only (decided 2026-11-29) |
 | smoot, swat_em | vendored unmodified under `pyleecan/_vendor/` (Phase 2) |
 | SciDataTool | a pyleecan subpackage sharing the class system; no longer a separate library (Phase 2) |
@@ -515,6 +516,8 @@ Code standards for the release, with the layout:
       GUI packages and modules are renamed (one mapping old -> new name,
       used for the aliases, the release note and the git history, see
       Challenges).
+- [ ] Absolute imports, after increment (E) and before the switch to the
+      final layout (details in the backlog).
 - [ ] Type hints of the GUI (`GUI_new`, then the GUI kept): widgets,
       dialogs and their slots, checked with `ty` like the classes and
       functions; the generated Qt Designer modules (`Ui_*`) excluded or
