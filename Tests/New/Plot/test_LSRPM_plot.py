@@ -15,9 +15,9 @@ from backend_classes.machine.bore_lsrpm import BoreLSRPM
 from backend_classes.machine.machine_ipmsm import MachineIPMSM
 from backend_classes.machine.magnet import Magnet
 from backend_classes.machine.shaft import Shaft
-from backend_classes.slot.hole_mlsrpm import HoleMLSRPM
+from backend_classes.slot.hole_m_lsrpm import HoleMLSRPM
 from Tests.New._test_paths import save_plot_path as save_path
-from backend_classes.slot.slot_wlsrpm import SlotWLSRPM
+from backend_classes.slot.slot_w_lsrpm import SlotWLSRPM
 from backend_classes.machine.winding_ud import WindingUD
 
 

@@ -8,7 +8,7 @@ import sys
 import mock  # for unittest of raw_input
 from PySide6 import QtWidgets
 
-from backend_classes.machine.machine_sy_rm import MachineSyRM
+from backend_classes.machine.machine_syrm import MachineSyRM
 from backend_classes.machine.machine_ipmsm import MachineIPMSM
 from backend_classes.machine.machine_dfim import MachineDFIM
 from backend_classes.machine.machine_scim import MachineSCIM

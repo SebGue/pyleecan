@@ -24,10 +24,13 @@ from pathlib import Path
 
 SPECIAL_MODULE_NAMES = {
     "Data1D": "data_1d",
+    "HoleMLSRPM": "hole_m_lsrpm",
+    "MachineSyRM": "machine_syrm",
     "OPdq": "op_dq",
     "OPdqf": "op_dqf",
     "OPslip": "op_slip",
     "ScalarProductL2": "scalar_product_l2",
+    "SlotWLSRPM": "slot_w_lsrpm",
     "XOutput": "xoutput",
 }
 """Module names that do not follow the general naming rule"""

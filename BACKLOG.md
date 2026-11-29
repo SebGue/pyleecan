@@ -2573,7 +2573,8 @@ do not block the other Phase 2 increments.
       `hole_m50`, `hole_m52r`, `slot19`, `slot_ud2`, `arc1`, `cond_type11`,
       `simu1`, `ref_line3`, `opti_gen_alg_nsga2_deap`...). `data_1d` (special
       name) kept; `_2` of `SlotW11_2` is in the class name. Checked: the
-      other changes of the commit are the names only.
+      other changes of the commit are the names only. Also `machine_syrm`,
+      `slot_w_lsrpm`, `hole_m_lsrpm` (`SPECIAL_MODULE_NAMES`).
 - [ ] User documentation, tutorials and release note with the public import
       form (at the switch).
 - [ ] Contributors' migration tool, `tools/migration/` (decided 2026-11-29),

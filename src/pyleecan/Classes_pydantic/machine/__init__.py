@@ -46,8 +46,8 @@ if TYPE_CHECKING:
     from .machine_scim import MachineSCIM as MachineSCIM
     from .machine_sipmsm import MachineSIPMSM as MachineSIPMSM
     from .machine_srm import MachineSRM as MachineSRM
-    from .machine_sy_rm import MachineSyRM as MachineSyRM
     from .machine_sync import MachineSync as MachineSync
+    from .machine_syrm import MachineSyRM as MachineSyRM
     from .machine_ud import MachineUD as MachineUD
     from .machine_wrsm import MachineWRSM as MachineWRSM
     from .magnet import Magnet as Magnet
@@ -151,8 +151,8 @@ __getattr__, __dir__ = lazy_classes(
         "MachineSCIM": "machine_scim",
         "MachineSIPMSM": "machine_sipmsm",
         "MachineSRM": "machine_srm",
-        "MachineSyRM": "machine_sy_rm",
         "MachineSync": "machine_sync",
+        "MachineSyRM": "machine_syrm",
         "MachineUD": "machine_ud",
         "MachineWRSM": "machine_wrsm",
         "Magnet": "magnet",

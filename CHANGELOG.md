@@ -214,7 +214,8 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 ### Changed
 
 - Class module names without `_` before a number: `slot.slot_w11` (was
-  `slot.slot_w_11`), `geometry.arc1`, `simulation.simu1` (63 modules).
+  `slot.slot_w_11`), `geometry.arc1`, `simulation.simu1` (63 modules);
+  `machine.machine_syrm`, `slot.slot_w_lsrpm`, `slot.hole_m_lsrpm`.
 - Phase 2 (branch `release_v2`): the pydantic classes keep no parent
   links. The methods get their containers as arguments; called without
   them, a method that needs its lamination or machine raises (no parent

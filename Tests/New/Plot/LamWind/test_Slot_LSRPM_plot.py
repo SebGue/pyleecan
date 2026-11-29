@@ -15,7 +15,7 @@ from backend_classes.slot.ventilation_polar import VentilationPolar
 from backend_classes.slot.ventilation_trap import VentilationTrap
 from backend_classes.machine.winding import Winding
 from backend_classes.machine.winding_ud import WindingUD
-from backend_classes.slot.slot_wlsrpm import SlotWLSRPM
+from backend_classes.slot.slot_w_lsrpm import SlotWLSRPM
 
 from Tests.New._test_paths import save_plot_path as save_path
 

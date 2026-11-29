@@ -11,7 +11,7 @@ from ....Classes_pydantic.machine.machine_lspm import MachineLSPM
 from ....Classes_pydantic.machine.machine_scim import MachineSCIM
 from ....Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
 from ....Classes_pydantic.machine.machine_srm import MachineSRM
-from ....Classes_pydantic.machine.machine_sy_rm import MachineSyRM
+from ....Classes_pydantic.machine.machine_syrm import MachineSyRM
 from ....Classes_pydantic.machine.machine_wrsm import MachineWRSM
 from ....Classes_pydantic.slot.slot_m10 import SlotM10
 from ....Classes_pydantic.machine.winding import Winding

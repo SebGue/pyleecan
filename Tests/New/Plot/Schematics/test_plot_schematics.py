@@ -33,7 +33,7 @@ from backend_classes.slot.slot_w60 import SlotW60
 from backend_classes.slot.slot_w61 import SlotW61
 from backend_classes.slot.slot_w62 import SlotW62
 from backend_classes.slot.slot_w63 import SlotW63
-from backend_classes.slot.slot_wlsrpm import SlotWLSRPM
+from backend_classes.slot.slot_w_lsrpm import SlotWLSRPM
 
 from backend_classes.slot.hole_m50 import HoleM50
 from backend_classes.slot.hole_m51 import HoleM51
@@ -46,7 +46,7 @@ from backend_classes.slot.hole_m58 import HoleM58
 from backend_classes.slot.ventilation_circ import VentilationCirc
 from backend_classes.slot.ventilation_polar import VentilationPolar
 from backend_classes.slot.ventilation_trap import VentilationTrap
-from backend_classes.slot.hole_mlsrpm import HoleMLSRPM
+from backend_classes.slot.hole_m_lsrpm import HoleMLSRPM
 from backend_classes.machine.bore_flower import BoreFlower
 from backend_classes.machine.bore_sine_pole import BoreSinePole
 from backend_classes.slot.hole_m60 import HoleM60

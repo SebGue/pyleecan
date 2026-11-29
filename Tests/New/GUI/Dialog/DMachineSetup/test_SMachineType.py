@@ -17,7 +17,7 @@ from backend_classes.machine.machine_dfim import MachineDFIM
 from backend_classes.machine.machine_ipmsm import MachineIPMSM
 from backend_classes.machine.machine_scim import MachineSCIM
 from backend_classes.machine.machine_sipmsm import MachineSIPMSM
-from backend_classes.machine.machine_sy_rm import MachineSyRM
+from backend_classes.machine.machine_syrm import MachineSyRM
 from backend_classes.machine.machine_wrsm import MachineWRSM
 from backend_gui.Dialog.DMachineSetup.SMachineType.SMachineType import SMachineType
 

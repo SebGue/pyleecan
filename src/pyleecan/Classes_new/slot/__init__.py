@@ -22,8 +22,8 @@ if TYPE_CHECKING:
     from .hole_m61 import HoleM61 as HoleM61
     from .hole_m62 import HoleM62 as HoleM62
     from .hole_m63 import HoleM63 as HoleM63
+    from .hole_m_lsrpm import HoleMLSRPM as HoleMLSRPM
     from .hole_mag import HoleMag as HoleMag
-    from .hole_mlsrpm import HoleMLSRPM as HoleMLSRPM
     from .hole_ud import HoleUD as HoleUD
     from .slot import Slot as Slot
     from .slot19 import Slot19 as Slot19
@@ -64,7 +64,7 @@ if TYPE_CHECKING:
     from .slot_w61 import SlotW61 as SlotW61
     from .slot_w62 import SlotW62 as SlotW62
     from .slot_w63 import SlotW63 as SlotW63
-    from .slot_wlsrpm import SlotWLSRPM as SlotWLSRPM
+    from .slot_w_lsrpm import SlotWLSRPM as SlotWLSRPM
     from .ventilation_circ import VentilationCirc as VentilationCirc
     from .ventilation_polar import VentilationPolar as VentilationPolar
     from .ventilation_trap import VentilationTrap as VentilationTrap
@@ -147,8 +147,8 @@ __getattr__, __dir__ = lazy_classes(
         "HoleM61": "hole_m61",
         "HoleM62": "hole_m62",
         "HoleM63": "hole_m63",
+        "HoleMLSRPM": "hole_m_lsrpm",
         "HoleMag": "hole_mag",
-        "HoleMLSRPM": "hole_mlsrpm",
         "HoleUD": "hole_ud",
         "Slot": "slot",
         "Slot19": "slot19",
@@ -189,7 +189,7 @@ __getattr__, __dir__ = lazy_classes(
         "SlotW61": "slot_w61",
         "SlotW62": "slot_w62",
         "SlotW63": "slot_w63",
-        "SlotWLSRPM": "slot_wlsrpm",
+        "SlotWLSRPM": "slot_w_lsrpm",
         "VentilationCirc": "ventilation_circ",
         "VentilationPolar": "ventilation_polar",
         "VentilationTrap": "ventilation_trap",
