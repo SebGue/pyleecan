@@ -2326,7 +2326,6 @@ do not block the other Phase 2 increments.
 - [ ] Loss names of `LossFEA.run` and `LUTdq` / `ElecLUTdq` (Step 7, #751).
 - [ ] Legacy behaviours needing a deprecation period (Phase 2 deprecations).
 - [ ] GUI input validation design (Step 17).
-- [ ] Git history when one backend is kept (below, PLAN.md Challenges).
 - [ ] Comparison of the method results (Step 12): not done between backends;
       once the dataclass backend is deleted, pydantic against legacy only.
 - [ ] `Tests/New/Cross`: keep the pydantic / legacy part until the legacy
@@ -2437,10 +2436,44 @@ do not block the other Phase 2 increments.
       (`multiprocessing.dummy.Pool`): one FEMM instance per process, the
       inputs and results pickled (the `femm_pyleecan` objects are per
       worker already).
-- [ ] Discuss how to keep the git history when only one backend is kept
-      (PLAN.md Challenges): the inlining of the methods into the class
-      modules, rename-only commits, the old path -> new location mapping
-      (noted 2026-11-21).
+- [ ] Git history at the switch to the final layout (decided 2026-11-29: the
+      methods stay inlined in the class modules, octopus merge). Git finds
+      the renames per commit, so a rename and its content change are
+      separate commits, starting from the legacy files (untouched until
+      the switch) and going once to the final paths:
+  - class modules: one branch per method rank (37: the most methods in one
+    class); branch k renames the k-th legacy method file of every class to
+    the final class module (rename-only commit), then indents it
+    (whitespace-only commit); octopus merge of the branches (the methods
+    concatenated in the order of the class module);
+  - migration side: a branch renaming `Classes_pydantic/...` to the final
+    paths (rename-only commit), then a marker line added to each file (a
+    merge parent identical to the result takes the whole blame);
+  - final merge of both (legacy side first parent) with the final content;
+  - the indentation commits listed in `.git-blame-ignore-revs`;
+  - same technique for the modules merged from several functions
+    (`femm_pyleecan`, `gmsh_pyleecan`, `pv_plotter_pyleecan`,
+    `utils.geometry`, `dqh_transformation`); the files kept one to one
+    (functions, GUI, tests) need one rename branch and the migration side;
+  - on a side branch merged with `--no-ff` (the rename-only commits do not
+    import: `git bisect --first-parent`), never squashed, upstream
+    included; a legacy folder differing only by the case of its new name
+    moves completely in the rename commit (Windows);
+  - the last commit with legacy tagged; mapping old path -> new path
+    committed.
+  Prototype in a throwaway clone (2026-11-29; whole-tree renames, blame of
+  10 class modules, 3663 lines):
+
+  | `git blame` | legacy commits | migration commits | switch commits |
+  |---|---:|---:|---:|
+  | default | 1 % | 38 % | 62 % |
+  | `-w` | 62 % | 37 % | 1 % |
+  | `--ignore-revs-file` | 60 % | 38 % | 3 % |
+
+  With one indentation commit after the octopus merge instead of one per
+  branch, `--ignore-revs-file` gives 53 % legacy. Limits: `git log
+  --follow` follows one method of the class only; the display on GitHub is
+  not checked yet.
 - [ ] Check the imports (time and side effects) of the common use cases: main
       simulations, the machine GUI, the main plots. Today
       `import pyleecan.definitions` loads matplotlib and the user configuration
