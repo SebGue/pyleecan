@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 MAP_PATH = Path(__file__).parent / "pyleecan_migration" / "migration_map.json"
+V1_PATH = MAP_PATH.with_name("v1_classes.json")
 NAMES = Path(__file__).with_name("name_map.csv")
 
 PUBLIC = {
@@ -357,6 +358,12 @@ def build_imports(final, classes):
                     spec = {"class_constant": f"{owner.__name__}.{name}"}
                 else:
                     spec = {"removed": "constant of the v1 methods"}
+                    for assign in tree.body:
+                        if isinstance(assign, ast.Assign) and name in {
+                            getattr(item, "id", "") for item in assign.targets
+                        }:
+                            if isinstance(assign.value, ast.Constant):
+                                spec["value"] = ast.unparse(assign.value)
                 imports.setdefault(module, {})[name] = spec
             if kind == "ClassDef":
                 new = "PyleecanImportError" if name == "ImportError" else name
@@ -599,6 +606,41 @@ def build():
     return data, problems + verify(data, final)
 
 
+def build_v1_classes():
+    """Reference of the v1 classes, to find what a user changed in them."""
+    from pyleecan_migration.classes import digest, read_class
+
+    from pyleecan import __version__
+
+    classes = {"VERSION": __version__}
+    package = ROOT / "src" / "pyleecan"
+    for path in sorted((package / "Generator" / "ClassesRef").rglob("*.csv")):
+        legacy = read_class(path)
+        folder = package.joinpath("Methods", *legacy.package.split("."), legacy.name)
+        classes[legacy.name] = {
+            "properties": {
+                p["name"]: [p[key] for key in ("type", "value", "min", "max")]
+                for p in legacy.properties
+            },
+            "methods": {
+                method: digest(folder.joinpath(*method.split(".")).with_suffix(".py"))
+                for method in legacy.methods
+            },
+            "constants": {
+                key: value
+                for key, value in legacy.constants.items()
+                if key != "VERSION"
+            },
+        }
+    return classes
+
+
+def render_v1(classes):
+    """One line per class."""
+    lines = [f"{json.dumps(k)}: {json.dumps(v)}" for k, v in classes.items()]
+    return "{\n" + ",\n".join(lines) + "\n}\n"
+
+
 def render(data):
     return json.dumps(data, indent=1, sort_keys=False) + "\n"
 
@@ -622,6 +664,7 @@ def main():
             return 1
     else:
         MAP_PATH.write_text(render(data), encoding="utf-8", newline="")
+        V1_PATH.write_text(render_v1(build_v1_classes()), encoding="utf-8", newline="")
     return 1 if problems else 0
 
 

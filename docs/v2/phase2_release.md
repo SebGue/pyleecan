@@ -196,7 +196,8 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
         location, new arguments, renamed or removed (2026-11-29);
   - [x] conversion tool (`tools/migration/pyleecan_migration`, 2026-11-29):
         imports, class names, keyword calls, containers; without AI;
-  - [ ] CSV classes of the contributors and `.h5` files in the tool;
+  - [x] CSV classes of the users in the tool (`pyleecan-migrate classes`,
+        2026-11-29); [ ] `.h5` files;
   - [x] guide for AI agents and people (`GUIDE.md` of the tool,
         `pyleecan-migrate --guide`, 2026-11-29); [ ] shipped in the package and
         in `docs/` (at the switch);

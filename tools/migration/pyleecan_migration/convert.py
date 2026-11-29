@@ -9,6 +9,7 @@ Converted:
 
 - imports of the classes, functions, errors, constants, GUI modules, SciDataTool;
 - renamed classes; functions that became methods;
+- classes loaded by ``import_class("pyleecan.Classes", "Slot")``: an import;
 - positional arguments of the constructors (keyword-only in v2), ``init_dict=``;
 - container arguments whose value is in the call: ``machine.stator.slot.comp_surface()``
   -> ``machine.stator.slot.comp_surface(lam=machine.stator)``;
@@ -117,8 +118,9 @@ class MigrationMap:
 
 
 class _Converter:
-    def __init__(self, source, migration_map, path=""):
+    def __init__(self, source, migration_map, path="", known=None):
         self.map = migration_map
+        self.known = known or {}  # variable -> v2 class
         self.source = source
         self.data = source.encode("utf-8")
         self.tree = ast.parse(source)
@@ -132,6 +134,8 @@ class _Converter:
         self.methods = {}  # local name of a function -> its method spec
         self.classes = {}  # local name -> v1 class name
         self.new_imports = set()  # (module, name) needed by the methods
+        self.done = set()  # Nodes already converted
+        self.drop_loader = False  # import_class is not used any more
         self.uses_pyleecan = "pyleecan" in source or "SciDataTool" in source
         self.parents = {
             child: node
@@ -165,10 +169,12 @@ class _Converter:
             return
         names = self.map.imports.get(module, {})
         lines = {}  # new module -> [name as asname]
-        kept, notes = [], []
+        kept, notes, constants = [], [], []
         for alias in node.names:
             local = alias.asname or alias.name
             spec = names.get(alias.name)
+            if alias.name == "import_class" and self.drop_loader:
+                continue
             if alias.name == "*" and self.star_import(module, lines):
                 continue
             if spec is None and f"{module}.{alias.name}" in self.map.modules:
@@ -219,6 +225,8 @@ class _Converter:
                 owner, _, constant = spec["class_constant"].partition(".")
                 self.new_imports.add(self.map.class_target(owner))
                 self.renamed[local] = f"{owner}.{constant}"
+            elif "value" in spec:  # Constant of the v1 methods
+                constants.append(f"{local} = {spec['value']}")
             else:
                 notes.append(
                     f"# {TODO}: {module}.{alias.name} removed, {spec['removed']}"
@@ -231,6 +239,7 @@ class _Converter:
         if kept:
             items = [a.name + (f" as {a.asname}" if a.asname else "") for a in kept]
             statements.append(f"from {module} import {', '.join(items)}")
+        statements += constants
         if notes or not statements:
             block = getattr(self.parents.get(node), "body", [])
             if not statements and len(block) == 1:
@@ -294,6 +303,40 @@ class _Converter:
             or (isinstance(n, ast.alias) and (n.asname or n.name) == name)
             for n in ast.walk(self.tree)
         )
+
+    # --- import_class("pyleecan.Classes", "Slot")
+    def convert_class_loads(self):
+        """Classes loaded by name, written as imports."""
+        loads, others = [], 0
+        for node in ast.walk(self.tree):
+            if isinstance(node, ast.Name) and node.id == "import_class":
+                call = self.parents.get(node)
+                assign = self.parents.get(call)
+                if (
+                    isinstance(call, ast.Call)
+                    and call.func is node
+                    and isinstance(assign, ast.Assign)
+                    and len(assign.targets) == 1
+                    and isinstance(assign.targets[0], ast.Name)
+                    and len(call.args) == 2
+                    and not call.keywords
+                    and all(isinstance(a, ast.Constant) for a in call.args)
+                    and call.args[0].value == "pyleecan.Classes"
+                    and call.args[1].value in self.map.classes
+                ):
+                    loads.append((assign, call))
+                else:
+                    others += 1
+        for assign, call in loads:
+            local, old = assign.targets[0].id, call.args[1].value
+            module, name = self.map.class_target(self.map.classes[old]["class"])
+            item = name if name == local else f"{name} as {local}"
+            self.edit(
+                self.start(assign), self.end(assign), f"from {module} import {item}"
+            )
+            self.classes[local] = old
+            self.done.update(ast.walk(assign))
+        self.drop_loader = bool(loads) and not others
 
     # --- names, calls
     def convert_name(self, node):
@@ -366,7 +409,8 @@ class _Converter:
             return
         for argument, name in zip(node.args, parameters, strict=False):
             name = spec["renamed"].get(name, name)
-            self.edit(self.start(argument), self.start(argument), f"{name}=")
+            position = self.argument_start(node, argument)
+            self.edit(position, position, f"{name}=")
         for keyword in node.keywords:
             if keyword.arg == "init_dict":
                 if len(node.keywords) == 1 and not node.args:
@@ -385,6 +429,20 @@ class _Converter:
                 self.edit(start, start + len(keyword.arg), spec["renamed"][keyword.arg])
             elif keyword.arg in spec["removed"]:
                 self.todo(node, "constructor", f"{spec['class']}.{keyword.arg} removed")
+
+    def argument_start(self, call, argument):
+        """Start of an argument, its parentheses included."""
+        index = call.args.index(argument)
+        previous = self.end(call.args[index - 1] if index else call.func)
+        # Comments hidden: they can hold "(" or ","
+        gap = re.sub(
+            rb"#[^\n]*",
+            lambda match: b" " * len(match.group(0)),
+            self.data[previous : self.start(argument)],
+        )
+        opening = gap.index(b"," if index else b"(") + 1
+        blank = len(gap[opening:]) - len(gap[opening:].lstrip())
+        return previous + opening + blank
 
     def convert_method_call(self, node):
         method = node.func.attr
@@ -461,7 +519,7 @@ class _Converter:
     def known_objects(self):
         """Local variables built from a pyleecan class: {variable: class}."""
         if not hasattr(self, "_objects"):
-            self._objects = {}
+            self._objects = dict(self.known)
             for node in ast.walk(self.tree):
                 if (
                     isinstance(node, ast.Assign)
@@ -550,6 +608,8 @@ class _Converter:
             (n for n in ast.walk(self.tree) if hasattr(n, "lineno")),
             key=lambda n: (n.lineno, n.col_offset),
         )
+        self.convert_class_loads()
+        nodes = [node for node in nodes if node not in self.done]
         for node in nodes:
             if isinstance(node, ast.ImportFrom):
                 self.convert_import_from(node)
@@ -614,7 +674,7 @@ class _Converter:
         return b"".join(out).decode("utf-8")
 
 
-def convert_source(source, migration_map=None, path="", passes=3):
+def convert_source(source, migration_map=None, path="", passes=3, known=None):
     """Convert the source of a Python module.
 
     Parameters
@@ -627,6 +687,8 @@ def convert_source(source, migration_map=None, path="", passes=3):
         Path of the file, for the report
     passes : int
         Maximum number of conversions (nested changes are done by the next one)
+    known : dict, optional
+        {variable: v2 class}, for the variables of known class
 
     Returns
     -------
@@ -638,13 +700,13 @@ def convert_source(source, migration_map=None, path="", passes=3):
     migration_map = migration_map or MigrationMap()
     newline = "\r\n" if "\r\n" in source else "\n"
     source = source.replace("\r\n", "\n")
-    converted, report = _Converter(source, migration_map, path).run()
+    converted, report = _Converter(source, migration_map, path, known).run()
     for _ in range(passes - 1):
         if not any(item["kind"] == "nested" for item in report.todo):
             break
         # The names imported by the first pass are v2 ones: only what depends on the
         # source text is left (container arguments)
-        again, second = _Converter(converted, migration_map, path).run()
+        again, second = _Converter(converted, migration_map, path, known).run()
         report.todo = [item for item in report.todo if item["kind"] != "nested"]
         report.todo += [item for item in second.todo if item["kind"] == "nested"]
         report.changes += second.changes

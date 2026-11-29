@@ -213,7 +213,7 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
   a sub-package imports no class.
 
 - **Migration tool** v1 -> v2 (`tools/migration`, `pyleecan-migrate`) and guide for
-  people and AI agents.
+  people and AI agents; user classes (CSV files and methods) converted to pydantic.
 - **User classes**: objects of a class defined outside pyleecan can be loaded.
 
 ### Changed

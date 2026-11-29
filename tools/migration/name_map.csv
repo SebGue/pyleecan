@@ -3813,6 +3813,8 @@ tests,,Tests/New/test_legacy_layers.py,tests/core/test_legacy_layers.py,new
 tests,,Tests/New/test_logger_context.py,tests/core/test_logger_context.py,new
 tests,,Tests/New/test_methods_new.py,,delete
 tests,,Tests/New/test_methods_new_final_code.py,,delete
+tests,,Tests/New/test_migration_classes.py,tests/repository/test_migration_classes.py,new
+tests,,Tests/New/test_migration_classes_v1.py,,delete
 tests,,Tests/New/test_migration_map.py,,delete
 tests,,Tests/New/test_migration_tool.py,tests/repository/test_migration_tool.py,new
 tests,,Tests/New/test_moved_functions.py,,delete
@@ -4317,8 +4319,10 @@ tools,,tools/migration/name_map.csv,tools/migration/name_map.csv,keep
 tools,,tools/migration/pyleecan_migration/GUIDE.md,tools/migration/pyleecan_migration/GUIDE.md,keep
 tools,,tools/migration/pyleecan_migration/__init__.py,tools/migration/pyleecan_migration/__init__.py,keep
 tools,,tools/migration/pyleecan_migration/__main__.py,tools/migration/pyleecan_migration/__main__.py,keep
+tools,,tools/migration/pyleecan_migration/classes.py,tools/migration/pyleecan_migration/classes.py,keep
 tools,,tools/migration/pyleecan_migration/convert.py,tools/migration/pyleecan_migration/convert.py,keep
 tools,,tools/migration/pyleecan_migration/migration_map.json,tools/migration/pyleecan_migration/migration_map.json,keep
+tools,,tools/migration/pyleecan_migration/v1_classes.json,tools/migration/pyleecan_migration/v1_classes.json,keep
 tools,,tools/migration/pyproject.toml,tools/migration/pyproject.toml,keep
 tools,,tools/migration/switch_history.py,tools/migration/switch_history.py,keep
 tools,,tools/migration/switch_tree.py,tools/migration/switch_tree.py,keep

@@ -2624,7 +2624,22 @@ do not block the other Phase 2 increments.
             defined outside pyleecan registered by name (`ClassLookup.register`);
       - [x] `MagFEMM` read its Lua scripts in the legacy `Functions`; four tests
             imported legacy constants;
-      - [ ] CSV classes of the contributors (guide only today) and `.h5` files;
+      - [x] (2026-11-29) CSV classes of the users: `pyleecan-migrate classes`
+            (`pyleecan_migration/classes.py`, standard library only, no code of the
+            generators). New class: pydantic module with its methods, containers as
+            arguments; modified pyleecan class: subclass with the changes only, found
+            with `v1_classes.json` (written by `build_migration_map.py`). Checked on the
+            281 CSV classes of pyleecan converted as user classes: same fields, types,
+            defaults, limits, units as the pydantic classes, and for the 20 or so slots
+            and holes of the reference machines the same values of 10 methods
+            (`Tests/New/test_migration_classes_v1.py`, deleted at the switch; unit tests
+            kept in `test_migration_classes.py`). `pyleecan.model` (written at the
+            switch): `PyleecanModel`, `NDArray`, `Complex` for the user classes; it is
+            the legacy layer until Step 5.
+      - [x] found with it: constructor arguments in parentheses were badly converted;
+            `import_class("pyleecan.Classes", "X")` becomes an import; constants of the
+            v1 methods written in the converted code;
+      - [ ] `.h5` files;
       - [ ] before the release: the tool published with the package (uvx path of
             the README).
 - [ ] At the switch: `pyleecan/__init__.py` gives `load` (lazy), `pyleecan/errors.py`

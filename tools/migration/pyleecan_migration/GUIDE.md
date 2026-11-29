@@ -109,8 +109,30 @@ slot.
 
 ## Your own classes (CSV files)
 
-v2 has no class generator. A class written with a CSV file and a folder of methods
-becomes one module: a subclass of the pyleecan class, its fields, its methods.
+v2 has no class generator. The tool converts a class written with a CSV file and a
+folder of methods into one module: the fields, the methods.
+
+```
+pyleecan-migrate classes MySlot.csv --methods Methods/ --output my_package/
+```
+
+- Give all your CSV files together (or their folder): the imports between your classes
+  are written. In a fork of pyleecan, give `ClassesRef` and `Methods`: the classes that
+  you did not change are skipped.
+- The code of the methods is converted as above, and the containers read with
+  `self.parent` become arguments (`lam=None`, `machine=None`), given to the methods of
+  the object that need them. They are reported: check them, and give them in your calls.
+- A pyleecan class that you modified becomes a subclass with your changes only
+  (`MySlotW11(SlotW11)`, `--prefix`). Create it instead of the pyleecan class in your
+  code; pyleecan itself, and the files saved with v1, still create `SlotW11`. Change
+  `"__class__": "SlotW11"` in these files to load your fields. A change meant for
+  everyone: propose it in the pyleecan class.
+- What is left is in the report (`--report todo.json`): `parent` (containers to check),
+  `maybe` (a call that may need a container), `type`, `value`, `method`, `import`,
+  `changed` (method or field not as in v1: your change, or another version of pyleecan).
+- Run `ruff check --fix` and `ruff format` on the result, then your tests.
+
+The result is a normal class, edited by hand:
 
 ```python
 from typing import ClassVar

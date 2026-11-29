@@ -76,7 +76,8 @@ script after adding or removing a file (`Tests/New/test_name_map.py`).
 `pyleecan_migration/migration_map.json` (`build_migration_map.py`) gives the v2 target of every v1
 import and the changed parameters; rebuild it after a change of signature
 (`Tests/New/test_migration_map.py`). `pyleecan_migration/` is the tool of the users
-(`convert.py`, `GUIDE.md`; `Tests/New/test_migration_tool.py`).
+(`convert.py`, `classes.py` for the CSV classes, `GUIDE.md`;
+`Tests/New/test_migration_tool.py`, `test_migration_classes*.py`).
 `switch_tree.py` (v2 tree from the last commit) and `switch_history.py` (its commits, on
 a new branch) do the switch (`Tests/New/test_switch_scripts.py`): a change depending
 on the layout (path, module name in a string) needs an entry in `EDITS`; `CLAUDE_v2.md`

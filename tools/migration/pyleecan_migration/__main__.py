@@ -2,6 +2,8 @@
 
 pyleecan-migrate my_scripts/            # what would change, nothing is written
 pyleecan-migrate my_scripts/ --write    # converts the files
+pyleecan-migrate classes MySlot.csv --methods Methods/ --output my_package/
+                                        # classes (CSV files) -> pydantic classes
 pyleecan-migrate --guide                # guide for the rest (people, AI agents)
 pyleecan-migrate --lookup pyleecan.Functions.load
 """
@@ -13,6 +15,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from pyleecan_migration.classes import convert_classes
 from pyleecan_migration.convert import MigrationMap, convert_file
 
 GUIDE = Path(__file__).with_name("GUIDE.md")
@@ -55,7 +58,47 @@ def lookup(migration_map, module):
     return 0 if found else 1
 
 
+def classes(argv):
+    """Convert the classes of a user (CSV files and methods)."""
+    parser = argparse.ArgumentParser(
+        prog="pyleecan-migrate classes",
+        description="Convert classes of pyleecan v1 (CSV files and methods) to v2.",
+    )
+    parser.add_argument("csv", nargs="+", help="CSV files or folders of CSV files")
+    parser.add_argument(
+        "--methods", nargs="*", default=[], help="folders of the methods (Methods)"
+    )
+    parser.add_argument("--output", help="folder of the package to write")
+    parser.add_argument("--package", help="import name (default: the output folder)")
+    parser.add_argument(
+        "--prefix", default="My", help="of the subclasses of the modified classes (My)"
+    )
+    parser.add_argument("--report", help="write what is left to do in a JSON file")
+    args = parser.parse_args(argv)
+    files, converter = convert_classes(
+        args.csv, args.methods, args.output, args.package, args.prefix
+    )
+    for name, report in converter.reports.items():
+        if name in converter.unchanged:
+            continue
+        print(f"{name} -> {converter.names[name]}: {len(report.todo)} to check")
+        for item in report.todo:
+            print(f"  [{item['kind']}] {item['message']}")
+    if converter.unchanged:
+        print(f"{len(converter.unchanged)} classes as in pyleecan v1: not written")
+    print(f"{len(files)} files{'' if args.output else ' (not written: --output)'}")
+    if args.report:
+        data = [{"class": n, "todo": r.todo} for n, r in converter.reports.items()]
+        Path(args.report).write_text(
+            json.dumps(data, indent=1) + "\n", encoding="utf-8"
+        )
+    return 0
+
+
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["classes"]:
+        return classes(argv[1:])
     parser = argparse.ArgumentParser(
         prog="pyleecan-migrate", description="Convert code using pyleecan v1 to v2."
     )

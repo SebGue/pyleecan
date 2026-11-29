@@ -3913,12 +3913,14 @@
   },
   "pyleecan.Methods.Geometry.Arc.comp_maxseg": {
    "MAXSEG_default": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "5"
    }
   },
   "pyleecan.Methods.Geometry.Arc.split_line": {
    "DELTA": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "1e-07"
    }
   },
   "pyleecan.Methods.Geometry.Arc1": {
@@ -3950,7 +3952,8 @@
   },
   "pyleecan.Methods.Geometry.Arc1.split_point": {
    "DELTA": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "1e-09"
    }
   },
   "pyleecan.Methods.Geometry.Arc1.translate": {
@@ -3987,7 +3990,8 @@
   },
   "pyleecan.Methods.Geometry.Arc2.split_point": {
    "DELTA": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "1e-09"
    }
   },
   "pyleecan.Methods.Geometry.Arc2.translate": {
@@ -4021,7 +4025,8 @@
   },
   "pyleecan.Methods.Geometry.Arc3.split_point": {
    "DELTA": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "1e-09"
    }
   },
   "pyleecan.Methods.Geometry.Arc3.translate": {
@@ -4114,12 +4119,14 @@
   },
   "pyleecan.Methods.Geometry.Segment.split_line": {
    "DELTA": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "1e-09"
    }
   },
   "pyleecan.Methods.Geometry.Segment.split_point": {
    "DELTA": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "1e-09"
    }
   },
   "pyleecan.Methods.Geometry.Segment.translate": {
@@ -4279,10 +4286,12 @@
   },
   "pyleecan.Methods.Machine": {
    "ARC_NPOINT_D": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "99"
    },
    "LINE_NPOINT_D": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "1"
    },
    "MachineCheckError": {
     "to": "pyleecan.errors:MachineCheckError"
@@ -4324,7 +4333,8 @@
     "to": "pyleecan.errors:ParentMissingError"
    },
    "NN": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "30"
    }
   },
   "pyleecan.Methods.Machine.BoreSinePole.get_pole_shape": {
@@ -4582,7 +4592,8 @@
   },
   "pyleecan.Methods.Machine.Lamination.build_yoke_side_line": {
    "DELTA": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "1e-06"
    }
   },
   "pyleecan.Methods.Machine.Lamination.get_label": {
@@ -4658,10 +4669,12 @@
   },
   "pyleecan.Methods.Machine.Machine.plot": {
    "REF_EDGE_COLOR": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "'k'"
    },
    "COMP_EDGE_COLOR": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "'r--'"
    },
    "PATCH_COLOR_ALPHA": {
     "class_constant": "Machine.PATCH_COLOR_ALPHA"
@@ -4840,19 +4853,24 @@
   },
   "pyleecan.Methods.Machine.Winding.export_to_csv": {
    "ZS_NAME": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "'Slot Id'"
    },
    "COIL_NAME": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "'Ntcoil'"
    },
    "RAD_NAME": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "'Rad Layer Id'"
    },
    "TAN_NAME": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "'Tan Layer Id'"
    },
    "SEP": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "','"
    }
   },
   "pyleecan.Methods.Machine.Winding.plot_linear": {
@@ -4881,16 +4899,20 @@
   },
   "pyleecan.Methods.Machine.WindingUD.import_from_csv": {
    "ZS_COL": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "0"
    },
    "COIL_COL": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "1"
    },
    "RAD_COL": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "2"
    },
    "TAN_COL": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "3"
    }
   },
   "pyleecan.Methods.Machine.WindingUD.init_as_CW1L": {
@@ -5341,10 +5363,12 @@
   },
   "pyleecan.Methods.Simulation.StructElmer.gen_case": {
    "ID_LAM": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "1"
    },
    "ID_MAG": {
-    "removed": "constant of the v1 methods"
+    "removed": "constant of the v1 methods",
+    "value": "2"
    }
   },
   "pyleecan.Methods.Simulation.StructElmer.run": {

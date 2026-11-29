@@ -293,6 +293,7 @@ TEST_FILES = {
     "test_hand_written_methods.py": "slot/test_hole_m_lsrpm_magnets.py",
     "test_field_missing_error.py": "core/test_field_missing_error.py",
     "test_migration_tool.py": "repository/test_migration_tool.py",
+    "test_migration_classes.py": "repository/test_migration_classes.py",
     "Benchmark/benchmark_backends.py": "",
     "Benchmark/__init__.py": "",
     "Cross/__init__.py": "",
