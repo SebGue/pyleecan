@@ -71,6 +71,7 @@ Names decided on 2026-11-29. Nothing is renamed yet: the switch (Step 4 of
 
 ## To decide
 
-1. **Generators** (16 modules, `review` in the table): the passes useful to
-   convert the classes of the contributors go to `tools/migration/`, the others
-   are deleted (to sort when the tool is written).
+1. **Generators** (16 modules): deleted at the switch (decided 2026-11-29): the
+   migration tool converts the user classes without them, and nothing is generated
+   any more. The `gen_*.py` modules of the GUI are edited by hand until they read
+   `ClassInfo` (Step 6); `tools/gui/compile_ui.py` compiles the `.ui` and `.qrc` files.

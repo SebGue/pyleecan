@@ -26,7 +26,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 | `converter/`, `electrical/`, `elmer/`, `force/`, `geometry/`, `gui_option/`, `import_data/`, `loss/`, `machine/`, `magnetics/`, `material/`, `mesh/`, `optimization/`, `output/`, `post/`, `scidatatool/`, `simulation/`, `slot/`, `structural/` | Classes, one module per class (`slot/slot_w11.py`); functions of the package in `<package>/utils/` |
 | `_core/` | Base classes (`PyleecanModel`, `LegacyModel`), class lookup, `ClassInfo`, errors, checks, equality; `_core/io/`: load, save, retrocompatibility |
 | `interfaces/` | `femm/`, `gmsh/`, `pyvista/` |
-| `gui/` | PySide6 GUI; `gen_*` modules and `ui_*` written from the `.ui` files |
+| `gui/` | PySide6 GUI; `ui_*` compiled from the `.ui` files (`tools/gui/compile_ui.py`), `gen_*` (limits and help texts of the widgets) edited by hand |
 | `utils/` | Functions without classes (never imports the class packages) |
 | `data/` | Reference machines, materials, configuration |
 | `_vendor/` | Vendored smoot and swat_em (see `VENDORED.md`), edited as little as possible |
@@ -56,7 +56,9 @@ uv run pytest tests/gui
 
 ## Migration from v1
 
-`tools/migration/pyleecan_migration` (`pyleecan-migrate`): conversion tool and `GUIDE.md`.
+`tools/migration/pyleecan_migration` (`pyleecan-migrate`): conversion of the user code
+(`convert.py`) and of the user classes (CSV files, `classes.py`), `GUIDE.md`.
+`migration_map.json` and `v1_classes.json` were written before the switch: fixed data.
 
 ## Conventions
 

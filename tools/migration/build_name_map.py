@@ -569,7 +569,7 @@ def build():
         if path in placed:
             continue
         if "/ClassGenerator/New/" in path:
-            add("generator", "", path, "", "review")
+            add("generator", "", path, "", "delete")
         else:
             add("generator", path, "", "", "delete")
 

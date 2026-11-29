@@ -2321,7 +2321,10 @@ do not block the other Phase 2 increments.
 - [ ] `path_tools.rel_file_path`: fixing it changes the saved paths (Step 8).
 - [ ] Loss names of `LossFEA.run` and `LUTdq` / `ElecLUTdq` (Step 7, #751).
 - [ ] GUI input validation design (Step 17).
-- [ ] Generators kept: [names.md](names.md).
+- [x] (2026-11-29) Generators kept: none (16 modules deleted at the switch).
+  - [x] `tools/gui/compile_ui.py`: `.ui` files and resources (checked in the v2 tree);
+  - [ ] Step 6: `gen_*.py` (hand-edited from the switch, 64 modules) replaced by code
+        reading `ClassInfo` and the `gen_list.json` files.
 - [ ] Executables for Windows, Ubuntu and macOS: how to build them (below).
 
 ### Tasks
@@ -2667,9 +2670,7 @@ do not block the other Phase 2 increments.
       - `CLAUDE.md` replaced by `tools/migration/CLAUDE_v2.md`.
       Left for the real switch: go of the maintainer; tag of the last legacy commit and
       branch `legacy`; `git config blame.ignoreRevsFile .git-blame-ignore-revs` for the
-      contributors; blame checked once on GitHub (two by two merges); the 16 generator
-      modules to sort (`review` of name_map.csv: absent from the v2 tree today, but kept
-      by the history).
+      contributors; blame checked on GitHub by the maintainer (two by two merges).
 - [ ] Optimization, bugs found by running the validation tests from the v2 tree (also on
       the branch, not caused by the switch; the long tests were not run before):
       - [x] `OptiGenAlgNsga2Deap.solve` read `_setter_str` (removed): `setter`;
