@@ -3,7 +3,7 @@ from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_new.slot.slot_w_28 import SlotW28
+from ......Classes_new.slot.slot_w28 import SlotW28
 from ......GUI_new import gui_option
 from ......GUI_new.Dialog.DMachineSetup.SWSlot.PWSlot28.Gen_PWSlot28 import Gen_PWSlot28
 from ......GUI_new.Resources import pixmap_dict

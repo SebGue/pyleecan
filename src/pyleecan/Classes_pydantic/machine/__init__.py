@@ -14,11 +14,11 @@ if TYPE_CHECKING:
     from .bore_lsrpm import BoreLSRPM as BoreLSRPM
     from .bore_sine_pole import BoreSinePole as BoreSinePole
     from .bore_ud import BoreUD as BoreUD
-    from .cond_type_11 import CondType11 as CondType11
-    from .cond_type_12 import CondType12 as CondType12
-    from .cond_type_13 import CondType13 as CondType13
-    from .cond_type_21 import CondType21 as CondType21
-    from .cond_type_22 import CondType22 as CondType22
+    from .cond_type11 import CondType11 as CondType11
+    from .cond_type12 import CondType12 as CondType12
+    from .cond_type13 import CondType13 as CondType13
+    from .cond_type21 import CondType21 as CondType21
+    from .cond_type22 import CondType22 as CondType22
     from .conductor import Conductor as Conductor
     from .end_winding import EndWinding as EndWinding
     from .end_winding_circ import EndWindingCirc as EndWindingCirc
@@ -119,11 +119,11 @@ __getattr__, __dir__ = lazy_classes(
         "BoreLSRPM": "bore_lsrpm",
         "BoreSinePole": "bore_sine_pole",
         "BoreUD": "bore_ud",
-        "CondType11": "cond_type_11",
-        "CondType12": "cond_type_12",
-        "CondType13": "cond_type_13",
-        "CondType21": "cond_type_21",
-        "CondType22": "cond_type_22",
+        "CondType11": "cond_type11",
+        "CondType12": "cond_type12",
+        "CondType13": "cond_type13",
+        "CondType21": "cond_type21",
+        "CondType22": "cond_type22",
         "Conductor": "conductor",
         "EndWinding": "end_winding",
         "EndWindingCirc": "end_winding_circ",

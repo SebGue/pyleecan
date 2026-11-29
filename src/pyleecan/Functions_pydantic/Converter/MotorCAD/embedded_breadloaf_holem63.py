@@ -49,7 +49,7 @@ def other_to_P(
 
     from typing import cast
 
-    from ....Classes_pydantic.slot.hole_m_63 import HoleM63
+    from ....Classes_pydantic.slot.hole_m63 import HoleM63
 
     # Typing only: the rule also converts slots of other classes having
     # the same fields (the SlotM12 rule on a SlotM15)

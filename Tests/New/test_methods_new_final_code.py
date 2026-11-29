@@ -25,7 +25,7 @@ def test_static_imports_with_guard_comment():
     )
     assert (
         f"    # {LOCAL_IMPORT_GUARD}\n"
-        "    from pyleecan.Classes_new.simu_1 import Simu1\n"
+        "    from pyleecan.Classes_new.simu1 import Simu1\n"
     ) in result
     assert "import_class" not in result
     # Kept local by the class generator when it reads the module again
@@ -79,7 +79,7 @@ def test_drop_guarded_header_duplicates():
         "    def check(self):\n"
         f"        {guard}\n"
         "        from .opti_objective import OptiObjective\n"
-        "        from .simu_1 import Simu1\n"
+        "        from .simu1 import Simu1\n"
         "\n"
         "        return OptiObjective, Simu1\n"
         "\n"
@@ -97,7 +97,7 @@ def test_drop_guarded_header_duplicates():
     result = _drop_guarded_header_duplicates(source)
     check = result.split("def check")[1].split("def other")[0]
     assert "from .opti_objective import OptiObjective" not in check
-    assert guard in check and "from .simu_1 import Simu1" in check
+    assert guard in check and "from .simu1 import Simu1" in check
     other = result.split("def other")[1].split("def unguarded")[0]
     assert guard not in other and "import" not in other  # Guard left alone: removed
     unguarded = result.split("def unguarded")[1]

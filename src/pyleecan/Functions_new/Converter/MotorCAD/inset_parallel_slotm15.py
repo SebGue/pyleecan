@@ -40,7 +40,7 @@ def other_to_P(
     slot_width = (Rbo) * np.sin(W1 / 2)
     from typing import cast
 
-    from ....Classes_new.slot.slot_m_15 import SlotM15
+    from ....Classes_new.slot.slot_m15 import SlotM15
 
     # Typing only: the rule also converts slots of other classes having
     # the same fields (the SlotM12 rule on a SlotM15)

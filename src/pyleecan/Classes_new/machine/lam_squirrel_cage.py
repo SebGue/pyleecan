@@ -23,8 +23,8 @@ from ...Functions_new.utils.init_fig import init_fig
 from ...Functions_new.utils.labels import BAR_LAB, WIND_LAB
 from ..geometry.segment import Segment
 from ..material.material import Material
-from ..slot.slot_w_22 import SlotW22
-from .cond_type_21 import CondType21
+from ..slot.slot_w22 import SlotW22
+from .cond_type21 import CondType21
 from .lam_slot import LamSlot
 from .lam_slot_wind import LamSlotWind
 

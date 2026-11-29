@@ -2,7 +2,7 @@
 
 import pytest
 
-from backend_classes.slot.hole_m_50 import HoleM50
+from backend_classes.slot.hole_m50 import HoleM50
 from backend_classes.machine.lam_hole import LamHole
 from backend_classes.geometry.surf_line import SurfLine
 from backend_classes.machine.magnet import Magnet

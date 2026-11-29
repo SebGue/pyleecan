@@ -22,7 +22,7 @@ def set_default_simulation(self, machine: Machine, OP_matrix: OPMatrix | np.ndar
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.simulation.simu_1 import Simu1
+    from ....Classes_new.simulation.simu1 import Simu1
     from ....Classes_new.simulation.input_current import InputCurrent
     from ....Classes_new.simulation.var_load_current import VarLoadCurrent
     from ....Classes_new.simulation.op_dq import OPdq

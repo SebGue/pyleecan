@@ -4,7 +4,7 @@ from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QDialog, QMessageBox, QWidget
 
 from ......Classes_pydantic.slot.slot_ud import SlotUD
-from ......Classes_pydantic.slot.slot_ud_2 import SlotUD2
+from ......Classes_pydantic.slot.slot_ud2 import SlotUD2
 from ......GUI_pydantic.Tools.log_error import log_error
 from ......Functions_pydantic.load import load
 from ......GUI_pydantic import gui_option

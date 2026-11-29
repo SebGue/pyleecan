@@ -5,8 +5,8 @@ import pytest
 from backend_classes.mesh.element_mat import ElementMat
 from backend_classes.mesh.mesh_mat import MeshMat
 from backend_classes.mesh.node_mat import NodeMat
-from backend_classes.mesh.ref_segment_p_1 import RefSegmentP1
-from backend_classes.mesh.ref_triangle_3 import RefTriangle3
+from backend_classes.mesh.ref_segment_p1 import RefSegmentP1
+from backend_classes.mesh.ref_triangle3 import RefTriangle3
 
 
 @pytest.mark.MeshSol

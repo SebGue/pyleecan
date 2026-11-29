@@ -80,7 +80,8 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   `post`, `scidatatool`, `slot`, `simulation`, plus `electrical`, `magnetics`,
   `force`, `structural` taken out of `Simulation`. Same tree in
   `Classes_pydantic/` and `Methods_new/`.
-- Module names are snake_case (`geometry/arc_1.py`) and unique across
+- Module names are snake_case, without `_` before a number
+  (`geometry/arc1.py`, `slot/slot_w11.py`), and unique across
   sub-packages. Sub-package `__init__.py` files (generated) give their classes
   lazily (`from pyleecan.Classes_pydantic.slot import SlotW11`,
   `classes_common/lazy_classes.py`), without importing them.

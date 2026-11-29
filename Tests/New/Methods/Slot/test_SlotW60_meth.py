@@ -3,7 +3,7 @@ import pytest
 from numpy import pi
 
 from backend_classes.machine.lam_slot import LamSlot
-from backend_classes.slot.slot_w_60 import SlotW60
+from backend_classes.slot.slot_w60 import SlotW60
 from backend_classes.slot.slot import Slot
 from pyleecan.classes_common.errors import S60_InnerCheckError, S60_RCheckError, S60_WindWError, S60_WindError
 

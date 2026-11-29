@@ -1,7 +1,7 @@
 import numpy as np
 
 
-from ....Classes_new.geometry.arc_1 import Arc1
+from ....Classes_new.geometry.arc1 import Arc1
 from ....Functions_new.utils.labels import BORE_LAB, BOUNDARY_PROP_LAB
 from typing import TYPE_CHECKING
 

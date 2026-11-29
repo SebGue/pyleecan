@@ -129,7 +129,7 @@ class LUT(XOutput):
         from ..post.post_lut import PostLUT
         from ..simulation.input_current import InputCurrent
         from ..simulation.op_dq import OPdq
-        from ..simulation.simu_1 import Simu1
+        from ..simulation.simu1 import Simu1
         from ..simulation.var_load_current import VarLoadCurrent
 
         if name is None:

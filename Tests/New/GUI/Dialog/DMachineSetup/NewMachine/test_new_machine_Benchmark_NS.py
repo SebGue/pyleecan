@@ -21,7 +21,7 @@ from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot14.PMSlot14 import PMSlot14
 from backend_gui.Dialog.DMachineSetup.SSimu.SSimu import SSimu
 from backend_gui.Dialog.DMachineSetup.SWindCond.SWindCond import SWindCond
 from backend_gui.Dialog.DMachineSetup.SWindCond.PCondType11.PCondType11 import PCondType11
-from backend_classes.machine.cond_type_11 import CondType11
+from backend_classes.machine.cond_type11 import CondType11
 from backend_gui.Dialog.DMachineSetup.SWinding.SWinding import SWinding
 from backend_gui.Dialog.DMachineSetup.SPreview.SPreview import SPreview
 from backend_gui.Dialog.DMachineSetup.SWSlot.SWSlot import SWSlot

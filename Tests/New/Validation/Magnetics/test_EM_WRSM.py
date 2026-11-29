@@ -6,7 +6,7 @@ import pytest
 from numpy.testing import assert_array_almost_equal
 from Tests.New._test_paths import save_validation_path as save_path
 from backend_classes.simulation.op_dqf import OPdqf
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.simulation.input_current import InputCurrent
 from backend_classes.simulation.input_flux import InputFlux
 from backend_classes.import_data.import_matlab import ImportMatlab

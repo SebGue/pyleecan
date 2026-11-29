@@ -3,7 +3,7 @@ import pytest
 from backend_classes.converter.rule_equation import RuleEquation
 from backend_classes.machine.machine_sipmsm import MachineSIPMSM
 from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.slot.slot_w_11 import SlotW11
+from backend_classes.slot.slot_w11 import SlotW11
 
 
 class Test_converter_mot(object):

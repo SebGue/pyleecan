@@ -2,7 +2,7 @@ from ....classes_common.parents import container_or_parent
 import matplotlib.pyplot as plt
 import numpy as np
 
-from ....Classes_new.geometry.arc_1 import Arc1
+from ....Classes_new.geometry.arc1 import Arc1
 from ....Classes_new.machine.lam_hole import LamHole
 from ....Classes_new.geometry.segment import Segment
 from ....definitions import config_dict

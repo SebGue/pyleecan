@@ -31,7 +31,7 @@ def other_to_P(
     """
     from typing import cast
 
-    from ....Classes_new.slot.slot_w_21 import SlotW21
+    from ....Classes_new.slot.slot_w21 import SlotW21
 
     # Typing only: the rule also converts slots of other classes having
     # the same fields (the SlotM12 rule on a SlotM15)

@@ -8,9 +8,9 @@ from backend_classes.simulation.op_dq import OPdq
 from pyleecan.definitions import DATA_DIR
 
 from backend_classes.machine.lam_slot_mag import LamSlotMag
-from backend_classes.slot.slot_m_11 import SlotM11
+from backend_classes.slot.slot_m11 import SlotM11
 from backend_classes.machine.machine_sipmsm import MachineSIPMSM
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.structural.struct_elmer import StructElmer
 from backend_classes.simulation.input_voltage import InputVoltage
 from backend_classes.output.output import Output

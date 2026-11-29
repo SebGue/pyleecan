@@ -16,7 +16,7 @@ from backend_classes.slot.ventilation_trap import VentilationTrap
 from backend_classes.machine.winding import Winding
 from backend_classes.machine.winding_ud import WindingUD
 from backend_classes.material.mat_magnetics import MatMagnetics
-from backend_classes.slot.slot_w_27 import SlotW27
+from backend_classes.slot.slot_w27 import SlotW27
 
 from Tests.New._test_paths import save_plot_path as save_path
 from Tests.New.Plot.LamWind import wind_mat

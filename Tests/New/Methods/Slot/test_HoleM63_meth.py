@@ -6,7 +6,7 @@ from backend_classes.geometry.segment import Segment
 from backend_classes.geometry.surf_line import SurfLine
 from backend_classes.slot.hole import Hole
 from backend_classes.machine.lam_hole import LamHole
-from backend_classes.slot.hole_m_63 import HoleM63
+from backend_classes.slot.hole_m63 import HoleM63
 
 from backend_classes.machine.magnet import Magnet
 from numpy import exp, arcsin, ndarray, pi

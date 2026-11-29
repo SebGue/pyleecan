@@ -19,12 +19,12 @@ if TYPE_CHECKING:
     from .mesh_vtk import MeshVTK as MeshVTK
     from .node_mat import NodeMat as NodeMat
     from .ref_element import RefElement as RefElement
-    from .ref_line_3 import RefLine3 as RefLine3
-    from .ref_quad_4 import RefQuad4 as RefQuad4
-    from .ref_quad_9 import RefQuad9 as RefQuad9
-    from .ref_segment_p_1 import RefSegmentP1 as RefSegmentP1
-    from .ref_triangle_3 import RefTriangle3 as RefTriangle3
-    from .ref_triangle_6 import RefTriangle6 as RefTriangle6
+    from .ref_line3 import RefLine3 as RefLine3
+    from .ref_quad4 import RefQuad4 as RefQuad4
+    from .ref_quad9 import RefQuad9 as RefQuad9
+    from .ref_segment_p1 import RefSegmentP1 as RefSegmentP1
+    from .ref_triangle3 import RefTriangle3 as RefTriangle3
+    from .ref_triangle6 import RefTriangle6 as RefTriangle6
     from .scalar_product import ScalarProduct as ScalarProduct
     from .scalar_product_l2 import ScalarProductL2 as ScalarProductL2
     from .solution import Solution as Solution
@@ -70,12 +70,12 @@ __getattr__, __dir__ = lazy_classes(
         "MeshVTK": "mesh_vtk",
         "NodeMat": "node_mat",
         "RefElement": "ref_element",
-        "RefLine3": "ref_line_3",
-        "RefQuad4": "ref_quad_4",
-        "RefQuad9": "ref_quad_9",
-        "RefSegmentP1": "ref_segment_p_1",
-        "RefTriangle3": "ref_triangle_3",
-        "RefTriangle6": "ref_triangle_6",
+        "RefLine3": "ref_line3",
+        "RefQuad4": "ref_quad4",
+        "RefQuad9": "ref_quad9",
+        "RefSegmentP1": "ref_segment_p1",
+        "RefTriangle3": "ref_triangle3",
+        "RefTriangle6": "ref_triangle6",
         "ScalarProduct": "scalar_product",
         "ScalarProductL2": "scalar_product_l2",
         "Solution": "solution",

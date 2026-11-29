@@ -59,7 +59,7 @@ def test_class_hint_imported_for_type_checking():
     result, _ = _hint(source)
     assert result.startswith("from typing import TYPE_CHECKING\n")
     assert (
-        "if TYPE_CHECKING:\n    from ....Classes_new.geometry.arc_1 import Arc1\n"
+        "if TYPE_CHECKING:\n    from ....Classes_new.geometry.arc1 import Arc1\n"
         in result
     )
     assert "def f(self, other: Arc1):" in result
@@ -363,13 +363,13 @@ def test_class_imported_in_the_body_is_imported_for_type_checking():
     other : Arc1
         An arc
     """
-    from ....Classes_new.geometry.arc_1 import Arc1
+    from ....Classes_new.geometry.arc1 import Arc1
 
     return Arc1()
 '''
     result, _ = _hint(source)
     assert "def f(self) -> Arc1:" in result
-    assert "if TYPE_CHECKING:\n    from ....Classes_new.geometry.arc_1 import Arc1\n" in result
+    assert "if TYPE_CHECKING:\n    from ....Classes_new.geometry.arc1 import Arc1\n" in result
 
 
 def test_special_methods_boolean_slice_and_class_paths():
@@ -447,4 +447,4 @@ def test_class_of_a_string_annotation_is_imported():
     return other
 '''
     result, _ = _hint(source)
-    assert "    from ....Classes_new.geometry.arc_1 import Arc1\n" in result
+    assert "    from ....Classes_new.geometry.arc1 import Arc1\n" in result

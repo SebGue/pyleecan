@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from pyleecan.classes_common.errors import CheckMinError, CheckTypeError
 from pyleecan.Classes_pydantic._pyleecan_model import PyleecanModel
-from pyleecan.Classes_pydantic.geometry.arc_1 import Arc1
+from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
 from pyleecan.Classes_pydantic.geometry.polar_arc import PolarArc
 from pyleecan.Classes_pydantic.geometry.segment import Segment
 from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine

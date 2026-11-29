@@ -1,7 +1,7 @@
 from ....classes_common.parents import container_or_parent
 import numpy as np
 
-from ....Classes_new.geometry.arc_3 import Arc3
+from ....Classes_new.geometry.arc3 import Arc3
 from ....Classes_new.geometry.segment import Segment
 from ....Classes_new.geometry.surf_line import SurfLine
 from ....Functions_new.utils.labels import HOLEV_LAB, HOLEM_LAB

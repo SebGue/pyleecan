@@ -1,4 +1,4 @@
-from ....Classes_new.slot.slot_w_22 import SlotW22
+from ....Classes_new.slot.slot_w22 import SlotW22
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:

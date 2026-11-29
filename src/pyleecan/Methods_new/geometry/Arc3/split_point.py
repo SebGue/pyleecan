@@ -1,4 +1,4 @@
-from ....Classes_new.geometry.arc_1 import Arc1
+from ....Classes_new.geometry.arc1 import Arc1
 import numpy as np
 
 DELTA = 1e-9  # To remove computing noise

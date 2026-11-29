@@ -12,7 +12,7 @@ from backend_classes.simulation.input_voltage import InputVoltage
 from backend_classes.output.lut_slip import LUTslip
 from backend_classes.magnetics.mag_femm import MagFEMM
 from backend_classes.simulation.op_slip import OPslip
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.simulation.var_load_voltage import VarLoadVoltage
 from pyleecan.definitions import DATA_DIR, TEST_DIR
 from backend_functions.load import load

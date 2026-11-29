@@ -1,6 +1,6 @@
 import numpy as np
 
-from ....Classes_new.geometry.arc_2 import Arc2
+from ....Classes_new.geometry.arc2 import Arc2
 
 
 def split_half(self, is_begin: bool = True) -> None:

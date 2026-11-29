@@ -11,7 +11,7 @@ from backend_classes.material.material import Material
 from backend_gui.Dialog.DMatLib.DMatLib import MACH_KEY, LIB_KEY
 from Tests.New.GUI import gui_option  # Set unit as [m]
 from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.slot.slot_w_23 import SlotW23
+from backend_classes.slot.slot_w23 import SlotW23
 from backend_gui.Dialog.DMachineSetup.SWSlot.PWSlot23.PWSlot23 import PWSlot23
 
 

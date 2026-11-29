@@ -6,7 +6,7 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from Tests.New.GUI import gui_option  # Set unit as [m]
-from backend_classes.slot.hole_m_54 import HoleM54
+from backend_classes.slot.hole_m54 import HoleM54
 from backend_classes.machine.lam_hole import LamHole
 from backend_classes.material.material import Material
 from backend_gui.Dialog.DMachineSetup.SMHoleMag.PHoleM54.PHoleM54 import PHoleM54

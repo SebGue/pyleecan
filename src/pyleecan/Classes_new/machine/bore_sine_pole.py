@@ -22,7 +22,7 @@ from ...Functions_new.Plot import (
     MAIN_LINE_WIDTH,
     SC_FONT_SIZE,
 )
-from ..geometry.arc_1 import Arc1
+from ..geometry.arc1 import Arc1
 from ..geometry.segment import Segment
 from .bore import Bore
 from .lamination import Lamination

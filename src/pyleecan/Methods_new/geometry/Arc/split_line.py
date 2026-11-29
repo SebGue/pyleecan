@@ -30,7 +30,7 @@ def split_line(self, Z1: complex, Z2: complex, is_join: bool = False, prop_dict_
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.geometry.arc_1 import Arc1
+    from ....Classes_new.geometry.arc1 import Arc1
 
 
     # Get the intersection point

@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-from backend_classes.geometry.arc_2 import Arc2
+from backend_classes.geometry.arc2 import Arc2
 from backend_classes.geometry.segment import Segment
 
-from backend_classes.slot.slot_w_22 import SlotW22
+from backend_classes.slot.slot_w22 import SlotW22
 from numpy import pi, ndarray, cos, sin, arcsin, exp, angle
 from backend_classes.geometry.surf_line import SurfLine
 from backend_classes.machine.lam_slot import LamSlot

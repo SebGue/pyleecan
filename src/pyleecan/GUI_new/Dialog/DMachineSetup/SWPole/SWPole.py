@@ -4,11 +4,11 @@ from PySide6.QtWidgets import QMessageBox, QWidget
 
 from .....Classes_new.machine.lam_slot_wind import LamSlotWind
 from .....Classes_new.slot.slot import Slot
-from .....Classes_new.slot.slot_w_29 import SlotW29
-from .....Classes_new.slot.slot_w_60 import SlotW60
-from .....Classes_new.slot.slot_w_61 import SlotW61
-from .....Classes_new.slot.slot_w_62 import SlotW62
-from .....Classes_new.slot.slot_w_63 import SlotW63
+from .....Classes_new.slot.slot_w29 import SlotW29
+from .....Classes_new.slot.slot_w60 import SlotW60
+from .....Classes_new.slot.slot_w61 import SlotW61
+from .....Classes_new.slot.slot_w62 import SlotW62
+from .....Classes_new.slot.slot_w63 import SlotW63
 from .....GUI_new.Tools.set_plot_gui_icon import set_plot_gui_icon
 from .....GUI_new.Dialog.DMachineSetup.SWPole.PWSlot60.PWSlot60 import PWSlot60
 from .....GUI_new.Dialog.DMachineSetup.SWPole.PWSlot61.PWSlot61 import PWSlot61

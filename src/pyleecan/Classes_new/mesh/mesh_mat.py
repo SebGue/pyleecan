@@ -18,11 +18,11 @@ from .element_mat import ElementMat
 from .fpgn_seg import FPGNSeg
 from .mesh import Mesh
 from .node_mat import NodeMat
-from .ref_quad_4 import RefQuad4
-from .ref_quad_9 import RefQuad9
-from .ref_segment_p_1 import RefSegmentP1
-from .ref_triangle_3 import RefTriangle3
-from .ref_triangle_6 import RefTriangle6
+from .ref_quad4 import RefQuad4
+from .ref_quad9 import RefQuad9
+from .ref_segment_p1 import RefSegmentP1
+from .ref_triangle3 import RefTriangle3
+from .ref_triangle6 import RefTriangle6
 
 
 @dataclass(eq=False)

@@ -224,7 +224,7 @@ def run_methods(name):
         ("import_data.import_gen_pwm", "ImportGenPWM"),
         ("simulation.input_voltage", "InputVoltage"),
         ("simulation.op_dq", "OPdq"),
-        ("simulation.simu_1", "Simu1"),
+        ("simulation.simu1", "Simu1"),
     )
     prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
 

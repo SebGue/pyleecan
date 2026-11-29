@@ -9,7 +9,7 @@ from numpy import exp, sqrt, pi, max as np_max
 from numpy.testing import assert_array_almost_equal
 
 from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.simulation.input_current import InputCurrent
 from backend_classes.machine.lam_slot_mag_ns import LamSlotMagNS
 from backend_classes.machine.notch_even_dist import NotchEvenDist

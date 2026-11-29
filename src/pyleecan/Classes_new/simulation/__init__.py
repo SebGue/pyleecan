@@ -24,7 +24,7 @@ if TYPE_CHECKING:
     from .param_explorer import ParamExplorer as ParamExplorer
     from .param_explorer_interval import ParamExplorerInterval as ParamExplorerInterval
     from .param_explorer_set import ParamExplorerSet as ParamExplorerSet
-    from .simu_1 import Simu1 as Simu1
+    from .simu1 import Simu1 as Simu1
     from .simulation import Simulation as Simulation
     from .slice_model import SliceModel as SliceModel
     from .var_load import VarLoad as VarLoad
@@ -81,7 +81,7 @@ __getattr__, __dir__ = lazy_classes(
         "ParamExplorer": "param_explorer",
         "ParamExplorerInterval": "param_explorer_interval",
         "ParamExplorerSet": "param_explorer_set",
-        "Simu1": "simu_1",
+        "Simu1": "simu1",
         "Simulation": "simulation",
         "SliceModel": "slice_model",
         "VarLoad": "var_load",

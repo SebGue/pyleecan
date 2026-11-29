@@ -1,5 +1,5 @@
 from .....classes_common.logger_context import get_logger
-from .....Classes_new.slot.slot_m_19 import SlotM19
+from .....Classes_new.slot.slot_m19 import SlotM19
 
 
 def convert_notch_to_other(self, is_stator: bool) -> None:

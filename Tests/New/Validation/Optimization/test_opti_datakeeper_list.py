@@ -9,12 +9,12 @@ In Proceedings of the third international Conference on Genetic Algorithms (Mend
 # Imports
 from os.path import join
 import pytest
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.simulation.data_keeper import DataKeeper
 from backend_classes.optimization.opti_design_var_interval import OptiDesignVarInterval
 from backend_classes.optimization.opti_objective import OptiObjective
 from backend_classes.optimization.opti_problem import OptiProblem
-from backend_classes.optimization.opti_gen_alg_nsga_2_deap import OptiGenAlgNsga2Deap
+from backend_classes.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
 
 import random
 

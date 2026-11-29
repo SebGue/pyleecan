@@ -8,7 +8,7 @@ from ......Classes_pydantic.simulation.input_current import InputCurrent
 from ......Classes_pydantic.simulation.op_dq import OPdq
 from ......Classes_pydantic.simulation.op_slip import OPslip
 from ......Classes_pydantic.output.output import Output
-from ......Classes_pydantic.simulation.simu_1 import Simu1
+from ......Classes_pydantic.simulation.simu1 import Simu1
 from ......definitions import config_dict
 from ......GUI_pydantic.Tools.log_error import log_error
 from ......GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon

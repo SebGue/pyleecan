@@ -9,8 +9,8 @@ import logging
 from numpy import pi
 from numpy.testing import assert_almost_equal
 import matplotlib.pyplot as plt
-from backend_classes.slot.slot_m_10 import SlotM10
-from backend_classes.slot.slot_m_11 import SlotM11
+from backend_classes.slot.slot_m10 import SlotM10
+from backend_classes.slot.slot_m11 import SlotM11
 from backend_classes.slot.slot_circ import SlotCirc
 from pyleecan.definitions import DATA_DIR
 from backend_functions.load import load_matlib, load

@@ -4,7 +4,7 @@ from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_new.slot.slot_w_13 import SlotW13
+from ......Classes_new.slot.slot_w13 import SlotW13
 from ......GUI_new import gui_option
 from ......GUI_new.Dialog.DMachineSetup.SWSlot.PWSlot13.Gen_PWSlot13 import Gen_PWSlot13
 from ......GUI_new.Resources import pixmap_dict

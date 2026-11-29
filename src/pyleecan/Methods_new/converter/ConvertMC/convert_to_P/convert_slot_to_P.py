@@ -1,10 +1,10 @@
 from .....classes_common.logger_context import get_logger
 from .....Classes_new.machine.lam_slot_wind import LamSlotWind
-from .....Classes_new.slot.slot_w_11 import SlotW11
-from .....Classes_new.slot.slot_w_14 import SlotW14
-from .....Classes_new.slot.slot_w_21 import SlotW21
-from .....Classes_new.slot.slot_w_23 import SlotW23
-from .....Classes_new.slot.slot_w_29 import SlotW29
+from .....Classes_new.slot.slot_w11 import SlotW11
+from .....Classes_new.slot.slot_w14 import SlotW14
+from .....Classes_new.slot.slot_w21 import SlotW21
+from .....Classes_new.slot.slot_w23 import SlotW23
+from .....Classes_new.slot.slot_w29 import SlotW29
 from .....Classes_new.material.material import Material
 
 

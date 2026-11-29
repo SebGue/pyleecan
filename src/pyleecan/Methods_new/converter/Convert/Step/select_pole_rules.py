@@ -1,6 +1,6 @@
-from .....Classes_new.slot.slot_w_63 import SlotW63
-from .....Classes_new.slot.slot_w_62 import SlotW62
-from .....Classes_new.slot.slot_w_29 import SlotW29
+from .....Classes_new.slot.slot_w63 import SlotW63
+from .....Classes_new.slot.slot_w62 import SlotW62
+from .....Classes_new.slot.slot_w29 import SlotW29
 
 
 def select_pole_rules(self, is_stator: bool) -> None:

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-from backend_classes.slot.slot_w_28 import SlotW28
+from backend_classes.slot.slot_w28 import SlotW28
 from numpy import ndarray, arcsin, exp
 from backend_classes.machine.lam_slot import LamSlot
 from backend_classes.geometry.segment import Segment

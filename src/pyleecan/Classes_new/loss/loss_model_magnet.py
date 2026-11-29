@@ -10,12 +10,12 @@ from ...classes_common.errors import FieldMissingError
 from ...classes_common.parents import container_or_parent
 from ..machine.lam_hole import LamHole
 from ..machine.lam_slot_mag import LamSlotMag
-from ..slot.hole_m_50 import HoleM50
-from ..slot.hole_m_51 import HoleM51
-from ..slot.hole_m_52 import HoleM52
-from ..slot.hole_m_53 import HoleM53
-from ..slot.hole_m_57 import HoleM57
-from ..slot.hole_m_58 import HoleM58
+from ..slot.hole_m50 import HoleM50
+from ..slot.hole_m51 import HoleM51
+from ..slot.hole_m52 import HoleM52
+from ..slot.hole_m53 import HoleM53
+from ..slot.hole_m57 import HoleM57
+from ..slot.hole_m58 import HoleM58
 from ..slot.hole_mag import HoleMag
 from .loss_model import LossModel
 

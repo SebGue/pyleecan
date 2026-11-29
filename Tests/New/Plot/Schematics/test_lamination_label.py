@@ -6,8 +6,8 @@ from numpy import exp, pi
 from backend_classes.machine.lam_slot import LamSlot
 from backend_classes.machine.lam_slot_wind import LamSlotWind
 from backend_classes.machine.machine_ud import MachineUD
-from backend_classes.slot.slot_w_10 import SlotW10
-from backend_classes.slot.slot_w_22 import SlotW22
+from backend_classes.slot.slot_w10 import SlotW10
+from backend_classes.slot.slot_w22 import SlotW22
 from backend_classes.machine.winding import Winding
 
 from backend_functions.Plot import P_FONT_SIZE, TEXT_BOX

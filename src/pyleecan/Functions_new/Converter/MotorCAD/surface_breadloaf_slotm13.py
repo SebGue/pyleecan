@@ -48,7 +48,7 @@ def other_to_P(
     slot_W1 = np.sqrt(2 * (Rbo) ** 2 * (1 - np.cos(W1)))
     from typing import cast
 
-    from ....Classes_new.slot.slot_m_13 import SlotM13
+    from ....Classes_new.slot.slot_m13 import SlotM13
 
     # Typing only: the rule also converts slots of other classes having
     # the same fields (the SlotM12 rule on a SlotM15)

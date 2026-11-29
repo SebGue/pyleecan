@@ -35,7 +35,7 @@ def comp_fluxlinkage(self, machine: Machine | None = None, OP: OP | None = None,
     """
 
     # Local import: avoids circular imports
-    from ....Classes_new.simulation.simu_1 import Simu1
+    from ....Classes_new.simulation.simu1 import Simu1
     from ....Classes_new.simulation.input_current import InputCurrent
     from ....Classes_new.magnetics.mag_femm import MagFEMM
 

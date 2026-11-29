@@ -253,7 +253,7 @@ def test_generate_functions_removes_deleted_legacy_modules(tmp_path):
 def test_rewrite_imports_and_report_unresolved(tmp_path):
     class_dir = tmp_path / "Classes_new"
     class_dir.mkdir()
-    for module in ("arc_1", "norm_ref", "segment"):
+    for module in ("arc1", "norm_ref", "segment"):
         (class_dir / (module + ".py")).touch()
     source = (
         "# from ...Classes.Arc1 import Arc1\n"
@@ -273,7 +273,7 @@ def test_rewrite_imports_and_report_unresolved(tmp_path):
     )
     assert "# from ...Classes.Arc1 import Arc1" in result
     assert "message = 'pyleecan.Classes.Arc1'" in result
-    assert "from pyleecan.Classes_new.arc_1 import Arc1 as Arc" in result
+    assert "from pyleecan.Classes_new.arc1 import Arc1 as Arc" in result
     assert "from pyleecan.Classes_new.norm_ref import NormRef as Norm_ref" in result
     assert "from ...Functions_new.Electrical.helper import helper" in result
     assert (

@@ -10,7 +10,7 @@ from backend_classes.import_data.import_matlab import ImportMatlab
 from backend_classes.simulation.input_voltage import InputVoltage
 from backend_classes.output.lut_slip import LUTslip
 from backend_classes.simulation.op_slip import OPslip
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR, TEST_DIR
 from backend_functions.load import load
 

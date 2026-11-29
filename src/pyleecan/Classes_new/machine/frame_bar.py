@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 
 from ...classes_common.parents import container_or_parent
-from ..geometry.arc_1 import Arc1
-from ..geometry.arc_2 import Arc2
+from ..geometry.arc1 import Arc1
+from ..geometry.arc2 import Arc2
 from ..geometry.segment import Segment
 from ..geometry.surf_line import SurfLine
 from .frame import Frame

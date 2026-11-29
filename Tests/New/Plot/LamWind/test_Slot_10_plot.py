@@ -15,7 +15,7 @@ from backend_classes.slot.ventilation_polar import VentilationPolar
 from backend_classes.slot.ventilation_trap import VentilationTrap
 from backend_classes.machine.winding import Winding
 from backend_classes.machine.winding_ud import WindingUD
-from backend_classes.slot.slot_w_10 import SlotW10
+from backend_classes.slot.slot_w10 import SlotW10
 from backend_classes.geometry.surf_line import SurfLine
 
 from pyleecan.classes_common.errors import ParentMissingError, NotImplementedYetError

@@ -5,9 +5,9 @@ import pytest
 from pyleecan.Classes_new.machine.lam_hole import LamHole
 from pyleecan.Classes_new.machine.lam_slot import LamSlot
 from pyleecan.Classes_new.slot.hole_ud import HoleUD
-from pyleecan.Classes_new.slot.slot_w_14 import SlotW14
-from pyleecan.Classes_new.slot.slot_w_15 import SlotW15
-from pyleecan.Classes_new.slot.slot_w_29 import SlotW29
+from pyleecan.Classes_new.slot.slot_w14 import SlotW14
+from pyleecan.Classes_new.slot.slot_w15 import SlotW15
+from pyleecan.Classes_new.slot.slot_w29 import SlotW29
 from pyleecan.classes_common.errors import S15InnerError
 
 

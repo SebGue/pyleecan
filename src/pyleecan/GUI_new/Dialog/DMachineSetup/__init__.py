@@ -1,4 +1,4 @@
-from ....Classes_new.slot.hole_m_50 import HoleM50
+from ....Classes_new.slot.hole_m50 import HoleM50
 from ....Classes_new.machine.lam_hole import LamHole
 from ....Classes_new.machine.lam_slot import LamSlot
 from ....Classes_new.machine.lam_slot_mag import LamSlotMag
@@ -13,7 +13,7 @@ from ....Classes_new.machine.machine_sipmsm import MachineSIPMSM
 from ....Classes_new.machine.machine_srm import MachineSRM
 from ....Classes_new.machine.machine_sy_rm import MachineSyRM
 from ....Classes_new.machine.machine_wrsm import MachineWRSM
-from ....Classes_new.slot.slot_m_10 import SlotM10
+from ....Classes_new.slot.slot_m10 import SlotM10
 from ....Classes_new.machine.winding import Winding
 from ....Classes_new.machine.winding_sc import WindingSC
 from ....GUI_new.Dialog.DMachineSetup.SBar.SBar import SBar

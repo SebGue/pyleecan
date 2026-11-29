@@ -1,4 +1,4 @@
-from ....Classes_pydantic.slot.hole_m_50 import HoleM50
+from ....Classes_pydantic.slot.hole_m50 import HoleM50
 from ....Classes_pydantic.machine.lam_hole import LamHole
 from ....Classes_pydantic.machine.lam_slot import LamSlot
 from ....Classes_pydantic.machine.lam_slot_mag import LamSlotMag
@@ -13,7 +13,7 @@ from ....Classes_pydantic.machine.machine_sipmsm import MachineSIPMSM
 from ....Classes_pydantic.machine.machine_srm import MachineSRM
 from ....Classes_pydantic.machine.machine_sy_rm import MachineSyRM
 from ....Classes_pydantic.machine.machine_wrsm import MachineWRSM
-from ....Classes_pydantic.slot.slot_m_10 import SlotM10
+from ....Classes_pydantic.slot.slot_m10 import SlotM10
 from ....Classes_pydantic.machine.winding import Winding
 from ....Classes_pydantic.machine.winding_sc import WindingSC
 from ....GUI_pydantic.Dialog.DMachineSetup.SBar.SBar import SBar

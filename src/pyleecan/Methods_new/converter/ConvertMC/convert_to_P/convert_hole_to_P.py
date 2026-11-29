@@ -1,11 +1,11 @@
 from .....classes_common.logger_context import get_logger
 from .....Classes_new.machine.lam_hole import LamHole
-from .....Classes_new.slot.hole_m_52 import HoleM52
-from .....Classes_new.slot.hole_m_57 import HoleM57
-from .....Classes_new.slot.hole_m_60 import HoleM60
-from .....Classes_new.slot.hole_m_61 import HoleM61
-from .....Classes_new.slot.hole_m_62 import HoleM62
-from .....Classes_new.slot.hole_m_63 import HoleM63
+from .....Classes_new.slot.hole_m52 import HoleM52
+from .....Classes_new.slot.hole_m57 import HoleM57
+from .....Classes_new.slot.hole_m60 import HoleM60
+from .....Classes_new.slot.hole_m61 import HoleM61
+from .....Classes_new.slot.hole_m62 import HoleM62
+from .....Classes_new.slot.hole_m63 import HoleM63
 
 
 def convert_hole_to_P(self) -> None:

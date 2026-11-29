@@ -5,7 +5,7 @@ serialized object. When the class name is known when writing the code, use a
 regular import instead (in a function to avoid an import cycle), that linters
 and type checkers can follow::
 
-    from ..geometry.arc_1 import Arc1  # in a class module of another sub-package
+    from ..geometry.arc1 import Arc1  # in a class module of another sub-package
 
 The module of a class is derived from its name by ``class_module_name``
 (``LamSlotWind`` -> ``lam_slot_wind``): a class must be defined in the module
@@ -54,6 +54,8 @@ by the class packages (not generated classes)"""
 def class_module_name(class_name):
     """Convert a class name to its module name, keeping acronyms together.
 
+    No "_" before a number: "SlotW11" -> "slot_w11", "HoleM52R" -> "hole_m52r".
+
     Parameters
     ----------
     class_name : str
@@ -72,8 +74,8 @@ def class_module_name(class_name):
     if class_name in SPECIAL_MODULE_NAMES:
         return SPECIAL_MODULE_NAMES[class_name]
     name = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", class_name)
-    name = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name)
-    name = re.sub(r"([A-Za-z])([0-9])", r"\1_\2", name).lower()
+    name = re.sub(r"([a-z])([A-Z])", r"\1_\2", name)
+    name = re.sub(r"([0-9])([A-Z][a-z])", r"\1_\2", name).lower()
     if "LUT" in class_name:
         name = re.sub(r"(^|_)lu_t(?=[a-z])", r"\1lut_", name)
     if iskeyword(name):
@@ -97,7 +99,7 @@ def find_module_paths(package_dir):
     Returns
     -------
     module_paths : dict
-        {module name: "subpackage.module"} (e.g. {"arc_1": "geometry.arc_1"})
+        {module name: "subpackage.module"} (e.g. {"arc1": "geometry.arc1"})
 
     Raises
     ------
@@ -146,7 +148,7 @@ class ClassLookup:
         return self._module_paths
 
     def module_path(self, module_name):
-        """Path of a class module in the package ("arc_1" -> "geometry.arc_1").
+        """Path of a class module in the package ("arc1" -> "geometry.arc1").
 
         Parameters
         ----------

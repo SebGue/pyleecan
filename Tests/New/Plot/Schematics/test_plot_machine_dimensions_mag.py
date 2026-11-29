@@ -1,13 +1,13 @@
 import pytest
 from backend_classes.machine.machine_ud import MachineUD
-from backend_classes.slot.slot_m_11 import SlotM11
+from backend_classes.slot.slot_m11 import SlotM11
 from backend_classes.machine.lamination import Lamination
 from backend_classes.machine.lam_slot_mag import LamSlotMag
 from backend_classes.machine.lam_squirrel_cage import LamSquirrelCage
 from backend_classes.machine.shaft import Shaft
 from backend_classes.machine.frame import Frame
 from backend_classes.geometry.segment import Segment
-from backend_classes.geometry.arc_1 import Arc1
+from backend_classes.geometry.arc1 import Arc1
 from Tests.New._test_paths import save_plot_path as save_path
 from os.path import join, isdir, isfile
 from os import makedirs, remove

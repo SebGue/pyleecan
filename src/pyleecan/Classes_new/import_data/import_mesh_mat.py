@@ -10,8 +10,8 @@ import numpy as np
 from ..mesh.element_mat import ElementMat
 from ..mesh.mesh_mat import MeshMat
 from ..mesh.node_mat import NodeMat
-from ..mesh.ref_quad_4 import RefQuad4
-from ..mesh.ref_triangle_3 import RefTriangle3
+from ..mesh.ref_quad4 import RefQuad4
+from ..mesh.ref_triangle3 import RefTriangle3
 from .import_ import Import
 from .import_mesh_unv import ImportMeshUnv
 

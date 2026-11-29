@@ -8,7 +8,7 @@ from PySide6.QtTest import QTest
 from backend_classes.material.material import Material
 from backend_gui.Dialog.DMatLib.DMatLib import MACH_KEY, LIB_KEY
 from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.slot.slot_w_30 import SlotW30
+from backend_classes.slot.slot_w30 import SlotW30
 from backend_gui.Dialog.DMachineSetup.SWSlot.PWSlot30.PWSlot30 import PWSlot30
 
 

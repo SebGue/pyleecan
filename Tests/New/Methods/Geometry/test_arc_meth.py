@@ -2,9 +2,9 @@
 
 import pytest
 
-from backend_classes.geometry.arc_1 import Arc1
-from backend_classes.geometry.arc_2 import Arc2
-from backend_classes.geometry.arc_3 import Arc3
+from backend_classes.geometry.arc1 import Arc1
+from backend_classes.geometry.arc2 import Arc2
+from backend_classes.geometry.arc3 import Arc3
 from numpy import pi, array, exp, sqrt
 
 

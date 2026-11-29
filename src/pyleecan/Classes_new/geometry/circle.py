@@ -14,7 +14,7 @@ from ...classes_common.errors import (
     PointTranslateCircleError,
     RadiusCircleError,
 )
-from .arc_3 import Arc3
+from .arc3 import Arc3
 from .surface import Surface
 
 if TYPE_CHECKING:

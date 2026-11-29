@@ -18,7 +18,7 @@ from ...Functions_new.utils.labels import (
     SHAFTSR_LAB,
 )
 from .._legacy_class import LegacyClass
-from ..geometry.arc_1 import Arc1
+from ..geometry.arc1 import Arc1
 from ..geometry.circle import Circle
 from ..geometry.segment import Segment
 from ..geometry.surf_line import SurfLine

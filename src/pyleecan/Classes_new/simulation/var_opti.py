@@ -73,8 +73,8 @@ class VarOpti(VarParam):
         from ..optimization.opti_bayes_alg_smoot import OptiBayesAlgSmoot
         from ..optimization.opti_design_var_interval import OptiDesignVarInterval
         from ..optimization.opti_design_var_set import OptiDesignVarSet
-        from ..optimization.opti_gen_alg_nsga_2_deap import OptiGenAlgNsga2Deap
-        from .simu_1 import Simu1
+        from ..optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
+        from .simu1 import Simu1
 
         # Check that VarOpti is always in the first layer of var_simu
         if not isinstance(simu, Simu1):

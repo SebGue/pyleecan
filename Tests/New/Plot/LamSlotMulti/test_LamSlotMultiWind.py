@@ -5,8 +5,8 @@ from numpy import linspace, pi
 
 from backend_functions.load import load
 from backend_classes.machine.lam_slot_multi_wind import LamSlotMultiWind
-from backend_classes.slot.slot_w_22 import SlotW22
-from backend_classes.slot.slot_w_11 import SlotW11
+from backend_classes.slot.slot_w22 import SlotW22
+from backend_classes.slot.slot_w11 import SlotW11
 from backend_classes.slot.slot_circ import SlotCirc
 from backend_classes.machine.notch_even_dist import NotchEvenDist
 

@@ -5,7 +5,7 @@ from warnings import warn
 
 def update(*args, **kwargs):
     """Deprecated: use OptiGenAlgNsga2Deap.update"""
-    from ...Classes_pydantic.optimization.opti_gen_alg_nsga_2_deap import (
+    from ...Classes_pydantic.optimization.opti_gen_alg_nsga2_deap import (
         OptiGenAlgNsga2Deap,
     )
 

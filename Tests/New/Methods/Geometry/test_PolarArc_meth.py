@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from backend_classes.geometry.polar_arc import PolarArc
-from backend_classes.geometry.arc_1 import Arc1
+from backend_classes.geometry.arc1 import Arc1
 from backend_classes.geometry.segment import Segment
 from numpy import pi
 from mock import MagicMock

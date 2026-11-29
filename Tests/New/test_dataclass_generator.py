@@ -383,7 +383,7 @@ def test_normalization_data_import_in_fresh_process(imports):
     [
         ("Magnetics", "magnetics"),
         ("MagFEMM", "mag_femm"),
-        ("CondType11", "cond_type_11"),
+        ("CondType11", "cond_type11"),
         ("Data1D", "data_1d"),
         ("LUT", "lut"),
         ("LUTdq", "lut_dq"),
@@ -588,8 +588,8 @@ def test_shared_exceptions_across_partial_generation(
             str(root), gen_dict, soft_name=package,
             class_list=[name + ".csv"], max_workers=1, import_style=import_style,
         )
-    first = importlib.import_module(package + ".Classes_new.slot_w_23")
-    second = importlib.import_module(package + ".Classes_new.slot_w_24")
+    first = importlib.import_module(package + ".Classes_new.slot_w23")
+    second = importlib.import_module(package + ".Classes_new.slot_w24")
     errors = importlib.import_module(package + ".Classes_new._error")
     assert first.SharedError is second.SharedError is errors.SharedError
     assert not hasattr(first.SlotW23, "SharedError")

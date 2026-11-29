@@ -7,7 +7,7 @@ import numpy as np
 from pydantic import Field
 
 from ...classes_common.errors import SlotCheckError
-from ..geometry.arc_1 import Arc1
+from ..geometry.arc1 import Arc1
 from ..geometry.segment import Segment
 from ..geometry.surf_line import SurfLine
 from .slot import Slot

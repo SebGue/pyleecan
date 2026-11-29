@@ -97,7 +97,8 @@ Classes_new/                 (same tree in Classes_pydantic/)
 
 - `Mode` still inherits `SolutionMat`, from `mesh`: inheritance across
   sub-packages is allowed.
-- The module name inside a sub-package is snake_case (`geometry/arc_1.py`), and
+- The module name inside a sub-package is snake_case, without `_` before a
+  number (`geometry/arc1.py`, `slot/slot_w11.py`; 2026-11-29), and
   stays unique across sub-packages.
 - Sub-package `__init__.py` files do not import their classes, to avoid import
   cycles and slow imports; they give them on first access (lazy `__getattr__`,

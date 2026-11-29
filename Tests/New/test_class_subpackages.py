@@ -80,9 +80,9 @@ def test_subpackage_names():
 
 
 def test_relocate_class_imports():
-    module_paths = {"arc_1": "geometry.arc_1", "lam_slot": "machine.lam_slot"}
+    module_paths = {"arc1": "geometry.arc1", "lam_slot": "machine.lam_slot"}
     source = (
-        "from pyleecan.Classes_new.arc_1 import Arc1\n"
+        "from pyleecan.Classes_new.arc1 import Arc1\n"
         "from pyleecan.Classes_new._error import CheckTypeError\n"
         "from pyleecan.Classes_new._swat_em import datamodel\n"
         "from pyleecan.Functions_new.init_fig import init_fig\n"
@@ -93,10 +93,10 @@ def test_relocate_class_imports():
         "def f():\n"
         "    from pyleecan.Classes_new.lam_slot import LamSlot\n"
         "\n"
-        "    return import_module('pyleecan.Classes_new.arc_1')\n"
+        "    return import_module('pyleecan.Classes_new.arc1')\n"
     )
     expected = (
-        "from pyleecan.Classes_new.geometry.arc_1 import Arc1\n"
+        "from pyleecan.Classes_new.geometry.arc1 import Arc1\n"
         "from pyleecan.classes_common.errors import CheckTypeError\n"
         "from pyleecan.Classes_new._swat_em import datamodel\n"
         "from pyleecan.Functions_new.init_fig import init_fig\n"
@@ -107,7 +107,7 @@ def test_relocate_class_imports():
         "def f():\n"
         "    from pyleecan.Classes_new.machine.lam_slot import LamSlot\n"
         "\n"
-        "    return import_module('pyleecan.Classes_new.geometry.arc_1')\n"
+        "    return import_module('pyleecan.Classes_new.geometry.arc1')\n"
     )
     assert (
         relocate_class_imports(source, "pyleecan", "Classes_new", module_paths)
@@ -115,17 +115,17 @@ def test_relocate_class_imports():
     )
     # Relative imports are kept (apply the absolute style first)
     assert relocate_class_imports(
-        "from .arc_1 import Arc1\n", "pyleecan", "Classes_new", module_paths
-    ) == ("from .arc_1 import Arc1\n")
+        "from .arc1 import Arc1\n", "pyleecan", "Classes_new", module_paths
+    ) == ("from .arc1 import Arc1\n")
 
 
 def test_relocate_unaliased_import_raises():
     with pytest.raises(ValueError):
         relocate_class_imports(
-            "import pyleecan.Classes_new.arc_1\n",
+            "import pyleecan.Classes_new.arc1\n",
             "pyleecan",
             "Classes_new",
-            {"arc_1": "geometry.arc_1"},
+            {"arc1": "geometry.arc1"},
         )
 
 
@@ -161,7 +161,7 @@ def test_relative_style_in_subpackage():
 def test_generated_module_paths(tmp_path):
     (tmp_path / "geometry").mkdir()
     (tmp_path / "geometry" / "__init__.py").write_text("")
-    (tmp_path / "geometry" / "arc_1.py").write_text("")
+    (tmp_path / "geometry" / "arc1.py").write_text("")
     (tmp_path / "geometry" / "_private.py").write_text("")
     (tmp_path / "_swat_em").mkdir()  # vendored: not a class sub-package
     (tmp_path / "_swat_em" / "__init__.py").write_text("")
@@ -169,7 +169,7 @@ def test_generated_module_paths(tmp_path):
     (tmp_path / "no_init").mkdir()  # not a package
     (tmp_path / "no_init" / "x.py").write_text("")
     (tmp_path / "_error.py").write_text("")
-    assert generated_module_paths(tmp_path) == {"arc_1": "geometry.arc_1"}
+    assert generated_module_paths(tmp_path) == {"arc1": "geometry.arc1"}
 
 
 def test_generated_tree_matches_rule():

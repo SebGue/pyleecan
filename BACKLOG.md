@@ -2330,9 +2330,6 @@ do not block the other Phase 2 increments.
       once the dataclass backend is deleted, pydantic against legacy only.
 - [ ] `Tests/New/Cross`: keep the pydantic / legacy part until the legacy
       code is removed, or delete it with increment (E).
-- [ ] Class module names: `slot_w_11.py` (today) or `slot_w11.py`
-      (recommended, closer to the class name); before the switch, each file
-      being renamed once.
 - [ ] Executables for Windows, Ubuntu and macOS: how to build them (below).
 
 ### Tasks
@@ -2437,7 +2434,7 @@ do not block the other Phase 2 increments.
       before the switch: one backend to convert, and the switch then
       replaces the package prefixes instead of recounting the dots.
   - the library imports a class from its module
-    (`from pyleecan.slot.slot_w_11 import SlotW11`); the short form
+    (`from pyleecan.slot.slot_w11 import SlotW11`); the short form
     (`from pyleecan.slot import SlotW11`) is for the users;
   - `_vendor/` keeps relative imports (self-contained);
   - classes: `import_style="absolute"` of the class generator, to check
@@ -2571,6 +2568,12 @@ do not block the other Phase 2 increments.
       unchanged and keep importing each other by module. Checked: the 281
       classes, each as the first import of a new process; test
       `Tests/New/test_lazy_classes.py`.
+- [x] (2026-11-29) Class module names without `_` before a number
+      (`class_module_name`): 63 modules (`slot_w11`, `slot_w11_2`, `slot_m10`,
+      `hole_m50`, `hole_m52r`, `slot19`, `slot_ud2`, `arc1`, `cond_type11`,
+      `simu1`, `ref_line3`, `opti_gen_alg_nsga2_deap`...). `data_1d` (special
+      name) kept; `_2` of `SlotW11_2` is in the class name. Checked: the
+      other changes of the commit are the names only.
 - [ ] User documentation, tutorials and release note with the public import
       form (at the switch).
 - [ ] Contributors' migration tool, `tools/migration/` (decided 2026-11-29),

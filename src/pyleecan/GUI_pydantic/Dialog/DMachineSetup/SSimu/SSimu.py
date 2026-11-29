@@ -16,7 +16,7 @@ from .....Classes_pydantic.machine.machine_wrsm import MachineWRSM
 from .....Classes_pydantic.magnetics.mag_femm import MagFEMM
 from .....Classes_pydantic.simulation.op_dq import OPdq
 from .....Classes_pydantic.simulation.op_dqf import OPdqf
-from .....Classes_pydantic.simulation.simu_1 import Simu1
+from .....Classes_pydantic.simulation.simu1 import Simu1
 from .....definitions import config_dict
 from .....GUI_pydantic.Tools.log_error import log_error
 from .....Functions_pydantic.utils.init_environment import save_config_dict

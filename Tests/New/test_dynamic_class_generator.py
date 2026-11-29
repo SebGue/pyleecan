@@ -149,8 +149,8 @@ def test_static_local_class_imports_are_grouped_at_method_top():
         "def method(x):\n"
         '    """Doc"""\n'
         "    from numpy import pi\n"
-        "    from pyleecan.Classes_new.arc_1 import Arc1\n"
-        "    from pyleecan.Classes_new.arc_2 import Arc2\n"
+        "    from pyleecan.Classes_new.arc1 import Arc1\n"
+        "    from pyleecan.Classes_new.arc2 import Arc2\n"
         "\n"
         "\n"
         "    # Compute\n"
@@ -158,9 +158,9 @@ def test_static_local_class_imports_are_grouped_at_method_top():
         "    if y:\n"
         "        from pyleecan.Classes_new.mesh_mat import MeshMat\n"
         "    else:\n"
-        "        from pyleecan.Classes_new.arc_2 import Arc2 as MeshMat\n"
+        "        from pyleecan.Classes_new.arc2 import Arc2 as MeshMat\n"
         "    def inner():\n"
-        "        from pyleecan.Classes_new.arc_1 import Arc1\n"
+        "        from pyleecan.Classes_new.arc1 import Arc1\n"
         "\n"
         "\n"
         "        return Arc1\n"
@@ -179,11 +179,11 @@ def test_static_local_class_imports_remove_unused_loader():
     result = _static_local_class_imports(source, "pyleecan", {"Arc1": {}}, "Arc")
     # Module level loads are not methods: they are kept with the loader import
     assert "from pyleecan.Classes_new._import import import_class\n" in result
-    assert "    from pyleecan.Classes_new.arc_1 import Arc1\n" in result
+    assert "    from pyleecan.Classes_new.arc1 import Arc1\n" in result
     method_only = source.rsplit("Arc1 = import_class('Arc1')\n", 1)[0]
     result = _static_local_class_imports(method_only, "pyleecan", {"Arc1": {}}, "Arc")
     assert "import_class" not in result
-    assert "    from pyleecan.Classes_new.arc_1 import Arc1\n" in result
+    assert "    from pyleecan.Classes_new.arc1 import Arc1\n" in result
 
 
 @pytest.mark.parametrize(

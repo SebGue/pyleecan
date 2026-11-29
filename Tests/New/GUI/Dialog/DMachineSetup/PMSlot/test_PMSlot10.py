@@ -7,7 +7,7 @@ from PySide6.QtTest import QTest
 from numpy import pi
 from Tests.New.GUI import gui_option  # Set unit as [m]
 from backend_classes.machine.lam_slot_mag import LamSlotMag
-from backend_classes.slot.slot_m_10 import SlotM10
+from backend_classes.slot.slot_m10 import SlotM10
 from backend_classes.machine.magnet import Magnet
 from backend_classes.machine.notch import Notch
 from backend_gui.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10

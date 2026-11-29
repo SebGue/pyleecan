@@ -5,7 +5,7 @@ from warnings import warn
 
 def update(*args, **kwargs):
     """Deprecated: use OptiGenAlgNsga2Deap.update"""
-    from ...Classes_new.optimization.opti_gen_alg_nsga_2_deap import OptiGenAlgNsga2Deap
+    from ...Classes_new.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
 
     warn(
         "update is deprecated, use OptiGenAlgNsga2Deap.update (removed in Phase 2)",

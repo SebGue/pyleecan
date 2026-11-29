@@ -6,7 +6,7 @@ from backend_functions.load import load
 from pyleecan.definitions import DATA_DIR
 from backend_classes.post.post_function import PostFunction
 from backend_classes.post.post_method import PostMethod
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.simulation.input_current import InputCurrent
 
 

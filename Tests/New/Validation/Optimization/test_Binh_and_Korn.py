@@ -12,7 +12,7 @@ import pytest
 from pyleecan.definitions import PACKAGE_NAME
 from backend_classes.simulation.input_current import InputCurrent
 from backend_classes.magnetics.mag_femm import MagFEMM
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.simulation.op_slip import OPslip
 from backend_classes.output.output import Output
 from backend_classes.optimization.opti_design_var_interval import OptiDesignVarInterval
@@ -21,7 +21,7 @@ from backend_classes.optimization.opti_constraint import OptiConstraint
 from backend_classes.optimization.opti_problem import OptiProblem
 from backend_classes.import_data.import_matrix_val import ImportMatrixVal
 from backend_classes.import_data.import_gen_vect_lin import ImportGenVectLin
-from backend_classes.optimization.opti_gen_alg_nsga_2_deap import OptiGenAlgNsga2Deap
+from backend_classes.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
 
 import matplotlib.pyplot as plt
 import matplotlib.image as img

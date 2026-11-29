@@ -49,9 +49,9 @@ import {package}.slot as slot
 prefix = "{package}.slot."
 assert not [name for name in sys.modules if name.startswith(prefix)]
 from {package}.slot import SlotW11
-assert prefix + "slot_w_11" in sys.modules
-assert prefix + "slot_w_26" not in sys.modules
-assert SlotW11.__module__ == prefix + "slot_w_11"
+assert prefix + "slot_w11" in sys.modules
+assert prefix + "slot_w26" not in sys.modules
+assert SlotW11.__module__ == prefix + "slot_w11"
 assert "SlotW11" in vars(slot)
 """
     subprocess.run([sys.executable, "-c", code], check=True)

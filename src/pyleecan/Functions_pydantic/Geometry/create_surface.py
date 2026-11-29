@@ -3,7 +3,7 @@ from warnings import warn
 
 from ...classes_common.errors import SurfaceError
 from ...Classes_pydantic.geometry.arc import Arc
-from ...Classes_pydantic.geometry.arc_2 import Arc2
+from ...Classes_pydantic.geometry.arc2 import Arc2
 from ...Classes_pydantic.geometry.segment import Segment
 from ...Classes_pydantic.geometry.surf_line import SurfLine
 

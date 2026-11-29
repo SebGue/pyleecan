@@ -23,10 +23,10 @@ from .fpgn_tri import FPGNTri
 from .mesh import Mesh
 from .mesh_mat import MeshMat
 from .node_mat import NodeMat
-from .ref_line_3 import RefLine3
-from .ref_quad_9 import RefQuad9
-from .ref_segment_p_1 import RefSegmentP1
-from .ref_triangle_3 import RefTriangle3
+from .ref_line3 import RefLine3
+from .ref_quad9 import RefQuad9
+from .ref_segment_p1 import RefSegmentP1
+from .ref_triangle3 import RefTriangle3
 from .scalar_product_l2 import ScalarProductL2
 
 if TYPE_CHECKING:

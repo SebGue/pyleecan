@@ -1,6 +1,6 @@
 from ....Classes_new.geometry.segment import Segment
-from ....Classes_new.geometry.arc_1 import Arc1
-from ....Classes_new.geometry.arc_3 import Arc3
+from ....Classes_new.geometry.arc1 import Arc1
+from ....Classes_new.geometry.arc3 import Arc3
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:

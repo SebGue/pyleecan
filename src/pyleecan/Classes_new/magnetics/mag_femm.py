@@ -21,7 +21,7 @@ from ..mesh.fpgn_tri import FPGNTri
 from ..mesh.mesh_mat import MeshMat
 from ..mesh.mesh_solution import MeshSolution
 from ..mesh.node_mat import NodeMat
-from ..mesh.ref_triangle_3 import RefTriangle3
+from ..mesh.ref_triangle3 import RefTriangle3
 from ..mesh.scalar_product_l2 import ScalarProductL2
 from ..mesh.solution_data import SolutionData
 from ..mesh.solution_vector import SolutionVector

@@ -17,9 +17,9 @@ from ...Functions_new.utils.labels import (
     decode_label,
 )
 from .._legacy_class import LegacyClass
-from .arc_1 import Arc1
-from .arc_2 import Arc2
-from .arc_3 import Arc3
+from .arc1 import Arc1
+from .arc2 import Arc2
+from .arc3 import Arc3
 from .segment import Segment
 
 if TYPE_CHECKING:

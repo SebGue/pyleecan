@@ -1,8 +1,8 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
-from .....Classes_pydantic.machine.cond_type_11 import CondType11
-from .....Classes_pydantic.machine.cond_type_12 import CondType12
+from .....Classes_pydantic.machine.cond_type11 import CondType11
+from .....Classes_pydantic.machine.cond_type12 import CondType12
 from .....GUI_pydantic.Dialog.DMachineSetup.SWindCond.PCondType11.PCondType11 import PCondType11
 from .....GUI_pydantic.Dialog.DMachineSetup.SWindCond.PCondType12.PCondType12 import PCondType12
 from .....GUI_pydantic.Dialog.DMachineSetup.SWindCond.Ui_SWindCond import Ui_SWindCond

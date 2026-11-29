@@ -2,7 +2,7 @@ from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_new.machine.cond_type_11 import CondType11
+from ......Classes_new.machine.cond_type11 import CondType11
 from ......GUI_new import gui_option
 from ......GUI_new.Dialog.DMachineSetup.SWindCond.PCondType11.Gen_PCondType11 import Gen_PCondType11
 from ......GUI_new.Resources import pixmap_dict

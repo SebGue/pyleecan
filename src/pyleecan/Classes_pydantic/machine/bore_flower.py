@@ -19,7 +19,7 @@ from ...Functions_pydantic.Plot import (
     SC_FONT_SIZE,
 )
 from ...Functions_pydantic.utils.geometry import comp_flower_arc
-from ..geometry.arc_1 import Arc1
+from ..geometry.arc1 import Arc1
 from ..geometry.segment import Segment
 from .bore import Bore
 from .lamination import Lamination

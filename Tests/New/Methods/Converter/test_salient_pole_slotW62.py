@@ -3,7 +3,7 @@ from numpy import pi
 from backend_classes.machine.lam_slot import LamSlot
 from backend_classes.machine.lam_slot_mag import LamSlotMag
 
-from backend_classes.slot.slot_w_62 import SlotW62
+from backend_classes.slot.slot_w62 import SlotW62
 
 from backend_classes.converter.rule_complex import RuleComplex
 from backend_classes.machine.machine_sipmsm import MachineSIPMSM

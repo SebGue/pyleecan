@@ -77,7 +77,7 @@ def comp_MTPA(
     from ....Classes_new.electrical.electrical import Electrical
     from ....Classes_new.simulation.input_current import InputCurrent
     from ....Classes_new.simulation.op_dq import OPdq
-    from ....Classes_new.simulation.simu_1 import Simu1
+    from ....Classes_new.simulation.simu1 import Simu1
 
     N0_vect = np.linspace(N0_min, N0_max, Nspeed)
 

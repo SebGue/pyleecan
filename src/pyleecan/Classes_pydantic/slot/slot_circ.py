@@ -21,7 +21,7 @@ from ...Functions_pydantic.Plot import (
 )
 from ...Functions_pydantic.utils.geometry import circle_from_3_points
 from ...Functions_pydantic.utils.labels import DRAW_PROP_LAB, WIND_LAB
-from ..geometry.arc_1 import Arc1
+from ..geometry.arc1 import Arc1
 from ..geometry.segment import Segment
 from ..geometry.surf_line import SurfLine
 from ..machine.lam_slot import LamSlot

@@ -5,7 +5,7 @@ no import cycle and no import time::
 
     from pyleecan.Classes_pydantic.slot import SlotW11
 
-``SlotW11`` is imported from its module (``slot.slot_w_11``) when it is read
+``SlotW11`` is imported from its module (``slot.slot_w11``) when it is read
 the first time (module ``__getattr__``, PEP 562).
 """
 

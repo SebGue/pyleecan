@@ -2,12 +2,12 @@
 
 import pytest
 
-from backend_classes.geometry.arc_1 import Arc1
+from backend_classes.geometry.arc1 import Arc1
 from backend_classes.geometry.segment import Segment
 
 from backend_classes.machine.lam_slot_mag import LamSlotMag
 
-from backend_classes.slot.slot_m_18 import SlotM18
+from backend_classes.slot.slot_m18 import SlotM18
 from numpy import pi, exp, angle, array, arcsin
 from backend_classes.slot.slot import Slot
 from pyleecan.classes_common.errors import ParentMissingError

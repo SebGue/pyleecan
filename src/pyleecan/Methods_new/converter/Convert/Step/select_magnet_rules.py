@@ -1,9 +1,9 @@
-from .....Classes_new.slot.slot_m_11 import SlotM11
-from .....Classes_new.slot.slot_m_12 import SlotM12
-from .....Classes_new.slot.slot_m_13 import SlotM13
-from .....Classes_new.slot.slot_m_14 import SlotM14
-from .....Classes_new.slot.slot_m_15 import SlotM15
-from .....Classes_new.slot.slot_m_16 import SlotM16
+from .....Classes_new.slot.slot_m11 import SlotM11
+from .....Classes_new.slot.slot_m12 import SlotM12
+from .....Classes_new.slot.slot_m13 import SlotM13
+from .....Classes_new.slot.slot_m14 import SlotM14
+from .....Classes_new.slot.slot_m15 import SlotM15
+from .....Classes_new.slot.slot_m16 import SlotM16
 
 
 def select_magnet_rules(self, is_stator: bool) -> None:

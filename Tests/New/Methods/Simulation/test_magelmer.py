@@ -8,8 +8,8 @@ from backend_classes.simulation.input_current import InputCurrent
 from backend_classes.magnetics.mag_elmer import MagElmer
 from backend_classes.simulation.op_dq import OPdq
 from backend_classes.output.output import Output
-from backend_classes.simulation.simu_1 import Simu1
-from backend_classes.slot.slot_m_10 import SlotM10
+from backend_classes.simulation.simu1 import Simu1
+from backend_classes.slot.slot_m10 import SlotM10
 from pyleecan.definitions import DATA_DIR
 from backend_functions.load import load
 from backend_functions.Plot import dict_2D

@@ -20,7 +20,7 @@ from backend_classes.simulation.param_explorer_interval import ParamExplorerInte
 from backend_classes.simulation.param_explorer_set import ParamExplorerSet
 from backend_classes.post.post_function import PostFunction
 from backend_classes.post.post_plot import PostPlot
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.simulation.var_load_current import VarLoadCurrent
 from backend_classes.simulation.var_param_sweep import VarParamSweep
 from pyleecan.definitions import DATA_DIR

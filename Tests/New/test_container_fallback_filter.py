@@ -5,7 +5,7 @@ import pytest
 from pyleecan.classes_common.parents import ContainerFallbackWarning
 
 from backend_classes.machine.lam_slot import LamSlot
-from backend_classes.slot.slot_w_10 import SlotW10
+from backend_classes.slot.slot_w10 import SlotW10
 
 
 def test_fallback_from_a_test_is_an_error():

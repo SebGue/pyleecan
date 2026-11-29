@@ -10,9 +10,9 @@ from ...classes_common.lazy_classes import lazy_classes
 
 if TYPE_CHECKING:
     from .arc import Arc as Arc
-    from .arc_1 import Arc1 as Arc1
-    from .arc_2 import Arc2 as Arc2
-    from .arc_3 import Arc3 as Arc3
+    from .arc1 import Arc1 as Arc1
+    from .arc2 import Arc2 as Arc2
+    from .arc3 import Arc3 as Arc3
     from .circle import Circle as Circle
     from .line import Line as Line
     from .polar_arc import PolarArc as PolarArc
@@ -41,9 +41,9 @@ __getattr__, __dir__ = lazy_classes(
     __name__,
     {
         "Arc": "arc",
-        "Arc1": "arc_1",
-        "Arc2": "arc_2",
-        "Arc3": "arc_3",
+        "Arc1": "arc1",
+        "Arc2": "arc2",
+        "Arc3": "arc3",
         "Circle": "circle",
         "Line": "line",
         "PolarArc": "polar_arc",

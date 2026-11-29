@@ -49,7 +49,7 @@ def other_to_P(
     slot_W1 = np.sqrt(2 * (Rbo + H1) ** 2 * (1 - np.cos(W1)))
     from typing import cast
 
-    from ....Classes_pydantic.slot.slot_m_14 import SlotM14
+    from ....Classes_pydantic.slot.slot_m14 import SlotM14
 
     # Typing only: the rule also converts slots of other classes having
     # the same fields (the SlotM12 rule on a SlotM15)

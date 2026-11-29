@@ -1,4 +1,4 @@
-from ....Classes_new.geometry.arc_1 import Arc1
+from ....Classes_new.geometry.arc1 import Arc1
 from ....Classes_new.geometry.segment import Segment
 from typing import TYPE_CHECKING
 

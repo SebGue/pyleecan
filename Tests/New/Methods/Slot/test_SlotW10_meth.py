@@ -4,7 +4,7 @@ from numpy import exp, arcsin, pi
 
 from backend_classes.machine.lam_slot import LamSlot
 from backend_classes.geometry.segment import Segment
-from backend_classes.slot.slot_w_10 import SlotW10
+from backend_classes.slot.slot_w10 import SlotW10
 from backend_classes.geometry.surf_line import SurfLine
 
 from backend_classes.slot.slot import Slot

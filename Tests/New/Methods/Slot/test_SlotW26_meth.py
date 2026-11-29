@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import pytest
-from backend_classes.slot.slot_w_26 import SlotW26
+from backend_classes.slot.slot_w26 import SlotW26
 from numpy import ndarray, angle
 from backend_classes.machine.lam_slot import LamSlot
 from backend_classes.slot.slot import Slot

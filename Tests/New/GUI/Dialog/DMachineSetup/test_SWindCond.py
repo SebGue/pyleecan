@@ -5,12 +5,12 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
-from backend_classes.machine.cond_type_11 import CondType11
-from backend_classes.machine.cond_type_12 import CondType12
+from backend_classes.machine.cond_type11 import CondType11
+from backend_classes.machine.cond_type12 import CondType12
 from backend_classes.machine.lam_slot_wind import LamSlotWind
 from backend_classes.machine.machine_scim import MachineSCIM
 from backend_classes.material.material import Material
-from backend_classes.slot.slot_w_22 import SlotW22
+from backend_classes.slot.slot_w22 import SlotW22
 from backend_classes.machine.winding import Winding
 from backend_gui.Dialog.DMachineSetup.SWindCond.SWindCond import SWindCond
 from backend_gui.Dialog.DMachineSetup.SWindCond.PCondType12.PCondType12 import PCondType12

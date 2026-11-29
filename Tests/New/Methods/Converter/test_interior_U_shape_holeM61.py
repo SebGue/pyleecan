@@ -4,7 +4,7 @@ from numpy import pi
 from backend_classes.converter.rule_complex import RuleComplex
 from backend_classes.machine.machine_ipmsm import MachineIPMSM
 from backend_classes.machine.lam_hole import LamHole
-from backend_classes.slot.hole_m_61 import HoleM61
+from backend_classes.slot.hole_m61 import HoleM61
 
 HoleM61_test = list()
 

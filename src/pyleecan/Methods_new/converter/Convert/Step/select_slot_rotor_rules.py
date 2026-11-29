@@ -1,7 +1,7 @@
-from .....Classes_new.slot.slot_w_11_2 import SlotW11_2
-from .....Classes_new.slot.slot_w_23 import SlotW23
-from .....Classes_new.slot.slot_w_26 import SlotW26
-from .....Classes_new.slot.slot_w_30 import SlotW30
+from .....Classes_new.slot.slot_w11_2 import SlotW11_2
+from .....Classes_new.slot.slot_w23 import SlotW23
+from .....Classes_new.slot.slot_w26 import SlotW26
+from .....Classes_new.slot.slot_w30 import SlotW30
 
 
 def select_slot_rotor_rules(self, is_stator: bool) -> None:

@@ -10,7 +10,7 @@ from backend_classes.mesh.fpgn_seg import FPGNSeg
 from backend_classes.mesh.mesh_mat import MeshMat
 from backend_classes.mesh.mesh_solution import MeshSolution
 from backend_classes.mesh.node_mat import NodeMat
-from backend_classes.mesh.ref_segment_p_1 import RefSegmentP1
+from backend_classes.mesh.ref_segment_p1 import RefSegmentP1
 
 
 @pytest.mark.MeshSol

@@ -2,7 +2,7 @@ from numpy import ones, pi, array, linspace, zeros
 from os.path import join
 import pytest
 
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.simulation.input_current import InputCurrent
 from backend_classes.import_data.import_gen_vect_lin import ImportGenVectLin
 from backend_classes.import_data.import_matrix_val import ImportMatrixVal

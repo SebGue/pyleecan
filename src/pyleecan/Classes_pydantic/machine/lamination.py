@@ -38,8 +38,8 @@ from ...Functions_pydantic.utils.labels import (
 )
 from ...Functions_pydantic.Winding.gen_phase_list import gen_name
 from .._legacy_model import LegacyModel
-from ..geometry.arc_1 import Arc1
-from ..geometry.arc_3 import Arc3
+from ..geometry.arc1 import Arc1
+from ..geometry.arc3 import Arc3
 from ..geometry.segment import Segment
 from ..geometry.surf_line import SurfLine
 from ..geometry.surf_ring import SurfRing

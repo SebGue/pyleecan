@@ -5,7 +5,7 @@ from os.path import join
 
 from backend_classes.force.force_mt import ForceMT
 from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.magnetics.mag_femm import MagFEMM
 from backend_classes.simulation.input_current import InputCurrent
 

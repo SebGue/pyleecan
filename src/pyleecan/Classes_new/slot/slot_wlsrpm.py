@@ -20,7 +20,7 @@ from ...Functions_new.Plot import (
     TEXT_BOX,
 )
 from ...Functions_new.utils.labels import WIND_LAB
-from ..geometry.arc_1 import Arc1
+from ..geometry.arc1 import Arc1
 from ..geometry.segment import Segment
 from ..geometry.surf_line import SurfLine
 from ..machine.lam_slot import LamSlot

@@ -3,7 +3,7 @@ from warnings import warn
 
 from ...classes_common.errors import SurfaceError
 from ...Classes_new.geometry.arc import Arc
-from ...Classes_new.geometry.arc_2 import Arc2
+from ...Classes_new.geometry.arc2 import Arc2
 from ...Classes_new.geometry.segment import Segment
 from ...Classes_new.geometry.surf_line import SurfLine
 

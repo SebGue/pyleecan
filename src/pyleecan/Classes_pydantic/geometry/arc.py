@@ -484,7 +484,7 @@ class Arc(Line):
         """
 
         # Local import: avoids circular imports
-        from .arc_1 import Arc1
+        from .arc1 import Arc1
 
         # Get the intersection point
         Z_int = self.intersect_line(Z1, Z2)

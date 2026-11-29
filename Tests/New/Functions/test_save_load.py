@@ -19,9 +19,9 @@ from backend_classes.simulation.data_keeper import DataKeeper
 from backend_classes.output.output import Output
 from backend_classes.post.post_function import PostFunction
 from backend_classes.machine.shaft import Shaft
-from backend_classes.simulation.simu_1 import Simu1
-from backend_classes.slot.slot_m_11 import SlotM11
-from backend_classes.slot.slot_w_10 import SlotW10
+from backend_classes.simulation.simu1 import Simu1
+from backend_classes.slot.slot_m11 import SlotM11
+from backend_classes.slot.slot_w10 import SlotW10
 from backend_classes.slot.slot_ud import SlotUD
 from backend_classes.slot.hole_ud import HoleUD
 from backend_classes.machine.winding import Winding

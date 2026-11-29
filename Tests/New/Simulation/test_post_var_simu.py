@@ -5,13 +5,13 @@ from copy import copy
 
 from numpy import sqrt
 import numpy as np
-from backend_classes.slot.hole_m_51 import HoleM51
-from backend_classes.slot.hole_m_52 import HoleM52
-from backend_classes.slot.hole_m_53 import HoleM53
+from backend_classes.slot.hole_m51 import HoleM51
+from backend_classes.slot.hole_m52 import HoleM52
+from backend_classes.slot.hole_m53 import HoleM53
 from backend_classes.simulation.op_dq import OPdq
 from backend_classes.post.post_function import PostFunction
 from backend_classes.post.post_method import PostMethod
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.simulation.input_current import InputCurrent
 from backend_classes.simulation.var_param_sweep import VarParamSweep
 from backend_classes.simulation.param_explorer_set import ParamExplorerSet

@@ -1,6 +1,6 @@
 import pytest
 from os.path import join
-from backend_classes.slot.slot_ud_2 import SlotUD2
+from backend_classes.slot.slot_ud2 import SlotUD2
 from backend_functions.load import load
 from pyleecan.definitions import DATA_DIR
 

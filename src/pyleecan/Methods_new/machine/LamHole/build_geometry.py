@@ -4,7 +4,7 @@ from ....Classes_new.machine.lamination import Lamination
 from ....Classes_new.geometry.circle import Circle
 from ....Classes_new.geometry.surf_line import SurfLine
 from ....Classes_new.geometry.surf_ring import SurfRing
-from ....Classes_new.geometry.arc_1 import Arc1
+from ....Classes_new.geometry.arc1 import Arc1
 from ....Classes_new.geometry.segment import Segment
 from ....Functions_new.utils.labels import update_RTS_index
 from typing import TYPE_CHECKING

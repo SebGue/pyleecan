@@ -4,7 +4,7 @@ from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QSizePolicy, QWidget
 
-from .....Classes_new.slot.hole_m_50 import HoleM50
+from .....Classes_new.slot.hole_m50 import HoleM50
 from .....Classes_new.material.material import Material
 from .....GUI_new.Tools.set_plot_gui_icon import set_plot_gui_icon
 from .....GUI_new.Dialog.DMachineSetup.SMHoleMag.Ui_SMHoleMag import Ui_SMHoleMag

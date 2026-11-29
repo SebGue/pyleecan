@@ -7,10 +7,10 @@ from ....Classes_new.mesh.fpgn_seg import FPGNSeg
 from ....Classes_new.mesh.fpgn_tri import FPGNTri
 from ....Classes_new.mesh.mesh import Mesh
 from ....Classes_new.mesh.node_mat import NodeMat
-from ....Classes_new.mesh.ref_line_3 import RefLine3
-from ....Classes_new.mesh.ref_quad_9 import RefQuad9
-from ....Classes_new.mesh.ref_segment_p_1 import RefSegmentP1
-from ....Classes_new.mesh.ref_triangle_3 import RefTriangle3
+from ....Classes_new.mesh.ref_line3 import RefLine3
+from ....Classes_new.mesh.ref_quad9 import RefQuad9
+from ....Classes_new.mesh.ref_segment_p1 import RefSegmentP1
+from ....Classes_new.mesh.ref_triangle3 import RefTriangle3
 from ....Classes_new.mesh.scalar_product_l2 import ScalarProductL2
 
 

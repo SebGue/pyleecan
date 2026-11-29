@@ -1,6 +1,6 @@
 from ...Classes_new.geometry.segment import Segment
-from ...Classes_new.geometry.arc_1 import Arc1
-from ...Classes_new.geometry.arc_2 import Arc2
+from ...Classes_new.geometry.arc1 import Arc1
+from ...Classes_new.geometry.arc2 import Arc2
 from math import cos, sin, pi
 from logging import getLogger
 from ...loggers import GUI_LOG_NAME

@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from pyleecan.Classes_new.arc_1 import Arc1
-from pyleecan.Classes_new.arc_2 import Arc2
-from pyleecan.Classes_new.arc_3 import Arc3
+from pyleecan.Classes_new.arc1 import Arc1
+from pyleecan.Classes_new.arc2 import Arc2
+from pyleecan.Classes_new.arc3 import Arc3
 from pyleecan.Classes_new.segment import Segment
 from pyleecan.definitions import DOC_DIR, MAIN_DIR
 from pyleecan.Generator.ClassGenerator.New.class_generator import generate_class
@@ -68,9 +68,9 @@ def test_unrelated_calls_remain_unchanged():
 @pytest.mark.parametrize(
     ("name", "module", "cls", "args", "expected"),
     [
-        ("Arc1", "arc_1", Arc1, "1, 2, 3, False, {'id': 4}", (1, 2, 3, False)),
-        ("Arc2", "arc_2", Arc2, "1, 2, 3, {'id': 4}", (1, 2, 3)),
-        ("Arc3", "arc_3", Arc3, "1, 2, False, {'id': 4}", (1, 2, False)),
+        ("Arc1", "arc1", Arc1, "1, 2, 3, False, {'id': 4}", (1, 2, 3, False)),
+        ("Arc2", "arc2", Arc2, "1, 2, 3, {'id': 4}", (1, 2, 3)),
+        ("Arc3", "arc3", Arc3, "1, 2, False, {'id': 4}", (1, 2, False)),
     ],
 )
 def test_arc_legacy_positional_arguments(name, module, cls, args, expected):
@@ -98,7 +98,7 @@ def test_arc_legacy_positional_arguments(name, module, cls, args, expected):
 
 
 @pytest.mark.parametrize(
-    "name,module", [("Arc1", "arc_1"), ("Arc2", "arc_2"), ("Arc3", "arc_3")]
+    "name,module", [("Arc1", "arc1"), ("Arc2", "arc2"), ("Arc3", "arc3")]
 )
 def test_arc_unsafe_calls_are_rejected(name, module):
     prefix = f"from pyleecan.Classes_new.{module} import {name}\n"
@@ -109,7 +109,7 @@ def test_arc_unsafe_calls_are_rejected(name, module):
 
 def test_geometry_import_collision_is_rejected():
     source = (
-        "from .arc_1 import Arc1 as Curve\nfrom .arc_2 import Arc2 as Curve\nCurve(1)\n"
+        "from .arc1 import Arc1 as Curve\nfrom .arc2 import Arc2 as Curve\nCurve(1)\n"
     )
     with pytest.raises(ValueError, match="conflicting"):
         _keyword_geometry_calls(source, "pyleecan")

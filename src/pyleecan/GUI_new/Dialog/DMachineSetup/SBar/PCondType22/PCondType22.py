@@ -1,7 +1,7 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_new.machine.cond_type_22 import CondType22
+from ......Classes_new.machine.cond_type22 import CondType22
 from ......GUI_new import gui_option
 from ......GUI_new.Dialog.DMachineSetup.SBar.PCondType22.Gen_PCondType22 import Gen_PCondType22
 

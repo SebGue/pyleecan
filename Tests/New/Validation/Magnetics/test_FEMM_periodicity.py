@@ -9,16 +9,16 @@ from numpy import exp, sqrt, pi, max as np_max, ones
 from numpy.testing import assert_array_almost_equal
 
 from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.geometry.segment import Segment
 from backend_classes.machine.bore_ud import BoreUD
 from backend_classes.simulation.input_current import InputCurrent
 from backend_classes.slot.ventilation_circ import VentilationCirc
 from backend_classes.slot.ventilation_polar import VentilationPolar
 from backend_classes.slot.slot_circ import SlotCirc
-from backend_classes.slot.slot_m_10 import SlotM10
-from backend_classes.slot.slot_m_18 import SlotM18
-from backend_classes.slot.slot_m_18_2 import SlotM18_2
+from backend_classes.slot.slot_m10 import SlotM10
+from backend_classes.slot.slot_m18 import SlotM18
+from backend_classes.slot.slot_m18_2 import SlotM18_2
 from backend_classes.machine.notch_even_dist import NotchEvenDist
 from backend_classes.machine.bore_flower import BoreFlower
 from backend_classes.magnetics.mag_femm import MagFEMM

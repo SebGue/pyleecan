@@ -9,16 +9,16 @@ from numpy import pi
 from backend_classes.machine.lam_slot_mag import LamSlotMag
 from backend_classes.machine.lam_slot_wind import LamSlotWind
 from backend_classes.machine.machine_sipmsm import MachineSIPMSM
-from backend_classes.slot.slot_m_10 import SlotM10
-from backend_classes.slot.slot_m_11 import SlotM11
-from backend_classes.slot.slot_m_12 import SlotM12
-from backend_classes.slot.slot_m_13 import SlotM13
-from backend_classes.slot.slot_m_14 import SlotM14
-from backend_classes.slot.slot_m_15 import SlotM15
-from backend_classes.slot.slot_m_16 import SlotM16
-from backend_classes.slot.slot_m_17 import SlotM17
-from backend_classes.slot.slot_m_18 import SlotM18
-from backend_classes.slot.slot_m_19 import SlotM19
+from backend_classes.slot.slot_m10 import SlotM10
+from backend_classes.slot.slot_m11 import SlotM11
+from backend_classes.slot.slot_m12 import SlotM12
+from backend_classes.slot.slot_m13 import SlotM13
+from backend_classes.slot.slot_m14 import SlotM14
+from backend_classes.slot.slot_m15 import SlotM15
+from backend_classes.slot.slot_m16 import SlotM16
+from backend_classes.slot.slot_m17 import SlotM17
+from backend_classes.slot.slot_m18 import SlotM18
+from backend_classes.slot.slot_m19 import SlotM19
 from backend_classes.material.material import Material
 from backend_gui.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
 from backend_gui.Dialog.DMachineSetup.SMSlot.WSlotMag.WSlotMag import WSlotMag

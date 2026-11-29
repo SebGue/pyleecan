@@ -14,7 +14,7 @@ from backend_classes.machine.magnet import Magnet
 from backend_classes.machine.shaft import Shaft
 from backend_classes.slot.ventilation_circ import VentilationCirc
 from backend_classes.slot.ventilation_polar import VentilationPolar
-from backend_classes.slot.hole_m_53 import HoleM53
+from backend_classes.slot.hole_m53 import HoleM53
 from Tests.New._test_paths import save_plot_path as save_path
 
 

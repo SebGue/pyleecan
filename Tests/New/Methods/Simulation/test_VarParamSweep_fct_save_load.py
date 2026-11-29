@@ -5,10 +5,10 @@ from os import makedirs, remove
 import numpy as np
 
 from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.simulation.input_current import InputCurrent
 from backend_classes.simulation.var_param_sweep import VarParamSweep
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.simulation.data_keeper import DataKeeper
 from backend_classes.simulation.param_explorer_set import ParamExplorerSet
 

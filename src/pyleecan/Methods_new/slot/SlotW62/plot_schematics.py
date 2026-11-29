@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-from ....Classes_new.geometry.arc_1 import Arc1
+from ....Classes_new.geometry.arc1 import Arc1
 from ....Classes_new.machine.lam_slot import LamSlot
 from ....Classes_new.machine.lam_slot_wind import LamSlotWind
 from ....Classes_new.machine.winding import Winding

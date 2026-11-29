@@ -8,7 +8,7 @@ from matplotlib.patches import Polygon
 from pydantic import Field
 
 from ...classes_common.errors import AnglePolarArcError, NbPointPolarArcError
-from .arc_1 import Arc1
+from .arc1 import Arc1
 from .segment import Segment
 from .surface import Surface
 

@@ -8,7 +8,7 @@ import numpy as np
 
 from ...classes_common.errors import ParentMissingError
 from ...classes_common.parents import container_or_parent
-from ..geometry.arc_1 import Arc1
+from ..geometry.arc1 import Arc1
 from ..geometry.segment import Segment
 from .bore import Bore
 

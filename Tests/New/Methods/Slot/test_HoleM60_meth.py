@@ -4,7 +4,7 @@ from numpy import pi, angle
 import pytest
 from backend_classes.slot.hole import Hole
 from backend_classes.machine.lam_hole import LamHole
-from backend_classes.slot.hole_m_60 import HoleM60
+from backend_classes.slot.hole_m60 import HoleM60
 from backend_functions.Geometry.inter_line_line import inter_line_line
 
 HoleM60_test = list()

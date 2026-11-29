@@ -8,7 +8,7 @@ except:
     gen_3D_mesh = ImportError
 
 from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.slot.slot_w_10 import SlotW10
+from backend_classes.slot.slot_w10 import SlotW10
 from Tests.New._test_paths import save_validation_path as save_path
 
 

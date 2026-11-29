@@ -11,8 +11,8 @@ from backend_classes.machine.lam_slot_mag import LamSlotMag
 from backend_classes.machine.lam_slot_mag_ns import LamSlotMagNS
 from backend_classes.machine.lam_slot_wind import LamSlotWind
 from backend_classes.machine.machine_sipmsm import MachineSIPMSM
-from backend_classes.slot.slot_m_11 import SlotM11
-from backend_classes.slot.slot_m_12 import SlotM12
+from backend_classes.slot.slot_m11 import SlotM11
+from backend_classes.slot.slot_m12 import SlotM12
 from backend_classes.material.material import Material
 from backend_gui.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
 from backend_gui.Dialog.DMachineSetup.SMSlot.SMSlot import SMSlot

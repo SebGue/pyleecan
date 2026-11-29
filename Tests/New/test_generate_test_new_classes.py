@@ -20,7 +20,7 @@ def no_test_fixes(monkeypatch):
 def test_rewrite_imports_preserves_bindings_and_other_text(tmp_path):
     class_dir = tmp_path / "Classes_new"
     class_dir.mkdir()
-    for name in ("norm_ref", "arc_1", "_check"):
+    for name in ("norm_ref", "arc1", "_check"):
         (class_dir / (name + ".py")).touch()
     source = (
         "# from pyleecan.Classes.Arc1 import Arc1\n"
@@ -36,7 +36,7 @@ def test_rewrite_imports_preserves_bindings_and_other_text(tmp_path):
     assert "# from pyleecan.Classes.Arc1 import Arc1" in result
     assert "message = 'pyleecan.Classes.Arc1'" in result
     assert "from pyleecan.Classes_new.norm_ref import NormRef as Norm_ref" in result
-    assert "from pyleecan.Classes_new.arc_1 import Arc1 as Arc" in result
+    assert "from pyleecan.Classes_new.arc1 import Arc1 as Arc" in result
     assert "from pyleecan.Classes_new._check import CheckTypeError" in result
     assert "from pyleecan.Classes.import_all import *" in result
     assert "from Tests import TEST_DATA_DIR" in result
@@ -50,7 +50,7 @@ def test_generation_copies_trees_and_preserves_data_and_results(tmp_path):
     tests_dir = tmp_path / "Tests"
     class_dir = tmp_path / "Classes_new"
     class_dir.mkdir()
-    (class_dir / "arc_1.py").touch()
+    (class_dir / "arc1.py").touch()
     for folder in TEST_FOLDERS:
         (tests_dir / folder).mkdir(parents=True)
     (tests_dir / "Data").mkdir()
@@ -71,7 +71,7 @@ def test_generation_copies_trees_and_preserves_data_and_results(tmp_path):
     copied = tests_dir / "New" / "Methods" / "sample.py"
     assert (
         copied.read_text(encoding="utf-8")
-        == "from backend_classes.arc_1 import Arc1\n"
+        == "from backend_classes.arc1 import Arc1\n"
         "from backend_functions.load import load\n"
     )
     assert (copied.parent / "reference.jpg").read_bytes() == b"\x00\xff"
@@ -86,7 +86,7 @@ def test_generation_copies_trees_and_preserves_data_and_results(tmp_path):
     generate_tests(tests_dir, class_dir, frozen=False)
     assert (
         copied.read_text(encoding="utf-8")
-        == "from backend_classes.arc_1 import Arc1\n"
+        == "from backend_classes.arc1 import Arc1\n"
         "from backend_functions.load import load\n"
     )
     assert result.read_text(encoding="utf-8") == "result"

@@ -7,15 +7,15 @@ import matplotlib.pyplot as plt
 from backend_classes.machine.machine_dfim import MachineDFIM
 from backend_classes.machine.lam_slot_wind import LamSlotWind
 from backend_classes.machine.winding import Winding
-from backend_classes.slot.slot_w_11 import SlotW11
-from backend_classes.slot.slot_w_14 import SlotW14
-from backend_classes.slot.slot_w_21 import SlotW21
-from backend_classes.slot.slot_w_22 import SlotW22
-from backend_classes.slot.slot_w_23 import SlotW23
-from backend_classes.slot.slot_w_25 import SlotW25
-from backend_classes.slot.slot_w_29 import SlotW29
-from backend_classes.machine.cond_type_11 import CondType11
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.slot.slot_w11 import SlotW11
+from backend_classes.slot.slot_w14 import SlotW14
+from backend_classes.slot.slot_w21 import SlotW21
+from backend_classes.slot.slot_w22 import SlotW22
+from backend_classes.slot.slot_w23 import SlotW23
+from backend_classes.slot.slot_w25 import SlotW25
+from backend_classes.slot.slot_w29 import SlotW29
+from backend_classes.machine.cond_type11 import CondType11
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.simulation.input_current import InputCurrent
 from backend_classes.magnetics.mag_femm import MagFEMM
 

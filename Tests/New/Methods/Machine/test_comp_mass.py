@@ -12,7 +12,7 @@ from backend_classes.machine.lam_slot_wind import LamSlotWind
 from backend_classes.machine.lam_hole import LamHole
 from backend_classes.slot.ventilation_circ import VentilationCirc
 from backend_classes.slot.ventilation_polar import VentilationPolar
-from backend_classes.slot.hole_m_50 import HoleM50
+from backend_classes.slot.hole_m50 import HoleM50
 from backend_classes.machine.frame import Frame
 from backend_classes.machine.shaft import Shaft
 from backend_functions.load import load

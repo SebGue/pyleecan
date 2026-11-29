@@ -9,7 +9,7 @@ from backend_classes.electrical.electrical import Electrical
 from backend_classes.import_data.import_gen_pwm import ImportGenPWM
 from backend_classes.simulation.input_voltage import InputVoltage
 from backend_classes.simulation.op_dq import OPdq
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
 from backend_functions.load import load
 from backend_functions.SciDataTool.Plot.plot_2d import plot_2D

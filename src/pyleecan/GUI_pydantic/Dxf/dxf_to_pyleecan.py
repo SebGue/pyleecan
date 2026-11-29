@@ -1,6 +1,6 @@
 from ...Classes_pydantic.geometry.segment import Segment
-from ...Classes_pydantic.geometry.arc_1 import Arc1
-from ...Classes_pydantic.geometry.arc_2 import Arc2
+from ...Classes_pydantic.geometry.arc1 import Arc1
+from ...Classes_pydantic.geometry.arc2 import Arc2
 from math import cos, sin, pi
 from logging import getLogger
 from ...loggers import GUI_LOG_NAME

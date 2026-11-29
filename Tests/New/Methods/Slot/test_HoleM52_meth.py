@@ -6,7 +6,7 @@ from backend_classes.geometry.segment import Segment
 from backend_classes.geometry.surf_line import SurfLine
 
 from backend_classes.machine.lam_hole import LamHole
-from backend_classes.slot.hole_m_52 import HoleM52
+from backend_classes.slot.hole_m52 import HoleM52
 from backend_classes.machine.magnet import Magnet
 from pyleecan.classes_common.errors import S52_NoneError, S52_W1CheckError
 

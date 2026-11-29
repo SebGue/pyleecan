@@ -701,7 +701,7 @@ class LUTdq(LUT):
         from ..electrical.electrical import Electrical
         from ..simulation.input_current import InputCurrent
         from ..simulation.op_dq import OPdq
-        from ..simulation.simu_1 import Simu1
+        from ..simulation.simu1 import Simu1
 
         N0_vect = np.linspace(N0_min, N0_max, Nspeed)
 

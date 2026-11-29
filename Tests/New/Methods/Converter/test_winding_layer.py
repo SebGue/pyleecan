@@ -4,7 +4,7 @@ from backend_classes.machine.winding import Winding
 from backend_classes.converter.rule_complex import RuleComplex
 from backend_classes.machine.machine_sipmsm import MachineSIPMSM
 from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.slot.slot_w_21 import SlotW21
+from backend_classes.slot.slot_w21 import SlotW21
 
 
 winding_test = list()

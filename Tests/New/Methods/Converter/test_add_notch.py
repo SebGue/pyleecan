@@ -5,7 +5,7 @@ from backend_classes.converter.rule_complex import RuleComplex
 from backend_classes.machine.machine_sipmsm import MachineSIPMSM
 from backend_classes.machine.lam_slot_mag import LamSlotMag
 from backend_classes.machine.notch_even_dist import NotchEvenDist
-from backend_classes.slot.slot_m_19 import SlotM19
+from backend_classes.slot.slot_m19 import SlotM19
 
 
 notch_l = list()

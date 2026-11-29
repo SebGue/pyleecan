@@ -9,9 +9,9 @@ from .....Classes_pydantic.machine.lam_slot_wind import LamSlotWind
 from .....Classes_pydantic.machine.lam_squirrel_cage import LamSquirrelCage
 from .....Classes_pydantic.slot.slot import Slot
 from .....Classes_pydantic.slot.slot_ud import SlotUD
-from .....Classes_pydantic.slot.slot_ud_2 import SlotUD2
-from .....Classes_pydantic.slot.slot_w_11 import SlotW11
-from .....Classes_pydantic.slot.slot_w_11_2 import SlotW11_2
+from .....Classes_pydantic.slot.slot_ud2 import SlotUD2
+from .....Classes_pydantic.slot.slot_w11 import SlotW11
+from .....Classes_pydantic.slot.slot_w11_2 import SlotW11_2
 from .....Classes_pydantic._import import import_class
 from .....GUI_pydantic.Tools.set_plot_gui_icon import set_plot_gui_icon
 from .....GUI_pydantic.Dialog.DMachineSetup.SWSlot.Gen_SWSlot import Gen_SWSlot

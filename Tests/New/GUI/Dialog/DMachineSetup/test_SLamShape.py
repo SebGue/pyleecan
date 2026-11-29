@@ -8,7 +8,7 @@ from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
 from backend_classes.machine.lam_slot_wind import LamSlotWind
-from backend_classes.slot.slot_w_14 import SlotW14
+from backend_classes.slot.slot_w14 import SlotW14
 from backend_classes.machine.machine_scim import MachineSCIM
 from backend_classes.material.material import Material
 from backend_classes.slot.ventilation_circ import VentilationCirc

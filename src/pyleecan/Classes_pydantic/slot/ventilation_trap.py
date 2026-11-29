@@ -23,7 +23,7 @@ from ...Functions_pydantic.Plot import (
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from ..geometry.arc_1 import Arc1
+from ..geometry.arc1 import Arc1
 from ..geometry.segment import Segment
 from ..geometry.trapeze import Trapeze
 from ..machine.lam_hole import LamHole

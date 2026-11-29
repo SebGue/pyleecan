@@ -10,7 +10,7 @@ from pydantic import Field
 from ...definitions import config_dict
 from ...Functions_pydantic.utils.init_fig import init_fig
 from .._legacy_model import LegacyModel
-from ..geometry.arc_1 import Arc1
+from ..geometry.arc1 import Arc1
 from ..geometry.circle import Circle
 from ..geometry.segment import Segment
 from ..geometry.surf_line import SurfLine

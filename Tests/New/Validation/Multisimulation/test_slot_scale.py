@@ -6,13 +6,13 @@ from backend_classes.simulation.data_keeper import DataKeeper
 import numpy as np
 
 ## Reference simulation
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from numpy import pi, ones, zeros, linspace
 from os.path import join
 import matplotlib.pyplot as plt
 from Tests.New._test_paths import save_validation_path as save_path
 
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 
 from backend_classes.simulation.input_current import InputCurrent
 from backend_classes.import_data.import_gen_vect_lin import ImportGenVectLin

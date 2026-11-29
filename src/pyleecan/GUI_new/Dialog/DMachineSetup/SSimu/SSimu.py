@@ -16,7 +16,7 @@ from .....Classes_new.machine.machine_wrsm import MachineWRSM
 from .....Classes_new.magnetics.mag_femm import MagFEMM
 from .....Classes_new.simulation.op_dq import OPdq
 from .....Classes_new.simulation.op_dqf import OPdqf
-from .....Classes_new.simulation.simu_1 import Simu1
+from .....Classes_new.simulation.simu1 import Simu1
 from .....definitions import config_dict
 from .....GUI_new.Tools.log_error import log_error
 from .....Functions_new.utils.init_environment import save_config_dict

@@ -27,7 +27,7 @@ COMMON_DIR = Path(MAIN_DIR) / "classes_common"
     [
         ("LamSlotWind", "lam_slot_wind"),
         ("EEC_SCIM", "eec_scim"),
-        ("SlotW11_2", "slot_w_11_2"),
+        ("SlotW11_2", "slot_w11_2"),
         ("ElecLUTdq", "elec_lut_dq"),
         ("Data1D", "data_1d"),  # special name
         ("OPdq", "op_dq"),  # special name

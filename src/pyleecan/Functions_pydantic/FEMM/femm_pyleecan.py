@@ -12,7 +12,7 @@ from ...classes_common.errors import (
     NotImplementedYetError,
 )
 from ...classes_common.logger_context import get_logger
-from ...Classes_pydantic.geometry.arc_1 import Arc1
+from ...Classes_pydantic.geometry.arc1 import Arc1
 from ...Classes_pydantic.geometry.circle import Circle
 from ...Classes_pydantic.geometry.segment import Segment
 from ...Classes_pydantic.geometry.surf_line import SurfLine

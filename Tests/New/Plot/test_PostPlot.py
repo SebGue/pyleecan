@@ -7,7 +7,7 @@ from numpy import exp, sqrt, pi
 import matplotlib.pyplot as plt
 from backend_classes.simulation.op_dq import OPdq
 
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 
 from backend_classes.simulation.input_current import InputCurrent
 

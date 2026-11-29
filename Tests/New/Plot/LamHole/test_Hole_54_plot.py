@@ -12,7 +12,7 @@ from backend_classes.machine.lam_slot_wind import LamSlotWind
 from backend_classes.machine.machine_ipmsm import MachineIPMSM
 from backend_classes.machine.magnet import Magnet
 from backend_classes.machine.shaft import Shaft
-from backend_classes.slot.hole_m_54 import HoleM54
+from backend_classes.slot.hole_m54 import HoleM54
 from Tests.New._test_paths import save_plot_path as save_path
 
 

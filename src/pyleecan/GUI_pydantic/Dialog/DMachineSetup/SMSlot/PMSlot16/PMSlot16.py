@@ -3,7 +3,7 @@ from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_pydantic.slot.slot_m_16 import SlotM16
+from ......Classes_pydantic.slot.slot_m16 import SlotM16
 from ......GUI_pydantic import gui_option
 from ......GUI_pydantic.Dialog.DMachineSetup.SMSlot.PMSlot16.Gen_PMSlot16 import Gen_PMSlot16
 from ......classes_common.errors import SlotCheckError

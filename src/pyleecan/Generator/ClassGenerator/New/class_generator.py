@@ -317,7 +317,7 @@ def class_module_paths(gen_dict):
     Returns
     -------
     module_paths : dict
-        {module name: "subpackage.module"} (e.g. {"arc_1": "geometry.arc_1"})
+        {module name: "subpackage.module"} (e.g. {"arc1": "geometry.arc1"})
         (read-only, cached for the last generation dictionary)
     """
     cached = _CLASS_MODULE_PATHS.get("last")
@@ -352,7 +352,7 @@ def generated_module_paths(class_dir):
     Returns
     -------
     module_paths : dict
-        {module name: "subpackage.module"} (e.g. {"arc_1": "geometry.arc_1"})
+        {module name: "subpackage.module"} (e.g. {"arc1": "geometry.arc1"})
     """
     return _generated_module_paths(str(Path(class_dir).resolve()))
 
@@ -385,8 +385,8 @@ def relocate_class_imports(
 ):
     """Point the absolute imports of flat class modules to their sub-package.
 
-    ``from pyleecan.Classes_new.arc_1 import Arc1`` becomes
-    ``from pyleecan.Classes_new.geometry.arc_1 import Arc1``; string constants
+    ``from pyleecan.Classes_new.arc1 import Arc1`` becomes
+    ``from pyleecan.Classes_new.geometry.arc1 import Arc1``; string constants
     naming a class module (e.g. for import_module) are updated the same way.
     The shared support modules (SHARED_SUPPORT_MODULES, e.g. ``_error``) go to
     COMMON_PACKAGE (``pyleecan.classes_common.errors``); the other support

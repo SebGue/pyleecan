@@ -3,7 +3,7 @@ from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from ......Classes_pydantic.slot.hole_m_51 import HoleM51
+from ......Classes_pydantic.slot.hole_m51 import HoleM51
 from ......Classes_pydantic.machine.machine_ipmsm import MachineIPMSM
 from ......Classes_pydantic.machine.magnet import Magnet
 from ......GUI_pydantic import gui_option

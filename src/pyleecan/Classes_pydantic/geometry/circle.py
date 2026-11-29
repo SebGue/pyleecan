@@ -15,7 +15,7 @@ from ...classes_common.errors import (
     RadiusCircleError,
 )
 from .._pyleecan_model import Complex
-from .arc_3 import Arc3
+from .arc3 import Arc3
 from .surface import Surface
 
 if TYPE_CHECKING:

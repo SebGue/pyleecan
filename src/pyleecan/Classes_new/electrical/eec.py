@@ -116,7 +116,7 @@ class EEC(LegacyClass):
         # Local import: avoids circular imports
         from ..magnetics.mag_femm import MagFEMM
         from ..simulation.input_current import InputCurrent
-        from ..simulation.simu_1 import Simu1
+        from ..simulation.simu1 import Simu1
 
         if self.fluxlink is None:
             mag_model = MagFEMM()

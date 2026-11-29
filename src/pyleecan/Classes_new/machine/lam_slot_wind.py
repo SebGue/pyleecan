@@ -35,7 +35,7 @@ from ..scidatatool.data_freq import DataFreq
 from ..scidatatool.data_time import DataTime
 from ..simulation.input import CURRENT_DIR_REF, PHASE_DIR_REF, ROT_DIR_REF
 from ..simulation.op_dq import OPdq
-from ..slot.slot_w_22 import SlotW22
+from ..slot.slot_w22 import SlotW22
 from .conductor import Conductor
 from .lam_slot import LamSlot
 from .lamination import Lamination

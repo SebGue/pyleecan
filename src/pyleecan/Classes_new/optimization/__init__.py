@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from .opti_design_var_interval import OptiDesignVarInterval as OptiDesignVarInterval
     from .opti_design_var_set import OptiDesignVarSet as OptiDesignVarSet
     from .opti_gen_alg import OptiGenAlg as OptiGenAlg
-    from .opti_gen_alg_nsga_2_deap import OptiGenAlgNsga2Deap as OptiGenAlgNsga2Deap
+    from .opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap as OptiGenAlgNsga2Deap
     from .opti_objective import OptiObjective as OptiObjective
     from .opti_problem import OptiProblem as OptiProblem
     from .opti_solver import OptiSolver as OptiSolver
@@ -45,7 +45,7 @@ __getattr__, __dir__ = lazy_classes(
         "OptiDesignVarInterval": "opti_design_var_interval",
         "OptiDesignVarSet": "opti_design_var_set",
         "OptiGenAlg": "opti_gen_alg",
-        "OptiGenAlgNsga2Deap": "opti_gen_alg_nsga_2_deap",
+        "OptiGenAlgNsga2Deap": "opti_gen_alg_nsga2_deap",
         "OptiObjective": "opti_objective",
         "OptiProblem": "opti_problem",
         "OptiSolver": "opti_solver",

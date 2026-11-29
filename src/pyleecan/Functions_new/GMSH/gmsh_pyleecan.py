@@ -14,8 +14,8 @@ import numpy as np
 from ...classes_common.errors import GMSHInputError as InputError
 from ...classes_common.logger_context import get_logger
 from ...Classes_new.geometry.arc import Arc
-from ...Classes_new.geometry.arc_1 import Arc1
-from ...Classes_new.geometry.arc_2 import Arc2
+from ...Classes_new.geometry.arc1 import Arc1
+from ...Classes_new.geometry.arc2 import Arc2
 from ...Classes_new.geometry.circle import Circle
 from ...Classes_new.geometry.segment import Segment
 from ...Classes_new.geometry.surf_line import SurfLine

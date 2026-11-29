@@ -5,11 +5,11 @@ import numpy as np
 import pyvista as pv
 
 from ....Classes_new.mesh.mesh import Mesh
-from ....Classes_new.mesh.ref_line_3 import RefLine3
-from ....Classes_new.mesh.ref_quad_4 import RefQuad4
-from ....Classes_new.mesh.ref_quad_9 import RefQuad9
-from ....Classes_new.mesh.ref_triangle_3 import RefTriangle3
-from ....Classes_new.mesh.ref_triangle_6 import RefTriangle6
+from ....Classes_new.mesh.ref_line3 import RefLine3
+from ....Classes_new.mesh.ref_quad4 import RefQuad4
+from ....Classes_new.mesh.ref_quad9 import RefQuad9
+from ....Classes_new.mesh.ref_triangle3 import RefTriangle3
+from ....Classes_new.mesh.ref_triangle6 import RefTriangle6
 
 
 def convert(

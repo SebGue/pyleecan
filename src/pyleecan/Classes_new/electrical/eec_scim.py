@@ -229,7 +229,7 @@ class EEC_SCIM(EEC):
         from ..magnetics.mag_femm import MagFEMM
         from ..simulation.input_current import InputCurrent
         from ..simulation.op_dq import OPdq
-        from ..simulation.simu_1 import Simu1
+        from ..simulation.simu1 import Simu1
 
         p = machine.get_pole_pair_number()
 

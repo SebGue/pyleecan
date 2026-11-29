@@ -14,7 +14,7 @@ from backend_classes.loss.loss_model_steinmetz import LossModelSteinmetz
 from backend_classes.output.lut_slip import LUTslip
 from backend_classes.magnetics.mag_femm import MagFEMM
 from backend_classes.simulation.op_slip import OPslip
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
 from backend_functions.load import load
 from backend_functions.Plot import dict_2D

@@ -4,7 +4,7 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from backend_classes.material.material import Material
-from backend_classes.slot.hole_m_62 import HoleM62
+from backend_classes.slot.hole_m62 import HoleM62
 from backend_classes.machine.lam_hole import LamHole
 from backend_gui.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
 from backend_gui.Dialog.DMachineSetup.SMHoleMag.PHoleM62.PHoleM62 import PHoleM62

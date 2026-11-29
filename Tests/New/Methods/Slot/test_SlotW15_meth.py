@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-from backend_classes.slot.slot_w_15 import SlotW15
+from backend_classes.slot.slot_w15 import SlotW15
 from numpy import arcsin, exp, pi
 from backend_classes.machine.lam_slot import LamSlot
 from backend_classes.slot.slot import Slot

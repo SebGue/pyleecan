@@ -1,6 +1,6 @@
 import numpy as np
 
-from ....Classes_new.geometry.arc_3 import Arc3
+from ....Classes_new.geometry.arc3 import Arc3
 from ....Classes_new.geometry.segment import Segment
 from typing import TYPE_CHECKING
 

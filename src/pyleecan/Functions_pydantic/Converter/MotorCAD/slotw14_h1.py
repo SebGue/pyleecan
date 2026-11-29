@@ -31,7 +31,7 @@ def other_to_P(
     """
     from typing import cast
 
-    from ....Classes_pydantic.slot.slot_w_14 import SlotW14
+    from ....Classes_pydantic.slot.slot_w14 import SlotW14
 
     # Typing only: the rule also converts slots of other classes having
     # the same fields (the SlotM12 rule on a SlotM15)

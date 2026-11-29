@@ -26,7 +26,7 @@ from ...Functions_pydantic.utils.labels import (
 )
 from ...Functions_pydantic.Winding.gen_phase_list import gen_name
 from .._legacy_model import LegacyModel
-from ..geometry.arc_1 import Arc1
+from ..geometry.arc1 import Arc1
 from ..geometry.segment import Segment
 from ..geometry.surf_line import SurfLine
 from ..material.material import Material
@@ -39,7 +39,7 @@ if TYPE_CHECKING:
     from ..geometry.surface import Surface
     from ..machine.lamination import Lamination
     from ..machine.notch import Notch
-    from .slot_ud_2 import SlotUD2
+    from .slot_ud2 import SlotUD2
 
 
 class Slot(LegacyModel):
@@ -716,7 +716,7 @@ class Slot(LegacyModel):
             SlotUD2 version of the Slot
         """
         # Local import: avoids circular imports
-        from .slot_ud_2 import SlotUD2
+        from .slot_ud2 import SlotUD2
 
         new_slot = SlotUD2()
         new_slot.Zs = self.Zs

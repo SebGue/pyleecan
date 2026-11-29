@@ -3,7 +3,7 @@ from numpy import array, mean, ones, pi
 from numpy.testing import assert_array_almost_equal
 from backend_classes.simulation.op_dq import OPdq
 from backend_classes.simulation.op_matrix import OPMatrix
-from backend_classes.simulation.simu_1 import Simu1
+from backend_classes.simulation.simu1 import Simu1
 from backend_classes.simulation.var_load_current import VarLoadCurrent
 
 

@@ -281,7 +281,7 @@ def test_static_method_calls_its_helpers_on_the_class(package):
     """A helper of a static method module is called on the class (no self)."""
     import importlib
 
-    module = importlib.import_module(f"pyleecan.{package}.optimization.opti_gen_alg_nsga_2_deap")
+    module = importlib.import_module(f"pyleecan.{package}.optimization.opti_gen_alg_nsga2_deap")
     tree = ast.parse(Path(module.__file__).read_text(encoding="utf-8"))
     cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "OptiGenAlgNsga2Deap")
     method = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "tournamentDCD")

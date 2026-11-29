@@ -1,6 +1,6 @@
 from .....classes_common.logger_context import get_logger
-from .....Classes_new.machine.cond_type_12 import CondType12
-from .....Classes_new.machine.cond_type_11 import CondType11
+from .....Classes_new.machine.cond_type12 import CondType12
+from .....Classes_new.machine.cond_type11 import CondType11
 
 
 def convert_conductor_to_P(self, is_stator) -> None:

@@ -21,7 +21,7 @@ from backend_classes.slot.slot_wlsrpm import SlotWLSRPM
 from backend_classes.machine.winding_ud import WindingUD
 
 
-from backend_classes.machine.cond_type_11 import CondType11
+from backend_classes.machine.cond_type11 import CondType11
 from backend_classes.machine.shaft import Shaft
 from backend_classes.machine.frame import Frame
 from backend_classes.material.material import Material

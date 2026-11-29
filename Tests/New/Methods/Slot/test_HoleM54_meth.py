@@ -4,10 +4,10 @@ import pytest
 
 from backend_classes.geometry.segment import Segment
 from backend_classes.geometry.surf_line import SurfLine
-from backend_classes.geometry.arc_1 import Arc1
-from backend_classes.geometry.arc_3 import Arc3
+from backend_classes.geometry.arc1 import Arc1
+from backend_classes.geometry.arc3 import Arc3
 from backend_classes.machine.lam_hole import LamHole
-from backend_classes.slot.hole_m_54 import HoleM54
+from backend_classes.slot.hole_m54 import HoleM54
 from backend_classes.slot.hole import Hole
 from pyleecan.classes_common.errors import S54_NoneError
 
