@@ -5,7 +5,8 @@ All notable changes to pyleecan are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 The roadmap of the ongoing refactoring is in
-[PLAN.md](PLAN.md), its detailed tasks in [BACKLOG.md](BACKLOG.md).
+[docs/v2/roadmap.md](docs/v2/roadmap.md), its detailed tasks in
+[docs/v2/backlog.md](docs/v2/backlog.md).
 
 ## [Unreleased]
 
@@ -464,7 +465,7 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Status
 
-Phase 1 progress (see [PLAN.md](PLAN.md)):
+Phase 1 progress (see [phase1_benchmark.md](docs/v2/phase1_benchmark.md)):
 
 | Step | Status |
 |---|---|
@@ -482,10 +483,10 @@ Phase 1 progress (see [PLAN.md](PLAN.md)):
 | 11. Parent links, first pass (generator) | done |
 | 12. Freeze | done |
 | 13. Custom property setters and getters (frozen) | done |
-| 14. Type hints, second pass (frozen) | in progress |
-| 15. Utility functions (frozen) | in progress |
+| 14. Type hints, second pass (frozen) | done (the remaining hints: Phase 2) |
+| 15. Utility functions (frozen) | done (the remaining hints: Phase 2) |
 | 16. Parent links, second pass (frozen) | done |
-| 17. GUI, second pass (frozen) | in progress (parent reads done; validation design left) |
+| 17. GUI, second pass (frozen) | done (input validation: Phase 2) |
 | 18. Backend comparison (benchmark) | done (2026-11-28: pydantic kept for Phase 2) |
 
 Phase 2 progress (branch `release_v2`): parent links removed from the pydantic

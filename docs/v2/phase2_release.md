@@ -1,0 +1,263 @@
+# Phase 2: the pyleecan v2 release
+
+Status: **in progress** (from 2026-11-28, branch `release_v2`).
+Overview: [roadmap.md](roadmap.md). Before: [phase1_benchmark.md](phase1_benchmark.md).
+Detailed tasks: [backlog.md](backlog.md#phase-2). Decisions still open:
+[backlog.md](backlog.md#open-decisions-for-the-v2-release).
+
+Phase 2 keeps the pydantic backend, removes the legacy code, the CSV files and
+the compatibility layer, and moves the repository to its final layout. The
+class definitions become the single source.
+
+Working rules: one commit per increment; the legacy folders are not touched
+until the switch (Step 4), each file is renamed once.
+
+## Steps
+
+Proposed order; Steps 6 to 8 can run in parallel with the others.
+
+| Step | Status |
+|---|---|
+| 0. Pydantic backend accepted | done |
+| 1. Dataclass backend deleted | next |
+| 2. Absolute imports | to do |
+| 3. Names | in progress (class modules done) |
+| 4. Switch to the final layout | to do (history procedure tested) |
+| 5. Legacy compatibility layer removed | to do |
+| 6. Carried over from Phase 1 (type hints, GUI validation) | to do |
+| 7. Tests and configuration | to do |
+| 8. Data, packaging, executables | to do |
+| 9. Documentation, migration tool, release | to do |
+
+### Step 0: pydantic backend accepted — done
+
+- [x] Parent links removed from the pydantic classes (2026-11-28): the
+      methods, functions and GUI pass the containers the tests and the
+      benchmark still read from the parents (frame, skew, end winding,
+      equivalent circuit, operating point, FEMM / GMSH drawing, labels).
+- [x] Benchmark acceptance (2026-11-28, pydantic / legacy, threshold):
+      first rerun without the parent links, `build_geometry` 4.7 (3,
+      missed), 37 machine files 2.2 (2, missed), simulations 0.9 and 1.3
+      (1.5, met); after the fast paths of the legacy layer (number and
+      object values, the field names checked before `getattr_static`):
+      `build_geometry` 2.2, 37 files 1.0, simulations 1.06 and 1.24: met.
+- [x] Public import form: `from ...slot import SlotW11` (lazy sub-package
+      `__init__.py`, 2026-11-29).
+
+### Step 1: dataclass backend deleted
+
+- [ ] Delete the dataclass backend: `Classes_new`, `Functions_new`,
+      `GUI_new`, `_validation.py`, dacite and the `--backend` option. The
+      pydantic packages become the sources; increments (details in the
+      backlog): (A) vendored code to `src/pyleecan/_vendor/`; (B)
+      `Functions_pydantic` written by the functions generator, the
+      hand-written modules moved into it; (C) `GUI_pydantic` hand-written,
+      its `Gen_*` modules generated; (D) the class generator builds
+      `Classes_pydantic` only, `Methods_new` imports the pydantic names;
+      (E) tests: one backend, no `--backend`, cross tests and dataclass
+      generator tests removed (the pydantic / legacy cross tests: open
+      decision).
+
+### Step 2: absolute imports
+
+- [ ] After increment (E), before the switch (details in the backlog).
+
+### Step 3: names
+
+- [x] Class modules (2026-11-29): no `_` before a number (`slot_w11`, `arc1`),
+      `machine_syrm`, `slot_w_lsrpm`, `hole_m_lsrpm`.
+- [ ] **Every folder and module in lowercase snake_case**, not only the Python
+      packages of `src`: `tests/` (2026-11-29: 42 folders and 248 files of
+      `Tests/New` with capitals, `Methods/Slot/test_SlotW11_meth.py`), `docs/`,
+      `tutorials/`, `data/`, GUI resources. Kept: class names, names of the
+      machine and material files (known to the users), folders of the user
+      directory.
+- [ ] Functions, methods and GUI packages and modules: one mapping old -> new
+      name, used for the aliases, the release note and the rename commits.
+- [ ] Checked by `ruff` (`N999`) and a test on the folder names. Case-only
+      renames (`Tests` -> `tests`) need a complete move in one commit on
+      Windows.
+
+### Step 4: switch to the final layout
+
+- [x] Git history procedure: octopus merge, tested locally and on GitHub
+      (2026-11-29, backlog).
+- [ ] Script doing the switch (rename-only commits, octopus merge, final
+      content) from the name mapping; legacy code tagged, then deleted with the
+      CSV files and the generator.
+- [ ] Load and save: one class each, in `_core/`.
+- [ ] Deprecated aliases of the old import paths.
+
+### Step 5: legacy compatibility layer removed
+
+- [ ] Root classes on the target base (`PyleecanModel`): nullable fields typed,
+      `-1` and `None` conventions, `as_dict` / `from_dict` / `copy` / `compare`
+      and `init_dict=` (deprecation periods: open decision), parent fallbacks
+      and their helpers, `_package`.
+- [ ] Parent fallback of the loggers and base `get_logger` removed.
+- [ ] Rerun the Step 18 benchmark once the legacy layer is removed; if a
+      scenario misses its acceptance figure (`build_geometry` above 3 times
+      legacy first), investigate skipping the validation where the values
+      are already valid: objects built by the methods from validated data
+      (`model_construct`), narrower validators of the geometry classes,
+      validation on assignment relaxed per class. Validation kept on every
+      user input (constructor, assignment, load).
+
+### Step 6: carried over from Phase 1
+
+- [ ] Type hints left by Steps 14 and 15: `ty` at 287 diagnostics on
+      `Methods_new` and 126 on `Functions_new` (2026-11-28, vendored code
+      included); review lists in the backlog; checker made stricter step by
+      step.
+- [ ] Type hints of the GUI: widgets, dialogs and their slots, checked with
+      `ty`; the generated Qt Designer modules (`Ui_*`) excluded or typed by
+      their generator.
+- [ ] GUI input validation on the target model (Step 17): edit a working copy,
+      validate it with the model, report the errors per field; no type or limit
+      check left in the widgets (design: open decision).
+- [ ] The machines built with the GUI give the same dump as with the legacy
+      GUI: checked for one edited machine (Step 18), to extend before the legacy
+      GUI is deleted.
+
+### Step 7: tests and configuration
+
+Today (2026-11-29, `Tests/New`): 445 files; 46 markers declared in `pytest.ini`, several used once or not
+at all, one misspelled (`DEV` for `dev`); 44 `skip` and 6 `failed` marks; 2
+collection errors in `Functions`; 136 failures of the older generator tests;
+no coverage measure, no parallel run, no CI. `tox.toml` lists Python 3.9 to
+3.13 (the project requires 3.14) and installs an external SciDataTool.
+
+- [ ] Coverage measured first (`pytest-cov`), per package: what is tested,
+      what is not, what is tested several times.
+- [ ] Tests organized as the package (`tests/slot/`, `tests/machine/`, ...),
+      with separate `gui`, `validation` and `tutorials` folders; the legacy
+      split Classes / Methods / Functions / Plot dropped; generator tests
+      removed with the generator.
+- [ ] Generated class tests (2865) replaced by a few parametrized contract
+      tests where they check the same thing.
+- [ ] Markers reduced to what is used to select tests: cost (`slow`,
+      `very_slow`), external tool (`femm`, `gmsh`, `elmer`, `gui`), domain if
+      needed; `--strict-markers`; a test needing a missing tool is skipped
+      automatically.
+- [ ] Every `skip`, `failed` and `xfail` mark: fixed, deleted, or kept with its
+      reason. Warnings as errors where possible.
+- [ ] Isolation: `tmp_path` instead of `Results`, machines from shared fixtures
+      (not modified by a test), no figure or window left open; memory of a
+      full run (stopped at 2 GB, backlog).
+- [ ] `pyproject.toml` as the single configuration file: pytest, coverage,
+      ruff, `ty` and tox if kept (`[tool.tox]`); `pytest.ini`, `tox.toml`
+      and `.pylintrc` deleted. With one supported Python version, `uv run`
+      may be enough: tox kept only if several versions are supported (to
+      decide).
+- [ ] CI: lint, types and fast tests on each push; long tests (FEMM, GUI) on
+      demand or nightly.
+- [ ] The tests are moved once: the rename-only commits of the switch first
+      (Step 4), then the refactoring.
+
+### Step 8: data, packaging, executables
+
+- [ ] Data: package library and user files separated. **Release blocker**:
+      today a version change deletes the machines and materials saved by the
+      users in their pyleecan folder.
+- [ ] Packaging: content of the wheel and sdist set in `pyproject.toml`,
+      `MANIFEST.in` deleted.
+- [ ] Executables for Windows, Ubuntu and macOS: to discuss.
+
+### Step 9: documentation, migration tool, release
+
+- [ ] User documentation, tutorials and release note with the v2 imports.
+- [ ] Contributors' migration tool (`tools/migration/`), `CONTRIBUTING.md`.
+- [ ] Code comments naming the migration ("PLAN.md Step N", legacy paths)
+      cleaned up.
+- [ ] Pull request to upstream from [roadmap.md](roadmap.md): merge commit, no
+      squash.
+
+## Decisions
+
+Decisions shared with Phase 1: [phase1_benchmark.md](phase1_benchmark.md#decisions).
+
+| Decision | Choice |
+|---|---|
+| Repository layout | Python packaging standards, applied in Phase 2 (see below), snake_case package and module names included; class sub-packages at the root of `pyleecan`, `_core/`, `interfaces/` (decided 2026-11-29) |
+| Imports | absolute in `src/pyleecan` (relative in `_vendor/` only), done after increment (E), before the switch (decided 2026-11-29) |
+| Data | in the package (`src/pyleecan/data/`), read-only; the user folder holds the files of the user only (decided 2026-11-29) |
+| smoot, swat_em | vendored unmodified under `pyleecan/_vendor/` (Phase 2) |
+| SciDataTool | a pyleecan subpackage sharing the class system; no longer a separate library (Phase 2) |
+| Executable | `Exe_gen` replaced by a uv-based release script (Phase 2); Windows, Ubuntu and macOS for v2 (how: to discuss) |
+
+## Repository layout
+
+Target tree (decided 2026-11-29):
+
+```
+src/ tests/ docs/ tutorials/
+tools/migration/           contributors' migration tool, outside the wheel
+tools/exe/                 from Exe_gen
+
+src/pyleecan/
+    slot/ machine/ magnetics/ ...   class sub-packages, at the root of the package
+        utils/                      functions of that package only
+    _core/            class bases, class lookup, ClassInfo, errors, load / save
+    interfaces/       femm, gmsh, pyvista (used by several packages)
+    gui/
+    data/             machine and material library, plot and GUI defaults
+    utils/            functions shared by the packages
+    _vendor/          smoot, swat_em
+```
+
+- `pyleecan/utils` never imports a class package (checked by a test): it stays
+  free of import cycles.
+- No `classes/` nor `functions/` package: the old import paths
+  (`pyleecan.Classes`, `pyleecan.Functions`) can be deprecated alias packages,
+  on Windows too.
+
+| Today | Target | Note |
+|---|---|---|
+| `Tests/`, with `Tests/New` | `tests/` at the repository root | `Tests/New` becomes `tests/` once legacy is removed; every folder and module below in lowercase (`tests/methods/slot/test_slot_w11.py`) |
+| `Classes_pydantic/<sub-package>` | `src/pyleecan/<sub-package>` | breaks user imports: release note, possibly one release of aliases; the class lookup gets the explicit list of the class packages |
+| `classes_common`, the class bases, `load` / `save`, `classes_common.retrocompatibility` | `src/pyleecan/_core/` | one class to load the pyleecan objects (retrocompatibility included) and one class to save them (decided 2026-11-21) |
+| `femm_pyleecan`, `gmsh_pyleecan`, `pv_plotter_pyleecan` | `src/pyleecan/interfaces/` | each used by several packages; isolates FEMM 5.0 |
+| functions of one package | `src/pyleecan/<sub-package>/utils/` | e.g. the MotorCAD rules in `converter/utils/` |
+| functions shared by the packages | `src/pyleecan/utils/` | split listed in the backlog |
+| CamelCase sub-packages and modules (`Functions/FEMM`, `GUI/Dialog/DMachineSetup/SWinding/SWinding.py`, `Methods_new/slot/SlotW10/`) | snake_case names (`gui/dialog/d_machine_setup/s_winding/s_winding.py`) | PEP 8, the rule of the class modules (`lam_slot_wind.py`); class names stay CamelCase; the Qt Designer `.ui` files and the generated `Ui_*` modules follow; same aliases and release note as the packages |
+| `Methods_new` | inlined in the class modules | history kept by the octopus merge (Challenges) |
+| `src/pyleecan/Generator` | `tools/migration/`: contributors' migration tool, out of the package | pyleecan is no longer generated: the classes become the source; details in the backlog |
+| `Classes/_smoot`, `Classes/_swat_em`, their `Functions` parts and copies | `src/pyleecan/_vendor/smoot/`, `src/pyleecan/_vendor/swat_em/` | unmodified, with `LICENSE` (BSD-3, MIT) and a `VENDORED.md` (source fork, commit, local patches); imported, not generated |
+| SciDataTool classes, methods and functions | `src/pyleecan/scidatatool/` | a pyleecan subpackage sharing the class system |
+| `src/pyleecan/Results` (104 MB), `src/pyleecan/tmp` | outside the package (user folder; `tmp_path` in tests) | could be done earlier: cheap and independent |
+| `src/pyleecan/Data` | `src/pyleecan/data/` (`machine/`, `material/`, `plot/`, `gui/`), read with `importlib.resources` | package data (decided 2026-11-29); library and user files separated, see below |
+| `Doc`, `Tutorials` | `docs/`, `tutorials/` | sub-folders in lowercase; the v2 plan is already in `docs/v2/` |
+| `pytest.ini`, `.pylintrc`, `tox.toml` | `pyproject.toml`, single configuration file (pytest, coverage, tox, ruff, `ty`) | ruff replaces pylint and black (also in `.pre-commit-config.yaml`); see Step 7 |
+| `MANIFEST.in` | deleted | setuptools file, not read by `uv_build`; replaced by `[tool.uv.build-backend]` |
+| `Exe_gen/` | `tools/exe/` | uv-based release script; Windows, Ubuntu and macOS executables (to discuss) |
+| none | `CONTRIBUTING.md` | `CHANGELOG.md` carries the release notes |
+
+Vendored code is installed under the `pyleecan` namespace, not as top-level
+packages: top-level `smoot`, `swat_em` or `scidatatool` packages would clash with
+the original projects installed in the same environment.
+
+## Challenges
+
+- **FEMM 5.0 in Phase 2** (next release, to plan). FEMM 4.2 is replaced
+  by FEMM 5.0: the FEMM handler (`_FEMMHandler`, now
+  `classes_common/femm_handler.py` behind `femm_pyleecan.handler`) changes,
+  and the Windows / Linux support evolves (Linux runs FEMM through wine
+  today; FEMM 5.0 should allow parallel runs on Linux too). The parallel
+  solve (`MagFEMM.solve_FEMM_parallel`) uses threads
+  (`multiprocessing.dummy.Pool`, one handler per thread): investigate
+  processes (`multiprocessing` / `concurrent.futures.ProcessPoolExecutor`)
+  instead.
+- **Keep as much git history as possible in Phase 2** (decided 2026-11-29:
+  inlined methods, octopus merge; procedure in the backlog). When
+  the next major release keeps only the chosen backend, the code must keep
+  its history (`git log --follow`, `git blame`) from the legacy `Methods`,
+  `Functions` and `GUI` modules. Difficult because the methods are inlined
+  into the generated class modules: one class module gathers many method
+  files, which git sees as new code. The switch renames the legacy files to the
+  final paths in rename-only commits, joined by an octopus merge, before the
+  final content (prototype: 60 % of the class lines blamed on legacy
+  commits, 38 % on the migration ones).
+- **Nullable fields.** The CSV files do not say which fields can really be `None`,
+  so "None everywhere" stays in the legacy layer until Phase 2 types fields as
+  `X | None` where needed. Many `ty` diagnostics (optional fields used without
+  check) come from this.

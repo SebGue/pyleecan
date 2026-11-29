@@ -1,38 +1,27 @@
-# Pyleecan class refactoring plan
+# Phase 1: comparison of the class backends
 
-Status of the migration from the legacy CSV-generated classes to modern Python
-class models. Branches: `switch_to_dataclass` (Phase 1), `release_v2`
-(Phase 2, current work, from 2026-11-28). Last update: 2026-11-29.
+Status: **done** (November 2026, branch `switch_to_dataclass`).
+Overview: [roadmap.md](roadmap.md). Next: [phase2_release.md](phase2_release.md).
+Details, findings and Step 18 report: [backlog.md](backlog.md).
 
-- Detailed tasks of the remaining steps: [BACKLOG.md](BACKLOG.md).
-- What is done, in release-note form: [CHANGELOG.md](CHANGELOG.md).
-- Map of the code base: [CLAUDE.md](CLAUDE.md).
+This file was `PLAN.md`: "PLAN.md Step N" in a code comment is Step N below.
+
+Phase 1 builds two implementations of the pyleecan classes from the legacy
+sources with one generator, validates them against legacy (same defaults, same
+serialization, same method results) and compares them:
+
+- **pydantic v2** models, the reference (`Classes_pydantic`);
+- **stdlib dataclasses + dacite**, the alternative (`Classes_new`).
+
+Result (Step 18, 2026-11-28): pydantic is kept for v2. The type hints and the
+GUI input validation not finished are postponed to
+[Phase 2](phase2_release.md#step-6-carried-over-from-phase-1), before the release.
 
 Working rules: one commit per increment; each new generator feature gets small
 unit tests; the older generator tests (`Tests/New/test_*.py`) are run for the
 final validation only.
 
-## Goal
-
-Pyleecan classes are today generated from CSV files (`Generator/ClassesRef`) into
-hand-rolled classes with custom setters, type checks and parent links. The new
-release replaces them with classes built on standard libraries:
-
-- **pydantic v2** models (reference implementation),
-- **stdlib dataclasses + dacite** (alternative implementation, kept to compare).
-
-The migration is done in two phases:
-
-- **Phase 1:** a new generator produces both implementations from
-  the legacy sources. They are validated against the legacy classes: same
-  defaults, same serialization, same method results. Legacy behaviours are kept
-  in a dedicated compatibility layer.
-- **Phase 2 (started 2026-11-28, pydantic kept; Steps 14, 15 and 17 of Phase 1
-  still have open items):** the CSV files and the legacy compatibility layer are removed.
-  The class definitions become the single source of truth, and the tests are
-  aligned on the runtime class metadata (`ClassInfo`).
-
-## Target layout
+## Phase 1 layout
 
 ```
 Classes/             legacy classes (reference, not modified)
@@ -154,12 +143,6 @@ containers) are written once in `pyleecan/classes_common`.
 | Class-specific functions | functions that depend on a single class's meaning or data become methods of that class; deprecated alias at the old path until Phase 2 |
 | Legacy bugs found on the way | fixed (not kept for parity), each listed under "Fixed" in the CHANGELOG |
 | Class organization | sub-packages following the legacy packages, lowercase; electrical, magnetics, force and structural taken out of simulation |
-| Repository layout | Python packaging standards, applied in Phase 2 (see below), snake_case package and module names included; class sub-packages at the root of `pyleecan`, `_core/`, `interfaces/` (decided 2026-11-29) |
-| Imports | absolute in `src/pyleecan` (relative in `_vendor/` only), done after increment (E), before the switch (decided 2026-11-29) |
-| Data | in the package (`src/pyleecan/data/`), read-only; the user folder holds the files of the user only (decided 2026-11-29) |
-| smoot, swat_em | vendored unmodified under `pyleecan/_vendor/` (Phase 2) |
-| SciDataTool | a pyleecan subpackage sharing the class system; no longer a separate library (Phase 2) |
-| Executable | `Exe_gen` replaced by a uv-based release script (Phase 2); Windows, Ubuntu and macOS for v2 (how: to discuss) |
 | GUI | migrated like the methods: `GUI_new` generated from the legacy GUI (Step 10) so that the generator passes of Steps 11 and 12 also rewrite its calls, then frozen and finished by hand (Step 17) |
 | GUI input validation | done by the class models (type, min, max on assignment, `check()` methods), not duplicated in the widgets; the widget limits and units come from `ClassInfo`, not from the CSV files |
 
@@ -196,10 +179,10 @@ Methods receive their context explicitly instead, for example
 | 11. Parent links, first pass | generator | done (passes 1-6; 198 methods left for Step 16) |
 | 12. Freeze | gate | done (2026-11-22; shim kept) |
 | 13. Custom property setters and getters | frozen | done (2026-11-22) |
-| 14. Type hints, second pass | frozen | in progress |
-| 15. Utility functions | frozen | in progress |
+| 14. Type hints, second pass | frozen | done (the remaining hints: Phase 2) |
+| 15. Utility functions | frozen | done (the remaining hints: Phase 2) |
 | 16. Parent links, second pass | frozen | done |
-| 17. GUI, second pass | frozen | in progress (validation design left) |
+| 17. GUI, second pass | frozen | done (input validation: Phase 2) |
 | 18. Backend comparison (benchmark) | frozen | done (2026-11-28: pydantic kept) |
 
 ### Step 0: separate the implementations in the generator — done
@@ -259,7 +242,7 @@ Creation time with validation (GC on, 2026-11-15): `Segment` 1.8 us (legacy),
       package in the backlog.
 - [x] Fix the legacy bugs found by `ty` (exceptions raised by legacy code:
       NameError, TypeError, UnboundLocalError), in the method generator
-      (`legacy_fixes.py`). See [BACKLOG.md](BACKLOG.md#step-5-legacy-bugs).
+      (`legacy_fixes.py`). See [backlog.md](backlog.md#step-5-legacy-bugs).
 
 ### Step 6: class-specific functions moved to their class — done
 
@@ -317,8 +300,8 @@ generator pass, before the freeze.
       per-simulation log files kept.
 - [x] Generator pass rewriting the calls (`x.get_logger()` ->
       `get_logger(x)`), with unit tests; `Functions.get_logger` deprecated.
-- [ ] Remove the parent fallback and the base `get_logger` method in
-      Phase 2, with the parent links (decided 2026-11-21: kept in Phase 1).
+- [x] Parent fallback and base `get_logger` method kept in Phase 1 (decided
+      2026-11-21); their removal is in [Phase 2](phase2_release.md#step-6-carried-over-from-phase-1).
 
 ### Step 10: GUI, first pass (generator) — done
 
@@ -385,16 +368,20 @@ can be automated is left to the frozen steps.
       (`ParamExplorer`, `DataKeeper`, `VarLoad`, `DataND`, `Data`,
       `RuleComplex`); `test_copy_out` passes (2026-11-22, both backends).
 
-### Step 14: type hints, second pass (frozen)
+### Step 14: type hints, second pass (frozen) — done
 
-- [ ] Work through the review list, package by package, to a clean `ty check`.
-- [ ] `py.typed` marker (added 2026-11-22); checker made stricter step by step.
+- [x] Review list worked through: `ty` on `Methods_new` 989 -> 287
+      diagnostics (2026-11-28). The remaining hints and the stricter checker
+      are postponed to [Phase 2](phase2_release.md#step-6-carried-over-from-phase-1) (before the release).
+- [x] `py.typed` marker (2026-11-22).
 
-### Step 15: utility functions (frozen)
+### Step 15: utility functions (frozen) — done
 
-- [ ] Finish by hand the module targets of Step 8 that the generator could
-      not apply.
-- [ ] Complete the type hints of the utility functions.
+- [x] Module targets of Step 8 finished by hand (`rel_file_path`: open
+      decision).
+- [x] Type hints of the utility functions: `ty` on `Functions_new` 510 -> 126
+      diagnostics (2026-11-28, vendored code included); the rest is postponed
+      to [Phase 2](phase2_release.md#step-6-carried-over-from-phase-1).
 
 ### Step 16: parent links, second pass (frozen) — done
 
@@ -417,18 +404,16 @@ can be automated is left to the frozen steps.
 - [x] The slot of a notch: the notch gives its lamination to its shape (the
       Notch methods it called only forward to it) (2026-11-28).
 
-### Step 17: GUI, second pass (frozen)
+### Step 17: GUI, second pass (frozen) — done
 
 - [x] Remove the parent reads of the GUI itself (objects edited through
       their container: `hole.parent.parent`, lamination copies): the dialogs
       pass the container explicitly (2026-11-22: hole pages, material
       selector, DXF dialogs).
-- [ ] Input validation on the target model: edit a working copy, validate it
-      with the model and report the errors per field; no type or limit check
-      left in the widgets (design to agree on: the dialogs edit the machine
-      in place today and the widget limits come from `ClassInfo`).
-- [ ] GUI tests hand-maintained (done: `Tests/New` frozen); the machines
-      built with the GUI give the same dump as with the legacy GUI.
+- [x] GUI tests hand-maintained (`Tests/New` frozen); a Toyota_Prius edited in
+      each GUI saves the same values (Step 18).
+- [x] Closed 2026-11-29 without the input validation on the target model
+      (working copy, errors per field): moved to [Phase 2](phase2_release.md#step-6-carried-over-from-phase-1).
 
 ### Step 18: backend comparison (benchmark) — done
 
@@ -448,137 +433,8 @@ their pydantic counterparts.
       once the benchmark rerun without the legacy layer meets the
       acceptance figures; Phase 2 work on the branch `release_v2`).
 
-## Phase 2: repository layout
-
-Done after Phase 1, with the removal of the legacy code, to follow Python
-packaging standards. Details (imports check, executable) in the backlog.
-
-Target tree (decided 2026-11-29):
-
-```
-src/ tests/ docs/ tutorials/
-tools/migration/           contributors' migration tool, outside the wheel
-tools/exe/                 from Exe_gen
-
-src/pyleecan/
-    slot/ machine/ magnetics/ ...   class sub-packages, at the root of the package
-        utils/                      functions of that package only
-    _core/            class bases, class lookup, ClassInfo, errors, load / save
-    interfaces/       femm, gmsh, pyvista (used by several packages)
-    gui/
-    data/             machine and material library, plot and GUI defaults
-    utils/            functions shared by the packages
-    _vendor/          smoot, swat_em
-```
-
-- `pyleecan/utils` never imports a class package (checked by a test): it stays
-  free of import cycles.
-- No `classes/` nor `functions/` package: the old import paths
-  (`pyleecan.Classes`, `pyleecan.Functions`) can be deprecated alias packages,
-  on Windows too.
-
-| Today | Target | Note |
-|---|---|---|
-| `Tests/`, with `Tests/New` | `tests/` at the repository root | `Tests/New` becomes `tests/` once legacy is removed |
-| `Classes_pydantic/<sub-package>` | `src/pyleecan/<sub-package>` | breaks user imports: release note, possibly one release of aliases; the class lookup gets the explicit list of the class packages |
-| `classes_common`, the class bases, `load` / `save`, `classes_common.retrocompatibility` | `src/pyleecan/_core/` | one class to load the pyleecan objects (retrocompatibility included) and one class to save them (decided 2026-11-21) |
-| `femm_pyleecan`, `gmsh_pyleecan`, `pv_plotter_pyleecan` | `src/pyleecan/interfaces/` | each used by several packages; isolates FEMM 5.0 |
-| functions of one package | `src/pyleecan/<sub-package>/utils/` | e.g. the MotorCAD rules in `converter/utils/` |
-| functions shared by the packages | `src/pyleecan/utils/` | split listed in the backlog |
-| CamelCase sub-packages and modules (`Functions/FEMM`, `GUI/Dialog/DMachineSetup/SWinding/SWinding.py`, `Methods_new/slot/SlotW10/`) | snake_case names (`gui/dialog/d_machine_setup/s_winding/s_winding.py`) | PEP 8, the rule of the class modules (`lam_slot_wind.py`); class names stay CamelCase; the Qt Designer `.ui` files and the generated `Ui_*` modules follow; same aliases and release note as the packages |
-| `Methods_new` | inlined in the class modules | history kept by the octopus merge (Challenges) |
-| `src/pyleecan/Generator` | `tools/migration/`: contributors' migration tool, out of the package | pyleecan is no longer generated: the classes become the source; details in the backlog |
-| `Classes/_smoot`, `Classes/_swat_em`, their `Functions` parts and copies | `src/pyleecan/_vendor/smoot/`, `src/pyleecan/_vendor/swat_em/` | unmodified, with `LICENSE` (BSD-3, MIT) and a `VENDORED.md` (source fork, commit, local patches); imported, not generated |
-| SciDataTool classes, methods and functions | `src/pyleecan/scidatatool/` | a pyleecan subpackage sharing the class system |
-| `src/pyleecan/Results` (104 MB), `src/pyleecan/tmp` | outside the package (user folder; `tmp_path` in tests) | could be done earlier: cheap and independent |
-| `src/pyleecan/Data` | `src/pyleecan/data/`, read with `importlib.resources` | package data (decided 2026-11-29); library and user files separated, see below |
-| `Doc`, `Tutorials` | `docs/`, `tutorials/` | |
-| `pytest.ini`, `.pylintrc`, `tox.toml` | `pyproject.toml` (`[tool.pytest.ini_options]`, `[tool.ruff]`, type checker) | ruff replaces pylint |
-| `MANIFEST.in` | deleted | setuptools file, not read by `uv_build`; replaced by `[tool.uv.build-backend]` |
-| `Exe_gen/` | `tools/exe/` | uv-based release script; Windows, Ubuntu and macOS executables (to discuss) |
-| none | `CONTRIBUTING.md` | `CHANGELOG.md` carries the release notes |
-
-Before the v2 release (details in the backlog):
-
-- [ ] Data: package library and user files separated. **Release blocker**:
-      today a version change deletes the machines and materials saved by the
-      users in their pyleecan folder.
-- [ ] Packaging: content of the wheel and sdist set in `pyproject.toml`,
-      `MANIFEST.in` deleted.
-- [ ] Executables for Windows, Ubuntu and macOS: to discuss.
-
-The decisions still open are postponed to the v2 release (2026-11-29), listed
-in [BACKLOG.md](BACKLOG.md#open-decisions-for-the-v2-release).
-
-Code standards for the release, with the layout:
-
-- [ ] Package and module names follow PEP 8 (snake_case) everywhere: the
-      class sub-packages and modules already do; the function, method and
-      GUI packages and modules are renamed (one mapping old -> new name,
-      used for the aliases, the release note and the git history, see
-      Challenges).
-- [ ] Absolute imports, after increment (E) and before the switch to the
-      final layout (details in the backlog).
-- [ ] Type hints of the GUI (`GUI_new`, then the GUI kept): widgets,
-      dialogs and their slots, checked with `ty` like the classes and
-      functions; the generated Qt Designer modules (`Ui_*`) excluded or
-      typed by their generator.
-
-Performance of the kept backend (Step 18 report; branch `release_v2`):
-
-- [x] Parent links removed from the pydantic classes (2026-11-28): the
-      methods, functions and GUI pass the containers the tests and the
-      benchmark still read from the parents (frame, skew, end winding,
-      equivalent circuit, operating point, FEMM / GMSH drawing, labels).
-- [x] Benchmark acceptance (2026-11-28, pydantic / legacy, threshold):
-      first rerun without the parent links, `build_geometry` 4.7 (3,
-      missed), 37 machine files 2.2 (2, missed), simulations 0.9 and 1.3
-      (1.5, met); after the fast paths of the legacy layer (number and
-      object values, the field names checked before `getattr_static`):
-      `build_geometry` 2.2, 37 files 1.0, simulations 1.06 and 1.24: met.
-- [ ] Then delete the dataclass backend: `Classes_new`, `Functions_new`,
-      `GUI_new`, `_validation.py`, dacite and the `--backend` option. The
-      pydantic packages become the sources; increments (details in the
-      backlog): (A) vendored code to `src/pyleecan/_vendor/`; (B)
-      `Functions_pydantic` written by the functions generator, the
-      hand-written modules moved into it; (C) `GUI_pydantic` hand-written,
-      its `Gen_*` modules generated; (D) the class generator builds
-      `Classes_pydantic` only, `Methods_new` imports the pydantic names;
-      (E) tests: one backend, no `--backend`, cross tests and dataclass
-      generator tests removed.
-- [ ] Rerun the Step 18 benchmark once the legacy layer is removed; if a
-      scenario misses its acceptance figure (`build_geometry` above 3 times
-      legacy first), investigate skipping the validation where the values
-      are already valid: objects built by the methods from validated data
-      (`model_construct`), narrower validators of the geometry classes,
-      validation on assignment relaxed per class. Validation kept on every
-      user input (constructor, assignment, load).
-
-Vendored code is installed under the `pyleecan` namespace, not as top-level
-packages: top-level `smoot`, `swat_em` or `scidatatool` packages would clash with
-the original projects installed in the same environment.
-
 ## Challenges
 
-- **FEMM 5.0 in Phase 2** (next release, to plan). FEMM 4.2 is replaced
-  by FEMM 5.0: the FEMM handler (`_FEMMHandler`, now
-  `classes_common/femm_handler.py` behind `femm_pyleecan.handler`) changes,
-  and the Windows / Linux support evolves (Linux runs FEMM through wine
-  today; FEMM 5.0 should allow parallel runs on Linux too). The parallel
-  solve (`MagFEMM.solve_FEMM_parallel`) uses threads
-  (`multiprocessing.dummy.Pool`, one handler per thread): investigate
-  processes (`multiprocessing` / `concurrent.futures.ProcessPoolExecutor`)
-  instead.
-- **Keep as much git history as possible in Phase 2** (decided 2026-11-29:
-  inlined methods, octopus merge; procedure in the backlog). When
-  the next major release keeps only the chosen backend, the code must keep
-  its history (`git log --follow`, `git blame`) from the legacy `Methods`,
-  `Functions` and `GUI` modules. Difficult because the methods are inlined
-  into the generated class modules: one class module gathers many method
-  files, which git sees as new code. The switch renames the legacy files to the
-  final paths in rename-only commits, joined by an octopus merge, before the
-  final content (prototype: 60 % of the class lines blamed on legacy
-  commits, 38 % on the migration ones).
 - **Same behaviour for both implementations.** Errors (`ValidationError` against
   `CheckTypeError`) and lax conversions (int to float, list to ndarray, numpy
   scalars) are specified once, in the contract tests, so the implementations
@@ -602,10 +458,6 @@ the original projects installed in the same environment.
 - **Class lookup without a generated table.** A serialized `__class__` gives a class
   name, not its sub-package. `import_class` finds the module by walking the
   sub-packages for `class_module_name(name)`, cached after the first lookup.
-- **Nullable fields.** The CSV files do not say which fields can really be `None`,
-  so "None everywhere" stays in the legacy layer until Phase 2 types fields as
-  `X | None` where needed. Many `ty` diagnostics (optional fields used without
-  check) come from this.
 - **GUI.** The legacy GUI relies heavily on parent links, mostly through the
   methods it calls, and sets the fields of the objects from user input. The
   parent removal changes the method signatures it calls, and the validation

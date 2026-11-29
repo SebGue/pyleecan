@@ -1,8 +1,9 @@
 # Backlog of the class refactoring
 
-Detailed tasks of the remaining steps of [PLAN.md](PLAN.md), with the findings
+Detailed tasks of the remaining steps of [phase1_benchmark.md](phase1_benchmark.md) and
+[phase2_release.md](phase2_release.md), with the findings
 and the reference data they need. A task done is checked here and summarized
-in the [CHANGELOG](CHANGELOG.md); the step checkbox of PLAN.md is checked
+in the [CHANGELOG](../../CHANGELOG.md); the step checkbox of the plan is checked
 when all its tasks are done.
 
 Modes: **generator** tasks change `Generator/ClassGenerator/New/` (never the
@@ -384,7 +385,7 @@ Proposed targets are a starting point; the decision is the maintainer's.
 - `Functions_new` / `Functions_pydantic` `Load/retrocompatibility.py`:
   the shared functions re-exported, `convert_init_dict(init_dict)` bound
   to the `import_class` of the backend (`load` and the tests unchanged).
-- Phase 2 (PLAN.md): one class to load (retrocompatibility included) and
+- Phase 2 (phase2_release.md): one class to load (retrocompatibility included) and
   one class to save the pyleecan objects.
 - Checks: retrocompatibility tests as before with each backend (2
   failures before the change: parent type of `VarParamSweep`,
@@ -2315,7 +2316,7 @@ Deprecated function aliases (already warn in Phase 1, removed in Phase 2):
 Postponed by the maintainer (2026-11-29): settled before the v2 release, they
 do not block the other Phase 2 increments.
 
-- [ ] Parent fallback: the decision table of PLAN.md and the register above
+- [ ] Parent fallback: the decision table of phase2_release.md and the register above
       plan a `DeprecationWarning` and parent links outliving the legacy
       layer; the pydantic classes have no parent links since 2026-11-28.
       Container argument required now, or links back as a deprecated feature.
@@ -2444,7 +2445,7 @@ do not block the other Phase 2 increments.
     `GUI_pydantic` 912, `Functions_pydantic` 226);
   - enforced by `ruff` (`TID252`, `ban-relative-imports = "all"`, except
     `_vendor/`).
-- [ ] FEMM 5.0 instead of FEMM 4.2 (noted 2026-11-21, PLAN.md
+- [ ] FEMM 5.0 instead of FEMM 4.2 (noted 2026-11-21, phase2_release.md
       Challenges): new `femm_pyleecan.handler` (today the COM interface
       `win32com` on Windows, wine on Linux); parallel runs on Linux;
       processes instead of the threads of `solve_FEMM_parallel`
@@ -2545,7 +2546,7 @@ do not block the other Phase 2 increments.
       `source-exclude`, `wheel-exclude`; to decide for the `.ui` files); a
       test checks the content of the wheel (`data/` in; no `Results`, tests,
       generator nor CSV).
-- [ ] Repository layout: see the tree and table of PLAN.md (decided
+- [ ] Repository layout: see the tree and table of phase2_release.md (decided
       2026-11-29). Functions:
   - `converter/utils/`: the 22 MotorCAD rules, `rule_functions`;
   - `scidatatool/utils/`: the SciDataTool helpers, `dqh_transformation`,
@@ -2585,16 +2586,16 @@ do not block the other Phase 2 increments.
       `MOVED_FUNCTIONS`); the tool converts the CSV files, methods and
       functions of a contributor only, against the v2 classes, with the
       mapping old -> new names of the deprecated aliases.
-- [ ] snake_case package and module names (noted 2026-11-28, PLAN.md Phase
+- [ ] snake_case package and module names (noted 2026-11-28, phase2_release.md Phase
       2): inventory of the CamelCase names left (the `Functions` folders,
       the `Methods_new` class folders, the GUI dialogs, widgets and their
       `.ui` / `Ui_*` files); one rename table old -> new used for the
       deprecated aliases, the release note and the rename-only commits.
-- [ ] Type hints of the GUI (noted 2026-11-28, PLAN.md Phase 2): first `ty`
+- [ ] Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.
 - [ ] Validation skipping, if the kept backend is too slow (noted
-      2026-11-28, Step 18 report, argument 5; PLAN.md Phase 2
+      2026-11-28, Step 18 report, argument 5; phase2_release.md Phase 2
       "Performance"). Trigger: the Step 18 benchmark rerun without the
       legacy layer misses an acceptance figure (`build_geometry` at most 3
       times legacy, 37 machine files at most 2 times, electrical simulations
@@ -2611,3 +2612,9 @@ do not block the other Phase 2 increments.
   - rule: the user inputs stay validated (constructor, assignment, load,
     GUI edits); a skipped validation is listed with its reason and covered
     by a test giving the same object as the validated path.
+- [ ] Every folder and module in lowercase snake_case, `tests/` included
+      (noted 2026-11-29; phase2_release.md Step 3): the scope, the exceptions
+      and the check are there.
+- [ ] Tests refactored, single `pyproject.toml` configuration (noted
+      2026-11-29; phase2_release.md Step 7). To decide: tox kept or not (one
+      supported Python version today), list of the markers kept.

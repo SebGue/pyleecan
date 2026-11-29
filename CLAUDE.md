@@ -13,14 +13,17 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 - Source in `src/pyleecan/`, tests in `Tests/`, tutorials in `Tutorials/`.
 - Branch `switch_to_dataclass`: migration of the classes from the legacy
   CSV-generated classes to dataclass and pydantic classes.
-  Roadmap and step checklist: [PLAN.md](PLAN.md). Detailed tasks of the
-  remaining steps (review lists, findings): [BACKLOG.md](BACKLOG.md).
-  History: [CHANGELOG.md](CHANGELOG.md).
+  Overview (text of the v2 pull request): [docs/v2/roadmap.md](docs/v2/roadmap.md).
+  Phase 1 steps (done): [docs/v2/phase1_benchmark.md](docs/v2/phase1_benchmark.md);
+  Phase 2 steps: [docs/v2/phase2_release.md](docs/v2/phase2_release.md).
+  Detailed tasks (review lists, findings): [docs/v2/backlog.md](docs/v2/backlog.md).
+  History: [CHANGELOG.md](CHANGELOG.md). "PLAN.md Step N" in a comment is
+  Step N of `phase1_benchmark.md`, "BACKLOG.md" is `docs/v2/backlog.md`.
 - Branch `release_v2` (from `switch_to_dataclass`, 2026-11-28): Phase 2.
   Pydantic is the reference backend (Step 18 decision); the dataclass
   backend (`Classes_new`, `Functions_new`, `GUI_new`) is the next deletion:
-  the benchmark acceptance is met (2026-11-28; PLAN.md Phase 2
-  "Performance", increments A-E in BACKLOG.md).
+  the benchmark acceptance is met (2026-11-28; `phase2_release.md` Steps 0
+  and 1, increments A-E in the backlog).
   The pydantic classes have no parent links: the methods get their
   containers as arguments (`slot.comp_height(lam=lam)`,
   `lam.get_label(machine=machine)`, `eec.comp_parameters(machine=machine)`);
@@ -176,12 +179,14 @@ uv run pytest Tests/Classes
 - One commit per increment; `[WiP]` prefix during the migration.
 - Each new generator feature gets small unit tests.
 - New packages and sub-packages are lowercase (PEP 8).
-- Keep the PLAN.md and BACKLOG.md checkboxes and the CHANGELOG up to date:
-  details and findings go in BACKLOG.md, PLAN.md stays a short checklist.
+- Keep the checkboxes of `docs/v2/phase2_release.md` and `docs/v2/backlog.md`
+  and the CHANGELOG up to date: details and findings go in the backlog, the
+  plan stays a short checklist. `roadmap.md` changes with the main decisions
+  and the status of the steps.
 
 ## Keeping this file up to date
 
 Update this file when the structure changes: a new package or generator
-module, a step of PLAN.md that changes where code lives (for example a frozen
+module, a step of the plan that changes where code lives (for example a frozen
 `Methods_new` package, the Phase 2 layout), a new test command or option.
-Keep it a map of the code base; the detailed plan stays in PLAN.md.
+Keep it a map of the code base; the detailed plan stays in `docs/v2/`.
