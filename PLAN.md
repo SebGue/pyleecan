@@ -152,10 +152,11 @@ containers) are written once in `pyleecan/classes_common`.
 | Class-specific functions | functions that depend on a single class's meaning or data become methods of that class; deprecated alias at the old path until Phase 2 |
 | Legacy bugs found on the way | fixed (not kept for parity), each listed under "Fixed" in the CHANGELOG |
 | Class organization | sub-packages following the legacy packages, lowercase; electrical, magnetics, force and structural taken out of simulation |
-| Repository layout | Python packaging standards, applied in Phase 2 (see below), snake_case package and module names included |
+| Repository layout | Python packaging standards, applied in Phase 2 (see below), snake_case package and module names included; class sub-packages at the root of `pyleecan`, `_core/`, `interfaces/` (decided 2026-11-29) |
+| Data | in the package (`src/pyleecan/data/`), read-only; the user folder holds the files of the user only (decided 2026-11-29) |
 | smoot, swat_em | vendored unmodified under `pyleecan/_vendor/` (Phase 2) |
 | SciDataTool | a pyleecan subpackage sharing the class system; no longer a separate library (Phase 2) |
-| Executable | `Exe_gen` replaced by a uv-based release script (Phase 2) |
+| Executable | `Exe_gen` replaced by a uv-based release script (Phase 2); Windows, Ubuntu and macOS for v2 (how: to discuss) |
 | GUI | migrated like the methods: `GUI_new` generated from the legacy GUI (Step 10) so that the generator passes of Steps 11 and 12 also rewrite its calls, then frozen and finished by hand (Step 17) |
 | GUI input validation | done by the class models (type, min, max on assignment, `check()` methods), not duplicated in the widgets; the widget limits and units come from `ClassInfo`, not from the CSV files |
 
@@ -449,22 +450,59 @@ their pydantic counterparts.
 Done after Phase 1, with the removal of the legacy code, to follow Python
 packaging standards. Details (imports check, executable) in the backlog.
 
+Target tree (decided 2026-11-29):
+
+```
+src/ tests/ docs/ tutorials/
+generator/ or migration/   contributors' migration tool, outside the wheel (name open)
+tools/exe/                 from Exe_gen
+
+src/pyleecan/
+    slot/ machine/ magnetics/ ...   class sub-packages, at the root of the package
+        utils/                      functions of that package only
+    _core/            class bases, class lookup, ClassInfo, errors, load / save
+    interfaces/       femm, gmsh, pyvista (used by several packages)
+    gui/
+    data/             machine and material library, plot and GUI defaults
+    utils/            functions shared by the packages
+    _vendor/          smoot, swat_em
+```
+
+- `pyleecan/utils` never imports a class package (checked by a test): it stays
+  free of import cycles.
+- No `classes/` nor `functions/` package: the old import paths
+  (`pyleecan.Classes`, `pyleecan.Functions`) can be deprecated alias packages,
+  on Windows too.
+
 | Today | Target | Note |
 |---|---|---|
 | `Tests/`, with `Tests/New` | `tests/` at the repository root | `Tests/New` becomes `tests/` once legacy is removed |
-| `Classes`, `Functions`, `GUI`, ... | lowercase package names (`classes`, `functions`, `gui`) | PEP 8; breaks user imports: release note, possibly one release of aliases |
-| CamelCase sub-packages and modules (`Functions/FEMM`, `GUI/Dialog/DMachineSetup/SWinding/SWinding.py`, `Methods_new/slot/SlotW10/`) | snake_case names (`functions/femm`, `gui/dialog/d_machine_setup/s_winding/s_winding.py`) | PEP 8, the rule of the class modules (`lam_slot_wind.py`); class names stay CamelCase; the Qt Designer `.ui` files and the generated `Ui_*` modules follow; same aliases and release note as the packages |
-| class-independent functions | `src/pyleecan/utils/` | |
-| `src/pyleecan/Generator` | removed | the classes become the source |
+| `Classes_pydantic/<sub-package>` | `src/pyleecan/<sub-package>` | breaks user imports: release note, possibly one release of aliases; the class lookup gets the explicit list of the class packages |
+| `classes_common`, the class bases, `load` / `save`, `classes_common.retrocompatibility` | `src/pyleecan/_core/` | one class to load the pyleecan objects (retrocompatibility included) and one class to save them (decided 2026-11-21) |
+| `femm_pyleecan`, `gmsh_pyleecan`, `pv_plotter_pyleecan` | `src/pyleecan/interfaces/` | each used by several packages; isolates FEMM 5.0 |
+| functions of one package | `src/pyleecan/<sub-package>/utils/` | e.g. the MotorCAD rules in `converter/utils/` |
+| functions shared by the packages | `src/pyleecan/utils/` | split listed in the backlog |
+| CamelCase sub-packages and modules (`Functions/FEMM`, `GUI/Dialog/DMachineSetup/SWinding/SWinding.py`, `Methods_new/slot/SlotW10/`) | snake_case names (`gui/dialog/d_machine_setup/s_winding/s_winding.py`) | PEP 8, the rule of the class modules (`lam_slot_wind.py`); class names stay CamelCase; the Qt Designer `.ui` files and the generated `Ui_*` modules follow; same aliases and release note as the packages |
+| `Methods_new` | inlined in the class modules | history kept by the octopus merge (Challenges) |
+| `src/pyleecan/Generator` | out of the package: contributors' migration tool at the repository root | pyleecan is no longer generated: the classes become the source; details in the backlog |
 | `Classes/_smoot`, `Classes/_swat_em`, their `Functions` parts and copies | `src/pyleecan/_vendor/smoot/`, `src/pyleecan/_vendor/swat_em/` | unmodified, with `LICENSE` (BSD-3, MIT) and a `VENDORED.md` (source fork, commit, local patches); imported, not generated |
 | SciDataTool classes, methods and functions | `src/pyleecan/scidatatool/` | a pyleecan subpackage sharing the class system |
 | `src/pyleecan/Results` (104 MB), `src/pyleecan/tmp` | outside the package (user folder; `tmp_path` in tests) | could be done earlier: cheap and independent |
-| `src/pyleecan/Data` | `src/pyleecan/data/`, read with `importlib.resources` | package data |
-| `Doc`, `Tutorials` | `docs/`, `examples/` | |
+| `src/pyleecan/Data` | `src/pyleecan/data/`, read with `importlib.resources` | package data (decided 2026-11-29); library and user files separated, see below |
+| `Doc`, `Tutorials` | `docs/`, `tutorials/` | |
 | `pytest.ini`, `.pylintrc`, `tox.toml` | `pyproject.toml` (`[tool.pytest.ini_options]`, `[tool.ruff]`, type checker) | ruff replaces pylint |
-| `Exe_gen/` | `tools/exe/` | uv-based release script |
-| none | `CHANGELOG.md`, `CONTRIBUTING.md` | the changelog carries the release notes |
-| `load` / `save` functions, `classes_common.retrocompatibility` | one class to load the pyleecan objects (retrocompatibility included) and one class to save them | decided 2026-11-21 (Step 8: the retrocompatibility is in `classes_common` for now) |
+| `MANIFEST.in` | deleted | setuptools file, not read by `uv_build`; replaced by `[tool.uv.build-backend]` |
+| `Exe_gen/` | `tools/exe/` | uv-based release script; Windows, Ubuntu and macOS executables (to discuss) |
+| none | `CONTRIBUTING.md` | `CHANGELOG.md` carries the release notes |
+
+Before the v2 release (details in the backlog):
+
+- [ ] Data: package library and user files separated. **Release blocker**:
+      today a version change deletes the machines and materials saved by the
+      users in their pyleecan folder.
+- [ ] Packaging: content of the wheel and sdist set in `pyproject.toml`,
+      `MANIFEST.in` deleted.
+- [ ] Executables for Windows, Ubuntu and macOS: to discuss.
 
 The decisions still open are postponed to the v2 release (2026-11-29), listed
 in [BACKLOG.md](BACKLOG.md#open-decisions-for-the-v2-release).

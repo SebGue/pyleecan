@@ -2330,6 +2330,12 @@ do not block the other Phase 2 increments.
       once the dataclass backend is deleted, pydantic against legacy only.
 - [ ] `Tests/New/Cross`: keep the pydantic / legacy part until the legacy
       code is removed, or delete it with increment (E).
+- [ ] Name of the contributors' tool: `generator/` or `migration/`
+      (`migration/` recommended: v2 is no longer generated).
+- [ ] Public import form: `from pyleecan.slot import SlotW11` (lazy
+      `__getattr__` in the sub-package `__init__.py`, no import cycle;
+      recommended) or `from pyleecan.slot.slot_w11 import SlotW11`.
+- [ ] Executables for Windows, Ubuntu and macOS: how to build them (below).
 
 ### Tasks
 
@@ -2490,8 +2496,66 @@ do not block the other Phase 2 increments.
     `pyinstaller-hooks-contrib`), no `Class_Dict.json`, hidden imports updated
     to the new package names;
   - the Inno Setup script (`pyleecan.iss`) and the icon are kept; the version
-    is read from `pyproject.toml`.
-- [ ] Repository layout: see the table of PLAN.md.
+    is read from `pyproject.toml`;
+  - the spec bundles `src/pyleecan/data` (a `datas` line);
+  - v2: Windows, Ubuntu and macOS (requested 2026-11-29, to discuss).
+    PyInstaller does not cross-compile: one build per system (for example a
+    CI job per system). To settle: installer format per system (Inno Setup
+    is Windows only), code signing (macOS notarization), FEMM (Windows COM,
+    wine on Linux, see FEMM 5.0), gmsh / pyvista binaries.
+- [ ] Data (decided 2026-11-29: `Data` becomes `src/pyleecan/data/`, inside
+      the package). Today nothing is copied at install time: the first
+      import of `pyleecan.definitions` (`get_config_dict`) calls
+      `init_user_dir`, which copies `Machine`, `Material`, `Plot` and `GUI`
+      to `USER_DIR` (`%APPDATA%/pyleecan`, `~/.local/share/pyleecan`), where
+      the GUI reads them. At the repository root, the data would not be in
+      the wheel (no material for a pip install).
+  - [ ] **Release blocker**, data loss (legacy too): when the version of the
+        configuration differs from the package, `update_user_dir` deletes
+        the four folders of `USER_DIR` (`shutil.rmtree`) and copies them
+        again, with the machines and materials the users saved there (the
+        GUI default folders). Installing v2 would erase them. No deletion:
+        the first start of v2 keeps the existing folders as user files (the
+        library files unchanged since v1 can be recognized by content);
+  - [ ] library read from the package (`importlib.resources`), read-only;
+        `USER_DIR` holds the files of the user only; the GUI lists both (a
+        library machine or material is saved as a user copy);
+  - [ ] `USER_DIR` created on demand (GUI start, first save), not by
+        `import pyleecan.definitions` (see the imports check above); user
+        folder per system (macOS: `~/Library/Application Support`);
+  - [ ] `main_config_dict.json`: user values only, over the defaults; its
+        v1 `MACHINE_DIR` / `MATLIB_DIR` kept;
+  - [ ] `DATA_DIR` callers (127 modules of `Tests/New`, tutorials): through
+        one helper; tests: fresh start, upgrade from v1 with user files,
+        read-only package folder.
+- [ ] Packaging: `MANIFEST.in` deleted (setuptools file, not read by
+      `uv_build`). Checked 2026-11-29 with `uv build --wheel --list`: the
+      wheel would hold the local `Results` (220 files), `Generator` (358),
+      281 CSV files and `.ruff_cache`, which `MANIFEST.in` excludes in part.
+      The rules go to `[tool.uv.build-backend]` (`source-include`,
+      `source-exclude`, `wheel-exclude`; to decide for the `.ui` files); a
+      test checks the content of the wheel (`data/` in; no `Results`, tests,
+      generator nor CSV).
+- [ ] Repository layout: see the tree and table of PLAN.md (decided
+      2026-11-29). Functions:
+  - `converter/utils/`: the 22 MotorCAD rules, `rule_functions`;
+  - `scidatatool/utils/`: the SciDataTool helpers, `dqh_transformation`,
+    the plots;
+  - `geometry/utils/`: `cut_lines_between_angles` (takes lines);
+  - `interfaces/`: `femm_pyleecan` with its handler, `gmsh_pyleecan`,
+    `pv_plotter_pyleecan`;
+  - `_core/`: `load`, `save`, `Load`, `Save`, retrocompatibility;
+  - `utils/`: `labels`, `init_fig`, `geometry` (the rest), `path_tools`,
+    `init_environment`, `get_path_binary`, `make_ndarray_equal`,
+    `gen_phase_list`; test: no import of a class package;
+  - `gui_option`: class package kept, or `gui/option` if importing it does
+    not load Qt;
+  - `class_lookup` walks the explicit list of the class packages.
+- [ ] Contributors' migration tool (noted 2026-11-29): the generator reads the
+      whole legacy tree and holds pyleecan-only tables (`LEGACY_FIXES`,
+      `MOVED_FUNCTIONS`); the tool converts the CSV files, methods and
+      functions of a contributor only, against the v2 classes, with the
+      mapping old -> new names of the deprecated aliases.
 - [ ] snake_case package and module names (noted 2026-11-28, PLAN.md Phase
       2): inventory of the CamelCase names left (the `Functions` folders,
       the `Methods_new` class folders, the GUI dialogs, widgets and their
