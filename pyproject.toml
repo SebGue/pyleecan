@@ -144,7 +144,10 @@ commands = [
 ]
 
 [tool.ruff.lint]
-extend-select = ["TID252"]  # Absolute imports (Phase 2 Step 2)
+extend-select = [
+    "N999",  # Module names in lowercase
+    "TID252",  # Absolute imports
+]
 
 [tool.ruff.lint.flake8-tidy-imports]
 ban-relative-imports = "all"

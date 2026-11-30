@@ -107,7 +107,7 @@ Branch `release_v2`. Steps and status: [phase2_release.md](phase2_release.md).
 | Dataclass backend deleted | done |
 | Absolute imports | done |
 | Python 3.11 to 3.14 | done (Windows) |
-| Switch to the final layout, legacy deleted | to do |
+| Switch to the final layout, legacy deleted | layout switched (2026-11-30), import errors left |
 | Legacy compatibility layer removed | to do |
 | Type hints, GUI validation (from Phase 1) | to do |
 | Tests refactored, one configuration file | to do |

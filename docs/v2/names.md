@@ -1,17 +1,13 @@
 # Names of the v2 files
 
-Names decided on 2026-11-29. Nothing is renamed yet: the switch (Step 4 of
-[phase2_release.md](phase2_release.md)) applies the table once.
+Names decided on 2026-11-29, applied by the switch on 2026-11-30 (Step 4 of
+[phase2_release.md](phase2_release.md)).
 
 - Full table, one row per file (v1 path, path on the branch, v2 path, action):
   [tools/migration/name_map.csv](../../tools/migration/name_map.csv), to open in a
   spreadsheet.
-- It is written by
-  [tools/migration/build_name_map.py](../../tools/migration/build_name_map.py):
-  **to change a name, change the rules at the top of this script** and run it
-  again, the table is not edited by hand. The script refuses a file not placed,
-  two files with the same name (capitals ignored) and a capital in a folder or a
-  module name.
+- It was written by `build_name_map.py` (deleted at the switch, see the tag
+  `v2-before-switch`): the table is fixed data.
 
 ## Rules
 

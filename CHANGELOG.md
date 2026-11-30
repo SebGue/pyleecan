@@ -218,6 +218,10 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Changed
 
+- **v2 layout** (2026-11-30): class packages at the root of `pyleecan`
+  (`pyleecan.slot`, ...), `_core`, `interfaces`, `gui`, `utils`, `data`; `tests`,
+  `docs`, `tutorials`, `tools`; names in lowercase. Old and new paths:
+  `tools/migration/name_map.csv`.
 - Python 3.11 to 3.14 supported (3.14 only during the migration); tox configured
   in `pyproject.toml`.
 - Absolute imports in the classes, functions and GUI (Phase 2 Step 2).
@@ -509,7 +513,7 @@ Phase 1 progress (see [phase1_benchmark.md](docs/v2/phase1_benchmark.md)):
 
 Phase 2 progress (branch `release_v2`): parent links removed from the pydantic
 classes, benchmark acceptance met, dataclass backend deleted, absolute
-imports.
+imports, repository in the v2 layout.
 
-Class tests (`Tests/New/Classes`, 2026-11-29) and cross tests with legacy
-(`Tests/New/Cross`): 4324 passed.
+Tests (2026-11-30, after the switch): 6434 passed, none failed (GUI,
+plots and short simulations included; long, FEMM and tutorial tests not run).

@@ -2471,7 +2471,7 @@ do not block the other Phase 2 increments.
       (`multiprocessing.dummy.Pool`): one FEMM instance per process, the
       inputs and results pickled (the `femm_pyleecan` objects are per
       worker already).
-- [ ] Git history at the switch to the final layout (decided 2026-11-29: the
+- [x] (2026-11-30) Git history at the switch to the final layout (decided 2026-11-29: the
       methods stay inlined in the class modules, octopus merge). Git finds
       the renames per commit, so a rename and its content change are
       separate commits, starting from the legacy files (untouched until
@@ -2645,7 +2645,7 @@ do not block the other Phase 2 increments.
       - [ ] `.h5` files;
       - [ ] before the release: the tool published with the package (uvx path of
             the README).
-- [ ] At the switch: `pyleecan/__init__.py` gives `load` (lazy), `pyleecan/errors.py`
+- [x] (2026-11-30) At the switch: `pyleecan/__init__.py` gives `load` (lazy), `pyleecan/errors.py`
       gives the shared errors.
 - [x] (2026-11-29) Tree of the switch: `tools/migration/switch_tree.py` writes the v2
       tree from the branch (1731 files, nothing hand-edited afterwards). Checked in a
@@ -2668,9 +2668,15 @@ do not block the other Phase 2 increments.
       - `_vendor`: 100 % migration (vendored in November 2026, no v1 history);
       - tutorials converted by the migration tool, imports only (the rest is Step 9);
       - `CLAUDE.md` replaced by `tools/migration/CLAUDE_v2.md`.
-      Left for the real switch: go of the maintainer; tag of the last legacy commit and
-      branch `legacy`; `git config blame.ignoreRevsFile .git-blame-ignore-revs` for the
-      contributors; blame checked on GitHub by the maintainer (two by two merges).
+      Blame checked on GitHub by the maintainer.
+- [x] (2026-11-30) Switch done on `release_v2` (196 commits, 1735 files): tag
+      `v2-before-switch`, branch `legacy` (upstream `master`). On Windows the
+      `__pycache__` and ignored folders are removed or moved first, otherwise the old
+      folders keep their capitals; other clones have to do the same before pulling.
+      User class converted by `pyleecan-migrate classes` built with `pyleecan.model`
+      (same values, limits, save and load). Tests: 6434 passed, none failed (GUI, plots and short
+      simulations included; long, FEMM and tutorial tests not run).
+  - [ ] before the release: tag and branch `legacy` published (GitHub).
 - [ ] Optimization, bugs found by running the validation tests from the v2 tree (also on
       the branch, not caused by the switch; the long tests were not run before):
       - [x] `OptiGenAlgNsga2Deap.solve` read `_setter_str` (removed): `setter`;

@@ -12,6 +12,9 @@ class definitions become the single source.
 Working rules: one commit per increment; the legacy folders are not touched
 until the switch (Step 4), each file is renamed once.
 
+The switch was done on 2026-11-30: the paths below are those of before it (old and
+new paths: `tools/migration/name_map.csv`).
+
 ## Steps
 
 Proposed order; Steps 6 to 8 can run in parallel with the others.
@@ -21,8 +24,8 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 | 0. Pydantic backend accepted | done |
 | 1. Dataclass backend deleted | done |
 | 2. Absolute imports | done |
-| 3. Names | in progress (class modules done) |
-| 4. Switch to the final layout | to do (history procedure tested) |
+| 3. Names | done |
+| 4. Switch to the final layout | in progress (layout switched) |
 | 5. Legacy compatibility layer removed | to do |
 | 6. Carried over from Phase 1 (type hints, GUI validation) | to do |
 | 7. Tests and configuration | to do |
@@ -61,11 +64,11 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
       (`TID252`) and a test. `Methods_new` (inlined at the switch) and `_vendor`
       keep relative imports.
 
-### Step 3: names
+### Step 3: names — done
 
 - [x] Class modules (2026-11-29): no `_` before a number (`slot_w11`, `arc1`),
       `machine_syrm`, `slot_w_lsrpm`, `hole_m_lsrpm`.
-- [ ] **Every folder and module in lowercase snake_case**, not only the Python
+- [x] **Every folder and module in lowercase snake_case** (2026-11-30, with the switch), not only the Python
       packages of `src`: `tests/` (2026-11-29: 42 folders and 248 files of
       `Tests/New` with capitals, `Methods/Slot/test_SlotW11_meth.py`), `docs/`,
       `tutorials/`, `data/`, GUI resources. Kept: class names, names of the
@@ -74,10 +77,11 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 - [x] Table old -> new of every file prepared (2026-11-29):
       [names.md](names.md), `tools/migration/name_map.csv`; nothing renamed yet,
       names decided.
-- [ ] Functions, methods and GUI packages and modules: one mapping old -> new
-      name, used for the migration map, the release note and the rename
+- [x] Functions, methods and GUI packages and modules: one mapping old -> new
+      name (`name_map.csv`), used for the migration map, the release note and the rename
       commits.
-- [ ] Checked by `ruff` (`N999`) and a test on the folder names. Case-only
+- [x] Checked by `ruff` (`N999`) and a test on the folder names
+      (`tests/repository/test_names.py`). Case-only
       renames (`Tests` -> `tests`) need a complete move in one commit on
       Windows.
 
@@ -88,10 +92,10 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 - [x] Scripts of the switch, from the name mapping (2026-11-29): final tree
       (`switch_tree.py`) and commits (`switch_history.py`), tried in throwaway clones
       (backlog).
-- [ ] Switch done on the branch: legacy code tagged, then deleted with the CSV files
-      and the generator.
-- [ ] Branch `legacy`, created at the switch from upstream `master` (last v1
-      fixes included), kept as it is (no planned maintenance).
+- [x] Switch done on the branch (2026-11-30): legacy code tagged
+      (`v2-before-switch`), then deleted with the CSV files and the generator.
+- [x] Branch `legacy`, created at the switch from upstream `master` (1e940df98, last
+      v1 fixes included), kept as it is (no planned maintenance).
 - [x] Migration map (old -> new) extracted from the generator tables
       (2026-11-29): `tools/migration/pyleecan_migration/migration_map.json`, rebuilt and checked
       against the code by `build_migration_map.py` until the switch.

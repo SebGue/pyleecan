@@ -11,5 +11,5 @@ Nothing is written without `--write`. What cannot be converted safely is reporte
 `pyleecan-migrate --guide` explains what to do with the report, for people and AI
 agents.
 
-The folder also holds the scripts building the tables of the v2 switch
-(`build_name_map.py`, `build_migration_map.py`), not part of the tool.
+`name_map.csv` gives the v1 and v2 paths of every file. The scripts that built the
+tables and the switch are in the tag `v2-before-switch`.
