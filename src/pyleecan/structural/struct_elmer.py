@@ -1,23 +1,23 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
-from ....Methods.Simulation.StructElmer import _execute
-
-
-def solve_FEA(self, output):
-    """Solve the FEA simulation
-
-    Parameters
-    ----------
+    from ....Methods.Simulation.StructElmer import _execute
 
 
-    Return
-    ------
+    def solve_FEA(self, output):
+        """Solve the FEA simulation
+
+        Parameters
+        ----------
 
 
-    """
-    cwd = self.get_path_save_fea(output)  # current working dir
+        Return
+        ------
 
-    logger = self.get_logger()
 
-    for info in _execute("ElmerSolver", cwd, logger):
-        print(info, end="")
+        """
+        cwd = self.get_path_save_fea(output)  # current working dir
+
+        logger = self.get_logger()
+
+        for info in _execute("ElmerSolver", cwd, logger):
+            print(info, end="")

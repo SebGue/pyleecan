@@ -1,18 +1,18 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
 
-def get_center(self):
-    """Return the center point of the arc
+    def get_center(self):
+        """Return the center point of the arc
 
-    Parameters
-    ----------
-    self : Arc2
-        An Arc2 object
+        Parameters
+        ----------
+        self : Arc2
+            An Arc2 object
 
-    Returns
-    -------
-    center: complex
-        center point of the Arc2
-    """
+        Returns
+        -------
+        center: complex
+            center point of the Arc2
+        """
 
-    return self.center
+        return self.center

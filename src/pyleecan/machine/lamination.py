@@ -1,18 +1,18 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
 
-def comp_height_yoke(self):
-    """Compute the yoke height
+    def comp_height_yoke(self):
+        """Compute the yoke height
 
-    Parameters
-    ----------
-    self : Lamination
-        A Lamination object
+        Parameters
+        ----------
+        self : Lamination
+            A Lamination object
 
-    Returns
-    -------
-    Hy: float
-        yoke height [m]
+        Returns
+        -------
+        Hy: float
+            yoke height [m]
 
-    """
-    return self.Rext - self.Rint
+        """
+        return self.Rext - self.Rint
