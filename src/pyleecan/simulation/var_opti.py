@@ -16,7 +16,6 @@ from pyleecan._core.errors import (
     VarOptiSolverError,
 )
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.optimization.opti_constraint import OptiConstraint
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.optimization.opti_problem import OptiProblem
@@ -57,17 +56,16 @@ class VarOpti(VarParam):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.VarOpti.check
-    def check(self, simu: Simulation | None = None) -> None:
+    def check(self, *, simu: Simulation) -> None:
         """Check VarOpti parameters validity
 
         Parameters
         ----------
         self : VarOpti
             A VarOpti object
-        simu : Simulation, optional
-            Simulation holding the object (default: the parent)
+        simu : Simulation
+            Simulation holding the object
         """
-        simu = container_or_parent(self, simu, "simu")
 
         # Local import: avoids circular imports
         from pyleecan.optimization.opti_bayes_alg_smoot import (
@@ -181,17 +179,16 @@ class VarOpti(VarParam):
         solver.check_optimization_input()
 
     # Inlined from Methods.Simulation.VarOpti.get_full_solver
-    def get_full_solver(self, simu: Simulation | None = None):
+    def get_full_solver(self, *, simu: Simulation):
         """Method to return a fully setted solver
 
         Parameters
         ----------
         self : VarOpti
             A VarOpti object
-        simu : Simulation, optional
-            Simulation holding the object (default: the parent)
+        simu : Simulation
+            Simulation holding the object
         """
-        simu = container_or_parent(self, simu, "simu")
 
         # Create reference simulation
         ref_simu = simu.copy()
@@ -215,19 +212,18 @@ class VarOpti(VarParam):
         return solver
 
     # Inlined from Methods.Simulation.VarOpti.run
-    def run(self, simu: Simulation | None = None, xoutput: XOutput | None = None):
+    def run(self, *, simu: Simulation, xoutput: XOutput):
         """Run method for VarOpti to solve the problem
 
         Parameters
         ----------
         self : VarOpti
             A VarOpti object
-        simu : Simulation, optional
-            Simulation holding the object (default: the parent)
-        xoutput : XOutput, optional
-            Output of the multi-simulation (default: the parent of the simulation)
+        simu : Simulation
+            Simulation holding the object
+        xoutput : XOutput
+            Output of the multi-simulation
         """
-        xoutput = container_or_parent(self, xoutput, "xoutput", depth=2)
 
         solver = self.get_full_solver(simu=simu)
 

@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 
 from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.parents import container_or_parent
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
@@ -277,16 +276,15 @@ class OutLossModel(LegacyModel):
         felec : float
             the electrical frequency [Hz]
         out_loss : OutLoss, optional
-            OutLoss holding the model (default: the parent)
+            OutLoss holding the model
         output : Output, optional
-            Output of the simulation (default: the parent of the OutLoss)
+            Output of the simulation
 
         Returns
         -------
         Ploss : float
             loss power for the specified frequency [W]
         """
-        output = container_or_parent(self, output, "output", depth=2)
 
         if self.coeff_dict is None:
             return self.scalar_value  # Can be None
@@ -300,27 +298,23 @@ class OutLossModel(LegacyModel):
         return self.scalar_value
 
     # Inlined from Methods.Output.OutLossModel.get_mesh_solution
-    def get_mesh_solution(
-        self, out_loss: OutLoss | None = None, output: Output | None = None
-    ) -> MeshSolution:
+    def get_mesh_solution(self, *, out_loss: OutLoss, output: Output) -> MeshSolution:
         """Returns the MeshSolution object corresponding to the losses
 
         Parameters
         ----------
         self : OutLossModel
             Result of a Loss model computation
-        out_loss : OutLoss, optional
-            OutLoss holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the OutLoss)
+        out_loss : OutLoss
+            OutLoss holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
         MS : MeshSolution
             Losses as fct(freq) on the machine mesh
         """
-        out_loss = container_or_parent(self, out_loss, "out_loss")
-        output = container_or_parent(self, output, "output", depth=2)
         # group = meshsol.group
         axes_dict = out_loss.axes_dict
         # freqs = axes_dict["freqs"].get_values()
@@ -420,8 +414,9 @@ class OutLossModel(LegacyModel):
         self,
         group_names: list | None = None,
         save_path: str | None = None,
-        out_loss: OutLoss | None = None,
-        output: Output | None = None,
+        *,
+        out_loss: OutLoss,
+        output: Output,
     ):
         """Plot the losses on the mesh solution
 
@@ -433,10 +428,10 @@ class OutLossModel(LegacyModel):
             a list of str corresponding to group name(s)
         save_path : str
             path to save the figure
-        out_loss : OutLoss, optional
-            OutLoss holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the OutLoss)
+        out_loss : OutLoss
+            OutLoss holding the model
+        output : Output
+            Output of the simulation
 
         """
         return (

@@ -10,7 +10,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import ParentMissingError, SLSRPMOutterError
-from pyleecan._core.parents import container_or_parent
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
@@ -35,7 +34,6 @@ if TYPE_CHECKING:
     from pyleecan.geometry.line import Line
     from pyleecan.geometry.surface import Surface
     from pyleecan.machine.lamination import Lamination
-    from pyleecan.machine.notch import Notch
 
 
 class SlotWLSRPM(Slot):
@@ -77,15 +75,15 @@ class SlotWLSRPM(Slot):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.SlotWLSRPM._comp_point_coordinate
-    def _comp_point_coordinate(self, lam: Lamination | Notch | None = None) -> dict:
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
         Parameters
         ----------
         self : SlotWLSRPM
             A SlotWLSRPM object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -179,7 +177,7 @@ class SlotWLSRPM(Slot):
         return point_dict
 
     # Inlined from Methods.Slot.SlotWLSRPM.build_geometry
-    def build_geometry(self, lam: Lamination | Notch | None = None) -> list:
+    def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
         the list
@@ -188,8 +186,8 @@ class SlotWLSRPM(Slot):
         ----------
         self : SlotWLSRPM
             A SlotWLSRPM object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -236,8 +234,9 @@ class SlotWLSRPM(Slot):
         is_simplified: bool = False,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | Notch | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ):
         """Split the slot active area in several zone
 
@@ -255,8 +254,8 @@ class SlotWLSRPM(Slot):
             Angle for rotation (Default value = 0) [rad]
         delta : Complex
             complex for translation (Default value = 0)
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -267,7 +266,6 @@ class SlotWLSRPM(Slot):
             List of surface delimiting the active zone
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
         if lam_label is None:
             lam_label = lam.get_label()
@@ -416,15 +414,15 @@ class SlotWLSRPM(Slot):
         return surf_list
 
     # Inlined from Methods.Slot.SlotWLSRPM.check
-    def check(self, lam: Lamination | Notch | None = None) -> None:
+    def check(self, *, lam: Lamination) -> None:
         """Check that the SlotW16 object is correct
 
         Parameters
         ----------
         self : SlotWLSRPM
             A SlotWLSRPM object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination, optional
+            Lamination holding the slot
 
         Returns
         -------
@@ -439,15 +437,15 @@ class SlotWLSRPM(Slot):
             raise SLSRPMOutterError("Slot Type LSRPM can’t be used on outer lamination")
 
     # Inlined from Methods.Slot.SlotWLSRPM.comp_angle_opening
-    def comp_angle_opening(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
         Parameters
         ----------
         self : SlotWLSRPM：
             A SlotWLSRPM： object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -459,7 +457,7 @@ class SlotWLSRPM(Slot):
         return 2 * (np.pi / self.Zs - np.arcsin(self.W3 / 2 / Rbo))
 
     # Inlined from Methods.Slot.SlotWLSRPM.comp_height
-    def comp_height(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_height(self, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
 
@@ -467,8 +465,8 @@ class SlotWLSRPM(Slot):
         ----------
         self : SlotWLSRPM
             A SlotWLSRPM object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -520,8 +518,9 @@ class SlotWLSRPM(Slot):
         self,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | Notch | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> Surface:
         """Return the full winding surface
 
@@ -533,8 +532,8 @@ class SlotWLSRPM(Slot):
             float number for rotation (Default value = 0) [rad]
         delta : complex
             complex number for translation (Default value = 0)
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -616,7 +615,7 @@ class SlotWLSRPM(Slot):
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
         lam : Lamination
-            Lamination of the slot (default: the parent of the slot)
+            Lamination of the slot
 
         Returns
         -------
@@ -628,7 +627,6 @@ class SlotWLSRPM(Slot):
         lam : LamSlot
             Default lamination used for the schematics
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:

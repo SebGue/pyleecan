@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.parents import container_or_parent
 from pyleecan.machine.notch import Notch
 from pyleecan.slot.hole import Hole
 from pyleecan.slot.slot import Slot
@@ -46,8 +45,9 @@ class NotchEvenDist(Notch):
         sym: int = 1,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> list:
         """Build the geometry of the keys inside the notch
 
@@ -63,8 +63,8 @@ class NotchEvenDist(Notch):
             Angle for rotation [rad]
         delta : complex
             Complex value for translation
-        lam : Lamination, optional
-            Lamination holding the notch (default: the parent)
+        lam : Lamination
+            Lamination holding the notch
         lam_label : str, optional
             Label of the lamination (default: the label of the notch, which
             reads the machine holding the lamination)
@@ -81,7 +81,6 @@ class NotchEvenDist(Notch):
         # The notch shape gets the lamination of the notch as its container: the
         # Notch methods it would call (get_Rbo, is_outwards, get_label...) only
         # forward to that lamination
-        lam = container_or_parent(self, lam, "lam")
 
         # Get the original surface
         if lam_label is None:
@@ -135,15 +134,15 @@ class NotchEvenDist(Notch):
         return self.notch_shape.Zs, False
 
     # Inlined from Methods.Machine.NotchEvenDist.comp_surface
-    def comp_surface(self, lam: Lamination | None = None) -> float:
+    def comp_surface(self, *, lam: Lamination) -> float:
         """Compute the surface of ALL THE NOTCHES
 
         Parameters
         ----------
         self : NotchEvenDist
             A NotchEvenDist object
-        lam : Lamination, optional
-            Lamination holding the notch (default: the parent)
+        lam : Lamination
+            Lamination holding the notch
 
         Returns
         -------
@@ -154,19 +153,18 @@ class NotchEvenDist(Notch):
         # The notch shape gets the lamination of the notch as its container: the
         # Notch methods it would call (get_Rbo, is_outwards, get_label...) only
         # forward to that lamination
-        lam = container_or_parent(self, lam, "lam")
         return self.notch_shape.Zs * self.notch_shape.comp_surface(lam=lam)
 
     # Inlined from Methods.Machine.NotchEvenDist.get_key_Ox_radius
-    def get_key_Ox_radius(self, lam: Lamination | None = None) -> float | None:
+    def get_key_Ox_radius(self, *, lam: Lamination) -> float | None:
         """Return the Key max/min radius on Ox to close the sliding band in FEMM
 
         Parameters
         ----------
         self : NotchEvenDist
             A NotchEvenDist object
-        lam : Lamination, optional
-            Lamination holding the notch (default: the parent)
+        lam : Lamination
+            Lamination holding the notch
 
         Returns
         -------
@@ -196,7 +194,7 @@ class NotchEvenDist(Notch):
             return max(Rright)
 
     # Inlined from Methods.Machine.NotchEvenDist.get_notch_desc_list
-    def get_notch_desc_list(self, sym: int = 1, lam: Lamination | None = None) -> list:
+    def get_notch_desc_list(self, sym: int = 1, *, lam: Lamination) -> list:
         """Returns an ordered description of the notches
 
         Parameters
@@ -205,8 +203,8 @@ class NotchEvenDist(Notch):
             A NotchEvenDist object
         sym: int
             Number of symmetry
-        lam : Lamination, optional
-            Lamination holding the notch (default: the parent)
+        lam : Lamination
+            Lamination holding the notch
 
         Returns
         -------
@@ -222,7 +220,6 @@ class NotchEvenDist(Notch):
         # The notch shape gets the lamination of the notch as its container: the
         # Notch methods it would call (get_Rbo, is_outwards, get_label...) only
         # forward to that lamination
-        lam = container_or_parent(self, lam, "lam")
 
         notch_list = []
         op = self.notch_shape.comp_angle_opening(lam=lam)

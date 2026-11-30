@@ -9,7 +9,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Patch
 
-from pyleecan._core.parents import container_or_parent
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
 from pyleecan.slot.hole import Hole
@@ -33,7 +32,7 @@ class LamH(Lamination):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.LamH.comp_angle_d_axis
-    def comp_angle_d_axis(self, machine: Machine | None = None) -> float:
+    def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
         By convention the first magnet is +
@@ -42,8 +41,8 @@ class LamH(Lamination):
         ----------
         self : LamH
             A LamH object
-        machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+        machine : Machine
+            Machine holding the lamination
 
         Returns
         -------
@@ -334,7 +333,7 @@ class LamH(Lamination):
         is_winding_connection : bool
             True to display winding connections (not used)
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------
@@ -343,7 +342,6 @@ class LamH(Lamination):
         ax : Matplotlib.axes.Axes object
             Axis containing the plot
         """
-        machine = container_or_parent(self, machine, "machine")
 
         # Lamination bore
 

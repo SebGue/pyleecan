@@ -9,7 +9,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.parents import container_or_parent
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
 from pyleecan.mesh.solution_vector import SolutionVector
@@ -191,18 +190,17 @@ class OutMag(LegacyModel):
             self.internal.clean(clean_level)
 
     # Inlined from Methods.Output.OutMag.comp_emf
-    def comp_emf(self, output: Output | None = None) -> None:
+    def comp_emf(self, *, output: Output) -> None:
         """Compute the Electromotive force [V]
 
         Parameters
         ----------
         self : OutMag
             an OutMag object
-        output : Output, optional
-            Output of the simulation holding the object (default: the parent)
+        output : Output
+            Output of the simulation holding the object
 
         """
-        output = container_or_parent(self, output, "output")
 
         # Get stator winding flux
         Phi_wind = self.Phi_wind[
@@ -226,9 +224,8 @@ class OutMag(LegacyModel):
         self : OutMag
             An OutMag object
         output : Output, optional
-            Output of the simulation holding the object (default: the parent)
+            Output of the simulation holding the object
         """
-        output = container_or_parent(self, output, "output")
 
         if (
             output is not None
@@ -241,15 +238,15 @@ class OutMag(LegacyModel):
             self.Pem_av = None
 
     # Inlined from Methods.Output.OutMag.comp_torque_MT
-    def comp_torque_MT(self, output: Output | None = None) -> np.ndarray | None:
+    def comp_torque_MT(self, *, output: Output) -> np.ndarray | None:
         """Compute the rotor electromagnetic torque from Maxwell Stress Tensor.
 
         Parameters
         ----------
         self : OutMag
             an OutMag object
-        output : Output, optional
-            Output of the simulation holding the object (default: the parent)
+        output : Output
+            Output of the simulation holding the object
 
         Returns
         -------
@@ -258,7 +255,6 @@ class OutMag(LegacyModel):
             tangential flux density)
 
         """
-        output = container_or_parent(self, output, "output")
         Tem_slice = None
         B = self.B
 
@@ -506,7 +502,7 @@ class OutMag(LegacyModel):
 
     # Inlined from Methods.Output.OutMag.store
     def store(
-        self, out_dict: dict, axes_dict: dict[str, Data], output: Output | None = None
+        self, out_dict: dict, axes_dict: dict[str, Data], *, output: Output
     ) -> None:
         """Store the standard outputs of Magnetics that are temporarily in out_dict as arrays into OutMag as Data object
 
@@ -518,11 +514,10 @@ class OutMag(LegacyModel):
             Dict containing all magnetic quantities that have been calculated in comp_flux_airgap
         axes_dict: {Data}
             Dict of axes used for magnetic calculation
-        output : Output, optional
-            Output of the simulation holding the object (default: the parent)
+        output : Output
+            Output of the simulation holding the object
 
         """
-        output = container_or_parent(self, output, "output")
 
         # Store axes dict
         self.axes_dict = axes_dict

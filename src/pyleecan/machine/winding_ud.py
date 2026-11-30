@@ -16,7 +16,6 @@ from pyleecan._core.errors import (
     WindingT2DefNtError,
     WindingT5DefMsError,
 )
-from pyleecan._core.parents import container_or_parent
 from pyleecan.machine.winding import Winding
 
 if TYPE_CHECKING:
@@ -57,9 +56,8 @@ class WindingUD(Winding):
         file_path : str
             Path to the file to load
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # parse file_path
         if file_path[-4:] != ".csv":
@@ -136,7 +134,7 @@ class WindingUD(Winding):
         Zs : int
             Number of Slot (Integer >0)
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Raises
         ------
@@ -144,7 +142,6 @@ class WindingUD(Winding):
             Zs/qs/2 must be an integer
 
         """
-        lam = container_or_parent(self, lam, "lam")
         if Zs is None:
             if lam is None:
                 raise WindingError(
@@ -225,7 +222,7 @@ class WindingUD(Winding):
         Zs : int
             Number of Slot (Integer >0)
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Raises
         ------
@@ -233,7 +230,6 @@ class WindingUD(Winding):
             You must have 0.25< Zs/2/p/qs <= 0.5
 
         """
-        lam = container_or_parent(self, lam, "lam")
         if Zs is None:
             if lam is None:
                 raise WindingError(
@@ -328,7 +324,7 @@ class WindingUD(Winding):
         Zs : int
             Number of Slot (Integer >0)
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Raises
         ------
@@ -336,7 +332,6 @@ class WindingUD(Winding):
             You must have 0.25< Zs/2/p/qs <= 0.5
 
         """
-        lam = container_or_parent(self, lam, "lam")
         if Zs is None:
             if lam is None:
                 raise WindingError(
@@ -430,7 +425,7 @@ class WindingUD(Winding):
         nlay: int
             Number of layers
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Raises
         ------
@@ -438,7 +433,6 @@ class WindingUD(Winding):
             Zs/2/p/qs must be an integer
 
         """
-        lam = container_or_parent(self, lam, "lam")
         if Zs is None:
             if lam is None:
                 raise WindingError(

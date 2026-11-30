@@ -9,7 +9,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Patch
 
-from pyleecan._core.parents import container_or_parent
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.machine import Machine
@@ -45,7 +44,7 @@ class LamSlotM(LamSlot):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.LamSlotM.comp_angle_d_axis
-    def comp_angle_d_axis(self, machine: Machine | None = None) -> float:
+    def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
         By convention the first magnet is +
@@ -54,8 +53,8 @@ class LamSlotM(LamSlot):
         ----------
         self : LamSlotM
             A LamSlotM object
-        machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+        machine : Machine
+            Machine holding the lamination
 
         Returns
         -------
@@ -188,7 +187,7 @@ class LamSlotM(LamSlot):
         is_winding_connection : bool
             True to display winding connections (not used)
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------
@@ -197,7 +196,6 @@ class LamSlotM(LamSlot):
         ax : Matplotlib.axes.Axes object
             Axis containing the plot
         """
-        machine = container_or_parent(self, machine, "machine")
 
         if self.is_stator:
             lam_name = "Stator"

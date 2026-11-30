@@ -14,7 +14,6 @@ from pyleecan._core.errors import (
     ParentMissingError,
     VentilationCircInstanceError,
 )
-from pyleecan._core.parents import container_or_parent
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.circle import Circle
 from pyleecan.geometry.segment import Segment
@@ -60,15 +59,15 @@ class VentilationCirc(Hole):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.VentilationCirc._comp_point_coordinate
-    def _comp_point_coordinate(self, lam: Lamination | None = None) -> dict:
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Hole.
 
         Parameters
         ----------
         self : VentilationCirc
             A VentilationCirc object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -93,8 +92,9 @@ class VentilationCirc(Hole):
         self,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> list:
         """Compute the curve needed to plot the ventilations
 
@@ -107,7 +107,7 @@ class VentilationCirc(Hole):
         delta : complex
             Complex for translation (Default value = 0)
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -118,7 +118,6 @@ class VentilationCirc(Hole):
             A list of Circle
 
         """
-        lam = container_or_parent(self, lam, "lam")
         if lam_label is None:
             lam_label = lam.get_label()
         R_id, surf_type = self.get_R_id(lam=lam)
@@ -154,15 +153,15 @@ class VentilationCirc(Hole):
         return surf_list
 
     # Inlined from Methods.Slot.VentilationCirc.check
-    def check(self, lam: Lamination | None = None) -> None:
+    def check(self, *, lam: Lamination) -> None:
         """Make sure that the ventilation parameters are correctly set
 
         Parameters
         ----------
         self : VentilationCirc
             A VentilationCirc object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -187,7 +186,7 @@ class VentilationCirc(Hole):
             raise VentilationCircInstanceError("Alpha0 must be a float ot int")
 
     # Inlined from Methods.Slot.VentilationCirc.comp_radius
-    def comp_radius(self, lam: Lamination | None = None):
+    def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the two circle that contains all the ventilation
         ducts
 
@@ -195,8 +194,8 @@ class VentilationCirc(Hole):
         ----------
         self : VentilationCirc
             A VentilationCirc object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -213,15 +212,15 @@ class VentilationCirc(Hole):
         return (Rmin, Rmax)
 
     # Inlined from Methods.Slot.VentilationCirc.comp_surface
-    def comp_surface(self, lam: Lamination | None = None):
+    def comp_surface(self, *, lam: Lamination):
         """Compute the surface of all the axial ventilation ducts
 
         Parameters
         ----------
         self : VentilationCirc
             A VentilationCirc object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -304,7 +303,7 @@ class VentilationCirc(Hole):
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
 
         Returns
         -------
@@ -317,7 +316,6 @@ class VentilationCirc(Hole):
             Default lamination used for the schematics
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:

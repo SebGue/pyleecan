@@ -10,7 +10,6 @@ from pydantic import Field
 
 from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.electrical.elec_lut_dq import ElecLUTdq
 from pyleecan.import_data.import_data import ImportData
 from pyleecan.import_data.import_matrix import ImportMatrix
@@ -52,22 +51,18 @@ class InputCurrent(InputVoltage):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.InputCurrent.gen_input
-    def gen_input(
-        self, simu: Simulation | None = None, output: Output | None = None
-    ) -> None:
+    def gen_input(self, *, simu: Simulation, output: Output) -> None:
         """Generate the input for the magnetic module (electrical output)
 
         Parameters
         ----------
         self : InputCurrent
             An InputCurrent object
-        simu : Simulation, optional
-            Simulation holding the input (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        simu : Simulation
+            Simulation holding the input
+        output : Output
+            Output of the simulation
         """
-        simu = container_or_parent(self, simu, "simu")
-        output = container_or_parent(self, output, "output", depth=2)
 
         # Call InputVoltage.gen_input()
         InputVoltage.gen_input(self, simu=simu, output=output)

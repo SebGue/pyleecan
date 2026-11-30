@@ -9,7 +9,6 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.parents import container_or_parent
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc2 import Arc2
 from pyleecan.geometry.segment import Segment
@@ -44,11 +43,7 @@ class FrameBar(Frame):
 
     # Inlined from Methods.Machine.FrameBar.build_geometry
     def build_geometry(
-        self,
-        sym: int = 1,
-        alpha: float = 0,
-        delta: complex = 0,
-        machine: Machine | None = None,
+        self, sym: int = 1, alpha: float = 0, delta: complex = 0, *, machine: Machine
     ) -> list:
         """Build the geometry of the Frame with structural Bars
 
@@ -62,7 +57,7 @@ class FrameBar(Frame):
             Angle for rotation [rad]
         delta : complex
             Complex value for translation
-        machine : Machine, optional
+        machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
@@ -73,7 +68,7 @@ class FrameBar(Frame):
         """
 
         # Build Frame Geometry
-        surf_list_frame = Frame.build_geometry(self, sym, alpha, delta)
+        surf_list_frame = Frame.build_geometry(self, sym, alpha, delta, machine=machine)
         # Build Bar Geometry
         surf_list_bar = self.build_geometry_bar(sym, alpha, delta, machine=machine)
 
@@ -82,11 +77,7 @@ class FrameBar(Frame):
 
     # Inlined from Methods.Machine.FrameBar.build_geometry_bar
     def build_geometry_bar(
-        self,
-        sym: int = 1,
-        alpha: float = 0,
-        delta: complex = 0,
-        machine: Machine | None = None,
+        self, sym: int = 1, alpha: float = 0, delta: complex = 0, *, machine: Machine
     ) -> list:
         """Build the geometry of the structural bars
 
@@ -100,8 +91,8 @@ class FrameBar(Frame):
             Angle for rotation [rad]
         delta : complex
             Complex value for translation
-        machine : Machine, optional
-            Machine holding the frame (default: the parent)
+        machine : Machine
+            Machine holding the frame
 
         Returns
         -------
@@ -109,7 +100,6 @@ class FrameBar(Frame):
             list of surface
 
         """
-        machine = container_or_parent(self, machine, "machine")
         surf_list = []
         h_gap = self.comp_height_gap(machine=machine)
         if h_gap > 0:
@@ -163,15 +153,15 @@ class FrameBar(Frame):
         return surf_list
 
     # Inlined from Methods.Machine.FrameBar.comp_height_gap
-    def comp_height_gap(self, machine: Machine | None = None) -> float:
+    def comp_height_gap(self, *, machine: Machine) -> float:
         """Computation of the Height of the gap between the Frame and Outer Lamination
 
         Parameters
         ----------
         self : FrameBar
             A FrameBar object
-        machine : Machine, optional
-            Machine holding the frame (default: the parent)
+        machine : Machine
+            Machine holding the frame
 
         Returns
         -------
@@ -179,20 +169,19 @@ class FrameBar(Frame):
             Height of the Gap [m]
 
         """
-        machine = container_or_parent(self, machine, "machine")
         lam_outer = machine.get_lam_list()[-1]
 
         return self.Rint - lam_outer.Rext
 
     # Inlined from Methods.Machine.FrameBar.comp_surface
-    def comp_surface(self, machine: Machine | None = None) -> float:
+    def comp_surface(self, *, machine: Machine) -> float:
         """Compute the surface of the Frame including the structural bars
 
         Parameters
         ----------
         self : FrameBar
             A FrameBar object
-        machine : Machine, optional
+        machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
@@ -213,14 +202,14 @@ class FrameBar(Frame):
         return S_outer + S_bar
 
     # Inlined from Methods.Machine.FrameBar.comp_surface_bar
-    def comp_surface_bar(self, machine: Machine | None = None) -> float:
+    def comp_surface_bar(self, *, machine: Machine) -> float:
         """Compute the surface of the structural Bars
 
         Parameters
         ----------
         self : FrameBar
             A FrameBar object
-        machine : Machine, optional
+        machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
@@ -245,14 +234,14 @@ class FrameBar(Frame):
         return Sbar
 
     # Inlined from Methods.Machine.FrameBar.comp_surface_gap
-    def comp_surface_gap(self, machine: Machine | None = None) -> float:
+    def comp_surface_gap(self, *, machine: Machine) -> float:
         """Compute the surface of the Gap between the Frame and outer Lamination
 
         Parameters
         ----------
         self : FrameBar
             A FrameBar object
-        machine : Machine, optional
+        machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns

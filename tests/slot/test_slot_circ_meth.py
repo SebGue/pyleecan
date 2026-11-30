@@ -256,7 +256,7 @@ class Test_SlotCirc_meth(object):
         assert result == 0
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_surface_opening(test_obj.slot, Ndisc=400)
+        b = Slot.comp_surface_opening(test_obj.slot, Ndisc=400, lam=test_obj)
         assert b == 0
 
     @pytest.mark.parametrize("test_dict", slotCirc_test)

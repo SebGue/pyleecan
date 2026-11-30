@@ -1,19 +1,13 @@
-"""Logger of the pyleecan objects without the parent chain (PLAN.md Step 9).
+"""Logger of the pyleecan objects.
 
-The legacy ``get_logger`` walks the parents of an object up to one with a
-``logger_name`` (the simulation and its models get per-simulation logger names
-from ``Simulation.init_logger``, with the per-simulation log file). Here:
+``Simulation.init_logger`` gives logger names to the simulation, its models and its
+output (with a log file per simulation). The logger of an object is:
 
-1. the object's own ``logger_name`` (set by ``init_logger`` on the simulation,
-   its models and the output);
-2. else the simulation being run: ``Simulation.run`` sets the logger context
-   (``logger_context(simulation)``), the name is read when the logger is
-   requested (after ``init_logger``), nested simulations get their own context;
-3. else the parents (legacy layer of Phase 1, removed with the parent links);
-4. else the default logger.
-
-Shared by the class backends: methods and functions call
-``get_logger(obj)`` (generator pass, ``modernize.redirect_get_logger``).
+1. its own ``logger_name``;
+2. else the one of the simulation being run: ``Simulation.run`` sets the logger context
+   (``logger_context(simulation)``), the name is read when the logger is requested,
+   nested simulations get their own context;
+3. else the default logger.
 """
 
 from contextlib import contextmanager
@@ -49,13 +43,6 @@ def get_logger(obj=None) -> Logger:
         context = _CONTEXT.get()
         if context is not None:
             name = _logger_name(context)
-    if name is None:  # Legacy layer: the parents (Phase 1)
-        parent = getattr(obj, "parent", None)
-        visited = set()
-        while parent is not None and id(parent) not in visited and name is None:
-            visited.add(id(parent))
-            name = _logger_name(parent)
-            parent = getattr(parent, "parent", None)
     return getLogger(name if name is not None else DEFAULT_LOG_NAME)
 
 

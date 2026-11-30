@@ -5,9 +5,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
 
-from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.electrical.electrical import Electrical
 from pyleecan.force.force import Force
 from pyleecan.loss.loss import Loss
@@ -56,22 +54,19 @@ class Simu1(Simulation):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.Simu1.run_single
-    def run_single(self, output: Output | None = None) -> None:
+    def run_single(self, *, output: Output) -> None:
         """Run the simulation
 
         Parameters
         ----------
         self : Simu1
             A Simu1 object
-        output : Output, optional
-            Output of the simulation (default: the parent)
+        output : Output
+            Output of the simulation
 
         """
-        output = container_or_parent(self, output, "output")
         logger = get_logger(self)
 
-        if output is None:
-            raise InputError("ERROR: Simulation object must be inside an Output object")
         output.geo = self.machine.comp_output_geo()
 
         # Init the input of the first module

@@ -10,7 +10,6 @@ from pydantic import Field
 
 from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.import_data.import_gen_pwm import ImportGenPWM
 from pyleecan.output.out_elec import OutElec
 from pyleecan.simulation.input import (
@@ -78,22 +77,18 @@ class InputVoltage(Input):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.InputVoltage.gen_input
-    def gen_input(
-        self, simu: Simulation | None = None, output: Output | None = None
-    ) -> None:
+    def gen_input(self, *, simu: Simulation, output: Output) -> None:
         """Generate the input for the electrical module (electrical output filled with voltage)
 
         Parameters
         ----------
         self : InputVoltage
             An InputVoltage object
-        simu : Simulation, optional
-            Simulation holding the input (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        simu : Simulation
+            Simulation holding the input
+        output : Output
+            Output of the simulation
         """
-        simu = container_or_parent(self, simu, "simu")
-        output = container_or_parent(self, output, "output", depth=2)
 
         # Get the simulation
         if not isinstance(simu, Simulation):
@@ -102,8 +97,6 @@ class InputVoltage(Input):
             )
 
         # Get output
-        if output is None:
-            raise InputError("Simulation object should be inside an Output object")
 
         logger = get_logger(self)
 

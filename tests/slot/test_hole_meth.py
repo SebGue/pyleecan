@@ -4,7 +4,6 @@ import sys
 
 from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.machine.lam_hole import LamHole
-from pyleecan._core.errors import ParentMissingError
 
 import pytest
 
@@ -32,7 +31,7 @@ class TestHole(object):
     def test_get_is_stator(self, setup):
         """Check that the get_is_stator function can raise an error"""
 
-        with pytest.raises(ParentMissingError) as context:
+        with pytest.raises(TypeError, match="'lam'"):
             setup.get_is_stator()
 
         test_obj = LamHole(is_internal=True, Rext=0.075)
@@ -42,7 +41,7 @@ class TestHole(object):
     def test_get_Rbo(self, setup):
         """Check that the get_rbo function can raise an error"""
 
-        with pytest.raises(ParentMissingError) as context:
+        with pytest.raises(TypeError, match="'lam'"):
             setup.get_Rbo()
 
         test_obj = LamHole(is_internal=True, Rext=0.075)

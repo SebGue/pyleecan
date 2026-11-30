@@ -7,10 +7,9 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
-from pyleecan._core.errors import FieldMissingError, InputError
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_freq import DataFreq
 from pyleecan.scidatatool.vector_field import VectorField
@@ -247,23 +246,14 @@ class Force(LegacyModel):
         return axes_dict
 
     # Inlined from Methods.Simulation.Force.run
-    def run(self, output: Output | None = None) -> None:
+    def run(self, *, output: Output) -> None:
         """Run the Force module
 
         Parameters
         ----------
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        output : Output
+            Output of the simulation
         """
-        output = container_or_parent(self, output, "output", depth=2)
-        if output is None and container_or_parent(self, None, "simu") is None:
-            raise InputError(
-                "ERROR: The Force object must be in a Simulation object to run"
-            )
-        if output is None:
-            raise InputError(
-                "ERROR: The Force object must be in an Output object to run"
-            )
 
         get_logger(self).info("Starting Force module")
 

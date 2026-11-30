@@ -13,7 +13,6 @@ from pydantic import Field
 
 from pyleecan._core.errors import PlotError, XOutputError
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.definitions import config_dict
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.output.output import Output
@@ -535,10 +534,9 @@ class XOutput(Output):
         save_path : str
             full path of the png file where the figure is saved if save_path is not None
         solver : OptiSolver, optional
-            Solver holding the XOutput (default: the parent)
+            Solver holding the XOutput
         """
 
-        solver = container_or_parent(self, solver, "solver")
         return solver.plot_pareto(
             x_symbol,
             y_symbol,

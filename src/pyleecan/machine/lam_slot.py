@@ -77,7 +77,7 @@ class LamSlot(Lamination):
         """
 
     # Inlined from Methods.Machine.LamSlot.comp_angle_d_axis
-    def comp_angle_d_axis(self, machine: Machine | None = None) -> float:
+    def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
         By convention the first magnet is +
@@ -86,8 +86,8 @@ class LamSlot(Lamination):
         ----------
         self : LamSlot
             A LamSlot object
-        machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+        machine : Machine
+            Machine holding the lamination
 
         Returns
         -------
@@ -268,7 +268,7 @@ class LamSlot(Lamination):
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------
@@ -411,7 +411,7 @@ class LamSlot(Lamination):
         is_winding_connection : bool
             True to display winding connections (not used)
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------

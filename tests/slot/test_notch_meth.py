@@ -5,7 +5,6 @@ import sys
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.notch_even_dist import NotchEvenDist
-from pyleecan._core.errors import ParentMissingError
 
 import pytest
 
@@ -20,10 +19,7 @@ class TestNotch(object):
         return NotchEvenDist(notch_shape=slot_r, alpha=0)
 
     def test_is_outwards(self, setup):
-        """Check that the is_outwards function can raise an error"""
-
-        with pytest.raises(ParentMissingError) as context:
-            setup.is_outwards()
+        """The shape of a notch is given the lamination of the notch"""
 
         test_obj = LamSlotWind(
             Rint=0.2,
@@ -35,13 +31,10 @@ class TestNotch(object):
             Wrvd=0.05,
         )
         test_obj.notch = [setup]
-        assert test_obj.slot.is_outwards(lam=test_obj) == False
+        assert setup.notch_shape.is_outwards(lam=test_obj) == False
 
     def test_get_Rbo(self, setup):
-        """Check that the get_rbo function can raise an error"""
-
-        with pytest.raises(ParentMissingError) as context:
-            setup.get_Rbo()
+        """The shape of a notch is given the lamination of the notch"""
 
         test_obj = LamSlotWind(
             Rint=0.2,
@@ -53,4 +46,4 @@ class TestNotch(object):
             Wrvd=0.05,
         )
         test_obj.notch = [setup]
-        assert test_obj.notch[0].get_Rbo(lam=test_obj) == 0.5
+        assert test_obj.notch[0].notch_shape.get_Rbo(lam=test_obj) == 0.5

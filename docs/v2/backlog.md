@@ -2687,6 +2687,33 @@ do not block the other Phase 2 increments.
             (`test_opti_varopti`);
       - [ ] Bayes tests: `Option random_state has not been declared` (vendored smoot and
             installed smt version).
+- [x] (2026-11-30) Step 5, parent fallbacks: `container_or_parent`, `ancestor_with`,
+      `get_machine_from_parent` and `_core/parents.py` deleted. Rule: a container is a
+      required keyword-only argument of every class of a family (`Slot`, `Hole`,
+      `Winding`, `LossModel`...) when a method of the family always needs it (about 730
+      methods); it stays optional when the need depends on the other arguments or fields
+      (winding methods when `Zs` or `p` is given, labels, `plot_schematics`, conductors,
+      `Simulation.run`, `VarLoad.set_OP_array`). Checked by `tests/repository/test_containers.py`.
+      `Notch` is no container of its shape any more: its `get_Rbo`, `get_Ryoke`,
+      `get_label`, `is_outwards` are deleted.
+      Bugs found (calls reading the parents in v1, broken since the links were removed):
+      - [x] `Loss.run` gave no output to `comp_all_losses`, `ElecLUTdq.run` to
+            `solve_power` / `solve_MTPA`, `InputFlux` to `OutMag.store`;
+      - [x] `ElecLUTdq.comp_LUTdq` used the machine and speed of `LUT_simu` instead of
+            those of the simulation; `VarLoadVoltage` had no simulation for its inputs;
+      - [x] containers not given: `StructElmer.gen_case`, `FrameBar.build_geometry`,
+            `Bore.merge_slot`, `LamSlotMultiWind.comp_mmf_dir` / `comp_mmf_unit`, magnet
+            losses of a `HoleUD`;
+      - [x] `OPslip.get_felec` needed `p` with `felec` given and `N0` None;
+      - [ ] `MachineSIPMSM.check` read `w_slot` and `Hscr` (do not exist, also in v1):
+            replaced by the mechanical radius, but `Machine.check` never ran, see below;
+      - [ ] `Machine.check`: infinite recursion for most machines, `shaft.Drsh` without
+            shaft (`super(type(self), self)`, also in v1);
+      - [ ] `EEC_LSRPM.comp_parameters`: unfinished in v1 (`self.N0`, `comp_fluxlinkage`
+            of the magnetic model): finish or delete;
+      - [ ] `EEC.comp_fluxlinkage`: its simulation took the result path of the simulation
+            of the machine; to give as an argument if needed;
+      - [ ] tutorials: containers to give (`07_tuto_loss`, `tuto_efficiency_map`: Step 9).
 - [x] (2026-11-30) Errors of the v1 imports: `_core/v1_imports.py`, last finder of
       `sys.meta_path` (asked only when a pyleecan import fails); the v1 packages are
       empty modules, so `import pyleecan.Classes` alone passes, anything imported

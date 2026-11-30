@@ -75,7 +75,7 @@ def test_LUTdq_grid_vect(is_load=True):
         LUT_grid = out.simu.elec.LUT_enforced
 
         simu.elec.is_grid_dq = False
-        LUT_vect = simu.elec.comp_LUTdq()
+        LUT_vect = simu.elec.comp_LUTdq(simu=simu)
 
     # Get Id_min, Id_max, Iq_min, Iq_max from OP_matrix
     OP_matrix = LUT_grid.get_OP_array("N0", "Id", "Iq")

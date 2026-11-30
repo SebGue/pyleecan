@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, ClassVar
 from pydantic import Field
 
 from pyleecan._core.errors import InputError
-from pyleecan._core.parents import container_or_parent
 from pyleecan.import_data.import_vector_field import ImportVectorField
 from pyleecan.output.out_force import OutForce
 from pyleecan.simulation.input import Input
@@ -37,25 +36,18 @@ class InputForce(Input):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.InputForce.gen_input
-    def gen_input(
-        self, simu: Simulation | None = None, output: Output | None = None
-    ) -> None:
+    def gen_input(self, *, simu: Simulation, output: Output) -> None:
         """Generate the input for the structural module (skip force computation)
 
         Parameters
         ----------
         self : InputForce
             An InputForce object
-        simu : Simulation, optional
-            Simulation holding the input (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        simu : Simulation
+            Simulation holding the input
+        output : Output
+            Output of the simulation
         """
-        simu = container_or_parent(self, simu, "simu")
-        output = container_or_parent(self, output, "output", depth=2)
-
-        if output is None:
-            raise InputError("The Simulation object must be in an Output object to run")
 
         if self.AGSF is None and self.AGSF_enforced is None:
             raise InputError("Input AGSF are missing")

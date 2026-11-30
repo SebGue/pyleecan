@@ -17,7 +17,6 @@ from pyleecan.slot.slot import Slot
 if TYPE_CHECKING:
     from pyleecan.geometry.surface import Surface
     from pyleecan.machine.lamination import Lamination
-    from pyleecan.machine.notch import Notch
 
 
 class SlotDC(Slot):
@@ -74,15 +73,15 @@ class SlotDC(Slot):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.SlotDC._comp_point_coordinate
-    def _comp_point_coordinate(self, lam: Lamination | Notch | None = None) -> list:
+    def _comp_point_coordinate(self, *, lam: Lamination) -> list:
         """Compute the point coordinates needed to plot the Slot.
 
         Parameters
         ----------
         self : SlotDC
             A SlotDC object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -139,7 +138,7 @@ class SlotDC(Slot):
         return [Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, Z9, Z10, Z11, Z12, Zc1, Zc2, Zc3]
 
     # Inlined from Methods.Slot.SlotDC.build_geometry
-    def build_geometry(self, lam: Lamination | Notch | None = None) -> list:
+    def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
         the list
@@ -148,8 +147,8 @@ class SlotDC(Slot):
         ----------
         self : SlotDC
             A SlotDC object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -215,15 +214,15 @@ class SlotDC(Slot):
         return curve_list
 
     # Inlined from Methods.Slot.SlotDC.check
-    def check(self, lam: Lamination | Notch | None = None) -> None:
+    def check(self, *, lam: Lamination) -> None:
         """Check that the SlotDC object is correct
 
         Parameters
         ----------
         self : SlotDC
             A SlotDC object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination, optional
+            Lamination holding the slot
 
         Returns
         -------
@@ -239,15 +238,15 @@ class SlotDC(Slot):
             raise SlotCheckError("Slot 17 must have D1/2 + D2/2 < H2")
 
     # Inlined from Methods.Slot.SlotDC.comp_angle_opening
-    def comp_angle_opening(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
         Parameters
         ----------
         self : SlotDC
             A SlotDC object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -261,7 +260,7 @@ class SlotDC(Slot):
         return float(2 * np.arcsin(self.W1 / (2 * Rbo)))
 
     # Inlined from Methods.Slot.SlotDC.comp_height
-    def comp_height(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_height(self, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the top of the Slot is an Arc
 
@@ -269,8 +268,8 @@ class SlotDC(Slot):
         ----------
         self : SlotDC
             A SlotDC object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -292,15 +291,15 @@ class SlotDC(Slot):
             return H + Harc
 
     # Inlined from Methods.Slot.SlotDC.comp_height_active
-    def comp_height_active(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_height_active(self, *, lam: Lamination) -> float:
         """Compute the height of the winding area
 
         Parameters
         ----------
         self : SlotDC
             A SlotDC object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -317,7 +316,7 @@ class SlotDC(Slot):
         )
 
     # Inlined from Methods.Slot.SlotDC.comp_surface
-    def comp_surface(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_surface(self, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the top of the Slot is an Arc
 
@@ -325,8 +324,8 @@ class SlotDC(Slot):
         ----------
         self : SlotDC
             A SlotDC object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -368,15 +367,15 @@ class SlotDC(Slot):
             return Swind + S6 + Sarc
 
     # Inlined from Methods.Slot.SlotDC.comp_surface_active
-    def comp_surface_active(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_surface_active(self, *, lam: Lamination) -> float:
         """Compute the Slot inner surface for winding (by analytical computation)
 
         Parameters
         ----------
         self : SlotDC
             A SlotDC object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -430,8 +429,9 @@ class SlotDC(Slot):
         self,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | Notch | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> Surface:
         """Return the full winding surface
 
@@ -443,8 +443,8 @@ class SlotDC(Slot):
             float number for rotation (Default value = 0) [rad]
         delta : complex
             complex number for translation (Default value = 0)
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)

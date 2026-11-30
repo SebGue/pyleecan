@@ -125,7 +125,9 @@ def test_EEC_PMSM_sync_rel(nb_worker=int(0.5 * cpu_count())):
     Tem_sync = zeros(N_simu)
     Tem_rel = zeros(N_simu)
     for ii, out_ii in enumerate(out.output_list):
-        Tem_sync[ii], Tem_rel[ii] = out_ii.elec.eec.comp_torque_sync_rel()
+        Tem_sync[ii], Tem_rel[ii] = out_ii.elec.eec.comp_torque_sync_rel(
+            machine=out_ii.simu.machine
+        )
 
     Tem2 = Tem_sync + Tem_rel
     assert_almost_equal(Tem_eec - Tem2, 0, decimal=12)

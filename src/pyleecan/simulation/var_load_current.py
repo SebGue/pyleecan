@@ -6,7 +6,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, ClassVar
 
 from pyleecan._core.functions import SourceFunction
-from pyleecan._core.parents import ancestor_with, container_or_parent
 from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 from pyleecan.simulation.simulation import Simulation
@@ -81,7 +80,7 @@ class VarLoadCurrent(VarLoad):
 
     # Inlined from Methods.Simulation.VarLoadCurrent.get_elec_datakeeper
     def get_elec_datakeeper(
-        self, symbol_list: list, is_multi: bool = False, simu: Simulation | None = None
+        self, symbol_list: list, is_multi: bool = False, *, simu: Simulation
     ) -> list:
         """
         Generate DataKeepers to store by default results from electric module
@@ -93,9 +92,8 @@ class VarLoadCurrent(VarLoad):
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
             True for multi-simulation of multi-simulation
-        simu : Simulation, optional
-            Simulation of the object (default: the parent, or its parent for a
-            multi-simulation of multi-simulation)
+        simu : Simulation
+            Simulation of the object
         Returns
         -------
         dk_list: list
@@ -103,7 +101,6 @@ class VarLoadCurrent(VarLoad):
         """
 
         # The simulation: the parent, or the grandparent (VarSimu in a VarSimu)
-        simu = ancestor_with(self, "machine", simu, "simu")
         dk_dict = self.get_elec_datakeeper_dict()
         dk_list = []
 
@@ -125,17 +122,16 @@ class VarLoadCurrent(VarLoad):
         return dk_list
 
     # Inlined from Methods.Simulation.VarLoadCurrent.get_input_list
-    def get_input_list(self, simu: Simulation | None = None):
+    def get_input_list(self, *, simu: Simulation):
         """Return a list of InputCurrent to set the Operating point
 
         Parameters
         ----------
         self : VarLoadCurrent
             A VarLoadCurrent object
-        simu : Simulation, optional
-            Simulation holding the object (default: the parent)
+        simu : Simulation
+            Simulation holding the object
         """
-        simu = container_or_parent(self, simu, "simu")
 
         # Check that the object has the correct type
         assert isinstance(simu, Simulation)

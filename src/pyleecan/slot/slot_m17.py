@@ -9,7 +9,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from pyleecan._core.errors import ParentMissingError, SlotCheckError
-from pyleecan._core.parents import container_or_parent
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
@@ -31,7 +30,6 @@ if TYPE_CHECKING:
     from pyleecan.geometry.line import Line
     from pyleecan.geometry.surface import Surface
     from pyleecan.machine.lamination import Lamination
-    from pyleecan.machine.notch import Notch
 
 
 class SlotM17(Slot):
@@ -47,7 +45,7 @@ class SlotM17(Slot):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.SlotM17.build_geometry
-    def build_geometry(self, lam: Lamination | Notch | None = None) -> list:
+    def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
         the list
@@ -56,8 +54,8 @@ class SlotM17(Slot):
         ----------
         self : SlotM17
             A SlotM17 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -69,7 +67,7 @@ class SlotM17(Slot):
         return []
 
     # Inlined from Methods.Slot.SlotM17.check
-    def check(self, lam: Lamination | None = None) -> None:
+    def check(self, *, lam: Lamination) -> None:
         """Check that the SlotM17 object is correct
 
         Parameters
@@ -77,30 +75,27 @@ class SlotM17(Slot):
         self : SlotM17
             A SlotM17 object
         lam : Lamination
-            Lamination of the slot (default: the parent of the slot)
+            Lamination of the slot
 
         Returns
         -------
         None
         """
-        lam = container_or_parent(self, lam, "lam")
-        if lam is None:
-            raise SlotCheckError("SlotM17 must be inside a lamination")
         if self.Zs != 2:
             raise SlotCheckError("SlotM17 must have p=1")
         if not lam.is_internal:
             raise SlotCheckError("SlotM17 must be inside an internal lamination")
 
     # Inlined from Methods.Slot.SlotM17.comp_angle_opening
-    def comp_angle_opening(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
         Parameters
         ----------
         self : SlotM17
             A SlotM17 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -112,7 +107,7 @@ class SlotM17(Slot):
         return np.pi
 
     # Inlined from Methods.Slot.SlotM17.comp_height
-    def comp_height(self, lam: Lamination | None = None) -> float:
+    def comp_height(self, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
 
@@ -121,7 +116,7 @@ class SlotM17(Slot):
         self : SlotM17
             A SlotM17 object
         lam : Lamination
-            Lamination of the slot (default: the parent of the slot)
+            Lamination of the slot
 
         Returns
         -------
@@ -129,20 +124,19 @@ class SlotM17(Slot):
             Height of the slot [m]
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
         return lam.Rext - lam.Rint
 
     # Inlined from Methods.Slot.SlotM17.comp_height_active
-    def comp_height_active(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_height_active(self, *, lam: Lamination) -> float:
         """Compute the height of the active area
 
         Parameters
         ----------
         self : SlotM17
             A SlotM17 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -150,12 +144,11 @@ class SlotM17(Slot):
             Height of the active area [m]
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
         return lam.Rext - lam.Rint
 
     # Inlined from Methods.Slot.SlotM17.comp_surface
-    def comp_surface(self, lam: Lamination | None = None) -> float:
+    def comp_surface(self, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -164,7 +157,7 @@ class SlotM17(Slot):
         self : SlotM17
             A SlotM17 object
         lam : Lamination
-            Lamination of the slot (default: the parent of the slot)
+            Lamination of the slot
 
         Returns
         -------
@@ -172,12 +165,11 @@ class SlotM17(Slot):
             Slot total surface [m**2]
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
         return np.pi / 2 * (lam.Rext**2 - lam.Rint**2)
 
     # Inlined from Methods.Slot.SlotM17.comp_surface_active
-    def comp_surface_active(self, lam: Lamination | None = None) -> float:
+    def comp_surface_active(self, *, lam: Lamination) -> float:
         """Compute the Slot inner active surface (by analytical computation)
 
         Parameters
@@ -185,7 +177,7 @@ class SlotM17(Slot):
         self : SlotM17
             A SlotM17 object
         lam : Lamination
-            Lamination of the slot (default: the parent of the slot)
+            Lamination of the slot
 
         Returns
         -------
@@ -193,7 +185,6 @@ class SlotM17(Slot):
             Slot inner active surface [m**2]
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
         return np.pi / 2 * (lam.Rext**2 - lam.Rint**2)
 
@@ -202,8 +193,9 @@ class SlotM17(Slot):
         self,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | Notch | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> Surface:
         """Return the full active surface
 
@@ -215,8 +207,8 @@ class SlotM17(Slot):
             float number for rotation (Default value = 0) [rad]
         delta : complex
             complex number for translation (Default value = 0)
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -226,7 +218,6 @@ class SlotM17(Slot):
         surf_act: Surface
             Surface corresponding to the Active Area
         """
-        lam = container_or_parent(self, lam, "lam")
 
         self.check(lam=lam)
         # get the name of the lamination
@@ -268,15 +259,15 @@ class SlotM17(Slot):
         return surface
 
     # Inlined from Methods.Slot.SlotM17.is_airgap_active
-    def is_airgap_active(self, lam: Lamination | Notch | None = None) -> bool:
+    def is_airgap_active(self, *, lam: Lamination) -> bool:
         """Return True if a part or the full active surface is in the airgap
 
         Parameters
         ----------
         self : SlotM17
             A SlotM17 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -347,7 +338,7 @@ class SlotM17(Slot):
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
         lam : Lamination
-            Lamination of the slot (default: the parent of the slot)
+            Lamination of the slot
 
         Returns
         -------
@@ -359,7 +350,6 @@ class SlotM17(Slot):
         lam : LamSlot
             Default lamination used for the schematics
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:

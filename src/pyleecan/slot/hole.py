@@ -11,7 +11,6 @@ from pydantic import Field
 
 from pyleecan._core.errors import MagnetIndexError, ParentMissingError
 from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.parents import container_or_parent
 from pyleecan.definitions import config_dict
 from pyleecan.material.material import Material
 from pyleecan.utils.init_fig import init_fig
@@ -69,15 +68,15 @@ class Hole(LegacyModel):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.Hole.comp_height
-    def comp_height(self, lam: Lamination | None = None) -> float:
+    def comp_height(self, *, lam: Lamination) -> float:
         """Compute the height of the Hole (Rmax-Rmin)
 
         Parameters
         ----------
         self : Hole
             A Hole object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -90,9 +89,7 @@ class Hole(LegacyModel):
         return Rmax - Rmin
 
     # Inlined from Methods.Slot.Hole.comp_magnetization_dict
-    def comp_magnetization_dict(
-        self, is_north=True, lam: Lamination | None = None
-    ) -> dict:
+    def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
         Mangetization angle with Hole centered on Ox axis
 
@@ -102,8 +99,8 @@ class Hole(LegacyModel):
             a Hole object
         is_north: True
             True: comp north magnetization, else add pi [rad]
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -121,15 +118,15 @@ class Hole(LegacyModel):
             return {}
 
     # Inlined from Methods.Slot.Hole.comp_radius
-    def comp_radius(self, lam: Lamination | None = None):
+    def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the min and max circle that contains the hole
 
         Parameters
         ----------
         self : Hole
             A Hole object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -139,7 +136,7 @@ class Hole(LegacyModel):
         """
 
         surf_list = self.build_geometry(
-            lam=lam, lam_label=None if lam is None else lam.get_label(is_add_id=False)
+            lam=lam, lam_label=lam.get_label(is_add_id=False)
         )
         point_list = []
         for surf in surf_list:
@@ -152,15 +149,15 @@ class Hole(LegacyModel):
         return (Rmin, Rmax)
 
     # Inlined from Methods.Slot.Hole.comp_surface
-    def comp_surface(self, lam: Lamination | None = None) -> float:
+    def comp_surface(self, *, lam: Lamination) -> float:
         """Compute the Hole total surface (by numerical computation).
 
         Parameters
         ----------
         self : Hole
             A Hole object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -170,7 +167,7 @@ class Hole(LegacyModel):
         """
 
         surf_list = self.build_geometry(
-            lam=lam, lam_label=None if lam is None else lam.get_label(is_add_id=False)
+            lam=lam, lam_label=lam.get_label(is_add_id=False)
         )
         S = 0
         for surf in surf_list:
@@ -179,15 +176,13 @@ class Hole(LegacyModel):
         return S
 
     # Inlined from Methods.Slot.Hole.convert_to_UD
-    def convert_to_UD(
-        self, lam: Lamination | None = None, lam_label: str | None = None
-    ):
+    def convert_to_UD(self, lam_label: str | None = None, *, lam: Lamination):
         """Convert the hole to HoleUD
 
         Parameters
         ----------
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -208,7 +203,7 @@ class Hole(LegacyModel):
         )
 
     # Inlined from Methods.Slot.Hole.get_is_stator
-    def get_is_stator(self, lam: Lamination | None = None) -> bool:
+    def get_is_stator(self, *, lam: Lamination) -> bool:
         """Return True if the parent lamination is stator and False if is a rotor
 
         Parameters
@@ -216,19 +211,15 @@ class Hole(LegacyModel):
         self : Hole
             A Hole object
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
 
         Returns
         -------
         is_stator: bool
             True if the Lamination is a stator and False if not
         """
-        lam = container_or_parent(self, lam, "lam")
 
-        if lam is not None:
-            return lam.is_stator
-        else:
-            raise ParentMissingError("Error: The hole is not inside a Lamination")
+        return lam.is_stator
 
     # Inlined from Methods.Slot.Hole.get_magnet_by_id
     def get_magnet_by_id(self, index: int) -> Magnet:
@@ -292,7 +283,7 @@ class Hole(LegacyModel):
         self : Hole
             A Hole object
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
 
         Returns
         -------
@@ -301,7 +292,6 @@ class Hole(LegacyModel):
         surf_type : str
             Label to use for the surface type (HoleV or Vent)
         """
-        lam = container_or_parent(self, lam, "lam")
 
         if lam is None:  # Compatibility For plotting
             return (0, HOLEV_LAB)
@@ -313,7 +303,7 @@ class Hole(LegacyModel):
             raise Exception("Error, impossible to get Hole R-id")
 
     # Inlined from Methods.Slot.Hole.get_Rbo
-    def get_Rbo(self, lam: Lamination | None = None) -> float:
+    def get_Rbo(self, *, lam: Lamination) -> float:
         """Return the parent lamination bore radius
 
         Parameters
@@ -321,7 +311,7 @@ class Hole(LegacyModel):
         self : Hole
             A Hole object
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
 
         Returns
         -------
@@ -329,15 +319,11 @@ class Hole(LegacyModel):
             The parent lamination bore radius [m]
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
-        if lam is not None:
-            return lam.get_Rbo()
-        else:
-            raise ParentMissingError("Error: The hole is not inside a Lamination")
+        return lam.get_Rbo()
 
     # Inlined from Methods.Slot.Hole.get_Rext
-    def get_Rext(self, lam: Lamination | None = None) -> float:
+    def get_Rext(self, *, lam: Lamination) -> float:
         """Return the parent lamination exterior radius
 
         Parameters
@@ -345,7 +331,7 @@ class Hole(LegacyModel):
         self : Hole
             A Hole object
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
 
         Returns
         -------
@@ -353,12 +339,8 @@ class Hole(LegacyModel):
             The parent lamination exterior radius [m]
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
-        if lam is not None:
-            return lam.Rext
-        else:
-            raise ParentMissingError("Error: The hole is not inside a Lamination")
+        return lam.Rext
 
     # Inlined from Methods.Slot.Hole.has_magnet
     def has_magnet(self) -> bool:
@@ -389,8 +371,9 @@ class Hole(LegacyModel):
         is_add_ref: bool = False,
         is_show_fig: bool = True,
         is_all_hole: bool = False,
-        lam: Lamination | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> tuple[Figure, Axes]:
         """Plot the Hole in a matplotlib fig
 
@@ -411,8 +394,8 @@ class Hole(LegacyModel):
             True to add the reference points of the surfaces
         is_all_hole : bool
             True to plot the Zh holes
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)

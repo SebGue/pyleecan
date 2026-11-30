@@ -15,7 +15,6 @@ from pyleecan._core.errors import (
     ParentMissingError,
     S54_NoneError,
 )
-from pyleecan._core.parents import container_or_parent
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc3 import Arc3
@@ -77,15 +76,15 @@ class HoleM54(Hole):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.HoleM54._comp_point_coordinate
-    def _comp_point_coordinate(self, lam: Lamination | None = None) -> dict:
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
         Parameters
         ----------
         self : HoleM54
             A HoleM54 object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -119,8 +118,9 @@ class HoleM54(Hole):
         alpha: float = 0,
         delta: complex = 0,
         is_simplified: bool = False,
-        lam: Lamination | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> list:
         """Compute the curve (Arc) needed to plot the Hole.
         The ending point of a curve is the starting point of the next curve in the
@@ -137,7 +137,7 @@ class HoleM54(Hole):
         is_simplified : bool
            True to avoid line superposition
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -148,7 +148,6 @@ class HoleM54(Hole):
             List of Air Surface on the slot
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # Get correct label for surfaces
         if lam_label is None:
@@ -186,15 +185,15 @@ class HoleM54(Hole):
         return surf_list
 
     # Inlined from Methods.Slot.HoleM54.check
-    def check(self, lam: Lamination | None = None) -> None:
+    def check(self, *, lam: Lamination) -> None:
         """Check that the HoleM54 object is correct
 
         Parameters
         ----------
         self : HoleM54
             A HoleM54 object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -225,9 +224,7 @@ class HoleM54(Hole):
             raise H54_R1CheckError("You must have H0 < R1")
 
     # Inlined from Methods.Slot.HoleM54.comp_magnetization_dict
-    def comp_magnetization_dict(
-        self, is_north=True, lam: Lamination | None = None
-    ) -> dict:
+    def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
         Mangetization angle with Hole centered on Ox axis
 
@@ -237,8 +234,8 @@ class HoleM54(Hole):
             a HoleM54 object
         is_north: True
             True: comp north magnetization, else add pi [rad]
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -251,15 +248,15 @@ class HoleM54(Hole):
         return mag_dict
 
     # Inlined from Methods.Slot.HoleM54.comp_radius
-    def comp_radius(self, lam: Lamination | None = None):
+    def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the min and max circle that contains the hole
 
         Parameters
         ----------
         self : HoleM54
             A HoleM54 object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -271,7 +268,7 @@ class HoleM54(Hole):
         Rext = self.get_Rext(lam=lam)
 
         surf_list = self.build_geometry(
-            lam=lam, lam_label=None if lam is None else lam.get_label(is_add_id=False)
+            lam=lam, lam_label=lam.get_label(is_add_id=False)
         )
         point_list = []
         for curve in surf_list[0].line_list:
@@ -282,15 +279,15 @@ class HoleM54(Hole):
         return (Rmin, Rmax)
 
     # Inlined from Methods.Slot.HoleM54.comp_surface
-    def comp_surface(self, lam: Lamination | None = None) -> float:
+    def comp_surface(self, *, lam: Lamination) -> float:
         """Compute the complete surface of the Hole
 
         Parameters
         ----------
         self : HoleM54
             A HoleM54 object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -347,7 +344,7 @@ class HoleM54(Hole):
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
 
         Returns
         -------
@@ -359,7 +356,6 @@ class HoleM54(Hole):
         lam : LamHole / LamSlot
             Default lamination used for the schematics
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:

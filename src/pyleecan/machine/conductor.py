@@ -9,7 +9,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.parents import container_or_parent
 from pyleecan.definitions import config_dict
 from pyleecan.material.material import Material
 
@@ -95,17 +94,15 @@ class Conductor(LegacyModel):
         zt: int
             Number of radial adjacent conductors
         winding : Winding, optional
-            Winding holding the object (default: the parent)
+            Winding holding the object
         lam : Lamination, optional
-            Lamination of the winding (default: the parent of the winding)
+            Lamination of the winding
 
         Returns
         ----------
         kl_skin : float
             skin effect coeff for inductance at given frequency and temperature
         """
-        winding = container_or_parent(self, winding, "winding")
-        lam = container_or_parent(self, lam, "lam", depth=2)
 
         if b4 is None:
             # Compute slot average width
@@ -189,17 +186,15 @@ class Conductor(LegacyModel):
         T_ref: float
             Conductor reference temperature [degC]
         winding : Winding, optional
-            Winding holding the object (default: the parent)
+            Winding holding the object
         lam : Lamination, optional
-            Lamination of the winding (default: the parent of the winding)
+            Lamination of the winding
 
         Returns
         ----------
         kr_skin : float
             skin effect coeff for resistance at given frequency and temperature
         """
-        winding = container_or_parent(self, winding, "winding")
-        lam = container_or_parent(self, lam, "lam", depth=2)
 
         if b is None:
             # Compute slot average width

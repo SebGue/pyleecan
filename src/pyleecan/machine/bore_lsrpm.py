@@ -8,8 +8,6 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.errors import ParentMissingError
-from pyleecan._core.parents import container_or_parent
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.bore import Bore
@@ -64,9 +62,7 @@ class BoreLSRPM(Bore):
         return self.N, False
 
     # Inlined from Methods.Machine.BoreLSRPM.get_bore_line
-    def get_bore_line(
-        self, prop_dict: dict | None = None, lam: Lamination | None = None
-    ) -> list:
+    def get_bore_line(self, prop_dict: dict | None = None, *, lam: Lamination) -> list:
         """Return the bore line description
 
         Parameters
@@ -75,25 +71,19 @@ class BoreLSRPM(Bore):
             A BoreLSRPM object
         prop_dict : dict
             Property dictionary to apply on the lines
-        lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+        lam : Lamination
+            Lamination holding the bore
 
         Returns
         -------
         bore_list : list
             List of bore lines
         """
-        lam = container_or_parent(self, lam, "lam")
 
-        if lam is not None:
-            if self.is_yoke(lam=lam):
-                R = lam.get_Ryoke()
-            else:
-                R = lam.get_Rbo()
+        if self.is_yoke(lam=lam):
+            R = lam.get_Ryoke()
         else:
-            raise ParentMissingError(
-                "Error: The Bore object is not inside a Lamination"
-            )
+            R = lam.get_Rbo()
 
         # Compute the shape
 

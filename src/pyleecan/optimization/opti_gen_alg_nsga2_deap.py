@@ -20,7 +20,6 @@ from deap.tools import cxOnePoint, mutPolynomialBounded, selNSGA2
 
 from pyleecan._core.errors import OptimizationAttributeError
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.optimization.opti_design_var_interval import (
     OptiDesignVarInterval,
 )
@@ -194,10 +193,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         self.toolbox.register("creator", creator.Individual)
 
         # Create default output
-        ref_output = container_or_parent(self.problem.simu, None, "output")
-        if isinstance(ref_output, Output):
-            output = ref_output
-        elif isinstance(
+        if isinstance(
             self.problem.simu.var_simu, VarSimu
         ):  # Optimization of a multi-simulation
             output = XOutput(simu=self.problem.simu.copy())

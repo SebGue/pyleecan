@@ -1,6 +1,7 @@
 """Errors of the v1 imports, targets of the migration map."""
 
 import importlib
+import inspect
 import json
 import subprocess
 import sys
@@ -145,3 +146,22 @@ def test_targets_exist():
             if not hasattr(importlib.import_module(module), spec["class"]):
                 missing[spec["class"]] = module
     assert missing == {}
+
+
+def test_method_arguments_exist():
+    """The containers that the tool adds are arguments of the v2 methods."""
+    missing = []
+    for class_name, methods in MAP["methods"].items():
+        cls = LOOKUP.import_class(MAP["classes"][class_name]["class"])
+        for method, change in methods.items():
+            function = getattr(cls, method, None)
+            if function is None:
+                missing.append(f"{class_name}.{method}")
+                continue
+            parameters = inspect.signature(function).parameters
+            missing += [
+                f"{class_name}.{method}({name})"
+                for name in change.get("added", [])
+                if name not in parameters
+            ]
+    assert missing == []

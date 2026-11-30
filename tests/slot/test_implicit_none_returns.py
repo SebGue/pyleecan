@@ -35,6 +35,8 @@ def test_slot_w15_inward_opening_raises():
 
 def test_hole_ud_unknown_magnet_index_raises():
     hole = HoleUD(Zh=4, magnet_dict={})
-    LamHole(Rint=0.01, Rext=0.1, is_internal=True, is_stator=False, hole=[hole])
+    lam = LamHole(
+        Rint=0.01, Rext=0.1, is_internal=True, is_stator=False, hole=[hole]
+    )
     with pytest.raises(ValueError, match="no magnet of index 0"):
-        hole.comp_surface_magnet_id(0)
+        hole.comp_surface_magnet_id(0, lam=lam)

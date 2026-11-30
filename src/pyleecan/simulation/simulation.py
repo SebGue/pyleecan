@@ -11,7 +11,6 @@ from pydantic import Field
 
 from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger, logger_context
-from pyleecan._core.parents import container_or_parent
 from pyleecan.loggers import DEFAULT_LOG_NAME, gen_logger_config_dict
 from pyleecan.machine.machine import Machine
 from pyleecan.post.post import Post
@@ -231,15 +230,13 @@ class Simulation(LegacyModel):
         self : Simulation
             A Simulation object
         output : Output or XOutput, optional
-            Output to fill (default: the parent, else a new one)
+            Output to fill (default: a new one)
 
         Returns
         -------
         output: Output
             Contains simulation results
         """
-
-        output = container_or_parent(self, output, "output")
 
         # The objects without logger_name use the logger of the simulation
         with logger_context(self):
@@ -259,9 +256,9 @@ class Simulation(LegacyModel):
                     if not isinstance(output, XOutput):
                         msg = (
                             "Simulation.run: A multisimulation has been defined, "
-                            + "type XOutput expected for simu.parent, "
+                            + "type XOutput expected for output, "
                             + f"got {type(output).__name__}. "
-                            + "Setting new parent XOutput for simu."
+                            + "Using a new XOutput."
                         )
                         get_logger(self).warning(msg)
                         results = XOutput(simu=self)

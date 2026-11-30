@@ -4,7 +4,6 @@ import sys
 
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan._core.errors import ParentMissingError
 
 import pytest
 
@@ -21,18 +20,18 @@ class TestSlot(object):
     def test_is_outwards(self, setup):
         """Check that the is_outwards function can raise an error"""
 
-        with pytest.raises(ParentMissingError) as context:
+        with pytest.raises(TypeError, match="'lam'"):
             setup.is_outwards()
 
         test_obj = LamSlotWind(Rint=0.1, Rext=0.2)
         test_obj.slot = setup
         assert test_obj.slot.is_outwards(lam=test_obj) == False
-        setup.check()
+        setup.check(lam=test_obj)
 
     def test_get_is_stator(self, setup):
         """Check that the get_is_stator function can raise an error"""
 
-        with pytest.raises(ParentMissingError) as context:
+        with pytest.raises(TypeError, match="'lam'"):
             setup.get_is_stator()
 
         test_obj = LamSlotWind(Rint=0.1, Rext=0.2)
@@ -42,7 +41,7 @@ class TestSlot(object):
     def test_get_Rbo(self, setup):
         """Check that the get_rbo function can raise an error"""
 
-        with pytest.raises(ParentMissingError) as context:
+        with pytest.raises(TypeError, match="'lam'"):
             setup.get_Rbo()
 
         test_obj = LamSlotWind(Rint=0.1, Rext=0.2)

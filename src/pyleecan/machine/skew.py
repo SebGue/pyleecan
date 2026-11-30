@@ -10,7 +10,6 @@ from pydantic import Field
 
 from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
 from pyleecan.utils.plot import dict_2D
 
@@ -80,28 +79,19 @@ class Skew(LegacyModel):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.Skew.comp_angle
-    def comp_angle(
-        self, lam: Lamination | None = None, machine: Machine | None = None
-    ) -> None:
+    def comp_angle(self, *, lam: Lamination, machine: Machine) -> None:
         """Compute skew angles and positions
         Parameters
         ----------
         self : Skew
             a Skew object
-        lam : Lamination, optional
-            Lamination holding the skew (default: the parent)
-        machine : Machine, optional
-            Machine of the lamination (default: the parent of the lamination)
+        lam : Lamination
+            Lamination holding the skew
+        machine : Machine
+            Machine of the lamination
         """
-        lam = container_or_parent(self, lam, "lam")
-        machine = container_or_parent(self, machine, "machine", depth=2)
 
         logger = get_logger(self)
-
-        if lam is None:
-            raise Exception(
-                "ERROR: The Skew object must be in a Lamination object to run"
-            )
 
         L = lam.comp_length()
         rate = self.rate
@@ -251,9 +241,9 @@ class Skew(LegacyModel):
         is_reverse_angle : bool
             True to reverse slice angle
         lam : Lamination, optional
-            Lamination holding the skew (default: the parent)
+            Lamination holding the skew
         machine : Machine, optional
-            Machine of the lamination (default: the parent of the lamination)
+            Machine of the lamination
 
         Returns
         -------
@@ -319,12 +309,11 @@ class Skew(LegacyModel):
         self : Skew
             a Skew object
         lam : Lamination, optional
-            Lamination holding the skew (default: the parent)
+            Lamination holding the skew
         machine : Machine, optional
-            Machine of the lamination (default: the parent of the lamination)
+            Machine of the lamination
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # Local import: avoids circular imports
         from pyleecan.machine.lam_h import LamH

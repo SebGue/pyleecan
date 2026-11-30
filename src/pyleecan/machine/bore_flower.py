@@ -10,7 +10,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import ParentMissingError
-from pyleecan._core.parents import container_or_parent
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
@@ -76,9 +75,7 @@ class BoreFlower(Bore):
         return self.N, False
 
     # Inlined from Methods.Machine.BoreFlower.get_bore_line
-    def get_bore_line(
-        self, prop_dict: dict | None = None, lam: Lamination | None = None
-    ) -> list:
+    def get_bore_line(self, prop_dict: dict | None = None, *, lam: Lamination) -> list:
         """Return the bore line description
 
         Parameters
@@ -87,25 +84,19 @@ class BoreFlower(Bore):
             A BoreFlower object
         prop_dict : dict
             Property dictionary to apply on the lines
-        lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+        lam : Lamination
+            Lamination holding the bore
 
         Returns
         -------
         bore_list : list
             List of bore lines
         """
-        lam = container_or_parent(self, lam, "lam")
 
-        if lam is not None:
-            if self.is_yoke(lam=lam):
-                R = lam.get_Ryoke()
-            else:
-                R = lam.get_Rbo()
+        if self.is_yoke(lam=lam):
+            R = lam.get_Ryoke()
         else:
-            raise ParentMissingError(
-                "Error: The Bore object is not inside a Lamination"
-            )
+            R = lam.get_Rbo()
 
         # Compute the shape
         (alpha_lim, zL, zR) = comp_flower_arc(2 * np.pi / self.N, self.Rarc, R)
@@ -153,7 +144,7 @@ class BoreFlower(Bore):
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
         lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+            Lamination holding the bore
 
         Returns
         -------
@@ -162,7 +153,6 @@ class BoreFlower(Bore):
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:

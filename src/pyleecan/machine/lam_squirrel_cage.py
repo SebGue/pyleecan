@@ -91,7 +91,7 @@ class LamSquirrelCage(LamSlotWind):
         is_circular_radius : bool
             True to add surfaces to "close" the Lamination radii
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------
@@ -145,7 +145,7 @@ class LamSquirrelCage(LamSlotWind):
             raise SCC_WrongCond("A LamSquirrelCage's conductor must be a type 2_1")
 
     # Inlined from Methods.Machine.LamSquirrelCage.comp_angle_d_axis
-    def comp_angle_d_axis(self, machine: Machine | None = None) -> float:
+    def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
 
@@ -153,8 +153,8 @@ class LamSquirrelCage(LamSlotWind):
         ----------
         self : LamSquirrelCage
             A LamSquirrelCage object
-        machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+        machine : Machine
+            Machine holding the lamination
 
         Returns
         -------
@@ -418,7 +418,7 @@ class LamSquirrelCage(LamSlotWind):
         is_winding_connection : bool
             True to display winding connections (not used)
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------

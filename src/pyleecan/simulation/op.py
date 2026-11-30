@@ -10,10 +10,9 @@ from pydantic import Field
 
 from pyleecan._core.errors import OPMatrixException
 from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.parents import ancestor_with
 
 if TYPE_CHECKING:
-    from pyleecan.machine.machine import Machine
+    pass
 
 
 class OP(LegacyModel):
@@ -56,31 +55,6 @@ class OP(LegacyModel):
 
     _package: ClassVar[str] = "Simulation"
     """Name of the package of the legacy class module"""
-
-    # Inlined from Methods.Simulation.OP.get_machine_from_parent
-    def get_machine_from_parent(self) -> Machine | None:
-        """Search in the parent to find the machine
-
-        Parameters
-        ----------
-        self : OP
-            An OP object
-
-        Returns
-        -------
-        machine : Machine
-            Machine from the parent (or None)
-        """
-
-        # The closest container having the machine (a simulation), else the
-        # closest one having a simulation (an output)
-        holder = ancestor_with(self, "machine")
-        if holder is not None:
-            return holder.machine
-        holder = ancestor_with(self, "simu")
-        if holder is not None:
-            return holder.simu.machine
-        return None
 
     # Inlined from Methods.Simulation.OP.get_OP_array
     def get_OP_array(self, *arg_list) -> np.ndarray:

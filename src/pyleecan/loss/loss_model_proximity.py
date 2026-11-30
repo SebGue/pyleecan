@@ -9,7 +9,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError
-from pyleecan._core.parents import container_or_parent
 from pyleecan.loss.loss_model import LossModel
 
 if TYPE_CHECKING:
@@ -37,22 +36,18 @@ class LossModelProximity(LossModel):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Loss.LossModelProximity.comp_coeff
-    def comp_coeff(
-        self, loss: Loss | None = None, simu: Simulation | None = None
-    ) -> None:
+    def comp_coeff(self, *, loss: Loss, simu: Simulation) -> None:
         """Compute the Proximity loss coefficient [W/kg]
 
         Parameters
         ----------
         self : LossModelProximity
             a LossModelProximity object
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        simu : Simulation, optional
-            Simulation of the loss model (default: the parent of the Loss object)
+        loss : Loss
+            Loss object holding the model
+        simu : Simulation
+            Simulation of the loss model
         """
-        loss = container_or_parent(self, loss, "loss")
-        simu = container_or_parent(self, simu, "simu", depth=2)
         T_op = loss.Tsta
         winding = simu.machine.stator.winding
         sigma = winding.conductor.cond_mat.elec.get_conductivity(T_op=T_op)
@@ -64,10 +59,7 @@ class LossModelProximity(LossModel):
 
     # Inlined from Methods.Loss.LossModelProximity.comp_loss
     def comp_loss(
-        self,
-        meshsol: MeshSolution | None = None,
-        loss: Loss | None = None,
-        output: Output | None = None,
+        self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate proximity loss density assuming it is given by:
 
@@ -79,10 +71,10 @@ class LossModelProximity(LossModel):
             a LossModelProximity object
         meshsol : MeshSolution
             magnetic meshsolution with stator and rotor solutions merged (default: OutMag.get_meshsolution())
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        loss : Loss
+            Loss object holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
@@ -91,10 +83,6 @@ class LossModelProximity(LossModel):
         freqs: ndarray
             frequency vector [Hz]
         """
-        output = container_or_parent(self, output, "output", depth=3)
-
-        if output is None:
-            raise Exception("Cannot calculate core losses if simu is not in an Output")
 
         machine = output.simu.machine
 
@@ -186,7 +174,7 @@ class LossModelProximity(LossModel):
 
     # Inlined from Methods.Loss.LossModelProximity.comp_loss_freq
     def comp_loss_freq(
-        self, loss: Loss | None = None, output: Output | None = None
+        self, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
         """Calculate proximity loss density assuming it is given by an eddy-current loss model depending on frequency:
 
@@ -196,10 +184,10 @@ class LossModelProximity(LossModel):
         ----------
         self: LossModelProximity
             a LossModelProximity object
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        loss : Loss
+            Loss object holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
@@ -210,7 +198,6 @@ class LossModelProximity(LossModel):
         freqs: ndarray
             frequency vector of magnetic flux density harmonics [Hz]
         """
-        output = container_or_parent(self, output, "output", depth=3)
 
         if output is None:
             raise ValueError(
@@ -276,11 +263,7 @@ class LossModelProximity(LossModel):
 
     # Inlined from Methods.Loss.LossModelProximity.comp_loss_time
     def comp_loss_time(
-        self,
-        axes_dict: dict[str, Data],
-        is_mirror: bool,
-        loss: Loss | None = None,
-        output: Output | None = None,
+        self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
         """Calculate proximity loss density over time
 
@@ -294,10 +277,10 @@ class LossModelProximity(LossModel):
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
             True to mirror magnetic mesh quantities calculate in stator and rotor frames to get the same Time axis
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        loss : Loss
+            Loss object holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
@@ -306,7 +289,6 @@ class LossModelProximity(LossModel):
         Pprox_dict: {ndarray}
             Dict containing the array of proximity losses over time
         """
-        output = container_or_parent(self, output, "output", depth=3)
 
         if output is None:
             raise ValueError(

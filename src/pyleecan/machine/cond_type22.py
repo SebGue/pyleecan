@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.parents import container_or_parent
 from pyleecan.machine.conductor import Conductor
 
 if TYPE_CHECKING:
@@ -43,9 +42,9 @@ class CondType22(Conductor):
         self : CondType22
             A CondType22 object
         winding : Winding, optional
-            Winding holding the object (default: the parent)
+            Winding holding the object
         lam : Lamination, optional
-            Lamination of the winding (default: the parent of the winding)
+            Lamination of the winding
 
         Returns
         -------
@@ -53,8 +52,6 @@ class CondType22(Conductor):
             Height of the bar [m]
 
         """
-        winding = container_or_parent(self, winding, "winding")
-        lam = container_or_parent(self, lam, "lam", depth=2)
 
         if winding is not None and lam is not None:
             Hbar = lam.slot.comp_height(lam=lam)
@@ -147,9 +144,9 @@ class CondType22(Conductor):
         self : CondType22
             A CondType22 object
         winding : Winding, optional
-            Winding holding the object (default: the parent)
+            Winding holding the object
         lam : Lamination, optional
-            Lamination of the winding (default: the parent of the winding)
+            Lamination of the winding
 
         Returns
         -------
@@ -157,8 +154,6 @@ class CondType22(Conductor):
             Width of the bar [m]
 
         """
-        winding = container_or_parent(self, winding, "winding")
-        lam = container_or_parent(self, lam, "lam", depth=2)
 
         if winding is not None and lam is not None:
             Wbar = lam.slot.comp_width(lam=lam)

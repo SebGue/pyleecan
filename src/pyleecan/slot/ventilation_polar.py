@@ -14,7 +14,6 @@ from pyleecan._core.errors import (
     PolarArcBuildGeometryError,
     VentilationPolarInstanceError,
 )
-from pyleecan._core.parents import container_or_parent
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.polar_arc import PolarArc
 from pyleecan.geometry.segment import Segment
@@ -65,15 +64,15 @@ class VentilationPolar(Hole):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.VentilationPolar._comp_point_coordinate
-    def _comp_point_coordinate(self, lam: Lamination | None = None) -> dict:
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Hole.
 
         Parameters
         ----------
         self : VentilationPolar
             A VentilationPolar object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -101,8 +100,9 @@ class VentilationPolar(Hole):
         self,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> list:
         """Compute the curve needed to plot the ventilations
 
@@ -115,7 +115,7 @@ class VentilationPolar(Hole):
         delta : complex
             Complex for translation (Default value = 0)
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -132,7 +132,6 @@ class VentilationPolar(Hole):
             The parameter 'alpha' must be an int or float
             The parameter 'delta' must be a complex or float or int number
         """
-        lam = container_or_parent(self, lam, "lam")
 
         if lam_label is None:
             lam_label = lam.get_label()
@@ -166,15 +165,15 @@ class VentilationPolar(Hole):
         return surf_list
 
     # Inlined from Methods.Slot.VentilationPolar.check
-    def check(self, lam: Lamination | None = None) -> None:
+    def check(self, *, lam: Lamination) -> None:
         """Make sure that the ventilation parameters are correctly set
 
         Parameters
         ----------
         self : VentilationPolar
             A VentilationPolar object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -199,7 +198,7 @@ class VentilationPolar(Hole):
             raise VentilationPolarInstanceError("Alpha0 must be a float or int")
 
     # Inlined from Methods.Slot.VentilationPolar.comp_radius
-    def comp_radius(self, lam: Lamination | None = None):
+    def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the two circle that contains all the ventilation
         ducts
 
@@ -207,8 +206,8 @@ class VentilationPolar(Hole):
         ----------
         self : VentilationPolar
             A VentilationPolar object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -225,15 +224,15 @@ class VentilationPolar(Hole):
         return (Rmin, Rmax)
 
     # Inlined from Methods.Slot.VentilationPolar.comp_surface
-    def comp_surface(self, lam: Lamination | None = None) -> float:
+    def comp_surface(self, *, lam: Lamination) -> float:
         """Compute the surface of all the axial ventilation ducts
 
         Parameters
         ----------
         self : VentilationPolar
             A VentilationPolar object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -314,7 +313,7 @@ class VentilationPolar(Hole):
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
 
         Returns
         -------
@@ -327,7 +326,6 @@ class VentilationPolar(Hole):
             Default lamination used for the schematics
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:

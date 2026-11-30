@@ -9,7 +9,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.parents import container_or_parent
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
 from pyleecan.output.out_loss_model import OutLossModel
@@ -82,15 +81,15 @@ class OutLoss(LegacyModel):
         return len(self.loss_dict)
 
     # Inlined from Methods.Output.OutLoss.get_loss_density_ag
-    def get_loss_density_ag(self, output: Output | None = None) -> float:
+    def get_loss_density_ag(self, *, output: Output) -> float:
         """Get loss density in the airgap
 
         Parameters
         ----------
         self : OutLoss
             an OutLoss object
-        output : Output, optional
-            Output of the simulation holding the object (default: the parent)
+        output : Output
+            Output of the simulation holding the object
 
         Returns
         -------
@@ -98,7 +97,6 @@ class OutLoss(LegacyModel):
             airgap loss density [W/m^2]
 
         """
-        output = container_or_parent(self, output, "output")
 
         loss = self.get_loss_overall()
 
@@ -144,7 +142,7 @@ class OutLoss(LegacyModel):
         self : OutLoss
             an OutLoss object
         output : Output, optional
-            Output of the simulation holding the object (default: the parent)
+            Output of the simulation holding the object
 
         Returns
         -------
@@ -152,7 +150,6 @@ class OutLoss(LegacyModel):
             Losses as function of time on the machine mesh
 
         """
-        output = container_or_parent(self, output, "output")
 
         if self.meshsolution is None:
             # Get magnetic output
@@ -201,25 +198,22 @@ class OutLoss(LegacyModel):
         return self.meshsolution
 
     # Inlined from Methods.Output.OutLoss.get_power_dict
-    def get_power_dict(self, output: Output | None = None) -> dict[str, float]:
+    def get_power_dict(self, *, output: Output) -> dict[str, float]:
         """Return a dictionnary with all the scalar losses
 
         Parameters
         ----------
         self : OutLoss
             An OutLoss object
-        output : Output, optional
-            Output of the simulation holding the object (default: the parent)
+        output : Output
+            Output of the simulation holding the object
 
         Returns
         -------
         power_dict : {float}
             Dictionnary of all the scalar losses
         """
-        output = container_or_parent(self, output, "output")
 
-        if output is None:
-            raise Exception("Error: OutLoss is not in Output object")
         out = output
         if out.elec is None or out.elec.OP is None:
             raise Exception("Error: OP is not set")
@@ -242,7 +236,8 @@ class OutLoss(LegacyModel):
         N0_array: np.ndarray | None = None,
         save_path: str | None = None,
         is_show_fig: bool = True,
-        output: Output | None = None,
+        *,
+        output: Output,
     ) -> None:
         """Plot the losses as a fct of speed
 
@@ -256,15 +251,12 @@ class OutLoss(LegacyModel):
             full path including folder, name and extension of the file to save if save_path is not None
         is_show_fig : bool
             True to show figure after plot
-        output : Output, optional
-            Output of the simulation holding the object (default: the parent)
+        output : Output
+            Output of the simulation holding the object
         """
-        output = container_or_parent(self, output, "output")
 
         if N0_array is None:
             N0_array = np.linspace(10, 8000, 100)
-        if output is None:
-            raise Exception("Error: OutLoss is not in Output object")
 
         p = output.simu.machine.get_pole_pair_number()
 

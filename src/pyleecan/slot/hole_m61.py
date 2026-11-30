@@ -14,7 +14,6 @@ from pyleecan._core.errors import (
     S61_NoneError,
     S61_WCheckError,
 )
-from pyleecan._core.parents import container_or_parent
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
@@ -117,15 +116,15 @@ class HoleM61(HoleMag):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.HoleM61._comp_point_coordinate
-    def _comp_point_coordinate(self, lam: Lamination | None = None) -> dict:
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
         Parameters
         ----------
         self : HoleM61
             A HoleM61 object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -232,8 +231,9 @@ class HoleM61(HoleMag):
         alpha: float = 0,
         delta: complex = 0,
         is_simplified: bool = False,
-        lam: Lamination | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> list:
         """Compute the curve (Segment) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -250,7 +250,7 @@ class HoleM61(HoleMag):
         is_simplified : bool
             True to avoid line superposition
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -261,7 +261,6 @@ class HoleM61(HoleMag):
             List of SurfLine needed to draw the HoleM58
 
         """
-        lam = container_or_parent(self, lam, "lam")
         Rbo = self.get_Rbo(lam=lam)
 
         # Get correct label for surfaces
@@ -605,15 +604,15 @@ class HoleM61(HoleMag):
         return surf_list
 
     # Inlined from Methods.Slot.HoleM61.check
-    def check(self, lam: Lamination | None = None) -> None:
+    def check(self, *, lam: Lamination) -> None:
         """Check that the HoleM61 object is correct
 
         Parameters
         ----------
         self : HoleM61
             A HoleM61 object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -650,9 +649,7 @@ class HoleM61(HoleMag):
             raise S61_WCheckError("You must have H2 < H0")
 
     # Inlined from Methods.Slot.HoleM61.comp_magnetization_dict
-    def comp_magnetization_dict(
-        self, is_north=True, lam: Lamination | None = None
-    ) -> dict:
+    def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
         Mangetization angle with Hole centered on Ox axis
 
@@ -662,8 +659,8 @@ class HoleM61(HoleMag):
             a HoleM61 object
         is_north: True
             True: comp north magnetization, else add pi [rad]
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -697,15 +694,15 @@ class HoleM61(HoleMag):
         return mag_dict
 
     # Inlined from Methods.Slot.HoleM61.comp_radius
-    def comp_radius(self, lam: Lamination | None = None):
+    def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the min and max circle that contains the slot
 
         Parameters
         ----------
         self : HoleM61
             A HoleM61 object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -721,9 +718,7 @@ class HoleM61(HoleMag):
         return (Rmin, Rmax)
 
     # Inlined from Methods.Slot.HoleM61.comp_surface_magnet_id
-    def comp_surface_magnet_id(
-        self, index: int, lam: Lamination | None = None
-    ) -> float:
+    def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
         """Compute the surface of the hole magnet of the corresponding index
 
         Parameters
@@ -732,8 +727,8 @@ class HoleM61(HoleMag):
             A HoleM61 object
         index : int
             Index of the magnet to compute the surface
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -815,7 +810,7 @@ class HoleM61(HoleMag):
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
 
         Returns
         -------
@@ -827,7 +822,6 @@ class HoleM61(HoleMag):
         lam : LamHole / LamSlot
             Default lamination used for the schematics
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:

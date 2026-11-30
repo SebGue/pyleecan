@@ -60,15 +60,15 @@ class BoreUD(Bore):
         return self.sym, False
 
     # Inlined from Methods.Machine.BoreUD.get_bore_line
-    def get_bore_line(self, label=None, lam: Lamination | None = None) -> list:
+    def get_bore_line(self, label=None, *, lam: Lamination) -> list:
         """Return the bore line description
 
         Parameters
         ----------
         self : BoreUD
             A BoreUD object
-        lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+        lam : Lamination
+            Lamination holding the bore
 
         Returns
         -------

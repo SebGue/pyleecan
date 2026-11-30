@@ -327,21 +327,19 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Removed
 
+- Parent links, last fallbacks: a method called without the container it needs raises
+  a `TypeError` naming the argument (`slot.comp_height()` ->
+  `slot.comp_height(lam=lam)`); `get_machine_from_parent` (`OP`, `EEC`), `get_Rbo`,
+  `get_Ryoke`, `get_label` and `is_outwards` of `Notch`.
 - v1 imports: the error names the v2 import, or why the name is removed.
 - `LUTdq.comp_MTPA` (legacy `Functions.Electrical.comp_MTPA`, written for an older
   equivalent circuit API, it did not run), `EquivalentError` (never raised).
 
-### Deprecated
-
-- Reading a container through the parent links: a method called without
-  its container argument (`slot.comp_height()` instead of
-  `slot.comp_height(lam=lam)`) emits a
-  `classes_common.parents.ContainerFallbackWarning`
-  (a `PendingDeprecationWarning`, silent by default) when a parent link
-  provides it; Phase 2 turns it into a `DeprecationWarning`.
-
 ### Fixed
 
+- Calls that read their container from the parents in v1: losses, `ElecLUTdq` (machine
+  and speed of the look-up table), `InputFlux`, `VarLoadVoltage`, `FrameBar`, bore
+  shapes merged with slots, MMF of `LamSlotMultiWind`, Elmer.
 - `OptiGenAlgNsga2Deap.solve` (`_setter_str` removed), `random` usable in the
   lambdas given by their source; plots of the GUI without Qt figure window (Agg).
 - `StructElmer` meshing and Elmer errors with the new classes (undefined names);

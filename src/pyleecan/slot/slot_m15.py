@@ -10,7 +10,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import ParentMissingError, SlotCheckError
-from pyleecan._core.parents import container_or_parent
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
@@ -35,7 +34,6 @@ if TYPE_CHECKING:
     from pyleecan.geometry.line import Line
     from pyleecan.geometry.surface import Surface
     from pyleecan.machine.lamination import Lamination
-    from pyleecan.machine.notch import Notch
 
 
 class SlotM15(Slot):
@@ -77,15 +75,15 @@ class SlotM15(Slot):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.SlotM15._comp_point_coordinate
-    def _comp_point_coordinate(self, lam: Lamination | Notch | None = None) -> dict:
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
         Parameters
         ----------
         self : SlotM15
             A SlotM15 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -135,7 +133,7 @@ class SlotM15(Slot):
         return point_dict
 
     # Inlined from Methods.Slot.SlotM15.build_geometry
-    def build_geometry(self, lam: Lamination | Notch | None = None) -> list:
+    def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
         the list
@@ -144,8 +142,8 @@ class SlotM15(Slot):
         ----------
         self : SlotM15
             A SlotM15 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -178,15 +176,15 @@ class SlotM15(Slot):
         return curve_list
 
     # Inlined from Methods.Slot.SlotM15.check
-    def check(self, lam: Lamination | Notch | None = None) -> None:
+    def check(self, *, lam: Lamination) -> None:
         """Check that the SlotM13 object is correct
 
         Parameters
         ----------
         self : SlotM15
             A SlotM15 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination, optional
+            Lamination holding the slot
 
         Returns
         -------
@@ -203,15 +201,15 @@ class SlotM15(Slot):
             raise SlotCheckError("You must have W1 <= 2*Rtopm")
 
     # Inlined from Methods.Slot.SlotM15.comp_angle_opening
-    def comp_angle_opening(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
         Parameters
         ----------
         self : SlotM15
             A SlotM15 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -223,7 +221,7 @@ class SlotM15(Slot):
         return self.W0
 
     # Inlined from Methods.Slot.SlotM15.comp_height
-    def comp_height(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_height(self, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
 
@@ -231,8 +229,8 @@ class SlotM15(Slot):
         ----------
         self : SlotM15
             A SlotM15 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -244,15 +242,15 @@ class SlotM15(Slot):
         return self.H0
 
     # Inlined from Methods.Slot.SlotM15.comp_height_active
-    def comp_height_active(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_height_active(self, *, lam: Lamination) -> float:
         """Compute the height of the active area
 
         Parameters
         ----------
         self : SlotM15
             A SlotM15 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -264,7 +262,7 @@ class SlotM15(Slot):
         return self.H1
 
     # Inlined from Methods.Slot.SlotM15.comp_surface
-    def comp_surface(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_surface(self, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -272,8 +270,8 @@ class SlotM15(Slot):
         ----------
         self : SlotM15
             A SlotM15 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -295,15 +293,15 @@ class SlotM15(Slot):
         return abs(S1 - S2)
 
     # Inlined from Methods.Slot.SlotM15.comp_surface_active
-    def comp_surface_active(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_surface_active(self, *, lam: Lamination) -> float:
         """Compute the Slot active inner surface (by analytical computation)
 
         Parameters
         ----------
         self : SlotM15
             A SlotM15 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -333,8 +331,9 @@ class SlotM15(Slot):
         self,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | Notch | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> Surface:
         """Return the full active surface
 
@@ -346,8 +345,8 @@ class SlotM15(Slot):
             float number for rotation (Default value = 0) [rad]
         delta : complex
             complex number for translation (Default value = 0)
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -394,15 +393,15 @@ class SlotM15(Slot):
         return surface
 
     # Inlined from Methods.Slot.SlotM15.is_airgap_active
-    def is_airgap_active(self, lam: Lamination | Notch | None = None) -> bool:
+    def is_airgap_active(self, *, lam: Lamination) -> bool:
         """Return True if a part or the full active surface is in the airgap
 
         Parameters
         ----------
         self : SlotM15
             A SlotM15 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -454,7 +453,7 @@ class SlotM15(Slot):
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
         lam : Lamination
-            Lamination of the slot (default: the parent of the slot)
+            Lamination of the slot
 
         Returns
         -------
@@ -466,7 +465,6 @@ class SlotM15(Slot):
         lam : LamSlot
             Default lamination used for the schematics
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:

@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 
 from pyleecan._core.errors import FieldMissingError
-from pyleecan._core.parents import container_or_parent
 from pyleecan.loss.loss_model import LossModel
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot_mag import LamSlotMag
@@ -111,10 +110,7 @@ class LossModelMagnet(LossModel):
 
     # Inlined from Methods.Loss.LossModelMagnet.comp_loss
     def comp_loss(
-        self,
-        meshsol: MeshSolution | None = None,
-        loss: Loss | None = None,
-        output: Output | None = None,
+        self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate eddy-current losses in rotor permanent magnets assuming power density
         is given by (cf. https://www.femm.info/wiki/SPMLoss):
@@ -127,10 +123,10 @@ class LossModelMagnet(LossModel):
             a LossModelMagnet object
         meshsol : MeshSolution
             magnetic meshsolution with stator and rotor solutions merged (default: OutMag.get_meshsolution())
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        loss : Loss
+            Loss object holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
@@ -139,11 +135,6 @@ class LossModelMagnet(LossModel):
         freqs: ndarray
             frequency vector [Hz]
         """
-        loss = container_or_parent(self, loss, "loss")
-        output = container_or_parent(self, output, "output", depth=3)
-
-        if output is None:
-            raise Exception("Cannot calculate core losses if simu is not in an Output")
 
         machine = output.simu.machine
 
@@ -183,7 +174,7 @@ class LossModelMagnet(LossModel):
                 Hmag = hole0.H1
                 Wmag = hole0.W0
             else:  # HoleUD
-                Hmag = np.sqrt(hole0.comp_surface_magnet_id(0))
+                Hmag = np.sqrt(hole0.comp_surface_magnet_id(0, lam=machine.rotor))
                 Wmag = Hmag
         else:
             raise Exception(
@@ -372,7 +363,7 @@ class LossModelMagnet(LossModel):
 
     # Inlined from Methods.Loss.LossModelMagnet.comp_loss_freq
     def comp_loss_freq(
-        self, loss: Loss | None = None, output: Output | None = None
+        self, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
         """Calculate eddy-current losses in rotor permanent magnets assuming power density depending on frequency
         is given by (cf. https://www.femm.info/wiki/SPMLoss):
@@ -383,10 +374,10 @@ class LossModelMagnet(LossModel):
         ----------
         self: LossModelMagnet
             a LossModelMagnet object
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        loss : Loss
+            Loss object holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
@@ -397,13 +388,6 @@ class LossModelMagnet(LossModel):
         freqs: ndarray
             frequency vector of magnetic flux density harmonics [Hz]
         """
-        loss = container_or_parent(self, loss, "loss")
-        output = container_or_parent(self, output, "output", depth=3)
-
-        if output is None:
-            raise ValueError(
-                "Cannot calculate magnet losses if simu is not in an Output"
-            )
 
         machine = output.simu.machine
 
@@ -499,11 +483,7 @@ class LossModelMagnet(LossModel):
 
     # Inlined from Methods.Loss.LossModelMagnet.comp_loss_time
     def comp_loss_time(
-        self,
-        axes_dict: dict[str, Data],
-        is_mirror: bool,
-        loss: Loss | None = None,
-        output: Output | None = None,
+        self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
         """Calculate eddy-current losses in rotor permanent magnets in time domain assuming power density
         is given by (cf. https://www.femm.info/wiki/SPMLoss):
@@ -518,10 +498,10 @@ class LossModelMagnet(LossModel):
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
             True to mirror magnetic mesh quantities calculate in stator and rotor frames to get the same Time axis
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        loss : Loss
+            Loss object holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
@@ -531,13 +511,6 @@ class LossModelMagnet(LossModel):
             Dict containing the array of magnet losses over time
 
         """
-        loss = container_or_parent(self, loss, "loss")
-        output = container_or_parent(self, output, "output", depth=3)
-
-        if output is None:
-            raise ValueError(
-                "Cannot calculate magnet losses if simu is not in an Output"
-            )
 
         machine = output.simu.machine
 

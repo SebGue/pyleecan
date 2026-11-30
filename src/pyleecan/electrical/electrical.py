@@ -8,10 +8,9 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.errors import FieldMissingError, InputError
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.electrical.eec import EEC
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.eec_scim import EEC_SCIM
@@ -215,21 +214,14 @@ class Electrical(LegacyModel):
         output.elec.axes_dict["time"] = Time_PWM
 
     # Inlined from Methods.Simulation.Electrical.run
-    def run(self, output: Output | None = None) -> None:
+    def run(self, *, output: Output) -> None:
         """Run the Electrical module
 
         Parameters
         ----------
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        output : Output
+            Output of the simulation
         """
-        output = container_or_parent(self, output, "output", depth=2)
-        if output is None and container_or_parent(self, None, "simu") is None:
-            raise InputError(
-                "The Electrical object must be in a Simulation object to run"
-            )
-        if output is None:
-            raise InputError("The Simulation object must be in an Output object to run")
 
         get_logger(self).info("Starting Electric module")
 

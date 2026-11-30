@@ -17,7 +17,6 @@ from pyleecan.slot.slot import Slot
 if TYPE_CHECKING:
     from pyleecan.geometry.surface import Surface
     from pyleecan.machine.lamination import Lamination
-    from pyleecan.machine.notch import Notch
 
 
 class SlotUD2(Slot):
@@ -71,7 +70,7 @@ class SlotUD2(Slot):
         self.split_active_surf_dict = value
 
     # Inlined from Methods.Slot.SlotUD2.build_geometry
-    def build_geometry(self, lam: Lamination | Notch | None = None) -> list:
+    def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
         The ending point of a curve is the starting point of the next curve
         in the list
@@ -80,8 +79,8 @@ class SlotUD2(Slot):
         ----------
         self : SlotUD2
             A SlotUD2 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -100,8 +99,9 @@ class SlotUD2(Slot):
         is_simplified: bool = False,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | Notch | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ):
         """Split the slot active area in several zone
         This method assume that the active area is centered on X axis and symetrical
@@ -121,8 +121,8 @@ class SlotUD2(Slot):
             Angle for rotation (Default value = 0) [rad]
         delta : Complex
             complex for translation (Default value = 0)
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -156,13 +156,13 @@ class SlotUD2(Slot):
             )
 
     # Inlined from Methods.Slot.SlotUD2.check
-    def check(self, lam: Lamination | Notch | None = None) -> None:
+    def check(self, *, lam: Lamination) -> None:
         """Check that the SlotUD2 is correctly defined
 
         Parameters
         ----------
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination, optional
+            Lamination holding the slot
         """
 
         if self.line_list is None:
@@ -189,8 +189,9 @@ class SlotUD2(Slot):
         self,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | Notch | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> Surface:
         """Return the full winding surface
 
@@ -202,8 +203,8 @@ class SlotUD2(Slot):
             float number for rotation (Default value = 0) [rad]
         delta : complex
             complex number for translation (Default value = 0)
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)

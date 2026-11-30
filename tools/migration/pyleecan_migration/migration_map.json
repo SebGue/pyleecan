@@ -14300,28 +14300,6 @@
     ]
    }
   },
-  "Notch": {
-   "get_Rbo": {
-    "added": [
-     "lam"
-    ]
-   },
-   "get_Ryoke": {
-    "added": [
-     "lam"
-    ]
-   },
-   "get_label": {
-    "added": [
-     "lam"
-    ]
-   },
-   "is_outwards": {
-    "added": [
-     "lam"
-    ]
-   }
-  },
   "NotchEvenDist": {
    "build_geometry_key": {
     "added": [

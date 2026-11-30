@@ -62,11 +62,7 @@ class Frame(LegacyModel):
 
     # Inlined from Methods.Machine.Frame.build_geometry
     def build_geometry(
-        self,
-        sym: int = 1,
-        alpha: float = 0,
-        delta: complex = 0,
-        machine: Machine | None = None,
+        self, sym: int = 1, alpha: float = 0, delta: complex = 0, *, machine: Machine
     ) -> list:
         """Build the geometry of the Frame
 
@@ -80,7 +76,7 @@ class Frame(LegacyModel):
             Angle for rotation [rad]
         delta : complex
             Complex value for translation
-        machine : Machine, optional
+        machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
@@ -155,14 +151,14 @@ class Frame(LegacyModel):
         return self.Rext - self.Rint
 
     # Inlined from Methods.Machine.Frame.comp_mass
-    def comp_mass(self, machine: Machine | None = None) -> float:
+    def comp_mass(self, *, machine: Machine) -> float:
         """Compute the mass of the Frame
 
         Parameters
         ----------
         self : Frame
             A Frame object
-        machine : Machine, optional
+        machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
@@ -181,14 +177,14 @@ class Frame(LegacyModel):
             return Vfra * self.mat_type.struct.rho
 
     # Inlined from Methods.Machine.Frame.comp_surface
-    def comp_surface(self, machine: Machine | None = None) -> float:
+    def comp_surface(self, *, machine: Machine) -> float:
         """Compute the surface of the Frame
 
         Parameters
         ----------
         self : Frame
             A Frame object
-        machine : Machine, optional
+        machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
@@ -206,14 +202,14 @@ class Frame(LegacyModel):
         return S_ext - S_int
 
     # Inlined from Methods.Machine.Frame.comp_volume
-    def comp_volume(self, machine: Machine | None = None) -> float:
+    def comp_volume(self, *, machine: Machine) -> float:
         """Compute the volume of the Frame
 
         Parameters
         ----------
         self : Frame
             A Frame object
-        machine : Machine, optional
+        machine : Machine
             Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns

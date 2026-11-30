@@ -12,7 +12,6 @@ from pydantic import Field
 
 from pyleecan._core.errors import OptimizationAttributeError
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan._vendor.smoot.smoot import MOO
 from pyleecan.optimization.opti_bayes_alg import OptiBayesAlg
 from pyleecan.optimization.opti_design_var_interval import (
@@ -20,7 +19,6 @@ from pyleecan.optimization.opti_design_var_interval import (
 )
 from pyleecan.optimization.opti_design_var_set import OptiDesignVarSet
 from pyleecan.optimization.opti_objective import OptiObjective
-from pyleecan.output.output import Output
 from pyleecan.output.xoutput import XOutput
 from pyleecan.simulation.data_keeper import DataKeeper
 
@@ -343,11 +341,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
 
         try:
             # Add the reference output to multi_output
-            ref_output = container_or_parent(self.problem.simu, None, "output")
-            if isinstance(ref_output, Output):
-                xoutput = XOutput(init_dict=ref_output.as_dict(keep_function=True))
-            else:
-                xoutput = XOutput(simu=self.problem.simu)
+            xoutput = XOutput(simu=self.problem.simu)
 
             self.xoutput = xoutput
 

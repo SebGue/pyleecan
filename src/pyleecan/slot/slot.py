@@ -9,9 +9,7 @@ import numpy as np
 from matplotlib.patches import Patch, Polygon
 from pydantic import Field
 
-from pyleecan._core.errors import ParentMissingError
 from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.parents import container_or_parent
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
@@ -40,7 +38,6 @@ if TYPE_CHECKING:
     from pyleecan.geometry.line import Line
     from pyleecan.geometry.surface import Surface
     from pyleecan.machine.lamination import Lamination
-    from pyleecan.machine.notch import Notch
     from pyleecan.slot.slot_ud2 import SlotUD2
 
 
@@ -84,8 +81,9 @@ class Slot(LegacyModel):
         Ntan: int,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | Notch | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ):
         """Split the slot active area in several zone
         This method assume that the active area is centered on X axis and symetrical
@@ -103,8 +101,8 @@ class Slot(LegacyModel):
             Angle for rotation (Default value = 0) [rad]
         delta : Complex
             complex for translation (Default value = 0)
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -115,7 +113,6 @@ class Slot(LegacyModel):
             List of surface delimiting the active zone
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
         assert Ntan in [1, 2]
 
@@ -209,7 +206,8 @@ class Slot(LegacyModel):
         is_top: bool = False,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | Notch | None = None,
+        *,
+        lam: Lamination,
     ) -> list:
         """Build the geometry of a Half Tooth
 
@@ -223,8 +221,8 @@ class Slot(LegacyModel):
             Angle for rotation [rad]
         delta : complex
             Complex value for translation
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -304,15 +302,15 @@ class Slot(LegacyModel):
         return tooth_list
 
     # Inlined from Methods.Slot.Slot.check
-    def check(self, lam: Lamination | Notch | None = None):
+    def check(self, *, lam: Lamination):
         """Check that the Slot object is correct
 
         Parameters
         ----------
         self : Slot
             A Slot object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination, optional
+            Lamination holding the slot
 
         Returns
         -------
@@ -321,7 +319,7 @@ class Slot(LegacyModel):
         pass
 
     # Inlined from Methods.Slot.Slot.comp_angle_active_eq
-    def comp_angle_active_eq(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_angle_active_eq(self, *, lam: Lamination) -> float:
         """Compute the equivalent angle of the active part of the slot
         (Ideal polar shape with the same surface and height)
 
@@ -329,8 +327,8 @@ class Slot(LegacyModel):
         ----------
         self : Slot
             A Slot object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -348,15 +346,15 @@ class Slot(LegacyModel):
         return Swind * 2 * np.pi / (np.pi * Rext**2 - np.pi * Rint**2)
 
     # Inlined from Methods.Slot.Slot.comp_angle_opening
-    def comp_angle_opening(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
         Parameters
         ----------
         self : Slot
             A Slot object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -372,9 +370,7 @@ class Slot(LegacyModel):
         return np.angle(Z2) - np.angle(Z1)
 
     # Inlined from Methods.Slot.Slot.comp_height
-    def comp_height(
-        self, Ndisc: int = 200, lam: Lamination | Notch | None = None
-    ) -> float:
+    def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
 
@@ -384,8 +380,8 @@ class Slot(LegacyModel):
             A Slot object
         Ndisc : int
             Number of point to discretize the lines
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -406,9 +402,7 @@ class Slot(LegacyModel):
             return Rbo - min(abs(point_list))
 
     # Inlined from Methods.Slot.Slot.comp_height_active
-    def comp_height_active(
-        self, Ndisc: int = 200, lam: Lamination | Notch | None = None
-    ) -> float:
+    def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the active area
 
         Parameters
@@ -417,8 +411,8 @@ class Slot(LegacyModel):
             A Slot object
         Ndisc : int
             Number of point to discretize the lines
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -428,7 +422,7 @@ class Slot(LegacyModel):
         """
 
         surf = self.get_surface_active(
-            lam=lam, lam_label=None if lam is None else lam.get_label(is_add_id=False)
+            lam=lam, lam_label=lam.get_label(is_add_id=False)
         )
 
         point_list = surf.discretize(Ndisc)
@@ -437,9 +431,7 @@ class Slot(LegacyModel):
         return max(point_list) - min(point_list)
 
     # Inlined from Methods.Slot.Slot.comp_height_opening
-    def comp_height_opening(
-        self, Ndisc: int = 200, lam: Lamination | Notch | None = None
-    ) -> float:
+    def comp_height_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the opening area (Hslot - Hactive)
 
         Parameters
@@ -448,8 +440,8 @@ class Slot(LegacyModel):
             A Slot object
         Ndisc : int
             Number of point to discretize the lines
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -463,15 +455,15 @@ class Slot(LegacyModel):
         )
 
     # Inlined from Methods.Slot.Slot.comp_radius
-    def comp_radius(self, lam: Lamination | Notch | None = None):
+    def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the min and max circle that contains the slot
 
         Parameters
         ----------
         self : Slot
             A Slot object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -497,15 +489,15 @@ class Slot(LegacyModel):
                 return (Rbo - H, Rbo)
 
     # Inlined from Methods.Slot.Slot.comp_radius_mid_active
-    def comp_radius_mid_active(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_radius_mid_active(self, *, lam: Lamination) -> float:
         """Compute the radius at the middle of the active part of the slot
 
         Parameters
         ----------
         self : Slot
             A Slot object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -523,9 +515,7 @@ class Slot(LegacyModel):
             return Rbo - Hslot + Hwind / 2
 
     # Inlined from Methods.Slot.Slot.comp_surface
-    def comp_surface(
-        self, Ndisc: int = 200, lam: Lamination | Notch | None = None
-    ) -> float:
+    def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by numerical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -535,8 +525,8 @@ class Slot(LegacyModel):
             A Slot object
         Ndisc : int
             Number of point to discretize the lines
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -548,9 +538,7 @@ class Slot(LegacyModel):
         return surf.comp_surface(Ndisc=Ndisc)
 
     # Inlined from Methods.Slot.Slot.comp_surface_active
-    def comp_surface_active(
-        self, Ndisc: int = 200, lam: Lamination | Notch | None = None
-    ) -> float:
+    def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot active surface (by numerical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -560,8 +548,8 @@ class Slot(LegacyModel):
             A Slot object
         Ndisc : int
             Number of point to discretize the lines
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -571,15 +559,13 @@ class Slot(LegacyModel):
         """
 
         surf = self.get_surface_active(
-            lam=lam, lam_label=None if lam is None else lam.get_label(is_add_id=False)
+            lam=lam, lam_label=lam.get_label(is_add_id=False)
         )
 
         return surf.comp_surface(Ndisc=Ndisc)
 
     # Inlined from Methods.Slot.Slot.comp_surface_opening
-    def comp_surface_opening(
-        self, Ndisc: int = 200, lam: Lamination | Notch | None = None
-    ) -> float:
+    def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by numerical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -589,8 +575,8 @@ class Slot(LegacyModel):
             A Slot object
         Ndisc : int
             Number of point to discretize the lines
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -600,7 +586,7 @@ class Slot(LegacyModel):
         """
 
         surf_list = self.get_surface_opening(
-            lam=lam, lam_label=None if lam is None else lam.get_label(is_add_id=False)
+            lam=lam, lam_label=lam.get_label(is_add_id=False)
         )
 
         S = 0
@@ -609,9 +595,7 @@ class Slot(LegacyModel):
         return S
 
     # Inlined from Methods.Slot.Slot.comp_surface_wedges
-    def comp_surface_wedges(
-        self, Ndisc: int = 200, lam: Lamination | Notch | None = None
-    ) -> float:
+    def comp_surface_wedges(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot wedges surface (by numerical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -621,8 +605,8 @@ class Slot(LegacyModel):
             A Slot object
         Ndisc : int
             Number of point to discretize the lines
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -632,7 +616,7 @@ class Slot(LegacyModel):
         """
 
         surf_list = self.get_surface_wedges(
-            lam=lam, lam_label=None if lam is None else lam.get_label(is_add_id=False)
+            lam=lam, lam_label=lam.get_label(is_add_id=False)
         )
 
         S = 0
@@ -641,15 +625,15 @@ class Slot(LegacyModel):
         return S
 
     # Inlined from Methods.Slot.Slot.comp_width
-    def comp_width(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_width(self, *, lam: Lamination) -> float:
         """Compute the average width of the Slot by dividing its surface by its height
 
         Parameters
         ----------
         self : Slot
             A Slot object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -664,9 +648,7 @@ class Slot(LegacyModel):
         return S / H
 
     # Inlined from Methods.Slot.Slot.comp_width_opening
-    def comp_width_opening(
-        self, is_curved: bool = False, lam: Lamination | None = None
-    ) -> float:
+    def comp_width_opening(self, is_curved: bool = False, *, lam: Lamination) -> float:
         """Compute the average opening width of the Slot
 
         Parameters
@@ -676,14 +658,13 @@ class Slot(LegacyModel):
         is_curved : bool
             width opening curved or straight
         lam : Lamination
-            Lamination of the slot (default: the parent of the slot)
+            Lamination of the slot
 
         Returns
         -------
         W0: float
             Average opening width of the slot [m] or [rad]
         """
-        lam = container_or_parent(self, lam, "lam")
 
         if is_curved:
             R = self.get_Rbo(lam=lam)
@@ -698,7 +679,7 @@ class Slot(LegacyModel):
 
     # Inlined from Methods.Slot.Slot.convert_to_SlotUD2
     def convert_to_SlotUD2(
-        self, lam: Lamination | Notch | None = None, lam_label: str | None = None
+        self, lam_label: str | None = None, *, lam: Lamination
     ) -> SlotUD2:
         """Convert the slot to the equivalent SlotUD2
 
@@ -706,8 +687,8 @@ class Slot(LegacyModel):
         ----------
         self : Slot
             a Slot object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -729,15 +710,15 @@ class Slot(LegacyModel):
         return new_slot
 
     # Inlined from Methods.Slot.Slot.get_is_stator
-    def get_is_stator(self, lam: Lamination | Notch | None = None) -> bool:
+    def get_is_stator(self, *, lam: Lamination) -> bool:
         """Return True if the parent lamination is stator and False if is a rotor
 
         Parameters
         ----------
         self : Slot
             A Slot object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -745,17 +726,11 @@ class Slot(LegacyModel):
             True if the Lamination is a stator and False if not
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
-        if lam is not None:
-            return lam.is_stator
-        else:
-            raise ParentMissingError("Error: The slot is not inside a Lamination")
+        return lam.is_stator
 
     # Inlined from Methods.Slot.Slot.get_name_lam
-    def get_name_lam(
-        self, lam: Lamination | None = None, lam_label: str | None = None
-    ) -> str:
+    def get_name_lam(self, lam_label: str | None = None, *, lam: Lamination) -> str:
         """Return the name of the parent lamination
 
         Parameters
@@ -763,7 +738,7 @@ class Slot(LegacyModel):
         self : Slot
             A Slot object
         lam : Lamination
-            Lamination of the slot (default: the parent of the slot)
+            Lamination of the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -776,7 +751,6 @@ class Slot(LegacyModel):
         """
         if lam_label is not None:
             return lam_label
-        lam = container_or_parent(self, lam, "lam")
 
         if lam is not None:
             return lam.get_label()
@@ -784,15 +758,15 @@ class Slot(LegacyModel):
             return "NoLam"
 
     # Inlined from Methods.Slot.Slot.get_Rbo
-    def get_Rbo(self, lam: Lamination | Notch | None = None) -> float:
+    def get_Rbo(self, *, lam: Lamination) -> float:
         """Return the parent lamination bore radius
 
         Parameters
         ----------
         self : Slot
             A Slot object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -800,26 +774,22 @@ class Slot(LegacyModel):
             The parent lamination bore radius [m]
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
-        if lam is not None:
-            if self.is_bore in [True, None]:
-                return lam.get_Rbo()
-            else:
-                return lam.get_Ryoke()
+        if self.is_bore in [True, None]:
+            return lam.get_Rbo()
         else:
-            raise ParentMissingError("Error: The slot is not inside a Lamination")
+            return lam.get_Ryoke()
 
     # Inlined from Methods.Slot.Slot.get_surface
-    def get_surface(self, lam: Lamination | Notch | None = None) -> SurfLine:
+    def get_surface(self, *, lam: Lamination) -> SurfLine:
         """Returns the surface delimiting the slot
 
         Parameters
         ----------
         self : Slot
             A Slot object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -849,7 +819,7 @@ class Slot(LegacyModel):
 
     # Inlined from Methods.Slot.Slot.get_surface_tooth
     def get_surface_tooth(
-        self, lam: Lamination | None = None, lam_label: str | None = None
+        self, lam_label: str | None = None, *, lam: Lamination
     ) -> SurfLine:
         """Returns the surface delimiting the tooth (including yoke part)
 
@@ -858,7 +828,7 @@ class Slot(LegacyModel):
         self : Slot
             A Slot object
         lam : Lamination
-            Lamination of the slot (default: the parent of the slot)
+            Lamination of the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -869,12 +839,8 @@ class Slot(LegacyModel):
             A SurfLine object representing the slot
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
-        if lam is not None:
-            Ryoke = lam.get_Ryoke()
-        else:
-            raise ParentMissingError("Error: The slot is not inside a Lamination")
+        Ryoke = lam.get_Ryoke()
 
         curve_list: list[Line] = []
         # tooth lines
@@ -924,8 +890,9 @@ class Slot(LegacyModel):
         self,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | Notch | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> list:
         """Return the list of surfaces defining the wedges area of the Slot
 
@@ -937,8 +904,8 @@ class Slot(LegacyModel):
             float number for rotation (Default value = 0) [rad]
         delta : complex
             complex number for translation (Default value = 0)
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -948,7 +915,6 @@ class Slot(LegacyModel):
         surf_list : list
             list of surfaces objects
         """
-        lam = container_or_parent(self, lam, "lam")
 
         if hasattr(self, "wedge_type"):
             wedge_type = self.wedge_type
@@ -983,15 +949,15 @@ class Slot(LegacyModel):
         return surf_list
 
     # Inlined from Methods.Slot.Slot.is_airgap_active
-    def is_airgap_active(self, lam: Lamination | Notch | None = None) -> bool:
+    def is_airgap_active(self, *, lam: Lamination) -> bool:
         """Return True if a part or the full active surface is in the airgap
 
         Parameters
         ----------
         self : Slot
             A Slot object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -1021,7 +987,7 @@ class Slot(LegacyModel):
         return False
 
     # Inlined from Methods.Slot.Slot.is_outwards
-    def is_outwards(self, lam: Lamination | Notch | None = None) -> bool:
+    def is_outwards(self, *, lam: Lamination) -> bool:
         """Return if the slot is outwards (on an external lamination) or inwards
         (on an internal lamination)
 
@@ -1029,24 +995,18 @@ class Slot(LegacyModel):
         ----------
         self : Slot
             A Slot object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
         is_outwards: bool
             True if the Lamination is not internal and false if not
         """
-        lam = container_or_parent(self, lam, "lam")
-        if lam is not None:
-            if self.is_bore in [True, None]:
-                return lam.is_outwards()
-            else:
-                return not lam.is_outwards()
+        if self.is_bore in [True, None]:
+            return lam.is_outwards()
         else:
-            raise ParentMissingError(
-                "Error: The slot is not inside a Lamination or a Notch"
-            )
+            return not lam.is_outwards()
 
     # Inlined from Methods.Slot.Slot.plot
     def plot(
@@ -1054,7 +1014,8 @@ class Slot(LegacyModel):
         fig: Figure | None = None,
         ax: Axes | None = None,
         is_show_fig: bool = True,
-        lam: Lamination | Notch | None = None,
+        *,
+        lam: Lamination,
     ) -> tuple[Figure, Axes]:
         """Plot the Slot in a matplotlib fig
 
@@ -1065,8 +1026,8 @@ class Slot(LegacyModel):
         fig :
             if None, open a new fig and plot, else add to the current
             one (Default value = None)
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -1109,8 +1070,9 @@ class Slot(LegacyModel):
         alpha: float = 0,
         delta: complex = 0,
         is_add_wedge: bool = False,
-        lam: Lamination | Notch | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ):
         """Plot the active area of the lamination according to the wind_mat
 
@@ -1135,8 +1097,8 @@ class Slot(LegacyModel):
             complex for translation (Default value = 0)
         is_add_wedge : bool
             True to add the wedges surfaces
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)

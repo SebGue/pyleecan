@@ -8,9 +8,7 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.errors import ParentMissingError
 from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.parents import container_or_parent
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
@@ -50,15 +48,15 @@ class Bore(LegacyModel):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.Bore.comp_Rmax
-    def comp_Rmax(self, lam: Lamination | None = None) -> float:
+    def comp_Rmax(self, *, lam: Lamination) -> float:
         """Compute the maximum radius of the Bore shape
 
         Parameters
         ----------
         self : Bore
             A Bore object
-        lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+        lam : Lamination
+            Lamination holding the bore
 
         Returns
         -------
@@ -75,15 +73,15 @@ class Bore(LegacyModel):
         return np.max(np.abs(np.array(point_list)))
 
     # Inlined from Methods.Machine.Bore.comp_Rmin
-    def comp_Rmin(self, lam: Lamination | None = None) -> float:
+    def comp_Rmin(self, *, lam: Lamination) -> float:
         """Compute the minimum radius of the Bore shape
 
         Parameters
         ----------
         self : Bore
             A Bore object
-        lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+        lam : Lamination
+            Lamination holding the bore
 
         Returns
         -------
@@ -100,15 +98,15 @@ class Bore(LegacyModel):
         return np.min(np.abs(np.array(point_list)))
 
     # Inlined from Methods.Machine.Bore.comp_surface
-    def comp_surface(self, lam: Lamination | None = None) -> float:
+    def comp_surface(self, *, lam: Lamination) -> float:
         """Returns the area of the shape
 
         Parameters
         ----------
         self : Bore
             A Bore object
-        lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+        lam : Lamination
+            Lamination holding the bore
 
         Returns
         -------
@@ -119,15 +117,15 @@ class Bore(LegacyModel):
         return self.get_surface(lam=lam).comp_surface()
 
     # Inlined from Methods.Machine.Bore.get_surface
-    def get_surface(self, lam: Lamination | None = None) -> Surface:
+    def get_surface(self, *, lam: Lamination) -> Surface:
         """Returns the bore shape as a Surface object
 
         Parameters
         ----------
         self : Bore
             A Bore object
-        lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+        lam : Lamination
+            Lamination holding the bore
 
         Returns
         -------
@@ -140,37 +138,27 @@ class Bore(LegacyModel):
         return SurfLine(line_list=line_list, point_ref=0, label="Bore")
 
     # Inlined from Methods.Machine.Bore.is_yoke
-    def is_yoke(self, lam: Lamination | None = None) -> bool:
+    def is_yoke(self, *, lam: Lamination) -> bool:
         """Return if the Shape is for the Bore or Yoke radius
 
         Parameters
         ----------
         self : Bore
             A Bore object
-        lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+        lam : Lamination
+            Lamination holding the bore
 
         Returns
         -------
         is_yoke : bool
             True if the shape is on the yoke
         """
-        lam = container_or_parent(self, lam, "lam")
 
-        if lam is not None:
-            return self is lam.yoke
-        else:
-            raise ParentMissingError(
-                "Error: The Bore object is not inside a Lamination"
-            )
+        return self is lam.yoke
 
     # Inlined from Methods.Machine.Bore.merge_slot
     def merge_slot(
-        self,
-        radius_desc_list: list,
-        prop_dict: dict,
-        sym: int,
-        lam: Lamination | None = None,
+        self, radius_desc_list: list, prop_dict: dict, sym: int, *, lam: Lamination
     ) -> list:
         """Merge the Bore shape with notches/slot on the bore/yoke
 
@@ -182,8 +170,8 @@ class Bore(LegacyModel):
             Property dictionary to apply on the radius lines (not on slot/notch)
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
-        lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+        lam : Lamination
+            Lamination holding the bore
 
         Returns
         -------
@@ -207,11 +195,7 @@ class Bore(LegacyModel):
 
     # Inlined from Methods.Machine.Bore.merge_slot_connect
     def merge_slot_connect(
-        self,
-        radius_desc_list: list,
-        prop_dict: dict,
-        sym: int,
-        lam: Lamination | None = None,
+        self, radius_desc_list: list, prop_dict: dict, sym: int, *, lam: Lamination
     ) -> list:
         """Merge the Bore shape with notches/slot on the bore/yoke
         Connect method: Add lines between radius and notch/slot
@@ -226,8 +210,8 @@ class Bore(LegacyModel):
             Property dictionary to apply on the radius lines (not on slot/notch)
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
-        lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+        lam : Lamination
+            Lamination holding the bore
 
         Returns
         -------
@@ -313,11 +297,7 @@ class Bore(LegacyModel):
 
     # Inlined from Methods.Machine.Bore.merge_slot_intersect
     def merge_slot_intersect(
-        self,
-        radius_desc_list: list,
-        prop_dict: dict,
-        sym: int,
-        lam: Lamination | None = None,
+        self, radius_desc_list: list, prop_dict: dict, sym: int, *, lam: Lamination
     ) -> list:
         """Merge the Bore shape with notches/slot on the bore/yoke
         Intersect method: cut lines of notch/slot to make the radius end match notch/slot begin
@@ -331,8 +311,8 @@ class Bore(LegacyModel):
             Property dictionary to apply on the radius lines (not on slot/notch)
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
-        lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+        lam : Lamination
+            Lamination holding the bore
 
         Returns
         -------
@@ -501,10 +481,7 @@ class Bore(LegacyModel):
 
     # Inlined from Methods.Machine.Bore.plot
     def plot(
-        self,
-        fig: Figure | None = None,
-        ax: Axes | None = None,
-        lam: Lamination | None = None,
+        self, fig: Figure | None = None, ax: Axes | None = None, *, lam: Lamination
     ) -> tuple[Figure, Axes]:
         """Plot the Bore in a matplotlib fig
 
@@ -515,8 +492,8 @@ class Bore(LegacyModel):
         fig :
             if None, open a new fig and plot, else add to the current
             one (Default value = None)
-        lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+        lam : Lamination
+            Lamination holding the bore
 
         Returns
         -------

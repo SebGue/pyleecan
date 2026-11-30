@@ -73,7 +73,7 @@ class LamSlotMag(LamSlotM):
         is_circular_radius : bool
             True to add surfaces to "close" the Lamination radii
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------

@@ -18,7 +18,6 @@ from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.machine.bore_flower import BoreFlower
 from tests._test_paths import save_plot_path as save_path
 
-from pyleecan._core.errors import ParentMissingError
 
 
 """unittest for Machine with Hole 50 plot"""
@@ -168,9 +167,9 @@ class Test_Hole_50_plot(object):
         assert len(fig.axes[0].patches) == 26
 
     def test_get_bore_line(self):
-        """Test get_bore_line can return an error if the parent is missing"""
+        """Test get_bore_line can return an error without the lamination"""
         bf = BoreFlower(N=8, Rarc=0.05, alpha=pi / 8)
-        with pytest.raises(ParentMissingError) as context:
+        with pytest.raises(TypeError, match="'lam'"):
             bf.get_bore_line()
 
     def test_plot_stator_true(self, machine):

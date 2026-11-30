@@ -18,7 +18,6 @@ from pyleecan._core.errors import (
     S11_RWCheckError,
     S11_W01CheckError,
 )
-from pyleecan._core.parents import container_or_parent
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc3 import Arc3
 from pyleecan.geometry.segment import Segment
@@ -46,7 +45,6 @@ if TYPE_CHECKING:
     from pyleecan.geometry.line import Line
     from pyleecan.geometry.surface import Surface
     from pyleecan.machine.lamination import Lamination
-    from pyleecan.machine.notch import Notch
 
 
 class SlotW11(Slot):
@@ -115,7 +113,7 @@ class SlotW11(Slot):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.SlotW11._comp_line_dict
-    def _comp_line_dict(self, lam: Lamination | Notch | None = None) -> dict:
+    def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
         If a line has begin==end, it is replaced by "None" (dict has always the same number of keys)
 
@@ -123,8 +121,8 @@ class SlotW11(Slot):
         ----------
         self : SlotW11
             A SlotW11 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -208,15 +206,15 @@ class SlotW11(Slot):
         return line_dict
 
     # Inlined from Methods.Slot.SlotW11._comp_point_coordinate
-    def _comp_point_coordinate(self, lam: Lamination | Notch | None = None) -> dict:
+    def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
         Parameters
         ----------
         self : SlotW11
             A SlotW11 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -270,7 +268,7 @@ class SlotW11(Slot):
         return point_dict
 
     # Inlined from Methods.Slot.SlotW11._comp_W
-    def _comp_W(self, lam: Lamination | Notch | None = None) -> None:
+    def _comp_W(self, *, lam: Lamination) -> None:
         """Compute W1 and W2 method (cste tooth compatibility)
 
         Parameters
@@ -279,8 +277,8 @@ class SlotW11(Slot):
             A SlotW11 object
         Zs : int
             Number of Slot
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -344,13 +342,13 @@ class SlotW11(Slot):
             )
 
     # Inlined from Methods.Slot.SlotW11._set_W3
-    def _set_W3(self, value, lam: Lamination | Notch | None = None) -> None:
+    def _set_W3(self, value, lam: Lamination | None = None) -> None:
         """setter of W3
 
         Parameters
         ----------
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (None on an assignment)
+        lam : Lamination, optional
+            Lamination holding the slot (None on an assignment)
         """
         check_var("W3", value, "float", Vmin=0)
         previous = self.W3
@@ -370,7 +368,7 @@ class SlotW11(Slot):
             self.W2 = None
 
     # Inlined from Methods.Slot.SlotW11.build_geometry
-    def build_geometry(self, lam: Lamination | Notch | None = None) -> list:
+    def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
         The ending point of a curve is the starting point of the next curve
         in the list
@@ -379,8 +377,8 @@ class SlotW11(Slot):
         ----------
         self : SlotW11
             A SlotW11 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -405,15 +403,15 @@ class SlotW11(Slot):
         return [line for line in curve_list if line is not None]
 
     # Inlined from Methods.Slot.SlotW11.check
-    def check(self, lam: Lamination | Notch | None = None):
+    def check(self, *, lam: Lamination):
         """Check that the SlotW11 object is correct
 
         Parameters
         ----------
         self : SlotW11
             A SlotW11 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination, optional
+            Lamination holding the slot
 
         Returns
         -------
@@ -471,15 +469,15 @@ class SlotW11(Slot):
             raise S11_H1rCheckError("With H1 in radian, you must have H1 < pi/2")
 
     # Inlined from Methods.Slot.SlotW11.comp_angle_opening
-    def comp_angle_opening(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
         Parameters
         ----------
         self : SlotW11
             A SlotW11 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -493,7 +491,7 @@ class SlotW11(Slot):
         return float(2 * np.arcsin(self.W0 / (2 * Rbo)))
 
     # Inlined from Methods.Slot.SlotW11.comp_height
-    def comp_height(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_height(self, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
 
@@ -501,8 +499,8 @@ class SlotW11(Slot):
         ----------
         self : SlotW11
             A SlotW11 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -538,15 +536,15 @@ class SlotW11(Slot):
             return self.H0 + self.get_H1(lam=lam) + self.H2 + Harc
 
     # Inlined from Methods.Slot.SlotW11.comp_height_active
-    def comp_height_active(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_height_active(self, *, lam: Lamination) -> float:
         """Compute the height of the winding area
 
         Parameters
         ----------
         self : SlotW11
             A SlotW11 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -558,7 +556,7 @@ class SlotW11(Slot):
         return self.H2
 
     # Inlined from Methods.Slot.SlotW11.comp_surface
-    def comp_surface(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_surface(self, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -566,8 +564,8 @@ class SlotW11(Slot):
         ----------
         self : SlotW11
             A SlotW11 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -578,15 +576,15 @@ class SlotW11(Slot):
         return self.comp_surface_active(lam=lam) + self.comp_surface_opening(lam=lam)
 
     # Inlined from Methods.Slot.SlotW11.comp_surface_active
-    def comp_surface_active(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_surface_active(self, *, lam: Lamination) -> float:
         """Compute the Slot inner surface for winding (by analytical computation)
 
         Parameters
         ----------
         self : SlotW11
             A SlotW11 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -604,7 +602,7 @@ class SlotW11(Slot):
         return S3 + S4
 
     # Inlined from Methods.Slot.SlotW11.comp_surface_opening
-    def comp_surface_opening(self, lam: Lamination | Notch | None = None) -> float:
+    def comp_surface_opening(self, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -612,8 +610,8 @@ class SlotW11(Slot):
         ----------
         self : SlotW11
             A SlotW11 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -643,15 +641,15 @@ class SlotW11(Slot):
             return S1 + S2 + Sarc
 
     # Inlined from Methods.Slot.SlotW11.get_H1
-    def get_H1(self, lam: Lamination | Notch | None = None) -> float:
+    def get_H1(self, *, lam: Lamination) -> float:
         """Return H1 in [m]
 
         Parameters
         ----------
         self : SlotW11
             A SlotW11 object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -693,8 +691,9 @@ class SlotW11(Slot):
         self,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | Notch | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> Surface:
         """Return the full winding surface
 
@@ -706,8 +705,8 @@ class SlotW11(Slot):
             float number for rotation (Default value = 0) [rad]
         delta : complex
             complex number for translation (Default value = 0)
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -717,7 +716,6 @@ class SlotW11(Slot):
         surf_wind: Surface
             Surface corresponding to the Winding Area
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # Create curve list
         line_dict = self._comp_line_dict(lam=lam)
@@ -773,8 +771,9 @@ class SlotW11(Slot):
         self,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | Notch | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> list:
         """Return the list of surfaces defining the opening area of the Slot
 
@@ -786,8 +785,8 @@ class SlotW11(Slot):
             float number for rotation (Default value = 0) [rad]
         delta : complex
             complex number for translation (Default value = 0)
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -797,7 +796,6 @@ class SlotW11(Slot):
         surf_list : list
             list of surfaces objects
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # H0=H1=0 no opening
         H1 = self.get_H1(lam=lam)
@@ -879,7 +877,7 @@ class SlotW11(Slot):
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
         lam : Lamination
-            Lamination of the slot (default: the parent of the slot)
+            Lamination of the slot
 
         Returns
         -------
@@ -891,7 +889,6 @@ class SlotW11(Slot):
         lam : LamSlot
             Default lamination used for the schematics
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:
@@ -1211,7 +1208,7 @@ class SlotW11(Slot):
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
         lam : Lamination
-            Lamination of the slot (default: the parent of the slot)
+            Lamination of the slot
 
         Returns
         -------
@@ -1223,7 +1220,6 @@ class SlotW11(Slot):
         lam : LamSlot
             Default lamination used for the schematics
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:

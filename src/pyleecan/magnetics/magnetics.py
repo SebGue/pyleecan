@@ -8,10 +8,8 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.errors import InputError
 from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.simulation.slice_model import SliceModel
 
@@ -369,15 +367,15 @@ class Magnetics(LegacyModel):
         return Is_val, Ir_val
 
     # Inlined from Methods.Simulation.Magnetics.get_slice_model
-    def get_slice_model(self, simu: Simulation | None = None) -> DataPattern:
+    def get_slice_model(self, *, simu: Simulation) -> DataPattern:
         """Compute the slice axis required in any Magnetics module
 
         Parameters
         ----------
         self : SliceModel
             a SliceModel object
-        simu : Simulation, optional
-            Simulation holding the model (default: the parent)
+        simu : Simulation
+            Simulation holding the model
 
         Returns
         -------
@@ -385,7 +383,6 @@ class Magnetics(LegacyModel):
             Slice axis
 
         """
-        simu = container_or_parent(self, simu, "simu")
 
         if self.Slice_enforced is None:
             machine = simu.machine
@@ -463,21 +460,14 @@ class Magnetics(LegacyModel):
         return self.Slice_enforced
 
     # Inlined from Methods.Simulation.Magnetics.run
-    def run(self, output: Output | None = None) -> None:
+    def run(self, *, output: Output) -> None:
         """Run the Magnetics module
 
         Parameters
         ----------
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        output : Output
+            Output of the simulation
         """
-        output = container_or_parent(self, output, "output", depth=2)
-        if output is None and container_or_parent(self, None, "simu") is None:
-            raise InputError(
-                "The Magnetic object must be in a Simulation object to run"
-            )
-        if output is None:
-            raise InputError("The Simulation object must be in an Output object to run")
         get_logger(self).info("Starting Magnetic module")
         get_logger(self).debug("Using " + self.__class__.__name__ + " object")
 

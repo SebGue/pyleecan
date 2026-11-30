@@ -10,7 +10,6 @@ from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError, InputError
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.loss.loss import Loss
 from pyleecan.loss.loss_model_bertotti import LossModelBertotti
 from pyleecan.loss.loss_model_joule import LossModelJoule
@@ -189,24 +188,19 @@ class LossFEA(Loss):
         return axes_dict, is_mirror
 
     # Inlined from Methods.Loss.LossFEA.run
-    def run(self, output: Output | None = None) -> None:
+    def run(self, *, output: Output) -> None:
         """Run the LossFEA module
 
         Parameters
         ----------
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        output : Output
+            Output of the simulation
 
         Paramaters
         ----------
         self : LossFEA
             A LossFEA object
         """
-        output = container_or_parent(self, output, "output", depth=2)
-        if output is None and container_or_parent(self, None, "simu") is None:
-            raise InputError("The LossFEA object must be in a Simulation object to run")
-        if output is None:
-            raise InputError("The LossFEA object must be in an Output object to run")
 
         get_logger(self).info("Starting Loss module")
         get_logger(self).info("Computing losses with LossFEA model")

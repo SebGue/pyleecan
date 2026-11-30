@@ -5,8 +5,7 @@ legacy classes, so that the generated classes can be validated against them.
 Phase 2 removes this layer: the generated classes then derive from
 ``PyleecanModel`` directly. Its parent links are already removed (Phase 2,
 branch release_v2): the methods get their containers as arguments
-(``slot.comp_height(lam=lam)``), ``container_or_parent`` returns None
-without them.
+(``slot.comp_height(lam=lam)``).
 
 Legacy behaviours:
 

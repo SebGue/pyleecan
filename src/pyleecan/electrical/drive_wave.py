@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.parents import container_or_parent
 from pyleecan.electrical.drive import Drive
 from pyleecan.import_data.import_ import Import
 from pyleecan.scidatatool.data_1d import Data1D
@@ -45,7 +44,7 @@ class DriveWave(Drive):
         self : DriveWave
             A DriveWave object
         output : Output, optional
-            Output of the simulation (default: the fourth parent, Output.Simulation.Electrical.EEC.Drive)
+            Output of the simulation
 
         Returns
         -------
@@ -62,7 +61,6 @@ class DriveWave(Drive):
             is_components=True,
         )
         # Ouput.Simulation.Electrical.EEC.Drive
-        output = container_or_parent(self, output, "output", depth=4)
         if (
             output is not None
             and output.elec.time is not None

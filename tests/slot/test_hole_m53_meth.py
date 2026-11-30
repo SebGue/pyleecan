@@ -257,4 +257,4 @@ class Test_HoleM53_meth(object):
         hole = HoleM53(
             Zh=8, H0=0.02, H1=0.001, H2=0.01, H3=0.003, W1=0.005, W2=0, W3=0.01, W4=0.78
         )
-        assert hole.comp_surface_magnet_id(2) == 0
+        assert hole.comp_surface_magnet_id(2, lam=LamHole(Rint=0.01, Rext=0.1, hole=[hole])) == 0

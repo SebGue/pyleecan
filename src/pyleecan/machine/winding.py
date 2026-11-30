@@ -13,7 +13,6 @@ from pydantic import Field
 from pyleecan._core.errors import WindingError
 from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan._vendor.swat_em import datamodel
 from pyleecan._vendor.swat_em.config import config
@@ -179,7 +178,7 @@ class Winding(LegacyModel):
         p : int
             Number of pole pairs (Integer >0)
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Returns
         -------
@@ -192,7 +191,6 @@ class Winding(LegacyModel):
             Zs/qs/2 must be an integer
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
         if Zs is None:
             if not hasattr(lam, "slot") and not hasattr(lam, "slot_list"):
@@ -329,7 +327,7 @@ class Winding(LegacyModel):
         self: Winding
             A Winding object
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent of the winding)
+            Lamination holding the winding
 
         Returns
         -------
@@ -351,7 +349,7 @@ class Winding(LegacyModel):
         self : Winding
             A Winding object
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Returns
         -------
@@ -383,7 +381,7 @@ class Winding(LegacyModel):
         Zs : int
             number of slot
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Returns
         -------
@@ -391,7 +389,6 @@ class Winding(LegacyModel):
             Number of coils in series per parallel circuit
 
         """
-        lam = container_or_parent(self, lam, "lam")
         if Zs is None:
             if lam is None:
                 raise WindingError(
@@ -421,7 +418,7 @@ class Winding(LegacyModel):
         Zs : int
             Number of slot
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Returns
         -------
@@ -429,7 +426,6 @@ class Winding(LegacyModel):
             Number of turns in series per phase
 
         """
-        lam = container_or_parent(self, lam, "lam")
         if Zs is None:
             if lam is None:
                 raise WindingError(
@@ -473,7 +469,7 @@ class Winding(LegacyModel):
         wind_mat : ndarray
             Winding connection matrix
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Returns
         -------
@@ -555,7 +551,7 @@ class Winding(LegacyModel):
         Zs : int
             Number of Slot (Integer >0)
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Returns
         -------
@@ -566,7 +562,6 @@ class Winding(LegacyModel):
         ------
 
         """
-        lam = container_or_parent(self, lam, "lam")
         if Zs is None:
             if lam is None:
                 raise WindingError(
@@ -603,7 +598,7 @@ class Winding(LegacyModel):
 
     # Inlined from Methods.Machine.Winding.comp_winding_factor
     def comp_winding_factor(
-        self, Harmonics: list[float] = [1], lam: Lamination | None = None
+        self, Harmonics: list[float] = [1], *, lam: Lamination
     ) -> np.ndarray:
         """Compute the winding factor of phase 1 (asuming symmetry)
 
@@ -613,8 +608,8 @@ class Winding(LegacyModel):
             A: Winding object
         Harmonics : list of floats
             list of harmonics to calculate the winding factor
-        lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+        lam : Lamination
+            Lamination holding the winding
 
         Returns
         -------
@@ -625,11 +620,6 @@ class Winding(LegacyModel):
         ------
 
         """
-        lam = container_or_parent(self, lam, "lam")
-        if lam is None:
-            raise WindingError(
-                "ERROR: The Winding object must be in a Lamination object."
-            )
 
         if lam.slot is None:
             raise WindingError(
@@ -690,7 +680,7 @@ class Winding(LegacyModel):
         is_skip_empty : bool
             True to remove the lines with Ntcoil=0
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
         """
 
         # parse file_path
@@ -761,7 +751,7 @@ class Winding(LegacyModel):
         p : int
             Number of pole pairs (Integer >0)
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Returns
         -------
@@ -801,7 +791,7 @@ class Winding(LegacyModel):
         self : Winding
             A Winding object
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Returns
         -------
@@ -823,7 +813,7 @@ class Winding(LegacyModel):
         self : Winding
             A Winding object
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Returns
         -------
@@ -849,8 +839,9 @@ class Winding(LegacyModel):
         save_path: str | None = None,
         win_title: str | None = None,
         is_legend: bool = True,
-        lam: Lamination | None = None,
         machine: Machine | None = None,
+        *,
+        lam: Lamination,
     ):
         """Plots the winding linear pattern. Method based on plot_overhang method of swat-em module
 
@@ -874,13 +865,11 @@ class Winding(LegacyModel):
             Title for the window
         is_legend : bool
             True to add the legend
-        lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+        lam : Lamination
+            Lamination holding the winding
         machine : Machine, optional
-            Machine of the lamination, for the window title (default: the parent of the lamination)
+            Machine of the lamination, for the window title
         """
-        lam = container_or_parent(self, lam, "lam")
-        machine = container_or_parent(self, machine, "machine", depth=2)
 
         # Recovering the colors of the phases
         if (
@@ -1242,9 +1231,7 @@ class Winding(LegacyModel):
         return fig, ax
 
     # Inlined from Methods.Machine.Winding.plot_radial
-    def plot_radial(
-        self, is_show_fig: bool = True, lam: Lamination | None = None
-    ) -> None:
+    def plot_radial(self, is_show_fig: bool = True, *, lam: Lamination) -> None:
         """Plots the winding radial pattern
 
         Parameters
@@ -1253,11 +1240,10 @@ class Winding(LegacyModel):
             A Winding object
         is_show_fig : bool
             True to call fig.show
-        lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+        lam : Lamination
+            Lamination holding the winding
 
         """
-        lam = container_or_parent(self, lam, "lam")
         Zs = lam.get_Zs()
 
         p = lam.get_pole_pair_number()
@@ -1497,7 +1483,7 @@ class Winding(LegacyModel):
             A matrix [Nrad,Ntan,Zs,qs] representing the winding
             (default: self.get_connection_mat())
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Returns
         -------
@@ -1565,7 +1551,7 @@ class Winding(LegacyModel):
         Zs : int
             Zone slot number coordinate
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Returns
         -------

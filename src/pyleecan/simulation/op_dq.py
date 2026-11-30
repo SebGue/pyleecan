@@ -68,13 +68,7 @@ class OPdq(OP):
             raise InputError("OPdq object can't have felec and N0 both None")
 
         if p is None:
-            machine = self.get_machine_from_parent()
-            if machine is None:
-                raise InputError(
-                    "OPdq object can't find machine parent to compute felec"
-                )
-
-            p = machine.get_pole_pair_number()
+            raise InputError("OPdq needs the pole pair number p to compute felec")
 
         self.felec = self.N0 * p / 60
 
@@ -142,10 +136,7 @@ class OPdq(OP):
             raise InputError("OPdq object can't have felec and N0 both None")
 
         if p is None:
-            machine = self.get_machine_from_parent()
-            if machine is None:
-                raise InputError("OPdq object can't find machine parent to compute N0")
-            p = machine.get_pole_pair_number()
+            raise InputError("OPdq needs the pole pair number p to compute N0")
 
         self.N0 = self.felec * 60 / p
 

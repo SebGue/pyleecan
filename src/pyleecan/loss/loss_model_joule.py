@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 
 from pyleecan._core.errors import FieldMissingError
-from pyleecan._core.parents import container_or_parent
 from pyleecan.loss.loss_model import LossModel
 
 if TYPE_CHECKING:
@@ -36,7 +35,7 @@ class LossModelJoule(LossModel):
 
     # Inlined from Methods.Loss.LossModelJoule.comp_coeff
     def comp_coeff(
-        self, T_op: float = 20, T_ref: float = 20, output: Output | None = None
+        self, T_op: float = 20, T_ref: float = 20, *, output: Output
     ) -> float:
         """Compute the skin effect factor on resistance for the conductors from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition
         All parameters are defined p.270 / 271
@@ -51,18 +50,14 @@ class LossModelJoule(LossModel):
             Conductor operational temperature [degC]
         T_ref: float
             Conductor reference temperature [degC]
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        output : Output
+            Output of the simulation
 
         Returns
         ----------
         kr_skin : float
             skin effect coeff for resistance at given frequency and temperature
         """
-
-        output = container_or_parent(self, output, "output", depth=3)
-        if output is None:
-            raise Exception("Cannot calculate core losses if simu is not in an Output")
 
         machine = output.simu.machine
         lamination = machine.stator if "stator" in self.group else machine.rotor
@@ -120,10 +115,7 @@ class LossModelJoule(LossModel):
 
     # Inlined from Methods.Loss.LossModelJoule.comp_loss
     def comp_loss(
-        self,
-        meshsol: MeshSolution | None = None,
-        loss: Loss | None = None,
-        output: Output | None = None,
+        self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate joule losses in stator windings
 
@@ -133,10 +125,10 @@ class LossModelJoule(LossModel):
             a LossModelJoule object
         meshsol : MeshSolution
             magnetic meshsolution (default: OutMag.meshsolution, only mesh and groups are used)
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        loss : Loss
+            Loss object holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
@@ -145,13 +137,6 @@ class LossModelJoule(LossModel):
         freqs: ndarray
             frequency vector [Hz]
         """
-        loss = container_or_parent(self, loss, "loss")
-        output = container_or_parent(self, output, "output", depth=3)
-
-        if output is None:
-            raise ValueError(
-                "Cannot calculate joule losses if simu is not in an Output"
-            )
 
         if output.elec is None:
             raise ValueError("Cannot calculate joule losses if OutElec is None")
@@ -215,7 +200,7 @@ class LossModelJoule(LossModel):
 
     # Inlined from Methods.Loss.LossModelJoule.comp_loss_freq
     def comp_loss_freq(
-        self, loss: Loss | None = None, output: Output | None = None
+        self, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
         """Calculate joule losses in stator windings
 
@@ -223,10 +208,10 @@ class LossModelJoule(LossModel):
         ----------
         self: LossModelJoule
             a LossModelJoule object
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        loss : Loss
+            Loss object holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
@@ -237,13 +222,6 @@ class LossModelJoule(LossModel):
         freqs: ndarray
             frequency vector [Hz]
         """
-        loss = container_or_parent(self, loss, "loss")
-        output = container_or_parent(self, output, "output", depth=3)
-
-        if output is None:
-            raise ValueError(
-                "Cannot calculate joule losses if simu is not in an Output"
-            )
 
         if output.elec is None:
             raise ValueError("Cannot calculate joule losses if OutElec is None")
@@ -314,11 +292,7 @@ class LossModelJoule(LossModel):
 
     # Inlined from Methods.Loss.LossModelJoule.comp_loss_time
     def comp_loss_time(
-        self,
-        axes_dict: dict[str, Data],
-        is_mirror: bool,
-        loss: Loss | None = None,
-        output: Output | None = None,
+        self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
         """Calculate Joule losses in stator windings over time
 
@@ -330,10 +304,10 @@ class LossModelJoule(LossModel):
                 Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
                 True to mirror magnetic mesh quantities calculate in stator and rotor frames to get the same Time axis
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        loss : Loss
+            Loss object holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
@@ -342,13 +316,6 @@ class LossModelJoule(LossModel):
         Pjoule_dict: {ndarray}
             Dict containing the array of Joule losses over time
         """
-        loss = container_or_parent(self, loss, "loss")
-        output = container_or_parent(self, output, "output", depth=3)
-
-        if output is None:
-            raise ValueError(
-                "Cannot calculate Joule losses if simu is not in an Output"
-            )
 
         if output.elec is None:
             raise ValueError("Cannot calculate Joule losses if OutElec is None")

@@ -35,8 +35,10 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   `from pyleecan import load`, `from pyleecan.errors import SlotCheckError`.
   The package itself imports from the module of the class.
 - No parent links: the methods get their containers as arguments
-  (`slot.comp_height(lam=lam)`, `eec.comp_parameters(machine=machine)`).
-- The legacy layer (`LegacyModel`, `_core/parents.py`, `as_dict`, `compare`, `copy`...)
+  (`slot.comp_height(lam=lam)`, `eec.comp_parameters(machine=machine)`): keyword-only
+  and required when the method always needs it, in all the classes of a family
+  (`tests/repository/test_containers.py`).
+- The legacy layer (`LegacyModel`, `as_dict`, `compare`, `copy`...)
   is removed in Phase 2 Step 5; target API: `model_dump`, `model_validate`,
   `model_copy`, `==`.
 - A module loaded lazily or inside a function says why in a comment (circular import,

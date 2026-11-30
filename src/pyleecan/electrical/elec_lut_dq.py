@@ -8,9 +8,7 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.electrical import Electrical
 from pyleecan.output.lut_dq import LUTdq
@@ -105,27 +103,26 @@ class ElecLUTdq(Electrical):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.ElecLUTdq.comp_LUTdq
-    def comp_LUTdq(self, simu: Simulation | None = None) -> LUTdq:
+    def comp_LUTdq(self, *, simu: Simulation) -> LUTdq:
         """Compute Look up table function of Id / Iq
 
         Parameters
         ----------
         self : ElecLUTdq
             a ElecLUTdq object
-        simu : Simulation, optional
-            Simulation holding the model (default: the parent)
+        simu : Simulation
+            Simulation holding the model
 
         Returns
         ----------
         LUT : LUTdq
             Calculated look-up table
         """
-        simu = container_or_parent(self, simu, "simu")
 
         if self.LUT_simu is None:
             raise Exception("Cannot calculate LUTdq if self.LUT_simu is None")
         else:
-            simu = self.LUT_simu.copy()
+            LUT_simu = self.LUT_simu.copy()
 
         N0 = simu.input.OP.N0
 
@@ -151,33 +148,32 @@ class ElecLUTdq(Electrical):
         OP_matrix[:, 1] = Id.ravel()
         OP_matrix[:, 2] = Iq.ravel()
 
-        simu.machine = simu.machine
-        simu.var_simu.set_OP_array(
-            OP_matrix, "N0", "Id", "Iq", is_update_input=True, input_index=0, simu=simu
+        LUT_simu.machine = simu.machine
+        LUT_simu.var_simu.set_OP_array(
+            OP_matrix,
+            "N0",
+            "Id",
+            "Iq",
+            is_update_input=True,
+            input_index=0,
+            simu=LUT_simu,
         )
 
-        LUT = LUTdq(simu=simu)
+        LUT = LUTdq(simu=LUT_simu)
 
         LUT.simu.run(output=LUT)
 
         return LUT
 
     # Inlined from Methods.Simulation.ElecLUTdq.run
-    def run(self, output: Output | None = None) -> None:
+    def run(self, *, output: Output) -> None:
         """Run the ElecLUTdq module
 
         Parameters
         ----------
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        output : Output
+            Output of the simulation
         """
-        output = container_or_parent(self, output, "output", depth=2)
-        if output is None and container_or_parent(self, None, "simu") is None:
-            raise InputError(
-                "The Electrical object must be in a Simulation object to run"
-            )
-        if output is None:
-            raise InputError("The Simulation object must be in an Output object to run")
 
         get_logger(self).info("Starting Electrical module")
 
@@ -249,7 +245,7 @@ class ElecLUTdq(Electrical):
                     self.Iq_max = self.Irms_max
 
             # Run method to calculate LUT
-            LUT = self.comp_LUTdq()
+            LUT = self.comp_LUTdq(simu=output.simu)
 
             # LUT.save(save_path=r"C:\Users\LAP10\Documents\Loss\LUT_eff.h5")
 
@@ -257,9 +253,9 @@ class ElecLUTdq(Electrical):
             output.simu.elec.LUT_enforced = LUT
 
         if OP.Pem_av_ref is not None or OP.Pem_av_in is not None:
-            out_dict = self.solve_power(LUT, Rs)
+            out_dict = self.solve_power(LUT, Rs, output=output)
         else:
-            out_dict = self.solve_MTPA(LUT, Rs)
+            out_dict = self.solve_MTPA(LUT, Rs, output=output)
 
         # Store electrical quantities
         if "P_out" in out_dict:
@@ -334,11 +330,7 @@ class ElecLUTdq(Electrical):
 
     # Inlined from Methods.Simulation.ElecLUTdq.solve_MTPA
     def solve_MTPA(
-        self,
-        LUT: LUTdq,
-        Rs: float,
-        simu: Simulation | None = None,
-        output: Output | None = None,
+        self, LUT: LUTdq, Rs: float, simu: Simulation | None = None, *, output: Output
     ) -> dict:
         """Solve EEC using Maximum Torque Per Ampere strategy with respect to voltage and current constraints
 
@@ -351,9 +343,9 @@ class ElecLUTdq(Electrical):
         Rs: float
             Stator phase resistance [Ohm]
         simu : Simulation, optional
-            Simulation holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+            Simulation holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         ----------
@@ -361,7 +353,6 @@ class ElecLUTdq(Electrical):
             Dict containing all output quantities
 
         """
-        output = container_or_parent(self, output, "output", depth=2)
 
         # Get output, machine and OP
 
@@ -557,11 +548,7 @@ class ElecLUTdq(Electrical):
 
     # Inlined from Methods.Simulation.ElecLUTdq.solve_power
     def solve_power(
-        self,
-        LUT: LUTdq,
-        Rs: float,
-        simu: Simulation | None = None,
-        output: Output | None = None,
+        self, LUT: LUTdq, Rs: float, simu: Simulation | None = None, *, output: Output
     ) -> dict:
         """Solve EEC to achieve given input / output power with respect to voltage and current constraints
 
@@ -574,9 +561,9 @@ class ElecLUTdq(Electrical):
         Rs: float
             Stator phase resistance [Ohm]
         simu : Simulation, optional
-            Simulation holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+            Simulation holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         ----------
@@ -584,7 +571,6 @@ class ElecLUTdq(Electrical):
             Dict containing all output quantities
 
         """
-        output = container_or_parent(self, output, "output", depth=2)
 
         # Get output, machine and OP
 

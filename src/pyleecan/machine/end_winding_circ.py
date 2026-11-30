@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.machine.end_winding import EndWinding
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 
@@ -34,27 +33,23 @@ class EndWindingCirc(EndWinding):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.EndWindingCirc.comp_inductance
-    def comp_inductance(
-        self, winding: Winding | None = None, lam: Lamination | None = None
-    ) -> float:
+    def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:
         """Compute the end winding inductance from "Design of Brushless Permanent-Magnet Machines", J.R Henderson, 2010
 
         Parameters
         ----------
         self: EndWinding
             A EndWinding object
-        winding : Winding, optional
-            Winding holding the object (default: the parent)
-        lam : Lamination, optional
-            Lamination of the winding (default: the parent of the winding)
+        winding : Winding
+            Winding holding the object
+        lam : Lamination
+            Lamination of the winding
 
         Returns
         -------
         Lew : float
             end winding inductance [H].
         """
-        winding = container_or_parent(self, winding, "winding")
-        lam = container_or_parent(self, lam, "lam", depth=2)
 
         # ckeck that Endwinding is in Winding of a Lamination with slots
         if lam is None or not isinstance(lam, LamSlotWind) or lam.slot is None:
@@ -98,9 +93,7 @@ class EndWindingCirc(EndWinding):
         return Lw
 
     # Inlined from Methods.Machine.EndWindingCirc.comp_length
-    def comp_length(
-        self, winding: Winding | None = None, lam: Lamination | None = None
-    ) -> float:
+    def comp_length(self, *, winding: Winding, lam: Lamination) -> float:
         """Compute the end winding conductor length on one side for a half-turn
         excluding the straight conductor length outside of the lamination (winding.Lewout).
 
@@ -108,17 +101,15 @@ class EndWindingCirc(EndWinding):
         ----------
         self: EndWindingCirc
             A EndWindingCirc object
-        winding : Winding, optional
-            Winding holding the object (default: the parent)
-        lam : Lamination, optional
-            Lamination of the winding (default: the parent of the winding)
+        winding : Winding
+            Winding holding the object
+        lam : Lamination
+            Lamination of the winding
         Returns
         -------
         end_wind_length : float
             End-winding length on one side for a half-turn [m].
         """
-        winding = container_or_parent(self, winding, "winding")
-        lam = container_or_parent(self, lam, "lam", depth=2)
         # ckeck that Endwinding is in Winding of a Lamination with slots
         if lam is None or not isinstance(lam, LamSlotWind) or lam.slot is None:
             get_logger(self).warning(

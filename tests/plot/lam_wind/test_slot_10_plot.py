@@ -18,7 +18,7 @@ from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.geometry.surf_line import SurfLine
 
-from pyleecan._core.errors import ParentMissingError, NotImplementedYetError
+from pyleecan._core.errors import NotImplementedYetError
 
 from tests._test_paths import save_plot_path as save_path
 from tests.plot.lam_wind import wind_mat
@@ -166,7 +166,7 @@ class Test_Slot_10_plot(object):
             H1_is_rad=False,
         )
 
-        with pytest.raises(ParentMissingError) as context:
+        with pytest.raises(TypeError, match="'lam'"):
             slot.get_surface_tooth()
 
         test_obj.rotor.comp_wind_function(alpha_mmf0=1)

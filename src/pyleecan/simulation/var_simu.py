@@ -13,7 +13,6 @@ from pyleecan._core.errors import FieldMissingError, VarSimuError
 from pyleecan._core.functions import SourceFunction
 from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.loggers import CONSOLE_LEVEL
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.post.post import Post
@@ -101,17 +100,16 @@ class VarSimu(LegacyModel):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.VarSimu.check_param
-    def check_param(self, simu: Simulation | None = None) -> None:
+    def check_param(self, *, simu: Simulation) -> None:
         """Check VarParamSweep parameters validity
 
         Parameters
         ----------
         self : VarSimu
             A VarSimu object
-        simu : Simulation, optional
-            Simulation holding the object (default: the parent)
+        simu : Simulation
+            Simulation holding the object
         """
-        simu = container_or_parent(self, simu, "simu")
         # Local import: avoids circular imports
         from pyleecan.simulation.simulation import Simulation
 
@@ -191,7 +189,7 @@ class VarSimu(LegacyModel):
 
     # Inlined from Methods.Simulation.VarSimu.get_elec_datakeeper
     def get_elec_datakeeper(
-        self, symbol_list: list, is_multi: bool = False, simu: Simulation | None = None
+        self, symbol_list: list, is_multi: bool = False, *, simu: Simulation
     ) -> list:
         """Generate DataKeepers to store by default results from electric module
         Parameters
@@ -202,7 +200,7 @@ class VarSimu(LegacyModel):
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
             True for multi-simulation of multi-simulation
-        simu : Simulation, optional
+        simu : Simulation
             Simulation of the object (not used here, see VarLoadCurrent)
         Returns
         -------
@@ -465,9 +463,7 @@ class VarSimu(LegacyModel):
         return ref_simu_index
 
     # Inlined from Methods.Simulation.VarSimu.run
-    def run(
-        self, simu: Simulation | None = None, xoutput: XOutput | None = None
-    ) -> None:
+    def run(self, *, simu: Simulation, xoutput: XOutput) -> None:
         """Run the multi-simulation
         The VarSimu object must be in a Simulation object (and not a VarSimu one)
 
@@ -475,13 +471,11 @@ class VarSimu(LegacyModel):
         ----------
         self : VarSimu
             A VarSimu object
-        simu : Simulation, optional
-            Simulation holding the object (default: the parent)
-        xoutput : XOutput, optional
-            Output of the multi-simulation (default: the parent of the simulation)
+        simu : Simulation
+            Simulation holding the object
+        xoutput : XOutput
+            Output of the multi-simulation
         """
-        simu = container_or_parent(self, simu, "simu")
-        xoutput = container_or_parent(self, xoutput, "xoutput", depth=2)
 
         # Local import: avoids circular imports
         from pyleecan.output.output import Output

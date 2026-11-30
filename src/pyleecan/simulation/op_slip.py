@@ -68,21 +68,14 @@ class OPslip(OP):
         if self.slip_ref is None:
             raise InputError("OPslip object can't have felec and slip_ref both None")
 
-        if p is None and (self.felec is None or self.N0 is None):
-            machine = self.get_machine_from_parent()
-            if machine is None:
-                raise InputError(
-                    "OPslip object can't find machine parent to compute felec"
-                )
-
-            p = machine.get_pole_pair_number()
-
         if self.felec is not None:
             return self.felec
 
         # Compute felec if possible
         if self.N0 is None:
             raise InputError("OPslip object can't have felec and N0 both None")
+        if p is None:
+            raise InputError("OPslip needs the pole pair number p to compute felec")
 
         if self.slip_ref != 1:
             self.felec = self.N0 * p / (60 * (1 - self.slip_ref))
@@ -162,13 +155,7 @@ class OPslip(OP):
             raise InputError("OPslip object can't have felec and N0 both None")
 
         if p is None:
-            machine = self.get_machine_from_parent()
-            if machine is None:
-                raise InputError(
-                    "OPslip object can't find machine parent to compute N0"
-                )
-
-            p = machine.get_pole_pair_number()
+            raise InputError("OPslip needs the pole pair number p to compute N0")
 
         if self.slip_ref == 1 and self.N0 not in [0, None]:
             raise InputError(

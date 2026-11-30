@@ -8,10 +8,9 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.errors import FieldMissingError, InputError
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.loss.loss_model import LossModel
 from pyleecan.output.out_loss_model import OutLossModel
 from pyleecan.scidatatool.data_1d import Data1D
@@ -68,7 +67,8 @@ class Loss(LegacyModel):
         self,
         axes_dict: dict | None = None,
         meshsol: MeshSolution | None = None,
-        output: Output | None = None,
+        *,
+        output: Output,
     ) -> None:
         """Compute all the losses models set in model_dict
 
@@ -80,10 +80,9 @@ class Loss(LegacyModel):
             Dict containing axes for loss calculation
         meshsol : MeshSolution
             magnetic meshsolution with stator and rotor solutions merged (default: OutMag.get_meshsolution())
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        output : Output
+            Output of the simulation
         """
-        output = container_or_parent(self, output, "output", depth=2)
 
         out_loss = output.loss
         # Store dict of axes
@@ -189,21 +188,16 @@ class Loss(LegacyModel):
         return axes_dict
 
     # Inlined from Methods.Loss.Loss.run
-    def run(self, output: Output | None = None) -> None:
+    def run(self, *, output: Output) -> None:
         """Run the Loss module
 
         Parameters
         ----------
         self : Loss
             A Loss model
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        output : Output
+            Output of the simulation
         """
-        output = container_or_parent(self, output, "output", depth=2)
-        if output is None and container_or_parent(self, None, "simu") is None:
-            raise InputError("The Loss object must be in a Simulation object to run")
-        if output is None:
-            raise InputError("The Loss object must be in an Output object to run")
 
         get_logger(self).info("Running Loss module")
 
@@ -214,4 +208,4 @@ class Loss(LegacyModel):
 
         axes_dict = self.comp_axes(output, meshsol=meshsol)
         # Comp and store in output
-        self.comp_all_losses(axes_dict, meshsol=meshsol)
+        self.comp_all_losses(axes_dict, output=output, meshsol=meshsol)

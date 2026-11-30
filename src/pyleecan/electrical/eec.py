@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import os
 from typing import TYPE_CHECKING, ClassVar
 
 from pydantic import Field
@@ -11,7 +10,6 @@ from pydantic import Field
 from pyleecan._core.errors import AbstractClassError, FieldMissingError
 from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import ancestor_with, container_or_parent
 from pyleecan.magnetics.magnetics import Magnetics
 from pyleecan.simulation.op import OP
 from pyleecan.simulation.op import OP as _field_type_OP
@@ -90,7 +88,7 @@ class EEC(LegacyModel):
 
     # Inlined from Methods.Simulation.EEC.comp_fluxlinkage
     def comp_fluxlinkage(
-        self, machine: Machine | None = None, OP: OP | None = None, Nt_tot=None
+        self, machine: Machine, OP: OP | None = None, Nt_tot=None
     ) -> tuple[np.ndarray, DataND]:
         """Compute flux linkage using magnetic model in self.fluxlink
 
@@ -125,30 +123,13 @@ class EEC(LegacyModel):
 
         get_logger(self).info("Compute flux linkage with FEMM")
 
-        if machine is None:
-            machine = self.get_machine_from_parent()
-
-        # Get simulation name and result path (simulation of the machine)
-        machine_simu = container_or_parent(machine, None, "simu")
-        if isinstance(machine_simu, Simu1) and machine_simu.name not in [None, ""]:
-            simu_name = machine_simu.name + "_FluxLinkFEMM"
-            path_result = (
-                os.path.join(machine_simu.path_result, "FluxLinkFEMM")
-                if machine_simu.path_result not in [None, ""]
-                else None
-            )
-        elif machine.name not in [None, ""]:
+        simu_name = "FluxLinkFEMM"
+        if machine.name not in [None, ""]:
             simu_name = machine.name + "_FluxLinkFEMM"
-            path_result = None
-        else:
-            simu_name = "FluxLinkFEMM"
-            path_result = None
 
         # Define simulation
         p = machine.get_pole_pair_number()
-        simu = Simu1(
-            elec=None, name=simu_name, path_result=path_result, machine=machine
-        )
+        simu = Simu1(elec=None, name=simu_name, machine=machine)
 
         simu.input = InputCurrent(OP=OP, Na_tot=200 * p)
         simu.mag = mag_model
@@ -198,16 +179,15 @@ class EEC(LegacyModel):
         )
 
     # Inlined from Methods.Simulation.EEC.comp_parameters
-    def comp_parameters(self, machine: Machine | None = None):
+    def comp_parameters(self, *, machine: Machine):
         """Compute and set the parameter attributes of the EEC that are not set.
 
         Parameters
         ----------
         self : EEC
             an EEC object
-        machine : Machine, optional
-            Machine of the equivalent circuit (default: the machine of the
-            simulation holding it)
+        machine : Machine
+            Machine of the equivalent circuit
 
         """
 
@@ -220,7 +200,8 @@ class EEC(LegacyModel):
         self,
         R1_ref: float | None = None,
         T_ref: float | None = None,
-        machine: Machine | None = None,
+        *,
+        machine: Machine,
     ) -> None:
         """Compute the stator phase resistance for the equivalent electrical circuit
 
@@ -232,24 +213,19 @@ class EEC(LegacyModel):
             reference resistance
         T_ref : float
             reference temperature
-        machine : Machine, optional
-            Machine of the equivalent circuit (default: the machine of the
-            simulation holding it)
+        machine : Machine
+            Machine of the equivalent circuit
 
         """
 
         if R1_ref is None:
             # Compute at correct temperature
-            if machine is None:
-                machine = self.get_machine_from_parent()
             R1_ref = machine.stator.comp_resistance_wind(T=self.Tsta)
         elif T_ref is None:
             # Assume that the reference match EEC temperature (should not happend)
             pass
         else:  # Adpat the temperature
             # Get stator conductor
-            if machine is None:
-                machine = self.get_machine_from_parent()
             CondS = machine.stator.winding.conductor
 
             # Compute temperature effect on stator side
@@ -259,24 +235,21 @@ class EEC(LegacyModel):
         self.R1 = R1_ref * self.Xkr_skinS
 
     # Inlined from Methods.Simulation.EEC.comp_skin_effect
-    def comp_skin_effect(self, machine: Machine | None = None) -> None:
+    def comp_skin_effect(self, *, machine: Machine) -> None:
         """Compute the skin effect factors (update value in object)
 
         Parameters
         ----------
         self : EEC
             An EEC objects
-        machine : Machine, optional
-            Machine of the equivalent circuit (default: the machine of the
-            simulation holding it)
+        machine : Machine
+            Machine of the equivalent circuit
 
         """
 
         assert self.OP is not None
         assert self.Tsta is not None
         assert self.Trot is not None
-        if machine is None:
-            machine = self.get_machine_from_parent()
         CondS = machine.stator.winding.conductor
         felec = self.OP.get_felec()
 
@@ -296,31 +269,6 @@ class EEC(LegacyModel):
             winding=machine.stator.winding,
             lam=machine.stator,
         )
-
-    # Inlined from Methods.Simulation.EEC.get_machine_from_parent
-    def get_machine_from_parent(self) -> Machine | None:
-        """Get machine object from parent
-
-        Parameters
-        ----------
-        self : EEC
-            an EEC object
-
-        Returns
-        ----------
-        machine : Machine
-            a Machine object
-        """
-
-        # The closest container having the machine (a simulation), else the
-        # closest one having a simulation (an output)
-        holder = ancestor_with(self, "machine")
-        if holder is not None:
-            return holder.machine
-        holder = ancestor_with(self, "simu")
-        if holder is not None:
-            return holder.simu.machine
-        return None
 
     # Inlined from Methods.Simulation.EEC.solve
     def solve(self) -> dict:
@@ -364,7 +312,7 @@ class EEC(LegacyModel):
         )
 
     # Inlined from Methods.Simulation.EEC.update_from_ref
-    def update_from_ref(self, LUT_ref: LUTdq, machine: Machine | None = None):
+    def update_from_ref(self, LUT_ref: LUTdq, *, machine: Machine):
         """Compute and set the parameter attributes of the EEC from a reference LUT
 
         Parameters
@@ -373,9 +321,8 @@ class EEC(LegacyModel):
             an EEC object
         LUT_ref : LUTdq
             a LUTdq object
-        machine : Machine, optional
-            Machine of the equivalent circuit (default: the machine of the
-            simulation holding it)
+        machine : Machine
+            Machine of the equivalent circuit
 
         """
 

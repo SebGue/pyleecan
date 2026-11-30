@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 
 from pyleecan._core.errors import FieldMissingError
-from pyleecan._core.parents import container_or_parent
 from pyleecan.loss.loss_model import LossModel
 
 if TYPE_CHECKING:
@@ -36,7 +35,7 @@ class LossModelWinding(LossModel):
 
     # Inlined from Methods.Loss.LossModelWinding.comp_coeff
     def comp_coeff(
-        self, T_op: float = 20, T_ref: float = 20, simu: Simulation | None = None
+        self, T_op: float = 20, T_ref: float = 20, *, simu: Simulation
     ) -> float:
         """Compute the skin effect factor on resistance for the conductors from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition
         All parameters are defined p.270 / 271
@@ -51,8 +50,8 @@ class LossModelWinding(LossModel):
             Conductor operational temperature [degC]
         T_ref: float
             Conductor reference temperature [degC]
-        simu : Simulation, optional
-            Simulation of the loss model (default: the parent of the Loss object)
+        simu : Simulation
+            Simulation of the loss model
 
         Returns
         ----------
@@ -60,7 +59,6 @@ class LossModelWinding(LossModel):
             skin effect coeff for resistance at given frequency and temperature
         """
 
-        simu = container_or_parent(self, simu, "simu", depth=2)
         lamination = simu.machine.stator
         conductor = lamination.winding.conductor
 
@@ -116,10 +114,7 @@ class LossModelWinding(LossModel):
 
     # Inlined from Methods.Loss.LossModelWinding.comp_loss
     def comp_loss(
-        self,
-        meshsol: MeshSolution | None = None,
-        loss: Loss | None = None,
-        output: Output | None = None,
+        self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate joule losses in stator windings
 
@@ -129,10 +124,10 @@ class LossModelWinding(LossModel):
             a LossModelWinding object
         meshsol : MeshSolution
             magnetic meshsolution (default: OutMag.meshsolution, only mesh and groups are used)
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        loss : Loss
+            Loss object holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
@@ -141,13 +136,6 @@ class LossModelWinding(LossModel):
         freqs: ndarray
             frequency vector [Hz]
         """
-        loss = container_or_parent(self, loss, "loss")
-        output = container_or_parent(self, output, "output", depth=3)
-
-        if output is None:
-            raise ValueError(
-                "Cannot calculate joule losses if simu is not in an Output"
-            )
 
         if output.elec is None:
             raise ValueError("Cannot calculate joule losses if OutElec is None")

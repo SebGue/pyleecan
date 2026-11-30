@@ -132,9 +132,9 @@ class CondType12(Conductor):
         self : CondType12
             A CondType12 object
         winding : Winding, optional
-            Winding holding the object (default: the parent)
+            Winding holding the object
         lam : Lamination, optional
-            Lamination of the winding (default: the parent of the winding)
+            Lamination of the winding
 
         Returns
         -------
@@ -257,9 +257,9 @@ class CondType12(Conductor):
         self : CondType12
             A CondType12 object
         winding : Winding, optional
-            Winding holding the object (default: the parent)
+            Winding holding the object
         lam : Lamination, optional
-            Lamination of the winding (default: the parent of the winding)
+            Lamination of the winding
 
         Returns
         -------

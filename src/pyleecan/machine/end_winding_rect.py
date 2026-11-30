@@ -9,7 +9,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.machine.end_winding import EndWinding
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 
@@ -45,9 +44,7 @@ class EndWindingRect(EndWinding):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.EndWindingRect.comp_inductance
-    def comp_inductance(
-        self, winding: Winding | None = None, lam: Lamination | None = None
-    ) -> float:
+    def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:
         """Compute the end winding inductance based on permeance coefficient stored in EndWindingRect object
         from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition
 
@@ -55,17 +52,16 @@ class EndWindingRect(EndWinding):
         ----------
         self: EndWindingRect
             A EndWindingRect object
-        winding : Winding, optional
-            Winding holding the object (default: the parent)
-        lam : Lamination, optional
-            Lamination of the winding (default: the parent of the winding)
+        winding : Winding
+            Winding holding the object
+        lam : Lamination
+            Lamination of the winding
 
         Returns
         -------
         Lew : float
             end winding inductance [H].
         """
-        winding = container_or_parent(self, winding, "winding")
 
         if winding is None:
             return 0
@@ -92,9 +88,7 @@ class EndWindingRect(EndWinding):
         return Lw
 
     # Inlined from Methods.Machine.EndWindingRect.comp_length
-    def comp_length(
-        self, winding: Winding | None = None, lam: Lamination | None = None
-    ) -> float:
+    def comp_length(self, *, winding: Winding, lam: Lamination) -> float:
         """Compute the end winding conductor length on one side for a half-turn
         excluding the straight conductor length outside of the lamination (winding.Lewout).
 
@@ -102,18 +96,16 @@ class EndWindingRect(EndWinding):
         ----------
         self: EndWindingRect
             A EndWindingRect object
-        winding : Winding, optional
-            Winding holding the object (default: the parent)
-        lam : Lamination, optional
-            Lamination of the winding (default: the parent of the winding)
+        winding : Winding
+            Winding holding the object
+        lam : Lamination
+            Lamination of the winding
 
         Returns
         -------
         end_wind_length : float
             End-winding length on one side for a half-turn [m].
         """
-        winding = container_or_parent(self, winding, "winding")
-        lam = container_or_parent(self, lam, "lam", depth=2)
 
         # check that Endwinding is in Winding of a Lamination with slots
         if lam is None or not isinstance(lam, LamSlotWind) or lam.slot is None:

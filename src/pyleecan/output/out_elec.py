@@ -9,7 +9,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.parents import container_or_parent
 from pyleecan.electrical.eec import EEC
 from pyleecan.import_data.import_gen_pwm import ImportGenPWM
 from pyleecan.output.out_internal import OutInternal
@@ -163,14 +162,13 @@ class OutElec(LegacyModel):
         is_freq: bool
             True to calculate dqh transformation in frequency domain
         output : Output, optional
-            Output of the simulation holding the object (default: the parent)
+            Output of the simulation holding the object
 
         Returns
         -------
         obj: DataND
             Requested quantity
         """
-        output = container_or_parent(self, output, "output")
 
         if is_fund_only and is_harm_only:
             raise Exception("is_fund_only and is_harm_only cannot be both True")
@@ -336,7 +334,8 @@ class OutElec(LegacyModel):
         is_fund_only: bool = False,
         is_harm_only: bool = False,
         is_freq: bool | None = None,
-        output: Output | None = None,
+        *,
+        output: Output,
     ) -> DataND:
         """Return the stator current DataND object
 
@@ -354,15 +353,14 @@ class OutElec(LegacyModel):
             True to return only components at higher frequencies than fundamental component
         is_freq: bool
             True to calculate dqh transformation in frequency domain
-        output : Output, optional
-            Output of the simulation holding the object (default: the parent)
+        output : Output
+            Output of the simulation holding the object
 
         Returns
         -------
         Is: DataND
             stator current
         """
-        output = container_or_parent(self, output, "output")
 
         label = output.simu.machine.stator.get_label(machine=output.simu.machine)
         Idq_dict = self.OP.get_Id_Iq()
@@ -397,14 +395,13 @@ class OutElec(LegacyModel):
         self : OutElec
             an OutElec object
         output : Output, optional
-            Output of the simulation holding the object (default: the parent)
+            Output of the simulation holding the object
 
         Returns
         -------
         Jrms: float
             stator current density rms value [A/m^2]
         """
-        output = container_or_parent(self, output, "output")
 
         if self.Jrms is None:
             machine = output.simu.machine
@@ -459,7 +456,8 @@ class OutElec(LegacyModel):
         is_fund_only: bool = False,
         is_harm_only: bool = False,
         is_freq: bool | None = None,
-        output: Output | None = None,
+        *,
+        output: Output,
     ) -> DataND:
         """Return the fundamental stator voltage as DataND object
 
@@ -477,15 +475,14 @@ class OutElec(LegacyModel):
             True to return only components at higher frequencies than fundamental component
         is_freq: bool
             True to calculate dqh transformation in frequency domain
-        output : Output, optional
-            Output of the simulation holding the object (default: the parent)
+        output : Output
+            Output of the simulation holding the object
 
         Returns
         -------
         Us: DataND
             stator voltage
         """
-        output = container_or_parent(self, output, "output")
 
         label = output.simu.machine.stator.get_label(machine=output.simu.machine)
         Udq_dict = self.OP.get_Ud_Uq()
@@ -512,7 +509,7 @@ class OutElec(LegacyModel):
         return Us
 
     # Inlined from Methods.Output.OutElec.store
-    def store(self, out_dict: dict, output: Output | None = None) -> None:
+    def store(self, out_dict: dict, *, output: Output) -> None:
         """Store the standard outputs of Electrical that are temporarily in out_dict as arrays into OutElec as Data object
 
         Parameters
@@ -521,11 +518,10 @@ class OutElec(LegacyModel):
             the OutElec object to update
         out_dict : dict
             Dict containing all electrical quantities that have been calculated in EEC
-        output : Output, optional
-            Output of the simulation holding the object (default: the parent)
+        output : Output
+            Output of the simulation holding the object
 
         """
-        output = container_or_parent(self, output, "output")
 
         machine = output.simu.machine
 

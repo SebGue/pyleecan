@@ -246,7 +246,7 @@ class Test_SlotW13_meth(object):
         )
 
         with pytest.raises(S13_H1rCheckError) as context:
-            test_obj.check()
+            test_obj.check(lam=LamSlot(slot=test_obj))
 
     def test_get_surface_X(self):
         """Check that the get_surface_X works when stator = false"""

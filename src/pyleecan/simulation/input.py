@@ -9,7 +9,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.parents import container_or_parent
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_linspace import DataLinspace
@@ -121,9 +120,9 @@ class Input(LegacyModel):
         is_periodicity_rotor: bool
             True to consider rotor periodicity over time instead of stator
         simu : Simulation, optional
-            Simulation holding the input (default: the parent)
+            Simulation holding the input
         output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+            Output of the simulation
 
         Returns
         -------
@@ -133,9 +132,6 @@ class Input(LegacyModel):
         """
         if len(axes_list) == 0:
             raise Exception("axes_list should not be empty")
-
-        simu = container_or_parent(self, simu, "simu")
-        output = container_or_parent(self, output, "output", depth=2)
 
         if (axes_list is None or len(axes_list) == 0) and (
             axes_dict_in is None or len(axes_dict_in) == 0

@@ -10,7 +10,6 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
-from pyleecan._core.parents import container_or_parent
 from pyleecan.definitions import config_dict
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.lam_slot import LamSlot
@@ -75,7 +74,7 @@ class LamSlotMultiWind(LamSlotMulti):
         is_circular_radius : bool
             True to add surfaces to "close" the Lamination radii
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------
@@ -137,9 +136,7 @@ class LamSlotMultiWind(LamSlotMulti):
         return surf_list
 
     # Inlined from Methods.Machine.LamSlotMultiWind.comp_angle_d_axis
-    def comp_angle_d_axis(
-        self, is_plot: bool = False, machine: Machine | None = None
-    ) -> float:
+    def comp_angle_d_axis(self, is_plot: bool = False, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
 
@@ -149,8 +146,8 @@ class LamSlotMultiWind(LamSlotMulti):
             A LamSlotWind object
         is_plot : bool
             True to plot d axis position regarding unit mmf
-        machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+        machine : Machine
+            Machine holding the lamination
 
         Returns
         -------
@@ -171,7 +168,8 @@ class LamSlotMultiWind(LamSlotMulti):
         current_dir: int | None = None,
         phase_dir: int | None = None,
         is_plot: bool = False,
-        machine: Machine | None = None,
+        *,
+        machine: Machine,
     ) -> int:
         """Compute the rotation direction of the fundamental magnetomotive force induced by the winding
 
@@ -187,8 +185,8 @@ class LamSlotMultiWind(LamSlotMulti):
             Stator winding phasor rotation direction +/-1
         is_plot: bool
             True to plot fft2 of stator MMF
-        machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+        machine : Machine
+            Machine holding the lamination
 
         Returns
         -------
@@ -199,7 +197,9 @@ class LamSlotMultiWind(LamSlotMulti):
         # Local import: avoids circular imports
         from pyleecan.machine.lam_slot_wind import LamSlotWind
 
-        rot_dir = LamSlotWind.comp_mmf_dir(self, current_dir, phase_dir, is_plot)
+        rot_dir = LamSlotWind.comp_mmf_dir(
+            self, current_dir, phase_dir, is_plot, machine=machine
+        )
 
         return rot_dir
 
@@ -211,7 +211,8 @@ class LamSlotMultiWind(LamSlotMulti):
         felec: float = 1,
         current_dir: int | None = None,
         phase_dir: int | None = None,
-        machine: Machine | None = None,
+        *,
+        machine: Machine,
     ) -> tuple[DataND, DataND]:
         """Compute the winding Unit magnetomotive force
 
@@ -229,8 +230,8 @@ class LamSlotMultiWind(LamSlotMulti):
             Stator current rotation direction +/-1
         phase_dir: int
             Stator winding phasor rotation direction +/-1
-        machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+        machine : Machine
+            Machine holding the lamination
 
         Returns
         -------
@@ -251,6 +252,7 @@ class LamSlotMultiWind(LamSlotMulti):
             felec=felec,
             current_dir=current_dir,
             phase_dir=phase_dir,
+            machine=machine,
         )
 
         return MMF_U, WF
@@ -412,7 +414,7 @@ class LamSlotMultiWind(LamSlotMulti):
         is_winding_connection : bool
             True to display winding connections (not used)
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------
@@ -423,7 +425,6 @@ class LamSlotMultiWind(LamSlotMulti):
         ax : Matplotlib.axes.Axes object
             Axis containing the plot
         """
-        machine = container_or_parent(self, machine, "machine")
 
         (fig, ax, patch_leg, label_leg) = init_fig(fig=fig, ax=ax, shape="rectangle")
 
@@ -579,7 +580,8 @@ class LamSlotMultiWind(LamSlotMulti):
         fig: Figure | None = None,
         save_path: str | None = None,
         is_show_fig: bool = True,
-        machine: Machine | None = None,
+        *,
+        machine: Machine,
     ) -> Figure:
         """Plot the winding unit mmf as a function of space
         Parameters
@@ -593,8 +595,8 @@ class LamSlotMultiWind(LamSlotMulti):
             existing figure to use if None create a new one
         is_show_fig : bool
             To call show at the end of the method
-        machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+        machine : Machine
+            Machine holding the lamination
 
         Returns
         -------

@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.parents import container_or_parent
 from pyleecan.mesh.solution_mat import SolutionMat
 from pyleecan.scidatatool.utils.conversions import (
     cart2pol_points as cart2pol,
@@ -56,14 +55,13 @@ class Mode(SolutionMat):
         self : Mode
             a Mode object
         meshsol : MeshSolution, optional
-            Mesh solution holding the mode (default: the parent)
+            Mesh solution holding the mode
 
         Returns
         -------
         shape : ndarray
             ndarray of the shape (Nnodes*Ndof)
         """
-        meshsol = container_or_parent(self, meshsol, "meshsol")
 
         if self.shape_pol is not None and self.shape_pol.size != 0:
             return self.shape_pol
@@ -81,14 +79,13 @@ class Mode(SolutionMat):
         self : Mode
             a Mode object
         meshsol : MeshSolution, optional
-            Mesh solution holding the mode (default: the parent)
+            Mesh solution holding the mode
 
         Returns
         -------
         shape : ndarray
             ndarray of the shape (Nnodes*Ndof)
         """
-        meshsol = container_or_parent(self, meshsol, "meshsol")
 
         if self.shape_xyz is not None and self.shape_xyz.size != 0:
             return self.shape_xyz
@@ -98,7 +95,7 @@ class Mode(SolutionMat):
             return pol2cart(shape_pol, points)
 
     # Inlined from Methods.Simulation.Mode.plot
-    def plot(self, i: int, meshsol: MeshSolution | None = None) -> None:
+    def plot(self, i: int, *, meshsol: MeshSolution) -> None:
         """Return the pyvista mesh object.
 
         Parameters
@@ -107,15 +104,14 @@ class Mode(SolutionMat):
             a Mode object
         i : int
             index of the mode to plot
-        meshsol : MeshSolution, optional
-            Mesh solution holding the mode (default: the parent)
+        meshsol : MeshSolution
+            Mesh solution holding the mode
 
         Returns
         -------
         mesh : pyvista.core.pointset.StructuredGrid
             a pyvista StructuredGrid object
         """
-        meshsol = container_or_parent(self, meshsol, "meshsol")
 
         radial_shape = self.get_shape_pol(meshsol=meshsol)[:, 0]
         clim = [np.min(radial_shape), np.max(radial_shape)]
@@ -124,7 +120,7 @@ class Mode(SolutionMat):
         )
 
     # Inlined from Methods.Simulation.Mode.plot_animated
-    def plot_animated(self, i: int, meshsol: MeshSolution | None = None) -> None:
+    def plot_animated(self, i: int, *, meshsol: MeshSolution) -> None:
         """Return the pyvista mesh object.
 
         Parameters
@@ -133,15 +129,14 @@ class Mode(SolutionMat):
             a Mode object
         i : int
             index of the mode to plot
-        meshsol : MeshSolution, optional
-            Mesh solution holding the mode (default: the parent)
+        meshsol : MeshSolution
+            Mesh solution holding the mode
 
         Returns
         -------
         mesh : pyvista.core.pointset.StructuredGrid
             a pyvista StructuredGrid object
         """
-        meshsol = container_or_parent(self, meshsol, "meshsol")
 
         radial_shape = self.get_shape_pol(meshsol=meshsol)[:, 0]
         shape_xyz = self.get_shape_xyz(meshsol=meshsol)

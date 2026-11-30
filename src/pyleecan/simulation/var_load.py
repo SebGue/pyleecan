@@ -10,7 +10,6 @@ import numpy as np
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.io.load import load_init_dict
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import ancestor_with
 from pyleecan.simulation.op_matrix import OPMatrix
 from pyleecan.simulation.var_simu import VarSimu
 
@@ -159,7 +158,7 @@ class VarLoad(VarSimu):
         input_index : int
             Index of the OP from the OP_matrix to set in the input (if is_update_input)
         simu : Simulation, optional
-            Simulation holding the input (default: the parent, or its parent)
+            Simulation holding the input
         """
 
         if isinstance(OP_matrix, np.ndarray):
@@ -172,7 +171,6 @@ class VarLoad(VarSimu):
             return
 
         # The simulation holding the input: the parent, or its parent
-        simu = ancestor_with(self, "input", simu, "simu")
         Sinput = simu.input if simu is not None else None
         if Sinput is None:
             get_logger(self).warning("Can't find input when setting OP_matrix")

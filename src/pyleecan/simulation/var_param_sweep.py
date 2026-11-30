@@ -28,15 +28,15 @@ class VarParamSweep(VarParam):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.VarParamSweep.check_param
-    def check_param(self, simu: Simulation | None = None) -> None:
+    def check_param(self, *, simu: Simulation) -> None:
         """Check VarParamSweep parameters validity
 
         Parameters
         ----------
         self : VarParamSweep
             A VarParamSweep object
-        simu : Simulation, optional
-            Simulation holding the object (default: the parent)
+        simu : Simulation
+            Simulation holding the object
 
         Raises
         ------

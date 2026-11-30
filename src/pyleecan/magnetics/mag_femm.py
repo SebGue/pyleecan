@@ -15,7 +15,6 @@ from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.interfaces.femm import FEMM_GROUPS
 from pyleecan.magnetics.magnetics import Magnetics
 from pyleecan.mesh.element_mat import ElementMat
@@ -149,7 +148,8 @@ class MagFEMM(Magnetics):
         meshFEMM,
         groups: dict,
         A_elem: np.ndarray,
-        simu: Simulation | None = None,
+        *,
+        simu: Simulation,
     ) -> None:
         """Build meshsolution dict from FEMM results.
         The meshsolution dict contains meshsolution for stator and rotor frame with their respective time periodicity.
@@ -176,11 +176,10 @@ class MagFEMM(Magnetics):
             Dict whose values are group label and values are array of indices of related elements
         A_elem : ndarray
             Magnetic Vector Potential for each elem (Nelem,1) []
-        simu : Simulation, optional
-            Simulation holding the model (default: the parent)
+        simu : Simulation
+            Simulation holding the model
 
         """
-        simu = container_or_parent(self, simu, "simu")
 
         machine = simu.machine
 

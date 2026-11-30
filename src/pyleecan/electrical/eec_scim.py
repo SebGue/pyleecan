@@ -381,21 +381,18 @@ class EEC_SCIM(EEC):
         return out_dict
 
     # Inlined from Methods.Simulation.EEC_SCIM.comp_K21
-    def comp_K21(self, machine: Machine | None = None) -> None:
+    def comp_K21(self, *, machine: Machine) -> None:
         """Compute and set winding transformation ratios
 
         Parameters
         ----------
         self : EEC_SCIM
             An EEC_SCIM objects
-        machine : Machine, optional
-            Machine of the equivalent circuit (default: the machine of the
-            simulation holding it)
+        machine : Machine
+            Machine of the equivalent circuit
 
         """
 
-        if machine is None:
-            machine = self.get_machine_from_parent()
         Zr = machine.rotor.slot.Zs
         qs = machine.stator.winding.qs
         # change from rotor frame to stator frame
@@ -464,7 +461,7 @@ class EEC_SCIM(EEC):
         self.L2 = L2_ref * self.Xke_skinR
 
     # Inlined from Methods.Simulation.EEC_SCIM.comp_parameters
-    def comp_parameters(self, machine: Machine | None = None) -> None:
+    def comp_parameters(self, *, machine: Machine) -> None:
         """Compute and set the parameter attributes of the equivalent electrical circuit:
         resistance, skin effect factors and inductance according to OP/T
 
@@ -472,9 +469,8 @@ class EEC_SCIM(EEC):
         ----------
         self : EEC_SCIM
             an EEC_SCIM object
-        machine : Machine, optional
-            Machine of the equivalent circuit (default: the machine of the
-            simulation holding it)
+        machine : Machine
+            Machine of the equivalent circuit
 
         """
 
@@ -520,7 +516,8 @@ class EEC_SCIM(EEC):
         self,
         R2_ref: float | None = None,
         T_ref: float | None = None,
-        machine: Machine | None = None,
+        *,
+        machine: Machine,
     ) -> None:
         """Compute and set the rotor phase resistance for the equivalent electrical circuit
 
@@ -532,16 +529,13 @@ class EEC_SCIM(EEC):
             reference resistance
         T_ref : float
             reference temperature
-        machine : Machine, optional
-            Machine of the equivalent circuit (default: the machine of the
-            simulation holding it)
+        machine : Machine
+            Machine of the equivalent circuit
 
         """
 
         if R2_ref is None:
             # Compute at correct temperature
-            if machine is None:
-                machine = self.get_machine_from_parent()
             R2_ref = machine.rotor.comp_resistance_wind(T=self.Trot)
             # putting resistance on stator side in EEC
             if self.K21Z is None:
@@ -552,8 +546,6 @@ class EEC_SCIM(EEC):
             pass
         else:  # Adpat the temperature
             # Get rotor conductor
-            if machine is None:
-                machine = self.get_machine_from_parent()
             CondR = machine.rotor.winding.conductor
 
             # Compute temperature effect on stator side
@@ -563,24 +555,21 @@ class EEC_SCIM(EEC):
         self.R2 = R2_ref * self.Xkr_skinR
 
     # Inlined from Methods.Simulation.EEC_SCIM.comp_skin_effect
-    def comp_skin_effect(self, machine: Machine | None = None) -> None:
+    def comp_skin_effect(self, *, machine: Machine) -> None:
         """Compute and set the skin effect factors (update value in object)
 
         Parameters
         ----------
         self : EEC_SCIM
             An EEC_SCIM objects
-        machine : Machine, optional
-            Machine of the equivalent circuit (default: the machine of the
-            simulation holding it)
+        machine : Machine
+            Machine of the equivalent circuit
 
         """
 
         assert self.OP is not None
         assert self.Tsta is not None
         assert self.Trot is not None
-        if machine is None:
-            machine = self.get_machine_from_parent()
         CondS = machine.stator.winding.conductor
         CondR = machine.rotor.winding.conductor
         felec = self.OP.get_felec()
@@ -763,7 +752,7 @@ class EEC_SCIM(EEC):
         return delta_Lm
 
     # Inlined from Methods.Simulation.EEC_SCIM.update_from_ref
-    def update_from_ref(self, LUT_ref: LUTslip, machine: Machine | None = None) -> None:
+    def update_from_ref(self, LUT_ref: LUTslip, *, machine: Machine) -> None:
         """Update the equivalent circuit according to the LUT
 
         Parameters
@@ -772,9 +761,8 @@ class EEC_SCIM(EEC):
             an EEC_SCIM object
         LUT_ref : LUTslip
             reference LUTslip object
-        machine : Machine, optional
-            Machine of the equivalent circuit (default: the machine of the
-            simulation holding it)
+        machine : Machine
+            Machine of the equivalent circuit
 
         """
 

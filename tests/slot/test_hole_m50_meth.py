@@ -354,7 +354,7 @@ class Test_HoleM50_meth(object):
             H2=0.5e-3,
             H3=6.8e-3,
         )
-        assert hole.comp_surface_magnet_id(3) == 0
+        assert hole.comp_surface_magnet_id(3, lam=LamHole(Rint=0.01, Rext=0.1, hole=[hole])) == 0
 
     def test_check(self):
         """Check that the check method can detect incorrect definitions"""

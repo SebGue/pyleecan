@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 
 from pyleecan._core.errors import WindingError, WindingT10DefQsError
-from pyleecan._core.parents import container_or_parent
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.winding import Winding
 
@@ -47,7 +46,7 @@ class WindingSC(Winding):
         p : int
             Number of pole pairs (Integer >0)
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Returns
         -------
@@ -60,7 +59,6 @@ class WindingSC(Winding):
             qs must be equal to Zs
 
         """
-        lam = container_or_parent(self, lam, "lam")
         if Zs is None:
             if lam is None:
                 raise WindingError(
@@ -122,7 +120,7 @@ class WindingSC(Winding):
         self : WindingSC
             A WindingSC object
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Returns
         -------
@@ -132,7 +130,6 @@ class WindingSC(Winding):
             True if the winding is anti-periodic over space
 
         """
-        lam = container_or_parent(self, lam, "lam")
 
         lamination = lam
 
@@ -159,7 +156,7 @@ class WindingSC(Winding):
         self : Winding
             A Winding object
         lam : Lamination, optional
-            Lamination holding the winding (default: the parent)
+            Lamination holding the winding
 
         Returns
         -------

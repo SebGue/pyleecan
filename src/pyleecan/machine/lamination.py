@@ -19,7 +19,6 @@ from pyleecan._core.errors import (
     NotImplementedYetError,
 )
 from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.parents import container_or_parent
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc3 import Arc3
@@ -200,7 +199,7 @@ class Lamination(LegacyModel):
         surf_list : list
             list of surfaces needed to draw the lamination
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         """
         # Label setup
@@ -630,7 +629,7 @@ class Lamination(LegacyModel):
         else:  # Bore/Yoke shape to merge with slot/notch
             radius_desc_list = self.build_radius_desc(is_bore=is_bore, sym=sym)
             radius_lines = shape_obj.merge_slot(
-                radius_desc_list, prop_dict=prop_dict, sym=sym
+                radius_desc_list, prop_dict=prop_dict, sym=sym, lam=self
             )
 
         # Reverse the lines
@@ -673,7 +672,7 @@ class Lamination(LegacyModel):
         ZTL : Complex
             Yoke Side Limit point Top Left
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------
@@ -817,7 +816,7 @@ class Lamination(LegacyModel):
                     )
 
     # Inlined from Methods.Machine.Lamination.comp_angle_q_axis
-    def comp_angle_q_axis(self, machine: Machine | None = None) -> float:
+    def comp_angle_q_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first q+ axis
         By convention a "Tooth" is centered on the X axis
         By convention the first magnet is +
@@ -826,8 +825,8 @@ class Lamination(LegacyModel):
         ----------
         self : Lamination
             A Lamination object
-        machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+        machine : Machine
+            Machine holding the lamination
 
         Returns
         -------
@@ -1303,7 +1302,7 @@ class Lamination(LegacyModel):
         is_add_id : bool
             True to add the "-X" part
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------
@@ -1318,7 +1317,6 @@ class Lamination(LegacyModel):
 
         if is_add_id:
             # Only the index needs the machine
-            machine = container_or_parent(self, machine, "machine")
             if machine is not None:
                 try:
                     lam_list = machine.get_lam_list(is_int_to_ext=True, key=label)
@@ -1363,7 +1361,7 @@ class Lamination(LegacyModel):
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Return
         ------
@@ -1489,7 +1487,7 @@ class Lamination(LegacyModel):
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------
@@ -1633,7 +1631,7 @@ class Lamination(LegacyModel):
         is_winding_connection : bool
             True to display winding connections (not used)
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------

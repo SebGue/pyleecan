@@ -11,9 +11,7 @@ import gmsh
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.elmer.elmer_results_vtu import ElmerResultsVTU
 from pyleecan.elmer.section import MATC, File, Section, Variable
 from pyleecan.elmer.solver_input_file import SolverInputFile
@@ -106,16 +104,15 @@ class StructElmer(Structural):
 
     # Inlined from Methods.Simulation.StructElmer.gen_case
     def gen_case(
-        self, output, mesh_names, simu: Simulation | None = None, *, ID_LAM=1, ID_MAG=2
+        self, output, mesh_names, *, simu: Simulation, ID_LAM=1, ID_MAG=2
     ) -> None:
         """Setup the Elmer Case file (.sif file)
 
         Parameters
         ----------
-        simu : Simulation, optional
-            Simulation holding the model (default: the parent)
+        simu : Simulation
+            Simulation holding the model
         """
-        simu = container_or_parent(self, simu, "simu")
 
         # get the save path
         save_dir = self.get_path_save_fea(output)
@@ -1002,23 +999,14 @@ class StructElmer(Structural):
         gmsh.model.geo.synchronize()
 
     # Inlined from Methods.Simulation.StructElmer.run
-    def run(self, output: Output | None = None) -> None:
+    def run(self, *, output: Output) -> None:
         """Run the Structural module
 
         Parameters
         ----------
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        output : Output
+            Output of the simulation
         """
-        output = container_or_parent(self, output, "output", depth=2)
-        if output is None and container_or_parent(self, None, "simu") is None:
-            raise InputError(
-                "ERROR: The Structural object must be in a Simulation object to run"
-            )
-        if output is None:
-            raise InputError(
-                "ERROR: The Simulation object must be in an Output object to run"
-            )
 
         self.comp_axes(output)
 
@@ -1026,7 +1014,7 @@ class StructElmer(Structural):
         mesh_names = self.gen_mesh(output)
 
         # setup the Elmer case file
-        self.gen_case(output, mesh_names)
+        self.gen_case(output, mesh_names, simu=output.simu)
 
         # Compute the magnetic force according to the Force model
         self.solve_FEA(output)

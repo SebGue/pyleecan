@@ -12,7 +12,6 @@ from scipy.optimize import fmin
 
 from pyleecan._core.errors import ParentMissingError
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
@@ -95,7 +94,7 @@ class BoreSinePole(Bore):
 
     # Inlined from Methods.Machine.BoreSinePole.get_bore_line
     def get_bore_line(
-        self, prop_dict: dict | None = None, lam: Lamination | None = None, *, NN=30
+        self, prop_dict: dict | None = None, *, lam: Lamination, NN=30
     ) -> list:
         """Return the bore line description
         adapted sine field pole geometry from the text book:
@@ -108,20 +107,16 @@ class BoreSinePole(Bore):
             A BoreSinePole object
         prop_dict : dict
             Property dictionary to apply on the lines
-        lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+        lam : Lamination
+            Lamination holding the bore
 
         Returns
         -------
         bore_list : list
             List of bore lines
         """
-        lam = container_or_parent(self, lam, "lam")
 
-        if lam is not None:
-            Rbo = lam.get_Rbo()
-        else:
-            raise ParentMissingError("Error: The slot is not inside a Lamination")
+        Rbo = lam.get_Rbo()
 
         logger = get_logger(self)
 
@@ -194,7 +189,7 @@ class BoreSinePole(Bore):
         return bore_list
 
     @staticmethod
-    def _get_phi(obj: BoreSinePole, w, lam: Lamination | None = None) -> float:
+    def _get_phi(obj: BoreSinePole, w, *, lam: Lamination) -> float:
         """Return the angle of the pole width
 
         Parameters
@@ -218,13 +213,13 @@ class BoreSinePole(Bore):
         return phi
 
     @staticmethod
-    def _get_phi_max(obj, lam=None):
+    def _get_phi_max(obj, *, lam):
         """ "Internal method to get max. pole angle."""
         phi_max = fmin(lambda x: -obj.get_pole_shape(x, lam=lam).imag, 0, disp=False)[0]
         return min(np.pi / 2, phi_max)
 
     @staticmethod
-    def _get_pole_width_max(obj: BoreSinePole, lam: Lamination | None = None) -> float:
+    def _get_pole_width_max(obj: BoreSinePole, *, lam: Lamination) -> float:
         """Return the max. pole width and the angle of the max. pole width
 
         Parameters
@@ -243,7 +238,7 @@ class BoreSinePole(Bore):
         return w_max
 
     # Inlined from Methods.Machine.BoreSinePole.get_pole_shape
-    def get_pole_shape(self, phi: float, lam: Lamination | None = None) -> complex:
+    def get_pole_shape(self, phi: float, *, lam: Lamination) -> complex:
         """Return the complex coordinates of the point at phi
 
         Parameters
@@ -252,20 +247,16 @@ class BoreSinePole(Bore):
             A BoreSinePole object
         phi : float
             Angle where to compute the point [rad]
-        lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+        lam : Lamination
+            Lamination holding the bore
 
         Returns
         -------
         Z : complex
             Coordinates of the requested point
         """
-        lam = container_or_parent(self, lam, "lam")
 
-        if lam is not None:
-            Rbo = lam.get_Rbo()
-        else:
-            raise ParentMissingError("Error: The slot is not inside a Lamination")
+        Rbo = lam.get_Rbo()
 
         # limit phi to valid values
         phi_max = np.arccos(self.delta_d / (self.delta_d + Rbo)) / self.k
@@ -313,7 +304,7 @@ class BoreSinePole(Bore):
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
         lam : Lamination, optional
-            Lamination holding the bore (default: the parent)
+            Lamination holding the bore
 
         Returns
         -------
@@ -322,7 +313,6 @@ class BoreSinePole(Bore):
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:

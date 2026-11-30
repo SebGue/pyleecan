@@ -9,7 +9,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.parents import container_or_parent
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
@@ -78,9 +77,9 @@ class InputFlux(InputCurrent):
     # Inlined from Methods.Simulation.InputFlux.gen_input
     def gen_input(
         self,
-        simu: Simulation | None = None,
-        output: Output | None = None,
         *,
+        simu: Simulation,
+        output: Output,
         VERBOSE_KEY={"B_{rad}": "Radial", "B_{circ}": "Tangential", "B_{ax}": "Axial"},
     ) -> None:
         """Generate the input for the force/stress module (magnetic output)
@@ -89,13 +88,11 @@ class InputFlux(InputCurrent):
         ----------
         self : InputFlux
             An InputFlux object
-        simu : Simulation, optional
-            Simulation holding the input (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        simu : Simulation
+            Simulation holding the input
+        output : Output
+            Output of the simulation
         """
-        simu = container_or_parent(self, simu, "simu")
-        output = container_or_parent(self, output, "output", depth=2)
 
         # Call InputCurrent.gen_input()
         InputCurrent.gen_input(self, simu=simu, output=output)
@@ -191,7 +188,7 @@ class InputFlux(InputCurrent):
             axes_dict["z"] = Slice
 
             # Save the Output in the correct place
-            out_mag.store(out_dict=out_dict, axes_dict=axes_dict)
+            out_mag.store(out_dict=out_dict, axes_dict=axes_dict, output=output)
 
         else:
             # Enforce input VectorField

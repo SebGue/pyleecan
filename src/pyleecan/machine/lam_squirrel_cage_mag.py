@@ -62,7 +62,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         is_circular_radius : bool
             True to add surfaces to "close" the Lamination radii
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------
@@ -277,7 +277,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         is_winding_connection : bool
             True to display winding connections (not used)
         machine : Machine, optional
-            Machine holding the lamination (default: the parent)
+            Machine holding the lamination
 
         Returns
         -------

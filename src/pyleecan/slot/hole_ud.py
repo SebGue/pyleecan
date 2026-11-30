@@ -9,7 +9,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import SlotCheckError
-from pyleecan._core.parents import container_or_parent
 from pyleecan.geometry.surface import Surface
 from pyleecan.machine.magnet import Magnet
 from pyleecan.slot.hole_mag import HoleMag
@@ -53,8 +52,9 @@ class HoleUD(HoleMag):
         alpha: float = 0,
         delta: complex = 0,
         is_simplified: bool = False,
-        lam: Lamination | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> list:
         """Compute the curve (Segment) needed to plot the Hole.
         The ending point of a curve is the starting point of the next curve in
@@ -71,7 +71,7 @@ class HoleUD(HoleMag):
         is_simplified : bool
             True to avoid line superposition (not used)
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -81,7 +81,6 @@ class HoleUD(HoleMag):
         surf_list: list
             List of SurfLine needed to draw the Hole
         """
-        lam = container_or_parent(self, lam, "lam")
 
         surf_list = [surf.copy() for surf in self.surf_list]
 
@@ -121,13 +120,13 @@ class HoleUD(HoleMag):
         return surf_list
 
     # Inlined from Methods.Slot.HoleUD.check
-    def check(self, lam: Lamination | None = None) -> None:
+    def check(self, *, lam: Lamination) -> None:
         """Check that the HoleUD is correctly defined
 
         Parameters
         ----------
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
         """
         if self.surf_list is None:
             self.surf_list = []
@@ -143,9 +142,7 @@ class HoleUD(HoleMag):
                 )
 
     # Inlined from Methods.Slot.HoleUD.comp_surface_magnet_id
-    def comp_surface_magnet_id(
-        self, index: int, lam: Lamination | None = None
-    ) -> float:
+    def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
         """Compute the surface of the hole magnet of the corresponding index
 
         Parameters
@@ -154,8 +151,8 @@ class HoleUD(HoleMag):
             A HoleUD object
         index : int
             Index of the magnet to compute the surface
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------

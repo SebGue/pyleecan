@@ -5,7 +5,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from pyleecan._core.parents import container_or_parent
 from pyleecan.slot.hole import Hole
 
 if TYPE_CHECKING:
@@ -29,7 +28,7 @@ class HoleMag(Hole):
         def comp_surface_magnet_id(self, *args: Any, **kwargs: Any) -> float: ...
 
     # Inlined from Methods.Slot.HoleMag.comp_mass_magnet_id
-    def comp_mass_magnet_id(self, index: int, lam: Lamination | None = None) -> float:
+    def comp_mass_magnet_id(self, index: int, *, lam: Lamination) -> float:
         """Compute the mass of the hole magnet of the corresponding index
 
         Parameters
@@ -39,14 +38,13 @@ class HoleMag(Hole):
         index : int
             Index of the magnet to compute the surface
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
 
         Returns
         -------
         Mmag: float
             Mass of the Magnet [m**2]
         """
-        lam = container_or_parent(self, lam, "lam")
 
         mag_list = self.get_magnet_list()
         if mag_list[index] is None:
@@ -59,7 +57,7 @@ class HoleMag(Hole):
             return self.comp_surface_magnet_id(index, lam=lam) * Lmag
 
     # Inlined from Methods.Slot.HoleMag.comp_mass_magnets
-    def comp_mass_magnets(self, lam: Lamination | None = None) -> float:
+    def comp_mass_magnets(self, *, lam: Lamination) -> float:
         """Compute the mass of the hole magnets (some of them may be missing)
 
         Parameters
@@ -67,14 +65,13 @@ class HoleMag(Hole):
         self : HoleMag
             A HoleMag object
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
 
         Returns
         -------
         Mmag: float
             mass of the magnets [kg]
         """
-        lam = container_or_parent(self, lam, "lam")
 
         M = 0
         mag_list = self.get_magnet_list()
@@ -97,15 +94,15 @@ class HoleMag(Hole):
         return M
 
     # Inlined from Methods.Slot.HoleMag.comp_surface_magnets
-    def comp_surface_magnets(self, lam: Lamination | None = None) -> float:
+    def comp_surface_magnets(self, *, lam: Lamination) -> float:
         """Compute the surface of all the magnet(s)
 
         Parameters
         ----------
         self : HoleMag
             A HoleMag object
-        lam : Lamination, optional
-            Lamination holding the hole (default: the parent)
+        lam : Lamination
+            Lamination holding the hole
 
         Returns
         -------
@@ -120,7 +117,7 @@ class HoleMag(Hole):
         return Smag
 
     # Inlined from Methods.Slot.HoleMag.comp_volume_magnets
-    def comp_volume_magnets(self, lam: Lamination | None = None) -> float:
+    def comp_volume_magnets(self, *, lam: Lamination) -> float:
         """Compute the volume of the hole magnets (some of them may be missing)
 
         Parameters
@@ -128,14 +125,13 @@ class HoleMag(Hole):
         self : HoleMag
             A HoleMag object
         lam : Lamination
-            Lamination of the hole (default: the parent of the hole)
+            Lamination of the hole
 
         Returns
         -------
         Vmag: float
             volume of the magnets [m**3]
         """
-        lam = container_or_parent(self, lam, "lam")
 
         V = 0
         mag_list = self.get_magnet_list()

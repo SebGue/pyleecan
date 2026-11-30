@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, ClassVar
 from pydantic import Field
 
 from pyleecan._core.errors import SlotCheckError
-from pyleecan._core.parents import container_or_parent
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.line import Line
 from pyleecan.geometry.segment import Segment
@@ -19,7 +18,6 @@ from pyleecan.utils.labels import SOP_LAB, WIND_LAB
 if TYPE_CHECKING:
     from pyleecan.geometry.surface import Surface
     from pyleecan.machine.lamination import Lamination
-    from pyleecan.machine.notch import Notch
 
 
 class SlotUD(Slot):
@@ -59,7 +57,7 @@ class SlotUD(Slot):
     """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.SlotUD.build_geometry
-    def build_geometry(self, lam: Lamination | Notch | None = None) -> list:
+    def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
         The ending point of a curve is the starting point of the next curve
         in the list
@@ -68,8 +66,8 @@ class SlotUD(Slot):
         ----------
         self : SlotUD
             A SlotUD object
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
 
         Returns
         -------
@@ -81,13 +79,13 @@ class SlotUD(Slot):
         return [line.copy() for line in self.line_list]
 
     # Inlined from Methods.Slot.SlotUD.check
-    def check(self, lam: Lamination | Notch | None = None) -> None:
+    def check(self, *, lam: Lamination) -> None:
         """Check that the SlotUD is correctly defined
 
         Parameters
         ----------
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination, optional
+            Lamination holding the slot
         """
 
         if self.line_list is None:
@@ -130,8 +128,9 @@ class SlotUD(Slot):
         self,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | Notch | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> Surface:
         """Return the full winding surface
 
@@ -143,8 +142,8 @@ class SlotUD(Slot):
             float number for rotation (Default value = 0) [rad]
         delta : complex
             complex number for translation (Default value = 0)
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -154,7 +153,6 @@ class SlotUD(Slot):
         surf_wind: Surface
             Surface corresponding to the Winding Area
         """
-        lam = container_or_parent(self, lam, "lam")
         # get curve_list
         type_line_wind = self.type_line_wind
         if self.wind_begin_index is None and self.wind_end_index is None:
@@ -198,8 +196,9 @@ class SlotUD(Slot):
         self,
         alpha: float = 0,
         delta: complex = 0,
-        lam: Lamination | Notch | None = None,
         lam_label: str | None = None,
+        *,
+        lam: Lamination,
     ) -> list:
         """Return the list of surfaces defining the opening area of the Slot
 
@@ -211,8 +210,8 @@ class SlotUD(Slot):
             float number for rotation (Default value = 0) [rad]
         delta : complex
             complex number for translation (Default value = 0)
-        lam : Lamination or Notch, optional
-            Lamination (or notch) holding the slot (default: the parent)
+        lam : Lamination
+            Lamination holding the slot
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
@@ -222,7 +221,6 @@ class SlotUD(Slot):
         surf_list : list
             list of surfaces objects
         """
-        lam = container_or_parent(self, lam, "lam")
 
         # get curve_list
         line_list = self.build_geometry(lam=lam)

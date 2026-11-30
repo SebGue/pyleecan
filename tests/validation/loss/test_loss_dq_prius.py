@@ -110,7 +110,7 @@ def test_FEMM_Loss_Prius():
     for i, out in enumerate(out_list):
         out.loss.loss_list.append(out.loss.loss_list[0] + out.loss.loss_list[1])
         out.loss.loss_list[2].name = f"(Id={OP_MATRIX[i, 1]}, Iq={OP_MATRIX[i, 2]})"
-        out.loss.loss_list[2].get_mesh_solution().get_group(group_names).plot_contour(
+        out.loss.loss_list[2].get_mesh_solution(out_loss=out.loss, output=out).get_group(group_names).plot_contour(
             "freqs=sum",
             label=f"{out.loss.loss_list[2].name}",
             colormap=colormap,
@@ -122,7 +122,7 @@ def test_FEMM_Loss_Prius():
             out.loss.loss_list[
                 -1
             ].name = f"(Id={OP_MATRIX[i, 1]}, Iq={OP_MATRIX[i, 2]}) - (Id={OP_MATRIX[j, 1]}, Iq={OP_MATRIX[j, 2]})"
-            out.loss.loss_list[-1].get_mesh_solution().get_group(
+            out.loss.loss_list[-1].get_mesh_solution(out_loss=out.loss, output=out).get_group(
                 group_names
             ).plot_contour(
                 "freqs=sum",

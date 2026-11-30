@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 
 from pyleecan._core.errors import FieldMissingError
-from pyleecan._core.parents import container_or_parent
 from pyleecan.loss.loss_model import LossModel
 
 if TYPE_CHECKING:
@@ -30,10 +29,7 @@ class LossModelWindagePyrhonen(LossModel):
 
     # Inlined from Methods.Loss.LossModelWindagePyrhonen.comp_loss
     def comp_loss(
-        self,
-        meshsol: MeshSolution | None = None,
-        loss: Loss | None = None,
-        output: Output | None = None,
+        self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate Windage losses
         Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528
@@ -44,10 +40,10 @@ class LossModelWindagePyrhonen(LossModel):
             a LossModelWindagePyrhonen object
         meshsol : MeshSolution
             magnetic meshsolution (default: OutMag.meshsolution, only mesh and groups are used)
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        loss : Loss
+            Loss object holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
@@ -56,11 +52,6 @@ class LossModelWindagePyrhonen(LossModel):
         freqs: ndarray
             frequency vector [Hz]
         """
-        loss = container_or_parent(self, loss, "loss")
-        output = container_or_parent(self, output, "output", depth=3)
-
-        if output is None:
-            raise ValueError("Cannot calculate losses if simu is not in an Output")
 
         if output.elec is None:
             raise ValueError("Cannot calculate losses if OutElec is None")
@@ -106,7 +97,7 @@ class LossModelWindagePyrhonen(LossModel):
 
     # Inlined from Methods.Loss.LossModelWindagePyrhonen.comp_loss_freq
     def comp_loss_freq(
-        self, loss: Loss | None = None, output: Output | None = None
+        self, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
         """Calculate Windage losses
         Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528
@@ -115,10 +106,10 @@ class LossModelWindagePyrhonen(LossModel):
         ----------
         self: LossModelWindagePyrhonen
             a LossModelWindagePyrhonen object
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        loss : Loss
+            Loss object holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
@@ -129,11 +120,6 @@ class LossModelWindagePyrhonen(LossModel):
         freqs: ndarray
             frequency vector [Hz]
         """
-        loss = container_or_parent(self, loss, "loss")
-        output = container_or_parent(self, output, "output", depth=3)
-
-        if output is None:
-            raise ValueError("Cannot calculate losses if simu is not in an Output")
 
         if output.elec is None:
             raise ValueError("Cannot calculate losses if OutElec is None")
@@ -178,11 +164,7 @@ class LossModelWindagePyrhonen(LossModel):
 
     # Inlined from Methods.Loss.LossModelWindagePyrhonen.comp_loss_time
     def comp_loss_time(
-        self,
-        axes_dict: dict[str, Data],
-        is_mirror: bool,
-        loss: Loss | None = None,
-        output: Output | None = None,
+        self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
         """Calculate windage losses and assume they are constant over time
 
@@ -194,10 +176,10 @@ class LossModelWindagePyrhonen(LossModel):
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
             True to mirror magnetic mesh quantities calculate in stator and rotor frames to get the same Time axis
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        loss : Loss
+            Loss object holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
@@ -206,13 +188,6 @@ class LossModelWindagePyrhonen(LossModel):
         Pwindage_dict: {ndarray}
             Dict containing the array of windage losses over time
         """
-        loss = container_or_parent(self, loss, "loss")
-        output = container_or_parent(self, output, "output", depth=3)
-
-        if output is None:
-            raise ValueError(
-                "Cannot calculate windage losses if simu is not in an Output"
-            )
 
         if output.elec is None:
             raise ValueError("Cannot calculate windage losses if OutElec is None")
@@ -261,9 +236,7 @@ class LossModelWindagePyrhonen(LossModel):
         return Pwindage_density, Pwindage_dict
 
     # Inlined from Methods.Loss.LossModelWindagePyrhonen.comp_loss_value
-    def comp_loss_value(
-        self, loss: Loss | None = None, output: Output | None = None
-    ) -> float:
+    def comp_loss_value(self, *, loss: Loss, output: Output) -> float:
         """Calculate Windage losses
         Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528
 
@@ -271,21 +244,16 @@ class LossModelWindagePyrhonen(LossModel):
         ----------
         self: LossModelWindagePyrhonen
             a LossModelWindagePyrhonen object
-        loss : Loss, optional
-            Loss object holding the model (default: the parent)
-        output : Output, optional
-            Output of the simulation (default: the parent of the simulation)
+        loss : Loss
+            Loss object holding the model
+        output : Output
+            Output of the simulation
 
         Returns
         -------
         Ploss : float
             overall windage loss value [W/m3]
         """
-        loss = container_or_parent(self, loss, "loss")
-        output = container_or_parent(self, output, "output", depth=3)
-
-        if output is None:
-            raise ValueError("Cannot calculate losses if simu is not in an Output")
 
         if output.elec is None:
             raise ValueError("Cannot calculate losses if OutElec is None")
