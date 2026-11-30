@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from pydantic import Field
 
@@ -79,6 +79,30 @@ class EEC(PyleecanModel):
     """Stator phase resistance"""
     fluxlink: Magnetics | None = None
     """Magnetic model for flux linkage calculation"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        @property
+        def Phid(self) -> Any: ...
+        @Phid.setter
+        def Phid(self, value: Any) -> None: ...
+
+        @property
+        def Phiq(self) -> Any: ...
+        @Phiq.setter
+        def Phiq(self, value: Any) -> None: ...
+
+        @property
+        def Phid_mag(self) -> Any: ...
+        @Phid_mag.setter
+        def Phid_mag(self, value: Any) -> None: ...
+
+        @property
+        def Phiq_mag(self) -> Any: ...
+        @Phiq_mag.setter
+        def Phiq_mag(self, value: Any) -> None: ...
 
     # Inlined from Methods.Simulation.EEC.comp_fluxlinkage
     def comp_fluxlinkage(

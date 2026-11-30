@@ -90,6 +90,10 @@ class OP(PyleecanModel):
 
         def set_Id_Iq(self, *args: Any, **kwargs: Any) -> None: ...
 
+        def set_Ud_Uq(self, *args: Any, **kwargs: Any) -> None: ...
+
+        def get_slip(self, *args: Any, **kwargs: Any) -> float: ...
+
     # Inlined from Methods.Simulation.OP.get_OP_array
     def get_OP_array(self, *arg_list) -> np.ndarray:
         """get the OP_matrix by identifying the columns

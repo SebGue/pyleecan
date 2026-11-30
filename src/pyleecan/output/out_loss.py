@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
@@ -147,32 +148,33 @@ class OutLoss(PyleecanModel):
 
         if self.meshsolution is None:
             # Get magnetic output
-            outmag = output.mag
+            outmag = needed(output, "output").mag
 
             # Get mesh and groups from magnetic meshsolution
-            meshsol = outmag.meshsolution
+            meshsol = needed(outmag.meshsolution, "meshsolution")
             mesh = meshsol.mesh
-            group = meshsol.group
+            group = needed(meshsol.group, "group")
 
             # Get axes
-            Ndim1 = list(self.loss_dict.values())[0].loss_density.shape[0]
-            Indice_Element = self.axes_dict["indice_element"]
+            first = next(iter(self.loss_dict.values()))
+            Ndim1 = needed(first.loss_density, "loss_density").shape[0]
+            Indice_Element = needed(self.axes_dict, "axes_dict")["indice_element"]
             Nelem = Indice_Element.get_length()
-            if list(self.loss_dict.values())[0].loss_density.shape[0] == 1:
+            if Ndim1 == 1:
                 axis_list = [
-                    self.axes_dict["freqs"].model_copy(deep=True),
+                    needed(self.axes_dict, "axes_dict")["freqs"].model_copy(deep=True),
                     Indice_Element.model_copy(deep=True),
                 ]
             else:
                 axis_list = [
-                    self.axes_dict["time"].model_copy(deep=True),
+                    needed(self.axes_dict, "axes_dict")["time"].model_copy(deep=True),
                     Indice_Element.model_copy(deep=True),
                 ]
 
             # Get loss density values stored in OutLossModelTime objects
             loss_density = np.zeros((Ndim1, Nelem), dtype=float)
             for outloss in self.loss_dict.values():
-                Igrp = group[outloss.group]
+                Igrp = group[needed(outloss.group, "group")]
                 loss_density[:, Igrp] += outloss.loss_density
 
             # Build SolutionData (labelled by its symbol)
@@ -198,7 +200,7 @@ class OutLoss(PyleecanModel):
         return self.meshsolution
 
     # Inlined from Methods.Output.OutLoss.get_power_dict
-    def get_power_dict(self, *, output: Output) -> dict[str, float]:
+    def get_power_dict(self, *, output: Output) -> dict[str, float | None]:
         """Return a dictionnary with all the scalar losses
 
         Parameters

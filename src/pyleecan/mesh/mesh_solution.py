@@ -1672,7 +1672,7 @@ class MeshSolution(PyleecanModel):
 
     # Inlined from Methods.Mesh.MeshSolution.get_area
     def get_area(
-        self, group_names: list[str] | None = None, indices: list | None = None
+        self, group_names: list[str] | str | None = None, indices: list | None = None
     ) -> float:
         """Get the surface area of the specified groups of a MeshSolution
 
@@ -1703,7 +1703,7 @@ class MeshSolution(PyleecanModel):
     def get_indices_limited(
         self,
         label: str | None = None,
-        group_names: list[str] | None = None,
+        group_names: list[str] | str | None = None,
         max_value: float = float("Inf"),
         min_value: float = float("-Inf"),
     ) -> np.ndarray | list:

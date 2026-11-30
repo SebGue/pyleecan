@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
@@ -92,15 +93,17 @@ class OutLossModel(PyleecanModel):
             other_group = other.group
             other_name = other.name
 
-        new_loss_density = self.loss_density + other_loss_density
+        new_loss_density = (
+            needed(self.loss_density, "loss_density") + other_loss_density
+        )
         new_coeff_dict = dict(self.coeff_dict or {})
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] += value
             else:
                 new_coeff_dict[key] = value
-        new_group = self.group + " + " + other_group
-        new_name = self.name + " + " + other_name
+        new_group = needed(self.group, "group") + " + " + needed(other_group, "group")
+        new_name = needed(self.name, "name") + " + " + needed(other_name, "name")
         return OutLossModel(
             name=new_name,
             loss_density=new_loss_density,
@@ -140,15 +143,17 @@ class OutLossModel(PyleecanModel):
             other_group = other.group
             other_name = other.name
 
-        new_loss_density = self.loss_density + other_loss_density
+        new_loss_density = (
+            needed(self.loss_density, "loss_density") + other_loss_density
+        )
         new_coeff_dict = dict(self.coeff_dict or {})
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] += value
             else:
                 new_coeff_dict[key] = value
-        new_group = self.group + " + " + other_group
-        new_name = self.name + " + " + other_name
+        new_group = needed(self.group, "group") + " + " + needed(other_group, "group")
+        new_name = needed(self.name, "name") + " + " + needed(other_name, "name")
         return OutLossModel(
             name=new_name,
             loss_density=new_loss_density,
@@ -189,15 +194,17 @@ class OutLossModel(PyleecanModel):
             other_group = other.group
             other_name = other.name
 
-        new_loss_density = other_loss_density - self.loss_density
+        new_loss_density = other_loss_density - needed(
+            self.loss_density, "loss_density"
+        )
         new_coeff_dict = other_coeff_dict.copy()
         for key, value in (self.coeff_dict or {}).items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] -= value
             else:
                 new_coeff_dict[key] = -value
-        new_group = self.group + " - " + other_group
-        new_name = self.name + " - " + other_name
+        new_group = needed(self.group, "group") + " - " + needed(other_group, "group")
+        new_name = needed(self.name, "name") + " - " + needed(other_name, "name")
         return OutLossModel(
             name=new_name,
             loss_density=new_loss_density,
@@ -237,15 +244,17 @@ class OutLossModel(PyleecanModel):
             other_group = other.group
             other_name = other.name
 
-        new_loss_density = self.loss_density - other_loss_density
+        new_loss_density = (
+            needed(self.loss_density, "loss_density") - other_loss_density
+        )
         new_coeff_dict = dict(self.coeff_dict or {})
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] -= value
             else:
                 new_coeff_dict[key] = -value
-        new_group = self.group + " - " + other_group
-        new_name = self.name + " - " + other_name
+        new_group = needed(self.group, "group") + " - " + needed(other_group, "group")
+        new_name = needed(self.name, "name") + " - " + needed(other_name, "name")
         return OutLossModel(
             name=new_name,
             loss_density=new_loss_density,
@@ -259,7 +268,7 @@ class OutLossModel(PyleecanModel):
         felec: float | None = None,
         out_loss: OutLoss | None = None,
         output: Output | None = None,
-    ) -> float:
+    ) -> float | None:
         """Get loss power from coefficients stored in coeff_dict
 
         Parameters
@@ -283,10 +292,10 @@ class OutLossModel(PyleecanModel):
             return self.scalar_value  # Can be None
         else:
             if felec is None:
-                felec = output.elec.OP.felec
+                felec = needed(output, "output").elec.needed_OP().felec
             Ploss = 0
             for key, value in self.coeff_dict.items():
-                Ploss += value * felec ** float(key)
+                Ploss += value * needed(felec, "felec") ** float(key)
             self.scalar_value = Ploss
         return self.scalar_value
 
@@ -354,17 +363,19 @@ class OutLossModel(PyleecanModel):
         #     dimension=2,
         # )
 
-        ms_mag = output.mag.get_meshsolution()
+        ms_mag = needed(output.mag.get_meshsolution(), "meshsolution")
 
         # The loss density on all the elements of the mesh (indice_element axis
         # since the OutMag meshsolution of #751; the density of a model is given
         # on the elements of its group), as OutLoss.get_meshsolution
+        axes_dict = needed(axes_dict, "axes_dict")
         Indice_Element = axes_dict["indice_element"]
         Nelem = Indice_Element.get_length()
-        loss_density = self.loss_density
+        loss_density = needed(self.loss_density, "loss_density")
         if loss_density.shape[-1] != Nelem:
             loss_density_all = np.zeros((loss_density.shape[0], Nelem), dtype=float)
-            loss_density_all[:, ms_mag.group[self.group]] = loss_density
+            group = needed(ms_mag.group, "group")
+            loss_density_all[:, group[needed(self.group, "group")]] = loss_density
             loss_density = loss_density_all
         label = f"{self.name} loss density"
         if loss_density.shape[0] == 1:  # Frequency model: average value

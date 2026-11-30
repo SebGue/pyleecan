@@ -350,7 +350,8 @@ class LossFEA(Loss):
 
             if not self.is_dynamic:
                 # Check consistency of scalar_value and coeff_dict
-                diff = loss_mean - loss_dict[group_name].get_loss_scalar(felec)
+                scalar = loss_dict[group_name].get_loss_scalar(felec)
+                diff = loss_mean - needed(scalar, "scalar_value")
                 np.testing.assert_almost_equal(diff, 0)
 
             # Concatenate model group and name for the overall OutLossModel
@@ -397,7 +398,7 @@ class LossFEA(Loss):
 
         # Store output power
         loss_overall = loss_dict["overall"].get_loss_scalar(felec, output=output)
-        output.loss.P_out = output.loss.P_in - loss_overall
+        output.loss.P_out = output.loss.P_in - needed(loss_overall, "scalar_value")
 
         # Store efficiency
         output.loss.efficiency = output.loss.P_out / output.loss.P_in

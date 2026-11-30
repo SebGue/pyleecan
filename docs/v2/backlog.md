@@ -2940,7 +2940,9 @@ do not block the other Phase 2 increments.
         (mesh solution in parallel), Elmer not run.
         The CI runs on Linux, without `win32com`: checked with the Linux packages of `uv.lock`
         (`uv pip install --python-platform x86_64-manylinux_2_34 --target`, `ty --extra-search-path`).
-  - [x] (2026-11-30) `loss` (161).
+  - [x] (2026-11-30) `loss` (161), `output` (179). Regressions of the migration found by `ty` (worked in
+        v1): `XOutput.plot_multi`, `plot_generation` (one `self` too many), key of `NotchEvenDist`
+        (`get_label`, `is_outwards` of `Notch`). Each bug of the changelog checked in `legacy`.
   - [x] (2026-11-30) `simulation` (103), `mesh` (146): `needed_OP()`, `needed_mesh()`. To see: area of
         a triangle with 3D coordinates (`UnboundLocalError`), 2D `MeshMat` converted to VTK.
   - [ ] The rest (`run_gui` with the GUI; scidatatool 356, electrical 283, converter 254,

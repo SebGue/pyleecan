@@ -8,6 +8,7 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import PlotError, XOutputError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.definitions import config_dict
@@ -120,19 +121,6 @@ class XOutput(Output):
         else:
             return len(self.output_list)
 
-    # Inlined from Methods.Output.XOutput.__missing__
-    def __missing__(self, key):
-        """
-        Called by XOutput.__getitem__() to implement self[key]
-        for dict subclasses when key is not in the dictionary.
-        """
-        return self.xoutput_dict.__missing__(key)
-
-    # Inlined from Methods.Output.XOutput.__next__
-    def __next__(self):
-        """Method to behave like a list and iterate in the object"""
-        return next(self.output_list)
-
     # Inlined from Methods.Output.XOutput.__reversed__
     def __reversed__(self):
         """Built-in to implement reverse iteration"""
@@ -164,12 +152,10 @@ class XOutput(Output):
         """
         Return the list of parameter values for a specific simulation
         """
-        assert len(idx) == len(self.shape)
-
         # Create a list to store values
         param_value = []
         for pe in self.paramexplorer_list:
-            param_value.append(pe.value[idx])
+            param_value.append(getattr(pe, "value")[idx])
 
         return param_value
 
@@ -255,7 +241,8 @@ class XOutput(Output):
 
         # Run setters
         for paramexplorer in self.paramexplorer_list:
-            paramexplorer.setter(simu, paramexplorer.value[index])
+            setter = needed(paramexplorer.setter, "setter")
+            setter(simu, getattr(paramexplorer, "value")[index])
 
         return simu
 
@@ -270,7 +257,7 @@ class XOutput(Output):
         return symbol_list
 
     # Inlined from Methods.Output.XOutput.get_xoutput_ref
-    def get_xoutput_ref(self) -> XOutput:
+    def get_xoutput_ref(self) -> Output | None:
         """Return the reference XOutput (or Output) either from xoutput_ref or output_list
 
         Parameters
@@ -342,8 +329,8 @@ class XOutput(Output):
         ngen = ngen[indx]
 
         # get data and labels
-        x_values, x_label = self._get_symbol_data_(self, x_symbol, indx)
-        y_values, y_label = self._get_symbol_data_(self, y_symbol, indx)
+        x_values, x_label = self._get_symbol_data_(x_symbol, indx)
+        y_values, y_label = self._get_symbol_data_(y_symbol, indx)
 
         if ax is None:
             fig, ax = plt.subplots()
@@ -453,14 +440,14 @@ class XOutput(Output):
             raise PlotError(f"Unknown plot_type {plot_type}.")
 
         # get data and labels
-        x_values, x_label = self._get_symbol_data_(self, x_symbol, idx)
-        y_values, y_label = self._get_symbol_data_(self, y_symbol, idx)
+        x_values, x_label = self._get_symbol_data_(x_symbol, idx)
+        y_values, y_label = self._get_symbol_data_(y_symbol, idx)
 
         if c_symbol is None:
             colors = self.COLORS[0]
         else:
             # get the color data
-            c_values, _ = self._get_symbol_data_(self, c_symbol, idx)
+            c_values, _ = self._get_symbol_data_(c_symbol, idx)
             colors = c_values[:, np.newaxis]
 
         # add legend
@@ -482,7 +469,7 @@ class XOutput(Output):
             ylabel=y_label,
             color_list=[colors],
             legend_list=legends,
-            title=title,
+            title=title or "",
             type_plot=plot_type,
             save_path=save_path,
             is_show_fig=is_show_fig,
@@ -531,7 +518,7 @@ class XOutput(Output):
             Solver holding the XOutput
         """
 
-        return solver.plot_pareto(
+        return getattr(needed(solver, "solver"), "plot_pareto")(
             x_symbol,
             y_symbol,
             c_symbol,
@@ -549,7 +536,7 @@ class XOutput(Output):
         Remove the item at the given position in the list, and return it.
         If no index is specified, a.pop() removes and returns the last item in the list.
         """
-        return self.list_output.pop(i)
+        return self.output_list.pop(i)
 
     # Inlined from Methods.Output.XOutput.print_memory
     def print_memory(
@@ -584,8 +571,10 @@ class XOutput(Output):
             return
 
         mem_str += tab + "Reference simulation:\n"
-        mem_str += super(type(self), self).print_memory(
-            tab_level=tab_level + 1, detail_level=detail_level, is_print=False
+        mem_str += str(
+            super().print_memory(
+                tab_level=tab_level + 1, detail_level=detail_level, is_print=False
+            )
         )
 
         mem_str += "\nXOutput Data:\n"
@@ -606,8 +595,10 @@ class XOutput(Output):
                     tab + "        output_list[" + str(ii) + "]: " + str(S) + " o\n"
                 )
                 if detail_level > 2:
-                    out_list_str += self.output_list[ii].print_memory(
-                        tab_level=3, detail_level=detail_level - 2, is_print=False
+                    out_list_str += str(
+                        needed(obj, "output_list").print_memory(
+                            tab_level=3, detail_level=detail_level - 2, is_print=False
+                        )
                     )
         mem_str += tab + "    output_list: " + str(S2) + " o\n"
         mem_str += out_list_str

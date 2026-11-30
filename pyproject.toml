@@ -157,6 +157,7 @@ include = [
     "src/pyleecan/material",
     "src/pyleecan/mesh",
     "src/pyleecan/optimization",
+    "src/pyleecan/output",
     "src/pyleecan/post",
     "src/pyleecan/simulation",
     "src/pyleecan/slot",

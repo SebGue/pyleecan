@@ -100,7 +100,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   a normal Python class, without generation.
 - **No parent link**: the inputs of a method are its arguments, seen and checked by the tools.
 - **Type hints**: 75 % of the parameters without the GUI (1 % in v1); checked with `ty`
-  by the CI, package by package (17 packages of 22; the others in progress).
+  by the CI, package by package (18 packages of 22; the others in progress).
 - **Names**: packages and modules in snake_case, absolute imports, checked by `ruff` and
   tests; editors can navigate, complete and rename.
 - **Normal imports**: the generated classes of v1 imported each method in a `try`, and classes by
@@ -208,10 +208,11 @@ Machine, slots and windings:
   `SlotM18_2.plot_schematics`: `H0` does not exist.
 - `Machine.check`: infinite recursion for most machines, error without shaft, bars of `CondType22`
   refused; the checks of the laminations did not work in a class of the user.
-- `Bore.plot`: color of the stator for a rotor; `NotchEvenDist`: key without label, outer lamination
-  (`AttributeError`).
+- `Bore.plot`: color of the stator for a rotor.
 - `Machine.plot_anim_rotor`: error with a lamination with holes.
 - `ImportMatrixXls(is_allsheets=True)`: read `file.xlsx` whatever the path, and failed.
+- `XOutput`: `pop`, `get_param_simu` (always an error), `print_memory` of a look-up table (infinite
+  recursion).
 - `MeshSolution.replace_solution`: infinite recursion; `MeshVTK.convert` to `MeshVTK`;
   `SliceModel.plot`.
 - FEMM handler: `callfemm_noeval` (`TypeError`).
