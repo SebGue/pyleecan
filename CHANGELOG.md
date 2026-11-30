@@ -41,7 +41,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **GUI pages with errors per field**: a page edits a draft, given to the machine when it is valid.
   The message of the class is shown on the field and above the outputs, the missing fields
   after a first Next; an unfinished machine can be saved. Slots, magnets, notches, poles,
-  holes, conductors and bars; the other pages are being converted.
+  holes, conductors, bars, ventilations and bores; the other pages are being converted.
 - `Class.from_object(other)`: object of another class with the shared fields.
 - `PYLEECAN_USER_DIR`: folder of the user files.
 - Installation extras `gmsh`, `optimization`, `omp`, `all`.
@@ -100,7 +100,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **Errors** in one module (255 classes, one each; v1 had a copy in each class), public names in
   `pyleecan.errors`.
 - **Duplicates removed**: functions of SciDataTool copied in pyleecan, intersection and circle
-  helpers, dqh transformations; one loader and one saver; 44 of the 64 GUI modules which
+  helpers, dqh transformations; one loader and one saver; 58 of the 64 GUI modules which
   copied the limits and texts of the classes.
 - **Git history** kept through the move (blame and log of the v1 lines).
 
@@ -143,7 +143,7 @@ faster.
   where its object was put before.
 - **Files**: every value is written and read exactly (NaN, infinity, complex, arrays, tuples...).
   The library is read only, the files of the user are never replaced nor deleted.
-- **Tests**: 6158 fast tests (2 min), run on each push; coverage measured (74 % with the fast
+- **Tests**: about 6150 fast tests (2 min), run on each push; coverage measured (74 % with the fast
   tests only). Every class is checked with the same contract (creation, copy, save, load,
   limits), every converted GUI page too (empty, refused and valid value of each field); layout,
   imports, containers, names and content of the wheel are tested. No window, no dependence
@@ -238,6 +238,9 @@ GUI:
 - Hole 62: outputs not updated with W0; hole 63: area of the magnet.
 - New SyRM: its first hole had magnets.
 - Choosing a wedge material did not ask to save.
+- Ventilations: values lost when another one is removed, angle lost with a new type.
+- Bore shape: removed (or not) by the checkbox of the notches; error with an empty angle in
+  degrees; a shape without geometry (NaN) was accepted.
 
 ### Known issues
 

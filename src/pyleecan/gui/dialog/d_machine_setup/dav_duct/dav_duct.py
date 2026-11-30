@@ -5,6 +5,8 @@ from PySide6.QtWidgets import QDialog, QMessageBox
 from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.tools.draft import empty_object
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import PVentCirc
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.ui_dav_duct import Ui_DAVDuct
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent.w_vent import WVent
 
@@ -33,8 +35,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
 
         # Init the GUI
         if len(self.lam.axial_vent) == 0:  # No vent => init circle
-            self.lam.axial_vent.append(VentilationCirc())
-            self.lam.axial_vent[0]._set_None()
+            self.lam.axial_vent.append(self.new_vent())
 
         self.tab_vent.clear()
         for idx_vent, vent in enumerate(self.lam.axial_vent):
@@ -55,6 +56,10 @@ class DAVDuct(Ui_DAVDuct, QDialog):
             self.valid_vent()
         event.accept()
 
+    def new_vent(self):
+        """Ventilation to fill"""
+        return empty_object(VentilationCirc, (*PVentCirc.fields, "Zh"))
+
     def s_add(self, vent=False, idx_vent=None):
         """Signal to add a new hole
 
@@ -68,9 +73,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         # Create a new hole if needed
         if type(vent) is bool:
             # Default Hole is Circular
-            vent_obj = VentilationCirc()
-            vent_obj._set_None()
-            self.lam.axial_vent.append(vent_obj)
+            self.lam.axial_vent.append(self.new_vent())
             index = len(self.lam.axial_vent) - 1
         else:
             index = idx_vent
@@ -85,6 +88,9 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         self : DAVDuct
             a DAVDuct object
         """
+        # The tabs are built again
+        for ii in range(self.tab_vent.count()):
+            self.tab_vent.widget(ii).apply_draft()
         if len(self.lam.axial_vent) > 1:
             self.tab_vent.removeTab(index)
             self.lam.axial_vent.pop(index)

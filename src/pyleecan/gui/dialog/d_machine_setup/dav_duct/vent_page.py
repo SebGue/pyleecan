@@ -1,0 +1,83 @@
+"""Base of the pages to set a ventilation, on a draft."""
+
+from pyleecan.gui.tools.draft import missing_fields, missing_message
+from pyleecan.gui.tools.draft_page import DraftPage
+from pyleecan.gui.tools.spin_info import set_spin_info
+
+
+class VentPage(DraftPage):
+    """Page to set a ventilation"""
+
+    # Information for Hole combobox
+    hole_name = None
+    hole_type = None
+    direct_fields = ("Zh", "Alpha0")  # Always set; Alpha0: by WVent
+
+    def __init__(self, lam=None, vent=None):
+        """Initialize the widget according the current lamination
+
+        Parameters
+        ----------
+        self : VentPage
+            A VentPage widget
+        lam : Lamination
+            current lamination to edit
+        vent : Hole
+            current ventilation to edit
+        """
+        self.edited_lam = lam
+        self.edited_vent = vent
+        if vent.Zh is None:
+            vent.Zh = 8
+        if vent.Alpha0 is None:
+            vent.Alpha0 = 0
+        self.start(vent)
+
+    @property
+    def vent(self):
+        """Ventilation being edited (draft)"""
+        return self.draft.obj
+
+    @property
+    def lam(self):
+        """Lamination with the ventilation being edited (the output is computed on it)"""
+        vents = [
+            self.vent if vent is self.edited_vent else vent
+            for vent in self.edited_lam.axial_vent
+        ]
+        return self.edited_lam.model_copy(update={"axial_vent": vents})
+
+    def init_page(self):
+        set_spin_info(self.si_Zh, self.hole_type, "Zh", self.in_Zh)
+        self.si_Zh.setValue(self.vent.Zh)
+        self.si_Zh.valueChanged.connect(self.set_Zh)
+
+    def set_Zh(self):
+        """Signal to update the value of Zh according to the spinbox"""
+        self.edited_vent.Zh = self.si_Zh.value()
+        self.draft_changed()
+
+    def get_out_widget(self):
+        return self.w_out
+
+    def comp_output(self):
+        self.w_out.comp_output()
+
+    def check_draft(self):
+        return missing_message(missing_fields(self.vent, self.fields))
+
+    def check(self):
+        """Message of what is wrong in the ventilation (None if it is valid), when the user
+        wants to go on"""
+        return self.problem()
+
+    def get_object(self):
+        return self.edited_vent
+
+    def set_object(self, obj):
+        """Replace the ventilation of the lamination"""
+        for ii, vent in enumerate(self.edited_lam.axial_vent):
+            if vent is self.edited_vent:
+                self.edited_lam.axial_vent[ii] = obj
+                self.edited_vent = obj
+                return

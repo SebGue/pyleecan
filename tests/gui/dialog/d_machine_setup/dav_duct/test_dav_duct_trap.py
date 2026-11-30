@@ -190,6 +190,6 @@ class TestDAVDuctTrap(object):
         vent = VentilationTrap(Zh=4, H0=None, D0=34e-3, W1=44e-3, W2=54e-3, Alpha0=0)
         assert PVentTrap(vent=vent, lam=lam).check() == "You must set H0 !"
 
-        pvent = PVentTrap(vent=vent, lam=lam)
-        pvent.vent.Zh = None
-        assert pvent.check() == "You must set Zh !"
+        vent.Zh = None  # Default value
+        PVentTrap(vent=vent, lam=lam)
+        assert vent.Zh == 8

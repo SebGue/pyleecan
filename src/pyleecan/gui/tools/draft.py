@@ -14,6 +14,14 @@ def missing_message(names):
     return f"You must set {', '.join(names)} !" if names else None
 
 
+def empty_object(cls, names):
+    """New object with empty fields, the ones the user has to fill."""
+    obj = cls()
+    for name in names:
+        set_empty(obj, name)
+    return obj
+
+
 class Draft:
     """Copy of an object, whose fields can be empty until the user fills them.
 

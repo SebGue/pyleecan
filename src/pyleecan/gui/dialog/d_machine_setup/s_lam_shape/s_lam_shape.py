@@ -334,7 +334,7 @@ class SLamShape(Gen_SLamShape, QWidget):
 
     def enable_bore(self):
         """Clear bore if g_bore is unselected"""
-        if not self.g_notches.isChecked():
+        if not self.g_bore.isChecked():
             self.obj.bore = None
             self.update_graph()
         # Notify the machine GUI that the machine has changed

@@ -7,7 +7,11 @@ from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.p_vent_polar import PVentPolar
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.p_vent_trap import PVentTrap
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud.p_vent_ud import PVentUD
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent.gen_w_vent import Gen_WVent
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.vent_page import VentPage
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent.ui_w_vent import Ui_WVent
+from pyleecan.gui.tools.draft import empty_object
+from pyleecan.gui.tools.spin_info import set_help
+from pyleecan.slot.hole import Hole
 
 # List to convert index of combobox to slot type
 PAGE_INDEX = [PVentCirc, PVentTrap, PVentPolar, PVentUD]
@@ -15,7 +19,7 @@ INIT_INDEX = [wid.hole_type for wid in PAGE_INDEX]
 HOLE_NAME = [wid.hole_name for wid in PAGE_INDEX]
 
 
-class WVent(Gen_WVent, QWidget):
+class WVent(Ui_WVent, QWidget):
     """Widget to setup a Ventilation in the list"""
 
     # Signal to DMachineSetup to know that the save popup is needed
@@ -37,6 +41,9 @@ class WVent(Gen_WVent, QWidget):
         # Build the interface according to the .ui file
         QWidget.__init__(self)
         self.setupUi(self)
+        self.lf_Alpha0.validator().setBottom(0)
+        self.lf_Alpha0.validator().setTop(6.29)
+        set_help(Hole, "Alpha0", self.in_Alpha0, self.lf_Alpha0)
         self.obj = lam
         self.index = index
         self.is_test = False  # To skip show fig in tests
@@ -82,20 +89,23 @@ class WVent(Gen_WVent, QWidget):
         """
         try:
             # Save the vent
+            self.apply_draft()
+            self.index = self.get_index()
             vent = self.obj.axial_vent[self.index]
             self.previous_vent[type(vent)] = vent
 
             # Call the corresponding constructor
             if self.previous_vent[INIT_INDEX[c_index]] is None:
                 # No previous vent of this type
-                self.obj.axial_vent[self.index] = INIT_INDEX[c_index]()
-                self.obj.axial_vent[self.index]._set_None()  # No default value
+                page = PAGE_INDEX[c_index]
+                names = (*getattr(page, "fields", ()), "Zh")  # No default value
+                self.obj.axial_vent[self.index] = empty_object(page.hole_type, names)
             else:  # Load the previous vent of this type
                 self.obj.axial_vent[self.index] = self.previous_vent[
                     INIT_INDEX[c_index]
                 ]
 
-            self.set_Alpha0()  # Take unit into account
+            self.set_vent_Alpha0(self.obj.axial_vent[self.index])
             # Update the GUI
             self.w_vent.hide()  # Deleted by Qt (no garbage collection crash)
             self.w_vent.deleteLater()
@@ -122,16 +132,32 @@ class WVent(Gen_WVent, QWidget):
         self : WVent
             A WVent object
         """
-        vent = self.obj.axial_vent[self.index]
+        self.set_vent_Alpha0(self.obj.axial_vent[self.get_index()])
+        if isinstance(self.w_vent, VentPage):
+            self.w_vent.draft_changed()
+        else:  # Update lamination plot for UD
+            self.w_vent.update_graph()
+
+    def set_vent_Alpha0(self, vent):
+        """Angle of the widget, in its unit, for a ventilation"""
         if self.lf_Alpha0.value() is None:
             vent.Alpha0 = 0
         elif self.c_Alpha0_unit.currentText() == "[rad]":
             vent.Alpha0 = self.lf_Alpha0.value()
         else:
             vent.Alpha0 = self.lf_Alpha0.value() * pi / 180
-        # Update lamination plot for UD
-        if isinstance(self.w_vent, PVentUD):
-            self.w_vent.update_graph()
+
+    def get_index(self):
+        """Index of the ventilation being edited (the ones before it can be removed)"""
+        vent = self.w_vent.vent
+        if isinstance(self.w_vent, VentPage):
+            vent = self.w_vent.edited_vent
+        return next(ii for ii, item in enumerate(self.obj.axial_vent) if item is vent)
+
+    def apply_draft(self):
+        """Put the ventilation being edited in the lamination, even if it is not finished"""
+        if isinstance(self.w_vent, VentPage):
+            self.w_vent.apply_draft()
 
     def set_Alpha0_unit(self):
         """Change current unit of Alpha0"""

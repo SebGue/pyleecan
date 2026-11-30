@@ -122,7 +122,7 @@ class TestDAVDuctPolar(object):
         assert (
             setup["widget"].tab_vent.widget(0).w_vent.c_W1_unit.currentText() == "[°]"
         )
-        setup["widget"].tab_vent.widget(0).w_vent.lf_W1.setValue(9)
+        setup["widget"].tab_vent.widget(0).w_vent.lf_W1.setText("9")
         assert (
             setup["widget"].tab_vent.widget(0).w_vent.lf_W1.text() == "9"
         )  # check validator top
@@ -211,6 +211,6 @@ class TestDAVDuctPolar(object):
         vent = VentilationPolar(Zh=1, H0=None, D0=31e-3, W1=41e-3, Alpha0=0)
         assert PVentPolar(vent=vent, lam=lam).check() == "You must set H0 !"
 
-        pvent = PVentPolar(vent=vent, lam=lam)
-        pvent.vent.Zh = None
-        assert pvent.check() == "You must set Zh !"
+        vent.Zh = None  # Default value
+        PVentPolar(vent=vent, lam=lam)
+        assert vent.Zh == 8

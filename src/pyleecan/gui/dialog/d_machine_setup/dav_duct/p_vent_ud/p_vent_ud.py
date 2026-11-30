@@ -7,12 +7,13 @@ from pyleecan.slot.hole_ud import HoleUD
 from pyleecan.gui.tools.log_error import log_error
 from pyleecan._core.io.load import load
 from pyleecan.gui import gui_option
-from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud.gen_p_vent_ud import Gen_PVentUD
+from pyleecan.gui.tools.spin_info import set_spin_info
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud.ui_p_vent_ud import Ui_PVentUD
 from pyleecan.gui.dxf.dxf_surf import DXF_Surf
 from pyleecan._core.errors import SlotCheckError
 
 
-class PVentUD(Gen_PVentUD, QWidget):
+class PVentUD(Ui_PVentUD, QWidget):
     """Page to set the slot from DXF"""
 
     # Signal to DMachineSetup to know that the save popup is needed
@@ -43,6 +44,7 @@ class PVentUD(Gen_PVentUD, QWidget):
         self.u = gui_option.unit
 
         # Set vent values
+        set_spin_info(self.si_Zh, HoleUD, "Zh", self.in_Zh)
         if self.vent.Zh is None:
             self.vent.Zh = 8
         self.si_Zh.setValue(self.vent.Zh)

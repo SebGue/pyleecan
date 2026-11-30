@@ -1665,7 +1665,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentCirc.Gen_PVentCirc": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.gen_p_vent_circ"
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentCirc.PVentCirc": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ"
@@ -1677,7 +1677,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentPolar.Gen_PVentPolar": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.gen_p_vent_polar"
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.p_vent_polar"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentPolar.PVentPolar": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.p_vent_polar"
@@ -1689,7 +1689,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentTrap.Gen_PVentTrap": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.gen_p_vent_trap"
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.p_vent_trap"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentTrap.PVentTrap": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.p_vent_trap"
@@ -1701,7 +1701,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentUD.Gen_PVentUD": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud.gen_p_vent_ud"
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud.p_vent_ud"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentUD.PVentUD": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud.p_vent_ud"
@@ -1716,7 +1716,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.WVent.Gen_WVent": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent.gen_w_vent"
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent.w_vent"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.WVent.Ui_WVent": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent.ui_w_vent"
@@ -1737,13 +1737,13 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DBore.Gen_DBore": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.gen_d_bore"
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreFlower": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreFlower.Gen_PBoreFlower": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.gen_p_bore_flower"
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreFlower.PBoreFlower": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower"
@@ -1755,7 +1755,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreSinePole.Gen_PBoreSinePole": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.gen_p_bore_sine_pole"
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreSinePole.PBoreSinePole": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole"

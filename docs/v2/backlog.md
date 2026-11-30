@@ -2787,7 +2787,9 @@ do not block the other Phase 2 increments.
               help of the spinboxes from the class (`gui/tools/spin_info.py`), its values are
               always valid. `Conductor.ins_mat` is optional (bars). `test_cond_pages.py`.
               Bug found: conductor 11 without insulation (thickness None, not computable).
-        - [ ] Ventilations, bores, dimensions, materials, DXF.
+        - [x] (2026-11-30) Ventilations (`VentPage`), bores (`BorePage`), their dialogs;
+              `empty_object`; `test_vent_bore_pages.py`. Bugs found: CHANGELOG.
+        - [ ] Dimensions (frame, shaft), lamination, machine type, materials, simulation, DXF.
         - [ ] `PWSlotUD`, `PHoleMUD` (from a file, no field) still edit the object itself.
         - [ ] The GUI without `allow_incomplete`, which is still called by `DMachineSetup`.
       - [ ] Step 8: what loading an incomplete file gives (today None kept, no message).

@@ -4,7 +4,10 @@ from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
+from pyleecan.machine.bore import Bore
 from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.gui.tools.draft import empty_object
+from pyleecan.gui.tools.spin_info import set_help
 from pyleecan.gui.tools.log_error import log_error
 from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower import PBoreFlower
@@ -68,6 +71,7 @@ class DBore(Ui_DBore, QDialog):
         if self.lam.bore.alpha is None:
             self.lam.bore.alpha = 0
         self.lf_alpha.setValue(self.lam.bore.alpha)
+        set_help(Bore, "alpha", self.in_alpha, self.lf_alpha)
 
         # Set the correct index for the type checkbox and display the object
         index = INIT_INDEX.index(type(self.lam.bore))
@@ -111,10 +115,11 @@ class DBore(Ui_DBore, QDialog):
         self : DBore
             A DBore object
         """
-        if self.c_alpha_unit.currentIndex() == 0:  # rad
-            self.lam.bore.alpha = self.lf_alpha.value()
-        else:  # deg
-            self.lam.bore.alpha = self.lf_alpha.value() * pi / 180
+        alpha = self.lf_alpha.value() or 0
+        if self.c_alpha_unit.currentIndex() == 1:  # deg
+            alpha = alpha * pi / 180
+        self.lam.bore.alpha = alpha
+        self.w_bore.draft_changed()
         # Notify the machine GUI that the machine has changed
         self.saveNeeded.emit()
 
@@ -130,13 +135,16 @@ class DBore(Ui_DBore, QDialog):
         """
 
         # Save the bore
-        self.previous_bore[type(self.lam.bore)] = self.lam.bore
+        self.w_bore.apply_draft()
+        type_before = type(self.lam.bore)
+        self.previous_bore[type_before] = self.lam.bore
 
         # Call the corresponding constructor
         if self.previous_bore[INIT_INDEX[index]] is None:
             # No previous bore of this type
-            self.lam.bore = INIT_INDEX[index]()
-            self.lam.bore._set_None()  # No default value
+            page = WIDGET_LIST[index]  # No default value
+            self.lam.bore = empty_object(page.bore_type, (*page.fields, "N"))
+            self.lam.bore.alpha = self.previous_bore[type_before].alpha
         else:  # Load the previous bore of this type
             self.lam.bore = self.previous_bore[INIT_INDEX[index]]
 
@@ -217,10 +225,4 @@ class DBore(Ui_DBore, QDialog):
         error: str
             Error message (return None if no error)
         """
-        try:
-            # Call the check method of the bore (every bore type have a
-            # different check method)
-            index = INIT_INDEX.index(type(self.lam.bore))
-            return WIDGET_LIST[index].check(self.lam)
-        except Exception as e:
-            return str(e)
+        return self.w_bore.problem()

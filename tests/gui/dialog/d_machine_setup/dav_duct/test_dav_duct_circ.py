@@ -161,8 +161,8 @@ class TestDAVDuctCirc(object):
         assert PVentCirc(vent=vent, lam=lam).check() == "You must set D0 !"
 
         vent = VentilationCirc(Zh=8, H0=None, D0=None, Alpha0=None)
-        assert PVentCirc(vent=vent, lam=lam).check() == "You must set H0 !"
+        assert PVentCirc(vent=vent, lam=lam).check() == "You must set H0, D0 !"
 
-        pvent = PVentCirc(vent=vent, lam=lam)
-        pvent.vent.Zh = None
-        assert pvent.check() == "You must set Zh !"
+        vent.Zh = None  # Default value
+        PVentCirc(vent=vent, lam=lam)
+        assert vent.Zh == 8
