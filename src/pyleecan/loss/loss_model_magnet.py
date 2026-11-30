@@ -141,11 +141,11 @@ class LossModelMagnet(LossModel):
             magnet = machine.rotor.needed_magnet()
             slot = machine.rotor.needed_slot()
             if hasattr(slot, "Hmag"):
-                Hmag = slot.Hmag
+                Hmag = getattr(slot, "Hmag")
             else:
                 Hmag = np.sqrt(slot.comp_surface_active(lam=machine.rotor))
             if hasattr(slot, "Wmag"):
-                Wmag = slot.Wmag
+                Wmag = getattr(slot, "Wmag")
             else:
                 Wmag = np.sqrt(slot.comp_surface_active(lam=machine.rotor))
 
@@ -192,7 +192,7 @@ class LossModelMagnet(LossModel):
         else:
             Lmag = needed(magnet.Lmag, "Lmag")
             Nseg = magnet.Nseg
-            kseg = ((Lmag + float(Wmag)) / (Lmag * Nseg + float(Wmag))) ** 2
+            kseg = ((Lmag + Wmag) / (Lmag * Nseg + Wmag)) ** 2
 
         # Get fundamental frequency
         felec = output.elec.needed_OP().get_felec()
