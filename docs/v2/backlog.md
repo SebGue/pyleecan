@@ -2704,6 +2704,9 @@ do not block the other Phase 2 increments.
         path or array given to an object field, custom setters, method replaced on an
         object (mocks), v1 errors (`CheckTypeError`...), unknown keys ignored on load: to
         sort into target features (kept in `PyleecanModel`) and v1 only (loader).
+  - [ ] GUI tests with random values (`uniform`): `test_pw_slot16` fails from time to time
+        (impossible geometry, `IndexError` in `SlotW16._comp_point_coordinate` not caught by
+        the widget): fixed values (Step 7), error of the class (Step 6).
 - [x] (2026-11-30) Step 5, `None` and `-1`. Measured first on the tests and the library
       (1184 fields, 376 optional): `-1` used by two tests only; None in fields not optional
       came from the files (170 fields), the GUI (500, "not filled yet") and the code (20).

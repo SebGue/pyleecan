@@ -118,6 +118,14 @@ def test_compare_ignore():
     assert "self.mag.mur_lin" in diff_list2
 
 
+def test_femm_handlers_equal():
+    """The handlers saved with the results hold no value."""
+    from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
+
+    assert _FEMMHandler() == _FEMMHandler()
+    assert _FEMMHandler() != 1
+
+
 if __name__ == "__main__":
     test_compare()
     test_compare_ignore()

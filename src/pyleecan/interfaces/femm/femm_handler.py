@@ -47,6 +47,12 @@ class _FEMMHandler(object):
 
     model_validate = from_dict
 
+    def __eq__(self, other):
+        # The connection to FEMM is not a value: it is neither saved nor copied
+        return isinstance(other, _FEMMHandler)
+
+    __hash__ = None
+
     def fixpath(self, myPath):
         return myPath.replace("\\", "/").replace("//", "/")
 
