@@ -11,7 +11,7 @@ test_per_list = [
     {"machine": "BMW_i3", "exp": (6, True, 6, True)},
     {"machine": "Protean_InWheel", "exp": (8, False, 32, True)},
     {"machine": "TESLA_S", "exp": (2, False, 2, False)},
-    {"machine": "Audi_eTron", "exp": (2, False, 2, False)},
+    {"machine": "AUDI_eTron", "exp": (2, False, 2, False)},
     {"machine": "Benchmark", "exp": (1, True, 5, True)},
     {"machine": "Railway_Traction", "exp": (1, True, 1, True)},
     {"machine": "SCIM_006", "exp": (2, True, 2, True)},

@@ -41,6 +41,11 @@ def test_names_of_the_data_files():
     """Same capitals as the files (Windows does not mind, Linux does)."""
     data = [path for path in tracked_files() if "/data/" in path]
     names = {path.rpartition("/")[2].lower(): path.rpartition("/")[2] for path in data}
+    # Machines named without extension
+    for path in data:
+        stem, _, extension = path.rpartition("/")[2].rpartition(".")
+        if "data/machine/" in path and extension == "json":
+            names.setdefault(stem.lower(), stem)
     wrong = []
     for path in tracked_files():
         if not path.endswith(".py") or "/_vendor/" in path:
@@ -51,7 +56,7 @@ def test_names_of_the_data_files():
                 continue
             name = node.value.replace("\\", "/").rpartition("/")[2]
             real = names.get(name.lower())
-            if real and real != name and "." in name:
+            if real and real != name:
                 wrong.append(f"{path}:{node.lineno} {name} ({real})")
     # File written by Elmer, not the one of the tests
     assert [line for line in wrong if "mag_elmer.py" not in line] == []
