@@ -1,15 +1,15 @@
-def get_slip(self):
-    """Returns the Rotor mechanical slip
+    def get_slip(self):
+        """Returns the Rotor mechanical slip
 
-    Parameters
-    ----------
-    self : OPdq
-        An OPdq object
+        Parameters
+        ----------
+        self : OPdq
+            An OPdq object
 
-    Returns
-    -------
-    slip : float
-        Rotor mechanical slip (0 for synchronous machines)
-    """
+        Returns
+        -------
+        slip : float
+            Rotor mechanical slip (0 for synchronous machines)
+        """
 
-    return 0
+        return 0

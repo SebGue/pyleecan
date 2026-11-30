@@ -1,15 +1,15 @@
-def get_slip(self):
-    """Returns the Rotor mechanical slip
+    def get_slip(self):
+        """Returns the Rotor mechanical slip
 
-    Parameters
-    ----------
-    self : OPslip
-        An OPslip object
+        Parameters
+        ----------
+        self : OPslip
+            An OPslip object
 
-    Returns
-    -------
-    slip : float
-        Rotor mechanical slip
-    """
+        Returns
+        -------
+        slip : float
+            Rotor mechanical slip
+        """
 
-    return self.slip_ref
+        return self.slip_ref
