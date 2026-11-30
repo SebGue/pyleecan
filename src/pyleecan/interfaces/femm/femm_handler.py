@@ -8,8 +8,8 @@ from os.path import expanduser
 global is_windows_os
 
 try:
-    import pythoncom
-    import win32com.client
+    import pythoncom  # ty: ignore[unresolved-import]  (Windows)
+    import win32com.client  # ty: ignore[unresolved-import]  (Windows)
 
     is_windows_os = True
 except:
