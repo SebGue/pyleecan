@@ -1,0 +1,102 @@
+# -*- coding: utf-8 -*-
+from os.path import join
+import pytest
+
+import matplotlib.pyplot as plt
+from numpy import array, pi, zeros
+
+from pyleecan.machine.frame import Frame
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.machine.machine_dfim import MachineDFIM
+from pyleecan.machine.shaft import Shaft
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.slot.ventilation_polar import VentilationPolar
+from pyleecan.slot.ventilation_trap import VentilationTrap
+from pyleecan.machine.winding import Winding
+from pyleecan.machine.winding_ud import WindingUD
+from pyleecan.material.mat_magnetics import MatMagnetics
+from pyleecan.slot.slot_w27 import SlotW27
+
+from tests._test_paths import save_plot_path as save_path
+from tests.plot.lam_wind import wind_mat
+
+
+"""pytest for Lamination with winding plot"""
+
+
+class Test_Slot_27_plot(object):
+    def test_Lam_Wind_27_wind_22(self):
+        """Test machine plot with Slot 27 and winding rad=2, tan=2"""
+        print("\nTest plot Slot 27")
+        plt.close("all")
+        test_obj = MachineDFIM()
+        test_obj.rotor = LamSlotWind(
+            Rint=0.2,
+            Rext=0.5,
+            is_internal=True,
+            is_stator=False,
+            L1=0.9,
+            Nrvd=2,
+            Wrvd=0.05,
+        )
+        test_obj.rotor.axial_vent = [
+            VentilationCirc(Zh=6, Alpha0=pi / 6, D0=60e-3, H0=0.35)
+        ]
+        test_obj.rotor.slot = SlotW27(
+            Zs=6, H0=0.05, W0=30e-3, H1=0.125, W1=0.06, H2=0.05, W2=0.09, W3=0.04
+        )
+        test_obj.rotor.mat_type.mag = MatMagnetics(Wlam=0.5e-3)
+        test_obj.rotor.winding = WindingUD(wind_mat=wind_mat, qs=4, p=4, Lewout=60e-3)
+        test_obj.shaft = Shaft(Drsh=test_obj.rotor.Rint * 2, Lshaft=1)
+
+        test_obj.stator = LamSlotWind(
+            Rint=0.51,
+            Rext=0.8,
+            is_internal=False,
+            is_stator=True,
+            L1=0.9,
+            Nrvd=2,
+            Wrvd=0.05,
+        )
+        test_obj.stator.slot = SlotW27(
+            Zs=18, H0=0.05, W0=30e-3, H1=0.07, W1=0.05, H2=0.15, W2=0.1, W3=0.05
+        )
+        test_obj.stator.winding = Winding(qs=3, p=3, Nlayer=2, coil_pitch=2)
+        test_obj.stator.winding.Lewout = 60e-3
+        test_obj.stator.mat_type.mag = MatMagnetics(Wlam=0.5e-3)
+        test_obj.frame = Frame(Rint=0.8, Rext=0.9, Lfra=1)
+
+        test_obj.plot(is_show_fig=False)
+        fig = plt.gcf()
+        fig.savefig(join(save_path, "test_Lam_Wind_s27_1-Machine.png"))
+        # Rotor + Stator + 2 for frame + 1 for shaft
+        assert len(fig.axes[0].patches) == 73
+
+        test_obj.rotor.plot(is_show_fig=False, machine=test_obj)
+        fig = plt.gcf()
+        fig.savefig(join(save_path, "test_Lam_Wind_s27_2-Rotor.png"))
+        # 2 for lam + 4*6 for wind + 6 vent
+        assert len(fig.axes[0].patches) == 32
+
+        test_obj.stator.plot(is_show_fig=False, machine=test_obj)
+        fig = plt.gcf()
+        fig.savefig(join(save_path, "test_Lam_Wind_s27_3-Stator.png"))
+        # 2 for lam + 2*18 for wind
+        assert len(fig.axes[0].patches) == 38
+
+        tooth = test_obj.rotor.slot.get_surface_tooth(lam=test_obj.rotor)
+        tooth.plot(color="r", is_show_fig=False)
+        fig = plt.gcf()
+        fig.savefig(join(save_path, "test_Lam_Wind_s27_Tooth_in.png"))
+
+        tooth = test_obj.stator.slot.get_surface_tooth(lam=test_obj.stator)
+        tooth.plot(color="r", is_show_fig=False)
+        fig = plt.gcf()
+        fig.savefig(join(save_path, "test_Lam_Wind_s27_Tooth_out.png"))
+
+
+if __name__ == "__main__":
+    a = Test_Slot_27_plot()
+    a.test_Lam_Wind_27_wind_22()
+    print("Done")

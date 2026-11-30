@@ -17,60 +17,10 @@
             },
         },
         {
-            "name": "Python: Code gen (GUI Ui only)",
-            "type": "debugpy",
-            "request": "launch",
-            "program": "${workspaceFolder}/src/pyleecan/Generator/run_generate_GUI.py",
-            "console": "integratedTerminal"
-        },
-        {
-            "name": "Python: Code gen (GUI resources only)",
-            "type": "debugpy",
-            "request": "launch",
-            "program": "${workspaceFolder}/src/pyleecan/Generator/run_generate_GUI_resources.py",
-            "console": "integratedTerminal",
-            "env": {
-                "PYTHONPATH": "${cwd}"
-            },
-        },
-        {
-            "name": "Python: Code gen (Classes from csv)",
-            "type": "debugpy",
-            "request": "launch",
-            "program": "${workspaceFolder}/src/pyleecan/Generator/run_generate_classes.py",
-            "console": "integratedTerminal",
-            "cwd": "${workspaceFolder}",
-            "env": {
-                "PYTHONPATH": "${cwd}"
-            },
-        },
-        {
             "name": "Python: Run GUI",
             "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceFolder}/src/pyleecan/run_GUI.py",
-            "console": "integratedTerminal",
-            "cwd": "${workspaceFolder}",
-            "env": {
-                "PYTHONPATH": "${cwd}"
-            },
-        },
-        {
-            "name": "Python: Run class gen GUI",
-            "type": "debugpy",
-            "request": "launch",
-            "program": "${workspaceFolder}/src/pyleecan/Generator/run_class_generator_GUI.py",
-            "console": "integratedTerminal",
-            "cwd": "${workspaceFolder}",
-            "env": {
-                "PYTHONPATH": "${cwd}"
-            },
-        },
-        {
-            "name": "Python: Run script",
-            "type": "debugpy",
-            "request": "launch",
-            "program": "${workspaceFolder}/script.py",
+            "program": "${workspaceFolder}/src/pyleecan/run_gui.py",
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}",
             "env": {

@@ -1,0 +1,54 @@
+"""Limits and help texts of the widgets of gen_list.json.
+
+Edited by hand, until the widgets read ClassInfo (Phase 2 Step 6).
+"""
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot25.ui_pw_slot25 import Ui_PWSlot25
+
+
+class Gen_PWSlot25(Ui_PWSlot25):
+    def setupUi(self, PWSlot25):
+        """Set the widget limits and help texts (class information)"""
+        Ui_PWSlot25.setupUi(self, PWSlot25)
+        # Setup of in_W3
+        txt = self.tr('Teeth bottom width')
+        self.in_W3.setWhatsThis(txt)
+        self.in_W3.setToolTip(txt)
+
+        # Setup of lf_W3
+        self.lf_W3.validator().setBottom(0)
+        txt = self.tr('Teeth bottom width')
+        self.lf_W3.setWhatsThis(txt)
+        self.lf_W3.setToolTip(txt)
+
+        # Setup of in_W4
+        txt = self.tr('Teeth top width')
+        self.in_W4.setWhatsThis(txt)
+        self.in_W4.setToolTip(txt)
+
+        # Setup of lf_W4
+        self.lf_W4.validator().setBottom(0)
+        txt = self.tr('Teeth top width')
+        self.lf_W4.setWhatsThis(txt)
+        self.lf_W4.setToolTip(txt)
+
+        # Setup of in_H1
+        txt = self.tr('Slot top height')
+        self.in_H1.setWhatsThis(txt)
+        self.in_H1.setToolTip(txt)
+
+        # Setup of lf_H1
+        self.lf_H1.validator().setBottom(0)
+        txt = self.tr('Slot top height')
+        self.lf_H1.setWhatsThis(txt)
+        self.lf_H1.setToolTip(txt)
+
+        # Setup of in_H2
+        txt = self.tr('Slot bottom height')
+        self.in_H2.setWhatsThis(txt)
+        self.in_H2.setToolTip(txt)
+
+        # Setup of lf_H2
+        self.lf_H2.validator().setBottom(0)
+        txt = self.tr('Slot bottom height')
+        self.lf_H2.setWhatsThis(txt)
+        self.lf_H2.setToolTip(txt)

@@ -1,5 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Machine,Machine,comp_angle_rotor_initial,VERSION,1,Abstract class for synchronous machine,,,
-,,is_synchronous,,,,,,

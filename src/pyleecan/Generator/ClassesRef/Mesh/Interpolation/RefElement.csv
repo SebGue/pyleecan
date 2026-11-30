@@ -1,6 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-epsilon,-,Precision criterion,0,float,0.05,0.00E+00,,
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Mesh,,get_element_area,VERSION,1,Store shape functions definition in the reference element,,,
-,,interpolation,,,,,,

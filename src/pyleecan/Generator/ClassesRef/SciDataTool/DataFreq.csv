@@ -1,7 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-SciDataTool,DataND,conv,VERSION,1,Class for fields defined in Fourier space,,,
-,,freq_to_time,,,,,,
-,,sum,,,,,,
-,,to_datadual,,,,,,

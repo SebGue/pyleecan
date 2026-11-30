@@ -1,4 +1,0 @@
-class AnglePolarArcError(Exception):
-    """ """
-
-    pass

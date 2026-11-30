@@ -1,6 +1,6 @@
-# # -*- coding: utf-8 -*-
-from .run_GUI import run_GUI
 from sys import argv
+
+from pyleecan.run_gui import run_GUI
 
 if __name__ == "__main__":
     run_GUI(argv)

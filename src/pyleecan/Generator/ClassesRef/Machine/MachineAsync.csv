@@ -1,5 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Machine,Machine,comp_desc_dict,VERSION,1,Abstract class for asynchronous machines,,,
-,,is_synchronous,,,,,,

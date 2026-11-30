@@ -1,5 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-logger_name,-,Name of the logger to use,0,str,Pyleecan.Elmer,,,
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Elmer,,,VERSION,1,Abstract parent class for all Elmer related convienence classes,,,

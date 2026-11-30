@@ -1,8 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-value,-,List containing the different parameter values to explore,,[],,,,
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Simulation,ParamExplorer,get_max,VERSION,1,Define a parameter set (for parameter sweep) from a list,,,
-,,get_min,,,,,,
-,,get_N,,,,,,
-,,get_value,,,,,,

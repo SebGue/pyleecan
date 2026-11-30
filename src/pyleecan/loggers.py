@@ -1,4 +1,4 @@
-from logging import Filter, DEBUG, INFO, WARNING, ERROR, CRITICAL
+from logging import CRITICAL, DEBUG, ERROR, INFO, WARNING, Filter
 from logging.config import dictConfig
 from os import makedirs
 from os.path import isdir

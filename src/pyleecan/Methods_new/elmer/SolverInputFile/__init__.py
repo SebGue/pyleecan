@@ -1,2 +1,0 @@
-class SolverInputFileError(Exception):
-    pass

@@ -1,6 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-logger_name,-,Name of the logger to use,0,str,Pyleecan.Structural,,,
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Simulation,,comp_axes,VERSION,1,Structural module abstract object,,,
-,,run,,,,,,

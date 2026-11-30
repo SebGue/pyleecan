@@ -1,9 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-Lshaft,m,length of the rotor shaft [m] (used for weight & cost estimation only),0,float,0.442,0,,
-mat_type,,Shaft's Material,0,Material,,,,
-Drsh,m,"diameter of the rotor shaft [m], used to estimate bearing diameter for friction losses",0,float,0.045,0,,
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Machine,,build_geometry,VERSION,1,machine shaft,,,
-,,comp_mass,,,,,,
-,,plot,,,,,,

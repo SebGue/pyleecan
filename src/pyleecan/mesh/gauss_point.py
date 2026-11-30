@@ -1,0 +1,19 @@
+# Experimental pydantic model generated from Generator/ClassesRef/Mesh/Interpolation/GaussPoint.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import ClassVar
+
+from pyleecan._core.legacy_model import LegacyModel
+
+
+class GaussPoint(LegacyModel):
+    """Store set of gauss points
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "Mesh"
+    """Name of the package of the legacy class module"""

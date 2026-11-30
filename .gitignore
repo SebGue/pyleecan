@@ -1,14 +1,12 @@
 __pycache__/
 *.pyc
-src/pyleecan/Results
-/Tests/Results
+/src/pyleecan/Results
+/tests/Results
 .idea/
-/Tests/Validation/Simulation/.cache/v/cache
 Internal/
 _Internal/
 *.log
 run_GUI_internal.py
-/Tests/logtest.txt
 **/.ipynb*
 /.spyproject/config/backups/codestyle.ini.bak
 /.spyproject/config/backups/encoding.ini.bak
@@ -29,7 +27,7 @@ node_modules
 /.vscode/settings.json
 /pyleecan.egg-info/
 /.tox/
-/Tests/New/Results
+/tests/Results
 
 # Files written at the root by the tests
 /test_*.json

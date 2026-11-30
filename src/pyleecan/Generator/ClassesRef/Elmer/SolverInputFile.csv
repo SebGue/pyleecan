@@ -1,5 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-sections,,List of SIF sections,,list,[],,,
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Elmer,Elmer,write,VERSION,1,Class to setup the Elmer Solver Input File,,,
