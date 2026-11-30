@@ -1,36 +1,36 @@
-import random
+    import random
 
-from deap.tools import cxOnePoint
+    from deap.tools import cxOnePoint
 
 
-def cross(self, indiv1, indiv2):
-    """Perform the crossover (One crossover by default)
+    def cross(self, indiv1, indiv2):
+        """Perform the crossover (One crossover by default)
 
-    Parameters
-    ----------
-    self : OptiGenNsga2Deap
-        Optimization solver
+        Parameters
+        ----------
+        self : OptiGenNsga2Deap
+            Optimization solver
 
-    indiv1 : individual
-        first individual to modify
-    indiv2 : individual
-        second individual to modify
+        indiv1 : individual
+            first individual to modify
+        indiv2 : individual
+            second individual to modify
 
-    Returns
-    -------
-    is_cross : bool
-        True if the crossover append
-    """
+        Returns
+        -------
+        is_cross : bool
+            True if the crossover append
+        """
 
-    if random.random() < self.p_cross:
-        if self.crossover == None:
-            if cxOnePoint == None:
-                raise ImportError("deap module is needed.")
+        if random.random() < self.p_cross:
+            if self.crossover == None:
+                if cxOnePoint == None:
+                    raise ImportError("deap module is needed.")
+                else:
+                    cxOnePoint(indiv1, indiv2)
             else:
-                cxOnePoint(indiv1, indiv2)
-        else:
-            self.crossover(indiv1, indiv2)
+                self.crossover(indiv1, indiv2)
 
-        return True
-    else:
-        return False
+            return True
+        else:
+            return False

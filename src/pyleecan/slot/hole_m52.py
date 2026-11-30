@@ -1,52 +1,52 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
-from ....Methods.Slot.Slot import SlotCheckError
-from ....Methods.Slot.HoleM52 import *
+    from ....Methods.Slot.Slot import SlotCheckError
+    from ....Methods.Slot.HoleM52 import *
 
 
-def check(self):
-    """Check that the HoleM52 object is correct
+    def check(self):
+        """Check that the HoleM52 object is correct
 
-    Parameters
-    ----------
-    self : HoleM52
-        A HoleM52 object
+        Parameters
+        ----------
+        self : HoleM52
+            A HoleM52 object
 
-    Returns
-    -------
-    None
+        Returns
+        -------
+        None
 
-    Raises
-    -------
-    S52_H12CheckError
-        You must have H2 < H1
-    S52_alphaCheckError
-        The teeth are too wide for the lamination (reduce W3 or H0)
-    S52_W1CheckError
-        W1 is <=0, you must reduce W0 or W3
-    """
+        Raises
+        -------
+        S52_H12CheckError
+            You must have H2 < H1
+        S52_alphaCheckError
+            The teeth are too wide for the lamination (reduce W3 or H0)
+        S52_W1CheckError
+            W1 is <=0, you must reduce W0 or W3
+        """
 
-    # Check that everything is set
-    if self.W0 is None:
-        raise S52_NoneError("You must set W0 !")
-    elif self.W3 is None:
-        raise S52_NoneError("You must set W3 !")
-    elif self.H0 is None:
-        raise S52_NoneError("You must set H0 !")
-    elif self.H1 is None:
-        raise S52_NoneError("You must set H1 !")
-    elif self.H2 is None:
-        raise S52_NoneError("You must set H2 !")
+        # Check that everything is set
+        if self.W0 is None:
+            raise S52_NoneError("You must set W0 !")
+        elif self.W3 is None:
+            raise S52_NoneError("You must set W3 !")
+        elif self.H0 is None:
+            raise S52_NoneError("You must set H0 !")
+        elif self.H1 is None:
+            raise S52_NoneError("You must set H1 !")
+        elif self.H2 is None:
+            raise S52_NoneError("You must set H2 !")
 
-    if self.H2 >= self.H1:
-        raise S52_H12CheckError("You must have H2 < H1")
+        if self.H2 >= self.H1:
+            raise S52_H12CheckError("You must have H2 < H1")
 
-    alpha = self.comp_alpha()
-    if alpha <= 0:
-        raise S52_alphaCheckError(
-            "The teeth are too wide for the lamination (reduce W3 or H0)"
-        )
+        alpha = self.comp_alpha()
+        if alpha <= 0:
+            raise S52_alphaCheckError(
+                "The teeth are too wide for the lamination (reduce W3 or H0)"
+            )
 
-    W1 = self.comp_W1()
-    if W1 <= 0:
-        raise S52_W1CheckError("W1 is <=0, you must reduce W0 or W3")
+        W1 = self.comp_W1()
+        if W1 <= 0:
+            raise S52_W1CheckError("W1 is <=0, you must reduce W0 or W3")

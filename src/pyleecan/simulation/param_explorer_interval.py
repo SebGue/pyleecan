@@ -1,15 +1,15 @@
-def get_N(self):
-    """Return the number of value of the ParamExplorer
+    def get_N(self):
+        """Return the number of value of the ParamExplorer
 
-    Parameters
-    ----------
-    self : ParamExplorerInterval
-        A ParamExplorerInterval object
+        Parameters
+        ----------
+        self : ParamExplorerInterval
+            A ParamExplorerInterval object
 
-    Returns
-    -------
-    N: int
-        number of value of the ParamExplorer
-    """
+        Returns
+        -------
+        N: int
+            number of value of the ParamExplorer
+        """
 
-    return self.N
+        return self.N

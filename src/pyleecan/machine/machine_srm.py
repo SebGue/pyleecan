@@ -1,18 +1,18 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
 
-def get_pole_pair_number(self):
-    """Returns the number of pole pairs of the machine
+    def get_pole_pair_number(self):
+        """Returns the number of pole pairs of the machine
 
-    Parameters
-    ----------
-    self : MachineSRM
-        MachineSRM object
+        Parameters
+        ----------
+        self : MachineSRM
+            MachineSRM object
 
-    Returns
-    -------
-    p: int
-        Pole pair number of the machine
-    """
+        Returns
+        -------
+        p: int
+            Pole pair number of the machine
+        """
 
-    return self.rotor.get_Zs()
+        return self.rotor.get_Zs()

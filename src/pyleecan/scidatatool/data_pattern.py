@@ -1,12 +1,12 @@
-def has_period(self):
-    """Indicates if an axis has symmetries.
-    Parameters
-    ----------
-    self: DataPattern
-        a DataPatternobject
-    Returns
-    -------
-    Boolean
-    """
+    def has_period(self):
+        """Indicates if an axis has symmetries.
+        Parameters
+        ----------
+        self: DataPattern
+            a DataPatternobject
+        Returns
+        -------
+        Boolean
+        """
 
-    return False
+        return False

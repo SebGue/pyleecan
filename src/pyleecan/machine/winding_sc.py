@@ -1,21 +1,21 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
-from ....Methods import NotImplementedYetError
+    from ....Methods import NotImplementedYetError
 
 
-def get_dim_wind(self):
-    """Get the two first dimension of the winding matrix
+    def get_dim_wind(self):
+        """Get the two first dimension of the winding matrix
 
-    Parameters
-    ----------
-    self : Winding
-        A Winding object
+        Parameters
+        ----------
+        self : Winding
+            A Winding object
 
-    Returns
-    -------
-    (Nrad, Ntan): tuple
-        Number of layer in radial and tangential direction
+        Returns
+        -------
+        (Nrad, Ntan): tuple
+            Number of layer in radial and tangential direction
 
-    """
+        """
 
-    return (1, 1)
+        return (1, 1)
