@@ -71,6 +71,7 @@ class TestPHoleM62(object):
         self.widget.lf_W0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W0 == 0.31
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W0 == 0.31
 
     def test_set_H0(self):
@@ -80,6 +81,7 @@ class TestPHoleM62(object):
         self.widget.lf_H0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H0 == 0.35
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H0 == 0.35
 
     def test_set_H1(self):
@@ -89,13 +91,16 @@ class TestPHoleM62(object):
         self.widget.lf_H1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H1 == 0.36
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H1 == 0.36
 
     def test_set_W0_is_rad(self):
         """Check that the Widget allow to update W0_is_rad"""
+        self.widget.apply_draft()
         assert not self.test_obj.hole[0].W0_is_rad
         self.widget.c_W0_unit.setCurrentIndex(1)
         assert str(self.widget.c_W0_unit.currentText()) == "[rad]"
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W0_is_rad
 
 

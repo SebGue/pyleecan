@@ -20,6 +20,11 @@ from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import SMachineDimension
 from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import SMachineType
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.hole_page import (
+    empty_hole,
+    empty_magnet,
+)
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import PHoleM50
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.sm_slot import SMSlot
 from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
@@ -77,8 +82,7 @@ machine5.stator.winding = Winding()
 machine5.rotor = LamHole()
 machine5._set_None()  # Empty machine
 machine5.rotor.hole = list()
-machine5.rotor.hole.append(HoleM50())
-machine5.rotor.hole[0]._set_None()
+machine5.rotor.hole.append(empty_hole(PHoleM50))
 machine5.type_machine = 5
 machine5.stator.is_stator = True
 machine5.rotor.is_stator = False
@@ -99,8 +103,7 @@ machine8.stator.winding = Winding()
 machine8.rotor = LamHole()
 machine8._set_None()  # Empty machine
 machine8.rotor.hole = list()
-machine8.rotor.hole.append(HoleM50())
-machine8.rotor.hole[0]._set_None()
+machine8.rotor.hole.append(empty_hole(PHoleM50, magnet=empty_magnet()))
 machine8.type_machine = 8
 machine8.stator.is_stator = True
 machine8.rotor.is_stator = False

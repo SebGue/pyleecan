@@ -2772,8 +2772,19 @@ do not block the other Phase 2 increments.
               accepted; first page of a pole: no "save?" question; notches: values lost when
               another one is removed.
         - [x] (2026-11-30) The 5 "new machine" tests run without FEMM (the simulation apart).
-        - [ ] Holes, windings, conductors, ventilations, bores, dimensions, materials, DXF.
-        - [ ] `PWSlotUD` (slot from a file, no field) still edits the slot itself.
+        - [x] (2026-11-30) Holes: 12 pages (`HolePage`, `MagnetsPage`), `WHoleMag`, `SMHoleMag`;
+              `gui/tools/draft_page.py`, base of all the pages; `test_hole_pages.py`. The
+              materials (wedge, void, magnets) and the magnetization are set in the machine
+              directly, and the draft follows (the library dialog replaces the renamed materials
+              in the machine: an edit put the old material back, in the slot pages of the
+              increment before).
+              Bugs found: two equal holes edited together, removing a hole shifted the others,
+              magnet shared by the holes added, checkbox of the magnets of the hole 51 (error),
+              hole 51 of a LSPM without magnets, output of the hole 62 not updated, unit of
+              `HoleM63.W0`, NaN accepted (holes and slots), first hole of a new SyRM with
+              magnets, no "save?" question for the hole shown first.
+        - [ ] Windings, conductors, ventilations, bores, dimensions, materials, DXF.
+        - [ ] `PWSlotUD`, `PHoleMUD` (from a file, no field) still edit the object itself.
         - [ ] The GUI without `allow_incomplete`, which is still called by `DMachineSetup`.
       - [ ] Step 8: what loading an incomplete file gives (today None kept, no message).
       - [ ] migration tool: `field=-1` in a constructor removed (same default), `field=None`

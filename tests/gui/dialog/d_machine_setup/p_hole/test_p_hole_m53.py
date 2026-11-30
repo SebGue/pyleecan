@@ -79,6 +79,7 @@ class TestPHoleM53(object):
         self.widget.lf_H0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H0 == 0.311
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H0 == 0.311
 
     def test_set_H1(self):
@@ -88,6 +89,7 @@ class TestPHoleM53(object):
         self.widget.lf_H1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H1 == 0.352
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H1 == 0.352
 
     def test_set_H2(self):
@@ -97,6 +99,7 @@ class TestPHoleM53(object):
         self.widget.lf_H2.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H2 == 0.363
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H2 == 0.363
 
     def test_set_H3(self):
@@ -106,6 +109,7 @@ class TestPHoleM53(object):
         self.widget.lf_H3.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H3 == 0.314
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H3 == 0.314
 
     def test_set_W1(self):
@@ -115,6 +119,7 @@ class TestPHoleM53(object):
         self.widget.lf_W1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W1 == 0.355
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W1 == 0.355
 
     def test_set_W2(self):
@@ -124,6 +129,7 @@ class TestPHoleM53(object):
         self.widget.lf_W2.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W2 == 0.366
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W2 == 0.366
 
     def test_set_W3(self):
@@ -133,6 +139,7 @@ class TestPHoleM53(object):
         self.widget.lf_W3.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W3 == 0.357
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W3 == 0.357
 
     def test_set_W4(self):
@@ -142,6 +149,7 @@ class TestPHoleM53(object):
         self.widget.lf_W4.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W4 == 0.368
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W4 == 0.368
 
     def test_set_material_0(self):
@@ -149,6 +157,7 @@ class TestPHoleM53(object):
         self.widget.w_mat_0.c_mat_type.setCurrentIndex(0)
 
         assert self.widget.w_mat_0.c_mat_type.currentText() == "Magnet1"
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].mat_void.name == "Magnet1"
 
     def test_set_material_1(self):
@@ -156,6 +165,7 @@ class TestPHoleM53(object):
         self.widget.w_mat_1.c_mat_type.setCurrentIndex(0)
 
         assert self.widget.w_mat_1.c_mat_type.currentText() == "Magnet1"
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_0.mat_type.name == "Magnet1"
 
     def test_set_material_2(self):
@@ -163,6 +173,7 @@ class TestPHoleM53(object):
         self.widget.w_mat_2.c_mat_type.setCurrentIndex(0)
 
         assert self.widget.w_mat_2.c_mat_type.currentText() == "Magnet1"
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_1.mat_type.name == "Magnet1"
 
     def test_comp_output(self):
@@ -177,13 +188,13 @@ class TestPHoleM53(object):
             W2=0.0000015,
             W3=0.0000017,
         )
-        self.widget.hole = self.test_obj.hole[0]
-        self.widget.lam = self.test_obj
-        self.widget.comp_output()
+        self.widget = PHoleM53(
+            self.test_obj.hole[0], self.material_dict, lam=self.test_obj
+        )
 
-        assert self.widget.out_slot_surface.text() == "Slot suface (2 part): 0.01033 m²"
-        assert self.widget.out_magnet_surface.text() == "Magnet surface: 4.08e-07 m²"
-        assert self.widget.out_W5.text() == "W5: 0.01565 m"
+        assert self.widget.out_slot_surface.text() == "Hole surface: 0.01033 [m²]"
+        assert self.widget.out_magnet_surface.text() == "Magnet surface: 4.08e-07 [m²]"
+        assert self.widget.out_W5.text() == "W5: 0.01565 [m]"
 
     def test_PHoleM53_None_Magnet(self):
         """Check that you can create PHoleM53 with None for magnet_0"""

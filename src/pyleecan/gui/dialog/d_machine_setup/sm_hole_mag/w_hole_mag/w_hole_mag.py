@@ -1,6 +1,11 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.hole_page import (
+    HolePage,
+    empty_hole,
+    first_magnet,
+)
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import PHoleM50
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m51.p_hole_m51 import PHoleM51
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52.p_hole_m52 import PHoleM52
@@ -15,6 +20,23 @@ from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m62.p_hole_m62 impor
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m63.p_hole_m63 import PHoleM63
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_ud.p_hole_ud import PHoleMUD
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.ui_w_hole_mag import Ui_WHoleMag
+
+
+WIDGET_LIST = [
+    PHoleM50,
+    PHoleM51,
+    PHoleM52,
+    PHoleM52R,
+    PHoleM53,
+    PHoleM54,
+    PHoleM57,
+    PHoleM58,
+    PHoleM60,
+    PHoleM61,
+    PHoleM62,
+    PHoleM63,
+    PHoleMUD,
+]
 
 
 class WHoleMag(Ui_WHoleMag, QWidget):
@@ -51,38 +73,8 @@ class WHoleMag(Ui_WHoleMag, QWidget):
         self.parent = parent
         self.material_dict = material_dict
 
-        # Adapt the GUI to the current machine
-        if is_mag:  # IPMSM
-            self.wid_list = [
-                PHoleM50,
-                PHoleM51,
-                PHoleM52,
-                PHoleM52R,
-                PHoleM53,
-                PHoleM57,
-                PHoleM58,
-                PHoleM60,
-                PHoleM61,
-                PHoleM62,
-                PHoleM63,
-                PHoleMUD,
-            ]
-        else:  # SyRM
-            self.wid_list = [
-                PHoleM50,
-                PHoleM51,
-                PHoleM52,
-                PHoleM52R,
-                PHoleM53,
-                PHoleM54,
-                PHoleM57,
-                PHoleM58,
-                PHoleM60,
-                PHoleM61,
-                PHoleM62,
-                PHoleM63,
-                PHoleMUD,
-            ]
+        # Adapt the GUI to the current machine: no magnet in PHoleM54
+        self.wid_list = [wid for wid in WIDGET_LIST if not is_mag or wid is not PHoleM54]
         self.type_list = [wid.hole_type for wid in self.wid_list]
         self.name_list = [wid.hole_name for wid in self.wid_list]
 
@@ -108,6 +100,7 @@ class WHoleMag(Ui_WHoleMag, QWidget):
             lam=self.obj,
             machine=parent.machine,
         )
+        self.w_hole.saveNeeded.connect(self.emit_save)
         # Refresh the GUI
         self.main_layout.removeWidget(self.w_hole)
         self.main_layout.insertWidget(1, self.w_hole)
@@ -131,6 +124,8 @@ class WHoleMag(Ui_WHoleMag, QWidget):
         """
 
         # Save the hole
+        self.apply_draft()
+        self.index = self.get_index()
         hole = self.obj.hole[self.index]
         self.previous_hole[type(hole)] = hole
 
@@ -138,14 +133,11 @@ class WHoleMag(Ui_WHoleMag, QWidget):
         Zh = hole.Zh
         if self.previous_hole[self.type_list[c_index]] is None:
             # No previous hole of this type
-            self.obj.hole[self.index] = self.type_list[c_index]()
-            self.obj.hole[self.index]._set_None()  # No default value
-            self.obj.hole[self.index].Zh = Zh
-            if self.is_mag and self.obj.hole[self.index].has_magnet():  # IPMSM
-                magnet = hole.get_magnet_by_id(0)
-                self.obj.hole[self.index].set_magnet_by_id(0, magnet)
-            elif self.obj.hole[self.index].has_magnet():  # SyRM
-                self.obj.hole[self.index].remove_magnet()
+            self.obj.hole[self.index] = empty_hole(
+                self.wid_list[c_index],
+                Zh=Zh,
+                magnet=first_magnet(hole) if self.is_mag else None,
+            )
         else:  # Load the previous hole of this type
             self.obj.hole[self.index] = self.previous_hole[self.type_list[c_index]]
 
@@ -166,18 +158,20 @@ class WHoleMag(Ui_WHoleMag, QWidget):
         # Notify the machine GUI that the machine has changed
         self.saveNeeded.emit()
 
-    def check(self):
-        """Check that the current machine have all the needed field set
+    def get_index(self):
+        """Index of the hole being edited (the ones before it can be removed)"""
+        hole = self.w_hole.hole
+        if isinstance(self.w_hole, HolePage):
+            hole = self.w_hole.edited_hole
+        return next(ii for ii, item in enumerate(self.obj.hole) if item is hole)
 
-        Parameters
-        ----------
-        self : WHoleMag
-            A WHoleMag widget
-
-        Returns
-        -------
-        error : str
-            Error message (return None if no error)
-        """
-
+    def problem(self):
+        """Message of what is wrong in the hole being edited (None if it is valid)"""
+        if isinstance(self.w_hole, HolePage):
+            return self.w_hole.problem()
         return self.w_hole.check()
+
+    def apply_draft(self):
+        """Put the hole being edited in the lamination, even if it is not finished"""
+        if isinstance(self.w_hole, HolePage):
+            self.w_hole.apply_draft()

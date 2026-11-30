@@ -42,7 +42,7 @@ class HoleM63(HoleMag):
     ----------
     W0 : float or None
         Length or Angle Opening
-        Unit: m/rad; Default: None; Minimum: 0
+        Unit: m; Default: None; Minimum: 0
     H0 : float or None
         Distance from the lamination bore
         Unit: m; Default: None; Minimum: 0
@@ -60,7 +60,7 @@ class HoleM63(HoleMag):
     IS_SYMMETRICAL: ClassVar = 1
     MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
 
-    W0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m/rad"})
+    W0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
     """Length or Angle Opening"""
     H0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
     """Distance from the lamination bore"""

@@ -350,3 +350,18 @@ def test_angle_of_pole(qapp):
     page.c_H1_unit.setCurrentIndex(1)
     type_text(page, "H1", "45")
     assert lam.slot.H1 == pytest.approx(0.785398)
+
+
+def test_material_replaced(qapp):
+    """The library dialog replaces a renamed material in the machine: the draft follows"""
+    lam = make(PWSlot14.slot_type)
+    lam.slot.wedge_mat = MATERIALS[LIB_KEY][0]
+    page = PWSlot14(lam, MATERIALS)
+    type_text(page, "W0", "0.003")
+    renamed = Material(name="renamed")
+    lam.slot.wedge_mat = renamed
+    page.w_wedge_mat.saveNeeded.emit()
+    type_text(page, "W0", "0.0031")
+    assert lam.slot.W0 == 0.0031 and lam.slot.wedge_mat is renamed
+    page.w_wedge_mat.c_mat_type.setCurrentIndex(2)
+    assert lam.slot.wedge_mat.name == "Steel1" == page.slot.wedge_mat.name

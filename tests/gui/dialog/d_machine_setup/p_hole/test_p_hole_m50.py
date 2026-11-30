@@ -115,6 +115,7 @@ class TestPHoleM50(object):
         self.widget.lf_W0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W0 == 0.31
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W0 == 0.31
 
     def test_set_W1(self):
@@ -125,6 +126,7 @@ class TestPHoleM50(object):
         self.widget.lf_W1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W1 == 0.32
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W1 == 0.32
 
     def test_set_W2(self):
@@ -134,6 +136,7 @@ class TestPHoleM50(object):
         self.widget.lf_W2.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W2 == 0.33
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W2 == 0.33
 
     def test_set_W3(self):
@@ -143,6 +146,7 @@ class TestPHoleM50(object):
         self.widget.lf_W3.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W3 == 0.323
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W3 == 0.323
 
     def test_set_W4(self):
@@ -152,6 +156,7 @@ class TestPHoleM50(object):
         self.widget.lf_W4.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W4 == 0.334
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W4 == 0.334
 
     def test_set_H0(self):
@@ -161,6 +166,7 @@ class TestPHoleM50(object):
         self.widget.lf_H0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H0 == 0.34
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H0 == 0.34
 
     def test_set_H1(self):
@@ -170,6 +176,7 @@ class TestPHoleM50(object):
         self.widget.lf_H1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H1 == 0.35
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H1 == 0.35
 
     def test_set_H2(self):
@@ -179,6 +186,7 @@ class TestPHoleM50(object):
         self.widget.lf_H2.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H2 == 0.36
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H2 == 0.36
 
     def test_set_H3(self):
@@ -188,6 +196,7 @@ class TestPHoleM50(object):
         self.widget.lf_H3.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H3 == 0.363
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H3 == 0.363
 
     def test_set_H4(self):
@@ -198,6 +207,7 @@ class TestPHoleM50(object):
         self.widget.lf_H4.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H4 == value
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H4 == value
 
     def test_set_material_0(self):
@@ -205,11 +215,13 @@ class TestPHoleM50(object):
         self.widget.w_mat_0.c_mat_type.setCurrentIndex(0)
 
         assert self.widget.w_mat_0.c_mat_type.currentText() == "Magnet1"
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].mat_void.name == "Magnet1"
 
         self.widget.w_mat_0.c_mat_type.setCurrentIndex(1)
 
         assert self.widget.w_mat_0.c_mat_type.currentText() == "Magnet2"
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].mat_void.name == "Magnet2"
 
     def test_set_material_1(self):
@@ -217,6 +229,7 @@ class TestPHoleM50(object):
         self.widget.w_mat_1.c_mat_type.setCurrentIndex(0)
 
         assert self.widget.w_mat_1.c_mat_type.currentText() == "Magnet1"
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_0.mat_type.name == "Magnet1"
 
     def test_set_material_2(self):
@@ -224,6 +237,7 @@ class TestPHoleM50(object):
         self.widget.w_mat_2.c_mat_type.setCurrentIndex(0)
 
         assert self.widget.w_mat_2.c_mat_type.currentText() == "Magnet1"
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_1.mat_type.name == "Magnet1"
 
     def test_comp_output(self):
@@ -244,16 +258,15 @@ class TestPHoleM50(object):
                 W4=0.19,
             )
         )
-        self.widget.hole = self.test_obj.hole[0]
-        self.widget.lam = self.test_obj
-        self.widget.comp_output()
+        self.widget = PHoleM50(
+            self.test_obj.hole[0], self.material_dict, lam=self.test_obj
+        )
 
-        # Nan are there because the value are not correct for the sin, cos and tan methods. But with true values, it works.
-
-        assert self.widget.out_slot_surface.text() == "Hole surface: nan [m²]"
-        assert self.widget.out_magnet_surface.text() == "Magnet surf.: 0.0608 [m²]"
-        assert self.widget.out_alpha.text() == "alpha: nan [rad] (nan°)"
-        assert self.widget.out_W5.text() == "Max magnet width: nan [m]"
+        # Not a valid hole
+        assert self.widget.out_slot_surface.text() == "Hole surface: ?"
+        assert self.widget.out_magnet_surface.text() == "Magnet surface: ?"
+        assert self.widget.out_alpha.text() == "alpha: ?"
+        assert self.widget.out_W5.text() == "Max magnet width: ?"
 
 
 if __name__ == "__main__":

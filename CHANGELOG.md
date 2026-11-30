@@ -218,7 +218,7 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Changed
 
-- **GUI, pages of the slots, magnets, notches and poles** (Phase 2 Step 6): a page edits a
+- **GUI, pages of the slots, magnets, notches, poles and holes** (Phase 2 Step 6): a page edits a
   draft, given to the machine when it is valid; the errors of the class are shown on the
   fields, the missing fields after a first Next.
 - **Installation**: `pip install pyleecan` is enough for the machines, the GUI and FEMM; extras

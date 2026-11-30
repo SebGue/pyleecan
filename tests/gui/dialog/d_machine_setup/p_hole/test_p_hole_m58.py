@@ -88,6 +88,7 @@ class TestPHoleM58(object):
         self.widget.lf_W0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W0 == 0.31
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W0 == 0.31
 
     def test_set_W1(self):
@@ -97,6 +98,7 @@ class TestPHoleM58(object):
         self.widget.lf_W1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W1 == 0.32
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W1 == 0.32
 
     def test_set_W2(self):
@@ -106,6 +108,7 @@ class TestPHoleM58(object):
         self.widget.lf_W2.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W2 == 0.33
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W2 == 0.33
 
     def test_set_W3(self):
@@ -115,6 +118,7 @@ class TestPHoleM58(object):
         self.widget.lf_W3.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W3 == 0.323
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W3 == 0.323
 
     def test_set_R0(self):
@@ -124,6 +128,7 @@ class TestPHoleM58(object):
         self.widget.lf_R0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.R0 == 0.334
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].R0 == 0.334
 
     def test_set_H0(self):
@@ -133,6 +138,7 @@ class TestPHoleM58(object):
         self.widget.lf_H0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H0 == 0.34
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H0 == 0.34
 
     def test_set_H1(self):
@@ -142,6 +148,7 @@ class TestPHoleM58(object):
         self.widget.lf_H1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H1 == 0.35
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H1 == 0.35
 
     def test_set_H2(self):
@@ -151,6 +158,7 @@ class TestPHoleM58(object):
         self.widget.lf_H2.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H2 == 0.36
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H2 == 0.36
 
     def test_set_material_0(self):
@@ -158,6 +166,7 @@ class TestPHoleM58(object):
         self.widget.w_mat_0.c_mat_type.setCurrentIndex(0)
 
         assert self.widget.w_mat_0.c_mat_type.currentText() == "Magnet1"
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].mat_void.name == "Magnet1"
 
     def test_set_material_1(self):
@@ -165,6 +174,7 @@ class TestPHoleM58(object):
         self.widget.w_mat_1.c_mat_type.setCurrentIndex(0)
 
         assert self.widget.w_mat_1.c_mat_type.currentText() == "Magnet1"
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_0.mat_type.name == "Magnet1"
 
     def test_PHoleM58_None_Magnet(self):
@@ -185,8 +195,6 @@ class TestPHoleM58(object):
 
         self.widget = PHoleM58(self.test_obj.hole[1], self.material_dict, lam=self.test_obj)
 
-        assert self.widget.W1 == 0
-        assert self.widget.W2 == 0
         assert self.widget.w_mat_1.isHidden()
 
 

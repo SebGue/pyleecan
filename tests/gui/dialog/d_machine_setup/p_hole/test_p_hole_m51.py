@@ -118,7 +118,7 @@ class TestPHoleM51(object):
         assert widget2.w_mat_3.c_mat_type.count() == 3
         assert not widget2.is_magnet_2.isChecked()
 
-    def remove_add_magnet(self):
+    def test_remove_add_magnet(self):
         """Check that the magnets can be removed and added back"""
         # Check Init state
         assert not self.widget.w_mat_1.isHidden()
@@ -141,78 +141,108 @@ class TestPHoleM51(object):
 
         # Remove Magnet_0
         self.widget.is_magnet_0.setCheckState(Qt.Unchecked)
+        self.widget.apply_draft()
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_0 is None
         assert not self.widget.w_mat_1.isEnabled()
 
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_1 is not None
         assert self.widget.w_mat_2.isEnabled()
 
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_2 is not None
         assert self.widget.w_mat_3.isEnabled()
 
         # Remove Magnet_1
         self.widget.is_magnet_1.setCheckState(Qt.Unchecked)
+        self.widget.apply_draft()
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_0 is None
         assert not self.widget.w_mat_1.isEnabled()
 
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_1 is None
         assert not self.widget.w_mat_2.isEnabled()
 
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_2 is not None
         assert self.widget.w_mat_3.isEnabled()
 
         # Remove Magnet_2
         self.widget.is_magnet_2.setCheckState(Qt.Unchecked)
+        self.widget.apply_draft()
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_0 is None
         assert not self.widget.w_mat_1.isEnabled()
 
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_1 is None
         assert not self.widget.w_mat_2.isEnabled()
 
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_2 is None
         assert not self.widget.w_mat_3.isEnabled()
 
         # Add back Magnet_0 (default material is Magnet1)
         self.widget.is_magnet_0.setCheckState(Qt.Checked)
+        self.widget.apply_draft()
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_0 is not None
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_0.mat_type.name == "Magnet1"
         assert self.widget.w_mat_1.isEnabled()
         assert self.widget.w_mat_1.c_mat_type.currentText() == "Magnet1"
 
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_1 is None
         assert not self.widget.w_mat_2.isEnabled()
 
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_2 is None
         assert not self.widget.w_mat_3.isEnabled()
 
         # Add back Magnet_1 (default material is Magnet1)
         self.widget.is_magnet_1.setCheckState(Qt.Checked)
+        self.widget.apply_draft()
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_0 is not None
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_0.mat_type.name == "Magnet1"
         assert self.widget.w_mat_1.isEnabled()
         assert self.widget.w_mat_1.c_mat_type.currentText() == "Magnet1"
 
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_1 is not None
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_1.mat_type.name == "Magnet1"
         assert self.widget.w_mat_2.isEnabled()
         assert self.widget.w_mat_2.c_mat_type.currentText() == "Magnet1"
 
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_2 is None
         assert not self.widget.w_mat_3.isEnabled()
 
         # Add back Magnet_2 (default material is Magnet1)
         self.widget.is_magnet_2.setCheckState(Qt.Checked)
+        self.widget.apply_draft()
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_0 is not None
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_0.mat_type.name == "Magnet1"
         assert self.widget.w_mat_1.isEnabled()
         assert self.widget.w_mat_1.c_mat_type.currentText() == "Magnet1"
 
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_1 is not None
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_1.mat_type.name == "Magnet1"
         assert self.widget.w_mat_2.isEnabled()
         assert self.widget.w_mat_2.c_mat_type.currentText() == "Magnet1"
 
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_2 is not None
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_2.mat_type.name == "Magnet1"
         assert self.widget.w_mat_3.isEnabled()
         assert self.widget.w_mat_3.c_mat_type.currentText() == "Magnet1"
@@ -225,6 +255,7 @@ class TestPHoleM51(object):
         self.widget.lf_W0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W0 == 0.30
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W0 == 0.30
 
     def test_set_W1(self):
@@ -235,6 +266,7 @@ class TestPHoleM51(object):
         self.widget.lf_W1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W1 == 0.31
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W1 == 0.31
 
     def test_set_W2(self):
@@ -245,6 +277,7 @@ class TestPHoleM51(object):
         self.widget.lf_W2.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W2 == 0.32
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W2 == 0.32
 
     def test_set_W3(self):
@@ -255,6 +288,7 @@ class TestPHoleM51(object):
         self.widget.lf_W3.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W3 == 0.33
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W3 == 0.33
 
     def test_set_W4(self):
@@ -265,6 +299,7 @@ class TestPHoleM51(object):
         self.widget.lf_W4.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W4 == 0.34
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W4 == 0.34
 
     def test_set_W5(self):
@@ -275,6 +310,7 @@ class TestPHoleM51(object):
         self.widget.lf_W5.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W5 == 0.35
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W5 == 0.35
 
     def test_set_W6(self):
@@ -285,6 +321,7 @@ class TestPHoleM51(object):
         self.widget.lf_W6.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W6 == 0.36
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W6 == 0.36
 
     def test_set_W7(self):
@@ -295,6 +332,7 @@ class TestPHoleM51(object):
         self.widget.lf_W7.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W7 == 0.37
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W7 == 0.37
 
     def test_set_H0(self):
@@ -305,6 +343,7 @@ class TestPHoleM51(object):
         self.widget.lf_H0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H0 == 0.38
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H0 == 0.38
 
     def test_set_H1(self):
@@ -315,6 +354,7 @@ class TestPHoleM51(object):
         self.widget.lf_H1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H1 == 0.39
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H1 == 0.39
 
     def test_set_H2(self):
@@ -325,6 +365,7 @@ class TestPHoleM51(object):
         self.widget.lf_H2.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H2 == 0.40
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H2 == 0.40
 
     def test_set_material_0(self):
@@ -332,6 +373,7 @@ class TestPHoleM51(object):
         self.widget.w_mat_0.c_mat_type.setCurrentIndex(0)
 
         assert self.widget.w_mat_0.c_mat_type.currentText() == "Magnet1"
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].mat_void.name == "Magnet1"
 
     def test_set_material_1(self):
@@ -339,6 +381,7 @@ class TestPHoleM51(object):
         self.widget.w_mat_1.c_mat_type.setCurrentIndex(0)
 
         assert self.widget.w_mat_1.c_mat_type.currentText() == "Magnet1"
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_0.mat_type.name == "Magnet1"
 
     def test_set_material_2(self):
@@ -346,6 +389,7 @@ class TestPHoleM51(object):
         self.widget.w_mat_2.c_mat_type.setCurrentIndex(0)
 
         assert self.widget.w_mat_2.c_mat_type.currentText() == "Magnet1"
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_1.mat_type.name == "Magnet1"
 
     def test_set_material_3(self):
@@ -353,15 +397,16 @@ class TestPHoleM51(object):
         self.widget.w_mat_3.c_mat_type.setCurrentIndex(2)
 
         assert self.widget.w_mat_3.c_mat_type.currentText() == "Magnet3"
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].magnet_2.mat_type.name == "Magnet3"
 
     def test_comp_output(self):
         """Check that comp_output is correctly working"""
         self.test_obj.hole[0].W0 = 0.5
         self.test_obj.hole[0].H0 = 0.00000001
-        self.widget.hole = self.test_obj.hole[0]
-        self.widget.lam = self.test_obj
-        self.widget.comp_output()
+        self.widget = PHoleM51(
+            self.test_obj.hole[0], self.material_dict, lam=self.test_obj
+        )
         assert not (self.widget.out_alpha.text() == "alpha: ?")
         assert not (self.widget.out_Whole.text() == "Wslot: ?")
 

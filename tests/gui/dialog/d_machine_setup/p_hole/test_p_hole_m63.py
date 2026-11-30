@@ -71,6 +71,7 @@ class TestPHoleM63(object):
         self.widget.lf_W0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W0 == 0.31
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W0 == 0.31
 
     def test_set_H0(self):
@@ -80,6 +81,7 @@ class TestPHoleM63(object):
         self.widget.lf_H0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H0 == 0.35
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H0 == 0.35
 
     def test_set_H1(self):
@@ -89,12 +91,15 @@ class TestPHoleM63(object):
         self.widget.lf_H1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H1 == 0.36
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H1 == 0.36
 
     def test_set_top_flat(self):
         """Check that the Widget allow to update top_flat"""
+        self.widget.apply_draft()
         assert not self.test_obj.hole[0].top_flat
         self.widget.ck_is_top_flat.setChecked(True)
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].top_flat
 
 

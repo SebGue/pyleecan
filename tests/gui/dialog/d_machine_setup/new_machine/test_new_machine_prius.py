@@ -454,7 +454,7 @@ class TestNewMachinePrius(object):
             self.widget.w_step.b_plot.clicked.emit()
         assert (
             self.widget.w_step.test_err_msg
-            == "Error in Hole definition:\nYou must set W0 !"
+            == "Error in Hole definition:\nYou must set W0, W1, W2, W3, W4, H0, H1, H2, H3, H4 !"
         )
 
         assert wid_hole.w_hole.lf_W0.value() is None
@@ -471,7 +471,7 @@ class TestNewMachinePrius(object):
         assert wid_hole.w_hole.w_mat_1.c_mat_type.currentText() == "MagnetPrius"
         assert wid_hole.w_hole.w_mat_2.c_mat_type.currentText() == "MagnetPrius"
         assert wid_hole.w_hole.out_slot_surface.text() == "Hole surface: ?"
-        assert wid_hole.w_hole.out_magnet_surface.text() == "Magnet surf.: ?"
+        assert wid_hole.w_hole.out_magnet_surface.text() == "Magnet surface: ?"
         assert wid_hole.w_hole.out_alpha.text() == "alpha: ?"
         assert wid_hole.w_hole.out_W5.text() == "Max magnet width: ?"
 
@@ -498,7 +498,7 @@ class TestNewMachinePrius(object):
 
         assert wid_hole.w_hole.out_slot_surface.text() == "Hole surface: 0.0002968 [m²]"
         assert (
-            wid_hole.w_hole.out_magnet_surface.text() == "Magnet surf.: 0.0002457 [m²]"
+            wid_hole.w_hole.out_magnet_surface.text() == "Magnet surface: 0.0002457 [m²]"
         )
         assert wid_hole.w_hole.out_alpha.text() == "alpha: 0.3048 [rad] (17.46°)"
         assert wid_hole.w_hole.out_W5.text() == "Max magnet width: 0.02201 [m]"

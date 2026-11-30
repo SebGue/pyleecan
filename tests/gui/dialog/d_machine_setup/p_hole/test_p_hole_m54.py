@@ -62,6 +62,7 @@ class TestPHoleM54(object):
         self.widget.lf_W0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.W0 == 0.31
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].W0 == 0.31
 
     def test_set_H0(self):
@@ -71,6 +72,7 @@ class TestPHoleM54(object):
         self.widget.lf_H0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H0 == 0.34
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H0 == 0.34
 
     def test_set_H1(self):
@@ -80,6 +82,7 @@ class TestPHoleM54(object):
         self.widget.lf_H1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.H1 == 0.35
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].H1 == 0.35
 
     def test_set_R1(self):
@@ -89,6 +92,7 @@ class TestPHoleM54(object):
         self.widget.lf_R1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.hole.R1 == 0.36
+        self.widget.apply_draft()
         assert self.test_obj.hole[0].R1 == 0.36
 
 

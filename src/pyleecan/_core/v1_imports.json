@@ -1854,7 +1854,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM50.Gen_PHoleM50": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.gen_p_hole_m50"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM50.PHoleM50": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50"
@@ -1866,7 +1866,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m51"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM51.Gen_PHoleM51": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m51.gen_p_hole_m51"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m51.p_hole_m51"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM51.PHoleM51": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m51.p_hole_m51"
@@ -1878,7 +1878,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52.Gen_PHoleM52": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52.gen_p_hole_m52"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52.p_hole_m52"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52.PHoleM52": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52.p_hole_m52"
@@ -1890,7 +1890,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52r"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52R.Gen_PHoleM52R": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52r.gen_p_hole_m52r"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52r.p_hole_m52r"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52R.PHoleM52R": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52r.p_hole_m52r"
@@ -1902,7 +1902,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m53"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM53.Gen_PHoleM53": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m53.gen_p_hole_m53"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m53.p_hole_m53"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM53.PHoleM53": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m53.p_hole_m53"
@@ -1914,7 +1914,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m54"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM54.Gen_PHoleM54": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m54.gen_p_hole_m54"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m54.p_hole_m54"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM54.PHoleM54": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m54.p_hole_m54"
@@ -1926,7 +1926,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m57"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM57.Gen_PHoleM57": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m57.gen_p_hole_m57"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m57.p_hole_m57"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM57.PHoleM57": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m57.p_hole_m57"
@@ -1938,7 +1938,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m58"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM58.Gen_PHoleM58": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m58.gen_p_hole_m58"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m58.p_hole_m58"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM58.PHoleM58": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m58.p_hole_m58"
@@ -1950,7 +1950,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m60"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM60.Gen_PHoleM60": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m60.gen_p_hole_m60"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m60.p_hole_m60"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM60.PHoleM60": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m60.p_hole_m60"
@@ -1962,7 +1962,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m61"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM61.Gen_PHoleM61": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m61.gen_p_hole_m61"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m61.p_hole_m61"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM61.PHoleM61": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m61.p_hole_m61"
@@ -1974,7 +1974,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m62"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM62.Gen_PHoleM62": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m62.gen_p_hole_m62"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m62.p_hole_m62"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM62.PHoleM62": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m62.p_hole_m62"
@@ -1986,7 +1986,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m63"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM63.Gen_PHoleM63": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m63.gen_p_hole_m63"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m63.p_hole_m63"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM63.PHoleM63": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m63.p_hole_m63"

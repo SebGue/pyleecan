@@ -4,11 +4,15 @@ from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QSizePolicy, QWidget
 
-from pyleecan.slot.hole_m50 import HoleM50
-from pyleecan.material.material import Material
 from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.ui_sm_hole_mag import Ui_SMHoleMag
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.w_hole_mag import WHoleMag
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.w_hole_mag import WIDGET_LIST, WHoleMag
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.hole_page import (
+    HolePage,
+    empty_hole,
+    first_magnet,
+)
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import PHoleM50
 from pyleecan.loggers import GUI_LOG_NAME
 from pyleecan._core.errors import SlotCheckError
 
@@ -56,19 +60,15 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
 
         # If the hole is not set, initialize it with a HoleM50
         if len(self.obj.hole) == 0:
-            self.obj.hole.append(HoleM50())
-            if self.machine.type_machine == 5:  # SyRM
-                self.obj.hole[0].remove_magnet()
-            self.obj.hole[0]._set_None()
-            self.obj.hole[0].Zh = machine.stator.winding.p * 2  # Default value
+            self.obj.hole.append(self.new_hole(machine.stator.winding.p * 2))
         self.set_hole_pitch(self.obj.hole[0].Zh)
 
         # Update all the hole tab
         # (the current hole types will be initialized)
         # print(type(self.obj.hole[0]).__name__)
         self.tab_hole.clear()
-        for hole in self.obj.hole:
-            self.s_add(hole)
+        for index in range(len(self.obj.hole)):
+            self.add_tab(index)
         self.tab_hole.setCurrentIndex(0)
 
         # Set Help URL
@@ -107,40 +107,50 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
                 + " [rad]"
             )
 
-    def s_add(self, hole=False):
+    def is_mag(self):
+        """False: no magnet in the holes (SyRM)"""
+        return self.machine.type_machine != 5
+
+    def new_hole(self, Zh):
+        """Hole to fill, with the magnet of the first one"""
+        magnet = None
+        if self.is_mag():
+            magnet = first_magnet(self.obj.hole[0] if self.obj.hole else None)
+        return empty_hole(PHoleM50, Zh=Zh, magnet=magnet)
+
+    def s_add(self):
         """Signal to add a new hole
 
         Parameters
         ----------
         self : SMHoleMag
             a SMHoleMag object
-        hole : HoleMag
-            hole to initialize in the new page
-            if None create a new empty HoleM50
         """
-        # Adapt the GUI according to the machine type
-        if self.machine.type_machine == 5:  # SyRM
-            is_mag = False
-        else:
-            is_mag = True
-        # Create a new hole if needed
-        if type(hole) is bool:
-            self.obj.hole.append(HoleM50())
-            hole = self.obj.hole[-1]
-            hole._set_None()
-            hole_index = len(self.obj.hole) - 1
-            if self.machine.type_machine == 5:
-                hole.remove_magnet()
-            else:
-                hole.set_magnet_by_id(0, self.obj.hole[0].get_magnet_by_id(0))
-            hole.Zh = self.obj.hole[0].Zh
-        else:
-            hole_index = self.obj.hole.index(hole)
+        self.obj.hole.append(self.new_hole(self.obj.hole[0].Zh))
+        self.add_tab(len(self.obj.hole) - 1)
+
+    def add_tab(self, index):
+        """Add the tab of a hole"""
         tab = WHoleMag(
-            self, is_mag=is_mag, index=hole_index, material_dict=self.material_dict
+            self, is_mag=self.is_mag(), index=index, material_dict=self.material_dict
         )
         tab.saveNeeded.connect(self.emit_save)
-        self.tab_hole.addTab(tab, "Hole Set " + str(hole_index + 1))
+        self.tab_hole.addTab(tab, "Hole Set " + str(index + 1))
+
+    def problem(self):
+        """Message of what is wrong in the holes being edited (None if they are valid)"""
+        problem = None
+        count = self.tab_hole.count()
+        for ii in range(count):  # All of them: to show their errors
+            error = self.tab_hole.widget(ii).problem()
+            if error is not None and problem is None:
+                problem = f"Hole Set {ii + 1}: {error}" if count > 1 else error
+        return problem
+
+    def apply_draft(self):
+        """Put the holes being edited in the lamination, even if they are not finished"""
+        for ii in range(self.tab_hole.count()):
+            self.tab_hole.widget(ii).apply_draft()
 
     def s_remove(self, index):
         """Signal to remove the last hole
@@ -153,6 +163,8 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
         if len(self.obj.hole) > 1:
             self.tab_hole.removeTab(index)
             self.obj.hole.pop(index)
+            for ii in range(self.tab_hole.count()):
+                self.tab_hole.setTabText(ii, "Hole Set " + str(ii + 1))
 
             self.emit_save()
         else:
@@ -177,7 +189,7 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
         self.set_hole_pitch(self.obj.hole[0].Zh)
 
         # We have to make sure the hole is right before trying to plot it
-        error = self.check(self.obj)
+        error = self.problem() or self.check(self.obj)
         if error:  # Error => Display it
             self.test_err_msg = "Error in Hole definition:\n" + error
             getLogger(GUI_LOG_NAME).debug(self.test_err_msg)
@@ -210,6 +222,12 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
 
         # Check that everything is set
         for hole in lamination.hole:
+            pages = [page for page in WIDGET_LIST if page.hole_type is type(hole)]
+            if pages and issubclass(pages[0], HolePage):
+                error = pages[0].check_hole(hole, lamination)
+                if error is not None:
+                    return error
+                continue
             try:
                 hole.check(lam=lamination)
             except SlotCheckError as error:
