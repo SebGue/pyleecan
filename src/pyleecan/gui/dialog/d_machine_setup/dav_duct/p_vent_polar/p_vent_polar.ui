@@ -185,18 +185,18 @@
   <customwidget>
    <class>FloatEdit</class>
    <extends>QLineEdit</extends>
-   <header>......GUI/Tools/FloatEdit.h</header>
+   <header>pyleecan.gui.tools.float_edit</header>
   </customwidget>
   <customwidget>
    <class>WVentOut</class>
    <extends>QWidget</extends>
-   <header>......GUI.Dialog.DMachineSetup.DAVDuct.WVentOut.WVentOut.h</header>
+   <header>pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent_out.w_vent_out</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>SpinBox</class>
    <extends>QSpinBox</extends>
-   <header>......GUI/Tools/SpinBox.h</header>
+   <header>pyleecan.gui.tools.spin_box</header>
   </customwidget>
  </customwidgets>
  <tabstops>

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-from pyleecan.Classes.PolarArc import PolarArc
-from pyleecan.Classes.Arc1 import Arc1
-from pyleecan.Classes.Segment import Segment
+from pyleecan.geometry.polar_arc import PolarArc
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.segment import Segment
 from numpy import pi
 from mock import MagicMock
 from pyleecan.definitions import config_dict
-from pyleecan.Methods.Geometry.PolarArc import AnglePolarArcError
+from pyleecan._core.errors import AnglePolarArcError
 
 import pytest
 

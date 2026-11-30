@@ -1,8 +1,55 @@
-    # -*- coding: utf-8 -*-
-    from ....Classes.Frame import Frame
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/FrameBar.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from copy import deepcopy
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.parents import container_or_parent
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.arc2 import Arc2
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.machine.frame import Frame
+
+if TYPE_CHECKING:
+    from pyleecan.geometry.line import Line
+    from pyleecan.machine.machine import Machine
 
 
-    def build_geometry(self, sym=1, alpha=0, delta=0):
+class FrameBar(Frame):
+    """machine frame with polar structural bars between frame and outer lamination
+
+    Attributes
+    ----------
+    Nbar : int
+        Number of bars
+        Unit: m; Default: 8; Minimum: 1
+    wbar : float
+        Width of bars
+        Unit: m; Default: 0.01; Minimum: 0
+    """
+
+    Nbar: int = Field(default=8, ge=1, json_schema_extra={"unit": "m"})
+    """Number of bars"""
+    wbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """Width of bars"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.FrameBar.build_geometry
+    def build_geometry(
+        self,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        machine: Machine | None = None,
+    ) -> list:
         """Build the geometry of the Frame with structural Bars
 
         Parameters
@@ -15,6 +62,8 @@
             Angle for rotation [rad]
         delta : complex
             Complex value for translation
+        machine : Machine, optional
+            Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
         -------
@@ -26,22 +75,19 @@
         # Build Frame Geometry
         surf_list_frame = Frame.build_geometry(self, sym, alpha, delta)
         # Build Bar Geometry
-        surf_list_bar = self.build_geometry_bar(sym, alpha, delta)
+        surf_list_bar = self.build_geometry_bar(sym, alpha, delta, machine=machine)
 
         surf_list = surf_list_frame + surf_list_bar
         return surf_list
-    # -*- coding: utf-8 -*-
-    from ....Classes.Circle import Circle
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.Arc2 import Arc2
-    from ....Classes.Segment import Segment
-    from ....Classes.SurfLine import SurfLine
-    from ....Classes.SurfRing import SurfRing
-    from numpy import exp, pi, angle, arcsin
-    from copy import deepcopy
 
-
-    def build_geometry_bar(self, sym=1, alpha=0, delta=0):
+    # Inlined from Methods.Machine.FrameBar.build_geometry_bar
+    def build_geometry_bar(
+        self,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        machine: Machine | None = None,
+    ) -> list:
         """Build the geometry of the structural bars
 
         Parameters
@@ -54,6 +100,8 @@
             Angle for rotation [rad]
         delta : complex
             Complex value for translation
+        machine : Machine, optional
+            Machine holding the frame (default: the parent)
 
         Returns
         -------
@@ -61,10 +109,11 @@
             list of surface
 
         """
-        surf_list = list()
-        h_gap = self.comp_height_gap()
+        machine = container_or_parent(self, machine, "machine")
+        surf_list = []
+        h_gap = self.comp_height_gap(machine=machine)
         if h_gap > 0:
-            lam_outer = self.parent.get_lam_list()[-1]
+            lam_outer = machine.get_lam_list()[-1]
             ###Rectangular Shape
             # #Define Points
             # Z0 = lam_outer.Rext
@@ -82,17 +131,17 @@
             ###Circular Shape
             # Define Points
             Z0 = lam_outer.Rext
-            rot_angle = arcsin(self.wbar / 2.0 / Z0)
-            Z1 = Z0 * exp(rot_angle * -1j)
-            Z2 = (Z0 + h_gap) * exp(rot_angle * -1j)
-            Z3 = (Z0 + h_gap) * exp(rot_angle * 1j)
-            Z4 = Z0 * exp(rot_angle * 1j)
+            rot_angle = np.arcsin(self.wbar / 2.0 / Z0)
+            Z1 = Z0 * np.exp(rot_angle * -1j)
+            Z2 = (Z0 + h_gap) * np.exp(rot_angle * -1j)
+            Z3 = (Z0 + h_gap) * np.exp(rot_angle * 1j)
+            Z4 = Z0 * np.exp(rot_angle * 1j)
             # Define Lines
-            curve_list = list()
-            curve_list.append(Segment(Z1, Z2))
-            curve_list.append(Arc1(Z2, Z3, self.Rint))
-            curve_list.append(Segment(Z3, Z4))
-            curve_list.append(Arc2(Z4, 0, angle=-rot_angle))
+            curve_list: list[Line] = []
+            curve_list.append(Segment(begin=Z1, end=Z2))
+            curve_list.append(Arc1(begin=Z2, end=Z3, radius=self.Rint))
+            curve_list.append(Segment(begin=Z3, end=Z4))
+            curve_list.append(Arc2(begin=Z4, center=0, angle=-rot_angle))
             # Define Surface
             surf_bar = SurfLine(
                 line_list=curve_list,
@@ -101,7 +150,7 @@
             )
             # Rotate surface so bars are evenly distributed
             surf_list.append(deepcopy(surf_bar))
-            bar_angle = 2 * pi / self.Nbar
+            bar_angle = 2 * np.pi / self.Nbar
             for i in range(1, self.Nbar):
                 surf_bar.rotate(bar_angle)
                 surf_list.append(deepcopy(surf_bar))
@@ -112,16 +161,17 @@
             surf.translate(delta)
 
         return surf_list
-    # -*- coding: utf-8 -*-
 
-
-    def comp_height_gap(self):
+    # Inlined from Methods.Machine.FrameBar.comp_height_gap
+    def comp_height_gap(self, machine: Machine | None = None) -> float:
         """Computation of the Height of the gap between the Frame and Outer Lamination
 
         Parameters
         ----------
         self : FrameBar
             A FrameBar object
+        machine : Machine, optional
+            Machine holding the frame (default: the parent)
 
         Returns
         -------
@@ -129,21 +179,21 @@
             Height of the Gap [m]
 
         """
-        lam_outer = self.parent.get_lam_list()[-1]
+        machine = container_or_parent(self, machine, "machine")
+        lam_outer = machine.get_lam_list()[-1]
 
         return self.Rint - lam_outer.Rext
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-
-
-    def comp_surface(self):
+    # Inlined from Methods.Machine.FrameBar.comp_surface
+    def comp_surface(self, machine: Machine | None = None) -> float:
         """Compute the surface of the Frame including the structural bars
 
         Parameters
         ----------
         self : FrameBar
             A FrameBar object
+        machine : Machine, optional
+            Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
         -------
@@ -153,24 +203,25 @@
         """
 
         # Outer Frame Surface
-        S_ext = (self.Rext**2) * pi
-        S_int = (self.Rint**2) * pi
+        S_ext = (self.Rext**2) * np.pi
+        S_int = (self.Rint**2) * np.pi
         S_outer = S_ext - S_int
 
         # Bar Surface
-        S_bar = self.comp_surface_bar()
+        S_bar = self.comp_surface_bar(machine=machine)
 
         return S_outer + S_bar
-    from numpy import pi, arcsin
 
-
-    def comp_surface_bar(self):
+    # Inlined from Methods.Machine.FrameBar.comp_surface_bar
+    def comp_surface_bar(self, machine: Machine | None = None) -> float:
         """Compute the surface of the structural Bars
 
         Parameters
         ----------
         self : FrameBar
             A FrameBar object
+        machine : Machine, optional
+            Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
         -------
@@ -185,23 +236,24 @@
         # Sbar = n_bar * w_bar * h_gap
 
         # Calculation for circular shape
-        r_out = self._get_Rint()
-        h_gap = self.comp_height_gap()
+        r_out = self.Rint  # Legacy: the property getter _get_Rint()
+        h_gap = self.comp_height_gap(machine=machine)
         r_in = r_out - h_gap
-        rot_angle = 2 * arcsin(self.wbar / 2.0 / r_in)
-        Sbar = self.Nbar * pi * (r_out**2 - r_in**2) * rot_angle / (2 * pi)
+        rot_angle = 2 * np.arcsin(self.wbar / 2.0 / r_in)
+        Sbar = self.Nbar * np.pi * (r_out**2 - r_in**2) * rot_angle / (2 * np.pi)
 
         return Sbar
-    from numpy import pi
 
-
-    def comp_surface_gap(self):
+    # Inlined from Methods.Machine.FrameBar.comp_surface_gap
+    def comp_surface_gap(self, machine: Machine | None = None) -> float:
         """Compute the surface of the Gap between the Frame and outer Lamination
 
         Parameters
         ----------
         self : FrameBar
             A FrameBar object
+        machine : Machine, optional
+            Machine holding the frame (used by FrameBar: the outer lamination)
 
         Returns
         -------
@@ -211,11 +263,11 @@
         """
 
         # Surface of the external disk
-        S_ext = (self.Rext**2) * pi
+        S_ext = (self.Rext**2) * np.pi
         # Surface of the internal disk
-        S_int = (self.Rint**2) * pi
+        S_int = (self.Rint**2) * np.pi
         # Surface of the bars
-        S_bar = self.comp_surface_bar()
+        S_bar = self.comp_surface_bar(machine=machine)
 
         Sgap = S_ext - S_int - S_bar
 

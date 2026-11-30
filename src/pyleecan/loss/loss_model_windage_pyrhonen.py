@@ -1,8 +1,40 @@
-    from numpy import array, zeros
-    from numpy import sum as np_sum
+# Experimental pydantic model generated from Generator/ClassesRef/Loss/LossModelWindagePyrhonen.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+
+from pyleecan._core.errors import FieldMissingError
+from pyleecan._core.parents import container_or_parent
+from pyleecan.loss.loss_model import LossModel
+
+if TYPE_CHECKING:
+    from pyleecan.loss.loss import Loss
+    from pyleecan.mesh.mesh_solution import MeshSolution
+    from pyleecan.output.output import Output
+    from pyleecan.scidatatool.data import Data
 
 
-    def comp_loss(self, meshsol=None):
+class LossModelWindagePyrhonen(LossModel):
+    """Windage loss model
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "Loss"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Loss.LossModelWindagePyrhonen.comp_loss
+    def comp_loss(
+        self,
+        meshsol: MeshSolution | None = None,
+        loss: Loss | None = None,
+        output: Output | None = None,
+    ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate Windage losses
         Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528
 
@@ -12,6 +44,10 @@
             a LossModelWindagePyrhonen object
         meshsol : MeshSolution
             magnetic meshsolution (default: OutMag.meshsolution, only mesh and groups are used)
+        loss : Loss, optional
+            Loss object holding the model (default: the parent)
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
 
         Returns
         -------
@@ -20,16 +56,16 @@
         freqs: ndarray
             frequency vector [Hz]
         """
+        loss = container_or_parent(self, loss, "loss")
+        output = container_or_parent(self, output, "output", depth=3)
 
-        if self.parent.parent is None:
+        if output is None:
             raise ValueError("Cannot calculate losses if simu is not in an Output")
-        else:
-            output = self.parent.parent.parent
 
         if output.elec is None:
             raise ValueError("Cannot calculate losses if OutElec is None")
 
-        if self.parent.is_get_meshsolution and output.mag is None:
+        if loss.is_get_meshsolution and output.mag is None:
             raise ValueError("Cannot calculate losses if OutMag is None")
 
         machine = output.simu.machine
@@ -37,7 +73,7 @@
         OP = output.elec.OP
         felec = OP.get_felec()
 
-        Ploss = self.comp_loss_value()
+        Ploss = self.comp_loss_value(loss=loss, output=output)
 
         power = 3
 
@@ -49,22 +85,29 @@
 
         # Get surface elements for windings
         ms = meshsol if meshsol is not None else output.mag.meshsolution
+        if ms is None:
+            raise FieldMissingError(
+                "OutMag.meshsolution is None: the magnetic model stored no mesh solution"
+            )
+        if ms.group is None:
+            raise FieldMissingError(
+                "MeshSolution.group is None: the mesh solution has no element groups"
+            )
         Se = ms.mesh.get_element_area()[ms.group["rotor core"]]
 
         # Constant component and twice the electrical frequency have same joule density values
-        freqs = array([felec])
-        P_density = zeros((freqs.size, Se.size))
-        P_density[0, :] = Ploss / (per_a * L * np_sum(Se))
+        freqs = np.array([felec])
+        P_density = np.zeros((freqs.size, Se.size))
+        P_density[0, :] = Ploss / (per_a * L * np.sum(Se))
 
         self.coeff_dict = {str(power): coeff}
 
         return P_density, freqs
-    import numpy as np
 
-    from ....Functions.MeshSolution.get_frame_meshsolution import get_frame_meshsolution
-
-
-    def comp_loss_freq(self):
+    # Inlined from Methods.Loss.LossModelWindagePyrhonen.comp_loss_freq
+    def comp_loss_freq(
+        self, loss: Loss | None = None, output: Output | None = None
+    ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
         """Calculate Windage losses
         Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528
 
@@ -72,28 +115,34 @@
         ----------
         self: LossModelWindagePyrhonen
             a LossModelWindagePyrhonen object
+        loss : Loss, optional
+            Loss object holding the model (default: the parent)
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
 
         Returns
         -------
         Pjoule_density : ndarray
             loss density function of frequency and elements [W/m3]
+        Pwindage_dict: dict
+            Losses by contribution for all frequencies [W]
         freqs: ndarray
             frequency vector [Hz]
         """
+        loss = container_or_parent(self, loss, "loss")
+        output = container_or_parent(self, output, "output", depth=3)
 
-        if self.parent.parent is None:
+        if output is None:
             raise ValueError("Cannot calculate losses if simu is not in an Output")
-        else:
-            output = self.parent.parent.parent
 
         if output.elec is None:
             raise ValueError("Cannot calculate losses if OutElec is None")
 
-        if self.parent.is_get_meshsolution and output.mag is None:
+        if loss.is_get_meshsolution and output.mag is None:
             raise ValueError("Cannot calculate losses if OutMag is None")
 
         # Get magnetic meshsolution (airgap group contains elements of both stator and rotor frames)
-        meshsol, _ = get_frame_meshsolution(output, self.group, "windage losses")
+        meshsol, _ = output.get_frame_meshsolution(self.group, "windage losses")
 
         # Get element indices associated to airgap group
         Igrp = list(meshsol.group[self.group])
@@ -103,7 +152,7 @@
         OP = output.elec.OP
         felec = OP.get_felec()
 
-        Ploss = self.comp_loss_value()
+        Ploss = self.comp_loss_value(loss=loss, output=output)
 
         power = 3
 
@@ -126,12 +175,15 @@
         self.coeff_dict = {str(power): coeff}
 
         return Pwindage_density, Pwindage_dict, freqs
-    import numpy as np
 
-    from ....Functions.MeshSolution.get_frame_meshsolution import get_frame_meshsolution
-
-
-    def comp_loss_time(self, axes_dict, is_mirror):
+    # Inlined from Methods.Loss.LossModelWindagePyrhonen.comp_loss_time
+    def comp_loss_time(
+        self,
+        axes_dict: dict[str, Data],
+        is_mirror: bool,
+        loss: Loss | None = None,
+        output: Output | None = None,
+    ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
         """Calculate windage losses and assume they are constant over time
 
         Parameters
@@ -142,6 +194,10 @@
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
             True to mirror magnetic mesh quantities calculate in stator and rotor frames to get the same Time axis
+        loss : Loss, optional
+            Loss object holding the model (default: the parent)
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
 
         Returns
         -------
@@ -150,20 +206,22 @@
         Pwindage_dict: {ndarray}
             Dict containing the array of windage losses over time
         """
+        loss = container_or_parent(self, loss, "loss")
+        output = container_or_parent(self, output, "output", depth=3)
 
-        if self.parent.parent is None:
-            raise ValueError("Cannot calculate windage losses if simu is not in an Output")
-        else:
-            output = self.parent.parent.parent
+        if output is None:
+            raise ValueError(
+                "Cannot calculate windage losses if simu is not in an Output"
+            )
 
         if output.elec is None:
             raise ValueError("Cannot calculate windage losses if OutElec is None")
 
-        if self.parent.is_get_meshsolution and output.mag is None:
+        if loss.is_get_meshsolution and output.mag is None:
             raise ValueError("Cannot calculate windage losses if OutMag is None")
 
         # Get magnetic meshsolution (airgap group contains elements of both stator and rotor frames)
-        meshsol, _ = get_frame_meshsolution(output, self.group, "windage losses")
+        meshsol, _ = output.get_frame_meshsolution(self.group, "windage losses")
 
         Nt = axes_dict["time"].get_length(is_smallestperiod=True)
 
@@ -177,7 +235,7 @@
         Lst = machine.stator.L1
 
         # Get airgap windage losses
-        Ploss = self.comp_loss_value()
+        Ploss = self.comp_loss_value(loss=loss, output=output)
 
         # Assign same airgap windage losses at every time step
         Pwindage = Ploss * np.ones(Nt, dtype=float)
@@ -201,10 +259,11 @@
         self.coeff_dict = {"3": Ploss / felec**3}
 
         return Pwindage_density, Pwindage_dict
-    from numpy import pi
 
-
-    def comp_loss_value(self):
+    # Inlined from Methods.Loss.LossModelWindagePyrhonen.comp_loss_value
+    def comp_loss_value(
+        self, loss: Loss | None = None, output: Output | None = None
+    ) -> float:
         """Calculate Windage losses
         Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528
 
@@ -212,22 +271,26 @@
         ----------
         self: LossModelWindagePyrhonen
             a LossModelWindagePyrhonen object
+        loss : Loss, optional
+            Loss object holding the model (default: the parent)
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
 
         Returns
         -------
         Ploss : float
             overall windage loss value [W/m3]
         """
+        loss = container_or_parent(self, loss, "loss")
+        output = container_or_parent(self, output, "output", depth=3)
 
-        if self.parent.parent is None:
+        if output is None:
             raise ValueError("Cannot calculate losses if simu is not in an Output")
-        else:
-            output = self.parent.parent.parent
 
         if output.elec is None:
             raise ValueError("Cannot calculate losses if OutElec is None")
 
-        if self.parent.is_get_meshsolution and output.mag is None:
+        if loss.is_get_meshsolution and output.mag is None:
             raise ValueError("Cannot calculate losses if OutMag is None")
 
         machine = output.simu.machine
@@ -240,7 +303,7 @@
         p = machine.get_pole_pair_number()
         rho = 1.225  # air density
         k = 1
-        omega = 2 * pi / p * felec
+        omega = 2 * np.pi / p * felec
         delta = machine.comp_length_airgap_active()
         mu = 18.5e-6  # Dynamic viscosity of air
         # Couette Reynolds number
@@ -259,7 +322,7 @@
         else:
             C_M = 0.065 * (2 * delta / Dr) ** 0.3 / Re_delta**0.2
 
-        P1 = 1 / 32 * k * C_M * pi * rho * omega**3 * Dr**4 * L
+        P1 = 1 / 32 * k * C_M * np.pi * rho * omega**3 * Dr**4 * L
 
         Dri = machine.rotor.Rint
 

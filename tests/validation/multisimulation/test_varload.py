@@ -5,16 +5,16 @@ from os.path import join
 import pytest
 from numpy import arange, array, exp, linspace, ones, pi, sqrt, zeros
 
-from pyleecan.Classes.DataKeeper import DataKeeper
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.VarLoadCurrent import VarLoadCurrent
+from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR, config_dict
-from pyleecan.Functions.load import load
-from pyleecan.Functions.SciDataTool.Plot.plot_2D import plot_2D
-from Tests import save_validation_path as save_path
+from pyleecan._core.io.load import load
+from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
+from tests._test_paths import save_validation_path as save_path
 
 
 @pytest.mark.MagFEMM
@@ -24,7 +24,7 @@ from Tests import save_validation_path as save_path
 @pytest.mark.VarLoadCurrent
 @pytest.mark.periodicity
 def test_varload():
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
     # Initialization of the Simulation
     simu = Simu1(name="test_varload", machine=Toyota_Prius)

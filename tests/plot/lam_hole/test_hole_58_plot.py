@@ -6,14 +6,14 @@ from numpy import pi
 
 import pytest
 
-from pyleecan.Classes.Frame import Frame
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.MachineIPMSM import MachineIPMSM
-from pyleecan.Classes.Magnet import Magnet
-from pyleecan.Classes.Shaft import Shaft
-from pyleecan.Classes.HoleM58 import HoleM58
-from Tests import save_plot_path as save_path
+from pyleecan.machine.frame import Frame
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.magnet import Magnet
+from pyleecan.machine.shaft import Shaft
+from pyleecan.slot.hole_m58 import HoleM58
+from tests._test_paths import save_plot_path as save_path
 
 
 class Test_Hole_58_plot(object):
@@ -44,7 +44,7 @@ class Test_Hole_58_plot(object):
         fig.savefig(join(save_path, "test_Lam_Hole_s58-Rotor.png"))
         assert len(fig.axes[0].patches) == 26
 
-        test_obj.hole[0].plot(is_show_fig=False)
+        test_obj.hole[0].plot(is_show_fig=False, lam=test_obj)
         fig = plt.gcf()
         fig.savefig(join(save_path, "test_Lam_Hole_s58-Rotor hole.png"))
         assert len(fig.axes[0].patches) == 3

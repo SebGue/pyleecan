@@ -1,7 +1,7 @@
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QGroupBox, QLabel, QVBoxLayout, QWidget
 
-from ......GUI import gui_option
+from pyleecan.gui import gui_option
 
 
 class WCondOut(QGroupBox):
@@ -91,11 +91,11 @@ class WCondOut(QGroupBox):
 
         # Compute all the needed output as string
         try:
-            Sslot = format(self.u.get_m2(lam.slot.comp_surface()), ".4g")
+            Sslot = format(self.u.get_m2(lam.slot.comp_surface(lam=lam)), ".4g")
         except Exception:  # Unable to compute the slot surface
             Sslot = "?"
         try:
-            Saslot = format(self.u.get_m2(lam.slot.comp_surface_active()), ".4g")
+            Saslot = format(self.u.get_m2(lam.slot.comp_surface_active(lam=lam)), ".4g")
         except Exception:  # Unable to compute the slot active surface
             Saslot = "?"
         try:
@@ -105,7 +105,7 @@ class WCondOut(QGroupBox):
         except Exception:  # Unable to compute the conductor active surface
             Sact = "?"
         try:
-            Ncps = str(int(lam.winding.comp_Ncps()))
+            Ncps = str(int(lam.winding.comp_Ncps(lam=lam)))
         except Exception:  # Unable to compute the number of conductors per slot
             Ncps = "?"
         try:

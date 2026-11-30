@@ -4,11 +4,11 @@ import matplotlib.pyplot as plt
 import pytest
 from numpy import exp, pi, zeros
 
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.SlotW10 import SlotW10
-from pyleecan.Classes.WindingUD import WindingUD
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.slot.slot_w10 import SlotW10
+from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.definitions import config_dict
-from Tests import save_plot_path as save_path
+from tests._test_paths import save_plot_path as save_path
 
 
 @pytest.fixture(scope="module")
@@ -66,7 +66,7 @@ def test_rad_tan(test_obj):
 
     # # Add Label
     fig = plt.gcf()
-    surf_list = test_obj.slot.build_geometry_active(3, 2)
+    surf_list = test_obj.slot.build_geometry_active(3, 2, lam=test_obj)
     for surf in surf_list:
         txt = surf.label[6:-3]
         fig.axes[0].text(surf.point_ref.real, surf.point_ref.imag, txt)

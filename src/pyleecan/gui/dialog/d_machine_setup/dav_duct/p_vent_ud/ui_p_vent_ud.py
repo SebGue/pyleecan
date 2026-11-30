@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to PVentUD.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -50,11 +48,11 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ......GUI.Dialog.DMachineSetup.DAVDuct.WVentOut.WVentOut import WVentOut
-from ......GUI.Tools.MPLCanvas import MPLCanvas
-from ......GUI.Tools.SpinBox import SpinBox
-from ......GUI.Tools.WPathSelector.WPathSelectorV import WPathSelectorV
-from pyleecan.GUI.Resources import pyleecan_rc
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent_out.w_vent_out import WVentOut
+from pyleecan.gui.tools.mpl_canvas import MPLCanvas
+from pyleecan.gui.tools.spin_box import SpinBox
+from pyleecan.gui.tools.w_path_selector.w_path_selector_v import WPathSelectorV
+from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_PVentUD(object):

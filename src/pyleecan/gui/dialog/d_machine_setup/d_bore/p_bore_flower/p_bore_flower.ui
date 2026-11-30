@@ -148,12 +148,12 @@
   <customwidget>
    <class>FloatEdit</class>
    <extends>QLineEdit</extends>
-   <header>......GUI/Tools/FloatEdit.h</header>
+   <header>pyleecan.gui.tools.float_edit</header>
   </customwidget>
   <customwidget>
    <class>WBoreOut</class>
    <extends>QWidget</extends>
-   <header>......GUI.Dialog.DMachineSetup.DBore.WBoreOut.WBoreOut.h</header>
+   <header>pyleecan.gui.dialog.d_machine_setup.d_bore.w_bore_out.w_bore_out</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

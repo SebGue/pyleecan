@@ -6,9 +6,9 @@ from pandas import ExcelFile, read_excel
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QDialog
 
-from .....Classes.ImportMatrixVal import ImportMatrixVal
-from .....Classes.ImportMatrixXls import ImportMatrixXls
-from .....GUI.Tools.WImport.WImportExcel.Ui_WImportExcel import Ui_WImportExcel
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
+from pyleecan.gui.tools.w_import.w_import_excel.ui_w_import_excel import Ui_WImportExcel
 
 pattern_validation_input = re.compile(r"[a-zA-Z]{1,}\d+:[a-zA-Z]{1,}\d+")
 

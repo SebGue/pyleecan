@@ -5,16 +5,16 @@ import pytest
 from numpy import array, pi
 from numpy.testing import assert_allclose
 
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
-from Tests import save_validation_path as save_path
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
+from tests._test_paths import save_validation_path as save_path
 
 
 @pytest.mark.long_5s
@@ -26,7 +26,7 @@ from Tests import save_validation_path as save_path
 def test_FEMM_parallelization_mag():
     """test parallelization of FEMM to get B, Tem, PhiWind"""
 
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
     simu = Simu1(name="test_FEMM_parallelization_mag", machine=Toyota_Prius)
 
@@ -134,7 +134,7 @@ def test_FEMM_parallelization_mag():
 def test_FEMM_parallelization_meshsolution():
     """test parallelization of FEMM to get meshsolution"""
 
-    SPMSM_003 = load(join(DATA_DIR, "Machine", "SPMSM_003.json"))
+    SPMSM_003 = load(join(DATA_DIR, "machine", "SPMSM_003.json"))
     simu = Simu1(name="test_FEMM_parallelization_meshsolution", machine=SPMSM_003)
 
     # Definition of the enforced output of the electrical module

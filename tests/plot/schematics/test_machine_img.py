@@ -1,12 +1,12 @@
 import pytest
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 
-from Tests import save_plot_path as save_path
+from tests._test_paths import save_plot_path as save_path
 from pyleecan.definitions import DATA_DIR
 from os.path import join, isdir, isfile
 from os import makedirs, remove
 import matplotlib.pyplot as plt
-from pyleecan.Functions.init_fig import init_fig
+from pyleecan.utils.init_fig import init_fig
 
 
 SCHEMATICS_PATH = join(save_path, "Schematics")
@@ -14,7 +14,7 @@ SCHEMATICS_PATH = join(save_path, "Schematics")
 if not isdir(SCHEMATICS_PATH):
     makedirs(SCHEMATICS_PATH)
 
-MACH_PATH = join(DATA_DIR, "Machine")
+MACH_PATH = join(DATA_DIR, "machine")
 mach_test = list()
 mach_test.append(
     {"json_path": join(MACH_PATH, "Railway_Traction.json"), "machine_name": "SCIM"}

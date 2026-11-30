@@ -1,61 +1,60 @@
-import matplotlib.pyplot as plt
-from numpy import (
-    abs,
-    arange,
-    argmin,
-    ceil,
-    cumsum,
-    ndarray,
-    shape,
-    zeros,
-)
+from __future__ import annotations
 
-from ....Functions.SciDataTool.Plot import COLORS, LINESTYLES
-from ....Functions.SciDataTool.Plot.init_fig import init_fig
+from typing import TYPE_CHECKING
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+from pyleecan.scidatatool.utils.plot import COLORS, LINESTYLES
+from pyleecan.scidatatool.utils.plot.init_fig import init_fig
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 
 def plot_2D(
-    Xdatas,
-    Ydatas,
-    legend_list=[""],
-    color_list=None,
+    Xdatas: np.ndarray | list,
+    Ydatas: list,
+    legend_list: list = [""],
+    color_list: list | None = None,
     linestyle_list=None,
-    linewidth_list=[1.5],
-    title="",
-    xlabel="",
-    ylabel="",
-    fig=None,
-    ax=None,
-    is_logscale_x=False,
-    is_logscale_y=False,
-    is_disp_title=True,
-    is_grid=True,
-    type_plot="curve",
-    fund_harm=None,
-    x_min=None,
-    x_max=None,
-    y_min=None,
-    y_max=None,
-    xticks=None,
+    linewidth_list: list = [1.5],
+    title: str = "",
+    xlabel: str = "",
+    ylabel: str = "",
+    fig: Figure | None = None,
+    ax: Axes | None = None,
+    is_logscale_x: bool = False,
+    is_logscale_y: bool = False,
+    is_disp_title: bool = True,
+    is_grid: bool = True,
+    type_plot: str = "curve",
+    fund_harm: float | None = None,
+    x_min: float | None = None,
+    x_max: float | None = None,
+    y_min: float | None = None,
+    y_max: float | None = None,
+    xticks: list | None = None,
     xticklabels=None,
-    save_path=None,
-    barwidth=5,
-    is_show_fig=None,
-    win_title=None,
+    save_path: str | None = None,
+    barwidth: float = 5,
+    is_show_fig: bool | None = None,
+    win_title: str | None = None,
     font_name="arial",
     font_size_title=12,
     font_size_label=10,
     font_size_legend=8,
-    is_show_legend=True,
-    is_outside_legend=False,
-    is_frame_legend=None,
-    scale_units="x",
-    scale=None,
-    width=0.005,
+    is_show_legend: bool = True,
+    is_outside_legend: bool = False,
+    is_frame_legend: bool | None = None,
+    scale_units: str = "x",
+    scale: float | None = None,
+    width: float = 0.005,
     symbol=".",
-    is_indlabels=False,
+    is_indlabels: bool = False,
     annotations=None,
-):
+) -> None:
     """Plots a 2D graph (curve, bargraph or barchart) comparing fields in Ydatas
 
     Parameters
@@ -127,14 +126,18 @@ def plot_2D(
         is_show_fig = True if fig is None else False
 
     # Set figure if needed
-    if fig is None and ax is None:
-        (fig, ax, _, _) = init_fig(fig=None, shape="rectangle")
+    if ax is None:
+        (fig, ax, _, _) = init_fig(fig=fig, shape="rectangle")
+    elif fig is None:
+        fig = ax.get_figure(root=True)
+    if fig is None:
+        raise ValueError("The axes to plot on are not in a figure")
 
     # Number of curves on a axe
     ndatas = len(Ydatas)
 
     # Retrocompatibility
-    if isinstance(Xdatas, ndarray):
+    if isinstance(Xdatas, np.ndarray):
         Xdatas = [Xdatas]
 
     if len(Xdatas) == 1:
@@ -150,7 +153,7 @@ def plot_2D(
     if len(color_list) < ndatas:
         # Repeat colors and change linestyles
         l = len(color_list)
-        n = int(ceil(ndatas / l))
+        n = int(np.ceil(ndatas / l))
         color_list = color_list * n
         if len(linestyle_list) < n:
             # Expand linestyles
@@ -159,7 +162,7 @@ def plot_2D(
             ]
         if len(linestyle_list) < n:
             # Linestyles is still too small -> repeat
-            m = int(ceil(n / len(linestyle_list)))
+            m = int(np.ceil(n / len(linestyle_list)))
             linestyle_list = linestyle_list * m
         linestyles = []
         for i in range(n):
@@ -167,11 +170,11 @@ def plot_2D(
         linestyle_list = linestyles
     if len(linestyle_list) < ndatas:
         # Repeat linestyles
-        m = int(ceil(ndatas / len(linestyle_list)))
+        m = int(np.ceil(ndatas / len(linestyle_list)))
         linestyle_list = linestyle_list * m
     if len(linewidth_list) < ndatas:
         # Repeat linewidths
-        m = int(ceil(ndatas / len(linewidth_list)))
+        m = int(np.ceil(ndatas / len(linewidth_list)))
         linewidth_list = linewidth_list * m
     if (len(legend_list) == 1 and legend_list[0] == "") or len(legend_list) == 0:
         no_legend = True
@@ -229,7 +232,7 @@ def plot_2D(
                 picker=True,
             )
             if fund_harm is not None:  # Find fundamental
-                imax = argmin(abs(Xdatas[i] - fund_harm))
+                imax = np.argmin(np.abs(Xdatas[i] - fund_harm))
                 if ndatas < 3 and len(color_list) > 2:
                     fund_color = color_list[2]
                 else:
@@ -271,9 +274,9 @@ def plot_2D(
             rotation=90,
         )
     elif type_plot == "octave":
-        pos = arange(0, 1, 1 / (ndatas + 1))[:-1] - (ndatas - 1) / (2 * (ndatas + 1))
+        pos = np.arange(0, 1, 1 / (ndatas + 1))[:-1] - (ndatas - 1) / (2 * (ndatas + 1))
         for i in range(ndatas):
-            x_axis = arange(len(Xdatas[i]))
+            x_axis = np.arange(len(Xdatas[i]))
             ax.bar(
                 x_axis + pos[i],
                 Ydatas[i],
@@ -374,8 +377,8 @@ def plot_2D(
 
         def get_cumulated_array(data, **kwargs):
             cum = data.clip(**kwargs)
-            cum = cumsum(cum, axis=0)
-            d = zeros(shape(data))
+            cum = np.cumsum(cum, axis=0)
+            d = np.zeros(np.shape(data))
             d[1:] = cum[:-1]
             return d
 

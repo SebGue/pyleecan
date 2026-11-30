@@ -4,15 +4,16 @@ import numpy as np
 import pytest
 from numpy.testing import assert_almost_equal
 
-from pyleecan.Classes.EEC_SCIM import EEC_SCIM
-from pyleecan.Classes.Electrical import Electrical
-from pyleecan.Classes.ImportMatlab import ImportMatlab
-from pyleecan.Classes.InputVoltage import InputVoltage
-from pyleecan.Classes.LUTslip import LUTslip
-from pyleecan.Classes.OPslip import OPslip
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.definitions import DATA_DIR, TEST_DIR
-from pyleecan.Functions.load import load
+from pyleecan.electrical.eec_scim import EEC_SCIM
+from pyleecan.electrical.electrical import Electrical
+from pyleecan.import_data.import_matlab import ImportMatlab
+from pyleecan.simulation.input_voltage import InputVoltage
+from pyleecan.output.lut_slip import LUTslip
+from pyleecan.simulation.op_slip import OPslip
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.definitions import DATA_DIR
+from tests._test_paths import TEST_DIR
+from pyleecan._core.io.load import load
 
 is_show_fig = True
 
@@ -45,7 +46,7 @@ def test_EEC_ELUT_Railway_Traction(is_run=True, is_linear=False):
     """Validation of the Railway Traction SCIM electrical equivalent circuits"""
 
     # Load reference results
-    matlab_path = TEST_DIR + "/Data/ELUT_Railway_Traction.mat"
+    matlab_path = TEST_DIR + "/data/ELUT_Railway_Traction.mat"
 
     assert isfile(matlab_path)
 
@@ -82,7 +83,7 @@ def test_EEC_ELUT_Railway_Traction(is_run=True, is_linear=False):
             param_dict[param] = value
 
     # Prepare simulation
-    Railway_Traction = load(join(DATA_DIR, "Machine", "Railway_Traction.json"))
+    Railway_Traction = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
 
     # Check material data
     assert Railway_Traction.stator.winding.conductor.cond_mat.elec.alpha == 0.00393
@@ -155,7 +156,7 @@ def test_EEC_ELUT_Railway_Traction(is_run=True, is_linear=False):
 def test_EEC_ELUT_SCIM_Audi_eTron(param_dict, is_run=True, is_linear=False):
     """Validation of the Audi eTron SCIM electrical equivalent circuits"""
 
-    Audi_eTron = load(join(DATA_DIR, "Machine", "Audi_eTron.json"))
+    Audi_eTron = load(join(DATA_DIR, "machine", "Audi_eTron.json"))
     Audi_eTron.stator.winding.Lewout = 0.05
     Audi_eTron.rotor.slot.wedge_mat = Audi_eTron.rotor.mat_type
 

@@ -5,12 +5,12 @@ import sys
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from numpy import pi
-from Tests.GUI import gui_option  # Set unit as [m]
-from pyleecan.Classes.LamSlotMag import LamSlotMag
-from pyleecan.Classes.SlotM14 import SlotM14
-from pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot14.PMSlot14 import PMSlot14
-from pyleecan.Classes.Material import Material
-from pyleecan.GUI.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
+from tests.gui import gui_option  # Set unit as [m]
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.slot.slot_m14 import SlotM14
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot14.pm_slot14 import PMSlot14
+from pyleecan.material.material import Material
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 
 
 import pytest

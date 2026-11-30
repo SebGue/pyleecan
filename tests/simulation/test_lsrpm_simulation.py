@@ -5,12 +5,12 @@ import matplotlib.pyplot as plt
 import pytest
 from numpy import array, cos, linspace, ones, pi, sqrt, zeros
 
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 
 is_show_fig = False
 
@@ -18,7 +18,7 @@ is_show_fig = False
 @pytest.mark.skip(reason="Work in progress")
 def test_LSRPM_simulation():
     # Create the Simulation
-    LSRPM = load(join(DATA_DIR, "Machine", "LSRPM_001.json"))
+    LSRPM = load(join(DATA_DIR, "machine", "LSRPM_001.json"))
     # LSRPM.plot()
     simu_femm = Simu1(name="LSRPM_001_FEMM_simulation", machine=LSRPM)
     p = simu_femm.machine.stator.winding.p
@@ -44,7 +44,7 @@ def test_LSRPM_simulation():
     # Stator currents as a function of time, each column correspond to one phase [A]
     I0_rms = 6.85
     felec = p * simu_femm.input.OP.N0 / 60  # [Hz]
-    rot_dir = simu_femm.machine.stator.comp_mmf_dir()
+    rot_dir = simu_femm.machine.stator.comp_mmf_dir(machine=simu_femm.machine)
     Phi0 = 140 * pi / 180  # Maximum Torque Per Amp
 
     Ia = (

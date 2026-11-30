@@ -1,23 +1,23 @@
 from numpy import zeros, ones, pi, array
 from os.path import join
 import matplotlib.pyplot as plt
-from Tests import save_validation_path as save_path
-from pyleecan.Classes.OPdq import OPdq
+from tests._test_paths import save_validation_path as save_path
+from pyleecan.simulation.op_dq import OPdq
 
-from pyleecan.Classes.Simu1 import Simu1
+from pyleecan.simulation.simu1 import Simu1
 
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 
-from pyleecan.Classes.ModelBH_Langevin import ModelBH_Langevin
-from pyleecan.Classes.ModelBH_linear_sat import ModelBH_linear_sat
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.ForceMT import ForceMT
-from pyleecan.Classes.Output import Output
+from pyleecan.material.model_bh_langevin import ModelBH_Langevin
+from pyleecan.material.model_bh_linear_sat import ModelBH_linear_sat
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.force.force_mt import ForceMT
+from pyleecan.output.output import Output
 import pytest
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
 from pyleecan.definitions import DATA_DIR
 
 import matplotlib.pyplot as plt
@@ -38,7 +38,7 @@ def test_EM_BH_Model_001_Toyota_Prius():
     Electric Machines & Drives Conference (IEMDC), 2013 IEEE International, Chicago, IL, 2013, pp. 295-302.
     Test compute the Flux in FEMM, with and without symmetry
     """
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(name="test_EM_BH_Model_001_Toyota_Prius", machine=Toyota_Prius)
 
     # Definition of the enforced output of the electrical module

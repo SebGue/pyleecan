@@ -1,6 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-type_const,,"Type of comparison ( ""=="", ""<="", "">="", ""<"","">"")",1,str,<=,,,
-value,,Value to compare,2,float,0,,,
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Optimization,DataKeeper,,VERSION,1,Constraint of the optimization problem,,,

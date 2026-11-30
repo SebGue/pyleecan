@@ -1,4 +1,0 @@
-class WindingError(Exception):
-    """ """
-
-    pass

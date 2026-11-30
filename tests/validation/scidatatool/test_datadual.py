@@ -2,11 +2,11 @@ import numpy as np
 import pytest
 from numpy.testing import assert_array_almost_equal
 
-from pyleecan.Classes.Data1D import Data1D
-from pyleecan.Classes.DataDual import DataDual
-from pyleecan.Classes.DataFreq import DataFreq
-from pyleecan.Classes.DataLinspace import DataLinspace
-from pyleecan.Classes.DataTime import DataTime
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_dual import DataDual
+from pyleecan.scidatatool.data_freq import DataFreq
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.scidatatool.data_time import DataTime
 
 
 @pytest.mark.scidatatool

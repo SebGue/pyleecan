@@ -1,16 +1,14 @@
-# -*- coding: utf-8 -*-
-
 import PySide6.QtCore
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from ......Classes.SlotM19 import SlotM19
-from ......GUI.Resources import pixmap_dict
-from ......Methods.Slot.Slot import SlotCheckError
-from ..... import gui_option
-from ..PMSlot19.Gen_PMSlot19 import Gen_PMSlot19
+from pyleecan.slot.slot_m19 import SlotM19
+from pyleecan.gui.resources import pixmap_dict
+from pyleecan._core.errors import SlotCheckError
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.gen_pm_slot19 import Gen_PMSlot19
 
 translate = PySide6.QtCore.QCoreApplication.translate
 
@@ -25,7 +23,7 @@ class PMSlot19(Gen_PMSlot19, QWidget):
     notch_name = "Trapezoidal"
     slot_type = SlotM19
 
-    def __init__(self, lamination=None, notch_obj=None, material_dict=None):
+    def __init__(self, lamination=None, notch_obj=None, material_dict=None, machine=None):
         """Initialize the widget according to lamination
 
         Parameters
@@ -38,12 +36,15 @@ class PMSlot19(Gen_PMSlot19, QWidget):
             current notch to edit
         material_dict: dict
             Materials dictionary (library + machine)
+        machine : Machine
+            Machine holding the lamination (for the material library)
         """
 
         # Build the interface according to the .ui file
         QWidget.__init__(self)
         self.setupUi(self)
         self.lamination = lamination
+        self.machine = machine
         self.slot = lamination.slot
         self.is_notch = notch_obj is not None
         self.notch_obj = notch_obj
@@ -77,7 +78,7 @@ class PMSlot19(Gen_PMSlot19, QWidget):
             self.w_mag.hide()
         else:
             # Setup the widgets according to current values
-            self.w_mag.update(lamination, self.material_dict)
+            self.w_mag.update(lamination, self.material_dict, machine=self.machine)
             # Use schematics on the inner without magnet
             self.img_slot.setPixmap(QPixmap(pixmap_dict["SlotM19_mag_int_rotor"]))
 
@@ -163,7 +164,7 @@ class PMSlot19(Gen_PMSlot19, QWidget):
 
         # Constraints
         try:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
         except SlotCheckError as error:
             return str(error)
 

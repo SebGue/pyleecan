@@ -1,54 +1,54 @@
-# -*- coding: utf-8 -*-
-"""File generated according to PMSlot15/gen_list.json
-WARNING! All changes made in this file will be lost!
+"""Limits and help texts of the widgets of gen_list.json.
+
+Edited by hand, until the widgets read ClassInfo (Phase 2 Step 6).
 """
-from pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot15.Ui_PMSlot15 import Ui_PMSlot15
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot15.ui_pm_slot15 import Ui_PMSlot15
 
 
 class Gen_PMSlot15(Ui_PMSlot15):
     def setupUi(self, PMSlot15):
-        """Abstract class to update the widget according to the csv doc"""
+        """Set the widget limits and help texts (class information)"""
         Ui_PMSlot15.setupUi(self, PMSlot15)
         # Setup of in_W0
-        txt = self.tr("""Slot isthmus angular width.""")
+        txt = self.tr('Slot isthmus angular width.')
         self.in_W0.setWhatsThis(txt)
         self.in_W0.setToolTip(txt)
 
         # Setup of lf_W0
         self.lf_W0.validator().setBottom(0)
-        txt = self.tr("""Slot isthmus angular width.""")
+        txt = self.tr('Slot isthmus angular width.')
         self.lf_W0.setWhatsThis(txt)
         self.lf_W0.setToolTip(txt)
 
         # Setup of in_W1
-        txt = self.tr("""Magnet width""")
+        txt = self.tr('Magnet width')
         self.in_W1.setWhatsThis(txt)
         self.in_W1.setToolTip(txt)
 
         # Setup of lf_W1
         self.lf_W1.validator().setBottom(0)
-        txt = self.tr("""Magnet width""")
+        txt = self.tr('Magnet width')
         self.lf_W1.setWhatsThis(txt)
         self.lf_W1.setToolTip(txt)
 
         # Setup of in_H0
-        txt = self.tr("""Slot isthmus height.""")
+        txt = self.tr('Slot isthmus height.')
         self.in_H0.setWhatsThis(txt)
         self.in_H0.setToolTip(txt)
 
         # Setup of lf_H0
         self.lf_H0.validator().setBottom(0)
-        txt = self.tr("""Slot isthmus height.""")
+        txt = self.tr('Slot isthmus height.')
         self.lf_H0.setWhatsThis(txt)
         self.lf_H0.setToolTip(txt)
 
         # Setup of in_H1
-        txt = self.tr("""Magnet Height""")
+        txt = self.tr('Magnet Height')
         self.in_H1.setWhatsThis(txt)
         self.in_H1.setToolTip(txt)
 
         # Setup of lf_H1
         self.lf_H1.validator().setBottom(0)
-        txt = self.tr("""Magnet Height""")
+        txt = self.tr('Magnet Height')
         self.lf_H1.setWhatsThis(txt)
         self.lf_H1.setToolTip(txt)

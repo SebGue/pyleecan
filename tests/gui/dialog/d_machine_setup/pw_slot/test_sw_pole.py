@@ -5,13 +5,13 @@ import sys
 import pytest
 from PySide6 import QtWidgets
 import matplotlib.pyplot as plt
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.MachineWRSM import MachineWRSM
-from pyleecan.Classes.SlotW60 import SlotW60
-from pyleecan.Classes.SlotW61 import SlotW61
-from pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot60.PWSlot60 import PWSlot60
-from pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot61.PWSlot61 import PWSlot61
-from pyleecan.GUI.Dialog.DMachineSetup.SWPole.SWPole import SWPole
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_wrsm import MachineWRSM
+from pyleecan.slot.slot_w60 import SlotW60
+from pyleecan.slot.slot_w61 import SlotW61
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSlot60
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.pw_slot61 import PWSlot61
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.sw_pole import SWPole
 
 
 class TestSWPole(object):

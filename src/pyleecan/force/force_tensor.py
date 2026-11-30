@@ -1,7 +1,51 @@
-    from numpy import pi, all as np_all
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/ForceTensor.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
+
+import numpy as np
+
+from pyleecan._core.errors import FieldMissingError
+from pyleecan.force.force import Force
+from pyleecan.mesh.mesh_mat import MeshMat
+from pyleecan.mesh.mesh_solution import MeshSolution
+from pyleecan.mesh.solution_vector import SolutionVector
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.vector_field import VectorField
+
+if TYPE_CHECKING:
+    from pyleecan.mesh.mesh_mat import MeshMat
+    from pyleecan.output.output import Output
+    from pyleecan.scidatatool.data import Data
+    from pyleecan.scidatatool.data_nd import DataND
 
 
-    def comp_force(self, output, axes_dict):
+class ForceTensor(Force):
+    """Force various tensors (Maxwell, magnetostrictive) model for radial flux machines
+
+    Attributes
+    ----------
+    group : str
+        Name of the group selected for magnetic force computation. If None, all the domain is selected.
+        Default: "stator core"
+    tensor : dict or None
+        Force model(s) to be used
+        Default: None
+    """
+
+    group: str = "stator core"
+    """Name of the group selected for magnetic force computation. If None, all the domain is selected."""
+    tensor: dict[str, Any] | None = None
+    """Force model(s) to be used"""
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.ForceTensor.comp_force
+    def comp_force(self, output: Output, axes_dict: dict[str, Data]) -> dict:
         """Compute the air-gap surface force based on Maxwell Tensor (MT).
 
         Parameters
@@ -31,16 +75,9 @@
         out_dict = self.comp_force_nodal(output, axes_dict)
 
         return out_dict
-    import numpy as np
 
-    from ....Classes.Data1D import Data1D
-    from ....Classes.DataTime import DataTime
-    from ....Classes.MeshSolution import MeshSolution
-    from ....Classes.SolutionVector import SolutionVector
-    from ....Classes.VectorField import VectorField
-
-
-    def comp_force_nodal(self, output, axes_dict):
+    # Inlined from Methods.Simulation.ForceTensor.comp_force_nodal
+    def comp_force_nodal(self, output: Output, axes_dict):
         """Run the nodal forces calculation based on a tensor.
 
         from publications:
@@ -61,6 +98,10 @@
         Nt_tot = Time.get_length()  # Number of time step
 
         meshsolution_mag = output.mag.meshsolution  # Comes from FEMM simulation
+        if meshsolution_mag is None:
+            raise FieldMissingError(
+                "OutMag.meshsolution is None: the magnetic model stored no mesh solution"
+            )
 
         # Select the target group (stator, rotor ...) or all the domain
         if self.group is None:
@@ -69,6 +110,10 @@
             meshsolution_group = meshsolution_mag.get_group(self.group)
 
         mesh = meshsolution_group.mesh
+        if not isinstance(mesh, MeshMat):
+            raise TypeError(
+                f"ForceTensor needs a MeshMat (nodes and connectivity), got {type(mesh).__name__}"
+            )
 
         # New meshsolution object for output, that could be different from the one inputed
         meshsolution = MeshSolution(mesh=mesh.copy(), dimension=dim)
@@ -133,7 +178,7 @@
         # Time axis goes back to first axis
         f = np.moveaxis(f, -1, 0)
 
-        components = {}
+        components: dict[str, DataND] = {}
 
         fx_data = DataTime(
             name="Nodal force (x)",
@@ -155,18 +200,17 @@
 
         vec_force = VectorField(name="Nodal forces", symbol="F", components=components)
         solforce = SolutionVector(field=vec_force, type_element="node", label="F")
-        meshsolution.solution.append(solforce)
+        meshsolution.add_solution(solforce)
 
-        out_dict = dict()
+        out_dict = {}
         out_dict["meshsolution"] = meshsolution
 
         return out_dict
-    import numpy as np
 
-
+    # Inlined from Methods.Simulation.ForceTensor.comp_magnetostrictive_tensor
     def comp_magnetostrictive_tensor(
         self,
-        M,
+        M: np.ndarray,
         Nt_tot,
         polynomial_coeffs=[[0.719, -0.078, -0.042], [-0.391, 0.114, 0.004]],
     ):
@@ -225,28 +269,18 @@
             magnetostric_tensor[:, :, ti] = first_member + second_member
 
         return magnetostric_tensor
-    import numpy as np
 
-
-    def cross2d(a, b):
-        """z component of the cross product of two 2-D vectors
-        (np.cross no longer accepts 2-D vectors since numpy 2.0)"""
-        return a[0] * b[1] - a[1] * b[0]
-
-    import matplotlib.pyplot as plt
-    import numpy as np
-
-
+    # Inlined from Methods.Simulation.ForceTensor.element_loop
     def element_loop(
         self,
-        mesh,
+        mesh: MeshMat,
         B,
         H,
         mu,
         indice,
         dim,
         Nt_tot,
-        polynomial_coeffs=[[0.719, -0.078, -0.042], [-0.391, 0.114, 0.004]],
+        polynomial_coeffs: list = [[0.719, -0.078, -0.042], [-0.391, 0.114, 0.004]],
     ):
         """compute nodal forces with a loop on elements and nodes
 
@@ -284,7 +318,7 @@
             nb_node = mesh.node.nb_node
 
             # Nodal forces init
-            f = np.zeros((nb_node, dim, Nt_tot), dtype=np.float)
+            f = np.zeros((nb_node, dim, Nt_tot), dtype=float)
 
             # ref_element = mesh.element_dict[key].ref_element // pas besoin d'interpoler car tout est cst
 
@@ -299,6 +333,8 @@
             for elt_indice, elt_number in enumerate(indice):
                 # elt nodes numbers, can differ from indices
                 node_number = mesh_element_key.get_connectivity(elt_number)
+                if node_number is None:  # Only without element index
+                    raise ValueError(f"No connectivity for the element {elt_number}")
 
                 # elt nodes coordonates
                 element_coordinate = mesh.get_element_coordinate(elt_number)[key]
@@ -324,7 +360,7 @@
 
                 # Triangle orientation, needed for normal orientation. 1 if trigo oriented, -1 otherwise
                 orientation_sign = np.sign(
-                    cross2d(
+                    self.cross2d(
                         element_coordinate[1] - element_coordinate[0],
                         element_coordinate[2] - element_coordinate[0],
                     )
@@ -354,7 +390,7 @@
                     )
                     normal_to_edge = (
                         normal_to_edge_unoriented
-                        * np.sign(cross2d(normal_to_edge_unoriented, edge_vector))
+                        * np.sign(self.cross2d(normal_to_edge_unoriented, edge_vector))
                         * orientation_sign
                     )
                     normal_to_edge.reshape(dim, 1)
@@ -370,3 +406,9 @@
                     f[next_node_indice, :, :] = f[next_node_indice, :, :] + fe / 2
 
         return f, connect
+
+    @staticmethod
+    def cross2d(a, b):
+        """z component of the cross product of two 2-D vectors
+        (np.cross no longer accepts 2-D vectors since numpy 2.0)"""
+        return a[0] * b[1] - a[1] * b[0]

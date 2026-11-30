@@ -1,18 +1,62 @@
-    from logging import Logger, FileHandler, Formatter, INFO, NOTSET
-    from datetime import datetime
-    from ....Classes.OptiObjective import OptiObjective
-    from ....Classes.OptiDesignVarSet import OptiDesignVarSet
-    from ....Classes.OptiDesignVarInterval import OptiDesignVarInterval
+# Experimental pydantic model generated from Generator/ClassesRef/Optimization/OptiGenAlgNsga2Deap.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+import random
+import traceback
+from collections.abc import Iterable
+from copy import deepcopy
+from datetime import datetime
+from io import StringIO
+from random import choice, sample
+from typing import TYPE_CHECKING, Any, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from deap import base, creator, tools
+from deap.base import Toolbox
+from deap.tools import cxOnePoint, mutPolynomialBounded, selNSGA2
+
+from pyleecan._core.errors import OptimizationAttributeError
+from pyleecan._core.logger_context import get_logger
+from pyleecan._core.parents import container_or_parent
+from pyleecan.optimization.opti_design_var_interval import (
+    OptiDesignVarInterval,
+)
+from pyleecan.optimization.opti_design_var_set import OptiDesignVarSet
+from pyleecan.optimization.opti_gen_alg import OptiGenAlg
+from pyleecan.optimization.opti_objective import OptiObjective
+from pyleecan.output.output import Output
+from pyleecan.output.xoutput import XOutput
+from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan.simulation.param_explorer_set import ParamExplorerSet
+from pyleecan.simulation.var_simu import VarSimu
+
+if TYPE_CHECKING:
+    from typing import Any
+
+    from matplotlib.axes import Axes
 
 
-    class OptimizationAttributeError(Exception):
-        """Class to Raise an error"""
+class OptiGenAlgNsga2Deap(OptiGenAlg):
+    """Multi-objectives optimization problem with some constraints
 
-        def __init__(self, message):
-            self.message = message
+    Attributes
+    ----------
+    toolbox : deap.base.Toolbox or None
+        DEAP toolbox
+        Default: None
+    """
 
+    toolbox: Toolbox | None = None
+    """DEAP toolbox"""
 
-    def check_optimization_input(self):
+    _package: ClassVar[str] = "Optimization"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.check_optimization_input
+    def check_optimization_input(self) -> None:
         """Check optimization parameters before solving the problem
 
         Parameters
@@ -21,7 +65,7 @@
             solver to perform the genetic algorithm with DEAP
         """
 
-        logger = self.get_logger()
+        logger = get_logger(self)
 
         # Check problem existence
         if self.problem == None:
@@ -69,12 +113,15 @@
                 symbol_list = [of.symbol for of in self.problem.obj_func]
 
             if len(symbol_list) != len(set(symbol_list)):
-                mess = "Every objective function and datakeeper must have a unique symbol."
+                mess = (
+                    "Every objective function and datakeeper must have a unique symbol."
+                )
                 raise OptimizationAttributeError(mess)
 
         # Check the problem contains at least one objective function
         if self.problem.design_var == None or (
-            isinstance(self.problem.design_var, list) and len(self.problem.design_var) == 0
+            isinstance(self.problem.design_var, list)
+            and len(self.problem.design_var) == 0
         ):
             raise OptimizationAttributeError(
                 "Optimization problem must contain at least one design variable"
@@ -89,7 +136,9 @@
                     )
                     raise OptimizationAttributeError(mess)
                 elif design_var.symbol in [None, ""]:
-                    mess = "The design variable '{}' has no symbol.".format(design_var.name)
+                    mess = "The design variable '{}' has no symbol.".format(
+                        design_var.name
+                    )
                     raise OptimizationAttributeError(mess)
                 elif not callable(design_var.get_value):
                     mess = "OptiDesignVar '{}' get_value is not callable.".format(
@@ -113,18 +162,15 @@
                     raise OptimizationAttributeError(mess)
                 # Check getter
                 elif not callable(cstr.keeper):
-                    mess = "The constraint '{}' function keeper is not callable.".format(
-                        cstr.name
+                    mess = (
+                        "The constraint '{}' function keeper is not callable.".format(
+                            cstr.name
+                        )
                     )
                     raise OptimizationAttributeError(mess)
-    # -*- coding: utf-8 -*-
-    from deap import base, creator, tools
-    from ....Classes.Output import Output
-    from ....Classes.XOutput import XOutput
-    from ....Classes.VarSimu import VarSimu
 
-
-    def create_toolbox(self):
+    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.create_toolbox
+    def create_toolbox(self) -> None:
         """OptiGenAlgNsga2Deap method to create DEAP toolbox
         Parameters
         ----------
@@ -148,8 +194,9 @@
         self.toolbox.register("creator", creator.Individual)
 
         # Create default output
-        if isinstance(self.problem.simu.parent, Output):
-            output = self.problem.simu.parent
+        ref_output = container_or_parent(self.problem.simu, None, "output")
+        if isinstance(ref_output, Output):
+            output = ref_output
         elif isinstance(
             self.problem.simu.var_simu, VarSimu
         ):  # Optimization of a multi-simulation
@@ -160,16 +207,18 @@
         # Register individual and population
         self.toolbox.register(
             "individual",
-            create_indiv,
+            self.create_indiv,
             self.toolbox.creator,
             output,
             self.problem.design_var,
         )
 
-        self.toolbox.register("population", tools.initRepeat, list, self.toolbox.individual)
+        self.toolbox.register(
+            "population", tools.initRepeat, list, self.toolbox.individual
+        )
 
-
-    def create_indiv(create, output, design_var_list):
+    @staticmethod
+    def create_indiv(create, output: Output, design_var_list: list):
         """Create individual using DEAP tools
 
         Parameters
@@ -217,12 +266,9 @@
         ind.output = type(output)(simu=output.simu.as_dict(keep_function=True))
 
         return ind
-    import random
 
-    from deap.tools import cxOnePoint
-
-
-    def cross(self, indiv1, indiv2):
+    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.cross
+    def cross(self, indiv1, indiv2) -> bool:
         """Perform the crossover (One crossover by default)
 
         Parameters
@@ -253,12 +299,9 @@
             return True
         else:
             return False
-    # -*- coding: utf-8 -*-
-    from ....Classes.Output import Output
-    from deap import base, creator, tools
 
-
-    def delete_toolbox(self):
+    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.delete_toolbox
+    def delete_toolbox(self) -> None:
         """OptiGenAlgNsga2Deap method to delete DEAP toolbox
         Parameters
         ----------
@@ -271,14 +314,9 @@
         # Delete creator classes
         del creator.FitnessMin
         del creator.Individual
-    import random
-    from collections.abc import Iterable
-    from deap.tools import mutPolynomialBounded
-    from ....Classes.OptiDesignVarInterval import OptiDesignVarInterval
-    from ....Classes.OptiDesignVarSet import OptiDesignVarSet
 
-
-    def mutate(self, indiv):
+    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.mutate
+    def mutate(self, indiv) -> bool:
         """Mutate the individual design variables with different strategies according to the variables types :
             - interval : Polynomial Bounded mutation or user defined
             - set : Resampling the variable according to its initialization function
@@ -303,7 +341,9 @@
                 is_mutation = True
 
                 if self.mutator == None:
-                    if isinstance(design_var, OptiDesignVarInterval):  # Interval variable
+                    if isinstance(
+                        design_var, OptiDesignVarInterval
+                    ):  # Interval variable
                         # Using polynomial bounded mutation as in Deb and al., "A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II"
                         if isinstance(indiv[k], Iterable):
                             indiv[k] = mutPolynomialBounded(
@@ -317,29 +357,27 @@
                     else:  # Uniform mutation
                         indiv[k] = random.choice(design_var.space)
                 else:  # User defined mutator
-                    if isinstance(design_var, OptiDesignVarInterval):  # Interval variable
+                    if isinstance(
+                        design_var, OptiDesignVarInterval
+                    ):  # Interval variable
                         indiv[k] = self.mutator(indiv[k])
                     else:
                         # TODO Allow to redefine mutators for set
                         indiv[k] = design_var.function(design_var.space)
         return is_mutation
-    import numpy as np
-    import matplotlib.pyplot as plt
-    from ....Classes.OptiObjective import OptiObjective
-    from ....Methods.Output.XOutput import _get_symbol_data_
 
-
+    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.plot_pareto
     def plot_pareto(
         self,
-        x_symbol,
-        y_symbol,
-        c_symbol=None,
+        x_symbol: str,
+        y_symbol: str,
+        c_symbol: str | None = None,
         cmap=None,
-        ax=None,
+        ax: Axes | None = None,
         title=None,
-        grid=False,
-        is_show_fig=True,
-        save_path=None,
+        grid: bool = False,
+        is_show_fig: bool = True,
+        save_path: str | None = None,
     ):
         """Plot the pareto front for 2 objective functions
 
@@ -384,8 +422,8 @@
         design_var = design_var[indx]
 
         # get data and labels
-        x_values, x_label = _get_symbol_data_(self.xoutput, x_symbol, indx)
-        y_values, y_label = _get_symbol_data_(self.xoutput, y_symbol, indx)
+        x_values, x_label = self.xoutput._get_symbol_data_(x_symbol, indx)
+        y_values, y_label = self.xoutput._get_symbol_data_(y_symbol, indx)
 
         # Get pareto front
         pareto = fitness
@@ -427,7 +465,7 @@
             colors = pyleecan_color
         else:
             # get the color data
-            c_values, _ = _get_symbol_data_(self.xoutput, c_symbol, indx)
+            c_values, _ = self.xoutput._get_symbol_data_(c_symbol, indx)
             colors = c_values[idx_non_dom][:, np.newaxis]
 
         if cmap is None:
@@ -445,7 +483,9 @@
         )
         # Add legend
         if c_symbol is not None:
-            legend1 = ax.legend(*sc.legend_elements(), loc="upper right", title=c_symbol)
+            legend1 = ax.legend(
+                *sc.legend_elements(), loc="upper right", title=c_symbol
+            )
             ax.add_artist(legend1)
 
         ax.autoscale(1, 1)
@@ -508,30 +548,8 @@
             return ax
         else:
             fig.show()
-    # -*- coding: utf-8 -*-
 
-    from deap.tools import selNSGA2
-    from copy import deepcopy
-    from datetime import datetime
-    import numpy as np
-
-    from ....Classes.Output import Output
-    from ....Classes.XOutput import XOutput
-    from ....Classes.DataKeeper import DataKeeper
-    from ....Classes.ParamExplorerSet import ParamExplorerSet
-    from ....Functions.Optimization.evaluate import evaluate
-    from ....Functions.Optimization.update import update
-    from ....Functions.Optimization.check_cstr import check_cstr
-    from ....Functions.Optimization.tournamentDCD import tournamentDCD
-
-
-    def create_setter(accessor, attribute):
-        """
-        Create a simulation setter
-        """
-        return lambda simu, val: setattr(eval(accessor), attribute, val)
-
-
+    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.solve
     def solve(self, xoutput=None):
         """Method to perform NSGA-II using DEAP tools
 
@@ -548,14 +566,14 @@
             class containing the results of the simulations
         """
 
-        logger = self.get_logger()
+        logger = get_logger(self)
 
         # Check input parameters
         self.check_optimization_input()
 
         # Display information
         try:
-            filename = self.get_logger().handlers[0].stream.name
+            filename = get_logger(self).handlers[0].stream.name
             print(
                 "{} Starting optimization... \n\tLog file: {}\n\tNumber of generations: {}\n\tPopulation size: {}\n".format(
                     datetime.now().strftime("%H:%M:%S"),
@@ -614,16 +632,16 @@
             nb_error = 0
             for i in range(0, self.size_pop):
                 time = datetime.now().strftime("%H:%M:%S")
-                print_gen_simu(time, 0, i, self.size_pop, nb_error, pop)
-                nb_error += evaluate(self, pop[i])
-                print_obj(self.problem.obj_func, pop[i])
+                self.print_gen_simu(time, 0, i, self.size_pop, nb_error, pop)
+                nb_error += self.evaluate(pop[i])
+                self.print_obj(self.problem.obj_func, pop[i])
 
             # Check the constraints violation
             nb_infeasible = 0
             if len(self.problem.constraint) > 0:
                 time = datetime.now().strftime("%H:%M:%S")
                 for indiv in pop:
-                    nb_infeasible += check_cstr(self, indiv) == False
+                    nb_infeasible += self.check_cstr(indiv) == False
             print(
                 "\r{}  gen {:>5}: Finished, {:>4} errors,{:>4} infeasible.\n".format(
                     time, 0, nb_error, nb_infeasible
@@ -661,7 +679,7 @@
             ############################
             for ngen in range(1, self.nb_gen):
                 # Extracting parents using
-                parents = tournamentDCD(pop, self.size_pop)
+                parents = self.tournamentDCD(pop, self.size_pop)
 
                 # Copy new indivuals
                 children = []
@@ -681,11 +699,11 @@
                     # Mutation
                     is_mutation = self.mutate(indiv1)
                     if is_cross or is_mutation:
-                        update(indiv1)
+                        self.update(indiv1)
 
                     is_mutation = self.mutate(indiv2)
                     if is_cross or is_mutation:
-                        update(indiv2)
+                        self.update(indiv2)
 
                 # Evaluate the children
                 to_eval = []
@@ -698,16 +716,16 @@
                 nb_error = 0
                 for i in range(len(to_eval)):
                     time = datetime.now().strftime("%H:%M:%S")
-                    print_gen_simu(time, ngen, i, self.size_pop, nb_error, to_eval)
-                    nb_error += evaluate(self, to_eval[i])
-                    print_obj(self.problem.obj_func, to_eval[i])
+                    self.print_gen_simu(time, ngen, i, self.size_pop, nb_error, to_eval)
+                    nb_error += self.evaluate(to_eval[i])
+                    self.print_obj(self.problem.obj_func, to_eval[i])
 
                 # Check the constraints violation
                 nb_infeasible = 0
                 if len(self.problem.constraint) > 0:
                     time = datetime.now().strftime("%H:%M:%S")
                     for indiv in to_eval:
-                        nb_infeasible += check_cstr(self, indiv) == False
+                        nb_infeasible += self.check_cstr(indiv) == False
                 print(
                     "\r{}  gen {:>5}: Finished, {:>4} errors,{:>4} infeasible.\n".format(
                         time, ngen, nb_error, nb_infeasible
@@ -730,7 +748,9 @@
 
                     # Fitness values
                     for i, symbol in enumerate(fitness_symbol):
-                        xoutput.xoutput_dict[symbol].result.append(indiv.fitness.values[i])
+                        xoutput.xoutput_dict[symbol].result.append(
+                            indiv.fitness.values[i]
+                        )
                     # ngen
                     xoutput.xoutput_dict["ngen"].result.append(ngen)
 
@@ -748,16 +768,12 @@
 
             # Save design variable values in ParamExplorerSet
             for i, param_explorer in enumerate(self.problem.design_var):
-                if param_explorer._setter_str is None:
-                    setter = param_explorer._setter_func
-                else:
-                    setter = param_explorer._setter_str
                 xoutput.paramexplorer_list.append(
                     ParamExplorerSet(
                         name=param_explorer.name,
                         unit=param_explorer.unit,
                         symbol=param_explorer.symbol,
-                        setter=setter,
+                        setter=param_explorer.setter,
                         value=paramexplorer_value[:, i].tolist(),
                     )
                 )
@@ -797,8 +813,8 @@
             logger.error("{}: {}".format(type(err).__name__, err))
             raise err
 
-
-    def print_gen_simu(time, gen_id, simu_id, size_pop, nb_error, to_eval):
+    @staticmethod
+    def print_gen_simu(time, gen_id, simu_id, size_pop, nb_error, to_eval) -> None:
         print(
             "\r{}  gen {:>5}: simu {}/{} ({:>5.2f}%), {:>4} errors.".format(
                 time,
@@ -819,36 +835,25 @@
             )
         print(msg[:-2])
 
-
-    def print_obj(obj_func, indiv):
+    @staticmethod
+    def print_obj(obj_func, indiv) -> None:
         msg = "Objectives: "
         for ii in range(len(obj_func)):
             msg += (
-                obj_func[ii].symbol + ": " + format(indiv.fitness.values[ii], ".2e") + ", "
+                obj_func[ii].symbol
+                + ": "
+                + format(indiv.fitness.values[ii], ".2e")
+                + ", "
             )
         print(msg[:-2] + "\n")
-    # -*- coding: utf-8 -*-
-    from logging import WARNING
-    import traceback
-    import sys
 
-    if sys.version_info > (3, 0):
-        from io import StringIO
-    else:
-        from StringIO import StringIO
-
-    from os import stat, remove
-    from datetime import datetime
-    from numpy import nan
-    import numpy as np
-
-
-    def evaluate(solver, indiv):
+    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.evaluate
+    def evaluate(self, indiv: Any) -> bool:
         """Evaluate the individual according to the solver method
 
         Parameters
         ----------
-        solver : Solver
+        self : Solver
             optimization solver
         indiv : individual
             individual to evaluate
@@ -859,7 +864,7 @@
             failure of the evaluation
         """
         # Get solver logger
-        logger = solver.get_logger()
+        logger = get_logger(self)
 
         tb = StringIO()  # to store the traceback in case of error
 
@@ -869,17 +874,17 @@
 
         try:
             # Run the preprocessing
-            if solver.problem.preprocessing is not None:
-                solver.problem.preprocessing(indiv.output.simu)
+            if self.problem.preprocessing is not None:
+                self.problem.preprocessing(indiv.output.simu)
 
-            if solver.problem.eval_func == None:
-                indiv.output.simu.run()
+            if self.problem.eval_func == None:
+                indiv.output.simu.run(output=indiv.output)
             else:
-                solver.problem.eval_func(indiv.output)
+                self.problem.eval_func(indiv.output)
 
             # Add the fitness values, handle exception for each fitness
             fitness = []
-            for obj_func in solver.problem.obj_func:
+            for obj_func in self.problem.obj_func:
                 try:
                     fitness.append(float(obj_func.keeper(indiv.output)))
                 # Raise KeyboardInterrupt to stop optimization
@@ -913,7 +918,7 @@
             indiv.fitness.values = fitness
 
             # Execute the DataKeepers
-            for datakeeper in solver.problem.datakeeper_list:
+            for datakeeper in self.problem.datakeeper_list:
                 try:
                     datakeeper.result.append(datakeeper.keeper(indiv.output))
                 except KeyboardInterrupt:
@@ -939,9 +944,9 @@
                                 + ".error_keeper execution failed:"
                                 + str(err)
                             )
-                            datakeeper.result.append(nan)
+                            datakeeper.result.append(np.nan)
                     else:
-                        datakeeper.result.append(nan)
+                        datakeeper.result.append(np.nan)
 
             indiv.is_simu_valid = True
 
@@ -954,7 +959,9 @@
             # Logging
             print("The following simulation failed :", file=tb)
 
-            if logger.level > 10:  # Log design variables values if it is not already done
+            if (
+                logger.level > 10
+            ):  # Log design variables values if it is not already done
                 print("Design variables :", file=tb)
                 for i, design_variable in enumerate(indiv.design_var_name_list):
                     print(design_variable + " : " + str(indiv[i]), file=tb)
@@ -964,14 +971,16 @@
             logger.warning(tb.getvalue())
 
             # Set fitness as inf
-            indiv.fitness.values = [float("inf") for _ in solver.problem.obj_func]
+            indiv.fitness.values = [float("inf") for _ in self.problem.obj_func]
             indiv.is_simu_valid = False
 
             # Execute the DataKeepers
-            for datakeeper in solver.problem.datakeeper_list:
+            for datakeeper in self.problem.datakeeper_list:
                 if datakeeper.error_keeper:
                     try:
-                        datakeeper.result.append(datakeeper.error_keeper(indiv.output.simu))
+                        datakeeper.result.append(
+                            datakeeper.error_keeper(indiv.output.simu)
+                        )
                     except KeyboardInterrupt:
                         raise KeyboardInterrupt("Stopped by the user.")
                     except Exception as err:
@@ -981,23 +990,22 @@
                             + ".error_keeper execution failed:"
                             + str(err)
                         )
-                        datakeeper.result.append(nan)
+                        datakeeper.result.append(np.nan)
                 else:
-                    datakeeper.result.append(nan)
+                    datakeeper.result.append(np.nan)
 
             # Reset standard output and error
             evaluation_failure = True  # Evaluation failed
 
         return evaluation_failure
-    # -*- coding: utf-8 -*-
 
-
-    def check_cstr(solver, indiv):
+    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.check_cstr
+    def check_cstr(self, indiv: Any) -> bool:
         """Check the number of constraints violations of the individual
 
         Parameters
         ----------
-        solver : Solver
+        self : Solver
             Global optimization problem solver
         indiv : individual
             Individual of the population
@@ -1010,11 +1018,11 @@
 
         # Non valid simulation violate every constraints
         if indiv.is_simu_valid == False:
-            indiv.cstr_viol = len(solver.problem.constraint)
+            indiv.cstr_viol = len(self.problem.constraint)
             return True  # To not add errors to infeasible
 
         # Browse constraints
-        for constraint in solver.problem.constraint:
+        for constraint in self.problem.constraint:
             # Compute value to compare
             var_val = constraint.keeper(indiv.output)
 
@@ -1040,9 +1048,55 @@
                 raise ValueError("Wrong type of constraint")
 
         return indiv.cstr_viol == 0
-    from random import sample, choice
 
+    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.tournamentDCD
+    @staticmethod
+    def tournamentDCD(pop: list, size: int) -> list:
+        """Select individuals from the population with a tournament based on the domination and the crowding distance
+        This function is inspired by DEAP selTournamentDCD function at https://github.com/DEAP/deap/blob/master/deap/tools/emo.py
 
+        Parameters
+        ----------
+        pop : list
+            list of individuals created with the DEAP toolbox
+
+        size : int
+            number of individual to select
+
+        Returns
+        -------
+        selection : list
+            list of individuals selected
+        """
+
+        if len(pop) % 4 != 0:
+            raise ValueError("TournamentDCD: pop length must be a multiple of 4")
+
+        if size % 4 != 0:
+            raise ValueError(
+                "TournamentDCD: number of individuals to select must be a multiple of 4"
+            )
+
+        # Sample the population
+        indiv_1 = sample(pop, len(pop))
+        indiv_2 = sample(pop, len(pop))
+
+        selection = []
+
+        # Select individuals
+        for i in range(0, size, 4):
+            selection.append(OptiGenAlgNsga2Deap.choseDCD(indiv_1[i], indiv_1[i + 1]))
+            selection.append(OptiGenAlgNsga2Deap.choseDCD(indiv_2[i], indiv_2[i + 1]))
+            selection.append(
+                OptiGenAlgNsga2Deap.choseDCD(indiv_1[i + 2], indiv_1[i + 3])
+            )
+            selection.append(
+                OptiGenAlgNsga2Deap.choseDCD(indiv_2[i + 2], indiv_2[i + 3])
+            )
+
+        return selection
+
+    @staticmethod
     def choseDCD(indiv_1, indiv_2):
         """Chose between two individuals
 
@@ -1083,51 +1137,9 @@
             else:
                 return choice([indiv_1, indiv_2])
 
-
-    def tournamentDCD(pop, size):
-        """Select individuals from the population with a tournament based on the domination and the crowding distance
-        This function is inspired by DEAP selTournamentDCD function at https://github.com/DEAP/deap/blob/master/deap/tools/emo.py
-
-        Parameters
-        ----------
-        pop : list
-            list of individuals created with the DEAP toolbox
-
-        size : int
-            number of individual to select
-
-        Returns
-        -------
-        selection : list
-            list of individuals selected
-        """
-
-        if len(pop) % 4 != 0:
-            raise ValueError("TournamentDCD: pop length must be a multiple of 4")
-
-        if size % 4 != 0:
-            raise ValueError(
-                "TournamentDCD: number of individuals to select must be a multiple of 4"
-            )
-
-        # Sample the population
-        indiv_1 = sample(pop, len(pop))
-        indiv_2 = sample(pop, len(pop))
-
-        selection = []
-
-        # Select individuals
-        for i in range(0, size, 4):
-            selection.append(choseDCD(indiv_1[i], indiv_1[i + 1]))
-            selection.append(choseDCD(indiv_2[i], indiv_2[i + 1]))
-            selection.append(choseDCD(indiv_1[i + 2], indiv_1[i + 3]))
-            selection.append(choseDCD(indiv_2[i + 2], indiv_2[i + 3]))
-
-        return selection
-    # -*- coding: utf-8 -*-
-
-
-    def update(indiv):
+    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.update
+    @staticmethod
+    def update(indiv: Any) -> None:
         """Update the individual output after the mutation
 
         Parameters

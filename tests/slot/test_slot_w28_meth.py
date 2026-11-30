@@ -1,16 +1,12 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-from pyleecan.Classes.SlotW28 import SlotW28
+from pyleecan.slot.slot_w28 import SlotW28
 from numpy import ndarray, arcsin, exp
-from pyleecan.Classes.LamSlot import LamSlot
-from pyleecan.Classes.Segment import Segment
-from pyleecan.Classes.Slot import Slot
-from pyleecan.Methods.Slot.SlotW28 import (
-    S28_ZsCheckError,
-    S28_RboW0CheckError,
-    S28_R1R1CheckError,
-)
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.geometry.segment import Segment
+from pyleecan.slot.slot import Slot
+from pyleecan._core.errors import S28_ZsCheckError, S28_RboW0CheckError, S28_R1R1CheckError
 
 # For AlmostEqual
 DELTA = 1e-4
@@ -55,7 +51,7 @@ class Test_SlotW28_meth(object):
     def test_schematics(self, test_dict):
         """Check that the schematics is correct"""
         test_obj = test_dict["test_obj"]
-        point_dict = test_obj.slot._comp_point_coordinate()
+        point_dict = test_obj.slot._comp_point_coordinate(lam=test_obj)
 
         # Check width
         assert abs(point_dict["Z1"] - point_dict["Z8"]) == pytest.approx(
@@ -82,7 +78,7 @@ class Test_SlotW28_meth(object):
     def test_comp_surface(self, test_dict):
         """Check that the computation of the surface is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_surface()
+        result = test_obj.slot.comp_surface(lam=test_obj)
 
         a = result
         b = test_dict["S_exp"]
@@ -90,7 +86,7 @@ class Test_SlotW28_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_surface(test_obj.slot)
+        b = Slot.comp_surface(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -98,7 +94,7 @@ class Test_SlotW28_meth(object):
     def test_comp_surface_active(self, test_dict):
         """Check that the computation of the winding surface is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_surface_active()
+        result = test_obj.slot.comp_surface_active(lam=test_obj)
 
         a = result
         b = test_dict["SW_exp"]
@@ -106,7 +102,7 @@ class Test_SlotW28_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_surface_active(test_obj.slot)
+        b = Slot.comp_surface_active(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -114,7 +110,7 @@ class Test_SlotW28_meth(object):
     def test_comp_surface_opening(self, test_dict):
         """Check that the computation of the opening surface is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_surface_opening()
+        result = test_obj.slot.comp_surface_opening(lam=test_obj)
 
         a = result
         b = test_dict["SO_exp"]
@@ -122,7 +118,7 @@ class Test_SlotW28_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_surface_opening(test_obj.slot, Ndisc=400)
+        b = Slot.comp_surface_opening(test_obj.slot, Ndisc=400, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -130,7 +126,7 @@ class Test_SlotW28_meth(object):
     def test_comp_height(self, test_dict):
         """Check that the computation of the height is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_height()
+        result = test_obj.slot.comp_height(lam=test_obj)
 
         a = result
         b = test_dict["H_exp"]
@@ -138,7 +134,7 @@ class Test_SlotW28_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_height(test_obj.slot)
+        b = Slot.comp_height(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -146,12 +142,12 @@ class Test_SlotW28_meth(object):
     def test_comp_angle_opening(self, test_dict):
         """Check that the computation of the average opening angle iscorrect"""
         test_obj = test_dict["test_obj"]
-        a = test_obj.slot.comp_angle_opening()
+        a = test_obj.slot.comp_angle_opening(lam=test_obj)
         b = test_dict["Ao"]
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_angle_opening(test_obj.slot)
+        b = Slot.comp_angle_opening(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -159,7 +155,7 @@ class Test_SlotW28_meth(object):
     def test_comp_angle_active_eq(self, test_dict):
         """Check that the computation of the average angle is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_angle_active_eq()
+        result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
 
         a = result
         b = test_dict["Aw"]
@@ -172,13 +168,13 @@ class Test_SlotW28_meth(object):
         lam.slot = SlotW28(Zs=420, W0=3.5e-3, H0=0.45e-3, R1=3.5e-3, H3=14e-3, W3=5e-3)
 
         with pytest.raises(S28_ZsCheckError) as context:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
 
         lam = LamSlot(is_internal=True, Rext=84e-3)
         lam.slot = SlotW28(Zs=420, W0=300.5, H0=0.45e-3, R1=3.5e-3, H3=14e-3, W3=5e-3)
 
         with pytest.raises(S28_RboW0CheckError) as context:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
 
         # Test with Outwards and the error S28_R1R1CheckError to be sure that it works
 
@@ -188,7 +184,7 @@ class Test_SlotW28_meth(object):
         lam.slot = SlotW28(Zs=1, W0=3.5e-53, H0=0, R1=30000000.5, H3=14e-3, W3=5e-3)
 
         with pytest.raises(S28_R1R1CheckError) as context:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
 
 
 if __name__ == "__main__":

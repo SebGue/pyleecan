@@ -2,13 +2,13 @@
 
 import pytest
 
-from pyleecan.Classes.Segment import Segment
-from pyleecan.Classes.SurfLine import SurfLine
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surf_line import SurfLine
 
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.Classes.HoleM51 import HoleM51
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.slot.hole_m51 import HoleM51
 
-from pyleecan.Classes.Magnet import Magnet
+from pyleecan.machine.magnet import Magnet
 from numpy import exp, arcsin, ndarray, pi
 
 # For AlmostEqual
@@ -56,7 +56,7 @@ class Test_HoleM51_meth(object):
     def test_comp_surface(self, test_dict):
         """Check that the computation of the surface is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.hole[0].comp_surface()
+        result = test_obj.hole[0].comp_surface(lam=test_obj)
 
         a = result
         b = test_dict["S_exp"]
@@ -67,7 +67,7 @@ class Test_HoleM51_meth(object):
     def test_comp_surface_mag(self, test_dict):
         """Check that the computation of the magnet surface is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.hole[0].comp_surface_magnets()
+        result = test_obj.hole[0].comp_surface_magnets(lam=test_obj)
 
         a = result
         b = test_dict["SM_exp"]
@@ -78,7 +78,7 @@ class Test_HoleM51_meth(object):
     def test_comp_alpha(self, test_dict):
         """Check that the computation of the alpha is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.hole[0].comp_alpha()
+        result = test_obj.hole[0].comp_alpha(lam=test_obj)
 
         a = result
         b = test_dict["alpha"]
@@ -90,7 +90,7 @@ class Test_HoleM51_meth(object):
         """Check that the computation of width is correct"""
         test_obj = test_dict["test_obj"]
 
-        a = test_obj.hole[0].comp_width()
+        a = test_obj.hole[0].comp_width(lam=test_obj)
         b = test_dict["W"]
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
@@ -99,7 +99,7 @@ class Test_HoleM51_meth(object):
     def test_comp_radius(self, test_dict):
         """Check that the computation of the radius is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.hole[0].comp_radius()
+        result = test_obj.hole[0].comp_radius(lam=test_obj)
 
         a = result[0]
         b = test_dict["Rmin"]
@@ -115,7 +115,7 @@ class Test_HoleM51_meth(object):
     def test_build_geometry_with_magnet(self, test_dict):
         """Check that the surf list is correct with magnet"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.hole[0].build_geometry()
+        result = test_obj.hole[0].build_geometry(lam=test_obj)
 
         assert len(result) == 7
         for surf in result:
@@ -149,7 +149,7 @@ class Test_HoleM51_meth(object):
         test_obj.hole[0].magnet_0 = None
         test_obj.hole[0].magnet_1 = None
         test_obj.hole[0].magnet_2 = None
-        result = test_obj.hole[0].build_geometry()
+        result = test_obj.hole[0].build_geometry(lam=test_obj)
 
         assert len(result) == 1
         for surf in result:
@@ -168,7 +168,7 @@ class Test_HoleM51_meth(object):
         test_obj.hole[0].magnet_0 = Magnet(type_magnetization=1)
         test_obj.hole[0].magnet_1 = Magnet(type_magnetization=1)
         test_obj.hole[0].magnet_2 = Magnet(type_magnetization=1)
-        a = test_obj.hole[0].build_geometry(is_simplified=True)
+        a = test_obj.hole[0].build_geometry(is_simplified=True, lam=test_obj)
 
         assert a[1].label == "Rotor_HoleMag_R0-T0-S0"
         assert a[1].line_list[0] is not None
@@ -209,7 +209,7 @@ class Test_HoleM51_meth(object):
             H1=0.0015,
             H2=0.1055,
         )
-        lst = test_obj.hole[0].build_geometry()
+        lst = test_obj.hole[0].build_geometry(lam=test_obj)
 
         # Zint[0].real > 0
         test_obj.hole[0] = HoleM51(
@@ -226,7 +226,7 @@ class Test_HoleM51_meth(object):
             H1=0.0015,
             H2=0.0055,
         )
-        lst2 = test_obj.hole[0].build_geometry()
+        lst2 = test_obj.hole[0].build_geometry(lam=test_obj)
 
         assert len(lst) == 7
         assert lst[0].line_list[1].begin != lst2[0].line_list[1].begin
@@ -253,5 +253,5 @@ class Test_HoleM51_meth(object):
                 H2=0.0055,
             )
         )
-        result = test_obj.hole[0].comp_surface_magnet_id(5)
+        result = test_obj.hole[0].comp_surface_magnet_id(5, lam=test_obj)
         assert result == 0

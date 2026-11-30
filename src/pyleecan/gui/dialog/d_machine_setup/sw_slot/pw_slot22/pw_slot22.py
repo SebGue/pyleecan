@@ -1,16 +1,14 @@
-# -*- coding: utf-8 -*-
-
 import PySide6.QtCore
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QListView, QWidget
 
-from ......Classes.SlotW22 import SlotW22
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.SWSlot.PWSlot22.Gen_PWSlot22 import Gen_PWSlot22
-from ......GUI.Resources import pixmap_dict
-from ......Methods.Slot.Slot import SlotCheckError
+from pyleecan.slot.slot_w22 import SlotW22
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot22.gen_pw_slot22 import Gen_PWSlot22
+from pyleecan.gui.resources import pixmap_dict
+from pyleecan._core.errors import SlotCheckError
 
 translate = PySide6.QtCore.QCoreApplication.translate
 
@@ -228,7 +226,7 @@ class PWSlot22(Gen_PWSlot22, QWidget):
         # Check that everything is set right
         # Constraints
         try:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
         except SlotCheckError as error:
             return str(error)
 

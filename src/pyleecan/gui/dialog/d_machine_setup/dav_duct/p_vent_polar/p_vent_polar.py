@@ -1,14 +1,10 @@
-# -*- coding: utf-8 -*-
-
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from ......Classes.VentilationPolar import VentilationPolar
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.DAVDuct.PVentPolar.Gen_PVentPolar import (
-    Gen_PVentPolar,
-)
+from pyleecan.slot.ventilation_polar import VentilationPolar
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.gen_p_vent_polar import Gen_PVentPolar
 
 
 class PVentPolar(Gen_PVentPolar, QWidget):

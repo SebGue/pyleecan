@@ -1,18 +1,40 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportMeshMat.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from os.path import splitext
+from __future__ import annotations
 
-    import numpy as np
+import os
+from typing import ClassVar
 
-    from ....Classes.ElementMat import ElementMat
-    from ....Classes.ImportMeshUnv import ImportMeshUnv
-    from ....Classes.MeshMat import MeshMat
-    from ....Classes.NodeMat import NodeMat
-    from ....Classes.RefQuad4 import RefQuad4
-    from ....Classes.RefTriangle3 import RefTriangle3
+import numpy as np
+
+from pyleecan.import_data.import_ import Import
+from pyleecan.import_data.import_mesh_unv import ImportMeshUnv
+from pyleecan.mesh.element_mat import ElementMat
+from pyleecan.mesh.mesh_mat import MeshMat
+from pyleecan.mesh.node_mat import NodeMat
+from pyleecan.mesh.ref_quad4 import RefQuad4
+from pyleecan.mesh.ref_triangle3 import RefTriangle3
 
 
-    def get_data(self):
+class ImportMeshMat(Import):
+    """Import mesh as meshMat
+
+    Attributes
+    ----------
+    file_path : str
+        Path of the file to load
+        Default: ""
+    """
+
+    file_path: str = ""
+    """Path of the file to load"""
+
+    _package: ClassVar[str] = "Import"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Import.ImportMeshMat.get_data
+    def get_data(self) -> MeshMat:
         """Import mesh and generate MeshMat object
 
         Parameters
@@ -28,9 +50,9 @@
         """
 
         # Get mesh data (nodes and elements)
-        file_extension = splitext(self.file_path)[1]
+        file_extension = os.path.splitext(self.file_path)[1]
         if file_extension == ".unv":
-            nodes, elements = ImportMeshUnv(self.file_path).get_data()
+            nodes, elements = ImportMeshUnv(file_path=self.file_path).get_data()
         else:
             raise Exception(f"{file_extension} files are not supported")
 
@@ -72,7 +94,9 @@
             [elt[:, 0].astype(np.int32) for elt in elements.values()]
         )
 
-        unique_element_indices = np.unique(element_indices)  # Values returned are sorted
+        unique_element_indices = np.unique(
+            element_indices
+        )  # Values returned are sorted
 
         if unique_element_indices.size < element_indices.size:
             raise ValueError("Duplicated element index")

@@ -1,9 +1,29 @@
-    from numpy import array
+# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/Norm_indices.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import ClassVar
+
+import numpy as np
+
+from pyleecan.scidatatool.normalization import Normalization
 
 
+class NormIndices(Normalization):
+    """Return indices instead of axis values
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "SciDataTool"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.SciDataTool.Norm_indices.normalize
     def normalize(
         self,
-        values,
+        values: np.ndarray,
     ):
         """Normalizes axis values
         Parameters
@@ -16,4 +36,4 @@
         -------
         Vector of axis values
         """
-        return array([i for i in range(len(values))])
+        return np.array([i for i in range(len(values))])

@@ -1,8 +1,49 @@
-    # -*- coding: utf-8 -*-
-    from numpy import sqrt, angle, exp, sign
+# Experimental pydantic model generated from Generator/ClassesRef/Geometry/Arc.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar, cast
+
+import numpy as np
+
+from pyleecan.geometry.line import Line
+from pyleecan.geometry.segment import Segment
+from pyleecan.utils.geometry import (
+    inter_circle_circle,
+    inter_line_circle,
+)
+from pyleecan.utils.init_fig import init_fig
+from pyleecan.utils.plot import TEXT_BOX
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.geometry.line import Line
+    from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
 
 
-    def comp_distance(self, Z):
+class Arc(Line):
+    """Abstract class for arc
+
+    Attributes
+    ----------
+    """
+
+    ARC_NPOINT_D: ClassVar = 99
+
+    _package: ClassVar[str] = "Geometry"
+    """Name of the package of the legacy class module"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def comp_radius(self, *args: Any, **kwargs: Any) -> float: ...
+
+    # Inlined from Methods.Geometry.Arc.comp_distance
+    def comp_distance(self, Z: complex) -> float:
         """Compute the distance of a point to the Arc
 
         Parameters
@@ -22,24 +63,22 @@
         Z2 = Z - Zc
 
         A1 = self.get_angle()
-        A2 = angle(Z2 * exp(-1j * angle(self.get_begin() - Zc)))
+        A2 = np.angle(Z2 * np.exp(-1j * np.angle(self.get_begin() - Zc)))
 
-        if sign(A1) == sign(A2) and abs(A2) < abs(A1):
+        if np.sign(A1) == np.sign(A2) and abs(A2) < abs(A1):
             # The point is on the correct side of the arc
-            D1 = abs(sqrt(Z2.real**2 + Z2.imag**2) - self.comp_radius())
+            D1 = abs(np.sqrt(Z2.real**2 + Z2.imag**2) - self.comp_radius())
             return D1
         else:
             D2 = abs(Z - self.get_begin())
             D3 = abs(Z - self.get_end())
             D4 = abs(Z - self.get_middle())
             return min([D2, D3, D4])
-    from numpy import abs, pi, sqrt, sin
 
-
-    MAXSEG_default = 5
-
-
-    def comp_maxseg(self, elementsize, maxseg_amp):
+    # Inlined from Methods.Geometry.Arc.comp_maxseg
+    def comp_maxseg(
+        self, elementsize: float, maxseg_amp: float, *, MAXSEG_default=5
+    ) -> float:
         """
         Computes the number of segments per arc degrees in
         function of the elementsize of the region
@@ -68,34 +107,33 @@
             begin = self.get_begin()
             end = self.get_end()
 
-            if abs(angle) == 180:
-                l_arc = pi * abs(begin - end) / 2
-            elif abs(angle) == 90:
-                l_arc = pi / 2 * abs(begin - end) / sqrt(2)
+            if np.abs(angle) == 180:
+                l_arc = np.pi * np.abs(begin - end) / 2
+            elif np.abs(angle) == 90:
+                l_arc = np.pi / 2 * np.abs(begin - end) / np.sqrt(2)
             else:
-                l_arc = abs((begin - end) / (2 * sin(angle / 2 * pi / 180))) * abs(
-                    angle * pi / 180
-                )
+                l_arc = np.abs(
+                    (begin - end) / (2 * np.sin(angle / 2 * np.pi / 180))
+                ) * np.abs(angle * np.pi / 180)
 
             n_seg = l_arc / elementsize
 
-            maxseg = abs(min(MAXSEG_default, abs(angle / n_seg * maxseg_amp)))
+            maxseg = np.abs(min(MAXSEG_default, np.abs(angle / n_seg * maxseg_amp)))
 
         return maxseg
-    from numpy import abs, exp
 
-
+    # Inlined from Methods.Geometry.Arc.draw_FEMM
     def draw_FEMM(
         self,
-        femm,
+        femm: femm_pyleecan,
         nodeprop=None,
         maxseg=None,
         element_size=None,
         propname=None,
-        hide=False,
+        hide: bool = False,
         group=None,
-        is_draw=True,
-    ):
+        is_draw: bool = True,
+    ) -> None:
         """Draw the Arc object in FEMM and assign the property
 
         Parameters
@@ -138,24 +176,24 @@
 
         if is_draw:
             # Adding nodes
-            femm.mi_addnode(X1, Y1)
-            femm.mi_addnode(X3, Y3)
+            femm.handler.mi_addnode(X1, Y1)
+            femm.handler.mi_addnode(X3, Y3)
 
-        femm.mi_selectnode(X1, Y1)
-        femm.mi_setnodeprop(nodeprop, group)
-        femm.mi_clearselected()
+        femm.handler.mi_selectnode(X1, Y1)
+        femm.handler.mi_setnodeprop(nodeprop, group)
+        femm.handler.mi_clearselected()
 
-        femm.mi_selectnode(X3, Y3)
-        femm.mi_setnodeprop(nodeprop, group)
-        femm.mi_clearselected()
+        femm.handler.mi_selectnode(X3, Y3)
+        femm.handler.mi_setnodeprop(nodeprop, group)
+        femm.handler.mi_clearselected()
 
-        if abs(angle) > 180:
+        if np.abs(angle) > 180:
             if is_draw:
-                femm.mi_addnode(X2, Y2)
+                femm.handler.mi_addnode(X2, Y2)
 
-            femm.mi_selectnode(X2, Y2)
-            femm.mi_setnodeprop(nodeprop, group)
-            femm.mi_clearselected()
+            femm.handler.mi_selectnode(X2, Y2)
+            femm.handler.mi_setnodeprop(nodeprop, group)
+            femm.handler.mi_clearselected()
 
         # invert the nodes
         if angle < 0:
@@ -164,32 +202,27 @@
 
         if is_draw:
             if angle > 180:
-                femm.mi_addarc(X1, Y1, X2, Y2, angle / 2, 2)
-                femm.mi_addarc(X2, Y2, X3, Y3, angle / 2, 2)
+                femm.handler.mi_addarc(X1, Y1, X2, Y2, angle / 2, 2)
+                femm.handler.mi_addarc(X2, Y2, X3, Y3, angle / 2, 2)
             else:
-                femm.mi_addarc(X1, Y1, X3, Y3, angle, 2)
+                femm.handler.mi_addarc(X1, Y1, X3, Y3, angle, 2)
 
         # Set Arc properties
         if angle > 180:
             cent = self.get_center()
-            mid1 = cent + (mid - cent) * exp(1j * angle / 4)
-            mid2 = cent + (mid - cent) * exp(-1j * angle / 4)
-            femm.mi_selectarcsegment(mid1.real, mid1.imag)
-            femm.mi_selectarcsegment(mid2.real, mid1.imag)
+            mid1 = cent + (mid - cent) * np.exp(1j * angle / 4)
+            mid2 = cent + (mid - cent) * np.exp(-1j * angle / 4)
+            femm.handler.mi_selectarcsegment(mid1.real, mid1.imag)
+            femm.handler.mi_selectarcsegment(mid2.real, mid1.imag)
         else:
-            femm.mi_selectarcsegment(X2, Y2)
+            femm.handler.mi_selectarcsegment(X2, Y2)
 
         maxseg = self.comp_maxseg(element_size, maxseg)
-        femm.mi_setarcsegmentprop(maxseg, propname, hide, group)
-        femm.mi_clearselected()
-    # -*- coding: utf-8 -*-
+        femm.handler.mi_setarcsegmentprop(maxseg, propname, hide, group)
+        femm.handler.mi_clearselected()
 
-    from numpy import exp, pi, angle, abs as np_abs
-
-    from ....Functions.Geometry.inter_line_circle import inter_line_circle
-
-
-    def intersect_line(self, Z1, Z2):
+    # Inlined from Methods.Geometry.Arc.intersect_line
+    def intersect_line(self, Z1, Z2) -> list:
         """Return a list (0, 1 or 2 complex) of coordinates of the
         intersection of the arc with a line defined by two complex
 
@@ -216,32 +249,29 @@
         # Order the intersection points (begin=>intersect1=>intersection2=>end)
         if len(Zlist) == 2:
             begin = self.get_begin()
-            if np_abs(Zlist[0] - begin) < 1e-6:
+            if np.abs(Zlist[0] - begin) < 1e-6:
                 # First point is begin
                 return Zlist
-            if np_abs(Zlist[1] - begin) < 1e-6:
+            if np.abs(Zlist[1] - begin) < 1e-6:
                 # Second point is begin
                 return Zlist[::-1]
 
             # Go to the coordinate system Zc as center, begin on X > 0 axis
-            Z1 = (Zlist[0] - Zc) * exp(-1j * angle(begin - Zc))
-            Z2 = (Zlist[1] - Zc) * exp(-1j * angle(begin - Zc))
+            Z1 = (Zlist[0] - Zc) * np.exp(-1j * np.angle(begin - Zc))
+            Z2 = (Zlist[1] - Zc) * np.exp(-1j * np.angle(begin - Zc))
 
             alpha = self.get_angle()
-            A1 = angle(Z1) % (2 * pi)
-            A2 = angle(Z2) % (2 * pi)
+            A1 = np.angle(Z1) % (2 * np.pi)
+            A2 = np.angle(Z2) % (2 * np.pi)
             # Check if Zlist needs to be reversed
             if alpha > 0 and A1 > A2:
                 return Zlist[::-1]
             if alpha < 0 and A2 > A1:
                 return Zlist[::-1]
         return Zlist
-    from ....Functions.Geometry.inter_circle_circle import inter_circle_circle
 
-    # import matplotlib.pyplot as plt
-
-
-    def intersect_obj(self, other, is_on_line=True):
+    # Inlined from Methods.Geometry.Arc.intersect_obj
+    def intersect_obj(self, other: Line, is_on_line: bool = True) -> list:
         """Find the intersection points between this line
         and another line object
 
@@ -261,11 +291,12 @@
         """
 
         if other.is_arc():
+            other_arc = cast("Arc", other)
             inter_list = inter_circle_circle(
                 Zc1=self.get_center(),
-                Zc2=other.get_center(),
+                Zc2=other_arc.get_center(),
                 R1=abs(self.comp_radius()),
-                R2=abs(other.comp_radius()),
+                R2=abs(other_arc.comp_radius()),
             )
         else:
             inter_list = self.intersect_line(Z1=other.get_begin(), Z2=other.get_end())
@@ -284,13 +315,15 @@
         # plt.show()
 
         # Keep only points on both lines
-        Z_list = list()
+        Z_list = []
         for Z in inter_list:
             if self.is_on_line(Z) and other.is_on_line(Z):
                 Z_list.append(Z)
 
         return Z_list
-    def is_arc(self):
+
+    # Inlined from Methods.Geometry.Arc.is_arc
+    def is_arc(self) -> bool:
         """Check if the line is an Arc
 
         Parameters
@@ -305,12 +338,9 @@
         """
 
         return True
-    # -*- coding: utf-8 -*-
 
-    from numpy import exp, pi, angle, abs as np_abs
-
-
-    def is_on_line(self, Z):
+    # Inlined from Methods.Geometry.Arc.is_on_line
+    def is_on_line(self, Z: complex) -> bool:
         """Check is a point defined by its complex coordinate is on the arc
 
         Parameters
@@ -330,24 +360,24 @@
         R = self.comp_radius()
 
         # Check if on the circle
-        if abs(np_abs(Z - Zc) - R) > 1e-6:
+        if abs(np.abs(Z - Zc) - R) > 1e-6:
             return False
 
         # Check if point is begin or end
         begin = self.get_begin()
         end = self.get_end()
-        if np_abs(Z - begin) < 1e-6:
+        if np.abs(Z - begin) < 1e-6:
             return True
-        if np_abs(Z - end) < 1e-6:
+        if np.abs(Z - end) < 1e-6:
             return True
 
         # Go to the coordinate system Zc as center, begin on X > 0 axis
-        Ze = (end - Zc) * exp(-1j * angle(begin - Zc))
-        Z = (Z - Zc) * exp(-1j * angle(begin - Zc))
+        Ze = (end - Zc) * np.exp(-1j * np.angle(begin - Zc))
+        Z = (Z - Zc) * np.exp(-1j * np.angle(begin - Zc))
 
         alpha = self.get_angle()
-        Ae = angle(Ze) % (2 * pi)
-        Az = angle(Z) % (2 * pi)
+        Ae = np.angle(Ze) % (2 * np.pi)
+        Az = np.angle(Z) % (2 * np.pi)
         if alpha > 0:  # Trigo direction
             if Ae > Az:
                 return True
@@ -356,22 +386,19 @@
         if Az > Ae:
             return True
         return False
-    from numpy import array
-    from ....Functions.init_fig import init_fig
-    from ....Functions.Plot import TEXT_BOX
 
-
+    # Inlined from Methods.Geometry.Arc.plot
     def plot(
         self,
-        fig=None,
-        ax=None,
-        linestyle="solid",
-        linewidth=1,
-        color="black",
-        label=None,
-        offset_label=0,
-        fontsize=12,
-    ):
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        linestyle: str = "solid",
+        linewidth: int = 1,
+        color: str = "black",
+        label: str | None = None,
+        offset_label: complex = 0,
+        fontsize: int = 12,
+    ) -> tuple[Figure, Axes]:
         """Plot the Arc
 
         Parameters
@@ -409,7 +436,11 @@
         # Plot the line
         points = self.discretize(nb_point=10000)
         ax.plot(
-            points.real, points.imag, linestyle=linestyle, linewidth=linewidth, color=color
+            points.real,
+            points.imag,
+            linestyle=linestyle,
+            linewidth=linewidth,
+            color=color,
         )
 
         # Add the label (if needed)
@@ -424,15 +455,17 @@
             )
 
         return fig, ax
-    from numpy import exp, angle, abs as np_abs
 
-    from ....Classes.Segment import Segment
-    from ....definitions import PACKAGE_NAME
-
-    DELTA = 1e-7  # To remove computing/DXF noise
-
-
-    def split_line(self, Z1, Z2, is_join=False, prop_dict_join=None):
+    # Inlined from Methods.Geometry.Arc.split_line
+    def split_line(
+        self,
+        Z1: complex,
+        Z2: complex,
+        is_join: bool = False,
+        prop_dict_join: dict | None = None,
+        *,
+        DELTA=1e-07,
+    ):
         """Cut the Arc according to a line defined by two complex
         "Above" is in the coordinate system with Z1 in 0 and Z2 on the X>0 axis
 
@@ -455,15 +488,14 @@
             Both part of the arc
         """
 
-        # Dynamic import of Arc1 to prevent import loop from code generator
-        module = __import__(PACKAGE_NAME + ".Classes.Arc1", fromlist=["Arc1"])
-        Arc1 = getattr(module, "Arc1")
+        # Local import: avoids circular imports
+        from pyleecan.geometry.arc1 import Arc1
 
         # Get the intersection point
         Z_int = self.intersect_line(Z1, Z2)
         # Begin and end point in the line coordonate system
-        Zb = (self.get_begin() - Z1) * exp(-1j * angle(Z2 - Z1))
-        Ze = (self.get_end() - Z1) * exp(-1j * angle(Z2 - Z1))
+        Zb = (self.get_begin() - Z1) * np.exp(-1j * np.angle(Z2 - Z1))
+        Ze = (self.get_end() - Z1) * np.exp(-1j * np.angle(Z2 - Z1))
         # Center of the arc (for later check)
         Zc = self.get_center()
 
@@ -489,8 +521,8 @@
             )
             # Fix radius if needed
             if (
-                np_abs(line1.begin - line1.end) > 1e-6  # Avoid error for center
-                and np_abs(line1.get_center() - Zc) > 1e-6
+                np.abs(line1.begin - line1.end) > 1e-6  # Avoid error for center
+                and np.abs(line1.get_center() - Zc) > 1e-6
             ):
                 line1.radius = -1 * line1.radius
             # Intersection => End
@@ -502,8 +534,8 @@
             )
             # Fix radius if needed
             if (
-                np_abs(line2.begin - line2.end) > 1e-6
-                and np_abs(line2.get_center() - Zc) > 1e-6  # Avoid error for center
+                np.abs(line2.begin - line2.end) > 1e-6
+                and np.abs(line2.get_center() - Zc) > 1e-6  # Avoid error for center
             ):
                 line2.radius = -1 * line2.radius
 
@@ -549,8 +581,8 @@
             )
             # Fix radius if needed
             if (
-                np_abs(line1.begin - line1.end) > 1e-6  # Avoid error for center
-                and np_abs(line1.get_center() - Zc) > 1e-6
+                np.abs(line1.begin - line1.end) > 1e-6  # Avoid error for center
+                and np.abs(line1.get_center() - Zc) > 1e-6
             ):
                 line1.radius = -1 * line1.radius
             # Intersection 1 => Intersection 2
@@ -562,8 +594,8 @@
             )
             # Fix radius if needed
             if (
-                np_abs(line2.begin - line2.end) > 1e-6  # Avoid error for center
-                and np_abs(line2.get_center() - Zc) > 1e-6
+                np.abs(line2.begin - line2.end) > 1e-6  # Avoid error for center
+                and np.abs(line2.get_center() - Zc) > 1e-6
             ):
                 line2.radius = -1 * line2.radius
             # Intersection 2 => End
@@ -575,8 +607,8 @@
             )
             # Fix radius if needed
             if (
-                np_abs(line3.begin - line3.end) > 1e-6  # Avoid error for center
-                and np_abs(line3.get_center() - Zc) > 1e-6
+                np.abs(line3.begin - line3.end) > 1e-6  # Avoid error for center
+                and np.abs(line3.get_center() - Zc) > 1e-6
             ):
                 line3.radius = -1 * line3.radius
             # Line Intersection 1 => Intersection 2 for join
@@ -587,17 +619,17 @@
                 line_list = [line1, seg_join, line3]
             else:
                 line_list = [line1, line3]
-            if np_abs(Z_int[0] - self.get_begin()) < DELTA:  # Begin==Int1
+            if np.abs(Z_int[0] - self.get_begin()) < DELTA:  # Begin==Int1
                 line_list.pop(0)
-            if np_abs(Z_int[1] - self.get_end()) < DELTA:
+            if np.abs(Z_int[1] - self.get_end()) < DELTA:
                 line_list.pop(-1)
 
             # If the intersetion points are begin and end
             if (
-                np_abs(Z_int[0] - self.get_begin()) < DELTA
-                and np_abs(Z_int[1] - self.get_end()) < DELTA
+                np.abs(Z_int[0] - self.get_begin()) < DELTA
+                and np.abs(Z_int[1] - self.get_end()) < DELTA
             ):
-                Zm = (self.get_middle() - Z1) * exp(-1j * angle(Z2 - Z1))
+                Zm = (self.get_middle() - Z1) * np.exp(-1j * np.angle(Z2 - Z1))
                 # begin and end are on the line => Zm.imag != 0
                 if Zm.imag > 0:
                     return [line4], []

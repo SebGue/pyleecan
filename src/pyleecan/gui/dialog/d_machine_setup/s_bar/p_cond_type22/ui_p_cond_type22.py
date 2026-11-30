@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to PCondType22.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -39,8 +37,8 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import QApplication, QSizePolicy, QVBoxLayout, QWidget
 
-from ......GUI.Dialog.DMachineSetup.SBar.WBarOut.WBarOut import WBarOut
-from ......GUI.Dialog.DMatLib.WMatSelect.WMatSelectV import WMatSelectV
+from pyleecan.gui.dialog.d_machine_setup.s_bar.w_bar_out.w_bar_out import WBarOut
+from pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select_v import WMatSelectV
 
 
 class Ui_PCondType22(object):

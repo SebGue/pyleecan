@@ -1,20 +1,20 @@
-# -*- coding: utf-8 -*-
-"""File generated according to DBore/gen_list.json
-WARNING! All changes made in this file will be lost!
+"""Limits and help texts of the widgets of gen_list.json.
+
+Edited by hand, until the widgets read ClassInfo (Phase 2 Step 6).
 """
-from pyleecan.GUI.Dialog.DMachineSetup.DBore.Ui_DBore import Ui_DBore
+from pyleecan.gui.dialog.d_machine_setup.d_bore.ui_d_bore import Ui_DBore
 
 
 class Gen_DBore(Ui_DBore):
     def setupUi(self, DBore):
-        """Abstract class to update the widget according to the csv doc"""
+        """Set the widget limits and help texts (class information)"""
         Ui_DBore.setupUi(self, DBore)
         # Setup of in_alpha
-        txt = self.tr("""Angular offset for the bore shape""")
+        txt = self.tr('Angular offset for the bore shape')
         self.in_alpha.setWhatsThis(txt)
         self.in_alpha.setToolTip(txt)
 
         # Setup of lf_alpha
-        txt = self.tr("""Angular offset for the bore shape""")
+        txt = self.tr('Angular offset for the bore shape')
         self.lf_alpha.setWhatsThis(txt)
         self.lf_alpha.setToolTip(txt)

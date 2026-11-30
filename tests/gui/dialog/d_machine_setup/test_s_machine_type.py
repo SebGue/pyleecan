@@ -8,18 +8,18 @@ from PySide6 import QtWidgets
 from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 
-from pyleecan.Classes.HoleM50 import HoleM50
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.Classes.LamSlotMag import LamSlotMag
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.LamSquirrelCage import LamSquirrelCage
-from pyleecan.Classes.MachineDFIM import MachineDFIM
-from pyleecan.Classes.MachineIPMSM import MachineIPMSM
-from pyleecan.Classes.MachineSCIM import MachineSCIM
-from pyleecan.Classes.MachineSIPMSM import MachineSIPMSM
-from pyleecan.Classes.MachineSyRM import MachineSyRM
-from pyleecan.Classes.MachineWRSM import MachineWRSM
-from pyleecan.GUI.Dialog.DMachineSetup.SMachineType.SMachineType import SMachineType
+from pyleecan.slot.hole_m50 import HoleM50
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.machine.machine_dfim import MachineDFIM
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.machine_scim import MachineSCIM
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.machine.machine_syrm import MachineSyRM
+from pyleecan.machine.machine_wrsm import MachineWRSM
+from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import SMachineType
 
 
 class TestSMachineType(object):
@@ -222,6 +222,8 @@ class TestSMachineType(object):
         # Clear the field before writing the new value
         self.widget.si_p.clear()
         value = int(uniform(3, 100))
+        if value == self.widget.si_p.value():  # valueChanged on change only
+            value += 1
         self.widget.si_p.setValue(value)
 
         assert self.test_obj.stator.winding.p == value
@@ -243,6 +245,8 @@ class TestSMachineType(object):
         # Clear the field before writing the new value
         self.widget.si_p.clear()
         value = int(uniform(3, 100))
+        if value == self.widget.si_p.value():  # valueChanged on change only
+            value += 1
         self.widget.si_p.setValue(value)
 
         assert self.test_obj.stator.winding.p == value
@@ -265,6 +269,8 @@ class TestSMachineType(object):
         # Clear the field before writing the new value
         self.widget.si_p.clear()
         value = int(uniform(3, 100))
+        if value == self.widget.si_p.value():  # valueChanged on change only
+            value += 1
         self.widget.si_p.setValue(value)
 
         assert self.test_obj.stator.winding.p == value
@@ -289,6 +295,8 @@ class TestSMachineType(object):
         # Clear the field before writing the new value
         self.widget.si_p.clear()
         value = int(uniform(3, 100))
+        if value == self.widget.si_p.value():  # valueChanged on change only
+            value += 1
         self.widget.si_p.setValue(value)
         assert self.test_obj.stator.winding.p == value
         assert self.test_obj.rotor.hole[0].Zh == 2 * value
@@ -311,6 +319,8 @@ class TestSMachineType(object):
         # Clear the field before writing the new value
         self.widget.si_p.clear()
         value = int(uniform(3, 100))
+        if value == self.widget.si_p.value():  # valueChanged on change only
+            value += 1
         self.widget.si_p.setValue(value)
 
         assert self.test_obj.stator.winding.p == value
@@ -335,6 +345,8 @@ class TestSMachineType(object):
         # Clear the field before writing the new value
         self.widget.si_p.clear()
         value = int(uniform(3, 100))
+        if value == self.widget.si_p.value():  # valueChanged on change only
+            value += 1
         self.widget.si_p.setValue(value)
 
         assert self.widget.machine.stator.winding.p == value
@@ -353,6 +365,8 @@ class TestSMachineType(object):
         # Clear the field before writing the new value
         self.widget.si_p.clear()
         value = int(uniform(3, 100))
+        if value == self.widget.si_p.value():  # valueChanged on change only
+            value += 1
         self.widget.si_p.setValue(value)
 
         assert self.widget.machine.stator.winding.p == value

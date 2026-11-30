@@ -1,10 +1,81 @@
-    # -*- coding: utf-8 -*-
-    from ....Functions.labels import WIND_LAB, BAR_LAB
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/LamSquirrelCage.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Classes.LamSlotWind import LamSlotWind
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import Patch, Rectangle, Wedge
+from pydantic import Field
+
+from pyleecan._core.errors import SCC_NotARotor, SCC_WrongCond
+from pyleecan.definitions import config_dict
+from pyleecan.geometry.segment import Segment
+from pyleecan.machine.cond_type21 import CondType21
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.material.material import Material
+from pyleecan.slot.slot_w22 import SlotW22
+from pyleecan.utils.init_fig import init_fig
+from pyleecan.utils.labels import BAR_LAB, WIND_LAB
+from pyleecan.utils.plot import (
+    ARROW_COLOR,
+    ARROW_WIDTH,
+    MAIN_LINE_COLOR,
+    MAIN_LINE_STYLE,
+    MAIN_LINE_WIDTH,
+    SC_FONT_SIZE,
+    plot_quote,
+)
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.machine.machine import Machine
 
 
-    def build_geometry(self, sym=1, alpha=0, delta=0, is_circular_radius=False):
+class LamSquirrelCage(LamSlotWind):
+    """squirrel cages lamination
+
+    Attributes
+    ----------
+    Hscr : float
+        short circuit ring section radial height [m]
+        Unit: m; Default: 0.03; Minimum: 0
+    Lscr : float
+        short circuit ring section axial length
+        Unit: m; Default: 0.015; Minimum: 0
+    ring_mat : Material or None
+        Material of the Rotor short circuit ring
+        Default: Material()
+    """
+
+    SCR_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["SCR_COLOR"]
+    MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
+    BAR_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["BAR_COLOR"]
+
+    Hscr: float = Field(default=0.03, ge=0, json_schema_extra={"unit": "m"})
+    """short circuit ring section radial height [m]"""
+    Lscr: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
+    """short circuit ring section axial length"""
+    ring_mat: Material = Field(default_factory=lambda: Material())
+    """Material of the Rotor short circuit ring"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.LamSquirrelCage.build_geometry
+    def build_geometry(
+        self,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_circular_radius: bool = False,
+        machine: Machine | None = None,
+    ) -> list:
         """Build geometry of the LamSquirrelCage
 
         Parameters
@@ -19,6 +90,8 @@
             Complex value for translation
         is_circular_radius : bool
             True to add surfaces to "close" the Lamination radii
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -27,7 +100,12 @@
 
         """
         surf_list = LamSlotWind.build_geometry(
-            self, sym=sym, is_circular_radius=is_circular_radius, alpha=alpha, delta=delta
+            self,
+            sym=sym,
+            is_circular_radius=is_circular_radius,
+            alpha=alpha,
+            delta=delta,
+            machine=machine,
         )
 
         # Adapt the label
@@ -36,14 +114,9 @@
                 surf.label = surf.label.replace(WIND_LAB, BAR_LAB)
 
         return surf_list
-    # -*- coding: utf-8 -*-
 
-    from ....Classes.CondType21 import CondType21
-    from ....Classes.LamSlotWind import LamSlotWind
-    from ....Methods.Machine.LamSquirrelCage import *
-
-
-    def check(self):
+    # Inlined from Methods.Machine.LamSquirrelCage.check
+    def check(self) -> None:
         """Check that the Lamination object is correct
 
         Parameters
@@ -66,11 +139,13 @@
         LamSlotWind.check(self)
 
         if self.is_stator:
-            raise SCC_NotARotor("A LamSquirrelCage Lamination can't be " "a stator")
+            raise SCC_NotARotor("A LamSquirrelCage Lamination can't be a stator")
 
         if not isinstance(self.winding.conductor, CondType21):
-            raise SCC_WrongCond("A LamSquirrelCage's conductor must be " "a type 2_1")
-    def comp_angle_d_axis(self):
+            raise SCC_WrongCond("A LamSquirrelCage's conductor must be a type 2_1")
+
+    # Inlined from Methods.Machine.LamSquirrelCage.comp_angle_d_axis
+    def comp_angle_d_axis(self, machine: Machine | None = None) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
 
@@ -78,6 +153,8 @@
         ----------
         self : LamSquirrelCage
             A LamSquirrelCage object
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -86,12 +163,9 @@
         """
 
         return 0
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-
-
-    def comp_length_ring(self):
+    # Inlined from Methods.Machine.LamSquirrelCage.comp_length_ring
+    def comp_length_ring(self) -> float:
         """Computation of the squirrel cage end-ring average perimeter (circumferential length)
 
         Parameters
@@ -107,15 +181,12 @@
         """
 
         # calculation of the average radius of the center of the end-ring (distance to z-axis of the electrical machine)
-        Rmw = self.slot.comp_radius_mid_active()
+        Rmw = self.slot.comp_radius_mid_active(lam=self)
 
-        return 2 * pi * Rmw
-    # -*- coding: utf-8 -*-
+        return 2 * np.pi * Rmw
 
-    from ....Classes.LamSlot import LamSlot
-
-
-    def comp_masses(self):
+    # Inlined from Methods.Machine.LamSquirrelCage.comp_masses
+    def comp_masses(self) -> dict:
         """Compute the Lamination masses
 
         Parameters
@@ -177,10 +248,9 @@
         M_dict["Mring"] = Mring
 
         return M_dict
-    # -*- coding: utf-8 -*-
 
-
-    def comp_number_phase_eq(self):
+    # Inlined from Methods.Machine.LamSquirrelCage.comp_number_phase_eq
+    def comp_number_phase_eq(self) -> float:
         """Compute the equivalent number of phase
 
         Parameters
@@ -195,10 +265,9 @@
         """
 
         return self.slot.Zs / float(self.winding.p)
-    from ....Functions.load import import_class
 
-
-    def comp_periodicity_spatial(self):
+    # Inlined from Methods.Machine.LamSquirrelCage.comp_periodicity_spatial
+    def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination
 
         Parameters
@@ -214,16 +283,15 @@
             True if an spatial anti-periodicity is possible after the periodicities
         """
 
-        # Reuse method from Lamination instead of LamSlotWind since winding periodicity is given by lamination periodicity
-        Lamination = import_class("pyleecan.Classes", "Lamination")
+        # Local import: avoids circular imports
+        from pyleecan.machine.lamination import Lamination
 
         per_a, is_antiper_a = Lamination.comp_periodicity_spatial(self)
 
         return per_a, is_antiper_a
-    from numpy import pi, sin
 
-
-    def comp_resistance_wind(self, T=20):
+    # Inlined from Methods.Machine.LamSquirrelCage.comp_resistance_wind
+    def comp_resistance_wind(self, T: float = 20) -> float:
         """Computation of the equivalent rotor resistance per phase of a cage winding with 'qs' number of phases
 
         Parameters
@@ -259,13 +327,12 @@
         Rrod = rho * lrod / Srod
 
         # average physical resistance per rotor bar (not yet transfered on stator side, per stator phase)
-        Rtot = Rrod + Rring / Zr / (2 * sin(pi * P / Zr) ** 2)
+        Rtot = Rrod + Rring / Zr / (2 * np.sin(np.pi * P / Zr) ** 2)
 
         return Rtot
-    # -*- coding: utf-8 -*-
 
-
-    def comp_surface_ring(self):
+    # Inlined from Methods.Machine.LamSquirrelCage.comp_surface_ring
+    def comp_surface_ring(self) -> float:
         """Computation of the ring cross-section surface area
 
         Parameters
@@ -283,7 +350,9 @@
         Lscr = self.Lscr
 
         return Lscr * Hscr
-    def get_name_phase(self):
+
+    # Inlined from Methods.Machine.LamSquirrelCage.get_name_phase
+    def get_name_phase(self) -> list:
         """Return the name of the winding phases
 
         Parameters
@@ -298,36 +367,30 @@
 
         """
         if (
-            not hasattr(self, "winding")
-            or self.winding is None
+            not hasattr(self, "winding") or self.winding is None
             # or self.winding.conductor is None
         ):
-            return list()
+            return []
         qs = 3 if self.winding.qs is None else self.winding.qs
 
         return ["Bar " + str(ii + 1) for ii in range(qs)]
-    from matplotlib.patches import Patch, Wedge
-    from ....Classes.LamSlotWind import LamSlotWind
-    from ....Functions.init_fig import init_fig
-    from ....definitions import config_dict
 
-    SCR_COLOR = config_dict["PLOT"]["COLOR_DICT"]["SCR_COLOR"]
-
-
+    # Inlined from Methods.Machine.LamSquirrelCage.plot
     def plot(
         self,
-        fig=None,
-        ax=None,
-        is_lam_only=False,
-        sym=1,
-        alpha=0,
-        delta=0,
-        is_edge_only=False,
-        edgecolor=None,
-        is_add_arrow=False,
-        is_show_fig=True,
-        is_winding_connection=False,
-    ):
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        is_lam_only: bool = False,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_edge_only: bool = False,
+        edgecolor: str | None = None,
+        is_add_arrow: bool = False,
+        is_show_fig: bool = True,
+        is_winding_connection: bool = False,
+        machine: Machine | None = None,
+    ) -> tuple[Figure, Axes]:
         """Plot the Lamination in a matplotlib fig
 
         Parameters
@@ -354,6 +417,8 @@
             To call show at the end of the method
         is_winding_connection : bool
             True to display winding connections (not used)
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -377,16 +442,17 @@
             delta=delta,
             is_edge_only=is_edge_only,
             is_show_fig=is_show_fig,
+            machine=machine,
         )
 
         # init figure again to get updated label_leg and patch_leg
         (fig, ax, patch_leg, label_leg) = init_fig(fig, ax=ax)
 
         # setup the patch of the short circuit ring if needed
-        patches = list()
+        patches = []
         if not is_lam_only:
             try:
-                Rmw = self.slot.comp_radius_mid_active()
+                Rmw = self.slot.comp_radius_mid_active(lam=self)
                 patches.append(
                     Wedge(
                         (0, 0),
@@ -394,7 +460,7 @@
                         0,
                         360 / sym,
                         width=self.Hscr,
-                        color=SCR_COLOR,
+                        color=self.SCR_COLOR,
                     )
                 )  # Full ring
             except:
@@ -419,49 +485,25 @@
             for patch in patches:
                 ax.add_patch(patch)
             if "Short Circuit Ring" not in label_leg:
-                patch_leg.append(Patch(color=SCR_COLOR))
+                patch_leg.append(Patch(color=self.SCR_COLOR))
                 label_leg.append("Short Circuit Ring")
 
             ax.legend(patch_leg, label_leg)
         if is_show_fig:
             fig.show()
         return fig, ax
-    import matplotlib.pyplot as plt
-    from numpy import pi, exp
 
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.SlotW22 import SlotW22
-    from ....Classes.Segment import Segment
-    from ....definitions import config_dict
-    from ....Functions.Plot import (
-        ARROW_COLOR,
-        ARROW_WIDTH,
-        MAIN_LINE_COLOR,
-        MAIN_LINE_STYLE,
-        MAIN_LINE_WIDTH,
-        P_FONT_SIZE,
-        SC_FONT_SIZE,
-        SC_LINE_COLOR,
-        SC_LINE_STYLE,
-        SC_LINE_WIDTH,
-        TEXT_BOX,
-        plot_quote,
-    )
-    from ....Methods import ParentMissingError
-
-    MAGNET_COLOR = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
-
-
+    # Inlined from Methods.Machine.LamSquirrelCage.plot_schematics_scr
     def plot_schematics_scr(
         self,
-        is_default=False,
-        is_add_schematics=True,
-        is_add_main_line=True,
-        save_path=None,
-        is_show_fig=True,
-        fig=None,
-        ax=None,
-    ):
+        is_default: bool = False,
+        is_add_schematics: bool = True,
+        is_add_main_line: bool = True,
+        save_path: str | None = None,
+        is_show_fig: bool = True,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+    ) -> tuple[Figure, Axes]:
         """Plot the schematics of the short circuit ring
 
         Parameters
@@ -504,7 +546,7 @@
             )
             lam.slot = SlotW22(Zs=12, H0=0.02, H2=0.05)
             lam.winding.Lewout = 0.1
-            lam.plot_schematics_scr(
+            return lam.plot_schematics_scr(
                 is_default=False,
                 is_add_schematics=is_add_schematics,
                 is_add_main_line=is_add_main_line,
@@ -517,8 +559,8 @@
             # Getting the main plot
             fig, ax = self.plot_side(is_show_fig=False, fig=fig, ax=ax)
             Lt = self.comp_length()
-            Hs = self.slot.comp_height()
-            Ha = self.slot.comp_height_active()
+            Hs = self.slot.comp_height(lam=self)
+            Ha = self.slot.comp_height_active(lam=self)
             Ho = Hs - Ha
             Le = self.winding.Lewout
             Lscr = self.Lscr
@@ -527,7 +569,9 @@
             # Adding schematics
             if is_add_schematics:
                 # Rext
-                line = Segment(Lt / 2 - Lt / 5, Lt / 2 - Lt / 5 + 1j * self.Rext)
+                line = Segment(
+                    begin=Lt / 2 - Lt / 5, end=Lt / 2 - Lt / 5 + 1j * self.Rext
+                )
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -569,7 +613,7 @@
                     label="Lscr",
                 )
                 # Hscr
-                line = Segment(ZL2, ZL2 - 1j * Hscr)
+                line = Segment(begin=ZL2, end=ZL2 - 1j * Hscr)
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -583,7 +627,7 @@
 
             if is_add_main_line:
                 # Ox axis
-                line = Segment(0, Lt + Le + Lscr)
+                line = Segment(begin=0, end=Lt + Le + Lscr)
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -592,7 +636,7 @@
                     linewidth=MAIN_LINE_WIDTH,
                 )
                 # Hscr lines
-                line = Segment(ZL1 - 1j * Hscr, ZL2 - 1j * Hscr)
+                line = Segment(begin=ZL1 - 1j * Hscr, end=ZL2 - 1j * Hscr)
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -600,7 +644,9 @@
                     linestyle=MAIN_LINE_STYLE,
                     linewidth=MAIN_LINE_WIDTH,
                 )
-                line = Segment(ZL1.conjugate() + 1j * Hscr, ZL2.conjugate() + 1j * Hscr)
+                line = Segment(
+                    begin=ZL1.conjugate() + 1j * Hscr, end=ZL2.conjugate() + 1j * Hscr
+                )
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -627,18 +673,15 @@
             if is_show_fig:
                 fig.show()
             return fig, ax
-    from matplotlib.patches import Rectangle, Patch
-    import matplotlib.pyplot as plt
-    from ....Functions.init_fig import init_fig
-    from ....definitions import config_dict
 
-    ROTOR_COLOR = config_dict["PLOT"]["COLOR_DICT"]["ROTOR_COLOR"]
-    STATOR_COLOR = config_dict["PLOT"]["COLOR_DICT"]["STATOR_COLOR"]
-    BAR_COLOR = config_dict["PLOT"]["COLOR_DICT"]["BAR_COLOR"]
-    SCR_COLOR = config_dict["PLOT"]["COLOR_DICT"]["SCR_COLOR"]
-
-
-    def plot_side(self, fig=None, ax=None, is_show_fig=True, save_path=None):
+    # Inlined from Methods.Machine.LamSquirrelCage.plot_side
+    def plot_side(
+        self,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        is_show_fig: bool = True,
+        save_path: str | None = None,
+    ) -> tuple[Figure, Axes]:
         """Plot the side view of the Lamination in a matplotlib fig
         (Z axis left to right)
 
@@ -666,16 +709,16 @@
         # Lamination and ventilation ducts patches
         (fig, ax, patch_leg, label_leg) = init_fig(fig=fig, ax=ax)
 
-        patches = list()  # List of patches to draw the lamination
+        patches = []  # List of patches to draw the lamination
         if self.is_stator:
-            lam_color = STATOR_COLOR
+            lam_color = self.STATOR_COLOR
         else:
-            lam_color = ROTOR_COLOR
+            lam_color = self.ROTOR_COLOR
 
         # Comp all dimensions
         Lt = self.comp_length()
-        Hs = self.slot.comp_height()
-        Ha = self.slot.comp_height_active()
+        Hs = self.slot.comp_height(lam=self)
+        Ha = self.slot.comp_height_active(lam=self)
         Ho = Hs - Ha
         Le = self.winding.Lewout
         Lscr = self.Lscr
@@ -729,7 +772,7 @@
                 xy=(ZBarTopR.real, ZBarTopR.imag),
                 width=Le,
                 height=Ha,
-                color=BAR_COLOR,
+                color=self.BAR_COLOR,
             )
         )
         patches.append(  # Bot Right
@@ -737,7 +780,7 @@
                 xy=(ZBarBotR.real, ZBarBotR.imag),
                 width=Le,
                 height=Ha,
-                color=BAR_COLOR,
+                color=self.BAR_COLOR,
             )
         )
         patches.append(  # Top Left
@@ -745,7 +788,7 @@
                 xy=(ZBarTopL.real, ZBarTopL.imag),
                 width=Le,
                 height=Ha,
-                color=BAR_COLOR,
+                color=self.BAR_COLOR,
             )
         )
         patches.append(  # Bot Left
@@ -753,7 +796,7 @@
                 xy=(ZBarBotL.real, ZBarBotL.imag),
                 width=Le,
                 height=Ha,
-                color=BAR_COLOR,
+                color=self.BAR_COLOR,
             )
         )
         # Add short circuit ring rectangles
@@ -762,7 +805,7 @@
                 xy=(ZscrRight.real, ZscrRight.imag),
                 width=Lscr,
                 height=abs(2 * ZscrRight.imag),
-                color=SCR_COLOR,
+                color=self.SCR_COLOR,
             )
         )
         patches.append(
@@ -770,7 +813,7 @@
                 xy=(ZscrLeft.real, ZscrLeft.imag),
                 width=Lscr,
                 height=abs(2 * ZscrLeft.imag),
-                color=SCR_COLOR,
+                color=self.SCR_COLOR,
             )
         )
 
@@ -785,14 +828,14 @@
         ax.set_title("Squirrel Cage Rotor side view")
         # Set legend
         if self.is_stator:
-            patch_leg.append(Patch(color=STATOR_COLOR))
+            patch_leg.append(Patch(color=self.STATOR_COLOR))
             label_leg.append("Stator")
         elif not self.is_stator and "Rotor" not in label_leg:
-            patch_leg.append(Patch(color=ROTOR_COLOR))
+            patch_leg.append(Patch(color=self.ROTOR_COLOR))
             label_leg.append("Rotor")
-        patch_leg.append(Patch(color=BAR_COLOR))
+        patch_leg.append(Patch(color=self.BAR_COLOR))
         label_leg.append("Bar")
-        patch_leg.append(Patch(color=SCR_COLOR))
+        patch_leg.append(Patch(color=self.SCR_COLOR))
         label_leg.append("Short Circuit Ring")
         ax.legend(patch_leg, label_leg)
         if is_show_fig:

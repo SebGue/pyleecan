@@ -7,20 +7,20 @@ import json
 
 from multiprocessing import cpu_count
 
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.Classes.ForceMT import ForceMT
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.Output import Output
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.force.force_mt import ForceMT
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.output.output import Output
 
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D, dict_3D
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D, dict_3D
 
 from pyleecan.definitions import DATA_DIR
 
-from Tests import save_validation_path as save_path
+from tests._test_paths import save_validation_path as save_path
 
 
 @pytest.mark.long_5s
@@ -37,7 +37,7 @@ def test_AGSF_SynRM(nb_worker=int(cpu_count() / 2)):
     """
     # The aim of this validation test is to compute the torque as a function of Phi0
     # As (for now) there is no electrical model, we will compute the current for each Phi0 here
-    SynRM_001 = load(join(DATA_DIR, "Machine", "SynRM_001.json"))
+    SynRM_001 = load(join(DATA_DIR, "machine", "SynRM_001.json"))
     freq0 = 50  # supply frequency [Hz]
     qs = 3  # Number of phases
     p = 2  # Number of pole pairs

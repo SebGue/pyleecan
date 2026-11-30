@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to GuiOption.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -48,8 +46,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ....GUI.Tools.WPathSelector.WPathSelector import WPathSelector
-from pyleecan.GUI.Resources import pyleecan_rc
+from pyleecan.gui.tools.w_path_selector.w_path_selector import WPathSelector
+from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_GUIOption(object):

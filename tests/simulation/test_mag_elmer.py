@@ -4,16 +4,16 @@ from os.path import isdir, join
 import pytest
 from numpy import array, cos, linspace, ones, pi, sqrt, zeros
 
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagElmer import MagElmer
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Output import Output
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.SlotM10 import SlotM10
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_elmer import MagElmer
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.output.output import Output
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
-from Tests import save_plot_path
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
+from tests._test_paths import save_plot_path
 
 # Gather results in the same folder
 save_path = join(save_plot_path, "Elmer")
@@ -50,7 +50,7 @@ mesh_dict = {
 @pytest.mark.failed
 @pytest.mark.skip(reason="Test Failed: Need further investigation")
 def test_ipm_Elmer():
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     Toyota_Prius.stator.slot.H1 = 1e-3
     simu = Simu1(name="test_ipm_Elmer", machine=Toyota_Prius)
 
@@ -82,7 +82,7 @@ def test_ipm_Elmer():
     simu.input.angle = linspace(0, 2 * pi, num=2048, endpoint=False)
     I0 = 250
     felec = p * simu.input.OP.N0 / 60
-    rot_dir = simu.machine.stator.comp_mmf_dir()
+    rot_dir = simu.machine.stator.comp_mmf_dir(machine=simu.machine)
     Phi0 = 140 * pi / 180
     Ia = I0 * cos(2 * pi * felec * time + 0 * rot_dir * 2 * pi / 3 + Phi0)
     Ib = I0 * cos(2 * pi * felec * time + 1 * rot_dir * 2 * pi / 3 + Phi0)
@@ -106,7 +106,7 @@ def test_ipm_Elmer():
     simu.struct = None
     # Run simulation
     outp = Output(simu=simu)
-    simu.run()
+    simu.run(output=outp)
     # outp.mag.Tem.plot_2D_Data("time", **dict_2D)
     # outp.elec.get_Is().plot_2D_Data("time", "phase", **dict_2D)
     # outp.mag.Tem.plot_2D_Data("time[smallestperiod]", **dict_2D)
@@ -124,7 +124,7 @@ def test_ipm_Elmer():
 @pytest.mark.skip(reason="Test Failed: Need further investigation")
 def test_spm_Elmer():
     # Import the machine from a script
-    PMSM_A = load(join(DATA_DIR, "Machine", "SPMSM_001.json"))
+    PMSM_A = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
     PMSM_A.rotor.slot = SlotM10(W1=15e-3, H1=3e-3, H0=0.0, W0=15e-3, Zs=8)
     # PMSM_A.rotor.slot = SlotMFlat(H0=0.0, W0=15e-3, Zs=8)
     # PMSM_A.rotor.slot.magnet = [MagnetType10(W1=15e-3, H1=3e-3)]
@@ -146,7 +146,7 @@ def test_spm_Elmer():
     simu.input.angle = linspace(0, 2 * pi, num=2048, endpoint=False)
     I0 = 150
     felec = p * simu.input.OP.N0 / 60
-    rot_dir = simu.machine.stator.comp_mmf_dir()
+    rot_dir = simu.machine.stator.comp_mmf_dir(machine=simu.machine)
     Phi0 = 140 * pi / 180
     Ia = I0 * cos(2 * pi * felec * time + 0 * rot_dir * 2 * pi / 3 + Phi0)
     Ib = I0 * cos(2 * pi * felec * time + 1 * rot_dir * 2 * pi / 3 + Phi0)
@@ -170,7 +170,7 @@ def test_spm_Elmer():
     simu.struct = None
     # Run simulation
     outp = Output(simu=simu)
-    simu.run()
+    simu.run(output=outp)
     outp.mag.Tem.plot_2D_Data("time", **dict_2D)
     # outp.elec.get_Is().plot_2D_Data("time", "phase", **dict_2D)
     # outp.mag.Tem.plot_2D_Data("time[smallestperiod]", **dict_2D)

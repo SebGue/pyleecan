@@ -1,8 +1,8 @@
+import numpy as np
 from h5py import File, Group
-from numpy import bool_, bytes_, floating, integer, ndarray
 
 
-def load_hdf5(file_path):
+def load_hdf5(file_path: str) -> tuple[str, dict]:
     """
     Load pyleecan object from h5 file
 
@@ -26,7 +26,7 @@ def load_hdf5(file_path):
     return file_path, obj_dict
 
 
-def construct_dict_from_group(group):
+def construct_dict_from_group(group) -> dict:
     """
     construct_dict_from_group create a dictionary and extract datasets and groups from the group
 
@@ -54,13 +54,13 @@ def construct_dict_from_group(group):
                 value = dataset[()]
                 if "array_list" in dataset.attrs.keys():  # List saved as an array
                     value = value.tolist()
-                elif isinstance(value, bool_):  # bool
+                elif isinstance(value, np.bool_):  # bool
                     value = bool(value)
-                elif isinstance(value, integer):  # int
+                elif isinstance(value, np.integer):  # int
                     value = int(value)
-                elif isinstance(value, floating):  # float
+                elif isinstance(value, np.floating):  # float
                     value = float(value)
-                elif isinstance(value, (bytes_, bytes)):  # String
+                elif isinstance(value, (np.bytes_, bytes)):  # String
                     value = value.decode("ISO-8859-2")
                     # None is not available in H5 => we use a string
                     if value == "NoneValue":
@@ -84,17 +84,17 @@ def construct_dict_from_group(group):
                 value = val[()]
                 if "array_list" in val.attrs.keys():  # List saved as an array
                     value = value.tolist()
-                elif isinstance(value, ndarray):
+                elif isinstance(value, np.ndarray):
                     pass  # value allready in correct format
                 elif value == "NoneValue":  # Handle None values
                     value = None
-                elif isinstance(value, bool_):  # bool
+                elif isinstance(value, np.bool_):  # bool
                     value = bool(value)
-                elif isinstance(value, integer):  # int
+                elif isinstance(value, np.integer):  # int
                     value = int(value)
-                elif isinstance(value, floating):  # float
+                elif isinstance(value, np.floating):  # float
                     value = float(value)
-                elif isinstance(value, (bytes_, bytes)):  # String
+                elif isinstance(value, (np.bytes_, bytes)):  # String
                     value = value.decode("ISO-8859-2")
                     # None is not available in H5 => we use a string
                     if value == "NoneValue":

@@ -4,16 +4,16 @@ from os.path import join
 import pytest
 from numpy import array, pi, zeros
 
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Output import Output
-from pyleecan.Classes.Simu1 import Simu1
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.output.output import Output
+from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from Tests import save_load_path, save_plot_path
+from pyleecan._core.io.load import load
+from tests._test_paths import save_load_path, save_plot_path
 
 
 @pytest.mark.long_5s
@@ -33,7 +33,7 @@ def test_FEMM_meshsolution_plots_SPMSM():
     Test compute the Flux in FEMM, with and without symmetry
     and with MANATEE semi-analytical subdomain model
     """
-    SPMSM_003 = load(join(DATA_DIR, "Machine", "SPMSM_003.json"))
+    SPMSM_003 = load(join(DATA_DIR, "machine", "SPMSM_003.json"))
     simu = Simu1(name="test_meshsolution_plots_SPMSM", machine=SPMSM_003)
 
     # Definition of the enforced output of the electrical module
@@ -76,7 +76,7 @@ def test_FEMM_meshsolution_plots_SPMSM():
     simu_sym.mag.is_periodicity_a = True
 
     out = Output(simu=simu_sym)
-    simu_sym.run()
+    simu_sym.run(output=out)
 
     out.mag.get_meshsolution().plot_mesh(
         save_path=join(save_plot_path, simu.name + "_mesh.png"), is_show_fig=False
@@ -150,7 +150,7 @@ def test_FEMM_meshsolution_plots_slotless():
     Prius machine.
 
     """
-    Slotless_CEFC = load(join(DATA_DIR, "Machine", "Slotless_CEFC.json"))
+    Slotless_CEFC = load(join(DATA_DIR, "machine", "Slotless_CEFC.json"))
     simu = Simu1(name="test_meshsolution_plots_slotless", machine=Slotless_CEFC)
 
     simu.input = InputCurrent(
@@ -265,7 +265,7 @@ def test_FEMM_meshsolution_plots_slotless():
 @pytest.mark.SingleOP
 def test_FEMM_meshsolution_plots_Prius():
     """Validation of extracting FEMM data with MeshSolution with Toyota Prius electrical machine."""
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(name="test_meshsolution_plots_Toyota_Prius", machine=Toyota_Prius)
 
     # Definition of the enforced output of the electrical module

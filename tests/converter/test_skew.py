@@ -1,8 +1,8 @@
 import pytest
 
-from pyleecan.Classes.RuleComplex import RuleComplex
-from pyleecan.Classes.MachineSIPMSM import MachineSIPMSM
-from pyleecan.Classes.Skew import Skew
+from pyleecan.converter.rule_complex import RuleComplex
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.machine.skew import Skew
 from numpy import pi
 
 skew_l = list()

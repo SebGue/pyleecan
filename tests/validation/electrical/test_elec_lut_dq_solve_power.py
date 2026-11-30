@@ -3,19 +3,19 @@ from os.path import join
 import numpy as np
 import pytest
 
-from pyleecan.Classes.ElecLUTdq import ElecLUTdq
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.InputVoltage import InputVoltage
-from pyleecan.Classes.LossFEA import LossFEA
-from pyleecan.Classes.LossModelSteinmetz import LossModelSteinmetz
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.PostLUT import PostLUT
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.VarLoadCurrent import VarLoadCurrent
+from pyleecan.electrical.elec_lut_dq import ElecLUTdq
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.input_voltage import InputVoltage
+from pyleecan.loss.loss_fea import LossFEA
+from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.post.post_lut import PostLUT
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from pyleecan.Functions.SciDataTool.Plot.plot_3D import plot_3D
+from pyleecan._core.io.load import load
+from pyleecan.scidatatool.utils.plot.plot_3d import plot_3D
 
 
 @pytest.mark.skip(reason="Work in progress")
@@ -23,7 +23,7 @@ def test_ElecLUTdq_solve_power():
     """Test to calculate Id/Iq in Toyota_Prius using solve_power
     to get requested power while minimizing losses"""
 
-    machine = load(join(DATA_DIR, "Machine", "Toyota_Prius_loss.json"))
+    machine = load(join(DATA_DIR, "machine", "Toyota_Prius_loss.json"))
 
     # LUT_enforced = load("C:/pyleecan/pyleecan_B/pyleecan/pyleecan/Results/LUT.h5")
     LUT_enforced = None

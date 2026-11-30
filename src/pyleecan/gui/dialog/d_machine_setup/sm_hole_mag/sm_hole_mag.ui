@@ -163,7 +163,7 @@
   <customwidget>
    <class>HelpButton</class>
    <extends>QLabel</extends>
-   <header>pyleecan/GUI/Tools/HelpButton.h</header>
+   <header>pyleecan.gui.tools.help_button</header>
   </customwidget>
  </customwidgets>
  <resources>

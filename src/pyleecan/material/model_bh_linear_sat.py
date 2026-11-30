@@ -1,11 +1,51 @@
-    # -*- coding: utf-8 -*-
-    from numpy import cosh, sinh, ndarray, argwhere, isnan as np_isnan
+# Experimental pydantic model generated from Generator/ClassesRef/Material/ModelBH_linear_sat.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan.material.model_bh import ModelBH
 
 
-    from math import isnan
+class ModelBH_linear_sat(ModelBH):
+    """Abstract class for BH curve model
 
+    Attributes
+    ----------
+    Bs : float or None
+        Saturation flux density
+        Unit: T; Default: None
+    mu_a : float or None
+        Linear permeability
+        Default: None
+    param1 : float
+        Init value for Bs for fitting algorithm
+        Default: 1.89
+    param2 : float
+        Init value for mu_a for fitting algorithm
+        Default: 240
+    """
 
-    def BH_func(self, H, Bs, mu_a):
+    Bs: float | None = Field(default=None, json_schema_extra={"unit": "T"})
+    """Saturation flux density"""
+    mu_a: float | None = None
+    """Linear permeability"""
+    param1: float = 1.89
+    """Init value for Bs for fitting algorithm"""
+    param2: float = 240
+    """Init value for mu_a for fitting algorithm"""
+
+    _package: ClassVar[str] = "Material"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Material.ModelBH_linear_sat.BH_func
+    def BH_func(
+        self, H: float | np.ndarray, Bs: float, mu_a: float
+    ) -> float | np.ndarray:
         """
         Return the B from H according to piecewise linear saturated model.
 
@@ -22,17 +62,15 @@
         """
         B = mu_a * H
 
-        if isinstance(B, ndarray):
-            B[argwhere(B >= Bs)] = Bs
+        if isinstance(B, np.ndarray):
+            B[np.argwhere(B >= Bs)] = Bs
         elif B >= Bs:
             B = Bs
 
         return B
-    # -*- coding: utf-8 -*-
-    import numpy as np
 
-
-    def get_BH(self):
+    # Inlined from Methods.Material.ModelBH_linear_sat.get_BH
+    def get_BH(self) -> np.ndarray | None:
         """
         Return the B(H) curve of the material according to Langevin model.
 

@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to SSkew.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -56,9 +54,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .....GUI.Tools.FloatEdit import FloatEdit
-from .....GUI.Tools.MPLCanvas import MPLCanvas
-from pyleecan.GUI.Resources import pyleecan_rc
+from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.tools.mpl_canvas import MPLCanvas
+from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_SSkew(object):

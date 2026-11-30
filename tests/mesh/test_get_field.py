@@ -1,13 +1,13 @@
 import numpy as np
 import pytest
 
-from pyleecan.Classes.Data1D import Data1D
-from pyleecan.Classes.DataLinspace import DataLinspace
-from pyleecan.Classes.DataTime import DataTime
-from pyleecan.Classes.SolutionData import SolutionData
-from pyleecan.Classes.SolutionMat import SolutionMat
-from pyleecan.Classes.SolutionVector import SolutionVector
-from pyleecan.Classes.VectorField import VectorField
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.mesh.solution_data import SolutionData
+from pyleecan.mesh.solution_mat import SolutionMat
+from pyleecan.mesh.solution_vector import SolutionVector
+from pyleecan.scidatatool.vector_field import VectorField
 
 
 @pytest.mark.MeshSol

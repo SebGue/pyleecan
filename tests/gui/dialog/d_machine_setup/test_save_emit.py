@@ -8,11 +8,11 @@ import mock
 from PySide6.QtGui import *
 from PySide6 import QtWidgets
 
-from pyleecan.Functions.load import load_matlib
-from pyleecan.GUI.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
+from pyleecan._core.io.load import load_matlib
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.definitions import DATA_DIR
 
-matlib_path = join(DATA_DIR, "Material")
+matlib_path = join(DATA_DIR, "material")
 
 mpl_logger = logging.getLogger("matplotlib")
 mpl_logger.setLevel(logging.WARNING)
@@ -42,7 +42,7 @@ class TestSaveEmit(object):
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
             material_dict=material_dict,
-            machine_path=join(DATA_DIR, "Machine"),
+            machine_path=join(DATA_DIR, "machine"),
         )
 
     def test_save_emit(self):

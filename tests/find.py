@@ -66,8 +66,9 @@ def find_test_ndarray(prop_dict):
     """
     assert prop_dict["type"] == "ndarray"
 
-    var_min = prop_dict["min"]
-    var_max = prop_dict["max"]
+    # None: no limit (ClassInfo)
+    var_min = "" if prop_dict["min"] is None else prop_dict["min"]
+    var_max = "" if prop_dict["max"] is None else prop_dict["max"]
 
     # Adapt the value to the min/max
     if var_min == "" and var_max == "":  # No min and No max
@@ -110,8 +111,9 @@ def find_num_value(prop_dict, is_int_return):
     ], "find_num_value is for numerical properties"
     assert type(is_int_return) is bool, "is_int_return must be a Boolean"
 
-    var_min = prop_dict["min"]
-    var_max = prop_dict["max"]
+    # None: no limit (ClassInfo)
+    var_min = "" if prop_dict["min"] is None else prop_dict["min"]
+    var_max = "" if prop_dict["max"] is None else prop_dict["max"]
 
     # Adapt the value to the min/max
     if var_min == "" and var_max == "":  # No min and No max

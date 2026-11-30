@@ -2,14 +2,14 @@
 
 import pytest
 
-from pyleecan.Classes.Segment import Segment
+from pyleecan.geometry.segment import Segment
 
-from pyleecan.Classes.SlotW29 import SlotW29
+from pyleecan.slot.slot_w29 import SlotW29
 from numpy import ndarray, arcsin, exp
-from pyleecan.Classes.LamSlot import LamSlot
-from pyleecan.Classes.Slot import Slot
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.slot.slot import Slot
 
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 from os.path import join
 from pyleecan.definitions import DATA_DIR
 
@@ -122,7 +122,7 @@ class Test_SlotW29_meth(object):
     def test_schematics(self, test_dict):
         """Check that the schematics is correct"""
         test_obj = test_dict["test_obj"].copy()
-        point_dict = test_obj.slot._comp_point_coordinate()
+        point_dict = test_obj.slot._comp_point_coordinate(lam=test_obj)
 
         # Check width
         assert abs(point_dict["Z1"] - point_dict["Z12"]) == pytest.approx(
@@ -167,7 +167,7 @@ class Test_SlotW29_meth(object):
     def test_build_geometry_active(self, test_dict):
         """Check that the computation of the average angle is correct"""
         test_obj = test_dict["test_obj"].copy()
-        surf_list = test_obj.slot.build_geometry_active(Nrad=3, Ntan=2)
+        surf_list = test_obj.slot.build_geometry_active(Nrad=3, Ntan=2, lam=test_obj)
 
         # Check label
         assert surf_list[0].label == "Stator_Winding_R0-T0-S0"
@@ -203,7 +203,7 @@ class Test_SlotW29_meth(object):
     def test_comp_surface(self, test_dict):
         """Check that the computation of the surface is correct"""
         test_obj = test_dict["test_obj"].copy()
-        result = test_obj.slot.comp_surface()
+        result = test_obj.slot.comp_surface(lam=test_obj)
 
         a = result
         b = test_dict["S_exp"]
@@ -211,7 +211,7 @@ class Test_SlotW29_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_surface(test_obj.slot)
+        b = Slot.comp_surface(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -219,7 +219,7 @@ class Test_SlotW29_meth(object):
     def test_comp_surface_active(self, test_dict):
         """Check that the computation of the winding surface is correct"""
         test_obj = test_dict["test_obj"].copy()
-        result = test_obj.slot.comp_surface_active()
+        result = test_obj.slot.comp_surface_active(lam=test_obj)
 
         a = result
         b = test_dict["SW_exp"]
@@ -227,7 +227,7 @@ class Test_SlotW29_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_surface_active(test_obj.slot)
+        b = Slot.comp_surface_active(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -235,7 +235,7 @@ class Test_SlotW29_meth(object):
     def test_comp_surface_opening(self, test_dict):
         """Check that the computation of the opening surface is correct"""
         test_obj = test_dict["test_obj"].copy()
-        result = test_obj.slot.comp_surface_opening()
+        result = test_obj.slot.comp_surface_opening(lam=test_obj)
 
         a = result
         b = test_dict["SO_exp"]
@@ -243,7 +243,7 @@ class Test_SlotW29_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_surface_opening(test_obj.slot, Ndisc=400)
+        b = Slot.comp_surface_opening(test_obj.slot, Ndisc=400, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -254,9 +254,9 @@ class Test_SlotW29_meth(object):
         slot = test_obj.slot
 
         if test_obj.slot.wedge_type == 1:
-            M400 = load(join(DATA_DIR, "Material", "M400-50A.json"))
+            M400 = load(join(DATA_DIR, "material", "M400-50A.json"))
             slot.wedge_mat = M400
-            result = test_obj.slot.comp_surface_wedge()
+            result = test_obj.slot.comp_surface_wedge(lam=test_obj)
 
             a = result
             b = test_dict["SWedge_exp"]
@@ -264,14 +264,14 @@ class Test_SlotW29_meth(object):
             assert abs((a - b) / a - 0) < DELTA, msg
 
             # Check that the analytical method returns the same result as the numerical one
-            b = Slot.comp_surface_wedges(test_obj.slot)
+            b = Slot.comp_surface_wedges(test_obj.slot, lam=test_obj)
             msg = "Return " + str(a) + " expected " + str(b)
             assert abs((a - b) / a - 0) < 1e-5, msg
 
         if test_obj.slot.wedge_type == 0:
-            M400 = load(join(DATA_DIR, "Material", "M400-50A.json"))
+            M400 = load(join(DATA_DIR, "material", "M400-50A.json"))
             slot.wedge_mat = M400
-            result = test_obj.slot.comp_surface_wedge()
+            result = test_obj.slot.comp_surface_wedge(lam=test_obj)
 
             a = result
             b = test_dict["SO_exp"]
@@ -279,7 +279,7 @@ class Test_SlotW29_meth(object):
             assert abs((a - b) / a - 0) < DELTA, msg
 
             # Check that the analytical method returns the same result as the numerical one
-            b = Slot.comp_surface_wedges(test_obj.slot)
+            b = Slot.comp_surface_wedges(test_obj.slot, lam=test_obj)
             msg = "Return " + str(a) + " expected " + str(b)
             assert abs((a - b) / a - 0) < 1e-5, msg
 
@@ -287,7 +287,7 @@ class Test_SlotW29_meth(object):
     def test_comp_height(self, test_dict):
         """Check that the computation of the height is correct"""
         test_obj = test_dict["test_obj"].copy()
-        result = test_obj.slot.comp_height()
+        result = test_obj.slot.comp_height(lam=test_obj)
 
         a = result
         b = test_dict["H_exp"]
@@ -295,7 +295,7 @@ class Test_SlotW29_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_height(test_obj.slot)
+        b = Slot.comp_height(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -303,10 +303,10 @@ class Test_SlotW29_meth(object):
     def test_comp_angle_opening(self, test_dict):
         """Check that the computation of the average opening angle iscorrect"""
         test_obj = test_dict["test_obj"].copy()
-        a = test_obj.slot.comp_angle_opening()
+        a = test_obj.slot.comp_angle_opening(lam=test_obj)
         assert a == 2 * arcsin(test_obj.slot.W0 / (2 * 0.1325))
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_angle_opening(test_obj.slot)
+        b = Slot.comp_angle_opening(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -314,7 +314,7 @@ class Test_SlotW29_meth(object):
     def test_comp_angle_active_eq(self, test_dict):
         """Check that the computation of the average angle is correct"""
         test_obj = test_dict["test_obj"].copy()
-        result = test_obj.slot.comp_angle_active_eq()
+        result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
 
         a = result
         b = test_dict["Aw"]
@@ -356,19 +356,19 @@ class Test_SlotW29_meth(object):
             Z1,
         ]
         curve_list = list()
-        curve_list.append(Segment(Z1, Z2))
-        curve_list.append(Segment(Z2, Z3))
-        curve_list.append(Segment(Z3, Z4))
-        curve_list.append(Segment(Z4, Z5))
-        curve_list.append(Segment(Z5, Z6))
-        curve_list.append(Segment(Z6, Z7))
-        curve_list.append(Segment(Z7, Z8))
-        curve_list.append(Segment(Z8, Z9))
-        curve_list.append(Segment(Z9, Z10))
-        curve_list.append(Segment(Z10, Z11))
-        curve_list.append(Segment(Z11, Z12))
+        curve_list.append(Segment(begin=Z1, end=Z2))
+        curve_list.append(Segment(begin=Z2, end=Z3))
+        curve_list.append(Segment(begin=Z3, end=Z4))
+        curve_list.append(Segment(begin=Z4, end=Z5))
+        curve_list.append(Segment(begin=Z5, end=Z6))
+        curve_list.append(Segment(begin=Z6, end=Z7))
+        curve_list.append(Segment(begin=Z7, end=Z8))
+        curve_list.append(Segment(begin=Z8, end=Z9))
+        curve_list.append(Segment(begin=Z9, end=Z10))
+        curve_list.append(Segment(begin=Z10, end=Z11))
+        curve_list.append(Segment(begin=Z11, end=Z12))
 
-        result = test_obj.slot.build_geometry()
+        result = test_obj.slot.build_geometry(lam=test_obj)
         assert len(result) == len(curve_list)
         for i in range(0, len(result)):
             a = result[i].begin
@@ -399,18 +399,18 @@ class Test_SlotW29_meth(object):
         """Check that the get_surface_X works when stator = false"""
         lam = LamSlot(is_internal=True, Rext=0.1325, is_stator=False)
         lam.slot = SlotW29(H0=1e-3, H1=1.5e-3, H2=30e-3, W0=12e-3, W1=14e-3, W2=20e-3)
-        result = lam.slot.get_surface_active()
+        result = lam.slot.get_surface_active(lam=lam)
         assert result.label == "Rotor_Winding_R0-T0-S0"
         assert len(result.get_lines()) == 6
         assert result.is_inside(result.point_ref)
 
-        result = lam.slot.get_surface_opening()
+        result = lam.slot.get_surface_opening(lam=lam)
         assert len(result) == 1
         assert result[0].label == "Rotor_SlotOpening_R0-T0-S0"
         assert len(result[0].get_lines()) == 8
         assert result[0].is_inside(result[0].point_ref)
 
-        result = lam.slot.get_surface()
+        result = lam.slot.get_surface(lam=lam)
         assert len(result.get_lines()) == 12
         assert result.is_inside(result.point_ref)
 

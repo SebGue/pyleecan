@@ -3,16 +3,16 @@ from os.path import join
 import numpy as np
 import pytest
 
-from pyleecan.Classes.ElecLUTdq import ElecLUTdq
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.PostLUT import PostLUT
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.VarLoadCurrent import VarLoadCurrent
+from pyleecan.electrical.elec_lut_dq import ElecLUTdq
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.post.post_lut import PostLUT
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from pyleecan.Functions.SciDataTool.Plot.plot_3D import plot_3D
+from pyleecan._core.io.load import load
+from pyleecan.scidatatool.utils.plot.plot_3d import plot_3D
 
 
 @pytest.mark.skip(reason="Method is not working")
@@ -21,7 +21,7 @@ def test_LUTdq_grid_vect(is_load=True):
     and the grid is synthetized afterwards assuming no cross coupling between d and q axes
     """
 
-    machine = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
     if is_load:
         LUT_grid = load("D:/Validation_data/test_LUTdq_grid_vect/LUT_grid.h5")

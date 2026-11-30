@@ -2,19 +2,10 @@
 import pytest
 
 
-from pyleecan.Classes.LamSlot import LamSlot
-from pyleecan.Classes.SlotW62 import SlotW62
-from pyleecan.Classes.Slot import Slot
-from pyleecan.Methods.Slot.SlotW62 import (
-    S62_InnerCheckError,
-    S62_WindError,
-    S62_WindHError,
-    S62_W0Error,
-    S62_W1Error,
-    S62_W2Error,
-    S62_H1Error,
-    S62_H2Error,
-)
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.slot.slot_w62 import SlotW62
+from pyleecan.slot.slot import Slot
+from pyleecan._core.errors import S62_InnerCheckError, S62_WindError, S62_WindHError, S62_W0Error, S62_W1Error, S62_W2Error, S62_H1Error, S62_H2Error
 
 
 # For AlmostEqual
@@ -179,14 +170,14 @@ class Test_SlotW62_meth(object):
     def test_comp_surface(self, test_dict):
         """Check that the computation of the surface is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_surface()
+        result = test_obj.slot.comp_surface(lam=test_obj)
 
         a = result
         b = test_dict["S_exp"]
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
-        b = Slot.comp_surface(test_obj.slot)
+        b = Slot.comp_surface(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -194,7 +185,7 @@ class Test_SlotW62_meth(object):
     def test_comp_surface_active(self, test_dict):
         """Check that the computation of the winding surface is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_surface_active()
+        result = test_obj.slot.comp_surface_active(lam=test_obj)
 
         if result != 0:
             a = result
@@ -211,14 +202,14 @@ class Test_SlotW62_meth(object):
     def test_comp_height(self, test_dict):
         """Check that the computation of the height is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_height()
+        result = test_obj.slot.comp_height(lam=test_obj)
 
         a = result
         b = test_dict["H_exp"]
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
-        b = Slot.comp_height(test_obj.slot)
+        b = Slot.comp_height(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -226,13 +217,13 @@ class Test_SlotW62_meth(object):
     def test_comp_angle_opening(self, test_dict):
         """Check that the computation of the average opening angle iscorrect"""
         test_obj = test_dict["test_obj"]
-        a = test_obj.slot.comp_angle_opening()
+        a = test_obj.slot.comp_angle_opening(lam=test_obj)
 
         b = test_dict["Ao"]
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
-        b = Slot.comp_angle_opening(test_obj.slot)
+        b = Slot.comp_angle_opening(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -240,7 +231,7 @@ class Test_SlotW62_meth(object):
     def test_comp_angle_active_eq(self, test_dict):
         """Check that the computation of the average angle is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_angle_active_eq()
+        result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
 
         if result != 0:
             a = result
@@ -257,7 +248,7 @@ class Test_SlotW62_meth(object):
     def test_build_geometry_active_is_stator_true(self, test_dict):
         """Check that the computation of the average angle is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.build_geometry_active(Nrad=1, Ntan=2)
+        result = test_obj.slot.build_geometry_active(Nrad=1, Ntan=2, lam=test_obj)
         a = result
         assert "Rotor_Winding_R0-T0-S0" == a[0].label
 
@@ -268,7 +259,7 @@ class Test_SlotW62_meth(object):
         test_obj = test_dict["test_obj"]
 
         with pytest.raises(S62_WindError) as context:
-            test_obj.slot.build_geometry_active(Nrad=0, Ntan=0)
+            test_obj.slot.build_geometry_active(Nrad=0, Ntan=0, lam=test_obj)
 
     @pytest.mark.parametrize("test_dict", slotW62_test)
     def test_check_Inner_error(self, test_dict):
@@ -278,7 +269,7 @@ class Test_SlotW62_meth(object):
 
         test_obj.is_internal = False
         with pytest.raises(S62_InnerCheckError) as context:
-            test_obj.slot.check()
+            test_obj.slot.check(lam=test_obj)
 
     def test_SlotW62_check_S62_W0Error(self):
         """Check if the error S62_W0Error is correctly raised in the check method"""
@@ -301,7 +292,7 @@ class Test_SlotW62_meth(object):
         )
 
         with pytest.raises(S62_W0Error) as context:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
 
     def test_SlotW62_check_S62_W1Error(self):
         """Check if the error S62_W1Error is correctly raised in the check method"""
@@ -324,7 +315,7 @@ class Test_SlotW62_meth(object):
         )
 
         with pytest.raises(S62_W1Error) as context:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
 
     def test_SlotW62_check_S62_W2Error(self):
         """Check if the error S62_W2Error is correctly raised in the check method"""
@@ -347,7 +338,7 @@ class Test_SlotW62_meth(object):
         )
 
         with pytest.raises(S62_W2Error) as context:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
 
     def test_SlotW62_check_S62_H1Error(self):
         """Check if the error S62_H1Error is correctly raised in the check method"""
@@ -370,7 +361,7 @@ class Test_SlotW62_meth(object):
         )
 
         with pytest.raises(S62_H1Error) as context:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
 
     def test_SlotW62_check_S62_H2Error(self):
         """Check if the error S62_H2Error is correctly raised in the check method"""
@@ -393,7 +384,7 @@ class Test_SlotW62_meth(object):
         )
 
         with pytest.raises(S62_H2Error) as context:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
 
     def test_SlotW62_check_S62_WindHError(self):
         """Check if the error S62_WindHError is correctly raised in the check method"""
@@ -416,12 +407,12 @@ class Test_SlotW62_meth(object):
         )
 
         with pytest.raises(S62_WindHError) as context:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
 
 
 if __name__ == "__main__":
     a = Test_SlotW62_meth()
-    lam.slot.plot()
+    lam.slot.plot(lam=lam)
     for test_dict in slotW62_test:
         a.test_comp_height(test_dict)
         a.test_comp_angle_opening(test_dict)

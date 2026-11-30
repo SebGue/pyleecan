@@ -1,3 +1,4 @@
+from pyleecan._core.logger_context import get_logger
 from logging import getLogger
 from os.path import dirname, isfile, join
 
@@ -6,17 +7,17 @@ from numpy import array, array_equal, pi, transpose
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QDialog, QLayout, QMessageBox
 
-from pyleecan.Functions.GUI.log_error import log_error
+from pyleecan.gui.tools.log_error import log_error
 
-from .....Classes.ImportMatrix import ImportMatrix
-from .....Classes.ImportMatrixVal import ImportMatrixVal
-from .....Classes.ImportMatrixXls import ImportMatrixXls
-from .....Classes.Material import Material
-from .....Functions.path_tools import rel_file_path
-from .....Functions.Plot.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI import gui_option
-from .....GUI.Dialog.DMatLib.DMatSetup.Gen_DMatSetup import Gen_DMatSetup
-from .....loggers import GUI_LOG_NAME
+from pyleecan.import_data.import_matrix import ImportMatrix
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
+from pyleecan.material.material import Material
+from pyleecan.utils.path_tools import rel_file_path
+from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_mat_lib.d_mat_setup.gen_d_mat_setup import Gen_DMatSetup
+from pyleecan.loggers import GUI_LOG_NAME
 
 
 class DMatSetup(Gen_DMatSetup, QDialog):
@@ -258,7 +259,7 @@ class DMatSetup(Gen_DMatSetup, QDialog):
         if isinstance(self.mat.mag.BH_curve, ImportMatrixXls):
             try:
                 self.mat.mag.BH_curve = ImportMatrixVal(
-                    self.mat.mag.BH_curve.get_data()
+                    value=self.mat.mag.BH_curve.get_data()
                 )
             except Exception as e:
                 logger = getLogger(GUI_LOG_NAME)
@@ -268,15 +269,15 @@ class DMatSetup(Gen_DMatSetup, QDialog):
                     + ":\n"
                     + str(e),
                 )
-                self.mat.mag.BH_curve = ImportMatrixVal(array([[0, 0]]))
+                self.mat.mag.BH_curve = ImportMatrixVal(value=array([[0, 0]]))
             self.tab_values.data = self.mat.mag.BH_curve.get_data()
         elif not isinstance(self.mat.mag.BH_curve, ImportMatrixVal):
-            self.mat.mag.BH_curve = ImportMatrixVal(array([[0, 0]]))
+            self.mat.mag.BH_curve = ImportMatrixVal(value=array([[0, 0]]))
             self.tab_values.data = array([[0, 0]])
         elif self.mat.mag.BH_curve.get_data() is not None:
             self.tab_values.data = self.mat.mag.BH_curve.get_data()
         else:
-            self.mat.mag.BH_curve = ImportMatrixVal(array([[0, 0]]))
+            self.mat.mag.BH_curve = ImportMatrixVal(value=array([[0, 0]]))
             self.tab_values.data = array([[0, 0]])
         self.tab_values.update()
 
@@ -335,7 +336,7 @@ class DMatSetup(Gen_DMatSetup, QDialog):
         if isinstance(self.mat.mag.LossData, ImportMatrixXls):
             try:
                 self.mat.mag.LossData = ImportMatrixVal(
-                    self.mat.mag.LossData.get_data()
+                    value=self.mat.mag.LossData.get_data()
                 )
 
             except Exception as e:
@@ -346,15 +347,15 @@ class DMatSetup(Gen_DMatSetup, QDialog):
                     + ":\n"
                     + str(e),
                 )
-                self.mat.mag.LossData = ImportMatrixVal(array([[0, 0, 0]]))
+                self.mat.mag.LossData = ImportMatrixVal(value=array([[0, 0, 0]]))
             self.tab_values_losses.data = transpose(self.mat.mag.LossData.get_data())
         elif not isinstance(self.mat.mag.LossData, ImportMatrixVal):
-            self.mat.mag.LossData = ImportMatrixVal(array([[0], [0], [0]]))
+            self.mat.mag.LossData = ImportMatrixVal(value=array([[0], [0], [0]]))
             self.tab_values_losses.data = array([[0, 0, 0]])
         elif self.mat.mag.LossData.get_data() is not None:
             self.tab_values_losses.data = transpose(self.mat.mag.LossData.get_data())
         else:
-            self.mat.mag.LossData = ImportMatrixVal(array([[0, 0, 0]]))
+            self.mat.mag.LossData = ImportMatrixVal(value=array([[0, 0, 0]]))
             self.tab_values_losses.data = array([[0], [0], [0]])
 
         self.tab_values_losses.update()
@@ -916,7 +917,7 @@ class DMatSetup(Gen_DMatSetup, QDialog):
                 self.mat.mag.BH_curve.value = self.tab_values.get_data()
                 self.set_save_needed(is_save_needed=True)
         elif isinstance(self.mat.mag.BH_curve, (ImportMatrixXls, ImportMatrix)):
-            self.mat.mag.BH_curve = ImportMatrixVal(self.tab_values.get_data())
+            self.mat.mag.BH_curve = ImportMatrixVal(value=self.tab_values.get_data())
             self.set_save_needed(is_save_needed=True)
 
     def change_type_material(self):
@@ -976,7 +977,7 @@ class DMatSetup(Gen_DMatSetup, QDialog):
                 self.set_save_needed(is_save_needed=True)
         elif isinstance(self.mat.mag.LossData, (ImportMatrixXls, ImportMatrix)):
             self.mat.mag.LossData = transpose(
-                ImportMatrixVal(self.tab_values_losses.get_data())
+                ImportMatrixVal(value=self.tab_values_losses.get_data())
             )
             self.set_save_needed(is_save_needed=True)
 
@@ -999,7 +1000,7 @@ class DMatSetup(Gen_DMatSetup, QDialog):
             log_error(
                 self,
                 self.test_err_msg,
-                self.mat.mag.get_logger(),
+                get_logger(self.mat.mag),
                 is_popup=True,
                 is_warning=False,
             )

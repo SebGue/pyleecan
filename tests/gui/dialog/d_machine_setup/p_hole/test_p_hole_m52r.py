@@ -5,12 +5,12 @@ import sys
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.Classes.HoleM52R import HoleM52R
-from pyleecan.GUI.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
-from pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52R.PHoleM52R import PHoleM52R
-from pyleecan.Classes.Material import Material
-from Tests.GUI import gui_option  # Set unit as [m]
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.slot.hole_m52r import HoleM52R
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52r.p_hole_m52r import PHoleM52R
+from pyleecan.material.material import Material
+from tests.gui import gui_option  # Set unit as [m]
 
 import pytest
 
@@ -47,7 +47,7 @@ class TestPHoleM52R(object):
             Material(name="Magnet3"),
         ]
 
-        self.widget = PHoleM52R(test_obj.hole[0], material_dict)
+        self.widget = PHoleM52R(test_obj.hole[0], material_dict, lam=test_obj)
 
         self.test_obj = test_obj
         self.material_dict = material_dict
@@ -75,7 +75,7 @@ class TestPHoleM52R(object):
         )
         self.test_obj.hole[0].magnet_0 == None
 
-        self.widget = PHoleM52R(self.test_obj.hole[0], self.material_dict)
+        self.widget = PHoleM52R(self.test_obj.hole[0], self.material_dict, lam=self.test_obj)
         assert not self.widget.w_mat_1.isHidden()
 
     def test_set_W0(self):
@@ -160,6 +160,7 @@ class TestPHoleM52R(object):
             HoleM52R(H0=0.0010, H1=0.11, H2=0.00012, W0=0.0013, W1=0.0017)
         )
         self.widget.hole = self.test_obj.hole[0]
+        self.widget.lam = self.test_obj
         self.widget.comp_output()
 
         # Nan are there because the value are not correct for the sin, cos and tan methods. But with true values, it works.

@@ -4,19 +4,19 @@ import matplotlib.pyplot as plt
 from multiprocessing import cpu_count
 import pytest
 from numpy.testing import assert_array_almost_equal
-from Tests import save_validation_path as save_path
-from pyleecan.Classes.OPdqf import OPdqf
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.InputFlux import InputFlux
-from pyleecan.Classes.ImportMatlab import ImportMatlab
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
+from tests._test_paths import save_validation_path as save_path
+from pyleecan.simulation.op_dqf import OPdqf
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.input_flux import InputFlux
+from pyleecan.import_data.import_matlab import ImportMatlab
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
 from pyleecan.definitions import DATA_DIR
-from Tests import TEST_DATA_DIR
+from tests._test_paths import TEST_DATA_DIR
 
 
 @pytest.mark.long_5s
@@ -24,7 +24,7 @@ from Tests import TEST_DATA_DIR
 @pytest.mark.WRSM
 def test_FEMM_compare_Zoe():
     """Test compute the Flux in FEMM of machine Zoe, with and without symmetry"""
-    Zoe = load(join(DATA_DIR, "Machine", "Renault_Zoe.json"))
+    Zoe = load(join(DATA_DIR, "machine", "Renault_Zoe.json"))
     simu = Simu1(name="test_FEMM_compare_Zoe", machine=Zoe, path_result=save_path)
 
     # Initialization of the simulation starting point

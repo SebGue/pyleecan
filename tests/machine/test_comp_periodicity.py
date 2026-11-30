@@ -1,10 +1,10 @@
 import pytest
 from os.path import join
 
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Classes.VentilationCirc import VentilationCirc
-from pyleecan.Classes.BoreFlower import BoreFlower
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.machine.bore_flower import BoreFlower
 
 test_per_list = [
     {"machine": "Toyota_Prius", "exp": (4, True, 4, True)},
@@ -24,7 +24,7 @@ test_per_list = [
 ]
 
 # Machine with ventilation
-TP = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+TP = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 # Only Zh matters for periodicity comp
 H0 = 0.1235
 D0 = 0.01
@@ -111,7 +111,7 @@ TP11.rotor.bore = B7
 test_per_list.append({"machine": TP11, "exp": (1, False, 1, False)})
 
 # No sym, remove antiper
-SC = load(join(DATA_DIR, "Machine", "Railway_Traction.json"))
+SC = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
 v9 = v9.copy()
 v9.H0 = 0.06
 v9.D0 = 0.01
@@ -121,7 +121,7 @@ SC0.rotor.axial_vent = [v9]
 test_per_list.append({"machine": SC0, "exp": (1, False, 1, False)})
 
 # Rotor is 4, True => 1, True
-SP = load(join(DATA_DIR, "Machine", "SPMSM_001.json"))
+SP = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
 v2 = v2.copy()
 v2.H0 = 0.018
 v2.D0 = 0.005
@@ -144,7 +144,7 @@ test_per_list.append({"machine": SP1, "exp": (1, False, 1, False)})
 @pytest.mark.parametrize("test_dict", test_per_list)
 def test_comp_periodicity(test_dict):
     if isinstance(test_dict["machine"], str):
-        machine_obj = load(join(DATA_DIR, "Machine", test_dict["machine"] + ".json"))
+        machine_obj = load(join(DATA_DIR, "machine", test_dict["machine"] + ".json"))
     else:
         machine_obj = test_dict["machine"]
 

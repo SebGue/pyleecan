@@ -4,8 +4,8 @@ from os.path import isdir, join
 import matplotlib.pyplot as plt
 import pytest
 
-from pyleecan.Classes.ImportGenPWM import ImportGenPWM
-from Tests import save_plot_path as save_path
+from pyleecan.import_data.import_gen_pwm import ImportGenPWM
+from tests._test_paths import save_plot_path as save_path
 
 save_path = join(save_path, "Import")
 if not isdir(save_path):

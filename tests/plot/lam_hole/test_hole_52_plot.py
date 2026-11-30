@@ -6,14 +6,14 @@ import pytest
 import matplotlib.pyplot as plt
 from numpy import pi
 
-from pyleecan.Classes.Frame import Frame
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.MachineIPMSM import MachineIPMSM
-from pyleecan.Classes.Magnet import Magnet
-from pyleecan.Classes.Shaft import Shaft
-from pyleecan.Classes.HoleM52 import HoleM52
-from Tests import save_plot_path as save_path
+from pyleecan.machine.frame import Frame
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.magnet import Magnet
+from pyleecan.machine.shaft import Shaft
+from pyleecan.slot.hole_m52 import HoleM52
+from tests._test_paths import save_plot_path as save_path
 
 
 """pytest for Lamination with Hole 52 plot"""
@@ -45,7 +45,7 @@ class Test_Hole_52_plot(object):
 
     def test_Lam_Hole_52(self, machine):
         """Test machine plot hole 52 with magnet"""
-        machine.rotor.plot(is_show_fig=False)
+        machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
         fig.savefig(join(save_path, "test_Lam_Hole_s52_2-Rotor.png"))
         # 2 for lam + 3*8 for holes
@@ -54,7 +54,7 @@ class Test_Hole_52_plot(object):
     def test_Lam_Hole_52_no_mag(self, machine):
         """Test machine plot hole 52 without magnet"""
         machine.rotor.hole[0].magnet_0 = None
-        machine.rotor.plot(is_show_fig=False)
+        machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
         # 2 for lam + 1*8 for holes
         assert len(fig.axes[0].patches) == 10

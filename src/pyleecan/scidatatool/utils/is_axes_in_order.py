@@ -1,7 +1,14 @@
-from ...Functions.SciDataTool.Plot import fft_dict, ifft_dict
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from pyleecan.scidatatool.utils.plot import fft_dict, ifft_dict
+
+if TYPE_CHECKING:
+    from pyleecan.scidatatool.data import Data
 
 
-def is_axes_in_order(axes_selected, data):
+def is_axes_in_order(axes_selected: list, data: Data):
     """Detect if axes given are in order compared to how they are store in a Data object
     Parameters
     ----------

@@ -1,11 +1,78 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/CondType12.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from numpy import pi, power
+from __future__ import annotations
 
-    from ....Methods.Machine.CondType12 import *
+from typing import TYPE_CHECKING, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import Circle as Circle_patches
+from matplotlib.patches import Patch
+from pydantic import Field
+
+from pyleecan._core.errors import C12_WireDontFit, NotPlotableError
+from pyleecan.definitions import config_dict
+from pyleecan.geometry.segment import Segment
+from pyleecan.machine.conductor import Conductor
+from pyleecan.utils.init_fig import init_fig
+from pyleecan.utils.plot import (
+    ARROW_COLOR,
+    ARROW_WIDTH,
+    SC_FONT_SIZE,
+    TEXT_BOX,
+)
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.machine.lamination import Lamination
+    from pyleecan.machine.winding import Winding
 
 
-    def check(self):
+class CondType12(Conductor):
+    """parallel stranded conductor consisting of at least a single round wire
+
+    Attributes
+    ----------
+    Wwire : float
+        cf schematics, single strand diameter without insulation
+        Unit: m; Default: 0.015; Minimum: 0
+    Wins_cond : float
+        (advanced) cf schematics, conductor diameter
+        Unit: m; Default: 0.015; Minimum: 0
+    Nwppc : int
+        number of strands in parallel per conductor
+        Default: 1; Minimum: 1
+    Wins_wire : float
+        (advanced) cf schematics, winding strand insulation thickness
+        Unit: m; Default: 0; Minimum: 0
+    Kwoh : float
+        winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)
+        Default: 0.5; Minimum: 0
+    """
+
+    COND_INS_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][
+        2
+    ].copy()
+
+    Wwire: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
+    """cf schematics, single strand diameter without insulation"""
+    Wins_cond: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
+    """(advanced) cf schematics, conductor diameter"""
+    Nwppc: int = Field(default=1, ge=1)
+    """number of strands in parallel per conductor"""
+    Wins_wire: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """(advanced) cf schematics, winding strand insulation thickness"""
+    Kwoh: float = Field(default=0.5, ge=0)
+    """winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.CondType12.check
+    def check(self) -> None:
         """Check that the Conductor object is correct
 
         Parameters
@@ -25,7 +92,9 @@
             The wires are too big to fit in the conductor
         """
 
-        Swire = power((self.Wwire + 2 * self.Wins_wire) / 2.0, 2) * pi * self.Nwppc
+        Swire = (
+            np.power((self.Wwire + 2 * self.Wins_wire) / 2.0, 2) * np.pi * self.Nwppc
+        )
         Scond = self.comp_surface()
 
         if Swire > Scond:
@@ -33,10 +102,9 @@
                 raise C12_WireDontFit("The wire is too big to fit in the conductor")
             else:
                 raise C12_WireDontFit("The wires are too big to fit in the conductor")
-    # -*- coding: utf-8 -*-
 
-
-    def comp_height(self):
+    # Inlined from Methods.Machine.CondType12.comp_height
+    def comp_height(self) -> float:
         """Compute the height of the conductor
 
         Parameters
@@ -52,13 +120,21 @@
         """
 
         return self.comp_width()
-    def comp_height_wire(self):
+
+    # Inlined from Methods.Machine.CondType12.comp_height_wire
+    def comp_height_wire(
+        self, winding: Winding | None = None, lam: Lamination | None = None
+    ) -> float:
         """Return wire diameter
 
         Parameters
         ----------
         self : CondType12
             A CondType12 object
+        winding : Winding, optional
+            Winding holding the object (default: the parent)
+        lam : Lamination, optional
+            Lamination of the winding (default: the parent of the winding)
 
         Returns
         -------
@@ -68,10 +144,9 @@
         """
 
         return self.Wwire
-    from numpy import sqrt
 
-
-    def comp_nb_circumferential_wire(self):
+    # Inlined from Methods.Machine.CondType12.comp_nb_circumferential_wire
+    def comp_nb_circumferential_wire(self) -> int:
         """Return number of adjacent wires in circumferential direction
 
         Parameters
@@ -86,11 +161,10 @@
 
         """
 
-        return int(sqrt(self.Nwppc))
-    from numpy import sqrt
+        return int(np.sqrt(self.Nwppc))
 
-
-    def comp_nb_radial_wire(self):
+    # Inlined from Methods.Machine.CondType12.comp_nb_radial_wire
+    def comp_nb_radial_wire(self) -> int:
         """Return number of adjacent wires in radial direction
 
         Parameters
@@ -105,13 +179,10 @@
 
         """
 
-        return int(sqrt(self.Nwppc))
-    # -*- coding: utf-8 -*-
+        return int(np.sqrt(self.Nwppc))
 
-    from numpy import pi
-
-
-    def comp_surface(self):
+    # Inlined from Methods.Machine.CondType12.comp_surface
+    def comp_surface(self) -> float:
         """Compute the surface of the conductor
 
         Parameters
@@ -126,13 +197,10 @@
 
         """
 
-        return pi * ((self.comp_width() / 2.0) ** 2)
-    # -*- coding: utf-8 -*-
+        return np.pi * ((self.comp_width() / 2.0) ** 2)
 
-    from numpy import pi
-
-
-    def comp_surface_active(self):
+    # Inlined from Methods.Machine.CondType12.comp_surface_active
+    def comp_surface_active(self) -> float:
         """Compute the active surface of the conductor
 
         Parameters
@@ -147,13 +215,12 @@
 
         """
 
-        Sact = ((self.Wwire / 2.0) ** 2) * pi * self.Nwppc
+        Sact = ((self.Wwire / 2.0) ** 2) * np.pi * self.Nwppc
 
         return Sact
-    # -*- coding: utf-8 -*-
 
-
-    def comp_width(self):
+    # Inlined from Methods.Machine.CondType12.comp_width
+    def comp_width(self) -> float:
         """Compute the width of the conductor
 
         Parameters
@@ -178,13 +245,21 @@
             width = self.Wins_cond
 
         return width
-    def comp_width_wire(self):
+
+    # Inlined from Methods.Machine.CondType12.comp_width_wire
+    def comp_width_wire(
+        self, winding: Winding | None = None, lam: Lamination | None = None
+    ) -> float:
         """Return wire diameter
 
         Parameters
         ----------
         self : CondType12
             A CondType12 object
+        winding : Winding, optional
+            Winding holding the object (default: the parent)
+        lam : Lamination, optional
+            Lamination of the winding (default: the parent of the winding)
 
         Returns
         -------
@@ -194,7 +269,9 @@
         """
 
         return self.Wwire
-    def is_round_wire(self):
+
+    # Inlined from Methods.Machine.CondType12.is_round_wire
+    def is_round_wire(self) -> bool:
         """Return if wire is round
 
         Parameters
@@ -210,22 +287,14 @@
         """
 
         return True
-    from matplotlib.patches import Circle, Patch
-    from ....Functions.init_fig import init_fig
-    from numpy import exp, pi, sqrt
 
-    from ....definitions import config_dict
-
-    COND_COLOR = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][0].copy()
-    INS_COLOR = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][1].copy()
-    COND_INS_COLOR = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][2].copy()
-    # Remove alpha from phases
-    COND_COLOR[3] = 1
-    INS_COLOR[3] = 1
-    COND_INS_COLOR[3] = 1
-
-
-    def plot(self, is_show_fig=True, fig=None, ax=None):
+    # Inlined from Methods.Machine.CondType12.plot
+    def plot(
+        self,
+        is_show_fig: bool = True,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+    ) -> tuple[Figure, Axes]:
         """Plot a Conductor in a matplotlib fig
 
         Parameters
@@ -255,7 +324,9 @@
         patches_list = []
 
         # Conductor insultation
-        patches_list.append(Circle((0, 0), self.Wins_cond / 2, color=COND_INS_COLOR))
+        patches_list.append(
+            Circle_patches((0, 0), self.Wins_cond / 2, color=self.COND_INS_COLOR)
+        )
 
         # Computation of the center of the wire
         center_list = []
@@ -268,11 +339,11 @@
             # The 3 centers are on the edges of an Equilateral Triangle
             # (side length : a = Dwire + 2Wins_wire)
             # The Radius of the circumscribed cercle is : a *sqrt(3)/3
-            R = (self.Wwire + 2 * self.Wins_wire) * sqrt(3) / 3.0
+            R = (self.Wwire + 2 * self.Wins_wire) * np.sqrt(3) / 3.0
             center_list.append((0, R))
             # We found the coordinate of the other center by complex rotation
-            Z2 = R * 1j * exp(1j * 2 * pi / 3)
-            Z3 = R * 1j * exp(-1j * 2 * pi / 3)
+            Z2 = R * 1j * np.exp(1j * 2 * np.pi / 3)
+            Z3 = R * 1j * np.exp(-1j * 2 * np.pi / 3)
             center_list.append((Z2.real, Z2.imag))
             center_list.append((Z3.real, Z3.imag))
         elif self.Nwppc == 4:
@@ -290,10 +361,14 @@
         for center in center_list:
             # Wire insulation
             patches_list.append(
-                Circle(center, self.Wwire / 2 + self.Wins_wire, color=INS_COLOR)
+                Circle_patches(
+                    center, self.Wwire / 2 + self.Wins_wire, color=self.INS_COLOR
+                )
             )
             # Wire conductor
-            patches_list.append(Circle(center, self.Wwire / 2, color=COND_COLOR))
+            patches_list.append(
+                Circle_patches(center, self.Wwire / 2, color=self.COND_COLOR)
+            )
 
         # Display
         (fig, ax, _, _) = init_fig(fig=fig, ax=ax)
@@ -309,13 +384,13 @@
         ax.set_ylim(-ax_lim, ax_lim)
 
         # Legend
-        patch_leg = list()  # Symbol
-        label_leg = list()  # Text
-        patch_leg.append(Patch(color=COND_INS_COLOR))
+        patch_leg = []  # Symbol
+        label_leg = []  # Text
+        patch_leg.append(Patch(color=self.COND_INS_COLOR))
         label_leg.append("Coil insulation")
-        patch_leg.append(Patch(color=INS_COLOR))
+        patch_leg.append(Patch(color=self.INS_COLOR))
         label_leg.append("Wire insulation")
-        patch_leg.append(Patch(color=COND_COLOR))
+        patch_leg.append(Patch(color=self.COND_COLOR))
         label_leg.append("Active wire section")
 
         ax.legend(patch_leg, label_leg)
@@ -323,40 +398,18 @@
             fig.show()
         return fig, ax
 
-
-    class NotPlotableError(Exception):
-        """ """
-
-        pass
-    import matplotlib.pyplot as plt
-    from ....Classes.Segment import Segment
-    from ....Functions.Plot import (
-        ARROW_COLOR,
-        ARROW_WIDTH,
-        MAIN_LINE_COLOR,
-        MAIN_LINE_STYLE,
-        MAIN_LINE_WIDTH,
-        P_FONT_SIZE,
-        SC_FONT_SIZE,
-        SC_LINE_COLOR,
-        SC_LINE_STYLE,
-        SC_LINE_WIDTH,
-        TEXT_BOX,
-        plot_quote,
-    )
-
-
+    # Inlined from Methods.Machine.CondType12.plot_schematics
     def plot_schematics(
         self,
-        is_default=False,
-        is_add_schematics=True,
-        is_add_main_line=True,
-        save_path=None,
-        is_show_fig=True,
-        fig=None,
-        ax=None,
-        is_single=False,
-    ):
+        is_default: bool = False,
+        is_add_schematics: bool = True,
+        is_add_main_line: bool = True,
+        save_path: str | None = None,
+        is_show_fig: bool = True,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        is_single: bool = False,
+    ) -> tuple[Figure, Axes]:
         """Plot the schematics of the slot
 
         Parameters
@@ -412,14 +465,16 @@
             )
         else:
             # Getting the main plot
-            fig, ax = self.plot(is_show_fig=False, fig=fig, ax=ax)  # center slot on Ox axis
+            fig, ax = self.plot(
+                is_show_fig=False, fig=fig, ax=ax
+            )  # center slot on Ox axis
             a = self.Wwire / 2 + self.Wins_wire
 
             # Adding schematics
             if is_add_schematics:
                 if is_single:
                     # Wwire
-                    line = Segment(-self.Wwire / 2, self.Wwire / 2)
+                    line = Segment(begin=-self.Wwire / 2, end=self.Wwire / 2)
                     line.plot(
                         fig=fig,
                         ax=ax,
@@ -432,7 +487,8 @@
                     )
                     # Wins_wire
                     line = Segment(
-                        1j * (self.Wwire / 2 + self.Wins_wire), 1j * self.Wwire / 2
+                        begin=1j * (self.Wwire / 2 + self.Wins_wire),
+                        end=1j * self.Wwire / 2,
                     )
                     line.plot(
                         fig=fig,
@@ -446,7 +502,10 @@
                     )
                 else:
                     # Wwire
-                    line = Segment(a - self.Wwire / 2 + 1j * a, a + self.Wwire / 2 + 1j * a)
+                    line = Segment(
+                        begin=a - self.Wwire / 2 + 1j * a,
+                        end=a + self.Wwire / 2 + 1j * a,
+                    )
                     line.plot(
                         fig=fig,
                         ax=ax,
@@ -459,8 +518,8 @@
                     )
                     # Wins_wire
                     line = Segment(
-                        -self.Wwire / 2 - self.Wins_wire + 1j * self.Wins_wire,
-                        -self.Wwire / 2 - self.Wins_wire,
+                        begin=-self.Wwire / 2 - self.Wins_wire + 1j * self.Wins_wire,
+                        end=-self.Wwire / 2 - self.Wins_wire,
                     )
                     line.plot(
                         fig=fig,
@@ -473,7 +532,9 @@
                         fontsize=SC_FONT_SIZE,
                     )
                     # Wins_cond
-                    line = Segment(-1j * self.Wins_cond / 2, 1j * self.Wins_cond / 2)
+                    line = Segment(
+                        begin=-1j * self.Wins_cond / 2, end=1j * self.Wins_cond / 2
+                    )
                     line.plot(
                         fig=fig,
                         ax=ax,

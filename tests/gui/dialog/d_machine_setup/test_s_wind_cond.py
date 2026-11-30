@@ -5,18 +5,16 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
-from pyleecan.Classes.CondType11 import CondType11
-from pyleecan.Classes.CondType12 import CondType12
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.MachineSCIM import MachineSCIM
-from pyleecan.Classes.Material import Material
-from pyleecan.Classes.SlotW22 import SlotW22
-from pyleecan.Classes.Winding import Winding
-from pyleecan.GUI.Dialog.DMachineSetup.SWindCond.SWindCond import SWindCond
-from pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType12.PCondType12 import (
-    PCondType12,
-)
-from pyleecan.GUI.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
+from pyleecan.machine.cond_type11 import CondType11
+from pyleecan.machine.cond_type12 import CondType12
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_scim import MachineSCIM
+from pyleecan.material.material import Material
+from pyleecan.slot.slot_w22 import SlotW22
+from pyleecan.machine.winding import Winding
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.p_cond_type12 import PCondType12
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 
 
 class TestSWindCond(object):

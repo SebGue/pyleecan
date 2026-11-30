@@ -1,7 +1,74 @@
-    from math import ceil
+# Experimental pydantic model generated from Generator/ClassesRef/Geometry/Surface.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from math import ceil
+from typing import TYPE_CHECKING, Any, ClassVar
+
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import Complex
+from pyleecan.definitions import config_dict
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.arc2 import Arc2
+from pyleecan.geometry.arc3 import Arc3
+from pyleecan.geometry.segment import Segment
+from pyleecan.utils.init_fig import init_fig
+from pyleecan.utils.labels import (
+    BORE_LAB,
+    BOUNDARY_PROP_LAB,
+    DRAW_PROP_LAB,
+    LAM_LAB,
+    RADIUS_PROP_LAB,
+    YOKE_LAB,
+    decode_label,
+)
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.geometry.line import Line
+    from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
 
 
-    def comp_mesh_dict(self, element_size, prefix=""):
+class Surface(LegacyModel):
+    """SurfLine define by list of lines that delimit it
+
+    Attributes
+    ----------
+    point_ref : complex
+        Center of symmetry
+        Default: 0
+    label : str
+        Label of the surface
+        Default: ""
+    """
+
+    PATCH_COLOR: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR"]
+    PATCH_COLOR_ALPHA: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR_ALPHA"]
+    PATCH_EDGE: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE"]
+    PATCH_EDGE_ALPHA: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE_ALPHA"]
+
+    point_ref: Complex = 0
+    """Center of symmetry"""
+    label: str = ""
+    """Label of the surface"""
+
+    _package: ClassVar[str] = "Geometry"
+    """Name of the package of the legacy class module"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+        from pyleecan.geometry.line import Line
+
+        def get_lines(self, *args: Any, **kwargs: Any) -> list[Line]: ...
+
+        def comp_surface(self, *args: Any, **kwargs: Any) -> float: ...
+
+    # Inlined from Methods.Geometry.Surface.comp_mesh_dict
+    def comp_mesh_dict(self, element_size: float, prefix: str = "") -> dict:
         """Returns the number of mesh elements on each line of the surface
         to match the element_size.
 
@@ -22,7 +89,7 @@
             Dictionary containing the number of element of each line of the surface
         """
 
-        mesh_dict = dict()
+        mesh_dict = {}
         lines = self.get_lines()
         for ii, line in enumerate(lines):
             label = prefix + str(ii)
@@ -31,35 +98,19 @@
             mesh_dict[label] = number_of_element
 
         return mesh_dict
-    # -*- coding: utf-8 -*-
 
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.Arc2 import Arc2
-    from ....Classes.Arc3 import Arc3
-    from ....Functions.FEMM.get_mesh_param import get_mesh_param
-    from ....Functions.FEMM.get_FEMM_BC_propname import get_FEMM_BC_propname
-    from ....Functions.labels import (
-        DRAW_PROP_LAB,
-        decode_label,
-        BOUNDARY_PROP_LAB,
-        RADIUS_PROP_LAB,
-        YOKE_LAB,
-        BORE_LAB,
-        LAM_LAB,
-    )
-
-
+    # Inlined from Methods.Geometry.Surface.draw_FEMM
     def draw_FEMM(
         self,
-        femm,
+        femm: femm_pyleecan,
         nodeprop=None,
         maxseg=None,
-        FEMM_dict=None,
-        hide=False,
-        BC_dict=None,
-        is_draw=True,
+        FEMM_dict: dict | None = None,
+        hide: bool = False,
+        BC_dict: dict | None = None,
+        is_draw: bool = True,
         type_set_BC=0,
-    ):
+    ) -> None:
         """draw the Surface in FEMM
 
         Parameters
@@ -90,7 +141,12 @@
 
         """
         # Check if the Surface is correct
+        # Local import: circular import with the class module
+        from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
+
         self.check()
+        if FEMM_dict is None:
+            raise ValueError("draw_FEMM needs FEMM_dict (FEMM mesh parameters)")
 
         # Draw all the lines
         lines = self.get_lines()
@@ -98,7 +154,7 @@
         for line in lines:
             label_dict = decode_label(self.label)  # Use surface mesh param
             # Bore / Yoke radius should have different mesh property
-            if line.prop_dict not in [None, dict()]:
+            if line.prop_dict not in [None, {}]:
                 if RADIUS_PROP_LAB in line.prop_dict:
                     if YOKE_LAB in line.prop_dict[RADIUS_PROP_LAB]:
                         label_dict["surf_type"] = LAM_LAB + YOKE_LAB
@@ -108,9 +164,12 @@
                         raise Exception(
                             "Unknown prop_dict for line of surface " + self.label
                         )
-                if DRAW_PROP_LAB in line.prop_dict and not line.prop_dict[DRAW_PROP_LAB]:
+                if (
+                    DRAW_PROP_LAB in line.prop_dict
+                    and not line.prop_dict[DRAW_PROP_LAB]
+                ):
                     continue  #  This line should not be drawn
-            mesh_dict = get_mesh_param(label_dict, FEMM_dict)
+            mesh_dict = femm_pyleecan.get_mesh_param(label_dict, FEMM_dict)
 
             group = mesh_dict["group"]
             if isinstance(group, list):
@@ -121,8 +180,11 @@
                 is_yoke_BC = LAM_LAB + YOKE_LAB in line.prop_dict[BOUNDARY_PROP_LAB]
 
                 if type_set_BC == 0 or (type_set_BC == 1 and is_yoke_BC):
-                    propname = get_FEMM_BC_propname(
-                        femm=femm,
+                    if BC_dict is None:
+                        raise ValueError(
+                            f"draw_FEMM needs BC_dict to set the boundary condition of {self.label!r}"
+                        )
+                    propname = femm.get_FEMM_BC_propname(
                         line_label=line.prop_dict[BOUNDARY_PROP_LAB],
                         BC_dict=BC_dict,
                     )
@@ -154,7 +216,9 @@
                     group=group,
                     is_draw=is_draw,
                 )
-    def intersect_line(self, Z1, Z2):
+
+    # Inlined from Methods.Geometry.Surface.intersect_line
+    def intersect_line(self, Z1: complex, Z2: complex) -> list[complex]:
         """Return all the intersection of a line with the surfaces
 
         Parameters
@@ -172,17 +236,15 @@
             List of intersection between the line and the surface
         """
 
-        Z_list = list()
+        Z_list = []
 
         for line in self.get_lines():
             Z_list.extend(line.intersect_line(Z1, Z2))
 
         return Z_list
-    import matplotlib.pyplot as plt
-    from numpy import array
 
-
-    def is_inside(self, Z, if_online=False):
+    # Inlined from Methods.Geometry.Surface.is_inside
+    def is_inside(self, Z: complex, if_online: bool = False):
         """Determine if a given point is inside the surface.
            If the point is on the line defining the surface, by default it will be considered as outside
 
@@ -209,7 +271,7 @@
         # Recovering the point cloud that compose the surface
         line_list = self.get_lines()
 
-        pointcloud = list()
+        pointcloud = []
         for line in line_list:
             line_len = line.comp_length()
             Npoint = max(int(line_len / eps), 4)
@@ -252,25 +314,20 @@
         #     ax.plot(point.real, point.imag, "xg")
 
         return is_top and is_left and is_right and is_bot
-    from ....Functions.init_fig import init_fig
-    from ....definitions import config_dict
 
-    PATCH_EDGE = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE"]
-    PATCH_COLOR = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR"]
-
-
+    # Inlined from Methods.Geometry.Surface.plot
     def plot(
         self,
-        fig=None,
-        ax=None,
-        color=PATCH_COLOR,
-        edgecolor=PATCH_EDGE,
-        is_edge_only=False,
-        linestyle=None,
-        is_disp_point_ref=False,
-        is_disp_line_index=False,
-        is_show_fig=True,
-    ):
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        color=None,
+        edgecolor: str = None,
+        is_edge_only: bool = False,
+        linestyle: str | None = None,
+        is_disp_point_ref: bool = False,
+        is_disp_line_index: bool = False,
+        is_show_fig: bool = True,
+    ) -> tuple[Figure, Axes]:
         """Plot the Surface patch in a matplotlib fig
 
         Parameters
@@ -308,7 +365,10 @@
         ax.set_ylabel("[m]")
 
         patches = self.get_patches(
-            color=color, edgecolor=edgecolor, is_edge_only=is_edge_only, linestyle=linestyle
+            color=color,
+            edgecolor=edgecolor,
+            is_edge_only=is_edge_only,
+            linestyle=linestyle,
         )
         for patch in patches:
             ax.add_patch(patch)
@@ -326,11 +386,18 @@
         if is_show_fig:
             fig.show()
         return fig, ax
-    from ....Classes.Segment import Segment
-    from ....definitions import PACKAGE_NAME
 
+    plot.__defaults__ = plot.__defaults__[:2] + (PATCH_COLOR,) + plot.__defaults__[3:]
+    plot.__defaults__ = plot.__defaults__[:3] + (PATCH_EDGE,) + plot.__defaults__[4:]
 
-    def split_line(self, Z1, Z2, is_join=False, prop_dict_join=None):
+    # Inlined from Methods.Geometry.Surface.split_line
+    def split_line(
+        self,
+        Z1: complex,
+        Z2: complex,
+        is_join: bool = False,
+        prop_dict_join: dict | None = None,
+    ):
         """Cut the Surface in two part according to a line defined by two complex
         "Above" is in the coordinate system with Z1 in 0 and Z2 on the X>0 axis
 
@@ -354,14 +421,13 @@
             (one can be None if the line doesn't cut the surface)
         """
 
-        # Dynamic import to avoid import loop
-        module = __import__(PACKAGE_NAME + ".Classes.SurfLine", fromlist=["SurfLine"])
-        SurfLine = getattr(module, "SurfLine")
+        # Local import: avoids circular imports
+        from pyleecan.geometry.surf_line import SurfLine
 
         # Split all the lines of the surface
         lines = self.get_lines()
-        top_split_list = list()  # List of line of the top part
-        bot_split_list = list()  # List of line of the bot part
+        top_split_list: list[Line] = []  # List of line of the top part
+        bot_split_list: list[Line] = []  # List of line of the bot part
         for line in lines:
             line_top, line_bot = line.split_line(
                 Z1=Z1,
@@ -375,7 +441,7 @@
         # Create the resulting surface and update ref point
         if len(top_split_list) > 0:
             if is_join:  # Make sure that the surface is closed (if needed)
-                top_split_list = join_surf_line(top_split_list, prop_dict_join)
+                top_split_list = self.join_surf_line(top_split_list, prop_dict_join)
             top_surf = SurfLine(label=self.label, line_list=top_split_list)
             top_surf.comp_point_ref(is_set=True)
         else:
@@ -383,7 +449,7 @@
 
         if len(bot_split_list) > 0:
             if is_join:  # Make sure that the surface is closed (if needed)
-                bot_split_list = join_surf_line(bot_split_list, prop_dict_join)
+                bot_split_list = self.join_surf_line(bot_split_list, prop_dict_join)
             bot_surf = SurfLine(label=self.label, line_list=bot_split_list)
             bot_surf.comp_point_ref(is_set=True)
         else:
@@ -391,10 +457,10 @@
 
         return top_surf, bot_surf
 
-
+    @staticmethod
     def join_surf_line(split_list, prop_dict_join):
         """Join the surface to make sur the the surface is closed"""
-        final_list = list()
+        final_list = []
         for ii in range(len(split_list) - 1):
             final_list.append(split_list[ii])
             if abs(split_list[ii].get_end() - split_list[ii + 1].get_begin()) > 1e-6:

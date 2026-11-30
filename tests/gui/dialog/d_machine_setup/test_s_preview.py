@@ -5,15 +5,15 @@ import mock
 import pytest
 from PySide6 import QtWidgets
 
-from Tests import save_gui_path
-from pyleecan.GUI.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
-from pyleecan.GUI.Dialog.DMachineSetup.SSimu.SSimu import SSimu
-from pyleecan.GUI.Dialog.DMachineSetup.SPreview.SPreview import SPreview
+from tests._test_paths import save_gui_path
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
+from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
+from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
 from pyleecan.definitions import DATA_DIR as data_test, MAIN_DIR
-from pyleecan.Functions.load import load_matlib
+from pyleecan._core.io.load import load_matlib
 
 matlib_path = join(data_test, "Material")
-machine_path = join(MAIN_DIR, "Data", "Machine")
+machine_path = join(MAIN_DIR, "data", "machine")
 
 SCIM_dict = {
     "file_path": join(machine_path, "Railway_Traction.json").replace("\\", "/"),
@@ -55,7 +55,7 @@ IPMSM_dict = {
 load_preview_test = [SCIM_dict, IPMSM_dict]
 
 
-# python -m pytest ./Tests/GUI/Dialog/DMachineSetup/test_SPreview.py
+# python -m pytest ./tests/gui/dialog/d_machine_setup/test_s_preview.py
 class TestSPreview(object):
     def setup_method(self):
         """Setup the workspace and the GUI"""

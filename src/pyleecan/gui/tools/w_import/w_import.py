@@ -1,13 +1,11 @@
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QWidget
 
-from ....Classes.ImportGenVectLin import ImportGenVectLin
-from ....GUI.Tools.WImport.Ui_WImport import Ui_WImport
-from ....GUI.Tools.WImport.WImportExcel.WImportExcel import WImportExcel
-from ....GUI.Tools.WImport.WImportLinspace.WImportLinspace import WImportLinspace
-from ....GUI.Tools.WImport.WImportMatrixTable.WImportMatrixTable import (
-    WImportMatrixTable,
-)
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.gui.tools.w_import.ui_w_import import Ui_WImport
+from pyleecan.gui.tools.w_import.w_import_excel.w_import_excel import WImportExcel
+from pyleecan.gui.tools.w_import.w_import_linspace.w_import_linspace import WImportLinspace
+from pyleecan.gui.tools.w_import.w_import_matrix_table.w_import_matrix_table import WImportMatrixTable
 
 
 class WImport(Ui_WImport, QWidget):
@@ -71,7 +69,8 @@ class WImport(Ui_WImport, QWidget):
         """
         data = getattr(self.obj, self.param_name)
         # Regenerate the pages with the new values
-        self.w_import.setParent(None)
+        self.w_import.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_import.deleteLater()
         self.w_import = self.widget_list[self.c_type_import.currentIndex()](
             data=data,
             plot_title=self.plot_title if self.plot_title else self.verbose_name,

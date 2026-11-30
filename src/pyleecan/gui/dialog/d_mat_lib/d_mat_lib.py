@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from logging import getLogger
 from os import remove, rename
 from os.path import dirname, join
@@ -8,10 +6,10 @@ from re import match
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from ....Classes.Material import Material
-from ....Functions.load import LIB_KEY, MACH_KEY, PATH_KEY, load_machine_materials
-from ....GUI.Dialog.DMatLib.Ui_DMatLib import Ui_DMatLib
-from ....loggers import GUI_LOG_NAME
+from pyleecan.material.material import Material
+from pyleecan._core.io.load import LIB_KEY, MACH_KEY, PATH_KEY, load_machine_materials
+from pyleecan.gui.dialog.d_mat_lib.ui_d_mat_lib import Ui_DMatLib
+from pyleecan.loggers import GUI_LOG_NAME
 
 
 class DMatLib(Ui_DMatLib, QDialog):

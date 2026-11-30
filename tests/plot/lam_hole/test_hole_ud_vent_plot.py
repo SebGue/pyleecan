@@ -5,13 +5,13 @@ import pytest
 
 import matplotlib.pyplot as plt
 from numpy import pi
-from pyleecan.Classes.Lamination import Lamination
-from pyleecan.Classes.VentilationCirc import VentilationCirc
-from pyleecan.Classes.HoleUD import HoleUD
-from pyleecan.Classes.Segment import Segment
-from pyleecan.Classes.SurfLine import SurfLine
-from pyleecan.Functions.labels import HOLEV_LAB
-from Tests import save_plot_path as save_path
+from pyleecan.machine.lamination import Lamination
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.slot.hole_ud import HoleUD
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.utils.labels import HOLEV_LAB
+from tests._test_paths import save_plot_path as save_path
 
 
 def test_HoleUD_vent_plot():
@@ -23,10 +23,10 @@ def test_HoleUD_vent_plot():
     line_list = list()
     W = 0.01
     C = 0.15
-    line_list.append(Segment(C - W - 1j * W, C + W - 1j * W))
-    line_list.append(Segment(C + W - 1j * W, C + W + 1j * W))
-    line_list.append(Segment(C + W + 1j * W, C - W + 1j * W))
-    line_list.append(Segment(C - W + 1j * W, C - W - 1j * W))
+    line_list.append(Segment(begin=C - W - 1j * W, end=C + W - 1j * W))
+    line_list.append(Segment(begin=C + W - 1j * W, end=C + W + 1j * W))
+    line_list.append(Segment(begin=C + W + 1j * W, end=C - W + 1j * W))
+    line_list.append(Segment(begin=C - W + 1j * W, end=C - W - 1j * W))
     vent.surf_list = [SurfLine(line_list=line_list, label=HOLEV_LAB)]
     # Circular Vent on "tooth" axis
     vent2 = VentilationCirc(Zh=8, H0=0.15, D0=0.02, Alpha0=pi / 8)

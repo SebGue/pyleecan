@@ -2,8 +2,8 @@
 
 import pytest
 from numpy import array_equal
-from pyleecan.Classes.ParamExplorerInterval import ParamExplorerInterval
-from pyleecan.Classes.ParamExplorerSet import ParamExplorerSet
+from pyleecan.simulation.param_explorer_interval import ParamExplorerInterval
+from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 
 param_test = list()
 param_test.append(

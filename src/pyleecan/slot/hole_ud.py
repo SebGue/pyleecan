@@ -1,8 +1,61 @@
-    from numpy import pi
-    from ....Functions.labels import HOLEV_LAB, HOLEM_LAB, LAM_LAB
+# Experimental pydantic model generated from Generator/ClassesRef/Slot/HoleUD.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import SlotCheckError
+from pyleecan._core.parents import container_or_parent
+from pyleecan.geometry.surface import Surface
+from pyleecan.machine.magnet import Magnet
+from pyleecan.slot.hole_mag import HoleMag
+from pyleecan.utils.labels import HOLEM_LAB, HOLEV_LAB, LAM_LAB
+
+if TYPE_CHECKING:
+    from pyleecan.machine.lamination import Lamination
 
 
-    def build_geometry(self, alpha=0, delta=0, is_simplified=False):
+class HoleUD(HoleMag):
+    """User defined hole from list of surface
+
+    Attributes
+    ----------
+    surf_list : [Surface] or None
+        List of surface to draw the Hole. Surfaces must be ordered in trigo order, label must contain HoleMagnet for Magnet and Hole for holes
+        Default: []
+    magnet_dict : {Magnet} or None
+        dictionary with the magnet for the Hole (None to remove magnet, key should be magnet_X)
+        Default: {}
+    name : str
+        Name of the hole (for save)
+        Default: ""
+    """
+
+    IS_SYMMETRICAL: ClassVar = 1
+
+    surf_list: list[Surface] = Field(default_factory=list)
+    """List of surface to draw the Hole. Surfaces must be ordered in trigo order, label must contain HoleMagnet for Magnet and Hole for holes"""
+    magnet_dict: dict[str, Magnet] = Field(default_factory=dict)
+    """dictionary with the magnet for the Hole (None to remove magnet, key should be magnet_X)"""
+    name: str = ""
+    """Name of the hole (for save)"""
+
+    _package: ClassVar[str] = "Slot"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Slot.HoleUD.build_geometry
+    def build_geometry(
+        self,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_simplified: bool = False,
+        lam: Lamination | None = None,
+        lam_label: str | None = None,
+    ) -> list:
         """Compute the curve (Segment) needed to plot the Hole.
         The ending point of a curve is the starting point of the next curve in
         the list
@@ -17,21 +70,28 @@
             Complex to translate the slot (Default value = 0)
         is_simplified : bool
             True to avoid line superposition (not used)
+        lam : Lamination
+            Lamination of the hole (default: the parent of the hole)
+        lam_label : str, optional
+            Label of the lamination (default: lam.get_label(), which reads
+            the machine holding the lamination)
 
         Returns
         -------
         surf_list: list
             List of SurfLine needed to draw the Hole
         """
+        lam = container_or_parent(self, lam, "lam")
 
         surf_list = [surf.copy() for surf in self.surf_list]
 
         # Get correct label for surfaces
-        if self.parent is not None:
-            lam_label = self.parent.get_label()
+        if lam is not None:
+            if lam_label is None:
+                lam_label = lam.get_label()
         else:
             lam_label = LAM_LAB
-        R_id, surf_type = self.get_R_id()
+        R_id, surf_type = self.get_R_id(lam=lam)
         vent_label = lam_label + "_" + surf_type + "_R" + str(R_id) + "-T"
         mag_label = lam_label + "_" + HOLEM_LAB + "_R" + str(R_id) + "-T"
 
@@ -53,21 +113,26 @@
 
         # Apply the transformations
         # Modulo on Alpha0 for sym
-        Alpha0 = self.Alpha0 % (2 * pi / self.Zh)
+        Alpha0 = self.Alpha0 % (2 * np.pi / self.Zh)
         for surf in surf_list:
             surf.rotate(alpha + Alpha0)
             surf.translate(delta)
 
         return surf_list
-    from ....Methods.Slot.Slot import SlotCheckError
 
+    # Inlined from Methods.Slot.HoleUD.check
+    def check(self, lam: Lamination | None = None) -> None:
+        """Check that the HoleUD is correctly defined
 
-    def check(self):
-        """Check that the HoleUD is correctly defined"""
+        Parameters
+        ----------
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
+        """
         if self.surf_list is None:
-            self.surf_list = list()
+            self.surf_list = []
         if self.magnet_dict is None:
-            self.magnet_dict = dict()
+            self.magnet_dict = {}
         if len(self.surf_list) == 0:
             raise SlotCheckError("HoleUD must have at least one surface")
         for key in self.magnet_dict:
@@ -76,11 +141,11 @@
                     "HoleUD magnet_dict must use key like 'magnet_X' with X the index of the magnet. Found: "
                     + key
                 )
-    # -*- coding: utf-8 -*-
-    from ....Functions.labels import HOLEM_LAB
 
-
-    def comp_surface_magnet_id(self, index):
+    # Inlined from Methods.Slot.HoleUD.comp_surface_magnet_id
+    def comp_surface_magnet_id(
+        self, index: int, lam: Lamination | None = None
+    ) -> float:
         """Compute the surface of the hole magnet of the corresponding index
 
         Parameters
@@ -89,6 +154,8 @@
             A HoleUD object
         index : int
             Index of the magnet to compute the surface
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -97,7 +164,7 @@
         """
 
         if self.magnet_dict is None:
-            self.magnet_dict = dict()
+            self.magnet_dict = {}
 
         label = "magnet_" + str(index)
         if label in self.magnet_dict:
@@ -112,7 +179,12 @@
                     elif HOLEM_LAB in surf.label:
                         mag_id += 1
                 return 0
-    def has_magnet(self):
+        raise ValueError(
+            f"HoleUD has no magnet of index {index} (no {label!r} in magnet_dict)"
+        )
+
+    # Inlined from Methods.Slot.HoleUD.has_magnet
+    def has_magnet(self) -> bool:
         """Return if the Hole has magnets
 
         Parameters
@@ -128,16 +200,15 @@
 
         has_mag = False
         if self.magnet_dict is None:
-            self.magnet_dict = dict()
+            self.magnet_dict = {}
             return False
         for value in self.magnet_dict.values():
             if value is not None:
                 has_mag = True
         return has_mag
-    # -*- coding: utf-8 -*-
 
-
-    def remove_magnet(self):
+    # Inlined from Methods.Slot.HoleUD.remove_magnet
+    def remove_magnet(self) -> None:
         """Remove the magnet (set to None) of the Hole
 
         Parameters
@@ -147,6 +218,6 @@
         """
 
         if self.magnet_dict is None:
-            self.magnet_dict = dict()
+            self.magnet_dict = {}
         for key in self.magnet_dict.keys():
             self.magnet_dict[key] = None

@@ -1,7 +1,52 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/CondType21.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+from matplotlib.patches import Patch, Rectangle
+from pydantic import Field
+
+from pyleecan.machine.conductor import Conductor
+from pyleecan.utils.init_fig import init_fig
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.machine.lamination import Lamination
+    from pyleecan.machine.winding import Winding
 
 
-    def comp_height(self):
+class CondType21(Conductor):
+    """single rectangular conductor \nhas to be used for LamSquirrelCages's conductor
+
+    Attributes
+    ----------
+    Hbar : float
+        Bar height
+        Unit: m; Default: 0.01; Minimum: 0
+    Wbar : float
+        Bar width
+        Unit: m; Default: 0.01; Minimum: 0
+    Wins : float
+        Width of insulation
+        Unit: m; Default: 0; Minimum: 0
+    """
+
+    Hbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """Bar height"""
+    Wbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """Bar width"""
+    Wins: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """Width of insulation"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.CondType21.comp_height
+    def comp_height(self) -> float:
         """Compute the height of the conductor
 
         Parameters
@@ -17,13 +62,21 @@
         """
 
         return self.Hbar + 2 * self.Wins
-    def comp_height_wire(self):
+
+    # Inlined from Methods.Machine.CondType21.comp_height_wire
+    def comp_height_wire(
+        self, winding: Winding | None = None, lam: Lamination | None = None
+    ) -> float:
         """Return bar height
 
         Parameters
         ----------
         self : CondType21
             A CondType21 object
+        winding : Winding, optional
+            Winding holding the object (default: the parent)
+        lam : Lamination, optional
+            Lamination of the winding (default: the parent of the winding)
 
         Returns
         -------
@@ -33,7 +86,9 @@
         """
 
         return self.Hbar
-    def comp_nb_circumferential_wire(self):
+
+    # Inlined from Methods.Machine.CondType21.comp_nb_circumferential_wire
+    def comp_nb_circumferential_wire(self) -> int:
         """Return number of adjacent wires in circumferential direction
 
         Parameters
@@ -49,7 +104,9 @@
         """
 
         return 1
-    def comp_nb_radial_wire(self):
+
+    # Inlined from Methods.Machine.CondType21.comp_nb_radial_wire
+    def comp_nb_radial_wire(self) -> int:
         """Return number of adjacent wires in radial direction
 
         Parameters
@@ -65,10 +122,9 @@
         """
 
         return 1
-    # -*- coding: utf-8 -*-
 
-
-    def comp_surface(self):
+    # Inlined from Methods.Machine.CondType21.comp_surface
+    def comp_surface(self) -> float:
         """Compute the surface of the conductor
 
         Parameters
@@ -86,10 +142,9 @@
         S = self.comp_height() * self.comp_width()
 
         return S
-    # -*- coding: utf-8 -*-
 
-
-    def comp_surface_active(self):
+    # Inlined from Methods.Machine.CondType21.comp_surface_active
+    def comp_surface_active(self) -> float:
         """Compute the active surface of the conductor
 
         Parameters
@@ -107,10 +162,9 @@
         Sact = self.Hbar * self.Wbar
 
         return Sact
-    # -*- coding: utf-8 -*-
 
-
-    def comp_width(self):
+    # Inlined from Methods.Machine.CondType21.comp_width
+    def comp_width(self) -> float:
         """Compute the width of the conductor
 
         Parameters
@@ -126,13 +180,21 @@
         """
 
         return self.Wbar + 2 * self.Wins
-    def comp_width_wire(self):
+
+    # Inlined from Methods.Machine.CondType21.comp_width_wire
+    def comp_width_wire(
+        self, winding: Winding | None = None, lam: Lamination | None = None
+    ) -> float:
         """Return bar width
 
         Parameters
         ----------
         self : CondType21
             A CondType21 object
+        winding : Winding, optional
+            Winding holding the object (default: the parent)
+        lam : Lamination, optional
+            Lamination of the winding (default: the parent of the winding)
 
         Returns
         -------
@@ -142,7 +204,9 @@
         """
 
         return self.Wbar
-    def is_round_wire(self):
+
+    # Inlined from Methods.Machine.CondType21.is_round_wire
+    def is_round_wire(self) -> bool:
         """Return if wire is round
 
         Parameters
@@ -158,11 +222,11 @@
         """
 
         return False
-    from matplotlib.patches import Patch, Rectangle
-    from ....Functions.init_fig import init_fig
 
-
-    def plot(self, fig=None, ax=None):
+    # Inlined from Methods.Machine.CondType21.plot
+    def plot(
+        self, fig: Figure | None = None, ax: Axes | None = None
+    ) -> tuple[Figure, Axes]:
         """Plot a Conductor in a matplotlib fig
 
         Parameters
@@ -207,8 +271,8 @@
         ax.set_ylim(0 - Hcond / 10, Hcond * 11.0 / 10.0)
 
         # Legend
-        patch_leg = list()  # Symbol
-        label_leg = list()  # Text
+        patch_leg = []  # Symbol
+        label_leg = []  # Text
         if self.Wins > 0:
             patch_leg.append(Patch(color="g"))
             label_leg.append("Conductor insulation")

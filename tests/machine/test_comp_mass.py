@@ -6,19 +6,19 @@ from os.path import join
 from mock import MagicMock
 from numpy import array, pi, zeros
 
-from pyleecan.Classes.MachineUD import MachineUD
-from pyleecan.Classes.MachineIPMSM import MachineIPMSM
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.Classes.VentilationCirc import VentilationCirc
-from pyleecan.Classes.VentilationPolar import VentilationPolar
-from pyleecan.Classes.HoleM50 import HoleM50
-from pyleecan.Classes.Frame import Frame
-from pyleecan.Classes.Shaft import Shaft
-from pyleecan.Functions.load import load
+from pyleecan.machine.machine_ud import MachineUD
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.slot.ventilation_polar import VentilationPolar
+from pyleecan.slot.hole_m50 import HoleM50
+from pyleecan.machine.frame import Frame
+from pyleecan.machine.shaft import Shaft
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
-Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
 # For AlmostEqual
 DELTA = 1e-4

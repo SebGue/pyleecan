@@ -1,13 +1,93 @@
-    from numpy import sqrt
+# Experimental pydantic model generated from Generator/ClassesRef/Slot/HoleM63.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import ParentMissingError, S63_NoneError
+from pyleecan._core.parents import container_or_parent
+from pyleecan.definitions import config_dict
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.magnet import Magnet
+from pyleecan.slot.hole_mag import HoleMag
+from pyleecan.utils.labels import HOLEM_LAB
+from pyleecan.utils.plot import (
+    ARROW_COLOR,
+    ARROW_WIDTH,
+    MAIN_LINE_COLOR,
+    MAIN_LINE_STYLE,
+    MAIN_LINE_WIDTH,
+    P_FONT_SIZE,
+    SC_FONT_SIZE,
+    TEXT_BOX,
+    plot_quote,
+)
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.geometry.line import Line
+    from pyleecan.machine.lamination import Lamination
 
 
-    def _comp_point_coordinate(self):
+class HoleM63(HoleMag):
+    """Hole M63
+
+    Attributes
+    ----------
+    W0 : float or None
+        Length or Angle Opening
+        Unit: m/rad; Default: None; Minimum: 0
+    H0 : float or None
+        Distance from the lamination bore
+        Unit: m; Default: None; Minimum: 0
+    H1 : float or None
+        Magnet height
+        Unit: m; Default: None; Minimum: 0
+    top_flat : bool
+        top flat = True, if curve top_flat = False
+        Default: False
+    magnet_0 : Magnet or None
+        First Magnet
+        Default: Magnet()
+    """
+
+    IS_SYMMETRICAL: ClassVar = 1
+    MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
+
+    W0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m/rad"})
+    """Length or Angle Opening"""
+    H0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    """Distance from the lamination bore"""
+    H1: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    """Magnet height"""
+    top_flat: bool = False
+    """top flat = True, if curve top_flat = False """
+    magnet_0: Magnet = Field(default_factory=lambda: Magnet())
+    """First Magnet"""
+
+    _package: ClassVar[str] = "Slot"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Slot.HoleM63._comp_point_coordinate
+    def _comp_point_coordinate(self, lam: Lamination | None = None) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
         Parameters
         ----------
         self : HoleM63
             A HoleM63 object
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -15,8 +95,8 @@
             A dict of the slot coordinates
         """
 
-        Rbo = self.get_Rbo()
-        point_dict = dict()
+        Rbo = self.get_Rbo(lam=lam)
+        point_dict = {}
         # comp point coordinate (in complex)
 
         if self.top_flat:
@@ -30,7 +110,7 @@
             point_dict["Z4"] = Z8
         else:
             Zc1 = ((Rbo - self.H1) ** 2) - ((self.W0 / 2) ** 2)
-            Zc = sqrt(Zc1)
+            Zc = np.sqrt(Zc1)
             Z3 = Zc + 1j * self.W0 / 2
             Z2 = Zc - 1j * self.W0 / 2
             Z4 = Z3 - self.H0
@@ -41,15 +121,16 @@
             point_dict["Z4"] = Z4
 
         return point_dict
-    from numpy import pi
 
-    from pyleecan.Classes.Arc1 import Arc1
-    from pyleecan.Classes.Segment import Segment
-    from pyleecan.Classes.SurfLine import SurfLine
-    from pyleecan.Functions.labels import HOLEV_LAB, HOLEM_LAB
-
-
-    def build_geometry(self, alpha=0, delta=0, is_simplified=False):
+    # Inlined from Methods.Slot.HoleM63.build_geometry
+    def build_geometry(
+        self,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_simplified: bool = False,
+        lam: Lamination | None = None,
+        lam_label: str | None = None,
+    ) -> list:
         """Compute the curve (Segment) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
         the list
@@ -64,6 +145,11 @@
             Complex to translate the slot (Default value = 0)
         is_simplified : bool
             True to avoid line superposition
+        lam : Lamination
+            Lamination of the hole (default: the parent of the hole)
+        lam_label : str, optional
+            Label of the lamination (default: lam.get_label(), which reads
+            the machine holding the lamination)
 
         Returns
         -------
@@ -71,16 +157,18 @@
             List of SurfLine needed to draw the HoleM63
 
         """
-        Rbo = self.get_Rbo()
+        lam = container_or_parent(self, lam, "lam")
+        Rbo = self.get_Rbo(lam=lam)
 
         # Get correct label for surfaces
-        lam_label = self.parent.get_label()
-        R_id, surf_type = self.get_R_id()
+        if lam_label is None:
+            lam_label = lam.get_label()
+        R_id, surf_type = self.get_R_id(lam=lam)
         mag_label = f"{lam_label}_{HOLEM_LAB}_R{R_id}-"
         vent_label = f"{lam_label}_{surf_type}_R{R_id}-"
-        point_dict = self._comp_point_coordinate()
+        point_dict = self._comp_point_coordinate(lam=lam)
 
-        surf_list = list()
+        surf_list = []
         # Create all the surfaces for all the case
 
         # Get all the points
@@ -90,10 +178,10 @@
         Z4 = point_dict["Z4"]
 
         # surface
-        curve_list = list()
-        curve_list.append(Segment(Z1, Z2))
+        curve_list: list[Line] = []
+        curve_list.append(Segment(begin=Z1, end=Z2))
         if self.top_flat:
-            curve_list.append(Segment(Z2, Z3))
+            curve_list.append(Segment(begin=Z2, end=Z3))
         else:
             curve_list.append(
                 Arc1(
@@ -103,14 +191,14 @@
                     is_trigo_direction=True,
                 )
             )
-        curve_list.append(Segment(Z3, Z4))
-        curve_list.append(Segment(Z4, Z1))
+        curve_list.append(Segment(begin=Z3, end=Z4))
+        curve_list.append(Segment(begin=Z4, end=Z1))
 
         point_ref = (Z3 + Z1) / 2
         S1 = SurfLine(line_list=curve_list, point_ref=point_ref)
 
         # Create the surface list by selecting the correct ones
-        surf_list = list()
+        surf_list = []
         if self.magnet_0 is None:
             S1.label = vent_label + "T0-S0"
             surf_list = [S1]
@@ -124,18 +212,17 @@
             surf.translate(delta)
 
         return surf_list
-    from ....Methods.Slot.Slot import SlotCheckError
-    from ....Methods.Slot.HoleM63 import *
-    from numpy import sqrt
 
-
-    def check(self):
+    # Inlined from Methods.Slot.HoleM63.check
+    def check(self, lam: Lamination | None = None) -> None:
         """Check that the HoleM63 object is correct
 
         Parameters
         ----------
         self : HoleM63
             A HoleM63 object
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -153,13 +240,11 @@
             raise S63_NoneError("You must set H0 !")
         elif self.H1 is None:
             raise S63_NoneError("You must set H1 !")
-    from numpy import pi
-    from ....Classes.Segment import Segment
-    from pyleecan.Classes.Arc1 import Arc1
-    from pyleecan.Classes.Segment import Segment
 
-
-    def comp_magnetization_dict(self, is_north=True):
+    # Inlined from Methods.Slot.HoleM63.comp_magnetization_dict
+    def comp_magnetization_dict(
+        self, is_north=True, lam: Lamination | None = None
+    ) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
         Mangetization angle with Hole centered on Ox axis
 
@@ -169,6 +254,8 @@
             a HoleM63 object
         is_north: True
             True: comp north magnetization, else add pi [rad]
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -177,62 +264,60 @@
         """
 
         # Comp magnet
-        point_dict = self._comp_point_coordinate()
-        Rbo = self.get_Rbo()
+        point_dict = self._comp_point_coordinate(lam=lam)
+        Rbo = self.get_Rbo(lam=lam)
 
-        mag_dict = dict()
+        mag_dict = {}
         S0 = Segment(begin=point_dict["Z4"], end=point_dict["Z1"])
         mag_dict["magnet_0"] = S0.comp_normal()
 
         if not is_north:
-            mag_dict["magnet_0"] += pi
+            mag_dict["magnet_0"] += np.pi
 
         if self.magnetization_dict_offset is not None:
             for key, value in self.magnetization_dict_offset:
                 mag_dict[key] += value
 
         return mag_dict
-    # -*- coding: utf-8 -*-
 
-    from numpy import abs
-
-
-    def comp_radius(self):
+    # Inlined from Methods.Slot.HoleM63.comp_radius
+    def comp_radius(self, lam: Lamination | None = None):
         """Compute the radius of the min and max circle that contains the slot
 
         Parameters
         ----------
         self : HoleM63
             A HoleM63 object
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
         (Rmin,Rmax): tuple
             Radius of the circle that contains the slot [m]
         """
-        point_dict = self._comp_point_coordinate()
-        Rbo = self.get_Rbo()
+        point_dict = self._comp_point_coordinate(lam=lam)
+        Rbo = self.get_Rbo(lam=lam)
 
         if self.top_flat:
-            Rmax = abs(point_dict["Z2"])
-            Rmin = abs((point_dict["Z1"] + point_dict["Z4"]) / 2)
+            Rmax = np.abs(point_dict["Z2"])
+            Rmin = np.abs((point_dict["Z1"] + point_dict["Z4"]) / 2)
 
         else:
             Rmax = Rbo - self.H1
-            Rmin = abs((point_dict["Z1"] + point_dict["Z4"]) / 2)
+            Rmin = np.abs((point_dict["Z1"] + point_dict["Z4"]) / 2)
         return (Rmin, Rmax)
-    # -*- coding: utf-8 -*-
 
-    from numpy import sqrt, arctan, sin, arcsin
-
-
-    def comp_surface(self):
+    # Inlined from Methods.Slot.HoleM63.comp_surface
+    def comp_surface(self, lam: Lamination | None = None) -> float:
         """Compute the surface of the Hole
 
         Parameters
         ----------
         self : HoleM63
             A HoleM63 object
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -244,14 +329,17 @@
             return self.H0 * self.W0
 
         else:
-            Rbo = self.get_Rbo()
-            alpha = 2 * arcsin((self.W0 / 2) / (Rbo - self.H1))
+            Rbo = self.get_Rbo(lam=lam)
+            alpha = 2 * np.arcsin((self.W0 / 2) / (Rbo - self.H1))
 
-            return self.H0 * self.W0 + (((Rbo - self.H1) ** 2) * (alpha - sin(alpha)) / 2)
-    # -*- coding: utf-8 -*-
+            return self.H0 * self.W0 + (
+                ((Rbo - self.H1) ** 2) * (alpha - np.sin(alpha)) / 2
+            )
 
-
-    def comp_surface_magnet_id(self, index):
+    # Inlined from Methods.Slot.HoleM63.comp_surface_magnet_id
+    def comp_surface_magnet_id(
+        self, index: int, lam: Lamination | None = None
+    ) -> float:
         """Compute the surface of the hole magnet of the corresponding index
 
         Parameters
@@ -260,6 +348,8 @@
             A HoleM63 object
         index : int
             Index of the magnet to compute the surface
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -270,9 +360,11 @@
         if index != 0:
             raise Exception("Only one magnet for HoleM63")
         if self.magnet_0 is not None:
-            return self.comp_surface()  # Full magnet, no air
+            return self.comp_surface(lam=lam)  # Full magnet, no air
         return 0
-    def has_magnet(self):
+
+    # Inlined from Methods.Slot.HoleM63.has_magnet
+    def has_magnet(self) -> bool:
         """Return if the Hole has magnets
 
         Parameters
@@ -287,46 +379,22 @@
         """
 
         return self.magnet_0 is not None
-    import matplotlib.pyplot as plt
-    from numpy import pi, exp, angle
 
-    from pyleecan.Classes.Arc1 import Arc1
-    from pyleecan.Classes.LamHole import LamHole
-    from pyleecan.Classes.Segment import Segment
-    from pyleecan.definitions import config_dict
-    from ....Functions.Geometry.inter_line_circle import inter_line_circle
-    from pyleecan.Functions.Plot import (
-        ARROW_COLOR,
-        ARROW_WIDTH,
-        MAIN_LINE_COLOR,
-        MAIN_LINE_STYLE,
-        MAIN_LINE_WIDTH,
-        P_FONT_SIZE,
-        SC_FONT_SIZE,
-        SC_LINE_COLOR,
-        SC_LINE_STYLE,
-        SC_LINE_WIDTH,
-        TEXT_BOX,
-        plot_quote,
-    )
-    from pyleecan.Methods import ParentMissingError
-
-    MAGNET_COLOR = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
-
-
+    # Inlined from Methods.Slot.HoleM63.plot_schematics
     def plot_schematics(
         self,
-        is_return_default=False,
-        is_default=False,
-        is_add_point_label=False,
-        is_add_schematics=True,
-        is_add_main_line=True,
+        is_return_default: bool = False,
+        is_default: bool = False,
+        is_add_point_label: bool = False,
+        is_add_schematics: bool = True,
+        is_add_main_line: bool = True,
         type_add_active=True,
-        save_path=None,
-        is_show_fig=True,
-        fig=None,
-        ax=None,
-    ):
+        save_path: str | None = None,
+        is_show_fig: bool = True,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        lam: Lamination | None = None,
+    ) -> tuple[Figure, Axes] | Lamination:
         """Plot the schematics of the slot
 
         Parameters
@@ -353,6 +421,8 @@
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
+        lam : Lamination
+            Lamination of the hole (default: the parent of the hole)
 
         Returns
         -------
@@ -364,6 +434,7 @@
         lam : LamHole / LamSlot
             Default lamination used for the schematics
         """
+        lam = container_or_parent(self, lam, "lam")
         if is_default:
             hole = type(self)(
                 Zh=4,
@@ -389,34 +460,34 @@
                     is_show_fig=is_show_fig,
                     fig=fig,
                     ax=ax,
+                    lam=lam,
                 )
 
         else:
             # Getting the main plot
-            if self.parent is None:
+            if lam is None:
                 raise ParentMissingError("Error: The hole is not inside a Lamination")
-            lam = self.parent
 
             # Remove the magnets
             if type_add_active == 0:
                 lam.hole[0].remove_magnet()
 
-            alpha = pi / 2  # To rotate the schematics
+            alpha = np.pi / 2  # To rotate the schematics
             fig, ax = lam.plot(
-                alpha=pi / self.Zh + alpha,
+                alpha=np.pi / self.Zh + alpha,
                 is_show_fig=False,
                 is_lam_only=type_add_active == 0,
                 fig=fig,
                 ax=ax,
             )  # center hole on Ox axis
-            sp = 2 * pi / self.Zh
-            Rbo = self.get_Rbo()
-            point_dict = self._comp_point_coordinate()
+            sp = 2 * np.pi / self.Zh
+            Rbo = self.get_Rbo(lam=lam)
+            point_dict = self._comp_point_coordinate(lam=lam)
 
             # Adding point label
             if is_add_point_label:
                 for name, Z in point_dict.items():
-                    Z = Z * exp(1j * alpha)
+                    Z = Z * np.exp(1j * alpha)
                     ax.text(
                         Z.real,
                         Z.imag,
@@ -428,7 +499,10 @@
             # Adding schematics
             if is_add_schematics:
                 # H1
-                line = Segment(Rbo * exp(1j * alpha), (Rbo - self.H1) * exp(1j * alpha))
+                line = Segment(
+                    begin=Rbo * np.exp(1j * alpha),
+                    end=(Rbo - self.H1) * np.exp(1j * alpha),
+                )
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -442,8 +516,8 @@
 
                 # H0
                 line = Segment(
-                    point_dict["Z2"] * exp(1j * alpha),
-                    point_dict["Z1"] * exp(1j * alpha),
+                    begin=point_dict["Z2"] * np.exp(1j * alpha),
+                    end=point_dict["Z1"] * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -459,10 +533,10 @@
                 Zlim1 = point_dict["Z4"] - self.H0 * 0.2
                 Zlim2 = point_dict["Z1"] - self.H0 * 0.2
                 plot_quote(
-                    point_dict["Z4"] * exp(1j * alpha),
-                    Zlim1 * exp(1j * alpha),
-                    Zlim2 * exp(1j * alpha),
-                    point_dict["Z1"] * exp(1j * alpha),
+                    point_dict["Z4"] * np.exp(1j * alpha),
+                    Zlim1 * np.exp(1j * alpha),
+                    Zlim2 * np.exp(1j * alpha),
+                    point_dict["Z1"] * np.exp(1j * alpha),
                     offset_label=-1j * self.H0 * 0.4,
                     fig=fig,
                     ax=ax,
@@ -471,7 +545,7 @@
 
                 if is_add_main_line:
                     # Ox axis
-                    line = Segment(0, lam.Rext * 1.5 * exp(1j * alpha))
+                    line = Segment(begin=0, end=lam.Rext * 1.5 * np.exp(1j * alpha))
                     line.plot(
                         fig=fig,
                         ax=ax,
@@ -480,7 +554,10 @@
                         linewidth=MAIN_LINE_WIDTH,
                     )
                     # Tooth axis
-                    line = Segment(0, lam.Rext * 1.5 * exp(1j * sp / 2) * exp(1j * alpha))
+                    line = Segment(
+                        begin=0,
+                        end=lam.Rext * 1.5 * np.exp(1j * sp / 2) * np.exp(1j * alpha),
+                    )
                     line.plot(
                         fig=fig,
                         ax=ax,
@@ -488,7 +565,10 @@
                         linestyle=MAIN_LINE_STYLE,
                         linewidth=MAIN_LINE_WIDTH,
                     )
-                    line = Segment(0, lam.Rext * 1.5 * exp(-1j * sp / 2) * exp(1j * alpha))
+                    line = Segment(
+                        begin=0,
+                        end=lam.Rext * 1.5 * np.exp(-1j * sp / 2) * np.exp(1j * alpha),
+                    )
                     line.plot(
                         fig=fig,
                         ax=ax,
@@ -499,8 +579,8 @@
 
                     # line construction for W0
                     line = Segment(
-                        point_dict["Z2"] * exp(1j * alpha),
-                        point_dict["Z3"] * exp(1j * alpha),
+                        begin=point_dict["Z2"] * np.exp(1j * alpha),
+                        end=point_dict["Z3"] * np.exp(1j * alpha),
                     )
                     line.plot(
                         fig=fig,
@@ -511,9 +591,9 @@
                     )
 
             # Zooming and cleaning
-            W = (point_dict["Z1"] * exp(1j * sp)).imag
-            Rint = self.parent.Rint
-            Rext = self.parent.Rext
+            W = (point_dict["Z1"] * np.exp(1j * sp)).imag
+            Rint = lam.Rint
+            Rext = lam.Rext
 
             ax.axis("equal")
             ax.set_ylim(Rint, Rext)
@@ -534,45 +614,22 @@
             if is_show_fig:
                 fig.show()
             return fig, ax
-    import matplotlib.pyplot as plt
-    from numpy import pi, exp, angle
 
-    from pyleecan.Classes.LamHole import LamHole
-    from pyleecan.Classes.Segment import Segment
-    from pyleecan.definitions import config_dict
-    from ....Functions.Geometry.inter_line_circle import inter_line_circle
-    from pyleecan.Functions.Plot import (
-        ARROW_COLOR,
-        ARROW_WIDTH,
-        MAIN_LINE_COLOR,
-        MAIN_LINE_STYLE,
-        MAIN_LINE_WIDTH,
-        P_FONT_SIZE,
-        SC_FONT_SIZE,
-        SC_LINE_COLOR,
-        SC_LINE_STYLE,
-        SC_LINE_WIDTH,
-        TEXT_BOX,
-        plot_quote,
-    )
-    from pyleecan.Methods import ParentMissingError
-
-    MAGNET_COLOR = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
-
-
+    # Inlined from Methods.Slot.HoleM63.plot_schematics_top_flat
     def plot_schematics_top_flat(
         self,
-        is_return_default=False,
-        is_default=False,
-        is_add_point_label=False,
-        is_add_schematics=True,
-        is_add_main_line=True,
+        is_return_default: bool = False,
+        is_default: bool = False,
+        is_add_point_label: bool = False,
+        is_add_schematics: bool = True,
+        is_add_main_line: bool = True,
         type_add_active=True,
-        save_path=None,
-        is_show_fig=True,
-        fig=None,
-        ax=None,
-    ):
+        save_path: str | None = None,
+        is_show_fig: bool = True,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        lam: Lamination | None = None,
+    ) -> tuple[Figure, Axes] | Lamination:
         """Plot the schematics of the slot
 
         Parameters
@@ -599,6 +656,8 @@
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
+        lam : Lamination
+            Lamination of the hole (default: the parent of the hole)
 
         Returns
         -------
@@ -610,6 +669,7 @@
         lam : LamHole / LamSlot
             Default lamination used for the schematics
         """
+        lam = container_or_parent(self, lam, "lam")
         if is_default:
             hole = type(self)(
                 Zh=4,
@@ -635,34 +695,34 @@
                     is_show_fig=is_show_fig,
                     fig=fig,
                     ax=ax,
+                    lam=lam,
                 )
 
         else:
             # Getting the main plot
-            if self.parent is None:
+            if lam is None:
                 raise ParentMissingError("Error: The hole is not inside a Lamination")
-            lam = self.parent
 
             # Remove the magnets
             if type_add_active == 0:
                 lam.hole[0].remove_magnet()
 
-            alpha = pi / 2  # To rotate the schematics
+            alpha = np.pi / 2  # To rotate the schematics
             fig, ax = lam.plot(
-                alpha=pi / self.Zh + alpha,
+                alpha=np.pi / self.Zh + alpha,
                 is_show_fig=False,
                 is_lam_only=type_add_active == 0,
                 fig=fig,
                 ax=ax,
             )  # center hole on Ox axis
-            sp = 2 * pi / self.Zh
-            Rbo = self.get_Rbo()
-            point_dict = self._comp_point_coordinate()
+            sp = 2 * np.pi / self.Zh
+            Rbo = self.get_Rbo(lam=lam)
+            point_dict = self._comp_point_coordinate(lam=lam)
 
             # Adding point label
             if is_add_point_label:
                 for name, Z in point_dict.items():
-                    Z = Z * exp(1j * alpha)
+                    Z = Z * np.exp(1j * alpha)
                     ax.text(
                         Z.real,
                         Z.imag,
@@ -674,7 +734,10 @@
             # Adding schematics
             if is_add_schematics:
                 # H1
-                line = Segment(Rbo * exp(1j * alpha), (Rbo - self.H1) * exp(1j * alpha))
+                line = Segment(
+                    begin=Rbo * np.exp(1j * alpha),
+                    end=(Rbo - self.H1) * np.exp(1j * alpha),
+                )
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -690,10 +753,10 @@
                 Zlim1 = point_dict["Z4"] - self.H0 * 0.2
                 Zlim2 = point_dict["Z1"] - self.H0 * 0.2
                 plot_quote(
-                    point_dict["Z4"] * exp(1j * alpha),
-                    Zlim1 * exp(1j * alpha),
-                    Zlim2 * exp(1j * alpha),
-                    point_dict["Z1"] * exp(1j * alpha),
+                    point_dict["Z4"] * np.exp(1j * alpha),
+                    Zlim1 * np.exp(1j * alpha),
+                    Zlim2 * np.exp(1j * alpha),
+                    point_dict["Z1"] * np.exp(1j * alpha),
                     offset_label=-1j * self.H0 * 0.4,
                     fig=fig,
                     ax=ax,
@@ -701,8 +764,8 @@
                 )
                 # H0
                 line = Segment(
-                    point_dict["Z2"] * exp(1j * alpha),
-                    point_dict["Z1"] * exp(1j * alpha),
+                    begin=point_dict["Z2"] * np.exp(1j * alpha),
+                    end=point_dict["Z1"] * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -717,7 +780,7 @@
 
                 if is_add_main_line:
                     # Ox axis
-                    line = Segment(0, lam.Rext * 1.5 * exp(1j * alpha))
+                    line = Segment(begin=0, end=lam.Rext * 1.5 * np.exp(1j * alpha))
                     line.plot(
                         fig=fig,
                         ax=ax,
@@ -726,7 +789,10 @@
                         linewidth=MAIN_LINE_WIDTH,
                     )
                     # Tooth axis
-                    line = Segment(0, lam.Rext * 1.5 * exp(1j * sp / 2) * exp(1j * alpha))
+                    line = Segment(
+                        begin=0,
+                        end=lam.Rext * 1.5 * np.exp(1j * sp / 2) * np.exp(1j * alpha),
+                    )
                     line.plot(
                         fig=fig,
                         ax=ax,
@@ -734,7 +800,10 @@
                         linestyle=MAIN_LINE_STYLE,
                         linewidth=MAIN_LINE_WIDTH,
                     )
-                    line = Segment(0, lam.Rext * 1.5 * exp(-1j * sp / 2) * exp(1j * alpha))
+                    line = Segment(
+                        begin=0,
+                        end=lam.Rext * 1.5 * np.exp(-1j * sp / 2) * np.exp(1j * alpha),
+                    )
                     line.plot(
                         fig=fig,
                         ax=ax,
@@ -744,10 +813,10 @@
                     )
 
             # Zooming and cleaning
-            W = (point_dict["Z1"] * exp(1j * sp)).imag
+            W = (point_dict["Z1"] * np.exp(1j * sp)).imag
 
-            Rint = self.parent.Rint
-            Rext = self.parent.Rext
+            Rint = lam.Rint
+            Rext = lam.Rext
 
             ax.axis("equal")
             ax.set_ylim(Rint, Rext)
@@ -768,10 +837,9 @@
             if is_show_fig:
                 fig.show()
             return fig, ax
-    # -*- coding: utf-8 -*-
 
-
-    def remove_magnet(self):
+    # Inlined from Methods.Slot.HoleM63.remove_magnet
+    def remove_magnet(self) -> None:
         """Remove the magnet (set to None) of the Hole
 
         Parameters

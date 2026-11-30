@@ -1,16 +1,12 @@
-# -*- coding: utf-8 -*-
-
 import PySide6.QtCore
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from ......Classes.BoreSinePole import BoreSinePole
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.DBore.PBoreSinePole.Gen_PBoreSinePole import (
-    Gen_PBoreSinePole,
-)
+from pyleecan.machine.bore_sine_pole import BoreSinePole
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.gen_p_bore_sine_pole import Gen_PBoreSinePole
 
 translate = PySide6.QtCore.QCoreApplication.translate
 
@@ -174,6 +170,6 @@ class PBoreSinePole(Gen_PBoreSinePole, QWidget):
         # Check that everything is set right
         # Constraints
         try:
-            lam.bore.get_bore_line()
+            lam.bore.get_bore_line(lam=lam)
         except Exception as error:
             return str(error)

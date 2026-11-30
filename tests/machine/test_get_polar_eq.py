@@ -5,8 +5,8 @@ import pytest
 import matplotlib.pyplot as plt
 from numpy import pi
 
-from Tests import save_plot_path as save_path
-from pyleecan.Functions.load import load
+from tests._test_paths import save_plot_path as save_path
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
@@ -15,7 +15,7 @@ class Test_get_polar_eq(object):
 
     def test_get_polar_eq_SCIM(self):
         """Test that you can create polar equivalent of SCIM machine"""
-        SCIM_001 = load(join(DATA_DIR, "Machine", "Railway_Traction.json"))
+        SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
         polar_eq = SCIM_001.get_polar_eq()
 
         plt.close("all")

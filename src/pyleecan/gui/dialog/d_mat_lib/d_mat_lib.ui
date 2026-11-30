@@ -116,7 +116,7 @@
   <customwidget>
    <class>DMatSetup</class>
    <extends>QWidget</extends>
-   <header>....GUI/Dialog/DMatLib/DMatSetup/DMatSetup.h</header>
+   <header>pyleecan.gui.dialog.d_mat_lib.d_mat_setup.d_mat_setup</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

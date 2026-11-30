@@ -4,22 +4,22 @@ from os.path import join
 import numpy as np
 import pytest
 
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.Loss import Loss
-from pyleecan.Classes.LossFEA import LossFEA
-from pyleecan.Classes.LossModelBertotti import LossModelBertotti
-from pyleecan.Classes.LossModelJoule import LossModelJoule
-from pyleecan.Classes.LossModelMagnet import LossModelMagnet
-from pyleecan.Classes.LossModelProximity import LossModelProximity
-from pyleecan.Classes.LossModelSteinmetz import LossModelSteinmetz
-from pyleecan.Classes.LossModelWindagePyrhonen import LossModelWindagePyrhonen
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.OutLoss import OutLoss
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.Skew import Skew
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.loss.loss import Loss
+from pyleecan.loss.loss_fea import LossFEA
+from pyleecan.loss.loss_model_bertotti import LossModelBertotti
+from pyleecan.loss.loss_model_joule import LossModelJoule
+from pyleecan.loss.loss_model_magnet import LossModelMagnet
+from pyleecan.loss.loss_model_proximity import LossModelProximity
+from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
+from pyleecan.loss.loss_model_windage_pyrhonen import LossModelWindagePyrhonen
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.output.out_loss import OutLoss
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.machine.skew import Skew
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 
 is_show_fig = False
 
@@ -35,7 +35,7 @@ is_show_fig = False
 def test_FEMM_Loss_Prius():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 
-    machine = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
     simu = Simu1(name="test_FEMM_Loss_Prius", machine=machine)
 
@@ -77,7 +77,7 @@ def test_FEMM_Loss_Prius():
 
     out.loss.loss_dict["overall"] = sum(out.loss.loss_dict.values())
 
-    print(out.loss.get_power_dict())
+    print(out.loss.get_power_dict(output=out))
 
     # def calc_loss(coeff, B):
     #     f=80
@@ -108,7 +108,7 @@ def test_FEMM_Loss_Prius():
                 loss.plot_mesh(group_names=group_names + ["stator winding"])
             else:
                 loss.plot_mesh(group_names=group_names)
-        out.loss.plot_losses()
+        out.loss.plot_losses(output=out)
 
     # out.loss.meshsol_list[0].plot_contour(
     #     "freqs=sum",
@@ -146,7 +146,7 @@ def test_FEMM_Loss_Prius():
 def test_FEMM_Loss_diff():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 
-    machine = load(join(DATA_DIR, "Machine", "Toyota_Prius_loss.json"))
+    machine = load(join(DATA_DIR, "machine", "Toyota_Prius_loss.json"))
 
     simu = Simu1(name="test_FEMM_Loss_Prius", machine=machine)
 
@@ -190,7 +190,7 @@ def test_FEMM_Loss_diff():
         out.loss.loss_dict.values()[0] - out.loss.loss_dict.values()[1]
     )
 
-    print(out.loss.get_power_dict())
+    print(out.loss.get_power_dict(output=out))
 
     if is_show_fig:
         group_names = ["stator core", "rotor core", "rotor magnets"]
@@ -199,7 +199,7 @@ def test_FEMM_Loss_diff():
                 loss.plot_mesh(group_names=group_names + ["stator winding"])
             else:
                 loss.plot_mesh(group_names=group_names)
-        out.loss.plot_losses()
+        out.loss.plot_losses(output=out)
 
     # out.loss.meshsol_list[0].plot_contour(
     #     "freqs=sum",
@@ -235,7 +235,7 @@ def test_FEMM_Loss_diff():
 def test_LossFEMM_Prius():
     """Test to calculate losses in Toyota_Prius using LossFEA model"""
 
-    machine = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
     material = machine.stator.mat_type
 
@@ -281,7 +281,7 @@ def test_LossFEMM_Prius():
     out = simu.run()
 
     # Check Power Dict
-    power_dict = out.loss.get_power_dict()
+    power_dict = out.loss.get_power_dict(output=out)
     exp_power_dict = {
         "stator core": np.float64(292.6424838992634),
         "stator joule": np.float64(7579.031160511535),
@@ -312,10 +312,10 @@ def test_LossFEMM_Prius():
     )
 
     out_time.loss = OutLoss()
-    out_time.simu.loss.run()
+    out_time.simu.loss.run(output=out_time)
 
     # Check Power Dict
-    power_dict_t = out_time.loss.get_power_dict()
+    power_dict_t = out_time.loss.get_power_dict(output=out_time)
     exp_power_dict_t = {
         "stator core": np.float64(2140.899349547698),
         "stator joule": np.float64(7579.031160511535),
@@ -346,10 +346,10 @@ def test_LossFEMM_Prius():
     )
 
     out1.loss = OutLoss()
-    out1.simu.loss.run()
+    out1.simu.loss.run(output=out1)
 
     # Check Power Dict
-    power_dict1 = out1.loss.get_power_dict()
+    power_dict1 = out1.loss.get_power_dict(output=out1)
     exp_power_dict1 = {
         "stator core": np.float64(2140.899349547698),
         "stator joule": np.float64(7579.031160511535),
@@ -377,7 +377,7 @@ def test_LossFEMM_Prius():
 
     out_skew = simu_skew.run()
     # Check Power Dict
-    power_dict_skew = out_skew.loss.get_power_dict()
+    power_dict_skew = out_skew.loss.get_power_dict(output=out_skew)
     exp_power_dict_skew = {
         "stator core": np.float64(262.142979262978),
         "stator joule": np.float64(7579.031160511535),
@@ -406,9 +406,9 @@ def test_LossFEMM_Prius():
     )
 
     out_skew1.loss = OutLoss()
-    out_skew1.simu.loss.run()
+    out_skew1.simu.loss.run(output=out_skew1)
     # Check Power Dict
-    power_dict_skew1 = out_skew1.loss.get_power_dict()
+    power_dict_skew1 = out_skew1.loss.get_power_dict(output=out_skew1)
     exp_power_dict_skew1 = {
         "stator core": np.float64(1931.819672394848),
         "stator joule": np.float64(7579.031160511535),
@@ -429,8 +429,8 @@ def test_LossFEMM_Prius():
 
     # Check Plot
     if is_show_fig:
-        out.loss.plot_losses()
-        out_skew.loss.plot_losses()
+        out.loss.plot_losses(output=out)
+        out_skew.loss.plot_losses(output=out_skew)
         group_names = ["stator core", "rotor core", "rotor magnets"]
         for loss in out.loss.loss_dict.values():
             if "joule" in loss.name or "proximity" in loss.name:
@@ -457,7 +457,7 @@ def test_LossFEMM_Prius():
 def test_FEMM_Id_Iq():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 
-    machine = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
     simu = Simu1(name="test_FEMM_Loss_Prius", machine=machine)
 
@@ -498,7 +498,7 @@ def test_FEMM_Id_Iq():
 
     out.loss.loss_dict["overall"] = sum(out.loss.loss_dict.values())
 
-    print(out.loss.get_power_dict())
+    print(out.loss.get_power_dict(output=out))
     # def calc_loss(coeff, B):
     #     f=80
     #     if len(coeff)==4:

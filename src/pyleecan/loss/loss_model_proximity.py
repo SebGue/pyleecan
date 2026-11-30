@@ -1,29 +1,74 @@
-    # -*- coding: utf-8 -*-
-    from numpy import pi
+# Experimental pydantic model generated from Generator/ClassesRef/Loss/LossModelProximity.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import FieldMissingError
+from pyleecan._core.parents import container_or_parent
+from pyleecan.loss.loss_model import LossModel
+
+if TYPE_CHECKING:
+    from pyleecan.loss.loss import Loss
+    from pyleecan.mesh.mesh_solution import MeshSolution
+    from pyleecan.output.output import Output
+    from pyleecan.scidatatool.data import Data
+    from pyleecan.simulation.simulation import Simulation
 
 
-    def comp_coeff(self):
+class LossModelProximity(LossModel):
+    """Proximity Loss Model Class
+
+    Attributes
+    ----------
+    k_p : float or None
+        Proximity loss coefficient
+        Unit: W/kg; Default: None
+    """
+
+    k_p: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
+    """Proximity loss coefficient"""
+
+    _package: ClassVar[str] = "Loss"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Loss.LossModelProximity.comp_coeff
+    def comp_coeff(
+        self, loss: Loss | None = None, simu: Simulation | None = None
+    ) -> None:
         """Compute the Proximity loss coefficient [W/kg]
 
         Parameters
         ----------
         self : LossModelProximity
+            a LossModelProximity object
+        loss : Loss, optional
+            Loss object holding the model (default: the parent)
+        simu : Simulation, optional
+            Simulation of the loss model (default: the parent of the Loss object)
         """
-        T_op = self.parent.Tsta
-        winding = self.parent.parent.machine.stator.winding
+        loss = container_or_parent(self, loss, "loss")
+        simu = container_or_parent(self, simu, "simu", depth=2)
+        T_op = loss.Tsta
+        winding = simu.machine.stator.winding
         sigma = winding.conductor.cond_mat.elec.get_conductivity(T_op=T_op)
         d = winding.conductor.Wwire
-        kf = self.parent.parent.machine.stator.comp_fill_factor()
+        kf = simu.machine.stator.comp_fill_factor()
 
         # Proximity loss coefficient [W/kg]
-        self.k_p = kf * pi**2 / 8 * sigma * d**2
-    from numpy import abs as np_abs
-    from numpy import matmul
-    from numpy import sqrt as np_sqrt
-    from numpy import sum as np_sum
+        self.k_p = kf * np.pi**2 / 8 * sigma * d**2
 
-
-    def comp_loss(self, meshsol=None):
+    # Inlined from Methods.Loss.LossModelProximity.comp_loss
+    def comp_loss(
+        self,
+        meshsol: MeshSolution | None = None,
+        loss: Loss | None = None,
+        output: Output | None = None,
+    ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate proximity loss density assuming it is given by:
 
             P = k_p * f^2 * B^2
@@ -34,6 +79,10 @@
             a LossModelProximity object
         meshsol : MeshSolution
             magnetic meshsolution with stator and rotor solutions merged (default: OutMag.get_meshsolution())
+        loss : Loss, optional
+            Loss object holding the model (default: the parent)
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
 
         Returns
         -------
@@ -42,11 +91,10 @@
         freqs: ndarray
             frequency vector [Hz]
         """
+        output = container_or_parent(self, output, "output", depth=3)
 
-        if self.parent.parent.parent is None:
+        if output is None:
             raise Exception("Cannot calculate core losses if simu is not in an Output")
-        else:
-            output = self.parent.parent.parent
 
         machine = output.simu.machine
 
@@ -59,7 +107,7 @@
 
         # Compute the Proximity loss coefficient (if not enforced)
         if self.k_p is None:
-            self.comp_coeff()
+            self.comp_coeff(loss=loss, simu=output.simu)
         k_p = self.k_p
 
         # Get fundamental frequency
@@ -70,10 +118,16 @@
 
         if meshsol is None:
             if output.mag.meshsolution is None:
-                raise Exception("Cannot calculate core losses if OutMag.meshsolution is None")
+                raise Exception(
+                    "Cannot calculate core losses if OutMag.meshsolution is None"
+                )
             # Merge stator and rotor frame solutions on the same Time axis
             meshsol = output.mag.get_meshsolution()
 
+        if meshsol.group is None:
+            raise FieldMissingError(
+                "MeshSolution.group is None: the mesh solution has no element groups"
+            )
         group_list = list(meshsol.group.keys())
 
         if self.group not in group_list:
@@ -108,7 +162,9 @@
         # Compute magnetic flux density FFT
         Bfft = Bvect.get_xyz_along("freqs", "indice=" + str(Igrp), "z=mean")
         freqs = Bfft["freqs"]
-        Bfft_magnitude = np_sqrt(np_abs(Bfft["comp_x"]) ** 2 + np_abs(Bfft["comp_y"]) ** 2)
+        Bfft_magnitude = np.sqrt(
+            np.abs(Bfft["comp_x"]) ** 2 + np.abs(Bfft["comp_y"]) ** 2
+        )
 
         # Proximity loss density for each frequency and element
         Pcore_density = k_p * freqs[:, None] ** 2 * Bfft_magnitude**2
@@ -122,17 +178,16 @@
         n = freqs / felec
 
         # Integrate loss density over group volume to get polynomial coefficients
-        coeff = Lst * per_a * matmul(Bfft_magnitude**2, Se)
-        A = np_sum(k_p * coeff * n**2)
+        coeff = Lst * per_a * np.matmul(Bfft_magnitude**2, Se)
+        A = np.sum(k_p * coeff * n**2)
         self.coeff_dict = {"2": A}
 
         return Pcore_density, freqs
-    import numpy as np
 
-    from ....Functions.MeshSolution.get_frame_meshsolution import get_frame_meshsolution
-
-
-    def comp_loss_freq(self):
+    # Inlined from Methods.Loss.LossModelProximity.comp_loss_freq
+    def comp_loss_freq(
+        self, loss: Loss | None = None, output: Output | None = None
+    ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
         """Calculate proximity loss density assuming it is given by an eddy-current loss model depending on frequency:
 
             P = k_p * f^2 * B^2
@@ -141,6 +196,10 @@
         ----------
         self: LossModelProximity
             a LossModelProximity object
+        loss : Loss, optional
+            Loss object holding the model (default: the parent)
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
 
         Returns
         -------
@@ -151,13 +210,14 @@
         freqs: ndarray
             frequency vector of magnetic flux density harmonics [Hz]
         """
+        output = container_or_parent(self, output, "output", depth=3)
 
-        if self.parent.parent.parent is None:
+        if output is None:
             raise ValueError(
                 "Cannot calculate proximity losses if simu is not in an Output"
             )
         else:
-            output = self.parent.parent.parent
+            pass
 
         machine = output.simu.machine
 
@@ -166,14 +226,14 @@
 
         # Compute the Proximity loss coefficient (if not enforced)
         if self.k_p is None:
-            self.comp_coeff()
+            self.comp_coeff(loss=loss, simu=output.simu)
         k_p = self.k_p
 
         # Get fundamental frequency
         felec = output.elec.OP.get_felec()
 
         # Get magnetic meshsolution and label suffix of the frame in which group quantities are calculated
-        meshsol, suffix = get_frame_meshsolution(output, self.group, "proximity losses")
+        meshsol, suffix = output.get_frame_meshsolution(self.group, "proximity losses")
 
         if "B" + suffix in meshsol:
             Bvect = meshsol["B" + suffix].field
@@ -213,12 +273,15 @@
         self.coeff_dict = {"2.0": A}
 
         return Pprox_density, Pprox_dict, freqs
-    import numpy as np
 
-    from ....Functions.MeshSolution.get_frame_meshsolution import get_frame_meshsolution
-
-
-    def comp_loss_time(self, axes_dict, is_mirror):
+    # Inlined from Methods.Loss.LossModelProximity.comp_loss_time
+    def comp_loss_time(
+        self,
+        axes_dict: dict[str, Data],
+        is_mirror: bool,
+        loss: Loss | None = None,
+        output: Output | None = None,
+    ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
         """Calculate proximity loss density over time
 
             Pprox_density = k_p * (dB/dt)^2
@@ -231,6 +294,10 @@
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
             True to mirror magnetic mesh quantities calculate in stator and rotor frames to get the same Time axis
+        loss : Loss, optional
+            Loss object holding the model (default: the parent)
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
 
         Returns
         -------
@@ -239,13 +306,14 @@
         Pprox_dict: {ndarray}
             Dict containing the array of proximity losses over time
         """
+        output = container_or_parent(self, output, "output", depth=3)
 
-        if self.parent.parent.parent is None:
+        if output is None:
             raise ValueError(
                 "Cannot calculate proximity losses if simu is not in an Output"
             )
         else:
-            output = self.parent.parent.parent
+            pass
 
         machine = output.simu.machine
 
@@ -254,11 +322,11 @@
 
         # Compute the Proximity loss coefficient (if not enforced)
         if self.k_p is None:
-            self.comp_coeff()
+            self.comp_coeff(loss=loss, simu=output.simu)
         k_p = self.k_p
 
         # Get magnetic meshsolution and label suffix of the frame in which group quantities are calculated
-        meshsol, suffix = get_frame_meshsolution(output, self.group, "proximity losses")
+        meshsol, suffix = output.get_frame_meshsolution(self.group, "proximity losses")
 
         if "B" + suffix in meshsol:
             Bvect = meshsol["B" + suffix].field
@@ -297,7 +365,9 @@
             )
 
         # Compute the loss density for each element function of time
-        Pprox_density = k_p / (2 * np.pi**2) * (dB_dt["comp_x"] ** 2 + dB_dt["comp_y"] ** 2)
+        Pprox_density = (
+            k_p / (2 * np.pi**2) * (dB_dt["comp_x"] ** 2 + dB_dt["comp_y"] ** 2)
+        )
 
         # Integrate volumic density over core volume
         Pprox = Lst * per_a * np.matmul(Pprox_density, Se)

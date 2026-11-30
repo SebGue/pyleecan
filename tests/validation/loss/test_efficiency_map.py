@@ -3,24 +3,24 @@ from os.path import exists, join, split
 import numpy as np
 import pytest
 
-from pyleecan.Classes.DataKeeper import DataKeeper
-from pyleecan.Classes.ElecLUTdq import ElecLUTdq
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.Loss import Loss
-from pyleecan.Classes.LossModelJoule import LossModelJoule
-from pyleecan.Classes.LossModelMagnet import LossModelMagnet
-from pyleecan.Classes.LossModelProximity import LossModelProximity
-from pyleecan.Classes.LossModelSteinmetz import LossModelSteinmetz
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.PostLUT import PostLUT
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.VarLoadCurrent import VarLoadCurrent
+from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan.electrical.elec_lut_dq import ElecLUTdq
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.loss.loss import Loss
+from pyleecan.loss.loss_model_joule import LossModelJoule
+from pyleecan.loss.loss_model_magnet import LossModelMagnet
+from pyleecan.loss.loss_model_proximity import LossModelProximity
+from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.post.post_lut import PostLUT
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR, RESULT_DIR
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Load.load_json import LoadMissingFileError
-from pyleecan.Functions.SciDataTool.Plot.plot_2D import plot_2D
-from pyleecan.Functions.SciDataTool.Plot.plot_3D import plot_3D
+from pyleecan._core.io.load import load
+from pyleecan._core.errors import LoadMissingFileError
+from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
+from pyleecan.scidatatool.utils.plot.plot_3d import plot_3D
 
 is_show_fig = True
 
@@ -37,7 +37,7 @@ def test_efficiency_map():
     "Electromagnetic Analysis and Design Methodology for Permanent Magnet Motors Using MotorAnalysis-PM Software",
     available at https://www.mdpi.com/2075-1702/7/4/75."""
 
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     LUT_file_name = "LUT_eff_Toyota_Prius.h5"
     path_to_LUT = join(RESULT_DIR, LUT_file_name)
 
@@ -80,7 +80,7 @@ def test_efficiency_map():
             name="current density",
             unit="A/mm^2",
             symbol="J",
-            keeper=lambda output: output.elec.get_Jrms() * 1e-6,
+            keeper=lambda output: output.elec.get_Jrms(output=output) * 1e-6,
             error_keeper=lambda simu: np.nan,
         ),
         DataKeeper(
@@ -178,7 +178,7 @@ def test_efficiency_map():
     try:
         LUT_enforced = load(path_to_LUT)
         simu.elec.LUT_enforced = LUT_enforced
-    except FileNotFoundError, LoadMissingFileError:
+    except (FileNotFoundError, LoadMissingFileError):
         print("The LUT could not be loaded, so it will be computed.")
         LUT_enforced = None
 

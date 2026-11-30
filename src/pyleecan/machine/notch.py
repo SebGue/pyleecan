@@ -1,7 +1,43 @@
-    from ....Methods import ParentMissingError
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/Notch.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
+
+from pyleecan._core.errors import ParentMissingError
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.parents import container_or_parent
+from pyleecan.material.material import Material
+
+if TYPE_CHECKING:
+    from pyleecan.machine.lamination import Lamination
 
 
-    def get_label(self, is_add_id=True):
+class Notch(LegacyModel):
+    """Notch
+
+    Attributes
+    ----------
+    key_mat : Material or None
+        The material of the key (if None, no key to add)
+        Default: None
+    """
+
+    key_mat: Material | None = None
+    """The material of the key (if None, no key to add)"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def get_key_Ox_radius(self, *args: Any, **kwargs: Any) -> float | None: ...
+
+    # Inlined from Methods.Machine.Notch.get_label
+    def get_label(self, is_add_id: bool = True, lam: Lamination | None = None) -> str:
         """Return the label of the lamination (Stator-0 for instance)
 
         Parameters
@@ -10,6 +46,8 @@
             a Notch object
         is_add_id : bool
             True to add the "-X" part
+        lam : Lamination, optional
+            Lamination holding the notch (default: the parent)
 
         Returns
         -------
@@ -17,15 +55,15 @@
             Label of the lamination
 
         """
+        lam = container_or_parent(self, lam, "lam")
 
-        if self.parent is not None:
-            return self.parent.get_label()
+        if lam is not None:
+            return lam.get_label(is_add_id=is_add_id)
         else:
             raise ParentMissingError("Error: The notch is not inside a Lamination")
-    from ....Methods import ParentMissingError
 
-
-    def get_Rbo(self):
+    # Inlined from Methods.Machine.Notch.get_Rbo
+    def get_Rbo(self, lam: Lamination | None = None) -> float:
         """Return the parent lamination bore radius
         (to make lam.notch[ii].notch_shape match lam.slot parent)
 
@@ -33,6 +71,8 @@
         ----------
         self : Notch
             A Notch object
+        lam : Lamination, optional
+            Lamination holding the notch (default: the parent)
 
         Returns
         -------
@@ -40,15 +80,15 @@
             The parent lamination bore radius [m]
 
         """
+        lam = container_or_parent(self, lam, "lam")
 
-        if self.parent is not None:
-            return self.parent.get_Rbo()
+        if lam is not None:
+            return lam.get_Rbo()
         else:
             raise ParentMissingError("Error: The notch is not inside a Lamination")
-    from ....Methods import ParentMissingError
 
-
-    def get_Ryoke(self):
+    # Inlined from Methods.Machine.Notch.get_Ryoke
+    def get_Ryoke(self, lam: Lamination | None = None) -> float:
         """Return the parent lamination yoke radius
         (to make lam.notch[ii].notch_shape match lam.slot parent)
 
@@ -56,6 +96,8 @@
         ----------
         self : Notch
             A Notch object
+        lam : Lamination, optional
+            Lamination holding the notch (default: the parent)
 
         Returns
         -------
@@ -63,12 +105,15 @@
             The parent lamination yoke radius [m]
 
         """
+        lam = container_or_parent(self, lam, "lam")
 
-        if self.parent is not None:
-            return self.parent.get_Ryoke()
+        if lam is not None:
+            return lam.get_Ryoke()
         else:
             raise ParentMissingError("Error: The notch is not inside a Lamination")
-    def has_key(self):
+
+    # Inlined from Methods.Machine.Notch.has_key
+    def has_key(self) -> bool:
         """Check if a there is key in the notch
 
         Parameters
@@ -83,12 +128,9 @@
         """
 
         return self.key_mat is not None
-    # -*- coding: utf-8 -*-
 
-    from ....Methods import ParentMissingError
-
-
-    def is_outwards(self):
+    # Inlined from Methods.Machine.Notch.is_outwards
+    def is_outwards(self, lam: Lamination | None = None) -> bool:
         """Return if the notch is outwards (on an external lamination) or inwards
         (on an internal lamination).
         (to make lam.notch[ii].notch_shape match lam.slot parent)
@@ -97,6 +139,8 @@
         ----------
         self : Notch
             A Notch object
+        lam : Lamination, optional
+            Lamination holding the notch (default: the parent)
 
         Returns
         -------
@@ -104,7 +148,8 @@
             True if the Lamination is not internal and false if not. For yoke notch,
             result is negated.
         """
-        if self.parent is not None:
-            return self.parent.is_outwards()
+        lam = container_or_parent(self, lam, "lam")
+        if lam is not None:
+            return lam.is_outwards()
         else:
             raise ParentMissingError("Error: The notch is not inside a Lamination")

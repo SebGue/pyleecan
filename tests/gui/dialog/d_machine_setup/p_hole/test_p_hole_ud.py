@@ -6,20 +6,20 @@ from os.path import join
 
 from PySide6 import QtWidgets
 
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.Classes.HoleUD import HoleUD
-from pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleMUD.PHoleMUD import PHoleMUD
-from Tests.GUI import gui_option  # Set unit to m
-from Tests import TEST_DATA_DIR
-from pyleecan.Classes.Material import Material
-from pyleecan.Functions.load import load_matlib
-from pyleecan.GUI.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.slot.hole_ud import HoleUD
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_ud.p_hole_ud import PHoleMUD
+from tests.gui import gui_option  # Set unit to m
+from tests._test_paths import TEST_DATA_DIR
+from pyleecan.material.material import Material
+from pyleecan._core.io.load import load_matlib
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.definitions import DATA_DIR
 
 
 import pytest
 
-matlib_path = join(DATA_DIR, "Material")
+matlib_path = join(DATA_DIR, "material")
 
 
 class TestPHoleMUD(object):
@@ -39,7 +39,7 @@ class TestPHoleMUD(object):
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
-            material_dict=material_dict, machine_path=join(TEST_DATA_DIR, "Machine")
+            material_dict=material_dict, machine_path=join(TEST_DATA_DIR, "machine")
         )
 
     @classmethod
@@ -52,7 +52,7 @@ class TestPHoleMUD(object):
 
         # Loading the machine (fake prius with 10+ magnets)
         file_path = join(
-            TEST_DATA_DIR, "Load_GUI", "Toyota_Prius_10+_magnet_dxf.json"
+            TEST_DATA_DIR, "load_gui", "Toyota_Prius_10+_magnet_dxf.json"
         ).replace("\\", "/")
         return_value = (file_path, "Json (*.json)")
         with mock.patch(

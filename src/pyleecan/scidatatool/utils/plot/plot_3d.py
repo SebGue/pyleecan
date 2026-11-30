@@ -1,58 +1,63 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import matplotlib
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib import colors
 from matplotlib.image import NonUniformImage
-from mpl_toolkits.mplot3d import art3d
-from numpy import abs as np_abs
-from numpy import log10
-from numpy import nanmax as np_max
-from numpy import nanmin as np_min
+from mpl_toolkits.mplot3d import Axes3D, art3d
 
-from ....Functions.SciDataTool.Plot import COLORS
-from ....Functions.SciDataTool.Plot.init_fig import init_fig
+from pyleecan.scidatatool.utils.plot import COLORS
+from pyleecan.scidatatool.utils.plot.init_fig import init_fig
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 
 def plot_3D(
-    Xdata,
-    Ydata,
-    Zdata,
+    Xdata: np.ndarray,
+    Ydata: np.ndarray,
+    Zdata: np.ndarray,
     colormap="jet",
     color_list=None,
-    x_min=None,
-    x_max=None,
-    y_min=None,
-    y_max=None,
-    z_min=None,
-    z_max=None,
-    title="",
-    xlabel="",
-    ylabel="",
-    zlabel="",
-    xticks=None,
+    x_min: float | None = None,
+    x_max: float | None = None,
+    y_min: float | None = None,
+    y_max: float | None = None,
+    z_min: float | None = None,
+    z_max: float | None = None,
+    title: str = "",
+    xlabel: str = "",
+    ylabel: str = "",
+    zlabel: str = "",
+    xticks: list | None = None,
     yticks=None,
     xticklabels=None,
     yticklabels=None,
-    fig=None,
-    ax=None,
-    is_logscale_x=False,
-    is_logscale_y=False,
-    is_logscale_z=False,
-    is_disp_title=True,
-    type_plot="stem",
-    is_contour=False,
-    is_shading_flat=False,
-    save_path=None,
-    is_show_fig=None,
-    is_switch_axes=False,
-    win_title=None,
+    fig: Figure | None = None,
+    ax: Axes | None = None,
+    is_logscale_x: bool = False,
+    is_logscale_y: bool = False,
+    is_logscale_z: bool = False,
+    is_disp_title: bool = True,
+    type_plot: str = "stem",
+    is_contour: bool = False,
+    is_shading_flat: bool = False,
+    save_path: str | None = None,
+    is_show_fig: bool | None = None,
+    is_switch_axes: bool = False,
+    win_title: str | None = None,
     font_name="arial",
     font_size_title=12,
     font_size_label=10,
     font_size_legend=8,
-    levels=None,
-    gamma=1,
-    n_ticks=7,
-):
+    levels: list[float | int] | None = None,
+    gamma: int | float = 1,
+    n_ticks: int = 7,
+) -> None:
     """Plots a 3D graph ("stem", "surf" or "pcolor")
 
     Parameters
@@ -132,21 +137,25 @@ def plot_3D(
         is_3d = False
 
     # Set figure if needed
-    if fig is None and ax is None:
-        (fig, ax, _, _) = init_fig(fig=None, shape="rectangle", is_3d=is_3d)
+    if ax is None:
+        (fig, ax, _, _) = init_fig(fig=fig, shape="rectangle", is_3d=is_3d)
+    elif fig is None:
+        fig = ax.get_figure(root=True)
+    if fig is None:
+        raise ValueError("The axes to plot on are not in a figure")
 
     if color_list is None:
         color_list = COLORS
 
     # Calculate z limits
     if z_min is None:
-        z_min = np_min(Zdata)
+        z_min = np.nanmin(Zdata)
     if z_max is None:
-        z_max = np_max(Zdata)
+        z_max = np.nanmax(Zdata)
 
     # Check logscale on z axis
     if is_logscale_z:
-        Zdata = 10 * log10(np_abs(Zdata))
+        Zdata = 10 * np.log10(np.abs(Zdata))
         clb_format = "%0.0f"
     else:
         clb_format = "%.4g"
@@ -168,7 +177,9 @@ def plot_3D(
 
     # Plot
     if type_plot == "stem":
-        cmap = matplotlib.cm.get_cmap(colormap)
+        if not isinstance(ax, Axes3D):
+            raise TypeError("3D plots need 3D axes (projection=3d)")
+        cmap = matplotlib.colormaps.get_cmap(colormap)
         for xi, yi, zi in zip(Xdata, Ydata, Zdata):
             line = art3d.Line3D(
                 *zip((xi, yi, 0), (xi, yi, zi)),
@@ -205,9 +216,9 @@ def plot_3D(
         ax.xaxis.pane.set_edgecolor("w")
         ax.yaxis.pane.set_edgecolor("w")
         ax.zaxis.pane.set_edgecolor("w")
-        if is_logscale_z:
-            ax.zscale("log")
     elif type_plot == "surf":
+        if not isinstance(ax, Axes3D):
+            raise TypeError("3D plots need 3D axes (projection=3d)")
         ax.plot_surface(Xdata, Ydata, Zdata, cmap=colormap)
         ax.set_xlim3d(x_max, x_min)
         ax.set_ylim3d(y_min, y_max)
@@ -233,8 +244,6 @@ def plot_3D(
         ax.xaxis.pane.set_edgecolor("w")
         ax.yaxis.pane.set_edgecolor("w")
         ax.zaxis.pane.set_edgecolor("w")
-        if is_logscale_z:
-            ax.zscale("log")
     elif type_plot == "pcolor":
         if is_shading_flat:
             interpolation = None
@@ -376,15 +385,17 @@ def plot_3D(
     ax.set_ylabel(ylabel)
 
     if is_logscale_x:
-        ax.xscale("log")
+        ax.set_xscale("log")
 
     if is_logscale_y:
-        ax.yscale("log")
+        ax.set_yscale("log")
 
     if is_disp_title:
         ax.set_title(title)
 
     if is_3d:
+        if not isinstance(ax, Axes3D):
+            raise TypeError("3D plots need 3D axes (projection=3d)")
         for item in (
             [ax.xaxis.label, ax.yaxis.label, ax.zaxis.label]
             + ax.get_xticklabels()

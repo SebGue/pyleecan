@@ -1,13 +1,9 @@
-# -*- coding: utf-8 -*-
-
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from ......Classes.CondType21 import CondType21
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.SBar.PCondType21.Gen_PCondType21 import (
-    Gen_PCondType21,
-)
+from pyleecan.machine.cond_type21 import CondType21
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.gen_p_cond_type21 import Gen_PCondType21
 
 
 class PCondType21(Gen_PCondType21, QWidget):
@@ -64,7 +60,7 @@ class PCondType21(Gen_PCondType21, QWidget):
 
         self.lf_Hbar.setValue(conductor.Hbar)
         self.lf_Wbar.setValue(conductor.Wbar)
-        self.w_mat.update(conductor, "cond_mat", self.material_dict)
+        self.w_mat.update(conductor, "cond_mat", self.material_dict, machine=self.machine)
 
         # No insulation for Bar
         if conductor.Wins is None:

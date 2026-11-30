@@ -1,13 +1,8 @@
 # -*- coding: utf-8 -*-
 
-from pyleecan.Classes.Arc3 import Arc3
-from pyleecan.Classes.Arc2 import Arc2
-from pyleecan.Methods.Geometry.Arc3 import (
-    AngleRotationArc3Error,
-    NbPointArc3DError,
-    PointTranslateArc3Error,
-    PointArc3Error,
-)
+from pyleecan.geometry.arc3 import Arc3
+from pyleecan.geometry.arc2 import Arc2
+from pyleecan._core.errors import AngleRotationArc3Error, NbPointArc3DError, PointTranslateArc3Error, PointArc3Error
 from numpy import pi, exp, sqrt, linspace
 
 import pytest

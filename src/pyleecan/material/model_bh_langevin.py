@@ -1,11 +1,50 @@
-    # -*- coding: utf-8 -*-
-    from numpy import cosh, sinh, ndarray, argwhere, isnan as np_isnan
+# Experimental pydantic model generated from Generator/ClassesRef/Material/ModelBH_Langevin.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from math import isnan
+from typing import ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan.material.model_bh import ModelBH
 
 
-    from math import isnan
+class ModelBH_Langevin(ModelBH):
+    """Abstract class for BH curve model
 
+    Attributes
+    ----------
+    Bs : float or None
+        To enforc Saturation flux density
+        Unit: T; Default: None
+    a : float or None
+        To enforce Saturation parameter a
+        Default: None
+    param1 : float
+        Init value for Bs for fitting algorithm
+        Default: 1.89
+    param2 : float
+        Init value for a for fitting algorithm
+        Default: 240
+    """
 
-    def BH_func(self, H, Bs, a):
+    Bs: float | None = Field(default=None, json_schema_extra={"unit": "T"})
+    """To enforc Saturation flux density"""
+    a: float | None = None
+    """To enforce Saturation parameter a"""
+    param1: float = 1.89
+    """Init value for Bs for fitting algorithm"""
+    param2: float = 240
+    """Init value for a for fitting algorithm"""
+
+    _package: ClassVar[str] = "Material"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Material.ModelBH_Langevin.BH_func
+    def BH_func(self, H: float | np.ndarray, Bs: float, a: float) -> float | np.ndarray:
         """
         Return the B from H according to Langevin model.
 
@@ -20,11 +59,11 @@
             B(H) values
 
         """
-        B = Bs * (cosh(H / a) / sinh(H / a) - a / H)
+        B = Bs * (np.cosh(H / a) / np.sinh(H / a) - a / H)
 
-        if isinstance(B, ndarray):
-            B[argwhere(np_isnan(B))] = Bs
-            B[argwhere(H == 0)] = 0
+        if isinstance(B, np.ndarray):
+            B[np.argwhere(np.isnan(B))] = Bs
+            B[np.argwhere(H == 0)] = 0
         elif isnan(B):
             if H == 0:
                 B = 0
@@ -32,11 +71,9 @@
                 B = Bs
 
         return B
-    # -*- coding: utf-8 -*-
-    import numpy as np
 
-
-    def get_BH(self):
+    # Inlined from Methods.Material.ModelBH_Langevin.get_BH
+    def get_BH(self) -> np.ndarray | None:
         """
         Return the B(H) curve of the material according to Langevin model.
 

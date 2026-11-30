@@ -1,8 +1,8 @@
 import pytest
-from pyleecan.Classes.CondType11 import CondType11
-from pyleecan.Classes.CondType12 import CondType12
+from pyleecan.machine.cond_type11 import CondType11
+from pyleecan.machine.cond_type12 import CondType12
 
-from Tests import save_plot_path as save_path
+from tests._test_paths import save_plot_path as save_path
 from os.path import join, isdir, isfile
 from os import makedirs, remove
 

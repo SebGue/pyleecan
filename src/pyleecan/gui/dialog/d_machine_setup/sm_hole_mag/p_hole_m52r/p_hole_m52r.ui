@@ -315,13 +315,13 @@ p, li { white-space: pre-wrap; }
   <customwidget>
    <class>WMatSelect</class>
    <extends>QWidget</extends>
-   <header>......GUI.Dialog.DMatLib.WMatSelect.WMatSelect.h</header>
+   <header>pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>FloatEdit</class>
    <extends>QLineEdit</extends>
-   <header>......GUI/Tools/FloatEdit.h</header>
+   <header>pyleecan.gui.tools.float_edit</header>
   </customwidget>
  </customwidgets>
  <tabstops>

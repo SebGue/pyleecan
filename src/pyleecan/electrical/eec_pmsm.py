@@ -1,4 +1,73 @@
-    def clear_parameters(self):
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/EEC_PMSM.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from pydantic import Field
+from pylab import False_
+
+from pyleecan._core.errors import FieldMissingError
+from pyleecan._core.logger_context import get_logger
+from pyleecan.electrical.eec import EEC
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_freq import DataFreq
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.scidatatool.data_time import DataTime
+
+if TYPE_CHECKING:
+    from pyleecan.machine.machine import Machine
+    from pyleecan.output.lut_dq import LUTdq
+    from pyleecan.output.output import Output
+    from pyleecan.scidatatool.normalization import Normalization
+
+
+class EEC_PMSM(EEC):
+    """Electrical Equivalent Circuit of Permanent Magnet Synchronous Machines
+
+    Attributes
+    ----------
+    Ld : float or None
+        Stator winding inductance along d-axis
+        Unit: H; Default: None
+    Lq : float or None
+        Stator winding inductance along q-axis
+        Unit: H; Default: None
+    Phid : float or None
+        Stator winding flux along d-axis
+        Unit: Wb; Default: None
+    Phiq : float or None
+        Stator winding flux along q-axis
+        Unit: Wb; Default: None
+    Phid_mag : float or None
+        Stator winding flux along d-axis in open-circuit (rotor flux linkage)
+        Unit: Wb; Default: None
+    Phiq_mag : float or None
+        Stator winding flux along q-axis in open-circuit (rotor flux linkage)
+        Unit: Wb; Default: None
+    """
+
+    Ld: float | None = Field(default=None, json_schema_extra={"unit": "H"})
+    """Stator winding inductance along d-axis"""
+    Lq: float | None = Field(default=None, json_schema_extra={"unit": "H"})
+    """Stator winding inductance along q-axis"""
+    Phid: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
+    """Stator winding flux along d-axis"""
+    Phiq: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
+    """Stator winding flux along q-axis"""
+    Phid_mag: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
+    """Stator winding flux along d-axis in open-circuit (rotor flux linkage)"""
+    Phiq_mag: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
+    """Stator winding flux along q-axis in open-circuit (rotor flux linkage)"""
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.EEC_PMSM.clear_parameters
+    def clear_parameters(self) -> None:
         """Clear all the parameters of an EEC_PMSM
 
         Parameters
@@ -16,15 +85,8 @@
         self.Lq = None
         self.Xkr_skinS, self.Xke_skinS = 1, 1
         self.Xkr_skinR, self.Xke_skinR = 1, 1
-    import matplotlib.pyplot as plt
-    import numpy as np
-    from numpy import cos, pi, sin
-    from pylab import False_
 
-    from ....Classes.DataLinspace import DataLinspace
-    from ....Classes.DataTime import DataTime
-
-
+    # Inlined from Methods.Simulation.EEC_PMSM.comp_BEMF_harmonics
     def comp_BEMF_harmonics(Phi_A, Phi_B, Phi_C, delta, time, is_test=False_):
         """
         Compute the back electromotive force harmonics from magnet fluxes (PMSM)
@@ -44,18 +106,18 @@
             2
             / 3
             * (
-                Phi_A * cos(delta)
-                + Phi_B * cos(delta - 2 * pi / 3)
-                + Phi_C * cos(delta + 2 * pi / 3)
+                Phi_A * np.cos(delta)
+                + Phi_B * np.cos(delta - 2 * np.pi / 3)
+                + Phi_C * np.cos(delta + 2 * np.pi / 3)
             )
         )
         Phi_q = (
             2
             / 3
             * (
-                -Phi_A * sin(delta)
-                - Phi_B * sin(delta - 2 * pi / 3)
-                - Phi_C * sin(delta + 2 * pi / 3)
+                -Phi_A * np.sin(delta)
+                - Phi_B * np.sin(delta - 2 * np.pi / 3)
+                - Phi_C * np.sin(delta + 2 * np.pi / 3)
             )
         )
         Phi_h = 2 / 3 * 1 / 2 * (Phi_A + Phi_B + Phi_C)
@@ -141,9 +203,9 @@
         complx_h = h["Phi_h"]
 
         # Calculate back-emf (E) on dq0 frame
-        E_d = -2 * pi * freqs_q * complx_q + 2 * pi * freqs_d * complx_d * 1j
-        E_q = 2 * pi * freqs_d * complx_d + 2 * pi * freqs_q * complx_q * 1j
-        E_h = 2 * pi * freqs_h * complx_h * 1j
+        E_d = -2 * np.pi * freqs_q * complx_q + 2 * np.pi * freqs_d * complx_d * 1j
+        E_q = 2 * np.pi * freqs_d * complx_d + 2 * np.pi * freqs_q * complx_q * 1j
+        E_h = 2 * np.pi * freqs_h * complx_h * 1j
 
         if is_test:
             # Example:
@@ -157,14 +219,14 @@
                 + 0.0009 * np.cos(150 * 2.0 * np.pi * time)
             )
             Phi_B = (
-                0.5 * np.cos(50.0 * 2.0 * np.pi * time - 2 * pi / 3)
-                + 0.001 * np.cos(100 * 2.0 * np.pi * time - 2 * pi / 3)
-                + 0.0009 * np.cos(150 * 2.0 * np.pi * time - 2 * pi / 3)
+                0.5 * np.cos(50.0 * 2.0 * np.pi * time - 2 * np.pi / 3)
+                + 0.001 * np.cos(100 * 2.0 * np.pi * time - 2 * np.pi / 3)
+                + 0.0009 * np.cos(150 * 2.0 * np.pi * time - 2 * np.pi / 3)
             )
             Phi_C = (
-                0.5 * np.cos(50.0 * 2.0 * np.pi * time + 2 * pi / 3)
-                + 0.001 * np.cos(100 * 2.0 * np.pi * time + 2 * pi / 3)
-                + 0.0009 * np.cos(150 * 2.0 * np.pi * time + 2 * pi / 3)
+                0.5 * np.cos(50.0 * 2.0 * np.pi * time + 2 * np.pi / 3)
+                + 0.001 * np.cos(100 * 2.0 * np.pi * time + 2 * np.pi / 3)
+                + 0.0009 * np.cos(150 * 2.0 * np.pi * time + 2 * np.pi / 3)
             )
             delta = 50.0 * 2.0 * np.pi * time
 
@@ -179,7 +241,9 @@
             plt.show()
 
         return E_d, E_q, E_h, freqs_d, freqs_q, freqs_h
-    def comp_joule_losses(self, out_dict, machine):
+
+    # Inlined from Methods.Simulation.EEC_PMSM.comp_joule_losses
+    def comp_joule_losses(self, out_dict: dict, machine: Machine) -> dict:
         """Compute the electrical Joule losses
 
         Parameters
@@ -207,45 +271,57 @@
         out_dict["Pj_losses"] = Pj_losses
 
         return out_dict
-    def comp_Ld(self):
+
+    # Inlined from Methods.Simulation.EEC_PMSM.comp_Ld
+    def comp_Ld(self, machine: Machine | None = None) -> None:
         """Compute and set the stator winding inductance along d-axis for the EEC
 
         Parameters
         ----------
         self : EEC_PMSM
             an EEC_PMSM object
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
 
         """
 
         Id = self.OP.get_Id_Iq()["Id"]
         if Id not in [None, 0]:
             if self.Phid is None:
-                self.comp_Phidq()
+                self.comp_Phidq(machine=machine)
             if self.Phid_mag is None:
-                self.comp_Phidq_mag()
+                self.comp_Phidq_mag(machine=machine)
             self.Ld = (self.Phid - self.Phid_mag) / Id
         else:
             self.Ld = None
-    def comp_Lq(self):
+
+    # Inlined from Methods.Simulation.EEC_PMSM.comp_Lq
+    def comp_Lq(self, machine: Machine | None = None) -> None:
         """Compute and set the stator winding inductance along q-axis for the EEC
 
         Parameters
         ----------
         self : EEC_PMSM
             an EEC_PMSM object
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
 
         """
 
         Iq = self.OP.get_Id_Iq()["Iq"]
         if Iq not in [None, 0]:
             if self.Phiq is None:
-                self.comp_Phidq()
+                self.comp_Phidq(machine=machine)
             if self.Phiq_mag is None:
-                self.comp_Phidq_mag()
+                self.comp_Phidq_mag(machine=machine)
             self.Lq = (self.Phiq - self.Phiq_mag) / Iq
         else:
             self.Lq = None
-    def comp_parameters(self):
+
+    # Inlined from Methods.Simulation.EEC_PMSM.comp_parameters
+    def comp_parameters(self, machine: Machine | None = None) -> None:
         """Compute and set the parameter attributes of the EEC that are not set:
         resistance, skin effect factors, inductance, fluxlinkage and back emf
 
@@ -253,6 +329,9 @@
         ----------
         self : EEC_PMSM
             an EEC_PMSM object
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
 
         """
 
@@ -262,34 +341,39 @@
 
         if self.type_skin_effect:
             # Update skin effect
-            self.comp_skin_effect()
+            self.comp_skin_effect(machine=machine)
 
         # Compute stator winding resistance
         if self.R1 is None:
-            self.comp_R1()
+            self.comp_R1(machine=machine)
 
         # Compute stator winding flux in open-circuit
         if self.Phid_mag is None or self.Phiq_mag is None:
-            self.comp_Phidq_mag()
+            self.comp_Phidq_mag(machine=machine)
 
         # Compute stator winding flux
         if self.Phid is None or self.Phiq is None:
-            self.comp_Phidq()
+            self.comp_Phidq(machine=machine)
 
         # Compute stator winding inductance along d-axis
         if self.Ld is None:
-            self.comp_Ld()
+            self.comp_Ld(machine=machine)
 
         # Compute stator winding inductance along q-axis
         if self.Lq is None:
-            self.comp_Lq()
-    def comp_Phidq(self):
+            self.comp_Lq(machine=machine)
+
+    # Inlined from Methods.Simulation.EEC_PMSM.comp_Phidq
+    def comp_Phidq(self, machine: Machine | None = None) -> None:
         """Compute and set the stator winding flux for the equivalent electrical circuit
 
         Parameters
         ----------
         self : EEC_PMSM
             an EEC_PMSM object
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
 
         """
         Phid, Phiq = None, None
@@ -306,7 +390,7 @@
 
             if Phid is None or Phiq is None:
                 # Calculate Phid and Phiq for the given Id/Iq
-                Phi_dqh_mean = self.comp_fluxlinkage(OP=self.OP)[0]
+                Phi_dqh_mean = self.comp_fluxlinkage(OP=self.OP, machine=machine)[0]
 
             if Phid is None:
                 Phid = Phi_dqh_mean[0]  # * self.Xke_skinS
@@ -316,24 +400,33 @@
 
         self.Phid = Phid
         self.Phiq = Phiq
-    def comp_Phidq_mag(self):
+
+    # Inlined from Methods.Simulation.EEC_PMSM.comp_Phidq_mag
+    def comp_Phidq_mag(self, machine: Machine | None = None) -> None:
         """Compute and set the stator winding flux in open-circuit for the EEC
 
         Parameters
         ----------
         self : EEC_PMSM
             an EEC_PMSM object
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
 
         """
         OP_oc = self.OP.copy()
         OP_oc.Id_ref = 0
         OP_oc.Iq_ref = 0
 
-        Phi_dqh_mag_mean = self.comp_fluxlinkage(OP=OP_oc)[0]
+        Phi_dqh_mag_mean = self.comp_fluxlinkage(OP=OP_oc, machine=machine)[0]
 
         self.Phid_mag = float(Phi_dqh_mag_mean[0])
         self.Phiq_mag = float(Phi_dqh_mag_mean[1])
-    def comp_torque_sync_rel(self):
+
+    # Inlined from Methods.Simulation.EEC_PMSM.comp_torque_sync_rel
+    def comp_torque_sync_rel(
+        self, machine: Machine | None = None
+    ) -> tuple[float | np.ndarray, float | np.ndarray]:
         """Calculate synchronous and reluctant torque
 
         Parameters
@@ -345,6 +438,10 @@
         p: int
             Number of pole pairs
 
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
+
         Returns
         ------
         Tem_sync : float or ndarray
@@ -353,7 +450,8 @@
             Reluctant torque [N.m]
         """
 
-        machine = self.get_machine_from_parent()
+        if machine is None:
+            machine = self.get_machine_from_parent()
         qs = machine.stator.winding.qs
         p = machine.get_pole_pair_number()
 
@@ -364,7 +462,7 @@
 
         if self.Phid_mag is None:
             # Recalculate dqh flux due to permanent magnets
-            self.comp_Phidq_mag()
+            self.comp_Phidq_mag(machine=machine)
 
         Phid_mag = self.Phid_mag
 
@@ -373,11 +471,9 @@
         Tem_rel = qs * p * ((Phid - Phid_mag) * Iq - Phiq * Id)
 
         return Tem_sync, Tem_rel
-    from numpy import array, pi
-    import numpy.linalg as np_lin
 
-
-    def solve(self):
+    # Inlined from Methods.Simulation.EEC_PMSM.solve
+    def solve(self) -> dict:
         """Compute the parameters dict for the equivalent electrical circuit
         cf "Advanced Electrical Drives, analysis, modeling, control"
         Rik de doncker, Duco W.J. Pulle, Andre Veltman, Springer edition
@@ -403,14 +499,14 @@
             Dict containing all magnetic quantities that have been calculated in EEC
         """
 
-        ws = 2 * pi * self.OP.get_felec()
+        ws = 2 * np.pi * self.OP.get_felec()
 
-        out_dict = dict()
+        out_dict = {}
 
         if self.OP.get_Ud_Uq()["Ud"] is not None:
             # Voltage driven
             # Impedance matrix
-            XR = array(
+            XR = np.array(
                 [
                     [self.R1, -ws * self.Lq],
                     [ws * self.Ld, self.R1],
@@ -418,13 +514,13 @@
             )
             # Back emf array
             if self.Phid_mag is not None:
-                XE = array([-ws * self.Phiq_mag, ws * self.Phid_mag])
+                XE = np.array([-ws * self.Phiq_mag, ws * self.Phid_mag])
             else:
-                XE = array([0, 0])
+                XE = np.array([0, 0])
             # Voltage array
-            XU = array([self.OP.get_Ud_Uq()["Ud"], self.OP.get_Ud_Uq()["Uq"]])
+            XU = np.array([self.OP.get_Ud_Uq()["Ud"], self.OP.get_Ud_Uq()["Uq"]])
             # Solve system to get current array
-            XI = np_lin.solve(XR, XU - XE)
+            XI = np.linalg.solve(XR, XU - XE)
 
             # Store values in out_dict
             out_dict["Id"] = XI[0]
@@ -445,14 +541,14 @@
             raise Exception("Cannot solve EEC if both voltage or current are not given")
 
         return out_dict
-    import numpy as np
 
-    from ....Classes.Data1D import Data1D
-    from ....Classes.DataFreq import DataFreq
-    from ....Functions.Electrical.dqh_transformation_freq import dqh2n_DataFreq
-
-
-    def solve_PWM(self, output, is_dqh_freq=False, is_skin_effect_inductance=False):
+    # Inlined from Methods.Simulation.EEC_PMSM.solve_PWM
+    def solve_PWM(
+        self,
+        output: Output,
+        is_dqh_freq: bool = False,
+        is_skin_effect_inductance: bool = False,
+    ) -> DataFreq:
         """Get stator current harmonics due to PWM harmonics
         TODO: validation with transient FEA simulation
 
@@ -472,7 +568,7 @@
         Is_PWM : DataFreq
             Stator current harmonics as DataFreq
         """
-        self.get_logger().info("Calculating PWM current harmonics")
+        get_logger(self).info("Calculating PWM current harmonics")
 
         # Get fundamental frequency
         felec = self.OP.get_felec()
@@ -481,10 +577,16 @@
         qs = output.simu.machine.stator.winding.qs
 
         # Get PWM frequencies in abc frame
+        if output.elec.Us is None:
+            raise FieldMissingError(
+                "OutElec.Us is None: the PWM voltage is not computed"
+            )
         freqs_n = output.elec.Us.get_axes("freqs")[0].values
 
         # Get stator voltage harmonics in dqh frame
-        Us_PWM = output.elec.get_Us(is_dqh=True, is_harm_only=True, is_freq=True)
+        Us_PWM = output.elec.get_Us(
+            is_dqh=True, is_harm_only=True, is_freq=True, output=output
+        )
         result = Us_PWM.get_along("freqs", "phase")
         Udqh_val = result[Us_PWM.symbol]
         freqs_dqh = result["freqs"]
@@ -537,12 +639,20 @@
             CondS = output.simu.machine.stator.winding.conductor
             # Calculate skin effect coefficient on stator resistance
             Xkr_skinS = CondS.comp_skin_effect_resistance(
-                freq=fn_dqh, T_op=self.Tsta, T_ref=20
+                freq=fn_dqh,
+                T_op=self.Tsta,
+                T_ref=20,
+                winding=output.simu.machine.stator.winding,
+                lam=output.simu.machine.stator,
             )
             if is_skin_effect_inductance:
                 # Calculate skin effect coefficient on stator inductances
                 Xke_skinS = CondS.comp_skin_effect_inductance(
-                    freq=fn_dqh, T_op=self.Tsta, T_ref=20
+                    freq=fn_dqh,
+                    T_op=self.Tsta,
+                    T_ref=20,
+                    winding=output.simu.machine.stator.winding,
+                    lam=output.simu.machine.stator,
                 )
             else:
                 Xke_skinS = 1
@@ -566,9 +676,13 @@
         Idqh_val[:, 1] = (-c * Udqh_val[:, 0] + a * Udqh_val[:, 1]) / det
 
         # Create frequency axis
+        if Us_PWM.axes is None:
+            raise FieldMissingError(
+                "DataFreq.axes is None: the PWM voltage has no axes"
+            )
         Freqs_PWM = Us_PWM.axes[0]
 
-        norm_freq = dict()
+        norm_freq: dict[str, Normalization] = {}
         if Freqs_PWM.normalizations is not None and len(Freqs_PWM.normalizations) > 0:
             for key, val in Freqs_PWM.normalizations.items():
                 norm_freq[key] = val.copy()
@@ -594,8 +708,11 @@
         # Is_PWM_dqh.plot_2D_Data("freqs=[0,20000]", "phase[]")
 
         # Convert I_dqh spectrum back to stator frame
-        Is_PWM_n = dqh2n_DataFreq(
-            Is_PWM_dqh,
+        if output.elec.OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is None: the output has no operating point"
+            )
+        Is_PWM_n = Is_PWM_dqh.dqh2n(
             n=qs,
             phase_dir=output.elec.phase_dir,
             current_dir=output.elec.current_dir,
@@ -607,7 +724,9 @@
         Is_PWM_n = Is_PWM_n.get_data_along("freqs=" + str(freqs_n.tolist()), "phase")
 
         return Is_PWM_n
-    def update_from_ref(self, LUT_ref):
+
+    # Inlined from Methods.Simulation.EEC_PMSM.update_from_ref
+    def update_from_ref(self, LUT_ref: LUTdq, machine: Machine | None = None) -> None:
         """Compute and set the parameter attributes of the EEC from a reference LUT:
         resistance, skin effect factors, inductance, fluxlinkage and back emf
 
@@ -617,12 +736,15 @@
             an EEC_PMSM object
         LUT_ref : LUTdq
             a LUTdq object
+        machine : Machine, optional
+            Machine of the equivalent circuit (default: the machine of the
+            simulation holding it)
 
         """
 
         if self.type_skin_effect:
             # Update skin effect
-            self.comp_skin_effect()
+            self.comp_skin_effect(machine=machine)
 
         eec_ref = LUT_ref.get_eec()
 
@@ -639,9 +761,11 @@
 
         # Update stator winding resistance
         if eec_ref.R1 is None:
-            self.comp_R1()
+            self.comp_R1(machine=machine)
         else:
-            self.comp_R1(R1_ref=eec_ref.R1 / Xkr_skinS_ref, T_ref=Tsta_ref)
+            self.comp_R1(
+                R1_ref=eec_ref.R1 / Xkr_skinS_ref, T_ref=Tsta_ref, machine=machine
+            )
 
         # Update stator winding flux in open-circuit
         Phi_dqh_mag = LUT_ref.get_Phi_dqh_mag_mean()

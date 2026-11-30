@@ -1,13 +1,13 @@
 from numpy import hstack, vstack, zeros, savetxt
 from PySide6.QtWidgets import QDialog, QFileDialog
 from pandas import read_csv
-from ....GUI.Tools.FloatEdit import FloatEdit
-from ....GUI.Tools.WTableData.Ui_DTableData import Ui_DTableData
+from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.tools.w_table_data.ui_d_table_data import Ui_DTableData
 from os.path import isfile
 from PySide6.QtWidgets import QMessageBox
-from ..WImport.WImportExcel.WImportExcel import WImportExcel
+from pyleecan.gui.tools.w_import.w_import_excel.w_import_excel import WImportExcel
 import matplotlib.pyplot as plt
-from ....Functions.Plot.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
 from PySide6.QtCore import Signal
 
 

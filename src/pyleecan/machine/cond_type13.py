@@ -1,4 +1,65 @@
-    def comp_height(self):
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/CondType13.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+from pydantic import Field
+
+from pyleecan.machine.conductor import Conductor
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.machine.lamination import Lamination
+    from pyleecan.machine.winding import Winding
+
+
+class CondType13(Conductor):
+    """parallel stranded conductor consisting of at least a single round wire
+
+    Attributes
+    ----------
+    Wwire : float
+        cf schematics, single wire diameter without insulation [m]
+        Unit: m; Default: 0.015; Minimum: 0
+    Wins_cond : float
+        (advanced) cf schematics, winding coil insulation diameter [m]
+        Unit: m; Default: 0.015; Minimum: 0
+    Nwppc_rad : int
+        cf schematics, stator winding number of preformed wires (strands) in parallel per coil along radial (vertical) direction
+        Default: 1; Minimum: 1
+    Nwppc_tan : int
+        cf schematics, stator winding number of preformed wires (strands) in parallel per coil along tangential (horizontal) direction
+        Default: 1; Minimum: 1
+    Wins_wire : float
+        (advanced) cf schematics, winding strand insulation thickness [m]
+        Unit: m; Default: 0; Minimum: 0
+    Kwoh : float
+        winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)
+        Default: 0.5; Minimum: 0
+    """
+
+    Wwire: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
+    """cf schematics, single wire diameter without insulation [m]"""
+    Wins_cond: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
+    """(advanced) cf schematics, winding coil insulation diameter [m]"""
+    Nwppc_rad: int = Field(default=1, ge=1)
+    """cf schematics, stator winding number of preformed wires (strands) in parallel per coil along radial (vertical) direction"""
+    Nwppc_tan: int = Field(default=1, ge=1)
+    """cf schematics, stator winding number of preformed wires (strands) in parallel per coil along tangential (horizontal) direction"""
+    Wins_wire: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """(advanced) cf schematics, winding strand insulation thickness [m]"""
+    Kwoh: float = Field(default=0.5, ge=0)
+    """winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.CondType13.comp_height
+    def comp_height(self) -> float:
         """Compute the height of the conductor
 
         Parameters
@@ -14,13 +75,21 @@
         """
 
         return (2 * self.Wins_wire + self.Wwire) * self.Nwppc_rad
-    def comp_height_wire(self):
+
+    # Inlined from Methods.Machine.CondType13.comp_height_wire
+    def comp_height_wire(
+        self, winding: Winding | None = None, lam: Lamination | None = None
+    ) -> float:
         """Return wire diameter
 
         Parameters
         ----------
         self : CondType13
             A CondType13 object
+        winding : Winding, optional
+            Winding holding the object (default: the parent)
+        lam : Lamination, optional
+            Lamination of the winding (default: the parent of the winding)
 
         Returns
         -------
@@ -30,7 +99,9 @@
         """
 
         return self.Wwire
-    def comp_nb_circumferential_wire(self):
+
+    # Inlined from Methods.Machine.CondType13.comp_nb_circumferential_wire
+    def comp_nb_circumferential_wire(self) -> int:
         """Return number of adjacent wires in circumferential direction
 
         Parameters
@@ -46,7 +117,9 @@
         """
 
         return self.Nwppc_tan
-    def comp_nb_radial_wire(self):
+
+    # Inlined from Methods.Machine.CondType13.comp_nb_radial_wire
+    def comp_nb_radial_wire(self) -> int:
         """Return number of adjacent wires in radial direction
 
         Parameters
@@ -62,7 +135,9 @@
         """
 
         return self.Nwppc_rad
-    def comp_surface(self):
+
+    # Inlined from Methods.Machine.CondType13.comp_surface
+    def comp_surface(self) -> float:
         """Compute the surface of the conductor
 
         Parameters
@@ -80,7 +155,9 @@
         S = self.comp_height() * self.comp_width()
 
         return S
-    def comp_surface_active(self):
+
+    # Inlined from Methods.Machine.CondType13.comp_surface_active
+    def comp_surface_active(self) -> float:
         """Compute the active surface of the conductor
 
         Parameters
@@ -98,7 +175,9 @@
         Sact = self.Wwire * self.Wwire * self.Nwppc_tan * self.Nwppc_rad
 
         return Sact
-    def comp_width(self):
+
+    # Inlined from Methods.Machine.CondType13.comp_width
+    def comp_width(self) -> float:
         """Compute the width of the conductor
 
         Parameters
@@ -114,13 +193,21 @@
         """
 
         return (2 * self.Wins_wire + self.Wwire) * self.Nwppc_tan
-    def comp_width_wire(self):
+
+    # Inlined from Methods.Machine.CondType13.comp_width_wire
+    def comp_width_wire(
+        self, winding: Winding | None = None, lam: Lamination | None = None
+    ) -> float:
         """Return wire diameter
 
         Parameters
         ----------
         self : CondType13
             A CondType13 object
+        winding : Winding, optional
+            Winding holding the object (default: the parent)
+        lam : Lamination, optional
+            Lamination of the winding (default: the parent of the winding)
 
         Returns
         -------
@@ -130,7 +217,9 @@
         """
 
         return self.Wwire
-    def is_round_wire(self):
+
+    # Inlined from Methods.Machine.CondType13.is_round_wire
+    def is_round_wire(self) -> bool:
         """Return if wire is round
 
         Parameters
@@ -146,17 +235,14 @@
         """
 
         return True
-    from ....definitions import config_dict
-    from ....Functions.init_fig import init_fig
 
-    COND_COLOR = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][0].copy()
-    INS_COLOR = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][1].copy()
-    # Remove alpha from phases
-    COND_COLOR[3] = 1
-    INS_COLOR[3] = 1
-
-
-    def plot(self, is_show_fig=True, fig=None, ax=None):
+    # Inlined from Methods.Machine.CondType13.plot
+    def plot(
+        self,
+        is_show_fig: bool = True,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+    ):
         """Plot a Conductor in a matplotlib fig
 
         Parameters
@@ -179,81 +265,16 @@
 
         pass
 
-        # patches_list = []
-
-        # # Conductor insulation
-        # Wcond = self.comp_width()
-        # Hcond = self.comp_height()
-        # patches_list.append(Rectangle((0, 0), Wcond, Hcond, color=INS_COLOR))
-
-        # # Wire conductor
-        # for ii in range(self.Nwppc_tan):
-        #     for jj in range(self.Nwppc_rad):
-        #         # Computation of bottom left corner coodinates
-        #         x = self.Wins_wire + ii * (self.Wwire + 2 * self.Wins_wire)
-        #         y = self.Wins_wire + jj * (self.Hwire + 2 * self.Wins_wire)
-        #         patches_list.append(
-        #             Rectangle((x, y), self.Wwire, self.Hwire, color=COND_COLOR)
-        #         )
-
-        # # Display
-        # fig, ax = subplots()
-        # for patch in patches_list:
-        #     ax.add_patch(patch)
-
-        # # Axis Setup
-        # axis("equal")
-
-        # # The conductor is centered
-        # ax.set_xlim(0 - Wcond / 10, Wcond * 11.0 / 10.0)
-        # ax.set_ylim(0 - Hcond / 10, Hcond * 11.0 / 10.0)
-
-        # # Legend
-        # patch_leg = list()  # Symbol
-        # label_leg = list()  # Text
-        # if self.Wins_wire > 0:
-        #     patch_leg.append(Patch(color=INS_COLOR))
-        #     label_leg.append("Wire insulation")
-
-        # patch_leg.append(Patch(color=COND_COLOR))
-        # label_leg.append("Active wire section")
-
-        # ax.legend(patch_leg, label_leg)
-        # if is_show_fig:
-        #     fig.show()
-        # return fig, ax
-    import matplotlib.pyplot as plt
-    from numpy import pi, exp
-    from ....Functions.init_fig import init_fig
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.LamSlot import LamSlot
-    from ....Classes.Segment import Segment
-    from ....definitions import config_dict
-    from ....Functions.Plot import (
-        ARROW_COLOR,
-        ARROW_WIDTH,
-        MAIN_LINE_COLOR,
-        MAIN_LINE_STYLE,
-        MAIN_LINE_WIDTH,
-        P_FONT_SIZE,
-        SC_FONT_SIZE,
-        SC_LINE_COLOR,
-        SC_LINE_STYLE,
-        SC_LINE_WIDTH,
-        TEXT_BOX,
-        plot_quote,
-    )
-
-
+    # Inlined from Methods.Machine.CondType13.plot_schematics
     def plot_schematics(
         self,
-        is_default=False,
-        is_add_schematics=True,
-        is_add_main_line=True,
-        save_path=None,
-        is_show_fig=True,
-        fig=None,
-        ax=None,
+        is_default: bool = False,
+        is_add_schematics: bool = True,
+        is_add_main_line: bool = True,
+        save_path: str | None = None,
+        is_show_fig: bool = True,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
     ):
         """Plot the schematics of the slot
 
@@ -280,143 +301,3 @@
         # TODO
 
         pass
-
-        # # Use some default parameter
-        # if is_default:
-        #     cond = type(self)(
-        #         Hwire=10e-3, Wwire=22e-3, Wins_wire=2e-3, Nwppc_rad=3, Nwppc_tan=2
-        #     )
-        #     cond.plot_schematics(
-        #         is_default=False,
-        #         is_add_schematics=is_add_schematics,
-        #         is_add_main_line=is_add_main_line,
-        #         save_path=save_path,
-        #         is_show_fig=is_show_fig,
-        #     )
-        # else:
-        #     # Getting the main plot
-        #     self.plot(is_show_fig=False)  # center slot on Ox axis
-        #     fig = plt.gcf()
-        #     ax = plt.gca()
-
-        #     # Adding schematics
-        #     if is_add_schematics:
-        #         # Wwire
-        #         line = Segment(
-        #             3 * self.Wins_wire
-        #             + self.Wwire
-        #             + 1j * (self.Wins_wire + self.Hwire / 2),
-        #             3 * self.Wins_wire
-        #             + 2 * self.Wwire
-        #             + 1j * (self.Wins_wire + self.Hwire / 2),
-        #         )
-        #         line.plot(
-        #             fig=fig,
-        #             ax=ax,
-        #             color=ARROW_COLOR,
-        #             linewidth=ARROW_WIDTH,
-        #             label="Wwire",
-        #             offset_label=1j * self.Wins_wire,
-        #             is_arrow=True,
-        #             fontsize=SC_FONT_SIZE,
-        #         )
-        #         # Hwire
-        #         line = Segment(
-        #             1j * (3 * self.Wins_wire + self.Hwire)
-        #             + (self.Wins_wire + self.Wwire / 2),
-        #             1j * (3 * self.Wins_wire + 2 * self.Hwire)
-        #             + (self.Wins_wire + self.Wwire / 2),
-        #         )
-        #         line.plot(
-        #             fig=fig,
-        #             ax=ax,
-        #             color=ARROW_COLOR,
-        #             linewidth=ARROW_WIDTH,
-        #             label="Hwire",
-        #             offset_label=self.Wins_wire,
-        #             is_arrow=True,
-        #             fontsize=SC_FONT_SIZE,
-        #         )
-        #         # Wins_wire
-        #         line = Segment(
-        #             1 * self.Wins_wire
-        #             + self.Wwire
-        #             + 1j * (2 * self.Wins_wire + self.Hwire * 3 / 2),
-        #             3 * self.Wins_wire
-        #             + 1 * self.Wwire
-        #             + 1j * (2 * self.Wins_wire + self.Hwire * 3 / 2),
-        #         )
-        #         line.plot(
-        #             fig=fig,
-        #             ax=ax,
-        #             color=ARROW_COLOR,
-        #             linewidth=ARROW_WIDTH,
-        #             label="Wins_wire",
-        #             offset_label=1j * self.Wins_wire,
-        #             is_arrow=True,
-        #             fontsize=SC_FONT_SIZE,
-        #         )
-        #         # Nwppc_rad
-        #         ax.text(
-        #             self.Wins_wire + self.Wwire * 0.2,
-        #             self.Wins_wire + self.Hwire * 0.5,
-        #             "Nwppc_rad=3",
-        #             fontsize=SC_FONT_SIZE,
-        #             bbox=TEXT_BOX,
-        #         )
-        #         # Nwppc_tan
-        #         ax.text(
-        #             self.Wins_wire + self.Wwire * 0.2,
-        #             5 * self.Wins_wire + 2.5 * self.Hwire,
-        #             "Nwppc_tan=2",
-        #             fontsize=SC_FONT_SIZE,
-        #             bbox=TEXT_BOX,
-        #         )
-
-        #     if is_add_main_line:
-        #         for ii in range(1, self.Nwppc_tan):
-        #             line = Segment(
-        #                 ii * (self.Wwire + 2 * self.Wins_wire),
-        #                 ii * (self.Wwire + 2 * self.Wins_wire) + 1j * self.comp_height(),
-        #             )
-        #             line.plot(
-        #                 fig=fig,
-        #                 ax=ax,
-        #                 color=MAIN_LINE_COLOR,
-        #                 linestyle=MAIN_LINE_STYLE,
-        #                 linewidth=MAIN_LINE_WIDTH,
-        #             )
-        #         for ii in range(1, self.Nwppc_rad):
-        #             line = Segment(
-        #                 1j * ii * (self.Hwire + 2 * self.Wins_wire),
-        #                 1j * ii * (self.Hwire + 2 * self.Wins_wire) + self.comp_width(),
-        #             )
-        #             line.plot(
-        #                 fig=fig,
-        #                 ax=ax,
-        #                 color=MAIN_LINE_COLOR,
-        #                 linestyle=MAIN_LINE_STYLE,
-        #                 linewidth=MAIN_LINE_WIDTH,
-        #             )
-
-        #     # Zooming and cleaning
-        #     W = self.comp_width() * 1.1
-        #     H = self.comp_height() * 1.1
-
-        #     plt.axis("equal")
-        #     ax.set_xlim(-W * 0.1, W)
-        #     ax.set_ylim(-H * 0.1, H)
-        #     manager = plt.get_current_fig_manager()
-        #     if manager is not None:
-        #         manager.set_window_title(type(self).__name__ + " Schematics")
-        #     ax.set_title("")
-        #     ax.get_legend().remove()
-        #     ax.set_axis_off()
-
-        #     # Save / Show
-        #     if save_path is not None:
-        #         fig.savefig(save_path)
-        #         plt.close()
-
-        #     if is_show_fig:
-        #         fig.show()

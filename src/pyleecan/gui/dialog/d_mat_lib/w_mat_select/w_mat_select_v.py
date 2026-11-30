@@ -10,10 +10,9 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from .....Classes.Machine import Machine
-from .....Functions.GUI.log_error import log_error
-from .....GUI.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY, DMatLib
-from .....GUI.Dialog.DMatLib.WMatSelect.Ui_WMatSelect import Ui_WMatSelect
+from pyleecan.gui.tools.log_error import log_error
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY, DMatLib
+from pyleecan.gui.dialog.d_mat_lib.w_mat_select.ui_w_mat_select import Ui_WMatSelect
 
 
 class WMatSelectV(QGroupBox):
@@ -85,7 +84,7 @@ class WMatSelectV(QGroupBox):
         self.c_mat_type.currentIndexChanged.connect(self.set_mat_type)
         self.b_matlib.clicked.connect(self.s_open_matlib)
 
-    def update(self, obj, mat_attr_name, material_dict):
+    def update(self, obj, mat_attr_name, material_dict, machine=None):
         """
         Set a reference to a material libray and material data path,
         updates the Combobox by the material names of the libary
@@ -101,6 +100,9 @@ class WMatSelectV(QGroupBox):
             A string of the material attribute name
         material_dict: dict
             Materials dictionary (library + machine)
+        machine : Machine
+            Machine holding obj, whose materials the library dialog edits
+            (None: no machine material)
 
         Returns
         -------
@@ -111,12 +113,7 @@ class WMatSelectV(QGroupBox):
         self.obj = obj
         self.mat_attr_name = mat_attr_name
         self.material_dict = material_dict
-
-        # Get machine object to update the materials
-        parent = obj.parent
-        while parent is not None and not isinstance(parent, Machine):
-            parent = parent.parent
-        self.machine = parent
+        self.machine = machine
 
         if self.is_hide_button:
             self.b_matlib.hide()

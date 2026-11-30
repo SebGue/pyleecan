@@ -2,10 +2,10 @@
 
 import pytest
 
-from pyleecan.Classes.LamSlotMag import LamSlotMag
-from pyleecan.Classes.SlotM19 import SlotM19
-from pyleecan.Classes.Slot import Slot
-from pyleecan.Methods import ParentMissingError
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.slot.slot_m19 import SlotM19
+from pyleecan.slot.slot import Slot
+from pyleecan._core.errors import ParentMissingError
 
 from numpy import exp, angle
 
@@ -51,7 +51,7 @@ class Test_Magnet_Type_19_meth(object):
     def test_comp_surface(self, test_dict):
         """Check that the computation of the surface is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_surface()
+        result = test_obj.slot.comp_surface(lam=test_obj)
 
         a = result
         b = test_dict["S_exp"]
@@ -59,7 +59,7 @@ class Test_Magnet_Type_19_meth(object):
         assert a == pytest.approx(b, rel=DELTA), msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_surface(test_obj.slot)
+        b = Slot.comp_surface(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert a == pytest.approx(b, rel=DELTA), msg
 
@@ -67,7 +67,7 @@ class Test_Magnet_Type_19_meth(object):
     def test_comp_surface_active(self, test_dict):
         """Check that the computation of the active surface is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_surface_active()
+        result = test_obj.slot.comp_surface_active(lam=test_obj)
 
         a = result
         b = test_dict["SA_exp"]
@@ -75,7 +75,7 @@ class Test_Magnet_Type_19_meth(object):
         assert a == pytest.approx(b, rel=DELTA), msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_surface_active(test_obj.slot, Ndisc=2000)
+        b = Slot.comp_surface_active(test_obj.slot, Ndisc=2000, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert a == pytest.approx(b, rel=DELTA), msg
 
@@ -83,7 +83,7 @@ class Test_Magnet_Type_19_meth(object):
     def test_comp_height(self, test_dict):
         """Check that the computation of the height is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_height()
+        result = test_obj.slot.comp_height(lam=test_obj)
 
         a = result
         b = test_dict["H_exp"]
@@ -91,7 +91,7 @@ class Test_Magnet_Type_19_meth(object):
         assert a == pytest.approx(b, rel=DELTA), msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_height(test_obj.slot)
+        b = Slot.comp_height(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert a == pytest.approx(b, rel=DELTA), msg
 
@@ -99,7 +99,7 @@ class Test_Magnet_Type_19_meth(object):
     def test_comp_height_active(self, test_dict):
         """Check that the computation of the active height is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_height_active()
+        result = test_obj.slot.comp_height_active(lam=test_obj)
 
         a = result
         b = test_dict["HA_exp"]
@@ -107,7 +107,7 @@ class Test_Magnet_Type_19_meth(object):
         assert a == pytest.approx(b, rel=DELTA), msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_height_active(test_obj.slot)
+        b = Slot.comp_height_active(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert a == pytest.approx(b, rel=DELTA), msg
 
@@ -115,10 +115,10 @@ class Test_Magnet_Type_19_meth(object):
     def test_comp_angle_opening(self, test_dict):
         """Check that the computation of the average opening angle is correct"""
         test_obj = test_dict["test_obj"]
-        a = test_obj.slot.comp_angle_opening()
+        a = test_obj.slot.comp_angle_opening(lam=test_obj)
         assert a == pytest.approx(test_dict["Ao"], rel=DELTA)
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_angle_opening(test_obj.slot)
+        b = Slot.comp_angle_opening(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert a == pytest.approx(b, rel=DELTA)
 
@@ -126,7 +126,7 @@ class Test_Magnet_Type_19_meth(object):
     def test_comp_point_coordinate(self, test_dict):
         """Check that the point coordinates are correct"""
         test_obj = test_dict["test_obj"]
-        point_dict = test_obj.slot._comp_point_coordinate()
+        point_dict = test_obj.slot._comp_point_coordinate(lam=test_obj)
         Z1 = point_dict["Z1"]
         Z2 = point_dict["Z2"]
         Z3 = point_dict["Z3"]
@@ -134,7 +134,7 @@ class Test_Magnet_Type_19_meth(object):
         W0 = test_obj.slot.W0
         W1 = test_obj.slot.W1
         H0 = test_obj.slot.H0
-        Rbo = test_obj.slot.get_Rbo()
+        Rbo = test_obj.slot.get_Rbo(lam=test_obj)
 
         msg = "Return " + str(Rbo - (Z2 + Z3) / 2) + "expected " + str(H0)
         assert abs(Rbo - (Z2 + Z3) / 2) == pytest.approx(H0, rel=DELTA), msg

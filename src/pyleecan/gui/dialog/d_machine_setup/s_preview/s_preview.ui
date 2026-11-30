@@ -86,13 +86,13 @@
   <customwidget>
    <class>WMachineTable</class>
    <extends>QWidget</extends>
-   <header>.....GUI.Dialog.DMachineSetup.SPreview.WMachineTable.WMachineTable.h</header>
+   <header>pyleecan.gui.dialog.d_machine_setup.s_preview.w_machine_table.w_machine_table</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>MPLCanvas</class>
    <extends>QWidget</extends>
-   <header>.....GUI.Tools.MPLCanvas.h</header>
+   <header>pyleecan.gui.tools.mpl_canvas</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

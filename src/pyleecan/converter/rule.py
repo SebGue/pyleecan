@@ -1,3 +1,33 @@
+# Experimental pydantic model generated from Generator/ClassesRef/Converter/Rule.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+from pyleecan._core.legacy_model import LegacyModel
+
+if TYPE_CHECKING:
+    from pyleecan.machine.machine import Machine
+
+
+class Rule(LegacyModel):
+    """abstract class for rules
+
+    Attributes
+    ----------
+    unit_type : str
+        unit
+        Default: "m"
+    """
+
+    unit_type: str = "m"
+    """unit"""
+
+    _package: ClassVar[str] = "Converter"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Converter.Rule.get_name
     def get_name(self):
         """Return the name of file or function
 
@@ -10,7 +40,9 @@
             return self.fct_name
         else:
             return self.file_name
-    def get_other(self, other_dict, other_path_list, other_unit_dict):
+
+    # Inlined from Methods.Converter.Rule.get_other
+    def get_other(self, other_dict: dict, other_path_list: list, other_unit_dict: dict):
         """Select value in other_dict and change the value to be in SI
 
         Parameters
@@ -43,7 +75,9 @@
         other_value = other_dict * unit
 
         return other_value  # return in SI
-    def get_P(self, path_machine, machine):
+
+    # Inlined from Methods.Converter.Rule.get_P
+    def get_P(self, path_machine: str, machine: Machine):
         """Select value in machine
 
         Parameters
@@ -77,7 +111,11 @@
             )
 
         return P_value
-    def set_other(self, other_dict, P_value, other_unit_dict, path_list):
+
+    # Inlined from Methods.Converter.Rule.set_other
+    def set_other(
+        self, other_dict: dict, P_value, other_unit_dict: dict, path_list: list
+    ):
         """Set P_value value in other_dict
 
         Parameters
@@ -106,7 +144,7 @@
         dict_temp = other_dict
         for key in path_list[:-1]:
             if key not in dict_temp:
-                dict_temp[key] = dict()
+                dict_temp[key] = {}
             dict_temp = dict_temp[key]
 
         # Set the value
@@ -114,7 +152,9 @@
         dict_temp[last_key] = P_value
 
         return other_dict
-    def set_P(self, machine, other_value, path):
+
+    # Inlined from Methods.Converter.Rule.set_P
+    def set_P(self, machine: Machine, other_value, path: str):
         """Set value in machine
 
         Parameters

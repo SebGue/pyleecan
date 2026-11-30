@@ -1,4 +1,73 @@
-    def get_length(self, is_pattern=False, is_smallestperiod=False):
+# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/DataPattern.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from importlib import import_module
+from typing import Any, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import NormError
+from pyleecan._core.pyleecan_model import NDArray
+from pyleecan.scidatatool.data import Data
+from pyleecan.scidatatool.utils.conversions import convert
+
+
+class DataPattern(Data):
+    """Class for axes defined as vectors
+
+    Attributes
+    ----------
+    rebuild_indices : list or None
+        Indices to rebuild complete axis
+        Default: None
+    unique_indices : list or None
+        Indices which were taken from complete axis
+        Default: None
+    is_step : bool
+        True if the axis is defined by step
+        Default: True
+    values : ndarray or None
+        List or ndarray of the axis values
+        Default: None
+    is_components : bool
+        True if the axis values are strings
+        Default: False
+    symmetries : dict
+        Dictionary of the symmetries along each axis, used to reduce storage
+        Default: -1
+    values_whole : ndarray or None
+        Complete axis
+        Default: None
+    is_overlay : bool
+        True if axis must be used to overlay curves in plots
+        Default: False
+    """
+
+    rebuild_indices: list[Any] | None = None
+    """Indices to rebuild complete axis"""
+    unique_indices: list[Any] | None = None
+    """Indices which were taken from complete axis"""
+    is_step: bool = True
+    """True if the axis is defined by step"""
+    values: NDArray | None = None
+    """List or ndarray of the axis values"""
+    is_components: bool = False
+    """True if the axis values are strings"""
+    symmetries: dict[str, Any] = Field(default_factory=dict)
+    """Dictionary of the symmetries along each axis, used to reduce storage"""
+    values_whole: NDArray | None = None
+    """Complete axis"""
+    is_overlay: bool = False
+    """True if axis must be used to overlay curves in plots"""
+
+    _package: ClassVar[str] = "SciDataTool"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.SciDataTool.DataPattern.get_length
+    def get_length(self, is_pattern: bool = False, is_smallestperiod: bool = False):
         """Returns the length of the axis taking symmetries into account.
         Parameters
         ----------
@@ -16,26 +85,20 @@
             return len(self.values)
         else:
             return len(self.rebuild_indices)
-    from importlib import import_module
 
-    from numpy import array
-
-    from ....Functions.SciDataTool import NormError
-    from ....Functions.SciDataTool.conversions import convert
-
-
+    # Inlined from Methods.SciDataTool.DataPattern.get_values
     def get_values(
         self,
-        unit="SI",
-        is_oneperiod=False,
-        is_antiperiod=False,
-        is_smallestperiod=False,
-        is_pattern=False,
-        normalization=None,
-        operation=None,
-        is_real=True,
+        unit: str = "SI",
+        is_oneperiod: bool = False,
+        is_antiperiod: bool = False,
+        is_smallestperiod: bool = False,
+        is_pattern: bool = False,
+        normalization: str | None = None,
+        operation: str | None = None,
+        is_real: bool = True,
         corr_unit=None,
-        is_full=False,
+        is_full: bool = False,
     ):
         """Returns the vector 'axis' taking symmetries into account.
         Parameters
@@ -73,9 +136,9 @@
 
         # fft/ifft
         if operation is not None:
-            module = import_module("pyleecan.Functions.SciDataTool.conversions")
+            module = import_module("pyleecan.scidatatool.utils.conversions")
             func = getattr(module, operation)  # Conversion function
-            values = array(func(values, is_real=is_real))
+            values = np.array(func(values, is_real=is_real))
 
         if unit != "SI" and unit != self.unit:
             if unit in self.normalizations and normalization is None:
@@ -104,6 +167,8 @@
                 values = convert(values, self.unit, unit)
 
         return values
+
+    # Inlined from Methods.SciDataTool.DataPattern.has_period
     def has_period(self):
         """Indicates if an axis has symmetries.
         Parameters

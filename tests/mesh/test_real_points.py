@@ -5,12 +5,12 @@ from unittest import TestCase
 import numpy as np
 import pytest
 
-from pyleecan.Classes.ElementMat import ElementMat
-from pyleecan.Classes.FPGNSeg import FPGNSeg
-from pyleecan.Classes.MeshMat import MeshMat
-from pyleecan.Classes.MeshSolution import MeshSolution
-from pyleecan.Classes.NodeMat import NodeMat
-from pyleecan.Classes.RefSegmentP1 import RefSegmentP1
+from pyleecan.mesh.element_mat import ElementMat
+from pyleecan.mesh.fpgn_seg import FPGNSeg
+from pyleecan.mesh.mesh_mat import MeshMat
+from pyleecan.mesh.mesh_solution import MeshSolution
+from pyleecan.mesh.node_mat import NodeMat
+from pyleecan.mesh.ref_segment_p1 import RefSegmentP1
 
 
 @pytest.mark.MeshSol

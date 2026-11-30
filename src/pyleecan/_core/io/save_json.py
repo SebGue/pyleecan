@@ -1,25 +1,39 @@
+from __future__ import annotations
+
 import gzip
+import os
 from datetime import datetime
 from json import dump
 from logging import getLogger
-from os import makedirs, remove, listdir
-from os.path import isdir, isfile, join, split
 from shutil import move
-from numpy import int32
+from typing import TYPE_CHECKING
 
-from ... import __version__
-from ...Classes import get_class_dict
-from ...Classes._frozen import FrozenClass
-from ...definitions import PACKAGE_NAME
+import numpy as np
+
+from pyleecan import __version__
+from pyleecan._core.base import PyleecanBase
+from pyleecan._core.class_info import ClassInfo
+from pyleecan._core.logger_context import get_logger
+from pyleecan.definitions import PACKAGE_NAME
+
+if TYPE_CHECKING:
+    from typing import Any
 
 
 def save_json(
     obj,
-    save_path="",
-    is_folder=False,
-    type_handle_old=2,
-    type_compression=0,
-    class_to_split=("Simulation", "Machine", "Material", "HoleUD", "SlotUD", "SlotUD2"),
+    save_path: str = "",
+    is_folder: bool = False,
+    type_handle_old: int = 2,
+    type_compression: int = 0,
+    class_to_split: tuple = (
+        "Simulation",
+        "Machine",
+        "Material",
+        "HoleUD",
+        "SlotUD",
+        "SlotUD2",
+    ),
 ):
     """Save the object to the save_path
 
@@ -39,9 +53,9 @@ def save_json(
         list of classes (and daughter classes) that should be split
         only for is_folder == True
     """
-    if isinstance(obj, FrozenClass):  # Pyleecan obj
+    if isinstance(obj, PyleecanBase):  # Pyleecan obj
         # Get the object logger
-        logger = obj.get_logger()
+        logger = get_logger(obj)
     else:
         logger = getLogger("Pyleecan")
 
@@ -71,7 +85,7 @@ def save_json(
     if is_folder:
         # Add the classes daughters
         class_to_add = []
-        class_dict = get_class_dict()
+        class_dict = ClassInfo().get_dict()
 
         for class_name in class_to_split:
             class_to_add.extend(class_dict[class_name]["daughters"])
@@ -84,7 +98,7 @@ def save_json(
     if is_folder:
         msg = f"Saving {cls_name} to folder '{file_path}' ({len(split_list)} files)."
     else:
-        msg = f"Saving {cls_name} to file '{join(file_path, base_name)}'."
+        msg = f"Saving {cls_name} to file '{os.path.join(file_path, base_name)}'."
     logger.info(msg)
     print(msg)
 
@@ -92,8 +106,10 @@ def save_json(
     for elem in split_list:
         file_name = list(elem.keys())[0]
         save_obj = elem[file_name]
-        json_kwargs = dict(sort_keys=True, indent=2, separators=(",", ": "))
-        json_file = join(file_path, file_name)
+        json_kwargs: dict[str, Any] = dict(
+            sort_keys=True, indent=2, separators=(",", ": ")
+        )
+        json_file = os.path.join(file_path, file_name)
 
         if type_compression == 1:
             with gzip.open(json_file, mode="wt", encoding="utf-8") as fp:
@@ -105,7 +121,9 @@ def save_json(
     return obj
 
 
-def setup_save_path(save_path, obj, is_folder, type_handle_old, file_ext, logger):
+def setup_save_path(
+    save_path: str, obj, is_folder: bool, type_handle_old: int, file_ext: str, logger
+):
     """
     Check save_path and modify or create it if needed, i.e. add or remove
     file extension .json or create new name based on class name.
@@ -147,22 +165,22 @@ def setup_save_path(save_path, obj, is_folder, type_handle_old, file_ext, logger
         if not is_folder:
             if not save_path.endswith(file_ext):
                 save_path += file_ext
-            file_path, file_name = split(save_path)
+            file_path, file_name = os.path.split(save_path)
 
         # folder mode
         else:
-            file_path, file_name = split(save_path)
-            file_path = join(file_path, file_name)
+            file_path, file_name = os.path.split(save_path)
+            file_path = os.path.join(file_path, file_name)
             file_name += file_ext
             # Remove old files from old folder
-            if isdir(file_path) and type_handle_old != 0:
-                for name in listdir(file_path):
+            if os.path.isdir(file_path) and type_handle_old != 0:
+                for name in os.listdir(file_path):
                     if name[-5:] == ".json":
-                        path = join(file_path, name)
+                        path = os.path.join(file_path, name)
                         if type_handle_old == 1:
                             logger.debug("Removing old file :" + path)
                             try:
-                                remove(path)
+                                os.remove(path)
                             except Exception as e:
                                 logger.error(
                                     "Unable to remove old file ("
@@ -172,10 +190,10 @@ def setup_save_path(save_path, obj, is_folder, type_handle_old, file_ext, logger
                                 )
                         elif type_handle_old == 2:
                             logger.debug("Moving old file to Backup folder:" + path)
-                            back_path = join(file_path, "Backup")
+                            back_path = os.path.join(file_path, "Backup")
                             try:
-                                if not isdir(back_path):
-                                    makedirs(back_path)
+                                if not os.path.isdir(back_path):
+                                    os.makedirs(back_path)
                                 move(path, back_path)
                             except Exception as e:
                                 logger.error(
@@ -185,8 +203,8 @@ def setup_save_path(save_path, obj, is_folder, type_handle_old, file_ext, logger
                                     + str(e)
                                 )
 
-    if file_path and not isdir(file_path):
-        makedirs(file_path)
+    if file_path and not os.path.isdir(file_path):
+        os.makedirs(file_path)
 
     return file_path, file_name
 
@@ -221,7 +239,7 @@ def build_data(obj, logger):
     # pyleecan classes, i.e. instances with as_dict method
     if hasattr(obj, "as_dict") and callable(getattr(obj, "as_dict", None)):
         return build_data(obj.as_dict(), logger)
-    if isinstance(obj, int32):  # int
+    if isinstance(obj, np.int32):  # int
         return int(obj)
     # other allowed types
     if is_json_serializable(obj):
@@ -239,7 +257,9 @@ def build_data(obj, logger):
     return None
 
 
-def split_obj_dict(cls_tupel, obj_dict, folder, split_list, file_ext, logger):
+def split_obj_dict(
+    cls_tupel, obj_dict: Any, folder, split_list, file_ext, logger
+) -> Any:
     """
     Store classes_tuple objects contained in obj_dict in split_list and modify
     the obj_dict.
@@ -300,13 +320,13 @@ def create_folder(name, logger):
     path = dt_string + name
 
     # Check if the directory exists
-    while isdir(path):
+    while os.path.isdir(path):
         now = datetime.now()
         dt_string = now.strftime("%Y_%m_%d-%Hh%Mmin%Ss-")
         path = dt_string + name
 
     logger.info("Creating folder " + path + " to save the object.")
-    makedirs(path)
+    os.makedirs(path)
 
     return path
 
@@ -318,7 +338,7 @@ def is_json_serializable(obj):
         return False
 
 
-def get_filename(obj, folder, split_list, file_ext, logger):
+def get_filename(obj: dict, folder, split_list: list, file_ext, logger) -> str:
     """
     Get a filename for the object that doesn't exists.
 
@@ -358,12 +378,12 @@ def get_filename(obj, folder, split_list, file_ext, logger):
     # Add prefix to get a file name that doesn't exists
     num = 0
     new_name = name + file_ext
-    while isfile(join(folder, new_name)) or new_name in name_list:
+    while os.path.isfile(os.path.join(folder, new_name)) or new_name in name_list:
         num += 1
         new_name = name + "_{:05d}".format(num) + file_ext
 
     # logging
-    file_path = join(folder, new_name)
+    file_path = os.path.join(folder, new_name)
     logger.info(msg + file_path)
 
     return new_name  # Set the name to load the file

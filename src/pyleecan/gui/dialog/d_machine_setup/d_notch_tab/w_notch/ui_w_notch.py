@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to WNotch.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -50,7 +48,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ......GUI.Tools.FloatEdit import FloatEdit
+from pyleecan.gui.tools.float_edit import FloatEdit
 
 
 class Ui_WNotch(object):

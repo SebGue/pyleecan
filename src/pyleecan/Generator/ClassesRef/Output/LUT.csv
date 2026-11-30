@@ -1,8 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Output,XOutput,get_eec,VERSION,1,Abstract class for Look Up Table (LUT),,,
-,,get_OP_array,,,,,,
-,,get_OP_matrix_obj,,,,,,
-,,get_phase_dir,,,,,,
-,,set_default_simulation,,,,,,

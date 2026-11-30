@@ -1,19 +1,15 @@
-# -*- coding: utf-8 -*-
-
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from pyleecan.Classes.HoleM63 import HoleM63
-from pyleecan.GUI import gui_option
-from pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag import DEFAULT_MAG_MAT
-from pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM63.Gen_PHoleM63 import (
-    Gen_PHoleM63,
-)
-from pyleecan.Methods.Slot.Slot import SlotCheckError
+from pyleecan.slot.hole_m63 import HoleM63
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag import DEFAULT_MAG_MAT
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m63.gen_p_hole_m63 import Gen_PHoleM63
+from pyleecan._core.errors import SlotCheckError
 
-from .....Resources import pixmap_dict
+from pyleecan.gui.resources import pixmap_dict
 
 
 class PHoleM63(Gen_PHoleM63, QWidget):
@@ -25,7 +21,7 @@ class PHoleM63(Gen_PHoleM63, QWidget):
     hole_name = "Hole Type 63"
     hole_type = HoleM63
 
-    def __init__(self, hole=None, material_dict=None):
+    def __init__(self, hole=None, material_dict=None, lam=None, machine=None):
         """Initialize the widget according to hole
 
         Parameters
@@ -36,6 +32,10 @@ class PHoleM63(Gen_PHoleM63, QWidget):
             current hole to edit
         material_dict : list
             Materials dictionary (library + machine)
+        lam : Lamination
+            Lamination holding the hole
+        machine : Machine
+            Machine holding the lamination
         """
         # Build the interface according to the .ui file
         QWidget.__init__(self)
@@ -43,6 +43,8 @@ class PHoleM63(Gen_PHoleM63, QWidget):
 
         self.material_dict = material_dict
         self.hole = hole
+        self.lam = lam
+        self.machine = machine
 
         # Set FloatEdit unit
         self.lf_H0.unit = "m"
@@ -59,7 +61,7 @@ class PHoleM63(Gen_PHoleM63, QWidget):
             self.w_mat_0.hide()
         else:
             # Set current material
-            self.w_mat_0.update(self.hole.magnet_0, "mat_type", self.material_dict)
+            self.w_mat_0.update(self.hole.magnet_0, "mat_type", self.material_dict, machine=self.machine)
 
         if self.hole.top_flat is None:
             self.hole.top_flat = False
@@ -170,7 +172,7 @@ class PHoleM63(Gen_PHoleM63, QWidget):
             try:
                 # We compute the output only if the hole is correctly set
                 # Compute all the needed output as string
-                s_surf = format(self.u.get_m2(self.hole.comp_surface()), ".4g")
+                s_surf = format(self.u.get_m2(self.hole.comp_surface(lam=self.lam)), ".4g")
 
                 # Update the GUI to display the Output
                 self.out_slot_surface.setText(
@@ -205,7 +207,7 @@ class PHoleM63(Gen_PHoleM63, QWidget):
 
         # Constraints and None
         try:
-            self.hole.check()
+            self.hole.check(lam=self.lam)
         except SlotCheckError as error:
             return str(error)
 

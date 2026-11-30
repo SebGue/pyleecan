@@ -5,13 +5,13 @@ from os.path import join
 import pytest
 from numpy import array
 
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.VarLoadCurrent import VarLoadCurrent
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 
 
 @pytest.mark.MagFEMM
@@ -20,7 +20,7 @@ from pyleecan.Functions.load import load
 def test_copy_out():
     """Test the compare method"""
     # Create reference object
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(name="test_copy_out", machine=Toyota_Prius)
 
     # Initialization of the simulation starting point
@@ -33,7 +33,11 @@ def test_copy_out():
     varload = VarLoadCurrent()
     simu.var_simu = varload
     varload.set_OP_array(
-        array([[10, 0, 0], [100, 0, 0], [1000, 0, 0]], dtype=float), "N0", "I0", "Phi0"
+        array([[10, 0, 0], [100, 0, 0], [1000, 0, 0]], dtype=float),
+        "N0",
+        "I0",
+        "Phi0",
+        simu=simu,
     )
 
     # Definition of the magnetic simulation (no symmetry)

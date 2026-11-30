@@ -1,14 +1,25 @@
-from ....Functions.Converter.Utils.ConvertionError import ConvertionError
-from numpy import pi
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+import numpy as np
+
+from pyleecan._core.errors import ConvertionError
+
+if TYPE_CHECKING:
+    from pyleecan.converter.rule_complex import RuleComplex
+    from pyleecan.machine.machine import Machine
 
 
-def other_to_P(self, machine, other_dict, other_unit_dict):
+def other_to_P(
+    rule: RuleComplex, machine: Machine, other_dict: dict, other_unit_dict: dict
+) -> Machine:
     """Converts motor-cad skew into pyleecan skew
 
     Parameters
     ----------
-    self : ConvertMC
-        A ConvertMC object
+    rule : RuleComplex
+        The complex conversion rule
     machine : Machine
         A pyleecan machine
     other_dict : dict
@@ -40,7 +51,7 @@ def other_to_P(self, machine, other_dict, other_unit_dict):
             skew_value = other_dict[f"[Magnetics]"][f"RotorSkewAngle_Array[{idx_skew}]"]
 
             # convertion deg in rad
-            skew_value = skew_value * pi / 180
+            skew_value = skew_value * np.pi / 180
 
             idx_skew += 1
             skew_list.append(skew_value)
@@ -55,7 +66,7 @@ def other_to_P(self, machine, other_dict, other_unit_dict):
     else:
         path = f"machine.rotor.skew.angle_list"
 
-        self.set_P(machine, skew_list, path)
+        rule.set_P(machine, skew_list, path)
 
     # set overall of skew
     min_ele = min(skew_list)
@@ -64,27 +75,32 @@ def other_to_P(self, machine, other_dict, other_unit_dict):
     angle_overall = abs(max_ele - min_ele)
     path_name = "machine.rotor.skew.angle_overall"
     other_value = angle_overall
-    self.set_P(machine, other_value, path_name)
+    rule.set_P(machine, other_value, path_name)
 
     # set name of skew
     path_name = f"machine.rotor.skew.type_skew"
     other_value = "user-defined"
-    self.set_P(machine, other_value, path_name)
+    rule.set_P(machine, other_value, path_name)
 
     # set number of step for skew
     path_name = f"machine.rotor.skew.Nstep"
     other_value = skew_step
-    self.set_P(machine, other_value, path_name)
+    rule.set_P(machine, other_value, path_name)
     return machine
 
 
-def P_to_other(self, machine, other_dict, other_unit_dict=None):
+def P_to_other(
+    rule: RuleComplex,
+    machine: Machine,
+    other_dict: dict,
+    other_unit_dict: dict | None = None,
+) -> dict:
     """conversion obj machine in dict
 
     Parameters
     ----------
-    self : ConvertMC
-        A ConvertMC object
+    rule : RuleComplex
+        The complex conversion rule
     machine : Machine
         A pyleecan machine
     other_dict : dict

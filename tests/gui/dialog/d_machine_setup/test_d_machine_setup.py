@@ -8,21 +8,21 @@ import sys
 import mock  # for unittest of raw_input
 from PySide6 import QtWidgets
 
-from pyleecan.Classes.MachineSyRM import MachineSyRM
-from pyleecan.Classes.MachineIPMSM import MachineIPMSM
-from pyleecan.Classes.MachineDFIM import MachineDFIM
-from pyleecan.Classes.MachineSCIM import MachineSCIM
-from pyleecan.Classes.MachineSIPMSM import MachineSIPMSM
-from pyleecan.Classes.MachineWRSM import MachineWRSM
-from pyleecan.Classes.MachineSRM import MachineSRM
-from pyleecan.Classes.MachineLSPM import MachineLSPM
-from pyleecan.GUI.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
-from pyleecan.Functions.load import load_matlib
-from Tests import save_gui_path as save_path
-from Tests import TEST_DATA_DIR
+from pyleecan.machine.machine_syrm import MachineSyRM
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.machine_dfim import MachineDFIM
+from pyleecan.machine.machine_scim import MachineSCIM
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.machine.machine_wrsm import MachineWRSM
+from pyleecan.machine.machine_srm import MachineSRM
+from pyleecan.machine.machine_lspm import MachineLSPM
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
+from pyleecan._core.io.load import load_matlib
+from tests._test_paths import save_gui_path as save_path
+from tests._test_paths import TEST_DATA_DIR
 from pyleecan.definitions import DATA_DIR
 
-from pyleecan.GUI.Dialog.DMachineSetup.SMachineType.SMachineType import SMachineType
+from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import SMachineType
 
 load_test = list()
 load_test.append({"type": "SCIM", "index": 0, "name": "SCIM_001", "p": 1, "count": 12})
@@ -49,7 +49,7 @@ ENABLE_ITEM = Qt.ItemIsSelectable | Qt.ItemIsEnabled
 import pytest
 
 
-matlib_path = join(DATA_DIR, "Material")
+matlib_path = join(DATA_DIR, "material")
 
 
 class TestDMachineSetup(object):
@@ -69,7 +69,7 @@ class TestDMachineSetup(object):
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
-            material_dict=material_dict, machine_path=join(TEST_DATA_DIR, "Machine")
+            material_dict=material_dict, machine_path=join(TEST_DATA_DIR, "machine")
         )
 
     @classmethod
@@ -82,7 +82,7 @@ class TestDMachineSetup(object):
         """Check that you can load a machine"""
 
         return_value = (
-            join(join(TEST_DATA_DIR, "Load_GUI"), test_dict["name"] + ".json"),
+            join(join(TEST_DATA_DIR, "load_gui"), test_dict["name"] + ".json"),
             "Json (*.json)",
         )
         with mock.patch(

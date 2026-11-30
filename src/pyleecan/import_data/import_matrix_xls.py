@@ -1,12 +1,65 @@
-    # -*- coding: utf-8 -*-
-    from pandas import read_excel, ExcelFile
-    from ....Methods.Import.ImportMatrixXls import XlsFileError
-    from os.path import isfile
+# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportMatrixXls.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Functions.path_tools import abs_file_path
+from __future__ import annotations
+
+import os
+from typing import TYPE_CHECKING, Any, ClassVar
+
+from pandas import ExcelFile, read_excel
+from pydantic import Field
+
+from pyleecan._core.errors import XlsFileError
+from pyleecan.import_data.import_matrix import ImportMatrix
+from pyleecan.utils.path_tools import abs_file_path
+
+if TYPE_CHECKING:
+    import numpy as np
 
 
-    def get_data(self):
+class ImportMatrixXls(ImportMatrix):
+    """Import the data from an xls file
+
+    Attributes
+    ----------
+    file_path : str
+        Path of the file to load
+        Default: ""
+    sheet : str
+        Name of the sheet to load
+        Default: ""
+    skiprows : int
+        To skip some rows in the file (header)
+        Default: 0; Minimum: 0
+    usecols : str or None
+        list of Excel column letters and column ranges (e.g. "A:E" or "A,C,E:F")
+        Default: None
+    axes_colrows : dict or None
+        To read axes in first line/column
+        Default: None
+    is_allsheets : bool
+        To read all sheets in a 3D matrix
+        Default: False
+    """
+
+    file_path: str = ""
+    """Path of the file to load"""
+    sheet: str = ""
+    """Name of the sheet to load"""
+    skiprows: int = Field(default=0, ge=0)
+    """To skip some rows in the file (header)"""
+    usecols: str | None = None
+    """list of Excel column letters and column ranges (e.g. "A:E" or "A,C,E:F")"""
+    axes_colrows: dict[str, Any] | None = None
+    """To read axes in first line/column"""
+    is_allsheets: bool = False
+    """To read all sheets in a 3D matrix"""
+
+    _package: ClassVar[str] = "Import"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Import.ImportMatrixXls.get_data
+    def get_data(self) -> np.ndarray | tuple[np.ndarray, dict]:
         """Return the object's matrix
 
         Parameters
@@ -17,11 +70,11 @@
         Returns
         -------
         matrix: ndarray
-            The object's matrix
+            The object's matrix (with its axes dict when the file gives them)
 
         """
         file_path = abs_file_path(self.file_path, is_check=False)
-        if not isfile(file_path):
+        if not os.path.isfile(file_path):
             raise XlsFileError("ERROR: The xls file doesn't exist " + self.file_path)
         if self.usecols == "":
             self.usecols = None
@@ -31,7 +84,11 @@
             Nsheets = len(xl.sheet_names)
             for i in range(Nsheets):
                 df = read_excel(
-                    file_path, i, header=None, usecols=self.usecols, skiprows=self.skiprows
+                    file_path,
+                    i,
+                    header=None,
+                    usecols=self.usecols,
+                    skiprows=self.skiprows,
                 )
                 values = df.values
                 # Extract axes
@@ -117,7 +174,7 @@
             # Transpose if necessary
             values = self.edit_matrix(values)
 
-            if self.axes_colrows is not None:
+            if axes_dict is not None:  # axes_colrows given
                 return values, axes_dict
             else:
                 return values

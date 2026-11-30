@@ -1,27 +1,135 @@
-    from ....Functions.Load.import_class import import_class
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/VarSimu.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from logging import WARNING, getLogger
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import FieldMissingError, VarSimuError
+from pyleecan._core.functions import SourceFunction
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.logger_context import get_logger
+from pyleecan._core.parents import container_or_parent
+from pyleecan.loggers import CONSOLE_LEVEL
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.post.post import Post
+from pyleecan.scidatatool.data import Data
+from pyleecan.scidatatool.vector_field import VectorField
+from pyleecan.simulation.data_keeper import DataKeeper
+
+if TYPE_CHECKING:
+    from logging import Logger
+
+    from pyleecan.output.output import Output
+    from pyleecan.output.xoutput import XOutput
+    from pyleecan.simulation.simulation import Simulation
 
 
-    class VarSimuError(Exception):
-        pass
+class VarSimu(LegacyModel):
+    """Abstract class for the multi-simulation
 
+    Attributes
+    ----------
+    name : str
+        Name of the multi-simulation
+        Default: ""
+    desc : str
+        Multi-simulation description
+        Default: ""
+    datakeeper_list : [DataKeeper] or None
+        List containing DataKeepers to extract VarSimu results
+        Default: []
+    is_keep_all_output : bool
+        True to store every output in a list
+        Default: False
+    stop_if_error : bool
+        Stop the multi-simulation if a simulation fails
+        Default: False
+    var_simu : VarSimu or None
+        Multi-simulation of a Multi-simulation definition
+        Default: None
+    nb_simu : int
+        Number of simulations
+        Default: 0
+    is_reuse_femm_file : bool
+        True to reuse the femm file for each simulation (draw the machine only once, MagFEMM only)
+        Default: True
+    postproc_list : [Post] or None
+        List of post-processing to run on XOutput after the multisimulation
+        Default: []
+    pre_keeper_postproc_list : [Post] or None
+        If not None, replace the reference simulation postproc_list in each generated simulation (run before datakeeper)
+        Default: None
+    post_keeper_postproc_list : [Post] or None
+        List of post-processing to run on output after each simulation (except reference one) after the datakeeper.
+        Default: None
+    is_reuse_LUT : bool
+        True to reuse the look up table
+        Default: True
+    """
 
-    def check_param(self):
-        """Check VarParamSweep parameters validity"""
+    name: str = ""
+    """Name of the multi-simulation"""
+    desc: str = ""
+    """Multi-simulation description"""
+    datakeeper_list: list[DataKeeper] = Field(default_factory=list)
+    """List containing DataKeepers to extract VarSimu results """
+    is_keep_all_output: bool = False
+    """True to store every output in a list"""
+    stop_if_error: bool = False
+    """Stop the multi-simulation if a simulation fails """
+    var_simu: VarSimu | None = None
+    """Multi-simulation of a Multi-simulation definition"""
+    nb_simu: int = 0
+    """Number of simulations"""
+    is_reuse_femm_file: bool = True
+    """True to reuse the femm file for each simulation (draw the machine only once, MagFEMM only)"""
+    postproc_list: list[Post] = Field(default_factory=list)
+    """List of post-processing to run on XOutput after the multisimulation"""
+    pre_keeper_postproc_list: list[Post] | None = None
+    """If not None, replace the reference simulation postproc_list in each generated simulation (run before datakeeper)"""
+    post_keeper_postproc_list: list[Post] | None = None
+    """List of post-processing to run on output after each simulation (except reference one) after the datakeeper."""
+    is_reuse_LUT: bool = True
+    """True to reuse the look up table"""
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.VarSimu.check_param
+    def check_param(self, simu: Simulation | None = None) -> None:
+        """Check VarParamSweep parameters validity
+
+        Parameters
+        ----------
+        self : VarSimu
+            A VarSimu object
+        simu : Simulation, optional
+            Simulation holding the object (default: the parent)
+        """
+        simu = container_or_parent(self, simu, "simu")
+        # Local import: avoids circular imports
+        from pyleecan.simulation.simulation import Simulation
+
         if type(self).__name__ == "VarSimu":
             raise VarSimuError(
                 "VarSimu is an abstract class, please create one of its daughters."
             )
 
-        Simulation = import_class("pyleecan.Classes", "Simulation")
         # Check for simulation or VarSimu
-        if self.parent is None or not isinstance(self.parent, Simulation):
+        if simu is None or not isinstance(simu, Simulation):
             raise VarSimuError("VarSimu object must be inside a Simulation object")
-    from ....Classes.DataKeeper import DataKeeper
-    from ....Functions.Load.import_class import import_class
 
-
-    def gen_datakeeper_list(self, ref_simu):
+    # Inlined from Methods.Simulation.VarSimu.gen_datakeeper_list
+    def gen_datakeeper_list(self, ref_simu) -> None:
         """Generate default DataKeepers according the reference simulation type"""
+        # Local import: avoids circular imports
+        from pyleecan.simulation.input_current import InputCurrent
+
         datakeeper_list = []
 
         # To avoid adding twice a DataKeeper
@@ -29,7 +137,6 @@
         # For multi-simulation of multi-simulation (different DataKeepe<r)
         is_multi = ref_simu.var_simu is not None
         # Dynamic import to avoid loop
-        InputCurrent = import_class("pyleecan.Classes", "InputCurrent", "")
 
         # Save speed
         if not is_multi and "N0" not in symbol_list:
@@ -38,27 +145,32 @@
                     name="Speed",
                     symbol="N0",
                     unit="rpm",
-                    keeper="lambda output: output.elec.OP.get_N0()",
+                    keeper=SourceFunction("lambda output: output.elec.OP.get_N0()"),
                 )
             )
 
         # Get default datakeeper
         if ref_simu.elec or isinstance(ref_simu.input, InputCurrent):
-            datakeeper_list.extend(self.get_elec_datakeeper(symbol_list, is_multi=is_multi))
+            datakeeper_list.extend(
+                self.get_elec_datakeeper(symbol_list, is_multi=is_multi, simu=ref_simu)
+            )
         if ref_simu.mag:
-            datakeeper_list.extend(self.get_mag_datakeeper(symbol_list, is_multi=is_multi))
+            datakeeper_list.extend(
+                self.get_mag_datakeeper(symbol_list, is_multi=is_multi)
+            )
         if ref_simu.force:
             datakeeper_list.extend(
                 self.get_force_datakeeper(symbol_list, is_multi=is_multi)
             )
         if ref_simu.loss:
-            datakeeper_list.extend(self.get_loss_datakeeper(symbol_list, is_multi=is_multi))
+            datakeeper_list.extend(
+                self.get_loss_datakeeper(symbol_list, is_multi=is_multi)
+            )
 
         self.datakeeper_list.extend(datakeeper_list)
-    from pyleecan.Methods.Simulation.VarSimu.check_param import VarSimuError
 
-
-    def generate_simulation_list(self, ref_simu=None):
+    # Inlined from Methods.Simulation.VarSimu.generate_simulation_list
+    def generate_simulation_list(self, ref_simu: Simulation) -> dict:
         """Generate all the simulation for the multi-simulation
 
         Parameters
@@ -76,12 +188,11 @@
         raise VarSimuError(
             "VarSimu is an abstract class, please create one of its daughters."
         )
-    from ....Functions.Simulation.VarSimu.get_elec_datakeeper_dict import (
-        get_elec_datakeeper_dict,
-    )
 
-
-    def get_elec_datakeeper(self, symbol_list, is_multi=False):
+    # Inlined from Methods.Simulation.VarSimu.get_elec_datakeeper
+    def get_elec_datakeeper(
+        self, symbol_list: list, is_multi: bool = False, simu: Simulation | None = None
+    ) -> list:
         """Generate DataKeepers to store by default results from electric module
         Parameters
         ----------
@@ -91,13 +202,15 @@
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
             True for multi-simulation of multi-simulation
+        simu : Simulation, optional
+            Simulation of the object (not used here, see VarLoadCurrent)
         Returns
         -------
         dk_list: list
             list of DataKeeper
         """
 
-        dk_dict = get_elec_datakeeper_dict()
+        dk_dict = self.get_elec_datakeeper_dict()
         dk_list = []
         quantity_list = ["Id", "Iq", "Ud", "Uq"]
 
@@ -108,10 +221,9 @@
                     dk_list.append(dk_dict[key])
 
         return dk_list
-    from ....Classes.DataKeeper import DataKeeper
 
-
-    def get_force_datakeeper(self, symbol_list, is_multi=False):
+    # Inlined from Methods.Simulation.VarSimu.get_force_datakeeper
+    def get_force_datakeeper(self, symbol_list: list, is_multi: bool = False) -> list:
         """
         Generate DataKeepers to store by default results from force module
 
@@ -132,10 +244,9 @@
         dk_list = []
 
         return dk_list
-    from ....Classes.DataKeeper import DataKeeper
 
-
-    def get_loss_datakeeper(self, symbol_list, is_multi=False):
+    # Inlined from Methods.Simulation.VarSimu.get_loss_datakeeper
+    def get_loss_datakeeper(self, symbol_list: list, is_multi: bool = False) -> list:
         """Generate DataKeepers to store by default results from loss module
 
         Parameters
@@ -167,22 +278,22 @@
                 name="Input power",
                 unit="W",
                 symbol="P_{in}",
-                keeper="lambda output: output.loss.P_in",
-                error_keeper="lambda simu: np.nan",
+                keeper=SourceFunction("lambda output: output.loss.P_in"),
+                error_keeper=SourceFunction("lambda simu: np.nan"),
             ),
             DataKeeper(
                 name="Output power",
                 unit="W",
                 symbol="P_{out}",
-                keeper="lambda output: output.loss.P_out",
-                error_keeper="lambda simu: np.nan",
+                keeper=SourceFunction("lambda output: output.loss.P_out"),
+                error_keeper=SourceFunction("lambda simu: np.nan"),
             ),
             DataKeeper(
                 name="Efficiency",
                 unit="%",
                 symbol="\\eta",
-                keeper="lambda output: 100*output.loss.efficiency",
-                error_keeper="lambda simu: np.nan",
+                keeper=SourceFunction("lambda output: 100*output.loss.efficiency"),
+                error_keeper=SourceFunction("lambda simu: np.nan"),
             ),
         ]
 
@@ -192,10 +303,12 @@
                     name=group_name + " losses",
                     unit="W",
                     symbol=symb,
-                    keeper="lambda output: output.loss.loss_dict['"
-                    + str(group_name)
-                    + "'].get_loss_scalar(output.elec.OP.felec)",
-                    error_keeper="lambda simu: np.nan",
+                    keeper=SourceFunction(
+                        "lambda output: output.loss.loss_dict['"
+                        + str(group_name)
+                        + "'].get_loss_scalar(output.elec.OP.felec)"
+                    ),
+                    error_keeper=SourceFunction("lambda simu: np.nan"),
                 )
                 for symb, group_name in dict_loss.items()
             ]
@@ -206,16 +319,15 @@
                 name="Mechanical torque",
                 unit="Nm",
                 symbol="Tmech_{av}",
-                keeper="lambda output: output.loss.Tmech_av",
-                error_keeper="lambda simu: np.nan",
+                keeper=SourceFunction("lambda output: output.loss.Tmech_av"),
+                error_keeper=SourceFunction("lambda simu: np.nan"),
             )
         )
 
         return dk_list
-    from ....Classes.DataKeeper import DataKeeper
 
-
-    def get_mag_datakeeper(self, symbol_list, is_multi=False):
+    # Inlined from Methods.Simulation.VarSimu.get_mag_datakeeper
+    def get_mag_datakeeper(self, symbol_list: list, is_multi: bool = False) -> list:
         """
         Generate DataKeepers to store by default results from magnetic module
 
@@ -234,7 +346,7 @@
             list of DataKeeper
         """
         dk_list = []
-        error_nan = "lambda simu: np.nan"
+        error_nan = SourceFunction("lambda simu: np.nan")
         if is_multi:
             # Max Average torque Datakeeper
             if "Max_Tem_av" not in symbol_list:
@@ -243,7 +355,9 @@
                         name="Max Average Torque",
                         symbol="Max_Tem_av",
                         unit="N.m",
-                        keeper="lambda output: max([val for val in output.xoutput_dict['Tem_av'].result if val is not None]) if output.xoutput_dict['Tem_av'].result[0] is not None else None",
+                        keeper=SourceFunction(
+                            "lambda output: max([val for val in output.xoutput_dict['Tem_av'].result if val is not None]) if output.xoutput_dict['Tem_av'].result[0] is not None else None"
+                        ),
                         error_keeper=error_nan,
                     )
                 )
@@ -254,7 +368,9 @@
                         name="Max Peak to Peak Torque ripple",
                         symbol="Max_Tem_rip_pp",
                         unit="N.m",
-                        keeper="lambda output: max([val for val in output.xoutput_dict['Tem_rip_pp'].result if val is not None]) if output.xoutput_dict['Tem_rip_pp'].result[0] is not None else None",
+                        keeper=SourceFunction(
+                            "lambda output: max([val for val in output.xoutput_dict['Tem_rip_pp'].result if val is not None]) if output.xoutput_dict['Tem_rip_pp'].result[0] is not None else None"
+                        ),
                         error_keeper=error_nan,
                     )
                 )
@@ -265,7 +381,9 @@
                         name="Max Peak to Peak Torque ripple normalized",
                         symbol="Max_Tem_rip_norm",
                         unit="-",
-                        keeper="lambda output: max([val for val in output.xoutput_dict['Tem_rip_norm'].result if val is not None]) if output.xoutput_dict['Tem_rip_norm'].result[0] is not None else None",
+                        keeper=SourceFunction(
+                            "lambda output: max([val for val in output.xoutput_dict['Tem_rip_norm'].result if val is not None]) if output.xoutput_dict['Tem_rip_norm'].result[0] is not None else None"
+                        ),
                         error_keeper=error_nan,
                     )
                 )
@@ -277,7 +395,7 @@
                         name="Average Torque",
                         symbol="Tem_av",
                         unit="N.m",
-                        keeper="lambda out: out.mag.Tem_av",
+                        keeper=SourceFunction("lambda out: out.mag.Tem_av"),
                         error_keeper=error_nan,
                     )
                 )
@@ -288,7 +406,7 @@
                         name="Peak to Peak Torque ripple",
                         symbol="Tem_rip_pp",
                         unit="N.m",
-                        keeper="lambda out: out.mag.Tem_rip_pp",
+                        keeper=SourceFunction("lambda out: out.mag.Tem_rip_pp"),
                         error_keeper=error_nan,
                     )
                 )
@@ -299,7 +417,7 @@
                         name="Peak to Peak Torque ripple normalized",
                         symbol="Tem_rip_norm",
                         unit="-",
-                        keeper="lambda out: out.mag.Tem_rip_norm",
+                        keeper=SourceFunction("lambda out: out.mag.Tem_rip_norm"),
                         error_keeper=error_nan,
                     )
                 )
@@ -310,16 +428,14 @@
                         name="Output Power",
                         symbol="Pem_av",
                         unit="W",
-                        keeper="lambda out: out.mag.Pem_av",
+                        keeper=SourceFunction("lambda out: out.mag.Pem_av"),
                         error_keeper=error_nan,
                     )
                 )
         return dk_list
-    class VarSimuError(Exception):
-        pass
 
-
-    def get_ref_simu_index(self, ref_simu, simu_dict):
+    # Inlined from Methods.Simulation.VarSimu.get_ref_simu_index
+    def get_ref_simu_index(self, ref_simu: Simulation, simu_dict: dict) -> int | None:
         """Get the index of the reference simulation (None if must be computed)
 
         Parameters
@@ -347,16 +463,11 @@
                 break
 
         return ref_simu_index
-    import numpy as np
-    import itertools
-    from ....Functions.Simulation.VarSimu.run_multisim_step import run_multisim_step
-    from ....Functions.Simulation.VarSimu.log_datakeeper_step_result import (
-        log_datakeeper_step_result,
-    )
-    from ....Functions.Load.import_class import import_class
 
-
-    def run(self):
+    # Inlined from Methods.Simulation.VarSimu.run
+    def run(
+        self, simu: Simulation | None = None, xoutput: XOutput | None = None
+    ) -> None:
         """Run the multi-simulation
         The VarSimu object must be in a Simulation object (and not a VarSimu one)
 
@@ -364,25 +475,30 @@
         ----------
         self : VarSimu
             A VarSimu object
+        simu : Simulation, optional
+            Simulation holding the object (default: the parent)
+        xoutput : XOutput, optional
+            Output of the multi-simulation (default: the parent of the simulation)
         """
+        simu = container_or_parent(self, simu, "simu")
+        xoutput = container_or_parent(self, xoutput, "xoutput", depth=2)
 
-        logger = self.get_logger()
-        Output = import_class("pyleecan.Classes", "Output")
+        # Local import: avoids circular imports
+        from pyleecan.output.output import Output
+
+        logger = get_logger(self)
 
         # Check var_simu parameters
-        self.check_param()  # Check isinstance(self.parent, Simulation)
-
-        # Get xoutput to store results (created in Simulation.run)
-        xoutput = self.parent.parent
+        self.check_param(simu=simu)  # Check isinstance(simu, Simulation)
 
         # Create reference simulation
-        ref_simu = self.parent.copy()
+        ref_simu = simu.copy()
         ref_simu.var_simu = self.var_simu  # var_simu default is None
         ref_simu.index = None
-        ref_simu.layer = self.parent.layer + 1
+        ref_simu.layer = simu.layer + 1
         # None clean-up
         if xoutput.xoutput_dict is None:
-            xoutput.xoutput_dict = dict()
+            xoutput.xoutput_dict = {}
 
         # Generate simulation list and ParamExplorerValue list
         simu_dict = self.generate_simulation_list(ref_simu)
@@ -400,7 +516,7 @@
         simulation_list = simu_dict["simulation_list"]
         if self.is_keep_all_output:
             xoutput.output_list = [None] * self.nb_simu
-        keeper_list = list()  # Copy keeper to store results in xoutput and not in simu
+        keeper_list = []  # Copy keeper to store results in xoutput and not in simu
         for datakeeper in self.datakeeper_list:
             keeper_list.append(datakeeper.copy())
             xoutput.xoutput_dict[datakeeper.symbol] = keeper_list[-1]
@@ -420,7 +536,7 @@
         nb_simu += 1  # Count reference simulation in progress bar
 
         # Run the simulation & call DataKeeper and post-proc handling errors
-        xoutput_ref = run_multisim_step(
+        xoutput_ref = self.run_multisim_step(
             ref_simu,
             datakeeper_list=keeper_list,  # datakeeper.result will be updated (if needed)
             stop_if_error=True,  # Reference simulation must be correct
@@ -435,7 +551,7 @@
                 xoutput.xoutput_ref_index = ref_simu_index
 
         progress += 1
-        print_progress_bar(nb_simu, progress, ref_simu.layer)
+        self.print_progress_bar(nb_simu, progress, ref_simu.layer)
 
         # Store the Ouput part of the xoutput_ref into the main xoutput
         ref_out_dict = Output.as_dict(xoutput_ref)
@@ -464,13 +580,13 @@
         # Execute the simulation list
         for idx, simu_step in enumerate(simulation_list):
             # Display simulation progress
-            log_step_simu(
+            self.log_step_simu(
                 idx, self.nb_simu, xoutput.paramexplorer_list, logger, simu_step.layer
             )
             simu_step.index = idx
             if idx != ref_simu_index:
                 # Run the simulation & call DataKeeper and post-proc handling errors
-                xoutput_step = run_multisim_step(
+                xoutput_step = self.run_multisim_step(
                     simu_step,
                     keeper_list,  # datakeeper.result will be updated (if needed)
                     self.stop_if_error,
@@ -485,16 +601,18 @@
                         "    Simulation matches reference one: Skipping computation"
                     )
                 else:
-                    logger.info("Simulation matches reference one: Skipping computation")
+                    logger.info(
+                        "Simulation matches reference one: Skipping computation"
+                    )
                 # Copy results from reference
                 for keeper in keeper_list:
                     keeper.result[idx] = keeper.result_ref
                 if self.is_keep_all_output:
                     xoutput.output_list[idx] = xoutput_ref
                 # Print DataKeeper content
-                log_datakeeper_step_result(simu_step, keeper_list, idx, self.NAME)
+                self.log_datakeeper_step_result(simu_step, keeper_list, idx, self.NAME)
             progress += 1
-            print_progress_bar(nb_simu, progress, simu_step.layer)
+            self.print_progress_bar(nb_simu, progress, simu_step.layer)
 
         # Running postprocessings
         if self.postproc_list:
@@ -502,8 +620,10 @@
             for postproc in self.postproc_list:
                 postproc.run(xoutput)
 
-
-    def log_step_simu(index, nb_simu, paramexplorer_list, logger, layer):
+    @staticmethod
+    def log_step_simu(
+        index: int, nb_simu: int, paramexplorer_list: list, logger: Logger, layer
+    ) -> None:
         """Add in the log some information about the simulation about to run
         Ex: "Running simulation 3/4 with Id=-135.41881, Iq=113.62987"
 
@@ -519,12 +639,14 @@
             Logger to use (info)
         """
 
+        # Local import: avoids circular imports
+        from pyleecan.simulation.input_current import InputCurrent
+        from pyleecan.simulation.input_voltage import InputVoltage
+
         if layer == 2:
             msg = "    "
         else:
             msg = ""
-        InputCurrent = import_class("pyleecan.Classes", "InputCurrent")
-        InputVoltage = import_class("pyleecan.Classes", "InputVoltage")
         msg += "Running simulation " + str(index + 1) + "/" + str(nb_simu) + " with "
         for param_exp in paramexplorer_list:
             value = param_exp.get_value()[index]
@@ -555,8 +677,8 @@
         msg = msg[:-2]
         logger.info(msg)
 
-
-    def print_progress_bar(Nsimu, index, layer):
+    @staticmethod
+    def print_progress_bar(Nsimu: int, index: int, layer) -> None:
         """Print the progress bar
         Ex: "[=========================                         ]  50%"
 
@@ -579,11 +701,15 @@
             + " " * (50 - ((50 * index) // (Nsimu)))
             + "] {:3d}%".format(((100 * index) // (Nsimu)))
         )
-    from ....Classes.MagFEMM import MagFEMM
-    from ....Classes.ElecLUTdq import ElecLUTdq
 
-
-    def set_reused_data(self, simu, output, is_log=True, simu_type="VarSimu"):
+    # Inlined from Methods.Simulation.VarSimu.set_reused_data
+    def set_reused_data(
+        self,
+        simu: Simulation,
+        output: Output,
+        is_log: bool = True,
+        simu_type: str = "VarSimu",
+    ) -> None:
         """Resuse some data from the reference simulation to skip computation
 
         Parameters
@@ -600,14 +726,20 @@
             Name of the multi-simulation kind
         """
 
+        from pyleecan.electrical.elec_lut_dq import ElecLUTdq
+
         if simu.layer == 2:
             TAB = "    "
         else:
             TAB = ""
 
         if self.is_reuse_femm_file and isinstance(simu.mag, MagFEMM):
+            if output.mag.internal is None:
+                raise FieldMissingError(
+                    "OutMag.internal is None: the reference output has no FEMM file to reuse"
+                )
             if is_log:
-                self.get_logger().info(
+                get_logger(self).info(
                     TAB
                     + simu_type
                     + ": Using same FEMM file for all simulations ("
@@ -619,25 +751,24 @@
 
         if self.is_reuse_LUT and isinstance(simu.elec, ElecLUTdq):
             if is_log:
-                self.get_logger().info(
+                get_logger(self).info(
                     TAB + simu_type + ": Using same LUT for all simulations"
                 )
+            if output.simu.elec is None:
+                raise FieldMissingError(
+                    "Simulation.elec is None: the reference simulation has no electrical model"
+                )
             simu.elec.LUT_enforced = output.simu.elec.LUT_enforced
-    from logging import WARNING
 
-    from ....Functions.Simulation.VarSimu.log_datakeeper_step_result import (
-        log_datakeeper_step_result,
-    )
-    from ....loggers import CONSOLE_LEVEL
-
-
+    # Inlined from Methods.Simulation.VarSimu.run_multisim_step
+    @staticmethod
     def run_multisim_step(
-        simulation,
-        datakeeper_list,
-        stop_if_error,
-        post_keeper_postproc_list=None,
-        simu_type=None,
-    ):
+        simulation: Simulation,
+        datakeeper_list: list,
+        stop_if_error: bool,
+        post_keeper_postproc_list: list | None = None,
+        simu_type: str | None = None,
+    ) -> Output | None:
         """Execute a simulation step of a multi-simulation and run datakeepers
 
         Parameters
@@ -654,11 +785,13 @@
             To adapt the text ex: "Variable Load Results"
         """
         # Change console logger level from a specific layer (if requested)
+
         if (
             simulation.layer_log_warn is not None
+            and simulation.layer is not None
             and simulation.layer >= simulation.layer_log_warn
         ):
-            simulation.get_logger().handlers[0].level = WARNING
+            get_logger(simulation).handlers[0].level = WARNING
 
         # Run the simulation with/without error handling
         if stop_if_error:
@@ -674,7 +807,7 @@
                 result = None
 
         # Revert logger level
-        simulation.get_logger().handlers[0].level = CONSOLE_LEVEL
+        get_logger(simulation).handlers[0].level = CONSOLE_LEVEL
 
         # Datakeepers
         index = simulation.index
@@ -694,7 +827,7 @@
                 try:
                     value = datakeeper.keeper(result)
                 except Exception as e:
-                    simulation.get_logger().error(
+                    get_logger(simulation).error(
                         "ERROR while calling DataKeeper "
                         + datakeeper.name
                         + " for simulation "
@@ -709,17 +842,19 @@
                     datakeeper.result_ref = value
                 else:
                     datakeeper.result[index] = value
-            log_datakeeper_step_result(simulation, datakeeper_list, index, simu_type)
+            VarSimu.log_datakeeper_step_result(
+                simulation, datakeeper_list, index, simu_type
+            )
 
             # Run Post datakeeper post-processings
             if post_keeper_postproc_list is not None:
                 for postproc in post_keeper_postproc_list:
                     postproc.run(result)
         return result
-    from ....Classes.DataKeeper import DataKeeper
 
-
-    def get_elec_datakeeper_dict():
+    # Inlined from Methods.Simulation.VarSimu.get_elec_datakeeper_dict
+    @staticmethod
+    def get_elec_datakeeper_dict() -> dict:
         """Generate DataKeepers to store by default results from input/electric module
         Returns
         -------
@@ -727,14 +862,14 @@
             dict of DataKeeper for input/electric module
         """
 
-        dk_dict = dict()
+        dk_dict = {}
 
         dk_dict["Id"] = DataKeeper(
             name="Stator current along d-axis",
             physic="elec",
             symbol="Id",
             unit="Arms",
-            keeper="lambda output: output.elec.OP.get_Id_Iq()['Id']",
+            keeper=SourceFunction("lambda output: output.elec.OP.get_Id_Iq()['Id']"),
         )
 
         dk_dict["Iq"] = DataKeeper(
@@ -742,84 +877,86 @@
             physic="elec",
             symbol="Iq",
             unit="Arms",
-            keeper="lambda output: output.elec.OP.get_Id_Iq()['Iq']",
+            keeper=SourceFunction("lambda output: output.elec.OP.get_Id_Iq()['Iq']"),
         )
 
         dk_dict["Ud"] = DataKeeper(
             name="Stator voltage along d-axis",
             symbol="Ud",
             unit="Vrms",
-            keeper="lambda output: output.elec.OP.get_Ud_Uq()['Ud']",
+            keeper=SourceFunction("lambda output: output.elec.OP.get_Ud_Uq()['Ud']"),
         )
 
         dk_dict["Uq"] = DataKeeper(
             name="Stator voltage along q-axis",
             symbol="Uq",
             unit="Vrms",
-            keeper="lambda output: output.elec.OP.get_Ud_Uq()['Uq']",
+            keeper=SourceFunction("lambda output: output.elec.OP.get_Ud_Uq()['Uq']"),
         )
 
         dk_dict["I0"] = DataKeeper(
             name="Stator current rms amplitude",
             symbol="I0",
             unit="Arms",
-            keeper="lambda output: output.elec.OP.get_I0_Phi0()['I0']",
+            keeper=SourceFunction("lambda output: output.elec.OP.get_I0_Phi0()['I0']"),
         )
 
         dk_dict["Phi0"] = DataKeeper(
             name="Stator current phase",
             symbol="Phi0",
             unit="rad",
-            keeper="lambda output: output.elec.OP.get_I0_Phi0()['Phi0']",
+            keeper=SourceFunction(
+                "lambda output: output.elec.OP.get_I0_Phi0()['Phi0']"
+            ),
         )
 
         dk_dict["U0"] = DataKeeper(
             name="Stator voltage rms amplitude",
             symbol="U0",
             unit="Vrms",
-            keeper="lambda output: output.elec.OP.get_U0_UPhi0()['U0']",
+            keeper=SourceFunction("lambda output: output.elec.OP.get_U0_UPhi0()['U0']"),
         )
 
         dk_dict["UPhi0"] = DataKeeper(
             name="Stator voltage phase",
             symbol="UPhi0",
             unit="rad",
-            keeper="lambda output: output.elec.OP.get_U0_UPhi0()['UPhi0']",
+            keeper=SourceFunction(
+                "lambda output: output.elec.OP.get_U0_UPhi0()['UPhi0']"
+            ),
         )
 
         dk_dict["slip"] = DataKeeper(
             name="Rotor mechanical slip",
             symbol="slip",
             unit="-",
-            keeper="lambda output: output.elec.OP.get_slip()",
+            keeper=SourceFunction("lambda output: output.elec.OP.get_slip()"),
         )
 
         dk_dict["Tem_av_ref"] = DataKeeper(
             name="Reference Average Torque",
             symbol="Tem_av_ref",
             unit="N.m",
-            keeper="lambda output: output.elec.OP.Tem_av_ref",
+            keeper=SourceFunction("lambda output: output.elec.OP.Tem_av_ref"),
         )
 
         dk_dict["Tem_av_elec"] = DataKeeper(
             name="Average Torque from EEC",
             symbol="Tem_av_elec",
             unit="N.m",
-            keeper="lambda output: output.elec.Tem_av",
+            keeper=SourceFunction("lambda output: output.elec.Tem_av"),
         )
 
         return dk_dict
-    from logging import getLogger
 
-    from numpy import max as np_max
-    from numpy import min as np_min
-    from numpy import ndarray
-
-    from ....Classes.Data import Data
-    from ....Classes.VectorField import VectorField
-
-
-    def log_datakeeper_step_result(simulation, datakeeper_list, index, simu_type):
+    # Inlined from Methods.Simulation.VarSimu.log_datakeeper_step_result
+    @staticmethod
+    def log_datakeeper_step_result(
+        simulation: Simulation,
+        datakeeper_list: list,
+        index: int | None,
+        simu_type: str | None,
+    ) -> None:
         """Log the content of the datakeeper for the step index (if index=None, use reference)"""
         if simulation.layer == 2:
             msg = "    "
@@ -836,22 +973,22 @@
             else:
                 value = datakeeper.result[index]
             # Format log
-            if isinstance(value, ndarray):
+            if isinstance(value, np.ndarray):
                 msg += (
                     datakeeper.symbol
                     + "=array(min="
-                    + format(np_min(value), ".4g")
+                    + format(np.min(value), ".4g")
                     + ",max="
-                    + format(np_max(value), ".4g")
+                    + format(np.max(value), ".4g")
                     + ")"
                 )
             elif isinstance(value, list):
                 msg += (
                     datakeeper.symbol
                     + "=list(min="
-                    + format(np_min(value), ".4g")
+                    + format(np.min(value), ".4g")
                     + ",max="
-                    + format(np_max(value), ".4g")
+                    + format(np.max(value), ".4g")
                     + ")"
                 )
             elif isinstance(value, Data) or isinstance(value, VectorField):
@@ -872,5 +1009,5 @@
         if simulation.logger_name[0:8] == "Parallel":
             log = getLogger(simulation.logger_name[9:])
         else:
-            log = simulation.get_logger()
+            log = get_logger(simulation)
         log.info(msg)

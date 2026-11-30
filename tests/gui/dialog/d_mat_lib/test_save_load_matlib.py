@@ -7,11 +7,11 @@ from shutil import copyfile, rmtree
 
 from PySide6 import QtWidgets
 
-from pyleecan.Functions.load import load, load_matlib
-from pyleecan.GUI.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
-from pyleecan.GUI.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
-from Tests import TEST_DATA_DIR
-from Tests import save_load_path as save_path
+from pyleecan._core.io.load import load, load_matlib
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
+from tests._test_paths import TEST_DATA_DIR
+from tests._test_paths import save_load_path as save_path
 
 
 import pytest
@@ -47,17 +47,17 @@ class Testsave_load_matlib(object):
         mkdir(join(setup["work_path"], "Lamination"))
         mkdir(join(setup["work_path"], "Magnet"))
         copyfile(
-            join(TEST_DATA_DIR, "Material", "Magnet1.json"),
+            join(TEST_DATA_DIR, "material", "Magnet1.json"),
             join(setup["work_path"], "Magnet", "Magnet1.json"),
         )
         cop_path = join(setup["work_path"], "Copper1.json")
-        copyfile(join(TEST_DATA_DIR, "Material", "Copper1.json"), cop_path)
+        copyfile(join(TEST_DATA_DIR, "material", "Copper1.json"), cop_path)
         copyfile(
-            join(TEST_DATA_DIR, "Material", "Insulator1.json"),
+            join(TEST_DATA_DIR, "material", "Insulator1.json"),
             join(setup["work_path"], "Insulator1.json"),
         )
         lam_path = join(setup["work_path"], "Lamination", "M400-50A.json")
-        copyfile(join(TEST_DATA_DIR, "Material", "M400-50A.json"), lam_path)
+        copyfile(join(TEST_DATA_DIR, "material", "M400-50A.json"), lam_path)
         nb_file = len(
             [
                 name

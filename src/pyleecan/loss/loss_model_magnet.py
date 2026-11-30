@@ -1,16 +1,45 @@
-    import numpy as np
+# Experimental pydantic model generated from Generator/ClassesRef/Loss/LossModelMagnet.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Classes.HoleM50 import HoleM50
-    from ....Classes.HoleM51 import HoleM51
-    from ....Classes.HoleM52 import HoleM52
-    from ....Classes.HoleM53 import HoleM53
-    from ....Classes.HoleM57 import HoleM57
-    from ....Classes.HoleM58 import HoleM58
-    from ....Classes.LamHole import LamHole
-    from ....Classes.LamSlotMag import LamSlotMag
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+
+from pyleecan._core.errors import FieldMissingError
+from pyleecan._core.parents import container_or_parent
+from pyleecan.loss.loss_model import LossModel
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.slot.hole_m50 import HoleM50
+from pyleecan.slot.hole_m51 import HoleM51
+from pyleecan.slot.hole_m52 import HoleM52
+from pyleecan.slot.hole_m53 import HoleM53
+from pyleecan.slot.hole_m57 import HoleM57
+from pyleecan.slot.hole_m58 import HoleM58
+from pyleecan.slot.hole_mag import HoleMag
+
+if TYPE_CHECKING:
+    from pyleecan.loss.loss import Loss
+    from pyleecan.machine.machine import Machine
+    from pyleecan.mesh.mesh_solution import MeshSolution
+    from pyleecan.output.output import Output
+    from pyleecan.scidatatool.data import Data
 
 
-    def comp_kseg(self, machine):
+class LossModelMagnet(LossModel):
+    """Magnet Loss Model Class
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "Loss"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Loss.LossModelMagnet.comp_kseg
+    def comp_kseg(self, machine: Machine) -> float:
         """Calculate segmentation coefficient from:
         "Effect of Eddy-Current Loss Reduction by Magnet Segmentation in Synchronous Motors With Concentrated Windings
         Katsumi Yamazaki, Member, IEEE, and Yu Fukushima, Equation (9)
@@ -36,13 +65,13 @@
             magnet = machine.rotor.magnet
             slot = machine.rotor.slot
             if hasattr(slot, "Hmag"):
-                Hmag = slot.Hmag
+                Hmag = getattr(slot, "Hmag")
             else:
-                Hmag = np.sqrt(slot.comp_surface_active())
+                Hmag = np.sqrt(slot.comp_surface_active(lam=machine.rotor))
             if hasattr(slot, "Wmag"):
-                Wmag = slot.Wmag
+                Wmag = getattr(slot, "Wmag")
             else:
-                Wmag = np.sqrt(slot.comp_surface_active())
+                Wmag = np.sqrt(slot.comp_surface_active(lam=machine.rotor))
 
         elif isinstance(machine.rotor, LamHole):
             hole0 = machine.rotor.hole[0]
@@ -63,9 +92,13 @@
             elif isinstance(hole0, HoleM52):
                 Hmag = hole0.H1
                 Wmag = hole0.W0
-            else:  # HoleUD
-                Hmag = np.sqrt(hole0.comp_surface_magnet_id(0))
+            elif isinstance(hole0, HoleMag):  # HoleUD
+                Hmag = np.sqrt(hole0.comp_surface_magnet_id(0, lam=machine.rotor))
                 Wmag = Hmag
+            else:
+                raise TypeError(
+                    f"Cannot calculate magnet losses for {type(hole0).__name__} (no magnet)"
+                )
         else:
             raise Exception(
                 "Cannot calculate magnet losses for rotor lamination other than LamSlotMag or LamHole"
@@ -75,23 +108,14 @@
         kseg = ((Lmag + Wmag) / (Lmag * Nseg + Wmag)) ** 2
 
         return kseg
-    import numpy as np
-    from numpy import abs as np_abs
-    from numpy import matmul, pi
-    from numpy import sum as np_sum
-    from numpy import zeros
 
-    from ....Classes.HoleM50 import HoleM50
-    from ....Classes.HoleM51 import HoleM51
-    from ....Classes.HoleM52 import HoleM52
-    from ....Classes.HoleM53 import HoleM53
-    from ....Classes.HoleM57 import HoleM57
-    from ....Classes.HoleM58 import HoleM58
-    from ....Classes.LamHole import LamHole
-    from ....Classes.LamSlotMag import LamSlotMag
-
-
-    def comp_loss(self, meshsol=None):
+    # Inlined from Methods.Loss.LossModelMagnet.comp_loss
+    def comp_loss(
+        self,
+        meshsol: MeshSolution | None = None,
+        loss: Loss | None = None,
+        output: Output | None = None,
+    ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate eddy-current losses in rotor permanent magnets assuming power density
         is given by (cf. https://www.femm.info/wiki/SPMLoss):
 
@@ -103,6 +127,10 @@
             a LossModelMagnet object
         meshsol : MeshSolution
             magnetic meshsolution with stator and rotor solutions merged (default: OutMag.get_meshsolution())
+        loss : Loss, optional
+            Loss object holding the model (default: the parent)
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
 
         Returns
         -------
@@ -111,11 +139,11 @@
         freqs: ndarray
             frequency vector [Hz]
         """
+        loss = container_or_parent(self, loss, "loss")
+        output = container_or_parent(self, output, "output", depth=3)
 
-        if self.parent.parent.parent is None:
+        if output is None:
             raise Exception("Cannot calculate core losses if simu is not in an Output")
-        else:
-            output = self.parent.parent.parent
 
         machine = output.simu.machine
 
@@ -129,11 +157,11 @@
             if hasattr(slot, "Hmag"):
                 Hmag = slot.Hmag
             else:
-                Hmag = np.sqrt(slot.comp_surface_active())
+                Hmag = np.sqrt(slot.comp_surface_active(lam=machine.rotor))
             if hasattr(slot, "Wmag"):
                 Wmag = slot.Wmag
             else:
-                Wmag = np.sqrt(slot.comp_surface_active())
+                Wmag = np.sqrt(slot.comp_surface_active(lam=machine.rotor))
 
         elif isinstance(machine.rotor, LamHole):
             hole0 = machine.rotor.hole[0]
@@ -168,7 +196,12 @@
         # Calculate segmentation coefficient from:
         # "Effect of Eddy-Current Loss Reduction by Magnet Segmentation in Synchronous Motors With Concentrated Windings"
         # Katsumi Yamazaki, Member, IEEE, and Yu Fukushima, Equation (9)
-        if magnet.Lmag is None or magnet.Nseg is None or Wmag is None or magnet.Nseg == 1:
+        if (
+            magnet.Lmag is None
+            or magnet.Nseg is None
+            or Wmag is None
+            or magnet.Nseg == 1
+        ):
             kseg = 1
         else:
             Lmag = magnet.Lmag
@@ -183,10 +216,16 @@
 
         if meshsol is None:
             if output.mag.meshsolution is None:
-                raise Exception("Cannot calculate magnet losses if OutMag.meshsolution is None")
+                raise Exception(
+                    "Cannot calculate magnet losses if OutMag.meshsolution is None"
+                )
             # Merge stator and rotor frame solutions on the same Time axis
             meshsol = output.mag.get_meshsolution()
 
+        if meshsol.group is None:
+            raise FieldMissingError(
+                "MeshSolution.group is None: the mesh solution has no element groups"
+            )
         group_list = list(meshsol.group.keys())
 
         if self.group not in group_list:
@@ -219,8 +258,8 @@
         Se = meshsol.mesh.get_element_area()
 
         # Get list of element indices for each magnet
-        list_Imag = list()
-        ind_list = list()
+        list_Imag = []
+        ind_list = []
         for key in meshsol.group:
             if self.group in key and key != self.group:
                 ind = int(key.split("_")[-1])
@@ -237,8 +276,8 @@
             Az_df = Az_dt.get_along("freqs", "indice" + str(kmag), "z=mean")
             if ii == 0:
                 freqs = Az_df["freqs"]
-                w = 2 * pi * freqs[:, None]
-                sigma_m = magnet.mat_type.elec.get_conductivity(T_op=self.parent.Trot)
+                w = 2 * np.pi * freqs[:, None]
+                sigma_m = magnet.mat_type.elec.get_conductivity(T_op=loss.Trot)
                 # if self.type_skin_effect:
                 #     # Get magnet conductivity including skin effect
                 #     magnet_cond = CondType21(Hbar=Hmag, Wbar=1, cond_mat=magnet.mat_type)
@@ -249,10 +288,10 @@
                 #     sigma_m = sigma_m / kr_skin[:, None]
                 Pmagnet_density = np.zeros((freqs.size, len(ind_all)))
             Az_fft = Az_df["A_z^{element}"]
-            Az_mean = matmul(Az_fft, Se_mag)[:, None] / np_sum(Se_mag)
+            Az_mean = np.matmul(Az_fft, Se_mag)[:, None] / np.sum(Se_mag)
             Jm_fft = -1j * sigma_m * w * (Az_fft - Az_mean)
             Pmagnet_density[:, jj : (jj + len(kmag))] = (
-                0.5 * kseg * np_abs(Jm_fft) ** 2 / sigma_m
+                0.5 * kseg * np.abs(Jm_fft) ** 2 / sigma_m
             )
             jj += len(kmag)
 
@@ -319,23 +358,22 @@
         n = freqs / felec
         # Integrate loss density over group volume
         I0 = n != 0
-        Af = zeros(w.size)
+        Af = np.zeros(w.size)
         Af[I0] = (
-            L1 * per_a * matmul(Pmagnet_density[I0, :] / freqs[I0, None] ** 2, Se[ind_all])
+            L1
+            * per_a
+            * np.matmul(Pmagnet_density[I0, :] / freqs[I0, None] ** 2, Se[ind_all])
         )
         # Sum over orders
-        A = np_sum(Af * n**2)
+        A = np.sum(Af * n**2)
         self.coeff_dict = {"2": A}
 
         return Pmagnet_density, freqs
-    import numpy as np
 
-    from ....Classes.LamHole import LamHole
-    from ....Classes.LamSlotMag import LamSlotMag
-    from ....Functions.MeshSolution.get_frame_meshsolution import get_frame_meshsolution
-
-
-    def comp_loss_freq(self):
+    # Inlined from Methods.Loss.LossModelMagnet.comp_loss_freq
+    def comp_loss_freq(
+        self, loss: Loss | None = None, output: Output | None = None
+    ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
         """Calculate eddy-current losses in rotor permanent magnets assuming power density depending on frequency
         is given by (cf. https://www.femm.info/wiki/SPMLoss):
 
@@ -345,6 +383,10 @@
         ----------
         self: LossModelMagnet
             a LossModelMagnet object
+        loss : Loss, optional
+            Loss object holding the model (default: the parent)
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
 
         Returns
         -------
@@ -355,11 +397,13 @@
         freqs: ndarray
             frequency vector of magnetic flux density harmonics [Hz]
         """
+        loss = container_or_parent(self, loss, "loss")
+        output = container_or_parent(self, output, "output", depth=3)
 
-        if self.parent.parent.parent is None:
-            raise ValueError("Cannot calculate magnet losses if simu is not in an Output")
-        else:
-            output = self.parent.parent.parent
+        if output is None:
+            raise ValueError(
+                "Cannot calculate magnet losses if simu is not in an Output"
+            )
 
         machine = output.simu.machine
 
@@ -373,7 +417,7 @@
         Lst = machine.rotor.L1
 
         # Get magnet electrical conductivity
-        sigma_m = magnet.mat_type.elec.get_conductivity(T_op=self.parent.Trot)
+        sigma_m = magnet.mat_type.elec.get_conductivity(T_op=loss.Trot)
 
         # Get magnet segmentation coefficient
         if magnet.Lmag is None or magnet.Nseg is None or magnet.Nseg == 1:
@@ -385,7 +429,7 @@
         felec = output.elec.OP.get_felec()
 
         # Get magnetic meshsolution and label suffix of the frame in which group quantities are calculated
-        meshsol, suffix = get_frame_meshsolution(output, self.group, "magnet losses")
+        meshsol, suffix = output.get_frame_meshsolution(self.group, "magnet losses")
 
         # Get magnetic vector potential over time and for each element center in current group
         if "A_z^{element}" + suffix in meshsol:
@@ -452,14 +496,15 @@
         self.coeff_dict = {"2.0": A}
 
         return Pmagnet_density, Pmagnet_dict, freqs
-    import numpy as np
 
-    from ....Classes.LamHole import LamHole
-    from ....Classes.LamSlotMag import LamSlotMag
-    from ....Functions.MeshSolution.get_frame_meshsolution import get_frame_meshsolution
-
-
-    def comp_loss_time(self, axes_dict, is_mirror):
+    # Inlined from Methods.Loss.LossModelMagnet.comp_loss_time
+    def comp_loss_time(
+        self,
+        axes_dict: dict[str, Data],
+        is_mirror: bool,
+        loss: Loss | None = None,
+        output: Output | None = None,
+    ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
         """Calculate eddy-current losses in rotor permanent magnets in time domain assuming power density
         is given by (cf. https://www.femm.info/wiki/SPMLoss):
 
@@ -473,6 +518,10 @@
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
             True to mirror magnetic mesh quantities calculate in stator and rotor frames to get the same Time axis
+        loss : Loss, optional
+            Loss object holding the model (default: the parent)
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
 
         Returns
         -------
@@ -482,11 +531,13 @@
             Dict containing the array of magnet losses over time
 
         """
+        loss = container_or_parent(self, loss, "loss")
+        output = container_or_parent(self, output, "output", depth=3)
 
-        if self.parent.parent.parent is None:
-            raise ValueError("Cannot calculate magnet losses if simu is not in an Output")
-        else:
-            output = self.parent.parent.parent
+        if output is None:
+            raise ValueError(
+                "Cannot calculate magnet losses if simu is not in an Output"
+            )
 
         machine = output.simu.machine
 
@@ -500,7 +551,7 @@
         Lst = machine.rotor.L1
 
         # Get magnet electrical conductivity
-        sigma_m = magnet.mat_type.elec.get_conductivity(T_op=self.parent.Trot)
+        sigma_m = magnet.mat_type.elec.get_conductivity(T_op=loss.Trot)
 
         # Get magnet segmentation coefficient
         if magnet.Lmag is None or magnet.Nseg is None or magnet.Nseg == 1:
@@ -509,7 +560,7 @@
             kseg = self.comp_kseg(machine)
 
         # Get magnetic meshsolution and label suffix of the frame in which group quantities are calculated
-        meshsol, suffix = get_frame_meshsolution(output, self.group, "magnet losses")
+        meshsol, suffix = output.get_frame_meshsolution(self.group, "magnet losses")
 
         # Get magnetic vector potential over time and for each element center in current group
         if "A_z^{element}" + suffix in meshsol:
@@ -551,9 +602,9 @@
                     "time=axis_data", "indice", "z=mean", axis_data={"time": time_val}
                 )[dAz_dt.symbol]
             else:
-                dAz_dt_val = dAz_dt.get_along("time[smallestperiod]", "indice", "z=mean")[
-                    dAz_dt.symbol
-                ]
+                dAz_dt_val = dAz_dt.get_along(
+                    "time[smallestperiod]", "indice", "z=mean"
+                )[dAz_dt.symbol]
 
             # Calculate eddy-current current density in this magnet
             Jm = -sigma_m * dAz_dt_val

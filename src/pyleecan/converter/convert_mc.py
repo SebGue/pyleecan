@@ -1,8 +1,73 @@
-    from .....Classes.CondType12 import CondType12
-    from .....Classes.CondType13 import CondType13
+# Experimental pydantic model generated from Generator/ClassesRef/Converter/ConvertMC.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+import os
+from typing import ClassVar
+
+import numpy as np
+
+from pyleecan._core.logger_context import get_logger
+from pyleecan.converter.convert import Convert
+from pyleecan.converter.rule_complex import RuleComplex
+from pyleecan.converter.rule_equation import RuleEquation
+from pyleecan.converter.rule_simple import RuleSimple
+from pyleecan.machine.cond_type11 import CondType11
+from pyleecan.machine.cond_type12 import CondType12
+from pyleecan.machine.cond_type13 import CondType13
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.machine_scim import MachineSCIM
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.machine.machine_wrsm import MachineWRSM
+from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.machine.skew import Skew
+from pyleecan.material.material import Material
+from pyleecan.slot.hole_m52 import HoleM52
+from pyleecan.slot.hole_m57 import HoleM57
+from pyleecan.slot.hole_m60 import HoleM60
+from pyleecan.slot.hole_m61 import HoleM61
+from pyleecan.slot.hole_m62 import HoleM62
+from pyleecan.slot.hole_m63 import HoleM63
+from pyleecan.slot.slot_m11 import SlotM11
+from pyleecan.slot.slot_m12 import SlotM12
+from pyleecan.slot.slot_m13 import SlotM13
+from pyleecan.slot.slot_m14 import SlotM14
+from pyleecan.slot.slot_m15 import SlotM15
+from pyleecan.slot.slot_m16 import SlotM16
+from pyleecan.slot.slot_m19 import SlotM19
+from pyleecan.slot.slot_w11 import SlotW11
+from pyleecan.slot.slot_w11_2 import SlotW11_2
+from pyleecan.slot.slot_w14 import SlotW14
+from pyleecan.slot.slot_w21 import SlotW21
+from pyleecan.slot.slot_w23 import SlotW23
+from pyleecan.slot.slot_w26 import SlotW26
+from pyleecan.slot.slot_w29 import SlotW29
+from pyleecan.slot.slot_w30 import SlotW30
+from pyleecan.slot.slot_w61 import SlotW61
+from pyleecan.slot.slot_w62 import SlotW62
+from pyleecan.slot.slot_w63 import SlotW63
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.slot.ventilation_polar import VentilationPolar
+from pyleecan.slot.ventilation_trap import VentilationTrap
 
 
-    def convert_conductor_to_other(self, is_stator):
+class ConvertMC(Convert):
+    """convertorMC abstract
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "Converter"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Converter.ConvertMC.convert_to_other.convert_conductor_to_other
+    def convert_conductor_to_other(self, is_stator) -> None:
         """selects step to add rules for conductor
 
         Parameters
@@ -32,15 +97,12 @@
         else:
             self.other_dict["[Winding_Design]"]["Wire_Type"] = conductor_name
 
-        self.get_logger().info(
+        get_logger(self).info(
             f"Conversion {conductor_type.__class__.__name__} into {conductor_name}"
         )
-    from .....Classes.VentilationCirc import VentilationCirc
-    from .....Classes.VentilationPolar import VentilationPolar
-    from .....Classes.VentilationTrap import VentilationTrap
 
-
-    def convert_duct_to_other(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_other.convert_duct_to_other
+    def convert_duct_to_other(self, is_stator: bool) -> None:
         """selects step to add rules for duct
 
         Parameters
@@ -68,7 +130,7 @@
         elif len(axial_vent) > 1:
             for duct in axial_vent:
                 if isinstance(duct, axial_vent[0].__class__):
-                    self.get_logger().error(
+                    get_logger(self).error(
                         "A Motor-cad machine can only have one type of axial duct"
                     )
                     break
@@ -92,20 +154,18 @@
 
         # writting in dict
         if "[Through_Vent]" not in self.other_dict:
-            self.other_dict["[Through_Vent]"] = {f"{lam_name_MC}_Duct_Type": duct_MC_name}
+            self.other_dict["[Through_Vent]"] = {
+                f"{lam_name_MC}_Duct_Type": duct_MC_name
+            }
         else:
             self.other_dict["[Through_Vent]"][f"{lam_name_MC}_Duct_Type"] = duct_MC_name
 
-        self.get_logger().info(f"Conversion {axial_vent[0].__name__} into {duct_MC_name}")
-    from .....Classes.HoleM52 import HoleM52
-    from .....Classes.HoleM57 import HoleM57
-    from .....Classes.HoleM60 import HoleM60
-    from .....Classes.HoleM61 import HoleM61
-    from .....Classes.HoleM62 import HoleM62
-    from .....Classes.HoleM63 import HoleM63
+        get_logger(self).info(
+            f"Conversion {axial_vent[0].__name__} into {duct_MC_name}"
+        )
 
-
-    def convert_hole_to_other(self):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_other.convert_hole_to_other
+    def convert_hole_to_other(self) -> None:
         """Selects correct hole and implements it in dict
 
         Parameters
@@ -126,7 +186,7 @@
         # Check that every set of hole have the same type
         for current_hole in self.machine.rotor.hole:
             if isinstance(current_hole, hole.__class__):
-                self.get_logger().error(
+                get_logger(self).error(
                     "In motor-cad, we have just the possibility to set the same type of hole, so we select the first hole"
                 )
 
@@ -139,7 +199,7 @@
 
         elif isinstance(hole, HoleM60):
             name_hole = "Interior_V(simple)"
-            self.get_logger().warning(f"Approximation for W3, Magnet_Post")
+            get_logger(self).warning(f"Approximation for W3, Magnet_Post")
 
         elif isinstance(hole, HoleM61):
             name_hole = "Interior_U-Shape"
@@ -167,14 +227,10 @@
         else:
             self.other_dict["[Design_Options]"]["BPM_Rotor"] = name_hole
 
-        self.get_logger().info(f"Conversion {hole_type} into {name_hole}")
-    from .....Classes.MachineSIPMSM import MachineSIPMSM
-    from .....Classes.MachineIPMSM import MachineIPMSM
-    from .....Classes.MachineSCIM import MachineSCIM
-    from .....Classes.MachineWRSM import MachineWRSM
+        get_logger(self).info(f"Conversion {hole_type} into {name_hole}")
 
-
-    def convert_machine_to_other(self):  # conversion to MotorCAD
+    # Inlined from Methods.Converter.ConvertMC.convert_to_other.convert_machine_to_other
+    def convert_machine_to_other(self) -> None:  # conversion to MotorCAD
         """Update other_dict with the correct machine type
 
         Parameters
@@ -204,22 +260,16 @@
                 f"Machine {motor_type} has not equivalent or has not been implementated"
             )
 
-        self.get_logger().info(f"Conversion {motor_type} into {name_machine}")
+        get_logger(self).info(f"Conversion {motor_type} into {name_machine}")
 
         # writting in dict
         if "[Calc_Options]" not in self.other_dict:
             self.other_dict["[Calc_Options]"] = {"Motor_Type": name_machine}
         else:
             self.other_dict["[Calc_Options]"]["Motor_Type"] = name_machine
-    from .....Classes.SlotM11 import SlotM11
-    from .....Classes.SlotM12 import SlotM12
-    from .....Classes.SlotM13 import SlotM13
-    from .....Classes.SlotM15 import SlotM15
-    from .....Classes.SlotM16 import SlotM16
-    from pyleecan.Classes.SlotM16 import SlotM16
 
-
-    def convert_magnet_to_other(self):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_other.convert_magnet_to_other
+    def convert_magnet_to_other(self) -> None:
         """Selects correct magnet and implements it in dict
 
         Parameters
@@ -267,8 +317,10 @@
         else:
             self.other_dict["[Design_Options]"]["BPM_Rotor"] = name_slot
 
-        self.get_logger().info(f"Conversion {magnet_type} into {name_slot}")
-    def convert_material_to_other(self, is_stator, name):
+        get_logger(self).info(f"Conversion {magnet_type} into {name_slot}")
+
+    # Inlined from Methods.Converter.ConvertMC.convert_to_other.convert_material_to_other
+    def convert_material_to_other(self, is_stator, name) -> None:
         """Selects correct material and implements it in dict
 
         Parameters
@@ -278,10 +330,9 @@
         """
 
         return
-    from .....Classes.SlotM19 import SlotM19
 
-
-    def convert_notch_to_other(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_other.convert_notch_to_other
+    def convert_notch_to_other(self, is_stator: bool) -> None:
         """selection step to add rules for notch
 
         Parameters
@@ -304,26 +355,23 @@
         if not is_stator:
             # A MC machine has the possibility to have a single notch set
             if len_nocth > 1:
-                self.get_logger().info("A Motor-cad machine can only have one notch set")
-                self.get_logger().info("Only the first notch set will be added")
+                get_logger(self).info("A Motor-cad machine can only have one notch set")
+                get_logger(self).info("Only the first notch set will be added")
 
             if isinstance(self.machine.rotor.notch[0].notch_shape, SlotM19):
                 self.add_rule_notch(is_stator)
-                self.get_logger().warning(
+                get_logger(self).warning(
                     "Approximation: top of slot is flat in Pyleecan contrary to MC top is rounded"
                 )
 
             else:
-                self.get_logger().error("Only the slotM19 can be converted")
+                get_logger(self).error("Only the slotM19 can be converted")
 
         else:
-            self.get_logger().error("Motor-CAD machine can't have stator notch")
-    from .....Classes.SlotW61 import SlotW61
-    from .....Classes.SlotW62 import SlotW62
-    from .....Classes.SlotW29 import SlotW29
+            get_logger(self).error("Motor-CAD machine can't have stator notch")
 
-
-    def convert_pole_to_other(self):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_other.convert_pole_to_other
+    def convert_pole_to_other(self) -> None:
         """Selects correct pole and implements it in dict
         Parameters
         ----------
@@ -356,13 +404,12 @@
         else:
             self.other_dict["[Design_Options]"]["Sync_Rotor"] = name_pole
 
-        self.get_logger().info(
+        get_logger(self).info(
             f"Conversion {pole_type.__class__.__name__} into {name_pole}"
         )
-    from .....Classes.Skew import Skew
 
-
-    def convert_skew_to_other(self):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_other.convert_skew_to_other
+    def convert_skew_to_other(self) -> None:
         """Selects correct skew and implements it in dict
         Parameters
         ----------
@@ -374,13 +421,9 @@
 
         if isinstance(self.machine.rotor.skew, Skew):
             self.add_rule_skew()
-    from .....Classes.SlotW11_2 import SlotW11_2
-    from .....Classes.SlotW23 import SlotW23
-    from .....Classes.SlotW26 import SlotW26
-    from .....Classes.SlotW30 import SlotW30
 
-
-    def convert_slot_rotor_to_other(self):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_other.convert_slot_rotor_to_other
+    def convert_slot_rotor_to_other(self) -> None:
         """Selects correct slot for rotor and implements it in dict
 
         Parameters
@@ -406,24 +449,19 @@
 
         else:
             raise NotImplementedError(
-                f"Type of slot {name_slot} has not equivalent or has not been implementated"
+                f"Type of slot {type(slot).__name__} has not equivalent or has not been implementated"
             )
 
-        self.get_logger().info(f"Conversion {slot.__class__.__name__} into {name_slot}")
+        get_logger(self).info(f"Conversion {slot.__class__.__name__} into {name_slot}")
 
         # writting in dict
         if "[Design_Options]" not in self.other_dict:
             self.other_dict["[Design_Options]"] = {"Top_Bar": name_slot}
         else:
             self.other_dict["[Design_Options]"]["Top_Bar"] = name_slot
-    from .....Classes.SlotW11 import SlotW11
-    from .....Classes.SlotW14 import SlotW14
-    from .....Classes.SlotW21 import SlotW21
-    from .....Classes.SlotW23 import SlotW23
-    from .....Classes.SlotW29 import SlotW29
 
-
-    def convert_slot_to_other(self):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_other.convert_slot_to_other
+    def convert_slot_to_other(self) -> None:
         """Selects correct slot and implements it in dict
 
         Parameters
@@ -453,19 +491,18 @@
 
         else:
             raise NotImplementedError(
-                f"Type of slot {name_slot} has not equivalent or has not been implementated"
+                f"Type of slot {type(slot).__name__} has not equivalent or has not been implementated"
             )
-        self.get_logger().info(f"Conversion {slot.__class__.__name__} into {name_slot}")
+        get_logger(self).info(f"Conversion {slot.__class__.__name__} into {name_slot}")
 
         # writting in dict
         if "[Calc_Options]" not in self.other_dict:
             self.other_dict["[Calc_Options]"] = {"Slot_Type": name_slot}
         else:
             self.other_dict["[Calc_Options]"]["Slot_Type"] = name_slot
-    from numpy import pi
 
-
-    def init_other_unit(self):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_other.init_other_unit
+    def init_other_unit(self) -> None:
         """Selects units and creates a dict with all conversion
 
         Parameters
@@ -481,21 +518,19 @@
         self.other_unit_dict["m"] = 0.001
 
         self.other_unit_dict["rad"] = 1
-        self.other_unit_dict["deg"] = 180 / pi
+        self.other_unit_dict["deg"] = 180 / np.pi
 
         # conversion electrical degree
         pole_pair_number = self.machine.get_pole_pair_number()
-        self.other_unit_dict["ED"] = (4 / pole_pair_number) * (pi / 180)
+        self.other_unit_dict["ED"] = (4 / pole_pair_number) * (np.pi / 180)
 
         self.other_unit_dict[None] = 1  # No unit => No scale
         self.other_unit_dict[""] = 1  # No unit => No scale
         self.other_unit_dict["-"] = 1  # No unit => No scale
         self.other_unit_dict["[]"] = 1  # No unit => No scale
-    from .....Classes.CondType12 import CondType12
-    from .....Classes.CondType11 import CondType11
 
-
-    def convert_conductor_to_P(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_P.convert_conductor_to_P
+    def convert_conductor_to_P(self, is_stator) -> None:
         """selects step to add rules for conductor in stator
 
         Parameters
@@ -510,7 +545,12 @@
 
         conductor_type = self.other_dict["[Winding_Design]"]["Wire_Type"]
 
-        if conductor_type in ["AWG_Table", "Metric_Table", "Diameter_Input", "SWG_Table"]:
+        if conductor_type in [
+            "AWG_Table",
+            "Metric_Table",
+            "Diameter_Input",
+            "SWG_Table",
+        ]:
             winding.conductor = CondType12()
 
         elif conductor_type == "Rectangular":
@@ -522,15 +562,12 @@
                 f"Type of conductor {conductor_type} has not equivalent or has not implement"
             )
 
-        self.get_logger().info(
+        get_logger(self).info(
             f"Conversion {conductor_type} into {winding.conductor.__class__.__name__}"
         )
-    from .....Classes.VentilationCirc import VentilationCirc
-    from .....Classes.VentilationPolar import VentilationPolar
-    from .....Classes.VentilationTrap import VentilationTrap
 
-
-    def convert_duct_to_P(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_P.convert_duct_to_P
+    def convert_duct_to_P(self, is_stator: bool) -> None:
         """selection step to add rules for duct
 
         Parameters
@@ -564,7 +601,7 @@
                 # RectangularDuct
                 elif type_duct == "Rect_Ducts":
                     # Error convert is not Implemented
-                    self.get_logger().info("Rect_Ducts, Not Implemented")
+                    get_logger(self).info("Rect_Ducts, Not Implemented")
                     # Ventilation_class = VentilationTrap
                     return
 
@@ -587,7 +624,7 @@
 
             # Selection type of duct
             if type_duct == f"No_{lam_name}_Ducts":
-                self.get_logger().debug(f"No duct to convert at {lam_name}")
+                get_logger(self).debug(f"No duct to convert at {lam_name}")
                 return
 
             else:
@@ -597,7 +634,7 @@
 
                 # Shaft_spoke
                 elif type_duct == f"{lam_name}_Shaft_Spoke_Ducts":
-                    self.get_logger().info(f"ShaftSpoke ins't define in pyleecan")
+                    get_logger(self).info(f"ShaftSpoke ins't define in pyleecan")
 
                 # Arcduct
                 elif type_duct == f"{lam_name}_Arc_Ducts":
@@ -606,7 +643,7 @@
                 # RectangularDuct
                 elif type_duct == f"{lam_name}_Rect_Ducts" or type_duct == "Rect_Ducts":
                     # Error convert is not Implemented
-                    self.get_logger().info("Rect_Ducts, Not Implemented")
+                    get_logger(self).info("Rect_Ducts, Not Implemented")
                     return
                     # Ventilation_class = VentilationTrap
 
@@ -623,19 +660,12 @@
         for duct_id in range(number_duct):
             axial_vent.append(Ventilation_class())
 
-        self.get_logger().info(
+        get_logger(self).info(
             f"Conversion {type_duct} into {number_duct} {Ventilation_class.__name__}"
         )
-    from .....Classes.LamHole import LamHole
-    from .....Classes.HoleM52 import HoleM52
-    from .....Classes.HoleM57 import HoleM57
-    from .....Classes.HoleM60 import HoleM60
-    from .....Classes.HoleM61 import HoleM61
-    from .....Classes.HoleM62 import HoleM62
-    from .....Classes.HoleM63 import HoleM63
 
-
-    def convert_hole_to_P(self):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_P.convert_hole_to_P
+    def convert_hole_to_P(self) -> None:
         """Selects correct hole and implements it in obj machine
 
         Parameters
@@ -673,7 +703,7 @@
         elif hole_type == "Interior_Flat_Simple":
             self.machine.rotor.hole.append(HoleM63())
             self.machine.rotor.hole[0].top_flat = True
-            self.get_logger().warning(
+            get_logger(self).warning(
                 f"HoleM63 : Approximation for H1, Pole Arc isn't present in Pyleecan"
             )
 
@@ -691,7 +721,7 @@
             number_hole = self.other_dict["[Dimensions]"]["VMagnet_Layers"]
             for hole_id in range(number_hole):
                 self.machine.rotor.hole.append(HoleM57())
-                self.get_logger().warning(
+                get_logger(self).warning(
                     "HoleM57 : Approximation check the settings for HoleM57"
                 )
 
@@ -707,26 +737,22 @@
 
         # writing exception/approximation for Hole
         if isinstance(self.machine.rotor.hole[0], HoleM60):
-            self.get_logger().warning(f"HoleM60 : Approximation for W3, Magnet_Post")
+            get_logger(self).warning(f"HoleM60 : Approximation for W3, Magnet_Post")
 
         if isinstance(self.machine.rotor.hole[0], HoleM63):
-            self.get_logger().warning(f"HoleM63 : Approximation for W0")
+            get_logger(self).warning(f"HoleM63 : Approximation for W0")
 
         if isinstance(self.machine.rotor.hole[0], HoleM57):
-            self.get_logger().warning(
+            get_logger(self).warning(
                 f"HoleM57 : Approximation Pole Arc has not equivalent in pyleecan "
             )
 
-        self.get_logger().info(
+        get_logger(self).info(
             f"Conversion {hole_type} into {type(self.machine.rotor.hole[0]).__name__}"
         )
-    from .....Classes.MachineSIPMSM import MachineSIPMSM
-    from .....Classes.MachineIPMSM import MachineIPMSM
-    from .....Classes.MachineSCIM import MachineSCIM
-    from .....Classes.MachineWRSM import MachineWRSM
 
-
-    def convert_machine_to_P(self):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_P.convert_machine_to_P
+    def convert_machine_to_P(self) -> None:
         """Update machine with the correct machine type
 
         Parameters
@@ -773,19 +799,12 @@
                 f"Machine {motor_type} has not equivalent in pyleecan or has not been implementated"
             )
 
-        self.get_logger().info(
+        get_logger(self).info(
             f"Conversion {motor_type} into {type(self.machine).__name__}"
         )
-    from .....Classes.LamSlotMag import LamSlotMag
-    from .....Classes.SlotM11 import SlotM11
-    from .....Classes.SlotM12 import SlotM12
-    from .....Classes.SlotM13 import SlotM13
-    from .....Classes.SlotM14 import SlotM14
-    from .....Classes.SlotM15 import SlotM15
-    from .....Classes.SlotM16 import SlotM16
 
-
-    def convert_magnet_to_P(self):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_P.convert_magnet_to_P
+    def convert_magnet_to_P(self) -> None:
         """Selects correct magnet and implements it in obj machine
 
         Parameters
@@ -818,7 +837,7 @@
         elif magnet_type == "Inset_Parallel":
             self.machine.rotor.slot = SlotM15()
             self.machine.rotor.slot.H0 = 0.001  # To pass the check for inset parallel
-            self.get_logger().warning(
+            get_logger(self).warning(
                 "Approximation for slotM15 hasn't equivalent in Pyleecan"
             )
 
@@ -838,10 +857,12 @@
         other_value = self.other_dict["[Dimensions]"]["Pole_Number"]
         self.machine.rotor.set_pole_pair_number(other_value // 2)
 
-        self.get_logger().info(
+        get_logger(self).info(
             f"Conversion {magnet_type} into {type(self.machine.rotor.slot).__name__}"
         )
-    def convert_material_to_P(self, path_P):
+
+    # Inlined from Methods.Converter.ConvertMC.convert_to_P.convert_material_to_P
+    def convert_material_to_P(self, path_P) -> str:
         """Selects correct material path and return path in file.mot
 
         Parameters
@@ -890,11 +911,9 @@
                 material_path = ""
 
         return material_path
-    from .....Classes.NotchEvenDist import NotchEvenDist
-    from .....Classes.SlotM19 import SlotM19
 
-
-    def convert_notch_to_P(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_P.convert_notch_to_P
+    def convert_notch_to_P(self, is_stator: bool) -> None:
         """selects step to add rules for notch
 
         Parameters
@@ -919,17 +938,15 @@
                 self.machine.rotor.notch.append(NotchEvenDist())
                 self.machine.rotor.notch[0].notch_shape = SlotM19()
 
-                self.get_logger().info("Add notch for rotor")
-                self.get_logger().warning(
+                get_logger(self).info("Add notch for rotor")
+                get_logger(self).warning(
                     "Approximation: top of slot is flat in Pyleecan contrary to MC top is rounded"
                 )
         else:
-            self.get_logger().error("MC machine can't have notch in stator")
-    from os.path import join, isfile
-    from numpy import pi
+            get_logger(self).error("MC machine can't have notch in stator")
 
-
-    def convert_other_to_dict(self, file_path):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_P.convert_other_to_dict
+    def convert_other_to_dict(self, file_path: str) -> None:
         """converts file .mot into dict and creates other_unit_dict
 
         Parameters
@@ -950,10 +967,10 @@
         list_path = file_path.split(".")
         if not list_path[-1] == "mot":
             raise ValueError("The file is not a .mot, please select a .mot to convert")
-        if not isfile(file_path):
+        if not os.path.isfile(file_path):
             raise ValueError(f"Error: This file doesn't exist: {file_path}")
         else:
-            with open(join(file_path, file_path)) as file:
+            with open(os.path.join(file_path, file_path)) as file:
                 ####
                 # .mot files are organized as follow:
                 # the file is compose different part, with a title into [], and after a list of value, after restart an other part, we have a space
@@ -1002,13 +1019,13 @@
                         value = lb[1]
 
                         # changement type after equal (value)
-                        if isint(value):
+                        if self.isint(value):
                             value = int(value)
                         elif value == "True":
                             value = True
                         elif value == ("False"):
                             value = False
-                        elif isfloat(value):
+                        elif self.isfloat(value):
                             value = float(value)
 
                         if value == (""):
@@ -1029,11 +1046,11 @@
                     other_unit_dict["m"] = 1
 
                 other_unit_dict["rad"] = 1
-                other_unit_dict["deg"] = pi / 180
+                other_unit_dict["deg"] = np.pi / 180
 
                 pole_number = other_dict["[Dimensions]"]["Pole_Number"]
 
-                other_unit_dict["ED"] = (2 / pole_number) * (pi / 180)
+                other_unit_dict["ED"] = (2 / pole_number) * (np.pi / 180)
                 # we want to have rad so we need to multiply by 2/pole_number
                 other_unit_dict[None] = 1  # No unit => No scale
                 other_unit_dict[""] = 1  # No unit => No scale
@@ -1043,8 +1060,7 @@
                 self.other_dict = other_dict
                 self.other_unit_dict = other_unit_dict
 
-
-    # conversion value in float
+    @staticmethod
     def isfloat(value):
         try:
             float(value)
@@ -1052,21 +1068,16 @@
         except ValueError:
             return False
 
-
-    # conversion value in int
+    @staticmethod
     def isint(value):
         try:
             int(value)
             return True
         except ValueError:
             return False
-    from .....Classes.LamSlotWind import LamSlotWind
-    from .....Classes.SlotW63 import SlotW63
-    from .....Classes.SlotW62 import SlotW62
-    from .....Classes.SlotW29 import SlotW29
 
-
-    def convert_pole_to_P(self):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_P.convert_pole_to_P
+    def convert_pole_to_P(self) -> None:
         """Selects correct pole and implements it in obj machine
 
         Parameters
@@ -1093,25 +1104,26 @@
         elif pole_type == "Sync_Parallel_Slot":
             self.machine.rotor.slot = SlotW29()
             self.machine.rotor.slot.H1 = 0
-            self.get_logger().info("Approximation for tip angle, not possible in pyleecan")
+            get_logger(self).info(
+                "Approximation for tip angle, not possible in pyleecan"
+            )
 
         else:
             raise NotImplementedError(
                 f"Type of pole {pole_type} has not equivalent in pyleecan or has not been implementated"
             )
 
-        self.get_logger().info(
+        get_logger(self).info(
             f"Conversion {pole_type} into {type(self.machine.rotor.slot).__name__}"
         )
 
         if isinstance(pole_type, SlotW63):
-            self.get_logger().warning(
+            get_logger(self).warning(
                 f"SlotW62 : Approximation for W2 has not equivalent in Motor-CAD"
             )
-    from .....Classes.Skew import Skew
 
-
-    def convert_skew_to_P(self):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_P.convert_skew_to_P
+    def convert_skew_to_P(self) -> None:
         """Selects correct skew and implements it in obj machine
 
         Parameters
@@ -1129,15 +1141,10 @@
             # initialisation to set the skew in rotor
             self.machine.rotor.skew = Skew()
 
-            self.get_logger().info(f"Conversion skew ")
-    from .....Classes.LamSquirrelCage import LamSquirrelCage
-    from .....Classes.SlotW11_2 import SlotW11_2
-    from .....Classes.SlotW30 import SlotW30
-    from .....Classes.SlotW23 import SlotW23
-    from .....Classes.SlotW26 import SlotW26
+            get_logger(self).info(f"Conversion skew ")
 
-
-    def convert_slot_rotor_to_P(self):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_P.convert_slot_rotor_to_P
+    def convert_slot_rotor_to_P(self) -> None:
         """Selects correct slot for rotor and implements it in obj machine
 
         Parameters
@@ -1175,26 +1182,19 @@
                 f"Type of slot {slot_type} has not equivalent or has not been implementated"
             )
 
-        self.get_logger().info(
+        get_logger(self).info(
             f"Conversion {slot_type} into {type(self.machine.rotor.slot).__name__}"
         )
 
         # Motor-Cad has possibility to have 2 slots, nested one on top of the other
         # We have dicided to select just the top_BAR
         if self.other_dict["[Design_Options]"]["Bottom_Bar"] != None:
-            self.get_logger().error(
+            get_logger(self).error(
                 f"Conversion with 2 slot in rotor is not accept in Pyleecan"
             )
-    from .....Classes.LamSlotWind import LamSlotWind
-    from .....Classes.SlotW11 import SlotW11
-    from .....Classes.SlotW14 import SlotW14
-    from .....Classes.SlotW21 import SlotW21
-    from .....Classes.SlotW23 import SlotW23
-    from .....Classes.SlotW29 import SlotW29
-    from .....Classes.Material import Material
 
-
-    def convert_slot_to_P(self):
+    # Inlined from Methods.Converter.ConvertMC.convert_to_P.convert_slot_to_P
+    def convert_slot_to_P(self) -> None:
         """Selects correct slot and implements it in obj machine
 
         Parameters
@@ -1221,7 +1221,7 @@
                 self.machine.stator.slot.is_cstt_tooth = True
                 self.machine.stator.slot.H1_is_rad = True
                 self.machine.stator.is_internal = False
-                self.get_logger().warning(
+                get_logger(self).warning(
                     "Approximation: top of slot is flat in Pyleecan contrary to MC top is rounded"
                 )
 
@@ -1248,7 +1248,7 @@
                 self.machine.stator.slot.is_cstt_tooth = False
                 self.machine.stator.slot.H1_is_rad = True
                 self.machine.stator.is_internal = False
-                self.get_logger().warning(
+                get_logger(self).warning(
                     "Approximation: top of slot is flat in Pyleecan contrary to MC top is rounded"
                 )
 
@@ -1258,14 +1258,14 @@
             self.machine.stator.slot.wedge_type = 1
 
         elif slot_type == "Slotless":
-            self.get_logger().error("Slotless has not equivalent in Pyleecan")
+            get_logger(self).error("Slotless has not equivalent in Pyleecan")
 
         else:
             raise NotImplementedError(
                 f"type of slot {slot_type} has not equivalent in pyleecan or has not been implementated"
             )
 
-        self.get_logger().info(
+        get_logger(self).info(
             f"Conversion {slot_type} into {type(self.machine.stator.slot).__name__}"
         )
 
@@ -1283,20 +1283,18 @@
             self.machine.stator.slot.wedge_mat = Material()
         elif wedge == "Wound_Space":
             self.machine.stator.slot.wedge_mat = None
-            self.get_logger().info(
-                f"Conversion Wound_Space for {type(self.machine.stator.slot).name} has no equivalent in pyleecan. No wedge defined in the converted slot"
+            get_logger(self).info(
+                f"Conversion Wound_Space for {type(self.machine.stator.slot).__name__} has no equivalent in pyleecan. No wedge defined in the converted slot"
             )
 
         else:
             self.machine.stator.slot.wedge_mat = None
-            self.get_logger().warning(
+            get_logger(self).warning(
                 f"Error for conversion of wedge (unknow wedge type: {wedge}). No wedge defined in the converted slot"
             )
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleEquation import RuleEquation
 
-
-    def add_rule_machine_dimension(self):
+    # Inlined from Methods.Converter.ConvertMC.Rules.add_rule_machine_dimension
+    def add_rule_machine_dimension(self) -> None:
         """Create and adapt all the rules related to machine dimensions (lam radius,...)
         Extend rules_list within Converter object
 
@@ -1431,11 +1429,9 @@
                 file_name=__file__,
             )
         )
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleEquation import RuleEquation
 
-
-    def add_rule_machine_dimension_surface_magnet(self):
+    # Inlined from Methods.Converter.ConvertMC.Rules.add_rule_machine_dimension_surface_magnet
+    def add_rule_machine_dimension_surface_magnet(self) -> None:
         """Create and adapt all the rules related to machine dimensions (lam radius,...)
         Extend rules_list within Converter object
 
@@ -1607,10 +1603,9 @@
                 file_name=__file__,
             )
         )
-    from pyleecan.Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_machine_type(self):
+    # Inlined from Methods.Converter.ConvertMC.Rules.add_rule_machine_type
+    def add_rule_machine_type(self) -> None:
         """Create and adapt all the rules related to machine type
         Extend rules_list within Converter object
 
@@ -1623,12 +1618,9 @@
         self.rules_list.append(
             RuleComplex(fct_name="set_pole_pair_number", folder="MotorCAD")
         )
-    from .....Classes.RuleSimple import RuleSimple
-    from .....Classes.RuleEquation import RuleEquation
-    from .....Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_material(self, path_P, material):
+    # Inlined from Methods.Converter.ConvertMC.Rules.add_rule_material
+    def add_rule_material(self, path_P, material) -> None:
         """Create and adapt all the rules related to machine dimensions (lam radius,...)
         Extend rules_list within Converter object
 
@@ -1823,12 +1815,9 @@
                         file_name=__file__,
                     )
                 )
-    from .....Classes.RuleSimple import RuleSimple
-    from .....Classes.RuleEquation import RuleEquation
-    from .....Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_material_magnetics(self, path_P, material):
+    # Inlined from Methods.Converter.ConvertMC.Rules.add_rule_material_magnetics
+    def add_rule_material_magnetics(self, path_P, material) -> None:
         """Create and adapt all the rules related to machine dimensions (lam radius,...)
         Extend rules_list within Converter object
 
@@ -1889,10 +1878,9 @@
                 param_dict={"material": material, "path_P": path_P},
             )
         )
-    from .....Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_skew(self):
+    # Inlined from Methods.Converter.ConvertMC.Rules.add_rule_skew
+    def add_rule_skew(self) -> None:
         """Create and adapt all the rules related to skew
         Extend rules_list within Converter object
 
@@ -1908,10 +1896,9 @@
                 folder="MotorCAD",
             )
         )
-    from ......Classes.RuleSimple import RuleSimple
 
-
-    def add_rule_holeM52(self, hole_id):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Hole.add_rule_holeM52
+    def add_rule_holeM52(self, hole_id: int) -> None:
         """Create and adapt all the rules related to Hole
         Extend rules_list within Converter object
 
@@ -1972,11 +1959,9 @@
                 file_name=__file__,
             )
         )
-    from ......Classes.RuleSimple import RuleSimple
-    from ......Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_holeM57(self, hole_id):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Hole.add_rule_holeM57
+    def add_rule_holeM57(self, hole_id: int) -> None:
         """Create and adapt all the rules related to Hole
         Extend rules_list within Converter object
 
@@ -2065,11 +2050,9 @@
                 param_dict={"hole_id": hole_id},
             )
         )
-    from ......Classes.RuleSimple import RuleSimple
-    from ......Classes.RuleEquation import RuleEquation
 
-
-    def add_rule_holeM60(self, hole_id):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Hole.add_rule_holeM60
+    def add_rule_holeM60(self, hole_id: int) -> None:
         """Create and adapt all the rules related to Hole
         Extend rules_list within Converter object
 
@@ -2165,12 +2148,9 @@
                 file_name=__file__,
             )
         )
-    from ......Classes.RuleSimple import RuleSimple
-    from ......Classes.RuleEquation import RuleEquation
-    from ......Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_holeM61(self, hole_id):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Hole.add_rule_holeM61
+    def add_rule_holeM61(self, hole_id: int) -> None:
         """Create and adapt all the rules related to Hole
         Extend rules_list within Converter object
 
@@ -2238,11 +2218,9 @@
                 param_dict={"hole_id": hole_id},
             )
         )
-    from ......Classes.RuleSimple import RuleSimple
-    from ......Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_holeM62(self, hole_id):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Hole.add_rule_holeM62
+    def add_rule_holeM62(self, hole_id: int) -> None:
         """Create and adapt all the rules related to Hole
         Extend rules_list within Converter object
 
@@ -2304,11 +2282,9 @@
                     file_name=__file__,
                 )
             )
-    from ......Classes.RuleSimple import RuleSimple
-    from ......Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_holeM63(self, hole_id):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Hole.add_rule_holeM63
+    def add_rule_holeM63(self, hole_id: int) -> None:
         """Create and adapt all the rules related to Hole
         Extend rules_list within Converter object
 
@@ -2371,10 +2347,9 @@
                     file_name=__file__,
                 )
             )
-    from ......Classes.RuleSimple import RuleSimple
 
-
-    def add_rule_lamination(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Lamination.add_rule_lamination
+    def add_rule_lamination(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to lamination (lam radius,...)
         Extend rules_list within Converter object
 
@@ -2413,12 +2388,9 @@
                 file_name=__file__,
             )
         )
-    from ......Classes.RuleSimple import RuleSimple
-    from ......Classes.RuleEquation import RuleEquation
-    from ......Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_notch_slotM19(self, is_stator, nb_notch):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Lamination.add_rule_notch_slotM19
+    def add_rule_notch_slotM19(self, is_stator: bool, nb_notch: int) -> None:
         """Create and adapt all the rules related to lamination (lam radius,...)
         Extend rules_list within Converter object
 
@@ -2457,12 +2429,12 @@
             )
         )
 
-        self.rules_list.append(RuleComplex(fct_name="add_notch_slotM19", folder="MotorCAD"))
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleEquation import RuleEquation
+        self.rules_list.append(
+            RuleComplex(fct_name="add_notch_slotM19", folder="MotorCAD")
+        )
 
-
-    def add_rule_ventilationCirc(self, is_stator, duct_id):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Lamination.add_rule_ventilationCirc
+    def add_rule_ventilationCirc(self, is_stator: bool, duct_id: int) -> None:
         """Create and adapt all the rules related to lamination (lam radius,...)
         Extend rules_list within Converter object
 
@@ -2641,11 +2613,9 @@
                         file_name=__file__,
                     )
                 )
-    from ......Classes.RuleSimple import RuleSimple
-    from ......Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_ventilationPolar(self, is_stator, duct_id):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Lamination.add_rule_ventilationPolar
+    def add_rule_ventilationPolar(self, is_stator: bool, duct_id: int) -> None:
         """Create and adapt all the rules related to lamination (lam radius,...)
         Extend rules_list within Converter object
 
@@ -2660,7 +2630,7 @@
         """
 
         if is_stator:
-            self.get_logger().info("stator_duct, not implemented")
+            get_logger(self).info("stator_duct, not implemented")
             return
         else:
             lam_name_MC = "Rotor"
@@ -2729,10 +2699,9 @@
                 },
             )
         )
-    from ......Classes.RuleSimple import RuleSimple
 
-
-    def add_rule_ventilationTrap(self, is_stator, duct_id):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Lamination.add_rule_ventilationTrap
+    def add_rule_ventilationTrap(self, is_stator: bool, duct_id: int) -> None:
         """Create and adapt all the rules related to duct
         Extend rules_list within Converter object
 
@@ -2908,10 +2877,9 @@
                     file_name=__file__,
                 )
             )
-    from ......Classes.RuleSimple import RuleSimple
 
-
-    def add_rule_parallel_slot_slotW29(self):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Pole.add_rule_parallel_slot_slotW29
+    def add_rule_parallel_slot_slotW29(self) -> None:
         """Create and adapt all the rules related to Pole
         Extend rules_list within Converter object
 
@@ -2980,11 +2948,9 @@
                 file_name=__file__,
             )
         )
-    from ......Classes.RuleSimple import RuleSimple
-    from ......Classes.RuleEquation import RuleEquation
 
-
-    def add_rule_parallel_tooth_slotW63(self):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Pole.add_rule_parallel_tooth_slotW63
+    def add_rule_parallel_tooth_slotW63(self) -> None:
         """Create and adapt all the rules related to Pole
         Extend rules_list within Converter object
 
@@ -3079,12 +3045,9 @@
                 file_name=__file__,
             )
         )
-    from ......Classes.RuleSimple import RuleSimple
-    from ......Classes.RuleEquation import RuleEquation
-    from ......Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_salient_pole_slotW62(self):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Pole.add_rule_salient_pole_slotW62
+    def add_rule_salient_pole_slotW62(self) -> None:
         """Create and adapt all the rules related to Pole
         Extend rules_list within Converter object
 
@@ -3192,12 +3155,9 @@
         self.rules_list.append(
             RuleComplex(fct_name="salient_pole_slotW62", folder="MotorCAD")
         )
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleEquation import RuleEquation
-    from pyleecan.Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_slotM11(self):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Rotor_Magnet.add_rule_slotM11
+    def add_rule_slotM11(self) -> None:
         """Create and adapt all the rules related to slotM11
         Extend rules_list within Converter object
 
@@ -3258,11 +3218,9 @@
                 file_name=__file__,
             )
         )
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_slotM12(self):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Rotor_Magnet.add_rule_slotM12
+    def add_rule_slotM12(self) -> None:
         """Create and adapt all the rules related to slotM12
         Extend rules_list within Converter object
 
@@ -3297,11 +3255,9 @@
         self.rules_list.append(
             RuleComplex(fct_name="inset_breadloaf_slotM12", folder="MotorCAD")
         )
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_slotM13(self):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Rotor_Magnet.add_rule_slotM13
+    def add_rule_slotM13(self) -> None:
         """Create and adapt all the rules related to slotM13
         Extend rules_list within Converter object
 
@@ -3336,11 +3292,9 @@
         self.rules_list.append(
             RuleComplex(fct_name="surface_breadloaf_slotM13", folder="MotorCAD")
         )
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_slotM14(self):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Rotor_Magnet.add_rule_slotM14
+    def add_rule_slotM14(self) -> None:
         """Create and adapt all the rules related to slotM14
         Extend rules_list within Converter object
 
@@ -3393,11 +3347,9 @@
         self.rules_list.append(
             RuleComplex(fct_name="surface_radial_slotM14", folder="MotorCAD")
         )
-    from ......Classes.RuleSimple import RuleSimple
-    from ......Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_slotM15(self):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Rotor_Magnet.add_rule_slotM15
+    def add_rule_slotM15(self) -> None:
         """Create and adapt all the rules related to slotM15
         Extend rules_list within Converter object
 
@@ -3457,10 +3409,9 @@
             self.rules_list.append(
                 RuleComplex(fct_name="surface_parallel_slotM15", folder="MotorCAD")
             )
-    from pyleecan.Classes.RuleSimple import RuleSimple
 
-
-    def add_rule_slotM16(self):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Rotor_Magnet.add_rule_slotM16
+    def add_rule_slotM16(self) -> None:
         """Create and adapt all the rules related to slotM16
         Extend rules_list within Converter object
 
@@ -3521,12 +3472,9 @@
                 file_name=__file__,
             )
         )
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleEquation import RuleEquation
-    from pyleecan.Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_slotW11(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Slot.add_rule_slotW11
+    def add_rule_slotW11(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW11 (lam radius,...)
         Extend self.rules_list within Converter object
 
@@ -3626,7 +3574,9 @@
                 )
             )
 
-            self.rules_list.append(RuleComplex(fct_name="slotW11_H1", folder="MotorCAD"))
+            self.rules_list.append(
+                RuleComplex(fct_name="slotW11_H1", folder="MotorCAD")
+            )
 
             self.rules_list.append(
                 RuleEquation(
@@ -3662,12 +3612,9 @@
             raise ValueError(
                 "Conversion of tooth_tip_depth_H1 impossible because it is not in rad"
             )
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleEquation import RuleEquation
-    from pyleecan.Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_slotW14(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Slot.add_rule_slotW14
+    def add_rule_slotW14(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW14 (lam radius,...)
         Extend rules_list within Converter object
 
@@ -3764,12 +3711,9 @@
                 file_name=__file__,
             )
         )
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleEquation import RuleEquation
-    from pyleecan.Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_slotW21(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Slot.add_rule_slotW21
+    def add_rule_slotW21(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW21 (lam radius,...)
         Extend rules_list within Converter object
 
@@ -3846,7 +3790,9 @@
                 )
             )
 
-            self.rules_list.append(RuleComplex(fct_name="slotW21_H1", folder="MotorCAD"))
+            self.rules_list.append(
+                RuleComplex(fct_name="slotW21_H1", folder="MotorCAD")
+            )
 
             self.rules_list.append(
                 RuleEquation(
@@ -3877,12 +3823,9 @@
                     file_name=__file__,
                 )
             )
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleEquation import RuleEquation
-    from pyleecan.Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_slotW23(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Slot.add_rule_slotW23
+    def add_rule_slotW23(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW23 (lam radius,...)
         Extend rules_list within Converter object
 
@@ -3979,11 +3922,9 @@
                 file_name=__file__,
             )
         )
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleEquation import RuleEquation
 
-
-    def add_rule_slotW29(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Slot.add_rule_slotW29
+    def add_rule_slotW29(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW29 (lam radius,...)
         Extend rules_list within Converter object
 
@@ -4084,12 +4025,9 @@
                 file_name=__file__,
             )
         )
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleEquation import RuleEquation
-    from pyleecan.Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_rotor_slotW11_2(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Slot.rotor.add_rule_rotor_slotW11_2
+    def add_rule_rotor_slotW11_2(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW11 (lam radius,...)
         Extend rules_list within Converter object
         Parameters
@@ -4195,10 +4133,9 @@
                     file_name=__file__,
                 )
             )
-    from pyleecan.Classes.RuleSimple import RuleSimple
 
-
-    def add_rule_rotor_slotW23(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Slot.rotor.add_rule_rotor_slotW23
+    def add_rule_rotor_slotW23(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW23
         Extend rules_list within Converter object
         Parameters
@@ -4278,12 +4215,9 @@
                 file_name=__file__,
             )
         )
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleEquation import RuleEquation
-    from pyleecan.Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_rotor_slotW26(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Slot.rotor.add_rule_rotor_slotW26
+    def add_rule_rotor_slotW26(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW23 (lam radius,...)
         Extend rules_list within Converter object
 
@@ -4336,12 +4270,9 @@
                 file_name=__file__,
             )
         )
-    from pyleecan.Classes.RuleSimple import RuleSimple
-    from pyleecan.Classes.RuleEquation import RuleEquation
-    from pyleecan.Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_rotor_slotW30(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Slot.rotor.add_rule_rotor_slotW30
+    def add_rule_rotor_slotW30(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to slotW23 (lam radius,...)
         Extend rules_list within Converter object
         Parameters
@@ -4420,12 +4351,9 @@
                 file_name=__file__,
             )
         )
-    from ......Classes.RuleSimple import RuleSimple
-    from ......Classes.RuleEquation import RuleEquation
-    from ......Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_condtype11(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Winding.add_rule_condtype11
+    def add_rule_condtype11(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to condtype11
         Extend rules_list within Converter object
 
@@ -4499,12 +4427,9 @@
         self.rules_list.append(
             RuleComplex(fct_name="end_winding_lenght", folder="MotorCAD")
         )
-    from ......Classes.RuleSimple import RuleSimple
-    from ......Classes.RuleEquation import RuleEquation
-    from ......Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_condtype12(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Winding.add_rule_condtype12
+    def add_rule_condtype12(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to condtype12
         Extend rules_list within Converter object
 
@@ -4571,12 +4496,9 @@
         self.rules_list.append(
             RuleComplex(fct_name="end_winding_lenght", folder="MotorCAD")
         )
-    from ......Classes.RuleSimple import RuleSimple
-    from ......Classes.RuleEquation import RuleEquation
-    from ......Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_rotor_bar(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Winding.add_rule_rotor_bar
+    def add_rule_rotor_bar(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to condtype12
         Extend rules_list within Converter object
 
@@ -4592,12 +4514,9 @@
             raise KeyError("Those rules are for rotor slot only")
 
         self.rules_list.append(RuleComplex(fct_name="rotor_bar", folder="MotorCAD"))
-    from ......Classes.RuleSimple import RuleSimple
-    from ......Classes.RuleEquation import RuleEquation
-    from ......Classes.RuleComplex import RuleComplex
 
-
-    def add_rule_winding(self, is_stator):
+    # Inlined from Methods.Converter.ConvertMC.Rules.Winding.add_rule_winding
+    def add_rule_winding(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to winding
         Extend rules_list within Converter object
 
@@ -4658,10 +4577,12 @@
             RuleComplex(
                 fct_name="winding_layer",
                 folder="MotorCAD",
-                param_dict={is_stator: lam_name},
+                param_dict={"lam_name": lam_name},
             )
         )
-    def select_SIPMSM_machine_dimension(self):
+
+    # Inlined from Methods.Converter.ConvertMC.select_SIPMSM_machine_dimension
+    def select_SIPMSM_machine_dimension(self) -> None:
         """select the correct rule for machine dimension
         if the slot is in surface conversion to machine dimension is different
 

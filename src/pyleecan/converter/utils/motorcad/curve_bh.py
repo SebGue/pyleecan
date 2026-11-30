@@ -1,13 +1,23 @@
-from ....Classes.ImportMatrixVal import ImportMatrixVal
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+
+if TYPE_CHECKING:
+    from pyleecan.converter.rule_complex import RuleComplex
+    from pyleecan.machine.machine import Machine
 
 
-def other_to_P(self, machine, other_dict, other_unit_dict):
+def other_to_P(
+    rule: RuleComplex, machine: Machine, other_dict: dict, other_unit_dict: dict
+) -> Machine:
     """Converts motor-cad curve B(H) into pyleecan
 
     Parameters
     ----------
-    self : ConvertMC
-        A ConvertMC object
+    rule : RuleComplex
+        The complex conversion rule
     machine : Machine
         A pyleecan machine
     other_dict : dict
@@ -20,8 +30,8 @@ def other_to_P(self, machine, other_dict, other_unit_dict):
     machine : Machine
         A pyleecan machine
     """
-    path_P = self.param_dict["path_P"]
-    material = self.param_dict["material"]
+    path_P = rule.param_dict["path_P"]
+    material = rule.param_dict["material"]
 
     # exemple curve into file .mot
     # "BValue[0]": "0",
@@ -70,28 +80,33 @@ def other_to_P(self, machine, other_dict, other_unit_dict):
         # set curve B(H) into class add previously
         path = f"{path_P}.mag.BH_curve.value"
 
-        self.set_P(machine, other_value, path)
+        rule.set_P(machine, other_value, path)
 
     # set name of material
     path_name = f"{path_P}.name"
     other_value = f"{material}"
-    self.set_P(machine, other_value, path_name)
+    rule.set_P(machine, other_value, path_name)
 
     # set is_isotropic
     path = f"{path_P}.is_isotropic"
     other_value = True
-    self.set_P(machine, other_value, path)
+    rule.set_P(machine, other_value, path)
 
     return machine
 
 
-def P_to_other(self, machine, other_dict, other_unit_dict=None):
+def P_to_other(
+    rule: RuleComplex,
+    machine: Machine,
+    other_dict: dict,
+    other_unit_dict: dict | None = None,
+) -> dict:
     """conversion obj machine in dict
 
     Parameters
     ----------
-    self : ConvertMC
-        A ConvertMC object
+    rule : RuleComplex
+        The complex conversion rule
     machine : Machine
         A pyleecan machine
     other_dict : dict

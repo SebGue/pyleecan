@@ -4,28 +4,28 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from numpy import exp, linspace, ones, pi, sqrt, zeros
-from pyleecan.Classes.DataKeeper import DataKeeper
-from pyleecan.Classes.DriveWave import DriveWave
-from pyleecan.Classes.EEC_PMSM import EEC_PMSM
-from pyleecan.Classes.ForceMT import ForceMT
-from pyleecan.Classes.ImportGenMatrixSin import ImportGenMatrixSin
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.ImportGenVectSin import ImportGenVectSin
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Output import Output
-from pyleecan.Classes.ParamExplorerInterval import ParamExplorerInterval
-from pyleecan.Classes.ParamExplorerSet import ParamExplorerSet
-from pyleecan.Classes.PostFunction import PostFunction
-from pyleecan.Classes.PostPlot import PostPlot
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.VarLoadCurrent import VarLoadCurrent
-from pyleecan.Classes.VarParamSweep import VarParamSweep
+from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan.electrical.drive_wave import DriveWave
+from pyleecan.electrical.eec_pmsm import EEC_PMSM
+from pyleecan.force.force_mt import ForceMT
+from pyleecan.import_data.import_gen_matrix_sin import ImportGenMatrixSin
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_gen_vect_sin import ImportGenVectSin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.output.output import Output
+from pyleecan.simulation.param_explorer_interval import ParamExplorerInterval
+from pyleecan.simulation.param_explorer_set import ParamExplorerSet
+from pyleecan.post.post_function import PostFunction
+from pyleecan.post.post_plot import PostPlot
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_load_current import VarLoadCurrent
+from pyleecan.simulation.var_param_sweep import VarParamSweep
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from Tests import save_validation_path as save_path
+from pyleecan._core.io.load import load
+from tests._test_paths import save_validation_path as save_path
 
 # Prius MTPA
 N0_MTPA = [
@@ -117,7 +117,7 @@ def test_multi_multi():
     # N2 = 2  # Number of parameters for second sensitivity parameter
 
     # Reference simulation definition
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(
         name="test_multi_multi",
         machine=Toyota_Prius,
@@ -235,7 +235,7 @@ def test_multi_multi():
     varload.set_OP_array(OP_matrix, "N0", "Id", "Iq")
 
     # Post-process
-    Post1 = PostFunction(join(dirname(__file__), "plot_save.py"))
+    Post1 = PostFunction(run=join(dirname(__file__), "plot_save.py"))
     simu.postproc_list = [Post1]  # For all simulation save a png
     # Plot Max(f6) = f(W0)
     Post2 = PostPlot(
@@ -256,7 +256,7 @@ def test_multi_multi():
         },
     )
     # Generate gif once all the simulation are done
-    Post4 = PostFunction(join(dirname(__file__), "make_gif.py"))
+    Post4 = PostFunction(run=join(dirname(__file__), "make_gif.py"))
     simu.var_simu.postproc_list = [Post2, Post3, Post4]
     # Execute every simulation
     results = simu.run()

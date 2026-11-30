@@ -1,37 +1,25 @@
 # -*- coding: utf-8 -*-
-from PySide6 import QtWidgets, QtGui, QtCore
-from matplotlib.backends.backend_qt5agg import (
-    FigureCanvas,
-)  # needed for proper exe gen.
-
 import sys
-from os.path import dirname, join, isfile
+from os.path import dirname, isfile, join
 from sys import argv, exit
 
+from matplotlib.backends.backend_qtagg import (
+    FigureCanvas,
+)  # needed for proper exe gen.
+from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QTranslator
-from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QIcon
+from PySide6.QtWidgets import QApplication
 
-try:  # Import if pyleecan is installed with pip
-    from .definitions import ROOT_DIR, PACKAGE_NAME, config_dict
-    from .GUI.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
-    from .GUI.Dialog.DMatLib.DMatLib import DMatLib
-    from .GUI.Tools.SidebarWindow import SidebarWindow
-    from .GUI.Tools.MachinePlotWidget import MachinePlotWidget
-    from .GUI.Tools.WTreeEdit.WTreeEdit import WTreeEdit
-    from .GUI.Tools.GuiOption.WGuiOption import WGuiOption
-    from .Functions.load import load_matlib
-    from .GUI.Resources import pixmap_dict
-except ImportError:  # Import for dev version
-    exec("from pyleecan.GUI.Dialog.DMachineSetup.DMachineSetup import DMachineSetup")
-    exec("from pyleecan.GUI.Dialog.DMatLib.DMatLib import DMatLib")
-    exec("from pyleecan.GUI.Tools.SidebarWindow import SidebarWindow")
-    exec("from pyleecan.GUI.Tools.MachinePlotWidget import MachinePlotWidget")
-    exec("from pyleecan.GUI.Tools.WTreeEdit.WTreeEdit import WTreeEdit")
-    exec("from pyleecan.GUI.Tools.GuiOption.WGuiOption import WGuiOption")
-    exec("from pyleecan.Functions.load import load_matlib")
-    exec("from pyleecan.definitions import PACKAGE_NAME, ROOT_DIR, config_dict")
-    exec("from pyleecan.GUI.Resources import pixmap_dict")
+from pyleecan._core.io.load import load_matlib
+from pyleecan.definitions import PACKAGE_NAME, ROOT_DIR, config_dict
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib
+from pyleecan.gui.resources import pixmap_dict
+from pyleecan.gui.tools.gui_option.w_gui_option import WGuiOption
+from pyleecan.gui.tools.machine_plot_widget import MachinePlotWidget
+from pyleecan.gui.tools.sidebar_window import SidebarWindow
+from pyleecan.gui.tools.w_tree_edit.w_tree_edit import WTreeEdit
 
 EXT_GUI = True
 

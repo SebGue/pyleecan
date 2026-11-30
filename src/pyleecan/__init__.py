@@ -1,7 +1,7 @@
 import os
 import platform
 
-from .loggers import init_default_log
+from pyleecan.loggers import init_default_log
 
 PACKAGE_NAME = "pyleecan"
 # User folder (to store machine/materials/config)
@@ -16,9 +16,18 @@ __version__ = "1.5.2"
 init_default_log()
 
 
+def __getattr__(name):
+    """Public names given on first access: ``from pyleecan import load``."""
+    if name == "load":
+        from pyleecan._core.io.load import load
+
+        return load
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
 def main():
     from sys import argv
 
-    from .run_GUI import run_GUI
+    from pyleecan.run_gui import run_GUI
 
     run_GUI(argv)

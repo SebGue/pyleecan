@@ -1,29 +1,66 @@
-    from ....Functions.load import load_init_dict
-    from ....Functions.Load.import_class import import_class
-    from ....Classes._check import check_var
-    from numpy import ndarray, array
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/VarLoad.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+
+from pyleecan._core.class_lookup import import_class
+from pyleecan._core.io.load import load_init_dict
+from pyleecan._core.logger_context import get_logger
+from pyleecan._core.parents import ancestor_with
+from pyleecan.simulation.op_matrix import OPMatrix
+from pyleecan.simulation.var_simu import VarSimu
+
+if TYPE_CHECKING:
+    from pyleecan.simulation.simulation import Simulation
 
 
-    def _set_OP_matrix(self, value):
+class VarLoad(VarSimu):
+    """Abstract class to generate multi-simulation by changing the operating point
+
+    Attributes
+    ----------
+    OP_matrix : OPMatrix or None
+        Operating point matrix object
+        Default: None
+    """
+
+    NAME: ClassVar = "Variable Load"
+
+    OP_matrix: OPMatrix | None = None
+    """Operating point matrix object"""
+
+    _custom_setters: ClassVar[tuple[str, ...]] = ("OP_matrix",)
+    """Fields set by a legacy custom setter (_set_<field>)"""
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.VarLoad._set_OP_matrix
+    def _set_OP_matrix(self, value) -> None:
         """setter of OP_matrix"""
         if isinstance(value, list):
-            value = array(value)
+            value = np.array(value)
         if isinstance(value, str):  # Load from file
             try:
                 value = load_init_dict(value)[1]
             except Exception as e:
-                self.get_logger().error(
+                get_logger(self).error(
                     "Error while loading " + value + ", setting None instead"
                 )
                 value = None
         if isinstance(value, dict) and "__class__" in value:
-            class_obj = import_class(
-                "pyleecan.Classes", value.get("__class__"), "OP_matrix"
-            )
+            class_obj = import_class(value.get("__class__"), "OP_matrix")
             value = class_obj(init_dict=value)
-        elif isinstance(value, ndarray):
+        elif isinstance(value, np.ndarray):
             # Conver matrix to OP_matrix object
-            class_obj = import_class("pyleecan.Classes", "OPMatrix", "OP_matrix")
+            # Local import: avoids circular imports
+            from pyleecan.simulation.op_matrix import (
+                OPMatrix as class_obj,
+            )
+
             value_obj = class_obj()
             value_obj._set_None()
             # N0, Id, Iq, Tem, Pem is the most commun OP_matrix format
@@ -35,14 +72,17 @@
                 value_obj.set_OP_array(value, "N0", "Id", "Iq")
             value = value_obj
         elif type(value) is int and value == -1:  # Default constructor
-            OP_matrix = import_class("pyleecan.Classes", "OPMatrix", "OP_matrix")
-            value = OP_matrix()
-        check_var("OP_matrix", value, "OPMatrix")
-        self._OP_matrix = value
+            # Local import: avoids circular imports
+            from pyleecan.simulation.op_matrix import (
+                OPMatrix as OP_matrix,
+            )
 
-        if self._OP_matrix is not None:
-            self._OP_matrix.parent = self
-    def get_OP_array(self, *arg_list):
+            value = OP_matrix()
+        # Validated and stored by the field (the legacy layer sets the parent)
+        self.OP_matrix = value
+
+    # Inlined from Methods.Simulation.VarLoad.get_OP_array
+    def get_OP_array(self, *arg_list) -> np.ndarray:
         """Return the OP matrix
 
         Parameters
@@ -57,14 +97,9 @@
         """
 
         return self.OP_matrix.get_OP_array(*arg_list)
-    from numpy import where
 
-
-    class VarSimuError(Exception):
-        pass
-
-
-    def get_ref_simu_index(self, ref_simu, simu_dict):
+    # Inlined from Methods.Simulation.VarLoad.get_ref_simu_index
+    def get_ref_simu_index(self, ref_simu: Simulation, simu_dict: dict) -> int | None:
         """Get the index of the reference simulation (None if must be computed)
 
         Parameters
@@ -82,7 +117,7 @@
             index of the reference simulation (None if must be computed)
         """
         ref_simu_index = None
-        logger = self.get_logger()
+        logger = get_logger(self)
         for ii, simu in enumerate(simu_dict["simulation_list"]):
             diff_list = simu.input.compare(ref_simu.input, name="input")
             # # Remove not meaningfull differences
@@ -97,11 +132,16 @@
             )
 
         return ref_simu_index
-    from numpy import ndarray
-    from ....Classes.OPMatrix import OPMatrix
 
-
-    def set_OP_array(self, OP_matrix, *arg_list, is_update_input=True, input_index=0):
+    # Inlined from Methods.Simulation.VarLoad.set_OP_array
+    def set_OP_array(
+        self,
+        OP_matrix: np.ndarray,
+        *arg_list,
+        is_update_input: bool = True,
+        input_index: int = 0,
+        simu: Simulation | None = None,
+    ) -> None:
         """Set the OP_matrix and update the input if needed
         (To make sure that ref simu is in the OP_matrix)
         Ex: set_OP_array(OP_matrix, "N0", "Iq", "Iq", "Tem")
@@ -118,9 +158,11 @@
             True to update the input
         input_index : int
             Index of the OP from the OP_matrix to set in the input (if is_update_input)
+        simu : Simulation, optional
+            Simulation holding the input (default: the parent, or its parent)
         """
 
-        if isinstance(OP_matrix, ndarray):
+        if isinstance(OP_matrix, np.ndarray):
             self.OP_matrix = OPMatrix()
             self.OP_matrix.set_OP_array(OP_matrix, *arg_list)
         else:
@@ -129,23 +171,16 @@
         if not is_update_input or OP_matrix is None:
             return
 
-        # Scan parent to find the input
-        Sinput = None
-        if self.parent is not None and hasattr(self.parent, "input"):
-            Sinput = self.parent.input
-        elif (
-            self.parent is not None
-            and self.parent.parent is not None
-            and hasattr(self.parent.parent, "input")
-        ):
-            Sinput = self.parent.parent.input
+        # The simulation holding the input: the parent, or its parent
+        simu = ancestor_with(self, "input", simu, "simu")
+        Sinput = simu.input if simu is not None else None
         if Sinput is None:
-            self.get_logger().warning("Can't find input when setting OP_matrix")
+            get_logger(self).warning("Can't find input when setting OP_matrix")
             return
 
         # Set the input OP
         if input_index >= self.OP_matrix.get_N_OP():
-            self.get_logger.warning(
+            get_logger(self).warning(
                 "Index "
                 + str(input_index)
                 + " is not in the OP_matrix with "

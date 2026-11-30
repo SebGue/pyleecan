@@ -1,13 +1,147 @@
-    # -*- coding: utf-8 -*-
-    from os.path import join
-    import subprocess
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/MagElmer.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Functions.GMSH.draw_GMSH import draw_GMSH
-    from ....Classes.OutMagElmer import OutMagElmer
-    from ....Methods.Simulation.MagElmer import _get_BP_dict
+from __future__ import annotations
+
+import os
+import subprocess
+from typing import TYPE_CHECKING, Any, ClassVar
+
+import numpy as np
+from meshio import read
+from pydantic import Field
+
+from pyleecan import __version__
+from pyleecan._core.errors import FieldMissingError, NotImplementedYetError
+from pyleecan._core.logger_context import get_logger
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.magnetics.magnetics import Magnetics
+from pyleecan.mesh.mesh_solution import MeshSolution
+from pyleecan.mesh.mesh_vtk import MeshVTK
+from pyleecan.mesh.solution_data import SolutionData
+from pyleecan.mesh.solution_vector import SolutionVector
+from pyleecan.output.out_mag_elmer import OutMagElmer
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.norm_ref import NormRef
+from pyleecan.scidatatool.vector_field import VectorField
+from pyleecan.simulation.dxf_import import DXFImport
+from pyleecan.utils.get_path_binary import get_path_binary
+from pyleecan.utils.labels import (
+    AIRBOX_R_LAB,
+    AIRBOX_SL_LAB,
+    AIRBOX_SR_LAB,
+    AIRGAP_LAB,
+    AR_T_LAB,
+    AS_BL_LAB,
+    AS_BR_LAB,
+    AS_TL_LAB,
+    AS_TR_LAB,
+    BOT_LAB,
+    HOLEM_LAB_S,
+    HOLEV_LAB_S,
+    LAM_LAB_S,
+    MAG_LAB,
+    NO_LAM_LAB,
+    ROTOR_LAB,
+    ROTOR_LAB_S,
+    SBR_B_LAB,
+    SBR_T_LAB,
+    SBS_BL_LAB,
+    SBS_BR_LAB,
+    SBS_TL_LAB,
+    SBS_TR_LAB,
+    SHAFT_LAB,
+    SHAFTSL_LAB,
+    SHAFTSR_LAB,
+    SLID_LAB,
+    STATOR_LAB,
+    STATOR_LAB_S,
+    WIND_LAB_S,
+    YSL_LAB,
+    YSR_LAB,
+    decode_label,
+    get_obj_from_label,
+    short_label,
+)
+
+if TYPE_CHECKING:
+    from pyleecan.output.output import Output
+    from pyleecan.scidatatool.data import Data
+    from pyleecan.scidatatool.data_nd import DataND
 
 
-    def comp_flux_airgap(self, output, axes_dict, Is_val=None, Ir_val=None):
+class MagElmer(Magnetics):
+    """Magnetic module: Finite Element model with Elmer
+
+    Attributes
+    ----------
+    Kmesh_fineness : float
+        global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)
+        Default: 1
+    Kgeo_fineness : float
+        global coefficient to adjust geometry fineness (1 : default , > 1 : finner , < 1 : less fine)
+        Default: 1
+    file_name : str
+        Name of the file to save the Elmer model
+        Default: ""
+    FEA_dict : dict or None
+        To enforce user-defined values for Elmer main parameters
+        Default: {}
+    is_get_mesh : bool
+        To save FEA mesh for latter post-procesing
+        Default: False
+    is_save_FEA : bool
+        To save FEA mesh and solution in a file
+        Default: False
+    transform_list : list
+        List of dictionary to apply transformation on the machine surfaces. Key: label (to select the surface), type (rotate or translate), value (alpha or delta)
+        Default: []
+    rotor_dxf : DXFImport or None
+        To use a dxf version of the rotor instead of build_geometry
+        Default: None
+    stator_dxf : DXFImport or None
+        To use a dxf version of the rotor instead of build_geometry
+        Default: None
+    import_file : str
+        To import an existing simulation file
+        Default: ""
+    nb_worker : int
+        To run Elmer in parallel (the parallelization is on the time loop)
+        Default: 1
+    """
+
+    Kmesh_fineness: float = 1
+    """global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)"""
+    Kgeo_fineness: float = 1
+    """global coefficient to adjust geometry fineness (1 : default , > 1 : finner , < 1 : less fine)"""
+    file_name: str = ""
+    """Name of the file to save the Elmer model"""
+    FEA_dict: dict[str, Any] = Field(default_factory=dict)
+    """To enforce user-defined values for Elmer main parameters """
+    is_get_mesh: bool = False
+    """To save FEA mesh for latter post-procesing """
+    is_save_FEA: bool = False
+    """To save FEA mesh and solution in a file"""
+    transform_list: list[Any] = Field(default_factory=list)
+    """List of dictionary to apply transformation on the machine surfaces. Key: label (to select the surface), type (rotate or translate), value (alpha or delta)"""
+    rotor_dxf: DXFImport | None = None
+    """To use a dxf version of the rotor instead of build_geometry"""
+    stator_dxf: DXFImport | None = None
+    """To use a dxf version of the rotor instead of build_geometry"""
+    import_file: str = ""
+    """To import an existing simulation file"""
+    nb_worker: int = 1
+    """To run Elmer in parallel (the parallelization is on the time loop)"""
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.MagElmer.comp_flux_airgap
+    def comp_flux_airgap(
+        self, output: Output, axes_dict: dict[str, Data], Is_val=None, Ir_val=None
+    ):
         """Build and solve Elmer model to calculate and store magnetic quantities
 
         Parameters
@@ -21,7 +155,10 @@
         """
 
         # Init output dict
-        out_dict = dict()
+        # Local import: circular import with the class module
+        from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
+
+        out_dict = {}
         if output.mag.internal is None:
             output.mag.internal = OutMagElmer()
 
@@ -56,11 +193,11 @@
         # Geometry building
         gmsh_filename = self.get_path_save_fea(output) + ".msh"
         if not self.import_file:  # True if None or len == 0
-            self.get_logger().debug("Drawing machine in GMSH...")
-            output.mag.internal.FEA_dict = draw_GMSH(
+            get_logger(self).debug("Drawing machine in GMSH...")
+            output.mag.internal.FEA_dict = gmsh_pyleecan.draw_GMSH(
                 output=output,
                 sym=sym,
-                boundary_prop=_get_BP_dict(),
+                boundary_prop=self._get_BP_dict(),
                 is_lam_only_S=False,
                 is_lam_only_R=False,
                 user_mesh_dict=self.FEA_dict,
@@ -70,7 +207,7 @@
             )
 
         else:
-            self.get_logger().debug("Reusing the FEA file: " + self.import_file)
+            get_logger(self).debug("Reusing the FEA file: " + self.import_file)
             # output.mag.internal.FEA_dict = self.FEA_dict
             pass
 
@@ -119,13 +256,37 @@
         # TODO store other Elmer outputs in out_dict
 
         return out_dict
-    # -*- coding: utf-8 -*-
-    import subprocess
 
-    from ....Functions.get_path_binary import get_path_binary
+    @staticmethod
+    def _get_BP_dict():
+        """Build the mapping of Pyleecan labels to magnetic Elmer boundaries."""
+        rotor_label = ROTOR_LAB + "-0_"
+        stator_label = STATOR_LAB + "-0_"
+        return {
+            AS_BR_LAB: "MASTER_ROTOR_BOUNDARY",
+            AS_BL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            SBS_BR_LAB: "MASTER_ROTOR_BOUNDARY",
+            SBS_BL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            SBR_B_LAB: "SB_ROTOR_BOUNDARY",
+            rotor_label + YSR_LAB: "MASTER_ROTOR_BOUNDARY",
+            rotor_label + YSL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            stator_label + YSR_LAB: "MASTER_STATOR_BOUNDARY",
+            stator_label + YSL_LAB: "SLAVE_STATOR_BOUNDARY",
+            SHAFTSR_LAB: "MASTER_ROTOR_BOUNDARY",
+            SHAFTSL_LAB: "SLAVE_ROTOR_BOUNDARY",
+            AS_TR_LAB: "MASTER_STATOR_BOUNDARY",
+            AS_TL_LAB: "SLAVE_STATOR_BOUNDARY",
+            AR_T_LAB: "AIRGAP_ARC_BOUNDARY",
+            SBS_TR_LAB: "MASTER_STATOR_BOUNDARY",
+            SBS_TL_LAB: "SLAVE_STATOR_BOUNDARY",
+            SBR_T_LAB: "SB_STATOR_BOUNDARY",
+            AIRBOX_SR_LAB: "MASTER_STATOR_BOUNDARY",
+            AIRBOX_SL_LAB: "SLAVE_STATOR_BOUNDARY",
+            AIRBOX_R_LAB: "VP0_BOUNDARY",
+        }
 
-
-    def gen_elmer_mesh(self, output):
+    # Inlined from Methods.Simulation.MagElmer.gen_elmer_mesh
+    def gen_elmer_mesh(self, output: Output) -> bool:
         """Call ElmerGrid process to convert mesh from Gmsh format to Elmer's compatible
 
         Parameters
@@ -156,37 +317,23 @@
             "-out",
             elmermesh_folder,
         ]
-        self.get_logger().info("Calling ElmerGrid: " + " ".join(map(str, cmd_elmergrid)))
+        get_logger(self).info("Calling ElmerGrid: " + " ".join(map(str, cmd_elmergrid)))
         elmergrid = subprocess.Popen(
             cmd_elmergrid, stdout=subprocess.PIPE, stderr=subprocess.PIPE
         )
         (stdout, stderr) = elmergrid.communicate()
         elmergrid.wait()
-        self.get_logger().info(stdout.decode("UTF-8"))
+        get_logger(self).info(stdout.decode("UTF-8"))
         if elmergrid.returncode != 0:
-            self.get_logger().info("ElmerGrid [Error]: " + stderr.decode("UTF-8"))
+            get_logger(self).info("ElmerGrid [Error]: " + stderr.decode("UTF-8"))
             return False
         elmergrid.terminate()
-        self.get_logger().info("ElmerGrid call complete!")
+        get_logger(self).info("ElmerGrid call complete!")
 
         return True
-    from os.path import join
 
-    from meshio import read
-    from numpy import append as np_append
-    from numpy import arange
-
-    from ....Classes.Data1D import Data1D
-    from ....Classes.DataTime import DataTime
-    from ....Classes.MeshSolution import MeshSolution
-    from ....Classes.MeshVTK import MeshVTK
-    from ....Classes.Norm_ref import Norm_ref
-    from ....Classes.SolutionData import SolutionData
-    from ....Classes.SolutionVector import SolutionVector
-    from ....Classes.VectorField import VectorField
-
-
-    def get_meshsolution(self, output):
+    # Inlined from Methods.Simulation.MagElmer.get_meshsolution
+    def get_meshsolution(self, output: Output) -> bool:
         """Build the MeshSolution objects from the FEA outputs.
 
         Parameters
@@ -205,19 +352,19 @@
         elmermesh_folder = project_name
         meshsol = MeshSolution(label="Elmer MagnetoDynamics")
         if not self.is_get_mesh or not self.is_save_FEA:
-            self.get_logger().info("MagElmer: MeshSolution is not stored by request.")
+            get_logger(self).info("MagElmer: MeshSolution is not stored by request.")
             return False
 
         meshvtk = MeshVTK(path=elmermesh_folder, name="step_t0002", format="vtu")
         meshsol.mesh = meshvtk
 
-        result_filename = join(elmermesh_folder, "step_t0002.vtu")
+        result_filename = os.path.join(elmermesh_folder, "step_t0002.vtu")
         meshsolvtu = read(result_filename)
         # pt_data = meshsolvtu.point_data
         cell_data = meshsolvtu.cell_data
 
         # indices = arange(meshsolvtu.points.shape[0])
-        indices = arange(
+        indices = np.arange(
             meshsolvtu.cells[0].data.shape[0] + meshsolvtu.cells[1].data.shape[0]
         )
 
@@ -275,7 +422,7 @@
             },
         }
         comp_ext = ["x", "y", "z"]
-        sol_dict = dict()
+        sol_dict = {}
         # for key, value in pt_data.items():
         for key, value in cell_data.items():
             if key in store_dict:
@@ -286,7 +433,7 @@
                     siz = 3
                 components = []
                 comp_name = []
-                values = np_append(value[0], value[1], axis=0)
+                values = np.append(value[0], value[1], axis=0)
                 for i in range(siz):
                     if siz == 1:
                         ext = ""
@@ -300,7 +447,7 @@
                         axes=[Indices],
                         # values=value[:, i],
                         values=values[:, i],
-                        normalizations={"ref": Norm_ref(ref=store_dict[key]["norm"])},
+                        normalizations={"ref": NormRef(ref=store_dict[key]["norm"])},
                     )
 
                     components.append(data)
@@ -315,7 +462,7 @@
                         label=store_dict[key]["symbol"],
                     )
                 else:
-                    comps = {}
+                    comps: dict[str, DataND] = {}
                     for i in range(siz):
                         comps[comp_name[i]] = components[i]
                     field = VectorField(
@@ -334,13 +481,9 @@
         output.mag.meshsolution = meshsol
 
         return True
-    # -*- coding: utf-8 -*-
 
-    import os
-    from os.path import join, isdir
-
-
-    def get_path_save(self, output):
+    # Inlined from Methods.Simulation.MagElmer.get_path_save
+    def get_path_save(self, output: Output) -> str:
         """Return the path to save the Elmer simulation
 
         Parameters
@@ -358,18 +501,14 @@
         """
         path_res = output.get_path_result()
 
-        save_dir = join(path_res, "Elmer")
+        save_dir = os.path.join(path_res, "Elmer")
         if not os.path.exists(save_dir):
             os.makedirs(save_dir)
 
         return save_dir
-    # -*- coding: utf-8 -*-
 
-    import os
-    from os.path import join, isdir
-
-
-    def get_path_save_fea(self, output):
+    # Inlined from Methods.Simulation.MagElmer.get_path_save_fea
+    def get_path_save_fea(self, output: Output) -> str:
         """Return the path to save the Elmer simulation
 
         Parameters
@@ -400,49 +539,19 @@
         #     file_name = "FEMM_simulation.fem"
         file_name = "ELMER_simulation"
 
-        return join(save_dir, file_name)
-    import subprocess
-    from os.path import join
+        return os.path.join(save_dir, file_name)
 
-    import numpy as np
-    from numpy import (
-        angle as np_angle,
-    )
-    from numpy import (
-        floor_divide,
-        loadtxt,
-        pi,
-        sign,
-        zeros,
-    )
-
-    from .... import __version__
-    from ....Classes.MachineIPMSM import MachineIPMSM
-    from ....Classes.MachineSIPMSM import MachineSIPMSM
-    from ....Functions.get_path_binary import get_path_binary
-    from ....Functions.labels import (
-        AIRGAP_LAB,
-        BOT_LAB,
-        HOLEM_LAB_S,
-        HOLEV_LAB_S,
-        LAM_LAB_S,
-        MAG_LAB,
-        NO_LAM_LAB,
-        ROTOR_LAB,
-        ROTOR_LAB_S,
-        SHAFT_LAB,
-        SLID_LAB,
-        STATOR_LAB_S,
-        WIND_LAB_S,
-        decode_label,
-        get_obj_from_label,
-        short_label,
-    )
-    from ....Functions.Winding.find_wind_phase_color import get_phase_id
-    from ....Methods import NotImplementedYetError
-
-
-    def solve_FEA(self, output, sym, angle, time, angle_rotor, Is, Ir):
+    # Inlined from Methods.Simulation.MagElmer.solve_FEA
+    def solve_FEA(
+        self,
+        output: Output,
+        sym: int,
+        angle: np.ndarray,
+        time: np.ndarray,
+        angle_rotor: np.ndarray,
+        Is: np.ndarray,
+        Ir: np.ndarray,
+    ):
         """
         Solve Elmer model to calculate airgap flux density, torque instantaneous/average/ripple values,
         flux induced in stator windings and flux density, field and permeability maps
@@ -469,17 +578,29 @@
 
         project_name = self.get_path_save_fea(output)
         elmermesh_folder = project_name
-        mesh_names_file = join(project_name, "mesh.names")
+        mesh_names_file = os.path.join(project_name, "mesh.names")
         boundaries = {}
         bodies = {}
         machine = output.simu.machine
+        if output.geo.stator is None or output.geo.rotor is None:
+            raise FieldMissingError(
+                "OutGeo.stator / OutGeo.rotor is None: the geometry of the laminations is not computed"
+            )
         BHs = output.geo.stator.BH_curve  # Stator B(H) curve
         BHr = output.geo.rotor.BH_curve  # Rotor B(H) curve
+        if BHs is None or BHr is None:
+            raise FieldMissingError(
+                "OutGeoLam.BH_curve is None: the B(H) curves of the laminations are not computed"
+            )
+        if output.elec.OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is None: the output has no operating point"
+            )
         # Is = output.elec.Is  # Stator currents waveforms
         # Ir = output.elec.Ir  # Rotor currents waveforms
         Speed = output.elec.OP.get_N0()
-        rotor_mat_file = join(project_name, "rotor_material.pmf")
-        stator_mat_file = join(project_name, "stator_material.pmf")
+        rotor_mat_file = os.path.join(project_name, "rotor_material.pmf")
+        stator_mat_file = os.path.join(project_name, "stator_material.pmf")
 
         # TO-DO: Time vector must be greater than one
         timesize_str = np.array2string(
@@ -542,10 +663,10 @@
             )
             ro.write("End\n")
 
-        elmer_sim_file = join(project_name, "pyleecan_elmer.sif")
+        elmer_sim_file = os.path.join(project_name, "pyleecan_elmer.sif")
         pp = machine.stator.winding.p
         wind_mat = machine.stator.winding.get_connection_mat(machine.stator.slot.Zs)
-        surf_wind = machine.stator.slot.comp_surface_active()
+        surf_wind = machine.stator.slot.comp_surface_active(lam=machine.stator)
         ror = machine.rotor.comp_radius_mec()
         sir = machine.stator.comp_radius_mec()
         with open(elmer_sim_file, "wt") as fo:
@@ -561,12 +682,14 @@
                 magnet_dict = machine.rotor.hole[0].get_magnet_dict()
                 magnet_0 = magnet_dict["magnet_0"]
             else:
-                self.get_logger().info("ElmerSolver [Error]: Unsupported Machine Geometry")
+                get_logger(self).info(
+                    "ElmerSolver [Error]: Unsupported Machine Geometry"
+                )
                 return False
 
             surf_list = machine.build_geometry(sym=sym)
             pm_index = 6
-            Mangle = list()
+            Mangle = []
             Ncond_Aplus = 1
             Ncond_Aminus = 1
             Ncond_Bplus = 1
@@ -590,15 +713,18 @@
                         magnetization_type = "parallel"
                         # calculate pole angle and angle of pole middle
                         T_id = label_dict["T_id"]
-                        hole = mag_obj.parent
+                        # The hole of the magnet, from the label (as get_obj_from_label)
+                        hole_lam = machine.get_lam_by_label(label_dict["lam_label"])
+                        hole = hole_lam.get_hole_list()[label_dict["R_id"]]
                         Zh = hole.Zh
                         alpha_p = 360 / Zh
                         mag_0 = (
-                            floor_divide(np_angle(point_ref, deg=True), alpha_p) + 0.5
+                            np.floor_divide(np.angle(point_ref, deg=True), alpha_p)
+                            + 0.5
                         ) * alpha_p
 
-                        mag_dict = hole.comp_magnetization_dict()
-                        mag = mag_0 + mag_dict["magnet_" + str(T_id)] * 180 / pi
+                        mag_dict = hole.comp_magnetization_dict(lam=hole_lam)
+                        mag = mag_0 + mag_dict["magnet_" + str(T_id)] * 180 / np.pi
                         # modifiy magnetisation of south poles
                         if (label_dict["S_id"] % 2) == 1:
                             mag = mag + 180
@@ -615,20 +741,28 @@
                         pm_index = pm_index + 1
                 elif MAG_LAB in label_dict["surf_type"]:
                     mag_obj = get_obj_from_label(machine, label_dict=label_dict)
-                    if mag_obj.type_magnetization == 0 and (label_dict["S_id"] % 2) == 0:
+                    if (
+                        mag_obj.type_magnetization == 0
+                        and (label_dict["S_id"] % 2) == 0
+                    ):
                         mag = 0  # North pole magnet
                         magnetization_type = "radial"
                     elif mag_obj.type_magnetization == 0:
                         mag = 180  # South pole magnet
                         magnetization_type = "radial"
-                    elif mag_obj.type_magnetization == 1 and (label_dict["S_id"] % 2) == 0:
-                        mag = np_angle(point_ref) * 180 / pi  # North pole magnet
+                    elif (
+                        mag_obj.type_magnetization == 1
+                        and (label_dict["S_id"] % 2) == 0
+                    ):
+                        mag = np.angle(point_ref) * 180 / np.pi  # North pole magnet
                         magnetization_type = "parallel"
                     elif mag_obj.type_magnetization == 1:
-                        mag = np_angle(point_ref) * 180 / pi + 180  # South pole magnet
+                        mag = (
+                            np.angle(point_ref) * 180 / np.pi + 180
+                        )  # South pole magnet
                         magnetization_type = "parallel"
                     elif mag_obj.type_magnetization == 2:
-                        Zs = mag_obj.parent.slot.Zs
+                        Zs = machine.get_lam_by_label(label_dict["lam_label"]).slot.Zs
                         mag = str(-(Zs / 2 - 1)) + " * theta + 90 "
                         magnetization_type = "hallback"
                     else:
@@ -647,9 +781,11 @@
                     Ntan_id = label_dict["T_id"]  # zone tangential coordinate
                     Zs_id = label_dict["S_id"]  # Zone slot number coordinate
                     # Get the phase value in the correct slot zone
-                    q_id = get_phase_id(wind_mat, Nrad_id, Ntan_id, Zs_id)
+                    q_id = lam_obj.winding.get_phase_id(
+                        Nrad_id, Ntan_id, Zs_id, wind_mat=wind_mat
+                    )
                     Ncond = wind_mat[Nrad_id, Ntan_id, Zs_id, q_id]
-                    s = sign(Ncond)
+                    s = np.sign(Ncond)
                     if bodies.get(label, None) is not None:
                         bodies[label]["mat"] = 5
                         bodies[label]["eq"] = 1
@@ -723,7 +859,9 @@
 
             # The following bodies are not in the dictionary
             bodies[ROTOR_LAB + "-0_" + AIRGAP_LAB + BOT_LAB]["bf"] = 1
-            bodies[NO_LAM_LAB + "_" + SLID_LAB + BOT_LAB]["bf"] = 1  # Sliding band bottom
+            bodies[NO_LAM_LAB + "_" + SLID_LAB + BOT_LAB]["bf"] = (
+                1  # Sliding band bottom
+            )
 
             No_Magnets = pm_index - 6
             magnet_temp = self.T_mag
@@ -739,7 +877,9 @@
             current_angle = 0 - pp * degrees_step * skip_steps
             angle_shift = self.angle_rotor_shift - self.angle_stator_shift
             rotor_init_pos = machine.comp_angle_rotor_initial() + angle_shift
-            rotor_d_axis = machine.rotor.comp_angle_d_axis() * 180.0 / pi
+            rotor_d_axis = (
+                machine.rotor.comp_angle_d_axis(machine=machine) * 180.0 / np.pi
+            )
             Ncond = 1  # Fixed for Now
             Cp = 1  # Fixed for Now
             qs = len(machine.stator.get_name_phase())
@@ -755,7 +895,9 @@
             fo.write(f"$ Cp = {Cp}                ! Parallel paths\n")
             fo.write(f"$ Is = {0.0}                ! Stator current [A]\n")
             fo.write(f"$ Aaxis = {0.0}             ! Axis Coil A [deg]\n")
-            fo.write(f"$ Carea = {surf_wind}             ! Coil Side Conductor Area [m2]\n")
+            fo.write(
+                f"$ Carea = {surf_wind}             ! Coil Side Conductor Area [m2]\n"
+            )
 
             fo.writelines(
                 f"$ Mangle{mm} = {round(Mangle[mm - 1], 2)}     ! Magnetization Angle [deg]\n"
@@ -765,7 +907,7 @@
             fo.write(f"$ Nsteps = {2}            !\n")
             fo.write(f"$ StepDegrees = {degrees_step}       !\n")
             fo.write("$ DegreesPerSec = WM*180.0/pi  !\n")
-            fo.write(f"$ RotorInitPos = {round(rotor_init_pos * 180.0 / pi, 2)}!\n")
+            fo.write(f"$ RotorInitPos = {round(rotor_init_pos * 180.0 / np.pi, 2)}!\n")
 
             fo.write(
                 "\nHeader\n"
@@ -827,8 +969,10 @@
             )
 
             winding_temp = 20.0  # Fixed for Now
-            conductivity = machine.stator.winding.conductor.cond_mat.elec.get_conductivity(
-                T_op=winding_temp, T_ref=20
+            conductivity = (
+                machine.stator.winding.conductor.cond_mat.elec.get_conductivity(
+                    T_op=winding_temp, T_ref=20
+                )
             )
 
             fo.write(
@@ -917,7 +1061,7 @@
                 "\t\t0.0\t\t0.0\n"
             )
             fo.writelines(
-                f"\t\t{time[tt]:.2e}\t\t{angle_rotor[tt - 1] * 180.0 / pi:.3f}\n"
+                f"\t\t{time[tt]:.2e}\t\t{angle_rotor[tt - 1] * 180.0 / np.pi:.3f}\n"
                 for tt in range(1, timelen + 1)
             )
             fo.write("\tEnd\nEnd\n")
@@ -1124,7 +1268,9 @@
                 )
             )
             fo.write("\tExport Lagrange Multiplier = {0}\n".format("Logical True"))
-            fo.write("\tLinear System Abort Not Converged = {0}\n".format("Logical False"))
+            fo.write(
+                "\tLinear System Abort Not Converged = {0}\n".format("Logical False")
+            )
             fo.write("\tLinear System Solver = {0}\n".format("Direct"))
             fo.write("\tLinear System Direct Method = {0}\n".format("umfpack"))
             fo.write("\tOptimize Bandwidth = {0}\n".format("Logical True"))
@@ -1198,7 +1344,9 @@
             fo.write("\n!--- BOUNDARIES ---\n")
             for k, v in boundaries.items():
                 if k == "VP0_BOUNDARY":
-                    fo.write(f"Boundary Condition {v}\n\tName = {k}\n\tA = Real 0\nEnd\n\n")
+                    fo.write(
+                        f"Boundary Condition {v}\n\tName = {k}\n\tA = Real 0\nEnd\n\n"
+                    )
                 elif k == "MASTER_STATOR_BOUNDARY":
                     for k1, v1 in boundaries.items():
                         if k1 == "SLAVE_STATOR_BOUNDARY":
@@ -1282,13 +1430,13 @@
         # setup Elmer solver
         # ElmerSolver v8.4 must be installed and in the PATH
 
-        elmer_settings = join(project_name, "pyleecan_elmer.sif")
+        elmer_settings = os.path.join(project_name, "pyleecan_elmer.sif")
         ElmerSolver_binary = get_path_binary("ElmerSolver")
         cmd_elmersolver = [
             ElmerSolver_binary,
             elmer_settings,
         ]
-        self.get_logger().info(
+        get_logger(self).info(
             "Calling ElmerSolver: " + " ".join(map(str, cmd_elmersolver))
         )
         elmersolver = subprocess.Popen(
@@ -1296,12 +1444,12 @@
         )
         (stdout, stderr) = elmersolver.communicate()
         elmersolver.wait()
-        self.get_logger().info(stdout.decode("UTF-8"))
+        get_logger(self).info(stdout.decode("UTF-8"))
         if elmersolver.returncode != 0:
-            self.get_logger().info("ElmerSolver [Error]: " + stderr.decode("UTF-8"))
+            get_logger(self).info("ElmerSolver [Error]: " + stderr.decode("UTF-8"))
             return False
         elmersolver.terminate()
-        self.get_logger().info("ElmerSolver call complete!")
+        get_logger(self).info("ElmerSolver call complete!")
 
         self.get_meshsolution(output)
 
@@ -1312,8 +1460,8 @@
         L1 = output.simu.machine.stator.comp_length()
         save_path = self.get_path_save(output)
 
-        scalars_file = join(elmermesh_folder, "scalars.dat")
-        ecp, mfe, agt, iv, im, tq = loadtxt(
+        scalars_file = os.path.join(elmermesh_folder, "scalars.dat")
+        ecp, mfe, agt, iv, im, tq = np.loadtxt(
             scalars_file, unpack=True, usecols=(0, 1, 2, 3, 4, 5)
         )
         # ecp: eddy current power
@@ -1332,14 +1480,14 @@
             and output.simu.machine.stator.winding is not None
         ):
             qs = output.simu.machine.stator.winding.qs  # Winding phase number
-            Phi_wind_stator = zeros((Nt, qs))
+            Phi_wind_stator = np.zeros((Nt, qs))
         else:
             Phi_wind_stator = None
 
         # Initialize results matrix
-        Br = zeros((Nt, Na))
-        Bt = zeros((Nt, Na))
-        Bz = zeros((Nt, Na))
+        Br = np.zeros((Nt, Na))
+        Bt = np.zeros((Nt, Na))
+        Bz = np.zeros((Nt, Na))
         Tem = tq * sym * L1
 
         # Phi_wind_stator = zeros((Nt, qs))
@@ -1347,7 +1495,7 @@
         # compute the data for each time step
         # TODO Other than FEMM, in Elmer I think it's possible to compute
         #      all time steps at once
-        self.get_logger().debug("Solving Simulation")
+        get_logger(self).debug("Solving Simulation")
 
         # run the computation
         if self.nb_worker > 1:

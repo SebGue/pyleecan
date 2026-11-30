@@ -1,21 +1,19 @@
-# -*- coding: utf-8 -*-
-
 from logging import getLogger
 from os.path import basename, dirname, isfile, join
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 
-from ....Classes.ConvertMC import ConvertMC
-from ....Classes.Machine import Machine
-from ....definitions import config_dict
-from ....Functions.GUI.log_error import log_error
-from ....Functions.load import load, load_machine_materials
-from ....GUI.Dialog.DMachineSetup import mach_index, mach_list
-from ....GUI.Dialog.DMachineSetup.SPreview.SPreview import SPreview
-from ....GUI.Dialog.DMachineSetup.SSimu.SSimu import SSimu
-from ....GUI.Dialog.DMachineSetup.Ui_DMachineSetup import Ui_DMachineSetup
-from ....loggers import GUI_LOG_NAME
+from pyleecan.converter.convert_mc import ConvertMC
+from pyleecan.machine.machine import Machine
+from pyleecan.definitions import config_dict
+from pyleecan.gui.tools.log_error import log_error
+from pyleecan._core.io.load import load, load_machine_materials
+from pyleecan.gui.dialog.d_machine_setup import mach_index, mach_list
+from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
+from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
+from pyleecan.gui.dialog.d_machine_setup.ui_d_machine_setup import Ui_DMachineSetup
+from pyleecan.loggers import GUI_LOG_NAME
 
 # Flag for set the enable property of w_nav (List_Widget)
 DISABLE_ITEM = Qt.NoItemFlags

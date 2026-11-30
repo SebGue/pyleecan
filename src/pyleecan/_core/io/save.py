@@ -1,14 +1,16 @@
-# -*- coding: utf-8 -*-
-from .Save.save_json import save_json
-from .Save.save_hdf5 import save_hdf5
-from .Save.save_pkl import save_pkl
+from pyleecan._core.errors import FormatError
+from pyleecan._core.io.save_hdf5 import save_hdf5
+from pyleecan._core.io.save_json import save_json
+from pyleecan._core.io.save_pkl import save_pkl
 
 
-class FormatError(Exception):
-    pass
-
-
-def save(self, save_path="", is_folder=False, type_handle_old=2, type_compression=0):
+def save(
+    self,
+    save_path: str = "",
+    is_folder: bool = False,
+    type_handle_old: int = 2,
+    type_compression: int = 0,
+) -> None:
     """Save the object to the save_path
 
     Parameters

@@ -1,18 +1,16 @@
-# -*- coding: utf-8 -*-
-
 import PySide6.QtCore
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from ......Classes.SlotCirc import SlotCirc
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.SMSlot.WSlotCirc.Gen_WSlotCirc import Gen_WSlotCirc
-from ......Methods.Slot.Slot import SlotCheckError
+from pyleecan.slot.slot_circ import SlotCirc
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.gen_w_slot_circ import Gen_WSlotCirc
+from pyleecan._core.errors import SlotCheckError
 
 translate = PySide6.QtCore.QCoreApplication.translate
-from ......GUI.Resources import pixmap_dict
+from pyleecan.gui.resources import pixmap_dict
 
 
 class WSlotCirc(Gen_WSlotCirc, QWidget):
@@ -166,7 +164,7 @@ class WSlotCirc(Gen_WSlotCirc, QWidget):
 
         # Constraints
         try:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
         except SlotCheckError as error:
             return str(error)
 

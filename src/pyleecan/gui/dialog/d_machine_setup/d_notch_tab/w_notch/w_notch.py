@@ -4,15 +4,15 @@ from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
 
-from ......Classes.LamSlot import LamSlot
-from ......Functions.Plot.set_plot_gui_icon import set_plot_gui_icon
-from ......GUI.Dialog.DMachineSetup.DNotchTab.WNotch.Ui_WNotch import Ui_WNotch
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11 import PMSlot11
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19 import PMSlot19
-from ......GUI.Dialog.DMachineSetup.SMSlot.WSlotCirc.WSlotCirc import WSlotCirc
-from ......GUI.Dialog.DMachineSetup.SWSlot.PWSlotUD.PWSlotUD import PWSlotUD
-from ......loggers import GUI_LOG_NAME
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch.ui_w_notch import Ui_WNotch
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSlot19
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import WSlotCirc
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.pw_slot_ud import PWSlotUD
+from pyleecan.loggers import GUI_LOG_NAME
 
 
 class WNotch(Ui_WNotch, QWidget):
@@ -101,7 +101,8 @@ class WNotch(Ui_WNotch, QWidget):
         self.si_Zn.setValue(self.lam_notch.slot.Zs)
 
         # Regenerate the pages with the new values
-        self.w_notch.setParent(None)
+        self.w_notch.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_notch.deleteLater()
         self.w_notch = self.wid_list[self.c_notch_type.currentIndex()](
             lamination=self.lam_notch,
             notch_obj=self.obj.notch[index],
@@ -191,7 +192,8 @@ class WNotch(Ui_WNotch, QWidget):
         self.obj.notch[self.index].notch_shape = self.lam_notch.slot
 
         # Update the GUI
-        self.w_notch.setParent(None)
+        self.w_notch.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_notch.deleteLater()
         self.w_notch = self.wid_list[c_index](
             lamination=self.lam_notch,
             notch_obj=self.obj.notch[self.index],

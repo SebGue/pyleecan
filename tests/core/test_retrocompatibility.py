@@ -6,14 +6,9 @@ from os.path import isfile, join
 import pytest
 from numpy import array_equal
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Load.retrocompatibility import (
-    convert_init_dict,
-    is_before_version,
-    convert_Wmag_Hmag,
-    is_Wmag_Hmag,
-)
-from Tests import TEST_DATA_DIR
+from pyleecan._core.io.load import load
+from pyleecan._core.io.retrocompatibility import convert_init_dict, is_before_version, convert_Wmag_Hmag, is_Wmag_Hmag
+from tests._test_paths import TEST_DATA_DIR
 
 
 def test_legacy_loading_keeps_normalization_class_names():
@@ -31,15 +26,15 @@ OPM_list.append(  # VarParam of VarLoadCurrent (OP Id/Iq)
     {
         "ref": join(
             TEST_DATA_DIR,
-            "Retrocompatibility",
-            "OP_matrix",
+            "retrocompatibility",
+            "op_matrix",
             "new",
             "test_multi_multi.json",
         ),
         "old": join(
             TEST_DATA_DIR,
-            "Retrocompatibility",
-            "OP_matrix",
+            "retrocompatibility",
+            "op_matrix",
             "old",
             "test_multi_multi.json",
         ),
@@ -48,10 +43,10 @@ OPM_list.append(  # VarParam of VarLoadCurrent (OP Id/Iq)
 OPM_list.append(  # VarLoadCurrent (I0/Phi0/Tem)
     {
         "ref": join(
-            TEST_DATA_DIR, "Retrocompatibility", "OP_matrix", "new", "test_varload.json"
+            TEST_DATA_DIR, "retrocompatibility", "op_matrix", "new", "test_varload.json"
         ),
         "old": join(
-            TEST_DATA_DIR, "Retrocompatibility", "OP_matrix", "old", "test_varload.json"
+            TEST_DATA_DIR, "retrocompatibility", "op_matrix", "old", "test_varload.json"
         ),
     }
 )
@@ -60,8 +55,8 @@ OPM_list.append(  # VarLoadCurrent (I0/Phi0/Tem)
 hole_list = list()
 hole_list.append(  # WindingCW1L
     {
-        "ref": join(DATA_DIR, "Machine", "BMW_i3.json"),
-        "old": join(TEST_DATA_DIR, "Retrocompatibility", "Label", "BMW_i3.json"),
+        "ref": join(DATA_DIR, "machine", "BMW_i3.json"),
+        "old": join(TEST_DATA_DIR, "retrocompatibility", "label", "BMW_i3.json"),
     }
 )
 
@@ -70,10 +65,10 @@ varparam_list = list()
 varparam_list.append(
     {
         "ref": join(
-            TEST_DATA_DIR, "Retrocompatibility", "VarParam", "VarParam_ref.json"
+            TEST_DATA_DIR, "retrocompatibility", "var_param", "VarParam_ref.json"
         ),
         "old": join(
-            TEST_DATA_DIR, "Retrocompatibility", "VarParam", "VarParam_old.json"
+            TEST_DATA_DIR, "retrocompatibility", "var_param", "VarParam_old.json"
         ),
     }
 )
@@ -84,14 +79,14 @@ opti_list.append(
     {
         "ref": join(
             TEST_DATA_DIR,
-            "Retrocompatibility",
-            "Optimisation",
+            "retrocompatibility",
+            "optimisation",
             "OptiConstraint_and_OptiDesignVar_ref.json",
         ),
         "old": join(
             TEST_DATA_DIR,
-            "Retrocompatibility",
-            "Optimisation",
+            "retrocompatibility",
+            "optimisation",
             "OptiConstraint_and_OptiDesignVar_old.json",
         ),
     }
@@ -101,39 +96,39 @@ opti_list.append(
 wind_list = list()
 # wind_list.append(  # WindingSC + WindingDW2L
 #     {
-#         "ref": join(DATA_DIR, "Machine", "SCIM_001.json"),
-#         "old": join(TEST_DATA_DIR, "Retrocompatibility", "Winding", "SCIM_001.json"),
+#         "ref": join(DATA_DIR, "machine", "SCIM_001.json"),
+#         "old": join(TEST_DATA_DIR, "retrocompatibility", "winding", "SCIM_001.json"),
 #     }
 # )
 wind_list.append(  # WindingCW1L
     {
-        "ref": join(DATA_DIR, "Machine", "SPMSM_002.json"),
-        "old": join(TEST_DATA_DIR, "Retrocompatibility", "Winding", "SPMSM_002.json"),
+        "ref": join(DATA_DIR, "machine", "SPMSM_002.json"),
+        "old": join(TEST_DATA_DIR, "retrocompatibility", "winding", "SPMSM_002.json"),
     }
 )
 wind_list.append(  # WindingCW2LT
     {
-        "ref": join(DATA_DIR, "Machine", "SPMSM_015.json"),
-        "old": join(TEST_DATA_DIR, "Retrocompatibility", "Winding", "SPMSM_015.json"),
+        "ref": join(DATA_DIR, "machine", "SPMSM_015.json"),
+        "old": join(TEST_DATA_DIR, "retrocompatibility", "winding", "SPMSM_015.json"),
     }
 )
 wind_list.append(  # WindingUD
     {
-        "ref": join(DATA_DIR, "Machine", "SPMSM_020.json"),
-        "old": join(TEST_DATA_DIR, "Retrocompatibility", "Winding", "SPMSM_020.json"),
+        "ref": join(DATA_DIR, "machine", "SPMSM_020.json"),
+        "old": join(TEST_DATA_DIR, "retrocompatibility", "winding", "SPMSM_020.json"),
     }
 )
 # wind_list.append(  # WindingSC + WindingDW2L
 #     {
-#         "ref": join(DATA_DIR, "Machine", "Tesla_S.json"),
-#         "old": join(TEST_DATA_DIR, "Retrocompatibility", "Winding", "Tesla_S.json"),
+#         "ref": join(DATA_DIR, "machine", "Tesla_S.json"),
+#         "old": join(TEST_DATA_DIR, "retrocompatibility", "winding", "Tesla_S.json"),
 #     }
 # )
 wind_list.append(  # WindingDW1L
     {
-        "ref": join(DATA_DIR, "Machine", "Toyota_Prius.json"),
+        "ref": join(DATA_DIR, "machine", "Toyota_Prius.json"),
         "old": join(
-            TEST_DATA_DIR, "Retrocompatibility", "Winding", "Toyota_Prius.json"
+            TEST_DATA_DIR, "retrocompatibility", "winding", "Toyota_Prius.json"
         ),
     }
 )
@@ -141,9 +136,9 @@ wind_list.append(  # WindingDW1L
 Hmag_Wmag_list = list()
 Hmag_Wmag_list.append(  # WindingCW1L
     {
-        "ref": join(DATA_DIR, "Machine", "Benchmark.json"),
+        "ref": join(DATA_DIR, "machine", "Benchmark.json"),
         "old": join(
-            TEST_DATA_DIR, "Retrocompatibility", "WmagHmag", "Benchmark_old.json"
+            TEST_DATA_DIR, "retrocompatibility", "wmag_hmag", "Benchmark_old.json"
         ),
     }
 )
@@ -154,8 +149,8 @@ def test_save_OPM_None_retro():
     simu = load(
         join(
             TEST_DATA_DIR,
-            "Retrocompatibility",
-            "OP_matrix",
+            "retrocompatibility",
+            "op_matrix",
             "test_OPM_None.json",
         ),
     )
@@ -219,11 +214,11 @@ def test_save_load_wind_retro(file_dict):
     assert ref.stator.winding.qs == old.stator.winding.qs, msg
     assert ref.stator.winding.Ntcoil == old.stator.winding.Ntcoil, msg
     assert array_equal(
-        ref.stator.winding.get_connection_mat(),
-        -1 * old.stator.winding.get_connection_mat(),
+        ref.stator.winding.get_connection_mat(lam=ref.stator),
+        -1 * old.stator.winding.get_connection_mat(lam=old.stator),
     ) or array_equal(
-        ref.stator.winding.get_connection_mat(),
-        old.stator.winding.get_connection_mat(),
+        ref.stator.winding.get_connection_mat(lam=ref.stator),
+        old.stator.winding.get_connection_mat(lam=old.stator),
     ), msg
 
 
@@ -248,8 +243,8 @@ def test_load_opti(file_dict):
     for ii in range(len(old.problem.constraint)):
         if hasattr(old.problem.constraint[ii], "keeper"):
             assert (
-                old.problem.constraint[ii]._keeper_str
-                == ref.problem.constraint[ii]._keeper_str
+                old.problem.constraint[ii].as_dict()["keeper"]
+                == ref.problem.constraint[ii].as_dict()["keeper"]
             )
         else:
             assert False, msg

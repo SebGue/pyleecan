@@ -1,6 +1,3 @@
-# -*- coding: utf-8 -*-
-
-
 class ObjectItem:
     """TreeEditModel item class."""
 

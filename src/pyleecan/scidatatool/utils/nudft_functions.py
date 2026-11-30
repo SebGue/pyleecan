@@ -2,22 +2,16 @@ from logging import getLogger
 from typing import Dict, List
 
 import numpy as np
-from numpy import all as np_all
-from numpy import allclose, exp, linspace
-from numpy import nanmax as np_max
-from numpy import mean
-from numpy import nanmin as np_min
-from numpy import moveaxis, ndarray, outer, pi, tensordot, where
 
 
-def matrice_D(t: ndarray, f: ndarray) -> ndarray:
+def matrice_D(t: np.ndarray, f: np.ndarray) -> np.ndarray:
     """
     Construct discrete Fourier transform matrix
     """
-    return exp(-1j * outer(f * 2 * pi, t))
+    return np.exp(-1j * np.outer(f * 2 * np.pi, t))
 
 
-def nudftn(a: ndarray, axes_dict: Dict[int, List[ndarray]]) -> ndarray:
+def nudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray:
     """
     Compute the non uniform discrete Fourier Transform
 
@@ -43,10 +37,10 @@ def nudftn(a: ndarray, axes_dict: Dict[int, List[ndarray]]) -> ndarray:
             # Check aliasing with criteria frequency < 1/2*mean(spacestep)
             # Other criteria may be used with min instead of mean : max(f)>(1/(2*min(space)))
             space = s[1:] - s[:-1]
-            if np_max(f) > (1 / (2 * mean(space))):
+            if np.nanmax(f) > (1 / (2 * np.mean(space))):
                 # Display warning
                 print(
-                    f"The maximum frequency ({np_max(f)}) is greater than the 1/(2*mean of each timestep) ({1/(2*mean(space))}), aliasing may occur."
+                    f"The maximum frequency ({np.nanmax(f)}) is greater than the 1/(2*mean of each timestep) ({1 / (2 * np.mean(space))}), aliasing may occur."
                 )
 
             # TODO criteria to have only positive freq or approximatively 50% of negative frequencies
@@ -55,15 +49,15 @@ def nudftn(a: ndarray, axes_dict: Dict[int, List[ndarray]]) -> ndarray:
             D = matrice_D(s, f)
 
             # Operate the matrix multiplication and move axis to keep the good shaê
-            res = tensordot(D, res, ((1,), (idx_axe)))
-            res = moveaxis(res, 0, idx_axe)
+            res = np.tensordot(D, res, ((1,), (idx_axe)))
+            res = np.moveaxis(res, 0, idx_axe)
 
             # Normalize by the number of frequencies
             res /= len(s)
 
             # Check if every frequency is >=0 (rfft equivalent)
-            if np_all(f >= 0):
-                idx = where(f != 0)
+            if np.all(f >= 0):
+                idx = np.where(f != 0)
                 slice_list = tuple(
                     slice(None) if i != idx_axe else idx[0] for i in range(res.ndim)
                 )
@@ -72,13 +66,13 @@ def nudftn(a: ndarray, axes_dict: Dict[int, List[ndarray]]) -> ndarray:
     return res
 
 
-def matrice_E(t: ndarray, f: ndarray) -> ndarray:
+def matrice_E(t: np.ndarray, f: np.ndarray) -> np.ndarray:
     """Construct inverse discrete Fourier transform matrix"""
 
-    return exp(1j * outer(t, f * 2 * pi))
+    return np.exp(1j * np.outer(t, f * 2 * np.pi))
 
 
-def inudftn(a: ndarray, axes_dict: Dict[int, List[ndarray]]) -> ndarray:
+def inudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray:
     """
     Compute the non uniform discrete Fourier Transform
 
@@ -109,13 +103,13 @@ def inudftn(a: ndarray, axes_dict: Dict[int, List[ndarray]]) -> ndarray:
             E = matrice_E(s, f)
 
             # Operate the matrix multiplication and move axis to keep the good shape
-            res = tensordot(E, res, ((1,), (idx_axe)))
-            res = moveaxis(res, 0, idx_axe)
+            res = np.tensordot(E, res, ((1,), (idx_axe)))
+            res = np.moveaxis(res, 0, idx_axe)
 
     return res
 
 
-def is_uniform(vect_a, rtol=1e-05, atol=1e-8):
+def is_uniform(vect_a: np.ndarray, rtol: float = 1e-05, atol: float = 1e-8) -> bool:
     """
     Tests if the array vect_a is uniform
     Parameters
@@ -132,20 +126,20 @@ def is_uniform(vect_a, rtol=1e-05, atol=1e-8):
     boolean True if absolute(a - b) <= (atol + rtol * absolute(b))
     """
 
-    assert type(vect_a) == type(ndarray(shape=())), TypeError(
+    assert type(vect_a) == type(np.ndarray(shape=())), TypeError(
         "Time or space vector given must be a ndarray"
     )
     n = len(vect_a)
 
-    minimum = np_min(vect_a)
-    maximum = np_max(vect_a)
+    minimum = np.nanmin(vect_a)
+    maximum = np.nanmax(vect_a)
 
-    y_target = linspace(minimum, maximum, n)
+    y_target = np.linspace(minimum, maximum, n)
 
     if 0 not in y_target:
         return False
 
-    y = allclose(
+    y = np.allclose(
         vect_a,
         y_target,
         rtol=rtol,

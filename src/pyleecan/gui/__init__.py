@@ -1,13 +1,11 @@
-# -*- coding: utf-8 -*-
-
 import sys
 from logging import ERROR, INFO, basicConfig, getLogger
 from os.path import abspath, dirname, join, normpath
 
 from matplotlib import use
 
-from ..Classes.GUIOption import GUIOption
-from ..definitions import config_dict
+from pyleecan.gui_option.gui_option import GUIOption
+from pyleecan.definitions import config_dict
 
 # Set Matplotlib backend ONLY if pyplot was not loaded since it cannot be changed savely
 if "matplotlib.pyplot" not in sys.modules:

@@ -1,19 +1,15 @@
-# -*- coding: utf-8 -*-
-
 from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QDialog, QMessageBox, QWidget
 
-from ......Classes.HoleUD import HoleUD
-from ......Functions.GUI.log_error import log_error
-from ......Functions.load import load
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.DAVDuct.PVentUD.Gen_PVentUD import (
-    Gen_PVentUD,
-)
-from ......GUI.Dxf.DXF_Surf import DXF_Surf
-from ......Methods.Slot.Slot import SlotCheckError
+from pyleecan.slot.hole_ud import HoleUD
+from pyleecan.gui.tools.log_error import log_error
+from pyleecan._core.io.load import load
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud.gen_p_vent_ud import Gen_PVentUD
+from pyleecan.gui.dxf.dxf_surf import DXF_Surf
+from pyleecan._core.errors import SlotCheckError
 
 
 class PVentUD(Gen_PVentUD, QWidget):
@@ -105,7 +101,7 @@ class PVentUD(Gen_PVentUD, QWidget):
         # Use a copy to avoid changing the main object
         lam = self.lam.copy()
         try:
-            self.vent.check()
+            self.vent.check(lam=self.lam)
             lam.axial_vent = [self.vent]
         except SlotCheckError:
             # Plot only the lamination

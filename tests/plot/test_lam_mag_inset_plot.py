@@ -5,21 +5,21 @@ import pytest
 import matplotlib.pyplot as plt
 from numpy import pi
 
-from pyleecan.Classes.Frame import Frame
-from pyleecan.Classes.LamSlotMag import LamSlotMag
-from pyleecan.Classes.Lamination import Lamination
-from pyleecan.Classes.SlotM10 import SlotM10
-from pyleecan.Classes.SlotM11 import SlotM11
-from pyleecan.Classes.SlotM12 import SlotM12
-from pyleecan.Classes.SlotM13 import SlotM13
-from pyleecan.Classes.SlotM14 import SlotM14
-from pyleecan.Classes.SlotM15 import SlotM15
-from pyleecan.Classes.SlotM16 import SlotM16
-from pyleecan.Classes.Shaft import Shaft
-from pyleecan.Classes.VentilationCirc import VentilationCirc
-from pyleecan.Classes.VentilationTrap import VentilationTrap
-from pyleecan.Classes.MatMagnetics import MatMagnetics
-from Tests import save_plot_path as save_path
+from pyleecan.machine.frame import Frame
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.machine.lamination import Lamination
+from pyleecan.slot.slot_m10 import SlotM10
+from pyleecan.slot.slot_m11 import SlotM11
+from pyleecan.slot.slot_m12 import SlotM12
+from pyleecan.slot.slot_m13 import SlotM13
+from pyleecan.slot.slot_m14 import SlotM14
+from pyleecan.slot.slot_m15 import SlotM15
+from pyleecan.slot.slot_m16 import SlotM16
+from pyleecan.machine.shaft import Shaft
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.slot.ventilation_trap import VentilationTrap
+from pyleecan.material.mat_magnetics import MatMagnetics
+from tests._test_paths import save_plot_path as save_path
 
 
 class Test_Lam_Mag_inset_plot(object):

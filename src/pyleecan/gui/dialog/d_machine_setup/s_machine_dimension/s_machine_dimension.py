@@ -1,17 +1,13 @@
-# -*- coding: utf-8 -*-
-
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from .....Classes.Frame import Frame
-from .....Classes.LamSlotMag import LamSlotMag
-from .....Classes.Shaft import Shaft
-from .....GUI import gui_option
-from .....GUI.Dialog.DMachineSetup.SMachineDimension.Ui_SMachineDimension import (
-    Ui_SMachineDimension,
-)
-from .....GUI.Resources import pixmap_dict
+from pyleecan.machine.frame import Frame
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.machine.shaft import Shaft
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.ui_s_machine_dimension import Ui_SMachineDimension
+from pyleecan.gui.resources import pixmap_dict
 
 
 class SMachineDimension(Ui_SMachineDimension, QWidget):
@@ -101,7 +97,7 @@ class SMachineDimension(Ui_SMachineDimension, QWidget):
             self.lf_Wfra.setValue(machine.frame.comp_height_eq())
             if machine.frame.Lfra is not None:
                 self.lf_Lfra.setValue(machine.frame.Lfra)
-            self.w_mat_1.update(self.machine.frame, "mat_type", self.material_dict)
+            self.w_mat_1.update(self.machine.frame, "mat_type", self.material_dict, machine=self.machine)
 
         # Adapt the GUI to the topology of the machine
         self.out_Drsh.hide()  # Never show Drsh, internal parameter
@@ -152,7 +148,7 @@ class SMachineDimension(Ui_SMachineDimension, QWidget):
                 + gui_option.unit.get_m_name()
                 + "]"
             )
-            self.w_mat_0.update(self.machine.shaft, "mat_type", self.material_dict)
+            self.w_mat_0.update(self.machine.shaft, "mat_type", self.material_dict, machine=self.machine)
             if self.machine.shaft.Lshaft is None:
                 Lshaft = 0
             else:
@@ -325,7 +321,7 @@ class SMachineDimension(Ui_SMachineDimension, QWidget):
             else:
                 self.machine.frame.Rint = None
                 self.machine.frame.Rext = None
-            self.w_mat_1.update(self.machine.frame, "mat_type", self.material_dict)
+            self.w_mat_1.update(self.machine.frame, "mat_type", self.material_dict, machine=self.machine)
             self.lf_Wfra.clear()
             self.lf_Lfra.clear()
         else:
@@ -368,7 +364,7 @@ class SMachineDimension(Ui_SMachineDimension, QWidget):
             else:
                 self.out_Drsh.setText(self.tr("Drsh = "))
                 self.machine.shaft.Drsh = None
-            self.w_mat_0.update(self.machine.shaft, "mat_type", self.material_dict)
+            self.w_mat_0.update(self.machine.shaft, "mat_type", self.material_dict, machine=self.machine)
             # machine.rotor.Rint editable only if there is a shaft
             self.lf_RRint.setEnabled(True)
 

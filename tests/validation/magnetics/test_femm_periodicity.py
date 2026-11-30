@@ -3,34 +3,34 @@ from os.path import join, isdir
 from multiprocessing import cpu_count
 
 import pytest
-from Tests import save_validation_path as save_path
+from tests._test_paths import save_validation_path as save_path
 import matplotlib.pyplot as plt
 from numpy import exp, sqrt, pi, max as np_max, ones
 from numpy.testing import assert_array_almost_equal
 
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.Segment import Segment
-from pyleecan.Classes.BoreUD import BoreUD
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.VentilationCirc import VentilationCirc
-from pyleecan.Classes.VentilationPolar import VentilationPolar
-from pyleecan.Classes.SlotCirc import SlotCirc
-from pyleecan.Classes.SlotM10 import SlotM10
-from pyleecan.Classes.SlotM18 import SlotM18
-from pyleecan.Classes.SlotM18_2 import SlotM18_2
-from pyleecan.Classes.NotchEvenDist import NotchEvenDist
-from pyleecan.Classes.BoreFlower import BoreFlower
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.ForceMT import ForceMT
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.geometry.segment import Segment
+from pyleecan.machine.bore_ud import BoreUD
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.slot.ventilation_polar import VentilationPolar
+from pyleecan.slot.slot_circ import SlotCirc
+from pyleecan.slot.slot_m10 import SlotM10
+from pyleecan.slot.slot_m18 import SlotM18
+from pyleecan.slot.slot_m18_2 import SlotM18_2
+from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.force.force_mt import ForceMT
 
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
 
 from pyleecan.definitions import DATA_DIR
 
 
-# python -m pytest ./Tests/Validation/Magnetics/test_FEMM_periodicity.py
+# python -m pytest ./tests/validation/magnetics/test_femm_periodicity.py
 @pytest.mark.long_5s
 @pytest.mark.long_1m
 @pytest.mark.MagFEMM
@@ -41,7 +41,7 @@ from pyleecan.definitions import DATA_DIR
 def test_FEMM_periodicity_time_no_periodicity_a():
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
-    SPMSM_015 = load(join(DATA_DIR, "Machine", "SPMSM_015.json"))
+    SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
 
     assert SPMSM_015.comp_periodicity_spatial() == (9, False)
 
@@ -185,7 +185,7 @@ def test_FEMM_periodicity_time_no_periodicity_a():
 def test_FEMM_periodicity_time():
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
-    SPMSM_015 = load(join(DATA_DIR, "Machine", "SPMSM_015.json"))
+    SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
 
     assert SPMSM_015.comp_periodicity_spatial() == (9, False)
 
@@ -349,7 +349,7 @@ def test_FEMM_periodicity_time():
 def test_FEMM_periodicity_angle():
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
-    SPMSM_015 = load(join(DATA_DIR, "Machine", "SPMSM_015.json"))
+    SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
     # Add ventilation ducts on symmetry lines
     Hy = SPMSM_015.stator.comp_height_yoke()
     H1 = SPMSM_015.stator.comp_radius_mid_yoke() - Hy / 4
@@ -526,7 +526,7 @@ def test_Bore_sym():
     res_path = join(save_path, "test_Bore_sym")
     if not isdir(res_path):
         makedirs(res_path)
-    TP = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    TP = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     # Add Bore shape with intersect method
     TP.rotor.bore = BoreFlower(
         N=8, Rarc=TP.rotor.Rext * 0.55, alpha=pi / 8, type_merge_slot=1
@@ -587,7 +587,7 @@ def test_Bore_sym():
     # fig.savefig(join(save_path, "2_notch_full.png"))
     # fig.savefig(join(save_path, "2_notch_full.svg"), format="svg")
     fig, ax = TP2.rotor.plot(
-        sym=4, is_show_fig=False, is_clean_plot=True, edgecolor="k"
+        sym=4, is_show_fig=False, is_clean_plot=True, edgecolor="k", machine=TP2
     )
     # fig.savefig(join(save_path, "2_notch_full_rotor.png"))
     # fig.savefig(join(save_path, "2_notch_full_rotor.svg"), format="svg")
@@ -690,7 +690,7 @@ def test_Bore_sym():
 @pytest.mark.ForceMT
 def test_Ring_Magnet():
     """Check that a machine with Ring magnet can be simulated with sym"""
-    machine = load(join(DATA_DIR, "Machine", "SPMSM_001.json"))
+    machine = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
     machine.rotor.slot = SlotM18(init_dict=machine.rotor.slot.as_dict())
     simu = Simu1(name="test_FEMM_periodicity_RingMag", machine=machine)
 
@@ -780,7 +780,7 @@ def test_Ring_Magnet():
 @pytest.mark.MagFEMM
 def test_Ring_Magnet_2():
     """Check that a machine with 2 Ring magnet can be simulated with sym"""
-    machine = load(join(DATA_DIR, "Machine", "SPMSM_001.json"))
+    machine = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
     H0 = machine.rotor.slot.H0
     machine.rotor.slot = SlotM18_2(init_dict=machine.rotor.slot.as_dict())
     machine.rotor.slot.H0_bore = machine.rotor.Rext - machine.rotor.Rint - H0

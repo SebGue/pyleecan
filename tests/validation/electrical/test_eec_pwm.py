@@ -4,15 +4,15 @@ import numpy as np
 import pytest
 from numpy.testing import assert_almost_equal, assert_array_less
 
-from pyleecan.Classes.EEC_PMSM import EEC_PMSM
-from pyleecan.Classes.Electrical import Electrical
-from pyleecan.Classes.ImportGenPWM import ImportGenPWM
-from pyleecan.Classes.InputVoltage import InputVoltage
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
+from pyleecan.electrical.eec_pmsm import EEC_PMSM
+from pyleecan.electrical.electrical import Electrical
+from pyleecan.import_data.import_gen_pwm import ImportGenPWM
+from pyleecan.simulation.input_voltage import InputVoltage
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from pyleecan.Functions.SciDataTool.Plot.plot_2D import plot_2D
+from pyleecan._core.io.load import load
+from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
 
 is_show_fig = False
 
@@ -27,7 +27,7 @@ param_list = [
 def test_EEC_PWM(param_dict):
     """Validate that voltage amplitudes are consistent with modulation index"""
 
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
     simu = Simu1(name="test_EEC_PWM_" + param_dict["strategy"], machine=Toyota_Prius)
 

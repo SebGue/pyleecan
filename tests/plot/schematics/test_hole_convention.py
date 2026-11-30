@@ -6,29 +6,29 @@ import pytest
 import matplotlib.pyplot as plt
 from numpy import pi, exp
 
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.Classes.Magnet import Magnet
-from pyleecan.Classes.Arc1 import Arc1
-from pyleecan.Functions.load import load
-from pyleecan.Functions.labels import HOLEM_LAB, decode_label
-from pyleecan.Classes.HoleM51 import HoleM51
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.magnet import Magnet
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan._core.io.load import load
+from pyleecan.utils.labels import HOLEM_LAB, decode_label
+from pyleecan.slot.hole_m51 import HoleM51
 from pyleecan.definitions import DATA_DIR
-from Tests import save_plot_path as save_path
+from tests._test_paths import save_plot_path as save_path
 
 
 def test_plot_radius():
     """Plot the min/max radius of the Hole"""
     plt.close("all")
-    BMW = load(join(DATA_DIR, "Machine", "BMW_i3.json"))
+    BMW = load(join(DATA_DIR, "machine", "BMW_i3.json"))
 
     # Modification for better visualization
     BMW.rotor.hole[0].Zh = 6
     for surf in BMW.rotor.hole[0].surf_list:
         surf.translate(-5e-3)
 
-    fig, ax = BMW.rotor.plot(is_show_fig=False, edgecolor="k")
+    fig, ax = BMW.rotor.plot(is_show_fig=False, edgecolor="k", machine=BMW)
     # Top and Bottom arc
-    (Rint, Rext) = BMW.rotor.hole[0].comp_radius()
+    (Rint, Rext) = BMW.rotor.hole[0].comp_radius(lam=BMW.rotor)
     line = Arc1(
         begin=Rext * exp(1j * pi / 4),
         end=Rext * exp(1j * 3 * pi / 4),
@@ -116,7 +116,7 @@ def test_plot_magnet_id():
     fig, ax = rotor.plot(is_show_fig=False, edgecolor="k")
 
     # Adding label
-    surf_list = rotor.hole[0].build_geometry()
+    surf_list = rotor.hole[0].build_geometry(lam=rotor)
     for surf in surf_list:
         label_dict = decode_label(surf.label)
         if HOLEM_LAB in label_dict["surf_type"]:
@@ -189,8 +189,8 @@ def test_plot_hole_RTS():
     fig, ax = rotor.plot(is_show_fig=False, edgecolor="k")
 
     # Adding label
-    surf_list = rotor.hole[0].build_geometry()
-    surf_list.extend(rotor.hole[1].build_geometry())
+    surf_list = rotor.hole[0].build_geometry(lam=rotor)
+    surf_list.extend(rotor.hole[1].build_geometry(lam=rotor))
     for surf in surf_list:
         Zref = surf.point_ref * exp(1j * pi / 2)
         ax.plot(Zref.real, Zref.imag, "xr")
@@ -205,7 +205,8 @@ def test_plot_hole_RTS():
     ax.set_ylim(50e-3, 90e-3)
     # Set figure to full screen for readibility
     figManager = plt.get_current_fig_manager()
-    figManager.window.showMaximized()
+    if hasattr(figManager, "window"):  # Not with Agg
+        figManager.window.showMaximized()
     # Set rotor color to while
     ax.patches[0].set_facecolor((1, 1, 1, 1))
     ax.set_axis_off()

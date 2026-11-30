@@ -9,8 +9,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ..... import gui_option
-from .....Dialog.DMatLib.WMatSelect.WMatSelectV import WMatSelectV
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select_v import WMatSelectV
 
 
 class WWSlotMag(QGroupBox):
@@ -55,13 +55,14 @@ class WWSlotMag(QGroupBox):
             self.set_type_magnetization
         )
 
-    def update(self, lamination, material_dict):
+    def update(self, lamination, material_dict, machine=None):
         self.lamination = lamination
         self.material_dict = material_dict
+        self.machine = machine
 
         self.w_mat.setText("Magnet Material")
         self.w_mat.def_mat = "MagnetPrius"
-        self.w_mat.update(lamination.magnet, "mat_type", self.material_dict)
+        self.w_mat.update(lamination.magnet, "mat_type", self.material_dict, machine=self.machine)
 
         if lamination.magnet.type_magnetization is None:
             lamination.magnet.type_magnetization = 0

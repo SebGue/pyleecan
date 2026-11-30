@@ -1,22 +1,22 @@
-# -*- coding: utf-8 -*-
-"""File generated according to SWSlot/gen_list.json
-WARNING! All changes made in this file will be lost!
+"""Limits and help texts of the widgets of gen_list.json.
+
+Edited by hand, until the widgets read ClassInfo (Phase 2 Step 6).
 """
-from pyleecan.GUI.Dialog.DMachineSetup.SWSlot.Ui_SWSlot import Ui_SWSlot
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.ui_sw_slot import Ui_SWSlot
 
 
 class Gen_SWSlot(Ui_SWSlot):
     def setupUi(self, SWSlot):
-        """Abstract class to update the widget according to the csv doc"""
+        """Set the widget limits and help texts (class information)"""
         Ui_SWSlot.setupUi(self, SWSlot)
         # Setup of in_Zs
-        txt = self.tr("""slot number""")
+        txt = self.tr('slot number')
         self.in_Zs.setWhatsThis(txt)
         self.in_Zs.setToolTip(txt)
 
         # Setup of si_Zs
         self.si_Zs.setMinimum(0)
         self.si_Zs.setMaximum(999999)
-        txt = self.tr("""slot number""")
+        txt = self.tr('slot number')
         self.si_Zs.setWhatsThis(txt)
         self.si_Zs.setToolTip(txt)

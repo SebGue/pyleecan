@@ -3,15 +3,15 @@ from os.path import join
 import numpy as np
 import pytest
 
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.Loss import Loss
-from pyleecan.Classes.LossModelSteinmetz import LossModelSteinmetz
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.VarLoadCurrent import VarLoadCurrent
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.loss.loss import Loss
+from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 
 is_show_fig = False
 
@@ -27,7 +27,7 @@ is_show_fig = False
 def test_FEMM_Loss_Prius():
     """Test to calculate losses in Toyota_Prius for different values of input current"""
 
-    machine = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
     simu = Simu1(name="Multi simulation with varying current", machine=machine)
 
@@ -88,7 +88,7 @@ def test_FEMM_Loss_Prius():
         power_dict = {
             "total_power": out.mag.Pem_av,
             "torque": out.mag.Tem_av,
-            "current_density": out.elec.get_Jrms() / 1e6,
+            "current_density": out.elec.get_Jrms(output=out) / 1e6,
             **dict(
                 [
                     (o.name, o.get_loss_scalar(out.elec.OP.felec))

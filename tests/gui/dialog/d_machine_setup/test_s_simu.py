@@ -13,12 +13,12 @@ import numpy as np
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
-from pyleecan.GUI.Dialog.DMachineSetup.SSimu.SSimu import SSimu
-from pyleecan.Functions.load import load
+from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Classes.LossFEA import LossFEA
+from pyleecan.loss.loss_fea import LossFEA
 
-from Tests import save_gui_path as save_path
+from tests._test_paths import save_gui_path as save_path
 
 save_path = join(save_path, "Test_SSimu")
 if not isdir(save_path):
@@ -38,7 +38,7 @@ class TestSSimu(object):
 
     def setup_method(self):
         """Create widget before each test"""
-        self.machine = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+        self.machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
         self.test_config_dict = {"GUI": {}, "MAIN": {}, "PLOT": {}}
         self.widget = SSimu(
             machine=self.machine,

@@ -4,14 +4,14 @@ from os.path import join
 import numpy as np
 import pytest
 
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.LossFEA import LossFEA
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.OutLoss import OutLoss
-from pyleecan.Classes.Simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.loss.loss_fea import LossFEA
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.output.out_loss import OutLoss
+from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 
 is_show_fig = False
 
@@ -26,7 +26,7 @@ is_show_fig = False
 def test_LossFEA_SPMSM():
     """Test to calculate losses in SPMSM using LossFEA model from https://www.femm.info/wiki/SPMLoss"""
 
-    machine = load(join(DATA_DIR, "Machine", "SPMSM_18s16p_loss.json"))
+    machine = load(join(DATA_DIR, "machine", "SPMSM_18s16p_loss.json"))
 
     Ce = 0.530 / 7700
     Ch = 143 / 7700
@@ -76,7 +76,7 @@ def test_LossFEA_SPMSM():
     p = machine.get_pole_pair_number()
 
     # Check Power Dict
-    power_dict = out.loss.get_power_dict()
+    power_dict = out.loss.get_power_dict(output=out)
     exp_power_dict = {
         "stator core": np.float64(3.3278595306143064),
         "stator joule": np.float64(4.385847766901312),
@@ -105,10 +105,10 @@ def test_LossFEA_SPMSM():
     )
 
     out_time.loss = OutLoss()
-    out_time.simu.loss.run()
+    out_time.simu.loss.run(output=out_time)
 
     # Check Power Dict
-    power_dict_t = out_time.loss.get_power_dict()
+    power_dict_t = out_time.loss.get_power_dict(output=out_time)
 
     power_dict_ref = {
         "mechanical power": 62.30,
@@ -139,7 +139,7 @@ def test_LossFEA_SPMSM():
                 loss.get_group(group_names + ["stator winding"]).plot_mesh()
             else:
                 loss.get_group(group_names).plot_mesh()
-        out.loss.plot_losses()
+        out.loss.plot_losses(output=out)
 
         # plot_2D(
         #     [speed_array],

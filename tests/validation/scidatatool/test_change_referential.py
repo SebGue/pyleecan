@@ -1,10 +1,10 @@
 import numpy as np
 from numpy.testing import assert_almost_equal
 
-from pyleecan.Classes.DataLinspace import DataLinspace
-from pyleecan.Classes.DataPattern import DataPattern
-from pyleecan.Classes.DataTime import DataTime
-from pyleecan.Classes.VectorField import VectorField
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.scidatatool.data_pattern import DataPattern
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.vector_field import VectorField
 
 is_show_fig = False
 

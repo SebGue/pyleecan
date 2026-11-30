@@ -2,8 +2,8 @@
 import numpy as np
 import pytest
 
-from pyleecan.Classes.ElementMat import ElementMat
-from pyleecan.Classes.MeshMat import MeshMat
+from pyleecan.mesh.element_mat import ElementMat
+from pyleecan.mesh.mesh_mat import MeshMat
 
 
 @pytest.mark.MeshSol

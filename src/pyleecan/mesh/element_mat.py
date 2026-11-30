@@ -1,11 +1,68 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Mesh/ElementMat.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    import numpy as np
-    from typing import Union
-    from numpy.typing import ArrayLike
+from __future__ import annotations
+
+from typing import ClassVar, Optional, Union
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.logger_context import get_logger
+from pyleecan._core.pyleecan_model import NDArray
+from pyleecan.mesh.gauss_point import GaussPoint
+from pyleecan.mesh.ref_element import RefElement
+from pyleecan.mesh.scalar_product_l2 import ScalarProductL2
 
 
-    def add_element(self, node_indices: Union[ArrayLike, int], new_index: int) -> bool:
+class ElementMat(LegacyModel):
+    """Define the connectivity under matricial format containing one type of element (example: only triangles with 3 nodes).
+
+    Attributes
+    ----------
+    connectivity : ndarray or None
+        Matrix of connectivity for one element type
+        Default: None
+    nb_element : int
+        Total number of elements
+        Default: 0
+    nb_node_per_element : int
+        Define the number of node per element
+        Default: 0
+    indice : ndarray or None
+        Element indices
+        Default: None
+    ref_element : RefElement or None
+        No description provided.
+        Default: None
+    gauss_point : GaussPoint or None
+        No description provided.
+        Default: None
+    scalar_product : ScalarProductL2 or None
+        No description provided.
+        Default: ScalarProductL2()
+    """
+
+    connectivity: NDArray | None = None
+    """Matrix of connectivity for one element type"""
+    nb_element: int = 0
+    """Total number of elements"""
+    nb_node_per_element: int = 0
+    """Define the number of node per element"""
+    indice: NDArray | None = None
+    """Element indices"""
+    ref_element: RefElement | None = None
+    gauss_point: GaussPoint | None = None
+    scalar_product: ScalarProductL2 = Field(default_factory=lambda: ScalarProductL2())
+
+    _package: ClassVar[str] = "Mesh"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Mesh.ElementMat.add_element
+    def add_element(
+        self, node_indices: Union[np.typing.ArrayLike, int], new_index: int
+    ) -> bool:
         """Add a new element defined by node indices
 
         Parameters
@@ -33,7 +90,6 @@
 
         # Create/Add the new element
         if self.nb_element == 0:  # First element
-
             # Force connectivity to have shape nb_element × nb_node_per_element
             if isinstance(node_indices, int):
                 self.connectivity = np.array([[node_indices]])
@@ -48,13 +104,8 @@
         self.nb_element += 1
 
         return True
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-    from typing import Optional
-    from typing import Union
-
-
+    # Inlined from Methods.Mesh.ElementMat.get_connectivity
     def get_connectivity(
         self, element_index: Optional[int] = None
     ) -> Union[np.ndarray, None]:
@@ -88,11 +139,8 @@
             return connectivity[connectivity_index[0], :]
         else:
             return np.array([[]])
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.ElementMat.get_node2element
     def get_node2element(self, node_indice: int) -> np.ndarray:
         """Return all indices of elements containing a node.
 
@@ -124,11 +172,8 @@
             node_to_element = self.indice
 
         return node_to_element
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.ElementMat.interpolate
     def interpolate(
         self, point: np.ndarray, node_coord: np.ndarray, field: np.ndarray
     ) -> np.ndarray:
@@ -154,11 +199,8 @@
         return self.ref_element.interpolation(
             point=point, node_coord=node_coord, field=field
         )
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.ElementMat.is_exist
     def is_exist(self, connectivity: np.ndarray) -> bool:
         """Check the existence of a element defined by a connectivity (vector of points indices).
         The order of points indices does not matter.
@@ -176,7 +218,7 @@
                 True if the element already exist
         """
         if self.nb_node_per_element > 3:
-            self.get_logger().warning(
+            get_logger(self).warning(
                 "ElementMat.is_exist doesn't take into account quad node permutations."
             )
 
@@ -193,6 +235,6 @@
         _, unique_counts = np.unique(node_element, return_counts=True)
 
         # The element already exist if all its node are present in the given connectivity
-        result = np.any(unique_counts == self.nb_node_per_element)
+        result = bool(np.any(unique_counts == self.nb_node_per_element))
 
         return result

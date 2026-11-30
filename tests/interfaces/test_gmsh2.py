@@ -4,20 +4,20 @@ import json
 
 from os import makedirs
 from os.path import join, isdir
-from pyleecan.Functions.load import load
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.Output import Output
-from pyleecan.Classes.SlotM10 import SlotM10
+from pyleecan._core.io.load import load
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.output.output import Output
+from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.definitions import DATA_DIR
-from Tests import save_plot_path
-from pyleecan.Methods.Simulation.MagElmer import (
-    MagElmer_BP_dict,
-)
+from tests._test_paths import save_plot_path
+from pyleecan.magnetics.mag_elmer import MagElmer
 
 try:
-    from pyleecan.Functions.GMSH.draw_GMSH import draw_GMSH
+    from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
 except:
-    draw_GMSH = ImportError
+    gmsh_pyleecan = ImportError
+
+MagElmer_BP_dict = MagElmer._get_BP_dict()
 
 mesh_dict = {
     "Lamination_Rotor_Bore_Radius_Ext": 180,
@@ -46,11 +46,11 @@ mesh_dict = {
 @pytest.mark.SingleOP
 def test_gmsh_ipm():
     """Check generation of the 2D mesh with gmsh"""
-    if isinstance(draw_GMSH, ImportError):
+    if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 
     # Import the machine from a script
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     Toyota_Prius.stator.slot.H1 = 1e-3
     save_path = join(save_plot_path, "GMSH")
     if not isdir(save_path):
@@ -62,7 +62,7 @@ def test_gmsh_ipm():
     mySimu = Simu1(name="test_gmsh_ipm", machine=Toyota_Prius)
     myResults = Output(simu=mySimu)
 
-    gmsh_dict = draw_GMSH(
+    gmsh_dict = gmsh_pyleecan.draw_GMSH(
         output=myResults,
         sym=8,
         boundary_prop=MagElmer_BP_dict,
@@ -86,11 +86,11 @@ def test_gmsh_ipm():
 @pytest.mark.SingleOP
 def test_gmsh_spm():
     """Check generation of the 2D mesh with gmsh"""
-    if isinstance(draw_GMSH, ImportError):
+    if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 
     # Import the machine from a script
-    PMSM_A = load(join(DATA_DIR, "Machine", "SPMSM_001.json"))
+    PMSM_A = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
     PMSM_A.rotor.slot = SlotM10(W1=15e-3, H1=3e-3, H0=0.0, W0=15e-3, Zs=8)
 
     # PMSM_A.plot()
@@ -103,7 +103,7 @@ def test_gmsh_spm():
     myResults = Output(simu=mySimu)
     mesh_dict["Lamination_Rotor_Bore_Radius_Ext"] = 20
 
-    gmsh_dict = draw_GMSH(
+    gmsh_dict = gmsh_pyleecan.draw_GMSH(
         output=myResults,
         sym=4,
         boundary_prop=MagElmer_BP_dict,
@@ -127,11 +127,11 @@ def test_gmsh_spm():
 @pytest.mark.SingleOP
 def test_gmsh_benchmark():
     """Check generation of the 2D mesh with gmsh"""
-    if isinstance(draw_GMSH, ImportError):
+    if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 
     # Import the machine from a script
-    Benchmark = load(join(DATA_DIR, "Machine", "Benchmark.json"))
+    Benchmark = load(join(DATA_DIR, "machine", "Benchmark.json"))
     # Benchmark.stator.slot.H1 = 1e-3
     save_path = join(save_plot_path, "GMSH")
     if not isdir(save_path):
@@ -143,7 +143,7 @@ def test_gmsh_benchmark():
     mySimu = Simu1(name="test_gmsh_benchmark", machine=Benchmark)
     myResults = Output(simu=mySimu)
 
-    gmsh_dict = draw_GMSH(
+    gmsh_dict = gmsh_pyleecan.draw_GMSH(
         output=myResults,
         sym=1,
         boundary_prop=MagElmer_BP_dict,

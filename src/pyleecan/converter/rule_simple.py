@@ -1,4 +1,51 @@
-    def convert_to_other(self, other_dict, machine, other_unit_dict):
+# Experimental pydantic model generated from Generator/ClassesRef/Converter/RuleSimple.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
+
+from pyleecan.converter.rule import Rule
+
+if TYPE_CHECKING:
+    from pyleecan.machine.machine import Machine
+
+
+class RuleSimple(Rule):
+    """simple rules
+
+    Attributes
+    ----------
+    other_key_list : list or None
+        parameter
+        Default: None
+    P_obj_path : str or None
+        path pyleecan parameter in object machine
+        Default: None
+    scaling_to_P : float
+        conversion paramter to pyleecan
+        Default: 1
+    file_name : str or None
+        use just to debug, give name of file
+        Default: None
+    """
+
+    other_key_list: list[Any] | None = None
+    """parameter """
+    P_obj_path: str | None = None
+    """path pyleecan parameter in object machine """
+    scaling_to_P: float = 1
+    """conversion paramter to pyleecan"""
+    file_name: str | None = None
+    """use just to debug, give name of file"""
+
+    _package: ClassVar[str] = "Converter"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Converter.RuleSimple.convert_to_other
+    def convert_to_other(
+        self, other_dict: dict, machine: Machine, other_unit_dict: dict
+    ):
         """Selects value in machine and implements it in other_dict
 
         Parameters
@@ -26,7 +73,9 @@
         )
 
         return other_dict
-    def convert_to_P(self, other_dict, machine, other_unit_dict):
+
+    # Inlined from Methods.Converter.RuleSimple.convert_to_P
+    def convert_to_P(self, other_dict: dict, machine: Machine, other_unit_dict: dict):
         """Selects value in other_dict and implements it in machine
 
         Parameters

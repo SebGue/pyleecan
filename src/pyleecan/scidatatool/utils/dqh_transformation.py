@@ -1,88 +1,25 @@
+"""Functions merged from Electrical.dqh_transformation, Electrical.dqh_transformation_freq (PLAN.md Step 8)."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import numpy as np
 
-from ...Classes.Data1D import Data1D
-from ...Classes.DataDual import DataDual
-from ...Classes.DataFreq import DataFreq
-from ...Classes.DataND import DataND
-from ...Classes.DataTime import DataTime
-from ...Functions.Winding.gen_phase_list import gen_name
+from pyleecan.scidatatool.utils.set_routines import union1d_tol
+from pyleecan.utils.gen_phase_list import gen_name
+
+if TYPE_CHECKING:
+    from pyleecan.scidatatool.data_freq import DataFreq
+    from pyleecan.scidatatool.data_time import DataTime
 
 
-def n2dqh_DataTime(data_n, is_dqh_rms=True, phase_dir=None):
-    """n phases to dqh equivalent coordinate transformation of DataTime object
-
-    Parameters
-    ----------
-    data_n : DataTime
-        data object containing values over time and phase axes
-    is_dqh_rms : boolean
-        True to return dq currents in rms value (Pyleecan convention), False to return peak values
-    phase_dir: int
-        direction of phase distribution: +/-1 (-1 clockwise) to enforce
-
-    Returns
-    -------
-    data_dqh : DataTime
-        data object transformed in dqh frame
-
-    """
-
-    if phase_dir is None:
-        # Check if input data object is compliant with dqh transformation
-        # and get phase_dir from data object
-        phase_dir = get_phase_dir_DataTime(data_n)
-    else:
-        # Only check if input data object is compliant with dqh transformation
-        _check_data(data_n)
-
-    if "angle_elec" not in data_n.axes[0].normalizations:
-        raise Exception("Time axis should contain angle_elec normalization")
-
-    # Get values for one time period converted in electrical angle and for all phases
-    angle_elec = data_n.axes[0].get_values(
-        normalization="angle_elec", is_oneperiod=True
-    )
-    data_n_val = data_n.get_along("time[oneperiod]", "phase", is_squeeze=False)[
-        data_n.symbol
-    ]
-
-    # Convert values to dqh frame
-    data_dqh_val = n2dqh(data_n_val, angle_elec, is_dqh_rms, phase_dir)
-
-    # Get time axis on one period
-    per_t, is_aper_t = data_n.axes[0].get_periodicity()
-    per_t = int(per_t / 2) if is_aper_t else per_t
-    Time = data_n.axes[0].get_axis_periodic(per_t, is_aper=False)
-
-    # Create DQH axis
-    axis_dq = Data1D(
-        name="phase",
-        unit="",
-        values=["direct", "quadrature", "homopolar"],
-        is_components=True,
-    )
-
-    # Get normalizations
-    normalizations = dict()
-    if data_n.normalizations is not None and len(data_n.normalizations) > 0:
-        for key, val in data_n.normalizations.items():
-            normalizations[key] = val.copy()
-
-    # Create DataTime object in dqh frame
-    data_dqh = DataTime(
-        name=data_n.name + " in DQH frame",
-        unit=data_n.unit,
-        symbol=data_n.symbol,
-        values=data_dqh_val,
-        axes=[Time, axis_dq],
-        normalizations=normalizations,
-        is_real=data_n.is_real,
-    )
-
-    return data_dqh
-
-
-def n2dqh(Z_n, angle_elec, is_dqh_rms=True, phase_dir=None):
+def n2dqh(
+    Z_n: np.ndarray,
+    angle_elec: np.ndarray,
+    is_dqh_rms: bool = True,
+    phase_dir: int | None = None,
+) -> np.ndarray:
     """n phases to dqh equivalent coordinate transformation
 
     Parameters
@@ -103,8 +40,10 @@ def n2dqh(Z_n, angle_elec, is_dqh_rms=True, phase_dir=None):
     """
 
     if phase_dir is None:
-        # Get phase_dir from Z_n
-        phase_dir = get_phase_dir(Z_n)
+        raise ValueError(
+            "n2dqh needs phase_dir: the current direction is not known from "
+            "the values (DataTime.n2dqh computes phase_dir)"
+        )
 
     Z_dqh = abc2dqh(n2abc(Z_n, phase_dir), angle_elec)
 
@@ -115,7 +54,7 @@ def n2dqh(Z_n, angle_elec, is_dqh_rms=True, phase_dir=None):
     return Z_dqh
 
 
-def n2abc(Z_n, phase_dir=None):
+def n2abc(Z_n: np.ndarray, phase_dir: int | None = None) -> np.ndarray:
     """n phase to 3 phases equivalent coordinate transformation, i.e. Clarke transformation
 
     Parameters
@@ -141,7 +80,7 @@ def n2abc(Z_n, phase_dir=None):
     return Z_abc
 
 
-def abc2dqh(Z_abc, angle_elec):
+def abc2dqh(Z_abc: np.ndarray, angle_elec: np.ndarray) -> np.ndarray:
     """alpha-beta-gamma to dqh coordinate transformation
 
     Parameters
@@ -176,77 +115,13 @@ def abc2dqh(Z_abc, angle_elec):
     return Z_dqh
 
 
-def dqh2n_DataTime(data_dqh, n, is_n_rms=False, phase_dir=None):
-    """dqh to n phase coordinate transformation of DataTime object
-
-    Parameters
-    ----------
-    data_dqh : DataTime
-        data object containing values over time in dqh frame
-    n: int
-        number of phases
-    is_n_rms : boolean
-        True to return n currents in rms value, False to return peak values (Pyleecan convention)
-    phase_dir: int
-        direction of phase distribution: +/-1 (-1 clockwise) to enforce
-
-    Returns
-    -------
-    data_n : DataTime
-        data object containing values over time and phase axes
-    """
-
-    # Check if input data object is compliant with dqh transformation
-    _check_data(data_dqh)
-
-    if "angle_elec" not in data_dqh.axes[0].normalizations:
-        raise Exception("Time axis should contain angle_elec normalization")
-
-    # Get values for one time period converted in electrical angle and for all phases
-    angle_elec = data_dqh.axes[0].get_values(
-        normalization="angle_elec", is_oneperiod=True
-    )
-    data_dqh_val = data_dqh.get_along("time[oneperiod]", "phase", is_squeeze=False)[
-        data_dqh.symbol
-    ]
-
-    # Convert values to dqh frame
-    data_n_val = dqh2n(data_dqh_val, angle_elec, n, is_n_rms, phase_dir)
-
-    # Get time axis on one period
-    per_t, is_aper_t = data_dqh.axes[0].get_periodicity()
-    per_t = int(per_t / 2) if is_aper_t else per_t
-    Time = data_dqh.axes[0].get_axis_periodic(per_t, is_aper=False)
-
-    # Create DQH axis
-    Phase = Data1D(
-        name="phase",
-        unit="",
-        values=np.array(gen_name(n)),
-        is_components=True,
-    )
-
-    # Get normalizations
-    normalizations = dict()
-    if data_dqh.normalizations is not None and len(data_dqh.normalizations) > 0:
-        for key, val in data_dqh.normalizations.items():
-            normalizations[key] = val.copy()
-
-    # Create DataTime object in dqh frame
-    data_n = DataTime(
-        name=data_dqh.name.replace(" in DQH frame", ""),
-        unit=data_dqh.unit,
-        symbol=data_dqh.symbol,
-        values=data_n_val,
-        axes=[Time, Phase],
-        normalizations=normalizations,
-        is_real=data_dqh.is_real,
-    )
-
-    return data_n
-
-
-def dqh2n(Z_dqh, angle_elec, n, is_n_rms=False, phase_dir=None):
+def dqh2n(
+    Z_dqh: np.ndarray,
+    angle_elec: np.ndarray,
+    n: int,
+    is_n_rms: bool = False,
+    phase_dir: int | None = None,
+) -> np.ndarray:
     """dqh to n phase coordinate transformation
 
     Parameters
@@ -277,7 +152,7 @@ def dqh2n(Z_dqh, angle_elec, n, is_n_rms=False, phase_dir=None):
     return Z_n
 
 
-def abc2n(Z_abc, n=3, phase_dir=None):
+def abc2n(Z_abc: np.ndarray, n: int = 3, phase_dir: int | None = None) -> np.ndarray:
     """3 phase equivalent to n phase coordinate transformation, i.e. Clarke transformation
 
     Parameters
@@ -304,7 +179,7 @@ def abc2n(Z_abc, n=3, phase_dir=None):
     return Z_n
 
 
-def dqh2abc(Z_dqh, angle_elec):
+def dqh2abc(Z_dqh: np.ndarray, angle_elec: np.ndarray) -> np.ndarray:
     """dqh to alpha-beta-gamma coordinate transformation
 
     Parameters
@@ -336,7 +211,9 @@ def dqh2abc(Z_dqh, angle_elec):
     return Z_abc
 
 
-def comp_Clarke_transform(n, is_inv=False, phase_dir=None):
+def comp_Clarke_transform(
+    n: int, is_inv: bool = False, phase_dir: int | None = None
+) -> np.ndarray:
     """Compute Clarke transformation for given number of phases and rotating direction of phases
 
     Parameters
@@ -370,7 +247,7 @@ def comp_Clarke_transform(n, is_inv=False, phase_dir=None):
     return mat
 
 
-def get_phase_dir_DataTime(data_n):
+def get_phase_dir_DataTime(data_n: DataTime) -> int:
     """Get the phase rotating direction of input n-phase DataTime object
 
     Parameters
@@ -384,9 +261,6 @@ def get_phase_dir_DataTime(data_n):
         rotating direction of phases +/-1
     """
 
-    # Check if input data object is compliant with dqh transformation
-    _check_data(data_n)
-
     # Extract values from DataTime
     Z_n = data_n.get_along("time[oneperiod]", "phase")[data_n.symbol]
 
@@ -399,7 +273,7 @@ def get_phase_dir_DataTime(data_n):
     return phase_dir
 
 
-def get_phase_dir(Z_n, current_dir):
+def get_phase_dir(Z_n: np.ndarray, current_dir: int) -> int:
     """Get the phase rotating direction of input n-phase quantity by looking at phase of maximum component
 
     Parameters
@@ -415,10 +289,6 @@ def get_phase_dir(Z_n, current_dir):
         rotating direction of phases +/-1
     """
 
-    from ...Functions.Electrical.dqh_transformation_freq import (
-        get_phase_dir as get_phase_dir_freq,
-    )
-
     # Get number of time steps
     N = Z_n.shape[0]
 
@@ -431,171 +301,14 @@ def get_phase_dir(Z_n, current_dir):
     return phase_dir
 
 
-def _check_data(data, is_freq=False):
-    """Check if input Data object is compliant with dqh transformation
-
-    Parameters
-    ----------
-    data : Data
-        data object to check
-
-    """
-
-    if not isinstance(data, (DataTime, DataFreq, DataDual, DataND)):
-        raise Exception(
-            "Input object should be a DataTime, DataFreq or DataDual object"
-        )
-
-    elif isinstance(data, DataTime):
-        _check_DataTime(data)
-
-    elif isinstance(data, DataFreq):
-        _check_DataFreq(data)
-
-    elif isinstance(data, DataDual):
-        if is_freq:
-            data.axes = data.axes_df
-            data.values = data.values_df
-            _check_DataFreq(data)
-
-        else:
-            data.axes = data.axes_dt
-            data.values = data.values_dt
-            _check_DataTime(data)
-
-    elif isinstance(data, DataND):
-        try:
-            _check_DataTime(data)
-        except Exception:
-            _check_DataFreq(data)
-
-
-def _check_DataTime(data):
-    """Check if input DataTime object is compliant with dqh transformation
-
-    Parameters
-    ----------
-    data : DataTime
-        DataTimes object to check
-
-    """
-    if len(data.axes) != 2:
-        raise Exception("DataTime object should contain two axes: time and phase")
-    if data.axes[0].name != "time":
-        raise Exception("DataTime object should contain time as first axis")
-    if data.axes[1].name != "phase":
-        raise Exception("DataTime object should contain phase as second axis")
-
-
-def _check_DataFreq(data):
-    """Check if input DataFreq object is compliant with dqh transformation
-
-    Parameters
-    ----------
-    data : DataFreq
-        DataFreq object to check
-
-    """
-    if len(data.axes) != 2:
-        raise Exception("DataFreq object should contain two axes: freqs and phase")
-    if data.axes[0].name != "freqs":
-        raise Exception("DataFreq object should contain freqs as first axis")
-    if data.axes[1].name != "phase":
-        raise Exception("DataFreq object should contain phase as second axis")
-import numpy as np
-
-from ...Classes.Data1D import Data1D
-from ...Classes.DataFreq import DataFreq
-from ...Functions.Electrical.dqh_transformation import (
-    _check_data,
-    abc2n,
-    n2abc,
-)
-from ...Functions.SciDataTool.set_routines import union1d_tol
-from ...Functions.Winding.gen_phase_list import gen_name
-
-
-def n2dqh_DataFreq(data_n, current_dir, felec, is_dqh_rms=True, phase_dir=None):
-    """n phases to dqh equivalent coordinate transformation of DataFreq/DataTime object
-
-    Parameters
-    ----------
-    data_n : DataFreq/DataTime
-        data object containing values over freqs and phase axes
-    is_dqh_rms : boolean
-        True to return dq currents in rms value (Pyleecan convention), False to return peak values
-    phase_dir: int
-        direction of phase distribution: +/-1 (-1 clockwise) to enforce
-    current_dir: int
-        direction of current waveform: +/-1 (-1 clockwise) to enforce
-    felec: float
-        fundamental electrical frequency [Hz]
-
-    Returns
-    -------
-    data_dqh : DataFreq
-        data object transformed in dqh frame
-
-    """
-
-    if phase_dir is None:
-        # Check if input data object is compliant with dqh transformation
-        # and get phase_dir from data object
-        phase_dir = get_phase_dir_DataFreq(data_n)
-    else:
-        # Only check if input data object is compliant with dqh transformation
-        _check_data(data_n, is_freq=True)
-
-    # Get values for one time period converted in electrical angle and for all phases
-    result_n = data_n.get_along("freqs", "phase", is_squeeze=False)
-
-    # Convert values to dqh frame
-    Z_dqh, freqs_dqh = n2dqh(
-        Z_n=result_n[data_n.symbol],
-        freqs=result_n["freqs"],
-        phase_dir=phase_dir,
-        current_dir=current_dir,
-        felec=felec,
-        is_dqh_rms=is_dqh_rms,
-    )
-
-    # Create frequency axis
-    norm_freq = dict()
-    ax_freq = data_n.axes[0]
-    if ax_freq.normalizations is not None and len(ax_freq.normalizations) > 0:
-        for key, val in ax_freq.normalizations.items():
-            norm_freq[key] = val.copy()
-    Freqs = Data1D(name="freqs", unit="Hz", values=freqs_dqh, normalizations=norm_freq)
-
-    # Create DQH axis
-    axis_dq = Data1D(
-        name="phase",
-        unit="",
-        values=["direct", "quadrature", "homopolar"],
-        is_components=True,
-    )
-
-    # Get normalizations
-    normalizations = dict()
-    if data_n.normalizations is not None and len(data_n.normalizations) > 0:
-        for key, val in data_n.normalizations.items():
-            normalizations[key] = val.copy()
-
-    # Create DataFreq object in dqh frame
-    data_dqh = DataFreq(
-        name=data_n.name + " in DQH frame",
-        unit=data_n.unit,
-        symbol=data_n.symbol,
-        values=Z_dqh,
-        axes=[Freqs, axis_dq],
-        normalizations=normalizations,
-        is_real=data_n.is_real,
-    )
-
-    return data_dqh
-
-
-def n2dqh(Z_n, freqs, phase_dir, current_dir, felec, is_dqh_rms=True):
+def n2dqh_freq(
+    Z_n: np.ndarray,
+    freqs: np.ndarray,
+    phase_dir: int,
+    current_dir: int,
+    felec: float,
+    is_dqh_rms: bool = True,
+) -> tuple[np.ndarray, np.ndarray]:
     """n phases to dqh equivalent coordinate transformation
 
     Parameters
@@ -621,7 +334,7 @@ def n2dqh(Z_n, freqs, phase_dir, current_dir, felec, is_dqh_rms=True):
         frequency array in dqh frame [Hz]
     """
 
-    Z_dqh, freqs_dqh = abc2dqh(n2abc(Z_n, phase_dir), freqs, current_dir, felec)
+    Z_dqh, freqs_dqh = abc2dqh_freq(n2abc(Z_n, phase_dir), freqs, current_dir, felec)
 
     if is_dqh_rms:
         # Divide by sqrt(2) to go from (Id_peak, Iq_peak) to (Id_rms, Iq_rms)
@@ -630,7 +343,9 @@ def n2dqh(Z_n, freqs, phase_dir, current_dir, felec, is_dqh_rms=True):
     return Z_dqh, freqs_dqh
 
 
-def abc2dqh(Z_abc, freqs, current_dir, felec):
+def abc2dqh_freq(
+    Z_abc: np.ndarray, freqs: np.ndarray, current_dir: int, felec: float
+) -> tuple[np.ndarray, np.ndarray]:
     """alpha-beta-gamma to dqh coordinate transformation
 
     Parameters
@@ -653,6 +368,9 @@ def abc2dqh(Z_abc, freqs, current_dir, felec):
     """
 
     # Create Frequency axes
+    from pyleecan.scidatatool.data_1d import Data1D
+    from pyleecan.scidatatool.data_freq import DataFreq
+
     Freqs = Data1D(name="freqs", unit="Hz", values=freqs)
     Freqs0 = Data1D(name="freqs", unit="Hz", values=np.array([felec]))
 
@@ -689,84 +407,15 @@ def abc2dqh(Z_abc, freqs, current_dir, felec):
     return Z_dqh[I0, :], freqs_dqh[I0]
 
 
-def dqh2n_DataFreq(data_dqh, n, current_dir, felec, is_n_rms=False, phase_dir=None):
-    """dqh to n phase coordinate transformation of DataFreq object
-
-    Parameters
-    ----------
-    data_dqh : DataFreq
-        data object containing values over time in dqh frame
-    n: int
-        number of phases
-    current_dir: int
-        direction of current waveform: +/-1 (-1 clockwise) to enforce
-    felec: float
-        fundamental electrical frequency [Hz]
-    is_n_rms : boolean
-        True to return n currents in rms value, False to return peak values (Pyleecan convention)
-    phase_dir: int
-        direction of phase distribution: +/-1 (-1 clockwise) to enforce
-
-    Returns
-    -------
-    data_n : DataFreq
-        data object containing values over time and phase axes
-    """
-
-    # Check if input data object is compliant with dqh transformation
-    _check_data(data_dqh, is_freq=True)
-
-    # Get values for one time period converted in electrical angle and for all phases
-    result_dqh = data_dqh.get_along("freqs", "phase", is_squeeze=False)
-
-    # Convert values to dqh frame
-    Z_abc, freqs_abc = dqh2n(
-        Z_dqh=result_dqh[data_dqh.symbol],
-        freqs=result_dqh["freqs"],
-        phase_dir=phase_dir,
-        current_dir=current_dir,
-        felec=felec,
-        n=n,
-        is_n_rms=is_n_rms,
-    )
-
-    # Create frequency axis
-    norm_freq = dict()
-    ax_freq = data_dqh.axes[0]
-    if ax_freq.normalizations is not None and len(ax_freq.normalizations) > 0:
-        for key, val in ax_freq.normalizations.items():
-            norm_freq[key] = val.copy()
-    Freqs = Data1D(name="freqs", unit="Hz", values=freqs_abc, normalizations=norm_freq)
-
-    # Create DQH axis
-    Phase = Data1D(
-        name="phase",
-        unit="",
-        values=np.array(gen_name(n)),
-        is_components=True,
-    )
-
-    # Get normalizations
-    normalizations = dict()
-    if data_dqh.normalizations is not None and len(data_dqh.normalizations) > 0:
-        for key, val in data_dqh.normalizations.items():
-            normalizations[key] = val.copy()
-
-    # Create DataFreq object in dqh frame
-    data_n = DataFreq(
-        name=data_dqh.name.replace(" in DQH frame", ""),
-        unit=data_dqh.unit,
-        symbol=data_dqh.symbol,
-        values=Z_abc,
-        axes=[Freqs, Phase],
-        normalizations=normalizations,
-        is_real=data_dqh.is_real,
-    )
-
-    return data_n
-
-
-def dqh2n(Z_dqh, freqs, current_dir, felec, n, phase_dir=None, is_n_rms=False):
+def dqh2n_freq(
+    Z_dqh: np.ndarray,
+    freqs: np.ndarray,
+    current_dir: int,
+    felec: float,
+    n: int,
+    phase_dir: int | None = None,
+    is_n_rms: bool = False,
+) -> tuple[np.ndarray, np.ndarray]:
     """dqh to n phase coordinate transformation
 
     Parameters
@@ -794,7 +443,7 @@ def dqh2n(Z_dqh, freqs, current_dir, felec, n, phase_dir=None, is_n_rms=False):
         frequency array in static frame [Hz]
     """
 
-    Z_abc, freqs_abc = dqh2abc(Z_dqh, freqs, current_dir, felec)
+    Z_abc, freqs_abc = dqh2abc_freq(Z_dqh, freqs, current_dir, felec)
 
     Z_n = abc2n(Z_abc, n, phase_dir)
 
@@ -805,7 +454,9 @@ def dqh2n(Z_dqh, freqs, current_dir, felec, n, phase_dir=None, is_n_rms=False):
     return Z_n, freqs_abc
 
 
-def dqh2abc(Z_dqh, freqs, current_dir, felec):
+def dqh2abc_freq(
+    Z_dqh: np.ndarray, freqs: np.ndarray, current_dir: int, felec: float
+) -> tuple[np.ndarray, np.ndarray]:
     """dqh to alpha-beta-gamma coordinate transformation
 
     Parameters
@@ -828,6 +479,9 @@ def dqh2abc(Z_dqh, freqs, current_dir, felec):
     """
 
     # Create Frequency axes
+    from pyleecan.scidatatool.data_1d import Data1D
+    from pyleecan.scidatatool.data_freq import DataFreq
+
     Freqs = Data1D(name="freqs", unit="Hz", values=freqs)
     Freqs0 = Data1D(name="freqs", unit="Hz", values=np.array([felec]))
 
@@ -866,7 +520,7 @@ def dqh2abc(Z_dqh, freqs, current_dir, felec):
     return Z_abc[I0, :], freqs_abc[I0]
 
 
-def get_phase_dir_DataFreq(data_n):
+def get_phase_dir_DataFreq(data_n: DataFreq) -> int:
     """Get the phase rotating direction of input n-phase DataFreq object
 
     Parameters
@@ -880,9 +534,6 @@ def get_phase_dir_DataFreq(data_n):
         rotating direction of phases +/-1
     """
 
-    # Check if input data object is compliant with dqh transformation
-    _check_data(data_n, is_freq=True)
-
     # Extract values from DataFreq
     Z_n = data_n.get_along("freqs", "phase", is_squeeze=False)[data_n.symbol]
 
@@ -890,12 +541,12 @@ def get_phase_dir_DataFreq(data_n):
     current_dir = int(np.sign(data_n.axes[0].normalizations["angle_elec"].ref))
 
     # Get phase direction
-    phase_dir = get_phase_dir(Z_n, current_dir)
+    phase_dir = get_phase_dir_freq(Z_n, current_dir)
 
     return phase_dir
 
 
-def get_phase_dir(Z_n, current_dir):
+def get_phase_dir_freq(Z_n: np.ndarray, current_dir: int) -> int:
     """Get the phase rotating direction of input n-phase quantity by looking at phase of maximum component
 
     Parameters

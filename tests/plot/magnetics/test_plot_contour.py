@@ -4,14 +4,14 @@ from os.path import join
 import numpy as np
 import pytest
 
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.Skew import Skew
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.machine.skew import Skew
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from Tests import save_plot_path as save_path
+from pyleecan._core.io.load import load
+from tests._test_paths import save_plot_path as save_path
 
 
 @pytest.mark.long_5s
@@ -21,7 +21,7 @@ from Tests import save_plot_path as save_path
 def test_SPMSM015_plot_contour_B_FEMM():
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
-    SPMSM_015 = load(join(DATA_DIR, "Machine", "SPMSM_015.json"))
+    SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
 
     simu = Simu1(name="test_plot_contour_SPMSM_015", machine=SPMSM_015)
 
@@ -73,7 +73,7 @@ def test_SPMSM015_plot_contour_B_FEMM():
 def test_Benchmark_plot_contour_B_FEMM():
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
-    Benchmark = load(join(DATA_DIR, "Machine", "Benchmark.json"))
+    Benchmark = load(join(DATA_DIR, "machine", "Benchmark.json"))
     simu = Simu1(name="test_plot_contour_Benchmark", machine=Benchmark)
 
     simu.input = InputCurrent(
@@ -118,7 +118,7 @@ def test_Benchmark_plot_contour_B_FEMM():
 def test_Benchmark_skew_plot_contour_B_FEMM():
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
-    Benchmark = load(join(DATA_DIR, "Machine", "Benchmark.json"))
+    Benchmark = load(join(DATA_DIR, "machine", "Benchmark.json"))
     simu = Simu1(name="test_plot_contour_Benchmark", machine=Benchmark)
 
     simu.input = InputCurrent(

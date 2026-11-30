@@ -1,11 +1,71 @@
-    import numpy as np
+# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/VectorField.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Functions.Load.import_class import import_class
+from __future__ import annotations
+
+from copy import copy
+from typing import TYPE_CHECKING, ClassVar
+
+import imageio
+import matplotlib.pyplot as plt
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import AxisError
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan.scidatatool.data_nd import DataND
+from pyleecan.scidatatool.utils.conversions import (
+    cart2pol,
+    pol2cart,
+    rphiz_to_xyz,
+    rphiz_to_xyz_field,
+    xyz_to_rphiz,
+)
+from pyleecan.scidatatool.utils.plot import REV_COMP_DICT
+from pyleecan.scidatatool.utils.plot.init_fig import copy_fig, init_fig
+from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.scidatatool.data_nd import DataND
 
 
+class VectorField(LegacyModel):
+    """Class for 2D or 3D vector fields (time or frequency domain)
+
+    Attributes
+    ----------
+    name : str
+        Name of the vector field
+        Default: ""
+    symbol : str
+        Symbol of the vector field
+        Default: ""
+    components : {DataND} or None
+        Dict of the components
+        Default: {}
+    """
+
+    name: str = ""
+    """Name of the vector field"""
+    symbol: str = ""
+    """Symbol of the vector field"""
+    components: dict[str, DataND] = Field(default_factory=dict)
+    """Dict of the components"""
+
+    _package: ClassVar[str] = "SciDataTool"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.SciDataTool.VectorField.change_periodicity
     def change_periodicity(
-        self, per_a_new, per_t_new, is_aper_a_new=None, is_aper_t_new=False
-    ):
+        self,
+        per_a_new: int,
+        per_t_new: int,
+        is_aper_a_new: bool | None = None,
+        is_aper_t_new: bool = False,
+    ) -> VectorField:
         """Change (anti-)periodicities of vectorfield given input periodicities before changing referential
 
         Parameters
@@ -27,8 +87,9 @@
             Vectorfield converted with new periodicities
         """
 
-        DataLinspace = import_class("pyleecan.Classes", "DataLinspace")
-        DataPattern = import_class("pyleecan.Classes", "DataPattern")
+        # Local import: avoids circular imports
+        from pyleecan.scidatatool.data_linspace import DataLinspace
+        from pyleecan.scidatatool.data_pattern import DataPattern
 
         # Get axes list in original VectorField
         # Assumes axes are the following: time, angle, z and z is DataPattern or radius
@@ -59,7 +120,7 @@
             return self.copy()
 
         # Init periodicity changed VectorField
-        vf_new = type(self)(name=self.name, symbol=self.symbol, components=dict())
+        vf_new = type(self)(name=self.name, symbol=self.symbol, components={})
 
         # Keep time anti-periodicity if it exists
         if Nrep_t == 1 and is_aper_t_new:
@@ -82,7 +143,7 @@
 
         # Get axes values on requested axes
         result = self.get_rphiz_along(*arg_list, is_squeeze=False)
-        axes_list_new = list()
+        axes_list_new = []
         for axis in axes_list:
             axis_new = axis.copy()
             # Change time periodicity
@@ -117,7 +178,9 @@
                 else:
                     a_final = angle_full[-1] + angle_full[1] - angle_full[0]
                     for k in range(1, Nrep_a):
-                        angle_full = np.append(angle_full, result["angle"] + k * a_final)
+                        angle_full = np.append(
+                            angle_full, result["angle"] + k * a_final
+                        )
                     axis_new.values = angle_full
 
             axes_list_new.append(axis_new)
@@ -147,12 +210,16 @@
             vf_new.components[comp] = data_new
 
         return vf_new
-    import numpy as np
 
-
+    # Inlined from Methods.SciDataTool.VectorField.change_referential
     def change_referential(
-        self, rotation_speed, is_waveform, atol=1e-9, sym_t_new=dict(), atol_freq=1e-6
-    ):
+        self,
+        rotation_speed: float,
+        is_waveform: bool,
+        atol: float = 1e-9,
+        sym_t_new: dict = {},
+        atol_freq: float = 1e-6,
+    ) -> VectorField:
         """Change referential of vectorfield given input rotation speed (algebric to include rotation direction)
 
         Parameters
@@ -177,11 +244,11 @@
         """
 
         # Init referential changed VectorField
-        vf_new = type(self)(name=self.name, symbol=self.symbol, components=dict())
+        vf_new = type(self)(name=self.name, symbol=self.symbol, components={})
 
         # Loop on components to convert them to new referential
-        axes_list_change = list()
-        arg_list = list()
+        axes_list_change = []
+        arg_list = []
         freqs_new = np.array([])
         I1 = np.array([])
         Irf_un = np.array([])
@@ -189,7 +256,6 @@
         ta_in = tuple()
         ta_out = tuple()
         for comp, data in self.components.items():
-
             # Change referential
             (
                 data_new,
@@ -217,7 +283,6 @@
 
             # Filter harmonics that are below input absolute tolerance
             if atol > 0 and not is_waveform:
-
                 # Copy axis not to change axis in axes_list_change
                 data_new.axes = [axis.copy() for axis in data_new.axes]
 
@@ -235,10 +300,9 @@
             vf_new.components[comp] = data_new
 
         return vf_new
-    import numpy as np
 
-
-    def filter_spectral_leakage(self, freqs_th):
+    # Inlined from Methods.SciDataTool.VectorField.filter_spectral_leakage
+    def filter_spectral_leakage(self, freqs_th: np.ndarray) -> VectorField:
         """Filter spectral leakage from a SciDataTool VectorField object
 
         Parameters
@@ -256,10 +320,10 @@
         """
 
         # Init filtered VectorField
-        vf_filt = type(self)(name=self.name, symbol=self.symbol, components=dict())
+        vf_filt = type(self)(name=self.name, symbol=self.symbol, components={})
 
-        axes_list = list()
-        arg_list = list()
+        axes_list = []
+        arg_list = []
         Wmatf = np.array([])
         If = np.array([])
         for comp, data in self.components.items():
@@ -278,6 +342,8 @@
             vf_filt.components[comp] = data_filt
 
         return vf_filt
+
+    # Inlined from Methods.SciDataTool.VectorField.freq_to_time
     def freq_to_time(self):
         """Performs the Fourier Transform and stores the resulting field in a VectorField of DataTime objects.
         Parameters
@@ -289,15 +355,13 @@
         a VectorField object
         """
 
-        # Dynamic import to avoid loop
-        module = __import__("pyleecan.Classes.VectorField", fromlist=["VectorField"])
-        VectorField = module.VectorField
-
-        comp_dict = dict()
+        comp_dict: dict[str, DataND] = {}
         for key, comp in self.components.items():
             comp_dict[key] = comp.freq_to_time()
 
-        return VectorField(name=self.name, symbol=self.symbol, components=comp_dict)
+        return type(self)(name=self.name, symbol=self.symbol, components=comp_dict)
+
+    # Inlined from Methods.SciDataTool.VectorField.get_axes
     def get_axes(self, *args):
         """Returns the list of axes.
         Parameters
@@ -323,13 +387,16 @@
             axes_list = axes
 
         return axes_list
-    from numpy import zeros
 
-    from ....Functions.SciDataTool import AxisError
-    from ....Functions.SciDataTool.conversions import cart2pol
-
-
-    def get_harm_rphiz_along(self, N_harm, *args, unit="SI", is_norm=False, axis_data=[]):
+    # Inlined from Methods.SciDataTool.VectorField.get_harm_rphiz_along
+    def get_harm_rphiz_along(
+        self,
+        N_harm,
+        *args,
+        unit: str = "SI",
+        is_norm: bool = False,
+        axis_data: dict = {},
+    ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
         Parameters
         ----------
@@ -341,8 +408,8 @@
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -431,7 +498,7 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             return_dict = dict(resultr)
             del return_dict[self.components["comp_x"].symbol]
 
@@ -447,7 +514,7 @@
                 )
                 field_r = resultphi[self.components["radial"].symbol]
             else:
-                field_r = zeros(shape)
+                field_r = np.zeros(shape)
             if "axial" in self.components.keys():
                 resultz = self.components["axial"].get_harmonics(
                     N_harm, args, unit=unit, is_norm=is_norm, axis_data=axis_data
@@ -459,7 +526,7 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             return_dict = dict(resultphi)
             del return_dict[self.components["tangential"].symbol]
 
@@ -469,8 +536,8 @@
             )
             field_z = resultz[self.components["axial"].symbol]
             shape = field_z.shape
-            field_r = zeros(shape)
-            field_t = zeros(shape)
+            field_r = np.zeros(shape)
+            field_t = np.zeros(shape)
             return_dict = dict(resultz)
             del return_dict[self.components["axial"].symbol]
 
@@ -480,8 +547,8 @@
             )
             field_z = resultz[self.components["comp_z"].symbol]
             shape = field_z.shape
-            field_r = zeros(shape)
-            field_t = zeros(shape)
+            field_r = np.zeros(shape)
+            field_t = np.zeros(shape)
             return_dict = resultz
             del return_dict[self.components["comp_z"].symbol]
 
@@ -495,12 +562,16 @@
         return_dict["axial"] = field_z
 
         return return_dict
-    from numpy import zeros
 
-    from ....Functions.SciDataTool import AxisError
-
-
-    def get_harm_xyz_along(self, N_harm, *args, unit="SI", is_norm=False, axis_data=[]):
+    # Inlined from Methods.SciDataTool.VectorField.get_harm_xyz_along
+    def get_harm_xyz_along(
+        self,
+        N_harm,
+        *args,
+        unit: str = "SI",
+        is_norm: bool = False,
+        axis_data: dict = {},
+    ):
         """Returns the list of the cartesian (x,y,z) components of the field, using conversions and symmetries if needed.
         Parameters
         ----------
@@ -512,8 +583,8 @@
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -522,7 +593,10 @@
         if len(args) == 1 and type(args[0]) == tuple:
             args = args[0]  # if called from another script with *args
 
-        if "radial" in self.components.keys() and "tangential" in self.components.keys():
+        if (
+            "radial" in self.components.keys()
+            and "tangential" in self.components.keys()
+        ):
             # Extract first along whole "angle" axis
             new_args = [arg for arg in args]
             string = [s for s in args if "angle" in s]
@@ -602,7 +676,7 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             # Build return dict
             return_dict = dict(resultx)
             del return_dict[self.components["radial"].symbol]
@@ -627,7 +701,7 @@
                 )
                 field_y = resulty[self.components["comp_y"].symbol]
             else:
-                field_y = zeros(shape)
+                field_y = np.zeros(shape)
             if "axial" in self.components.keys():
                 resultz = self.components["axial"].get_harmonics(
                     N_harm,
@@ -647,7 +721,7 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             return_dict = dict(resultx)
             del return_dict[self.components["comp_x"].symbol]
 
@@ -671,7 +745,7 @@
                 )
                 field_x = resultx[self.components["comp_x"].symbol]
             else:
-                field_x = zeros(shape)
+                field_x = np.zeros(shape)
             if "axial" in self.components.keys():
                 resultz = self.components["axial"].get_harmonics(
                     N_harm,
@@ -691,7 +765,7 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             return_dict = dict(resulty)
             del return_dict[self.components["comp_y"].symbol]
 
@@ -705,8 +779,8 @@
             )
             field_z = resultz[self.components["axial"].symbol]
             shape = field_z.shape
-            field_x = zeros(shape)
-            field_y = zeros(shape)
+            field_x = np.zeros(shape)
+            field_y = np.zeros(shape)
             return_dict = dict(resultz)
             del return_dict[self.components["axial"].symbol]
 
@@ -720,8 +794,8 @@
             )
             field_z = resultz[self.components["comp_z"].symbol]
             shape = field_z.shape
-            field_x = zeros(shape)
-            field_y = zeros(shape)
+            field_x = np.zeros(shape)
+            field_y = np.zeros(shape)
             return_dict = resultz
             del return_dict[self.components["comp_z"].symbol]
 
@@ -735,13 +809,11 @@
         return_dict["comp_z"] = field_z
 
         return return_dict
-    from numpy import zeros
 
-    from ....Functions.SciDataTool import AxisError
-    from ....Functions.SciDataTool.conversions import cart2pol
-
-
-    def get_mag_rphiz_along(self, *args, unit="SI", is_norm=False, axis_data=[]):
+    # Inlined from Methods.SciDataTool.VectorField.get_mag_rphiz_along
+    def get_mag_rphiz_along(
+        self, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}
+    ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
         Parameters
         ----------
@@ -753,8 +825,8 @@
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -838,7 +910,7 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             return_dict = dict(resultr)
             del return_dict[self.components["comp_x"].symbol]
 
@@ -854,7 +926,7 @@
                 )
                 field_t = resultphi[self.components["tangential"].symbol]
             else:
-                field_t = zeros(shape)
+                field_t = np.zeros(shape)
             if "axial" in self.components.keys():
                 resultz = self.components["axial"].get_magnitude_along(
                     args, unit=unit, is_norm=is_norm, axis_data=axis_data
@@ -866,7 +938,7 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             return_dict = dict(resultr)
             del return_dict[self.components["radial"].symbol]
 
@@ -882,7 +954,7 @@
                 )
                 field_r = resultphi[self.components["radial"].symbol]
             else:
-                field_r = zeros(shape)
+                field_r = np.zeros(shape)
             if "axial" in self.components.keys():
                 resultz = self.components["axial"].get_magnitude_along(
                     args, unit=unit, is_norm=is_norm, axis_data=axis_data
@@ -894,7 +966,7 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             return_dict = dict(resultphi)
             del return_dict[self.components["tangential"].symbol]
 
@@ -904,8 +976,8 @@
             )
             field_z = resultz[self.components["axial"].symbol]
             shape = field_z.shape
-            field_r = zeros(shape)
-            field_t = zeros(shape)
+            field_r = np.zeros(shape)
+            field_t = np.zeros(shape)
             return_dict = dict(resultz)
             del return_dict[self.components["axial"].symbol]
 
@@ -915,8 +987,8 @@
             )
             field_z = resultz[self.components["comp_z"].symbol]
             shape = field_z.shape
-            field_r = zeros(shape)
-            field_t = zeros(shape)
+            field_r = np.zeros(shape)
+            field_t = np.zeros(shape)
             return_dict = resultz
             del return_dict[self.components["comp_z"].symbol]
 
@@ -930,13 +1002,11 @@
         return_dict["axial"] = field_z
 
         return return_dict
-    from numpy import zeros
 
-    from ....Functions.SciDataTool import AxisError
-    from ....Functions.SciDataTool.conversions import pol2cart
-
-
-    def get_mag_xyz_along(self, *args, unit="SI", is_norm=False, axis_data=[]):
+    # Inlined from Methods.SciDataTool.VectorField.get_mag_xyz_along
+    def get_mag_xyz_along(
+        self, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}
+    ):
         """Returns the list of the cartesian (comp_x,comp_y,comp_z) components of the field, using conversions and symmetries if needed.
         Parameters
         ----------
@@ -948,8 +1018,8 @@
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -958,7 +1028,10 @@
         if len(args) == 1 and type(args[0]) == tuple:
             args = args[0]  # if called from another script with *args
 
-        if "radial" in self.components.keys() and "tangential" in self.components.keys():
+        if (
+            "radial" in self.components.keys()
+            and "tangential" in self.components.keys()
+        ):
             # Extract first along whole "angle" axis
             new_args = [arg for arg in args]
             string = [s for s in args if "angle" in s]
@@ -1033,7 +1106,7 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             # Build return dict
             return_dict = dict(resultx)
             del return_dict[self.components["radial"].symbol]
@@ -1050,7 +1123,7 @@
                 )
                 field_y = resulty[self.components["comp_y"].symbol]
             else:
-                field_y = zeros(shape)
+                field_y = np.zeros(shape)
             if "axial" in self.components.keys():
                 resultz = self.components["axial"].get_magnitude_along(
                     args, unit=unit, is_norm=is_norm, axis_data=axis_data
@@ -1062,7 +1135,7 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             return_dict = dict(resultx)
             del return_dict[self.components["comp_x"].symbol]
 
@@ -1078,7 +1151,7 @@
                 )
                 field_x = resultx[self.components["comp_x"].symbol]
             else:
-                field_x = zeros(shape)
+                field_x = np.zeros(shape)
             if "axial" in self.components.keys():
                 resultz = self.components["axial"].get_magnitude_along(
                     args, unit=unit, is_norm=is_norm, axis_data=axis_data
@@ -1090,7 +1163,7 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             return_dict = dict(resulty)
             del return_dict[self.components["comp_y"].symbol]
 
@@ -1100,8 +1173,8 @@
             )
             field_z = resultz[self.components["axial"].symbol]
             shape = field_z.shape
-            field_x = zeros(shape)
-            field_y = zeros(shape)
+            field_x = np.zeros(shape)
+            field_y = np.zeros(shape)
             return_dict = dict(resultz)
             del return_dict[self.components["axial"].symbol]
 
@@ -1111,8 +1184,8 @@
             )
             field_z = resultz[self.components["comp_z"].symbol]
             shape = field_z.shape
-            field_x = zeros(shape)
-            field_y = zeros(shape)
+            field_x = np.zeros(shape)
+            field_y = np.zeros(shape)
             return_dict = resultz
             del return_dict[self.components["comp_z"].symbol]
 
@@ -1126,14 +1199,15 @@
         return_dict["comp_z"] = field_z
 
         return return_dict
-    from numpy import zeros
 
-    from ....Functions.SciDataTool import AxisError
-    from ....Functions.SciDataTool.conversions import cart2pol
-
-
+    # Inlined from Methods.SciDataTool.VectorField.get_rphiz_along
     def get_rphiz_along(
-        self, *args, unit="SI", is_norm=False, axis_data=[], is_squeeze=True
+        self,
+        *args,
+        unit: str = "SI",
+        is_norm: bool = False,
+        axis_data: dict = {},
+        is_squeeze: bool = True,
     ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
         Parameters
@@ -1146,8 +1220,8 @@
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -1242,13 +1316,17 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             return_dict = dict(resultr)
             del return_dict[self.components["comp_x"].symbol]
 
         elif "radial" in self.components.keys():
             resultr = self.components["radial"].get_along(
-                args, unit=unit, is_norm=is_norm, axis_data=axis_data, is_squeeze=is_squeeze
+                args,
+                unit=unit,
+                is_norm=is_norm,
+                axis_data=axis_data,
+                is_squeeze=is_squeeze,
             )
             field_r = resultr[self.components["radial"].symbol]
             shape = field_r.shape
@@ -1262,7 +1340,7 @@
                 )
                 field_c = resultphi[self.components["tangential"].symbol]
             else:
-                field_c = zeros(shape)
+                field_c = np.zeros(shape)
             if "axial" in self.components.keys():
                 resultz = self.components["axial"].get_along(
                     args,
@@ -1282,13 +1360,17 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             return_dict = dict(resultr)
             del return_dict[self.components["radial"].symbol]
 
         elif "tangential" in self.components.keys():
             resultphi = self.components["tangential"].get_along(
-                args, unit=unit, is_norm=is_norm, axis_data=axis_data, is_squeeze=is_squeeze
+                args,
+                unit=unit,
+                is_norm=is_norm,
+                axis_data=axis_data,
+                is_squeeze=is_squeeze,
             )
             field_c = resultphi[self.components["tangential"].symbol]
             shape = field_c.shape
@@ -1302,7 +1384,7 @@
                 )
                 field_r = resultphi[self.components["radial"].symbol]
             else:
-                field_r = zeros(shape)
+                field_r = np.zeros(shape)
             if "axial" in self.components.keys():
                 resultz = self.components["axial"].get_along(
                     args,
@@ -1322,29 +1404,37 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             return_dict = dict(resultphi)
             del return_dict[self.components["tangential"].symbol]
 
         elif "axial" in self.components.keys():
             resultz = self.components["axial"].get_along(
-                args, unit=unit, is_norm=is_norm, axis_data=axis_data, is_squeeze=is_squeeze
+                args,
+                unit=unit,
+                is_norm=is_norm,
+                axis_data=axis_data,
+                is_squeeze=is_squeeze,
             )
             field_z = resultz[self.components["axial"].symbol]
             shape = field_z.shape
-            field_r = zeros(shape)
-            field_c = zeros(shape)
+            field_r = np.zeros(shape)
+            field_c = np.zeros(shape)
             return_dict = dict(resultz)
             del return_dict[self.components["axial"].symbol]
 
         elif "comp_z" in self.components.keys():
             resultz = self.components["comp_z"].get_along(
-                args, unit=unit, is_norm=is_norm, axis_data=axis_data, is_squeeze=is_squeeze
+                args,
+                unit=unit,
+                is_norm=is_norm,
+                axis_data=axis_data,
+                is_squeeze=is_squeeze,
             )
             field_z = resultz[self.components["comp_z"].symbol]
             shape = field_z.shape
-            field_r = zeros(shape)
-            field_c = zeros(shape)
+            field_r = np.zeros(shape)
+            field_c = np.zeros(shape)
             return_dict = resultz
             del return_dict[self.components["comp_z"].symbol]
 
@@ -1358,7 +1448,11 @@
         return_dict["axial"] = field_z
 
         return return_dict
-    def get_vectorfield_along(self, *args, unit="SI", is_norm=False, axis_data=[]):
+
+    # Inlined from Methods.SciDataTool.VectorField.get_vectorfield_along
+    def get_vectorfield_along(
+        self, *args, unit="SI", is_norm: bool = False, axis_data: dict = {}
+    ):
         """Returns the sliced or interpolated version of the data, using conversions and symmetries if needed.
         Parameters
         ----------
@@ -1369,25 +1463,24 @@
         a VectorField object
         """
 
-        # Dynamic import to avoid loop
-        module = __import__("pyleecan.Classes.VectorField", fromlist=["VectorField"])
-        VectorField = module.VectorField
-
-        comp_dict = dict()
+        comp_dict: dict[str, DataND] = {}
 
         for comp in self.components:  # Call get_data_along on each component
             comp_dict[comp] = self.components[comp].get_data_along(
                 *args, unit=unit, is_norm=is_norm, axis_data=axis_data
             )
 
-        return VectorField(name=self.name, symbol=self.symbol, components=comp_dict)
-    from numpy import zeros
+        return type(self)(name=self.name, symbol=self.symbol, components=comp_dict)
 
-    from ....Functions.SciDataTool import AxisError
-    from ....Functions.SciDataTool.conversions import pol2cart
-
-
-    def get_xyz_along(self, *args, unit="SI", is_norm=False, axis_data=[], is_squeeze=True):
+    # Inlined from Methods.SciDataTool.VectorField.get_xyz_along
+    def get_xyz_along(
+        self,
+        *args,
+        unit: str = "SI",
+        is_norm: bool = False,
+        axis_data: dict = {},
+        is_squeeze: bool = True,
+    ):
         """Returns the list of the cartesian (comp_x,comp_y,comp_z) components of the field, using conversions and symmetries if needed.
         Parameters
         ----------
@@ -1399,8 +1492,8 @@
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -1437,7 +1530,7 @@
                 )
                 field_c = Dataphi.values
             else:
-                field_c = zeros(shape, dtype=field_r.dtype)
+                field_c = np.zeros(shape, dtype=field_r.dtype)
                 Dataphi = type(Datar)(
                     name=Datar.name,
                     unit=Datar.unit,
@@ -1502,14 +1595,18 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             # Build return dict
             return_dict = dict(resultx)
             del return_dict[self.components["radial"].symbol]
 
         elif "comp_x" in self.components.keys():
             resultx = self.components["comp_x"].get_along(
-                args, unit=unit, is_norm=is_norm, axis_data=axis_data, is_squeeze=is_squeeze
+                args,
+                unit=unit,
+                is_norm=is_norm,
+                axis_data=axis_data,
+                is_squeeze=is_squeeze,
             )
             field_x = resultx[self.components["comp_x"].symbol]
             shape = field_x.shape
@@ -1523,7 +1620,7 @@
                 )
                 field_y = resulty[self.components["comp_y"].symbol]
             else:
-                field_y = zeros(shape)
+                field_y = np.zeros(shape)
             if "axial" in self.components.keys():
                 resultz = self.components["axial"].get_along(
                     args,
@@ -1543,13 +1640,17 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             return_dict = dict(resultx)
             del return_dict[self.components["comp_x"].symbol]
 
         elif "comp_y" in self.components.keys():
             resulty = self.components["comp_y"].get_along(
-                args, unit=unit, is_norm=is_norm, axis_data=axis_data, is_squeeze=is_squeeze
+                args,
+                unit=unit,
+                is_norm=is_norm,
+                axis_data=axis_data,
+                is_squeeze=is_squeeze,
             )
             field_y = resulty[self.components["comp_y"].symbol]
             shape = field_y.shape
@@ -1563,7 +1664,7 @@
                 )
                 field_x = resultx[self.components["comp_x"].symbol]
             else:
-                field_x = zeros(shape)
+                field_x = np.zeros(shape)
             if "axial" in self.components.keys():
                 resultz = self.components["axial"].get_along(
                     args,
@@ -1583,29 +1684,37 @@
                 )
                 field_z = resultz[self.components["comp_z"].symbol]
             else:
-                field_z = zeros(shape)
+                field_z = np.zeros(shape)
             return_dict = dict(resulty)
             del return_dict[self.components["comp_y"].symbol]
 
         elif "axial" in self.components.keys():
             resultz = self.components["axial"].get_along(
-                args, unit=unit, is_norm=is_norm, axis_data=axis_data, is_squeeze=is_squeeze
+                args,
+                unit=unit,
+                is_norm=is_norm,
+                axis_data=axis_data,
+                is_squeeze=is_squeeze,
             )
             field_z = resultz[self.components["axial"].symbol]
             shape = field_z.shape
-            field_x = zeros(shape)
-            field_y = zeros(shape)
+            field_x = np.zeros(shape)
+            field_y = np.zeros(shape)
             return_dict = dict(resultz)
             del return_dict[self.components["axial"].symbol]
 
         elif "comp_z" in self.components.keys():
             resultz = self.components["comp_z"].get_along(
-                args, unit=unit, is_norm=is_norm, axis_data=axis_data, is_squeeze=is_squeeze
+                args,
+                unit=unit,
+                is_norm=is_norm,
+                axis_data=axis_data,
+                is_squeeze=is_squeeze,
             )
             field_z = resultz[self.components["comp_z"].symbol]
             shape = field_z.shape
-            field_x = zeros(shape)
-            field_y = zeros(shape)
+            field_x = np.zeros(shape)
+            field_y = np.zeros(shape)
             return_dict = resultz
             del return_dict[self.components["comp_z"].symbol]
 
@@ -1619,62 +1728,52 @@
         return_dict["comp_z"] = field_z
 
         return return_dict
-    from numpy import array, array2string, column_stack, exp, real, squeeze
 
-    from ....Functions.Load.import_class import import_class
-    from ....Functions.SciDataTool.conversions import (
-        rphiz_to_xyz,
-        rphiz_to_xyz_field,
-        xyz_to_rphiz,
-    )
-    from ....Functions.SciDataTool.Plot import REV_COMP_DICT
-    from ....Functions.SciDataTool.Plot.plot_2D import plot_2D
-
-
+    # Inlined from Methods.SciDataTool.VectorField.plot_2D_Data
     def plot_2D_Data(
         self,
         *arg_list,
         axis_data=None,
-        radius=None,
-        is_norm=False,
-        unit="SI",
-        component_list=None,
-        data_list=[],
-        legend_list=[],
-        color_list=None,
+        radius: float | None = None,
+        is_norm: bool = False,
+        unit: str = "SI",
+        component_list: list | None = None,
+        data_list: list = [],
+        legend_list: list = [],
+        color_list: list | None = None,
         linestyles=None,
         linewidth_list=[1.5],
-        save_path=None,
-        x_min=None,
-        x_max=None,
-        y_min=None,
-        y_max=None,
-        is_logscale_x=False,
-        is_logscale_y=False,
-        is_disp_title=True,
-        is_grid=True,
-        is_auto_ticks=True,
-        is_auto_range=False,
-        fig=None,
-        ax=None,
-        barwidth=100,
-        type_plot=None,
-        fund_harm_dict=None,
-        is_show_fig=None,
-        win_title=None,
-        thresh=None,
+        save_path: str | None = None,
+        x_min: float | None = None,
+        x_max: float | None = None,
+        y_min: float | None = None,
+        y_max: float | None = None,
+        is_logscale_x: bool = False,
+        is_logscale_y: bool = False,
+        is_disp_title: bool = True,
+        is_grid: bool = True,
+        is_auto_ticks: bool = True,
+        is_auto_range: bool = False,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        barwidth: float = 100,
+        type_plot: str | None = None,
+        fund_harm_dict: dict | None = None,
+        is_show_fig: bool | None = None,
+        win_title: str | None = None,
+        thresh: float | None = None,
         font_name="arial",
         font_size_title=12,
         font_size_label=10,
         font_size_legend=8,
-        scale_units="x",
-        scale=None,
-        width=0.005,
+        scale_units: str = "x",
+        scale: float | None = None,
+        width: float = 0.005,
         phase=0,
-        is_show_legend=True,
-        is_outside_legend=False,
-        is_frame_legend=True,
-    ):
+        is_show_legend: bool = True,
+        is_outside_legend: bool = False,
+        is_frame_legend: bool = True,
+    ) -> None:
         """Plots a field as a function of time
 
         Parameters
@@ -1747,8 +1846,8 @@
             True to display legend in a frame
         """
 
-        # Dynamic import to avoid import loop
-        DataPattern = import_class("pyleecan.Classes", "DataPattern")
+        # Local import: avoids circular imports
+        from pyleecan.scidatatool.data_pattern import DataPattern
 
         # Special case of quiver plot
         if type_plot == "quiver":
@@ -1762,16 +1861,16 @@
                 )
 
                 if "x" in result and "y" in result:
-                    Xdatas = column_stack((result["x"], result["y"]))
+                    Xdatas = np.column_stack((result["x"], result["y"]))
                 else:
                     if radius is None:
                         radius = 1
                     phi = result["angle"]
-                    rphi = column_stack((array([radius] * len(phi)), phi))
+                    rphi = np.column_stack((np.array([radius] * len(phi)), phi))
                     Xdatas = rphiz_to_xyz(rphi)
 
-                Ydatas = column_stack(
-                    (squeeze(result["comp_x"]), squeeze(result["comp_y"]))
+                Ydatas = np.column_stack(
+                    (np.squeeze(result["comp_x"]), np.squeeze(result["comp_y"]))
                 )
             else:
                 title = REV_COMP_DICT[component_list[0]].capitalize() + " " + self.name
@@ -1784,20 +1883,20 @@
                         is_norm=is_norm,
                     )
                     if "x" in result and "y" in result:
-                        Xdatas = column_stack((result["x"], result["y"]))
+                        Xdatas = np.column_stack((result["x"], result["y"]))
                     else:
                         if radius is None:
                             radius = 1
                         phi = result["angle"]
-                        rphi = column_stack((array([radius] * len(phi)), phi))
+                        rphi = np.column_stack((np.array([radius] * len(phi)), phi))
                         Xdatas = rphiz_to_xyz(rphi)
                     Y_comp = result[vecfield.components[component_list[0]].symbol]
                     if component_list[0] == "comp_x":
                         Y_comp[Xdatas[:, 0] < 0] = -Y_comp[Xdatas[:, 0] < 0]
-                        Ydatas = column_stack((Y_comp, 0 * Y_comp, 0 * Y_comp))
+                        Ydatas = np.column_stack((Y_comp, 0 * Y_comp, 0 * Y_comp))
                     else:
                         Y_comp[Xdatas[:, 1] < 0] = -Y_comp[Xdatas[:, 1] < 0]
-                        Ydatas = column_stack((0 * Y_comp, Y_comp, 0 * Y_comp))
+                        Ydatas = np.column_stack((0 * Y_comp, Y_comp, 0 * Y_comp))
                 else:
                     vecfield = self.to_rphiz()
                     result = vecfield.components[component_list[0]].get_along(
@@ -1809,13 +1908,13 @@
                     Y_comp = result[vecfield.components[component_list[0]].symbol]
 
                     if "x" in result and "y" in result:
-                        Xdatas = column_stack((result["x"], result["y"]))
+                        Xdatas = np.column_stack((result["x"], result["y"]))
                         rphiz = xyz_to_rphiz(Xdatas)
 
                         if component_list[0] == "radial":
-                            Y_3d = column_stack((Y_comp, 0 * Y_comp, 0 * Y_comp))
+                            Y_3d = np.column_stack((Y_comp, 0 * Y_comp, 0 * Y_comp))
                         else:
-                            Y_3d = column_stack((0 * Y_comp, Y_comp, 0 * Y_comp))
+                            Y_3d = np.column_stack((0 * Y_comp, Y_comp, 0 * Y_comp))
 
                         Ydatas = rphiz_to_xyz_field(Y_3d, rphiz[:, 1])
 
@@ -1823,23 +1922,23 @@
                         if radius is None:
                             radius = 1
                         phi = result["angle"]
-                        rphi = column_stack((array([radius] * len(phi)), phi))
+                        rphi = np.column_stack((np.array([radius] * len(phi)), phi))
                         Xdatas = rphiz_to_xyz(rphi)
                         if component_list[0] == "radial":
-                            Y_3d = column_stack((Y_comp, 0 * Y_comp, 0 * Y_comp))
+                            Y_3d = np.column_stack((Y_comp, 0 * Y_comp, 0 * Y_comp))
                         else:
-                            Y_3d = column_stack((0 * Y_comp, Y_comp, 0 * Y_comp))
+                            Y_3d = np.column_stack((0 * Y_comp, Y_comp, 0 * Y_comp))
 
                         Ydatas = rphiz_to_xyz_field(Y_3d, phi)
 
-            Ydatas = real(Ydatas * exp(1j * phase))
+            Ydatas = np.real(Ydatas * np.exp(1j * phase))
 
             title2 = " for "
             if "time" in result:
                 if isinstance(result["time"], str):
                     time_str = result["time"]
                 else:
-                    time_str = array2string(
+                    time_str = np.array2string(
                         result["time"], formatter={"float_kind": "{:.3g}".format}
                     )
                 title2 += (
@@ -1850,7 +1949,7 @@
             elif "freqs" in result:
                 title2 += (
                     "freqs="
-                    + array2string(
+                    + np.array2string(
                         result["freqs"], formatter={"float_kind": "{:.5g}".format}
                     )
                     .replace(" ", ", ")
@@ -1865,7 +1964,10 @@
                 is_display = True
                 for axis in self.get_axes():
                     if axis.name == axis_name:
-                        if isinstance(axis, DataPattern) and len(axis.unique_indices) == 1:
+                        if (
+                            isinstance(axis, DataPattern)
+                            and len(axis.unique_indices) == 1
+                        ):
                             is_display = False
                 if is_display:
                     if isinstance(axes_dict_other[axis_name][0], str):
@@ -1874,7 +1976,7 @@
                         title3 += (
                             axis_name
                             + "="
-                            + array2string(
+                            + np.array2string(
                                 axes_dict_other[axis_name][0],
                                 formatter={"float_kind": "{:.3g}".format},
                             )
@@ -1929,7 +2031,11 @@
 
                 if save_path is not None and len(component_list) > 1:
                     save_path_comp = (
-                        save_path.split(".")[0] + "_" + comp + "." + save_path.split(".")[1]
+                        save_path.split(".")[0]
+                        + "_"
+                        + comp
+                        + "."
+                        + save_path.split(".")[1]
                     )
                 else:
                     save_path_comp = save_path
@@ -1969,63 +2075,56 @@
                     is_outside_legend=is_outside_legend,
                     is_frame_legend=is_frame_legend,
                 )
-    from copy import copy
 
-    import imageio
-    import matplotlib.pyplot as plt
-    import numpy as np
-
-    from ....Functions.SciDataTool.Plot.init_fig import copy_fig, init_fig
-
-
+    # Inlined from Methods.SciDataTool.VectorField.plot_2D_Data_Animated
     def plot_2D_Data_Animated(
         self,
-        animated_axis,
+        animated_axis: str,
         *arg_list,
-        nb_frames=50,
-        fps=10,
+        nb_frames: int = 50,
+        fps: int = 10,
         axis_data=None,
-        radius=None,
-        is_norm=False,
-        unit="SI",
-        component_list=None,
-        data_list=[],
-        legend_list=[],
-        color_list=None,
+        radius: float | None = None,
+        is_norm: bool = False,
+        unit: str = "SI",
+        component_list: list | None = None,
+        data_list: list = [],
+        legend_list: list = [],
+        color_list: list | None = None,
         linestyles=None,
         linewidth_list=[1.5],
-        save_path=None,
-        x_min=None,
-        x_max=None,
-        y_min=None,
-        y_max=None,
-        is_logscale_x=False,
-        is_logscale_y=False,
-        is_disp_title=True,
-        is_grid=True,
-        is_auto_ticks=True,
-        is_auto_range=False,
-        fig=None,
-        ax=None,
-        barwidth=100,
-        type_plot=None,
-        fund_harm_dict=None,
-        is_show_fig=None,
-        win_title=None,
-        thresh=0.02,
+        save_path: str | None = None,
+        x_min: float | None = None,
+        x_max: float | None = None,
+        y_min: float | None = None,
+        y_max: float | None = None,
+        is_logscale_x: bool = False,
+        is_logscale_y: bool = False,
+        is_disp_title: bool = True,
+        is_grid: bool = True,
+        is_auto_ticks: bool = True,
+        is_auto_range: bool = False,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        barwidth: float = 100,
+        type_plot: str | None = None,
+        fund_harm_dict: dict | None = None,
+        is_show_fig: bool | None = None,
+        win_title: str | None = None,
+        thresh: float = 0.02,
         font_name="arial",
         font_size_title=12,
         font_size_label=10,
         font_size_legend=8,
         scale_units="x",
-        scale=None,
-        width=0.005,
+        scale: float | None = None,
+        width: float = 0.005,
         phase=0,
-        is_show_legend=True,
-        is_outside_legend=False,
-        is_frame_legend=True,
-        is_plot_only=False,
-    ):
+        is_show_legend: bool = True,
+        is_outside_legend: bool = False,
+        is_frame_legend: bool = True,
+        is_plot_only: bool = False,
+    ) -> None:
         """Plots a field as a function of time
 
         Parameters
@@ -2103,7 +2202,7 @@
         # Special case of quiver plot
         if type_plot == "quiver":
             # list of png to make the gif
-            images = list()
+            images = []
 
             # definition of the step along animated axis
             result = self.get_rphiz_along(animated_axis)
@@ -2137,12 +2236,14 @@
                         arg_listx = list(arg_list)
                         ind_ax = arg_listx.index(animated_axis_name)
                         arg_listx.pop(ind_ax)
-                        arg_list0 = (animated_axis_name + "=" + str(value_min),) + tuple(
-                            arg_listx
-                        )
+                        arg_list0 = (
+                            animated_axis_name + "=" + str(value_min),
+                        ) + tuple(arg_listx)
                         phase = 0
                     else:
-                        arg_list0 = (animated_axis_name + "=" + str(value_min),) + arg_list
+                        arg_list0 = (
+                            animated_axis_name + "=" + str(value_min),
+                        ) + arg_list
                         phase = 0
 
                 # Call to plot_2D_Data of VectorField class, which manage the quiver case
@@ -2231,7 +2332,11 @@
 
                 if save_path is not None and len(component_list) > 1:
                     save_path_comp = (
-                        save_path.split(".")[0] + "_" + comp + "." + save_path.split(".")[1]
+                        save_path.split(".")[0]
+                        + "_"
+                        + comp
+                        + "."
+                        + save_path.split(".")[1]
                     )
                 else:
                     save_path_comp = save_path
@@ -2270,41 +2375,43 @@
                     font_size_label=font_size_label,
                     font_size_legend=font_size_legend,
                 )
+
+    # Inlined from Methods.SciDataTool.VectorField.plot_3D_Data
     def plot_3D_Data(
         self,
         *arg_list,
         axis_data=None,
-        is_norm=False,
-        unit="SI",
+        is_norm: bool = False,
+        unit: str = "SI",
         component_list=None,
-        save_path=None,
-        x_min=None,
-        x_max=None,
-        y_min=None,
-        y_max=None,
-        z_min=None,
-        z_max=None,
+        save_path: str | None = None,
+        x_min: float | None = None,
+        x_max: float | None = None,
+        y_min: float | None = None,
+        y_max: float | None = None,
+        z_min: float | None = None,
+        z_max: float | None = None,
         z_range=None,
-        is_auto_ticks=True,
-        is_auto_range=False,
-        is_2D_view=True,
-        is_same_size=False,
-        N_stem=100,
-        fig=None,
-        ax=None,
-        is_show_fig=None,
-        is_logscale_x=False,
-        is_logscale_y=False,
-        is_logscale_z=False,
-        thresh=None,
-        is_switch_axes=False,
+        is_auto_ticks: bool = True,
+        is_auto_range: bool = False,
+        is_2D_view: bool = True,
+        is_same_size: bool = False,
+        N_stem: int = 100,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        is_show_fig: bool | None = None,
+        is_logscale_x: bool = False,
+        is_logscale_y: bool = False,
+        is_logscale_z: bool = False,
+        thresh: float | None = None,
+        is_switch_axes: bool = False,
         colormap="jet",
-        win_title=None,
+        win_title: str | None = None,
         font_name="arial",
         font_size_title=12,
         font_size_label=10,
         font_size_legend=8,
-    ):
+    ) -> None:
         """Plots a field as a function of time
 
         Parameters
@@ -2365,7 +2472,6 @@
         if component_list is None:  # default: extract all components
             component_list = self.components.keys()
         for i, comp in enumerate(component_list):
-
             if save_path is not None and len(component_list) > 1:
                 save_path_comp = (
                     save_path.split(".")[0] + "_" + comp + "." + save_path.split(".")[1]
@@ -2405,6 +2511,8 @@
                 font_size_label=font_size_label,
                 font_size_legend=font_size_legend,
             )
+
+    # Inlined from Methods.SciDataTool.VectorField.time_to_freq
     def time_to_freq(self):
         """Performs the Fourier Transform and stores the resulting field in a VectorField of DataFreq objects.
         Parameters
@@ -2416,15 +2524,13 @@
         a VectorField object
         """
 
-        # Dynamic import to avoid loop
-        module = __import__("pyleecan.Classes.VectorField", fromlist=["VectorField"])
-        VectorField = module.VectorField
-
-        comp_dict = dict()
+        comp_dict: dict[str, DataND] = {}
         for key, comp in self.components.items():
             comp_dict[key] = comp.time_to_freq()
 
-        return VectorField(name=self.name, symbol=self.symbol, components=comp_dict)
+        return type(self)(name=self.name, symbol=self.symbol, components=comp_dict)
+
+    # Inlined from Methods.SciDataTool.VectorField.to_rphiz
     def to_rphiz(self):
         """Performs the corrdinate change and stores the resulting field in a VectorField object.
         Parameters
@@ -2435,10 +2541,6 @@
         -------
         a VectorField object
         """
-
-        # Dynamic import to avoid loop
-        module = __import__("pyleecan.Classes.VectorField", fromlist=["VectorField"])
-        VectorField = module.VectorField
 
         if (
             "radial" in self.components
@@ -2459,7 +2561,7 @@
             ]
             result = self.get_rphiz_along(*arg_list)
             # Store in new VectorField
-            comp_dict = dict()
+            comp_dict: dict[str, DataND] = {}
 
             Comp_r = self.components["comp_x"].copy()
             Comp_r.name = "Radial " + self.components["comp_x"].name.lower().replace(
@@ -2470,9 +2572,9 @@
             comp_dict["radial"] = Comp_r
 
             Comp_t = self.components["comp_x"].copy()
-            Comp_t.name = "Tangential " + self.components["comp_x"].name.lower().replace(
-                " along x-axis", ""
-            )
+            Comp_t.name = "Tangential " + self.components[
+                "comp_x"
+            ].name.lower().replace(" along x-axis", "")
             Comp_t.symbol = self.components["comp_x"].symbol.replace("_r", "_y")
             Comp_t.values = result["tangential"]
             comp_dict["comp_y"] = Comp_t
@@ -2481,7 +2583,9 @@
                 Comp_z = self.components["axial"].copy()
                 comp_dict["comp_z"] = Comp_z
 
-            return VectorField(name=self.name, symbol=self.symbol, components=comp_dict)
+            return type(self)(name=self.name, symbol=self.symbol, components=comp_dict)
+
+    # Inlined from Methods.SciDataTool.VectorField.to_xyz
     def to_xyz(self):
         """Performs the corrdinate change and stores the resulting field in a VectorField object.
         Parameters
@@ -2492,10 +2596,6 @@
         -------
         a VectorField object
         """
-
-        # Dynamic import to avoid loop
-        module = __import__("pyleecan.Classes.VectorField", fromlist=["VectorField"])
-        VectorField = module.VectorField
 
         if "comp_x" in self.components or "comp_y" in self.components:
             return self.copy()
@@ -2512,7 +2612,7 @@
             ]
             result = self.get_xyz_along(*arg_list, is_squeeze=False)
             # Store in new VectorField
-            comp_dict = dict()
+            comp_dict: dict[str, DataND] = {}
 
             Comp_x = self.components["radial"].copy()
             Comp_x.name = (
@@ -2536,4 +2636,4 @@
                 Comp_z = self.components["axial"].copy()
                 comp_dict["comp_z"] = Comp_z
 
-            return VectorField(name=self.name, symbol=self.symbol, components=comp_dict)
+            return type(self)(name=self.name, symbol=self.symbol, components=comp_dict)

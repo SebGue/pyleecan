@@ -5,22 +5,22 @@ from copy import copy
 
 from numpy import sqrt
 import numpy as np
-from pyleecan.Classes.HoleM51 import HoleM51
-from pyleecan.Classes.HoleM52 import HoleM52
-from pyleecan.Classes.HoleM53 import HoleM53
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.PostFunction import PostFunction
-from pyleecan.Classes.PostMethod import PostMethod
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.VarParamSweep import VarParamSweep
-from pyleecan.Classes.ParamExplorerSet import ParamExplorerSet
-from pyleecan.Classes.DataKeeper import DataKeeper
+from pyleecan.slot.hole_m51 import HoleM51
+from pyleecan.slot.hole_m52 import HoleM52
+from pyleecan.slot.hole_m53 import HoleM53
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.post.post_function import PostFunction
+from pyleecan.post.post_method import PostMethod
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.var_param_sweep import VarParamSweep
+from pyleecan.simulation.param_explorer_set import ParamExplorerSet
+from pyleecan.simulation.data_keeper import DataKeeper
 
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
-from Tests import TEST_DATA_DIR
+from tests._test_paths import TEST_DATA_DIR
 
 
 class ExamplePostMethod(PostMethod):
@@ -42,7 +42,7 @@ class ExamplePostMethod(PostMethod):
 def test_post_var_simu():
     """Test the simulation.var_simu.post_list"""
 
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
     # simu1, simu without postprocessing
     simu1 = Simu1(name="test_post_simu", machine=Toyota_Prius)

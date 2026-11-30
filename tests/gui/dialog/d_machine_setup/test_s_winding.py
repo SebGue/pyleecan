@@ -7,14 +7,14 @@ from PySide6 import QtWidgets
 from PySide6.QtCore import Qt
 import mock
 import pytest
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.MachineSCIM import MachineSCIM
-from pyleecan.Classes.SlotW22 import SlotW22
-from pyleecan.Classes.Winding import Winding
-from pyleecan.Classes.WindingUD import WindingUD
-from pyleecan.GUI.Dialog.DMachineSetup.SWinding.SWinding import SWinding
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_scim import MachineSCIM
+from pyleecan.slot.slot_w22 import SlotW22
+from pyleecan.machine.winding import Winding
+from pyleecan.machine.winding_ud import WindingUD
+from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
 
-from Tests import save_gui_path
+from tests._test_paths import save_gui_path
 
 
 class TestSWinding(object):

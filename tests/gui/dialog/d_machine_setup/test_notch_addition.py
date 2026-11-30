@@ -9,21 +9,21 @@ import logging
 from numpy import pi
 from numpy.testing import assert_almost_equal
 import matplotlib.pyplot as plt
-from pyleecan.Classes.SlotM10 import SlotM10
-from pyleecan.Classes.SlotM11 import SlotM11
-from pyleecan.Classes.SlotCirc import SlotCirc
+from pyleecan.slot.slot_m10 import SlotM10
+from pyleecan.slot.slot_m11 import SlotM11
+from pyleecan.slot.slot_circ import SlotCirc
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load_matlib, load
-from pyleecan.GUI.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
-from pyleecan.GUI.Dialog.DMachineSetup.DNotchTab.DNotchTab import DNotchTab
-from pyleecan.GUI.Dialog.DMachineSetup.DNotchTab.WNotch.WNotch import WNotch
-from pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10
-from pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11 import PMSlot11
-from pyleecan.GUI.Dialog.DMachineSetup.SMSlot.WSlotCirc.WSlotCirc import WSlotCirc
-from pyleecan.GUI.Dialog.DMachineSetup.SLamShape.SLamShape import SLamShape
-from Tests import save_gui_path as save_path
+from pyleecan._core.io.load import load_matlib, load
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
+from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.d_notch_tab import DNotchTab
+from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch.w_notch import WNotch
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import WSlotCirc
+from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
+from tests._test_paths import save_gui_path as save_path
 
-matlib_path = join(DATA_DIR, "Material")
+matlib_path = join(DATA_DIR, "material")
 machine_name = "Toyota_Prius"
 
 mpl_logger = logging.getLogger("matplotlib")
@@ -47,12 +47,12 @@ class TestNotcheAddition(object):
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
-            material_dict=material_dict, machine_path=join(DATA_DIR, "Machine")
+            material_dict=material_dict, machine_path=join(DATA_DIR, "machine")
         )
 
         # Loading Prius machine
         return_value = (
-            join(DATA_DIR, "Machine", machine_name + ".json"),
+            join(DATA_DIR, "machine", machine_name + ".json"),
             "Json (*.json)",
         )
         with mock.patch(

@@ -1,7 +1,55 @@
-    from ....Methods.Geometry.Circle import *
+# Experimental pydantic model generated from Generator/ClassesRef/Geometry/Circle.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
+
+import numpy as np
+from matplotlib.patches import Circle as Circle_patches
+from pydantic import Field
+
+from pyleecan._core.errors import (
+    AngleRotationCircleError,
+    PointTranslateCircleError,
+    RadiusCircleError,
+)
+from pyleecan._core.pyleecan_model import Complex
+from pyleecan.geometry.arc3 import Arc3
+from pyleecan.geometry.surface import Surface
+
+if TYPE_CHECKING:
+    from matplotlib.patches import Circle
 
 
-    def check(self):
+class Circle(Surface):
+    """Circle define by  the center of circle(point_ref), the label and the radius
+
+    Attributes
+    ----------
+    radius : float
+        Radius of the circle
+        Default: 1; Minimum: 0
+    center : complex
+        center of the Circle
+        Default: 0
+    prop_dict : dict or None
+        Property dict to apply on the lines
+        Default: {}
+    """
+
+    radius: float = Field(default=1, ge=0)
+    """Radius of the circle"""
+    center: Complex = 0
+    """center of the Circle"""
+    prop_dict: dict[str, Any] = Field(default_factory=dict)
+    """Property dict to apply on the lines"""
+
+    _package: ClassVar[str] = "Geometry"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Geometry.Circle.check
+    def check(self) -> None:
         """assert the Circle is correct (the radius > 0)
 
         Parameters
@@ -21,11 +69,9 @@
         """
         if self.radius < 0:
             raise RadiusCircleError("The radius of a circle must be >= 0")
-    # -*- coding: utf-8 -*-
-    from numpy import pi
 
-
-    def comp_length(self):
+    # Inlined from Methods.Geometry.Circle.comp_length
+    def comp_length(self) -> float:
         """Compute the length of the circle
 
         Parameters
@@ -42,10 +88,12 @@
         # Check if the circle is correct
         self.check()
 
-        length = self.radius * 2 * pi
+        length = self.radius * 2 * np.pi
 
         return length
-    def comp_point_ref(self, is_set=False):
+
+    # Inlined from Methods.Geometry.Circle.comp_point_ref
+    def comp_point_ref(self, is_set: bool = False) -> complex:
         """Compute the point ref of the Surface
 
         Parameters
@@ -65,11 +113,9 @@
         if is_set:
             self.point_ref = point_ref
         return point_ref
-    # -*- coding: utf-8 -*-
-    from numpy import pi
 
-
-    def comp_surface(self):
+    # Inlined from Methods.Geometry.Circle.comp_surface
+    def comp_surface(self) -> float:
         """Compute the circle surface
 
         Parameters
@@ -84,11 +130,10 @@
 
         """
 
-        return pi * self.radius**2
-    # -*- coding: utf-8 -*-
+        return np.pi * self.radius**2
 
-
-    def discretize(self):
+    # Inlined from Methods.Geometry.Circle.discretize
+    def discretize(self) -> list:
         """Return the discretize version of the Circle.
 
         Parameters
@@ -111,16 +156,14 @@
 
         # getting Arc which delimit the Circle
         lines = self.get_lines()
-        point_list = list()
+        point_list = []
         for line in lines:
             point_list.extend(line.discretize())
             point_list.pop()
         return point_list
-    # -*- coding: utf-8 -*-
-    from ....Classes.Arc3 import Arc3
 
-
-    def get_lines(self):
+    # Inlined from Methods.Geometry.Circle.get_lines
+    def get_lines(self) -> list:
         """Get the lines needed to draw the surface (2 Arc3)
 
         Parameters
@@ -139,24 +182,23 @@
         begin = self.center + self.radius
         end = self.center - self.radius
         # first half-circle
-        line1 = Arc3(begin, end, True, prop_dict=self.prop_dict)
+        line1 = Arc3(
+            begin=begin, end=end, is_trigo_direction=True, prop_dict=self.prop_dict
+        )
         # second half-circle
-        line2 = Arc3(end, begin, True, prop_dict=self.prop_dict)
+        line2 = Arc3(
+            begin=end, end=begin, is_trigo_direction=True, prop_dict=self.prop_dict
+        )
         return [line1, line2]
-    # -*- coding: utf-8 -*-
-    from matplotlib.patches import Circle
 
-    from ....definitions import config_dict
-
-    PATCH_EDGE = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE"]
-    PATCH_COLOR = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR"]
-    PATCH_COLOR_ALPHA = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR_ALPHA"]
-    PATCH_EDGE_ALPHA = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE_ALPHA"]
-
-
+    # Inlined from Methods.Geometry.Circle.get_patches
     def get_patches(
-        self, color=PATCH_COLOR, edgecolor=None, is_edge_only=False, linestyle=None
-    ):
+        self,
+        color=None,
+        edgecolor: str | None = None,
+        is_edge_only: bool = False,
+        linestyle: str | None = None,
+    ) -> list[Circle]:
         """Returns the Circle Patch to be display in matplotlib
 
         Parameters
@@ -179,12 +221,10 @@
         """
 
         # Set default color
-        if edgecolor is None and not is_edge_only:
-            edgecolor = PATCH_EDGE
-        elif edgecolor is None and is_edge_only:
-            edgecolor = PATCH_EDGE_ALPHA
+        if edgecolor is None:
+            edgecolor = self.PATCH_EDGE_ALPHA if is_edge_only else self.PATCH_EDGE
         if is_edge_only:
-            color = PATCH_COLOR_ALPHA
+            color = self.PATCH_COLOR_ALPHA
         if "--" in edgecolor:
             edgecolor = edgecolor.replace("-", "")
             linestyle = "--"
@@ -196,7 +236,7 @@
         Zi = self.center.imag
 
         return [
-            Circle(
+            Circle_patches(
                 xy=(Zr, Zi),
                 radius=self.radius,
                 facecolor=color,
@@ -204,12 +244,15 @@
                 linestyle=linestyle,
             )
         ]
-    # -*- coding: utf-8 -*-
-    from numpy import exp
-    from ....Methods.Geometry.Circle import AngleRotationCircleError
 
+    get_patches.__defaults__ = (
+        get_patches.__defaults__[:0]
+        + (Surface.PATCH_COLOR,)
+        + get_patches.__defaults__[1:]
+    )
 
-    def rotate(self, angle):
+    # Inlined from Methods.Geometry.Circle.rotate
+    def rotate(self, angle: float) -> None:
         """Rotation of the Circle of angle
 
         Parameters
@@ -238,13 +281,12 @@
         self.check()
 
         # Modification of the object from the rotation
-        self.center = self.center * exp(1j * angle)
+        self.center = self.center * np.exp(1j * angle)
         if self.point_ref is not None:
-            self.point_ref = self.point_ref * exp(1j * angle)
-    from ....Methods.Geometry.Circle import PointTranslateCircleError
+            self.point_ref = self.point_ref * np.exp(1j * angle)
 
-
-    def translate(self, Zt):
+    # Inlined from Methods.Geometry.Circle.translate
+    def translate(self, Zt: complex) -> None:
         """Translate the Circle object
 
         Parameters

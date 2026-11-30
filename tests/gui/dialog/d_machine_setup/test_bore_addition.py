@@ -7,28 +7,26 @@ import logging
 from numpy import pi
 from numpy.testing import assert_almost_equal
 import pytest
-from Tests.GUI import gui_option  # Set unit as [m]
-from pyleecan.Classes.BoreFlower import BoreFlower
-from pyleecan.Classes.BoreSinePole import BoreSinePole
+from tests.gui import gui_option  # Set unit as [m]
+from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.machine.bore_sine_pole import BoreSinePole
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load_matlib, load
-from pyleecan.GUI.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
-from pyleecan.GUI.Dialog.DMachineSetup.DBore.DBore import DBore
-from pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreSinePole.PBoreSinePole import (
-    PBoreSinePole,
-)
-from pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreFlower.PBoreFlower import PBoreFlower
-from pyleecan.GUI.Dialog.DMachineSetup.SLamShape.SLamShape import SLamShape
-from Tests import save_gui_path as save_path
+from pyleecan._core.io.load import load_matlib, load
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
+from pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore import DBore
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole import PBoreSinePole
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower import PBoreFlower
+from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
+from tests._test_paths import save_gui_path as save_path
 
-matlib_path = join(DATA_DIR, "Material")
+matlib_path = join(DATA_DIR, "material")
 machine_name = "Toyota_Prius"
 
 mpl_logger = logging.getLogger("matplotlib")
 mpl_logger.setLevel(logging.WARNING)
 
 
-# python -m pytest ./Tests/GUI/Dialog/DMachineSetup/test_bore_addition.py
+# python -m pytest ./tests/gui/dialog/d_machine_setup/test_bore_addition.py
 class TestBoreAddition(object):
     """Test that the widget SLamShape enables to add Bore shape"""
 
@@ -46,12 +44,12 @@ class TestBoreAddition(object):
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
-            material_dict=material_dict, machine_path=join(DATA_DIR, "Machine")
+            material_dict=material_dict, machine_path=join(DATA_DIR, "machine")
         )
 
         # Loading Prius machine
         return_value = (
-            join(DATA_DIR, "Machine", machine_name + ".json"),
+            join(DATA_DIR, "machine", machine_name + ".json"),
             "Json (*.json)",
         )
         with mock.patch(

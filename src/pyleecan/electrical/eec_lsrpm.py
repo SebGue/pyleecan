@@ -1,7 +1,31 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/EEC_LSRPM.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from scipy import linalg
+
+from pyleecan.electrical.eec import EEC
+
+if TYPE_CHECKING:
+    from pyleecan.output.output import Output
 
 
-    def comp_joule_losses(self, output):
+class EEC_LSRPM(EEC):
+    """Electrical Equivalent Circuit for LSRPM
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.EEC_LSRPM.comp_joule_losses
+    def comp_joule_losses(self, output: Output) -> None:
         """Compute the electrical Joule losses
 
         Parameters
@@ -25,10 +49,9 @@
         Pj_losses = qs * (R_s * (I_ds**2 + I_qs**2) + R_a * (I_da**2 + I_qa**2))
 
         output.elec.Pj_losses = Pj_losses
-    # -*- coding: utf-8 -*-
 
-
-    def comp_parameters(self, output, Tsta=None, Trot=None):
+    # Inlined from Methods.Simulation.EEC_LSRPM.comp_parameters
+    def comp_parameters(self, output: Output, Tsta=None, Trot=None) -> None:
         """Compute the parameters dict for the equivalent electrical circuit:
         resistance, inductance and back electromotive force
         Parameters
@@ -130,19 +153,8 @@
             print("We will return soon")
             print("Please input all variables")
 
-        # TODO It is complexe to calculate
-        # (Phi_ds, Phi_qs) = self.indmag.comp_inductance(output) #Have to calculate stator flux by FEA
-        # (phi_da, phi_qa) = self.indmag.comp_inductance(output) #Have to calculate damper flux bu FEA
-
-        # PAR["Phi_ds"] = Phi_ds
-        # PAR["Phi_qs"] = Phi_qs
-        # PAR["Phi_da"] = Phi_da
-        # PAR["Phi_qa"] = Phi_qa
-    from numpy import array, pi
-    from scipy import linalg
-
-
-    def solve(self, output):
+    # Inlined from Methods.Simulation.EEC_LSRPM.solve
+    def solve(self, output: Output) -> None:
         """Compute the parameters dict for the equivalent electrical circuit
           cf PhD thesis of SIJIE NI
           "Damper winding for noise and vibration reductionof Permanent Magnet Synchronous Machine"
@@ -170,7 +182,7 @@
         """
 
         felec = output.elec.felec
-        ws = 2 * pi * felec
+        ws = 2 * np.pi * felec
 
         R_s = self.parameters["R_s"]
         Rr_a = self.parameters["Rr_a"]
@@ -199,7 +211,7 @@
 
         # Solve system
         if "U_ds" in self.parameters:
-            XR = array(
+            XR = np.array(
                 [
                     [R_s, -ws * (L_qss + L_qmu), 0, -ws * L_qmu],
                     [ws * (L_dss + L_dmu + L_dsa), R_s, -ws * (L_dmu + L_dsa), 0],
@@ -212,8 +224,8 @@
                     ],
                 ]
             )
-            XE = array([0, ws * Phi_m, 0, ws * Phi_m])
-            XU = array([U_ds, U_qs, 0, 0])
+            XE = np.array([0, ws * Phi_m, 0, ws * Phi_m])
+            XU = np.array([U_ds, U_qs, 0, 0])
             XI = linalg.solve(XR, XU - XE)
 
             output.elec.Ids_ref = XI[0]
@@ -237,8 +249,8 @@
 
         # Compute currents
         output.elec.Is = None
-        output.elec.Is = output.elec.get_Is()
+        output.elec.Is = output.elec.get_Is(output=output)
 
         # Compute voltage
         output.elec.Us = None
-        output.elec.Us = output.elec.get_Us()
+        output.elec.Us = output.elec.get_Us(output=output)

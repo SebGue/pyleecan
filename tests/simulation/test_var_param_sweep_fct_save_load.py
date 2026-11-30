@@ -4,18 +4,18 @@ from os import makedirs, remove
 
 import numpy as np
 
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.VarParamSweep import VarParamSweep
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.DataKeeper import DataKeeper
-from pyleecan.Classes.ParamExplorerSet import ParamExplorerSet
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.var_param_sweep import VarParamSweep
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 
 
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 
-from Tests import save_validation_path as save_path
+from tests._test_paths import save_validation_path as save_path
 from pyleecan.definitions import DATA_DIR
 
 @pytest.mark.VarParam
@@ -23,7 +23,7 @@ def test_VarParamSweep_fct_save_load():
     """Test to check keeper, setter and getter functions defined as path containing
     global variable <PARAM_DIR>"""
 
-    machine = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
     # First simulation creating femm file
     simu = Simu1(name="test_VarParamSweep_fct_save_load", machine=machine)

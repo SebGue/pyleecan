@@ -1,34 +1,147 @@
-    from numpy import cos, exp, sin
-    from ....Functions.Geometry.inter_line_circle import inter_line_circle
-    from ....Methods.Slot.HoleM53 import Slot53InterError
+# Experimental pydantic model generated from Generator/ClassesRef/Slot/HoleM53.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import (
+    ParentMissingError,
+    S53_NoneError,
+    S53_Rext0CheckError,
+    S53_Rext1CheckError,
+    S53_W4CheckError,
+    S53_W5CheckError,
+    Slot53InterError,
+)
+from pyleecan._core.parents import container_or_parent
+from pyleecan.definitions import config_dict
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.magnet import Magnet
+from pyleecan.slot.hole_mag import HoleMag
+from pyleecan.utils.geometry import inter_line_circle
+from pyleecan.utils.labels import HOLEM_LAB
+from pyleecan.utils.plot import (
+    ARROW_COLOR,
+    ARROW_WIDTH,
+    MAIN_LINE_COLOR,
+    MAIN_LINE_STYLE,
+    MAIN_LINE_WIDTH,
+    P_FONT_SIZE,
+    SC_FONT_SIZE,
+    TEXT_BOX,
+)
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.geometry.line import Line
+    from pyleecan.machine.lamination import Lamination
 
 
-    def _comp_point_coordinate(self):
+class HoleM53(HoleMag):
+    """V shape slot for buried magnet
+
+    Attributes
+    ----------
+    H0 : float
+        Slot depth
+        Unit: m; Default: 0.003; Minimum: 0
+    H1 : float
+        Distance from the lamination Bore
+        Unit: m; Default: 0; Minimum: 0
+    W1 : float
+        Tooth width (at V bottom)
+        Unit: m; Default: 0.013; Minimum: 0
+    H2 : float
+        Magnet Height
+        Unit: m; Default: 0.02; Minimum: 0
+    W2 : float
+        Distance Magnet to bottom of the V
+        Unit: m; Default: 0.01; Minimum: 0
+    H3 : float
+        Additional depth for the magnet
+        Unit: m; Default: 0.01; Minimum: 0
+    W3 : float
+        Magnet Width
+        Unit: m; Default: 0.01; Minimum: 0
+    W4 : float
+        Slot angle
+        Unit: rad; Default: 0.01; Minimum: 0
+    magnet_0 : Magnet or None
+        First Magnet
+        Default: Magnet()
+    magnet_1 : Magnet or None
+        Second Magnet
+        Default: Magnet()
+    """
+
+    IS_SYMMETRICAL: ClassVar = 1
+    MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
+
+    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
+    """Slot depth"""
+    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """Distance from the lamination Bore"""
+    W1: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "m"})
+    """Tooth width (at V bottom)"""
+    H2: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
+    """Magnet Height"""
+    W2: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """Distance Magnet to bottom of the V"""
+    H3: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """Additional depth for the magnet"""
+    W3: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """Magnet Width"""
+    W4: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "rad"})
+    """Slot angle"""
+    magnet_0: Magnet = Field(default_factory=lambda: Magnet())
+    """First Magnet"""
+    magnet_1: Magnet = Field(default_factory=lambda: Magnet())
+    """Second Magnet"""
+
+    _package: ClassVar[str] = "Slot"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Slot.HoleM53._comp_point_coordinate
+    def _comp_point_coordinate(self, lam: Lamination | None = None) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
         Parameters
         ----------
         self : HoleM53
             A HoleM53 object
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
         point_dict: dict
             A dict of the slot coordinates
         """
-        Rext = self.get_Rext()
+        Rext = self.get_Rext(lam=lam)
 
         Z7 = Rext - self.H0 - 1j * self.W1 / 2
-        Z6 = Z7 - 1j * (self.H2 - self.H3) * cos(self.W4)
-        Z8 = Z7 + (self.H2 - self.H3) * sin(self.W4)
+        Z6 = Z7 - 1j * (self.H2 - self.H3) * np.cos(self.W4)
+        Z8 = Z7 + (self.H2 - self.H3) * np.sin(self.W4)
 
         # Compute the coordinate in the ref of Z6 with rotation -W4
-        Z5 = self.W2 * exp(-1j * self.W4) + Z6
-        Z4 = (self.W2 - 1j * self.H3) * exp(-1j * self.W4) + Z6
-        Z3 = (self.W2 + self.W3 - 1j * self.H3) * exp(-1j * self.W4) + Z6
-        Z2 = (self.W2 + self.W3) * exp(-1j * self.W4) + Z6
-        Z9 = (self.W2 + 1j * (self.H2 - self.H3)) * exp(-1j * self.W4) + Z6
-        Z10 = (self.W2 + self.W3 + 1j * (self.H2 - self.H3)) * exp(-1j * self.W4) + Z6
+        Z5 = self.W2 * np.exp(-1j * self.W4) + Z6
+        Z4 = (self.W2 - 1j * self.H3) * np.exp(-1j * self.W4) + Z6
+        Z3 = (self.W2 + self.W3 - 1j * self.H3) * np.exp(-1j * self.W4) + Z6
+        Z2 = (self.W2 + self.W3) * np.exp(-1j * self.W4) + Z6
+        Z9 = (self.W2 + 1j * (self.H2 - self.H3)) * np.exp(-1j * self.W4) + Z6
+        Z10 = (self.W2 + self.W3 + 1j * (self.H2 - self.H3)) * np.exp(
+            -1j * self.W4
+        ) + Z6
 
         # Z1 and Z11 are defined as intersection between line and circle
         Zlist = inter_line_circle(Z8, Z10, Rext - self.H1)
@@ -47,7 +160,7 @@
         else:
             raise Slot53InterError("ERROR: Slot 53, Can't find Z1 coordinates")
 
-        point_dict = dict()
+        point_dict = {}
         point_dict["Z1"] = Z1
         point_dict["Z2"] = Z2
         point_dict["Z3"] = Z3
@@ -71,17 +184,16 @@
         point_dict["Z10s"] = Z10.conjugate()
         point_dict["Z11s"] = Z11.conjugate()
         return point_dict
-    # -*- coding: utf-8 -*-
 
-    from numpy import cos, exp, sin
-
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.Segment import Segment
-    from ....Classes.SurfLine import SurfLine
-    from ....Functions.labels import HOLEV_LAB, HOLEM_LAB
-
-
-    def build_geometry(self, alpha=0, delta=0, is_simplified=False):
+    # Inlined from Methods.Slot.HoleM53.build_geometry
+    def build_geometry(
+        self,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_simplified: bool = False,
+        lam: Lamination | None = None,
+        lam_label: str | None = None,
+    ) -> list:
         """Compute the curve (Segment) needed to plot the Hole.
         The ending point of a curve is the starting point of the next curve in the
         list
@@ -96,6 +208,11 @@
             Complex to translate the slot (Default value = 0)
         is_simplified : bool
            True to avoid line superposition
+        lam : Lamination
+            Lamination of the hole (default: the parent of the hole)
+        lam_label : str, optional
+            Label of the lamination (default: lam.get_label(), which reads
+            the machine holding the lamination)
 
         Returns
         -------
@@ -103,14 +220,16 @@
             List of Magnet Surface and Air Surface on the slot
 
         """
+        lam = container_or_parent(self, lam, "lam")
         # Get correct label for surfaces
-        lam_label = self.parent.get_label()
-        R_id, surf_type = self.get_R_id()
+        if lam_label is None:
+            lam_label = lam.get_label()
+        R_id, surf_type = self.get_R_id(lam=lam)
         vent_label = lam_label + "_" + surf_type + "_R" + str(R_id) + "-"
         mag_label = lam_label + "_" + HOLEM_LAB + "_R" + str(R_id) + "-"
 
         # Get all the points
-        point_dict = self._comp_point_coordinate()
+        point_dict = self._comp_point_coordinate(lam=lam)
         Z1 = point_dict["Z1"]
         Z2 = point_dict["Z2"]
         Z3 = point_dict["Z3"]
@@ -134,13 +253,13 @@
         Z9s = point_dict["Z9s"]
         Z10s = point_dict["Z10s"]
         Z11s = point_dict["Z11s"]
-        Rext = self.get_Rext()
+        Rext = self.get_Rext(lam=lam)
 
         # Air surface with magnet_0
-        curve_list = list()
-        curve_list.append(Segment(Z1, Z2))
-        curve_list.append(Segment(Z2, Z10))
-        curve_list.append(Segment(Z10, Z11))
+        curve_list: list[Line] = []
+        curve_list.append(Segment(begin=Z1, end=Z2))
+        curve_list.append(Segment(begin=Z2, end=Z10))
+        curve_list.append(Segment(begin=Z10, end=Z11))
         curve_list.append(
             Arc1(begin=Z11, end=Z1, radius=-Rext + self.H1, is_trigo_direction=False)
         )
@@ -148,185 +267,203 @@
         S1 = SurfLine(line_list=curve_list, point_ref=point_ref)
 
         # magnet_0 surface
-        curve_list = list()
+        curve_list = []
         if is_simplified:
-            curve_list.append(Segment(Z5, Z9))
-            curve_list.append(Segment(Z2, Z10))
+            curve_list.append(Segment(begin=Z5, end=Z9))
+            curve_list.append(Segment(begin=Z2, end=Z10))
         else:
-            curve_list.append(Segment(Z3, Z4))
-            curve_list.append(Segment(Z4, Z9))
-            curve_list.append(Segment(Z9, Z10))
-            curve_list.append(Segment(Z10, Z3))
+            curve_list.append(Segment(begin=Z3, end=Z4))
+            curve_list.append(Segment(begin=Z4, end=Z9))
+            curve_list.append(Segment(begin=Z9, end=Z10))
+            curve_list.append(Segment(begin=Z10, end=Z3))
         point_ref = (Z3 + Z4 + Z9 + Z10) / 4
 
-        S2 = SurfLine(line_list=curve_list, label=mag_label + "T0-S0", point_ref=point_ref)
+        S2 = SurfLine(
+            line_list=curve_list, label=mag_label + "T0-S0", point_ref=point_ref
+        )
 
         # Air suface with magnet_0 and W1 > 0
-        curve_list = list()
+        curve_list = []
         if self.W2 > 0:
-            curve_list.append(Segment(Z5, Z6))
-        curve_list.append(Segment(Z6, Z7))
-        curve_list.append(Segment(Z7, Z8))
+            curve_list.append(Segment(begin=Z5, end=Z6))
+        curve_list.append(Segment(begin=Z6, end=Z7))
+        curve_list.append(Segment(begin=Z7, end=Z8))
         if self.W2 > 0:
-            curve_list.append(Segment(Z8, Z9))
-            curve_list.append(Segment(Z9, Z5))
+            curve_list.append(Segment(begin=Z8, end=Z9))
+            curve_list.append(Segment(begin=Z9, end=Z5))
             point_ref = (Z5 + Z6 + Z7 + Z8 + Z9) / 5
         else:
-            curve_list.append(Segment(Z8, Z6))
+            curve_list.append(Segment(begin=Z8, end=Z6))
             point_ref = (Z6 + Z7 + Z8) / 3
         S3 = SurfLine(line_list=curve_list, point_ref=point_ref)
 
         # Air surface with magnet_1
-        curve_list = list()
-        curve_list.append(Segment(Z1s, Z2s))
-        curve_list.append(Segment(Z2s, Z10s))
-        curve_list.append(Segment(Z10s, Z11s))
-        curve_list.append(Arc1(Z11s, Z1s, Rext - self.H1, is_trigo_direction=True))
+        curve_list = []
+        curve_list.append(Segment(begin=Z1s, end=Z2s))
+        curve_list.append(Segment(begin=Z2s, end=Z10s))
+        curve_list.append(Segment(begin=Z10s, end=Z11s))
+        curve_list.append(
+            Arc1(begin=Z11s, end=Z1s, radius=Rext - self.H1, is_trigo_direction=True)
+        )
         point_ref = (Z1s + Z2s + Z10s + Z11s) / 4
         S4 = SurfLine(line_list=curve_list, point_ref=point_ref)
 
         # magnet_1 surface
-        curve_list = list()
+        curve_list = []
         if is_simplified:
-            curve_list.append(Segment(Z5s, Z9s))
-            curve_list.append(Segment(Z2s, Z10s))
+            curve_list.append(Segment(begin=Z5s, end=Z9s))
+            curve_list.append(Segment(begin=Z2s, end=Z10s))
         else:
-            curve_list.append(Segment(Z3s, Z4s))
-            curve_list.append(Segment(Z4s, Z9s))
-            curve_list.append(Segment(Z9s, Z10s))
-            curve_list.append(Segment(Z10s, Z3s))
+            curve_list.append(Segment(begin=Z3s, end=Z4s))
+            curve_list.append(Segment(begin=Z4s, end=Z9s))
+            curve_list.append(Segment(begin=Z9s, end=Z10s))
+            curve_list.append(Segment(begin=Z10s, end=Z3s))
         point_ref = (Z3s + Z4s + Z9s + Z10s) / 4
-        S5 = SurfLine(line_list=curve_list, label=mag_label + "T1-S0", point_ref=point_ref)
+        S5 = SurfLine(
+            line_list=curve_list, label=mag_label + "T1-S0", point_ref=point_ref
+        )
 
         # Air suface with magnet_1 and W1 > 0
-        curve_list = list()
+        curve_list = []
         if self.W2 > 0:
-            curve_list.append(Segment(Z5s, Z6s))
-        curve_list.append(Segment(Z6s, Z7s))
-        curve_list.append(Segment(Z7s, Z8s))
+            curve_list.append(Segment(begin=Z5s, end=Z6s))
+        curve_list.append(Segment(begin=Z6s, end=Z7s))
+        curve_list.append(Segment(begin=Z7s, end=Z8s))
         if self.W2 > 0:
-            curve_list.append(Segment(Z8s, Z9s))
-            curve_list.append(Segment(Z9s, Z5s))
+            curve_list.append(Segment(begin=Z8s, end=Z9s))
+            curve_list.append(Segment(begin=Z9s, end=Z5s))
             point_ref = (Z5s + Z6s + Z7s + Z8s + Z9s) / 5
         else:
-            curve_list.append(Segment(Z8s, Z6s))
+            curve_list.append(Segment(begin=Z8s, end=Z6s))
             point_ref = (Z6s + Z7s + Z8s) / 3
         S6 = SurfLine(line_list=curve_list, point_ref=point_ref)
 
         # Air with both magnet and W1 = 0
-        curve_list = list()
+        curve_list = []
         if self.W2 > 0:
-            curve_list.append(Segment(Z5, Z6))
-        curve_list.append(Segment(Z6, Z6s))
+            curve_list.append(Segment(begin=Z5, end=Z6))
+        curve_list.append(Segment(begin=Z6, end=Z6s))
         if self.W2 > 0:
-            curve_list.append(Segment(Z6s, Z5s))
-        curve_list.append(Segment(Z5s, Z9s))
+            curve_list.append(Segment(begin=Z6s, end=Z5s))
+        curve_list.append(Segment(begin=Z5s, end=Z9s))
         if self.W2 > 0:
-            curve_list.append(Segment(Z9s, Z8s))
-            curve_list.append(Segment(Z8s, Z9))
-        curve_list.append(Segment(Z9, Z5))
+            curve_list.append(Segment(begin=Z9s, end=Z8s))
+            curve_list.append(Segment(begin=Z8s, end=Z9))
+        curve_list.append(Segment(begin=Z9, end=Z5))
         point_ref = (Z6 + Z6s + Z8) / 3
         S7 = SurfLine(line_list=curve_list, point_ref=point_ref)
 
         # first hole without magnet_0 and W1 > 0
-        curve_list = list()
-        curve_list.append(Segment(Z1, Z2))
+        curve_list = []
+        curve_list.append(Segment(begin=Z1, end=Z2))
         if self.H3 > 0:
-            curve_list.append(Segment(Z2, Z3))
-        curve_list.append(Segment(Z3, Z4))
+            curve_list.append(Segment(begin=Z2, end=Z3))
+        curve_list.append(Segment(begin=Z3, end=Z4))
         if self.H3 > 0:
-            curve_list.append(Segment(Z4, Z5))
+            curve_list.append(Segment(begin=Z4, end=Z5))
         if self.W2 > 0:
-            curve_list.append(Segment(Z5, Z6))
-        curve_list.append(Segment(Z6, Z7))
-        curve_list.append(Segment(Z7, Z8))
-        curve_list.append(Segment(Z8, Z11))
-        curve_list.append(Arc1(Z11, Z1, -Rext + self.H1, is_trigo_direction=False))
+            curve_list.append(Segment(begin=Z5, end=Z6))
+        curve_list.append(Segment(begin=Z6, end=Z7))
+        curve_list.append(Segment(begin=Z7, end=Z8))
+        curve_list.append(Segment(begin=Z8, end=Z11))
+        curve_list.append(
+            Arc1(begin=Z11, end=Z1, radius=-Rext + self.H1, is_trigo_direction=False)
+        )
         point_ref = (Z3 + Z4 + Z9 + Z10) / 4
         S8 = SurfLine(line_list=curve_list, point_ref=point_ref)
 
         # second hole without magnet_1 and W1 > 0
-        curve_list = list()
-        curve_list.append(Segment(Z1s, Z2s))
+        curve_list = []
+        curve_list.append(Segment(begin=Z1s, end=Z2s))
         if self.H3 > 0:
-            curve_list.append(Segment(Z2s, Z3s))
-        curve_list.append(Segment(Z3s, Z4s))
+            curve_list.append(Segment(begin=Z2s, end=Z3s))
+        curve_list.append(Segment(begin=Z3s, end=Z4s))
         if self.H3 > 0:
-            curve_list.append(Segment(Z4s, Z5s))
+            curve_list.append(Segment(begin=Z4s, end=Z5s))
         if self.W2 > 0:
-            curve_list.append(Segment(Z5s, Z6s))
-        curve_list.append(Segment(Z6s, Z7s))
-        curve_list.append(Segment(Z7s, Z8s))
-        curve_list.append(Segment(Z8s, Z11s))
-        curve_list.append(Arc1(Z11s, Z1s, -Rext + self.H1, is_trigo_direction=False))
+            curve_list.append(Segment(begin=Z5s, end=Z6s))
+        curve_list.append(Segment(begin=Z6s, end=Z7s))
+        curve_list.append(Segment(begin=Z7s, end=Z8s))
+        curve_list.append(Segment(begin=Z8s, end=Z11s))
+        curve_list.append(
+            Arc1(begin=Z11s, end=Z1s, radius=-Rext + self.H1, is_trigo_direction=False)
+        )
         point_ref = (Z3s + Z4s + Z9s + Z10s) / 4
         S9 = SurfLine(line_list=curve_list, point_ref=point_ref)
 
         # No magnet_1 and W1 = 0
-        curve_list = list()
-        curve_list.append(Segment(Z1s, Z2s))
+        curve_list = []
+        curve_list.append(Segment(begin=Z1s, end=Z2s))
         if self.H3 > 0:
-            curve_list.append(Segment(Z2s, Z3s))
-        curve_list.append(Segment(Z3s, Z4s))
+            curve_list.append(Segment(begin=Z2s, end=Z3s))
+        curve_list.append(Segment(begin=Z3s, end=Z4s))
         if self.H3 > 0:
-            curve_list.append(Segment(Z4s, Z5s))
+            curve_list.append(Segment(begin=Z4s, end=Z5s))
         if self.W2 > 0:
-            curve_list.append(Segment(Z5s, Z6s))
-        curve_list.append(Segment(Z6s, Z6))
+            curve_list.append(Segment(begin=Z5s, end=Z6s))
+        curve_list.append(Segment(begin=Z6s, end=Z6))
         if self.W2 > 0:
-            curve_list.append(Segment(Z6, Z5))
-        curve_list.append(Segment(Z5, Z9))
+            curve_list.append(Segment(begin=Z6, end=Z5))
+        curve_list.append(Segment(begin=Z5, end=Z9))
         if self.W2 > 0:
-            curve_list.append(Segment(Z9, Z8))
-        curve_list.append(Segment(Z8s, Z11s))
-        curve_list.append(Arc1(Z11s, Z1s, -Rext + self.H1, is_trigo_direction=False))
+            curve_list.append(Segment(begin=Z9, end=Z8))
+        curve_list.append(Segment(begin=Z8s, end=Z11s))
+        curve_list.append(
+            Arc1(begin=Z11s, end=Z1s, radius=-Rext + self.H1, is_trigo_direction=False)
+        )
         point_ref = (Z3s + Z4s + Z9s + Z10s) / 4
         S10 = SurfLine(line_list=curve_list, point_ref=point_ref)
 
         # No magnet_0 and W1 = 0
-        curve_list = list()
-        curve_list.append(Segment(Z1, Z2))
+        curve_list = []
+        curve_list.append(Segment(begin=Z1, end=Z2))
         if self.H3 > 0:
-            curve_list.append(Segment(Z2, Z3))
-        curve_list.append(Segment(Z3, Z4))
+            curve_list.append(Segment(begin=Z2, end=Z3))
+        curve_list.append(Segment(begin=Z3, end=Z4))
         if self.H3 > 0:
-            curve_list.append(Segment(Z4, Z5))
+            curve_list.append(Segment(begin=Z4, end=Z5))
         if self.W2 > 0:
-            curve_list.append(Segment(Z5, Z6))
-        curve_list.append(Segment(Z6, Z6s))
+            curve_list.append(Segment(begin=Z5, end=Z6))
+        curve_list.append(Segment(begin=Z6, end=Z6s))
         if self.W2 > 0:
-            curve_list.append(Segment(Z6s, Z5s))
-        curve_list.append(Segment(Z5s, Z9s))
+            curve_list.append(Segment(begin=Z6s, end=Z5s))
+        curve_list.append(Segment(begin=Z5s, end=Z9s))
         if self.W2 > 0:
-            curve_list.append(Segment(Z9s, Z8s))
-        curve_list.append(Segment(Z8, Z11))
-        curve_list.append(Arc1(Z11, Z1, -Rext + self.H1, is_trigo_direction=False))
+            curve_list.append(Segment(begin=Z9s, end=Z8s))
+        curve_list.append(Segment(begin=Z8, end=Z11))
+        curve_list.append(
+            Arc1(begin=Z11, end=Z1, radius=-Rext + self.H1, is_trigo_direction=False)
+        )
         point_ref = (Z3 + Z4 + Z9 + Z10) / 4
         S11 = SurfLine(line_list=curve_list, point_ref=point_ref)
 
         # No magnet and W1 = 0
-        curve_list = list()
-        curve_list.append(Arc1(Z1, Z11, Rext - self.H1, is_trigo_direction=True))
-        curve_list.append(Segment(Z11, Z8))
-        curve_list.append(Segment(Z8, Z11s))
-        curve_list.append(Arc1(Z11s, Z1s, Rext - self.H1, is_trigo_direction=True))
-        curve_list.append(Segment(Z1s, Z2s))
+        curve_list = []
+        curve_list.append(
+            Arc1(begin=Z1, end=Z11, radius=Rext - self.H1, is_trigo_direction=True)
+        )
+        curve_list.append(Segment(begin=Z11, end=Z8))
+        curve_list.append(Segment(begin=Z8, end=Z11s))
+        curve_list.append(
+            Arc1(begin=Z11s, end=Z1s, radius=Rext - self.H1, is_trigo_direction=True)
+        )
+        curve_list.append(Segment(begin=Z1s, end=Z2s))
         if self.H3 > 0:
-            curve_list.append(Segment(Z2s, Z3s))
-        curve_list.append(Segment(Z3s, Z4s))
+            curve_list.append(Segment(begin=Z2s, end=Z3s))
+        curve_list.append(Segment(begin=Z3s, end=Z4s))
         if self.H3 > 0:
-            curve_list.append(Segment(Z4s, Z5s))
+            curve_list.append(Segment(begin=Z4s, end=Z5s))
         if self.W2 > 0:
-            curve_list.append(Segment(Z5s, Z6s))
-        curve_list.append(Segment(Z6s, Z6))
+            curve_list.append(Segment(begin=Z5s, end=Z6s))
+        curve_list.append(Segment(begin=Z6s, end=Z6))
         if self.W2 > 0:
-            curve_list.append(Segment(Z6, Z5))
+            curve_list.append(Segment(begin=Z6, end=Z5))
         if self.H3 > 0:
-            curve_list.append(Segment(Z5, Z4))
-        curve_list.append(Segment(Z4, Z3))
+            curve_list.append(Segment(begin=Z5, end=Z4))
+        curve_list.append(Segment(begin=Z4, end=Z3))
         if self.H3 > 0:
-            curve_list.append(Segment(Z3, Z2))
-        curve_list.append(Segment(Z2, Z1))
+            curve_list.append(Segment(begin=Z3, end=Z2))
+        curve_list.append(Segment(begin=Z2, end=Z1))
 
         point_ref = (Z6 + Z8 + Z6s) / 3
         S12 = SurfLine(line_list=curve_list, point_ref=point_ref)
@@ -375,21 +512,17 @@
             surf.translate(delta)
 
         return surf_list
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-
-    from ....Methods.Slot.Slot import SlotCheckError
-    from ....Methods.Slot.HoleM53 import *
-
-
-    def check(self):
+    # Inlined from Methods.Slot.HoleM53.check
+    def check(self, lam: Lamination | None = None) -> None:
         """Check that the HoleM53 object is correct
 
         Parameters
         ----------
         self : HoleM53
             A HoleM53 object
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -425,7 +558,7 @@
         elif self.H3 is None:
             raise S53_NoneError("You must set H3 !")
 
-        Rext = self.get_Rext()
+        Rext = self.get_Rext(lam=lam)
 
         if Rext <= self.H0:
             raise S53_Rext0CheckError("You must have H0 < Rext")
@@ -433,37 +566,37 @@
         if Rext <= self.H1:
             raise S53_Rext1CheckError("You must have H1 < Rext")
 
-        if pi / 2 <= self.W4:
+        if np.pi / 2 <= self.W4:
             raise S53_W4CheckError("You must have W4 < pi/2")
 
-        if self.comp_W5() < 0:
+        if self.comp_W5(lam=lam) < 0:
             raise S53_W5CheckError("You must have W5 >=0")
 
         if self.H2 < self.H3:
             raise S53_W5CheckError("You must have H3 < H2")
-    # -*- coding: utf-8 -*-
-    from numpy import pi
 
-
-    def comp_alpha(self):
+    # Inlined from Methods.Slot.HoleM53.comp_alpha
+    def comp_alpha(self, lam: Lamination | None = None) -> float:
         """Compute the magnets angle of the slot type 53
 
         Parameters
         ----------
         self : HoleM53
             a HoleM53 object
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
         alpha: float
             magnet angle [rad]
         """
-        return pi / 2 - self.W4
-    from numpy import pi
-    from ....Classes.Segment import Segment
+        return np.pi / 2 - self.W4
 
-
-    def comp_magnetization_dict(self, is_north=True):
+    # Inlined from Methods.Slot.HoleM53.comp_magnetization_dict
+    def comp_magnetization_dict(
+        self, is_north=True, lam: Lamination | None = None
+    ) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
         Mangetization angle with Hole centered on Ox axis
 
@@ -473,6 +606,8 @@
             a HoleM53 object
         is_north: True
             True: comp north magnetization, else add pi [rad]
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -481,35 +616,34 @@
         """
 
         # Comp magnet
-        point_dict = self._comp_point_coordinate()
+        point_dict = self._comp_point_coordinate(lam=lam)
 
-        mag_dict = dict()
-        S0 = Segment(point_dict["Z4"], point_dict["Z3"])
+        mag_dict = {}
+        S0 = Segment(begin=point_dict["Z4"], end=point_dict["Z3"])
         mag_dict["magnet_0"] = S0.comp_normal()
-        S1 = Segment(point_dict["Z3s"], point_dict["Z4s"])
+        S1 = Segment(begin=point_dict["Z3s"], end=point_dict["Z4s"])
         mag_dict["magnet_1"] = S1.comp_normal()
 
         if not is_north:
-            mag_dict["magnet_0"] += pi
-            mag_dict["magnet_1"] += pi
+            mag_dict["magnet_0"] += np.pi
+            mag_dict["magnet_1"] += np.pi
 
         if self.magnetization_dict_offset is not None:
             for key, value in self.magnetization_dict_offset:
                 mag_dict[key] += value
 
         return mag_dict
-    # -*- coding: utf-8 -*-
 
-    from numpy import cos, exp
-
-
-    def comp_radius(self):
+    # Inlined from Methods.Slot.HoleM53.comp_radius
+    def comp_radius(self, lam: Lamination | None = None):
         """Compute the radius of the min and max circle that contains the hole
 
         Parameters
         ----------
         self : HoleM53
             A HoleM53 object
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -518,19 +652,20 @@
 
         """
 
-        Rext = self.get_Rext()
+        Rext = self.get_Rext(lam=lam)
 
         Rmax = Rext - self.H1
         Z7 = Rext - self.H0 - 1j * self.W1 / 2
-        Z6 = Z7 - 1j * (self.H2 - self.H3) * cos(self.W4)
-        Z4 = (self.W2 - 1j * self.H3) * exp(-1j * self.W4) + Z6
+        Z6 = Z7 - 1j * (self.H2 - self.H3) * np.cos(self.W4)
+        Z4 = (self.W2 - 1j * self.H3) * np.exp(-1j * self.W4) + Z6
 
         Rmin = min(abs(Z7), abs(Z4))
         return (Rmin, Rmax)
-    # -*- coding: utf-8 -*-
 
-
-    def comp_surface_magnet_id(self, index):
+    # Inlined from Methods.Slot.HoleM53.comp_surface_magnet_id
+    def comp_surface_magnet_id(
+        self, index: int, lam: Lamination | None = None
+    ) -> float:
         """Compute the surface of the hole magnet of the corresponding index
 
         Parameters
@@ -539,6 +674,8 @@
             A HoleM53 object
         index : int
             Index of the magnet to compute the surface
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -551,21 +688,17 @@
         if index in [0, 1] and getattr(self, label) is not None:
             return self.H2 * self.W3
         return 0
-    # -*- coding: utf-8 -*-
 
-    from numpy import exp, sin
-
-    from ....Functions.Geometry.inter_line_circle import inter_line_circle
-    from ....Methods.Slot.HoleM53 import Slot53InterError
-
-
-    def comp_W5(self):
+    # Inlined from Methods.Slot.HoleM53.comp_W5
+    def comp_W5(self, lam: Lamination | None = None) -> float:
         """Compute the W5 width of the hole (cf schematics)
 
         Parameters
         ----------
         self : HoleM53
             a HoleM53 object
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -578,11 +711,11 @@
 
         """
 
-        Rext = self.get_Rext()
+        Rext = self.get_Rext(lam=lam)
 
         Z7 = Rext - self.H0 - 1j * self.W1 / 2
-        Z8 = Z7 + (self.H2 - self.H3) * sin(self.W4)
-        Z10 = (self.W2 + self.W3) * exp(-1j * self.W4) + Z8
+        Z8 = Z7 + (self.H2 - self.H3) * np.sin(self.W4)
+        Z10 = (self.W2 + self.W3) * np.exp(-1j * self.W4) + Z8
 
         # Z1 and Z11 are defined as intersection between line and circle
         Zlist = inter_line_circle(Z8, Z10, Rext - self.H1)
@@ -594,7 +727,9 @@
             raise Slot53InterError("ERROR: Slot 53, Can't find Z11 coordinates")
 
         return abs(Z11 - Z8) - self.W2 - self.W3
-    def has_magnet(self):
+
+    # Inlined from Methods.Slot.HoleM53.has_magnet
+    def has_magnet(self) -> bool:
         """Return if the Hole has magnets
 
         Parameters
@@ -609,45 +744,22 @@
         """
 
         return self.magnet_0 is not None or self.magnet_1 is not None
-    import matplotlib.pyplot as plt
-    from numpy import pi, exp, angle
 
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.LamHole import LamHole
-    from ....Classes.Segment import Segment
-    from ....definitions import config_dict
-    from ....Functions.Plot import (
-        ARROW_COLOR,
-        ARROW_WIDTH,
-        MAIN_LINE_COLOR,
-        MAIN_LINE_STYLE,
-        MAIN_LINE_WIDTH,
-        P_FONT_SIZE,
-        SC_FONT_SIZE,
-        SC_LINE_COLOR,
-        SC_LINE_STYLE,
-        SC_LINE_WIDTH,
-        TEXT_BOX,
-        plot_quote,
-    )
-    from ....Methods import ParentMissingError
-
-    MAGNET_COLOR = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
-
-
+    # Inlined from Methods.Slot.HoleM53.plot_schematics
     def plot_schematics(
         self,
-        is_default=False,
-        is_return_default=False,
-        is_add_point_label=False,
-        is_add_schematics=True,
-        is_add_main_line=True,
+        is_default: bool = False,
+        is_return_default: bool = False,
+        is_add_point_label: bool = False,
+        is_add_schematics: bool = True,
+        is_add_main_line: bool = True,
         type_add_active=True,
-        save_path=None,
-        is_show_fig=True,
-        fig=None,
-        ax=None,
-    ):
+        save_path: str | None = None,
+        is_show_fig: bool = True,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        lam: Lamination | None = None,
+    ) -> tuple[Figure, Axes] | Lamination:
         """Plot the schematics of the slot
 
         Parameters
@@ -674,6 +786,8 @@
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
+        lam : Lamination
+            Lamination of the hole (default: the parent of the hole)
 
         Returns
         -------
@@ -685,6 +799,7 @@
         lam : LamHole / LamSlot
             Default lamination used for the schematics
         """
+        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:
@@ -693,7 +808,7 @@
                 W1=15e-3,
                 W2=20e-3,
                 W3=50e-3,
-                W4=pi / 3,
+                W4=np.pi / 3,
                 H0=75e-3,
                 H1=7.5e-3,
                 H2=22.5e-3,
@@ -716,10 +831,11 @@
                     is_show_fig=is_show_fig,
                     fig=fig,
                     ax=ax,
+                    lam=lam,
                 )
         elif type_add_active == 0:
             # Remove magnets
-            lam = self.parent.copy()
+            lam = lam.copy()
             lam.hole[0].remove_magnet()
             return lam.hole[0].plot_schematics(
                 is_default=False,
@@ -731,28 +847,28 @@
                 is_show_fig=is_show_fig,
                 fig=fig,
                 ax=ax,
+                lam=lam,
             )
         else:
             # Getting the main plot
-            if self.parent is None:
+            if lam is None:
                 raise ParentMissingError("Error: The hole is not inside a Lamination")
-            lam = self.parent
-            alpha = pi / 2  # To rotate the schematics
+            alpha = np.pi / 2  # To rotate the schematics
             fig, ax = lam.plot(
-                alpha=pi / self.Zh + alpha,
+                alpha=np.pi / self.Zh + alpha,
                 is_show_fig=False,
                 is_lam_only=type_add_active == 0,
                 fig=fig,
                 ax=ax,
             )  # center hole on Ox axis
-            sp = 2 * pi / self.Zh
-            Rbo = self.get_Rbo()
-            point_dict = self._comp_point_coordinate()
+            sp = 2 * np.pi / self.Zh
+            Rbo = self.get_Rbo(lam=lam)
+            point_dict = self._comp_point_coordinate(lam=lam)
 
             # Adding point label
             if is_add_point_label:
                 for name, Z in point_dict.items():
-                    Z = Z * exp(1j * alpha)
+                    Z = Z * np.exp(1j * alpha)
                     ax.text(
                         Z.real,
                         Z.imag,
@@ -765,8 +881,12 @@
             if is_add_schematics:
                 # W1
                 line = Segment(
-                    (point_dict["Z8"] + point_dict["Z7"]) / 2 * exp(1j * alpha),
-                    (point_dict["Z8s"] + point_dict["Z7s"]) / 2 * exp(1j * alpha),
+                    begin=(point_dict["Z8"] + point_dict["Z7"])
+                    / 2
+                    * np.exp(1j * alpha),
+                    end=(point_dict["Z8s"] + point_dict["Z7s"])
+                    / 2
+                    * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -780,8 +900,8 @@
                 )
                 # W2
                 line = Segment(
-                    point_dict["Z8s"] * exp(1j * alpha),
-                    point_dict["Z9s"] * exp(1j * alpha),
+                    begin=point_dict["Z8s"] * np.exp(1j * alpha),
+                    end=point_dict["Z9s"] * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -795,8 +915,8 @@
                 )
                 # W3
                 line = Segment(
-                    point_dict["Z10s"] * exp(1j * alpha),
-                    point_dict["Z9s"] * exp(1j * alpha),
+                    begin=point_dict["Z10s"] * np.exp(1j * alpha),
+                    end=point_dict["Z9s"] * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -810,8 +930,8 @@
                 )
                 # W4
                 line = Arc1(
-                    begin=point_dict["Z9"] * exp(1j * alpha),
-                    end=(point_dict["Z8"] + self.W2) * exp(1j * alpha),
+                    begin=point_dict["Z9"] * np.exp(1j * alpha),
+                    end=(point_dict["Z8"] + self.W2) * np.exp(1j * alpha),
                     radius=self.W2,
                     is_trigo_direction=True,
                 )
@@ -826,8 +946,8 @@
                 )
                 # H0
                 line = Segment(
-                    point_dict["Z7"].real * exp(1j * alpha),
-                    Rbo * exp(1j * alpha),
+                    begin=point_dict["Z7"].real * np.exp(1j * alpha),
+                    end=Rbo * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -841,8 +961,10 @@
                 )
                 # H1
                 line = Segment(
-                    point_dict["Z1s"] * exp(1j * alpha),
-                    Rbo * exp(1j * angle(point_dict["Z1s"])) * exp(1j * alpha),
+                    begin=point_dict["Z1s"] * np.exp(1j * alpha),
+                    end=Rbo
+                    * np.exp(1j * np.angle(point_dict["Z1s"]))
+                    * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -856,8 +978,12 @@
                 )
                 # H2
                 line = Segment(
-                    (point_dict["Z3s"] + point_dict["Z4s"]) / 2 * exp(1j * alpha),
-                    (point_dict["Z10s"] + point_dict["Z9s"]) / 2 * exp(1j * alpha),
+                    begin=(point_dict["Z3s"] + point_dict["Z4s"])
+                    / 2
+                    * np.exp(1j * alpha),
+                    end=(point_dict["Z10s"] + point_dict["Z9s"])
+                    / 2
+                    * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -871,8 +997,8 @@
                 )
                 # H3
                 line = Segment(
-                    point_dict["Z2"] * exp(1j * alpha),
-                    point_dict["Z3"] * exp(1j * alpha),
+                    begin=point_dict["Z2"] * np.exp(1j * alpha),
+                    end=point_dict["Z3"] * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -887,7 +1013,7 @@
 
             if is_add_main_line:
                 # Ox axis
-                line = Segment(0, lam.Rext * 1.5 * exp(1j * alpha))
+                line = Segment(begin=0, end=lam.Rext * 1.5 * np.exp(1j * alpha))
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -897,8 +1023,12 @@
                 )
                 # H1 radius
                 line = Arc1(
-                    begin=(Rbo - self.H1) * exp(-1j * pi / 2 * 0.9) * exp(1j * alpha),
-                    end=(Rbo - self.H1) * exp(1j * pi / 2 * 0.9) * exp(1j * alpha),
+                    begin=(Rbo - self.H1)
+                    * np.exp(-1j * np.pi / 2 * 0.9)
+                    * np.exp(1j * alpha),
+                    end=(Rbo - self.H1)
+                    * np.exp(1j * np.pi / 2 * 0.9)
+                    * np.exp(1j * alpha),
                     radius=Rbo - self.H1,
                     is_trigo_direction=True,
                 )
@@ -911,8 +1041,8 @@
                 )
                 # W2 lines
                 line = Segment(
-                    point_dict["Z6"] * exp(1j * alpha),
-                    point_dict["Z8"] * exp(1j * alpha),
+                    begin=point_dict["Z6"] * np.exp(1j * alpha),
+                    end=point_dict["Z8"] * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -922,8 +1052,8 @@
                     linewidth=MAIN_LINE_WIDTH,
                 )
                 line = Segment(
-                    point_dict["Z6s"] * exp(1j * alpha),
-                    point_dict["Z8s"] * exp(1j * alpha),
+                    begin=point_dict["Z6s"] * np.exp(1j * alpha),
+                    end=point_dict["Z8s"] * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -934,8 +1064,11 @@
                 )
                 # H1 lines
                 line = Segment(
-                    0,
-                    Rbo * 1.3 * exp(1j * angle(point_dict["Z1s"])) * exp(1j * alpha),
+                    begin=0,
+                    end=Rbo
+                    * 1.3
+                    * np.exp(1j * np.angle(point_dict["Z1s"]))
+                    * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -946,8 +1079,8 @@
                 )
                 # W4 lines
                 line = Segment(
-                    point_dict["Z8"] * exp(1j * alpha),
-                    (Rbo * 1.3 + 1j * point_dict["Z8"].imag) * exp(1j * alpha),
+                    begin=point_dict["Z8"] * np.exp(1j * alpha),
+                    end=(Rbo * 1.3 + 1j * point_dict["Z8"].imag) * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -960,7 +1093,7 @@
             # Zooming and cleaning
             W = point_dict["Z1s"].imag * 1.05
             Rint = point_dict["Z7"].real * 0.9
-            Rext = self.parent.Rext
+            Rext = lam.Rext
 
             ax.axis("equal")
             ax.set_ylim(Rint, Rext)
@@ -981,10 +1114,9 @@
             if is_show_fig:
                 fig.show()
             return fig, ax
-    # -*- coding: utf-8 -*-
 
-
-    def remove_magnet(self):
+    # Inlined from Methods.Slot.HoleM53.remove_magnet
+    def remove_magnet(self) -> None:
         """Remove the magnet (set to None) of the Hole
 
         Parameters

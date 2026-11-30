@@ -1,9 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Mesh,RefElement,get_real_point,VERSION,1,Store quadrangel elements for 2D mesh,,,
-,,get_ref_point,,,,,,
-,,grad_shape_function,,,,,,
-,,is_inside,,,,,,
-,,jacobian,,,,,,
-,,shape_function,,,,,,

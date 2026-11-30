@@ -1,27 +1,130 @@
-    from numpy import angle, pi, floor_divide
-    from ...Classes.LamHole import LamHole
-    from ...Classes.LamHoleNS import LamHoleNS
-    from ...Functions.FEMM.get_mesh_param import get_mesh_param
-    from ...Methods import NotImplementedYetError
-    from ...Functions.Winding.find_wind_phase_color import get_phase_id
-    from ...Functions.labels import (
-        decode_label,
-        get_obj_from_label,
-        WIND_LAB,
-        ROTOR_LAB,
-        HOLEM_LAB,
-        HOLEV_LAB,
-        MAG_LAB,
-        VENT_LAB,
-        BAR_LAB,
-    )
+"""Interface of pyleecan with FEMM (femm_pyleecan), written by the functions
+generator from the modules of Functions/FEMM (PLAN.md Step 8).
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+import numpy as np
+
+from pyleecan._core.errors import (
+    FEMMError,
+    FieldMissingError,
+    NotImplementedYetError,
+)
+from pyleecan._core.logger_context import get_logger
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.circle import Circle
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.import_data.import_matrix import ImportMatrix
+from pyleecan.interfaces.femm import (
+    FEMM_GROUPS,
+    LAM_MAT_NAME,
+    acsolver,
+    is_eddies,
+    minangle,
+    pbtype,
+    precision,
+)
+from pyleecan.machine.lam_h import LamH
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.lam_hole_ns import LamHoleNS
+from pyleecan.machine.lam_slot_m import LamSlotM
+from pyleecan.machine.lamination import Lamination
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.utils.labels import (
+    AIRGAP_LAB,
+    AS_BL_LAB,
+    AS_BR_LAB,
+    BAR_LAB,
+    BORE_LAB,
+    BOUNDARY_PROP_LAB,
+    HOLEM_LAB,
+    HOLEV_LAB,
+    KEY_LAB,
+    LAM_LAB,
+    MAG_LAB,
+    NO_LAM_LAB,
+    NO_MESH_LAB,
+    NOTCH_LAB,
+    ROTOR_LAB,
+    SBR_B_LAB,
+    SBR_T_LAB,
+    SBS_BL_LAB,
+    SBS_BR_LAB,
+    SBS_TL_LAB,
+    SBS_TR_LAB,
+    SLID_LAB,
+    SOP_LAB,
+    STATOR_LAB,
+    VENT_LAB,
+    WEDGE_LAB,
+    WIND_LAB,
+    YOKE_LAB,
+    YS_LAB,
+    YSL_LAB,
+    YSM_LAB,
+    YSML_LAB,
+    YSMR_LAB,
+    YSN_LAB,
+    YSNL_LAB,
+    YSNR_LAB,
+    YSR_LAB,
+    decode_label,
+    get_obj_from_label,
+)
+
+if TYPE_CHECKING:
+    from pyleecan.geometry.line import Line
+    from pyleecan.geometry.surface import Surface
+    from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
+    from pyleecan.machine.lam_slot import LamSlot
+    from pyleecan.machine.lam_slot_wind import LamSlotWind
+    from pyleecan.machine.machine import Machine
+    from pyleecan.machine.magnet import Magnet
+    from pyleecan.output.output import Output
+    from pyleecan.scidatatool.data_nd import DataND
+    from pyleecan.simulation.dxf_import import DXFImport
 
 
-    def assign_FEMM_surface(femm, surf, prop, FEMM_dict, machine):
+class femm_pyleecan:
+    """Interface of pyleecan with FEMM: the FEMM handler and the FEMM functions
+
+    One object per FEMM instance (per parallel worker of MagFEMM, see
+    OutMagFEMM.handler_list). The FEMM commands are sent with self.handler.
+    """
+
+    def __init__(self, handler: _FEMMHandler | None = None) -> None:
+        """Create the object, with a new handler if none is given."""
+        if handler is None:
+            from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
+
+            handler = _FEMMHandler()
+        self.handler = handler
+
+    def as_dict(self, **kwargs) -> dict:
+        """Dictionary of the handler (the FEMM instance is not saved)."""
+        return self.handler.as_dict(**kwargs)
+
+    def copy(self) -> "femm_pyleecan":
+        """New object with a new handler (the FEMM instance is not copied)."""
+        return femm_pyleecan(handler=self.handler.copy())
+
+    def compare(
+        self, other, ignore_list=None, name="self", is_add_value: bool = False
+    ) -> list:
+        """No difference between two FEMM interface objects (as the handler)."""
+        return []
+
+    def assign_FEMM_surface(
+        self, surf: Surface, prop: str, FEMM_dict: dict, machine: Machine
+    ) -> None:
         """Assign the property given in parameter to surface having the label given
         Parameters
         ----------
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         surf : Surface
             the surface to assign
@@ -40,7 +143,7 @@
 
         label = surf.label
         label_dict = decode_label(label)
-        mesh_dict = get_mesh_param(label_dict, FEMM_dict)
+        mesh_dict = self.get_mesh_param(label_dict, FEMM_dict)
 
         group = mesh_dict["group"]
 
@@ -52,11 +155,14 @@
         if surf.point_ref is not None:
             # Select the surface
             point_ref = surf.point_ref
-            femm.mi_addblocklabel(point_ref.real, point_ref.imag)
-            femm.mi_selectlabel(point_ref.real, point_ref.imag)
+            self.handler.mi_addblocklabel(point_ref.real, point_ref.imag)
+            self.handler.mi_selectlabel(point_ref.real, point_ref.imag)
 
             # Get circuit or magnetization properties if needed
-            if WIND_LAB in label_dict["surf_type"] or BAR_LAB in label_dict["surf_type"]:
+            if (
+                WIND_LAB in label_dict["surf_type"]
+                or BAR_LAB in label_dict["surf_type"]
+            ):
                 # If the surface is a winding or a bar => Set circuit
                 lam_obj = get_obj_from_label(machine, label_dict=label_dict)
                 wind_mat = lam_obj.winding.get_connection_mat(lam_obj.get_Zs())
@@ -64,7 +170,9 @@
                 Ntan_id = label_dict["T_id"]  # zone tangential coordinate
                 Zs_id = label_dict["S_id"]  # Zone slot number coordinate
                 # Get the phase value in the correct slot zone
-                q_id = get_phase_id(wind_mat, Nrad_id, Ntan_id, Zs_id)
+                q_id = lam_obj.winding.get_phase_id(
+                    Nrad_id, Ntan_id, Zs_id, wind_mat=wind_mat
+                )
                 if ROTOR_LAB in label_dict["lam_type"]:  # Winding on the rotor
                     Clabel = "Circr" + str(q_id)
                 else:  # winding on the stator
@@ -76,16 +184,17 @@
                 if mag_obj.type_magnetization in [1, 3, None]:
                     # calculate pole angle and angle of pole middle
                     T_id = label_dict["T_id"]
-                    hole = mag_obj.parent
+                    # The hole of the magnet, from the label (as get_obj_from_label)
+                    lam = machine.get_lam_by_label(label_dict["lam_label"])
+                    hole = lam.get_hole_list()[label_dict["R_id"]]
                     Zh = hole.Zh
-                    lam = hole.parent
                     alpha_p = 360 / Zh
                     mag_0 = (
-                        floor_divide(angle(point_ref, deg=True), alpha_p) + 0.5
+                        np.floor_divide(np.angle(point_ref, deg=True), alpha_p) + 0.5
                     ) * alpha_p
 
-                    mag_dict = hole.comp_magnetization_dict()
-                    mag = mag_0 + mag_dict["magnet_" + str(T_id)] * 180 / pi
+                    mag_dict = hole.comp_magnetization_dict(lam=lam)
+                    mag = mag_0 + mag_dict["magnet_" + str(T_id)] * 180 / np.pi
 
                     # modifiy magnetisation of south poles
                     if isinstance(lam, LamHole):
@@ -108,7 +217,9 @@
                         )
 
                     grp_id = (
-                        label_dict["S_id"] * nb_mag + label_dict["T_id"] + nb_mag_layer_inf
+                        label_dict["S_id"] * nb_mag
+                        + label_dict["T_id"]
+                        + nb_mag_layer_inf
                     )
                     group = group[grp_id]
 
@@ -126,18 +237,24 @@
                 elif mag_obj.type_magnetization == 0:
                     mag = "theta + 180"  # Radial South pole magnet
                 elif mag_obj.type_magnetization == 1 and (label_dict["S_id"] % 2) == 0:
-                    mag = angle(point_ref) * 180 / pi  # Parallel North pole magnet
+                    mag = (
+                        np.angle(point_ref) * 180 / np.pi
+                    )  # Parallel North pole magnet
                 elif mag_obj.type_magnetization == 1:
-                    mag = angle(point_ref) * 180 / pi + 180  # Parallel South pole magnet
+                    mag = (
+                        np.angle(point_ref) * 180 / np.pi + 180
+                    )  # Parallel South pole magnet
                 elif mag_obj.type_magnetization == 2:
-                    lam_obj = mag_obj.parent
+                    lam_obj = machine.get_lam_by_label(label_dict["lam_label"])
                     Zs = lam_obj.get_Zs()
                     mag = str(-(Zs / 2 - 1)) + " * theta + 90 "
                 elif mag_obj.type_magnetization == 3 and (label_dict["S_id"] % 2) == 0:
-                    mag = angle(point_ref) * 180 / pi - 90  # Tangential North pole magnet
+                    mag = (
+                        np.angle(point_ref) * 180 / np.pi - 90
+                    )  # Tangential North pole magnet
                 elif mag_obj.type_magnetization == 3:
                     mag = (
-                        angle(point_ref) * 180 / pi + 180 - 90
+                        np.angle(point_ref) * 180 / np.pi + 180 - 90
                     )  # Tangential South pole magnet
 
                 # Assign magnet group (assuming one magnet per pole)
@@ -151,7 +268,7 @@
                 prop = "Air"
 
             # Set the surface property
-            femm.mi_setblockprop(
+            self.handler.mi_setblockprop(
                 prop,
                 mesh_dict["automesh"],
                 mesh_dict["meshsize"],
@@ -160,19 +277,17 @@
                 group,
                 Ntcoil,
             )
-            femm.mi_clearselected()
-    from ...Classes.LamH import LamH
-    from ...Classes.LamSlotM import LamSlotM
-    from ...Classes.MachineSIPMSM import MachineSIPMSM
+            self.handler.mi_clearselected()
 
-    from ...Functions.FEMM import FEMM_GROUPS
-    from ...Functions.FEMM import acsolver, pbtype, precision, minangle
-    from ...Functions.labels import ROTOR_LAB
-
-
+    @staticmethod
     def comp_FEMM_dict(
-        machine, Kgeo_fineness, Kmesh_fineness, T_mag, type_calc_leakage=0, sym=1
-    ):
+        machine: Machine,
+        Kgeo_fineness: float,
+        Kmesh_fineness: float,
+        T_mag: float,
+        type_calc_leakage: int = 0,
+        sym: int = 1,
+    ) -> dict:
         """Compute the parameters needed for FEMM simulations
 
         Parameters
@@ -200,9 +315,9 @@
 
         """
 
-        FEMM_dict = dict()
+        FEMM_dict = {}
         # Gather the main Simulation/model related parameters
-        FEMM_dict["simu"] = dict()
+        FEMM_dict["simu"] = {}
         if type_calc_leakage == 1:
             FEMM_dict["simu"]["is_close_model"] = 1
         else:
@@ -217,21 +332,27 @@
         FEMM_dict["simu"]["T_mag"] = T_mag
 
         # Gather all mesh related parameters
-        FEMM_dict["mesh"] = dict()
+        FEMM_dict["mesh"] = {}
         FEMM_dict["mesh"]["smart_mesh"] = 0
         FEMM_dict["mesh"]["automesh"] = 0  # 1 to let the solver define the mesh in all
         # regions(except in the airgap), otherwise meshsize_XXX parameters are used
-        FEMM_dict["mesh"][
-            "automesh_airgap"
-        ] = 0  # 1 to let the solver define the mesh in the
+        FEMM_dict["mesh"]["automesh_airgap"] = (
+            0  # 1 to let the solver define the mesh in the
+        )
         #  airgap, otherwise meshsize_airgap is used
-        FEMM_dict["mesh"]["automesh_segments"] = 0  # 1 to let the solver define the mesh
+        FEMM_dict["mesh"]["automesh_segments"] = (
+            0  # 1 to let the solver define the mesh
+        )
         # points along arcs and segments, otherwise arcspan_XXX and
         # elementsize_XXX are used
 
-        FEMM_dict["mesh"]["maxsegdeg"] = 1  # max angular width of elementary segment along
+        FEMM_dict["mesh"]["maxsegdeg"] = (
+            1  # max angular width of elementary segment along
+        )
         # arc discretization(default: 1)
-        FEMM_dict["mesh"]["maxelementsize"] = 1  # max length of elementary segment along
+        FEMM_dict["mesh"]["maxelementsize"] = (
+            1  # max length of elementary segment along
+        )
         # segment discretization(1 for automatic meshing) "elementsize" in FEMM doc
         FEMM_dict["mesh"]["arcspan"] = (
             1 / Kgeo_fineness
@@ -239,14 +360,14 @@
 
         # Add all mesh size for all Laminations
         for lam in machine.get_lam_list():
-            label = lam.get_label()
+            label = lam.get_label(machine=machine)
             # Recompute because machine may has been modified
             Hsy = lam.comp_height_yoke()
             Hs = lam.Rext - lam.Rint
             Hstot = Hs - Hsy  # Works with holes and slot
 
             # Store all the elements size for the lamination
-            FEMM_dict["mesh"][label] = dict()
+            FEMM_dict["mesh"][label] = {}
             if lam.is_stator:
                 # stator slot region mesh and segments max element size parameter
                 # If Hstot = 0 there is no slot and the region parameter won't be used
@@ -267,9 +388,13 @@
                 # rotor slot region mesh and segments max element size parameter
                 if isinstance(lam, (LamSlotM, LamH)):
                     FEMM_dict["mesh"][label]["meshsize_slot"] = Hsy / 4 / Kmesh_fineness
-                    FEMM_dict["mesh"][label]["elementsize_slot"] = Hsy / 4 / Kmesh_fineness
+                    FEMM_dict["mesh"][label]["elementsize_slot"] = (
+                        Hsy / 4 / Kmesh_fineness
+                    )
                 else:
-                    FEMM_dict["mesh"][label]["meshsize_slot"] = Hstot / 8 / Kmesh_fineness
+                    FEMM_dict["mesh"][label]["meshsize_slot"] = (
+                        Hstot / 8 / Kmesh_fineness
+                    )
                     FEMM_dict["mesh"][label]["elementsize_slot"] = (
                         Hstot / 8 / Kmesh_fineness
                     )
@@ -281,7 +406,7 @@
             # key mesh
             if lam.has_key():
                 notch = [notch for notch in lam.notch if notch.has_key()][0]
-                Hkey = notch.notch_shape.comp_height_active()
+                Hkey = notch.notch_shape.comp_height_active(lam=lam)
                 FEMM_dict["mesh"][label]["meshsize_key"] = Hkey / 4 / Kmesh_fineness
                 FEMM_dict["mesh"][label]["elementsize_key"] = Hkey / 4 / Kmesh_fineness
 
@@ -291,15 +416,19 @@
 
             # magnet region mesh and segments max element size parameter
             if isinstance(lam, LamSlotM):
-                Hmag = (
-                    lam.slot.comp_height_active()
+                Hmag = lam.slot.comp_height_active(
+                    lam=lam
                 )  # For LamSlotMagNS => slot is North slot
                 FEMM_dict["mesh"][label]["meshsize_magnet"] = Hmag / 4 / Kmesh_fineness
-                FEMM_dict["mesh"][label]["elementsize_magnet"] = Hmag / 4 / Kmesh_fineness
+                FEMM_dict["mesh"][label]["elementsize_magnet"] = (
+                    Hmag / 4 / Kmesh_fineness
+                )
             elif isinstance(lam, LamH):
-                Hmag = lam.get_hole_list()[0].comp_height()
+                Hmag = lam.get_hole_list()[0].comp_height(lam=lam)
                 FEMM_dict["mesh"][label]["meshsize_magnet"] = Hmag / 4 / Kmesh_fineness
-                FEMM_dict["mesh"][label]["elementsize_magnet"] = Hmag / 4 / Kmesh_fineness
+                FEMM_dict["mesh"][label]["elementsize_magnet"] = (
+                    Hmag / 4 / Kmesh_fineness
+                )
             else:
                 FEMM_dict["mesh"][label]["meshsize_magnet"] = None
 
@@ -317,14 +446,14 @@
         FEMM_dict["mesh"]["meshsize_air"] = Hry / 4 / Kmesh_fineness
 
         # Set groups (to select area by type)
-        FEMM_dict["groups"] = dict()
+        FEMM_dict["groups"] = {}
         for grp in FEMM_GROUPS:
             if grp != "lam_group_list":
                 FEMM_dict["groups"][grp] = FEMM_GROUPS[grp]["ID"]
         grp_max = max(FEMM_dict["groups"].values())
 
         # Adding lam_group_list linking lam name to related ID
-        FEMM_dict["groups"]["lam_group_list"] = dict()
+        FEMM_dict["groups"]["lam_group_list"] = {}
         for key, val in FEMM_GROUPS["lam_group_list"].items():
             FEMM_dict["groups"]["lam_group_list"][key] = list(val)
 
@@ -335,24 +464,31 @@
             grp0 = FEMM_dict["groups"]["GROUP_RM"] * 10**ndigit
             list_mag = [grp0 + ii for ii in range(nb_mag)]
             FEMM_dict["groups"]["GROUP_RM"] = list_mag
-            FEMM_dict["groups"]["lam_group_list"][machine.rotor.get_label()].extend(
-                list_mag
-            )
+            FEMM_dict["groups"]["lam_group_list"][
+                machine.rotor.get_label(machine=machine)
+            ].extend(list_mag)
 
         # Init empty list
-        FEMM_dict["materials"] = list()
-        FEMM_dict["circuits"] = list()
+        FEMM_dict["materials"] = []
+        FEMM_dict["circuits"] = []
 
         return FEMM_dict
-    from numpy import zeros
 
-
-    def comp_FEMM_Phi_wind(femm, qs, Npcp, is_stator, L1, L2, sym, is_rescale_flux=True):
+    def comp_FEMM_Phi_wind(
+        self,
+        qs: int,
+        Npcp: int,
+        is_stator: bool,
+        L1: float,
+        L2: float,
+        sym: int,
+        is_rescale_flux: bool = True,
+    ) -> np.ndarray:
         """Compute the total flux linkage of the winding phases
 
         Parameters
         ----------
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         qs : int
             number of phases
@@ -375,7 +511,7 @@
             fluxlinkage of the winding phases [Vs]
 
         """
-        Phi_wind = zeros((1, qs))
+        Phi_wind = np.zeros((1, qs))
 
         if is_stator:
             label = "Circs"
@@ -385,7 +521,7 @@
         # For each phase/circuit
         for q in range(qs):
             try:
-                PropCirc = femm.mo_getcircuitproperties(label + str(q))
+                PropCirc = self.handler.mo_getcircuitproperties(label + str(q))
                 # rescaling to account for end winding flux
                 if is_rescale_flux:
                     Kphi = L1 / L2
@@ -396,57 +532,33 @@
             except Exception:
                 Phi_wind[0, q] = None
         return Phi_wind
-    def comp_FEMM_torque(femm, rotor_groups, sym=1):
+
+    def comp_FEMM_torque(self, rotor_groups: list, sym: int = 1) -> float:
         """Compute the torque of the current FEMM simulation result
         Parameters
         ----------
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         FEMM_dict : dict
             dict containig FEMM parameters
         """
 
         # Select rotor groups
-        femm.mo_seteditmode("area")
+        self.handler.mo_seteditmode("area")
         for grp in rotor_groups:
-            femm.mo_groupselectblock(grp)
-        Tem = sym * femm.mo_blockintegral(22)
+            self.handler.mo_groupselectblock(grp)
+        Tem = sym * self.handler.mo_blockintegral(22)
 
-        femm.mo_clearblock()
+        self.handler.mo_clearblock()
 
         return Tem
-    # -*- coding: utf-8 -*-
-    from ..labels import (
-        YSR_LAB,
-        YSL_LAB,
-        YSN_LAB,
-        YSNR_LAB,
-        YSNL_LAB,
-        YSM_LAB,
-        YSMR_LAB,
-        YSML_LAB,
-        STATOR_LAB,
-        YS_LAB,
-        YOKE_LAB,
-        LAM_LAB,
-        SBS_TR_LAB,
-        SBS_TL_LAB,
-        SBS_BR_LAB,
-        SBS_BL_LAB,
-        SBR_B_LAB,
-        SBR_T_LAB,
-        AS_BR_LAB,
-        AS_BL_LAB,
-        decode_label,
-    )
 
-
-    def create_FEMM_boundary_conditions(femm, line_label, BC_dict):
+    def create_FEMM_boundary_conditions(self, line_label: str, BC_dict: dict) -> None:
         """Create the boundary conditions in FEMM
 
         Parameters
         ----------
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         sym : int
             Symmetry factor of the machine
@@ -472,30 +584,30 @@
         # Dirichlet (no flux going out) (on ext lamination yoke)
         if LAM_LAB in line_label and YOKE_LAB in line_label:
             if "bc_A0" not in BC_dict.values():
-                femm.mi_addboundprop("bc_A0", 0, 0, 0, 0, 0, 0, 0, 0, 0)
+                self.handler.mi_addboundprop("bc_A0", 0, 0, 0, 0, 0, 0, 0, 0, 0)
             BC_dict[line_label] = "bc_A0"
         # Sliding Band radius
         elif line_label in [SBR_B_LAB, SBR_T_LAB]:
             if "bc_ag2" not in BC_dict.values():
-                femm.mi_addboundprop("bc_ag2", 0, 0, 0, 0, 0, 0, 0, 0, BdPr + 2)
+                self.handler.mi_addboundprop("bc_ag2", 0, 0, 0, 0, 0, 0, 0, 0, BdPr + 2)
             BC_dict[SBR_B_LAB] = "bc_ag2"
             BC_dict[SBR_T_LAB] = "bc_ag2"
         # Sliding Band Bottom side
         elif line_label in [SBS_BR_LAB, SBS_BL_LAB]:
             if "bc_ag1" not in BC_dict.values():
-                femm.mi_addboundprop("bc_ag1", 0, 0, 0, 0, 0, 0, 0, 0, BdPr)
+                self.handler.mi_addboundprop("bc_ag1", 0, 0, 0, 0, 0, 0, 0, 0, BdPr)
             BC_dict[SBS_BR_LAB] = "bc_ag1"
             BC_dict[SBS_BL_LAB] = "bc_ag1"
         # Sliding Band Top side
         elif line_label in [SBS_TR_LAB, SBS_TL_LAB]:
             if "bc_ag3" not in BC_dict.values():
-                femm.mi_addboundprop("bc_ag3", 0, 0, 0, 0, 0, 0, 0, 0, BdPr)
+                self.handler.mi_addboundprop("bc_ag3", 0, 0, 0, 0, 0, 0, 0, 0, BdPr)
             BC_dict[SBS_TR_LAB] = "bc_ag3"
             BC_dict[SBS_TL_LAB] = "bc_ag3"
         #  Airgap Side
         elif line_label in [AS_BR_LAB, AS_BL_LAB]:
             if "bc_ag1" not in BC_dict.values():
-                femm.mi_addboundprop("bc_ag1", 0, 0, 0, 0, 0, 0, 0, 0, BdPr)
+                self.handler.mi_addboundprop("bc_ag1", 0, 0, 0, 0, 0, 0, 0, 0, BdPr)
             BC_dict[AS_BR_LAB] = "bc_ag1"
             BC_dict[AS_BL_LAB] = "bc_ag1"
         # Lamination YokeSide for Magnets
@@ -513,7 +625,7 @@
                 bc_name += "_M" + R_id
                 # Create BC
                 if bc_name not in BC_dict.values():
-                    femm.mi_addboundprop(bc_name, 0, 0, 0, 0, 0, 0, 0, 0, BdPr)
+                    self.handler.mi_addboundprop(bc_name, 0, 0, 0, 0, 0, 0, 0, 0, BdPr)
             else:
                 bc_name = "None"
             # Update dict
@@ -533,7 +645,7 @@
                 bc_name += "_N"
                 # Create BC
                 if bc_name not in BC_dict.values():
-                    femm.mi_addboundprop(bc_name, 0, 0, 0, 0, 0, 0, 0, 0, BdPr)
+                    self.handler.mi_addboundprop(bc_name, 0, 0, 0, 0, 0, 0, 0, 0, BdPr)
             else:
                 bc_name = "None"
             # Update dict
@@ -555,30 +667,29 @@
                 bc_name += "_" + line_id
                 # Create BC
                 if bc_name not in BC_dict.values():
-                    femm.mi_addboundprop(bc_name, 0, 0, 0, 0, 0, 0, 0, 0, BdPr)
+                    self.handler.mi_addboundprop(bc_name, 0, 0, 0, 0, 0, 0, 0, 0, BdPr)
             else:
                 bc_name = "None"
             # Update dict
             BC_dict[label_dict["lam_label"] + "_" + YSL_LAB + "-" + line_id] = bc_name
             BC_dict[label_dict["lam_label"] + "_" + YSR_LAB + "-" + line_id] = bc_name
-    # -*- coding: utf-8 -*-
-
-    from numpy import pi, sign, sqrt
-
-    from ...Functions.FEMM.set_FEMM_circuit_prop import set_FEMM_circuit_prop
-    from ...Functions.FEMM.set_FEMM_wind_material import set_FEMM_wind_material
-    from ...Functions.Winding.find_wind_phase_color import get_phase_id
-    from ...Functions.labels import ROTOR_LAB
-
 
     def create_FEMM_circuit_material(
-        femm, circuits, label_dict, is_eddies, lam, I, is_mmf, j_t0, materials
-    ):
+        self,
+        circuits: list,
+        label_dict: dict,
+        is_eddies: bool,
+        lam: LamSlotWind,
+        I: DataND | None,
+        is_mmf: bool,
+        j_t0: int,
+        materials: list,
+    ) -> tuple[str, list, list]:
         """Set in FEMM circuits property
 
         Parameters
         ----------
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         circuits: list
             list the name of all circuits
@@ -590,7 +701,7 @@
             1 to calculate eddy currents
         lam : LamSlotWind
             Lamination to set the winding
-        I : ndarray
+        I : DataND
             Lamination currents waveforms
         is_mmf :
             1 to compute the lamination magnetomotive
@@ -608,7 +719,9 @@
         """
 
         # Load parameter for readibility
-        rho = lam.winding.conductor.cond_mat.elec.get_resistivity()  # Resistivity at 20°C
+        rho = (
+            lam.winding.conductor.cond_mat.elec.get_resistivity()
+        )  # Resistivity at 20°C
         wind_mat = lam.winding.get_connection_mat(lam.get_Zs())
         Swire = lam.winding.conductor.comp_surface_active()
 
@@ -617,8 +730,8 @@
         Ntan_id = label_dict["T_id"]  # zone tangential coordinate
         Zs_id = label_dict["S_id"]  # Zone slot number coordinate
         # Get the phase value in the correct slot zone
-        q_id = get_phase_id(wind_mat, Nrad_id, Ntan_id, Zs_id)
-        s = sign(wind_mat[Nrad_id, Ntan_id, Zs_id, q_id])
+        q_id = lam.winding.get_phase_id(Nrad_id, Ntan_id, Zs_id, wind_mat=wind_mat)
+        s = np.sign(wind_mat[Nrad_id, Ntan_id, Zs_id, q_id])
 
         # circuit definition
         if ROTOR_LAB in label_dict["lam_type"]:
@@ -626,7 +739,7 @@
         else:
             Clabel = "Circs" + str(q_id)
 
-        circuits = set_FEMM_circuit_prop(femm, circuits, Clabel, I=None)
+        circuits = self.set_FEMM_circuit_prop(circuits, Clabel, I=None)
 
         # definition of armature field current sources
         if ROTOR_LAB in label_dict["lam_type"]:
@@ -639,24 +752,31 @@
             cname = Jlabel + str(q_id) + "-"
 
         # circuit definition
-        circuits = set_FEMM_circuit_prop(femm, circuits, Clabel, I=None)
+        circuits = self.set_FEMM_circuit_prop(circuits, Clabel, I=None)
 
         # adding new current source material if necessary
-        materials = set_FEMM_wind_material(
-            femm,
+        materials = self.set_FEMM_wind_material(
             materials,
             cname=cname,
             Cduct=is_eddies * 1e-6 / rho,
-            dwire=sqrt(4 * Swire / pi) * 1e-3,
+            dwire=np.sqrt(4 * Swire / np.pi) * 1e-3,
         )
 
         return cname, materials, circuits
-    def create_FEMM_magnet(femm, is_mmf, is_eddies, materials, mag_obj, T_mag):
+
+    def create_FEMM_magnet(
+        self,
+        is_mmf: bool,
+        is_eddies: bool,
+        materials: list,
+        mag_obj: Magnet,
+        T_mag: float,
+    ) -> tuple[str, list]:
         """Set the material of the magnet in FEMM
 
         Parameters
         ----------
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         is_mmfr : bool
             1 to compute the lamination magnetomotive force / magnetic field
@@ -682,7 +802,7 @@
 
         mat_name = mag_obj.mat_type.name
         if mat_name not in materials:
-            femm.mi_addmaterial(
+            self.handler.mi_addmaterial(
                 mat_name,
                 mur,
                 mur,
@@ -701,51 +821,26 @@
             materials.append(mat_name)
 
         return mat_name, materials
-    from ...Functions.FEMM.create_FEMM_circuit_material import create_FEMM_circuit_material
-    from ...Functions.FEMM.create_FEMM_magnet import create_FEMM_magnet
-    from ...Functions.labels import (
-        LAM_LAB,
-        STATOR_LAB,
-        ROTOR_LAB,
-        AIRGAP_LAB,
-        VENT_LAB,
-        NOTCH_LAB,
-        HOLEV_LAB,
-        HOLEM_LAB,
-        MAG_LAB,
-        SOP_LAB,
-        KEY_LAB,
-        WEDGE_LAB,
-        WIND_LAB,
-        BAR_LAB,
-        SLID_LAB,
-        NO_MESH_LAB,
-        get_obj_from_label,
-        decode_label,
-    )
-    from ...Functions.FEMM import LAM_MAT_NAME
-    from ...Classes.ImportMatrix import ImportMatrix
-
 
     def create_FEMM_materials(
-        femm,
-        machine,
-        surf_list,
-        FEMM_dict,
-        Is,
-        Ir,
-        is_mmfs,
-        is_mmfr,
-        type_BH_stator,
-        type_BH_rotor,
-        is_eddies,
-        j_t0,
-    ):
+        self,
+        machine: Machine,
+        surf_list: list,
+        FEMM_dict: dict,
+        Is: DataND | None,
+        Ir: DataND | None,
+        is_mmfs: bool,
+        is_mmfr: bool,
+        type_BH_stator: int,
+        type_BH_rotor: int,
+        is_eddies: bool,
+        j_t0: int,
+    ) -> tuple[dict, dict]:
         """Add materials in FEMM
 
         Parameters
         ----------
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         machine : Machine
             the machine to simulate
@@ -753,9 +848,9 @@
             List of surface of the machine
         FEMM_dict : dict
             dictionary containing the main parameters of FEMM
-        Is : ndarray
+        Is : DataND
             Stator current matrix [A]
-        Ir : ndarray
+        Ir : DataND
             Rotor current matrix [A]
         is_mmfs : bool
             1 to compute the stator magnetomotive force/stator magnetic field
@@ -776,7 +871,7 @@
             Dictionary of properties and dictionary containing the main parameters of FEMM
         """
 
-        prop_dict = dict()  # Initialisation of the dictionary to return
+        prop_dict = {}  # Initialisation of the dictionary to return
 
         rotor = machine.rotor
         stator = machine.stator
@@ -786,7 +881,10 @@
         # Starting creation of properties for each surface of the machine
         for surf in surf_list:
             label_dict = decode_label(surf.label)
-            if LAM_LAB in label_dict["surf_type"] and STATOR_LAB in label_dict["lam_type"]:
+            if (
+                LAM_LAB in label_dict["surf_type"]
+                and STATOR_LAB in label_dict["lam_type"]
+            ):
                 lam_obj = get_obj_from_label(machine, label_dict=label_dict)
                 mat_name = label_dict["lam_label"] + " " + LAM_MAT_NAME
                 if type_BH_stator == 2:
@@ -796,15 +894,18 @@
                 # Check if the property already exist in FEMM
                 if mat_name not in materials:
                     # magnetic permeability
-                    femm.mi_addmaterial(
+                    self.handler.mi_addmaterial(
                         mat_name, mu_is, mu_is, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0
                     )
                     if type_BH_stator == 0:
                         BHs = lam_obj.mat_type.mag.get_BH()
-                        add_BH_curve(femm, BHs, mat_name)
+                        self.add_BH_curve(BHs, mat_name)
                     materials.append(mat_name)
                 prop_dict[label_dict["full"]] = mat_name
-            elif LAM_LAB in label_dict["surf_type"] and ROTOR_LAB in label_dict["lam_type"]:
+            elif (
+                LAM_LAB in label_dict["surf_type"]
+                and ROTOR_LAB in label_dict["lam_type"]
+            ):
                 lam_obj = get_obj_from_label(machine, label_dict=label_dict)
                 mat_name = label_dict["lam_label"] + " " + LAM_MAT_NAME
                 # Initialisation from the rotor of the machine
@@ -815,26 +916,31 @@
                 # Check if the property already exist in FEMM
                 if mat_name not in materials:
                     # magnetic permeability
-                    femm.mi_addmaterial(
+                    self.handler.mi_addmaterial(
                         mat_name, mu_ir, mu_ir, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0
                     )
                     if type_BH_rotor == 0:
                         BHr = lam_obj.mat_type.mag.get_BH()
-                        add_BH_curve(femm, BHr, mat_name)
+                        self.add_BH_curve(BHr, mat_name)
                     materials.append(mat_name)
                 prop_dict[label_dict["full"]] = mat_name
             elif (
-                AIRGAP_LAB in label_dict["surf_type"] or SLID_LAB in label_dict["surf_type"]
+                AIRGAP_LAB in label_dict["surf_type"]
+                or SLID_LAB in label_dict["surf_type"]
             ):
                 # Airgap surface
                 if "Airgap" not in materials:
-                    femm.mi_addmaterial("Airgap", 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+                    self.handler.mi_addmaterial(
+                        "Airgap", 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0
+                    )
                     materials.append("Airgap")
                 prop_dict[label_dict["full"]] = "Airgap"
             elif SOP_LAB in label_dict["surf_type"]:  # Slot opening
                 # Assigning air to the slot opening
                 if "Air" not in materials:
-                    femm.mi_addmaterial("Air", 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+                    self.handler.mi_addmaterial(
+                        "Air", 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0
+                    )
                     materials.append("Air")
                 prop_dict[label_dict["full"]] = "Air"
             elif WEDGE_LAB in label_dict["surf_type"]:  # Wedge
@@ -845,13 +951,17 @@
                 elif ROTOR_LAB in label_dict["lam_type"]:
                     wedge_mat = rotor.slot.wedge_mat
                     lam_mat = rotor.mat_type
+                if wedge_mat is None:  # No wedge surface without material
+                    raise FieldMissingError(
+                        "Slot.wedge_mat is None: a wedge surface needs its material"
+                    )
                 mat_name = wedge_mat.name
                 # Check if the wedge has the same material as the lamination
                 if mat_name == lam_mat.name:
                     mat_name = label_dict["lam_label"] + " " + LAM_MAT_NAME
                 elif mat_name not in materials:
                     # Create material if it doesn't already exist
-                    femm.mi_addmaterial(
+                    self.handler.mi_addmaterial(
                         mat_name,
                         wedge_mat.mag.mur_lin,
                         wedge_mat.mag.mur_lin,
@@ -868,16 +978,19 @@
                         0,
                     )
                     if wedge_mat.mag.BH_curve is not None and not isinstance(
-                        wedge_mat.mag.BH_curve, ImportMatrix  # abstract class
+                        wedge_mat.mag.BH_curve,
+                        ImportMatrix,  # abstract class
                     ):
                         BH = wedge_mat.mag.BH_curve.get_data()
-                        add_BH_curve(femm, BH, wedge_mat.name)
+                        self.add_BH_curve(BH, wedge_mat.name)
                     materials.append(mat_name)
                 prop_dict[label_dict["full"]] = mat_name
             elif NOTCH_LAB in label_dict["surf_type"]:  # Notches
                 # Same material as Airgap but different mesh
                 if "Air" not in materials:
-                    femm.mi_addmaterial("Air", 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+                    self.handler.mi_addmaterial(
+                        "Air", 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0
+                    )
                     materials.append("Air")
                 prop_dict[label_dict["full"]] = "Air"
             elif KEY_LAB in label_dict["surf_type"]:  # Key in notches
@@ -893,7 +1006,7 @@
                     mat_name = label_dict["lam_label"] + " " + LAM_MAT_NAME
                 elif mat_name not in materials:
                     # Create material if it doesn't already exist
-                    femm.mi_addmaterial(
+                    self.handler.mi_addmaterial(
                         mat_name,
                         key_mat.mag.mur_lin,
                         key_mat.mag.mur_lin,
@@ -911,10 +1024,11 @@
                     )
                     if (
                         key_mat.mag.BH_curve is not None
-                        and not type(key_mat.mag.BH_curve) is ImportMatrix  # abstract class
+                        and not type(key_mat.mag.BH_curve)
+                        is ImportMatrix  # abstract class
                     ):
                         BH = key_mat.mag.BH_curve.get_data()
-                        add_BH_curve(femm, BH, key_mat.name)
+                        self.add_BH_curve(BH, key_mat.name)
                     materials.append(mat_name)
                 prop_dict[label_dict["full"]] = mat_name
             elif VENT_LAB in label_dict["surf_type"]:  # Ventilation
@@ -922,7 +1036,9 @@
                 material = vent.mat_void
                 # Check if the property already exist in FEMM
                 if "Air" not in materials:
-                    femm.mi_addmaterial("Air", 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+                    self.handler.mi_addmaterial(
+                        "Air", 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0
+                    )
                     materials.append("Air")
                 prop_dict[label_dict["full"]] = "Air"
             elif HOLEV_LAB in label_dict["surf_type"]:  # Hole Void
@@ -930,16 +1046,20 @@
                 material = hole.mat_void
                 # Check if the property already exist in FEMM
                 if "Air" not in materials:
-                    femm.mi_addmaterial("Air", 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+                    self.handler.mi_addmaterial(
+                        "Air", 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0
+                    )
                     materials.append("Air")
                 prop_dict[label_dict["full"]] = "Air"
-            elif WIND_LAB in label_dict["surf_type"] or BAR_LAB in label_dict["surf_type"]:
+            elif (
+                WIND_LAB in label_dict["surf_type"]
+                or BAR_LAB in label_dict["surf_type"]
+            ):
                 is_stator = STATOR_LAB in label_dict["lam_type"]
                 I = Is if is_stator else Ir
                 is_mmf = is_mmfs if is_stator else is_mmfr
                 lam_obj = get_obj_from_label(machine, label_dict=label_dict)
-                prop, materials, circuits = create_FEMM_circuit_material(
-                    femm,
+                prop, materials, circuits = self.create_FEMM_circuit_material(
                     circuits,
                     label_dict,
                     is_eddies,
@@ -950,13 +1070,16 @@
                     materials,
                 )
                 prop_dict[label_dict["full"]] = prop
-            elif MAG_LAB in label_dict["surf_type"] or HOLEM_LAB in label_dict["surf_type"]:
+            elif (
+                MAG_LAB in label_dict["surf_type"]
+                or HOLEM_LAB in label_dict["surf_type"]
+            ):
                 T_mag = FEMM_dict["simu"]["T_mag"]
                 is_stator = STATOR_LAB in label_dict["lam_type"]
                 is_mmf = is_mmfs if is_stator else is_mmfr
                 mag_obj = get_obj_from_label(machine, label_dict=label_dict)
-                prop, materials = create_FEMM_magnet(
-                    femm, is_mmf, is_eddies, materials, mag_obj, T_mag
+                prop, materials = self.create_FEMM_magnet(
+                    is_mmf, is_eddies, materials, mag_obj, T_mag
                 )
                 prop_dict[label_dict["full"]] = prop
             elif NO_MESH_LAB in label_dict["surf_type"]:
@@ -968,13 +1091,12 @@
         FEMM_dict["circuits"] = circuits
         return prop_dict, FEMM_dict
 
-
-    def add_BH_curve(femm, BH, mat_name):
+    def add_BH_curve(self, BH: np.ndarray, mat_name: str) -> None:
         """Add the BH curve of a lamination on femm
 
         Parameters
         ----------
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         BH : ndarray
             BH curve of the material
@@ -983,48 +1105,38 @@
         """
         if BH is not None and BH.shape[0] > 1:
             for B, H in BH:
-                femm.mi_addbhpoint(mat_name, H, B)
-    from ...Classes.Lamination import Lamination
-    from ...Classes.Circle import Circle
-
-    from ...Functions.FEMM.draw_FEMM_lamination import draw_FEMM_lamination
-    from ...Functions.FEMM.draw_FEMM_surfaces import draw_FEMM_surfaces
-    from ...Functions.FEMM.comp_FEMM_dict import comp_FEMM_dict
-    from ...Functions.FEMM.get_sliding_band import get_sliding_band
-    from ...Functions.FEMM.get_airgap_surface import get_airgap_surface
-    from ...Functions.labels import NO_MESH_LAB
-
+                self.handler.mi_addbhpoint(mat_name, H, B)
 
     def draw_FEMM(
-        femm,
-        output,
-        is_mmfr,
-        is_mmfs,
-        sym,
-        is_antiper,
-        type_calc_leakage,
-        is_remove_ventS=False,
-        is_remove_ventR=False,
-        is_remove_slotS=False,
-        is_remove_slotR=False,
-        type_BH_stator=0,
-        type_BH_rotor=0,
-        kgeo_fineness=1,
-        kmesh_fineness=1,
-        user_FEMM_dict={},
-        path_save="FEMM_model.fem",
-        is_sliding_band=True,
-        transform_list=[],
-        rotor_dxf=None,
-        stator_dxf=None,
-        is_fast_draw=False,
-        T_mag=20,
-    ):
+        self,
+        output: Output,
+        is_mmfr: bool,
+        is_mmfs: bool,
+        sym: int,
+        is_antiper: bool,
+        type_calc_leakage: int,
+        is_remove_ventS: bool = False,
+        is_remove_ventR: bool = False,
+        is_remove_slotS: bool = False,
+        is_remove_slotR: bool = False,
+        type_BH_stator: int = 0,
+        type_BH_rotor: int = 0,
+        kgeo_fineness: float = 1,
+        kmesh_fineness: float = 1,
+        user_FEMM_dict: dict = {},
+        path_save: str = "FEMM_model.fem",
+        is_sliding_band: bool = True,
+        transform_list: list = [],
+        rotor_dxf: DXFImport | None = None,
+        stator_dxf: DXFImport | None = None,
+        is_fast_draw: bool = False,
+        T_mag: float = 20,
+    ) -> dict:
         """Draws and assigns the property of the machine in FEMM
 
         Parameters
         ----------
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         output : Output
             Output object
@@ -1079,9 +1191,9 @@
             dictionary containing the main parameters of FEMM (including circuits and materials)
         """
 
-        if transform_list not in [None, list()] and is_fast_draw:
+        if transform_list not in [None, []] and is_fast_draw:
             is_fast_draw = False
-            output.get_logger().debug("Removing fast_draw for transform_list in FEMM")
+            get_logger(output).debug("Removing fast_draw for transform_list in FEMM")
 
         # Initialization from output for readibility
         Is = output.elec.Is  # Stator currents waveforms
@@ -1089,7 +1201,7 @@
         machine = output.simu.machine
 
         # Computing parameter (element size, arcspan...) needed to define the simulation
-        FEMM_dict = comp_FEMM_dict(
+        FEMM_dict = self.comp_FEMM_dict(
             machine,
             kgeo_fineness,
             kmesh_fineness,
@@ -1107,7 +1219,7 @@
 
         # The package must be initialized with the openfemm command.
         try:
-            femm.openfemm(1)  # 1 == open in background, 0 == open normally
+            self.handler.openfemm(1)  # 1 == open in background, 0 == open normally
         except Exception as e:
             raise FEMMError(
                 "Unable to open FEMM, please check that FEMM is correctly installed\n"
@@ -1115,13 +1227,13 @@
             )
 
         # We need to create a new Magnetostatics document to work on.
-        femm.newdocument(0)
+        self.handler.newdocument(0)
 
         # Minimize the main window for faster geometry creation.
         # femm.main_minimize()
 
         # defining the problem
-        femm.mi_probdef(
+        self.handler.mi_probdef(
             0, "meters", FEMM_dict["simu"]["pbtype"], FEMM_dict["simu"]["precision"]
         )
 
@@ -1137,11 +1249,11 @@
         if is_remove_ventR:
             for lam in machine_edit.get_lam_list(is_int_to_ext=True):
                 if not lam.is_stator:
-                    lam.axial_vent = list()
+                    lam.axial_vent = []
         if is_remove_ventS:
             for lam in machine_edit.get_lam_list(is_int_to_ext=True):
                 if lam.is_stator:
-                    lam.axial_vent = list()
+                    lam.axial_vent = []
 
         # Lamination list organized from interior to exterior
         lam_list = machine_edit.get_lam_list(is_int_to_ext=True)
@@ -1155,11 +1267,10 @@
                 lam_dxf = stator_dxf
             else:
                 lam_dxf = rotor_dxf
-            FEMM_dict = draw_FEMM_lamination(
+            FEMM_dict = self.draw_FEMM_lamination(
                 machine,
                 lam,
                 sym,
-                femm,
                 FEMM_dict,
                 transform_list,
                 lam_dxf,
@@ -1171,14 +1282,15 @@
                 type_BH_stator,
                 type_BH_rotor,
                 is_fast_draw,
+                lam_machine=machine_edit,
             )
 
         # List of the Non lamination related surfaces
-        other_surf_list = list()
+        other_surf_list = []
 
         # Adding no_mesh for shaft if needed
         if lam_list[0].Rint > 0 and sym == 1:
-            label_int = lam_list[0].get_label()
+            label_int = lam_list[0].get_label(machine=machine_edit)
             other_surf_list.append(
                 Circle(
                     point_ref=0,
@@ -1191,12 +1303,15 @@
         for ii in range(len(lam_list) - 1):
             if is_sliding_band:
                 other_surf_list.extend(
-                    get_sliding_band(
-                        sym=sym, lam_int=lam_list[ii], lam_ext=lam_list[ii + 1]
+                    self.get_sliding_band(
+                        sym=sym,
+                        lam_int=lam_list[ii],
+                        lam_ext=lam_list[ii + 1],
+                        machine=machine_edit,
                     )
                 )
             else:
-                surf_list_ag, point_ref_ag = get_airgap_surface(
+                surf_list_ag, point_ref_ag = self.get_airgap_surface(
                     lam_int=lam_list[ii],
                     lam_ext=lam_list[ii + 1],
                     sym=sym,
@@ -1205,8 +1320,7 @@
                 # FEMM_dict["point_ref_ag"] = point_ref_ag Unused
 
         # Draw the surfaces not related to lamination
-        draw_FEMM_surfaces(
-            femm,
+        self.draw_FEMM_surfaces(
             machine,
             other_surf_list,
             FEMM_dict,
@@ -1221,7 +1335,7 @@
 
         # Define simulation parameters
         # femm.mi_zoomnatural()  # Zoom out
-        femm.mi_probdef(
+        self.handler.mi_probdef(
             FEMM_dict["simu"]["freqpb"],
             "meters",
             FEMM_dict["simu"]["pbtype"],
@@ -1230,40 +1344,33 @@
             FEMM_dict["simu"]["minangle"],
             FEMM_dict["simu"]["acsolver"],
         )
-        femm.mi_smartmesh(FEMM_dict["mesh"]["smart_mesh"])
+        self.handler.mi_smartmesh(FEMM_dict["mesh"]["smart_mesh"])
         if path_save is not None:
-            output.get_logger().debug("Saving FEMM file at: " + path_save)
-            femm.mi_saveas(path_save)  # Save
+            get_logger(output).debug("Saving FEMM file at: " + path_save)
+            self.handler.mi_saveas(path_save)  # Save
             FEMM_dict["path_save"] = path_save
             # femm.mi_close()
 
         return FEMM_dict
 
-
-    class FEMMError(Exception):
-        """Raised when FEMM is not possible to run"""
-
-        pass
-    from ...Functions.FEMM.draw_FEMM_surfaces import draw_FEMM_surfaces
-
-
     def draw_FEMM_lamination(
-        machine,
-        lam,
-        sym,
-        femm,
-        FEMM_dict,
-        transform_list,
-        lam_dxf,
-        BC_dict,
-        Is,
-        Ir,
-        is_mmfs=True,
-        is_mmfr=True,
-        type_BH_stator=0,
-        type_BH_rotor=0,
-        is_fast_draw=False,
-    ):
+        self,
+        machine: Machine,
+        lam: Lamination,
+        sym: int,
+        FEMM_dict: dict,
+        transform_list: list,
+        lam_dxf: DXFImport | None,
+        BC_dict: dict,
+        Is: DataND | None,
+        Ir: DataND | None,
+        is_mmfs: bool = True,
+        is_mmfr: bool = True,
+        type_BH_stator: int = 0,
+        type_BH_rotor: int = 0,
+        is_fast_draw: bool = False,
+        lam_machine: Machine | None = None,
+    ) -> dict:
         """Draw a Lamination in FEMM
 
         Parameters
@@ -1274,7 +1381,7 @@
             Lamination object to draw
         sym : int
             the symmetry applied on the stator and the rotor (take into account antiperiodicity)
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         FEMM_dict : dict
             dictionary containing the main parameters of FEMM
@@ -1284,9 +1391,9 @@
             To use a dxf version of the Lamination instead of build_geometry
         BC_dict : dict
             Boundary condition dict ([line label] = BC name)
-        Is : ndarray
+        Is : DataND
             Stator current matrix [A]
-        Ir : ndarray
+        Ir : DataND
             Rotor current matrix [A]
         is_mmfs : bool
             1 to compute the stator magnetomotive force/stator magnetic field
@@ -1298,15 +1405,20 @@
             2 Infinite permeability, 1 to use linear B(H) curve according to mur_lin, 0 to use the B(H) curve
         is_fast_draw: bool
             True to draw the lamination using the highest periodicity
+        lam_machine: Machine, optional
+            Machine holding lam, for its label (default: machine; draw_FEMM
+            draws the laminations of an edited copy of the machine)
         Returns
         -------
         FEMM_dict : dict
             dictionary containing the main parameters of FEMM
         """
 
+        if lam_machine is None:  # Machine holding lam (labels with its index)
+            lam_machine = machine
         # Adding lamination surfaces (or import from DXF)
         if lam_dxf is not None:
-            femm.mi_readdxf(lam_dxf.file_path)
+            self.handler.mi_readdxf(lam_dxf.file_path)
             surf_list = lam_dxf.get_surfaces()
 
             sym_draw = sym
@@ -1318,18 +1430,24 @@
             if is_fast_draw:
                 # Getting the periodicity of the lamination
                 sym_draw, is_antiper_a = lam.comp_periodicity_geo()
+                if sym_draw is None:  # No periodicity
+                    sym_draw = 1
 
                 if is_antiper_a:
                     sym_draw *= 2
 
-                surf_list = lam.build_geometry(sym=sym_draw, is_circular_radius=True)
+                surf_list = lam.build_geometry(
+                    sym=sym_draw, is_circular_radius=True, machine=lam_machine
+                )
                 is_draw = False
                 type_set_BC = 1
                 # Disabling the assign on the build_geometry with sym_draw (done later on build_geometry with sym)
                 type_assign = 2
             else:
                 sym_draw = sym
-                surf_list = lam.build_geometry(sym=sym, is_circular_radius=True)
+                surf_list = lam.build_geometry(
+                    sym=sym, is_circular_radius=True, machine=lam_machine
+                )
                 is_draw = True
                 type_set_BC = 0
                 type_assign = 0
@@ -1339,12 +1457,14 @@
             for surf in surf_list:
                 if transform["label"] in surf.label and transform["type"] == "rotate":
                     surf.rotate(transform["value"])
-                elif transform["label"] in surf.label and transform["type"] == "translate":
+                elif (
+                    transform["label"] in surf.label
+                    and transform["type"] == "translate"
+                ):
                     surf.translate(transform["value"])
 
         # Draw all the lamination related surfaces with/without assigning the surfaces
-        FEMM_dict = draw_FEMM_surfaces(
-            femm,
+        FEMM_dict = self.draw_FEMM_surfaces(
             machine,
             surf_list,
             FEMM_dict,
@@ -1361,19 +1481,20 @@
 
         # Duplicate periodic parts if sym_draw > sym
         if sym != sym_draw:
-            femm.mi_seteditmode("group")
-            lam_label = lam.get_label()
+            self.handler.mi_seteditmode("group")
+            lam_label = lam.get_label(machine=lam_machine)
             for val in FEMM_dict["groups"]["lam_group_list"][lam_label]:
-                femm.mi_selectgroup(val)
+                self.handler.mi_selectgroup(val)
             Ncopy = int(round(sym_draw / sym))
-            femm.mi_copyrotate(0, 0, 360 / sym / Ncopy, Ncopy - 1)
+            self.handler.mi_copyrotate(0, 0, 360 / sym / Ncopy, Ncopy - 1)
 
         # BC + Assigning surface with the machine symetry instead of the lam symetry
         if is_fast_draw:
-            surf_list_2 = lam.build_geometry(sym=sym, is_circular_radius=True)
+            surf_list_2 = lam.build_geometry(
+                sym=sym, is_circular_radius=True, machine=lam_machine
+            )
 
-            FEMM_dict = draw_FEMM_surfaces(
-                femm,
+            FEMM_dict = self.draw_FEMM_surfaces(
                 machine,
                 surf_list_2,
                 FEMM_dict,
@@ -1393,50 +1514,38 @@
         if lam_dxf is not None:
             for BC in lam_dxf.BC_list:
                 if BC[1] is True:  # Select Arc
-                    femm.mi_selectarcsegment(BC[0].real, BC[0].imag)
-                    femm.mi_setarcsegmentprop(
+                    self.handler.mi_selectarcsegment(BC[0].real, BC[0].imag)
+                    self.handler.mi_setarcsegmentprop(
                         FEMM_dict["mesh"]["arcspan"], BC[2], False, None
                     )
                 else:  # Select Line
-                    femm.mi_selectsegment(BC[0].real, BC[0].imag)
-                    femm.mi_setsegmentprop(BC[2], None, None, False, None)
-                femm.mi_clearselected()
+                    self.handler.mi_selectsegment(BC[0].real, BC[0].imag)
+                    self.handler.mi_setsegmentprop(BC[2], None, None, False, None)
+                self.handler.mi_clearselected()
 
         return FEMM_dict
-    from ...Functions.FEMM import is_eddies
-    from ...Functions.FEMM.create_FEMM_materials import create_FEMM_materials
-    from ...Functions.FEMM.assign_FEMM_surface import assign_FEMM_surface
-    from ...Functions.labels import (
-        decode_label,
-        get_obj_from_label,
-        WIND_LAB,
-        HOLEM_LAB,
-        MAG_LAB,
-        BAR_LAB,
-    )
-
 
     def draw_FEMM_surfaces(
-        femm,
-        machine,
-        surf_list,
-        FEMM_dict,
-        BC_dict,
-        Is,
-        Ir,
-        is_mmfs,
-        is_mmfr,
-        type_BH_stator,
-        type_BH_rotor,
-        type_assign=0,
-        type_set_BC=0,
-        is_draw=True,
-    ):
+        self,
+        machine: Machine,
+        surf_list: list,
+        FEMM_dict: dict,
+        BC_dict: dict,
+        Is: DataND | None,
+        Ir: DataND | None,
+        is_mmfs: bool,
+        is_mmfr: bool,
+        type_BH_stator: int,
+        type_BH_rotor: int,
+        type_assign: int = 0,
+        type_set_BC: int = 0,
+        is_draw: bool = True,
+    ) -> dict:
         """Draw a list of surfaces in FEMM
 
         Parameters
         ----------
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         machine : Machine
             Machine object to draw
@@ -1446,9 +1555,9 @@
             dictionary containing the main parameters of FEMM
         BC_dict : dict
             Boundary condition dict ([line label] = BC name)
-        Is : ndarray
+        Is : DataND
             Stator current matrix [A]
-        Ir : ndarray
+        Ir : DataND
             Rotor current matrix [A]
         is_mmfs : bool
             1 to compute the stator magnetomotive force/stator magnetic field
@@ -1470,8 +1579,7 @@
             dictionary containing the main parameters of FEMM
         """
         # Creation of all the materials and circuit in FEMM
-        prop_dict, FEMM_dict = create_FEMM_materials(
-            femm,
+        prop_dict, FEMM_dict = self.create_FEMM_materials(
             machine,
             surf_list,
             FEMM_dict,
@@ -1491,9 +1599,11 @@
 
             # Get the correct element size and group according to the label
             surf.draw_FEMM(
-                femm=femm,
+                femm=self,
                 nodeprop="None",
-                maxseg=FEMM_dict["mesh"]["arcspan"],  # max span of arc element in degrees
+                maxseg=FEMM_dict["mesh"][
+                    "arcspan"
+                ],  # max span of arc element in degrees
                 FEMM_dict=FEMM_dict,
                 hide=False,
                 BC_dict=BC_dict,
@@ -1516,24 +1626,14 @@
                 or (type_assign == 1 and is_mag_wind_lab)
                 or (type_assign == 2 and not is_mag_wind_lab)
             ):
-                assign_FEMM_surface(femm, surf, prop_dict[label], FEMM_dict, machine)
+                self.assign_FEMM_surface(surf, prop_dict[label], FEMM_dict, machine)
 
         return FEMM_dict
-    # -*- coding: utf-8 -*-
-    from numpy import exp, pi
 
-    from ...Classes.SurfLine import SurfLine
-    from ...Classes.Segment import Segment
-    from ...Functions.labels import (
-        NO_LAM_LAB,
-        AIRGAP_LAB,
-        AS_BR_LAB,
-        AS_BL_LAB,
-        BOUNDARY_PROP_LAB,
-    )
-
-
-    def get_airgap_surface(lam_int, lam_ext, sym=1):
+    @staticmethod
+    def get_airgap_surface(
+        lam_int: Lamination, lam_ext: Lamination, sym: int = 1
+    ) -> tuple[list, complex]:
         """Returns a list of surface in the airgap without sliding band surface
 
         Parameters
@@ -1551,26 +1651,28 @@
             Airgap point ref
         """
 
-        surf_list = list()
+        surf_list = []
 
         Rgap_mec_int = lam_int.comp_radius_mec()
         Rgap_mec_ext = lam_ext.comp_radius_mec()
         Wgap_mec = Rgap_mec_ext - Rgap_mec_int
 
-        point_ref = (Rgap_mec_int + Wgap_mec / 2) * exp(1j * pi / sym / 2)
+        point_ref = (Rgap_mec_int + Wgap_mec / 2) * np.exp(1j * np.pi / sym / 2)
 
         if sym == 1:
-            line_list = list()
+            line_list: list[Line] = []
         else:
             Z1 = lam_int.get_Rbo()
             Z2 = lam_ext.get_Rbo()
 
-            Z1_bis = Z1 * exp(1j * 2 * pi / sym)
-            Z2_bis = Z2 * exp(1j * 2 * pi / sym)
+            Z1_bis = Z1 * np.exp(1j * 2 * np.pi / sym)
+            Z2_bis = Z2 * np.exp(1j * 2 * np.pi / sym)
 
-            line_list = [
-                Segment(Z1, Z2, prop_dict={BOUNDARY_PROP_LAB: AS_BR_LAB}),
-                Segment(Z1_bis, Z2_bis, prop_dict={BOUNDARY_PROP_LAB: AS_BL_LAB}),
+            line_list: list[Line] = [
+                Segment(begin=Z1, end=Z2, prop_dict={BOUNDARY_PROP_LAB: AS_BR_LAB}),
+                Segment(
+                    begin=Z1_bis, end=Z2_bis, prop_dict={BOUNDARY_PROP_LAB: AS_BL_LAB}
+                ),
             ]
 
         # Middle
@@ -1583,17 +1685,13 @@
         )
 
         return surf_list, point_ref
-    from ...Functions.FEMM.create_FEMM_boundary_conditions import (
-        create_FEMM_boundary_conditions,
-    )
 
-
-    def get_FEMM_BC_propname(femm, line_label, BC_dict):
+    def get_FEMM_BC_propname(self, line_label: str, BC_dict: dict) -> str:
         """Get/create the Boundary coundition corresponding the line
 
         Parameters
         ----------
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         line_label : str
             BOUNDARY_PROP_LAB of the line
@@ -1607,36 +1705,16 @@
         """
 
         if line_label not in BC_dict:
-            create_FEMM_boundary_conditions(femm, line_label, BC_dict)
+            self.create_FEMM_boundary_conditions(line_label, BC_dict)
         return BC_dict[line_label]
-    # -*- coding: utf-8 -*-
-    from ..labels import (
-        AIRGAP_LAB,
-        BAR_LAB,
-        LAM_LAB,
-        MAG_LAB,
-        STATOR_LAB,
-        ROTOR_LAB,
-        BORE_LAB,
-        NO_MESH_LAB,
-        SLID_LAB,
-        VENT_LAB,
-        KEY_LAB,
-        HOLEM_LAB,
-        HOLEV_LAB,
-        WIND_LAB,
-        NOTCH_LAB,
-        SOP_LAB,
-        WEDGE_LAB,
-    )
 
-
-    def get_mesh_param(label_dict, FEMM_dict):
+    @staticmethod
+    def get_mesh_param(label_dict: dict, FEMM_dict: dict) -> dict:
         """Returns main mesh parameters corresponding to a surface label
         Parameters
         ----------
-        label_dict : str
-            Decoded label of the surface to assign
+        label_dict : dict
+            Decoded label of the surface to assign (decode_label)
         FEMM_dict : dict
             dictionary containing the main parameters of FEMM
         Returns
@@ -1645,7 +1723,7 @@
             dictionary containing the main mesh parameters of the surface
         """
 
-        mesh_dict = dict()
+        mesh_dict = {}
 
         # Default automesh except airgap
         mesh_dict["automesh"] = FEMM_dict["mesh"]["automesh"]
@@ -1653,7 +1731,8 @@
         if label_dict["lam_label"] != "None":
             lam_mesh_dict = FEMM_dict["mesh"][label_dict["lam_label"]]
         else:
-            lam_mesh_dict = None
+            # No lamination: its mesh sizes are not available (KeyError)
+            lam_mesh_dict = {}
         maxelementsize = FEMM_dict["mesh"]["maxelementsize"]
         meshsize_air = FEMM_dict["mesh"]["meshsize_air"]
 
@@ -1734,7 +1813,9 @@
             else:
                 mesh_dict["group"] = FEMM_dict["groups"]["GROUP_RK"]
         # Sliding Band / Airgap
-        elif SLID_LAB in label_dict["surf_type"] or AIRGAP_LAB in label_dict["surf_type"]:
+        elif (
+            SLID_LAB in label_dict["surf_type"] or AIRGAP_LAB in label_dict["surf_type"]
+        ):
             mesh_dict["automesh"] = FEMM_dict["mesh"]["automesh_airgap"]
             mesh_dict["element_size"] = FEMM_dict["mesh"]["elementsize_airgap"]
             mesh_dict["meshsize"] = FEMM_dict["mesh"]["meshsize_airgap"]
@@ -1758,28 +1839,14 @@
                 + label_dict["full"]
             )
         return mesh_dict
-    # -*- coding: utf-8 -*-
-    from numpy import exp, pi
 
-    from ...Classes.Arc1 import Arc1
-    from ...Classes.Circle import Circle
-    from ...Classes.Segment import Segment
-    from ...Classes.SurfLine import SurfLine
-    from ...Functions.labels import (
-        SLID_LAB,
-        NO_MESH_LAB,
-        NO_LAM_LAB,
-        BOUNDARY_PROP_LAB,
-        SBS_TR_LAB,
-        SBS_TL_LAB,
-        SBS_BR_LAB,
-        SBS_BL_LAB,
-        SBR_B_LAB,
-        SBR_T_LAB,
-    )
-
-
-    def get_sliding_band(sym, lam_int, lam_ext):
+    @staticmethod
+    def get_sliding_band(
+        sym: int,
+        lam_int: Lamination,
+        lam_ext: Lamination,
+        machine: Machine | None = None,
+    ) -> list:
         """Returns  a list of surface in the airgap including the sliding band surface
 
         Parameters
@@ -1790,6 +1857,9 @@
             Internal lamination mechanic radius
         Rgap_mec_ext: float
             External lamination mechanic radius
+        machine: Machine, optional
+            Machine holding the laminations (for their labels; default: their
+            parent)
 
         Returns
         -------
@@ -1797,13 +1867,18 @@
             List of surface in the airgap including the sliding band surface
         """
 
-        Rgap_mec_int, Rgap_mec_ext = lam_int.comp_radius_mec(), lam_ext.comp_radius_mec()
-        Rgap_0_int, Rgap_0_ext = _get_radius_boundary(sym, lam_int, lam_ext)
+        Rgap_mec_int, Rgap_mec_ext = (
+            lam_int.comp_radius_mec(),
+            lam_ext.comp_radius_mec(),
+        )
+        Rgap_0_int, Rgap_0_ext = femm_pyleecan._get_radius_boundary(
+            sym, lam_int, lam_ext
+        )
         Wgap_mec = Rgap_mec_ext - Rgap_mec_int
         W_sb = Wgap_mec / 3  # Width sliding band
-        surf_list = list()
-        label_int = lam_int.get_label()
-        label_ext = lam_ext.get_label()
+        surf_list = []
+        label_int = lam_int.get_label(machine=machine)
+        label_ext = lam_ext.get_label(machine=machine)
 
         if sym == 1:  # Complete machine
             # Bottom sliding band
@@ -1812,7 +1887,7 @@
                     center=0,
                     radius=Rgap_mec_int + W_sb,
                     label=label_int + "_" + SLID_LAB,
-                    point_ref=(Rgap_mec_int + W_sb / 2) * exp(1j * pi / 2),
+                    point_ref=(Rgap_mec_int + W_sb / 2) * np.exp(1j * np.pi / 2),
                     prop_dict={BOUNDARY_PROP_LAB: SBR_B_LAB},  # Bottom Radius
                 )
             )
@@ -1822,7 +1897,7 @@
                     center=0,
                     radius=Rgap_mec_int + 2 * W_sb,
                     label=label_ext + "_" + SLID_LAB,
-                    point_ref=(Rgap_mec_ext - W_sb / 2) * exp(1j * pi / 2),
+                    point_ref=(Rgap_mec_ext - W_sb / 2) * np.exp(1j * np.pi / 2),
                     prop_dict={BOUNDARY_PROP_LAB: SBR_T_LAB},  # Top Radius
                 )
             )
@@ -1830,7 +1905,7 @@
             surf_list.append(
                 SurfLine(
                     line_list=[],
-                    point_ref=(Rgap_mec_int + W_sb * 3 / 2) * exp(1j * pi / 2),
+                    point_ref=(Rgap_mec_int + W_sb * 3 / 2) * np.exp(1j * np.pi / 2),
                     label=NO_LAM_LAB + "_" + NO_MESH_LAB,
                 )
             )
@@ -1842,9 +1917,9 @@
             else:
                 Z1 = Rgap_0_int
             Z2 = Rgap_mec_int + W_sb
-            Z3 = Z2 * exp(1j * 2 * pi / sym)
-            Z4 = Z1 * exp(1j * 2 * pi / sym)
-            airgap_lines = list()
+            Z3 = Z2 * np.exp(1j * 2 * np.pi / sym)
+            Z4 = Z1 * np.exp(1j * 2 * np.pi / sym)
+            airgap_lines: list[Line] = []
             airgap_lines.append(  # Bottom Right side
                 Segment(begin=Z1, end=Z2, prop_dict={BOUNDARY_PROP_LAB: SBS_BR_LAB})
             )
@@ -1862,7 +1937,7 @@
             surf_list.append(
                 SurfLine(
                     line_list=airgap_lines,
-                    point_ref=(Z2 - W_sb / 2) * exp(1j * pi / sym),
+                    point_ref=(Z2 - W_sb / 2) * np.exp(1j * np.pi / sym),
                     label=label_int + "_" + SLID_LAB,
                 )
             )
@@ -1873,9 +1948,9 @@
             else:
                 Z5 = Rgap_0_ext
             Z6 = Rgap_mec_ext - W_sb
-            Z7 = Z6 * exp(1j * 2 * pi / sym)
-            Z8 = Z5 * exp(1j * 2 * pi / sym)
-            airgap_lines = list()
+            Z7 = Z6 * np.exp(1j * 2 * np.pi / sym)
+            Z8 = Z5 * np.exp(1j * 2 * np.pi / sym)
+            airgap_lines = []
             airgap_lines.append(  # Top Right Side
                 Segment(begin=Z5, end=Z6, prop_dict={BOUNDARY_PROP_LAB: SBS_TR_LAB})
             )
@@ -1893,15 +1968,17 @@
             surf_list.append(
                 SurfLine(
                     line_list=airgap_lines,
-                    point_ref=(Z6 + W_sb / 2) * exp(1j * pi / sym),
+                    point_ref=(Z6 + W_sb / 2) * np.exp(1j * np.pi / sym),
                     label=label_ext + "_" + SLID_LAB,
                 )
             )
 
         return surf_list
 
-
-    def _get_radius_boundary(sym, lam_int, lam_ext):
+    @staticmethod
+    def _get_radius_boundary(
+        sym: int, lam_int: Lamination, lam_ext: Lamination
+    ) -> tuple[float, float]:
         """Returns the radii of the laminations on the x axis
 
         Parameters
@@ -1926,7 +2003,7 @@
                 # get_key_Ox_radius return None if no intersection
                 # Only one set can intersect with Ox
                 if notch.has_key() and Rint is None:
-                    Rint = notch.get_key_Ox_radius()
+                    Rint = notch.get_key_Ox_radius(lam=lam_int)
             # No key on Ox => Rbo (if notches, closing surface is added)
             if Rint is None:
                 Rint = lam_int.get_Rbo()
@@ -1944,7 +2021,7 @@
                 # get_key_Ox_radius return None if no intersection
                 # Only one set can intersect with Ox
                 if notch.has_key() and Rext is None:
-                    Rext = notch.get_key_Ox_radius()
+                    Rext = notch.get_key_Ox_radius(lam=lam_ext)
             # No key on Ox => Rbo (if notches, closing surface is added)
             if Rext is None:
                 Rext = lam_ext.get_Rbo()
@@ -1953,15 +2030,15 @@
             Rext = abs(bore_list[0].get_begin())
 
         return Rint, Rext
-    # -*- coding: utf-8 -*-
 
-
-    def set_FEMM_circuit_prop(femm, circuits, Clabel, I=None):
+    def set_FEMM_circuit_prop(
+        self, circuits: list, Clabel: str, I: np.ndarray | None = None
+    ) -> list:
         """Create or update the property of a circuit
 
         Parameters
         ----------
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         circuits: list
             list the name of all circuits
@@ -1984,22 +2061,30 @@
 
         if Clabel not in circuits:
             # Create new circuit
-            femm.mi_addcircprop(Clabel, 0, 1)
+            self.handler.mi_addcircprop(Clabel, 0, 1)
             circuits.append(Clabel)
 
         # Update circuit
         if I is not None:
-            femm.mi_modifycircprop(Clabel, 1, I[q_id])
+            self.handler.mi_modifycircprop(Clabel, 1, I[q_id])
         else:
-            femm.mi_modifycircprop(Clabel, 1, 0)
+            self.handler.mi_modifycircprop(Clabel, 1, 0)
 
         return circuits
-    def set_FEMM_wind_material(femm, materials, cname, Jcus=0, Cduct=None, dwire=None):
+
+    def set_FEMM_wind_material(
+        self,
+        materials: list,
+        cname: str,
+        Jcus: float = 0,
+        Cduct: float | None = None,
+        dwire: float | None = None,
+    ) -> list:
         """Create or update the property of a winding material
 
         Parameters
         ----------
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         materials: list
             list the name of all materials
@@ -2020,7 +2105,7 @@
         """
         if cname not in materials:
             # Create a new material
-            femm.mi_addmaterial(
+            self.handler.mi_addmaterial(
                 cname,
                 1,  # Relative permeability in the x- or r-direction
                 1,  # Relative permeability in the y- or z-direction
@@ -2039,27 +2124,22 @@
             materials.append(cname)
 
         return materials
-    # -*- coding: utf-8 -*-
-    from numpy import pi, angle
-
-    from ...Functions.FEMM.set_FEMM_circuit_prop import set_FEMM_circuit_prop
-
 
     def update_FEMM_simulation(
-        femm,
-        FEMM_dict,
-        is_internal_rotor,
-        is_sliding_band,
-        angle_rotor,
-        Is,
-        Ir,
-        ii,
-    ):
+        self,
+        FEMM_dict: dict,
+        is_internal_rotor: bool,
+        is_sliding_band: bool,
+        angle_rotor: np.ndarray,
+        Is: np.ndarray,
+        Ir: np.ndarray,
+        ii: int,
+    ) -> None:
         """Update the simulation by changing the rotor position and
         updating the currents
         Parameters
         ----------
-        femm : FEMMHandler
+        self : femm_pyleecan
             client to send command to a FEMM instance
         FEMM_dict : dict
             Dictionary containing main FEMM definition / properties
@@ -2080,92 +2160,36 @@
         if is_sliding_band:  # No rotation without sliding band.
             # Rotor rotation using sliding band
             if is_internal_rotor:
-                femm.mi_modifyboundprop("bc_ag2", 10, 180 * angle_rotor[ii] / pi)
+                self.handler.mi_modifyboundprop(
+                    "bc_ag2", 10, 180 * angle_rotor[ii] / np.pi
+                )
             else:
-                femm.mi_modifyboundprop("bc_ag2", 11, 180 * angle_rotor[ii] / pi)
+                self.handler.mi_modifyboundprop(
+                    "bc_ag2", 11, 180 * angle_rotor[ii] / np.pi
+                )
 
         else:
             # Select and rotate rotor groups
-            femm.mi_seteditmode("group")
+            self.handler.mi_seteditmode("group")
             for key, val in FEMM_dict["groups"]["lam_group_list"].items():
                 if "Rotor" in key:
                     for ind in val:
-                        femm.mi_selectgroup(ind)
-            femm.mi_moverotate(0, 0, 180 * angle_rotor[ii] / pi)
+                        self.handler.mi_selectgroup(ind)
+            self.handler.mi_moverotate(0, 0, 180 * angle_rotor[ii] / np.pi)
 
         # Update currents
         if Is is not None or Ir is not None:
             circuits = FEMM_dict["circuits"]
             for label in circuits:
                 if "Circs" in label and Is is not None:  # Stator
-                    set_FEMM_circuit_prop(
-                        femm,
+                    self.set_FEMM_circuit_prop(
                         circuits,
                         label,
                         Is[:, ii],
                     )
                 if "Circr" in label and Ir is not None:  # Rotor
-                    set_FEMM_circuit_prop(
-                        femm,
+                    self.set_FEMM_circuit_prop(
                         circuits,
                         label,
                         Ir[:, ii],
                     )
-def comp_FEMM_Jcus(lam, cname, I, j_t0, is_mmf):
-    """Compute the current density for FEMM [A/mm2]"""
-
-    Npcp = lam.winding.Npcp  # number of parallel circuits  per phase (maximum 2p)
-    (Nrad, Ntan) = lam.winding.get_dim_wind()
-    Nwpc = Nrad * Ntan  # total number of wires / strands in parallel per coil
-    Ksfill = lam.comp_fill_factor()
-    Swire = lam.winding.conductor.comp_surface_active()
-    # Decode the label
-    q_id = int(cname[2:-1])
-    if cname[-1] == "-":
-        s = -1
-    else:
-        s = 1
-
-    if I is None:
-        Jcus = 0
-    else:
-        Jcus = s * 1e-6 * Ksfill * (I[q_id, j_t0] / Npcp) * is_mmf / Swire / Nwpc
-
-    return Jcus
-# -*- coding: utf-8 -*-
-
-
-def create_FEMM_bar(femm, is_mmfr, rho, materials):
-    """Create the property for LamSquirrel cage on the rotor
-
-    Parameters
-    ----------
-    femm : FEMMHandler
-        client to send command to a FEMM instance
-    is_mmfr : bool
-        1 to compute the rotor magnetomotive force / rotor magnetic field
-    rho : float
-        the Resistivity at 20°C
-    materials : list
-        List of materials already created in FEMM
-
-    Returns
-    -------
-    (str, list)
-        material name "Rotor Bar", updated materials
-
-    """
-
-    if is_mmfr:
-        if "Rotor Bar" not in materials:
-            femm.mi_addmaterial(
-                "Rotor Bar", 1, 1, 0, 0, 1e-6 / rho, 0, 0, 1, 0, 0, 0, 0, 0
-            )
-            materials.append("Rotor Bar")
-    else:
-        if "Rotor Bar" not in materials:
-            # replacing the rotor bars by air
-            femm.mi_addmaterial("Rotor Bar", 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0)
-            materials.append("Rotor Bar")
-
-    return "Rotor Bar", materials

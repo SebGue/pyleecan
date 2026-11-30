@@ -1,8 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-symbol,,Symbol of the variable (in latex syntax),,str,,,,
-name,,Name of the physical quantity (to be used in plots),,str,,,,
-unit,,Unit of the physical quantity (to be used in plots),,str,,,,
-normalizations,,Normalizations available for the field and its axes,,{Normalization},{},,,
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-SciDataTool,,_set_normalizations,VERSION,1,Abstract class for all kinds of data,,,

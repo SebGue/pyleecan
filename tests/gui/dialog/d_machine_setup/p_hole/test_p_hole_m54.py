@@ -5,12 +5,12 @@ import sys
 import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
-from Tests.GUI import gui_option  # Set unit as [m]
-from pyleecan.Classes.HoleM54 import HoleM54
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.Classes.Material import Material
-from pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM54.PHoleM54 import PHoleM54
-from pyleecan.GUI.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
+from tests.gui import gui_option  # Set unit as [m]
+from pyleecan.slot.hole_m54 import HoleM54
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.material.material import Material
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m54.p_hole_m54 import PHoleM54
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 
 
 class TestPHoleM54(object):
@@ -42,7 +42,7 @@ class TestPHoleM54(object):
             Material(name="Magnet2"),
             Material(name="Magnet3"),
         ]
-        self.widget = PHoleM54(test_obj.hole[0], material_dict=material_dict)
+        self.widget = PHoleM54(test_obj.hole[0], material_dict=material_dict, lam=test_obj)
         self.test_obj = test_obj
         self.material_dict = material_dict
 

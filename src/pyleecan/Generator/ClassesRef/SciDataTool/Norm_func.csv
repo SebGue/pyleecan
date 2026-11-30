@@ -1,5 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-function,,function to apply,,function,None,,,
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-SciDataTool,Normalization,normalize,VERSION,1,Function normalization (lambda x: function(axis)),,,

@@ -7,13 +7,13 @@ from os.path import join
 
 from multiprocessing import cpu_count
 
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.InputCurrent import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
 
-from pyleecan.Functions.load import load
-from pyleecan.Methods.Simulation.Input import CURRENT_DIR_REF
+from pyleecan._core.io.load import load
+from pyleecan.simulation.input import CURRENT_DIR_REF
 
 from pyleecan.definitions import DATA_DIR
 
@@ -46,7 +46,7 @@ is_show_fig = False
 def test_mmf_dir(param_dict, nb_worker=int(cpu_count() / 2)):
     """test calculation of stator mmf rotating direction according to winding pattern and rotor direction"""
 
-    machine = load(join(DATA_DIR, "Machine", param_dict["name"] + ".json"))
+    machine = load(join(DATA_DIR, "machine", param_dict["name"] + ".json"))
 
     p = machine.get_pole_pair_number()
 
@@ -57,24 +57,24 @@ def test_mmf_dir(param_dict, nb_worker=int(cpu_count() / 2)):
     assert_almost_equal(resistance, param_dict["resistance"], decimal=5)
 
     # Check that the DQ axis are correct for the stator
-    d_axis = machine.stator.comp_angle_d_axis()
+    d_axis = machine.stator.comp_angle_d_axis(machine=machine)
     assert_almost_equal(d_axis, param_dict["stator_d_axis"], decimal=4)
-    q_axis = machine.stator.comp_angle_q_axis()
+    q_axis = machine.stator.comp_angle_q_axis(machine=machine)
     assert_almost_equal(q_axis, param_dict["stator_d_axis"] + pi / 2 / p, decimal=4)
 
     # Check that the DQ axis are correct for the rotor
-    d_axis = machine.rotor.comp_angle_d_axis()
+    d_axis = machine.rotor.comp_angle_d_axis(machine=machine)
     assert_almost_equal(d_axis, param_dict["rotor_d_axis"], decimal=4)
-    q_axis = machine.rotor.comp_angle_q_axis()
+    q_axis = machine.rotor.comp_angle_q_axis(machine=machine)
     assert_almost_equal(q_axis, param_dict["rotor_d_axis"] + pi / 2 / p, decimal=4)
 
     # Check mmf rotating direction with current rotating in default
-    mmf_dir = machine.stator.comp_mmf_dir(is_plot=False, current_dir=current_dir_ref)
+    mmf_dir = machine.stator.comp_mmf_dir(is_plot=False, current_dir=current_dir_ref, machine=machine)
     assert mmf_dir == param_dict["mmf_dir"]
 
     # Check mmf rotating direction by reversing current rotating direction
     mmf_dir_inv = machine.stator.comp_mmf_dir(
-        is_plot=False, current_dir=-current_dir_ref
+        is_plot=False, current_dir=-current_dir_ref, machine=machine
     )
     assert (
         mmf_dir_inv == -mmf_dir
@@ -86,7 +86,7 @@ def test_mmf_dir(param_dict, nb_worker=int(cpu_count() / 2)):
         not machine_B.stator.winding.is_reverse_wind
     )
     mmf_dir_rev_wind = machine_B.stator.comp_mmf_dir(
-        is_plot=False, current_dir=current_dir_ref
+        is_plot=False, current_dir=current_dir_ref, machine=machine_B
     )
     assert (
         mmf_dir_rev_wind == -mmf_dir
@@ -131,7 +131,7 @@ def test_mmf_dir(param_dict, nb_worker=int(cpu_count() / 2)):
 
             out.mag.B.components["radial"].plot_3D_Data("freqs", "wavenumber")
 
-            out.elec.get_Is().plot_2D_Data("time", "phase[]")
+            out.elec.get_Is(output=out).plot_2D_Data("time", "phase[]")
 
 
 if __name__ == "__main__":

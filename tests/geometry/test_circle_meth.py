@@ -1,10 +1,7 @@
 # -*- coding: utf-8 -*-
-from pyleecan.Classes.Circle import Circle
-from pyleecan.Classes.Arc3 import Arc3
-from pyleecan.Methods.Geometry.Circle import (
-    AngleRotationCircleError,
-    PointTranslateCircleError,
-)
+from pyleecan.geometry.circle import Circle
+from pyleecan.geometry.arc3 import Arc3
+from pyleecan._core.errors import AngleRotationCircleError, PointTranslateCircleError
 from numpy import pi, sqrt, exp, linspace
 import pytest
 

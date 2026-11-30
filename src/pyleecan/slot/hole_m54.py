@@ -1,13 +1,91 @@
-    from numpy import pi, exp
+# Experimental pydantic model generated from Generator/ClassesRef/Slot/HoleM54.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import (
+    H54_R1CheckError,
+    H54_W0CheckError,
+    ParentMissingError,
+    S54_NoneError,
+)
+from pyleecan._core.parents import container_or_parent
+from pyleecan.definitions import config_dict
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.arc3 import Arc3
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.slot.hole import Hole
+from pyleecan.utils.plot import (
+    ARROW_COLOR,
+    ARROW_WIDTH,
+    MAIN_LINE_COLOR,
+    MAIN_LINE_STYLE,
+    MAIN_LINE_WIDTH,
+    P_FONT_SIZE,
+    SC_FONT_SIZE,
+    TEXT_BOX,
+)
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.geometry.line import Line
+    from pyleecan.machine.lamination import Lamination
 
 
-    def _comp_point_coordinate(self):
+class HoleM54(Hole):
+    """Arc Hole for SyRM
+
+    Attributes
+    ----------
+    H0 : float
+        Hole depth
+        Unit: m; Default: 0.003; Minimum: 0
+    H1 : float
+        Hole width
+        Unit: m; Default: 0; Minimum: 0
+    W0 : float
+        Hole angular width
+        Unit: rad; Default: 0.013; Minimum: 0
+    R1 : float
+        Hole radius
+        Unit: m; Default: 0.02; Minimum: 0
+    """
+
+    IS_SYMMETRICAL: ClassVar = 1
+    MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
+
+    H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
+    """Hole depth"""
+    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """Hole width"""
+    W0: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "rad"})
+    """Hole angular width"""
+    R1: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
+    """Hole radius"""
+
+    _package: ClassVar[str] = "Slot"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Slot.HoleM54._comp_point_coordinate
+    def _comp_point_coordinate(self, lam: Lamination | None = None) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
         Parameters
         ----------
         self : HoleM54
             A HoleM54 object
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -15,17 +93,17 @@
             A dict of the slot coordinates
         """
 
-        Rext = self.get_Rext()
+        Rext = self.get_Rext(lam=lam)
 
         # Compute point coordinates
         Zc0 = Rext - self.H0 + self.R1
         Z0 = Rext - self.H0
-        Z1 = (self.R1 * exp(1j * (-pi + self.W0 / 2))) + Zc0
-        Z2 = (self.R1 * exp(1j * (pi - self.W0 / 2))) + Zc0
-        Z4 = ((self.R1 + self.H1) * exp(1j * (-pi + self.W0 / 2))) + Zc0
-        Z3 = ((self.R1 + self.H1) * exp(1j * (pi - self.W0 / 2))) + Zc0
+        Z1 = (self.R1 * np.exp(1j * (-np.pi + self.W0 / 2))) + Zc0
+        Z2 = (self.R1 * np.exp(1j * (np.pi - self.W0 / 2))) + Zc0
+        Z4 = ((self.R1 + self.H1) * np.exp(1j * (-np.pi + self.W0 / 2))) + Zc0
+        Z3 = ((self.R1 + self.H1) * np.exp(1j * (np.pi - self.W0 / 2))) + Zc0
 
-        point_dict = dict()
+        point_dict = {}
         point_dict["Z0"] = Z0
         point_dict["Z1"] = Z1
         point_dict["Z2"] = Z2
@@ -34,15 +112,16 @@
         point_dict["Zc0"] = Zc0
 
         return point_dict
-    from numpy import pi, exp
 
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.Arc3 import Arc3
-    from ....Classes.SurfLine import SurfLine
-    from ....Functions.labels import HOLEV_LAB, HOLEM_LAB
-
-
-    def build_geometry(self, alpha=0, delta=0, is_simplified=False):
+    # Inlined from Methods.Slot.HoleM54.build_geometry
+    def build_geometry(
+        self,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_simplified: bool = False,
+        lam: Lamination | None = None,
+        lam_label: str | None = None,
+    ) -> list:
         """Compute the curve (Arc) needed to plot the Hole.
         The ending point of a curve is the starting point of the next curve in the
         list
@@ -57,6 +136,11 @@
             Complex to translate the slot (Default value = 0)
         is_simplified : bool
            True to avoid line superposition
+        lam : Lamination
+            Lamination of the hole (default: the parent of the hole)
+        lam_label : str, optional
+            Label of the lamination (default: lam.get_label(), which reads
+            the machine holding the lamination)
 
         Returns
         -------
@@ -64,23 +148,27 @@
             List of Air Surface on the slot
 
         """
+        lam = container_or_parent(self, lam, "lam")
 
         # Get correct label for surfaces
-        lam_label = self.parent.get_label()
-        R_id, surf_type = self.get_R_id()
+        if lam_label is None:
+            lam_label = lam.get_label()
+        R_id, surf_type = self.get_R_id(lam=lam)
         vent_label = lam_label + "_" + surf_type + "_R" + str(R_id) + "-"
 
-        Rext = self.get_Rext()
+        Rext = self.get_Rext(lam=lam)
         # Get all the points
-        point_dict = self._comp_point_coordinate()
+        point_dict = self._comp_point_coordinate(lam=lam)
         Z1 = point_dict["Z1"]
         Z2 = point_dict["Z2"]
         Z3 = point_dict["Z3"]
         Z4 = point_dict["Z4"]
 
-        surf_list = list()
-        curve_list = list()
-        curve_list.append(Arc1(begin=Z1, end=Z2, radius=-self.R1, is_trigo_direction=False))
+        surf_list = []
+        curve_list: list[Line] = []
+        curve_list.append(
+            Arc1(begin=Z1, end=Z2, radius=-self.R1, is_trigo_direction=False)
+        )
         curve_list.append(Arc3(begin=Z2, end=Z3, is_trigo_direction=True))
         curve_list.append(Arc1(begin=Z3, end=Z4, radius=self.R1 + self.H1))
         curve_list.append(Arc3(begin=Z4, end=Z1, is_trigo_direction=True))
@@ -96,21 +184,17 @@
             surf.translate(delta)
 
         return surf_list
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-
-    from ....Methods.Slot.Slot import SlotCheckError
-    from ....Methods.Slot.HoleM54 import *
-
-
-    def check(self):
+    # Inlined from Methods.Slot.HoleM54.check
+    def check(self, lam: Lamination | None = None) -> None:
         """Check that the HoleM54 object is correct
 
         Parameters
         ----------
         self : HoleM54
             A HoleM54 object
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -134,16 +218,16 @@
         elif self.H1 is None:
             raise S54_NoneError("You must set H1 !")
 
-        if 2 * pi / self.Zh <= self.W0:
+        if 2 * np.pi / self.Zh <= self.W0:
             raise H54_W0CheckError("You must have W0 < 2*pi/Zh")
 
         if self.R1 <= self.H0:
             raise H54_R1CheckError("You must have H0 < R1")
-    from numpy import pi
-    from ....Classes.Segment import Segment
 
-
-    def comp_magnetization_dict(self, is_north=True):
+    # Inlined from Methods.Slot.HoleM54.comp_magnetization_dict
+    def comp_magnetization_dict(
+        self, is_north=True, lam: Lamination | None = None
+    ) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
         Mangetization angle with Hole centered on Ox axis
 
@@ -153,6 +237,8 @@
             a HoleM54 object
         is_north: True
             True: comp north magnetization, else add pi [rad]
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -160,19 +246,20 @@
             magnetization dictionary (key=magnet_X, value=angle[rad])
         """
 
-        mag_dict = dict()
+        mag_dict = {}
 
         return mag_dict
-    from numpy import abs as np_abs
 
-
-    def comp_radius(self):
+    # Inlined from Methods.Slot.HoleM54.comp_radius
+    def comp_radius(self, lam: Lamination | None = None):
         """Compute the radius of the min and max circle that contains the hole
 
         Parameters
         ----------
         self : HoleM54
             A HoleM54 object
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -181,27 +268,29 @@
 
         """
 
-        Rext = self.get_Rext()
+        Rext = self.get_Rext(lam=lam)
 
-        surf_list = self.build_geometry()
-        point_list = list()
+        surf_list = self.build_geometry(
+            lam=lam, lam_label=None if lam is None else lam.get_label(is_add_id=False)
+        )
+        point_list = []
         for curve in surf_list[0].line_list:
             point_list.extend(curve.discretize())
 
-        Rmax = max([np_abs(point) for point in point_list])
+        Rmax = max([np.abs(point) for point in point_list])
         Rmin = Rext - self.H0 - self.H1
         return (Rmin, Rmax)
-    # -*- coding: utf-8 -*-
-    from numpy import pi
 
-
-    def comp_surface(self):
+    # Inlined from Methods.Slot.HoleM54.comp_surface
+    def comp_surface(self, lam: Lamination | None = None) -> float:
         """Compute the complete surface of the Hole
 
         Parameters
         ----------
         self : HoleM54
             A HoleM54 object
+        lam : Lamination, optional
+            Lamination holding the hole (default: the parent)
 
         Returns
         -------
@@ -210,51 +299,27 @@
 
         """
 
-        Sint = pi * self.R1**2
-        Sext = pi * (self.R1 + self.H1) ** 2
-        Sarc = (Sext - Sint) * (self.W0 / (2 * pi))
+        Sint = np.pi * self.R1**2
+        Sext = np.pi * (self.R1 + self.H1) ** 2
+        Sarc = (Sext - Sint) * (self.W0 / (2 * np.pi))
 
-        return Sarc + pi * (self.H1 / 2) ** 2
-    import matplotlib.pyplot as plt
-    from numpy import pi, exp, angle
+        return Sarc + np.pi * (self.H1 / 2) ** 2
 
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.Arc3 import Arc3
-    from ....Classes.LamHole import LamHole
-    from ....Classes.Segment import Segment
-    from ....definitions import config_dict
-    from ....Functions.Plot import (
-        ARROW_COLOR,
-        ARROW_WIDTH,
-        MAIN_LINE_COLOR,
-        MAIN_LINE_STYLE,
-        MAIN_LINE_WIDTH,
-        P_FONT_SIZE,
-        SC_FONT_SIZE,
-        SC_LINE_COLOR,
-        SC_LINE_STYLE,
-        SC_LINE_WIDTH,
-        TEXT_BOX,
-        plot_quote,
-    )
-    from ....Methods import ParentMissingError
-
-    MAGNET_COLOR = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
-
-
+    # Inlined from Methods.Slot.HoleM54.plot_schematics
     def plot_schematics(
         self,
-        is_default=False,
-        is_return_default=False,
-        is_add_point_label=False,
-        is_add_schematics=True,
-        is_add_main_line=True,
+        is_default: bool = False,
+        is_return_default: bool = False,
+        is_add_point_label: bool = False,
+        is_add_schematics: bool = True,
+        is_add_main_line: bool = True,
         type_add_active=True,
-        save_path=None,
-        is_show_fig=True,
-        fig=None,
-        ax=None,
-    ):
+        save_path: str | None = None,
+        is_show_fig: bool = True,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        lam: Lamination | None = None,
+    ) -> tuple[Figure, Axes] | Lamination:
         """Plot the schematics of the slot
 
         Parameters
@@ -281,6 +346,8 @@
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
+        lam : Lamination
+            Lamination of the hole (default: the parent of the hole)
 
         Returns
         -------
@@ -292,10 +359,11 @@
         lam : LamHole / LamSlot
             Default lamination used for the schematics
         """
+        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:
-            hole = type(self)(Zh=8, W0=pi / 3, H0=25e-3, H1=10e-3, R1=75e-3)
+            hole = type(self)(Zh=8, W0=np.pi / 3, H0=25e-3, H1=10e-3, R1=75e-3)
             lam = LamHole(
                 Rint=0.1, Rext=0.2, is_internal=True, is_stator=False, hole=[hole]
             )
@@ -313,28 +381,28 @@
                     is_show_fig=is_show_fig,
                     fig=fig,
                     ax=ax,
+                    lam=lam,
                 )
         else:
             # Getting the main plot
-            if self.parent is None:
+            if lam is None:
                 raise ParentMissingError("Error: The hole is not inside a Lamination")
-            lam = self.parent
-            alpha = pi / 2  # To rotate the schematics
+            alpha = np.pi / 2  # To rotate the schematics
             fig, ax = lam.plot(
-                alpha=pi / self.Zh + alpha,
+                alpha=np.pi / self.Zh + alpha,
                 is_show_fig=False,
                 is_lam_only=type_add_active == 0,
                 fig=fig,
                 ax=ax,
             )  # center hole on Ox axis
-            sp = 2 * pi / self.Zh
-            Rbo = self.get_Rbo()
-            point_dict = self._comp_point_coordinate()
+            sp = 2 * np.pi / self.Zh
+            Rbo = self.get_Rbo(lam=lam)
+            point_dict = self._comp_point_coordinate(lam=lam)
 
             # Adding point label
             if is_add_point_label:
                 for name, Z in point_dict.items():
-                    Z = Z * exp(1j * alpha)
+                    Z = Z * np.exp(1j * alpha)
                     ax.text(
                         Z.real,
                         Z.imag,
@@ -347,8 +415,8 @@
             if is_add_schematics:
                 # H1
                 line = Segment(
-                    Rbo * exp(1j * alpha),
-                    point_dict["Z0"] * exp(1j * alpha),
+                    begin=Rbo * np.exp(1j * alpha),
+                    end=point_dict["Z0"] * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -362,8 +430,8 @@
                 )
                 # H1
                 line = Segment(
-                    point_dict["Z2"] * exp(1j * alpha),
-                    point_dict["Z3"] * exp(1j * alpha),
+                    begin=point_dict["Z2"] * np.exp(1j * alpha),
+                    end=point_dict["Z3"] * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -377,8 +445,8 @@
                 )
                 # R1
                 line = Segment(
-                    point_dict["Z1"] * exp(1j * alpha),
-                    point_dict["Zc0"] * exp(1j * alpha),
+                    begin=point_dict["Z1"] * np.exp(1j * alpha),
+                    end=point_dict["Zc0"] * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -392,8 +460,10 @@
                 )
                 # W0
                 line = Arc1(
-                    begin=(point_dict["Z2"] + point_dict["Zc0"]) / 2 * exp(1j * alpha),
-                    end=(point_dict["Z1"] + point_dict["Zc0"]) / 2 * exp(1j * alpha),
+                    begin=(point_dict["Z2"] + point_dict["Zc0"])
+                    / 2
+                    * np.exp(1j * alpha),
+                    end=(point_dict["Z1"] + point_dict["Zc0"]) / 2 * np.exp(1j * alpha),
                     radius=self.R1,
                     is_trigo_direction=True,
                 )
@@ -409,7 +479,7 @@
 
             if is_add_main_line:
                 # Ox axis
-                line = Segment(0, lam.Rext * 1.5 * exp(1j * alpha))
+                line = Segment(begin=0, end=lam.Rext * 1.5 * np.exp(1j * alpha))
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -419,8 +489,8 @@
                 )
                 # H1 line
                 line = Arc3(
-                    begin=(point_dict["Zc0"] + 1j * self.R1) * exp(1j * alpha),
-                    end=(point_dict["Zc0"] - 1j * self.R1) * exp(1j * alpha),
+                    begin=(point_dict["Zc0"] + 1j * self.R1) * np.exp(1j * alpha),
+                    end=(point_dict["Zc0"] - 1j * self.R1) * np.exp(1j * alpha),
                     is_trigo_direction=True,
                 )
                 line.plot(
@@ -431,8 +501,10 @@
                     linewidth=MAIN_LINE_WIDTH,
                 )
                 line = Arc3(
-                    begin=(point_dict["Zc0"] + 1j * (self.R1 + self.H1)) * exp(1j * alpha),
-                    end=(point_dict["Zc0"] - 1j * (self.R1 + self.H1)) * exp(1j * alpha),
+                    begin=(point_dict["Zc0"] + 1j * (self.R1 + self.H1))
+                    * np.exp(1j * alpha),
+                    end=(point_dict["Zc0"] - 1j * (self.R1 + self.H1))
+                    * np.exp(1j * alpha),
                     is_trigo_direction=True,
                 )
                 line.plot(
@@ -444,8 +516,8 @@
                 )
                 # R1 lines
                 line = Segment(
-                    point_dict["Zc0"] * exp(1j * alpha),
-                    point_dict["Z4"] * exp(1j * alpha),
+                    begin=point_dict["Zc0"] * np.exp(1j * alpha),
+                    end=point_dict["Z4"] * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,
@@ -455,8 +527,8 @@
                     linewidth=MAIN_LINE_WIDTH,
                 )
                 line = Segment(
-                    point_dict["Zc0"] * exp(1j * alpha),
-                    point_dict["Z3"] * exp(1j * alpha),
+                    begin=point_dict["Zc0"] * np.exp(1j * alpha),
+                    end=point_dict["Z3"] * np.exp(1j * alpha),
                 )
                 line.plot(
                     fig=fig,

@@ -5,10 +5,10 @@ import sys
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from numpy import pi
-from Tests.GUI import gui_option  # Set unit as [m]
-from pyleecan.Classes.LamSlotMag import LamSlotMag
-from pyleecan.Classes.SlotCirc import SlotCirc
-from pyleecan.GUI.Dialog.DMachineSetup.SMSlot.WSlotCirc.WSlotCirc import WSlotCirc
+from tests.gui import gui_option  # Set unit as [m]
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.slot.slot_circ import SlotCirc
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import WSlotCirc
 
 
 import pytest

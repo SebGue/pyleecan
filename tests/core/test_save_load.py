@@ -6,38 +6,32 @@ from unittest.mock import patch  # for unittest of input
 
 import pytest
 from numpy import array, ones, pi
-from pyleecan.Classes._check import InitUnKnowClassError
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.LamSlotMag import LamSlotMag
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.MachineSIPMSM import MachineSIPMSM
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.XOutput import XOutput
-from pyleecan.Classes.DataKeeper import DataKeeper
-from pyleecan.Classes.Output import Output
-from pyleecan.Classes.PostFunction import PostFunction
-from pyleecan.Classes.Shaft import Shaft
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.SlotM11 import SlotM11
-from pyleecan.Classes.SlotW10 import SlotW10
-from pyleecan.Classes.SlotUD import SlotUD
-from pyleecan.Classes.HoleUD import HoleUD
-from pyleecan.Classes.Winding import Winding
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Functions.load import (
-    LoadWrongDictClassError,
-    LoadWrongTypeError,
-    load,
-    load_dict,
-    load_list,
-)
-from pyleecan.Functions.Load.load_json import LoadMissingFileError
-from pyleecan.Functions.Save.save_json import save_json
-from Tests import TEST_DATA_DIR
-from Tests import save_load_path as save_path
-from Tests import x as logger
+from pyleecan._core.errors import InitUnKnowClassError
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.output.xoutput import XOutput
+from pyleecan.simulation.data_keeper import DataKeeper
+from pyleecan.output.output import Output
+from pyleecan.post.post_function import PostFunction
+from pyleecan.machine.shaft import Shaft
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.slot.slot_m11 import SlotM11
+from pyleecan.slot.slot_w10 import SlotW10
+from pyleecan.slot.slot_ud import SlotUD
+from pyleecan.slot.hole_ud import HoleUD
+from pyleecan.machine.winding import Winding
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan._core.io.load import load, load_dict, load_list; from pyleecan._core.errors import LoadWrongDictClassError, LoadWrongTypeError
+from pyleecan._core.errors import LoadMissingFileError
+from pyleecan._core.io.save_json import save_json
+from tests._test_paths import TEST_DATA_DIR
+from tests._test_paths import save_load_path as save_path
+from tests._test_paths import logger
 
 from pyleecan.definitions import DATA_DIR
 
@@ -104,7 +98,7 @@ def test_save_load_machine():
 
 def test_save_load_json_compressed():
     """Check that you can save/load a compressed json file"""
-    test_obj = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    test_obj = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     # Check save
     file_path = join(save_path, "Toyota_Prius_compressed")
     assert not isfile(file_path + ".json.gz")
@@ -121,7 +115,7 @@ def test_save_load_json_compressed():
 @pytest.mark.SingleOP
 def test_save_load_folder_path():
     """Save with a folder path"""
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(name="test_save_load_folder_path", machine=Toyota_Prius, struct=None)
 
     # Definition of the enforced output of the electrical module
@@ -180,8 +174,8 @@ def test_save_load_folder_path():
     # Check load
     test_obj2 = load(loc_save_path)
     assert test_obj == test_obj2
-    assert callable(test_obj.simu.postproc_list[0]._run_func)
-    assert callable(test_obj.simu.postproc_list[1]._run_func)
+    assert callable(test_obj.simu.postproc_list[0].run)
+    assert callable(test_obj.simu.postproc_list[1].run)
     # Check that material name are still the same
     assert test_obj2.simu.machine.stator.mat_type.name == "M400-50A"
     assert test_obj2.simu.machine.rotor.mat_type.name == "M400-50A"
@@ -252,7 +246,7 @@ def test_save_load_just_name():
 
 def test_save_load_DXF_flat():
     """Check that you can save/load a machine with dxf slot/hole in flat mode"""
-    Prius_DXF = load(join(DATA_DIR, "Machine", "Toyota_Prius_DXF.json"))
+    Prius_DXF = load(join(DATA_DIR, "machine", "Toyota_Prius_DXF.json"))
     save_dir = join(save_path, "Toyota_Prius_DXF")
     # Check save
     assert not isdir(save_dir)
@@ -391,7 +385,7 @@ def test_save_load_dict():
 @pytest.mark.parametrize("type_file", ["json", "h5", "pkl"])
 def test_save_load_simu(type_file):
     """Save in hdf5 file"""
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(name="test_save_load_simu", machine=Toyota_Prius, struct=None)
 
     # Definition of the enforced output of the electrical module

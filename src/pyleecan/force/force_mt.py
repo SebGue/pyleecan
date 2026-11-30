@@ -1,7 +1,32 @@
-    from numpy import pi, all as np_all
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/ForceMT.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+
+from pyleecan._core.errors import FieldMissingError, NotImplementedYetError
+from pyleecan.force.force import Force
+
+if TYPE_CHECKING:
+    from pyleecan.output.output import Output
+    from pyleecan.scidatatool.data import Data
 
 
-    def comp_force(self, output, axes_dict):
+class ForceMT(Force):
+    """Force Maxwell tensor model for radial flux machines
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.ForceMT.comp_force
+    def comp_force(self, output: Output, axes_dict: dict[str, Data]) -> dict:
         """Compute the air-gap surface force based on Maxwell Tensor (MT).
 
         Parameters
@@ -27,7 +52,7 @@
         """
 
         # Init output dict
-        out_dict = dict()
+        out_dict = {}
 
         Rag = output.mag.Rag
         out_dict["Rag"] = Rag
@@ -58,6 +83,10 @@
         )
 
         # Load magnetic flux
+        if output.mag.B is None:
+            raise FieldMissingError(
+                "OutMag.B is None: the magnetic flux density is not computed"
+            )
         Brphiz = output.mag.B.get_rphiz_along(
             "time=axis_data",
             "angle=axis_data",
@@ -66,7 +95,7 @@
         Br = Brphiz["radial"]
 
         # Magnetic void permeability
-        mu_0 = 4 * pi * 1e-7
+        mu_0 = 4 * np.pi * 1e-7
 
         # Get flux density component lists
         comp_list = list(output.mag.B.components.keys())
@@ -89,10 +118,9 @@
                     out_dict["AGSF_z"] = -Br * Bz / mu_0
 
         return out_dict
-    from ....Methods import NotImplementedYetError
 
-
-    def comp_force_nodal(self, output):
+    # Inlined from Methods.Simulation.ForceMT.comp_force_nodal
+    def comp_force_nodal(self, output: Output):
         """Compute the nodal air-gap surface force based on Maxwell Tensor (MT).
 
         Parameters

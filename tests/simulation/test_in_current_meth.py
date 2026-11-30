@@ -12,28 +12,29 @@ from numpy import (
 )
 from numpy.testing import assert_array_almost_equal
 import matplotlib.pyplot as plt
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.MachineDFIM import MachineDFIM
-from pyleecan.Classes.Output import Output
-from pyleecan.Classes.Simulation import Simulation
-from pyleecan.Classes.OPdq import OPdq
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_dfim import MachineDFIM
+from pyleecan.output.output import Output
+from pyleecan.simulation.simulation import Simulation
+from pyleecan.simulation.op_dq import OPdq
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
-from pyleecan.Methods.Simulation.Input import CURRENT_DIR_REF, ROT_DIR_REF, InputError
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
+from pyleecan.simulation.input import CURRENT_DIR_REF, ROT_DIR_REF
+from pyleecan._core.errors import InputError
 import pytest
-from Tests import save_plot_path as save_path
+from tests._test_paths import save_plot_path as save_path
 
-Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 InputCurrent_Error_test = list()
 time_wrong = ImportMatrixVal(value=zeros((10, 2)))
-time = ImportGenVectLin(0, 10, 100)
+time = ImportGenVectLin(start=0, stop=10, num=100)
 
 angle_wrong = ImportMatrixVal(value=zeros((10, 4)))
-angle = ImportGenVectLin(0, 2 * pi, 1024)
+angle = ImportGenVectLin(start=0, stop=2 * pi, num=1024)
 
 I_1 = ImportMatrixVal(value=zeros((100, 3)))
 I_2 = ImportMatrixVal(value=zeros((100, 2)))
@@ -154,7 +155,7 @@ class Test_InCurrent_meth(object):
         """Check that the input current raises the correct errors"""
         output = Output(simu=test_dict["test_obj"])
         with pytest.raises(InputError) as context:
-            output.simu.input.gen_input()
+            output.simu.input.gen_input(output=output, simu=output.simu)
             assert test_dict["exp"] == str(context.exception)
 
     @pytest.mark.parametrize("test_dict", idq_test)
@@ -182,7 +183,7 @@ class Test_InCurrent_meth(object):
         rot_dir = ROT_DIR_REF
         assert rot_dir == -1
         # mmf_dir is the rotation direction of the fundamental magnetic field
-        mmf_dir = Toyota_Prius.stator.comp_mmf_dir(current_dir=current_dir)
+        mmf_dir = Toyota_Prius.stator.comp_mmf_dir(current_dir=current_dir, machine=Toyota_Prius)
         assert mmf_dir == 1
         Ia = (
             A_rms
@@ -218,7 +219,7 @@ class Test_InCurrent_meth(object):
         )
 
         # Generate Is according to Id/Iq
-        test_obj.input.gen_input()
+        test_obj.input.gen_input(simu=test_obj, output=output)
         assert_array_almost_equal(
             output.geo.axes_dict["time"].get_values(is_oneperiod=False),
             time_exp,
@@ -227,7 +228,7 @@ class Test_InCurrent_meth(object):
             output.geo.axes_dict["angle"].get_values(is_oneperiod=False),
             linspace(0, 2 * pi, Na_tot, endpoint=False),
         )
-        assert_array_almost_equal(output.elec.get_Is().values, Is_exp.T)
+        assert_array_almost_equal(output.elec.get_Is(output=output).values, Is_exp.T)
         assert_array_almost_equal(output.get_angle_rotor(), angle_rotor_exp)
         assert_array_almost_equal(output.elec.OP.get_N0(), N0)
         assert_array_almost_equal(output.geo.rot_dir, -mmf_dir)
@@ -241,13 +242,13 @@ class Test_InCurrent_meth(object):
             Ir=None,
         )
         out = Output(simu=test_obj)
-        test_obj.input.gen_input()
+        test_obj.input.gen_input(simu=test_obj, output=out)
         assert out.elec.OP.get_Id_Iq()["Id"] == pytest.approx(test_dict["Id"], abs=0.01)
         assert out.elec.OP.get_Id_Iq()["Iq"] == pytest.approx(test_dict["Iq"], abs=0.01)
 
         # Plot 3-phase current function of time
         # out.plot_2D_Data("elec.Is", "time", "phase", is_show_fig=False)
-        out.elec.get_Is().plot_2D_Data("time", "phase[]", is_show_fig=False, **dict_2D)
+        out.elec.get_Is(output=out).plot_2D_Data("time", "phase[]", is_show_fig=False, **dict_2D)
 
         # Save picture
         title = "Id=" + str(test_dict["Id"]) + " Iq=" + str(test_dict["Iq"])

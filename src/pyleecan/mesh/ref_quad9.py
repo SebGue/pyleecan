@@ -1,7 +1,30 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Mesh/Interpolation/RefQuad9.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+from pyleecan.mesh.ref_element import RefElement
+
+if TYPE_CHECKING:
+    import numpy as np
 
 
-    def get_real_point(self, element_coordinate, ref_pt, nb_ref_pt=1):
+class RefQuad9(RefElement):
+    """Store quadrangel elements for 2D mesh
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "Mesh"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Mesh.RefQuad9.get_real_point
+    def get_real_point(
+        self, element_coordinate: np.ndarray, ref_pt: np.ndarray, nb_ref_pt: int = 1
+    ) -> np.ndarray | None:
         """Return the coordinates in the element of a point in the reference element.
 
         Parameters
@@ -23,10 +46,11 @@
         """
         # TODO
         return None
-    # -*- coding: utf-8 -*-
 
-
-    def get_ref_point(self, element_coordinate, point):
+    # Inlined from Methods.Mesh.RefQuad9.get_ref_point
+    def get_ref_point(
+        self, element_coordinate: np.ndarray, point: np.ndarray
+    ) -> np.ndarray | None:
         """Return the coordinate of the equivalent point in the ref element
 
         Parameters
@@ -45,19 +69,20 @@
         """
         # TODO
         return None
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.RefQuad9.grad_shape_function
     def grad_shape_function(self, point):
         """Return the gradient of linear shape functions in reference triangle for a given point"""
         # TODO
         return None
-    # -*- coding: utf-8 -*-
 
-
-    def is_inside(self, element_coordinate, point, normal_t=None):
+    # Inlined from Methods.Mesh.RefQuad9.is_inside
+    def is_inside(
+        self,
+        element_coordinate: np.ndarray,
+        point: np.ndarray,
+        normal_t: np.ndarray | None = None,
+    ) -> bool | None:
         """Check if a point is inside the element defined by the coordinates.
 
         Parameters
@@ -79,11 +104,8 @@
         """
         # TODO
         return None
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.RefQuad9.jacobian
     def jacobian(self, point, nodes):
         """Compute jacobian, jacobian determinant and jacobian derivatives for linear triangle.
 
@@ -97,11 +119,8 @@
         """
         # TODO
         return None, None
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.RefQuad9.shape_function
     def shape_function(self, points):
         """Return the values of linear shape functions in reference triangle for a given point"""
         # TODO

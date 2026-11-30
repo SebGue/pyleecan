@@ -2,15 +2,10 @@
 import pytest
 from numpy import pi
 
-from pyleecan.Classes.LamSlot import LamSlot
-from pyleecan.Classes.SlotW60 import SlotW60
-from pyleecan.Classes.Slot import Slot
-from pyleecan.Methods.Slot.SlotW60 import (
-    S60_InnerCheckError,
-    S60_RCheckError,
-    S60_WindWError,
-    S60_WindError,
-)
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.slot.slot_w60 import SlotW60
+from pyleecan.slot.slot import Slot
+from pyleecan._core.errors import S60_InnerCheckError, S60_RCheckError, S60_WindWError, S60_WindError
 
 # For AlmostEqual
 DELTA = 1e-5
@@ -73,14 +68,14 @@ class Test_SlotW60_meth(object):
 
         """
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_surface()
+        result = test_obj.slot.comp_surface(lam=test_obj)
 
         a = result
         b = test_dict["S_exp"]
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
-        b = Slot.comp_surface(test_obj.slot)
+        b = Slot.comp_surface(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -98,7 +93,7 @@ class Test_SlotW60_meth(object):
 
         """
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_surface_active()
+        result = test_obj.slot.comp_surface_active(lam=test_obj)
 
         a = result
         b = test_dict["SW_exp"]
@@ -119,14 +114,14 @@ class Test_SlotW60_meth(object):
 
         """
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_height()
+        result = test_obj.slot.comp_height(lam=test_obj)
 
         a = result
         b = test_dict["H_exp"]
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
-        b = Slot.comp_height(test_obj.slot)
+        b = Slot.comp_height(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -144,10 +139,10 @@ class Test_SlotW60_meth(object):
 
         """
         test_obj = test_dict["test_obj"]
-        a = test_obj.slot.comp_angle_opening()
+        a = test_obj.slot.comp_angle_opening(lam=test_obj)
         assert a == 2 * pi / test_obj.slot.Zs
 
-        b = Slot.comp_angle_opening(test_obj.slot)
+        b = Slot.comp_angle_opening(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -165,7 +160,7 @@ class Test_SlotW60_meth(object):
 
         """
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_angle_active_eq()
+        result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
 
         a = result
         b = test_dict["Aw"]
@@ -178,7 +173,7 @@ class Test_SlotW60_meth(object):
 
         test_obj = test_dict["test_obj"]
 
-        result = test_obj.slot.build_geometry_active(Nrad=1, Ntan=2)
+        result = test_obj.slot.build_geometry_active(Nrad=1, Ntan=2, lam=test_obj)
         a = result
         assert "Stator_Winding_R0-T0-S0" == a[0].label
 
@@ -186,9 +181,9 @@ class Test_SlotW60_meth(object):
     def test_get_surfaces(self, test_dict):
         """Checks that the surfaces are correct"""
         test_obj = test_dict["test_obj"]
-        Sact = test_obj.slot.build_geometry_active(Nrad=1, Ntan=2)
-        Sfull = test_obj.slot.get_surface()
-        Sop = test_obj.slot.get_surface_opening()
+        Sact = test_obj.slot.build_geometry_active(Nrad=1, Ntan=2, lam=test_obj)
+        Sfull = test_obj.slot.get_surface(lam=test_obj)
+        Sop = test_obj.slot.get_surface_opening(lam=test_obj)
 
         # Sop[0].plot()
         assert len(Sact) == 2
@@ -206,7 +201,7 @@ class Test_SlotW60_meth(object):
         test_obj = test_dict["test_obj"]
 
         with pytest.raises(S60_WindError) as context:
-            test_obj.slot.build_geometry_active(Nrad=0, Ntan=0)
+            test_obj.slot.build_geometry_active(Nrad=0, Ntan=0, lam=test_obj)
 
     def test_check(self):
         """Check that the check methods is correctly working"""
@@ -224,7 +219,7 @@ class Test_SlotW60_meth(object):
         )
 
         with pytest.raises(S60_InnerCheckError) as context:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
 
         lam = LamSlot(is_internal=True, Rext=0.1325)
         lam.slot = SlotW60(
@@ -239,7 +234,7 @@ class Test_SlotW60_meth(object):
             W3=2e-3,
         )
         with pytest.raises(S60_RCheckError) as context:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
 
         lam.slot = SlotW60(
             Zs=12,
@@ -253,7 +248,7 @@ class Test_SlotW60_meth(object):
             W3=2,
         )
         with pytest.raises(S60_WindWError) as context:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
 
 
 if __name__ == "__main__":

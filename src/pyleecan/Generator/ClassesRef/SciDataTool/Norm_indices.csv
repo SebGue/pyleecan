@@ -1,4 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-SciDataTool,Normalization,normalize,VERSION,1,Return indices instead of axis values,,,

@@ -1,8 +1,27 @@
-    # -*- coding: utf-8 -*-
-    from numpy import abs, array, ndarray, newaxis
+# Experimental pydantic model generated from Generator/ClassesRef/Mesh/Interpolation/RefTriangle3.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import ClassVar, Optional, Tuple
+
+import numpy as np
+
+from pyleecan.mesh.ref_element import RefElement
 
 
-    def get_element_area(self, element_coordinate: ndarray) -> ndarray:
+class RefTriangle3(RefElement):
+    """Store triangle elements for 2D mesh
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "Mesh"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Mesh.RefTriangle3.get_element_area
+    def get_element_area(self, element_coordinate: np.ndarray) -> np.ndarray:
         """Return the area of the elements.
         https://en.wikipedia.org/wiki/Shoelace_formula
 
@@ -19,24 +38,24 @@
             area of the elements
         """
         if isinstance(element_coordinate, list):
-            element_coordinate = array(element_coordinate)
+            element_coordinate = np.array(element_coordinate)
 
         if element_coordinate.shape[-1] == 2:  # 2D - case
-            if len(element_coordinate.shape) == 2:  # only one indice -> adapt array shape
-                element_coordinate = element_coordinate[newaxis, :, :]
+            if (
+                len(element_coordinate.shape) == 2
+            ):  # only one indice -> adapt array shape
+                element_coordinate = element_coordinate[np.newaxis, :, :]
 
             a = element_coordinate[:, 0, 0] - element_coordinate[:, 1, 0]  # x1 - x2
             b = element_coordinate[:, 0, 1] - element_coordinate[:, 2, 1]  # y1 - y3
             c = element_coordinate[:, 0, 0] - element_coordinate[:, 2, 0]  # x1 - x3
             d = element_coordinate[:, 0, 1] - element_coordinate[:, 1, 1]  # y1 - y2
 
-        area = 1 / 2 * abs(a * b - c * d)
+        area = 1 / 2 * np.abs(a * b - c * d)
 
         return area
-    # -*- coding: utf-8 -*-
-    import numpy as np
 
-
+    # Inlined from Methods.Mesh.RefTriangle3.get_normal
     def get_normal(self, element_coordinate: np.ndarray) -> np.ndarray:
         """Return the array of the normals coordinates.
 
@@ -61,11 +80,8 @@
         # n = np.cross(u1, u2)
         # n = n / np.linalg.norm(n)
         raise NotImplementedError("RefTriangle3.get_normal is not implemented.")
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.RefTriangle3.get_real_point
     def get_real_point(
         self, element_coordinate: np.ndarray, ref_pt: np.ndarray, nb_ref_pt: int = 1
     ) -> np.ndarray:
@@ -102,11 +118,8 @@
             real_points[ii, :] = np.array(vert[0, :] + np.dot(pt, jacob), dtype=float)
 
         return real_points
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.RefTriangle3.get_ref_point
     def get_ref_point(
         self, element_coordinate: np.ndarray, point: np.ndarray
     ) -> np.ndarray:
@@ -132,11 +145,8 @@
         point_ref = np.dot((point - element_coordinate[0, :]), inv_jacob)
 
         return point_ref
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.RefTriangle3.grad_shape_function
     def grad_shape_function(self, point: np.ndarray) -> np.ndarray:
         """Return the gradient of linear shape functions in reference triangle for a given point
 
@@ -152,14 +162,10 @@
         """
 
         return np.array([[-1, 1, 0], [-1, 0, 1]], dtype=np.float64)
-    # -*- coding: utf-8 -*-
-    from typing import Optional, Tuple
 
-    from numpy import dot, ndarray
-
-
+    # Inlined from Methods.Mesh.RefTriangle3.is_inside
     def is_inside(
-        self, node: ndarray, point: ndarray, normal_t: Optional[ndarray] = None
+        self, node: np.ndarray, point: np.ndarray, normal_t: Optional[np.ndarray] = None
     ) -> Tuple[bool, float, float]:
         """Check if a point is inside the element defined by the nodes.
 
@@ -190,18 +196,13 @@
         # Optional : Check that normals are almost aligned
         if normal_t is not None:
             normal_s = self.get_normal(node)
-            scal_st = dot(normal_t[0:2], normal_s)
+            scal_st = np.dot(normal_t[0:2], normal_s)
             is_colinear = abs(scal_st) > 1 - 2 * self.epsilon
             is_inside = is_inside & is_colinear
 
         return is_inside, a, b
-    # -*- coding: utf-8 -*-
 
-    from typing import Tuple
-
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.RefTriangle3.jacobian
     def jacobian(
         self, point: np.ndarray, element_coordinate: np.ndarray
     ) -> Tuple[np.ndarray, float]:
@@ -224,13 +225,8 @@
         det_jacob = np.linalg.det(jacob)
 
         return jacob, det_jacob
-    # -*- coding: utf-8 -*-
 
-    from typing import Tuple
-
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.RefTriangle3.shape_function
     def shape_function(self, points: np.ndarray) -> Tuple[np.ndarray, int]:
         """Return the values of linear shape functions in reference triangle for a given point"""
         if points.ndim == 1:

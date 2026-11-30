@@ -1,20 +1,17 @@
-# -*- coding: utf-8 -*-
-
-
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11 import PMSlot11
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot12.PMSlot12 import PMSlot12
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot13.PMSlot13 import PMSlot13
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot14.PMSlot14 import PMSlot14
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot15.PMSlot15 import PMSlot15
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot16.PMSlot16 import PMSlot16
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot17.PMSlot17 import PMSlot17
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot18.PMSlot18 import PMSlot18
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19 import PMSlot19
-from ......GUI.Dialog.DMachineSetup.SMSlot.WSlotMag.Ui_WSlotMag import Ui_WSlotMag
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot12.pm_slot12 import PMSlot12
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot13.pm_slot13 import PMSlot13
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot14.pm_slot14 import PMSlot14
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot15.pm_slot15 import PMSlot15
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot16.pm_slot16 import PMSlot16
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17 import PMSlot17
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.pm_slot18 import PMSlot18
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSlot19
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag.ui_w_slot_mag import Ui_WSlotMag
 
 # List to convert index of combobox to slot type
 WIDGET_LIST = [
@@ -41,7 +38,7 @@ class WSlotMag(Ui_WSlotMag, QWidget):
     # Signal to SMSLotMag to know that a slot has changed
     typeSlotShanged = Signal()
 
-    def __init__(self, lam, material_dict):
+    def __init__(self, lam, material_dict, machine=None):
         """Initialize the GUI according to lamination
 
         Parameters
@@ -52,6 +49,8 @@ class WSlotMag(Ui_WSlotMag, QWidget):
             the lamination to edit
         material_dict: dict
             Materials dictionary (library + machine)
+        machine : Machine
+            Machine holding the lamination (for the material library)
         """
 
         # Build the interface according to the .ui file
@@ -61,6 +60,7 @@ class WSlotMag(Ui_WSlotMag, QWidget):
         self.is_stator = False
         self.lam = lam
         self.material_dict = material_dict
+        self.machine = machine
         self.wid_list = WIDGET_LIST
 
         # Fill the combobox with the available slots
@@ -79,9 +79,12 @@ class WSlotMag(Ui_WSlotMag, QWidget):
         self.c_slot_type.setCurrentIndex(index)
 
         # Regenerate the pages with the new values
-        self.w_slot.setParent(None)
+        self.w_slot.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_slot.deleteLater()
         self.w_slot = self.wid_list[self.c_slot_type.currentIndex()](
-            lamination=self.lam, material_dict=self.material_dict
+            lamination=self.lam,
+            material_dict=self.material_dict,
+            machine=self.machine,
         )
         # Refresh the GUI
         self.main_layout.removeWidget(self.w_slot)
@@ -134,7 +137,8 @@ class WSlotMag(Ui_WSlotMag, QWidget):
         """
 
         # Regenerate the pages with the new values
-        self.w_slot.setParent(None)
+        self.w_slot.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_slot.deleteLater()
         self.w_slot = WIDGET_LIST[self.c_slot_type.currentIndex()](
             self.lam, material_dict=self.material_dict
         )

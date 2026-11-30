@@ -4,10 +4,11 @@ import numpy as np
 import pytest
 from numpy.random import default_rng
 
-from pyleecan.Classes.Data1D import Data1D
-from pyleecan.Classes.DataFreq import DataFreq
-from pyleecan.Classes.Norm_ref import Norm_ref
-from Tests import TEST_DATA_DIR, save_validation_path
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_freq import DataFreq
+from pyleecan.scidatatool.norm_ref import NormRef as Norm_ref
+from tests._test_paths import TEST_DATA_DIR
+from tests._test_paths import save_validation_path
 
 
 @pytest.mark.scidatatool

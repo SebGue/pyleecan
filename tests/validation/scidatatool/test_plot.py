@@ -3,11 +3,11 @@ from os.path import join
 import pytest
 from numpy import cos, linspace, meshgrid, pi, sin, zeros
 
-from pyleecan.Classes.Data1D import Data1D
-from pyleecan.Classes.DataLinspace import DataLinspace
-from pyleecan.Classes.DataTime import DataTime
-from pyleecan.Classes.Norm_affine import Norm_affine
-from Tests import save_validation_path
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.norm_affine import NormAffine as Norm_affine
+from tests._test_paths import save_validation_path
 
 
 @pytest.mark.scidatatool

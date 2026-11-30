@@ -1,20 +1,18 @@
-# -*- coding: utf-8 -*-
-
 from logging import getLogger
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 
-from .....Classes.LamSlotWind import LamSlotWind
-from .....Classes.MachineIPMSM import MachineIPMSM
-from .....Classes.MachineWRSM import MachineWRSM
-from .....Functions.GUI.log_error import log_error
-from .....GUI import gui_option
-from .....GUI.Dialog.DMachineSetup.DAVDuct.DAVDuct import DAVDuct
-from .....GUI.Dialog.DMachineSetup.DBore.DBore import DBore
-from .....GUI.Dialog.DMachineSetup.DNotchTab.DNotchTab import DNotchTab
-from .....GUI.Dialog.DMachineSetup.SLamShape.Gen_SLamShape import Gen_SLamShape
-from .....loggers import GUI_LOG_NAME
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.machine_wrsm import MachineWRSM
+from pyleecan.gui.tools.log_error import log_error
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
+from pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore import DBore
+from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.d_notch_tab import DNotchTab
+from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.gen_s_lam_shape import Gen_SLamShape
+from pyleecan.loggers import GUI_LOG_NAME
 
 
 class SLamShape(Gen_SLamShape, QWidget):
@@ -80,7 +78,7 @@ class SLamShape(Gen_SLamShape, QWidget):
         # Material setup
         self.w_mat.setText("Lamination Material")
         self.w_mat.def_mat = "M400-50A"
-        self.w_mat.update(self.obj, "mat_type", self.material_dict)
+        self.w_mat.update(self.obj, "mat_type", self.material_dict, machine=self.machine)
 
         # Ventilation setup
         if self.obj.axial_vent is None:
@@ -450,6 +448,7 @@ class SLamShape(Gen_SLamShape, QWidget):
                 ax=self.w_viewer.axes,
                 is_show_fig=False,
                 is_lam_only=is_lam_only,
+                machine=self.machine,
             )
             self.w_viewer.axes.set_axis_off()
             self.w_viewer.axes.axis("equal")

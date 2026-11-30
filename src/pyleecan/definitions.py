@@ -1,40 +1,23 @@
-import sys
 from os.path import abspath, dirname, join, normpath, realpath
 
 from matplotlib import font_manager
 
+from pyleecan import PACKAGE_NAME, USER_DIR
+from pyleecan.utils.init_environment import get_config_dict
+
 PYTHON_DEFAULT_ENCODING = "utf-8-sig"
 
-ROOT_DIR = (
-    normpath(abspath(join(dirname(__file__), "..")))
-    .replace("\\", "/")
-    .replace("/src", "")
-)
-# Further import
-try:
-    from pyleecan import PACKAGE_NAME, USER_DIR
-
-    from .Functions.init_environment import get_config_dict
-except ImportError:
-    # Add root dir to python path
-    sys.path.insert(0, ROOT_DIR)
-    exec("from pyleecan.Functions.init_environment import get_config_dict")
-    exec("from pyleecan import PACKAGE_NAME, USER_DIR")
-
 MAIN_DIR = dirname(realpath(__file__)).replace("\\", "/")
+ROOT_DIR = normpath(abspath(join(MAIN_DIR, "..", ".."))).replace("\\", "/")
 
-GEN_DIR = join(MAIN_DIR, "Generator").replace("\\", "/")
-DOC_DIR = join(GEN_DIR, "ClassesRef").replace("\\", "/")
-DATA_DIR = join(MAIN_DIR, "Data").replace("\\", "/")
+DATA_DIR = join(MAIN_DIR, "data").replace("\\", "/")
 RESULT_DIR = join(MAIN_DIR, "Results").replace("\\", "/")
-# Absolute path to  internal classes ref. dir
-INT_DIR = join(GEN_DIR, "Internal").replace("\\", "/")
 
-GUI_DIR = join(MAIN_DIR, "GUI").replace("\\", "/")
-RES_PATH = join(GUI_DIR, "Resources").replace("\\", "/")  # Default Resouces folder name
+GUI_DIR = join(MAIN_DIR, "gui").replace("\\", "/")
+RES_PATH = join(GUI_DIR, "resources").replace("\\", "/")  # Default Resouces folder name
 RES_NAME = "pyleecan.qrc"  # Default Resouces file name
 
-TEST_DIR = join(ROOT_DIR, "Tests").replace("\\", "/")
+TEST_DIR = join(ROOT_DIR, "tests").replace("\\", "/")
 
 CONF_PATH = join(USER_DIR, "main_config_dict.json")
 

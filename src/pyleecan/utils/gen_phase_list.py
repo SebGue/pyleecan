@@ -1,13 +1,12 @@
-# -*- coding: utf-8 -*-
-
-from random import choice
 import string
-from ...definitions import config_dict
+from random import choice
+
+from pyleecan.definitions import config_dict
 
 PHASE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
 
 
-def gen_color(N):
+def gen_color(N: int) -> list:
     """Generate a list of phase color
 
     Parameters
@@ -52,7 +51,7 @@ def gen_color(N):
     return color_list
 
 
-def gen_name(N, is_add_phase=False):
+def gen_name(N: int, is_add_phase: bool = False) -> list:
     """Generate a list of phase name
 
     Parameters
@@ -71,7 +70,7 @@ def gen_name(N, is_add_phase=False):
 
     Alpha = string.ascii_uppercase
 
-    Name_list = list()
+    Name_list = []
     for i in range(N):
         if is_add_phase:
             name = "Phase "

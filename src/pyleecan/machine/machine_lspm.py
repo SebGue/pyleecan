@@ -1,11 +1,41 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/MachineLSPM.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Classes.LamHole import LamHole
-    from ....Classes.LamSlotWind import LamSlotWind
-    from ....Methods.Machine import MachineCheckError
+from __future__ import annotations
+
+from typing import ClassVar
+
+from pydantic import Field
+
+from pyleecan._core.errors import MachineCheckError
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.lam_squirrel_cage_mag import LamSquirrelCageMag
+from pyleecan.machine.machine_sync import MachineSync
 
 
-    def check(self):
+class MachineLSPM(MachineSync):
+    """Line Start Permanent Magnet Machine
+
+    Attributes
+    ----------
+    rotor : LamSquirrelCageMag or None
+        Machine's Rotor
+        Default: LamSquirrelCageMag()
+    stator : LamSlotWind or None
+        Machine's Stator
+        Default: LamSlotWind()
+    """
+
+    rotor: LamSquirrelCageMag = Field(default_factory=lambda: LamSquirrelCageMag())
+    """Machine's Rotor"""
+    stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
+    """Machine's Stator"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.MachineLSPM.check
+    def check(self) -> None:
         """Check that the Machine object is correct
 
         Parameters
@@ -35,10 +65,9 @@
             raise MachineCheckError(
                 "The stator and the rotor must have the same value for p"
             )
-    # -*- coding: utf-8 -*-
 
-
-    def get_machine_type(self):
+    # Inlined from Methods.Machine.MachineLSPM.get_machine_type
+    def get_machine_type(self) -> str:
         """Return a string with the may information about the machine architecture
 
         Parameters

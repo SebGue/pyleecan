@@ -3,8 +3,8 @@ import pytest
 
 import matplotlib.pyplot as plt
 from numpy import pi
-from pyleecan.Classes.Circle import Circle
-from Tests import save_plot_path as save_path
+from pyleecan.geometry.circle import Circle
+from tests._test_paths import save_plot_path as save_path
 
 
 class Test_split_line(object):

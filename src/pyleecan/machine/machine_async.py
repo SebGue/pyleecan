@@ -1,7 +1,25 @@
-    from ....Classes.Machine import Machine
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/MachineAsync.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import ClassVar
+
+from pyleecan.machine.machine import Machine
 
 
-    def comp_desc_dict(self):
+class MachineAsync(Machine):
+    """Abstract class for asynchronous machines
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.MachineAsync.comp_desc_dict
+    def comp_desc_dict(self) -> list:
         """Compute a dictionary with the main parameters/output of the machine
 
         Parameters
@@ -30,10 +48,9 @@
         )
         desc_dict.insert(2, Zr_dict)
         return desc_dict
-    # -*- coding: utf-8 -*-
 
-
-    def is_synchronous(self):
+    # Inlined from Methods.Machine.MachineAsync.is_synchronous
+    def is_synchronous(self) -> bool:
         """Return if a machine is synchronous or not
 
         Parameters

@@ -2,22 +2,23 @@ from os.path import join
 from os import makedirs
 from numpy import pi
 import pytest
-from Tests import save_validation_path as save_path, TEST_DATA_DIR
-from pyleecan.Classes.OPdq import OPdq
+from tests._test_paths import TEST_DATA_DIR
+from tests._test_paths import save_validation_path as save_path
+from pyleecan.simulation.op_dq import OPdq
 from pyleecan.definitions import DATA_DIR
 
-from pyleecan.Classes.LamSlotMag import LamSlotMag
-from pyleecan.Classes.SlotM11 import SlotM11
-from pyleecan.Classes.MachineSIPMSM import MachineSIPMSM
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.StructElmer import StructElmer
-from pyleecan.Classes.InputVoltage import InputVoltage
-from pyleecan.Classes.Output import Output
-from pyleecan.Functions.load import load
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.slot.slot_m11 import SlotM11
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.structural.struct_elmer import StructElmer
+from pyleecan.simulation.input_voltage import InputVoltage
+from pyleecan.output.output import Output
+from pyleecan._core.io.load import load
 
 
 # get the machine
-machine_1 = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+machine_1 = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 save_path = join(save_path, "StructElmer")
 # mesh settings, original line label names have to be used (not the translated)
 n1 = 3
@@ -73,7 +74,7 @@ class Test_StructElmer(object):
 
         # set rotor speed and run simulation
         simu.input = InputVoltage(OP=OPdq(N0=10000))  # rpm
-        simu.run()
+        simu.run(output=output)
 
         return output
 
@@ -102,7 +103,7 @@ class Test_StructElmer(object):
 
         # set rotor speed and run simulation
         simu.input = InputVoltage(OP=OPdq(N0=10000))  # rpm
-        simu.run()
+        simu.run(output=output)
 
         return output
 
@@ -137,7 +138,7 @@ class Test_StructElmer(object):
 
         # set rotor speed and run simulation
         simu.input = InputVoltage(OP=OPdq(N0=10000))  # rpm
-        simu.run()
+        simu.run(output=output)
 
         return output
 

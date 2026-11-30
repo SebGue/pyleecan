@@ -1,18 +1,186 @@
-    # -*- coding: utf-8 -*-
-    from ....Classes.SurfLine import SurfLine
-    from ....Classes.SurfRing import SurfRing
-    from ....Functions.labels import (
-        LAM_LAB,
-        BORE_LAB,
-        YOKE_LAB,
-        RADIUS_PROP_LAB,
-        BOUNDARY_PROP_LAB,
-    )
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/Lamination.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Functions.Geometry.transform_hole_surf import transform_hole_surf
+from __future__ import annotations
+
+from math import gcd
+from typing import TYPE_CHECKING, Any, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import Patch
+from pydantic import Field
+
+from pyleecan._core.errors import (
+    LC_RadiusError,
+    LC_VentYokeIn,
+    LC_VentYokeOut,
+    NotchError,
+    NotImplementedYetError,
+)
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.parents import container_or_parent
+from pyleecan.definitions import config_dict
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.arc3 import Arc3
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.geometry.surf_ring import SurfRing
+from pyleecan.machine.bore import Bore
+from pyleecan.machine.machine import Machine
+from pyleecan.machine.notch import Notch
+from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.machine.skew import Skew
+from pyleecan.material.material import Material
+from pyleecan.output.out_geo_lam import OutGeoLam
+from pyleecan.slot.hole import Hole
+from pyleecan.utils.gen_phase_list import gen_name
+from pyleecan.utils.init_fig import init_fig
+from pyleecan.utils.labels import (
+    BORE_LAB,
+    BOUNDARY_PROP_LAB,
+    LAM_LAB,
+    NOTCH_LAB,
+    RADIUS_PROP_LAB,
+    ROTOR_LAB,
+    STATOR_LAB,
+    YOKE_LAB,
+    YS_LAB,
+    YSL_LAB,
+    YSNL_LAB,
+    YSNR_LAB,
+    YSR_LAB,
+)
+
+if TYPE_CHECKING:
+    from typing import Any
+
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.geometry.line import Line
+    from pyleecan.machine.machine import Machine
 
 
-    def build_geometry(self, sym=1, alpha=0, delta=0, is_circular_radius=False):
+class Lamination(LegacyModel):
+    """abstract class for lamination
+
+    Attributes
+    ----------
+    L1 : float
+        Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets
+        Unit: m; Default: 0.35; Minimum: 0
+    mat_type : Material or None
+        Lamination's material
+        Default: Material()
+    Nrvd : int
+        number of radial air ventilation ducts in lamination
+        Default: 0; Minimum: 0
+    Wrvd : float
+        axial width of ventilation ducts in lamination
+        Unit: m; Default: 0; Minimum: 0
+    Kf1 : float
+        lamination stacking / packing factor
+        Default: 0.95; Minimum: 0; Maximum: 1
+    is_internal : bool
+        True for internal lamination topology, False for external lamination
+        Default: True
+    Rint : float
+        To fill
+        Unit: m; Default: 0; Minimum: 0
+    Rext : float
+        To fill
+        Unit: m; Default: 1; Minimum: 0
+    is_stator : bool
+        To fill
+        Default: True
+    axial_vent : [Hole] or None
+        Axial ventilation ducts
+        Default: []
+    notch : [Notch] or None
+        Lamination bore notches
+        Default: []
+    skew : Skew or None
+        Skew object
+        Default: None
+    bore : Bore or None
+        Bore Shape
+        Default: None
+    yoke : Bore or None
+        Yoke Shape
+        Default: None
+    """
+
+    PLUS_HATCH: ClassVar[str] = "++"
+    MINUS_HATCH: ClassVar[str] = ".."
+    ROTOR_COLOR: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["ROTOR_COLOR"]
+    STATOR_COLOR: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["STATOR_COLOR"]
+    PATCH_COLOR_ALPHA: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR_ALPHA"]
+
+    L1: float = Field(default=0.35, ge=0, json_schema_extra={"unit": "m"})
+    """Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets"""
+    mat_type: Material = Field(default_factory=lambda: Material())
+    """Lamination's material"""
+    Nrvd: int = Field(default=0, ge=0)
+    """number of radial air ventilation ducts in lamination"""
+    Wrvd: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """axial width of ventilation ducts in lamination"""
+    Kf1: float = Field(default=0.95, ge=0, le=1)
+    """lamination stacking / packing factor"""
+    is_internal: bool = True
+    """True for internal lamination topology, False for external lamination"""
+    Rint: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """To fill"""
+    Rext: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
+    """To fill"""
+    is_stator: bool = True
+    """To fill"""
+    axial_vent: list[Hole] = Field(default_factory=list)
+    """Axial ventilation ducts"""
+    notch: list[Notch] = Field(default_factory=list)
+    """Lamination bore notches"""
+    skew: Skew | None = None
+    """Skew object"""
+    bore: Bore | None = None
+    """Bore Shape"""
+    yoke: Bore | None = None
+    """Yoke Shape"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+        from pyleecan.machine.winding import Winding
+        from pyleecan.slot.hole import Hole
+        from pyleecan.slot.slot import Slot
+
+        @property
+        def winding(self) -> Winding: ...
+        @winding.setter
+        def winding(self, value: Winding) -> None: ...
+
+        @property
+        def slot(self) -> Slot: ...
+        @slot.setter
+        def slot(self, value: Slot) -> None: ...
+
+        def get_Zs(self, *args: Any, **kwargs: Any) -> int: ...
+
+        def get_magnet_number(self, *args: Any, **kwargs: Any) -> int: ...
+
+        def get_hole_list(self, *args: Any, **kwargs: Any) -> list[Hole]: ...
+
+    # Inlined from Methods.Machine.Lamination.build_geometry
+    def build_geometry(
+        self,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_circular_radius: bool = False,
+        machine: Machine | None = None,
+    ):
         """Build the geometry of the Lamination
 
         Parameters
@@ -31,10 +199,13 @@
         Returns
         surf_list : list
             list of surfaces needed to draw the lamination
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         """
         # Label setup
-        label = self.get_label()
+
+        label = self.get_label(machine=machine)
         label_lam = label + "_" + LAM_LAB
         label_bore = label + "_" + LAM_LAB + BORE_LAB
         label_yoke = label + "_" + LAM_LAB + YOKE_LAB
@@ -66,14 +237,18 @@
             )
 
         # Add the ventilation ducts if there is any
-        surf_list = list()
-        vent_surf_list = list()
+        surf_list = []
+        vent_surf_list = []
         if self.axial_vent not in [None, []]:
             for vent in self.axial_vent:
-                kwargs = dict(alpha=0, delta=0)
-                vent_list = vent.build_geometry(**kwargs)
-                surf = transform_hole_surf(
-                    hole_surf_list=vent_list, Zh=vent.Zh, sym=sym, is_split=True, **kwargs
+                kwargs: dict[str, Any] = dict(alpha=0, delta=0)
+                vent_list = vent.build_geometry(lam=self, lam_label=label, **kwargs)
+                surf = Hole.transform_hole_surf(
+                    hole_surf_list=vent_list,
+                    Zh=vent.Zh,
+                    sym=sym,
+                    is_split=True,
+                    **kwargs,
                 )
                 vent_surf_list.extend(surf)
         surf_list.extend(vent_surf_list)
@@ -82,16 +257,22 @@
         if self.notch is not None:
             for ii, notch in enumerate(self.notch):
                 if notch.has_key():
-                    surf_list.extend(notch.build_geometry_key(index=ii, sym=sym))
+                    surf_list.extend(
+                        notch.build_geometry_key(
+                            index=ii, sym=sym, lam=self, lam_label=label
+                        )
+                    )
 
         # Add the closing surfaces if requested
         if is_circular_radius:
-            surf_list.extend(self.get_surfaces_closing(sym=sym))
+            surf_list.extend(self.get_surfaces_closing(sym=sym, machine=machine))
 
         # Create the Lamination surfaces
         point_ref = self.comp_point_ref(sym=sym)
         if sym == 1:  # Complete lamination
-            ext_surf = SurfLine(label=label_ext, line_list=ext_line, point_ref=point_ref)
+            ext_surf = SurfLine(
+                label=label_ext, line_list=ext_line, point_ref=point_ref
+            )
             int_surf = SurfLine(label=label_int, line_list=int_line, point_ref=0)
             if self.Rint > 0 and len(ext_line) > 0:
                 surf_list.insert(
@@ -131,10 +312,16 @@
                     ZBR = None
                     ZBL = None
             right_list, left_list = self.build_yoke_side_line(
-                sym=sym, vent_surf_list=vent_surf_list, ZBR=ZBR, ZTR=ZTR, ZBL=ZBL, ZTL=ZTL
+                sym=sym,
+                vent_surf_list=vent_surf_list,
+                ZBR=ZBR,
+                ZTR=ZTR,
+                ZBL=ZBL,
+                ZTL=ZTL,
+                machine=machine,
             )
             # Create lines
-            curve_list = list()
+            curve_list: list[Line] = []
             if self.is_internal:
                 curve_list.extend(right_list)
             else:
@@ -147,7 +334,9 @@
             if self.Rint > 0:
                 curve_list.extend(int_line)
 
-            surf_yoke = SurfLine(line_list=curve_list, label=label_lam, point_ref=point_ref)
+            surf_yoke = SurfLine(
+                line_list=curve_list, label=label_lam, point_ref=point_ref
+            )
             surf_list.insert(0, surf_yoke)  # First in list for plot
 
         # apply the transformation
@@ -156,14 +345,9 @@
             surf.translate(delta)
 
         return surf_list
-    from numpy import exp, pi, angle
 
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.Arc3 import Arc3
-    from ....Functions.Geometry.merge_notch_list import merge_notch_list
-
-
-    def build_radius_desc(self, is_bore, sym=1):
+    # Inlined from Methods.Machine.Lamination.build_radius_desc
+    def build_radius_desc(self, is_bore: bool, sym: int = 1) -> list:
         """This method returns an ordered description of the slot/notch
         that defines the bore/yoke radius of the lamination
         (Bore/Yoke shape not taken into account by this method, cf build_radius_lines)
@@ -196,9 +380,9 @@
         else:
             R = self.get_Ryoke()
 
-        radius_desc = list()
+        radius_desc = []
         if not is_notch and not is_slot:
-            radius_lines = list()
+            radius_lines = []
             if sym == 1:  # Two arcs to avoid angle > 180 deg
                 arc1 = Arc3(begin=R, end=-R, is_trigo_direction=True)
                 arc2 = Arc3(begin=-R, end=R, is_trigo_direction=True)
@@ -206,8 +390,8 @@
                 radius_lines.append(arc1)
                 radius_lines.append(arc2)
             else:
-                end_angle = 2 * pi / sym
-                rot = exp(1j * end_angle)
+                end_angle = 2 * np.pi / sym
+                rot = np.exp(1j * end_angle)
                 arc = Arc1(begin=R, end=R * rot, radius=R, is_trigo_direction=True)
                 radius_lines.append(arc)
             radius_desc.append(
@@ -228,20 +412,21 @@
                 notch for notch in self.notch if notch.notch_shape.is_bore == is_bore
             ]
             # Get description of first notch
-            notch_desc_list = notch_list[0].get_notch_desc_list(sym=sym)
+            notch_desc_list = notch_list[0].get_notch_desc_list(sym=sym, lam=self)
             # If more than one notch, we need to merge and order the description
             for ii in range(len(notch_list) - 1):
-                notch_desc_list = merge_notch_list(
-                    notch_desc_list, notch_list[ii + 1].get_notch_desc_list(sym=sym)
+                notch_desc_list = self.merge_notch_list(
+                    notch_desc_list,
+                    notch_list[ii + 1].get_notch_desc_list(sym=sym, lam=self),
                 )
         else:
-            notch_desc_list = list()
+            notch_desc_list = []
         # Get slot description
         if is_slot:
             slot_desc_list = self.get_slot_desc_list(sym=sym, is_bore=is_bore)
         else:
-            slot_desc_list = list()
-        all_desc_list = merge_notch_list(notch_desc_list, slot_desc_list)
+            slot_desc_list = []
+        all_desc_list = self.merge_notch_list(notch_desc_list, slot_desc_list)
 
         # Add the radius between each notch/slot
         for ii in range(len(all_desc_list) - 1):
@@ -256,8 +441,8 @@
                         "obj": None,
                         "lines": [
                             Arc1(
-                                begin=R * exp(1j * begin),
-                                end=R * exp(1j * end),
+                                begin=R * np.exp(1j * begin),
+                                end=R * np.exp(1j * end),
                                 radius=R,
                                 is_trigo_direction=True,
                             )
@@ -269,9 +454,9 @@
         radius_desc.append(all_desc_list[-1])
         # Add first and last radius line if required
         if all_desc_list[0]["begin_angle"] > 0:
-            if sym == 1 and all_desc_list[-1]["end_angle"] > 2 * pi:
+            if sym == 1 and all_desc_list[-1]["end_angle"] > 2 * np.pi:
                 # Alpha >0, last notch cross Ox
-                begin = all_desc_list[-1]["end_angle"] - 2 * pi
+                begin = all_desc_list[-1]["end_angle"] - 2 * np.pi
                 radius_desc.insert(
                     0,
                     {
@@ -280,8 +465,8 @@
                         "obj": None,
                         "lines": [
                             Arc1(
-                                begin=R * exp(1j * begin),
-                                end=R * exp(1j * all_desc_list[0]["begin_angle"]),
+                                begin=R * np.exp(1j * begin),
+                                end=R * np.exp(1j * all_desc_list[0]["begin_angle"]),
                                 radius=R,
                                 is_trigo_direction=True,
                             )
@@ -298,8 +483,8 @@
                         "obj": None,
                         "lines": [
                             Arc1(
-                                begin=R * exp(1j * 0),
-                                end=R * exp(1j * all_desc_list[0]["begin_angle"]),
+                                begin=R * np.exp(1j * 0),
+                                end=R * np.exp(1j * all_desc_list[0]["begin_angle"]),
                                 radius=R,
                                 is_trigo_direction=True,
                             )
@@ -307,19 +492,21 @@
                         "label": "Radius",
                     },
                 )
-        if all_desc_list[-1]["end_angle"] < 2 * pi / sym:
+        if all_desc_list[-1]["end_angle"] < 2 * np.pi / sym:
             if all_desc_list[0]["begin_angle"] < 0 and sym == 1:
                 # Full lamination with slot/notch on Ox
                 radius_desc.append(
                     {
                         "begin_angle": all_desc_list[-1]["end_angle"],
-                        "end_angle": 2 * pi + all_desc_list[0]["begin_angle"],
+                        "end_angle": 2 * np.pi + all_desc_list[0]["begin_angle"],
                         "obj": None,
                         "lines": [
                             Arc1(
-                                begin=R * exp(1j * all_desc_list[-1]["end_angle"]),
+                                begin=R * np.exp(1j * all_desc_list[-1]["end_angle"]),
                                 end=R
-                                * exp(1j * (2 * pi + all_desc_list[0]["begin_angle"])),
+                                * np.exp(
+                                    1j * (2 * np.pi + all_desc_list[0]["begin_angle"])
+                                ),
                                 radius=R,
                                 is_trigo_direction=True,
                             )
@@ -331,12 +518,12 @@
                 radius_desc.append(
                     {
                         "begin_angle": all_desc_list[-1]["end_angle"],
-                        "end_angle": 2 * pi / sym,
+                        "end_angle": 2 * np.pi / sym,
                         "obj": None,
                         "lines": [
                             Arc1(
-                                begin=R * exp(1j * all_desc_list[-1]["end_angle"]),
-                                end=R * exp(1j * 2 * pi / sym),
+                                begin=R * np.exp(1j * all_desc_list[-1]["end_angle"]),
+                                end=R * np.exp(1j * 2 * np.pi / sym),
                                 radius=R,
                                 is_trigo_direction=True,
                             )
@@ -345,14 +532,15 @@
                     }
                 )
         return radius_desc
-    # -*- coding: utf-8 -*-
-    from numpy import pi, exp
 
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.Arc3 import Arc3
-
-
-    def build_radius_lines(self, is_bore, sym=1, is_reversed=False, prop_dict=None):
+    # Inlined from Methods.Machine.Lamination.build_radius_lines
+    def build_radius_lines(
+        self,
+        is_bore: bool,
+        sym: int = 1,
+        is_reversed: bool = False,
+        prop_dict: dict | None = None,
+    ) -> list:
         """Create the lines need to draw the selected radius of the Lamination
 
         Parameters
@@ -391,51 +579,53 @@
             if sym != 1:
                 # Cut first desc (if needed)
                 if radius_desc_list[0]["begin_angle"] < 0:
-                    lines = list()
+                    lines = []
                     for line in radius_desc_list[0]["lines"]:
                         top_split_list, _ = line.split_line(0, 1)
                         lines.extend(top_split_list)
                     radius_desc_list[0]["begin_angle"] = 0
                     radius_desc_list[0]["lines"] = lines
                 # Cut last desc (if needed)
-                if radius_desc_list[-1]["end_angle"] > 2 * pi / sym:
-                    lines = list()
+                if radius_desc_list[-1]["end_angle"] > 2 * np.pi / sym:
+                    lines = []
                     for line in radius_desc_list[-1]["lines"]:
-                        _, bot_split_list = line.split_line(0, exp(1j * 2 * pi / sym))
+                        _, bot_split_list = line.split_line(
+                            0, np.exp(1j * 2 * np.pi / sym)
+                        )
                         lines.extend(bot_split_list)
-                    radius_desc_list[-1]["end_angle"] = 2 * pi / sym
+                    radius_desc_list[-1]["end_angle"] = 2 * np.pi / sym
                     radius_desc_list[-1]["lines"] = lines
             # Extract the line list
-            radius_lines = list()
+            radius_lines = []
             for desc_dict in radius_desc_list:
                 # Apply prop_dict on Radius only
                 if prop_dict is not None and desc_dict["label"] == "Radius":
                     for line in desc_dict["lines"]:
                         if line.prop_dict is None:
-                            line.prop_dict = dict()
+                            line.prop_dict = {}
                         line.prop_dict.update(prop_dict)
                 radius_lines.extend(desc_dict["lines"])
 
         elif is_shape and not is_notch and not is_slot:
             # Bore/Yoke shape only
-            radius_lines = shape_obj.get_bore_line()
+            radius_lines = shape_obj.get_bore_line(lam=self)
             if sym > 1:  # Ox cut
-                lines = list()
+                lines = []
                 for line in radius_lines:
                     top_split_list, _ = line.split_line(0, 1)
                     lines.extend(top_split_list)
                 radius_lines = lines
             if sym > 2:
-                lines = list()
+                lines = []
                 for line in radius_lines:
-                    _, bot_split_list = line.split_line(0, exp(1j * 2 * pi / sym))
+                    _, bot_split_list = line.split_line(0, np.exp(1j * 2 * np.pi / sym))
                     lines.extend(bot_split_list)
                 radius_lines = lines
             # Only radius lines => prop_dict on all lines
             if prop_dict is not None:
                 for line in radius_lines:
                     if line.prop_dict is None:
-                        line.prop_dict = dict()
+                        line.prop_dict = {}
                     line.prop_dict.update(prop_dict)
         else:  # Bore/Yoke shape to merge with slot/notch
             radius_desc_list = self.build_radius_desc(is_bore=is_bore, sym=sym)
@@ -450,20 +640,19 @@
                 line.reverse()
 
         return radius_lines
-    from ....Functions.labels import (
-        BOUNDARY_PROP_LAB,
-        YS_LAB,
-        YSR_LAB,
-        YSL_LAB,
-    )
-    from numpy import exp, pi, angle as np_angle
 
-    DELTA = 1e-6
-    from ....Classes.Segment import Segment
-
-
+    # Inlined from Methods.Machine.Lamination.build_yoke_side_line
     def build_yoke_side_line(
-        self, sym, vent_surf_list, ZBR=None, ZTR=None, ZBL=None, ZTL=None
+        self,
+        sym: int,
+        vent_surf_list,
+        ZBR: complex | None = None,
+        ZTR: complex | None = None,
+        ZBL: complex | None = None,
+        ZTL: complex | None = None,
+        machine: Machine | None = None,
+        *,
+        DELTA=1e-06,
     ):
         """Define the Yoke Side lines of a Lamination by taking into account sym and vent
 
@@ -483,6 +672,8 @@
             Yoke Side Limit point Bottom Left
         ZTL : Complex
             Yoke Side Limit point Top Left
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -491,7 +682,7 @@
         """
 
         # Find the ventilation lines that collide with the Yoke Side
-        inter_line_list_R, inter_line_list_L = list(), list()
+        inter_line_list_R, inter_line_list_L = [], []
         for surf in vent_surf_list:
             for line in surf.get_lines():
                 if (
@@ -500,38 +691,38 @@
                     and YS_LAB in line.prop_dict[BOUNDARY_PROP_LAB]
                 ):
                     # Find if the line collide on right or left
-                    if abs(np_angle(line.get_middle())) < DELTA:
+                    if abs(np.angle(line.get_middle())) < DELTA:
                         inter_line_list_R.append(line)
                     else:
                         inter_line_list_L.append(line)
 
         # Yoke Limit point
         if ZBR is None:
-            alpha = 2 * pi / sym
+            alpha = 2 * np.pi / sym
             ZBR = self.Rint
             ZTR = self.Rext
-            ZBL = ZBR * exp(1j * alpha)
-            ZTL = ZTR * exp(1j * alpha)
+            ZBL = ZBR * np.exp(1j * alpha)
+            ZTL = ZTR * np.exp(1j * alpha)
 
-        lam_lab = self.get_label()
+        lam_lab = self.get_label(machine=machine)
         if self.is_internal:
-            right_list = merge_line_list(
+            right_list = self.merge_line_list(
                 ZBR, ZTR, lam_lab + "_" + YSR_LAB, inter_line_list_R
             )
-            left_list = merge_line_list(
+            left_list = self.merge_line_list(
                 ZTL, ZBL, lam_lab + "_" + YSL_LAB, inter_line_list_L
             )
         else:
-            left_list = merge_line_list(
+            left_list = self.merge_line_list(
                 ZBL, ZTL, lam_lab + "_" + YSL_LAB, inter_line_list_L
             )
-            right_list = merge_line_list(
+            right_list = self.merge_line_list(
                 ZTR, ZBR, lam_lab + "_" + YSR_LAB, inter_line_list_R
             )
 
         return right_list, left_list
 
-
+    @staticmethod
     def merge_line_list(Z1, Z2, label, inter_list):
         """Merge the ventilation lines and the yoke side line"""
         is_int_to_ext = abs(Z1) < abs(Z2)
@@ -545,14 +736,14 @@
             if abs(line.get_end()) < abs(line.get_begin()):
                 line.reverse()
 
-        line_list = list()
+        line_list = []
         Zb = Z1  # Current Begin
         ii = 0  # Line index
         for line in inter_list:
             line_list.append(
                 Segment(
-                    Zb,
-                    line.get_begin(),
+                    begin=Zb,
+                    end=line.get_begin(),
                     prop_dict={BOUNDARY_PROP_LAB: label + "-" + str(ii)},
                 )
             )
@@ -562,7 +753,9 @@
             Zb = line.get_end()
         # Add last line (or Z1 to Z2 if no intersection)
         line_list.append(
-            Segment(Zb, Z2, prop_dict={BOUNDARY_PROP_LAB: label + "-" + str(ii)})
+            Segment(
+                begin=Zb, end=Z2, prop_dict={BOUNDARY_PROP_LAB: label + "-" + str(ii)}
+            )
         )
         # reverse the lines if needed
         if not is_int_to_ext:
@@ -571,12 +764,9 @@
                 line.reverse()
 
         return line_list
-    # -*- coding: utf-8 -*-
 
-    from ....Methods.Machine.Lamination import *
-
-
-    def check(self):
+    # Inlined from Methods.Machine.Lamination.check
+    def check(self) -> None:
         """Check that the Lamination object is correct
 
         Parameters
@@ -601,10 +791,10 @@
         """
 
         if self.Rint > self.Rext:
-            raise LC_RadiusError("The internal radius is greater than the " "external one")
+            raise LC_RadiusError("The internal radius is greater than the external one")
 
         for vent in self.axial_vent:
-            vent.check()
+            vent.check(lam=self)
 
             # The ventilation duct must be on the yoke
             if vent.Zh > 0:
@@ -615,20 +805,19 @@
                     Rin = self.Rint + self.comp_height_yoke()
                     Rout = self.Rext
 
-                (Rmin, Rmax) = vent.comp_radius()
+                (Rmin, Rmax) = vent.comp_radius(lam=self)
 
                 if Rmin < Rin:
                     raise LC_VentYokeIn(
-                        "The ventilation ducts cross the yoke " "internal radius"
+                        "The ventilation ducts cross the yoke internal radius"
                     )
                 if Rmax > Rout:
                     raise LC_VentYokeOut(
-                        "The ventilation ducts cross the yoke " "external radius"
+                        "The ventilation ducts cross the yoke external radius"
                     )
-    from numpy import pi
 
-
-    def comp_angle_q_axis(self):
+    # Inlined from Methods.Machine.Lamination.comp_angle_q_axis
+    def comp_angle_q_axis(self, machine: Machine | None = None) -> float:
         """Compute the angle between the X axis and the first q+ axis
         By convention a "Tooth" is centered on the X axis
         By convention the first magnet is +
@@ -637,6 +826,8 @@
         ----------
         self : Lamination
             A Lamination object
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -644,13 +835,12 @@
             angle between the X axis and the first d+ axis
         """
 
-        q_angle = self.comp_angle_d_axis()
+        q_angle = self.comp_angle_d_axis(machine=machine)
         p = self.get_pole_pair_number()
-        return q_angle + pi / p / 2
-    # -*- coding: utf-8 -*-
+        return q_angle + np.pi / p / 2
 
-
-    def comp_height_yoke(self):
+    # Inlined from Methods.Machine.Lamination.comp_height_yoke
+    def comp_height_yoke(self) -> float:
         """Compute the yoke height
 
         Parameters
@@ -665,10 +855,9 @@
 
         """
         return self.Rext - self.Rint
-    # -*- coding: utf-8 -*-
 
-
-    def comp_length(self):
+    # Inlined from Methods.Machine.Lamination.comp_length
+    def comp_length(self) -> float:
         """Compute the total length of the Lamination (including radial
         ventilations duct)
 
@@ -687,10 +876,9 @@
             return self.L1
         else:
             return self.L1 + self.Nrvd * self.Wrvd
-    # -*- coding: utf-8 -*-
 
-
-    def comp_masses(self):
+    # Inlined from Methods.Machine.Lamination.comp_masses
+    def comp_masses(self) -> dict:
         """Compute the masses of the Lamination
 
         Parameters
@@ -707,19 +895,16 @@
         rho = self.mat_type.struct.rho
         V_dict = self.comp_volumes()
 
-        M_dict = dict()
+        M_dict = {}
         M_dict["Myoke"] = V_dict["Vyoke"] * self.Kf1 * rho
         M_dict["Mteeth"] = V_dict["Vteeth"] * self.Kf1 * rho
         M_dict["Mlam"] = V_dict["Vlam"] * self.Kf1 * rho
         M_dict["Mtot"] = M_dict["Mlam"]
 
         return M_dict
-    # -*- coding: utf-8 -*-
 
-    from ....Classes.OutGeoLam import OutGeoLam
-
-
-    def comp_output_geo(self):
+    # Inlined from Methods.Machine.Lamination.comp_output_geo
+    def comp_output_geo(self) -> OutGeoLam:
         """Compute the main geometry output
 
         Parameters
@@ -739,10 +924,11 @@
         output.BH_curve = self.mat_type.mag.get_BH()
 
         return output
-    from math import gcd
 
-
-    def comp_periodicity_duct_spatial(self, per_a, is_antiper_a):
+    # Inlined from Methods.Machine.Lamination.comp_periodicity_duct_spatial
+    def comp_periodicity_duct_spatial(
+        self, per_a: int, is_antiper_a: bool
+    ) -> tuple[int, bool]:
         """Compute the periodity of the axial cooling ducts
 
         Parameters
@@ -763,8 +949,8 @@
         """
 
         # No duct => no impact on sym
-        if self.axial_vent in [None, list()]:
-            self.axial_vent = list()
+        if self.axial_vent in [None, []]:
+            self.axial_vent = []
             return per_a, is_antiper_a
 
         # Compute duct periodicity
@@ -800,10 +986,9 @@
         #         is_antiper_a = bool(Zs / p % 2 == 0)
 
         return per_a, is_antiper_a
-    from numpy import gcd
 
-
-    def comp_periodicity_geo(self):
+    # Inlined from Methods.Machine.Lamination.comp_periodicity_geo
+    def comp_periodicity_geo(self) -> tuple[int | None, bool]:
         """Compute the geometric periodicity factor of the lamination
 
         Parameters
@@ -837,15 +1022,17 @@
             if len(nb_list) == 1:
                 per_a = nb_list[0]
             else:
-                per_a = gcd(nb_list[0], nb_list[1])
+                per_a = np.gcd(nb_list[0], nb_list[1])
                 for ii in range(2, len(nb_list)):
-                    per_a = gcd(per_a, nb_list[ii])
+                    per_a = np.gcd(per_a, nb_list[ii])
 
             nb_list.pop(0)
             is_antiper_a = False
 
             # Account for duct periodicity
-            per_a, is_antiper_a = self.comp_periodicity_duct_spatial(per_a, is_antiper_a)
+            per_a, is_antiper_a = self.comp_periodicity_duct_spatial(
+                per_a, is_antiper_a
+            )
             per_a = int(per_a)
 
         else:
@@ -853,10 +1040,9 @@
             is_antiper_a = False
 
         return per_a, is_antiper_a
-    from numpy import gcd
 
-
-    def comp_periodicity_spatial(self):
+    # Inlined from Methods.Machine.Lamination.comp_periodicity_spatial
+    def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination
 
         Parameters
@@ -888,15 +1074,17 @@
                 nb_list.append(self.yoke.comp_periodicity_spatial()[0])
 
             # compute the gcd of the list
-            per_a = gcd(nb_list[0], nb_list[1])
+            per_a = np.gcd(nb_list[0], nb_list[1])
             for ii in range(2, len(nb_list)):
-                per_a = gcd(per_a, nb_list[ii])
+                per_a = np.gcd(per_a, nb_list[ii])
 
             nb_list.pop(0)
             is_antiper_a = all([nb / per_a % 2 == 0 for nb in nb_list])
 
             # Account for duct periodicity
-            per_a, is_antiper_a = self.comp_periodicity_duct_spatial(per_a, is_antiper_a)
+            per_a, is_antiper_a = self.comp_periodicity_duct_spatial(
+                per_a, is_antiper_a
+            )
             per_a = int(per_a)
 
         else:
@@ -904,11 +1092,9 @@
             is_antiper_a = False
 
         return per_a, is_antiper_a
-    from numpy import exp, pi
-    from ....Classes.Arc import Arc
 
-
-    def comp_point_ref(self, sym=1):
+    # Inlined from Methods.Machine.Lamination.comp_point_ref
+    def comp_point_ref(self, sym: int = 1):
         """Compute coordinates of a point in the lamination
         to assign property in FEA software
         Account for slot, notches and ventilations (TODO)
@@ -929,10 +1115,10 @@
         Rref = self.comp_radius_mid_yoke()
 
         # Find a radius that doesn't match any ventilation
-        if self.axial_vent not in [None, list()]:
+        if self.axial_vent not in [None, []]:
             R1, R2 = Rref, Rref
             for vent in self.axial_vent:
-                (Rmin, Rmax) = vent.comp_radius()
+                (Rmin, Rmax) = vent.comp_radius(lam=self)
                 R1 = min(R1, Rmin)
                 R2 = max(R2, Rmax)
             if self.is_internal:
@@ -942,25 +1128,26 @@
 
         # Find an angle without notches on the yoke
         if not self.has_notch(is_bore=False):
-            angle = pi / sym
+            angle = np.pi / sym
         else:
             yoke_desc_list = self.build_radius_desc(sym=sym, is_bore=False)
             ii = 0
             while (
                 ii < len(yoke_desc_list)
                 and yoke_desc_list[ii]["label"] != "Radius"
-                and (yoke_desc_list[ii]["begin_angle"] < yoke_desc_list[ii]["end_angle"])
+                and (
+                    yoke_desc_list[ii]["begin_angle"] < yoke_desc_list[ii]["end_angle"]
+                )
             ):
                 ii += 1
             angle = (
                 yoke_desc_list[ii]["begin_angle"] + yoke_desc_list[ii]["end_angle"]
             ) / 2
 
-        return Rref * exp(1j * angle)
-    # -*- coding: utf-8 -*-
+        return Rref * np.exp(1j * angle)
 
-
-    def comp_radius_mec(self):
+    # Inlined from Methods.Machine.Lamination.comp_radius_mec
+    def comp_radius_mec(self) -> float:
         """Compute the mechanical radius of the Lamination [m]
 
         Parameters
@@ -979,7 +1166,9 @@
             return self.Rext
         else:
             return self.Rint
-    def comp_radius_mid_yoke(self):
+
+    # Inlined from Methods.Machine.Lamination.comp_radius_mid_yoke
+    def comp_radius_mid_yoke(self) -> float:
         """Compute the Lamination middle of the yoke radius
 
         Parameters
@@ -999,10 +1188,9 @@
             return self.Rint + Hyoke / 2
         else:
             return self.Rext - Hyoke / 2
-    # -*- coding: utf-8 -*-
 
-
-    def comp_surface_axial_vent(self):
+    # Inlined from Methods.Machine.Lamination.comp_surface_axial_vent
+    def comp_surface_axial_vent(self) -> float:
         """Compute the Lamination axial vent
 
         Parameters
@@ -1018,15 +1206,14 @@
         """
 
         if len(self.axial_vent) > 0:
-            return sum([vent.comp_surface() * vent.Zh for vent in self.axial_vent])
+            return sum(
+                [vent.comp_surface(lam=self) * vent.Zh for vent in self.axial_vent]
+            )
         else:
             return 0
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-
-
-    def comp_surfaces(self):
+    # Inlined from Methods.Machine.Lamination.comp_surfaces
+    def comp_surfaces(self) -> dict:
         """Compute the Lamination surface (Total, Vent).
 
         Parameters
@@ -1049,14 +1236,14 @@
 
         # Surface of the external disk
         if ext_shape is not None:
-            S_ext = ext_shape.comp_surface()
+            S_ext = ext_shape.comp_surface(lam=self)
         else:
-            S_ext = (self.Rext**2) * pi
+            S_ext = (self.Rext**2) * np.pi
         # Surface of the internal disk
         if int_shape is not None:
-            S_int = int_shape.comp_surface()
+            S_int = int_shape.comp_surface(lam=self)
         else:
-            S_int = (self.Rint**2) * pi
+            S_int = (self.Rint**2) * np.pi
 
         # Surface of lamination without hole
         Slam = S_ext - S_int
@@ -1068,7 +1255,7 @@
         Snotch = 0
         if self.notch is not None and len(self.notch) > 0:
             for notch in self.notch:
-                Snotch += notch.comp_surface()
+                Snotch += notch.comp_surface(lam=self)
 
         return {
             "Slam": Slam - Svent - Snotch,
@@ -1078,12 +1265,9 @@
             "Sslot": 0,
             "Snotch": Snotch,
         }
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-
-
-    def comp_volumes(self):
+    # Inlined from Methods.Machine.Lamination.comp_volumes
+    def comp_volumes(self) -> dict:
         """Compute the volumes of the Lamination
 
         Parameters
@@ -1107,11 +1291,9 @@
         Vyoke = self.L1 * S_dict["Syoke"]
         Vteeth = self.L1 * S_dict["Steeth"]
         return {"Vlam": Vlam, "Vvent": Vvent, "Vyoke": Vyoke, "Vteeth": Vteeth}
-    from ....Functions.labels import STATOR_LAB, ROTOR_LAB
-    from ....Methods import ParentMissingError
 
-
-    def get_label(self, is_add_id=True):
+    # Inlined from Methods.Machine.Lamination.get_label
+    def get_label(self, is_add_id: bool = True, machine: Machine | None = None) -> str:
         """Return the label of the lamination (Stator-0 for instance)
 
         Parameters
@@ -1120,6 +1302,8 @@
             a Lamination object
         is_add_id : bool
             True to add the "-X" part
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -1127,16 +1311,17 @@
             Label of the lamination
 
         """
-
         if self.is_stator:
             label = STATOR_LAB
         else:
             label = ROTOR_LAB
 
         if is_add_id:
-            if self.parent is not None:
+            # Only the index needs the machine
+            machine = container_or_parent(self, machine, "machine")
+            if machine is not None:
                 try:
-                    lam_list = self.parent.get_lam_list(is_int_to_ext=True, key=label)
+                    lam_list = machine.get_lam_list(is_int_to_ext=True, key=label)
                     label += "-" + str(lam_list.index(self))
                 except:
                     pass
@@ -1144,10 +1329,9 @@
             #     raise ParentMissingError("Error: The slot is not inside a Lamination")
 
         return label
-    from ....Functions.Winding.gen_phase_list import gen_name
 
-
-    def get_name_phase(self):
+    # Inlined from Methods.Machine.Lamination.get_name_phase
+    def get_name_phase(self) -> list:
         """Return the name of the winding phases
 
         Parameters
@@ -1162,24 +1346,14 @@
 
         """
         if (
-            not hasattr(self, "winding")
-            or self.winding is None
+            not hasattr(self, "winding") or self.winding is None
             # or self.winding.conductor is None
         ):
-            return list()
+            return []
         return gen_name(self.winding.qs)
-    from ....Functions.Geometry.transform_hole_surf import transform_hole_surf
-    from ....Functions.labels import NOTCH_LAB, YSNR_LAB, YSNL_LAB
-    from ....Classes.NotchEvenDist import NotchEvenDist
-    from ....Functions.Geometry.merge_notch_list import merge_notch_list
-    from ....Classes.Segment import Segment
-    from ....Classes.SurfLine import SurfLine
-    from ....Functions.labels import DRAW_PROP_LAB, BOUNDARY_PROP_LAB
 
-    from numpy import pi, exp
-
-
-    def get_notches_surf(self, sym):
+    # Inlined from Methods.Machine.Lamination.get_notches_surf
+    def get_notches_surf(self, sym: int, machine: Machine | None = None):
         """Return the list of surfaces for notches
 
         Parameters
@@ -1188,6 +1362,8 @@
             A Lamination object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Return
         ------
@@ -1196,29 +1372,36 @@
         """
 
         if self.notch is None:
-            self.notch = list()
+            self.notch = []
 
         # Get all the notch on the bore radius
         notch_list = [notch for notch in self.notch if notch.notch_shape.is_bore]
         if len(notch_list) == 0:
-            return list()
+            return []
 
-        surf_list = list()
+        surf_list = []
         for ii, notch in enumerate(notch_list):
             # Method used for symetry (for now) so only NotchEvenDist
             assert isinstance(notch, NotchEvenDist)
             if notch.has_key():
                 continue  # Key surface overlap closing surface
             # Get the original surface
-            Nsurf = notch.notch_shape.get_surface()
-            Nsurf.label = self.get_label() + "_" + NOTCH_LAB + "_R" + str(ii) + "-T0-S0"
+            Nsurf = notch.notch_shape.get_surface(lam=self)
+            Nsurf.label = (
+                self.get_label(machine=machine)
+                + "_"
+                + NOTCH_LAB
+                + "_R"
+                + str(ii)
+                + "-T0-S0"
+            )
             Nsurf.rotate(angle=notch.alpha)
             # Label definition
-            BC_prop_right = self.get_label() + "_" + YSNR_LAB
-            BC_prop_left = self.get_label() + "_" + YSNL_LAB
+            BC_prop_right = self.get_label(machine=machine) + "_" + YSNR_LAB
+            BC_prop_left = self.get_label(machine=machine) + "_" + YSNL_LAB
             # Generate all the surfaces (handle cut on sym axis)
             surf_list.extend(
-                transform_hole_surf(
+                Hole.transform_hole_surf(
                     hole_surf_list=[Nsurf],
                     Zh=notch.notch_shape.Zs,
                     sym=sym,
@@ -1231,12 +1414,9 @@
             )
 
         return surf_list
-    # -*- coding: utf-8 -*-
 
-    from ....Methods import NotImplementedYetError
-
-
-    def get_polar_eq(self):
+    # Inlined from Methods.Machine.Lamination.get_polar_eq
+    def get_polar_eq(self) -> Lamination:
         """Returns a polar equivalent of the lamination
 
         Parameters
@@ -1250,14 +1430,12 @@
             The polar equivalent of the lamination
         """
 
-        raise NotImplementedYetError("get_polar_eq available only for LamSlotWind for now")
+        raise NotImplementedYetError(
+            "get_polar_eq available only for LamSlotWind for now"
+        )
 
-        # A lamination object is already polar (plain cylinder)
-        # return type(self)(init_dict=self.as_dict())
-    # -*- coding: utf-8 -*-
-
-
-    def get_Rbo(self):
+    # Inlined from Methods.Machine.Lamination.get_Rbo
+    def get_Rbo(self) -> float:
         """Return the bore lamination radius
 
         Parameters
@@ -1276,10 +1454,9 @@
             return self.Rext
         else:
             return self.Rint
-    # -*- coding: utf-8 -*-
 
-
-    def get_Ryoke(self):
+    # Inlined from Methods.Machine.Lamination.get_Ryoke
+    def get_Ryoke(self) -> float:
         """Return the yoke lamination radius
 
         Parameters
@@ -1298,7 +1475,11 @@
             return self.Rint
         else:
             return self.Rext
-    def get_surfaces_closing(self, sym=1):
+
+    # Inlined from Methods.Machine.Lamination.get_surfaces_closing
+    def get_surfaces_closing(
+        self, sym: int = 1, machine: Machine | None = None
+    ) -> list:
         """Return the surfaces needed to close the radii of the Lamination
 
         Parameters
@@ -1307,6 +1488,8 @@
             A Lamination object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -1316,10 +1499,12 @@
 
         # No notch when bore shape
         if self.bore is None:
-            return self.get_notches_surf(sym=sym)
+            return self.get_notches_surf(sym=sym, machine=machine)
         else:
-            return list()
-    def has_key(self):
+            return []
+
+    # Inlined from Methods.Machine.Lamination.has_key
+    def has_key(self) -> bool:
         """Check if a there is key in the Lamination
 
         Parameters
@@ -1336,7 +1521,9 @@
         if self.notch is None:
             return False
         return any([notch.has_key() for notch in self.notch])
-    def has_notch(self, is_bore):
+
+    # Inlined from Methods.Machine.Lamination.has_notch
+    def has_notch(self, is_bore: bool) -> bool:
         """Check if notches are set on the requested radius
 
         Parameters
@@ -1357,10 +1544,14 @@
 
         # notch_shape.is_bore = None => Default is True
         if is_bore:
-            return any([notch.notch_shape.is_bore in [True, None] for notch in self.notch])
+            return any(
+                [notch.notch_shape.is_bore in [True, None] for notch in self.notch]
+            )
         else:
             return any([notch.notch_shape.is_bore == False for notch in self.notch])
-    def has_slot(self, is_bore=True):
+
+    # Inlined from Methods.Machine.Lamination.has_slot
+    def has_slot(self, is_bore: bool = True) -> bool:
         """Return if the lamination has slot on the requested radius
         (notches not taken into account, cf has_notch)
 
@@ -1378,10 +1569,9 @@
         """
 
         return False
-    # -*- coding: utf-8 -*-
 
-
-    def is_outwards(self):
+    # Inlined from Methods.Machine.Lamination.is_outwards
+    def is_outwards(self) -> bool:
         """Return if the slot is outwards (on an external lamination) or inwards
         (on an internal lamination)
 
@@ -1396,30 +1586,24 @@
             True if the Lamination is not internal and false if not
         """
         return not self.is_internal
-    import matplotlib.pyplot as plt
-    from matplotlib.patches import Patch
 
-    from ....Functions.init_fig import init_fig
-    from ....Functions.Plot.get_color_legend_from_surface import (
-        get_color_legend_from_surface,
-    )
-
-
+    # Inlined from Methods.Machine.Lamination.plot
     def plot(
         self,
-        fig=None,
-        ax=None,
-        is_lam_only=False,
-        sym=1,
-        alpha=0,
-        delta=0,
-        is_edge_only=False,
-        edgecolor=None,
-        is_add_arrow=False,
-        is_show_fig=True,
-        save_path=None,
-        is_winding_connection=False,
-    ):
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        is_lam_only: bool = False,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_edge_only: bool = False,
+        edgecolor: str | None = None,
+        is_add_arrow: bool = False,
+        is_show_fig: bool = True,
+        save_path: str | None = None,
+        is_winding_connection: bool = False,
+        machine: Machine | None = None,
+    ) -> tuple[Figure, Axes]:
         """Plot the Lamination in a matplotlib fig
 
         Parameters
@@ -1448,6 +1632,8 @@
             full path including folder, name and extension of the file to save if save_path is not None
         is_winding_connection : bool
             True to display winding connections (not used)
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -1456,14 +1642,17 @@
         ax : Matplotlib.axes.Axes object
             Axis containing the plot
         """
+
         (fig, ax, patch_leg, label_leg) = init_fig(fig=fig, ax=ax, shape="rectangle")
 
-        surf_list = self.build_geometry(sym=sym, alpha=alpha, delta=delta)
-        patches = list()
+        surf_list = self.build_geometry(
+            sym=sym, alpha=alpha, delta=delta, machine=machine
+        )
+        patches = []
 
         # Color Selection for Surfaces
         for surf in surf_list:
-            color, legend = get_color_legend_from_surface(surf, is_lam_only)
+            color, legend = Machine.get_color_legend_from_surface(surf, is_lam_only)
 
             if color is not None:
                 patches.extend(
@@ -1507,17 +1696,11 @@
             fig.savefig(save_path)
             plt.close(fig=fig)
         return fig, ax
-    from ....Functions.Load.import_class import import_class
-    from numpy import pi
-    from ....definitions import config_dict
-    from matplotlib.patches import Patch
 
-    PATCH_COLOR_ALPHA = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR_ALPHA"]
-    ROTOR_COLOR = config_dict["PLOT"]["COLOR_DICT"]["ROTOR_COLOR"]
-    STATOR_COLOR = config_dict["PLOT"]["COLOR_DICT"]["STATOR_COLOR"]
-
-
-    def plot_preview_notch(self, index, fig=None, ax=None):
+    # Inlined from Methods.Machine.Lamination.plot_preview_notch
+    def plot_preview_notch(
+        self, index: int, fig: Figure | None = None, ax: Axes | None = None
+    ) -> tuple[Figure, Axes]:
         """Preview the position/shape of a notch on the lamination
 
         Parameters
@@ -1539,6 +1722,9 @@
             Axis containing the plot
         """
 
+        # Local import: avoids circular imports
+        from pyleecan.machine.lam_slot import LamSlot
+
         if self.notch is None:
             raise Exception("No notch set")
         if index > len(self.notch) - 1:
@@ -1551,7 +1737,7 @@
             )
         # Plot the original lamination without notches
         lam = self.copy()
-        lam.notch = list()
+        lam.notch = []
 
         fig, ax = lam.plot(
             fig=fig,
@@ -1560,7 +1746,6 @@
         )
 
         # Create equivalent LamSlot with notch as slot
-        LamSlot = import_class("pyleecan.Classes", "LamSlot")
         lam_notch = LamSlot(
             is_stator=lam.is_stator,
             is_internal=lam.is_internal,
@@ -1573,25 +1758,28 @@
             ax=ax,
             is_edge_only=True,
             edgecolor="r--",
-            alpha=-pi / self.notch[index].notch_shape.Zs + self.notch[index].alpha,
+            alpha=-np.pi / self.notch[index].notch_shape.Zs + self.notch[index].alpha,
         )
         # Setup legend
         if self.is_stator:
             name = "Stator"
-            color = STATOR_COLOR
+            color = self.STATOR_COLOR
         else:
             name = "Rotor"
-            color = ROTOR_COLOR
+            color = self.ROTOR_COLOR
         patch_leg = [
             Patch(facecolor=color, edgecolor="k"),
-            Patch(facecolor=PATCH_COLOR_ALPHA, edgecolor="r", linestyle="--"),
+            Patch(facecolor=self.PATCH_COLOR_ALPHA, edgecolor="r", linestyle="--"),
         ]
         label_leg = ["Current " + name, "Notches"]
         ax.set_axis_off()
         ax.legend(patch_leg, label_leg)
 
         return fig, ax
-    def merge_notch_list(notch_list_1, notch_list_2):
+
+    # Inlined from Methods.Machine.Lamination.merge_notch_list
+    @staticmethod
+    def merge_notch_list(notch_list_1: list, notch_list_2: list) -> list:
         """Merge two notches list
 
         Parameters
@@ -1632,9 +1820,3 @@
         merged = merged + notch_list_1[ii:] + notch_list_2[jj:]
 
         return merged
-
-
-    class NotchError(Exception):
-        """Raised when notch are coliding"""
-
-        pass

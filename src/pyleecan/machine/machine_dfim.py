@@ -1,10 +1,40 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/MachineDFIM.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Classes.LamSlotWind import LamSlotWind
-    from ....Methods.Machine import MachineCheckError
+from __future__ import annotations
+
+from typing import ClassVar
+
+from pydantic import Field
+
+from pyleecan._core.errors import M4C_PError, M4C_WrongRotor, M4C_WrongStator
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_async import MachineAsync
 
 
-    def check(self):
+class MachineDFIM(MachineAsync):
+    """Doubly Fed Induction Machine
+
+    Attributes
+    ----------
+    rotor : LamSlotWind or None
+        Machine's Rotor
+        Default: LamSlotWind()
+    stator : LamSlotWind or None
+        Machine's Stator
+        Default: LamSlotWind()
+    """
+
+    rotor: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
+    """Machine's Rotor"""
+    stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
+    """Machine's Stator"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.MachineDFIM.check
+    def check(self) -> None:
         """Check that the Machine object is correct
 
         Parameters
@@ -31,72 +61,14 @@
         if not isinstance(self.rotor, LamSlotWind):
             raise M4C_WrongRotor("The Rotor of a MachineDFIM must be a LamSlotWind")
         if not isinstance(self.stator, LamSlotWind):
-            raise M4C_WrongStator("The Stator of a MachineDFIM must be a " "LamSlotWind")
+            raise M4C_WrongStator("The Stator of a MachineDFIM must be a LamSlotWind")
         if self.rotor.winding.p != self.stator.winding.p:
             raise M4C_PError(
-                "The stator and the rotor winding must have the " "same value for p"
+                "The stator and the rotor winding must have the same value for p"
             )
 
-
-    class M4C_WrongRotor(MachineCheckError):
-        """
-
-        Parameters
-        ----------
-
-        Returns
-        -------
-
-        Raises
-        ------
-        with
-            Winding
-
-        """
-
-        pass
-
-
-    class M4C_WrongStator(MachineCheckError):
-        """
-
-        Parameters
-        ----------
-
-        Returns
-        -------
-
-        Raises
-        ------
-        with
-            Winding
-
-        """
-
-        pass
-
-
-    class M4C_PError(MachineCheckError):
-        """
-
-        Parameters
-        ----------
-
-        Returns
-        -------
-
-        Raises
-        ------
-        different
-            p value
-
-        """
-
-        pass
-    # -*- coding: utf-8 -*-
-
-
-    def get_machine_type(self):
+    # Inlined from Methods.Machine.MachineDFIM.get_machine_type
+    def get_machine_type(self) -> str:
         """Return a string with the may information about the machine architecture
 
         Parameters

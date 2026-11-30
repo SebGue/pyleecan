@@ -1,11 +1,33 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/MachineSCIM.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Classes.LamSlotWind import LamSlotWind
-    from ....Classes.LamSquirrelCage import LamSquirrelCage
-    from ....Methods.Machine import MachineCheckError
+from __future__ import annotations
+
+from typing import ClassVar
+
+from pyleecan._core.errors import (
+    M1C_RingTooLarge,
+    M1C_SquirrelCagePError,
+    M1C_WrongRotor,
+    M1C_WrongStator,
+)
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.machine.machine_dfim import MachineDFIM
 
 
-    def check(self):
+class MachineSCIM(MachineDFIM):
+    """Squirrel Cage Induction Machine
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.MachineSCIM.check
+    def check(self) -> None:
         """Check that the Machine object is correct
 
         Parameters
@@ -32,72 +54,22 @@
         self.__class__.__bases__[0].__bases__[0].check(self)
 
         if not isinstance(self.rotor, LamSquirrelCage):
-            raise M1C_WrongRotor("The Rotor of a MachineSCIM must be a " "LamSquirrelCage")
+            raise M1C_WrongRotor("The Rotor of a MachineSCIM must be a LamSquirrelCage")
         if not isinstance(self.stator, LamSlotWind):
-            raise M1C_WrongStator("The Stator of a MachineSCIM must be a " "LamSlotWind")
+            raise M1C_WrongStator("The Stator of a MachineSCIM must be a LamSlotWind")
         if self.rotor.winding.p != self.stator.winding.p:
             raise M1C_SquirrelCagePError(
-                "The stator and the rotor winding must " "have the same value for p"
+                "The stator and the rotor winding must have the same value for p"
             )
         if self.rotor.is_internal and (
-            self.rotor.slot.comp_radius_mid_active() + self.rotor.Hscr / 2.0
+            self.rotor.slot.comp_radius_mid_active(lam=self.rotor)
+            + self.rotor.Hscr / 2.0
             > self.stator.Rint
         ):
-            raise M1C_RingTooLarge("The Ring is larger than the stator internal " "radius")
+            raise M1C_RingTooLarge("The Ring is larger than the stator internal radius")
 
-
-    class M1C_WrongRotor(MachineCheckError):
-        """ """
-
-        pass
-
-
-    class M1C_WrongStator(MachineCheckError):
-        """
-
-        Parameters
-        ----------
-
-        Returns
-        -------
-
-        Raises
-        ------
-        with
-            Winding
-
-        """
-
-        pass
-
-
-    class M1C_SquirrelCagePError(MachineCheckError):
-        """
-
-        Parameters
-        ----------
-
-        Returns
-        -------
-
-        Raises
-        ------
-        winding
-            have a different p value as the rotor one
-
-        """
-
-        pass
-
-
-    class M1C_RingTooLarge(MachineCheckError):
-        """ """
-
-        pass
-    # -*- coding: utf-8 -*-
-
-
-    def get_machine_type(self):
+    # Inlined from Methods.Machine.MachineSCIM.get_machine_type
+    def get_machine_type(self) -> str:
         """Return a string with the may information about the machine architecture
 
         Parameters

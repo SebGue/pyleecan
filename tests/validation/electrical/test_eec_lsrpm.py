@@ -5,16 +5,16 @@ import pytest
 from numpy import pi, sqrt
 from numpy.testing import assert_almost_equal
 
-from pyleecan.Classes.EEC_LSRPM import EEC_LSRPM
-from pyleecan.Classes.Electrical import Electrical
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.Output import Output
-from pyleecan.Classes.Simu1 import Simu1
+from pyleecan.electrical.eec_lsrpm import EEC_LSRPM
+from pyleecan.electrical.electrical import Electrical
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.output.output import Output
+from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
-from Tests import save_validation_path as save_path
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
+from tests._test_paths import save_validation_path as save_path
 
 
 @pytest.mark.long_5s
@@ -27,7 +27,7 @@ from Tests import save_validation_path as save_path
 def test_EEC_LSRPM(nb_worker=int(0.5 * cpu_count())):
     """Validation of LSRPM EEC from Sijie's PhD thesis"""
 
-    LSRPM = load(join(DATA_DIR, "Machine", "LSRPM_001.json"))
+    LSRPM = load(join(DATA_DIR, "machine", "LSRPM_001.json"))
     simu = Simu1(name="test_EEC_LSRPM", machine=LSRPM)
 
     # Definition of the input
@@ -53,7 +53,7 @@ def test_EEC_LSRPM(nb_worker=int(0.5 * cpu_count())):
     simu.struct = None
 
     out = Output(simu=simu)
-    simu.run()
+    simu.run(output=out)
 
     # Definition of the magnetic simulation (FEMM)
     simu2.mag = MagFEMM(
@@ -64,10 +64,10 @@ def test_EEC_LSRPM(nb_worker=int(0.5 * cpu_count())):
     )
 
     out2 = Output(simu=simu2)
-    simu2.run()
+    simu2.run(output=out2)
 
     # Plot 3-phase current function of time
-    out.elec.get_Is().plot_2D_Data(
+    out.elec.get_Is(output=out).plot_2D_Data(
         "time",
         "phase[]",
         save_path=join(save_path, "EEC_FEMM_IPMSM_currents.png"),

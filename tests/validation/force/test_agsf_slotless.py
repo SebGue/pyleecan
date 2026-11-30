@@ -1,14 +1,14 @@
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Functions.load import load
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.ForceMT import ForceMT
-from pyleecan.Functions.Plot import dict_2D
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.force.force_mt import ForceMT
+from pyleecan.utils.plot import dict_2D
 
-from Tests import save_plot_path
+from tests._test_paths import save_plot_path
 from os.path import join
 
 import pytest
@@ -29,7 +29,7 @@ def test_AGSF_slotless():
     Prius machine.
 
     """
-    Slotless_CEFC = load(join(DATA_DIR, "Machine", "Slotless_CEFC.json"))
+    Slotless_CEFC = load(join(DATA_DIR, "machine", "Slotless_CEFC.json"))
     simu = Simu1(name="test_AGSF_slotless", machine=Slotless_CEFC)
 
     simu.input = InputCurrent(

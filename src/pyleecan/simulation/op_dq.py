@@ -1,7 +1,50 @@
-    from ....Methods.Simulation.Input import InputError
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/OPdq.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import InputError
+from pyleecan.simulation.op import OP
 
 
-    def get_felec(self, p=None):
+class OPdq(OP):
+    """Operating Point defined in DQH frame
+
+    Attributes
+    ----------
+    Id_ref : float or None
+        d-axis current rms value
+        Unit: Arms; Default: None
+    Iq_ref : float or None
+        q-axis current rms value
+        Unit: Arms; Default: None
+    Ud_ref : float or None
+        d-axis voltage rms value
+        Unit: Vrms; Default: None
+    Uq_ref : float or None
+        q-axis voltage rms value
+        Unit: Vrms; Default: None
+    """
+
+    Id_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """d-axis current rms value"""
+    Iq_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """q-axis current rms value"""
+    Ud_ref: float | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
+    """d-axis voltage rms value"""
+    Uq_ref: float | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
+    """q-axis voltage rms value"""
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.OPdq.get_felec
+    def get_felec(self, p: int | None = None) -> float:
         """Returns the electrical frequency
 
         Parameters
@@ -27,17 +70,18 @@
         if p is None:
             machine = self.get_machine_from_parent()
             if machine is None:
-                raise InputError("OPdq object can't find machine parent to compute felec")
+                raise InputError(
+                    "OPdq object can't find machine parent to compute felec"
+                )
 
             p = machine.get_pole_pair_number()
 
         self.felec = self.N0 * p / 60
 
         return self.felec
-    from numpy import angle, pi
 
-
-    def get_I0_Phi0(self):
+    # Inlined from Methods.Simulation.OPdq.get_I0_Phi0
+    def get_I0_Phi0(self) -> dict:
         """Return I0 and Phi0
 
         Parameters
@@ -54,8 +98,10 @@
             return {"I0": None, "Phi0": None}
         else:
             Z = self.Id_ref + 1j * self.Iq_ref
-            return {"I0": abs(Z), "Phi0": angle(Z) % (2 * pi)}
-    def get_Id_Iq(self):
+            return {"I0": abs(Z), "Phi0": np.angle(Z) % (2 * np.pi)}
+
+    # Inlined from Methods.Simulation.OPdq.get_Id_Iq
+    def get_Id_Iq(self) -> dict:
         """Return Id and Iq
 
         Parameters
@@ -70,10 +116,9 @@
         """
 
         return {"Id": self.Id_ref, "Iq": self.Iq_ref}
-    from ....Methods.Simulation.Input import InputError
 
-
-    def get_N0(self, p=None):
+    # Inlined from Methods.Simulation.OPdq.get_N0
+    def get_N0(self, p: int | None = None) -> float:
         """Returns the Rotor speed
 
         Parameters
@@ -105,7 +150,9 @@
         self.N0 = self.felec * 60 / p
 
         return self.N0
-    def get_slip(self):
+
+    # Inlined from Methods.Simulation.OPdq.get_slip
+    def get_slip(self) -> float:
         """Returns the Rotor mechanical slip
 
         Parameters
@@ -120,10 +167,9 @@
         """
 
         return 0
-    from numpy import angle, pi
 
-
-    def get_U0_UPhi0(self):
+    # Inlined from Methods.Simulation.OPdq.get_U0_UPhi0
+    def get_U0_UPhi0(self) -> dict:
         """Return U0 and UPhi0
         Parameters
         ----------
@@ -140,8 +186,10 @@
 
         else:
             Z = self.Ud_ref + 1j * self.Uq_ref
-            return {"U0": abs(Z), "UPhi0": angle(Z) % (2 * pi)}
-    def get_Ud_Uq(self):
+            return {"U0": abs(Z), "UPhi0": np.angle(Z) % (2 * np.pi)}
+
+    # Inlined from Methods.Simulation.OPdq.get_Ud_Uq
+    def get_Ud_Uq(self) -> dict:
         """Return Ud and Uq
 
         Parameters
@@ -156,10 +204,9 @@
         """
 
         return {"Ud": self.Ud_ref, "Uq": self.Uq_ref}
-    from numpy import exp
 
-
-    def set_I0_Phi0(self, I0, Phi0):
+    # Inlined from Methods.Simulation.OPdq.set_I0_Phi0
+    def set_I0_Phi0(self, I0: float, Phi0: float) -> None:
         """Set the value for I0 and IPhi0
 
         Parameters
@@ -176,10 +223,12 @@
             self.Id_ref = 0
             self.Iq_ref = 0
         else:
-            Z = I0 * exp(1j * Phi0)
+            Z = I0 * np.exp(1j * Phi0)
             self.Id_ref = Z.real
             self.Iq_ref = Z.imag
-    def set_Id_Iq(self, Id, Iq):
+
+    # Inlined from Methods.Simulation.OPdq.set_Id_Iq
+    def set_Id_Iq(self, Id: float, Iq: float) -> None:
         """Set the value for Id and Iq
 
         Parameters
@@ -194,10 +243,9 @@
 
         self.Id_ref = Id
         self.Iq_ref = Iq
-    from numpy import exp
 
-
-    def set_U0_UPhi0(self, U0, UPhi0):
+    # Inlined from Methods.Simulation.OPdq.set_U0_UPhi0
+    def set_U0_UPhi0(self, U0: float, UPhi0: float) -> None:
         """Set the value for U0 and UPhi0
         Parameters
         ----------
@@ -213,10 +261,12 @@
             self.Ud_ref = 0
             self.Uq_ref = 0
         else:
-            Z = U0 * exp(1j * UPhi0)
+            Z = U0 * np.exp(1j * UPhi0)
             self.Ud_ref = Z.real
             self.Uq_ref = Z.imag
-    def set_Ud_Uq(self, Ud, Uq):
+
+    # Inlined from Methods.Simulation.OPdq.set_Ud_Uq
+    def set_Ud_Uq(self, Ud: float, Uq: float) -> None:
         """Set the value for Ud and Uq
 
         Parameters

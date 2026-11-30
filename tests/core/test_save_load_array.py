@@ -6,10 +6,10 @@ import pytest
 from numpy import all as np_all
 from numpy import round as np_round
 from numpy.random import rand
-from pyleecan.Functions.Load.load_array import load_array
-from pyleecan.Functions.Save.save_array import save_array
-from Tests import save_load_path as save_path
-from Tests import x as logger
+from pyleecan._core.io.load_array import load_array
+from pyleecan._core.io.save_array import save_array
+from tests._test_paths import save_load_path as save_path
+from tests._test_paths import logger
 
 logger.info(save_path)
 

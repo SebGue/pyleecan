@@ -1,4 +1,32 @@
-    def get_eec(self):
+# Experimental pydantic model generated from Generator/ClassesRef/Output/LUT.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+from pyleecan.output.xoutput import XOutput
+
+if TYPE_CHECKING:
+    import numpy as np
+
+    from pyleecan.electrical.eec import EEC
+    from pyleecan.machine.machine import Machine
+    from pyleecan.simulation.op_matrix import OPMatrix
+
+
+class LUT(XOutput):
+    """Abstract class for Look Up Table (LUT)
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "Output"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Output.LUT.get_eec
+    def get_eec(self) -> EEC | None:
         """Get the Electrical Equivalent Circuit
 
         Parameters
@@ -17,7 +45,9 @@
         if self.simu.elec is None:
             return None
         return self.simu.elec.eec
-    def get_OP_array(self, *arg_list):
+
+    # Inlined from Methods.Output.LUT.get_OP_array
+    def get_OP_array(self, *arg_list) -> np.ndarray:
         """Get the Operating Point array
 
         Parameters
@@ -33,7 +63,9 @@
 
         OPM = self.get_OP_matrix_obj()
         return OPM.get_OP_array(*arg_list)
-    def get_OP_matrix_obj(self):
+
+    # Inlined from Methods.Output.LUT.get_OP_matrix_obj
+    def get_OP_matrix_obj(self) -> OPMatrix | None:
         """Get the Operating Point Matrix
 
         Parameters
@@ -53,7 +85,9 @@
         if var_load is None:
             return None
         return var_load.OP_matrix
-    def get_phase_dir(self):
+
+    # Inlined from Methods.Output.LUT.get_phase_dir
+    def get_phase_dir(self) -> int:
         """Return the Rotation direction of the stator phases
 
         Parameters
@@ -68,10 +102,14 @@
         """
 
         return self.output_list[0].elec.phase_dir
-    from ....Functions.Load.import_class import import_class
 
-
-    def set_default_simulation(self, machine, OP_matrix=None, name=None):
+    # Inlined from Methods.Output.LUT.set_default_simulation
+    def set_default_simulation(
+        self,
+        machine: Machine,
+        OP_matrix: OPMatrix | np.ndarray | None = None,
+        name: str | None = None,
+    ) -> None:
         """Set the default simulation to compute the LUT
 
         Parameters
@@ -86,13 +124,13 @@
             Name of the simulation
         """
 
-        # Dynamic import to avoid loop
-        Simu1 = import_class("pyleecan.Classes", "Simu1")
-        InputCurrent = import_class("pyleecan.Classes", "InputCurrent")
-        VarLoadCurrent = import_class("pyleecan.Classes", "VarLoadCurrent")
-        OPdq = import_class("pyleecan.Classes", "OPdq")
-        MagFEMM = import_class("pyleecan.Classes", "MagFEMM")
-        PostLUT = import_class("pyleecan.Classes", "PostLUT")
+        # Local import: avoids circular imports
+        from pyleecan.magnetics.mag_femm import MagFEMM
+        from pyleecan.post.post_lut import PostLUT
+        from pyleecan.simulation.input_current import InputCurrent
+        from pyleecan.simulation.op_dq import OPdq
+        from pyleecan.simulation.simu1 import Simu1
+        from pyleecan.simulation.var_load_current import VarLoadCurrent
 
         if name is None:
             name = "comp_LUT_" + machine.name
@@ -111,7 +149,8 @@
             stop_if_error=True,
         )
         if OP_matrix is not None:
-            simu.var_simu.set_OP_matrix_obj(OP_matrix)
+            # Explicit conversion of an ndarray to an OPMatrix (Step 13)
+            simu.var_simu._set_OP_matrix(OP_matrix)
 
         # Define second simu for FEMM comparison
         simu.mag = MagFEMM(is_periodicity_a=True, is_periodicity_t=True, nb_worker=4)

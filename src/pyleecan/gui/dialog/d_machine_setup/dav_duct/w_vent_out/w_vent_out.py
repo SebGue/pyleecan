@@ -2,8 +2,8 @@ from numpy import pi
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QGroupBox, QLabel, QVBoxLayout, QWidget
 
-from ......Classes.Lamination import Lamination
-from ......GUI import gui_option
+from pyleecan.machine.lamination import Lamination
+from pyleecan.gui import gui_option
 
 
 class WVentOut(QGroupBox):

@@ -5,13 +5,13 @@ import sys
 import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
-from Tests.GUI import gui_option  # Set unit as [m]
-from pyleecan.Classes.MachineIPMSM import MachineIPMSM
-from pyleecan.Classes.HoleM51 import HoleM51
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.Classes.Material import Material
-from pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM51.PHoleM51 import PHoleM51
-from pyleecan.GUI.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
+from tests.gui import gui_option  # Set unit as [m]
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.slot.hole_m51 import HoleM51
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.material.material import Material
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m51.p_hole_m51 import PHoleM51
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 from PySide6.QtCore import Qt
 
 
@@ -64,7 +64,9 @@ class TestPHoleM51(object):
             Material(name="Magnet3"),
         ]
 
-        self.widget = PHoleM51(test_obj.hole[0], self.material_dict)
+        self.widget = PHoleM51(
+            test_obj.hole[0], self.material_dict, lam=test_obj, machine=self.machine
+        )
 
         self.test_obj = test_obj
 
@@ -91,7 +93,9 @@ class TestPHoleM51(object):
         test_obj2.hole[0].magnet_1 = None
         test_obj2.hole[0].magnet_2 = None
 
-        widget2 = PHoleM51(test_obj2.hole[0], self.material_dict)
+        widget2 = PHoleM51(
+            test_obj2.hole[0], self.material_dict, lam=test_obj2, machine=machine
+        )
         # Check material
         assert not widget2.w_mat_1.isHidden()
         assert not widget2.w_mat_1.isEnabled()
@@ -356,6 +360,7 @@ class TestPHoleM51(object):
         self.test_obj.hole[0].W0 = 0.5
         self.test_obj.hole[0].H0 = 0.00000001
         self.widget.hole = self.test_obj.hole[0]
+        self.widget.lam = self.test_obj
         self.widget.comp_output()
         assert not (self.widget.out_alpha.text() == "alpha: ?")
         assert not (self.widget.out_Whole.text() == "Wslot: ?")

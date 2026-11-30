@@ -9,36 +9,30 @@ from numpy import max as np_max
 from PySide6 import QtWidgets
 import mock
 import pytest
-from pyleecan.Classes.MachineIPMSM import MachineIPMSM
-from pyleecan.Classes.Shaft import Shaft
-from pyleecan.GUI.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
-from pyleecan.GUI.Dialog.DMachineSetup.SLamShape.SLamShape import SLamShape
-from pyleecan.GUI.Dialog.DMachineSetup.SMachineDimension.SMachineDimension import (
-    SMachineDimension,
-)
-from pyleecan.GUI.Dialog.DMachineSetup.SMachineType.SMachineType import SMachineType
-from pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.SMHoleMag import SMHoleMag
-from pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.WHoleMag.WHoleMag import WHoleMag
-from pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM50.PHoleM50 import PHoleM50
-from pyleecan.GUI.Dialog.DMachineSetup.SSimu.SSimu import SSimu
-from pyleecan.GUI.Dialog.DMachineSetup.SWindCond.SWindCond import SWindCond
-from pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType11.PCondType11 import (
-    PCondType11,
-)
-from pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType12.PCondType12 import (
-    PCondType12,
-)
-from pyleecan.Classes.CondType11 import CondType11
-from pyleecan.Classes.CondType12 import CondType12
-from pyleecan.GUI.Dialog.DMachineSetup.SWinding.SWinding import SWinding
-from pyleecan.GUI.Dialog.DMachineSetup.SPreview.SPreview import SPreview
-from pyleecan.GUI.Dialog.DMachineSetup.SWSlot.SWSlot import SWSlot
-from pyleecan.GUI.Dialog.DMachineSetup.SSkew.SSkew import SSkew
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.shaft import Shaft
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
+from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
+from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import SMachineDimension
+from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import SMachineType
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.w_hole_mag import WHoleMag
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import PHoleM50
+from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11 import PCondType11
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.p_cond_type12 import PCondType12
+from pyleecan.machine.cond_type11 import CondType11
+from pyleecan.machine.cond_type12 import CondType12
+from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
+from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
+from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
 
-from Tests.GUI import gui_option  # Set unit as [m]
+from tests.gui import gui_option  # Set unit as [m]
 
-from pyleecan.Functions.load import load_matlib
-from Tests import save_gui_path as save_path
+from pyleecan._core.io.load import load_matlib
+from tests._test_paths import save_gui_path as save_path
 
 from pyleecan.definitions import DATA_DIR
 
@@ -47,7 +41,7 @@ import logging
 mpl_logger = logging.getLogger("matplotlib")
 mpl_logger.setLevel(logging.WARNING)
 
-matlib_path = join(DATA_DIR, "Material")
+matlib_path = join(DATA_DIR, "material")
 save_path = join(save_path, "Test_New_Prius")
 if not isdir(save_path):
     makedirs(save_path)
@@ -70,7 +64,7 @@ class TestNewMachinePrius(object):
         # MatLib widget
         material_dict = load_matlib(matlib_path=matlib_path)
         self.widget = DMachineSetup(
-            material_dict=material_dict, machine_path=join(DATA_DIR, "Machine")
+            material_dict=material_dict, machine_path=join(DATA_DIR, "machine")
         )
 
     @pytest.mark.IPMSM

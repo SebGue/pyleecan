@@ -1,10 +1,10 @@
 import pytest
 from numpy import pi
 
-from pyleecan.Classes.RuleComplex import RuleComplex
-from pyleecan.Classes.MachineSCIM import MachineSCIM
-from pyleecan.Classes.LamSquirrelCage import LamSquirrelCage
-from pyleecan.Classes.SlotW11 import SlotW11
+from pyleecan.converter.rule_complex import RuleComplex
+from pyleecan.machine.machine_scim import MachineSCIM
+from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.slot.slot_w11 import SlotW11
 
 rotor_bar_test = list()
 # Common values

@@ -1,14 +1,12 @@
-# -*- coding: utf-8 -*-
-
 import PySide6.QtCore
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from ......Classes.SlotM18 import SlotM18
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot18.Gen_PMSlot18 import Gen_PMSlot18
-from ......Methods.Slot.Slot import SlotCheckError
+from pyleecan.slot.slot_m18 import SlotM18
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.gen_pm_slot18 import Gen_PMSlot18
+from pyleecan._core.errors import SlotCheckError
 
 translate = PySide6.QtCore.QCoreApplication.translate
 
@@ -22,7 +20,7 @@ class PMSlot18(Gen_PMSlot18, QWidget):
     slot_name = "Ring Magnet"
     slot_type = SlotM18
 
-    def __init__(self, lamination=None, material_dict=None):
+    def __init__(self, lamination=None, material_dict=None, machine=None):
         """Initialize the widget according to lamination
 
         Parameters
@@ -33,12 +31,15 @@ class PMSlot18(Gen_PMSlot18, QWidget):
             current lamination to edit
         material_dict: dict
             Materials dictionary (library + machine)
+        machine : Machine
+            Machine holding the lamination (for the material library)
         """
 
         # Build the interface according to the .ui file
         QWidget.__init__(self)
         self.setupUi(self)
         self.lamination = lamination
+        self.machine = machine
         self.slot = lamination.slot
         self.material_dict = material_dict
 
@@ -57,7 +58,7 @@ class PMSlot18(Gen_PMSlot18, QWidget):
         self.w_out.comp_output()
 
         # Setup the widgets according to current values
-        self.w_mag.update(lamination, self.material_dict)
+        self.w_mag.update(lamination, self.material_dict, machine=self.machine)
 
         # Connect the signal
         self.lf_H0.editingFinished.connect(self.set_H0)
@@ -101,7 +102,7 @@ class PMSlot18(Gen_PMSlot18, QWidget):
 
         # Constraints
         try:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
         except SlotCheckError as error:
             return str(error)
 

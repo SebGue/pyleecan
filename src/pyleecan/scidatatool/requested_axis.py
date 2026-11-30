@@ -1,26 +1,135 @@
-    from importlib import import_module
+# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/RequestedAxis.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from numpy import argsort, array
+from __future__ import annotations
 
-    from ....Classes.DataPattern import DataPattern
-    from ....Functions.SciDataTool import AxisError
-    from ....Functions.SciDataTool.symmetries import rebuild_symmetries_axis
+from importlib import import_module
+from typing import Any, ClassVar
 
-    operation_list = [
-        "max",
-        "min",
-        "sum",
-        "rss",
-        "mean",
-        "rms",
-        "integrate",
-        "integrate_local",
-        "derivate",
-        "antiderivate",
-    ]
+import numpy as np
+
+from pyleecan._core.errors import AxisError
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import NDArray
+from pyleecan.scidatatool.data_pattern import DataPattern
+from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis
 
 
-    def get_axis(self, axis, is_real):
+class RequestedAxis(LegacyModel):
+    """Class to handle requested axes during get_along methods
+
+    Attributes
+    ----------
+    name : str
+        Name requested in get_along command
+        Default: ""
+    corr_name : str
+        Corresponding axis if a transform is required
+        Default: ""
+    unit : str
+        Unit requested in get_along command
+        Default: ""
+    corr_unit : str
+        Corresponding unit if a transform is required
+        Default: ""
+    extension : str
+        Extension of the requested axis (single or interval)
+        Default: ""
+    values : ndarray or None
+        Values of the axis
+        Default: None
+    indices : list or None
+        Indices of the axis
+        Default: None
+    input_data : ndarray or None
+        Input data to interpolate on
+        Default: None
+    operation : str or None
+        Operation to perform on the axis (coordinate change, etc)
+        Default: None
+    index : int or None
+        Index of the axis in the axes list
+        Default: None
+    transform : str or None
+        Transform to perform on the axis (fft, ifft)
+        Default: None
+    is_pattern : bool
+        To indicate if the axis is a DataPattern
+        Default: False
+    rebuild_indices : ndarray or None
+        Indices to rebuild pattern
+        Default: None
+    is_step : bool
+        To indicate if the pattern axis is step (for interpolation)
+        Default: False
+    noct : int or None
+        To store 1/nth octave band
+        Default: None
+    corr_values : ndarray or None
+        To store original axis values (useful in case of non uniform fft)
+        Default: None
+    is_components : bool
+        To indicate if the values are strings
+        Default: False
+    """
+
+    name: str = ""
+    """Name requested in get_along command"""
+    corr_name: str = ""
+    """Corresponding axis if a transform is required"""
+    unit: str = ""
+    """Unit requested in get_along command"""
+    corr_unit: str = ""
+    """Corresponding unit if a transform is required"""
+    extension: str = ""
+    """Extension of the requested axis (single or interval)"""
+    values: NDArray | None = None
+    """Values of the axis"""
+    indices: list[Any] | None = None
+    """Indices of the axis"""
+    input_data: NDArray | None = None
+    """Input data to interpolate on"""
+    operation: str | None = None
+    """Operation to perform on the axis (coordinate change, etc)"""
+    index: int | None = None
+    """Index of the axis in the axes list"""
+    transform: str | None = None
+    """Transform to perform on the axis (fft, ifft)"""
+    is_pattern: bool = False
+    """To indicate if the axis is a DataPattern"""
+    rebuild_indices: NDArray | None = None
+    """Indices to rebuild pattern"""
+    is_step: bool = False
+    """To indicate if the pattern axis is step (for interpolation)"""
+    noct: int | None = None
+    """To store 1/nth octave band"""
+    corr_values: NDArray | None = None
+    """To store original axis values (useful in case of non uniform fft)"""
+    is_components: bool = False
+    """To indicate if the values are strings"""
+
+    _package: ClassVar[str] = "SciDataTool"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.SciDataTool.RequestedAxis.get_axis
+    def get_axis(
+        self,
+        axis,
+        is_real,
+        *,
+        operation_list=[
+            "max",
+            "min",
+            "sum",
+            "rss",
+            "mean",
+            "rms",
+            "integrate",
+            "integrate_local",
+            "derivate",
+            "antiderivate",
+        ],
+    ) -> None:
         """Computes the vector 'axis' in the unit required, using conversions and symmetries if needed.
         Parameters
         ----------
@@ -31,7 +140,7 @@
         """
 
         if self.operation is not None:
-            module = import_module("pyleecan.Functions.SciDataTool.conversions")
+            module = import_module("pyleecan.scidatatool.utils.conversions")
             func = getattr(module, self.operation)  # Conversion function
         if isinstance(axis, DataPattern):
             self.is_pattern = True
@@ -57,7 +166,7 @@
                         self.indices = axis.sort_indices[:N]
                         self.values = values[self.indices]
                     else:
-                        self.indices = argsort(values)[::-1][:N].tolist()
+                        self.indices = np.argsort(values)[::-1][:N].tolist()
                         self.values = values[self.indices]
                 else:
                     self.values = values[self.indices]
@@ -71,7 +180,9 @@
         else:
             if self.extension == "pattern":
                 if not self.is_pattern:
-                    raise AxisError("[pattern] cannot be called with non DataPattern axis")
+                    raise AxisError(
+                        "[pattern] cannot be called with non DataPattern axis"
+                    )
                 else:
                     is_smallestperiod = True
                     is_oneperiod = False
@@ -88,14 +199,18 @@
                 is_antiperiod = False
             elif self.extension == "antiperiod":
                 if isinstance(axis, DataPattern):
-                    raise AxisError("[antiperiod] cannot be called with DataPattern axis")
+                    raise AxisError(
+                        "[antiperiod] cannot be called with DataPattern axis"
+                    )
                 else:
                     is_smallestperiod = False
                     is_oneperiod = False
                     is_antiperiod = True
             elif self.extension == "oneperiod" or self.transform == "fft":
                 if isinstance(axis, DataPattern):
-                    raise AxisError("[oneperiod] cannot be called with DataPattern axis")
+                    raise AxisError(
+                        "[oneperiod] cannot be called with DataPattern axis"
+                    )
                 else:
                     is_smallestperiod = False
                     is_oneperiod = True
@@ -158,7 +273,7 @@
                 and self.unit != "SI"
                 or self.operation is not None
             ):
-                self.corr_values = array(
+                self.corr_values = np.array(
                     axis.get_values(
                         is_oneperiod=is_oneperiod,
                         is_antiperiod=is_antiperiod,
@@ -233,7 +348,7 @@
                     if hasattr(axis, "sort_indices") and axis.sort_indices is not None:
                         self.indices = axis.sort_indices[:N]
                     else:
-                        self.indices = argsort(values)[::-1][:N].tolist()
+                        self.indices = np.argsort(values)[::-1][:N].tolist()
                 self.values = values[self.indices]
                 if self.extension in operation_list:
                     self.indices = None

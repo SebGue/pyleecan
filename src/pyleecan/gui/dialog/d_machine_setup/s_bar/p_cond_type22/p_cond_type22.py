@@ -1,13 +1,9 @@
-# -*- coding: utf-8 -*-
-
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from ......Classes.CondType22 import CondType22
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.SBar.PCondType22.Gen_PCondType22 import (
-    Gen_PCondType22,
-)
+from pyleecan.machine.cond_type22 import CondType22
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.gen_p_cond_type22 import Gen_PCondType22
 
 
 class PCondType22(Gen_PCondType22, QWidget):
@@ -55,12 +51,12 @@ class PCondType22(Gen_PCondType22, QWidget):
             self.machine.rotor.winding.conductor._set_None()
             conductor = machine.rotor.winding.conductor
 
-        self.w_mat.update(conductor, "cond_mat", self.material_dict)
+        self.w_mat.update(conductor, "cond_mat", self.material_dict, machine=self.machine)
         conductor.ins_mat = None  # No insulation for Bar
 
         # Update active surface for output display
         self.machine.rotor.winding.conductor.Sbar = (
-            self.machine.rotor.slot.comp_surface()
+            self.machine.rotor.slot.comp_surface(lam=self.machine.rotor)
         )
         # Display the main output
         self.w_out.comp_output()

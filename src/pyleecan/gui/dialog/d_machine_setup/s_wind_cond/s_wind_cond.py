@@ -1,14 +1,11 @@
-# -*- coding: utf-8 -*-
-
-
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
-from .....Classes.CondType11 import CondType11
-from .....Classes.CondType12 import CondType12
-from .....GUI.Dialog.DMachineSetup.SWindCond.PCondType11.PCondType11 import PCondType11
-from .....GUI.Dialog.DMachineSetup.SWindCond.PCondType12.PCondType12 import PCondType12
-from .....GUI.Dialog.DMachineSetup.SWindCond.Ui_SWindCond import Ui_SWindCond
+from pyleecan.machine.cond_type11 import CondType11
+from pyleecan.machine.cond_type12 import CondType12
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11 import PCondType11
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.p_cond_type12 import PCondType12
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.ui_s_wind_cond import Ui_SWindCond
 
 # For the Conductor combobox
 wid_list = [PCondType11, PCondType12]
@@ -118,8 +115,11 @@ class SWindCond(Ui_SWindCond, QWidget):
             Index of the selected conductor type
         """
         # Regenerate the pages with the new values
-        self.w_cond.setParent(None)
-        self.w_cond = wid_list[index](self.obj, self.material_dict)
+        self.w_cond.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_cond.deleteLater()
+        self.w_cond = wid_list[index](
+            self.obj, self.material_dict, machine=self.machine
+        )
         self.w_cond.saveNeeded.connect(self.emit_save)
 
         # Refresh the GUI

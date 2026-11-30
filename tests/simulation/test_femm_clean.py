@@ -2,11 +2,11 @@ from os.path import join
 
 import pytest
 
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Functions.load import load
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
@@ -18,7 +18,7 @@ from pyleecan.definitions import DATA_DIR
 def test_FEMM_clean():
     """test clean of MagFEMM"""
 
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
     simu = Simu1(name="test_FEMM_clean", machine=Toyota_Prius)
 

@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # from numpy import ndarray
 
 from PySide6 import QtGui
@@ -7,18 +5,18 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QLabel, QSplitter, QStatusBar, QTreeView, QWidget
 from PySide6.QtWidgets import QVBoxLayout, QSizePolicy
 
-from ....Classes._ClassInfo import ClassInfo
+from pyleecan._core.class_info import ClassInfo
 
 # from ....definitions import config_dict
 # from ....GUI.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
 # from ...Dialog.DMatLib.DMatLib import DMatLib
 # from ...Dialog.DMatLib.MatLib import MatLib
 
-from ..WTableParameterEdit.WTableParameterEdit import WTableParameterEdit
-from ..WTableData.WTableData import WTableData
-from .TreeEditContextMenu import TreeEditContextMenu
-from .TreeEditModel import TreeEditModel
-from ..WMeshSolution.WMeshSolution import WMeshSolution
+from pyleecan.gui.tools.w_table_parameter_edit.w_table_parameter_edit import WTableParameterEdit
+from pyleecan.gui.tools.w_table_data.w_table_data import WTableData
+from pyleecan.gui.tools.w_tree_edit.tree_edit_context_menu import TreeEditContextMenu
+from pyleecan.gui.tools.w_tree_edit.tree_edit_model import TreeEditModel
+from pyleecan.gui.tools.w_mesh_solution.w_mesh_solution import WMeshSolution
 
 # from ....Functions.Save.save_json import JSON_SETTINGS
 

@@ -1,11 +1,10 @@
-# -*- coding: utf-8 -*-
 from re import compile, search
 
 from PySide6 import QtGui
 from PySide6.QtGui import QDoubleValidator
 from PySide6.QtWidgets import QLineEdit
 
-from ...GUI import gui_option
+from pyleecan.gui import gui_option
 
 _float_re = compile(r"(([+-]?\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?)")
 
@@ -29,7 +28,7 @@ def valid_float_string(string):
 class FloatEdit(QLineEdit):
     """A Line Edit Widget optimized to input float"""
 
-    def __init__(self, unit="", *args, **kwargs):
+    def __init__(self, *args, unit="", **kwargs):
         """Same constructor as QLineEdit + config validator"""
         self.unit = unit
         self.u = gui_option.unit

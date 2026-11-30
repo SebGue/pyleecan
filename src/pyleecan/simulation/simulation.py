@@ -1,4 +1,133 @@
-    def get_OP_array(self, *arg_list):
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/Simulation.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+import os
+from logging.config import dictConfig
+from typing import TYPE_CHECKING, ClassVar
+
+from pydantic import Field
+
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.logger_context import get_logger, logger_context
+from pyleecan._core.parents import container_or_parent
+from pyleecan.loggers import DEFAULT_LOG_NAME, gen_logger_config_dict
+from pyleecan.machine.machine import Machine
+from pyleecan.post.post import Post
+from pyleecan.simulation.input import Input
+from pyleecan.simulation.var_load import VarLoad
+from pyleecan.simulation.var_simu import VarSimu
+
+if TYPE_CHECKING:
+    import numpy as np
+
+    from pyleecan.output.output import Output
+    from pyleecan.output.xoutput import XOutput
+
+
+class Simulation(LegacyModel):
+    """Abstract class for the simulation
+
+    Attributes
+    ----------
+    name : str
+        Name of the simulation
+        Default: ""
+    desc : str
+        Simulation description
+        Default: ""
+    machine : Machine or None
+        Machine to simulate
+        Default: Machine()
+    input : Input or None
+        Input of the simulation
+        Default: Input()
+    logger_name : str
+        Name of the logger to use
+        Default: "Pyleecan.Simulation"
+    var_simu : VarSimu or None
+        Multi-simulation definition
+        Default: None
+    postproc_list : [Post]
+        List of postprocessings to run on Output after the simulation
+        Default: []
+    index : int or None
+        Index of the simulation (if part of a multi-simulation)
+        Default: None; Minimum: 0
+    path_result : str or None
+        Path to the Result folder to use (None to use default one)
+        Default: None
+    layer : int or None
+        Layer of the simulation in a multi-simulation (0 is top simulation)
+        Default: None; Minimum: 0
+    layer_log_warn : int or None
+        Enable to set the log console_handler to warning starting from a particular layer. layer_log_warn=2 => layer 0 and 1 info, layer 2 warning
+        Default: None; Minimum: 0
+    """
+
+    name: str = ""
+    """Name of the simulation"""
+    desc: str = ""
+    """Simulation description"""
+    machine: Machine = Field(default_factory=lambda: Machine())
+    """Machine to simulate"""
+    input: Input = Field(default_factory=lambda: Input())
+    """Input of the simulation"""
+    logger_name: str = "Pyleecan.Simulation"
+    """Name of the logger to use"""
+    var_simu: VarSimu | None = None
+    """Multi-simulation definition"""
+    postproc_list: list[Post] = Field(default_factory=list)
+    """List of postprocessings to run on Output after the simulation"""
+    index: int | None = Field(default=None, ge=0)
+    """Index of the simulation (if part of a multi-simulation)"""
+    path_result: str | None = None
+    """Path to the Result folder to use (None to use default one)"""
+    layer: int | None = Field(default=None, ge=0)
+    """Layer of the simulation in a multi-simulation (0 is top simulation)"""
+    layer_log_warn: int | None = Field(default=None, ge=0)
+    """Enable to set the log console_handler to warning starting from a particular layer. layer_log_warn=2 => layer 0 and 1 info, layer 2 warning"""
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+        from pyleecan.electrical.electrical import Electrical
+        from pyleecan.force.force import Force
+        from pyleecan.loss.loss import Loss
+        from pyleecan.magnetics.magnetics import Magnetics
+        from pyleecan.structural.structural import Structural
+
+        @property
+        def elec(self) -> Electrical | None: ...
+        @elec.setter
+        def elec(self, value: Electrical | None) -> None: ...
+
+        @property
+        def mag(self) -> Magnetics | None: ...
+        @mag.setter
+        def mag(self, value: Magnetics | None) -> None: ...
+
+        @property
+        def force(self) -> Force | None: ...
+        @force.setter
+        def force(self, value: Force | None) -> None: ...
+
+        @property
+        def struct(self) -> Structural | None: ...
+        @struct.setter
+        def struct(self, value: Structural | None) -> None: ...
+
+        @property
+        def loss(self) -> Loss | None: ...
+        @loss.setter
+        def loss(self, value: Loss | None) -> None: ...
+
+    # Inlined from Methods.Simulation.Simulation.get_OP_array
+    def get_OP_array(self, *arg_list) -> np.ndarray:
         """Return the OP matrix of the simulation
         Single speed simulation return a single line matrix
 
@@ -20,9 +149,8 @@
             return self.input.OP.get_OP_array(arg_list)
         else:
             return var_load.get_OP_array(arg_list)
-    from ....Classes.VarLoad import VarLoad
 
-
+    # Inlined from Methods.Simulation.Simulation.get_var_load
     def get_var_load(self):
         """Return the VarLoad object from var_simu or var_simu.var_simu
 
@@ -39,12 +167,9 @@
         if isinstance(self.var_simu.var_simu, VarLoad):
             return self.var_simu.var_simu
         return None
-    from ....loggers import gen_logger_config_dict, DEFAULT_LOG_NAME
-    from logging.config import dictConfig
-    from os.path import join
 
-
-    def init_logger(self, output):
+    # Inlined from Methods.Simulation.Simulation.init_logger
+    def init_logger(self, output: XOutput) -> None:
         """Create all the logger for the simulation
 
         Parameters
@@ -64,7 +189,7 @@
             log_dict = gen_logger_config_dict(log_name)
 
             # Update log file
-            log_path = join(output.get_path_result(), log_name + ".log")
+            log_path = os.path.join(output.get_path_result(), log_name + ".log")
             log_dict["handlers"]["file_handler"]["filename"] = log_path
             # Create the loggers
             dictConfig(log_dict)
@@ -94,64 +219,78 @@
                 msg += " " + self.name
             if self.machine.name not in ["", None]:
                 msg += " (machine=" + self.machine.name + ")"
-            self.get_logger().debug("###################################")
-            self.get_logger().info(msg)
-    def run(self):
+            get_logger(self).debug("###################################")
+            get_logger(self).info(msg)
+
+    # Inlined from Methods.Simulation.Simulation.run
+    def run(self, output: Output | XOutput | None = None) -> Output:
         """Run the simulation and optionnaly its multisimulation
+
+        Parameters
+        ----------
+        self : Simulation
+            A Simulation object
+        output : Output or XOutput, optional
+            Output to fill (default: the parent, else a new one)
 
         Returns
         -------
         output: Output
             Contains simulation results
         """
-        # In-function import to avoid ImportError
-        from ....Classes.XOutput import XOutput
-        from ....Classes.Output import Output
 
-        if self.layer is None:
-            self.layer = 0  # Top simulation
+        output = container_or_parent(self, output, "output")
 
-        # Multi-simulation
-        if self.var_simu is not None:
-            # make sure simulation output is of class XOutput
-            if self.parent is None:
-                results = XOutput(simu=self)
-            else:
-                if not isinstance(self.parent, XOutput):
-                    msg = (
-                        "Simulation.run: A multisimulation has been defined, "
-                        + "type XOutput expected for simu.parent, "
-                        + f"got {type(self.parent).__name__}. "
-                        + "Setting new parent XOutput for simu."
-                    )
-                    self.get_logger().warning(msg)
+        # The objects without logger_name use the logger of the simulation
+        with logger_context(self):
+            # In-function import to avoid ImportError
+            from pyleecan.output.output import Output
+            from pyleecan.output.xoutput import XOutput
+
+            if self.layer is None:
+                self.layer = 0  # Top simulation
+
+            # Multi-simulation
+            if self.var_simu is not None:
+                # make sure simulation output is of class XOutput
+                if output is None:
                     results = XOutput(simu=self)
                 else:
-                    results = self.parent
+                    if not isinstance(output, XOutput):
+                        msg = (
+                            "Simulation.run: A multisimulation has been defined, "
+                            + "type XOutput expected for simu.parent, "
+                            + f"got {type(output).__name__}. "
+                            + "Setting new parent XOutput for simu."
+                        )
+                        get_logger(self).warning(msg)
+                        results = XOutput(simu=self)
+                    else:
+                        results = output
 
-            # Logger setup
-            self.init_logger(results)
+                # Logger setup
+                self.init_logger(results)
 
-            # Compute the multisimulation
-            self.var_simu.run()
+                # Compute the multisimulation
+                self.var_simu.run(simu=self, xoutput=results)
 
-        # 'normal' simulation
-        else:
-            # Output initialization
-            if self.parent is None:
-                results = Output(simu=self)
+            # 'normal' simulation
             else:
-                results = self.parent
+                # Output initialization
+                if output is None:
+                    results = Output(simu=self)
+                else:
+                    results = output
 
-            # Logger setup
-            self.init_logger(results)
+                # Logger setup
+                self.init_logger(results)
 
-            # Compute the simulation
-            self.run_single()
+                # Compute the simulation
+                self.run_single(output=results)
 
-        if self.index is None and self.layer == 0:
-            msg = "End of simulation"
-            if self.name not in ["", None]:
-                msg += " " + self.name
-            self.get_logger().info(msg)
-        return results
+            if self.index is None and self.layer == 0:
+                msg = "End of simulation"
+                if self.name not in ["", None]:
+                    msg += " " + self.name
+                get_logger(self).info(msg)
+            return results

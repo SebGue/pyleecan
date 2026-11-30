@@ -3,17 +3,17 @@ from os.path import join
 import matplotlib.pyplot as plt
 import pytest
 from numpy import argmax, cos, abs as np_abs, angle as np_angle, exp, pi, array, zeros
-from pyleecan.Classes.OPdq import OPdq
+from pyleecan.simulation.op_dq import OPdq
 
-from Tests import save_plot_path as save_path
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.Output import Output
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
+from tests._test_paths import save_plot_path as save_path
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.output.output import Output
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
 from pyleecan.definitions import DATA_DIR
 from pyleecan.definitions import config_dict
 
@@ -23,8 +23,8 @@ CURVE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["CURVE_COLORS"]
 
 def test_axis_LamSlotMag():
     """Axis convention for LamSlot with magnet"""
-    SIPMSM_001 = load(join(DATA_DIR, "Machine", "SIPMSM_001.json"))
-    SIPMSM_001.rotor.plot(is_show_fig=False)
+    SIPMSM_001 = load(join(DATA_DIR, "machine", "SIPMSM_001.json"))
+    SIPMSM_001.rotor.plot(is_show_fig=False, machine=SIPMSM_001)
     R1 = SIPMSM_001.rotor.Rext * 1.1
     R2 = SIPMSM_001.rotor.Rext * 1.2
     R3 = SIPMSM_001.rotor.Rext * 1.4
@@ -43,14 +43,14 @@ def test_axis_LamSlotMag():
     # axes.text(Zly.real, Zly.imag, "Y axis")
 
     # D axis
-    D_axis = SIPMSM_001.rotor.comp_angle_d_axis()
+    D_axis = SIPMSM_001.rotor.comp_angle_d_axis(machine=SIPMSM_001)
     Zd = R1 * exp(1j * D_axis)
     plt.arrow(0, 0, Zd.real, Zd.imag, color=CURVE_COLORS[1])
     Zld = R2 * exp(1j * D_axis)
     axes.text(Zld.real, Zld.imag, "D axis")
 
     # Q axis
-    Q_axis = SIPMSM_001.rotor.comp_angle_q_axis()
+    Q_axis = SIPMSM_001.rotor.comp_angle_q_axis(machine=SIPMSM_001)
     Zq = R1 * exp(1j * Q_axis)
     plt.arrow(0, 0, Zq.real, Zq.imag, color=CURVE_COLORS[1])
     Zlq = R2 * exp(1j * Q_axis)
@@ -70,8 +70,8 @@ def test_axis_LamSlotMag():
 
 def test_axis_LamHoleMag():
     """Axis convention for LamHole with magnet"""
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
-    Toyota_Prius.rotor.plot(is_show_fig=False)
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius.rotor.plot(is_show_fig=False, machine=Toyota_Prius)
     R1 = Toyota_Prius.rotor.Rext * 1.1
     R2 = Toyota_Prius.rotor.Rext * 1.2
     R3 = Toyota_Prius.rotor.Rext * 1.4
@@ -90,14 +90,14 @@ def test_axis_LamHoleMag():
     axes.text(Zly.real, Zly.imag, "Y axis")
 
     # D axis
-    D_axis = Toyota_Prius.rotor.comp_angle_d_axis()
+    D_axis = Toyota_Prius.rotor.comp_angle_d_axis(machine=Toyota_Prius)
     Zd = R1 * exp(1j * D_axis)
     plt.arrow(0, 0, Zd.real, Zd.imag, color=CURVE_COLORS[1])
     Zld = R2 * exp(1j * D_axis)
     axes.text(Zld.real, Zld.imag, "D axis")
 
     # Q axis
-    Q_axis = Toyota_Prius.rotor.comp_angle_q_axis()
+    Q_axis = Toyota_Prius.rotor.comp_angle_q_axis(machine=Toyota_Prius)
     Zq = R1 * exp(1j * Q_axis)
     plt.arrow(0, 0, Zq.real, Zq.imag, color=CURVE_COLORS[1])
     Zlq = R2 * exp(1j * Q_axis)
@@ -117,8 +117,8 @@ def test_axis_LamHoleMag():
 
 def test_axis_LamHole():
     """Axis convention for LamHole"""
-    SynRM_001 = load(join(DATA_DIR, "Machine", "SynRM_001.json"))
-    SynRM_001.rotor.plot(is_show_fig=False)
+    SynRM_001 = load(join(DATA_DIR, "machine", "SynRM_001.json"))
+    SynRM_001.rotor.plot(is_show_fig=False, machine=SynRM_001)
     R1 = SynRM_001.rotor.Rext * 1.1
     R2 = SynRM_001.rotor.Rext * 1.2
     R3 = SynRM_001.rotor.Rext * 1.4
@@ -137,14 +137,14 @@ def test_axis_LamHole():
     axes.text(Zly.real, Zly.imag, "Y axis")
 
     # D axis
-    D_axis = SynRM_001.rotor.comp_angle_d_axis()
+    D_axis = SynRM_001.rotor.comp_angle_d_axis(machine=SynRM_001)
     Zd = R1 * exp(1j * D_axis)
     plt.arrow(0, 0, Zd.real, Zd.imag, color=CURVE_COLORS[1])
     Zld = R2 * exp(1j * D_axis)
     axes.text(Zld.real, Zld.imag, "D & X axis")
 
     # Q axis
-    Q_axis = SynRM_001.rotor.comp_angle_q_axis()
+    Q_axis = SynRM_001.rotor.comp_angle_q_axis(machine=SynRM_001)
     Zq = R1 * exp(1j * Q_axis)
     plt.arrow(0, 0, Zq.real, Zq.imag, color=CURVE_COLORS[1])
     Zlq = R2 * exp(1j * Q_axis)
@@ -170,8 +170,8 @@ def test_axis_LamHole():
 @pytest.mark.SingleOP
 def test_axis_LamWind():
     """Axis convention for LamWind"""
-    SCIM_001 = load(join(DATA_DIR, "Machine", "Railway_Traction.json"))
-    SCIM_001.stator.plot(is_show_fig=False)
+    SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
+    SCIM_001.stator.plot(is_show_fig=False, machine=SCIM_001)
     R1 = SCIM_001.stator.Rext * 1.1
     R2 = SCIM_001.stator.Rext * 1.2
     R3 = SCIM_001.stator.Rext * 1.4
@@ -190,7 +190,7 @@ def test_axis_LamWind():
     axes.text(Zly.real, Zly.imag, "Y axis")
 
     # D axis
-    D_axis = SCIM_001.stator.comp_angle_d_axis()
+    D_axis = SCIM_001.stator.comp_angle_d_axis(machine=SCIM_001)
     # assert D_axis == pytest.approx(1.6577, rel=0.01)
     Zd = R1 * exp(1j * D_axis)
     plt.arrow(0, 0, Zd.real, Zd.imag, color=CURVE_COLORS[1])
@@ -198,7 +198,7 @@ def test_axis_LamWind():
     axes.text(Zld.real - 0.1, Zld.imag, "D axis")
 
     # Q axis
-    Q_axis = SCIM_001.stator.comp_angle_q_axis()
+    Q_axis = SCIM_001.stator.comp_angle_q_axis(machine=SCIM_001)
     Zq = R1 * exp(1j * Q_axis)
     plt.arrow(0, 0, Zq.real, Zq.imag, color=CURVE_COLORS[1])
     Zlq = R2 * exp(1j * Q_axis)
@@ -213,11 +213,11 @@ def test_axis_LamWind():
     fig.savefig(join(save_path, "test_axis_LamWind.png"))
 
     SCIM_001.stator.plot_mmf_unit(
-        save_path=join(save_path, "test_axis_LamWind_mmf.png")
+        save_path=join(save_path, "test_axis_LamWind_mmf.png"), machine=SCIM_001
     )
 
     # Plot maximum of the fundamental of the mmf
-    MMF = SCIM_001.stator.comp_mmf_unit(Na=600, Nt=1)[0]
+    MMF = SCIM_001.stator.comp_mmf_unit(Na=600, Nt=1, machine=SCIM_001)[0]
     p = SCIM_001.stator.get_pole_pair_number()
     results = MMF.get_along("angle")
     angle_rotor = results["angle"]
@@ -278,7 +278,7 @@ def test_axis_LamWind():
     simu.struct = None
 
     out = Output(simu=simu)
-    simu.run()
+    simu.run(output=out)
 
     plt.close("all")
     out.mag.B.plot_2D_Data("angle{rad}", is_show_fig=False, **dict_2D)

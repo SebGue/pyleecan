@@ -1,15 +1,40 @@
-    from typing import Any, Dict, Optional, Tuple
+"""Interface of pyleecan with FEMM (pv_plotter_pyleecan), written by the functions
+generator from the modules of Functions/Plot.Pyvista (PLAN.md Step 8).
+"""
 
-    from pyvista.plotting import BasePlotter, Plotter, themes
+from typing import Any, Dict, Optional, Tuple
 
-    from ....definitions import config_dict
+import numpy as np
+import pyvista as pv
+import pyvista.plotting  # noqa: F401 (loaded on demand)
 
-    FONT_FAMILY_PYVISTA = config_dict["PLOT"]["FONT_FAMILY_PYVISTA"]
+from pyleecan.definitions import config_dict
+
+FONT_FAMILY_PYVISTA = config_dict["PLOT"]["FONT_FAMILY_PYVISTA"]
 
 
+COLOR_MAP = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
+
+
+COLOR_MAP = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
+
+
+COLOR_MAP = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
+
+
+class pv_plotter_pyleecan:
+    """Plots of pyleecan with PyVista: the PyVista functions of pyleecan
+
+    Static methods for now (configure_plot creates the plotter): the object
+    gathers the functions, to be improved later (PLAN.md Step 8).
+    """
+
+    @staticmethod
     def configure_plot(
-        pv_plotter: Optional[BasePlotter], win_title: str, is_show_axes: bool = True
-    ) -> Tuple[BasePlotter, Dict[str, Any]]:
+        pv_plotter: Optional[pv.plotting.BasePlotter],
+        win_title: str,
+        is_show_axes: bool = True,
+    ) -> Tuple[pv.plotting.BasePlotter, Dict[str, Any]]:
         """Configure a pyvista plot. If the plotter doesn't exist, create one depending on available package: PyVista or PyVistaQt.
 
         Parameters
@@ -24,8 +49,10 @@
 
         if pv_plotter is None:
             # Instantiate pv_plotter
-            pv_plotter = Plotter(
-                notebook=False, title=win_title, theme=themes.DocumentTheme()
+            pv_plotter = pv.plotting.Plotter(
+                notebook=False,
+                title=win_title,
+                theme=pv.plotting.themes.DocumentTheme(),
             )
 
         # isometric view with z towards left
@@ -44,24 +71,16 @@
         )
 
         return pv_plotter, sargs
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-    from pyvista import UnstructuredGrid
-
-    from ....definitions import config_dict
-
-    COLOR_MAP = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
-
-
+    @staticmethod
     def plot_glyph_pv(
-        pv_plotter,
-        mesh_pv: UnstructuredGrid,
+        pv_plotter: Any,
+        mesh_pv: pv.UnstructuredGrid,
         vect_field: np.ndarray,
-        is_point_arrow,
-        factor=1,
-        phase=1,
-    ):
+        is_point_arrow: bool,
+        factor: float = 1,
+        phase: complex = 1,
+    ) -> None:
         """Plot a vector field as arrow (or glyph) using pyvista plotter.
 
         Parameters
@@ -114,24 +133,19 @@
                 arrows_plt = cell_centers.arrows
 
         pv_plotter.add_mesh(arrows_plt, color="red")
-    from numpy import real
 
-    from ....definitions import config_dict
-
-    COLOR_MAP = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
-
-
+    @staticmethod
     def plot_mesh_field(
-        pv_plotter,
-        sargs,
-        field_name,
-        clim=None,
-        mesh_pv=None,
-        field=None,
-        phase=1,
-        colormap=COLOR_MAP,
-    ):
-        mesh_pv[field_name] = real(field * phase)
+        pv_plotter: Any,
+        sargs: dict,
+        field_name: str,
+        clim: list | None = None,
+        mesh_pv: Any | None = None,
+        field: np.ndarray | None = None,
+        phase: complex = 1,
+        colormap: str = COLOR_MAP,
+    ) -> None:
+        mesh_pv[field_name] = np.real(field * phase)
         mesh_field = mesh_pv
 
         pv_plotter.add_mesh(
@@ -142,29 +156,19 @@
             clim=clim,
             scalar_bar_args=sargs,
         )
-    # -*- coding: utf-8 -*-
 
-    from numpy import abs as np_abs
-    from numpy import max as np_max
-    from numpy import min as np_min
-    from numpy import real
-
-    from ....definitions import config_dict
-
-    COLOR_MAP = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
-
-
+    @staticmethod
     def plot_surf_deflection(
-        pv_plotter,
-        sargs,
-        surf_pv,
-        vect_field,
-        field,
-        field_name,
-        clim=None,
-        factor=None,
-        phase=1,
-    ):
+        pv_plotter: Any,
+        sargs: dict,
+        surf_pv: Any,
+        vect_field: np.ndarray,
+        field: np.ndarray,
+        field_name: str,
+        clim: list | None = None,
+        factor: float | None = None,
+        phase: complex = 1,
+    ) -> None:
         """Plot a vector field as arrow (or glyph) using pyvista plotter.
 
         Parameters
@@ -194,25 +198,25 @@
 
         # Compute colorbar boundaries
         if clim is None:
-            clim = [np_min(real(field)), np_max(real(field))]
+            clim = [np.min(np.real(field)), np.max(np.real(field))]
             if (clim[1] - clim[0]) / clim[1] < 0.01:
                 clim[0] = -abs(clim[1])
                 clim[1] = abs(clim[1])
 
         # Compute deformation factor
         if factor is None:
-            factor = 0.2 * np_max(np_abs(surf_pv.bounds)) / np_max(np_abs(vect_field))
+            factor = 0.2 * np.max(np.abs(surf_pv.bounds)) / np.max(np.abs(vect_field))
 
         # Compute pyvista object
         # Add field to surf
-        surf_pv.point_data[field_name] = real(vect_field * phase) * factor
+        surf_pv.point_data[field_name] = np.real(vect_field * phase) * factor
         surf_pv.active_vectors_name = field_name
 
         # Warp by vectors
         surf_warp = surf_pv.warp_by_vector()
 
         # Add normal field amplitude for colormap
-        surf_warp[field_name] = real(field * phase)
+        surf_warp[field_name] = np.real(field * phase)
 
         # Plot mesh
         pv_plotter.add_mesh(
@@ -229,73 +233,3 @@
             clim=clim,
             scalar_bar_args=sargs,
         )
-from typing import Tuple
-
-import matplotlib as mpl
-import matplotlib.pyplot as plt
-from numpy import abs as np_abs
-from numpy import hstack
-from numpy import max as np_max
-from numpy import ndarray, real, zeros
-from pyvista import PolyData, UnstructuredGrid
-
-from ....Classes.MeshSolution import MeshSolution
-
-
-def get_arrows_plt(
-    mesh_pv: UnstructuredGrid,
-    field: ndarray,
-    meshsol: MeshSolution,
-    factor: float,
-    is_point_arrow: bool,
-    phase: complex = 1 + 0j,
-) -> Tuple[PolyData, float]:
-    """Create a pyvista arrow plot
-
-    Parameters
-    ----------
-    mesh_pv : UnstructuredGrid
-        a pyvista mesh object
-    field : ndarray
-        a vector field to plot as glyph
-    meshsol : MeshSolution
-        a MeshSolution object
-    factor : float
-        an amplitude factor for the glyph plot
-    is_point_arrow : bool
-        True to plot arrows on the nodes
-    phase : complex
-        a phase shift to apply on the plot
-
-    Returns
-    -------
-    arrows_plt : PolyData
-        a pyvista object to plot glyph
-    factor : float
-        an amplitude factor for the plot glyph
-    """
-
-    vect_field = real(field * phase)
-
-    # Compute default factor if needed
-    if factor is None:
-        factor = 0.2 * np_max(np_abs(mesh_pv.bounds)) / np_max(np_abs(vect_field))
-
-    # Add third dimension if needed
-    solution = meshsol.get_solution()
-    if solution.dimension == 2:
-        vect_field = hstack((vect_field, zeros((vect_field.shape[0], 1))))
-
-    # Add field to mesh
-    if is_point_arrow:
-        mesh_pv.vectors = vect_field * factor
-        arrows_plt = mesh_pv.arrows
-    else:
-        mesh_pv["field"] = vect_field
-        mesh_cell = mesh_pv.point_data_to_cell_data()
-        surf = mesh_cell.extract_geometry()
-        centers2 = surf.cell_centers()
-        centers2.vectors = surf["field"] * factor
-        arrows_plt = centers2.arrows
-
-    return arrows_plt, factor

@@ -1,8 +1,53 @@
-    # -*- coding: utf-8 -*-
-    import numpy as np
+# Experimental pydantic model generated from Generator/ClassesRef/Mesh/SolutionMat.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
+
+import numpy as np
+
+from pyleecan._core.logger_context import get_logger
+from pyleecan._core.pyleecan_model import NDArray
+from pyleecan.mesh.solution import Solution
+
+if TYPE_CHECKING:
+    from pyleecan.mesh.solution_mat import SolutionMat
 
 
-    def get_axes_list(self, *args):
+class SolutionMat(Solution):
+    """Define a Solution with ndarray object.
+
+    Attributes
+    ----------
+    field : ndarray or None
+        Matrix/Vector of the numerical values of the solutions.
+        Default: None
+    indice : ndarray or None
+        Indices of loaded elements. Set to None if all elements are loaded
+        Default: None
+    axis_name : list or None
+        List of axis names (e.g. "time", "direction")
+        Default: None
+    axis_size : list or None
+        List of axis sizes
+        Default: None
+    """
+
+    field: NDArray | None = None
+    """Matrix/Vector of the numerical values of the solutions."""
+    indice: NDArray | None = None
+    """Indices of loaded elements. Set to None if all elements are loaded"""
+    axis_name: list[Any] | None = None
+    """List of axis names (e.g. "time", "direction")"""
+    axis_size: list[Any] | None = None
+    """List of axis sizes"""
+
+    _package: ClassVar[str] = "Mesh"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Mesh.SolutionMat.get_axes_list
+    def get_axes_list(self, *args) -> tuple[list | None, list | None]:
         """Get the value of variables stored in Solution.
 
         Parameters
@@ -28,11 +73,11 @@
             axis_size = None
 
         return axis_name, axis_size
-    # -*- coding: utf-8 -*-
-    import numpy as np
 
-
-    def get_field(self, *args, is_squeeze=False, node=None, is_rthetaz=False):
+    # Inlined from Methods.Mesh.SolutionMat.get_field
+    def get_field(
+        self, *args, is_squeeze: bool = False, node=None, is_rthetaz: bool = False
+    ) -> np.ndarray:
         """Get the value of variables stored in Solution.
 
         Parameters
@@ -51,7 +96,7 @@
 
         """
         if args is None:
-            args = dict()
+            args = {}
         else:
             if len(args) == 1 and type(args[0]) == tuple:
                 args = args[0]
@@ -76,7 +121,10 @@
                                 if ":" in ind_str:
                                     elems2 = ind_str.split(":")
                                     indices = [
-                                        i for i in range(int(elems2[0]), int(elems2[1]) + 1)
+                                        i
+                                        for i in range(
+                                            int(elems2[0]), int(elems2[1]) + 1
+                                        )
                                     ]
                                 # List of indices
                                 elif "," in ind_str:
@@ -95,11 +143,9 @@
             field_new = np.squeeze(field_new)
 
         return field_new
-    # -*- coding: utf-8 -*-
-    from numpy import take, where, array
 
-
-    def get_solution(self, indice=None):
+    # Inlined from Methods.Mesh.SolutionMat.get_solution
+    def get_solution(self, indice=None) -> SolutionMat:
         """Return a copy of the solution with the option to only include specified indices.
 
         Parameters
@@ -115,7 +161,7 @@
             solution
 
         """
-        logger = self.get_logger()
+        logger = get_logger(self)
 
         field_sol = self.get_field()
         axis_name, axis_size = self.get_axes_list()
@@ -141,11 +187,11 @@
         new_indice = [ii for ii in indice if ii in s_indice]
 
         # get array index of new_indice
-        array_indice = [where(array(s_indice) == ii)[0][0] for ii in new_indice]
+        array_indice = [np.where(np.array(s_indice) == ii)[0][0] for ii in new_indice]
 
         # setup requested solution
         axis_size[Iindice] = len(new_indice)
-        new_field_sol = take(field_sol, array_indice, axis=Iindice)
+        new_field_sol = np.take(field_sol, array_indice, axis=Iindice)
 
         solution = type(self)(
             label=self.label,

@@ -4,17 +4,17 @@ from os.path import join
 import matplotlib.pyplot as plt
 from numpy import array, pi, zeros
 
-from pyleecan.Classes.Frame import Frame
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.MachineDFIM import MachineDFIM
-from pyleecan.Classes.Shaft import Shaft
-from pyleecan.Classes.VentilationCirc import VentilationCirc
-from pyleecan.Classes.WindingUD import WindingUD
-from pyleecan.Classes.MatMagnetics import MatMagnetics
-from pyleecan.Classes.SlotW29 import SlotW29
+from pyleecan.machine.frame import Frame
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_dfim import MachineDFIM
+from pyleecan.machine.shaft import Shaft
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.machine.winding_ud import WindingUD
+from pyleecan.material.mat_magnetics import MatMagnetics
+from pyleecan.slot.slot_w29 import SlotW29
 
-from Tests import save_plot_path as save_path
-from Tests.Plot.LamWind import wind_mat
+from tests._test_paths import save_plot_path as save_path
+from tests.plot.lam_wind import wind_mat
 
 import pytest
 
@@ -62,24 +62,24 @@ class Test_Slot_29_plot(object):
         # rotor+stator+ 2 for frame + 1 for Shaft
         assert len(fig.axes[0].patches) == 61
 
-        test_obj.rotor.plot(is_show_fig=False)
+        test_obj.rotor.plot(is_show_fig=False, machine=test_obj)
         fig = plt.gcf()
         fig.savefig(join(save_path, "test_Lam_Wind_s29_2-Rotor.png"))
         # 2 for lam, 4*6 for wind + 6 vent
         assert len(fig.axes[0].patches) == 32
 
-        test_obj.stator.plot(is_show_fig=False)
+        test_obj.stator.plot(is_show_fig=False, machine=test_obj)
         fig = plt.gcf()
         fig.savefig(join(save_path, "test_Lam_Wind_s29_3-Stator.png"))
         # 2 for lam, 4*6 for wind
         assert len(fig.axes[0].patches) == 26
 
-        tooth = test_obj.rotor.slot.get_surface_tooth()
+        tooth = test_obj.rotor.slot.get_surface_tooth(lam=test_obj.rotor)
         tooth.plot(color="r", is_show_fig=False)
         fig = plt.gcf()
         fig.savefig(join(save_path, "test_Lam_Wind_s29_Tooth_in.png"))
 
-        tooth = test_obj.stator.slot.get_surface_tooth()
+        tooth = test_obj.stator.slot.get_surface_tooth(lam=test_obj.stator)
         tooth.plot(color="r", is_show_fig=False)
         fig = plt.gcf()
         fig.savefig(join(save_path, "test_Lam_Wind_s29_Tooth_out.png"))

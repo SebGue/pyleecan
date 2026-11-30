@@ -1,15 +1,11 @@
-# -*- coding: utf-8 -*-
-
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from ......Classes.CondType11 import CondType11
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.SWindCond.PCondType11.Gen_PCondType11 import (
-    Gen_PCondType11,
-)
-from ......GUI.Resources import pixmap_dict
+from pyleecan.machine.cond_type11 import CondType11
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.gen_p_cond_type11 import Gen_PCondType11
+from pyleecan.gui.resources import pixmap_dict
 
 
 class PCondType11(Gen_PCondType11, QWidget):
@@ -21,7 +17,7 @@ class PCondType11(Gen_PCondType11, QWidget):
     cond_type = CondType11
     cond_name = "Form wound"
 
-    def __init__(self, lamination=None, material_dict=None):
+    def __init__(self, lamination=None, material_dict=None, machine=None):
         """Initialize the widget according to lamination
 
         Parameters
@@ -30,6 +26,10 @@ class PCondType11(Gen_PCondType11, QWidget):
             A PCondType11 widget
         lamination : Lamination
             current lamination to edit
+        material_dict: dict
+            Materials dictionary (library + machine)
+        machine : Machine
+            Machine holding the lamination (for the material library)
         """
 
         # Build the interface according to the .ui file
@@ -37,6 +37,7 @@ class PCondType11(Gen_PCondType11, QWidget):
         self.setupUi(self)
 
         self.material_dict = material_dict
+        self.machine = machine
 
         self.w_mat_0.setText("Conductor material")
         self.w_mat_0.def_mat = "Copper1"
@@ -100,8 +101,8 @@ class PCondType11(Gen_PCondType11, QWidget):
         self.update_ins_layout()
 
         # Set conductor and insulator material
-        self.w_mat_0.update(self.lam.winding.conductor, "cond_mat", self.material_dict)
-        self.w_mat_1.update(self.lam.winding.conductor, "ins_mat", self.material_dict)
+        self.w_mat_0.update(self.lam.winding.conductor, "cond_mat", self.material_dict, machine=self.machine)
+        self.w_mat_1.update(self.lam.winding.conductor, "ins_mat", self.material_dict, machine=self.machine)
 
         # Display the conductor main output
         self.w_out.comp_output()

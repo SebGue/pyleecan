@@ -117,24 +117,24 @@
   <customwidget>
    <class>WVentOut</class>
    <extends>QWidget</extends>
-   <header>......GUI.Dialog.DMachineSetup.DAVDuct.WVentOut.WVentOut.h</header>
+   <header>pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent_out.w_vent_out</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>SpinBox</class>
    <extends>QSpinBox</extends>
-   <header>......GUI/Tools/SpinBox.h</header>
+   <header>pyleecan.gui.tools.spin_box</header>
   </customwidget>
   <customwidget>
    <class>WPathSelectorV</class>
    <extends>QWidget</extends>
-   <header>......GUI.Tools.WPathSelector.WPathSelectorV</header>
+   <header>pyleecan.gui.tools.w_path_selector.w_path_selector_v</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>MPLCanvas</class>
    <extends>QWidget</extends>
-   <header>......GUI.Tools.MPLCanvas</header>
+   <header>pyleecan.gui.tools.mpl_canvas</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

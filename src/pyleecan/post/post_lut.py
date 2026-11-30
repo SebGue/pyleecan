@@ -1,7 +1,42 @@
-    from os.path import join
+# Experimental pydantic model generated from Generator/ClassesRef/Post/PostLUT.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+import os
+from typing import TYPE_CHECKING, ClassVar
+
+from pyleecan._core.errors import FieldMissingError
+from pyleecan._core.logger_context import get_logger
+from pyleecan.post.post_method import PostMethod
+
+if TYPE_CHECKING:
+    from pyleecan.output.lut import LUT
 
 
-    def run(self, LUT):
+class PostLUT(PostMethod):
+    """Class to generate a LUT after the corresponding simulation
+
+    Attributes
+    ----------
+    is_save_LUT : bool
+        True to save LUT in PostLUT
+        Default: True
+    file_name : str
+        File name of the file created if is_save_LUT is True
+        Default: "LUT"
+    """
+
+    is_save_LUT: bool = True
+    """True to save LUT in PostLUT"""
+    file_name: str = "LUT"
+    """File name of the file created if is_save_LUT is True"""
+
+    _package: ClassVar[str] = "Post"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Post.PostLUT.run
+    def run(self, LUT: LUT) -> None:
         """PostProcessing to clean a LUT from un-necessary output
         after the corresponding simulation
 
@@ -13,6 +48,10 @@
             LUT object coming from LUT calculation workflow to cleanup
         """
 
+        if LUT.simu is None or LUT.simu.var_simu is None:
+            raise FieldMissingError(
+                "LUT.simu.var_simu is None: the LUT has no multi-simulation"
+            )
         assert LUT.simu.var_simu.is_keep_all_output is True
 
         # Clean all reference Output (only use output_list)
@@ -32,6 +71,6 @@
 
         # Save/Store LUT object
         if self.is_save_LUT:
-            save_path = join(LUT.get_path_result(), self.file_name)
-            self.get_logger().info("Saving LUT at: " + save_path)
+            save_path = os.path.join(LUT.get_path_result(), self.file_name)
+            get_logger(self).info("Saving LUT at: " + save_path)
             LUT.save(save_path=save_path)

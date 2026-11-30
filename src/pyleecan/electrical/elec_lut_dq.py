@@ -1,81 +1,187 @@
-    from numpy import meshgrid, linspace, zeros, array
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/ElecLUTdq.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Classes.LUTdq import LUTdq
-    from ....Classes.OPMatrix import OPMatrix
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import InputError
+from pyleecan._core.logger_context import get_logger
+from pyleecan._core.parents import container_or_parent
+from pyleecan.electrical.eec_pmsm import EEC_PMSM
+from pyleecan.electrical.electrical import Electrical
+from pyleecan.output.lut_dq import LUTdq
+from pyleecan.output.out_loss import OutLoss
+from pyleecan.output.out_loss_model import OutLossModel
+from pyleecan.simulation.simulation import Simulation
+
+if TYPE_CHECKING:
+    from pyleecan.output.lut_dq import LUTdq
+    from pyleecan.output.output import Output
+    from pyleecan.simulation.simulation import Simulation
 
 
-    def comp_LUTdq(self):
+class ElecLUTdq(Electrical):
+    """Electric module object for electrical equivalent circuit simulation
+
+    Attributes
+    ----------
+    n_interp : int
+        Number of id values used for interpolation
+        Default: 10; Minimum: 1
+    Id_min : float or None
+        Minimum Id for LUT calculation
+        Unit: Arms; Default: None
+    Id_max : float or None
+        Maximum Id for LUT calculation
+        Unit: Arms; Default: None
+    Iq_min : float or None
+        Minimum Iq for LUT calculation
+        Unit: Arms; Default: None
+    Iq_max : float or None
+        Maximum Iq for LUT calculation
+        Unit: Arms; Default: None
+    n_Id : int
+        Number of Id for LUT calculation
+        Default: 1
+    n_Iq : int
+        Number of Iq for LUT calculation
+        Default: 1
+    LUT_simu : Simulation or None
+        Simulation object to run for LUT calculation
+        Default: None
+    is_grid_dq : bool
+        True to build a n_Id*n_Iq grid, otherwise calculate n_Id+n_Iq simulations and extrapolate to the dq plane
+        Default: True
+    Urms_max : float or None
+        Maximum rms phase voltage
+        Unit: Vrms; Default: None; Minimum: 0
+    Jrms_max : float or None
+        Maximum rms current density in slot
+        Unit: A/m2; Default: None; Minimum: 0
+    Irms_max : float or None
+        Maximum rms phase current
+        Unit: A; Default: None; Minimum: 0
+    load_rate : float
+        Load rate between 0 (no-load) and 1 (full-load) for MTPA calculation
+        Default: 1; Minimum: 0; Maximum: 1
+    """
+
+    n_interp: int = Field(default=10, ge=1)
+    """Number of id values used for interpolation"""
+    Id_min: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """Minimum Id for LUT calculation"""
+    Id_max: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """Maximum Id for LUT calculation"""
+    Iq_min: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """Minimum Iq for LUT calculation"""
+    Iq_max: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """Maximum Iq for LUT calculation"""
+    n_Id: int = 1
+    """Number of Id for LUT calculation"""
+    n_Iq: int = 1
+    """Number of Iq for LUT calculation"""
+    LUT_simu: Simulation | None = None
+    """Simulation object to run for LUT calculation"""
+    is_grid_dq: bool = True
+    """True to build a n_Id*n_Iq grid, otherwise calculate n_Id+n_Iq simulations and extrapolate to the dq plane"""
+    Urms_max: float | None = Field(
+        default=None, ge=0, json_schema_extra={"unit": "Vrms"}
+    )
+    """Maximum rms phase voltage"""
+    Jrms_max: float | None = Field(
+        default=None, ge=0, json_schema_extra={"unit": "A/m2"}
+    )
+    """Maximum rms current density in slot"""
+    Irms_max: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "A"})
+    """Maximum rms phase current"""
+    load_rate: float = Field(default=1, ge=0, le=1)
+    """Load rate between 0 (no-load) and 1 (full-load) for MTPA calculation"""
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.ElecLUTdq.comp_LUTdq
+    def comp_LUTdq(self, simu: Simulation | None = None) -> LUTdq:
         """Compute Look up table function of Id / Iq
 
         Parameters
         ----------
         self : ElecLUTdq
             a ElecLUTdq object
+        simu : Simulation, optional
+            Simulation holding the model (default: the parent)
 
         Returns
         ----------
         LUT : LUTdq
             Calculated look-up table
         """
+        simu = container_or_parent(self, simu, "simu")
 
         if self.LUT_simu is None:
             raise Exception("Cannot calculate LUTdq if self.LUT_simu is None")
         else:
             simu = self.LUT_simu.copy()
 
-        N0 = self.parent.input.OP.N0
+        N0 = simu.input.OP.N0
 
         if self.is_grid_dq:
             N_OP = self.n_Id * self.n_Iq
-            Id, Iq = meshgrid(
-                linspace(self.Id_min, self.Id_max, self.n_Id),
-                linspace(self.Iq_min, self.Iq_max, self.n_Iq),
+            Id, Iq = np.meshgrid(
+                np.linspace(self.Id_min, self.Id_max, self.n_Id),
+                np.linspace(self.Iq_min, self.Iq_max, self.n_Iq),
             )
         else:
-            Id0 = linspace(self.Id_min, self.Id_max, self.n_Id)
-            Iq0 = linspace(self.Iq_min, self.Iq_max, self.n_Iq)
+            Id0 = np.linspace(self.Id_min, self.Id_max, self.n_Id)
+            Iq0 = np.linspace(self.Iq_min, self.Iq_max, self.n_Iq)
             if 0 in Id0 and 0 in Iq0:
-                Iq0 = array([val for val in Iq0 if val != 0])
+                Iq0 = np.array([val for val in Iq0 if val != 0])
             N_OP = self.n_Id + Iq0.size
-            Id = zeros(N_OP)
-            Iq = zeros(N_OP)
+            Id = np.zeros(N_OP)
+            Iq = np.zeros(N_OP)
             Id[: self.n_Id] = Id0
             Iq[self.n_Id :] = Iq0
 
-        OP_matrix = zeros((N_OP, 3))
+        OP_matrix = np.zeros((N_OP, 3))
         OP_matrix[:, 0] = N0
         OP_matrix[:, 1] = Id.ravel()
         OP_matrix[:, 2] = Iq.ravel()
 
-        simu.machine = self.parent.machine
+        simu.machine = simu.machine
         simu.var_simu.set_OP_array(
-            OP_matrix, "N0", "Id", "Iq", is_update_input=True, input_index=0
+            OP_matrix, "N0", "Id", "Iq", is_update_input=True, input_index=0, simu=simu
         )
 
         LUT = LUTdq(simu=simu)
 
-        LUT.simu.run()
+        LUT.simu.run(output=LUT)
 
         return LUT
-    import numpy as np
 
-    from ....Classes.EEC_PMSM import EEC_PMSM
-    from ....Classes.OutLoss import OutLoss
+    # Inlined from Methods.Simulation.ElecLUTdq.run
+    def run(self, output: Output | None = None) -> None:
+        """Run the ElecLUTdq module
 
-    from ....Methods.Simulation.Input import InputError
-
-
-    def run(self):
-        """Run the ElecLUTdq module"""
-        if self.parent is None:
-            raise InputError("The Electrical object must be in a Simulation object to run")
-        if self.parent.parent is None:
+        Parameters
+        ----------
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
+        """
+        output = container_or_parent(self, output, "output", depth=2)
+        if output is None and container_or_parent(self, None, "simu") is None:
+            raise InputError(
+                "The Electrical object must be in a Simulation object to run"
+            )
+        if output is None:
             raise InputError("The Simulation object must be in an Output object to run")
 
-        self.get_logger().info("Starting Electrical module")
+        get_logger(self).info("Starting Electrical module")
 
         # Get output, machine and OP
-        output = self.parent.parent
 
         machine = output.simu.machine
         OP = output.elec.OP
@@ -87,7 +193,10 @@
         if self.type_skin_effect > 0:
             # Calculate skin effect coefficient
             kr_skin = machine.stator.winding.conductor.comp_skin_effect_resistance(
-                T_op=self.Tsta, freq=OP.get_felec()
+                T_op=self.Tsta,
+                freq=OP.get_felec(),
+                winding=machine.stator.winding,
+                lam=machine.stator,
             )
             Rs *= kr_skin
         else:
@@ -191,15 +300,22 @@
         if "Pstator" in out_dict:
             # Store losses
             output.loss = OutLoss(
-                Pjoule=out_dict["Pjoule"],
-                Pstator=out_dict["Pstator"],
-                Pmagnet=out_dict["Pmagnet"],
-                Protor=out_dict["Protor"],
-                Pprox=out_dict["Pprox"],
+                loss_dict={
+                    name: OutLossModel(
+                        name=name, scalar_value=out_dict[key], coeff_dict=None
+                    )
+                    for name, key in [
+                        ("joule", "Pjoule"),
+                        ("stator core", "Pstator"),
+                        ("magnets", "Pmagnet"),
+                        ("rotor core", "Protor"),
+                        ("proximity", "Pprox"),
+                    ]
+                }
             )
 
         # Calculate slot current density
-        output.elec.get_Jrms()
+        output.elec.get_Jrms(output=output)
 
         # Calculate linear current density along airgap
         Irms = np.sqrt(output.elec.OP.Id_ref**2 + output.elec.OP.Iq_ref**2)
@@ -215,10 +331,15 @@
             # Store torque ripple
             output.mag.Tem_rip_pp = out_dict["Tem_rip_pp"]
             output.mag.Tem_rip_norm = out_dict["Tem_rip_norm"]
-    import numpy as np
 
-
-    def solve_MTPA(self, LUT, Rs):
+    # Inlined from Methods.Simulation.ElecLUTdq.solve_MTPA
+    def solve_MTPA(
+        self,
+        LUT: LUTdq,
+        Rs: float,
+        simu: Simulation | None = None,
+        output: Output | None = None,
+    ) -> dict:
         """Solve EEC using Maximum Torque Per Ampere strategy with respect to voltage and current constraints
 
         Parameters
@@ -229,6 +350,10 @@
             Calculated look-up table
         Rs: float
             Stator phase resistance [Ohm]
+        simu : Simulation, optional
+            Simulation holding the model (default: the parent)
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
 
         Returns
         ----------
@@ -236,9 +361,9 @@
             Dict containing all output quantities
 
         """
+        output = container_or_parent(self, output, "output", depth=2)
 
         # Get output, machine and OP
-        output = self.parent.parent
 
         machine = output.simu.machine
         OP = output.elec.OP
@@ -380,12 +505,12 @@
 
         # Launch warnings
         if Umax_interp[i0][imin] > Urms_max:
-            self.get_logger().warning("Voltage constraint cannot be reached")
+            get_logger(self).warning("Voltage constraint cannot be reached")
 
         if Imax_interp[i0][imin] > Irms_max:
-            self.get_logger().warning("Current constraint cannot be reached")
+            get_logger(self).warning("Current constraint cannot be reached")
 
-        out_dict = dict()
+        out_dict = {}
 
         # Calculate efficiency
         out_dict["P_in"] = P_in[i0][imin]
@@ -429,10 +554,15 @@
                 out_dict["Tem_rip_norm"] = np.abs(Tem_rip_pp / out_dict["Tem_av"])
 
         return out_dict
-    import numpy as np
 
-
-    def solve_power(self, LUT, Rs):
+    # Inlined from Methods.Simulation.ElecLUTdq.solve_power
+    def solve_power(
+        self,
+        LUT: LUTdq,
+        Rs: float,
+        simu: Simulation | None = None,
+        output: Output | None = None,
+    ) -> dict:
         """Solve EEC to achieve given input / output power with respect to voltage and current constraints
 
         Parameters
@@ -443,6 +573,10 @@
             Calculated look-up table
         Rs: float
             Stator phase resistance [Ohm]
+        simu : Simulation, optional
+            Simulation holding the model (default: the parent)
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
 
         Returns
         ----------
@@ -450,9 +584,9 @@
             Dict containing all output quantities
 
         """
+        output = container_or_parent(self, output, "output", depth=2)
 
         # Get output, machine and OP
-        output = self.parent.parent
 
         machine = output.simu.machine
         OP = output.elec.OP
@@ -648,22 +782,22 @@
 
         # Launch warnings
         if OP.Pem_av_in is None and P_out[i0][imin] < OP.Pem_av_ref:
-            self.get_logger().warning(
+            get_logger(self).warning(
                 "Output power cannot be reached within current and voltage constraints, taking maximum feasible power"
             )
 
         elif OP.Pem_av_in is not None and P_in[i0][imin] < OP.Pem_av_in:
-            self.get_logger().warning(
+            get_logger(self).warning(
                 "Input power cannot be reached within current and voltage constraints, taking maximum feasible power"
             )
 
         if Umax_interp[i0][imin] > Urms_max:
-            self.get_logger().warning("Voltage constraint cannot be reached")
+            get_logger(self).warning("Voltage constraint cannot be reached")
 
         if Imax_interp[i0][imin] > Irms_max:
-            self.get_logger().warning("Current constraint cannot be reached")
+            get_logger(self).warning("Current constraint cannot be reached")
 
-        out_dict = dict()
+        out_dict = {}
         out_dict["P_in"] = P_in[i0][imin]
         out_dict["P_out"] = P_out[i0][imin]
         out_dict["efficiency"] = out_dict["P_out"] / out_dict["P_in"]

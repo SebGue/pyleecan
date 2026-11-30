@@ -1,20 +1,16 @@
-# -*- coding: utf-8 -*-
-
 from logging import getLogger
 
 from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from .....Classes.BoreFlower import BoreFlower
-from .....Functions.GUI.log_error import log_error
-from .....Functions.Plot.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI.Dialog.DMachineSetup.DBore.PBoreFlower.PBoreFlower import PBoreFlower
-from .....GUI.Dialog.DMachineSetup.DBore.PBoreSinePole.PBoreSinePole import (
-    PBoreSinePole,
-)
-from .....GUI.Dialog.DMachineSetup.DBore.Ui_DBore import Ui_DBore
-from .....loggers import GUI_LOG_NAME
+from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.gui.tools.log_error import log_error
+from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower import PBoreFlower
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole import PBoreSinePole
+from pyleecan.gui.dialog.d_machine_setup.d_bore.ui_d_bore import Ui_DBore
+from pyleecan.loggers import GUI_LOG_NAME
 
 # List to convert index of combobox to bore type
 WIDGET_LIST = [
@@ -157,7 +153,8 @@ class DBore(Ui_DBore, QDialog):
         """
 
         # Regenerate the pages with the new values
-        self.w_bore.setParent(None)
+        self.w_bore.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_bore.deleteLater()
         self.w_bore = WIDGET_LIST[self.c_bore_type.currentIndex()](self.lam)
         self.w_bore.saveNeeded.connect(self.emit_save)
         # Refresh the GUI

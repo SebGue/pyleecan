@@ -1,10 +1,9 @@
-# -*- coding: utf-8 -*-
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QMenu, QInputDialog
 
-from ....Functions.Load.import_class import import_class
-from ....Functions.load import load
+from pyleecan._core.class_lookup import import_class
+from pyleecan._core.io.load import load
 
-from ..ClassTreeWidget import ClassTreeWidget
+from pyleecan.gui.tools.class_tree_widget import ClassTreeWidget
 
 FILE_TYPES = "Json (*.json);;HDF5 (*.h5)"
 
@@ -103,7 +102,7 @@ class TreeEditContextMenu(QMenu):
         dialog = ClassTreeWidget(keys)
         if dialog.exec():
             cls_name = dialog.getSelectedClass()
-            new_obj = import_class("pyleecan.Classes", cls_name, "")()
+            new_obj = import_class(cls_name, "")()
             return new_obj
 
     def newObject(self):

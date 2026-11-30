@@ -1,11 +1,68 @@
-    from numpy import multiply, newaxis, power, repeat, where
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/Force.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Classes.Data1D import Data1D
-    from ....Classes.DataFreq import DataFreq
-    from ....Classes.VectorField import VectorField
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+
+from pyleecan._core.errors import FieldMissingError, InputError
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.logger_context import get_logger
+from pyleecan._core.parents import container_or_parent
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_freq import DataFreq
+from pyleecan.scidatatool.vector_field import VectorField
+
+if TYPE_CHECKING:
+    from pyleecan.output.output import Output
+    from pyleecan.scidatatool.data import Data
 
 
-    def comp_AGSF_transfer(self, output, rnoise=None):
+class Force(LegacyModel):
+    """Forces module abstract object
+
+    Attributes
+    ----------
+    is_periodicity_t : bool or None
+        True to compute only on one time periodicity (use periodicities defined in axes_dict[time]). If None, automatically calculated based on Magnetics periodicities.
+        Default: None
+    is_periodicity_a : bool or None
+        True to compute only on one angle periodicity (use periodicities defined in axes_dict[angle]). If None, automatically calculated based on Magnetics periodicities.
+        Default: None
+    is_agsf_transfer : bool
+        True to compute the AGSF transfer from air-gap to stator bore radius.
+        Default: False
+    max_wavenumber_transfer : int or None
+        Maximum value to apply agsf transfer (to be used with FEA to avoid numerical noise amplification)
+        Default: None
+    Rsbo_enforced_transfer : float or None
+        To enforce the value of the radius for AGSF transfer
+        Default: None
+    logger_name : str
+        Name of the logger to use
+        Default: "Pyleecan.Force"
+    """
+
+    is_periodicity_t: bool | None = None
+    """True to compute only on one time periodicity (use periodicities defined in axes_dict[time]). If None, automatically calculated based on Magnetics periodicities."""
+    is_periodicity_a: bool | None = None
+    """True to compute only on one angle periodicity (use periodicities defined in axes_dict[angle]). If None, automatically calculated based on Magnetics periodicities."""
+    is_agsf_transfer: bool = False
+    """True to compute the AGSF transfer from air-gap to stator bore radius."""
+    max_wavenumber_transfer: int | None = None
+    """Maximum value to apply agsf transfer (to be used with FEA to avoid numerical noise amplification)"""
+    Rsbo_enforced_transfer: float | None = None
+    """To enforce the value of the radius for AGSF transfer"""
+    logger_name: str = "Pyleecan.Force"
+    """Name of the logger to use"""
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.Force.comp_AGSF_transfer
+    def comp_AGSF_transfer(self, output: Output, rnoise=None) -> None:
         """Method to compute Air-Gap Surface Force transfer from middle air-gap
         radius to stator bore radius.
 
@@ -33,6 +90,14 @@
             Rsbo = self.Rsbo_enforced_transfer
 
         AGSF = output.force.AGSF
+        if AGSF is None:
+            raise FieldMissingError(
+                "OutForce.AGSF is None: the air-gap surface force is not computed"
+            )
+        if Rag is None:
+            raise FieldMissingError(
+                "OutForce.Rag is None: the air-gap radius of the force is not set"
+            )
 
         arg_list = ["freqs", "wavenumber"]
         result_freq = AGSF.get_rphiz_along(*arg_list)
@@ -45,27 +110,35 @@
         Ratio = Rag / Rsbo
 
         # Transfer coefficients Eq. (46)
-        Sn = (Ratio**2) * (power(Ratio, wavenumber) + power(Ratio, -wavenumber)) / 2
-        Cn = (Ratio**2) * (power(Ratio, wavenumber) - power(Ratio, -wavenumber)) / 2
+        Sn = (
+            (Ratio**2)
+            * (np.power(Ratio, wavenumber) + np.power(Ratio, -wavenumber))
+            / 2
+        )
+        Cn = (
+            (Ratio**2)
+            * (np.power(Ratio, wavenumber) - np.power(Ratio, -wavenumber))
+            / 2
+        )
 
         # Noise filtering (useful with magnetic FEA)
         if rnoise is not None:
-            Inoise = where(abs(wavenumber) > rnoise)[0]
+            Inoise = np.where(abs(wavenumber) > rnoise)[0]
             Sn[Inoise] = 1
             Cn[Inoise] = 0
 
-        XSn = repeat(Sn[..., newaxis], Nf, axis=1).transpose()
-        XCn = repeat(Cn[..., newaxis], Nf, axis=1).transpose()
+        XSn = np.repeat(Sn[..., np.newaxis], Nf, axis=1).transpose()
+        XCn = np.repeat(Cn[..., np.newaxis], Nf, axis=1).transpose()
 
         # Transfer law Eq. (45)
-        Prad_wr_TR = multiply(XSn, Prad_wr) + 1j * multiply(XCn, Ptan_wr)
-        Ptan_wr_TR = multiply(XSn, Ptan_wr) - 1j * multiply(XCn, Prad_wr)
+        Prad_wr_TR = np.multiply(XSn, Prad_wr) + 1j * np.multiply(XCn, Ptan_wr)
+        Ptan_wr_TR = np.multiply(XSn, Ptan_wr) - 1j * np.multiply(XCn, Prad_wr)
 
         # Save results as Data objects
         Datafreqs = Data1D(name="freqs", values=freqs)
         Datawavenumbers = Data1D(name="wavenumber", values=wavenumber)
 
-        axes_list = [Datafreqs, Datawavenumbers]
+        axes_list: list[Data] = [Datafreqs, Datawavenumbers]
 
         AGSF_TR = VectorField(
             name="Air gap Surface Force",
@@ -91,7 +164,9 @@
         # Replace original AGSF
         output.force.AGSF = AGSF_TR
         output.force.Rag = Rsbo
-    def comp_axes(self, output):
+
+    # Inlined from Methods.Simulation.Force.comp_axes
+    def comp_axes(self, output: Output) -> dict[str, Data]:
         """Compute the axes required in any Force module
 
         Parameters
@@ -119,6 +194,8 @@
             axes_dict_in=axes_dict_mag,
             is_periodicity_a=self.is_periodicity_a,
             is_periodicity_t=self.is_periodicity_t,
+            simu=output.simu,
+            output=output,
         )
 
         # Remove time anti-periodicity if any
@@ -136,7 +213,7 @@
             # Remove time periodicity in Force model
             self.is_periodicity_t = False
             Nt_tot = axes_dict["time"].get_length(is_oneperiod=False)
-            self.get_logger().warning(
+            get_logger(self).warning(
                 "In Force model, Nt_tot="
                 + str(Nt_tot)
                 + " is not divisible by the machine time periodicity ("
@@ -159,7 +236,7 @@
             # Remove time periodicity in Magnetic model
             self.is_periodicity_a = False
             Na_tot = axes_dict["angle"].get_length(is_oneperiod=False)
-            self.get_logger().warning(
+            get_logger(self).warning(
                 "In Force model, Na_tot="
                 + str(Na_tot)
                 + " is not divisible by the machine angular periodicity ("
@@ -168,23 +245,27 @@
             )
 
         return axes_dict
-    # -*- coding: utf-8 -*-
 
-    from ....Methods.Simulation.Input import InputError
+    # Inlined from Methods.Simulation.Force.run
+    def run(self, output: Output | None = None) -> None:
+        """Run the Force module
 
-
-    def run(self):
-        """Run the Force module"""
-        if self.parent is None:
+        Parameters
+        ----------
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
+        """
+        output = container_or_parent(self, output, "output", depth=2)
+        if output is None and container_or_parent(self, None, "simu") is None:
             raise InputError(
                 "ERROR: The Force object must be in a Simulation object to run"
             )
-        if self.parent.parent is None:
-            raise InputError("ERROR: The Force object must be in an Output object to run")
+        if output is None:
+            raise InputError(
+                "ERROR: The Force object must be in an Output object to run"
+            )
 
-        self.get_logger().info("Starting Force module")
-
-        output = self.parent.parent
+        get_logger(self).info("Starting Force module")
 
         # Compute and store time and angle axes from previous output
         # and returns additional axes in axes_dict

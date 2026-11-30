@@ -1,12 +1,10 @@
-# -*- coding: utf-8 -*-
-
 import PySide6.QtCore
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QWidget
 
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.SWPole.PWSlot63.Gen_PWSlot63 import Gen_PWSlot63
-from ......Methods.Slot.Slot import SlotCheckError
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot63.gen_pw_slot63 import Gen_PWSlot63
+from pyleecan._core.errors import SlotCheckError
 
 translate = PySide6.QtCore.QCoreApplication.translate
 
@@ -196,15 +194,15 @@ class PWSlot63(Gen_PWSlot63, QWidget):
         if self.check(self.lamination) is None:
             # Compute all the needed output as string
             w_surf = format(
-                gui_option.unit.get_m2(self.slot.comp_surface_active()), ".4g"
+                gui_option.unit.get_m2(self.slot.comp_surface_active(lam=self.lamination)), ".4g"
             )
-            tot_surf = format(gui_option.unit.get_m2(self.slot.comp_surface()), ".4g")
-            op_angle = "%.4g" % self.slot.comp_angle_opening()
+            tot_surf = format(gui_option.unit.get_m2(self.slot.comp_surface(lam=self.lamination)), ".4g")
+            op_angle = "%.4g" % self.slot.comp_angle_opening(lam=self.lamination)
             # tooth_width = format(
             #     gui_option.unit.get_m(self.slot.comp_tooth_widths()["WTooth_average"]),
             #     ".4g",
             # )
-            slot_height = format(gui_option.unit.get_m(self.slot.comp_height()), ".4g")
+            slot_height = format(gui_option.unit.get_m(self.slot.comp_height(lam=self.lamination)), ".4g")
             yoke_height = format(
                 gui_option.unit.get_m(self.lamination.comp_height_yoke()), ".4g"
             )
@@ -268,7 +266,7 @@ class PWSlot63(Gen_PWSlot63, QWidget):
 
         # Constraints
         try:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
         except SlotCheckError as error:
             return str(error)
 

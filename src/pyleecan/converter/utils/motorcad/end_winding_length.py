@@ -1,10 +1,21 @@
-def other_to_P(self, machine, other_dict, other_unit_dict):
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from pyleecan.converter.rule_complex import RuleComplex
+    from pyleecan.machine.machine import Machine
+
+
+def other_to_P(
+    rule: RuleComplex, machine: Machine, other_dict: dict, other_unit_dict: dict
+) -> Machine:
     """Converts the MLT motor-cad slot into pyleecan lewout
 
     Parameters
     ----------
-    self : ConvertMC
-        A ConvertMC object
+    rule : RuleComplex
+        The complex conversion rule
     machine : Machine
         A pyleecan machine
     other_dict : dict
@@ -17,14 +28,16 @@ def other_to_P(self, machine, other_dict, other_unit_dict):
     machine : Machine
         A pyleecan machine
     """
-    self.unit_type = "m"
+    rule.unit_type = "m"
     other_path_list = ["[Winding_Design]", "EWdg_MLT"]
-    MLT = self.get_other(other_dict, other_path_list, other_unit_dict)
+    MLT = rule.get_other(other_dict, other_path_list, other_unit_dict)
 
     if machine.stator.winding.end_winding is None:
         cp = 0
     else:
-        cp = machine.stator.winding.end_winding.comp_length()
+        cp = machine.stator.winding.end_winding.comp_length(
+            winding=machine.stator.winding, lam=machine.stator
+        )
 
     lewout = 1 / 2 * (MLT / 2 - machine.stator.comp_length()) - cp
 
@@ -32,13 +45,18 @@ def other_to_P(self, machine, other_dict, other_unit_dict):
     return machine
 
 
-def P_to_other(self, machine, other_dict, other_unit_dict=None):
+def P_to_other(
+    rule: RuleComplex,
+    machine: Machine,
+    other_dict: dict,
+    other_unit_dict: dict | None = None,
+) -> dict:
     """conversion obj machine in dict
 
     Parameters
     ----------
-    self : ConvertMC
-        A ConvertMC object
+    rule : RuleComplex
+        The complex conversion rule
     machine : Machine
         A pyleecan machine
     other_dict : dict

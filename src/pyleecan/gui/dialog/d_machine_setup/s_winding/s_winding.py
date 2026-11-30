@@ -1,18 +1,16 @@
-# -*- coding: utf-8 -*-
-
 from os.path import isdir, join
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFileDialog, QListView, QMessageBox, QWidget
 
-from .....Classes.MachineSRM import MachineSRM
-from .....Classes.MachineWRSM import MachineWRSM
-from .....Classes.Winding import Winding
-from .....Classes.WindingUD import WindingUD
-from .....Functions.GUI.log_error import log_error
-from .....Functions.init_fig import init_fig
-from .....Functions.Plot.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI.Dialog.DMachineSetup.SWinding.Gen_SWinding import Gen_SWinding
+from pyleecan.machine.machine_srm import MachineSRM
+from pyleecan.machine.machine_wrsm import MachineWRSM
+from pyleecan.machine.winding import Winding
+from pyleecan.machine.winding_ud import WindingUD
+from pyleecan.gui.tools.log_error import log_error
+from pyleecan.utils.init_fig import init_fig
+from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.dialog.d_machine_setup.s_winding.gen_s_winding import Gen_SWinding
 
 IDX_SINGLE_LAYER = 0
 IDX_DOUBLE_LAYER_RAD = 1
@@ -113,7 +111,7 @@ class SWinding(Gen_SWinding, QWidget):
                 try:
                     # To recover Nrad and Ntan we have to compute the connection matrix. If Star of slot method is unable to do so,
                     # Setting the number of layer to 1
-                    Nrad, Ntan = self.obj.winding.get_dim_wind()
+                    Nrad, Ntan = self.obj.winding.get_dim_wind(lam=self.obj)
                 except Exception as e:
                     err_msg = str(e)
                 if err_msg is None:
@@ -281,12 +279,12 @@ class SWinding(Gen_SWinding, QWidget):
         self.obj.winding.clean()  # Enforce now computation
         # Check winding
         try:
-            self.obj.winding.get_connection_mat()
+            self.obj.winding.get_connection_mat(lam=self.obj)
             self.b_generate.setEnabled(False)
 
             # Correcting the winding matrix if the one generated does not have the direction specified by the user
             if self.obj.winding.Nlayer > 1:
-                Nrad, Ntan = self.obj.winding.get_dim_wind()
+                Nrad, Ntan = self.obj.winding.get_dim_wind(lam=self.obj)
                 if (
                     self.c_layer_def.currentIndex() == IDX_DOUBLE_LAYER_RAD
                     and Nrad < Ntan
@@ -303,7 +301,7 @@ class SWinding(Gen_SWinding, QWidget):
                     )
                 elif Nrad == Ntan:
                     self.obj.winding.is_change_layer = False
-                self.obj.winding.get_connection_mat()
+                self.obj.winding.get_connection_mat(lam=self.obj)
 
         except Exception as e:
             log_error(
@@ -362,7 +360,7 @@ class SWinding(Gen_SWinding, QWidget):
             if self.obj.winding.Nlayer == 1:
                 self.c_layer_def.setCurrentIndex(IDX_SINGLE_LAYER)
             else:
-                Nrad, Ntan = self.obj.winding.get_dim_wind()
+                Nrad, Ntan = self.obj.winding.get_dim_wind(lam=self.obj)
                 if Nrad < Ntan:
                     self.c_layer_def.setCurrentIndex(IDX_DOUBLE_LAYER_TAN)
                 else:
@@ -488,7 +486,7 @@ class SWinding(Gen_SWinding, QWidget):
         if save_file_path not in ["", None]:
             try:
                 self.obj.winding.export_to_csv(
-                    file_path=save_file_path, is_add_header=True, is_skip_empty=False
+                    file_path=save_file_path, is_add_header=True, is_skip_empty=False, lam=self.obj
                 )
             except Exception as e:
                 log_error(self, "Error while exporting the winding:\n" + str(e))
@@ -503,7 +501,7 @@ class SWinding(Gen_SWinding, QWidget):
         )
         if load_path != "":
             try:
-                self.obj.winding.import_from_csv(file_path=load_path)
+                self.obj.winding.import_from_csv(file_path=load_path, lam=self.obj)
                 # Update GUI
                 self.comp_output()
                 self.update_graph()
@@ -525,7 +523,7 @@ class SWinding(Gen_SWinding, QWidget):
         wind = self.obj.winding  # For readability
 
         try:
-            mmf_dir = self.obj.comp_mmf_dir()
+            mmf_dir = self.obj.comp_mmf_dir(machine=self.machine)
             if mmf_dir == 1:
                 mmf_dir = "CCW"
             elif mmf_dir == -1:
@@ -555,12 +553,12 @@ class SWinding(Gen_SWinding, QWidget):
         self.out_Nperw.setText(self.tr("Winding periodicity: ") + str(Nperw))
 
         try:
-            Ntspc = str(self.obj.winding.comp_Ntsp(self.obj.slot.Zs))
+            Ntspc = str(self.obj.winding.comp_Ntsp(self.obj.slot.Zs, lam=self.obj))
             Ntspc = Ntspc[:-2] if Ntspc[-2:] == ".0" else Ntspc
         except:
             Ntspc = "?"
         try:
-            Ncspc = str(self.obj.winding.comp_Ncspc(self.obj.slot.Zs))
+            Ncspc = str(self.obj.winding.comp_Ncspc(self.obj.slot.Zs, lam=self.obj))
             Ncspc = Ncspc[:-2] if Ncspc[-2:] == ".0" else Ncspc
         except:
             Ncspc = "?"
@@ -581,6 +579,7 @@ class SWinding(Gen_SWinding, QWidget):
                 is_lam_only=is_lam_only,
                 is_add_sign=True,
                 is_legend=True,
+                machine=self.machine,
             )
         except Exception as e:
             if self.obj.is_stator:  # Adapt the text to the current lamination
@@ -603,7 +602,9 @@ class SWinding(Gen_SWinding, QWidget):
             A SWinding object
         """
         try:
-            fig, _ = self.obj.winding.plot_linear(is_show_fig=not self.is_test)
+            fig, _ = self.obj.winding.plot_linear(
+                is_show_fig=not self.is_test, lam=self.obj, machine=self.machine
+            )
             set_plot_gui_icon()
             self.fig_linear = fig
         except Exception as e:
@@ -630,6 +631,7 @@ class SWinding(Gen_SWinding, QWidget):
                 is_winding_connection=True,
                 is_show_fig=not self.is_test,
                 is_add_sign=True,
+                machine=self.machine,
             )
             set_plot_gui_icon()
             self.fig_radial = fig
@@ -649,7 +651,7 @@ class SWinding(Gen_SWinding, QWidget):
         if self.machine is not None:
             try:
                 self.fig_mmf = self.machine.stator.plot_mmf_unit(
-                    is_show_fig=not self.is_test
+                    is_show_fig=not self.is_test, machine=self.machine
                 )
             except Exception as e:
                 if self.obj.is_stator:  # Adapt the text to the current lamination
@@ -673,7 +675,7 @@ class SWinding(Gen_SWinding, QWidget):
             Error message (return None if no error)
         """
         try:
-            wind_mat = lamination.winding.get_connection_mat()
+            wind_mat = lamination.winding.get_connection_mat(lam=lamination)
         except Exception as e:
             return "Error in winding matrix generation:\n" + str(e)
         try:

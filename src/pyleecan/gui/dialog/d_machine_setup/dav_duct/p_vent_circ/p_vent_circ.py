@@ -1,13 +1,9 @@
-# -*- coding: utf-8 -*-
-
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
 
-from ......Classes.VentilationCirc import VentilationCirc
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.DAVDuct.PVentCirc.Gen_PVentCirc import (
-    Gen_PVentCirc,
-)
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.gen_p_vent_circ import Gen_PVentCirc
 
 
 class PVentCirc(Gen_PVentCirc, QWidget):

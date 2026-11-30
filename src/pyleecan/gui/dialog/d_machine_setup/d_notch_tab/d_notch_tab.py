@@ -1,19 +1,16 @@
-# -*- coding: utf-8 -*-
-
-
 from logging import getLogger
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from .....Classes.NotchEvenDist import NotchEvenDist
-from .....Classes.SlotM10 import SlotM10
-from .....Functions.Geometry.merge_notch_list import NotchError
-from .....Functions.Plot.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI.Dialog.DMachineSetup.DNotchTab.Ui_DNotchTab import Ui_DNotchTab
-from .....GUI.Dialog.DMachineSetup.DNotchTab.WNotch.WNotch import WNotch
-from .....loggers import GUI_LOG_NAME
-from .....Methods.Slot.Slot import SlotCheckError
+from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.slot.slot_m10 import SlotM10
+from pyleecan._core.errors import NotchError
+from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.ui_d_notch_tab import Ui_DNotchTab
+from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch.w_notch import WNotch
+from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan._core.errors import SlotCheckError
 
 
 class DNotchTab(Ui_DNotchTab, QDialog):
@@ -154,7 +151,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
             QMessageBox().critical(self, self.tr("Error"), self.err_msg)
         else:  # No error => Plot the lamination
             try:
-                self.obj.plot(is_show_fig=True)
+                self.obj.plot(is_show_fig=True, machine=self.machine)
                 set_plot_gui_icon()
             except Exception as e:
                 self.err_msg = (
@@ -204,7 +201,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
 
         if error == None:
             try:
-                self.obj.build_geometry()
+                self.obj.build_geometry(machine=self.machine)
             except NotchError as e:
                 error = str(e)
 

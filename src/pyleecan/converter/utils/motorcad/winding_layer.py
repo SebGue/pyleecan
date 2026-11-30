@@ -1,10 +1,24 @@
-def other_to_P(self, machine, other_dict, other_unit_dict=None):
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from pyleecan.converter.rule_complex import RuleComplex
+    from pyleecan.machine.machine import Machine
+
+
+def other_to_P(
+    rule: RuleComplex,
+    machine: Machine,
+    other_dict: dict,
+    other_unit_dict: dict | None = None,
+) -> Machine:
     """Conversion of winding
 
     Parameters
     ----------
-    self : ConvertMC
-        A ConvertMC object
+    rule : RuleComplex
+        The complex conversion rule
     machine : Machine
         A pyleecan machine
     other_dict : dict
@@ -17,13 +31,13 @@ def other_to_P(self, machine, other_dict, other_unit_dict=None):
     machine : Machine
         A pyleecan machine
     """
-    self.unit_type = ""
+    rule.unit_type = ""
     other_path_list = ["[Winding_Design]", "Winding_Type"]
-    Nlayer = self.get_other(other_dict, other_path_list, other_unit_dict)
+    Nlayer = rule.get_other(other_dict, other_path_list, other_unit_dict)
 
-    self.unit_type = ""
+    rule.unit_type = ""
     other_path_list = ["[Magnetics]", "MagPathType"]
-    type = self.get_other(other_dict, other_path_list, other_unit_dict)
+    type = rule.get_other(other_dict, other_path_list, other_unit_dict)
 
     if Nlayer == "Overlapping":
         machine.stator.winding.Nlayer = 2
@@ -37,13 +51,18 @@ def other_to_P(self, machine, other_dict, other_unit_dict=None):
     return machine
 
 
-def P_to_other(self, machine, other_dict, other_unit_dict=None):
+def P_to_other(
+    rule: RuleComplex,
+    machine: Machine,
+    other_dict: dict,
+    other_unit_dict: dict | None = None,
+) -> dict:
     """conversion obj machine in dict
 
     Parameters
     ----------
-    self : ConvertMC
-        A ConvertMC object
+    rule : RuleComplex
+        The complex conversion rule
     machine : Machine
         A pyleecan machine
     other_dict : dict

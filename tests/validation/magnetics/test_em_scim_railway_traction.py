@@ -4,20 +4,21 @@ import numpy as np
 import pytest
 from numpy.testing import assert_almost_equal
 
-from pyleecan.Classes.EEC_SCIM import EEC_SCIM
-from pyleecan.Classes.Electrical import Electrical
-from pyleecan.Classes.ImportMatlab import ImportMatlab
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.InputVoltage import InputVoltage
-from pyleecan.Classes.LUTslip import LUTslip
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPslip import OPslip
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.VarLoadVoltage import VarLoadVoltage
-from pyleecan.definitions import DATA_DIR, TEST_DIR
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
-from pyleecan.Functions.SciDataTool.Plot.plot_2D import plot_2D
+from pyleecan.electrical.eec_scim import EEC_SCIM
+from pyleecan.electrical.electrical import Electrical
+from pyleecan.import_data.import_matlab import ImportMatlab
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.input_voltage import InputVoltage
+from pyleecan.output.lut_slip import LUTslip
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_slip import OPslip
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_load_voltage import VarLoadVoltage
+from pyleecan.definitions import DATA_DIR
+from tests._test_paths import TEST_DIR
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
+from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
 
 is_show_fig = False
 
@@ -32,11 +33,11 @@ def test_EM_Railway_Traction_maxwell_current_enforced():
     comparison with Maxwell linear transient"""
 
     # Prepare simulation
-    Railway_Traction = load(join(DATA_DIR, "Machine", "Railway_Traction.json"))
+    Railway_Traction = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
     Railway_Traction.stator.winding.Ntcoil = 21
     # Railway_Traction.plot()
 
-    matlab_path = TEST_DIR + "/Data/Maxwell_Railway_Traction.mat"
+    matlab_path = TEST_DIR + "/data/Maxwell_Railway_Traction.mat"
 
     assert isfile(matlab_path)
 
@@ -146,7 +147,7 @@ def test_EM_Railway_Traction_varslip():
     with current calculated with fundamental EEC"""
 
     # Prepare simulation
-    Railway_Traction = load(join(DATA_DIR, "Machine", "Railway_Traction.json"))
+    Railway_Traction = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
     Railway_Traction.stator.winding.Ntcoil = 21
     # Railway_Traction.plot()
 

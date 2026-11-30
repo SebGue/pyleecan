@@ -1,18 +1,56 @@
-    from logging import Logger, FileHandler, Formatter, INFO, NOTSET
-    from datetime import datetime
-    from ....Classes.OptiObjective import OptiObjective
-    from ....Classes.OptiDesignVarSet import OptiDesignVarSet
-    from ....Classes.OptiDesignVarInterval import OptiDesignVarInterval
+# Experimental pydantic model generated from Generator/ClassesRef/Optimization/OptiBayesAlgSmoot.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from datetime import datetime
+from typing import TYPE_CHECKING, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import OptimizationAttributeError
+from pyleecan._core.logger_context import get_logger
+from pyleecan._core.parents import container_or_parent
+from pyleecan._vendor.smoot.smoot import MOO
+from pyleecan.optimization.opti_bayes_alg import OptiBayesAlg
+from pyleecan.optimization.opti_design_var_interval import (
+    OptiDesignVarInterval,
+)
+from pyleecan.optimization.opti_design_var_set import OptiDesignVarSet
+from pyleecan.optimization.opti_objective import OptiObjective
+from pyleecan.output.output import Output
+from pyleecan.output.xoutput import XOutput
+from pyleecan.simulation.data_keeper import DataKeeper
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
 
 
-    class OptimizationAttributeError(Exception):
-        """Class to Raise an error"""
+class OptiBayesAlgSmoot(OptiBayesAlg):
+    """Multi-objectives optimization problem with some constraints
 
-        def __init__(self, message):
-            self.message = message
+    Attributes
+    ----------
+    size_pop : int
+        Number of individuals for each generation
+        Default: 40; Minimum: 1
+    nb_gen : int
+        Number of generations for the genetic part
+        Default: 100; Minimum: 1
+    """
 
+    size_pop: int = Field(default=40, ge=1)
+    """Number of individuals for each generation"""
+    nb_gen: int = Field(default=100, ge=1)
+    """Number of generations for the genetic part"""
 
-    def check_optimization_input(self):
+    _package: ClassVar[str] = "Optimization"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Optimization.OptiBayesAlgSmoot.check_optimization_input
+    def check_optimization_input(self) -> None:
         """Check optimization parameters before solving the problem
 
         Parameters
@@ -21,7 +59,7 @@
             solver to perform the bayesian algorithm with SMT
         """
 
-        logger = self.get_logger()
+        logger = get_logger(self)
 
         # Check problem existence
         if self.problem == None:
@@ -60,12 +98,15 @@
                 symbol_list = [of.symbol for of in self.problem.obj_func]
 
             if len(symbol_list) != len(set(symbol_list)):
-                mess = "Every objective function and datakeeper must have a unique symbol."
+                mess = (
+                    "Every objective function and datakeeper must have a unique symbol."
+                )
                 raise OptimizationAttributeError(mess)
 
         # Check the problem contains at least one objective function
         if self.problem.design_var == None or (
-            isinstance(self.problem.design_var, list) and len(self.problem.design_var) == 0
+            isinstance(self.problem.design_var, list)
+            and len(self.problem.design_var) == 0
         ):
             raise OptimizationAttributeError(
                 "Optimization problem must contain at least one design variable"
@@ -80,7 +121,9 @@
                     )
                     raise OptimizationAttributeError(mess)
                 elif design_var.symbol in [None, ""]:
-                    mess = "The design variable '{}' has no symbol.".format(design_var.name)
+                    mess = "The design variable '{}' has no symbol.".format(
+                        design_var.name
+                    )
                     raise OptimizationAttributeError(mess)
                 elif not callable(design_var.get_value):
                     mess = "OptiDesignVar '{}' get_value is not callable.".format(
@@ -104,13 +147,14 @@
                     raise OptimizationAttributeError(mess)
                 # Check getter
                 elif not callable(cstr.keeper):
-                    mess = "The constraint '{}' function keeper is not callable.".format(
-                        cstr.name
+                    mess = (
+                        "The constraint '{}' function keeper is not callable.".format(
+                            cstr.name
+                        )
                     )
                     raise OptimizationAttributeError(mess)
-    import numpy as np
 
-
+    # Inlined from Methods.Optimization.OptiBayesAlgSmoot.eval_const
     def eval_const(self, constraint, input_x):
         """
         Evaluate the constraint at given points x
@@ -130,9 +174,8 @@
                 constraint_values.append(constraint.value - const_value)
 
         return constraint_values
-    import numpy as np
 
-
+    # Inlined from Methods.Optimization.OptiBayesAlgSmoot.evaluate
     def evaluate(solver, input_x):
         # Clean previous obj value
         for obj in solver.problem.obj_func:
@@ -158,23 +201,19 @@
         result = np.atleast_2d([obj.result for obj in solver.problem.obj_func])
 
         return result.T
-    import numpy as np
-    import matplotlib.pyplot as plt
-    from ....Classes.OptiObjective import OptiObjective
-    from ....Methods.Output.XOutput import _get_symbol_data_
 
-
+    # Inlined from Methods.Optimization.OptiBayesAlgSmoot.plot_pareto
     def plot_pareto(
         self,
-        x_symbol,
-        y_symbol,
-        c_symbol=None,
+        x_symbol: str,
+        y_symbol: str,
+        c_symbol: str | None = None,
         cmap=None,
-        ax=None,
+        ax: Axes | None = None,
         title=None,
-        grid=False,
-        is_show_fig=True,
-        save_path=None,
+        grid: bool = False,
+        is_show_fig: bool = True,
+        save_path: str | None = None,
     ):
         """Plot the pareto front for 2 objective functions
 
@@ -240,7 +279,9 @@
         )
         # Add legend
         if c_symbol is not None:
-            legend1 = ax.legend(*sc.legend_elements(), loc="upper right", title=c_symbol)
+            legend1 = ax.legend(
+                *sc.legend_elements(), loc="upper right", title=c_symbol
+            )
             ax.add_artist(legend1)
 
         ax.autoscale(1, 1)
@@ -264,30 +305,8 @@
             return ax
         else:
             fig.show()
-    # -*- coding: utf-8 -*-
 
-    from ....Classes._smoot.smoot import MOO
-    from copy import deepcopy
-    from datetime import datetime
-    import numpy as np
-
-    from ....Classes.Output import Output
-    from ....Classes.XOutput import XOutput
-    from ....Classes.DataKeeper import DataKeeper
-    from ....Classes.ParamExplorerSet import ParamExplorerSet
-    from ....Functions.Optimization.evaluate import evaluate
-    from ....Functions.Optimization.update import update
-    from ....Functions.Optimization.check_cstr import check_cstr
-    from ....Functions.Optimization.tournamentDCD import tournamentDCD
-
-
-    def create_setter(accessor, attribute):
-        """
-        Create a simulation setter
-        """
-        return lambda simu, val: setattr(eval(accessor), attribute, val)
-
-
+    # Inlined from Methods.Optimization.OptiBayesAlgSmoot.solve
     def solve(self):
         """Method to perform Bayesian optimization using Smoot tools
 
@@ -302,14 +321,14 @@
             class containing the results
         """
 
-        logger = self.get_logger()
+        logger = get_logger(self)
 
         # Check input parameters
         self.check_optimization_input()
 
         # Display information
         try:
-            filename = self.get_logger().handlers[0].stream.name
+            filename = get_logger(self).handlers[0].stream.name
             print(
                 "{} Starting optimization... \n\tLog file: {}\n\tNumber of generations: {}\n\tPopulation size: {}\n".format(
                     datetime.now().strftime("%H:%M:%S"), filename, self.nb_iter
@@ -324,10 +343,9 @@
 
         try:
             # Add the reference output to multi_output
-            if isinstance(self.problem.simu.parent, Output):
-                xoutput = XOutput(
-                    init_dict=self.problem.simu.parent.as_dict(keep_function=True)
-                )
+            ref_output = container_or_parent(self.problem.simu, None, "output")
+            if isinstance(ref_output, Output):
+                xoutput = XOutput(init_dict=ref_output.as_dict(keep_function=True))
             else:
                 xoutput = XOutput(simu=self.problem.simu)
 
@@ -339,11 +357,15 @@
                 name="Generation number", symbol="n_iter"
             )
 
-            xoutput.xoutput_dict["x_opt"] = DataKeeper(  # need to put a better name here
-                name="x opt", symbol="x_opt"
+            xoutput.xoutput_dict["x_opt"] = (
+                DataKeeper(  # need to put a better name here
+                    name="x opt", symbol="x_opt"
+                )
             )
-            xoutput.xoutput_dict["y_opt"] = DataKeeper(  # need to put a better name here
-                name="y opt", symbol="y_opt"
+            xoutput.xoutput_dict["y_opt"] = (
+                DataKeeper(  # need to put a better name here
+                    name="y opt", symbol="y_opt"
+                )
             )
 
             # Add datakeeper to XOutput to store additionnal values

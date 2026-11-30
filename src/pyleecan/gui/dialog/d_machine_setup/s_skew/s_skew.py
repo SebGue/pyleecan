@@ -2,10 +2,9 @@ from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
-from .....Classes.Skew import Skew
-from .....GUI.Dialog.DMachineSetup.SSkew.Ui_SSkew import Ui_SSkew
-from .....GUI.Tools.FloatEdit import FloatEdit
-from .....Methods.Machine.Skew import TYPE_SKEW_LIST
+from pyleecan.machine.skew import TYPE_SKEW_LIST, Skew
+from pyleecan.gui.dialog.d_machine_setup.s_skew.ui_s_skew import Ui_SSkew
+from pyleecan.gui.tools.float_edit import FloatEdit
 
 
 class SSkew(Ui_SSkew, QWidget):
@@ -389,12 +388,13 @@ class SSkew(Ui_SSkew, QWidget):
         )
 
         if self.is_stator:
-            self.machine.stator.skew = self.skew_object
+            lam = self.machine.stator
         else:
-            self.machine.rotor.skew = self.skew_object
+            lam = self.machine.rotor
+        lam.skew = self.skew_object
 
         try:
-            self.skew_object.comp_angle()
+            self.skew_object.comp_angle(lam=lam, machine=self.machine)
         except Exception as e:
             QMessageBox().critical(
                 self,
@@ -413,7 +413,12 @@ class SSkew(Ui_SSkew, QWidget):
 
         # Plot the skew in the viewer fig
         try:
-            self.machine.rotor.skew.plot(fig=self.w_viewer.fig, ax=self.w_viewer.axes)
+            self.machine.rotor.skew.plot(
+                fig=self.w_viewer.fig,
+                ax=self.w_viewer.axes,
+                lam=self.machine.rotor,
+                machine=self.machine,
+            )
         except Exception as e:
             QMessageBox().critical(
                 self,

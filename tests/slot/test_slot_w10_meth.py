@@ -2,12 +2,12 @@
 import pytest
 from numpy import exp, arcsin, pi
 
-from pyleecan.Classes.LamSlot import LamSlot
-from pyleecan.Classes.Segment import Segment
-from pyleecan.Classes.SlotW10 import SlotW10
-from pyleecan.Classes.SurfLine import SurfLine
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.geometry.segment import Segment
+from pyleecan.slot.slot_w10 import SlotW10
+from pyleecan.geometry.surf_line import SurfLine
 
-from pyleecan.Classes.Slot import Slot
+from pyleecan.slot.slot import Slot
 
 # For AlmostEqual
 DELTA = 1e-6
@@ -70,7 +70,7 @@ class Test_SlotW10_meth(object):
     def test_schematics(self, test_dict):
         """Check that the schematics is correct"""
         test_obj = test_dict["test_obj"]
-        point_dict = test_obj.slot._comp_point_coordinate()
+        point_dict = test_obj.slot._comp_point_coordinate(lam=test_obj)
 
         # Check width
         assert abs(point_dict["Z1"] - point_dict["Z10"]) == pytest.approx(
@@ -93,10 +93,10 @@ class Test_SlotW10_meth(object):
             test_obj.slot.H0
         )
         assert abs(point_dict["Z2"] - point_dict["Z4"]) == pytest.approx(
-            test_obj.slot.get_H1()
+            test_obj.slot.get_H1(lam=test_obj)
         )
         assert abs(point_dict["Z2"].real - point_dict["Z3"].real) == pytest.approx(
-            test_obj.slot.get_H1()
+            test_obj.slot.get_H1(lam=test_obj)
         )
         assert abs(point_dict["Z4"].real - point_dict["Z5"].real) == pytest.approx(
             test_obj.slot.H2
@@ -105,10 +105,10 @@ class Test_SlotW10_meth(object):
             test_obj.slot.H0
         )
         assert abs(point_dict["Z9"] - point_dict["Z7"]) == pytest.approx(
-            test_obj.slot.get_H1()
+            test_obj.slot.get_H1(lam=test_obj)
         )
         assert abs(point_dict["Z9"].real - point_dict["Z8"].real) == pytest.approx(
-            test_obj.slot.get_H1()
+            test_obj.slot.get_H1(lam=test_obj)
         )
         assert abs(point_dict["Z6"].real - point_dict["Z7"].real) == pytest.approx(
             test_obj.slot.H2
@@ -118,7 +118,7 @@ class Test_SlotW10_meth(object):
     def test_comp_surface(self, test_dict):
         """Check that the computation of the surface is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_surface()
+        result = test_obj.slot.comp_surface(lam=test_obj)
 
         a = result
         b = test_dict["S_exp"]
@@ -126,7 +126,7 @@ class Test_SlotW10_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_surface(test_obj.slot)
+        b = Slot.comp_surface(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -134,7 +134,7 @@ class Test_SlotW10_meth(object):
     def test_comp_surface_active(self, test_dict):
         """Check that the computation of the winding surface is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_surface_active()
+        result = test_obj.slot.comp_surface_active(lam=test_obj)
 
         a = result
         b = test_dict["SW_exp"]
@@ -142,7 +142,7 @@ class Test_SlotW10_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_surface_active(test_obj.slot)
+        b = Slot.comp_surface_active(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -150,7 +150,7 @@ class Test_SlotW10_meth(object):
     def test_comp_surface_opening(self, test_dict):
         """Check that the computation of the opening surface is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_surface_opening()
+        result = test_obj.slot.comp_surface_opening(lam=test_obj)
 
         a = result
         b = test_dict["SO_exp"]
@@ -158,7 +158,7 @@ class Test_SlotW10_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_surface_opening(test_obj.slot, Ndisc=300)
+        b = Slot.comp_surface_opening(test_obj.slot, Ndisc=300, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -166,7 +166,7 @@ class Test_SlotW10_meth(object):
     def test_comp_height(self, test_dict):
         """Check that the computation of the height is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_height()
+        result = test_obj.slot.comp_height(lam=test_obj)
 
         a = result
         b = test_dict["H_exp"]
@@ -174,7 +174,7 @@ class Test_SlotW10_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_height(test_obj.slot)
+        b = Slot.comp_height(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -182,7 +182,7 @@ class Test_SlotW10_meth(object):
     def test_build_geometry_active(self, test_dict):
         """Check that the active geometry is correctly split"""
         test_obj = test_dict["test_obj"]
-        surf_list = test_obj.slot.build_geometry_active(Nrad=3, Ntan=2)
+        surf_list = test_obj.slot.build_geometry_active(Nrad=3, Ntan=2, lam=test_obj)
 
         # Check label
         assert surf_list[0].label == "Stator_Winding_R0-T0-S0"
@@ -218,10 +218,10 @@ class Test_SlotW10_meth(object):
     def test_comp_angle_opening(self, test_dict):
         """Check that the computation of the average opening angle is correct"""
         test_obj = test_dict["test_obj"]
-        a = test_obj.slot.comp_angle_opening()
+        a = test_obj.slot.comp_angle_opening(lam=test_obj)
         assert a == 2 * arcsin(test_obj.slot.W0 / (2 * 0.1325))
         # Check that the analytical method returns the same result as the numerical one
-        b = Slot.comp_angle_opening(test_obj.slot)
+        b = Slot.comp_angle_opening(test_obj.slot, lam=test_obj)
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
 
@@ -229,14 +229,14 @@ class Test_SlotW10_meth(object):
     def test_comp_width_opening(self, test_dict):
         """Check that the computation of the average opening width is correct"""
         test_obj = test_dict["test_obj"]
-        a = test_obj.slot.comp_width_opening()
+        a = test_obj.slot.comp_width_opening(lam=test_obj)
         assert a == test_obj.slot.W0
 
     @pytest.mark.parametrize("test_dict", slotW10_test)
     def test_comp_angle_active_eq(self, test_dict):
         """Check that the computation of the average angle is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.slot.comp_angle_active_eq()
+        result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
 
         a = result
         b = test_dict["Aw"]
@@ -249,18 +249,18 @@ class Test_SlotW10_meth(object):
         lam.slot = SlotW10(
             H0=1e-3, H1=1.5e-3, H2=30e-3, W0=12e-3, W1=14e-3, W2=12e-3, H1_is_rad=False
         )
-        result = lam.slot.get_surface_active()
+        result = lam.slot.get_surface_active(lam=lam)
         assert result.label == "Rotor_Winding_R0-T0-S0"
         assert len(result.get_lines()) == 4
         assert result.is_inside(result.point_ref)
 
-        result = lam.slot.get_surface_opening()
+        result = lam.slot.get_surface_opening(lam=lam)
         assert len(result) == 1
         assert result[0].label == "Rotor_SlotOpening_R0-T0-S0"
         assert len(result[0].get_lines()) == 8
         assert result[0].is_inside(result[0].point_ref)
 
-        result = lam.slot.get_surface()
+        result = lam.slot.get_surface(lam=lam)
         assert len(result.get_lines()) == 10
         assert result.is_inside(result.point_ref)
 

@@ -1,19 +1,55 @@
-    from numpy import exp, pi
-    import matplotlib.pyplot as plt
-    from matplotlib.patches import Patch
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/LamHoleNS.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....definitions import config_dict
-    from ....Functions.init_fig import init_fig
-    from ....Functions.labels import decode_label, HOLEM_LAB, LAM_LAB
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from pydantic import Field
+
+from pyleecan.machine.lam_h import LamH
+from pyleecan.machine.lamination import Lamination
+from pyleecan.slot.hole import Hole
+from pyleecan.utils.labels import HOLEM_LAB, decode_label
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+
+    from pyleecan.machine.machine import Machine
+    from pyleecan.slot.hole import Hole
 
 
+class LamHoleNS(LamH):
+    """Lamination with Hole with or without magnet or winding with different hole for North/South pole
+
+    Attributes
+    ----------
+    hole_north : [Hole] or None
+        lamination Holes for North pole
+        Default: []
+    hole_south : [Hole] or None
+        lamination Holes for South pole
+        Default: []
+    """
+
+    hole_north: list[Hole] = Field(default_factory=list)
+    """lamination Holes for North pole"""
+    hole_south: list[Hole] = Field(default_factory=list)
+    """lamination Holes for South pole"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.LamHoleNS._plot_arrow_mag
     def _plot_arrow_mag(
         self,
-        ax=None,
-        sym=1,
-        alpha=0,
-        delta=0,
-    ):
+        ax: Axes | None = None,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+    ) -> None:
         """Plot the magnetization direction as arrow on top of the lamination
         (meant to be called by LamHole.plot)
 
@@ -30,17 +66,21 @@
         delta : complex
             complex for translation (Default value = 0)
         """
+        if ax is None:
+            ax = plt.gca()
 
         for hole in self.hole_north:
-            H = hole.comp_height()
-            mag_dict = hole.comp_magnetization_dict()
+            H = hole.comp_height(lam=self)
+            mag_dict = hole.comp_magnetization_dict(lam=self)
             for magnet_name, mag_dir in mag_dict.items():
                 # Get the correct surface
                 mag_surf = None
                 mag_id = int(magnet_name.split("_")[-1])
                 mag = hole.get_magnet_by_id(mag_id)
                 if mag is not None:
-                    for surf in hole.build_geometry():
+                    for surf in hole.build_geometry(
+                        lam=self, lam_label=self.get_label(is_add_id=False)
+                    ):
                         label_dict = decode_label(surf.label)
                         if (
                             HOLEM_LAB in label_dict["surf_type"]
@@ -48,18 +88,25 @@
                         ):
                             mag_surf = surf
                             break
+                    if mag_surf is None:
+                        raise ValueError(
+                            f"{type(self).__name__}: no surface of {magnet_name} in the "
+                            "geometry of its hole"
+                        )
                     # Create arrow coordinates
                     Zh = hole.Zh
                     for ii in range(int(Zh / sym / 2)):
                         off = 0  # All north
                         if mag is not None and mag.type_magnetization == 3:
-                            off -= pi / 2
-                        Z1 = (mag_surf.point_ref + delta) * exp(
-                            1j * (ii * 4 * pi / Zh + pi / Zh + alpha)
+                            off -= np.pi / 2
+                        Z1 = (mag_surf.point_ref + delta) * np.exp(
+                            1j * (ii * 4 * np.pi / Zh + np.pi / Zh + alpha)
                         )
                         Z2 = (
-                            mag_surf.point_ref + delta + H / 5 * exp(1j * (mag_dir + off))
-                        ) * exp(1j * (ii * 4 * pi / Zh + pi / Zh + alpha))
+                            mag_surf.point_ref
+                            + delta
+                            + H / 5 * np.exp(1j * (mag_dir + off))
+                        ) * np.exp(1j * (ii * 4 * np.pi / Zh + np.pi / Zh + alpha))
                         ax.annotate(
                             text="",
                             xy=(Z2.real, Z2.imag),
@@ -68,15 +115,17 @@
                         )
 
         for hole in self.hole_south:
-            H = hole.comp_height()
-            mag_dict = hole.comp_magnetization_dict()
+            H = hole.comp_height(lam=self)
+            mag_dict = hole.comp_magnetization_dict(lam=self)
             for magnet_name, mag_dir in mag_dict.items():
                 # Get the correct surface
                 mag_surf = None
                 mag_id = int(magnet_name.split("_")[-1])
                 mag = hole.get_magnet_by_id(mag_id)
                 if mag is not None:
-                    for surf in hole.build_geometry():
+                    for surf in hole.build_geometry(
+                        lam=self, lam_label=self.get_label(is_add_id=False)
+                    ):
                         label_dict = decode_label(surf.label)
                         if (
                             HOLEM_LAB in label_dict["surf_type"]
@@ -84,32 +133,41 @@
                         ):
                             mag_surf = surf
                             break
+                    if mag_surf is None:
+                        raise ValueError(
+                            f"{type(self).__name__}: no surface of {magnet_name} in the "
+                            "geometry of its hole"
+                        )
                     # Create arrow coordinates
                     Zh = hole.Zh
                     for ii in range(int(Zh / sym / 2)):
-                        off = pi  # All north
+                        off = np.pi  # All north
                         if mag is not None and mag.type_magnetization == 3:
-                            off -= pi / 2
-                        Z1 = (mag_surf.point_ref + delta) * exp(
-                            1j * (ii * 4 * pi / Zh + 3 * pi / Zh + alpha)
+                            off -= np.pi / 2
+                        Z1 = (mag_surf.point_ref + delta) * np.exp(
+                            1j * (ii * 4 * np.pi / Zh + 3 * np.pi / Zh + alpha)
                         )
                         Z2 = (
-                            mag_surf.point_ref + delta + H / 5 * exp(1j * (mag_dir + off))
-                        ) * exp(1j * (ii * 4 * pi / Zh + 3 * pi / Zh + alpha))
+                            mag_surf.point_ref
+                            + delta
+                            + H / 5 * np.exp(1j * (mag_dir + off))
+                        ) * np.exp(1j * (ii * 4 * np.pi / Zh + 3 * np.pi / Zh + alpha))
                         ax.annotate(
                             text="",
                             xy=(Z2.real, Z2.imag),
                             xytext=(Z1.real, Z1.imag),
                             arrowprops=dict(arrowstyle="->", linewidth=1, color="b"),
                         )
-    # -*- coding: utf-8 -*-
-    from numpy import pi
 
-    from ....Classes.Lamination import Lamination
-    from ....Functions.Geometry.transform_hole_surf import transform_hole_surf
-
-
-    def build_geometry(self, sym=1, alpha=0, delta=0, is_circular_radius=False):
+    # Inlined from Methods.Machine.LamHoleNS.build_geometry
+    def build_geometry(
+        self,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_circular_radius: bool = False,
+        machine: Machine | None = None,
+    ) -> list:
         """Build the geometry of the LamHoleNS object
 
         Parameters
@@ -124,6 +182,8 @@
             Complex value for translation
         is_circular_radius : bool
             True to add surfaces to "close" the Lamination radii
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -133,29 +193,47 @@
         """
 
         # getting the Lamination surface
+
         surf_list = Lamination.build_geometry(
-            self, sym=sym, alpha=alpha, delta=delta, is_circular_radius=is_circular_radius
+            self,
+            sym=sym,
+            alpha=alpha,
+            delta=delta,
+            is_circular_radius=is_circular_radius,
+            machine=machine,
         )
 
         # Holes surface(s)
         ii = 0
         for hole in self.hole_north:
             # Create the first hole surface(s)
-            surf_hole = hole.build_geometry(alpha=pi / hole.Zh)
+            surf_hole = hole.build_geometry(
+                alpha=np.pi / hole.Zh,
+                lam=self,
+                lam_label=self.get_label(machine=machine),
+            )
             surf_list.extend(
-                transform_hole_surf(
-                    hole_surf_list=surf_hole, Zh=int(hole.Zh / 2), sym=sym, alpha=0, delta=0
+                Hole.transform_hole_surf(
+                    hole_surf_list=surf_hole,
+                    Zh=int(hole.Zh / 2),
+                    sym=sym,
+                    alpha=0,
+                    delta=0,
                 )
             )
         # Holes surface(s)
         for hole in self.hole_south:
-            surf_hole = hole.build_geometry(alpha=2 * pi / hole.Zh)
+            surf_hole = hole.build_geometry(
+                alpha=2 * np.pi / hole.Zh,
+                lam=self,
+                lam_label=self.get_label(machine=machine),
+            )
             surf_list.extend(
-                transform_hole_surf(
+                Hole.transform_hole_surf(
                     hole_surf_list=surf_hole,
                     Zh=int(hole.Zh / 2),
                     sym=sym,
-                    alpha=pi / hole.Zh,
+                    alpha=np.pi / hole.Zh,
                     delta=0,
                 )
             )
@@ -166,13 +244,9 @@
             surf.translate(delta)
 
         return surf_list
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-    from ....Classes.LamH import LamH
-
-
-    def comp_masses(self):
+    # Inlined from Methods.Machine.LamHoleNS.comp_masses
+    def comp_masses(self) -> dict:
         """Compute the Lamination masses
 
         Parameters
@@ -194,7 +268,9 @@
         M_dict["Mtot"] -= M_dict["Mmag"]
 
         return M_dict
-    def comp_periodicity_geo(self):
+
+    # Inlined from Methods.Machine.LamHoleNS.comp_periodicity_geo
+    def comp_periodicity_geo(self) -> tuple[int | None, bool]:
         """Compute the geometric periodicity factor of the lamination
 
         Parameters
@@ -211,10 +287,9 @@
         """
 
         return self.comp_periodicity_spatial()
-    from numpy import gcd
 
-
-    def comp_periodicity_spatial(self):
+    # Inlined from Methods.Machine.LamHoleNS.comp_periodicity_spatial
+    def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination
 
         Parameters
@@ -247,9 +322,9 @@
         if len(nb_list) == 1:
             per_a = nb_list[0]
         else:
-            per_a = gcd(nb_list[0], nb_list[1])
+            per_a = np.gcd(nb_list[0], nb_list[1])
             for ii in range(2, len(nb_list)):
-                per_a = gcd(per_a, nb_list[ii])
+                per_a = np.gcd(per_a, nb_list[ii])
         is_antiper_a = False
 
         # Account for duct periodicity
@@ -257,13 +332,9 @@
         per_a = int(per_a)
 
         return per_a, is_antiper_a
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-    from ....Classes.LamH import LamH
-
-
-    def comp_surfaces(self):
+    # Inlined from Methods.Machine.LamHoleNS.comp_surfaces
+    def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces
 
         Parameters
@@ -287,13 +358,9 @@
         S_dict["Steeth"] += S_dict["Shole"]
 
         return S_dict
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-    from ....Classes.LamH import LamH
-
-
-    def comp_volumes(self):
+    # Inlined from Methods.Machine.LamHoleNS.comp_volumes
+    def comp_volumes(self) -> dict:
         """Compute the Lamination volumes
 
         Parameters
@@ -315,7 +382,9 @@
         V_dict["Vhole"] = V_dict["Vhole"] / 2
 
         return V_dict
-    def get_hole_list(self):
+
+    # Inlined from Methods.Machine.LamHoleNS.get_hole_list
+    def get_hole_list(self) -> list[Hole]:
         """Return the list of all the holes (North and South)
 
         Parameters
@@ -328,12 +397,14 @@
         hole_list : [Hole]
             List of all the holes (North and South)
         """
-        hole_list = list()
+        hole_list = []
         hole_list.extend(self.hole_north)
         hole_list.extend(self.hole_south)
 
         return hole_list
-    def get_magnet_number(self, sym=1):
+
+    # Inlined from Methods.Machine.LamHoleNS.get_magnet_number
+    def get_magnet_number(self, sym: int = 1) -> int:
         """Return the number of magnet on the Lamination
 
         Parameters

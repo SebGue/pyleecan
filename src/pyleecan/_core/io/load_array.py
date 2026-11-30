@@ -1,7 +1,14 @@
-from numpy import loadtxt
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+import numpy as np
+
+if TYPE_CHECKING:
+    pass
 
 
-def load_array(file, sep=":", delimiter=","):
+def load_array(file: str, sep: str = ":", delimiter: str = ",") -> np.ndarray | None:
     """Function to load numpy nD arrays. The data delimiter must be choosen correctly.
     Further the file must contain a header on the first line with the arrays shape.
     Example header: '# data: (2, 3, 4, 5)'
@@ -33,7 +40,7 @@ def load_array(file, sep=":", delimiter=","):
         try:
             tup_str = first_line.split(sep)[1][1:-1]
             shape = tuple(int(x) for x in tup_str.split(",") if x != "")
-            data = loadtxt(file, delimiter=delimiter).reshape(shape)
+            data = np.loadtxt(file, delimiter=delimiter).reshape(shape)
         except Exception as error:
             print("Exception occured while runing load_array():" + str(error))
 

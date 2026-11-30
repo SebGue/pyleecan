@@ -1,15 +1,15 @@
 import pytest
 from os.path import join
-from pyleecan.Classes.OPdq import OPdq
+from pyleecan.simulation.op_dq import OPdq
 
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
 
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 import matplotlib.pyplot as plt
-from Tests import save_validation_path as save_path
+from tests._test_paths import save_validation_path as save_path
 from numpy.testing import assert_array_almost_equal
 
 
@@ -22,7 +22,7 @@ def test_FEMM_airgap_winding(show_fig=False):
     """Test to compute the Flux in FEMM with winding in the airgap and make sure that the simulation is running."""
 
     # Loading the Toyota Prius then closing its slots
-    M18 = load(join(DATA_DIR, "Machine", "slotless_M18.json"))
+    M18 = load(join(DATA_DIR, "machine", "slotless_M18.json"))
     simu = Simu1(name="test_FEMM_airgap_winding", machine=M18)
 
     simu.input = InputCurrent(

@@ -2,12 +2,12 @@ import numpy as np
 import pytest
 from numpy.testing import assert_array_almost_equal
 
-from pyleecan.Classes.Data1D import Data1D
-from pyleecan.Classes.DataLinspace import DataLinspace
-from pyleecan.Classes.DataPattern import DataPattern
-from pyleecan.Classes.DataTime import DataTime
-from pyleecan.Classes.Norm_ref import Norm_ref
-from pyleecan.Classes.VectorField import VectorField
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.scidatatool.data_pattern import DataPattern
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.norm_ref import NormRef as Norm_ref
+from pyleecan.scidatatool.vector_field import VectorField
 
 
 @pytest.mark.scidatatool
@@ -230,7 +230,7 @@ def test_xyz_sym():
 
     VecField_rphiz = VecField_xyz.to_rphiz()
     assert VecField_rphiz.compare(VecField) == [
-        "len(selfcomponents)"
+        "len(self.components)"
     ]  # Now contains tangential comp
     assert VecField_rphiz.components["radial"].compare(VecField.components["radial"])
 

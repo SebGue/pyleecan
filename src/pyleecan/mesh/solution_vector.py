@@ -1,10 +1,42 @@
-    # -*- coding: utf-8 -*-
-    import numpy as np
+# Experimental pydantic model generated from Generator/ClassesRef/Mesh/SolutionVector.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from pyleecan.Functions.make_ndarray_equal import make_ndarray_equal
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+
+from pyleecan._core.logger_context import get_logger
+from pyleecan.mesh.solution import Solution
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_freq import DataFreq
+from pyleecan.scidatatool.data_nd import DataND
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.vector_field import VectorField
+
+if TYPE_CHECKING:
+    from pyleecan.mesh.solution_mat import SolutionMat
 
 
-    def get_axes_list(self, *args):
+class SolutionVector(Solution):
+    """Define a Solution with SciDataTool objects.
+
+    Attributes
+    ----------
+    field : VectorField or None
+        Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example.
+        Default: None
+    """
+
+    field: VectorField | None = None
+    """Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values [\'x\',\'y\'] for example."""
+
+    _package: ClassVar[str] = "Mesh"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Mesh.SolutionVector.get_axes_list
+    def get_axes_list(self, *args) -> tuple[list, list]:
         """Get the axis of variables stored in Solution.
 
         Parameters
@@ -22,8 +54,8 @@
         """
 
         # Build axis list
-        ax_name = list()
-        ax_size = list()
+        ax_name = []
+        ax_size = []
 
         axes = self.field.get_axes(*args)
 
@@ -33,7 +65,7 @@
             comp = self.field.components["radial"]
         else:
             raise Exception(
-                "self.field.components shall have either " "comp_x" " or " "radial" " key"
+                "self.field.components shall have either comp_x or radial key"
             )
 
         for axis in axes:
@@ -44,13 +76,11 @@
         ax_size.append(len(self.field.components))
 
         return ax_name, ax_size
-    # -*- coding: utf-8 -*-
-    import numpy as np
 
-    from ....Functions.Structural.conversions import pol2cart
-
-
-    def get_field(self, *args, is_squeeze=False, node=None, is_rthetaz=False):
+    # Inlined from Methods.Mesh.SolutionVector.get_field
+    def get_field(
+        self, *args, is_squeeze: bool = False, node=None, is_rthetaz: bool = False
+    ) -> np.ndarray:
         """Get the value of variables stored in Solution.
 
         Parameters
@@ -81,7 +111,7 @@
         components = self.field.components
         ind_0 = axname.index("component")
 
-        field_list = list()
+        field_list = []
         if "comp_x" in components:
             results = self.field.get_xyz_along(args, is_squeeze=is_squeeze)
 
@@ -113,10 +143,9 @@
         field = np.moveaxis(field, 0, ind_0)
 
         return field
-    from ....Classes.Data1D import Data1D
 
-
-    def get_solution(self, indice=None):
+    # Inlined from Methods.Mesh.SolutionVector.get_solution
+    def get_solution(self, indice=None) -> SolutionMat:
         """Return a copy of the solution with the option to only include specified indices.
 
         Parameters
@@ -132,7 +161,7 @@
             solution
 
         """
-        logger = self.get_logger()
+        logger = get_logger(self)
 
         # create copy to directly manipulate data
         solution = self.copy()
@@ -180,17 +209,17 @@
                 field.values = field_dict[field.symbol]
 
         return solution
-    from numpy import all as np_all
-    from ...Classes.DataFreq import DataFreq
-    from ...Classes.DataND import DataND
-    from ...Classes.DataTime import DataTime
-    from ...Classes.VectorField import VectorField
 
-    from ...Classes.SolutionVector import SolutionVector
-
-
+    # Inlined from Methods.Mesh.SolutionVector.build_solution_vector
+    @staticmethod
     def build_solution_vector(
-        field, axis_list, name="", symbol="", unit="", is_real=True, type_element="triangle"
+        field: np.ndarray,
+        axis_list: list,
+        name: str = "",
+        symbol: str = "",
+        unit: str = "",
+        is_real: bool = True,
+        type_element: str = "triangle",
     ) -> SolutionVector:
         """Build a SolutionVector object
 
@@ -214,7 +243,7 @@
         else:
             DataClass = DataND
 
-        components = {}
+        components: dict[str, DataND] = {}
 
         x_data = DataClass(
             name=name,
@@ -236,7 +265,7 @@
         )
         components["comp_y"] = y_data
 
-        if field.shape[-1] == 3 and not np_all(field[..., 2] == 0):
+        if field.shape[-1] == 3 and not np.all(field[..., 2] == 0):
             z_data = DataClass(
                 name=name,
                 unit=unit,

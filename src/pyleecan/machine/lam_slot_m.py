@@ -1,7 +1,51 @@
-    from numpy import pi
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/LamSlotM.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import Patch
+
+from pyleecan._core.parents import container_or_parent
+from pyleecan._core.pyleecan_model import NDArray
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.machine.machine import Machine
+from pyleecan.utils.init_fig import init_fig
+from pyleecan.utils.labels import MAG_LAB, decode_label
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.machine.machine import Machine
 
 
-    def comp_angle_d_axis(self):
+class LamSlotM(LamSlot):
+    """Lamination with Slot for Magnets
+
+    Attributes
+    ----------
+    mur_lin_matrix : ndarray or None
+        Matrix to enforce a different relative magnetic permeability for each magnet layer (shape: [Nrad, Ntan, Zs])
+        Default: None
+    Brm20_matrix : ndarray or None
+        Matrix to enforce a different magnet remanence induction at 20degC for each magnet layer (shape: [Nrad, Ntan, Zs])
+        Default: None
+    """
+
+    mur_lin_matrix: NDArray | None = None
+    """Matrix to enforce a different relative magnetic permeability for each magnet layer (shape: [Nrad, Ntan, Zs])"""
+    Brm20_matrix: NDArray | None = None
+    """Matrix to enforce a different magnet remanence induction at 20degC for each magnet layer (shape: [Nrad, Ntan, Zs])"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.LamSlotM.comp_angle_d_axis
+    def comp_angle_d_axis(self, machine: Machine | None = None) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
         By convention the first magnet is +
@@ -10,6 +54,8 @@
         ----------
         self : LamSlotM
             A LamSlotM object
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -17,7 +63,7 @@
             angle between the X axis and the first d+ axis
         """
 
-        angle = pi / self.get_pole_pair_number() / 2
+        angle = np.pi / self.get_pole_pair_number() / 2
 
         if self.has_magnet():
             if hasattr(self, "magnet") and self.magnet.type_magnetization == 3:
@@ -31,6 +77,8 @@
                 angle = 0
 
         return angle
+
+    # Inlined from Methods.Machine.LamSlotM.get_dim_active
     def get_dim_active(self):
         """Return the dimension of the active part of the lamination (Nrad, Ntan)
 
@@ -57,7 +105,9 @@
             mat_name = "mur_lin_matrix"
         else:
             if self.mur_lin_matrix.shape != self.Brm20_matrix.shape:
-                raise Exception("Error mur_lin_matrix and Brm20_matrix shape must match")
+                raise Exception(
+                    "Error mur_lin_matrix and Brm20_matrix shape must match"
+                )
             mat = self.mur_lin_matrix
             mat_name = "Brm20_matrix and mur_lin_matrix"
         # Check matrix shape
@@ -65,7 +115,9 @@
             raise Exception("Error " + mat_name + " shape must be [Nrad, Ntan, Zs]!")
 
         return mat.shape[0:2]
-    def get_magnet_number(self, sym=1):
+
+    # Inlined from Methods.Machine.LamSlotM.get_magnet_number
+    def get_magnet_number(self, sym: int = 1) -> int:
         """Return the number of magnet on the Lamination
 
         Parameters
@@ -83,33 +135,26 @@
 
         p = self.get_pole_pair_number()
         return int(2 * p / sym)
-    from matplotlib.patches import Patch
-    import matplotlib.pyplot as plt
-    from numpy import pi, exp
-    from ....Functions.init_fig import init_fig
-    from ....Functions.labels import decode_label, MAG_LAB, LAM_LAB
-    from ....Functions.Plot.get_color_legend_from_surface import (
-        get_color_legend_from_surface,
-    )
 
-
+    # Inlined from Methods.Machine.LamSlotM.plot
     def plot(
         self,
-        fig=None,
-        ax=None,
-        is_lam_only=False,
-        sym=1,
-        alpha=0,
-        delta=0,
-        is_edge_only=False,
-        edgecolor=None,
-        is_add_arrow=False,
-        is_show_fig=True,
-        win_title=None,
-        is_legend=True,
-        is_clean_plot=False,
-        is_winding_connection=False,
-    ):
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        is_lam_only: bool = False,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_edge_only: bool = False,
+        edgecolor: str | None = None,
+        is_add_arrow: bool = False,
+        is_show_fig: bool = True,
+        win_title: str | None = None,
+        is_legend: bool = True,
+        is_clean_plot: bool = False,
+        is_winding_connection: bool = False,
+        machine: Machine | None = None,
+    ) -> tuple[Figure, Axes]:
         """Plot a Lamination with Magnets in a matplotlib fig
 
         Parameters
@@ -142,6 +187,8 @@
             True to remove title, legend, axis (only machine on plot with white background)
         is_winding_connection : bool
             True to display winding connections (not used)
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -150,6 +197,7 @@
         ax : Matplotlib.axes.Axes object
             Axis containing the plot
         """
+        machine = container_or_parent(self, machine, "machine")
 
         if self.is_stator:
             lam_name = "Stator"
@@ -159,11 +207,13 @@
         (fig, ax, patch_leg, label_leg) = init_fig(fig=fig, ax=ax, shape="rectangle")
 
         # Get the lamination surfaces
-        surf_list = self.build_geometry(sym=sym, alpha=alpha, delta=delta)
-        patches = list()
+        surf_list = self.build_geometry(
+            sym=sym, alpha=alpha, delta=delta, machine=machine
+        )
+        patches = []
         for surf in surf_list:
             label_dict = decode_label(surf.label)
-            color, legend = get_color_legend_from_surface(surf, is_lam_only)
+            color, legend = Machine.get_color_legend_from_surface(surf, is_lam_only)
 
             if color is not None:
                 patches.extend(
@@ -190,15 +240,15 @@
                 if is_add_arrow and mag_type in [0, 1]:  # Radial or Parallel only
                     # Create arrow coordinates
                     Zs = self.slot.Zs
-                    H = self.slot.comp_height_active()
+                    H = self.slot.comp_height_active(lam=self)
                     for ii in range(Zs // sym):
                         # if mag is not None and mag.type_magnetization == 3:
                         #     off -= pi / 2
-                        Z1 = (abs(surf.point_ref) + delta - H / 4) * exp(
-                            1j * (ii * 2 * pi / Zs + pi / Zs + alpha)
+                        Z1 = (abs(surf.point_ref) + delta - H / 4) * np.exp(
+                            1j * (ii * 2 * np.pi / Zs + np.pi / Zs + alpha)
                         )
-                        Z2 = (abs(surf.point_ref) + delta + H / 4) * exp(
-                            1j * (ii * 2 * pi / Zs + pi / Zs + alpha)
+                        Z2 = (abs(surf.point_ref) + delta + H / 4) * np.exp(
+                            1j * (ii * 2 * np.pi / Zs + np.pi / Zs + alpha)
                         )
                         # Change arrow direction for North/South
                         if ii % 2 == 1:
@@ -206,14 +256,18 @@
                                 text="",
                                 xy=(Z1.real, Z1.imag),
                                 xytext=(Z2.real, Z2.imag),
-                                arrowprops=dict(arrowstyle="->", linewidth=1, color="b"),
+                                arrowprops=dict(
+                                    arrowstyle="->", linewidth=1, color="b"
+                                ),
                             )
                         else:
                             ax.annotate(
                                 text="",
                                 xy=(Z2.real, Z2.imag),
                                 xytext=(Z1.real, Z1.imag),
-                                arrowprops=dict(arrowstyle="->", linewidth=1, color="b"),
+                                arrowprops=dict(
+                                    arrowstyle="->", linewidth=1, color="b"
+                                ),
                             )
 
         ax.set_xlabel("(m)")
@@ -230,12 +284,8 @@
         ax.set_ylim(-Lim, Lim)
 
         # Window title
-        if (
-            win_title is None
-            and self.parent is not None
-            and self.parent.name not in [None, ""]
-        ):
-            win_title = self.parent.name + " " + lam_name
+        if win_title is None and machine is not None and machine.name not in [None, ""]:
+            win_title = machine.name + " " + lam_name
         elif win_title is None:
             win_title = lam_name
         manager = plt.get_current_fig_manager()

@@ -1,6 +1,6 @@
-from pyleecan.Classes.HoleM51 import HoleM51
-from pyleecan.Classes.HoleM52 import HoleM52
-from pyleecan.Classes.HoleM53 import HoleM53
+from pyleecan.slot.hole_m51 import HoleM51
+from pyleecan.slot.hole_m52 import HoleM52
+from pyleecan.slot.hole_m53 import HoleM53
 
 
 def example_post3(xoutput):

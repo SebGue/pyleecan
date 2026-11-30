@@ -7,8 +7,8 @@ from os.path import isdir, join
 from numpy import linspace
 import matplotlib.pyplot as plt
 
-from pyleecan.Classes.ImportGenToothSaw import ImportGenToothSaw
-from Tests import save_plot_path as save_path
+from pyleecan.import_data.import_gen_tooth_saw import ImportGenToothSaw
+from tests._test_paths import save_plot_path as save_path
 
 
 save_path = join(save_path, "Import")

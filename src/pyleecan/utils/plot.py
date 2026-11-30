@@ -1,5 +1,12 @@
-from ..Load.import_class import import_class
-from ...definitions import config_dict
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from pyleecan.definitions import config_dict
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 dict_2D = {
     "color_list": config_dict["PLOT"]["COLOR_DICT"]["COLOR_LIST"],
@@ -71,12 +78,22 @@ MAIN_LINE_STYLE = "dotted"
 MAIN_LINE_WIDTH = 1
 
 
-def plot_quote(Z1, Zlim1, Zlim2, Z2, offset_label=0, fig=None, ax=None, label=None):
+def plot_quote(
+    Z1,
+    Zlim1,
+    Zlim2,
+    Z2,
+    offset_label=0,
+    fig: Figure | None = None,
+    ax: Axes | None = None,
+    label=None,
+) -> None:
     """Function to plot a "quote" for the scematics"""
-    Segment = import_class("pyleecan.Classes", "Segment")
-    line1 = Segment(Z1, Zlim1)
-    line2 = Segment(Zlim1, Zlim2)
-    line3 = Segment(Zlim2, Z2)
+    from pyleecan.geometry.segment import Segment
+
+    line1 = Segment(begin=Z1, end=Zlim1)
+    line2 = Segment(begin=Zlim1, end=Zlim2)
+    line3 = Segment(begin=Zlim2, end=Z2)
     line1.plot(
         fig=fig,
         ax=ax,

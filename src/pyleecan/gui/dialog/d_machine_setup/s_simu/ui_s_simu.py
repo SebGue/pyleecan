@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to SSimu.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -56,10 +54,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .....GUI.Tools.FloatEdit import FloatEdit
-from .....GUI.Tools.MPLCanvas import MPLCanvas
-from .....GUI.Tools.WPathSelector.WPathSelectorV import WPathSelectorV
-from pyleecan.GUI.Resources import pyleecan_rc
+from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.tools.mpl_canvas import MPLCanvas
+from pyleecan.gui.tools.w_path_selector.w_path_selector_v import WPathSelectorV
+from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_SSimu(object):

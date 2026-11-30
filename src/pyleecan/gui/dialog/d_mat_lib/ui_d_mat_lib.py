@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to DMatLib.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -53,8 +51,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ....GUI.Dialog.DMatLib.DMatSetup.DMatSetup import DMatSetup
-from pyleecan.GUI.Resources import pyleecan_rc
+from pyleecan.gui.dialog.d_mat_lib.d_mat_setup.d_mat_setup import DMatSetup
+from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_DMatLib(object):

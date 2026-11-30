@@ -1,4 +1,4 @@
-from ....GUI.Tools.WPathSelector.Ui_WPathSelector import Ui_WPathSelector
+from pyleecan.gui.tools.w_path_selector.ui_w_path_selector import Ui_WPathSelector
 from PySide6.QtWidgets import (
     QPushButton,
     QLineEdit,
@@ -11,7 +11,7 @@ from PySide6.QtWidgets import (
 )
 from os.path import isfile, isdir
 from PySide6.QtCore import Signal, QSize
-from ....definitions import config_dict
+from pyleecan.definitions import config_dict
 
 
 class WPathSelectorV(QGroupBox):

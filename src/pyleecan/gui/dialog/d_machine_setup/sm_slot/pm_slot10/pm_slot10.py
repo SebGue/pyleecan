@@ -1,16 +1,14 @@
-# -*- coding: utf-8 -*-
-
 import PySide6.QtCore
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
-from ......Classes.SlotM10 import SlotM10
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.SMSlot.PMSlot10.Gen_PMSlot10 import Gen_PMSlot10
-from ......GUI.Resources import pixmap_dict
-from ......Methods.Slot.Slot import SlotCheckError
+from pyleecan.slot.slot_m10 import SlotM10
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.gen_pm_slot10 import Gen_PMSlot10
+from pyleecan.gui.resources import pixmap_dict
+from pyleecan._core.errors import SlotCheckError
 
 translate = PySide6.QtCore.QCoreApplication.translate
 
@@ -25,7 +23,7 @@ class PMSlot10(Gen_PMSlot10, QWidget):
     notch_name = "Rectangular"
     slot_type = SlotM10
 
-    def __init__(self, lamination=None, notch_obj=None, material_dict=None):
+    def __init__(self, lamination=None, notch_obj=None, material_dict=None, machine=None):
         """Initialize the widget according to lamination
 
         Parameters
@@ -38,6 +36,8 @@ class PMSlot10(Gen_PMSlot10, QWidget):
             current notch to edit
         material_dict: dict
             Materials dictionary (library + machine)
+        machine : Machine
+            Machine holding the lamination (for the material library)
         """
 
         # Build the interface according to the .ui file
@@ -45,6 +45,7 @@ class PMSlot10(Gen_PMSlot10, QWidget):
         self.setupUi(self)
 
         self.lamination = lamination
+        self.machine = machine
         self.slot = lamination.slot
         self.is_notch = notch_obj is not None
         self.notch_obj = notch_obj
@@ -90,7 +91,7 @@ class PMSlot10(Gen_PMSlot10, QWidget):
 
         else:  # magnet case
             # Setup the widgets according to current values
-            self.w_mag.update(lamination, self.material_dict)
+            self.w_mag.update(lamination, self.material_dict, machine=self.machine)
 
             # Use schematics on the inner without magnet
             self.img_slot.setPixmap(QPixmap(pixmap_dict["SlotM10_mag_int_rotor"]))
@@ -219,7 +220,7 @@ class PMSlot10(Gen_PMSlot10, QWidget):
 
         # Constraints
         try:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
         except SlotCheckError as error:
             return str(error)
 

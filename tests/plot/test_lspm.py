@@ -3,28 +3,28 @@ from os.path import isdir, isfile, join
 
 import matplotlib.pyplot as plt
 from numpy import array, cos, exp, linspace, ones, pi, sin, sqrt, zeros
-from pyleecan.Classes.CondType21 import CondType21
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.LamSquirrelCageMag import LamSquirrelCageMag
-from pyleecan.Classes.MachineLSPM import MachineLSPM
-from pyleecan.Classes.SlotW10 import SlotW10
-from pyleecan.Classes.Winding import Winding
-from pyleecan.Classes.WindingSC import WindingSC
-from pyleecan.Classes.HoleM52 import HoleM52
-from pyleecan.Classes.SlotW21 import SlotW21
-from pyleecan.Classes.Shaft import Shaft
+from pyleecan.machine.cond_type21 import CondType21
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.lam_squirrel_cage_mag import LamSquirrelCageMag
+from pyleecan.machine.machine_lspm import MachineLSPM
+from pyleecan.slot.slot_w10 import SlotW10
+from pyleecan.machine.winding import Winding
+from pyleecan.machine.winding_sc import WindingSC
+from pyleecan.slot.hole_m52 import HoleM52
+from pyleecan.slot.slot_w21 import SlotW21
+from pyleecan.machine.shaft import Shaft
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from Tests import save_plot_path as save_path
+from pyleecan._core.io.load import load
+from tests._test_paths import save_plot_path as save_path
 
 
 def test_plot_LSPM():
     """Define and Plot the LSPM machine"""
     LSPM = MachineLSPM(name="LSPM_001")
 
-    Copper1 = load(join(DATA_DIR, "Material", "Copper1.json"))
-    M400_50A = load(join(DATA_DIR, "Material", "M400-50A.json"))
-    MagnetPrius = load(join(DATA_DIR, "Material", "MagnetPrius.json"))
+    Copper1 = load(join(DATA_DIR, "material", "Copper1.json"))
+    M400_50A = load(join(DATA_DIR, "material", "M400-50A.json"))
+    MagnetPrius = load(join(DATA_DIR, "material", "MagnetPrius.json"))
 
     mm = 1e-3  # Millimeter
 
@@ -127,7 +127,7 @@ def test_plot_LSPM():
     LSPM.stator = stator
     LSPM.rotor = rotor
     LSPM.shaft = Shaft(Drsh=rotor.Rint * 2)
-    # LSPM.save(join(DATA_DIR, "Machine", "LSPM_001.json"))
+    # LSPM.save(join(DATA_DIR, "machine", "LSPM_001.json"))
     LSPM.plot(is_show_fig=False, save_path=join(save_path, "test_LSPM.png"))
 
 

@@ -1,27 +1,20 @@
 import pytest
-from pyleecan.Classes.MachineUD import MachineUD
-from pyleecan.Classes.SlotM11 import SlotM11
-from pyleecan.Classes.Lamination import Lamination
-from pyleecan.Classes.LamSlotMag import LamSlotMag
-from pyleecan.Classes.LamSquirrelCage import LamSquirrelCage
-from pyleecan.Classes.Shaft import Shaft
-from pyleecan.Classes.Frame import Frame
-from pyleecan.Classes.Segment import Segment
-from pyleecan.Classes.Arc1 import Arc1
-from Tests import save_plot_path as save_path
+from pyleecan.machine.machine_ud import MachineUD
+from pyleecan.slot.slot_m11 import SlotM11
+from pyleecan.machine.lamination import Lamination
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.machine.shaft import Shaft
+from pyleecan.machine.frame import Frame
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.arc1 import Arc1
+from tests._test_paths import save_plot_path as save_path
 from os.path import join, isdir, isfile
 from os import makedirs, remove
 from numpy import exp, pi
 import matplotlib.pyplot as plt
-from pyleecan.Functions.init_fig import init_fig
-from pyleecan.Functions.Plot import (
-    ARROW_COLOR,
-    ARROW_WIDTH,
-    SC_FONT_SIZE,
-    MAIN_LINE_COLOR,
-    MAIN_LINE_STYLE,
-    MAIN_LINE_WIDTH,
-)
+from pyleecan.utils.init_fig import init_fig
+from pyleecan.utils.plot import ARROW_COLOR, ARROW_WIDTH, SC_FONT_SIZE, MAIN_LINE_COLOR, MAIN_LINE_STYLE, MAIN_LINE_WIDTH
 
 SCHEMATICS_PATH = join(save_path, "Schematics")
 
@@ -68,7 +61,7 @@ class Test_plot_dimensions_mag(object):
         ax.set_title("")
         ax.set_axis_off()
         # Add Schematics
-        line = Segment(0, rotor.Rint * exp(1j * pi / 4 * 3))
+        line = Segment(begin=0, end=rotor.Rint * exp(1j * pi / 4 * 3))
         line.plot(
             fig=fig,
             ax=ax,
@@ -79,7 +72,7 @@ class Test_plot_dimensions_mag(object):
             is_arrow=True,
             fontsize=SC_FONT_SIZE,
         )
-        line = Segment(0, rotor.Rext * exp(1j * pi / 6))
+        line = Segment(begin=0, end=rotor.Rext * exp(1j * pi / 6))
         line.plot(
             fig=fig,
             ax=ax,
@@ -90,7 +83,7 @@ class Test_plot_dimensions_mag(object):
             is_arrow=True,
             fontsize=SC_FONT_SIZE,
         )
-        line = Segment(0, stator.Rint * exp(1j * 2 * pi / 6))
+        line = Segment(begin=0, end=stator.Rint * exp(1j * 2 * pi / 6))
         line.plot(
             fig=fig,
             ax=ax,
@@ -101,7 +94,7 @@ class Test_plot_dimensions_mag(object):
             is_arrow=True,
             fontsize=SC_FONT_SIZE,
         )
-        line = Segment(0, stator.Rext * exp(1j * pi / 2))
+        line = Segment(begin=0, end=stator.Rext * exp(1j * pi / 2))
         line.plot(
             fig=fig,
             ax=ax,
@@ -112,7 +105,7 @@ class Test_plot_dimensions_mag(object):
             is_arrow=True,
             fontsize=SC_FONT_SIZE,
         )
-        line = Segment(rotor.Rext, stator.Rint)
+        line = Segment(begin=rotor.Rext, end=stator.Rint)
         line.plot(
             fig=fig,
             ax=ax,
@@ -123,7 +116,7 @@ class Test_plot_dimensions_mag(object):
             is_arrow=True,
             fontsize=SC_FONT_SIZE,
         )
-        line = Segment(frame.Rext, frame.Rint)
+        line = Segment(begin=frame.Rext, end=frame.Rint)
         line.plot(
             fig=fig,
             ax=ax,
@@ -214,7 +207,7 @@ class Test_plot_dimensions_mag(object):
         ax.set_title("")
         ax.set_axis_off()
         # Add Schematics
-        line = Segment(0, rotor.Rext * exp(1j * pi / 6))
+        line = Segment(begin=0, end=rotor.Rext * exp(1j * pi / 6))
         line.plot(
             fig=fig,
             ax=ax,
@@ -225,7 +218,7 @@ class Test_plot_dimensions_mag(object):
             is_arrow=True,
             fontsize=SC_FONT_SIZE,
         )
-        line = Segment(0, stator.Rint * exp(1j * 2 * pi / 6))
+        line = Segment(begin=0, end=stator.Rint * exp(1j * 2 * pi / 6))
         line.plot(
             fig=fig,
             ax=ax,
@@ -236,7 +229,7 @@ class Test_plot_dimensions_mag(object):
             is_arrow=True,
             fontsize=SC_FONT_SIZE,
         )
-        line = Segment(0, stator.Rext * exp(1j * pi / 2))
+        line = Segment(begin=0, end=stator.Rext * exp(1j * pi / 2))
         line.plot(
             fig=fig,
             ax=ax,
@@ -247,7 +240,7 @@ class Test_plot_dimensions_mag(object):
             is_arrow=True,
             fontsize=SC_FONT_SIZE,
         )
-        line = Segment(rotor.Rext, stator.Rint)
+        line = Segment(begin=rotor.Rext, end=stator.Rint)
         line.plot(
             fig=fig,
             ax=ax,
@@ -258,7 +251,7 @@ class Test_plot_dimensions_mag(object):
             is_arrow=True,
             fontsize=SC_FONT_SIZE,
         )
-        line = Segment(frame.Rext, frame.Rint)
+        line = Segment(begin=frame.Rext, end=frame.Rint)
         line.plot(
             fig=fig,
             ax=ax,
@@ -335,7 +328,7 @@ class Test_plot_dimensions_mag(object):
         ax.set_title("")
         ax.set_axis_off()
         # Add Schematics
-        line = Segment(0, rotor.Rext * exp(1j * pi / 2))
+        line = Segment(begin=0, end=rotor.Rext * exp(1j * pi / 2))
         line.plot(
             fig=fig,
             ax=ax,
@@ -346,7 +339,7 @@ class Test_plot_dimensions_mag(object):
             is_arrow=True,
             fontsize=SC_FONT_SIZE,
         )
-        line = Segment(0, rotor.Rint * exp(1j * 2 * pi / 6))
+        line = Segment(begin=0, end=rotor.Rint * exp(1j * 2 * pi / 6))
         line.plot(
             fig=fig,
             ax=ax,
@@ -357,7 +350,7 @@ class Test_plot_dimensions_mag(object):
             is_arrow=True,
             fontsize=SC_FONT_SIZE,
         )
-        line = Segment(0, stator.Rext * exp(1j * pi / 6))
+        line = Segment(begin=0, end=stator.Rext * exp(1j * pi / 6))
         line.plot(
             fig=fig,
             ax=ax,
@@ -368,7 +361,7 @@ class Test_plot_dimensions_mag(object):
             is_arrow=True,
             fontsize=SC_FONT_SIZE,
         )
-        line = Segment(rotor.Rint, stator.Rext)
+        line = Segment(begin=rotor.Rint, end=stator.Rext)
         line.plot(
             fig=fig,
             ax=ax,

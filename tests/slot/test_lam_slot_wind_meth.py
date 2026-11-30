@@ -2,9 +2,9 @@
 
 import sys
 
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.Winding import Winding
-from pyleecan.Classes.SlotW22 import SlotW22
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.winding import Winding
+from pyleecan.slot.slot_w22 import SlotW22
 
 import pytest
 

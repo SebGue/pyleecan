@@ -1,10 +1,105 @@
-    from numpy import array, cumsum, pi, roll, unique
+# Experimental pydantic model generated from Generator/ClassesRef/Output/Output.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from .....Classes.Norm_affine import Norm_affine
-    from .....Classes.Norm_vector import Norm_vector
+from __future__ import annotations
+
+import os
+from sys import getsizeof
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+from scipy.io import savemat
+
+from pyleecan._core.errors import GetOutError
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.logger_context import get_logger
+from pyleecan.definitions import RESULT_DIR, config_dict
+from pyleecan.output.out_elec import OutElec
+from pyleecan.output.out_force import OutForce
+from pyleecan.output.out_geo import OutGeo
+from pyleecan.output.out_geo_lam import OutGeoLam
+from pyleecan.output.out_loss import OutLoss
+from pyleecan.output.out_mag import OutMag
+from pyleecan.output.out_post import OutPost
+from pyleecan.output.out_struct import OutStruct
+from pyleecan.scidatatool.norm_affine import NormAffine
+from pyleecan.scidatatool.norm_vector import NormVector
+from pyleecan.simulation.simulation import Simulation
+from pyleecan.utils.plot import fft_dict
+
+if TYPE_CHECKING:
+    from pyleecan.mesh.mesh_solution import MeshSolution
+    from pyleecan.scidatatool.data import Data
+    from pyleecan.scidatatool.data_nd import DataND
 
 
-    def comp_angle_rotor(self, Time):
+class Output(LegacyModel):
+    """Main Output object: gather all the outputs of all the modules
+
+    Attributes
+    ----------
+    simu : Simulation or None
+        Simulation object that generated the Output
+        Default: Simulation()
+    path_result : str
+        Path to the folder to same the results
+        Default: ""
+    geo : OutGeo or None
+        Geometry output
+        Default: OutGeo()
+    elec : OutElec or None
+        Electrical module output
+        Default: OutElec()
+    mag : OutMag or None
+        Magnetic module output
+        Default: OutMag()
+    struct : OutStruct or None
+        Structural module output
+        Default: OutStruct()
+    post : OutPost or None
+        Post-Processing settings
+        Default: OutPost()
+    logger_name : str
+        Name of the logger to use
+        Default: "Pyleecan.Output"
+    force : OutForce or None
+        Force module output
+        Default: OutForce()
+    loss : OutLoss or None
+        Loss module output
+        Default: OutLoss()
+    """
+
+    COLOR_MAP: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
+    FONT_FAMILY_PYVISTA: ClassVar = config_dict["PLOT"]["FONT_FAMILY_PYVISTA"]
+
+    simu: Simulation = Field(default_factory=lambda: Simulation())
+    """Simulation object that generated the Output"""
+    path_result: str = ""
+    """Path to the folder to same the results"""
+    geo: OutGeo = Field(default_factory=lambda: OutGeo())
+    """Geometry output"""
+    elec: OutElec = Field(default_factory=lambda: OutElec())
+    """Electrical module output"""
+    mag: OutMag = Field(default_factory=lambda: OutMag())
+    """Magnetic module output"""
+    struct: OutStruct = Field(default_factory=lambda: OutStruct())
+    """Structural module output"""
+    post: OutPost = Field(default_factory=lambda: OutPost())
+    """Post-Processing settings"""
+    logger_name: str = "Pyleecan.Output"
+    """Name of the logger to use"""
+    force: OutForce = Field(default_factory=lambda: OutForce())
+    """Force module output"""
+    loss: OutLoss = Field(default_factory=lambda: OutLoss())
+    """Loss module output"""
+
+    _package: ClassVar[str] = "Output"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Output.Output.getter.comp_angle_rotor
+    def comp_angle_rotor(self, Time: Data) -> np.ndarray:
         """Computes the angular position of the rotor as a function of time and set it as normalization
         (should not happen since angle_rotor is already added in Time normalizations in Input.comp_axis_time)
 
@@ -34,36 +129,35 @@
         A0 = self.get_angle_rotor_initial()
 
         # Case where normalization is a constant
-        if unique(Nr).size == 1:
+        if np.unique(Nr).size == 1:
             # Define affine normalization between time and rotor angle
-            Time.normalizations["angle_rotor"] = Norm_affine(
-                slope=rot_dir * Nr[0] * 360 / 60, offset=A0 * 180 / pi
+            Time.normalizations["angle_rotor"] = NormAffine(
+                slope=rot_dir * Nr[0] * 360 / 60, offset=A0 * 180 / np.pi
             )
             # Compute rotor angle array from normalization
-            angle_rotor = Time.get_values(normalization="angle_rotor") * pi / 180
+            angle_rotor = Time.get_values(normalization="angle_rotor") * np.pi / 180
 
         else:
             # Calculate rotor angle from spee
             time = Time.get_values(is_smallestperiod=True)
             if time.size == 1:
                 # Only one time step, no need to compute the position
-                angle_rotor = array([A0])
+                angle_rotor = np.array([A0])
             else:
                 deltaT = time[1] - time[0]
                 # Convert Nr from [rpm] to [rad/s] (time in [s] and angle_rotor in [rad])
-                Ar = cumsum(rot_dir * deltaT * Nr * 2 * pi / 60)
+                Ar = np.cumsum(rot_dir * deltaT * Nr * 2 * np.pi / 60)
                 # Enforce first position to 0
-                Ar = roll(Ar, 1)
+                Ar = np.roll(Ar, 1)
                 Ar[0] = 0
                 angle_rotor = Ar + A0
             # Define vector normalization between time and rotor angle
-            Time.normalizations["angle_rotor"] = Norm_vector(vector=angle_rotor)
+            Time.normalizations["angle_rotor"] = NormVector(vector=angle_rotor)
 
         return angle_rotor
-    from scipy.io import savemat
 
-
-    def export_to_mat(self, file_path):
+    # Inlined from Methods.Output.Output.getter.export_to_mat
+    def export_to_mat(self, file_path: str) -> None:
         """Export the main outputs to a .mat file
 
 
@@ -76,7 +170,7 @@
         """
 
         # Dict to save
-        data_dict = dict()
+        data_dict = {}
 
         # Data size
         data_dict["Na_tot"] = self.simu.input.Na_tot
@@ -91,7 +185,7 @@
                 data_dict["Iq"] = I_dict["Iq"]
                 if hasattr(self.elec.OP, "If_ref"):
                     data_dict["If"] = self.elec.OP.If_ref
-                Is = self.elec.get_Is()
+                Is = self.elec.get_Is(output=self)
                 if Is is not None:
                     data_dict["Is"] = Is.get_along("phase", "time")["I_s"]
         # Magnetic data
@@ -121,10 +215,9 @@
             #     data_dict["emf"] = self.mag.emf.get_along("time")
         # Save result
         savemat(file_path, data_dict)
-    from numpy import pi
 
-
-    def get_angle_rotor(self, Time=None):
+    # Inlined from Methods.Output.Output.getter.get_angle_rotor
+    def get_angle_rotor(self, Time: Data | None = None) -> np.ndarray:
         """Return the angular position of the rotor as a function of time from Time normalizations
         and or calculate angle_rotor and add it to Time normalization
 
@@ -153,16 +246,18 @@
 
         if "angle_rotor" in Time.normalizations:
             # angle rotor is stored in degrees as normalization of Time axis
-            angle_rotor = Time.get_values(normalization="angle_rotor") * pi / 180
+            angle_rotor = Time.get_values(normalization="angle_rotor") * np.pi / 180
         else:
             # Recalculate rotor angular position over time (should not happen)
-            self.get_logger().warning(
+            get_logger(self).warning(
                 "angle_rotor not in time normalizations, recalculate rotor angular position over time and add it to normalizations"
             )
             angle_rotor = self.comp_angle_rotor(Time)
 
         return angle_rotor
-    def get_angle_rotor_initial(self):
+
+    # Inlined from Methods.Output.Output.getter.get_angle_rotor_initial
+    def get_angle_rotor_initial(self) -> float:
         """Return the difference between the d axis angle of the stator and the rotor
 
         Parameters
@@ -183,13 +278,9 @@
         else:  # Compute
             self.geo.angle_rotor_initial = self.simu.machine.comp_angle_rotor_initial()
             return self.geo.angle_rotor_initial
-    # -*- coding: utf-8 -*-
 
-    from .....Methods.Output.Output.getter import GetOutError
-    from .....Classes.OutGeoLam import OutGeoLam
-
-
-    def get_BH_rotor(self):
+    # Inlined from Methods.Output.Output.getter.get_BH_rotor
+    def get_BH_rotor(self) -> np.ndarray:
         """Return the B(H) curve of the rotor material
 
         Parameters
@@ -235,18 +326,8 @@
 
         return BH
 
-
-    class BHShapeError(Exception):
-        """Raised when the BH curve has not the expected shape"""
-
-        pass
-    # -*- coding: utf-8 -*-
-
-    from .....Methods.Output.Output.getter import GetOutError
-    from .....Classes.OutGeoLam import OutGeoLam
-
-
-    def get_BH_stator(self):
+    # Inlined from Methods.Output.Output.getter.get_BH_stator
+    def get_BH_stator(self) -> np.ndarray:
         """Return the B(H) curve of the stator material
 
         Parameters
@@ -292,12 +373,8 @@
 
         return BH
 
-
-    class BHShapeError(Exception):
-        """Raised when the BH curve has not the expected shape"""
-
-        pass
-    def get_data_from_str(self, data_str):
+    # Inlined from Methods.Output.Output.getter.get_data_from_str
+    def get_data_from_str(self, data_str: str) -> Data:
         """Return the data object corresponding to the data str
 
         Parameters
@@ -335,29 +412,29 @@
             data2 = data
 
         return data2
-    from .....Functions.Plot import fft_dict
 
-
-    def get_fund_harm(self, data):
+    # Inlined from Methods.Output.Output.getter.get_fund_harm
+    def get_fund_harm(self, data: DataND) -> dict | None:
         """Return the fundamental harmonic of the physical quantity in the data object
 
         Parameters
         ----------
         self : Output
             an Output object
-        data : Data
-            a Data object
+        data : DataND
+            a DataND object (field with axes)
 
         Returns
         -------
-        fund_harm: dict
+        fund_harm: dict or None
             Dict containing axis name as key and frequency/order/wavenumber of fundamental harmonic as value
+            (None for the other quantities than B, AGSF, Is, Phi_{wind})
 
         """
 
         if data.symbol in ["B", "AGSF", "Is", "Phi_{wind}"]:
             # Init output dict
-            fund_harm = dict()
+            fund_harm = {}
 
             axes_list = data.get_axes()
 
@@ -408,7 +485,11 @@
             fund_harm = None
 
         return fund_harm
-    def get_machine_periodicity(self, is_rotor_ref=False):
+
+    # Inlined from Methods.Output.Output.getter.get_machine_periodicity
+    def get_machine_periodicity(
+        self, is_rotor_ref: bool = False
+    ) -> tuple[int, bool, int, bool]:
         """Return / Compute the (anti)-periodicities of the machine in time and space domain
 
         Parameters
@@ -465,14 +546,9 @@
                 self.geo.per_t_S,
                 self.geo.is_antiper_t_S,
             )
-    # -*- coding: utf-8 -*-
 
-    from os.path import join, abspath, isdir
-    from os import makedirs
-    from .....definitions import RESULT_DIR
-
-
-    def get_path_result(self):
+    # Inlined from Methods.Output.Output.getter.get_path_result
+    def get_path_result(self) -> str:
         """Return the path to the result folder. If there is a name for the simulation, the path leads to a sub-folder of
         'Results' folder which has the same name. If this sub-folder does not exist, it creates it.
 
@@ -492,45 +568,33 @@
                 self.path_result = self.simu.path_result.replace("\\", "/")
             else:
                 # If the path doesn't exist, set the default one
-                self.path_result = abspath(join(RESULT_DIR, self.simu.name))
-            if not isdir(self.path_result):
-                makedirs(self.path_result)  # Make sure that the folder exist
+                self.path_result = os.path.abspath(
+                    os.path.join(RESULT_DIR, self.simu.name)
+                )
+            if not os.path.isdir(self.path_result):
+                os.makedirs(self.path_result)  # Make sure that the folder exist
         return self.path_result
-    # -*- coding: utf-8 -*-
 
-    from numpy import abs as np_abs
-    from numpy import exp, linspace, pi, real
-    from numpy import max as np_max
-    from numpy import min as np_min
-    from numpy.linalg import norm
-
-    from pyleecan.definitions import config_dict
-    from pyleecan.Functions.Plot.Pyvista.configure_plot import configure_plot
-    from pyleecan.Functions.Plot.Pyvista.plot_mesh_field import plot_mesh_field
-
-    COLOR_MAP = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
-    FONT_FAMILY_PYVISTA = config_dict["PLOT"]["FONT_FAMILY_PYVISTA"]
-
-
+    # Inlined from Methods.Output.Output.plot.Magnetic.plot_B_mesh
     def plot_B_mesh(
         self,
         *args,
-        indices=None,
-        is_surf=False,
-        is_radial=False,
-        is_center=False,
-        clim=None,
-        field_name=None,
-        group_names=None,
-        save_path=None,
-        is_show_fig=True,
-        win_title=None,
+        indices: list | None = None,
+        is_surf: bool = False,
+        is_radial: bool = False,
+        is_center: bool = False,
+        clim: list | None = None,
+        field_name: str | None = None,
+        group_names: list | None = None,
+        save_path: str | None = None,
+        is_show_fig: bool = True,
+        win_title: str | None = None,
         is_animated=False,
         title="",
         pv_plotter=None,
-        is_contour=True,
-        is_2D=False
-    ):
+        is_contour: bool = True,
+        is_2D: bool = False,
+    ) -> None:
         """Plot the contour of a field on a mesh using pyvista plotter.
 
         Parameters
@@ -569,6 +633,11 @@
         -------
 
         """
+        # Local import: circular import with the class module
+        from pyleecan.interfaces.pyvista.pv_plotter_pyleecan import (
+            pv_plotter_pyleecan,
+        )
+
         MS_B = self.mag.get_meshsolution()
 
         if group_names is not None:
@@ -583,7 +652,7 @@
             elif win_title != "" and title == "":
                 title = win_title
 
-            pv_plotter, sargs = configure_plot(
+            pv_plotter, sargs = pv_plotter_pyleecan.configure_plot(
                 pv_plotter=pv_plotter,
                 win_title=win_title,
             )
@@ -593,7 +662,7 @@
                 position="upper_edge",
                 color="black",
                 font_size=10,
-                font=FONT_FAMILY_PYVISTA,
+                font=self.FONT_FAMILY_PYVISTA,
             )
 
         # Get the mesh_pv and field
@@ -616,7 +685,7 @@
         #     mesh_pv[field_name] = real(field)
         #     mesh_field = mesh_pv
         if clim is None:
-            clim = [np_min(real(field)), np_max(real(field))]
+            clim = [np.min(np.real(field)), np.max(np.real(field))]
             if (clim[1] - clim[0]) / clim[1] < 0.01:
                 clim[0] = -abs(clim[1])
                 clim[1] = abs(clim[1])
@@ -625,7 +694,7 @@
             # 2D view
             pv_plotter.view_xy()
 
-        plot_mesh_field(
+        pv_plotter_pyleecan.plot_mesh_field(
             pv_plotter,
             sargs,
             field_name,
@@ -686,7 +755,7 @@
                 nframe = 25
                 mesh_pv_B, field_B, field_name_B = MS_B_plot.get_mesh_field_pv(args)
                 is_time = False
-                t = linspace(0.0, 1.0, nframe + 1)[:nframe]
+                t = np.linspace(0.0, 1.0, nframe + 1)[:nframe]
 
             for i in range(nframe):
                 # Compute colorbar boundaries
@@ -698,12 +767,12 @@
                         field_At = field_A[i, :]
                 else:
                     field = field_B
-                    phase = exp(1j * 2 * pi * t[i])
+                    phase = np.exp(1j * 2 * np.pi * t[i])
 
                     if is_contour:
                         field_At = field_A
                 # Compute pyvista object
-                plot_mesh_field(
+                pv_plotter_pyleecan.plot_mesh_field(
                     pv_plotter,
                     sargs,
                     field_name_B,
@@ -714,7 +783,7 @@
                 )
 
                 if is_contour:
-                    mesh_pv_Az[field_name_A] = real(field_At * phase)
+                    mesh_pv_Az[field_name_A] = np.real(field_At * phase)
                     contours = mesh_pv_Az.contour()
                     pv_plotter.add_mesh(contours, color="black", line_width=5)
 
@@ -736,11 +805,11 @@
             elif save_path is not None:
                 pv_plotter.reset_camera()
                 pv_plotter.show(interactive=False, screenshot=save_path)
-    from sys import getsizeof
-    from ....Functions.Load.import_class import import_class
 
-
-    def print_memory(self, tab_level=0, detail_level=1, is_print=True):
+    # Inlined from Methods.Output.Output.print_memory
+    def print_memory(
+        self, tab_level: int = 0, detail_level: int = 1, is_print: bool = True
+    ) -> str | None:
         """Print an estimation of the memory usage for each property of the object
 
         Parameters
@@ -759,16 +828,18 @@
         mem_str: str
             if is_print == False, return the string that descibe the memory usage of the object
         """
+        # Local import (the class of the module itself, circular import)
 
         tab = ""
         for _ in range(tab_level):
             tab += "    "
 
-        Output = import_class("pyleecan.Classes", "Output")
         if type(self) is Output:
             mem_str = tab + "Total Output size: " + str(getsizeof(self)) + " o\n"
         else:  # XOutput (print only the Output part of the size)
-            mem_str = tab + "Total Output size: " + str(Output.__sizeof__(self)) + " o\n"
+            mem_str = (
+                tab + "Total Output size: " + str(Output.__sizeof__(self)) + " o\n"
+            )
         if detail_level == 0:
             print(mem_str)
             return
@@ -777,27 +848,27 @@
 
         mem_str += tab + "simu: " + str(getsizeof(self.simu)) + " o\n"
         if detail_level > 1:
-            mem_str += detail_prop(self, "simu", tab_level=tab_level + 1)
+            mem_str += self.detail_prop(self, "simu", tab_level=tab_level + 1)
 
         mem_str += tab + "geo: " + str(getsizeof(self.geo)) + " o\n"
         if detail_level > 1:
-            mem_str += detail_prop(self, "geo", tab_level=tab_level + 1)
+            mem_str += self.detail_prop(self, "geo", tab_level=tab_level + 1)
 
         mem_str += tab + "elec: " + str(getsizeof(self.elec)) + " o\n"
         if detail_level > 1:
-            mem_str += detail_prop(self, "elec", tab_level=tab_level + 1)
+            mem_str += self.detail_prop(self, "elec", tab_level=tab_level + 1)
 
         mem_str += tab + "mag: " + str(getsizeof(self.mag)) + " o\n"
         if detail_level > 1:
-            mem_str += detail_prop(self, "mag", tab_level=tab_level + 1)
+            mem_str += self.detail_prop(self, "mag", tab_level=tab_level + 1)
 
         mem_str += tab + "force: " + str(getsizeof(self.force)) + " o\n"
         if detail_level > 1:
-            mem_str += detail_prop(self, "force", tab_level=tab_level + 1)
+            mem_str += self.detail_prop(self, "force", tab_level=tab_level + 1)
 
         mem_str += tab + "struct: " + str(getsizeof(self.struct)) + " o\n"
         if detail_level > 1:
-            mem_str += detail_prop(self, "struct", tab_level=tab_level + 1)
+            mem_str += self.detail_prop(self, "struct", tab_level=tab_level + 1)
 
         mem_str += tab + "post: " + str(getsizeof(self.post)) + " o\n"
 
@@ -806,7 +877,7 @@
         else:
             return mem_str
 
-
+    @staticmethod
     def detail_prop(self, prop_name, tab_level=1):
         """Detail the content of the property"""
 
@@ -835,7 +906,11 @@
                     + " o\n"
                 )
         return mem_str
-    def get_frame_meshsolution(output, group, loss_name="losses"):
+
+    # Inlined from Methods.Output.Output.get_frame_meshsolution
+    def get_frame_meshsolution(
+        self, group: str, loss_name: str = "losses"
+    ) -> tuple[MeshSolution, str]:
         """Get the magnetic meshsolution and the label suffix of the frame (stator or rotor)
         in which the magnetic quantities of the group are calculated.
 
@@ -844,7 +919,7 @@
 
         Parameters
         ----------
-        output : Output
+        self : Output
             an Output object containing a magnetic meshsolution
         group : str
             name of the mesh group (e.g. "stator core", "rotor magnets")
@@ -859,10 +934,10 @@
             "_S" for stator frame solutions, "_R" for rotor frame solutions
         """
 
-        if output.mag is None:
+        if self.mag is None:
             raise ValueError("Cannot calculate " + loss_name + " if OutMag is None")
 
-        meshsol = output.mag.meshsolution
+        meshsol = self.mag.meshsolution
 
         if meshsol is None:
             raise ValueError(

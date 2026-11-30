@@ -1,23 +1,21 @@
-# -*- coding: utf-8 -*-
-
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from .....Classes.LamSlotWind import LamSlotWind
-from .....Classes.Slot import Slot
-from .....Classes.SlotW29 import SlotW29
-from .....Classes.SlotW60 import SlotW60
-from .....Classes.SlotW61 import SlotW61
-from .....Classes.SlotW62 import SlotW62
-from .....Classes.SlotW63 import SlotW63
-from .....Functions.Plot.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI.Dialog.DMachineSetup.SWPole.PWSlot60.PWSlot60 import PWSlot60
-from .....GUI.Dialog.DMachineSetup.SWPole.PWSlot61.PWSlot61 import PWSlot61
-from .....GUI.Dialog.DMachineSetup.SWPole.PWSlot62.PWSlot62 import PWSlot62
-from .....GUI.Dialog.DMachineSetup.SWPole.PWSlot63.PWSlot63 import PWSlot63
-from .....GUI.Dialog.DMachineSetup.SWPole.Ui_SWPole import Ui_SWPole
-from .....GUI.Dialog.DMachineSetup.SWSlot.PWSlot29.PWSlot29 import PWSlot29
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_w29 import SlotW29
+from pyleecan.slot.slot_w60 import SlotW60
+from pyleecan.slot.slot_w61 import SlotW61
+from pyleecan.slot.slot_w62 import SlotW62
+from pyleecan.slot.slot_w63 import SlotW63
+from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSlot60
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.pw_slot61 import PWSlot61
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62.pw_slot62 import PWSlot62
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot63.pw_slot63 import PWSlot63
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.ui_sw_pole import Ui_SWPole
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29.pw_slot29 import PWSlot29
 
 # List to convert index of combobox to slot type
 INIT_INDEX = [SlotW60, SlotW61, SlotW62, SlotW63, SlotW29]
@@ -166,7 +164,8 @@ class SWPole(Ui_SWPole, QWidget):
         """
 
         # Regenerate the pages with the new values
-        self.w_slot.setParent(None)
+        self.w_slot.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_slot.deleteLater()
         self.w_slot = WIDGET_LIST[self.c_slot_type.currentIndex()](self.obj)
         self.w_slot.saveNeeded.connect(self.emit_save)
         # Refresh the GUI
@@ -202,7 +201,7 @@ class SWPole(Ui_SWPole, QWidget):
             self.test_err_msg = error
             QMessageBox().critical(self, self.tr("Error"), self.test_err_msg)
         else:  # No error => Plot the lamination
-            self.obj.plot()
+            self.obj.plot(machine=self.machine)
             set_plot_gui_icon()
 
     @staticmethod

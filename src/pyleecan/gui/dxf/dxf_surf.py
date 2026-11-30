@@ -1,7 +1,7 @@
 from logging import getLogger
 from os.path import dirname, isfile, splitext, basename
 import matplotlib.pyplot as plt
-from matplotlib.backends.backend_qt5agg import (
+from matplotlib.backends.backend_qtagg import (
     FigureCanvasQTAgg,
     NavigationToolbar2QT as NavigationToolbar,
 )
@@ -20,18 +20,18 @@ from PySide6.QtWidgets import (
     QHeaderView,
 )
 
-from ...Classes.HoleUD import HoleUD
-from ...Classes.Magnet import Magnet
-from ...Classes.SurfLine import SurfLine
-from ...GUI.Dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
-from ...GUI.Resources import pixmap_dict
-from ...GUI.Tools.MPLCanvas import MPLCanvas
-from ...GUI.Tools.FloatEdit import FloatEdit
-from ...GUI import gui_option
-from ...loggers import GUI_LOG_NAME
-from .Ui_DXF_Surf import Ui_DXF_Surf
-from ...Functions.labels import HOLEM_LAB, HOLEV_LAB
-from ...Functions.init_fig import init_fig
+from pyleecan.slot.hole_ud import HoleUD
+from pyleecan.machine.magnet import Magnet
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.gui.dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
+from pyleecan.gui.resources import pixmap_dict
+from pyleecan.gui.tools.mpl_canvas import MPLCanvas
+from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui import gui_option
+from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan.gui.dxf.ui_dxf_surf import Ui_DXF_Surf
+from pyleecan.utils.labels import HOLEM_LAB, HOLEV_LAB
+from pyleecan.utils.init_fig import init_fig
 
 # Column index for table
 

@@ -94,12 +94,12 @@
   <customwidget>
    <class>HelpButton</class>
    <extends>QLabel</extends>
-   <header>......GUI/Tools/HelpButton.h</header>
+   <header>pyleecan.gui.tools.help_button</header>
   </customwidget>
   <customwidget>
    <class>FloatEdit</class>
    <extends>QLineEdit</extends>
-   <header>......GUI/Tools/FloatEdit.h</header>
+   <header>pyleecan.gui.tools.float_edit</header>
   </customwidget>
  </customwidgets>
  <resources/>

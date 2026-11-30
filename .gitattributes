@@ -1,6 +1,6 @@
 # exclude .gitignore and similar from the generated tarball
 .git*           export-ignore
 # exclude Tests
-Tests/  export-ignore
+/tests/  export-ignore
 # exclude Tutorials
-Tutorials/   export-ignore
+/tutorials/   export-ignore

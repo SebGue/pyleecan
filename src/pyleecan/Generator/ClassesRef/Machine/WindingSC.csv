@@ -1,6 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Machine,Winding,comp_connection_mat,VERSION,1,short-circuit winding (e.g. squirrel cage type),,,
-,,comp_periodicity,NAME,"""short-circuit""",,,,
-,,get_dim_wind,,,,,,

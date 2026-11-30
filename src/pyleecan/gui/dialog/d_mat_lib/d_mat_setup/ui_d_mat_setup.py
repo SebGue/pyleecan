@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to DMatSetup.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -56,9 +54,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .....GUI.Tools.FloatEdit import FloatEdit
-from .....GUI.Tools.WTableData.DTableData import DTableData
-from pyleecan.GUI.Resources import pyleecan_rc
+from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.tools.w_table_data.d_table_data import DTableData
+from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_DMatSetup(object):

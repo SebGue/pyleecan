@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to PHoleM54.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -51,9 +49,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ......GUI.Dialog.DMatLib.WMatSelect.WMatSelect import WMatSelect
-from ......GUI.Tools.FloatEdit import FloatEdit
-from pyleecan.GUI.Resources import pyleecan_rc
+from pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select import WMatSelect
+from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_PHoleM54(object):

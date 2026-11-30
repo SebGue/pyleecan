@@ -1229,13 +1229,13 @@
   <customwidget>
    <class>FloatEdit</class>
    <extends>QWidget</extends>
-   <header>.....GUI/Tools/FloatEdit.h</header>
+   <header>pyleecan.gui.tools.float_edit</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>DTableData</class>
    <extends>QWidget</extends>
-   <header>.....GUI.Tools.WTableData.DTableData.h</header>
+   <header>pyleecan.gui.tools.w_table_data.d_table_data</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

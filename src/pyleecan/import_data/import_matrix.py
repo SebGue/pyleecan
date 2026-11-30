@@ -1,9 +1,39 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportMatrix.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from numpy import transpose
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
+
+import numpy as np
+
+from pyleecan.import_data.import_ import Import
 
 
-    def edit_matrix(self, matrix):
+class ImportMatrix(Import):
+    """Abstract class to Import/Generate 1D or D matrix
+
+    Attributes
+    ----------
+    is_transpose : bool
+        True to transpose the Imported/Generated matrix
+        Default: False
+    """
+
+    is_transpose: bool = False
+    """True to transpose the Imported/Generated matrix"""
+
+    _package: ClassVar[str] = "Import"
+    """Name of the package of the legacy class module"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def get_data(self, *args: Any, **kwargs: Any) -> np.ndarray: ...
+
+    # Inlined from Methods.Import.ImportMatrix.edit_matrix
+    def edit_matrix(self, matrix: np.ndarray) -> np.ndarray:
         """To apply transformation on the matrix
 
         Parameters
@@ -21,5 +51,5 @@
         """
 
         if self.is_transpose:
-            return transpose(matrix)
+            return np.transpose(matrix)
         return matrix

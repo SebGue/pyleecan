@@ -1,12 +1,12 @@
 import numpy as np
 import pytest
 
-from pyleecan.Classes.ElementMat import ElementMat
-from pyleecan.Classes.MeshMat import MeshMat
-from pyleecan.Classes.MeshSolution import MeshSolution
-from pyleecan.Classes.MeshVTK import MeshVTK
-from pyleecan.Classes.NodeMat import NodeMat
-from pyleecan.Classes.SolutionMat import SolutionMat
+from pyleecan.mesh.element_mat import ElementMat
+from pyleecan.mesh.mesh_mat import MeshMat
+from pyleecan.mesh.mesh_solution import MeshSolution
+from pyleecan.mesh.mesh_vtk import MeshVTK
+from pyleecan.mesh.node_mat import NodeMat
+from pyleecan.mesh.solution_mat import SolutionMat
 
 
 @pytest.mark.MeshSol

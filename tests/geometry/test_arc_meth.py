@@ -2,9 +2,9 @@
 
 import pytest
 
-from pyleecan.Classes.Arc1 import Arc1
-from pyleecan.Classes.Arc2 import Arc2
-from pyleecan.Classes.Arc3 import Arc3
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.arc2 import Arc2
+from pyleecan.geometry.arc3 import Arc3
 from numpy import pi, array, exp, sqrt
 
 

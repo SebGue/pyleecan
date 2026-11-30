@@ -6,13 +6,14 @@ from os import makedirs
 
 from numpy import array_equal
 
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.Winding import Winding
-from pyleecan.Classes.WindingUD import WindingUD
-from pyleecan.Classes.Slot import Slot
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.winding import Winding
+from pyleecan.machine.winding_ud import WindingUD
+from pyleecan.slot.slot import Slot
 
-from Tests import save_load_path as save_path, TEST_DATA_DIR
-from Tests.Plot.LamWind import wind_mat
+from tests._test_paths import TEST_DATA_DIR
+from tests._test_paths import save_load_path as save_path
+from tests.plot.lam_wind import wind_mat
 
 # Init result folder
 save_path = join(save_path, "Winding")
@@ -33,7 +34,9 @@ test_obj.slot.Zs = 36
 test_obj.winding = Winding(qs=3, p=3, Nlayer=2, coil_pitch=5, Ntcoil=9)
 exp_shape = (2, 1, 36, 3)
 exp_imp_list.append({"test_obj": test_obj, "exp_shape": exp_shape})
-wind_per = test_obj.winding.get_connection_mat()  # For periodicity import test
+wind_per = test_obj.winding.get_connection_mat(
+    lam=test_obj
+)  # For periodicity import test
 
 # Ntan = 1 ; Ntan = 2
 test_obj = LamSlotWind()
@@ -62,7 +65,10 @@ def test_export_import_Head_Full(test_dict):
     # Header=True, Skip=False
     save_path_1 = join(save_path, wind_name + "_" + "Head_Full.csv")
     test_dict["test_obj"].winding.export_to_csv(
-        file_path=save_path_1, is_add_header=True, is_skip_empty=False
+        file_path=save_path_1,
+        is_add_header=True,
+        is_skip_empty=False,
+        lam=test_dict["test_obj"],
     )
     result = WindingUD()
     result.import_from_csv(save_path_1)
@@ -143,14 +149,16 @@ def test_import_periodicity():
     lam.winding = WindingUD()
     # With Header (Zs=12 instead of 36 to trigger periodicity)
     lam.winding.import_from_csv(
-        join(TEST_DATA_DIR, "Load_GUI", "Winding", "Wind_2_1_Head_Empty_per.csv")
+        join(TEST_DATA_DIR, "load_gui", "winding", "Wind_2_1_Head_Empty_per.csv"),
+        lam=lam,
     )
-    assert array_equal(wind_per, lam.winding.get_connection_mat())
+    assert array_equal(wind_per, lam.winding.get_connection_mat(lam=lam))
     # Without Header
     lam.winding.import_from_csv(
-        join(TEST_DATA_DIR, "Load_GUI", "Winding", "Wind_2_1_Data_Empty_per.csv")
+        join(TEST_DATA_DIR, "load_gui", "winding", "Wind_2_1_Data_Empty_per.csv"),
+        lam=lam,
     )
-    assert array_equal(wind_per, lam.winding.get_connection_mat())
+    assert array_equal(wind_per, lam.winding.get_connection_mat(lam=lam))
 
 
 if __name__ == "__main__":

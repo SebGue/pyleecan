@@ -1,4 +1,51 @@
-    def comp_periodicity_spatial(self):
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/BoreLSRPM.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import ParentMissingError
+from pyleecan._core.parents import container_or_parent
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.segment import Segment
+from pyleecan.machine.bore import Bore
+
+if TYPE_CHECKING:
+    from pyleecan.machine.lamination import Lamination
+
+
+class BoreLSRPM(Bore):
+    """Class for Bore LSRPM
+
+    Attributes
+    ----------
+    N : int
+        Number of flower arc
+        Default: 8; Minimum: 0
+    Rarc : float
+        Radius of the flower arc
+        Unit: m; Default: 0.0375; Minimum: 0
+    W1 : float
+        Width of segement
+        Unit: m; Default: 0.0035
+    """
+
+    N: int = Field(default=8, ge=0)
+    """Number of flower arc"""
+    Rarc: float = Field(default=0.0375, ge=0, json_schema_extra={"unit": "m"})
+    """Radius of the flower arc"""
+    W1: float = Field(default=0.0035, json_schema_extra={"unit": "m"})
+    """Width of segement"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.BoreLSRPM.comp_periodicity_spatial
+    def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the Bore
 
         Parameters
@@ -15,14 +62,11 @@
         """
 
         return self.N, False
-    from ....Functions.Geometry.comp_flower_arc import comp_flower_arc
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.Segment import Segment
-    from ....Methods import ParentMissingError
-    from numpy import pi, sqrt, exp
 
-
-    def get_bore_line(self, prop_dict=None):
+    # Inlined from Methods.Machine.BoreLSRPM.get_bore_line
+    def get_bore_line(
+        self, prop_dict: dict | None = None, lam: Lamination | None = None
+    ) -> list:
         """Return the bore line description
 
         Parameters
@@ -31,35 +75,40 @@
             A BoreLSRPM object
         prop_dict : dict
             Property dictionary to apply on the lines
+        lam : Lamination, optional
+            Lamination holding the bore (default: the parent)
 
         Returns
         -------
         bore_list : list
             List of bore lines
         """
+        lam = container_or_parent(self, lam, "lam")
 
-        if self.parent is not None:
-            if self.is_yoke():
-                R = self.parent.get_Ryoke()
+        if lam is not None:
+            if self.is_yoke(lam=lam):
+                R = lam.get_Ryoke()
             else:
-                R = self.parent.get_Rbo()
+                R = lam.get_Rbo()
         else:
-            raise ParentMissingError("Error: The Bore object is not inside a Lamination")
+            raise ParentMissingError(
+                "Error: The Bore object is not inside a Lamination"
+            )
 
         # Compute the shape
 
-        alpha1 = pi / self.N
+        alpha1 = np.pi / self.N
 
         # Z1
-        Z1 = R * exp(-1j * alpha1)
+        Z1 = R * np.exp(-1j * alpha1)
 
         # ZC1
-        ZC1 = (R - self.Rarc) * exp(-1j * alpha1)
+        ZC1 = (R - self.Rarc) * np.exp(-1j * alpha1)
         XC1 = ZC1.real
         YC1 = ZC1.imag
 
         # Z2
-        X2 = sqrt(self.Rarc**2 - (self.W1 + YC1) ** 2) + XC1
+        X2 = np.sqrt(self.Rarc**2 - (self.W1 + YC1) ** 2) + XC1
         Y2 = -self.W1
         Z2 = X2 + 1j * Y2
 
@@ -67,12 +116,13 @@
         Z4 = Z1.conjugate()
 
         # Create the lines
-        bore_list = list()
+        bore_list = []
         for ii in range(self.N):
             bore_list.append(
                 Arc1(
-                    begin=Z1 * exp(1j * (2 * pi / self.N * (ii - 1) + self.alpha)),
-                    end=Z2 * exp(1j * (2 * pi / self.N * (ii - 1) + self.alpha)),
+                    begin=Z1
+                    * np.exp(1j * (2 * np.pi / self.N * (ii - 1) + self.alpha)),
+                    end=Z2 * np.exp(1j * (2 * np.pi / self.N * (ii - 1) + self.alpha)),
                     radius=self.Rarc,
                     is_trigo_direction=True,
                     prop_dict=prop_dict,
@@ -81,16 +131,18 @@
 
             bore_list.append(
                 Segment(
-                    Z2 * exp(1j * (2 * pi / self.N * (ii - 1) + self.alpha)),
-                    Z3 * exp(1j * (2 * pi / self.N * (ii - 1) + self.alpha)),
+                    begin=Z2
+                    * np.exp(1j * (2 * np.pi / self.N * (ii - 1) + self.alpha)),
+                    end=Z3 * np.exp(1j * (2 * np.pi / self.N * (ii - 1) + self.alpha)),
                     prop_dict=prop_dict,
                 )
             )
 
             bore_list.append(
                 Arc1(
-                    begin=Z3 * exp(1j * (2 * pi / self.N * (ii - 1) + self.alpha)),
-                    end=Z4 * exp(1j * (2 * pi / self.N * (ii - 1) + self.alpha)),
+                    begin=Z3
+                    * np.exp(1j * (2 * np.pi / self.N * (ii - 1) + self.alpha)),
+                    end=Z4 * np.exp(1j * (2 * np.pi / self.N * (ii - 1) + self.alpha)),
                     radius=self.Rarc,
                     is_trigo_direction=True,
                     prop_dict=prop_dict,

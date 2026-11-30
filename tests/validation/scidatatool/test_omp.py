@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from pyleecan.Classes.Data1D import Data1D
-from pyleecan.Classes.DataTime import DataTime
-from pyleecan.Functions.SciDataTool.omp import comp_undersampled_axe, comp_undersampling
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.utils.omp import comp_undersampled_axe, comp_undersampling
 
 
 @pytest.mark.scidatatool

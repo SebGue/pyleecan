@@ -3,17 +3,17 @@ from os.path import join
 import numpy as np
 import pytest
 
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.Loss import Loss
-from pyleecan.Classes.LossModelJoule import LossModelJoule
-from pyleecan.Classes.LossModelMagnet import LossModelMagnet
-from pyleecan.Classes.LossModelProximity import LossModelProximity
-from pyleecan.Classes.LossModelSteinmetz import LossModelSteinmetz
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.loss.loss import Loss
+from pyleecan.loss.loss_model_joule import LossModelJoule
+from pyleecan.loss.loss_model_magnet import LossModelMagnet
+from pyleecan.loss.loss_model_proximity import LossModelProximity
+from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 
 is_show_fig = False
 
@@ -21,7 +21,7 @@ is_show_fig = False
 def find_best_phi0_jaguar():
     from numpy import array, linspace, ones, pi, sqrt, zeros
 
-    from pyleecan.Classes.VarLoadCurrent import VarLoadCurrent
+    from pyleecan.simulation.var_load_current import VarLoadCurrent
 
     Tem_av_ref = array(
         [79, 125, 160, 192, 237, 281, 319, 343, 353, 332, 266, 164, 22]
@@ -50,7 +50,7 @@ def find_best_phi0_jaguar():
     # No need to draw the machine for all OP
     varload.is_reuse_femm_file = True
 
-    machine = load(join(DATA_DIR, "Machine", "Jaguar_I_Pace_no_skew.json"))
+    machine = load(join(DATA_DIR, "machine", "Jaguar_I_Pace_no_skew.json"))
 
     simu = Simu1(name="test_FEMM_Loss_Jaguar_I_Pace", machine=machine)
     Ic = 450 * np.exp(1j * 150 * np.pi / 180)
@@ -95,7 +95,7 @@ def find_best_phi0_jaguar():
 def test_FEMM_Loss_Jaguar():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 
-    machine = load(join(DATA_DIR, "Machine", "Jaguar_I_Pace.json"))
+    machine = load(join(DATA_DIR, "machine", "Jaguar_I_Pace.json"))
     machine.plot()
 
     machine.rotor.skew = None
@@ -142,7 +142,7 @@ def test_FEMM_Loss_Jaguar():
 
     out.loss.loss_dict["overall"] = sum(out.loss.loss_dict.values())
 
-    print(out.loss.get_power_dict())
+    print(out.loss.get_power_dict(output=out))
 
     # def calc_loss(coeff, B):
     #     f=80
@@ -172,7 +172,7 @@ def test_FEMM_Loss_Jaguar():
             else:
                 loss.get_group(group_names).plot_mesh()
 
-        out.loss.plot_losses()
+        out.loss.plot_losses(output=out)
 
     # out.loss.meshsol_list[0].plot_contour(
     #     "freqs=sum",
@@ -210,7 +210,7 @@ def test_FEMM_Loss_Jaguar():
 def test_FEMM_Loss_Jaguar_no_skew():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 
-    machine = load(join(DATA_DIR, "Machine", "Jaguar_I_Pace_no_skew.json"))
+    machine = load(join(DATA_DIR, "machine", "Jaguar_I_Pace_no_skew.json"))
 
     simu = Simu1(name="test_FEMM_Loss_Jaguar_I_Pace", machine=machine)
 
@@ -254,7 +254,7 @@ def test_FEMM_Loss_Jaguar_no_skew():
 
     out.loss.loss_dict["overall"] = sum(out.loss.loss_dict.values())
 
-    print(out.loss.get_power_dict())
+    print(out.loss.get_power_dict(output=out))
 
     # def calc_loss(coeff, B):
     #     f=80
@@ -283,7 +283,7 @@ def test_FEMM_Loss_Jaguar_no_skew():
                 loss.get_group(group_names + ["stator winding"]).plot_mesh()
             else:
                 loss.get_group(group_names).plot_mesh()
-        out.loss.plot_losses()
+        out.loss.plot_losses(output=out)
 
     # out.loss.meshsol_list[0].plot_contour(
     #     "freqs=sum",

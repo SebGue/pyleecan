@@ -4,17 +4,13 @@ from numpy import array, array_equal, linspace, pi, sqrt, transpose
 from numpy.random import uniform
 from numpy.testing import assert_array_almost_equal
 
-from pyleecan.Classes.ImportGenMatrixSin import ImportGenMatrixSin
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.ImportGenVectSin import ImportGenVectSin
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.Classes.ImportMatrixXls import ImportMatrixXls
-from pyleecan.Methods.Import.ImportGenMatrixSin import (
-    GenSinDimError,
-    GenSinEmptyError,
-    GenSinTransposeError,
-)
-from Tests.Methods.Import import test_file
+from pyleecan.import_data.import_gen_matrix_sin import ImportGenMatrixSin
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_gen_vect_sin import ImportGenVectSin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
+from pyleecan._core.errors import GenSinDimError, GenSinEmptyError, GenSinTransposeError
+from tests.import_data import test_file
 import pytest
 
 ImportMatrix_test = list()

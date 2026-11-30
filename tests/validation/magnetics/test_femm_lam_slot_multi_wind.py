@@ -1,12 +1,12 @@
 import pytest
 from os.path import join
-from pyleecan.Classes.OPdq import OPdq
+from pyleecan.simulation.op_dq import OPdq
 
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
 
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
@@ -17,7 +17,7 @@ def test_FEMM_LamSlotMultiWind():
     """Test to compute the Flux in FEMM with LamSlotMultiWind."""
 
     SPMSM_LamSlotMultiWind = load(
-        join(DATA_DIR, "Machine", "SPMSM_LamSlotMultiWind.json")
+        join(DATA_DIR, "machine", "SPMSM_LamSlotMultiWind.json")
     )
     simu = Simu1(name="test_FEMM_LamSlotMultiWind", machine=SPMSM_LamSlotMultiWind)
 

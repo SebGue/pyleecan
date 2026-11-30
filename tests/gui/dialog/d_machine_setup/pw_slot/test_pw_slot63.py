@@ -6,10 +6,10 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.SlotW63 import SlotW63
-from Tests.GUI import gui_option  # Set unit as [m]
-from pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot63.PWSlot63 import PWSlot63
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.slot.slot_w63 import SlotW63
+from tests.gui import gui_option  # Set unit as [m]
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot63.pw_slot63 import PWSlot63
 
 
 class TestPWSlot63(object):

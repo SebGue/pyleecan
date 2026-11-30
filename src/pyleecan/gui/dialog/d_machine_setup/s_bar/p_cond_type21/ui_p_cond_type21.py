@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to PCondType21.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -46,9 +44,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ......GUI.Dialog.DMachineSetup.SBar.WBarOut.WBarOut import WBarOut
-from ......GUI.Dialog.DMatLib.WMatSelect.WMatSelectV import WMatSelectV
-from ......GUI.Tools.FloatEdit import FloatEdit
+from pyleecan.gui.dialog.d_machine_setup.s_bar.w_bar_out.w_bar_out import WBarOut
+from pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select_v import WMatSelectV
+from pyleecan.gui.tools.float_edit import FloatEdit
 
 
 class Ui_PCondType21(object):

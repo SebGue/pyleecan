@@ -1,4 +1,3 @@
-from os.path import join
 
 from PySide6 import QtGui
 from PySide6.QtCore import Qt
@@ -12,10 +11,10 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from ...Classes._ClassInfo import ClassInfo
-from ...definitions import ROOT_DIR
+from pyleecan._core.class_info import ClassInfo
+from pyleecan.gui.resources import pixmap_dict
 
-ICON = join(ROOT_DIR, "src/pyleecan/GUI/Resources/images/icon/pyleecan_64.png")
+ICON = pixmap_dict["soft_icon"]
 
 
 class ClassTreeWidget(QDialog):

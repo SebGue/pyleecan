@@ -457,13 +457,13 @@
   <customwidget>
    <class>MPLCanvas</class>
    <extends>QWidget</extends>
-   <header>.....GUI.Tools.MPLCanvas</header>
+   <header>pyleecan.gui.tools.mpl_canvas</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>SpinBox</class>
    <extends>QSpinBox</extends>
-   <header>.....GUI/Tools/SpinBox.h</header>
+   <header>pyleecan.gui.tools.spin_box</header>
   </customwidget>
  </customwidgets>
  <resources>

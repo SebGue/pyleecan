@@ -1,14 +1,12 @@
-# -*- coding: utf-8 -*-
-
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from .....Classes.MachineSRM import MachineSRM
-from .....Classes.MachineWRSM import MachineWRSM
-from .....Classes.Winding import Winding
-from .....definitions import PACKAGE_NAME
-from .....GUI.Dialog.DMachineSetup.SMachineType.Gen_SMachineType import Gen_SMachineType
+from pyleecan.machine.machine_srm import MachineSRM
+from pyleecan.machine.machine_wrsm import MachineWRSM
+from pyleecan.machine.winding import Winding
+from pyleecan.definitions import PACKAGE_NAME
+from pyleecan.gui.dialog.d_machine_setup.s_machine_type.gen_s_machine_type import Gen_SMachineType
 
 
 class SMachineType(Gen_SMachineType, QWidget):
@@ -44,7 +42,7 @@ class SMachineType(Gen_SMachineType, QWidget):
 
         # Dynamic import to avoid import loop
         module = __import__(
-            PACKAGE_NAME + ".GUI.Dialog.DMachineSetup", fromlist=["DMachineSetup"]
+            PACKAGE_NAME + ".gui.dialog.d_machine_setup", fromlist=["DMachineSetup"]
         )
         self.mach_list = getattr(module, "mach_list")
         self.mach_index = getattr(module, "mach_index")

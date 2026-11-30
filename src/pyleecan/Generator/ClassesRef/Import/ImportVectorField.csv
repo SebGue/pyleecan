@@ -1,7 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-components,-,"Dict of components (e.g. {""radial"": ImportData})",,{ImportData},{},,,
-name,-,Name of the vector field,,str,,,,
-symbol,-,Symbol of the vector field,,str,,,,
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Import,,get_data,VERSION,1,Abstract class for Data Import/Generation,,,

@@ -1,7 +1,39 @@
-    from numpy import pi
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/LamH.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import Patch
+
+from pyleecan._core.parents import container_or_parent
+from pyleecan.machine.lamination import Lamination
+from pyleecan.machine.machine import Machine
+from pyleecan.slot.hole import Hole
+from pyleecan.utils.init_fig import init_fig
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.machine.machine import Machine
 
 
-    def comp_angle_d_axis(self):
+class LamH(Lamination):
+    """Lamination with Hole (Abstract class)
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.LamH.comp_angle_d_axis
+    def comp_angle_d_axis(self, machine: Machine | None = None) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
         By convention the first magnet is +
@@ -10,6 +42,8 @@
         ----------
         self : LamH
             A LamH object
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -19,13 +53,12 @@
 
         p = self.get_pole_pair_number()
         if self.has_magnet():
-            return pi / p / 2
+            return np.pi / p / 2
         else:
             return 0
-    # -*- coding: utf-8 -*-
 
-
-    def comp_height_yoke(self):
+    # Inlined from Methods.Machine.LamH.comp_height_yoke
+    def comp_height_yoke(self) -> float:
         """Compute the yoke height
 
         Parameters
@@ -47,7 +80,7 @@
 
         # The yoke is define the greater cylinder without holes
         for hole in self.get_hole_list():
-            (Rmin, Rmax) = hole.comp_radius()
+            (Rmin, Rmax) = hole.comp_radius(lam=self)
             if self.is_internal:
                 R = min(R, Rmin)
             else:
@@ -57,13 +90,9 @@
             return R - self.Rint
         else:
             return self.Rext - R
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-    from ....Classes.Lamination import Lamination
-
-
-    def comp_masses(self):
+    # Inlined from Methods.Machine.LamH.comp_masses
+    def comp_masses(self) -> dict:
         """Compute the Lamination masses
 
         Parameters
@@ -83,17 +112,15 @@
         Mmag = 0
         for hole in self.get_hole_list():
             if hole.has_magnet():
-                Mmag += hole.Zh * hole.comp_mass_magnets()
+                Mmag += hole.Zh * hole.comp_mass_magnets(lam=self)
 
         M_dict["Mmag"] = Mmag
         M_dict["Mtot"] += Mmag
 
         return M_dict
-    # -*- coding: utf-8 -*-
-    from ....Classes.Hole import Hole
 
-
-    def comp_radius_mid_yoke(self):
+    # Inlined from Methods.Machine.LamH.comp_radius_mid_yoke
+    def comp_radius_mid_yoke(self) -> float:
         """Compute the Lamination middle of the yoke radius
 
         Parameters
@@ -112,20 +139,16 @@
         Rmax = self.Rint
         for hole in self.get_hole_list():
             if type(hole) is not Hole:
-                (Rmin_hole, Rmax_hole) = hole.comp_radius()
+                (Rmin_hole, Rmax_hole) = hole.comp_radius(lam=self)
                 Rmin = min(Rmin, Rmin_hole)
                 Rmax = max(Rmax, Rmax_hole)
         if self.is_internal:
             return (self.Rint + Rmin) / 2
         else:
             return (self.Rext + Rmax) / 2
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-    from ....Classes.Lamination import Lamination
-
-
-    def comp_surfaces(self):
+    # Inlined from Methods.Machine.LamH.comp_surfaces
+    def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces
 
         Parameters
@@ -146,16 +169,20 @@
         Shole = 0
         Smag = 0
         for hole in self.get_hole_list():
-            Shole += hole.Zh * hole.comp_surface()
+            Shole += hole.Zh * hole.comp_surface(lam=self)
             if hole.has_magnet():
-                Smag += hole.Zh * hole.comp_surface_magnets()
+                Smag += hole.Zh * hole.comp_surface_magnets(lam=self)
 
         Ryoke = self.get_Ryoke()
         Hyoke = self.comp_height_yoke()
         if self.is_internal:
-            S_dict["Syoke"] = pi * ((Ryoke + Hyoke) ** 2 - Ryoke**2) - S_dict["Svent"]
+            S_dict["Syoke"] = (
+                np.pi * ((Ryoke + Hyoke) ** 2 - Ryoke**2) - S_dict["Svent"]
+            )
         else:
-            S_dict["Syoke"] = pi * (Ryoke**2 - (Ryoke - Hyoke) ** 2) - S_dict["Svent"]
+            S_dict["Syoke"] = (
+                np.pi * (Ryoke**2 - (Ryoke - Hyoke) ** 2) - S_dict["Svent"]
+            )
 
         S_dict["Smag"] = Smag
         S_dict["Shole"] = Shole
@@ -163,13 +190,9 @@
         S_dict["Steeth"] = S_dict["Slam"] - S_dict["Syoke"]
 
         return S_dict
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-    from ....Classes.Lamination import Lamination
-
-
-    def comp_volumes(self):
+    # Inlined from Methods.Machine.LamH.comp_volumes
+    def comp_volumes(self) -> dict:
         """Compute the Lamination volumes
 
         Parameters
@@ -190,15 +213,17 @@
         Vhole = 0
         Vmag = 0
         for hole in self.get_hole_list():
-            Vhole += hole.Zh * hole.comp_surface() * Lt
+            Vhole += hole.Zh * hole.comp_surface(lam=self) * Lt
             if hole.has_magnet():
-                Vmag += hole.Zh * hole.comp_volume_magnets()
+                Vmag += hole.Zh * hole.comp_volume_magnets(lam=self)
 
         V_dict["Vmag"] = Vmag
         V_dict["Vhole"] = Vhole
 
         return V_dict
-    def get_pole_pair_number(self):
+
+    # Inlined from Methods.Machine.LamH.get_pole_pair_number
+    def get_pole_pair_number(self) -> int | None:
         """Return the number of pair of pole of the Lamination
 
         Parameters
@@ -218,7 +243,9 @@
             return hole_list[0].Zh // 2
         else:
             return None
-    def get_Zs(self):
+
+    # Inlined from Methods.Machine.LamH.get_Zs
+    def get_Zs(self) -> int:
         """Return the number of holes in the lamination
 
         Parameters
@@ -234,7 +261,9 @@
         """
 
         return self.get_pole_pair_number() * 2
-    def has_magnet(self):
+
+    # Inlined from Methods.Machine.LamH.has_magnet
+    def has_magnet(self) -> bool:
         """Return if any of the Holes have magnets
 
         Parameters
@@ -250,31 +279,26 @@
 
         has_mag = [hole.has_magnet() for hole in self.get_hole_list()]
         return any(has_mag)
-    import matplotlib.pyplot as plt
-    from matplotlib.patches import Patch
-    from ....Functions.init_fig import init_fig
-    from ....Functions.Plot.get_color_legend_from_surface import (
-        get_color_legend_from_surface,
-    )
 
-
+    # Inlined from Methods.Machine.LamH.plot
     def plot(
         self,
-        fig=None,
-        ax=None,
-        is_lam_only=False,
-        sym=1,
-        alpha=0,
-        delta=0,
-        is_edge_only=False,
-        edgecolor=None,
-        is_add_arrow=False,
-        is_show_fig=True,
-        save_path=None,
-        win_title=None,
-        is_clean_plot=False,
-        is_winding_connection=False,
-    ):
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        is_lam_only: bool = False,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_edge_only: bool = False,
+        edgecolor: str | None = None,
+        is_add_arrow: bool = False,
+        is_show_fig: bool = True,
+        save_path: str | None = None,
+        win_title: str | None = None,
+        is_clean_plot: bool = False,
+        is_winding_connection: bool = False,
+        machine: Machine | None = None,
+    ) -> tuple[Figure, Axes]:
         """Plot a Lamination with Buried Magnets in a matplotlib fig
 
         Parameters
@@ -309,6 +333,8 @@
             True to remove title, legend, axis (only machine on plot with white background)
         is_winding_connection : bool
             True to display winding connections (not used)
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -317,8 +343,10 @@
         ax : Matplotlib.axes.Axes object
             Axis containing the plot
         """
+        machine = container_or_parent(self, machine, "machine")
 
         # Lamination bore
+
         if self.is_stator:
             lam_name = "Stator"
         else:
@@ -327,11 +355,13 @@
         # List of surface to plot the lamination
         (fig, ax, patch_leg, label_leg) = init_fig(fig=fig, ax=ax, shape="rectangle")
 
-        surf_list = self.build_geometry(sym=sym, alpha=alpha, delta=delta)
-        patches = list()
+        surf_list = self.build_geometry(
+            sym=sym, alpha=alpha, delta=delta, machine=machine
+        )
+        patches = []
 
         for surf in surf_list:
-            color, legend = get_color_legend_from_surface(surf, is_lam_only)
+            color, legend = Machine.get_color_legend_from_surface(surf, is_lam_only)
 
             if color is not None:
                 patches.extend(
@@ -364,12 +394,8 @@
         ax.set_ylim(-Lim, Lim)
 
         # Window title
-        if (
-            win_title is None
-            and self.parent is not None
-            and self.parent.name not in [None, ""]
-        ):
-            win_title = self.parent.name + " " + lam_name
+        if win_title is None and machine is not None and machine.name not in [None, ""]:
+            win_title = machine.name + " " + lam_name
         elif win_title is None:
             win_title = lam_name
         manager = plt.get_current_fig_manager()
@@ -395,7 +421,9 @@
             fig.savefig(save_path)
             plt.close(fig=fig)
         return fig, ax
-    def set_Lmag(self, value):
+
+    # Inlined from Methods.Machine.LamH.set_Lmag
+    def set_Lmag(self, value: float) -> None:
         """Set the Length of the magnet
 
         Parameters
@@ -410,7 +438,9 @@
             mag_dict = hole.get_magnet_dict()
             for mag in mag_dict.values():
                 mag.Lmag = value
-    def set_pole_pair_number(self, p):
+
+    # Inlined from Methods.Machine.LamH.set_pole_pair_number
+    def set_pole_pair_number(self, p: int) -> None:
         """Set the number of pair of pole of the Lamination
 
         Parameters

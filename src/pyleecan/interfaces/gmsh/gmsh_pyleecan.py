@@ -1,9 +1,89 @@
-    from math import ceil, sqrt
-    from ...Functions.labels import BOUNDARY_PROP_LAB
-    from ...Functions.labels import short_label
+"""Interface of pyleecan with FEMM (gmsh_pyleecan), written by the functions
+generator from the modules of Functions/GMSH (PLAN.md Step 8).
+"""
+
+from __future__ import annotations
+
+import cmath
+import os
+import sys
+from math import ceil, sqrt
+from typing import TYPE_CHECKING
+
+import numpy as np
+
+import gmsh
+from pyleecan._core.errors import GMSHInputError as InputError
+from pyleecan._core.logger_context import get_logger
+from pyleecan.geometry.arc import Arc
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.arc2 import Arc2
+from pyleecan.geometry.circle import Circle
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.geometry.surf_ring import SurfRing
+from pyleecan.machine.machine_scim import MachineSCIM
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.machine.machine_wrsm import MachineWRSM
+from pyleecan.utils.labels import (
+    AIRBOX_LAB,
+    AIRBOX_R_LAB,
+    AIRBOX_SL_LAB,
+    AIRBOX_SR_LAB,
+    AIRGAP_LAB,
+    AR_B_LAB,
+    AR_T_LAB,
+    AS_BL_LAB,
+    AS_BR_LAB,
+    AS_TL_LAB,
+    AS_TR_LAB,
+    BAR_LAB,
+    BOT_LAB,
+    BOUNDARY_PROP_LAB,
+    HOLEM_LAB_S,
+    LAM_LAB,
+    LAM_LAB_S,
+    MAG_LAB,
+    NO_LAM_LAB,
+    SBR_B_LAB,
+    SBR_T_LAB,
+    SBS_BL_LAB,
+    SBS_BR_LAB,
+    SBS_TL_LAB,
+    SBS_TR_LAB,
+    SHAFT_LAB,
+    SLID_LAB,
+    TOP_LAB,
+    WIND_LAB_S,
+    YOKE_LAB,
+    decode_label,
+    short_label,
+)
+
+if TYPE_CHECKING:
+    from typing import Any
+
+    from pyleecan.geometry.line import Line
+    from pyleecan.geometry.surface import Surface
+    from pyleecan.machine.lam_slot import LamSlot
+    from pyleecan.machine.machine import Machine
+    from pyleecan.output.output import Output
 
 
-    def comp_gmsh_mesh_dict(surface, element_size, user_mesh_dict={}):
+tol = 1e-6
+
+
+class gmsh_pyleecan:
+    """Interface of pyleecan with gmsh: the gmsh functions of pyleecan
+
+    Static methods for now (the gmsh API is a module): the object gathers the
+    functions, to be improved later (PLAN.md Step 8).
+    """
+
+    @staticmethod
+    def comp_gmsh_mesh_dict(
+        surface: Surface, element_size: float, user_mesh_dict: dict = {}
+    ) -> dict:
         """Returns the number of mesh elements on each line of the surface
         to match the element_size.
 
@@ -25,7 +105,7 @@
             Dictionary containing the number of element of each line of the surface
         """
 
-        mesh_dict = dict()
+        mesh_dict = {}
         # TO-DO: Airgap surfaces are special cases due to the boolean operations
         if "Airgap" in short_label(surface.label):
             return mesh_dict
@@ -54,69 +134,21 @@
                 mesh_dict[label] = number_of_element
 
         return mesh_dict
-    from ...Classes.Arc import Arc
-    from ...Classes.Arc2 import Arc2
-    from ...Classes.MachineSIPMSM import MachineSIPMSM
-    from ...Classes.MachineSCIM import MachineSCIM
-    from ...Classes.MachineWRSM import MachineWRSM
 
-    from ...Functions.labels import (
-        HOLEM_LAB_S,
-        MAG_LAB,
-        BAR_LAB,
-        short_label,
-        LAM_LAB,
-        YOKE_LAB,
-        WIND_LAB_S,
-        LAM_LAB_S,
-        SHAFT_LAB,
-        decode_label,
-        SLID_LAB,
-        AIRGAP_LAB,
-        BOT_LAB,
-        TOP_LAB,
-        AIRBOX_LAB,
-        AIRBOX_R_LAB,
-        AR_B_LAB,
-        AR_T_LAB,
-        SBR_B_LAB,
-        SBR_T_LAB,
-        AS_BL_LAB,
-        AS_BR_LAB,
-        AS_TL_LAB,
-        AS_TR_LAB,
-    )
-    from ...Functions.GMSH import InputError
-    from ...Functions.GMSH.get_sliding_band import get_sliding_band
-    from ...Functions.GMSH.get_air_box import get_air_box
-    from ...Functions.GMSH.get_boundary_condition import get_boundary_condition
-    from ...Functions.GMSH.draw_surf_line import draw_surf_line
-    from ...Functions.GMSH.comp_gmsh_mesh_dict import comp_gmsh_mesh_dict
-    import sys
-    import gmsh
-    import cmath
-
-    from os import replace
-    from os.path import splitext
-
-    from numpy import pi
-
-    from ...Functions.get_logger import get_logger
-
-
+    @staticmethod
     def draw_GMSH(
-        output,
-        sym,
-        boundary_prop,
-        is_lam_only_S=False,
-        is_lam_only_R=False,
-        user_mesh_dict={},
-        path_save="GMSH_model.msh",
-        is_sliding_band=False,
-        is_airbox=False,
-        is_set_labels=False,
-        is_run=False,
-    ):
+        output: Output,
+        sym: int,
+        boundary_prop: dict,
+        is_lam_only_S: bool = False,
+        is_lam_only_R: bool = False,
+        user_mesh_dict: dict = {},
+        path_save: str = "GMSH_model.msh",
+        is_sliding_band: bool = False,
+        is_airbox: bool = False,
+        is_set_labels: bool = False,
+        is_run: bool = False,
+    ) -> dict:
         """Draws a machine mesh in GMSH format
 
         Parameters
@@ -163,13 +195,13 @@
         # Default stator mesh element size
         mesh_size_S = machine.stator.Rext / 100.0  # Stator
         mesh_size_R = machine.rotor.Rext / 25.0  # Rotor
-        mesh_size_SB = 2.0 * pi * machine.rotor.Rext / 360.0  # Sliding Band
+        mesh_size_SB = 2.0 * np.pi * machine.rotor.Rext / 360.0  # Sliding Band
         mesh_size_AB = machine.stator.Rext / 50.0  # AirBox
         lam_list = machine.get_lam_list()
         lam_int = lam_list[0]
         lam_ext = lam_list[1]
-        lab_int = lam_int.get_label()
-        lab_ext = lam_ext.get_label()
+        lab_int = lam_int.get_label(machine=machine)
+        lab_ext = lam_ext.get_label(machine=machine)
 
         # For readibility
         model = gmsh.model
@@ -181,23 +213,29 @@
         gmsh.option.setNumber("Geometry.CopyMeshingMethod", 1)
         gmsh.option.setNumber("Geometry.PointNumbers", 0)
         gmsh.option.setNumber("Geometry.LineNumbers", 0)
-        gmsh.option.setNumber("Mesh.CharacteristicLengthMin", min(mesh_size_S, mesh_size_R))
-        gmsh.option.setNumber("Mesh.CharacteristicLengthMax", max(mesh_size_S, mesh_size_R))
+        gmsh.option.setNumber(
+            "Mesh.CharacteristicLengthMin", min(mesh_size_S, mesh_size_R)
+        )
+        gmsh.option.setNumber(
+            "Mesh.CharacteristicLengthMax", max(mesh_size_S, mesh_size_R)
+        )
         model.add("Pyleecan")
 
         # build geometry
         alpha = 0
-        rotor_list = list()
+        rotor_list = []
         if machine.shaft is not None:
             rotor_list.extend(machine.shaft.build_geometry(sym=sym, alpha=alpha))
-        rotor_surf = machine.rotor.build_geometry(sym=sym, alpha=alpha)
+        rotor_surf = machine.rotor.build_geometry(sym=sym, alpha=alpha, machine=machine)
         if sym == 1 and machine.shaft is not None:
             # Remove Rotor internal radius (use shaft one)
             # first surface is a SurfRing (cf Lamination.build_geometry)
             rotor_surf[0] = rotor_surf[0].out_surf
         rotor_list.extend(rotor_surf)
-        stator_list = list()
-        stator_list.extend(machine.stator.build_geometry(sym=sym, alpha=alpha))
+        stator_list = []
+        stator_list.extend(
+            machine.stator.build_geometry(sym=sym, alpha=alpha, machine=machine)
+        )
 
         #####################
         # Adding Rotor
@@ -244,12 +282,14 @@
                     gmsh_dict[nsurf]["with_holes"] = False
 
                 # comp. number of elements on the lines & override by user values in case
-                mesh_dict = comp_gmsh_mesh_dict(
-                    surface=surf, element_size=mesh_size_R, user_mesh_dict=user_mesh_dict
+                mesh_dict = gmsh_pyleecan.comp_gmsh_mesh_dict(
+                    surface=surf,
+                    element_size=mesh_size_R,
+                    user_mesh_dict=user_mesh_dict,
                 )
 
                 # Draw the surface
-                draw_surf_line(
+                gmsh_pyleecan.draw_surf_line(
                     surf,
                     mesh_dict,
                     boundary_prop,
@@ -259,9 +299,9 @@
                     mesh_size_R,
                 )
 
-            lam_and_holes = list()
+            lam_and_holes = []
             ext_lam_loop = None
-            rotor_cloops = list()
+            rotor_cloops = []
             # loop though all (surface) entries of the rotor lamination
             for s_data in gmsh_dict.values():
                 lloop = []
@@ -368,12 +408,14 @@
                     gmsh_dict[nsurf]["with_holes"] = False
 
                 # comp. number of elements on the lines & override by user values in case
-                mesh_dict = comp_gmsh_mesh_dict(
-                    surface=surf, element_size=mesh_size_S, user_mesh_dict=user_mesh_dict
+                mesh_dict = gmsh_pyleecan.comp_gmsh_mesh_dict(
+                    surface=surf,
+                    element_size=mesh_size_S,
+                    user_mesh_dict=user_mesh_dict,
                 )
 
                 # Draw the surface
-                draw_surf_line(
+                gmsh_pyleecan.draw_surf_line(
                     surf,
                     mesh_dict,
                     boundary_prop,
@@ -454,7 +496,7 @@
         # Adding Sliding Band
         #####################
         if is_sliding_band and (not is_lam_only_R) and (not is_lam_only_S):
-            sb_list = get_sliding_band(sym=sym, machine=machine)
+            sb_list = gmsh_pyleecan.get_sliding_band(sym=sym, machine=machine)
         else:
             sb_list = []
 
@@ -470,12 +512,12 @@
                 }
             )
             # comp. number of elements on the lines & override by user values in case
-            mesh_dict = comp_gmsh_mesh_dict(
+            mesh_dict = gmsh_pyleecan.comp_gmsh_mesh_dict(
                 surface=surf, element_size=mesh_size_SB, user_mesh_dict=user_mesh_dict
             )
 
             # Draw the surface
-            draw_surf_line(
+            gmsh_pyleecan.draw_surf_line(
                 surf,
                 mesh_dict,
                 boundary_prop,
@@ -567,7 +609,9 @@
                         SLID_LAB in label_dict["surf_type"]
                         and BOT_LAB in label_dict["surf_type"]
                     ):
-                        s_data["tag"] = factory.addPlaneSurface([cloop2, cloop1], tag=-1)
+                        s_data["tag"] = factory.addPlaneSurface(
+                            [cloop2, cloop1], tag=-1
+                        )
                         factory.synchronize()
                         pg = model.addPhysicalGroup(2, [s_data["tag"]])
                         model.setPhysicalName(2, pg, s_data["label"])
@@ -575,7 +619,9 @@
                         SLID_LAB in label_dict["surf_type"]
                         and TOP_LAB in label_dict["surf_type"]
                     ):
-                        s_data["tag"] = factory.addPlaneSurface([cloop4, cloop3], tag=-1)
+                        s_data["tag"] = factory.addPlaneSurface(
+                            [cloop4, cloop3], tag=-1
+                        )
                         factory.synchronize()
                         pg = model.addPhysicalGroup(2, [s_data["tag"]])
                         model.setPhysicalName(2, pg, s_data["label"])
@@ -583,7 +629,9 @@
                         AIRGAP_LAB in label_dict["surf_type"]
                         and TOP_LAB in label_dict["surf_type"]
                     ):
-                        s_data["tag"] = factory.addPlaneSurface([cloop5, cloop4], tag=-1)
+                        s_data["tag"] = factory.addPlaneSurface(
+                            [cloop5, cloop4], tag=-1
+                        )
                         # s_data["tag"] = factory.addPlaneSurface([cloop5], tag=-1)
                         factory.synchronize()
                         stator_ag_before = (2, s_data["tag"])
@@ -631,22 +679,30 @@
                         model.occ.remove([cut1[0][1]])
                         factory.synchronize()
                         pg = model.addPhysicalGroup(2, [cut1[0][0][1]])
-                        model.setPhysicalName(2, pg, lab_int + "_" + AIRGAP_LAB + BOT_LAB)
+                        model.setPhysicalName(
+                            2, pg, lab_int + "_" + AIRGAP_LAB + BOT_LAB
+                        )
                     else:
                         factory.synchronize()
                         pg = model.addPhysicalGroup(2, [cut1[0][0][1]])
-                        model.setPhysicalName(2, pg, lab_int + "_" + AIRGAP_LAB + BOT_LAB)
+                        model.setPhysicalName(
+                            2, pg, lab_int + "_" + AIRGAP_LAB + BOT_LAB
+                        )
 
                     if len(cut2[0]) > 1:
                         # Remove extra surfaces
                         model.occ.remove([cut2[0][0]])
                         factory.synchronize()
                         pg = model.addPhysicalGroup(2, [cut2[0][1][1]])
-                        model.setPhysicalName(2, pg, lab_ext + "_" + AIRGAP_LAB + TOP_LAB)
+                        model.setPhysicalName(
+                            2, pg, lab_ext + "_" + AIRGAP_LAB + TOP_LAB
+                        )
                     else:
                         factory.synchronize()
                         pg = model.addPhysicalGroup(2, [cut2[0][0][1]])
-                        model.setPhysicalName(2, pg, lab_ext + "_" + AIRGAP_LAB + TOP_LAB)
+                        model.setPhysicalName(
+                            2, pg, lab_ext + "_" + AIRGAP_LAB + TOP_LAB
+                        )
 
             else:
                 for s_key, s_data in gmsh_dict.items():
@@ -721,11 +777,15 @@
                         model.occ.remove([cut1[0][0]])
                         factory.synchronize()
                         pg = model.addPhysicalGroup(2, [cut1[0][1][1]])
-                        model.setPhysicalName(2, pg, lab_int + "_" + AIRGAP_LAB + BOT_LAB)
+                        model.setPhysicalName(
+                            2, pg, lab_int + "_" + AIRGAP_LAB + BOT_LAB
+                        )
                     else:
                         factory.synchronize()
                         pg = model.addPhysicalGroup(2, [cut1[0][0][1]])
-                        model.setPhysicalName(2, pg, lab_int + "_" + AIRGAP_LAB + BOT_LAB)
+                        model.setPhysicalName(
+                            2, pg, lab_int + "_" + AIRGAP_LAB + BOT_LAB
+                        )
 
                     # Look at the lines in the resulting surface, then update the dictionary
                     # with MASTER/SLAVE BC when line angles match symmetry angles
@@ -749,7 +809,7 @@
                             b_name = boundary_prop[AS_BR_LAB]
                             l_name = AS_BR_LAB
                         elif (exy_angle == bxy_angle) and (
-                            abs(abs(exy_angle) - 2.0 * pi / sym) < 1e-6
+                            abs(abs(exy_angle) - 2.0 * np.pi / sym) < 1e-6
                         ):
                             b_name = boundary_prop[AS_BL_LAB]
                             l_name = AS_BL_LAB
@@ -769,7 +829,10 @@
                                         "tag": btag,
                                         "coord": complex(bxy[0], bxy[1]),
                                     },
-                                    "end": {"tag": etag, "coord": complex(exy[0], exy[1])},
+                                    "end": {
+                                        "tag": etag,
+                                        "coord": complex(exy[0], exy[1]),
+                                    },
                                     "arc_angle": None,
                                     "line_angle": None,
                                 },
@@ -782,11 +845,15 @@
                         model.occ.remove([cut2[0][0]])
                         factory.synchronize()
                         pg = model.addPhysicalGroup(2, [cut2[0][1][1]])
-                        model.setPhysicalName(2, pg, lab_ext + "_" + AIRGAP_LAB + TOP_LAB)
+                        model.setPhysicalName(
+                            2, pg, lab_ext + "_" + AIRGAP_LAB + TOP_LAB
+                        )
                     else:
                         factory.synchronize()
                         pg = model.addPhysicalGroup(2, [cut2[0][0][1]])
-                        model.setPhysicalName(2, pg, lab_ext + "_" + AIRGAP_LAB + TOP_LAB)
+                        model.setPhysicalName(
+                            2, pg, lab_ext + "_" + AIRGAP_LAB + TOP_LAB
+                        )
 
                     # Look at the lines in the resulting surface, then update the dictionary
                     # with MASTER/SLAVE BC when line angles match symmetry angles
@@ -810,7 +877,7 @@
                             b_name = boundary_prop[AS_TR_LAB]
                             l_name = AS_TR_LAB
                         elif (exy_angle == bxy_angle) and (
-                            abs(abs(exy_angle) - 2.0 * pi / sym) < 1e-6
+                            abs(abs(exy_angle) - 2.0 * np.pi / sym) < 1e-6
                         ):
                             b_name = boundary_prop[AS_TL_LAB]
                             l_name = AS_TL_LAB
@@ -830,7 +897,10 @@
                                         "tag": btag,
                                         "coord": complex(bxy[0], bxy[1]),
                                     },
-                                    "end": {"tag": etag, "coord": complex(exy[0], exy[1])},
+                                    "end": {
+                                        "tag": etag,
+                                        "coord": complex(exy[0], exy[1]),
+                                    },
                                     "arc_angle": None,
                                     "line_angle": None,
                                 },
@@ -842,7 +912,7 @@
         # Adding Airbox
         ###################
         if is_airbox and (not is_lam_only_R) and (not is_lam_only_S):
-            ab_list = get_air_box(sym=sym, machine=machine)
+            ab_list = gmsh_pyleecan.get_air_box(sym=sym, machine=machine)
         else:
             ab_list = []
 
@@ -859,12 +929,12 @@
             )
 
             # comp. number of elements on the lines & override by user values in case
-            mesh_dict = comp_gmsh_mesh_dict(
+            mesh_dict = gmsh_pyleecan.comp_gmsh_mesh_dict(
                 surface=surf, element_size=mesh_size_AB, user_mesh_dict=user_mesh_dict
             )
 
             # Draw the surface
-            draw_surf_line(
+            gmsh_pyleecan.draw_surf_line(
                 surf,
                 mesh_dict,
                 boundary_prop,
@@ -929,11 +999,11 @@
                 model.setPhysicalName(1, pg, label)
 
         # save mesh or geo file depending on file extension
-        filename, file_extension = splitext(path_save)
+        filename, file_extension = os.path.splitext(path_save)
 
         if file_extension == ".geo":
             gmsh.write(filename + ".geo_unrolled")
-            replace(filename + ".geo_unrolled", filename + file_extension)
+            os.replace(filename + ".geo_unrolled", filename + file_extension)
         else:
             gmsh.model.mesh.generate(2)
             gmsh.write(path_save)
@@ -942,26 +1012,17 @@
             gmsh.fltk.run()  # Uncomment to launch Gmsh GUI
         gmsh.finalize()
         return gmsh_dict
-    from .get_boundary_condition import get_boundary_condition
-    from numpy import pi
-    from ...Classes.Arc import Arc
-    from ...Classes.Arc1 import Arc1
-    from ...Classes.Arc2 import Arc2
-    import cmath
-    from ...Functions.labels import BOUNDARY_PROP_LAB
 
-    tol = 1e-6
-
-
+    @staticmethod
     def draw_surf_line(
-        surf,
-        mesh_dict,
-        boundary_prop,
-        model,
-        gmsh_dict,
-        nsurf,
-        mesh_size,
-    ):
+        surf: Surface,
+        mesh_dict: dict,
+        boundary_prop: dict,
+        model: Any,
+        gmsh_dict: dict,
+        nsurf: int,
+        mesh_size: float,
+    ) -> None:
         """Draw the lines of a surface and handles the Arc>180deg
 
         Parameters
@@ -988,10 +1049,10 @@
         for ii, line in enumerate(surf.get_lines()):
             n_elem = None if not mesh_dict else mesh_dict[str(ii)]
             n_elem = n_elem if n_elem is not None else 0
-            bc_name = get_boundary_condition(line, boundary_prop)
+            bc_name = gmsh_pyleecan.get_boundary_condition(line, boundary_prop)
             # Gmsh built-in engine does not allow arcs larger than 180deg
             # so arcs are split into two
-            if isinstance(line, Arc) and abs(line.get_angle() * 180.0 / pi) >= 180.0:
+            if isinstance(line, Arc) and abs(line.get_angle() * 180.0 / np.pi) >= 180.0:
                 rot_dir = 1 if line.is_trigo_direction == True else -1
                 arc1 = Arc1(
                     begin=line.get_begin(),
@@ -1008,7 +1069,7 @@
                     is_trigo_direction=line.is_trigo_direction,
                 )
                 for arc in [arc1, arc2]:
-                    _add_agline_to_dict(
+                    gmsh_pyleecan._add_agline_to_dict(
                         gmodel=model,
                         line=arc,
                         d=gmsh_dict,
@@ -1017,11 +1078,13 @@
                         n_elements=n_elem,
                         bc=bc_name,
                     )
-            elif isinstance(line, Arc) and (abs(line.get_angle() * 180.0 / pi) <= tol):
+            elif isinstance(line, Arc) and (
+                abs(line.get_angle() * 180.0 / np.pi) <= tol
+            ):
                 # Don't draw anything, this is a circle and usually is repeated ?
                 pass
             else:
-                _add_agline_to_dict(
+                gmsh_pyleecan._add_agline_to_dict(
                     gmodel=model,
                     line=line,
                     d=gmsh_dict,
@@ -1031,10 +1094,16 @@
                     bc=bc_name,
                 )
 
-
+    @staticmethod
     def _add_agline_to_dict(
-        gmodel, line, d={}, idx=0, mesh_size=1e-2, n_elements=0, bc=None
-    ):
+        gmodel: Any,
+        line: Line,
+        d: dict = {},
+        idx: int = 0,
+        mesh_size: float = 0.01,
+        n_elements: int = 0,
+        bc: str | None = None,
+    ) -> None:
         """Draw a new Air Gap line and add it to GMSH dictionary if it does not exist
 
         Parameters
@@ -1060,32 +1129,32 @@
         """
 
         # TO-DO: Allow repeated points for the rotor and stator sliding bands
-        dlines = list()
+        dlines = []
         ltag = None
-        btag, bx, by = _find_point_tag(d, line.get_begin())
-        etag, ex, ey = _find_point_tag(d, line.get_end())
+        btag, bx, by = gmsh_pyleecan._find_point_tag(d, line.get_begin())
+        etag, ex, ey = gmsh_pyleecan._find_point_tag(d, line.get_end())
         if btag is None:
             btag = gmodel.occ.addPoint(bx, by, 0, meshSize=mesh_size, tag=-1)
         else:
-            dlines.extend(_find_lines_from_point(d, btag))
+            dlines.extend(gmsh_pyleecan._find_lines_from_point(d, btag))
         if etag is None:
             etag = gmodel.occ.addPoint(ex, ey, 0, meshSize=mesh_size, tag=-1)
         else:
-            dlines.extend(_find_lines_from_point(d, etag))
+            dlines.extend(gmsh_pyleecan._find_lines_from_point(d, etag))
 
         if line.prop_dict and BOUNDARY_PROP_LAB in line.prop_dict:
             line_label = line.prop_dict[BOUNDARY_PROP_LAB]
         else:
             line_label = None
         if isinstance(line, Arc):
-            ctag, cx, cy = _find_point_tag(d, line.get_center())
+            ctag, cx, cy = gmsh_pyleecan._find_point_tag(d, line.get_center())
             if ctag is None:
                 ctag = gmodel.occ.addPoint(cx, cy, 0, meshSize=mesh_size, tag=-1)
             else:
-                dlines.extend(_find_lines_from_point(d, ctag))
+                dlines.extend(gmsh_pyleecan._find_lines_from_point(d, ctag))
             if len(dlines) > 0:
                 for iline in dlines:
-                    p = _find_points_from_line(d, iline)
+                    p = gmsh_pyleecan._find_points_from_line(d, iline)
                     if p[0] == btag and p[1] == etag and p[2] == ctag:
                         ltag = iline
                         break
@@ -1098,7 +1167,9 @@
                     ltag = gmodel.occ.addCircleArc(btag, ctag, etag, tag=-1)
                     if n_elements > 0:
                         gmodel.occ.synchronize()
-                        gmodel.mesh.setTransfiniteCurve(ltag, n_elements + 1, "Progression")
+                        gmodel.mesh.setTransfiniteCurve(
+                            ltag, n_elements + 1, "Progression"
+                        )
             else:
                 ltag = gmodel.occ.addCircleArc(btag, ctag, etag, tag=-1)
                 if n_elements > 0:
@@ -1136,7 +1207,7 @@
         else:
             if len(dlines) > 0:
                 for iline in dlines:
-                    p = _find_points_from_line(d, iline)
+                    p = gmsh_pyleecan._find_points_from_line(d, iline)
                     if p[0] == btag and p[1] == etag:
                         ltag = iline
                         break
@@ -1149,7 +1220,9 @@
                     ltag = gmodel.occ.addLine(btag, etag, tag=-1)
                     if n_elements > 0:
                         gmodel.occ.synchronize()
-                        gmodel.mesh.setTransfiniteCurve(ltag, n_elements + 1, "Progression")
+                        gmodel.mesh.setTransfiniteCurve(
+                            ltag, n_elements + 1, "Progression"
+                        )
             else:
                 ltag = gmodel.occ.addLine(btag, etag, tag=-1)
                 if n_elements > 0:
@@ -1187,8 +1260,8 @@
 
         return None
 
-
-    def _find_lines_from_point(d={}, ptag=-1):
+    @staticmethod
+    def _find_lines_from_point(d: dict = {}, ptag: int = -1) -> list:
         """Find lines that have the given point tag
 
         Parameters
@@ -1203,7 +1276,7 @@
         ltag : int
             List of line tags
         """
-        lines = list()
+        lines = []
         for s_data in d.values():
             for lvalues in s_data.values():
                 if type(lvalues) is not dict:
@@ -1215,8 +1288,10 @@
                         lines.append(lvalues["tag"])
         return lines
 
-
-    def _find_point_tag(d={}, p=complex(0.0, 0.0)):
+    @staticmethod
+    def _find_point_tag(
+        d: dict = {}, p: complex = complex(0.0, 0.0)
+    ) -> tuple[int | None, float, float]:
         """Find a point in the GMSH dictionary
 
         Parameters
@@ -1249,8 +1324,8 @@
                             return pvalues["tag"], b.real, b.imag
         return None, p.real, p.imag
 
-
-    def _find_points_from_line(d={}, ltag=-1):
+    @staticmethod
+    def _find_points_from_line(d: dict = {}, ltag: int = -1) -> list:
         """Find points tag from existing lines
 
         Parameters
@@ -1286,24 +1361,18 @@
                             ctag = pvalues["tag"]
                     break
         return [btag, etag, ctag]
-    from os import replace
-    from numpy import pi
-    from ...Classes.Arc import Arc
-    import sys
-    import gmsh
-    from os.path import splitext
 
-
+    @staticmethod
     def gen_3D_mesh(
-        lamination,
-        save_path="Lamination.msh",
-        sym=-1,
-        mesh_size=5e-3,
-        user_mesh_dict=None,
-        is_rect=False,
-        Nlayer=20,
-        display=True,
-    ):
+        lamination: LamSlot,
+        save_path: str = "Lamination.msh",
+        sym: int = -1,
+        mesh_size: float = 0.005,
+        user_mesh_dict: dict | None = None,
+        is_rect: bool = False,
+        Nlayer: int = 20,
+        display: bool = True,
+    ) -> None:
         """Draw 3D mesh of the lamination
         Parameters
         ----------
@@ -1329,7 +1398,7 @@
         """
         # The defaut symmetry is Zs => We draw only one tooth
         if sym == -1:
-            tooth_surf = lamination.slot.get_surface_tooth()
+            tooth_surf = lamination.slot.get_surface_tooth(lam=lamination)
             Zs = lamination.get_Zs()
         else:
             tooth_surf = lamination.build_geometry(sym=sym)[0]
@@ -1402,7 +1471,7 @@
         surf_list = [1]
         for ii in range(Zs):
             ov = factory.copy([(2, 1)])
-            factory.rotate(ov, 0, 0, -L / 2, 0, 0, 1, (ii + 1) * 2 * pi / Zs)
+            factory.rotate(ov, 0, 0, -L / 2, 0, 0, 1, (ii + 1) * 2 * np.pi / Zs)
             surf_list.append(ov[0][1])
         gmsh.model.addPhysicalGroup(2, surf_list, 2)
         gmsh.model.setPhysicalName(2, 2, "Lamination")
@@ -1426,10 +1495,10 @@
         # Generate the 3D mesh
         factory.synchronize()
 
-        filename, file_extension = splitext(save_path)
+        filename, file_extension = os.path.splitext(save_path)
         if file_extension == ".geo":
             gmsh.write(filename + ".geo_unrolled")
-            replace(filename + ".geo_unrolled", filename + file_extension)
+            os.replace(filename + ".geo_unrolled", filename + file_extension)
         else:
             gmsh.model.mesh.generate(3)
             gmsh.write(save_path)
@@ -1437,26 +1506,9 @@
         # Save and close
 
         gmsh.finalize()
-    # -*- coding: utf-8 -*-
-    from numpy import exp, pi
 
-    from ...Classes.Arc1 import Arc1
-    from ...Classes.Arc2 import Arc2
-    from ...Classes.Circle import Circle
-    from ...Classes.Segment import Segment
-    from ...Classes.SurfLine import SurfLine
-    from ...Functions.labels import (
-        AIRBOX_R_LAB,
-        NO_LAM_LAB,
-        AIRBOX_LAB,
-        BOUNDARY_PROP_LAB,
-        AIRBOX_SR_LAB,
-        AIRBOX_SL_LAB,
-        AIRBOX_R_LAB,
-    )
-
-
-    def get_air_box(sym, machine):
+    @staticmethod
+    def get_air_box(sym: int, machine: Machine) -> list:
         """Returns  an outer surface surrounding the external lamination
 
         Parameters
@@ -1478,7 +1530,7 @@
         R_ext = lam_ext.get_Ryoke()
         R_ab = 1.5 * R_ext  # Default at 1.5 times external lam radius
 
-        surf_list = list()
+        surf_list = []
         if sym == 1:  # Complete machine
             # TO-DO: Airbox Full Machine no implemented yet.
 
@@ -1487,17 +1539,17 @@
                     center=0,
                     radius=R_ab,
                     label=NO_LAM_LAB + "_" + AIRBOX_LAB,
-                    point_ref=(R_ab / 2) * exp(1j * pi / 2),
+                    point_ref=(R_ab / 2) * np.exp(1j * np.pi / 2),
                     prop_dict={BOUNDARY_PROP_LAB: AIRBOX_R_LAB},
                 )
             )
         else:  # Symmetry
             # Internal AirGap
             Z1 = R_ext
-            Z0 = Z1 * exp(1j * 2 * pi / sym)
+            Z0 = Z1 * np.exp(1j * 2 * np.pi / sym)
             Z2 = R_ab
-            Z3 = Z2 * exp(1j * 2 * pi / sym)
-            airbox_lines = list()
+            Z3 = Z2 * np.exp(1j * 2 * np.pi / sym)
+            airbox_lines: list[Line] = []
             airbox_lines.append(
                 Segment(begin=Z1, end=Z2, prop_dict={BOUNDARY_PROP_LAB: AIRBOX_SR_LAB})
             )
@@ -1531,11 +1583,9 @@
             )
 
         return surf_list
-    # -*- coding: utf-8 -*-
-    from ...Functions.labels import BOUNDARY_PROP_LAB
 
-
-    def get_boundary_condition(line, boundary_prop):
+    @staticmethod
+    def get_boundary_condition(line: Line, boundary_prop: dict) -> str:
         """Returns the boundary name on a line that is used in FEA coupling
 
         Parameters
@@ -1559,43 +1609,9 @@
             if label_without_id in boundary_prop:
                 return boundary_prop[label_without_id]
         return ""
-    # -*- coding: utf-8 -*-
-    from numpy import exp, pi
-    import cmath
 
-    from ...Classes.Arc import Arc
-    from ...Classes.Arc1 import Arc1
-    from ...Classes.Arc2 import Arc2
-    from ...Classes.Circle import Circle
-    from ...Classes.Segment import Segment
-    from ...Classes.SurfLine import SurfLine
-    from ...Classes.SurfRing import SurfRing
-    from ...Classes.MachineSIPMSM import MachineSIPMSM
-    from ...Functions.labels import (
-        AIRGAP_LAB,
-        SLID_LAB,
-        AIRBOX_LAB,
-        NO_LAM_LAB,
-        BOT_LAB,
-        TOP_LAB,
-        BOUNDARY_PROP_LAB,
-        SBS_TR_LAB,
-        SBS_TL_LAB,
-        SBS_BR_LAB,
-        SBS_BL_LAB,
-        SBR_B_LAB,
-        SBR_T_LAB,
-        AS_TR_LAB,
-        AS_TL_LAB,
-        AS_BR_LAB,
-        AS_BL_LAB,
-        AR_B_LAB,
-        AR_T_LAB,
-        AIRBOX_R_LAB,
-    )
-
-
-    def get_sliding_band(sym, machine):
+    @staticmethod
+    def get_sliding_band(sym: int, machine: Machine) -> list:
         """Returns  a list of surface in the airgap including the sliding band surface
 
         Parameters
@@ -1613,8 +1629,8 @@
         lam_list = machine.get_lam_list()
         lam_int = lam_list[0]
         lam_ext = lam_list[1]
-        lab_int = lam_int.get_label()
-        lab_ext = lam_ext.get_label()
+        lab_int = lam_int.get_label(machine=machine)
+        lab_ext = lam_ext.get_label(machine=machine)
 
         Rgap_mec_int = lam_int.comp_radius_mec()
         Rgap_mec_ext = lam_ext.comp_radius_mec()
@@ -1623,14 +1639,14 @@
         W_sb = Wgap_mec / 4  # Width sliding band
         tol = 0.1e-3  # Tolerance
 
-        surf_list = list()
+        surf_list = []
         if sym == 1:  # Complete machine
             # Internal AirGap
             int_airgap_cir = Circle(
                 center=0,
                 radius=Rgap_mec_int + W_sb,
                 label=lab_int + "_" + AIRGAP_LAB + BOT_LAB,
-                point_ref=(Rgap_mec_int + W_sb / 2) * exp(1j * pi / 2),
+                point_ref=(Rgap_mec_int + W_sb / 2) * np.exp(1j * np.pi / 2),
                 prop_dict={BOUNDARY_PROP_LAB: AR_B_LAB},
             )
             surf_list.append(int_airgap_cir)
@@ -1639,7 +1655,7 @@
                 center=0,
                 radius=Rgap_mec_int + 2 * W_sb - tol / 10,
                 label=NO_LAM_LAB + "_" + SLID_LAB + BOT_LAB,
-                point_ref=(Rgap_mec_ext - W_sb / 2) * exp(1j * pi / 2),
+                point_ref=(Rgap_mec_ext - W_sb / 2) * np.exp(1j * np.pi / 2),
                 prop_dict={BOUNDARY_PROP_LAB: SBR_B_LAB},
             )
             surf_list.append(
@@ -1647,21 +1663,21 @@
                     out_surf=int_sb_cir,
                     in_surf=int_airgap_cir,
                     label=NO_LAM_LAB + "_" + SLID_LAB + BOT_LAB,
-                    point_ref=(Rgap_mec_ext - W_sb / 2) * exp(1j * pi / 2),
+                    point_ref=(Rgap_mec_ext - W_sb / 2) * np.exp(1j * np.pi / 2),
                 )
             )
             ext_sb_cir = Circle(
                 center=0,
                 radius=Rgap_mec_int + 2 * W_sb + tol / 10,
                 label=NO_LAM_LAB + "_" + SLID_LAB + TOP_LAB,
-                point_ref=(Rgap_mec_ext - W_sb / 2) * exp(1j * pi / 2),
+                point_ref=(Rgap_mec_ext - W_sb / 2) * np.exp(1j * np.pi / 2),
                 prop_dict={BOUNDARY_PROP_LAB: SBR_T_LAB},
             )
             ext_airgap_cir = Circle(
                 center=0,
                 radius=Rgap_mec_int + 3 * W_sb,
                 label=lab_ext + "_" + AIRGAP_LAB + TOP_LAB,
-                point_ref=(Rgap_mec_ext - W_sb / 2) * exp(1j * pi / 2),
+                point_ref=(Rgap_mec_ext - W_sb / 2) * np.exp(1j * np.pi / 2),
                 prop_dict={BOUNDARY_PROP_LAB: AR_T_LAB},
             )
             # External Sliding band
@@ -1670,14 +1686,14 @@
                     out_surf=ext_airgap_cir,
                     in_surf=ext_sb_cir,
                     label=NO_LAM_LAB + "_" + SLID_LAB + TOP_LAB,
-                    point_ref=(Rgap_mec_ext - W_sb / 2) * exp(1j * pi / 2),
+                    point_ref=(Rgap_mec_ext - W_sb / 2) * np.exp(1j * np.pi / 2),
                 )
             )
             lam_ext_cir = Circle(
                 center=0,
                 radius=1.1 * Rgap_mec_ext,  # Hopefully enough to reach the windings
                 label=lab_ext + "_" + AIRBOX_LAB + BOT_LAB,
-                point_ref=(Rgap_mec_ext - W_sb / 2) * exp(1j * pi / 2),
+                point_ref=(Rgap_mec_ext - W_sb / 2) * np.exp(1j * np.pi / 2),
                 prop_dict={BOUNDARY_PROP_LAB: AIRBOX_R_LAB},
             )
             # External AirGap
@@ -1686,16 +1702,16 @@
                     out_surf=lam_ext_cir,
                     in_surf=ext_airgap_cir,
                     label=lab_ext + "_" + AIRGAP_LAB + TOP_LAB,
-                    point_ref=(Rgap_mec_ext - W_sb / 2) * exp(1j * pi / 2),
+                    point_ref=(Rgap_mec_ext - W_sb / 2) * np.exp(1j * np.pi / 2),
                 )
             )
 
         else:  # Symmetry
             # Internal AirGap
-            Z0 = 0 * exp(1j * 2 * pi / sym)
+            Z0 = 0 * np.exp(1j * 2 * np.pi / sym)
             Z2 = Rgap_mec_int + W_sb
-            Z3 = Z2 * exp(1j * 2 * pi / sym)
-            airgap_lines = list()
+            Z3 = Z2 * np.exp(1j * 2 * np.pi / sym)
+            airgap_lines: list[Line] = []
             airgap_lines.append(
                 Segment(begin=Z0, end=Z2, prop_dict={BOUNDARY_PROP_LAB: AS_BR_LAB})
             )
@@ -1714,15 +1730,15 @@
             surf_list.append(
                 SurfLine(
                     line_list=airgap_lines,
-                    point_ref=(Z2 - W_sb / 2) * exp(1j * pi / sym),
+                    point_ref=(Z2 - W_sb / 2) * np.exp(1j * np.pi / sym),
                     label=lab_int + "_" + AIRGAP_LAB + BOT_LAB,
                 )
             )
 
             # Internal Sliding Band
             Z4 = Rgap_mec_int + 2 * W_sb - tol / 10
-            Z5 = Z4 * exp(1j * 2 * pi / sym)
-            airgap_lines = list()
+            Z5 = Z4 * np.exp(1j * 2 * np.pi / sym)
+            airgap_lines = []
             airgap_lines.append(
                 Segment(begin=Z2, end=Z4, prop_dict={BOUNDARY_PROP_LAB: SBS_BR_LAB})
             )
@@ -1750,17 +1766,17 @@
             surf_list.append(
                 SurfLine(
                     line_list=airgap_lines,
-                    point_ref=(Z4 - W_sb / 2) * exp(1j * pi / sym),
+                    point_ref=(Z4 - W_sb / 2) * np.exp(1j * np.pi / sym),
                     label=NO_LAM_LAB + "_" + SLID_LAB + BOT_LAB,
                 )
             )
 
             # External Sliding Band
             Z6 = Rgap_mec_int + 2 * W_sb + tol / 10
-            Z7 = Z6 * exp(1j * 2 * pi / sym)
+            Z7 = Z6 * np.exp(1j * 2 * np.pi / sym)
             Z8 = Rgap_mec_int + 3 * W_sb
-            Z9 = Z8 * exp(1j * 2 * pi / sym)
-            airgap_lines = list()
+            Z9 = Z8 * np.exp(1j * 2 * np.pi / sym)
+            airgap_lines = []
             airgap_lines.append(  # Right Top SB
                 Segment(begin=Z6, end=Z8, prop_dict={BOUNDARY_PROP_LAB: SBS_TR_LAB})
             )
@@ -1788,15 +1804,15 @@
             surf_list.append(
                 SurfLine(
                     line_list=airgap_lines,
-                    point_ref=(Z8 - W_sb / 2) * exp(1j * pi / sym),
+                    point_ref=(Z8 - W_sb / 2) * np.exp(1j * np.pi / sym),
                     label=NO_LAM_LAB + "_" + SLID_LAB + TOP_LAB,
                 )
             )
 
             # External AirGap
             Z10 = Sor
-            Z11 = Z10 * exp(1j * 2 * pi / sym)
-            airgap_lines = list()
+            Z11 = Z10 * np.exp(1j * 2 * np.pi / sym)
+            airgap_lines = []
             airgap_lines.append(
                 Segment(begin=Z8, end=Z10, prop_dict={BOUNDARY_PROP_LAB: AS_TR_LAB})
             )
@@ -1824,7 +1840,7 @@
             surf_list.append(
                 SurfLine(
                     line_list=airgap_lines,
-                    point_ref=(Z8 + W_sb / 2) * exp(1j * pi / sym),
+                    point_ref=(Z8 + W_sb / 2) * np.exp(1j * np.pi / sym),
                     label=lab_ext + "_" + AIRGAP_LAB + TOP_LAB,
                 )
             )

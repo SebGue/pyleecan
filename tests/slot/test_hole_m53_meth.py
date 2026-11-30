@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
 import pytest
 
-from pyleecan.Classes.Segment import Segment
-from pyleecan.Classes.SurfLine import SurfLine
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surf_line import SurfLine
 
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.Classes.HoleM53 import HoleM53
-from pyleecan.Classes.Magnet import Magnet
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.slot.hole_m53 import HoleM53
+from pyleecan.machine.magnet import Magnet
 from numpy import exp, arcsin, ndarray, pi
 
-from pyleecan.Methods.Slot.HoleM53 import Slot53InterError
+from pyleecan._core.errors import Slot53InterError
 
 # For AlmostEqual
 DELTA = 1e-6
@@ -78,7 +78,7 @@ class Test_HoleM53_meth(object):
     def test_comp_surface(self, test_dict):
         """Check that the computation of the surface is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.hole[0].comp_surface()
+        result = test_obj.hole[0].comp_surface(lam=test_obj)
 
         a = result
         b = test_dict["S_exp"]
@@ -89,7 +89,7 @@ class Test_HoleM53_meth(object):
     def test_comp_surface_mag(self, test_dict):
         """Check that the computation of the magnet surface is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.hole[0].comp_surface_magnets()
+        result = test_obj.hole[0].comp_surface_magnets(lam=test_obj)
 
         a = result
         b = test_dict["SM_exp"]
@@ -100,7 +100,7 @@ class Test_HoleM53_meth(object):
     def test_comp_radius(self, test_dict):
         """Check that the computation of the radius is correct"""
         test_obj = test_dict["test_obj"]
-        result = test_obj.hole[0].comp_radius()
+        result = test_obj.hole[0].comp_radius(lam=test_obj)
 
         a = result[0]
         b = test_dict["Rmin"]
@@ -117,7 +117,7 @@ class Test_HoleM53_meth(object):
         """Check that the computation of W5 iscorrect"""
         test_obj = test_dict["test_obj"]
 
-        a = test_obj.hole[0].comp_W5()
+        a = test_obj.hole[0].comp_W5(lam=test_obj)
         b = test_dict["W5"]
         msg = "Return " + str(a) + " expected " + str(b)
         assert abs((a - b) / a - 0) < DELTA, msg
@@ -139,7 +139,7 @@ class Test_HoleM53_meth(object):
                 W4=2.28,
             )
         )
-        a = test_obj2.hole[0].comp_W5()
+        a = test_obj2.hole[0].comp_W5(lam=test_obj2)
         assert a == pytest.approx(-0.0014380265690122837, rel=1e-12)
 
     @pytest.mark.parametrize("test_dict", HoleM53_test)
@@ -151,7 +151,7 @@ class Test_HoleM53_meth(object):
         test_obj = test_dict["test_obj"]
         test_obj.hole[0].magnet_0 = Magnet(type_magnetization=1)
         test_obj.hole[0].magnet_1 = Magnet(type_magnetization=1)
-        a = test_obj.hole[0].build_geometry(is_simplified=True)
+        a = test_obj.hole[0].build_geometry(is_simplified=True, lam=test_obj)
 
         assert a[1].label == "Stator_HoleMag_R0-T0-S0"
         assert a[1].line_list[0] is not None
@@ -193,7 +193,7 @@ class Test_HoleM53_meth(object):
         # Z11
 
         with pytest.raises(Slot53InterError) as context:
-            test_obj.hole[0].build_geometry()
+            test_obj.hole[0].build_geometry(lam=test_obj)
 
         test_obj.hole[0] = HoleM53(
             Zh=8,
@@ -209,7 +209,7 @@ class Test_HoleM53_meth(object):
 
         # Z1
         with pytest.raises(Slot53InterError) as context:
-            test_obj.hole[0].build_geometry()
+            test_obj.hole[0].build_geometry(lam=test_obj)
 
     @pytest.mark.parametrize("test_dict", HoleM53_test_error)
     def test_build_geometry_Z11_Z1(self, test_dict):
@@ -219,7 +219,7 @@ class Test_HoleM53_meth(object):
         test_obj.hole[0] = HoleM53(
             Zh=8, H0=0.02, H1=0.001, H2=0.01, H3=0.003, W1=0.005, W2=0, W3=0.01, W4=0.78
         )
-        lst_pattern = test_obj.hole[0].build_geometry()
+        lst_pattern = test_obj.hole[0].build_geometry(lam=test_obj)
 
         # Z11 = Zlist[0]
         test_obj.hole[0] = HoleM53(
@@ -233,7 +233,7 @@ class Test_HoleM53_meth(object):
             W3=0.01,
             W4=2.28,
         )
-        lst1 = test_obj.hole[0].build_geometry()
+        lst1 = test_obj.hole[0].build_geometry(lam=test_obj)
 
         # Z1 = Zlist[0]
         test_obj.hole[0] = HoleM53(
@@ -247,7 +247,7 @@ class Test_HoleM53_meth(object):
             W3=0.01,
             W4=4.78,
         )
-        lst2 = test_obj.hole[0].build_geometry()
+        lst2 = test_obj.hole[0].build_geometry(lam=test_obj)
 
         assert len(lst1) != len(lst_pattern)
         assert len(lst2) != len(lst_pattern)

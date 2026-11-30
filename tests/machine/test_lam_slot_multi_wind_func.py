@@ -3,18 +3,18 @@ from os.path import join
 import matplotlib.pyplot as plt
 import pytest
 from numpy import linspace, pi
-from pyleecan.Classes.LamSlotMultiWind import LamSlotMultiWind
+from pyleecan.machine.lam_slot_multi_wind import LamSlotMultiWind
 from numpy.testing import assert_array_almost_equal
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from Tests import save_plot_path as save_path
+from pyleecan._core.io.load import load
+from tests._test_paths import save_plot_path as save_path
 
 
 @pytest.mark.LamSlotMulti
 def test_wind_func():
     """Test to compute the winding function for a LamSlotMultiWind."""
     # Load machine
-    SPMSM_001 = load(join(DATA_DIR, "Machine", "SPMSM_001.json"))
+    SPMSM_001 = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
     SPMSM_001_multi = SPMSM_001.copy()
 
     # New lamination main dimensions definition

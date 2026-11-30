@@ -8,9 +8,9 @@ from numpy.testing import assert_almost_equal
 
 from PySide6 import QtWidgets
 
-from pyleecan.Classes.Skew import Skew
-from pyleecan.GUI.Dialog.DMachineSetup.SSkew.SSkew import SSkew
-from pyleecan.Functions.load import load
+from pyleecan.machine.skew import Skew
+from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
@@ -27,7 +27,7 @@ class TestSSkew(object):
 
     def setup_method(self):
         """Create widget before each test"""
-        self.machine = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+        self.machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
         self.widget = SSkew(machine=self.machine, material_dict=None, is_stator=False)
 
     @classmethod
@@ -177,7 +177,7 @@ class TestSSkew(object):
     @pytest.mark.IPMSM
     def test_init_skew(self):
         """Check that the GUI can be initialize with a skew"""
-        self.machine = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+        self.machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
         self.machine.rotor.skew = Skew(
             Nstep=4, is_step=True, rate=0.5, type_skew="vshape"
         )

@@ -1,24 +1,24 @@
 from numpy import ones, pi, array, linspace
 from os.path import join
 import matplotlib.pyplot as plt
-from Tests import save_validation_path as save_path
+from tests._test_paths import save_validation_path as save_path
 from numpy.testing import assert_array_almost_equal
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
 
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.Output import Output
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.output.output import Output
 import pytest
 
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
 from pyleecan.definitions import DATA_DIR
 
-IPMSM_xxx = load(join(DATA_DIR, "Machine", "IPMSM_xxx.json"))
+IPMSM_xxx = load(join(DATA_DIR, "machine", "IPMSM_xxx.json"))
 
 
 @pytest.mark.MagFEMM

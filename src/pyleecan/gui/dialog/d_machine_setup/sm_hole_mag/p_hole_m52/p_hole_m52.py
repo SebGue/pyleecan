@@ -1,16 +1,14 @@
-# -*- coding: utf-8 -*-
-
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from ......Classes.HoleM52 import HoleM52
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.SMHoleMag import DEFAULT_MAG_MAT
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52.Gen_PHoleM52 import Gen_PHoleM52
-from ......GUI.Resources import pixmap_dict
-from ......Methods.Slot.Slot import SlotCheckError
+from pyleecan.slot.hole_m52 import HoleM52
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag import DEFAULT_MAG_MAT
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52.gen_p_hole_m52 import Gen_PHoleM52
+from pyleecan.gui.resources import pixmap_dict
+from pyleecan._core.errors import SlotCheckError
 
 
 class PHoleM52(Gen_PHoleM52, QWidget):
@@ -22,7 +20,7 @@ class PHoleM52(Gen_PHoleM52, QWidget):
     hole_name = "Hole Type 52"
     hole_type = HoleM52
 
-    def __init__(self, hole=None, material_dict=None):
+    def __init__(self, hole=None, material_dict=None, lam=None, machine=None):
         """Initialize the widget according to hole
 
         Parameters
@@ -33,6 +31,10 @@ class PHoleM52(Gen_PHoleM52, QWidget):
             current hole to edit
         material_dict: dict
             Materials dictionary (library + machine)
+        lam : Lamination
+            Lamination holding the hole
+        machine : Machine
+            Machine holding the lamination
         """
         # Build the interface according to the .ui file
         QWidget.__init__(self)
@@ -40,6 +42,8 @@ class PHoleM52(Gen_PHoleM52, QWidget):
 
         self.material_dict = material_dict
         self.hole = hole
+        self.lam = lam
+        self.machine = machine
 
         # Set FloatEdit unit
         self.lf_W0.unit = "m"
@@ -72,11 +76,11 @@ class PHoleM52(Gen_PHoleM52, QWidget):
         # Adapt GUI with/without magnet
         if hole.magnet_0 is None:  # SyRM
             self.img_slot.setPixmap(QPixmap(pixmap_dict["HoleM52_empty_int_rotor"]))
-            self.w_mat_0.update(self.hole, "mat_void", self.material_dict)
+            self.w_mat_0.update(self.hole, "mat_void", self.material_dict, machine=self.machine)
             self.w_mat_1.hide()
         else:
-            self.w_mat_0.update(self.hole, "mat_void", self.material_dict)
-            self.w_mat_1.update(self.hole.magnet_0, "mat_type", self.material_dict)
+            self.w_mat_0.update(self.hole, "mat_void", self.material_dict, machine=self.machine)
+            self.w_mat_1.update(self.hole.magnet_0, "mat_type", self.material_dict, machine=self.machine)
 
         # Fill the fields with the machine values (if they're filled)
         self.lf_W0.setValue(self.hole.W0)
@@ -178,12 +182,12 @@ class PHoleM52(Gen_PHoleM52, QWidget):
         if self.check() is None:
             # We compute the output only if the hole is correctly set
             # Compute all the needed output as string
-            s_surf = format(self.u.get_m2(self.hole.comp_surface()), ".4g")
-            m_surf = format(self.u.get_m2(self.hole.comp_surface_magnets()), ".4g")
-            alpha = self.hole.comp_alpha()
+            s_surf = format(self.u.get_m2(self.hole.comp_surface(lam=self.lam)), ".4g")
+            m_surf = format(self.u.get_m2(self.hole.comp_surface_magnets(lam=self.lam)), ".4g")
+            alpha = self.hole.comp_alpha(lam=self.lam)
             alpha_rad = "%.4g" % alpha
             alpha_deg = "%.4g" % (alpha * 180 / pi)
-            W1 = format(self.u.get_m(self.hole.comp_W1()), ".4g")
+            W1 = format(self.u.get_m(self.hole.comp_W1(lam=self.lam)), ".4g")
 
             # Update the GUI to display the Output
             self.out_slot_surface.setText(
@@ -219,6 +223,6 @@ class PHoleM52(Gen_PHoleM52, QWidget):
 
         # Constraints and None
         try:
-            self.hole.check()
+            self.hole.check(lam=self.lam)
         except SlotCheckError as error:
             return str(error)

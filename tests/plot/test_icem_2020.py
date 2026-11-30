@@ -6,31 +6,54 @@ import matplotlib.pyplot as plt
 import pytest
 from numpy import array, linspace, ones, pi, zeros
 
-from pyleecan.Classes.import_all import *
+from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.machine.frame import Frame
+from pyleecan.slot.hole_m50 import HoleM50
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.machine.lam_slot_multi import LamSlotMulti
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_dfim import MachineDFIM
+from pyleecan.machine.machine_srm import MachineSRM
+from pyleecan.machine.machine_ud import MachineUD
+from pyleecan.material.mat_magnetics import MatMagnetics
+from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.machine.shaft import Shaft
+from pyleecan.slot.slot_ud import SlotUD
+from pyleecan.slot.slot_w10 import SlotW10
+from pyleecan.slot.slot_w11 import SlotW11
+from pyleecan.slot.slot_w12 import SlotW12
+from pyleecan.slot.slot_w21 import SlotW21
+from pyleecan.slot.slot_w22 import SlotW22
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.slot.ventilation_polar import VentilationPolar
+from pyleecan.slot.ventilation_trap import VentilationTrap
+from pyleecan.machine.winding_ud import WindingUD
 
 try:
-    from pyleecan.Functions.GMSH.gen_3D_mesh import gen_3D_mesh
+    from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
 except ImportError as error:
-    gen_3D_mesh = error
+    gmsh_pyleecan = error
 import random
 
 import numpy as np
 
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OptiDesignVarInterval import OptiDesignVarInterval
-from pyleecan.Classes.OptiGenAlgNsga2Deap import OptiGenAlgNsga2Deap
-from pyleecan.Classes.OptiObjective import OptiObjective
-from pyleecan.Classes.OptiProblem import OptiProblem
-from pyleecan.Classes.Output import Output
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.SlotUD2 import SlotUD2
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
+from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
+from pyleecan.optimization.opti_objective import OptiObjective
+from pyleecan.optimization.opti_problem import OptiProblem
+from pyleecan.output.output import Output
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.slot.slot_ud2 import SlotUD2
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from Tests import save_plot_path
-from Tests.Plot.LamWind import wind_mat
+from pyleecan._core.io.load import load
+from tests._test_paths import save_plot_path
+from tests.plot.lam_wind import wind_mat
 
 # Gather results in the same folder
 save_path = join(save_plot_path, "ICEM_2020")
@@ -54,7 +77,7 @@ def test_FEMM_sym():
     """Figure 9: Check that the FEMM can handle symmetry
     From pyleecan/Tests/Validation/Simulation/test_EM_SCIM_NL_006.py
     """
-    SCIM_006 = load(join(DATA_DIR, "Machine", "SCIM_006.json"))
+    SCIM_006 = load(join(DATA_DIR, "machine", "SCIM_006.json"))
     simu = Simu1(name="test_ICEM_2020", machine=SCIM_006)
     simu.machine.name = "fig_09_FEMM_sym"
 
@@ -83,7 +106,7 @@ def test_FEMM_sym():
     simu.struct = None
     # Run simulation
     out = Output(simu=simu)
-    simu.run()
+    simu.run(output=out)
 
     # FEMM files (mesh and results) are available in Results folder
     copyfile(
@@ -101,7 +124,7 @@ def test_gmsh_mesh_dict():
     """Figure 10: Generate a 3D mesh with Gmsh by setting the
     number of element on each lines
     """
-    if isinstance(gen_3D_mesh, ImportError):
+    if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import gen_3D_mesh (gmsh package missing)")
 
     # Stator definition
@@ -143,7 +166,7 @@ def test_gmsh_mesh_dict():
         "13": 8,
         "14": 2,
     }
-    gen_3D_mesh(
+    gmsh_pyleecan.gen_3D_mesh(
         lamination=stator,
         save_path=join(save_path, "fig_10_gmsh_mesh_dict.msh"),
         mesh_size=7e-3,
@@ -164,7 +187,7 @@ def test_SlotMulti_sym():
     with several slot types and notches
     """
 
-    if isinstance(gen_3D_mesh, ImportError):
+    if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import gen_3D_mesh (gmsh package missing)")
 
     plt.close("all")
@@ -202,7 +225,7 @@ def test_SlotMulti_sym():
     assert len(fig.axes[0].patches) == 1
 
     # Generate the gmsh equivalent
-    gen_3D_mesh(
+    gmsh_pyleecan.gen_3D_mesh(
         lamination=rotor,
         save_path=join(save_path, "fig_11_gmsh_SlotMulti.msh"),
         sym=4,
@@ -236,7 +259,7 @@ def test_MachineUD():
         Zs=12, W0=2 * pi / 12 * 0.75, W2=2 * pi / 12 * 0.75, H0=0, H2=W1 * 0.65
     )
     lam1.winding = WindingUD(qs=3, p=3)
-    lam1.winding.init_as_CW2LT()
+    lam1.winding.init_as_CW2LT(lam=lam1)
     # External Rotor
     lam2 = LamSlot(
         Rext=lam1.Rint - A1, Rint=lam1.Rint - A1 - W2, is_internal=True, is_stator=False
@@ -258,7 +281,7 @@ def test_MachineUD():
     )
     lam4.slot = SlotW10(Zs=12, W0=25e-3, W1=25e-3, W2=1e-3, H0=0, H1=0, H2=W4 * 0.75)
     lam4.winding = WindingUD(qs=3, p=3)
-    lam4.winding.init_as_CW2LT()
+    lam4.winding.init_as_CW2LT(lam=lam4)
     # Machine definition
     machine.lam_list = [lam1, lam2, lam3, lam4]
     machine.shaft = Shaft(Drsh=lam4.Rint * 2)
@@ -365,7 +388,7 @@ def test_SlotUD():
         Zs=36, W0=7e-3, H0=10e-3, H1=0, H2=70e-3, W1=30e-3, W2=0.1e-3
     )
     machine.stator.winding = WindingUD(qs=3, p=3, coil_pitch=5)
-    machine.stator.winding.init_as_DWL(nlay=2)
+    machine.stator.winding.init_as_DWL(nlay=2, lam=machine.stator)
 
     # Rotor definition
     machine.rotor = LamSlot(Rint=0.02, Rext=Rrotor, is_internal=True, is_stator=False)
@@ -406,7 +429,7 @@ def test_SlotUD():
 
 def test_WindingUD():
     """Figure 16: User-defined Winding
-    From pyleecan/Tests/Plot/LamWind/test_Slot_12_plot.py
+    From pyleecan/tests/plot/lam_wind/test_slot_12_plot.py
     """
     plt.close("all")
     machine = MachineDFIM()
@@ -434,7 +457,7 @@ def test_WindingUD():
     machine.stator.slot = SlotW12(Zs=18, R2=25e-3, H0=30e-3, R1=0, H1=150e-3)
     machine.stator.winding.Lewout = 60e-3
     machine.stator.winding = WindingUD(qs=3, p=3, coil_pitch=1)
-    machine.stator.winding.init_as_DWL(nlay=2)
+    machine.stator.winding.init_as_DWL(nlay=2, lam=machine.stator)
     machine.stator.mat_type.mag = MatMagnetics(Wlam=0.5e-3)
 
     # Shaft & frame
@@ -461,7 +484,7 @@ def test_WindingUD_layer():
     rotor.slot = SlotW11(
         Zs=6, H0=15e-3, W0=60e-3, W1=100e-3, W2=100e-3, H1=20e-3, H2=200e-3, R1=1e-3
     )
-    rotor.slot = rotor.slot.convert_to_SlotUD2()
+    rotor.slot = rotor.slot.convert_to_SlotUD2(lam=rotor)
     assert isinstance(rotor.slot, SlotUD2)
     key = "Nrad=2, Ntan=2"
     Top, Bottom = rotor.slot.active_surf.split_line(0, 100, is_join=True)
@@ -490,7 +513,7 @@ def test_WindingUD_layer():
 
 def test_BoreFlower(is_show_fig=False):
     """Figure 18: LamHole with uneven bore shape
-    From pyleecan/Tests/Plot/LamHole/test_Hole_50_plot.py
+    From pyleecan/tests/plot/lam_hole/test_hole_50_plot.py
     """
     # Rotor definition
     rotor = LamHole(is_internal=True, Rint=0.021, Rext=0.075, is_stator=False, L1=0.7)
@@ -540,7 +563,7 @@ def test_BoreFlower(is_show_fig=False):
 @pytest.mark.periodicity
 def test_ecc_FEMM():
     """Figure 19: transfrom_list in FEMM for eccentricities"""
-    SPMSM_015 = load(join(DATA_DIR, "Machine", "SPMSM_015.json"))
+    SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
     simu = Simu1(name="test_ICEM_2020_ecc", machine=SPMSM_015)
     simu.machine.name = "fig_19_Transform_list"
 
@@ -586,7 +609,7 @@ def test_ecc_FEMM():
 
     # Run the simulation
     out = Output(simu=simu)
-    simu.run()
+    simu.run(output=out)
 
     # FEMM files (mesh and results) are available in Results folder
     copyfile(
@@ -628,7 +651,7 @@ def test_Optimization_problem():
     # This simulation will the base of every simulation during the optimization process
 
     # Load the machine
-    SPMSM_001 = load(join(DATA_DIR, "Machine", "SPMSM_001.json"))
+    SPMSM_001 = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
 
     # Definition of the enforced output of the electrical module
     Na_tot = 1024  # Angular steps

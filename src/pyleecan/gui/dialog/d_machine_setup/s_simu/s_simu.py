@@ -1,3 +1,4 @@
+from pyleecan._core.logger_context import get_logger
 from datetime import datetime
 from logging import getLogger
 from multiprocessing import cpu_count
@@ -6,22 +7,22 @@ from os.path import join
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from .....Classes._FEMMHandler import _FEMMHandler
-from .....Classes.InputCurrent import InputCurrent
-from .....Classes.LossFEA import LossFEA
-from .....Classes.MachineIPMSM import MachineIPMSM
-from .....Classes.MachineSIPMSM import MachineSIPMSM
-from .....Classes.MachineWRSM import MachineWRSM
-from .....Classes.MagFEMM import MagFEMM
-from .....Classes.OPdq import OPdq
-from .....Classes.OPdqf import OPdqf
-from .....Classes.Simu1 import Simu1
-from .....definitions import config_dict
-from .....Functions.GUI.log_error import log_error
-from .....Functions.init_environment import save_config_dict
-from .....GUI import gui_option
-from .....GUI.Dialog.DMachineSetup.SSimu.Gen_SSimu import Gen_SSimu
-from .....loggers import GUI_LOG_NAME
+from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.loss.loss_fea import LossFEA
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.machine.machine_wrsm import MachineWRSM
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.op_dqf import OPdqf
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.definitions import config_dict
+from pyleecan.gui.tools.log_error import log_error
+from pyleecan.utils.init_environment import save_config_dict
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.s_simu.gen_s_simu import Gen_SSimu
+from pyleecan.loggers import GUI_LOG_NAME
 
 
 class SSimu(Gen_SSimu, QWidget):
@@ -79,7 +80,7 @@ class SSimu(Gen_SSimu, QWidget):
             log_error(
                 self,
                 self.test_err_msg,
-                self.simu.get_logger(),
+                get_logger(self.simu),
                 is_popup=False,
                 is_warning=False,
             )
@@ -180,6 +181,9 @@ class SSimu(Gen_SSimu, QWidget):
 
     def run(self):
         """Run the current simulation"""
+        # Local import: circular import with the class module
+        from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
+
         if self.w_path_result.get_path() in [None, ""]:
             QMessageBox().critical(
                 self, self.tr("Error"), "Please select a result folder"
@@ -207,9 +211,9 @@ class SSimu(Gen_SSimu, QWidget):
         self.simu.save(join(self.simu.path_result, self.simu.name + ".json"))
         # Check FEMM installation
         try:
-            femm = _FEMMHandler()
-            femm.openfemm(1)  # 1 == open in background, 0 == open normally
-            femm.closefemm()
+            femm = femm_pyleecan()
+            femm.handler.openfemm(1)  # 1 == open in background, 0 == open normally
+            femm.handler.closefemm()
         except Exception as e:
             msgBox = QMessageBox()
             msgBox.setTextFormat(Qt.RichText)
@@ -228,7 +232,7 @@ class SSimu(Gen_SSimu, QWidget):
             log_error(
                 self,
                 self.test_err_msg,
-                self.simu.get_logger(),
+                get_logger(self.simu),
                 is_popup=False,
                 is_warning=False,
             )
@@ -243,7 +247,7 @@ class SSimu(Gen_SSimu, QWidget):
             log_error(
                 self,
                 self.test_err_msg,
-                self.simu.get_logger(),
+                get_logger(self.simu),
                 is_popup=False,
                 is_warning=False,
             )
@@ -267,7 +271,7 @@ class SSimu(Gen_SSimu, QWidget):
             log_error(
                 self,
                 self.test_err_msg,
-                self.simu.get_logger(),
+                get_logger(self.simu),
                 is_popup=False,
                 is_warning=False,
             )
@@ -283,7 +287,7 @@ class SSimu(Gen_SSimu, QWidget):
             log_error(
                 self,
                 self.test_err_msg,
-                self.simu.get_logger(),
+                get_logger(self.simu),
                 is_popup=False,
                 is_warning=False,
             )
@@ -332,7 +336,7 @@ class SSimu(Gen_SSimu, QWidget):
             log_error(
                 self,
                 self.test_err_msg,
-                self.simu.get_logger(),
+                get_logger(self.simu),
                 is_popup=False,
                 is_warning=False,
             )
@@ -349,7 +353,7 @@ class SSimu(Gen_SSimu, QWidget):
             log_error(
                 self,
                 self.test_err_msg,
-                self.simu.get_logger(),
+                get_logger(self.simu),
                 is_popup=False,
                 is_warning=False,
             )
@@ -368,7 +372,7 @@ class SSimu(Gen_SSimu, QWidget):
                 log_error(
                     self,
                     self.test_err_msg,
-                    self.simu.mag.get_logger(),
+                    get_logger(self.simu.mag),
                     is_popup=False,
                     is_warning=False,
                 )
@@ -383,7 +387,7 @@ class SSimu(Gen_SSimu, QWidget):
                 log_error(
                     self,
                     self.test_err_msg,
-                    self.simu.get_logger(),
+                    get_logger(self.simu),
                     is_popup=False,
                     is_warning=False,
                 )
@@ -397,7 +401,7 @@ class SSimu(Gen_SSimu, QWidget):
                 log_error(
                     self,
                     self.test_err_msg,
-                    self.simu.get_logger(),
+                    get_logger(self.simu),
                     is_popup=False,
                     is_warning=False,
                 )
@@ -408,13 +412,14 @@ class SSimu(Gen_SSimu, QWidget):
                 out.loss.plot_losses(
                     is_show_fig=False,
                     save_path=(join(self.simu.path_result, "Losses.png")),
+                    output=out,
                 )
             except Exception as e:
                 self.test_err_msg = "Error while plotting Losses: " + str(e)
                 log_error(
                     self,
                     self.test_err_msg,
-                    self.simu.get_logger(),
+                    get_logger(self.simu),
                     is_popup=False,
                     is_warning=False,
                 )
@@ -423,6 +428,8 @@ class SSimu(Gen_SSimu, QWidget):
             try:
                 out.loss["overall"].plot_mesh(
                     group_names=["stator core", "stator winding"],
+                    out_loss=out.loss,
+                    output=out,
                     save_path=(
                         join(self.simu.path_result, "Losses_meshsolution_stator.png")
                     ),
@@ -435,7 +442,7 @@ class SSimu(Gen_SSimu, QWidget):
                 log_error(
                     self,
                     self.test_err_msg,
-                    self.simu.get_logger(),
+                    get_logger(self.simu),
                     is_popup=False,
                     is_warning=False,
                 )
@@ -444,6 +451,8 @@ class SSimu(Gen_SSimu, QWidget):
             try:
                 out.loss["overall"].plot_mesh(
                     group_names=["rotor core", "rotor magnets"],
+                    out_loss=out.loss,
+                    output=out,
                     save_path=(
                         join(self.simu.path_result, "Losses_meshsolution_rotor.png")
                     ),
@@ -456,7 +465,7 @@ class SSimu(Gen_SSimu, QWidget):
                 log_error(
                     self,
                     self.test_err_msg,
-                    self.simu.get_logger(),
+                    get_logger(self.simu),
                     is_popup=False,
                     is_warning=False,
                 )

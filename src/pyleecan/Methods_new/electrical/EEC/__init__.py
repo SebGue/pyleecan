@@ -1,2 +1,0 @@
-class AbstractClassError(Exception):
-    pass

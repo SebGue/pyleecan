@@ -3,17 +3,12 @@ from numpy import abs as np_abs
 from numpy import angle, array, cos, exp, linspace, pi, zeros
 from numpy.testing import assert_array_almost_equal
 
-from pyleecan.Classes.Data1D import Data1D
-from pyleecan.Classes.DataTime import DataTime
-from pyleecan.Classes.Norm_ref import Norm_ref
-from pyleecan.Functions.Electrical.dqh_transformation import n2dqh_DataTime
-from pyleecan.Functions.Electrical.dqh_transformation_freq import (
-    dqh2n_DataFreq,
-    get_phase_dir,
-    get_phase_dir_DataFreq,
-    n2dqh_DataFreq,
-)
-from pyleecan.Functions.Winding.gen_phase_list import gen_name
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_freq import DataFreq
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.norm_ref import NormRef as Norm_ref
+from pyleecan.scidatatool.utils.dqh_transformation import get_phase_dir_DataFreq, get_phase_dir_freq
+from pyleecan.utils.gen_phase_list import gen_name
 
 param_list = [
     {"qs": 3, "current_dir": -1, "phase_dir": -1},  # pyleecan convention, 3 phases
@@ -82,9 +77,9 @@ def test_dqh_transformation_freq(param_dict):
         values=In,
     )
 
-    Idqh_dt = n2dqh_DataTime(In_dt, phase_dir=phase_dir)
+    Idqh_dt = DataTime.n2dqh(In_dt, phase_dir=phase_dir)
 
-    Idqh_df = n2dqh_DataFreq(
+    Idqh_df = DataFreq.n2dqh(
         In_dt, felec=felec, phase_dir=phase_dir, current_dir=current_dir
     )
 
@@ -96,7 +91,7 @@ def test_dqh_transformation_freq(param_dict):
 
     assert_array_almost_equal(np_abs(Idqh_val_dt - Idqh_val_df), 0)
 
-    In_df = dqh2n_DataFreq(
+    In_df = DataFreq.dqh2n(
         Idqh_df, felec=felec, n=qs, phase_dir=phase_dir, current_dir=current_dir
     )
 
@@ -106,7 +101,7 @@ def test_dqh_transformation_freq(param_dict):
     assert_array_almost_equal(np_abs(In_dt_val[[1, 5, 7, 11, 13], :] - In_df_val), 0)
 
     # Check phase_dir calculation
-    phase_dir_calc1 = get_phase_dir(In_dt_val, current_dir)
+    phase_dir_calc1 = get_phase_dir_freq(In_dt_val, current_dir)
     phase_dir_calc2 = get_phase_dir_DataFreq(In_dt)
     assert phase_dir_calc1 == phase_dir
     assert phase_dir_calc2 == phase_dir

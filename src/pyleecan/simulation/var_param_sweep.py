@@ -1,20 +1,42 @@
-    from ....Classes.ParamExplorerSet import ParamExplorerSet
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/VarParamSweep.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+import itertools
+from typing import TYPE_CHECKING, ClassVar
+
+from pyleecan._core.errors import DataKeeperError, ParamExplorerError
+from pyleecan._core.logger_context import get_logger
+from pyleecan.simulation.param_explorer_set import ParamExplorerSet
+from pyleecan.simulation.var_param import VarParam
+
+if TYPE_CHECKING:
+    from pyleecan.simulation.simulation import Simulation
 
 
-    class ParamExplorerError(Exception):
-        pass
+class VarParamSweep(VarParam):
+    """Handle multisimulation by varying parameters
 
+    Attributes
+    ----------
+    """
 
-    class VarParamSweepError(Exception):
-        pass
+    NAME: ClassVar = "Parameter Sweep"
 
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
 
-    class DataKeeperError(Exception):
-        pass
-
-
-    def check_param(self):
+    # Inlined from Methods.Simulation.VarParamSweep.check_param
+    def check_param(self, simu: Simulation | None = None) -> None:
         """Check VarParamSweep parameters validity
+
+        Parameters
+        ----------
+        self : VarParamSweep
+            A VarParamSweep object
+        simu : Simulation, optional
+            Simulation holding the object (default: the parent)
 
         Raises
         ------
@@ -23,7 +45,7 @@
         DataKeeperError: Error in DataKeeper setting
         """
         # run the base class check first
-        super(type(self), self).check_param()
+        super(type(self), self).check_param(simu=simu)
 
         # Check ParamExplorers
         for paramexplorer in self.paramexplorer_list:
@@ -42,7 +64,7 @@
 
         # Keep every output if there is no DataKeeper defined
         if len(self.datakeeper_list) == 0 and self.is_keep_all_output is False:
-            logger = self.get_logger()
+            logger = get_logger(self)
             logger.warning(
                 "No datakeeper has been define in VarParamSweep, setting is_keep_all_output as True."
             )
@@ -54,12 +76,9 @@
                 raise DataKeeperError("DataKeeper.symbol cannot be empty")
             elif datakeeper.keeper is None:
                 raise DataKeeperError("DataKeeper.keeper must be defined")
-    import itertools
-    import numpy as np
-    from ....Classes.ParamExplorerSet import ParamExplorerSet
 
-
-    def generate_simulation_list(self, ref_simu=None):
+    # Inlined from Methods.Simulation.VarParamSweep.generate_simulation_list
+    def generate_simulation_list(self, ref_simu: Simulation) -> dict:
         """Generate all the simulation for the multi-simulation
 
         Parameters
@@ -130,7 +149,9 @@
             ]
 
         return multisim_dict
-    def get_simu_number(self):
+
+    # Inlined from Methods.Simulation.VarParamSweep.get_simu_number
+    def get_simu_number(self) -> int:
         """Return the number of simulation defined by the Param Explorer
 
         Parameters

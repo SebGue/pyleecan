@@ -3,14 +3,14 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QDialog, QMessageBox, QWidget
 
-from ......Classes.SlotUD import SlotUD
-from ......Classes.SlotUD2 import SlotUD2
-from ......Functions.GUI.log_error import log_error
-from ......Functions.load import load
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.SWSlot.PWSlotUD.Ui_PWSlotUD import Ui_PWSlotUD
-from ......GUI.Dxf.DXF_Slot import DXF_Slot
-from ......Methods.Slot.Slot import SlotCheckError
+from pyleecan.slot.slot_ud import SlotUD
+from pyleecan.slot.slot_ud2 import SlotUD2
+from pyleecan.gui.tools.log_error import log_error
+from pyleecan._core.io.load import load
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.ui_pw_slot_ud import Ui_PWSlotUD
+from pyleecan.gui.dxf.dxf_slot import DXF_Slot
+from pyleecan._core.errors import SlotCheckError
 
 
 class PWSlotUD(Ui_PWSlotUD, QWidget):
@@ -109,7 +109,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
         # Use a copy to avoid changing the main object
         lam = self.lamination.copy()
         try:
-            self.slot.check()
+            self.slot.check(lam=self.lamination)
             lam.slot = self.slot
         except Exception:
             # Plot only the lamination
@@ -201,7 +201,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
 
         # Constraints
         try:
-            lam.slot.check()
+            lam.slot.check(lam=lam)
         except SlotCheckError as error:
             return str(error)
 

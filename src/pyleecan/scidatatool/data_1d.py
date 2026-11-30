@@ -1,7 +1,78 @@
-    from ....Functions.SciDataTool import AxisError
+# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/Data1D.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from importlib import import_module
+from typing import TYPE_CHECKING, Any, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import AxisError, NormError
+from pyleecan._core.pyleecan_model import NDArray
+from pyleecan.scidatatool.data import Data
+from pyleecan.scidatatool.norm_vector import NormVector
+from pyleecan.scidatatool.utils.conversions import convert
+from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis
+
+if TYPE_CHECKING:
+    from pyleecan.scidatatool.data_1d import Data1D
 
 
-    def check_filter(self):
+class Data1D(Data):
+    """Class for axes defined as vectors
+
+    Attributes
+    ----------
+    values : ndarray or None
+        List or ndarray of the axis values
+        Default: None
+    is_components : bool
+        True if the axis values are strings
+        Default: False
+    symmetries : dict
+        Dictionary of the symmetries along each axis, used to reduce storage
+        Default: -1
+    is_overlay : bool
+        True if axis must be used to overlay curves in plots
+        Default: False
+    delimiter : str or None
+        Character used to separate attributes in string case (e.g. "r=0, stator, radial")
+        Default: None
+    sort_indices : list or None
+        List of indices to use to sort axis
+        Default: None
+    filter : dict or None
+        Dict of filter keys
+        Default: None
+    char_to_rm : list or None
+        List of characters to remove in filter table
+        Default: None
+    """
+
+    values: NDArray | None = None
+    """List or ndarray of the axis values"""
+    is_components: bool = False
+    """True if the axis values are strings"""
+    symmetries: dict[str, Any] = Field(default_factory=dict)
+    """Dictionary of the symmetries along each axis, used to reduce storage"""
+    is_overlay: bool = False
+    """True if axis must be used to overlay curves in plots"""
+    delimiter: str | None = None
+    """Character used to separate attributes in string case (e.g. "r=0, stator, radial")"""
+    sort_indices: list[Any] | None = None
+    """List of indices to use to sort axis"""
+    filter: dict[str, Any] | None = None
+    """Dict of filter keys"""
+    char_to_rm: list[Any] | None = None
+    """List of characters to remove in filter table"""
+
+    _package: ClassVar[str] = "SciDataTool"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.SciDataTool.Data1D.check_filter
+    def check_filter(self) -> list:
         """Check if filter is correctly defined
         Parameters
         ----------
@@ -28,11 +99,9 @@
                     raise AxisError("Missing item in filter: " + item)
 
         return keys
-    from ....Classes.Norm_vector import Norm_vector
-    from ....Functions.SciDataTool import AxisError
 
-
-    def get_axis_periodic(self, Nper, is_aper=False):
+    # Inlined from Methods.SciDataTool.Data1D.get_axis_periodic
+    def get_axis_periodic(self, Nper: int, is_aper: bool = False) -> Data1D:
         """Returns the vector 'axis' taking symmetries into account.
 
         Parameters
@@ -50,10 +119,6 @@
             Axis with requested (anti-)periodicities
         """
 
-        # Dynamic import to avoid loop
-        module = __import__("pyleecan.Classes.Data1D", fromlist=["Data1D"])
-        Data1D = module.Data1D
-
         try:
             # Reduce axis to the given periodicity
             Nper = Nper * 2 if is_aper else Nper
@@ -61,10 +126,12 @@
             N = self.get_length()
 
             if N % Nper != 0:
-                raise AxisError("length of axis is not divisible by the number of periods")
+                raise AxisError(
+                    "length of axis is not divisible by the number of periods"
+                )
             values_per = values[: int(N / Nper)]
             for norm in self.normalizations.values():
-                if isinstance(norm, Norm_vector):
+                if isinstance(norm, NormVector):
                     norm.vector = norm.vector[: int(N / Nper)]
 
             if is_aper:
@@ -73,7 +140,7 @@
                 sym = "period"
 
             if Nper == 1 and sym == "period":
-                symmetries = dict()
+                symmetries = {}
             else:
                 symmetries = {sym: Nper}
 
@@ -92,10 +159,9 @@
             New_axis = self.copy()
 
         return New_axis
-    from ....Functions.SciDataTool import AxisError
 
-
-    def get_filter(self, filter_dict):
+    # Inlined from Methods.SciDataTool.Data1D.get_filter
+    def get_filter(self, filter_dict: dict) -> list:
         """Get filtering indices
         Parameters
         ----------
@@ -130,10 +196,14 @@
                 indices.append(i)
 
         return indices
-    from ....Functions.SciDataTool import AxisError
 
-
-    def get_length(self, is_oneperiod=False, is_antiperiod=False, is_smallestperiod=False):
+    # Inlined from Methods.SciDataTool.Data1D.get_length
+    def get_length(
+        self,
+        is_oneperiod: bool = False,
+        is_antiperiod: bool = False,
+        is_smallestperiod: bool = False,
+    ):
         """Returns the length of the axis taking symmetries into account.
         Parameters
         ----------
@@ -170,6 +240,8 @@
                 return N * self.symmetries["period"]
             else:
                 return N
+
+    # Inlined from Methods.SciDataTool.Data1D.get_periodicity
     def get_periodicity(self):
         """Gives periodicity of the axis.
         Parameters
@@ -193,26 +265,19 @@
                 per = self.symmetries["period"]
 
         return (per, is_antiper)
-    from importlib import import_module
 
-    from numpy import array
-
-    from ....Functions.SciDataTool import AxisError, NormError
-    from ....Functions.SciDataTool.conversions import convert
-    from ....Functions.SciDataTool.symmetries import rebuild_symmetries_axis
-
-
+    # Inlined from Methods.SciDataTool.Data1D.get_values
     def get_values(
         self,
-        unit="SI",
-        is_oneperiod=False,
-        is_antiperiod=False,
-        is_smallestperiod=False,
-        normalization=None,
-        operation=None,
-        is_real=True,
+        unit: str = "SI",
+        is_oneperiod: bool = False,
+        is_antiperiod: bool = False,
+        is_smallestperiod: bool = False,
+        normalization: str | None = None,
+        operation: str | None = None,
+        is_real: bool = True,
         corr_unit=None,
-        is_full=False,
+        is_full: bool = False,
     ):
         """Returns the vector 'axis' taking symmetries into account.
         Parameters
@@ -236,9 +301,7 @@
         -------
         Vector of axis values
         """
-        # Dynamic import to avoid loop
-        module = __import__("pyleecan.Classes.Norm_vector", fromlist=["Norm_vector"])
-        Norm_vector = module.Norm_vector
+        # Local import to avoid an import loop
 
         if unit != "SI" and unit != self.unit:
             if unit in self.normalizations and normalization is None:
@@ -275,7 +338,7 @@
             if (
                 normalization is not None
                 and normalization in self.normalizations
-                and isinstance(self.normalizations[normalization], Norm_vector)
+                and isinstance(self.normalizations[normalization], NormVector)
             ):
                 norm_vector = self.normalizations[normalization].vector.copy()
                 self.normalizations[normalization].vector = rebuild_symmetries_axis(
@@ -284,9 +347,9 @@
 
         # fft/ifft
         if operation is not None:
-            module = import_module("pyleecan.Functions.SciDataTool.conversions")
+            module = import_module("pyleecan.scidatatool.utils.conversions")
             func = getattr(module, operation)  # Conversion function
-            values = array(func(values, is_real=is_real))
+            values = np.array(func(values, is_real=is_real))
             if is_full and (self.name == "freqs" or self.name == "wavenumber"):
                 if "period" in self.symmetries:
                     if self.name != "time":
@@ -320,6 +383,8 @@
             self.normalizations[normalization].vector = norm_vector
 
         return values
+
+    # Inlined from Methods.SciDataTool.Data1D.has_period
     def has_period(self):
         """Indicates if an axis has symmetries.
         Parameters
@@ -340,9 +405,8 @@
                 answer = True
 
         return answer
-    from numpy import allclose, linspace
 
-
+    # Inlined from Methods.SciDataTool.Data1D.to_linspace
     def to_linspace(self):
         """Tests if values are a linspace and returns a DataLinspace (or Data1D if not possible)
         Parameters
@@ -354,9 +418,8 @@
         DataLinspace or Data1D
         """
 
-        # Dynamic import to avoid loop
-        module = __import__("pyleecan.Classes.DataLinspace", fromlist=["DataLinspace"])
-        DataLinspace = module.DataLinspace
+        # Local import: avoids circular imports
+        from pyleecan.scidatatool.data_linspace import DataLinspace
 
         values = self.values
         number = values.size
@@ -364,9 +427,9 @@
         if (
             number > 1
             and values.dtype.kind not in {"U", "S"}
-            and allclose(
+            and np.allclose(
                 values,
-                linspace(values[0], values[-1], number, endpoint=True),
+                np.linspace(values[0], values[-1], number, endpoint=True),
                 rtol=1e-5,
                 atol=1e-8,
                 equal_nan=False,

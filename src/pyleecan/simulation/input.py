@@ -1,16 +1,98 @@
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/Input.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.parents import container_or_parent
+from pyleecan.import_data.import_matrix import ImportMatrix
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.scidatatool.norm_affine import NormAffine
+from pyleecan.scidatatool.norm_indices import NormIndices
+from pyleecan.scidatatool.norm_ref import NormRef
+from pyleecan.simulation.op import OP as _field_type_OP
+
+if TYPE_CHECKING:
+    from pyleecan.machine.lamination import Lamination
+    from pyleecan.machine.machine import Machine
+    from pyleecan.output.output import Output
+    from pyleecan.scidatatool.data import Data
+    from pyleecan.scidatatool.normalization import Normalization
+    from pyleecan.simulation.simulation import Simulation
+
+ROT_DIR_REF = -1
+CURRENT_DIR_REF = -1
+PHASE_DIR_REF = -1
+
+
+class Input(LegacyModel):
+    """Starting data of the simulation
+
+    Attributes
+    ----------
+    time : ImportMatrix or None
+        Electrical time vector (no symmetry) to import
+        Unit: s; Default: None
+    angle : ImportMatrix or None
+        Electrical position vector (no symmetry) to import
+        Unit: rad; Default: None
+    Nt_tot : int
+        Time discretization
+        Default: 2048; Minimum: 1
+    Nrev : float or None
+        Number of rotor revolution (to compute the final time)
+        Default: None; Minimum: 0
+    Na_tot : int
+        Angular discretization
+        Default: 2048; Minimum: 1
+    OP : OP or None
+        Operating Point
+        Default: None
+    t_final : float or None
+        To enforce final time
+        Default: None
+    """
+
+    time: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "s"})
+    """Electrical time vector (no symmetry) to import"""
+    angle: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "rad"})
+    """Electrical position vector (no symmetry) to import"""
+    Nt_tot: int = Field(default=2048, ge=1)
+    """Time discretization"""
+    Nrev: float | None = Field(default=None, ge=0)
+    """Number of rotor revolution (to compute the final time)"""
+    Na_tot: int = Field(default=2048, ge=1)
+    """Angular discretization"""
+    OP: _field_type_OP | None = None
+    """Operating Point"""
+    t_final: float | None = None
+    """To enforce final time"""
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.Input.comp_axes
     def comp_axes(
         self,
-        axes_list,
-        machine=None,
+        axes_list: list,
+        machine: Machine | None = None,
         axes_dict_in=None,
-        is_periodicity_a=None,
-        is_periodicity_t=None,
-        per_a=None,
-        is_antiper_a=None,
-        per_t=None,
-        is_antiper_t=None,
-        is_periodicity_rotor=False,
-    ):
+        is_periodicity_a: bool | None = None,
+        is_periodicity_t: bool | None = None,
+        per_a: int | None = None,
+        is_antiper_a: bool | None = None,
+        per_t: int | None = None,
+        is_antiper_t: bool | None = None,
+        is_periodicity_rotor: bool = False,
+        simu: Simulation | None = None,
+        output: Output | None = None,
+    ) -> dict[str, Data]:
         """Compute simulation axes such as time / angle / phase axes, with or without periodicities
         and including normalizations
 
@@ -38,6 +120,10 @@
             if the time axis is antiperiodic
         is_periodicity_rotor: bool
             True to consider rotor periodicity over time instead of stator
+        simu : Simulation, optional
+            Simulation holding the input (default: the parent)
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
 
         Returns
         -------
@@ -48,15 +134,8 @@
         if len(axes_list) == 0:
             raise Exception("axes_list should not be empty")
 
-        if self.parent is not None:
-            simu = self.parent
-        else:
-            simu = None
-
-        if hasattr(simu, "parent") and simu.parent is not None:
-            output = simu.parent
-        else:
-            output = None
+        simu = container_or_parent(self, simu, "simu")
+        output = container_or_parent(self, output, "output", depth=2)
 
         if (axes_list is None or len(axes_list) == 0) and (
             axes_dict_in is None or len(axes_dict_in) == 0
@@ -77,7 +156,10 @@
 
         # Fill periodicity parameters that are None
         if (is_periodicity_a is not False or is_periodicity_t is not False) and (
-            per_a is None or is_antiper_a is None or per_t is None or is_antiper_t is None
+            per_a is None
+            or is_antiper_a is None
+            or per_t is None
+            or is_antiper_t is None
         ):
             if output is not None:
                 # Get time and space (anti-)periodicities from the output
@@ -101,7 +183,7 @@
             is_antiper_t = is_antiper_t_0 if is_antiper_t is None else is_antiper_t
             if is_periodicity_t is None:
                 # Check time periodicity is included
-                is_periodicity_t = per_t > 1 or is_antiper_t
+                is_periodicity_t = (per_t is not None and per_t > 1) or is_antiper_t
         elif not is_periodicity_t:
             # Remove time periodicity
             per_t = 1
@@ -113,14 +195,14 @@
             is_antiper_a = is_antiper_a_0 if is_antiper_a is None else is_antiper_a
             if is_periodicity_a is None:
                 # Enforce requested angle periodicity
-                is_periodicity_a = per_a > 1 or is_antiper_a
+                is_periodicity_a = (per_a is not None and per_a > 1) or is_antiper_a
         elif not is_periodicity_a:
             # Remove angle periodicity
             per_a = 1
             is_antiper_a = False
 
         # Init axes_dict
-        axes_dict = dict()
+        axes_dict = {}
 
         # Get time axis
         if "time" in axes_list:
@@ -141,9 +223,7 @@
             # Airgap radius
             try:
                 Rag = machine.comp_Rgap_mec()
-            except (
-                Exception
-            ):  # Case where rotor is not defined yet (Rag is only used for angle axis normalization)
+            except Exception:  # Case where rotor is not defined yet (Rag is only used for angle axis normalization)
                 Rag = 1
 
             # Check if Angle is already in input dict of axes
@@ -160,7 +240,7 @@
 
         if "phase_S" in axes_list:
             # Check if Phase is already in input dict of axes
-            stator_label = "phase_" + machine.stator.get_label()
+            stator_label = "phase_" + machine.stator.get_label(machine=machine)
             if axes_dict_in is not None and stator_label in axes_dict_in:
                 Phase_in = axes_dict_in[stator_label]
             else:
@@ -175,7 +255,7 @@
 
         if "phase_R" in axes_list:
             # Check if Phase is already in input dict of axes
-            rotor_label = "phase_" + machine.rotor.get_label()
+            rotor_label = "phase_" + machine.rotor.get_label(machine=machine)
             if axes_dict_in is not None and rotor_label in axes_dict_in:
                 Phase_in = axes_dict_in[rotor_label]
             else:
@@ -189,14 +269,16 @@
                 axes_dict[rotor_label] = Phase
 
         return axes_dict
-    from numpy import pi
 
-    from ....Classes.Data1D import Data1D
-    from ....Classes.DataLinspace import DataLinspace
-    from ....Classes.Norm_ref import Norm_ref
-
-
-    def comp_axis_angle(self, p, Rag, per_a=None, is_antiper_a=None, Angle_in=None):
+    # Inlined from Methods.Simulation.Input.comp_axis_angle
+    def comp_axis_angle(
+        self,
+        p: int,
+        Rag: float,
+        per_a: int | None = None,
+        is_antiper_a: bool | None = None,
+        Angle_in: Data | None = None,
+    ) -> Data:
         """Compute angle axis with or without periodicities and including normalizations
 
         Parameters
@@ -221,7 +303,10 @@
 
         """
 
-        norm_angle = {"space_order": Norm_ref(ref=p), "distance": Norm_ref(ref=1 / Rag)}
+        norm_angle: dict[str, Normalization] = {
+            "space_order": NormRef(ref=p),
+            "distance": NormRef(ref=1 / Rag),
+        }
 
         # Compute angle axis based on input one
         if Angle_in is not None:
@@ -240,12 +325,14 @@
                 name="angle",
                 unit="rad",
                 initial=0,
-                final=2 * pi,
+                final=2 * np.pi,
                 number=self.Na_tot,
                 include_endpoint=False,
                 normalizations=norm_angle,
             )
-            # Add angle (anti-)periodicity
+            # Add angle (anti-)periodicity (None: no periodicity)
+            per_a = 1 if per_a is None else per_a
+            is_antiper_a = bool(is_antiper_a)
             if per_a > 1 or is_antiper_a:
                 Angle = Angle.get_axis_periodic(per_a, is_antiper_a)
 
@@ -257,23 +344,24 @@
                 name="angle", unit="rad", values=angle, normalizations=norm_angle
             )
             # Add angle (anti-)periodicity
-            sym_a = dict()
+            sym_a = {}
             if is_antiper_a:
                 sym_a["antiperiod"] = per_a
-            elif per_a > 1:
+            elif per_a is not None and per_a > 1:
                 sym_a["period"] = per_a
             Angle.symmetries = sym_a
             Angle = Angle.to_linspace()
 
         return Angle
-    from numpy import array, pi
 
-    from ....Classes.Data1D import Data1D
-    from ....Classes.DataLinspace import DataLinspace
-    from ....Classes.Norm_indices import Norm_indices
-
-
-    def comp_axis_phase(self, lamination, per_a=None, is_apera=None, Phase_in=None):
+    # Inlined from Methods.Simulation.Input.comp_axis_phase
+    def comp_axis_phase(
+        self,
+        lamination: Lamination,
+        per_a: int | None = None,
+        is_apera=None,
+        Phase_in: Data | None = None,
+    ) -> Data | None:
         """Compute phase axes for given lamination
 
         Parameters
@@ -289,8 +377,8 @@
 
         Returns
         -------
-        Phase: Data
-            Requested phase axis
+        Phase: Data or None
+            Requested phase axis (None for a lamination without phase)
         """
 
         Phase = None
@@ -303,7 +391,7 @@
 
             if len(name_phase) > 1:
                 if per_a is not None and is_apera is not None:
-                    sym_dict = dict()
+                    sym_dict = {}
                     if is_apera:
                         per_a *= 2
                         sym_dict["antiperiod"] = per_a
@@ -315,11 +403,11 @@
                         name="phase",
                         unit="rad",
                         initial=0,
-                        final=2 * pi / per_a,
+                        final=2 * np.pi / per_a,
                         number=int(len(name_phase) / per_a),
                         include_endpoint=False,
                         symmetries=sym_dict,
-                        normalizations={"bar_id": Norm_indices()},
+                        normalizations={"bar_id": NormIndices()},
                         is_overlay=True,
                         # filter={"Phase": []},
                     )
@@ -328,7 +416,7 @@
                     Phase = Data1D(
                         name="phase",
                         unit="rad",
-                        values=array(name_phase),
+                        values=np.array(name_phase),
                         is_components=True,
                         is_overlay=True,
                         filter={"Phase": []},
@@ -339,24 +427,24 @@
                     name="phase",
                     unit="rad",
                     initial=0,
-                    final=2 * pi,
+                    final=2 * np.pi,
                     number=1,
                     include_endpoint=False,
-                    normalizations={"bar_id": Norm_indices()},
+                    normalizations={"bar_id": NormIndices()},
                     is_overlay=True,
                     # filter={"Phase": []},
                 )
 
         return Phase
-    from numpy import pi
 
-    from ....Classes.Data1D import Data1D
-    from ....Classes.DataLinspace import DataLinspace
-    from ....Classes.Norm_affine import Norm_affine
-    from ....Classes.Norm_ref import Norm_ref
-
-
-    def comp_axis_time(self, p, per_t=None, is_antiper_t=None, Time_in=None):
+    # Inlined from Methods.Simulation.Input.comp_axis_time
+    def comp_axis_time(
+        self,
+        p: int,
+        per_t: int | None = None,
+        is_antiper_t: bool | None = None,
+        Time_in: Data | None = None,
+    ) -> Data:
         """Compute time axis, with or without periodicities and including normalizations
 
         Parameters
@@ -383,12 +471,12 @@
         A0 = self.angle_rotor_initial
 
         # Setup normalizations for time and angle axes
-        norm_time = {
-            "elec_order": Norm_ref(ref=f_elec),
-            "mech_order": Norm_ref(ref=N0 / 60),
-            "angle_elec": Norm_ref(ref=self.current_dir / (2 * pi * f_elec)),
-            "angle_rotor": Norm_affine(
-                slope=self.rot_dir * N0 * 360 / 60, offset=A0 * 180 / pi
+        norm_time: dict[str, Normalization] = {
+            "elec_order": NormRef(ref=f_elec),
+            "mech_order": NormRef(ref=N0 / 60),
+            "angle_elec": NormRef(ref=self.current_dir / (2 * np.pi * f_elec)),
+            "angle_rotor": NormAffine(
+                slope=self.rot_dir * N0 * 360 / 60, offset=A0 * 180 / np.pi
             ),
         }
 
@@ -424,7 +512,9 @@
                 include_endpoint=False,
                 normalizations=norm_time,
             )
-            # Add time (anti-)periodicity
+            # Add time (anti-)periodicity (None: no periodicity)
+            per_t = 1 if per_t is None else per_t
+            is_antiper_t = bool(is_antiper_t)
             if per_t > 1 or is_antiper_t:
                 Time = Time.get_axis_periodic(per_t, is_antiper_t)
         else:
@@ -433,10 +523,10 @@
             self.Nt_tot = time.size
             Time = Data1D(name="time", unit="s", values=time, normalizations=norm_time)
             # Add time (anti-)periodicity
-            sym_t = dict()
+            sym_t = {}
             if is_antiper_t:
                 sym_t["antiperiod"] = per_t
-            elif per_t > 1:
+            elif per_t is not None and per_t > 1:
                 sym_t["period"] = per_t
             Time.symmetries = sym_t
             Time = Time.to_linspace()

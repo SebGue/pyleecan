@@ -1,9 +1,121 @@
-    import numpy as np
+# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportGenPWM.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from scipy import signal
+from __future__ import annotations
+
+from typing import ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from pydantic import Field
+from scipy import integrate, signal
+
+from pyleecan.import_data.import_matrix import ImportMatrix
 
 
-    def comp_carrier(self, time):
+class ImportGenPWM(ImportMatrix):
+    """To generate a PWM voltage matrix
+
+    Attributes
+    ----------
+    fs : float
+        sample frequency
+        Unit: Hz; Default: 96000; Minimum: 0
+    duration : float
+        duration
+        Unit: s; Default: 10; Minimum: 0
+    f : float
+        fundamental frequency
+        Unit: Hz; Default: 50; Minimum: 0
+    fmax : float
+        maximal fundamental frequency
+        Unit: Hz; Default: 0; Minimum: 0
+    fmode : int
+        speed mode: 0: Fixed speed, 1: Variable speed
+        Default: 0; Minimum: 0
+    fswimode : int
+        switch mode: 0:Fixed fswi, 1:Variable fswi
+        Default: 0
+    fswi : float
+        switching frequency
+        Unit: Hz; Default: 1000
+    fswi_max : float
+        maximal switching frequency
+        Unit: Hz; Default: 3000
+    typePWM : int
+        0: GDPWM 1: DPWMMIN 2: DPWMMAX 3: DPWM0 4: DPWM1 5: DPWM2 6: DPWM3 7: SVPWM 8: SPWM
+        Default: 8
+    Vdc1 : float
+        DC BUS voltage
+        Unit: V; Default: 2
+    U0 : float or None
+        reference voltage amplitude (rms)
+        Unit: V; Default: None
+    type_carrier : int
+        1: forward toothsaw carrier 2: backwards toothsaw carrier 3: toothsaw carrier else: symetrical toothsaw carrier
+        Default: 0
+    var_amp : int
+        percentage of variation of carrier amplitude
+        Unit: %; Default: 20
+    qs : int
+        number of phase
+        Default: 3
+    is_star : bool
+        True if star coupling, False if triangle coupling
+        Default: True
+    phase_dir : int
+        Rotation direction of the stator phases (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)
+        Default: -1; Minimum: -1; Maximum: 1
+    current_dir : int
+        Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)
+        Default: -1; Minimum: -1; Maximum: 1
+    Phi0 : float
+        reference voltage phase (rad)
+        Default: 0
+    """
+
+    fs: float = Field(default=96000, ge=0, json_schema_extra={"unit": "Hz"})
+    """sample frequency"""
+    duration: float = Field(default=10, ge=0, json_schema_extra={"unit": "s"})
+    """duration"""
+    f: float = Field(default=50, ge=0, json_schema_extra={"unit": "Hz"})
+    """fundamental frequency"""
+    fmax: float = Field(default=0, ge=0, json_schema_extra={"unit": "Hz"})
+    """maximal fundamental frequency"""
+    fmode: int = Field(default=0, ge=0)
+    """speed mode: 0: Fixed speed, 1: Variable speed"""
+    fswimode: int = 0
+    """switch mode: 0:Fixed fswi, 1:Variable fswi"""
+    fswi: float = Field(default=1000, json_schema_extra={"unit": "Hz"})
+    """switching frequency"""
+    fswi_max: float = Field(default=3000, json_schema_extra={"unit": "Hz"})
+    """maximal switching frequency"""
+    typePWM: int = 8
+    """0: GDPWM 1: DPWMMIN 2: DPWMMAX 3: DPWM0 4: DPWM1 5: DPWM2 6: DPWM3 7: SVPWM 8: SPWM"""
+    Vdc1: float = Field(default=2, json_schema_extra={"unit": "V"})
+    """DC BUS voltage"""
+    U0: float | None = Field(default=None, json_schema_extra={"unit": "V"})
+    """reference voltage amplitude (rms)"""
+    type_carrier: int = 0
+    """1: forward toothsaw carrier 2: backwards toothsaw carrier 3: toothsaw carrier else: symetrical toothsaw carrier"""
+    var_amp: int = Field(default=20, json_schema_extra={"unit": "%"})
+    """percentage of variation of carrier amplitude"""
+    qs: int = 3
+    """number of phase"""
+    is_star: bool = True
+    """True if star coupling, False if triangle coupling"""
+    phase_dir: int = Field(default=-1, ge=-1, le=1)
+    """Rotation direction of the stator phases (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)"""
+    current_dir: int = Field(default=-1, ge=-1, le=1)
+    """Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)"""
+    Phi0: float = 0
+    """reference voltage phase (rad)"""
+
+    _package: ClassVar[str] = "Import"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Import.ImportGenPWM.comp_carrier
+    def comp_carrier(self, time: np.ndarray) -> np.ndarray:
         """Function to compute the carrier
 
         Parameters
@@ -58,12 +170,11 @@
             Y = signal.sawtooth(wswiT, 0.5)
 
         return Y
-    import numpy as np
 
-    from scipy import signal, integrate
-
-
-    def comp_voltage(self, Tpwmu, PF_angle=0, is_sin=True, is_norm=True):
+    # Inlined from Methods.Import.ImportGenPWM.comp_voltage
+    def comp_voltage(
+        self, Tpwmu: np.ndarray, PF_angle: float = 0, is_sin: bool = True, is_norm=True
+    ) -> tuple[np.ndarray, np.ndarray, float, np.ndarray]:
         """Generalized DPWM using numerical method according to
         'Impact of Modulation Schemes on DC-Link Capacitor of VSI in HEV Applications'
 
@@ -108,9 +219,13 @@
         # Check inputs
         if type_DPWM != 8:
             if fswimode in [1, 4]:
-                raise Exception("Only Sine PWM supports the variable fundamental frequency")
+                raise Exception(
+                    "Only Sine PWM supports the variable fundamental frequency"
+                )
             if fmode == 1:
-                raise Exception("Only Sine PWM supports the variable fundamental frequency")
+                raise Exception(
+                    "Only Sine PWM supports the variable fundamental frequency"
+                )
 
         Npsim = len(Tpwmu)
         carrier = np.ones(len(Tpwmu))
@@ -119,7 +234,9 @@
             ws = current_dir * 2 * np.pi * freq0
 
         elif fmode == 1:  # Variable speed:
-            freq0_array = (freq0_max - freq0) / Tpwmu[-1] * Tpwmu + freq0 * np.ones(Npsim)
+            freq0_array = (freq0_max - freq0) / Tpwmu[-1] * Tpwmu + freq0 * np.ones(
+                Npsim
+            )
             ws = current_dir * np.pi * freq0_array
 
         if fswimode == 0:  # Fixed fswi:
@@ -130,7 +247,8 @@
 
         elif fswimode == 1:  # Variable fswi (ramp):
             wswiT = current_dir * (
-                np.pi * (fswi_max - fswi) / Tpwmu[-1] * Tpwmu**2 + 2 * np.pi * fswi * Tpwmu
+                np.pi * (fswi_max - fswi) / Tpwmu[-1] * Tpwmu**2
+                + 2 * np.pi * fswi * Tpwmu
             )
             carrier = Vdc1 / 2 * signal.sawtooth(wswiT, 0.5)
 
@@ -231,10 +349,12 @@
             v_pwm[2] = np.where(Vcs < carrier, -amp_dc, amp_dc)
         else:
             V_min = np.amin(
-                np.concatenate((Vas[:, None], Vbs[:, None], Vcs[:, None]), axis=1), axis=1
+                np.concatenate((Vas[:, None], Vbs[:, None], Vcs[:, None]), axis=1),
+                axis=1,
             )
             V_max = np.amax(
-                np.concatenate((Vas[:, None], Vbs[:, None], Vcs[:, None]), axis=1), axis=1
+                np.concatenate((Vas[:, None], Vbs[:, None], Vcs[:, None]), axis=1),
+                axis=1,
             )
 
             alpha_rad = 0
@@ -329,12 +449,11 @@
             v_pwm[2, Tpwmu > ((n + 1) * Th - T3)] = -Vdc1 / 2
 
         return v_pwm, Vas, M_I, carrier
-    import numpy as np
 
-    import matplotlib.pyplot as plt
-
-
-    def get_data(self, is_norm=True, is_plot=False, Time=None):
+    # Inlined from Methods.Import.ImportGenPWM.get_data
+    def get_data(
+        self, is_norm: bool = True, is_plot: bool = False, Time=None
+    ) -> tuple[np.ndarray, np.ndarray, float, np.ndarray, np.ndarray]:
         """Generate the PWM matrix
 
         Parameters
@@ -406,10 +525,9 @@
             plt.plot(Tpwmu[:Nt], mean[:Nt])
 
         return Vpwm, Vas, MI, carrier, Tpwmu
-    from numpy import sqrt
 
-
-    def get_modulation_index(self):
+    # Inlined from Methods.Import.ImportGenPWM.get_modulation_index
+    def get_modulation_index(self) -> float:
         """Function to compute the carrier
 
         Parameters
@@ -430,4 +548,4 @@
         if self.Vdc1 is None:
             raise Exception("Cannot calculate modulation index if self.Vdc1 is None")
 
-        return 2 * sqrt(2) * self.U0 / self.Vdc1
+        return 2 * np.sqrt(2) * self.U0 / self.Vdc1

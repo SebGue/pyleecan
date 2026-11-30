@@ -1,18 +1,95 @@
-    from numpy import pi
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/LamSlotWind.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Classes.LamSlot import LamSlot
-    from ....Functions.labels import update_RTS_index
-    from ....Functions.labels import (
-        BOUNDARY_PROP_LAB,
-        COND_BOUNDARY_PROP_LAB,
-        WIND_LAB,
-        YSMR_LAB,
-        YSML_LAB,
-        decode_label,
-    )
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.lines import Line2D
+from matplotlib.patches import FancyArrowPatch, Patch
+from matplotlib.pyplot import plot, subplots
+from pydantic import Field
+
+from pyleecan._core.errors import LWC_SlotTooLong
+from pyleecan._core.parents import container_or_parent
+from pyleecan._vendor.swat_em import datamodel
+from pyleecan.definitions import config_dict
+from pyleecan.machine.conductor import Conductor
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.machine.lamination import Lamination
+from pyleecan.machine.machine import Machine
+from pyleecan.machine.winding import Winding
+from pyleecan.machine.winding_sc import WindingSC
+from pyleecan.machine.winding_ud import WindingUD
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_freq import DataFreq
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.utils.dqh_transformation import dqh2n
+from pyleecan.simulation.input import (
+    CURRENT_DIR_REF,
+    PHASE_DIR_REF,
+    ROT_DIR_REF,
+)
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.slot.slot_w22 import SlotW22
+from pyleecan.utils.gen_phase_list import gen_color, gen_name
+from pyleecan.utils.init_fig import init_fig
+from pyleecan.utils.labels import (
+    BAR_LAB,
+    BOUNDARY_PROP_LAB,
+    COND_BOUNDARY_PROP_LAB,
+    WIND_LAB,
+    YSML_LAB,
+    YSMR_LAB,
+    decode_label,
+    update_RTS_index,
+)
+from pyleecan.utils.plot import dict_2D
+
+if TYPE_CHECKING:
+    from typing import Any
+
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.machine.machine import Machine
+    from pyleecan.output.out_geo_lam import OutGeoLam
 
 
-    def build_geometry(self, sym=1, alpha=0, delta=0, is_circular_radius=False):
+class LamSlotWind(LamSlot):
+    """Lamination with Slot filled with winding
+
+    Attributes
+    ----------
+    Ksfill : float or None
+        Imposed Slot Fill factor (if None, will be computed according to the winding and the slot)
+        Default: None; Minimum: 0; Maximum: 1
+    winding : Winding or None
+        Lamination's Winding
+        Default: Winding()
+    """
+
+    PHASE_COLORS: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
+
+    Ksfill: float | None = Field(default=None, ge=0, le=1)
+    """Imposed Slot Fill factor (if None, will be computed according to the winding and the slot)"""
+    winding: Winding = Field(default_factory=lambda: Winding())
+    """Lamination's Winding"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.LamSlotWind.build_geometry
+    def build_geometry(
+        self,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_circular_radius: bool = False,
+        machine: Machine | None = None,
+    ) -> list:
         """Build the geometry of the Lamination with winding in slots
 
         Parameters
@@ -27,6 +104,8 @@
             Complex value for translation
         is_circular_radius : bool
             True to add surfaces to "close" the Lamination radii
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -36,21 +115,26 @@
         """
         # getting the Lamination surface
         surf_lam = LamSlot.build_geometry(
-            self, sym=sym, alpha=alpha, delta=delta, is_circular_radius=is_circular_radius
+            self,
+            sym=sym,
+            alpha=alpha,
+            delta=delta,
+            is_circular_radius=is_circular_radius,
+            machine=machine,
         )
-        surf_list = list()
+        surf_list = []
         if self.slot is not None and self.slot.Zs != 0:
             # getting number of slot
             Zs = self.slot.Zs
             # getting angle between Slot
-            slot_pitch = 2 * pi / Zs
+            slot_pitch = 2 * np.pi / Zs
             # getting Nrad and Ntan
             if self.winding is None or self.winding.conductor is None:
                 Nrad, Ntan = 1, 1
-                surf_Wind = list()
+                surf_Wind = []
             else:
                 try:
-                    Nrad, Ntan = self.winding.get_dim_wind()
+                    Nrad, Ntan = self.winding.get_dim_wind(lam=self)
                 except Exception:
                     Nrad, Ntan = 1, 1
 
@@ -59,9 +143,11 @@
                     Ntan=Ntan,
                     alpha=alpha,
                     delta=delta,
+                    lam=self,
+                    lam_label=self.get_label(machine=machine),
                 )
 
-            st = self.get_label()
+            st = self.get_label(machine=machine)
             assert (self.slot.Zs % sym) == 0, (
                 "ERROR, Wrong symmetry for "
                 + st
@@ -122,7 +208,7 @@
                                 )
             # Add wedges if any
             if self.slot.wedge_mat is not None:
-                wedge_list = self.slot.get_surface_wedges()
+                wedge_list = self.slot.get_surface_wedges(lam=self, lam_label=st)
                 for ii in range(Zs // sym):  # for each slot
                     # for each wedges surface in the slot
                     for surf in wedge_list:
@@ -133,18 +219,14 @@
                         surf_list.append(new_surf)
             # Shift to have a tooth center on Ox
             for surf in surf_list:
-                surf.rotate(pi / Zs)
+                surf.rotate(np.pi / Zs)
 
         surf_list = surf_lam + surf_list
 
         return surf_list
-    # -*- coding: utf-8 -*-
 
-    from ....Classes.Lamination import Lamination
-    from ....Methods.Machine.LamSlotWind import *
-
-
-    def check(self):
+    # Inlined from Methods.Machine.LamSlotWind.check
+    def check(self) -> None:
         """Check that the Lamination object is correct
 
         Parameters
@@ -169,10 +251,10 @@
         Lamination.check(self)
 
         self.winding.conductor.check()
-        self.slot.check()
+        self.slot.check(lam=self)
 
         if self.comp_height_yoke() < 0:
-            raise LWC_SlotTooLong("The Slot is too long for the lamination " "(HYoke <0)")
+            raise LWC_SlotTooLong("The Slot is too long for the lamination (HYoke <0)")
 
         """
         Wt = self.slot.comp_tooth_widths()["WTooth_min"]
@@ -180,10 +262,11 @@
         if Wt < 0:
             raise LWC_OverlappingSlot("The Lamination has overlapping slot")
         """
-    from numpy import abs as np_abs, angle as np_angle, pi
 
-
-    def comp_angle_d_axis(self, is_plot=False):
+    # Inlined from Methods.Machine.LamSlotWind.comp_angle_d_axis
+    def comp_angle_d_axis(
+        self, is_plot: bool = False, machine: Machine | None = None
+    ) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
         Parameters
@@ -192,18 +275,24 @@
             A LamSlotWind object
         is_plot : bool
             True to plot d axis position regarding unit mmf
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
         Returns
         -------
         d_angle : float
             angle between the X axis and the first d+ axis
         """
 
-        if self.winding is None or self.winding.qs == 0 or self.winding.conductor is None:
+        if (
+            self.winding is None
+            or self.winding.qs == 0
+            or self.winding.conductor is None
+        ):
             return 0
 
         p = self.get_pole_pair_number()
 
-        MMF, _ = self.comp_mmf_unit(Nt=100, Na=400 * p)
+        MMF, _ = self.comp_mmf_unit(Nt=100, Na=400 * p, machine=machine)
 
         # Get angle values
         results1 = MMF.get_along("angle[oneperiod]")
@@ -215,28 +304,27 @@
         mmf_ft = results[MMF.symbol]
 
         # Find the fundamental harmonic of MMF
-        indr_fund = np_abs(wavenumber - p).argmin()
-        phimax = np_angle(mmf_ft[indr_fund])
+        indr_fund = np.abs(wavenumber - p).argmin()
+        phimax = np.angle(mmf_ft[indr_fund])
 
         # Get the angle for which mmf is max
         # MMF_max = A*cos(p*d_angle + phimax) which is maximum for p*d_angle + phimax = 2*pi
-        d_angle = ((2 * pi - phimax) / p) % (2 * pi / p)
+        d_angle = ((2 * np.pi - phimax) / p) % (2 * np.pi / p)
 
         if is_plot:
-            import matplotlib.pyplot as plt
-            from numpy import squeeze, argmax, cos
-
             # Reconstruct fundamental MMF wave
-            magmax = np_abs(mmf_ft[indr_fund])
-            mmf_waveform = magmax * cos(p * angle_stator + phimax)
+            magmax = np.abs(mmf_ft[indr_fund])
+            mmf_waveform = magmax * np.cos(p * angle_stator + phimax)
 
             # Get the first angle where mmf is max
-            I_max = argmax(mmf_waveform)
+            I_max = np.argmax(mmf_waveform)
             d_angle0 = angle_stator[I_max]  # d_angle0->d_angle when Na->inf
 
             fig, ax = plt.subplots()
             ax.plot(
-                angle_stator, squeeze(MMF.get_along("angle[oneperiod]")[MMF.symbol]), "k"
+                angle_stator,
+                np.squeeze(MMF.get_along("angle[oneperiod]")[MMF.symbol]),
+                "k",
             )
             ax.plot(angle_stator, mmf_waveform, "r")
             ax.plot([d_angle, d_angle], [-magmax, magmax], "--k")
@@ -244,7 +332,9 @@
             plt.show()
 
         return d_angle
-    def comp_fill_factor(self):
+
+    # Inlined from Methods.Machine.LamSlotWind.comp_fill_factor
+    def comp_fill_factor(self) -> float:
         """Compute the fill factor of the winding
 
         Parameters
@@ -258,18 +348,24 @@
             fill factor of the winding
         """
 
-        if self.winding is None or self.winding.qs == 0 or self.winding.conductor is None:
+        if (
+            self.winding is None
+            or self.winding.qs == 0
+            or self.winding.conductor is None
+        ):
             return 0
         else:
             # compute the number of conductors per slot
-            Ncps = self.winding.comp_Ncps()
+            Ncps = self.winding.comp_Ncps(lam=self)
 
             # compute the winding surfaces
-            S_slot_wind = self.slot.comp_surface_active()
+            S_slot_wind = self.slot.comp_surface_active(lam=self)
             S_wind_act = self.winding.conductor.comp_surface_active() * Ncps
 
             return S_wind_act / S_slot_wind
-    def comp_lengths_winding(self):
+
+    # Inlined from Methods.Machine.LamSlotWind.comp_lengths_winding
+    def comp_lengths_winding(self) -> dict:
         """Compute the lengths of the Lamination's Winding.
         - Lwtot : total length of lamination winding incl. end-windings and
         radial ventilation ducts [m].
@@ -292,10 +388,10 @@
         L1vd = self.comp_length()
 
         # end-winding length on one side for a half-turn
-        Lew = self.winding.comp_length_endwinding()
+        Lew = self.winding.comp_length_endwinding(lam=self)
 
         # total end-winding length
-        Ntspc = self.winding.comp_Ntsp(self.get_Zs())
+        Ntspc = self.winding.comp_Ntsp(self.get_Zs(), lam=self)
         qb = self.comp_number_phase_eq()
         Lewt = qb * Ntspc * self.winding.Npcp * 4 * Lew
 
@@ -325,12 +421,9 @@
             "Lew": Lew,
             "MLT": Lwht * 2,
         }
-    # -*- coding: utf-8 -*-
 
-    from ....Classes.LamSlot import LamSlot
-
-
-    def comp_masses(self):
+    # Inlined from Methods.Machine.LamSlotWind.comp_masses
+    def comp_masses(self) -> dict:
         """Compute the Lamination masses
 
         Parameters
@@ -378,17 +471,22 @@
                 self.slot.wedge_mat.struct.rho
                 * Lf
                 * self.get_Zs()
-                * self.slot.comp_surface_wedges()
+                * self.slot.comp_surface_wedges(lam=self)
             )
 
         M_dict["Mtot"] += Mwind + M_dict["Mwedge"]
         M_dict["Mwind"] = Mwind
 
         return M_dict
-    from numpy import sign
 
-
-    def comp_mmf_dir(self, current_dir=None, phase_dir=None, is_plot=False):
+    # Inlined from Methods.Machine.LamSlotWind.comp_mmf_dir
+    def comp_mmf_dir(
+        self,
+        current_dir: int | None = None,
+        phase_dir: int | None = None,
+        is_plot: bool = False,
+        machine: Machine | None = None,
+    ) -> int:
         """Compute the rotation direction of the fundamental magnetomotive force induced by the winding
 
         Parameters
@@ -401,6 +499,8 @@
             Stator winding phasor rotation direction +/-1
         is_plot: bool
             True to plot fft2 of stator MMF
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -412,7 +512,11 @@
         # Compute unit mmf
         # 20 points per pole over time and space is enough to capture rotating direction of fundamental mmf
         MMF, _ = self.comp_mmf_unit(
-            Nt=20 * p, Na=20 * p, current_dir=current_dir, phase_dir=phase_dir
+            Nt=20 * p,
+            Na=20 * p,
+            current_dir=current_dir,
+            phase_dir=phase_dir,
+            machine=machine,
         )
 
         # Extract fundamental from unit mmf
@@ -430,24 +534,23 @@
 
         # Rotating direction is the sign of the mechanical speed of the magnetomotive force fundamental,
         # i.e frequency over wavenumber
-        mmf_dir = int(sign(f / r))
+        mmf_dir = int(np.sign(f / r))
 
         if is_plot:
             MMF.plot_3D_Data("freqs", "wavenumber")
 
         return mmf_dir
-    from numpy import dot, exp, ones, pi, sqrt, squeeze, zeros
 
-    from ....Classes.Data1D import Data1D
-    from ....Classes.DataFreq import DataFreq
-    from ....Classes.DataTime import DataTime
-    from ....Classes.OPdq import OPdq
-    from ....Functions.Electrical.dqh_transformation import dqh2n
-    from ....Functions.Load.import_class import import_class
-    from ....Methods.Simulation.Input import CURRENT_DIR_REF, PHASE_DIR_REF, ROT_DIR_REF
-
-
-    def comp_mmf_unit(self, Na=None, Nt=None, felec=1, current_dir=None, phase_dir=None):
+    # Inlined from Methods.Machine.LamSlotWind.comp_mmf_unit
+    def comp_mmf_unit(
+        self,
+        Na: int | None = None,
+        Nt: int | None = None,
+        felec: float = 1,
+        current_dir: int | None = None,
+        phase_dir: int | None = None,
+        machine: Machine | None = None,
+    ) -> tuple[DataTime, DataTime]:
         """Compute the winding unit magnetomotive force for given inputs
 
         Parameters
@@ -464,6 +567,8 @@
             Stator current rotation direction +/-1
         phase_dir: int
             Stator winding phasor rotation direction +/-1
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -473,12 +578,16 @@
             Winding functions (qs,Na)
 
         """
+        machine = container_or_parent(self, machine, "machine")
+
+        # Local import: avoids circular imports
+        from pyleecan.simulation.input_voltage import InputVoltage
 
         # Check that parent machine is not None
-        if self.parent is None:
+        if machine is None:
             raise Exception("Cannot calculate mmf unit if parent machine is None")
         else:
-            machine = self.parent
+            pass
 
         # Compute the winding function and mmf
         if self.winding is None:
@@ -497,14 +606,16 @@
         elif phase_dir not in [-1, 1]:
             raise Exception("Cannot enforce phase_dir other than +1 or -1")
 
-        InputVoltage = import_class("pyleecan.Classes", "InputVoltage")
         input = InputVoltage(
-            Na_tot=Na,
-            Nt_tot=Nt,
             OP=OPdq(felec=felec),
             current_dir=current_dir,
             rot_dir=ROT_DIR_REF,  # rotor rotating dir has not impact on unit mmf
         )
+        # Discretization: the Input defaults when not given
+        if Na is not None:
+            input.Na_tot = Na
+        if Nt is not None:
+            input.Nt_tot = Nt
 
         axes_dict = input.comp_axes(
             axes_list=["time", "angle", "phase_S", "phase_R"],
@@ -526,33 +637,33 @@
         )
 
         if qs == 6 and self.winding.dual_tri_phase_shift is not None:
-            Is_val = zeros((1, 6), dtype=complex)
+            Is_val = np.zeros((1, 6), dtype=complex)
             Id = 1
             Iq = 0
-            I0 = sqrt(Id**2 + Iq**2) * sqrt(2)
+            I0 = np.sqrt(Id**2 + Iq**2) * np.sqrt(2)
             phi0 = 0
             if not self.winding.is_wye:
-                I0 = I0 / sqrt(3)
-                phi0 = phi0 + pi / 6
-            Is_val[0, 0] = I0 * exp(1j * phi0)
-            Is_val[0, 1] = I0 * exp(1j * (phi0 + self.winding.dual_tri_phase_shift))
-            Is_val[0, 2] = I0 * exp(1j * (phi0 + 2 * pi / 3))
-            Is_val[0, 3] = I0 * exp(
-                1j * (phi0 + 2 * pi / 3 + self.winding.dual_tri_phase_shift)
+                I0 = I0 / np.sqrt(3)
+                phi0 = phi0 + np.pi / 6
+            Is_val[0, 0] = I0 * np.exp(1j * phi0)
+            Is_val[0, 1] = I0 * np.exp(1j * (phi0 + self.winding.dual_tri_phase_shift))
+            Is_val[0, 2] = I0 * np.exp(1j * (phi0 + 2 * np.pi / 3))
+            Is_val[0, 3] = I0 * np.exp(
+                1j * (phi0 + 2 * np.pi / 3 + self.winding.dual_tri_phase_shift)
             )
-            Is_val[0, 4] = I0 * exp(1j * (phi0 + 4 * pi / 3))
-            Is_val[0, 5] = I0 * exp(
-                1j * (phi0 + 4 * pi / 3 + self.winding.dual_tri_phase_shift)
+            Is_val[0, 4] = I0 * np.exp(1j * (phi0 + 4 * np.pi / 3))
+            Is_val[0, 5] = I0 * np.exp(
+                1j * (phi0 + 4 * np.pi / 3 + self.winding.dual_tri_phase_shift)
             )
             # Create Data object
             Phases = Data1D(
                 name="phase",
                 unit="",
-                values=["A1", "A2", "B1", "B2", "C1", "C2"],
+                values=np.array(["A1", "A2", "B1", "B2", "C1", "C2"]),
                 is_components=True,
             )
             Freqs = Data1D(
-                values=[felec],
+                values=np.array([felec]),
                 unit="Hz",
                 name="freqs",
                 normalizations=axes_dict["time"].normalizations.copy(),
@@ -570,12 +681,12 @@
                 axis_data={"time": axes_dict["time"].get_values(is_oneperiod=True)},
             )["I_s"]
         else:
-            Idq = zeros((angle_elec.size, 3))
-            Idq[:, 0] = ones(angle_elec.size)
+            Idq = np.zeros((angle_elec.size, 3))
+            Idq[:, 0] = np.ones(angle_elec.size)
             I = dqh2n(Idq, angle_elec, n=qs, is_n_rms=False, phase_dir=phase_dir)
 
         # Compute unit mmf
-        mmf_u = squeeze(dot(I, wf))
+        mmf_u = np.squeeze(np.dot(I, wf))
 
         # Create a Data object
 
@@ -591,15 +702,17 @@
             name="Phase MMF",
             unit="A",
             symbol="MMF",
-            axes=[axes_dict["angle"], axes_dict["phase_" + self.get_label()]],
+            axes=[
+                axes_dict["angle"],
+                axes_dict["phase_" + self.get_label(machine=machine)],
+            ],
             values=wf.T,
         )
 
         return MMF_U, WF
-    # -*- coding: utf-8 -*-
 
-
-    def comp_number_phase_eq(self):
+    # Inlined from Methods.Machine.LamSlotWind.comp_number_phase_eq
+    def comp_number_phase_eq(self) -> float:
         """Compute the equivalent number of phase
 
         Parameters
@@ -614,12 +727,9 @@
         """
 
         return float(self.winding.qs)
-    # -*- coding: utf-8 -*-
 
-    from ....Classes.Lamination import Lamination
-
-
-    def comp_output_geo(self):
+    # Inlined from Methods.Machine.LamSlotWind.comp_output_geo
+    def comp_output_geo(self) -> OutGeoLam:
         """Compute the main geometry output
 
         Parameters
@@ -640,15 +750,14 @@
             output.S_slot = 0
             output.S_slot_wind = 0
         else:
-            output.S_slot = self.slot.comp_surface()
-            output.S_slot_wind = self.slot.comp_surface_active()
+            output.S_slot = self.slot.comp_surface(lam=self)
+            output.S_slot_wind = self.slot.comp_surface_active(lam=self)
         # output.S_wind_act = self.winding.conductor.comp_surface_active()
 
         return output
-    from numpy import gcd
 
-
-    def comp_periodicity_spatial(self):
+    # Inlined from Methods.Machine.LamSlotWind.comp_periodicity_spatial
+    def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination
 
         Parameters
@@ -668,14 +777,16 @@
 
         # Angular periodicity
         if self.winding is not None and self.winding.conductor is not None:
-            per_a_w, is_antiper_a_w = self.winding.get_periodicity()
-            per_a = int(gcd(per_a, per_a_w))
+            per_a_w, is_antiper_a_w = self.winding.get_periodicity(lam=self)
+            per_a = int(np.gcd(per_a, per_a_w))
             is_antiper_a = is_antiper_a and is_antiper_a_w
 
         per_a, is_antiper_a = self.comp_periodicity_duct_spatial(per_a, is_antiper_a)
 
         return int(per_a), bool(is_antiper_a)
-    def comp_resistance_wind(self, T=20):
+
+    # Inlined from Methods.Machine.LamSlotWind.comp_resistance_wind
+    def comp_resistance_wind(self, T: float = 20) -> float:
         """Compute the DC winding resistance per phase without skin effect at average temperature T degC
 
         Parameters
@@ -692,13 +803,13 @@
         """
 
         Zs = self.slot.Zs
-        Ntspc = self.winding.comp_Ntsp(Zs)
+        Ntspc = self.winding.comp_Ntsp(Zs, lam=self)
         # length of the stack including ventilation ducts
         L1vd = self.comp_length()
 
         # end-winding length on one side for a half-turn
         # TODO implement endwinding length (return Enforced endwinding length)
-        Lew = self.winding.comp_length_endwinding()
+        Lew = self.winding.comp_length_endwinding(lam=self)
 
         # average length of a lamination winding half-turn (one "go" conductor
         # without "return" conductor)
@@ -714,12 +825,9 @@
         R = (1.0 / self.winding.Npcp) * rhow * (Ntspc * 2 * Lwht) / (Sact)
 
         return R
-    # -*- coding: utf-8 -*-
 
-    from ....Classes.LamSlot import LamSlot
-
-
-    def comp_surfaces(self):
+    # Inlined from Methods.Machine.LamSlotWind.comp_surfaces
+    def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces (Slam, Svent, Sslot, Swind)
 
         Parameters
@@ -737,19 +845,16 @@
         S_dict = LamSlot.comp_surfaces(self)
 
         if self.slot is not None:
-            S_dict["Swind"] = self.get_Zs() * self.slot.comp_surface_active()
-            S_dict["Swedge"] = self.get_Zs() * self.slot.comp_surface_wedges()
+            S_dict["Swind"] = self.get_Zs() * self.slot.comp_surface_active(lam=self)
+            S_dict["Swedge"] = self.get_Zs() * self.slot.comp_surface_wedges(lam=self)
         else:
             S_dict["Swind"] = 0
             S_dict["Swedge"] = 0
 
         return S_dict
-    # -*- coding: utf-8 -*-
 
-    from ....Classes.LamSlot import LamSlot
-
-
-    def comp_volumes(self):
+    # Inlined from Methods.Machine.LamSlotWind.comp_volumes
+    def comp_volumes(self) -> dict:
         """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vwind)
 
         Parameters
@@ -770,15 +875,22 @@
             V_dict["Vwind"] = 0
             V_dict["Vwedge"] = 0
         else:
-            V_dict["Vwind"] = Lf * self.get_Zs() * self.slot.comp_surface_active()
-            V_dict["Vwedge"] = Lf * self.get_Zs() * self.slot.comp_surface_wedges()
+            V_dict["Vwind"] = (
+                Lf * self.get_Zs() * self.slot.comp_surface_active(lam=self)
+            )
+            V_dict["Vwedge"] = (
+                Lf * self.get_Zs() * self.slot.comp_surface_wedges(lam=self)
+            )
         return V_dict
-    from numpy import linspace, meshgrid, pi, repeat, sum as np_sum, zeros, mean
 
-    from ....Functions.Winding.comp_cond_function import comp_cond_function
-
-
-    def comp_wind_function(self, angle=None, Na=2048, alpha_mmf0=0, per_a=1):
+    # Inlined from Methods.Machine.LamSlotWind.comp_wind_function
+    def comp_wind_function(
+        self,
+        angle: np.ndarray | None = None,
+        Na: int = 2048,
+        alpha_mmf0: float = 0,
+        per_a: int = 1,
+    ) -> np.ndarray:
         """Computation of the winding function for the lamination.
         By convention a tooth is centered on the X axis
 
@@ -802,59 +914,60 @@
         """
 
         # Space discretization
+
         if angle is None:
-            angle = linspace(0, pi * 2 / per_a, Na, endpoint=False)
+            angle = np.linspace(0, np.pi * 2 / per_a, Na, endpoint=False)
         else:
             Na = angle.size
 
         qs = self.winding.qs  # number of phases
         # Number of point on rad and tan direction
-        Nrad, Ntan = self.winding.get_dim_wind()
+        Nrad, Ntan = self.winding.get_dim_wind(lam=self)
         Zs = self.slot.Zs  # Number of slot
         Zs0 = int(Zs / per_a)
 
-        slot_angle = self.slot.comp_angle_active_eq()
-        slot_opening = self.slot.comp_angle_opening()
+        slot_angle = self.slot.comp_angle_active_eq(lam=self)
+        slot_opening = self.slot.comp_angle_opening(lam=self)
 
-        wind_mat = self.winding.get_connection_mat(Zs)
+        wind_mat = self.winding.get_connection_mat(Zs, lam=self)
         # sum wind_mat along Nlay_rad axis
-        wind_mat = np_sum(wind_mat, axis=0)
+        wind_mat = np.sum(wind_mat, axis=0)
 
         # angle of the center of the slots
         # By convention a tooth is centered on the X axis
-        alpha_slot = linspace(0, 2 * pi / per_a, Zs0, endpoint=False) + pi / Zs
+        alpha_slot = np.linspace(0, 2 * np.pi / per_a, Zs0, endpoint=False) + np.pi / Zs
 
         # angle of the lay in a slot (Nlay point, end and begin excluded)
-        alpha_lay = linspace(-slot_angle / 2, slot_angle / 2, Ntan + 1, endpoint=False)[1:]
+        alpha_lay = np.linspace(
+            -slot_angle / 2, slot_angle / 2, Ntan + 1, endpoint=False
+        )[1:]
 
         if alpha_mmf0 != 0:
-            angle = (angle - alpha_mmf0) % (2 * pi)
+            angle = (angle - alpha_mmf0) % (2 * np.pi)
 
-        wf = zeros((qs, Na))
+        wf = np.zeros((qs, Na))
         for n in range(Ntan):
             # [Na, Zs]
-            Xalpha_slot, Xangle = meshgrid(alpha_slot + alpha_lay[n], angle)
+            Xalpha_slot, Xangle = np.meshgrid(alpha_slot + alpha_lay[n], angle)
 
-            Xwind = zeros((1, Zs0, qs))
+            Xwind = np.zeros((1, Zs0, qs))
             Xwind[0, :, :] = wind_mat[n, 0:Zs0, :]
             # Extended winding matrix [Na, Zs, qs]
-            Xwind = repeat(Xwind, Na, axis=0)
+            Xwind = np.repeat(Xwind, Na, axis=0)
             # Single winding function in every slot and angle for nth layer [Na, Zs]
-            Xwf = -0.5 * comp_cond_function(Xalpha_slot, slot_opening, Xangle)
+            Xwf = -0.5 * Conductor.comp_cond_function(Xalpha_slot, slot_opening, Xangle)
 
             for q in range(qs):
                 # winding function of qth phase (sum over layers) [qs, Na]
-                wf[q, :] += np_sum(Xwind[:, :, q] * Xwf, axis=1)
+                wf[q, :] += np.sum(Xwind[:, :, q] * Xwf, axis=1)
 
         if per_a > 1:
-            wf = wf - mean(wf, axis=1)[:, None]
+            wf = wf - np.mean(wf, axis=1)[:, None]
 
         return wf
-    # -*- coding: utf-8 -*-
-    from ....Classes.SlotW22 import SlotW22
 
-
-    def get_polar_eq(self):
+    # Inlined from Methods.Machine.LamSlotWind.get_polar_eq
+    def get_polar_eq(self) -> LamSlotWind:
         """Returns a polar equivalent of the lamination
 
         Parameters
@@ -872,23 +985,22 @@
         polar_eq = type(self)(init_dict=self.as_dict())
 
         # Compute the polar dimension of the slot
-        Hwind = self.slot.comp_height_active()
-        Histhmus = self.slot.comp_height() - Hwind
-        Wwind = self.slot.comp_angle_active_eq()
-        Wisthmus = self.slot.comp_angle_opening()
+        Hwind = self.slot.comp_height_active(lam=self)
+        Histhmus = self.slot.comp_height(lam=self) - Hwind
+        Wwind = self.slot.comp_angle_active_eq(lam=self)
+        Wisthmus = self.slot.comp_angle_opening(lam=self)
 
         polar_eq.slot = SlotW22(
             Zs=self.slot.Zs, H0=Histhmus, W0=Wisthmus, H2=Hwind, W2=Wwind
         )
 
         # TODO: Polar eq for ventilations ?
-        polar_eq.axial_vent = list()
+        polar_eq.axial_vent = []
 
         return polar_eq
-    # -*- coding: utf-8 -*-
 
-
-    def get_pole_pair_number(self):
+    # Inlined from Methods.Machine.LamSlotWind.get_pole_pair_number
+    def get_pole_pair_number(self) -> int | None:
         """Return the number of pair of pole of the Lamination
 
         Parameters
@@ -907,49 +1019,30 @@
             return self.winding.p
         else:
             return None
-    import matplotlib.pyplot as plt
-    from matplotlib.patches import FancyArrowPatch, Patch
-    from numpy import sqrt
 
-    from ....Classes._swat_em import datamodel
-    from ....Classes.WindingSC import WindingSC
-    from ....Classes.WindingUD import WindingUD
-    from ....definitions import config_dict
-    from ....Functions.init_fig import init_fig
-    from ....Functions.labels import BAR_LAB, WIND_LAB, decode_label
-    from ....Functions.Plot import dict_2D
-    from ....Functions.Plot.get_color_legend_from_surface import (
-        get_color_legend_from_surface,
-    )
-    from ....Functions.Winding.find_wind_phase_color import find_wind_phase_color
-    from ....Functions.Winding.gen_phase_list import gen_name
-
-    PHASE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
-    PLUS_HATCH = "++"
-    MINUS_HATCH = ".."
-
-
+    # Inlined from Methods.Machine.LamSlotWind.plot
     def plot(
         self,
-        fig=None,
-        ax=None,
-        is_lam_only=False,
-        sym=1,
-        alpha=0,
-        delta=0,
-        is_edge_only=False,
-        edgecolor=None,
-        is_add_arrow=False,
-        is_display=True,
-        is_add_sign=True,
-        is_show_fig=True,
-        save_path=None,
-        win_title=None,
-        is_legend=True,
-        is_clean_plot=False,
-        is_winding_connection=False,
-        is_winding_connection_phase_A=False,
-    ):
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        is_lam_only: bool = False,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_edge_only: bool = False,
+        edgecolor: str | None = None,
+        is_add_arrow: bool = False,
+        is_display: bool = True,
+        is_add_sign: bool = True,
+        is_show_fig: bool = True,
+        save_path: str | None = None,
+        win_title: str | None = None,
+        is_legend: bool = True,
+        is_clean_plot: bool = False,
+        is_winding_connection: bool = False,
+        is_winding_connection_phase_A: bool = False,
+        machine: Machine | None = None,
+    ) -> list | tuple[Figure, Axes]:
         """Plot the Lamination in a matplotlib fig
 
         Parameters
@@ -990,6 +1083,8 @@
             True to display winding connections (plot based on plot_polar_layout method of swat-em)
         is_winding_connection : bool
             True to display winding connections on phase A only
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
         Returns
         -------
         patches : list
@@ -999,19 +1094,23 @@
         ax : Matplotlib.axes.Axes object
             Axis containing the plot
         """
+        machine = container_or_parent(self, machine, "machine")
         # Arrow style
+
         head = None
         style = "Simple, tail_width=2, head_width=8, head_length=12"
-        kw = dict(arrowstyle=style, linewidth=0.8, edgecolor="k")
+        kw: dict[str, Any] = dict(arrowstyle=style, linewidth=0.8, edgecolor="k")
 
         # If the winding is user defined, we can not plot the radial pattern
         if isinstance(self.winding, WindingUD):
             is_winding_connection = False
 
         # Get the LamSlot surface(s)
-        surf_list = self.build_geometry(sym=sym, alpha=alpha, delta=delta)
+        surf_list = self.build_geometry(
+            sym=sym, alpha=alpha, delta=delta, machine=machine
+        )
 
-        patches = list()
+        patches = []
         # getting the number of phases and winding connection matrix
         if self.winding is not None:
             if isinstance(self.winding, WindingSC):  # plot only one phase for WindingSC
@@ -1019,7 +1118,7 @@
                 qs = 1
             else:
                 try:
-                    wind_mat = self.winding.get_connection_mat(self.get_Zs())
+                    wind_mat = self.winding.get_connection_mat(self.get_Zs(), lam=self)
                     qs = self.winding.qs
                     # Calling swat-em method for the winding if we want to plot the radial pattern
                     if is_winding_connection:
@@ -1042,16 +1141,24 @@
             wind_mat = None
             qs = 1
 
-        patch_leg, label_leg = list(), list()
+        patch_leg, label_leg = [], []
         for surf in surf_list:
             label_dict = decode_label(surf.label)
-            if WIND_LAB in label_dict["surf_type"] or BAR_LAB in label_dict["surf_type"]:
+            if (
+                WIND_LAB in label_dict["surf_type"]
+                or BAR_LAB in label_dict["surf_type"]
+            ):
                 if not is_lam_only:
-                    color, sign = find_wind_phase_color(wind_mat=wind_mat, label=surf.label)
+                    if wind_mat is None:  # No winding, WindingSC: first phase color
+                        color, sign = Winding._find_wind_phase_color(surf.label, None)
+                    else:
+                        color, sign = self.winding.find_wind_phase_color(
+                            label=surf.label, wind_mat=wind_mat, lam=self
+                        )
                     if sign == "+" and is_add_sign:
-                        hatch = PLUS_HATCH
+                        hatch = self.PLUS_HATCH
                     elif sign == "-" and is_add_sign:
-                        hatch = MINUS_HATCH
+                        hatch = self.MINUS_HATCH
                     else:
                         hatch = None
                     patches.extend(
@@ -1063,7 +1170,7 @@
                         )
                     )
             else:
-                color, legend = get_color_legend_from_surface(surf, is_lam_only)
+                color, legend = Machine.get_color_legend_from_surface(surf, is_lam_only)
 
                 if color is not None:
                     patches.extend(
@@ -1095,7 +1202,7 @@
             # Detecting the direction of the layer (tangential or radial)
             # If Nlayer > 1 then we have to precise if the direction is tangential or radial
             # If Nlayer ==1 then checking radial but value always equal to 0
-            Nrad, Ntan = self.winding.get_dim_wind()
+            Nrad, Ntan = self.winding.get_dim_wind(lam=self)
             if Nrad < Ntan:
                 layer_id_name = "T_id"
             else:
@@ -1178,18 +1285,18 @@
                         end_slot_surf = end_slot_surf[0]
 
                     # Recovering the start point and ending point of the arrow as the center of each slot
-                    start_point = [
+                    start_point = (
                         start_slot_surf.comp_point_ref().real,
                         start_slot_surf.comp_point_ref().imag,
-                    ]
+                    )
 
-                    end_point = [
+                    end_point = (
                         end_slot_surf.comp_point_ref().real,
                         end_slot_surf.comp_point_ref().imag,
-                    ]
+                    )
 
                     # Computing the angle of the arc and its sign
-                    dist_AB = sqrt(
+                    dist_AB = np.sqrt(
                         (end_point[0] - start_point[0]) ** 2
                         + (end_point[1] - start_point[1]) ** 2
                     )
@@ -1203,8 +1310,8 @@
                         start_point,
                         end_point,
                         connectionstyle="arc3,rad=" + str(angle),
-                        facecolor=PHASE_COLORS[idx_phase],
-                        **kw
+                        facecolor=self.PHASE_COLORS[idx_phase],
+                        **kw,
                     )
                     patches.append(line)
 
@@ -1240,10 +1347,10 @@
                     prefix = "Rotor "
             if (
                 win_title is None
-                and self.parent is not None
-                and self.parent.name not in [None, ""]
+                and machine is not None
+                and machine.name not in [None, ""]
             ):
-                win_title = self.parent.name + " " + prefix[:-1]
+                win_title = machine.name + " " + prefix[:-1]
             elif win_title is None:
                 win_title = prefix[:-1]
             manager = plt.get_current_fig_manager()
@@ -1282,13 +1389,13 @@
                     if is_add_sign:
                         if "Phase +" not in label_leg:
                             # Adding + and - in the legend as separate patch
-                            patch_leg.append(Patch(color="w", hatch=PLUS_HATCH))
+                            patch_leg.append(Patch(color="w", hatch=self.PLUS_HATCH))
                             patch_leg[-1].set_edgecolor("k")
                             label_leg.append("Phase +")
 
                         if "Phase -" not in label_leg:
                             # Adding + and - legend
-                            patch_leg.append(Patch(color="w", hatch=MINUS_HATCH))
+                            patch_leg.append(Patch(color="w", hatch=self.MINUS_HATCH))
                             patch_leg[-1].set_edgecolor("k")
                             label_leg.append("Phase -")
 
@@ -1296,8 +1403,8 @@
                     for ii in range(qs):
                         if not phase_name[ii] in label_leg:
                             # Avoid adding twice the same label
-                            index = ii % len(PHASE_COLORS)
-                            patch_leg.append(Patch(color=PHASE_COLORS[index]))
+                            index = ii % len(self.PHASE_COLORS)
+                            patch_leg.append(Patch(color=self.PHASE_COLORS[index]))
                             label_leg.append(phase_name[ii])
 
                 if is_legend:
@@ -1336,18 +1443,14 @@
             return fig, ax
         else:
             return patches
-    import matplotlib.pyplot as plt
-    from numpy import min as np_min, max as np_max
 
-
-    from ....Functions.Plot import dict_2D
-    from ....definitions import config_dict
-    from ....Functions.Plot.set_plot_gui_icon import set_plot_gui_icon
-
-    PHASE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
-
-
-    def plot_mmf_unit(self, save_path=None, is_show_fig=False):
+    # Inlined from Methods.Machine.LamSlotWind.plot_mmf_unit
+    def plot_mmf_unit(
+        self,
+        save_path: str | None = None,
+        is_show_fig: bool = False,
+        machine: Machine | None = None,
+    ) -> Figure:
         """Plot the winding unit mmf as a function of space
 
         Parameters
@@ -1358,16 +1461,19 @@
             File path to save the figure
         is_show_fig : bool
             To call show at the end of the method
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
         fig : Matplotlib.figure.Figure
             Figure containing the plot
         """
+        machine = container_or_parent(self, machine, "machine")
 
         name = ""
-        if self.parent is not None and self.parent.name not in [None, ""]:
-            name += self.parent.name + " "
+        if machine is not None and machine.name not in [None, ""]:
+            name += machine.name + " "
         if self.is_stator:
             name += "Stator "
         else:
@@ -1376,7 +1482,7 @@
         # Compute the winding function and mmf
         qs = self.winding.qs
         p = self.get_pole_pair_number()
-        MMF_U, WF = self.comp_mmf_unit(Nt=1, Na=400 * p)
+        MMF_U, WF = self.comp_mmf_unit(Nt=1, Na=400 * p, machine=machine)
 
         color_list = config_dict["PLOT"]["COLOR_DICT"]["COLOR_LIST"][:qs]
 
@@ -1409,26 +1515,22 @@
             save_path=save_path,
             **dict_2D_0,
         )
+        # Local import (circular: the GUI imports the classes)
+        from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+
         set_plot_gui_icon()
 
         return fig
-    # -*- coding: utf-8 -*-
 
-    from matplotlib.lines import Line2D
-    import matplotlib.pyplot as plt
-    from matplotlib.pyplot import plot, subplots
-    from numpy import array, linspace, meshgrid
-
-    from ....Functions.Winding.gen_phase_list import gen_color, gen_name
-
-
+    # Inlined from Methods.Machine.LamSlotWind.plot_winding
     def plot_winding(
         self,
-        wind_mat=None,
-        all_slot=False,
-        is_show_fig=True,
-        save_path=None,
-        win_title=None,
+        wind_mat: np.ndarray | None = None,
+        all_slot: bool = False,
+        is_show_fig: bool = True,
+        save_path: str | None = None,
+        win_title: str | None = None,
+        machine: Machine | None = None,
     ):
         """Plot the Winding in a matplotlib fig
 
@@ -1446,24 +1548,27 @@
             full path including folder, name and extension of the file to save if save_path is not None
         win_title:str
             Window title
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
         Returns
         -------
         None
         """
+        machine = container_or_parent(self, machine, "machine")
 
         # We compute the wind_mat only if needed
         if wind_mat is None:
-            wind_mat = self.winding.get_connection_mat(self.slot.Zs)
+            wind_mat = self.winding.get_connection_mat(self.slot.Zs, lam=self)
 
         # Number of point on rad and tan direction
-        Nrad, Ntan = self.winding.get_dim_wind()
+        Nrad, Ntan = self.winding.get_dim_wind(lam=self)
         Zs = self.slot.Zs  # Number of slot
 
         # Number of Slot to plot
         if all_slot:  # Every Slot
             Nplot = Zs
         else:  # Only the needed one (sym)
-            Nperw, _ = self.winding.get_periodicity()  # Symmetry of the winding
+            Nperw, _ = self.winding.get_periodicity(lam=self)  # Symmetry of the winding
             Nplot = Zs // Nperw
 
         qs = wind_mat.shape[3]  # Number of phase
@@ -1478,14 +1583,14 @@
         H = 1
 
         # Coordinate of the First Slot   (center on 0)
-        Slot_tan = array(
+        Slot_tan = np.array(
             [-Wt / 2 - W0 / 2, -W0 / 2, -W0 / 2, W0 / 2, W0 / 2, W0 / 2 + Wt / 2]
         )
         Slot_rad = [0, 0, H, H, 0, 0]
 
         # Duplicate the Slot along tan direction (angular abscissa )
-        x = list()
-        y = list()
+        x = []
+        y = []
         for i in range(0, Nplot):
             x.extend((Slot_tan + (Wt + W0) * i).tolist())
             y.extend(Slot_rad)
@@ -1495,10 +1600,10 @@
         plot(x, y, "r-")
 
         # First Winding Grid (Coordinate of the winding mark)
-        range_x = linspace(-W0 / 2, W0 / 2, Ntan + 1, endpoint=False)
-        range_y = linspace(0, H, Nrad + 1, endpoint=False)
+        range_x = np.linspace(-W0 / 2, W0 / 2, Ntan + 1, endpoint=False)
+        range_y = np.linspace(0, H, Nrad + 1, endpoint=False)
         # We don't want the first and last point of the linespace
-        Grid_x, Grid_y = meshgrid(range_x[1:], range_y[1:])
+        Grid_x, Grid_y = np.meshgrid(range_x[1:], range_y[1:])
 
         # Plot the Winding Grid point by point by reading wind_mat
         for Zs in range(0, Nplot):  # For "every" Slot
@@ -1537,12 +1642,8 @@
             ax.set_title(Lam_Name + "'s Winding (periodicity 1/" + str(Nperw) + ")")
 
         # Window title
-        if (
-            win_title is None
-            and self.parent is not None
-            and self.parent.name not in [None, ""]
-        ):
-            win_title = self.parent.name + " " + Lam_Name + " Winding"
+        if win_title is None and machine is not None and machine.name not in [None, ""]:
+            win_title = machine.name + " " + Lam_Name + " Winding"
         elif win_title is None:
             win_title = Lam_Name + " Winding"
         manager = plt.get_current_fig_manager()
@@ -1553,8 +1654,8 @@
         ax.get_yaxis().set_visible(False)
 
         # Legend qs
-        sym_leg = list()  # Symbol
-        label_leg = list()  # Text
+        sym_leg = []  # Symbol
+        label_leg = []  # Text
         for q in range(0, qs):  # Positive mark
             sym_leg.append(
                 Line2D(
@@ -1591,7 +1692,9 @@
             fig.savefig(save_path)
             plt.close(fig=fig)
         return fig, ax
-    def set_pole_pair_number(self, p):
+
+    # Inlined from Methods.Machine.LamSlotWind.set_pole_pair_number
+    def set_pole_pair_number(self, p: int) -> None:
         """Set the number of pair of pole of the Lamination
 
         Parameters

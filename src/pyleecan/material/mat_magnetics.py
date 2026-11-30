@@ -1,4 +1,78 @@
-    def get_BH(self):
+# Experimental pydantic model generated from Generator/ClassesRef/Material/MatMagnetics.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import BHShapeError
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan.import_data.import_matrix import ImportMatrix
+from pyleecan.material.model_bh import ModelBH as _field_type_ModelBH
+from pyleecan.utils.init_fig import init_fig
+
+if TYPE_CHECKING:
+    from matplotlib.figure import Figure
+
+
+class MatMagnetics(LegacyModel):
+    """magnetic material properties
+
+    Attributes
+    ----------
+    mur_lin : float
+        Relative magnetic permeability
+        Default: 1; Minimum: 0
+    Brm20 : float
+        magnet remanence induction at 20degC
+        Unit: T; Default: 0
+    alpha_Br : float
+        temperature coefficient for remanent flux density
+        Default: 0
+    Wlam : float
+        lamination sheet width without insulation [m] (0 == not laminated)
+        Unit: m; Default: 0; Minimum: 0
+    BH_curve : ImportMatrix or None
+        nonlinear B(H) curve (two columns matrix, H and B(H))
+        Default: ImportMatrix()
+    LossData : ImportMatrix or None
+        specific loss data value triplets, i.e. B, f, P
+        Unit: W/kg; Default: ImportMatrix()
+    ModelBH : ModelBH or None
+        a model of BH curve with an analytical expression
+        Default: ModelBH()
+    is_BH_extrapolate : bool
+        True to use ModelBH to fit input data and extrapolate BH curve
+        Default: False
+    """
+
+    mur_lin: float = Field(default=1, ge=0)
+    """Relative magnetic permeability"""
+    Brm20: float = Field(default=0, json_schema_extra={"unit": "T"})
+    """magnet remanence induction at 20degC"""
+    alpha_Br: float = 0
+    """temperature coefficient for remanent flux density"""
+    Wlam: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """lamination sheet width without insulation [m] (0 == not laminated)"""
+    BH_curve: ImportMatrix = Field(default_factory=lambda: ImportMatrix())
+    """nonlinear B(H) curve (two columns matrix, H and B(H))"""
+    LossData: ImportMatrix = Field(
+        default_factory=lambda: ImportMatrix(), json_schema_extra={"unit": "W/kg"}
+    )
+    """specific loss data value triplets, i.e. B, f, P"""
+    ModelBH: _field_type_ModelBH = Field(default_factory=lambda: _field_type_ModelBH())
+    """a model of BH curve with an analytical expression"""
+    is_BH_extrapolate: bool = False
+    """True to use ModelBH to fit input data and extrapolate BH curve"""
+
+    _package: ClassVar[str] = "Material"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Material.MatMagnetics.get_BH
+    def get_BH(self) -> np.ndarray | None:
         """Return the B(H) curve of the material according to the Import object.
         If there is no B(H) curve linear data are computed from mur_lin.
 
@@ -39,21 +113,8 @@
 
         return BH
 
-
-    class BHShapeError(Exception):
-        """Raised when the BH curve has not the expected shape"""
-
-        pass
-
-
-    class BHDataMissing(Exception):
-        """Raised when there are no BH curve data"""
-
-        pass
-    from numpy import pi
-
-
-    def get_Brm(self, T_op=None, T_ref=20):
+    # Inlined from Methods.Material.MatMagnetics.get_Brm
+    def get_Brm(self, T_op: float | None = None, T_ref: float = 20) -> float:
         """Get magnetic remanent flux density
 
         Parameters
@@ -85,10 +146,9 @@
         Brm = Brm20 * (1 + self.alpha_Br * (T_op - T_ref))
 
         return Brm
-    from numpy import pi
 
-
-    def get_Hc(self, T_op=None, T_ref=20):
+    # Inlined from Methods.Material.MatMagnetics.get_Hc
+    def get_Hc(self, T_op: float | None = None, T_ref: float = 20) -> float:
         """Get magnetic excitation coercitivity
 
         Parameters
@@ -115,16 +175,21 @@
             raise Exception("Cannot calculate Hc if Brm20 or mur_lin is None")
 
         # Magnet coercitivity
-        Hc20 = self.Brm20 / (4 * pi * 1e-7 * self.mur_lin)
+        Hc20 = self.Brm20 / (4 * np.pi * 1e-7 * self.mur_lin)
 
         # Update magnetic coercitivity
         Hc = Hc20 * (1 + self.alpha_Br * (T_op - T_ref))
 
         return Hc
-    from ....Functions.init_fig import init_fig
 
-
-    def plot_BH(self, fig=None, grid=True, color="r", is_show_fig=True):
+    # Inlined from Methods.Material.MatMagnetics.plot_BH
+    def plot_BH(
+        self,
+        fig: Figure | None = None,
+        grid: bool = True,
+        color: str = "r",
+        is_show_fig: bool = True,
+    ) -> Figure:
         """Plot the curve B(H) at the specified frequency
 
         Parameters

@@ -2,7 +2,7 @@ from logging import getLogger
 from os.path import dirname, isfile, basename, splitext
 
 import matplotlib.pyplot as plt
-from matplotlib.backends.backend_qt5agg import (
+from matplotlib.backends.backend_qtagg import (
     FigureCanvasQTAgg,
     NavigationToolbar2QT as NavigationToolbar,
 )
@@ -14,17 +14,17 @@ from PySide6.QtGui import QIcon, QPixmap, QFont, QDesktopServices
 from PySide6.QtWidgets import QComboBox, QDialog, QFileDialog, QMessageBox, QPushButton
 
 
-from ...Classes.LamSlot import LamSlot
-from ...Classes.SlotUD import SlotUD
-from ...Classes.Segment import Segment
-from ...definitions import config_dict
-from ...Functions.Plot.set_plot_gui_icon import set_plot_gui_icon
-from ...GUI.Dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
-from ...GUI.Resources import pixmap_dict
-from ...GUI.Tools.MPLCanvas import MPLCanvas
-from ...loggers import GUI_LOG_NAME
-from .Ui_DXF_Slot import Ui_DXF_Slot
-from ...Functions.init_fig import init_fig
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.slot.slot_ud import SlotUD
+from pyleecan.geometry.segment import Segment
+from pyleecan.definitions import config_dict
+from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
+from pyleecan.gui.resources import pixmap_dict
+from pyleecan.gui.tools.mpl_canvas import MPLCanvas
+from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan.gui.dxf.ui_dxf_slot import Ui_DXF_Slot
+from pyleecan.utils.init_fig import init_fig
 
 # Column index for table
 TYPE_COL = 0
@@ -549,10 +549,10 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
             try:
                 # Left single slot with point index, Right Lamination with slot
                 fig, (ax1, ax2) = plt.subplots(1, 2)
-                slot.plot(fig=fig, ax=ax1)
+                slot.plot(fig=fig, ax=ax1, lam=lam)
                 # Add the winding to slot if defined
                 if not self.is_notch and slot.wind_begin_index is not None:
-                    surf_wind = slot.get_surface_active()
+                    surf_wind = slot.get_surface_active(lam=lam)
                     surf_wind.plot(fig=fig, ax=ax1, color=WIND_COLOR, is_show_fig=False)
                 if not self.is_notch:
                     # Add point index for winding definition

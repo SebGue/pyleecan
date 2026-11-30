@@ -6,13 +6,11 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtWidgets import QTabBar
 
-from pyleecan.Classes.Lamination import Lamination
-from pyleecan.Classes.VentilationCirc import VentilationCirc
-from pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.DAVDuct import DAVDuct
-from pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentCirc.PVentCirc import (
-    PVentCirc,
-)
-from Tests.GUI.Dialog.DMachineSetup.DAVDuct import VENT_CIRC_INDEX
+from pyleecan.machine.lamination import Lamination
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import PVentCirc
+from tests.gui.dialog.d_machine_setup.dav_duct import VENT_CIRC_INDEX
 from numpy import pi
 
 

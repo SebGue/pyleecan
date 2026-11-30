@@ -1,19 +1,16 @@
-# -*- coding: utf-8 -*-
-
-
 from logging import getLogger
 
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QSizePolicy, QWidget
 
-from .....Classes.HoleM50 import HoleM50
-from .....Classes.Material import Material
-from .....Functions.Plot.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI.Dialog.DMachineSetup.SMHoleMag.Ui_SMHoleMag import Ui_SMHoleMag
-from .....GUI.Dialog.DMachineSetup.SMHoleMag.WHoleMag.WHoleMag import WHoleMag
-from .....loggers import GUI_LOG_NAME
-from .....Methods.Slot.Slot import SlotCheckError
+from pyleecan.slot.hole_m50 import HoleM50
+from pyleecan.material.material import Material
+from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.ui_sm_hole_mag import Ui_SMHoleMag
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.w_hole_mag import WHoleMag
+from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan._core.errors import SlotCheckError
 
 
 class SMHoleMag(Ui_SMHoleMag, QWidget):
@@ -187,7 +184,7 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
             QMessageBox().critical(self, self.tr("Error"), self.test_err_msg)
         else:  # No error => Plot the lamination
             try:
-                self.obj.plot(is_show_fig=not self.is_test)
+                self.obj.plot(is_show_fig=not self.is_test, machine=self.machine)
                 set_plot_gui_icon()
             except Exception as e:
                 self.test_err_msg = (
@@ -214,6 +211,6 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
         # Check that everything is set
         for hole in lamination.hole:
             try:
-                hole.check()
+                hole.check(lam=lamination)
             except SlotCheckError as error:
                 return str(error)

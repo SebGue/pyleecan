@@ -1,10 +1,52 @@
-    # -*- coding: utf-8 -*-
-    from numpy import pi
-    from ....Classes.LamSquirrelCage import LamSquirrelCage
-    from ....Functions.labels import HOLEV_LAB, HOLEM_LAB, update_RTS_index
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/LamSquirrelCageMag.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.slot.hole import Hole
+from pyleecan.utils.init_fig import init_fig
+from pyleecan.utils.labels import update_RTS_index
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.machine.machine import Machine
+    from pyleecan.slot.hole import Hole
 
 
-    def build_geometry(self, sym=1, alpha=0, delta=0, is_circular_radius=False):
+class LamSquirrelCageMag(LamSquirrelCage):
+    """Rotor lamination for LSPM
+
+    Attributes
+    ----------
+    hole : [Hole] or None
+        lamination Hole
+        Default: []
+    """
+
+    hole: list[Hole] = Field(default_factory=list)
+    """lamination Hole"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.LamSquirrelCageMag.build_geometry
+    def build_geometry(
+        self,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_circular_radius: bool = False,
+        machine: Machine | None = None,
+    ) -> list:
         """Build geometry of the LamSquirrelCage
 
         Parameters
@@ -19,6 +61,8 @@
             Complex value for translation
         is_circular_radius : bool
             True to add surfaces to "close" the Lamination radii
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -34,7 +78,12 @@
             label = "Lamination_Rotor"
 
         surf_list = LamSquirrelCage.build_geometry(
-            self, sym=sym, is_circular_radius=is_circular_radius, alpha=alpha, delta=delta
+            self,
+            sym=sym,
+            is_circular_radius=is_circular_radius,
+            alpha=alpha,
+            delta=delta,
+            machine=machine,
         )
 
         # Holes surface(s)
@@ -48,11 +97,13 @@
                 + " holes and sym="
                 + str(sym)
             )  # For now only
-            angle = 2 * pi / Zh
+            angle = 2 * np.pi / Zh
             # Create the first hole surface(s)
-            surf_hole = hole.build_geometry(alpha=pi / Zh)
+            surf_hole = hole.build_geometry(
+                alpha=np.pi / Zh, lam=self, lam_label=self.get_label(machine=machine)
+            )
 
-            hole_surf_list = list()
+            hole_surf_list = []
             # Copy the hole for Zh / sym
             for ii in range(Zh // sym):
                 for surf in surf_hole:
@@ -68,13 +119,9 @@
 
         surf_list.extend(hole_surf_list)
         return surf_list
-    # -*- coding: utf-8 -*-
 
-    from ....Classes.CondType21 import CondType21
-    from ....Classes.LamSquirrelCage import LamSquirrelCage
-
-
-    def check(self):
+    # Inlined from Methods.Machine.LamSquirrelCageMag.check
+    def check(self) -> None:
         """Check that the Lamination object is correct
 
         Parameters
@@ -101,13 +148,9 @@
         assert len(self.hole) > 1
         for hole in self.hole:
             assert hole.Zh / 2 == p
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-    from ....Classes.LamSlotWind import LamSlotWind
-
-
-    def comp_surfaces(self):
+    # Inlined from Methods.Machine.LamSquirrelCageMag.comp_surfaces
+    def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces
 
         Parameters
@@ -128,16 +171,20 @@
         Shole = 0
         Smag = 0
         for hole in self.hole:
-            Shole += hole.Zh * hole.comp_surface()
+            Shole += hole.Zh * hole.comp_surface(lam=self)
             if hole.has_magnet():
-                Smag += hole.Zh * hole.comp_surface_magnets()
+                Smag += hole.Zh * hole.comp_surface_magnets(lam=self)
 
         Ryoke = self.get_Ryoke()
         Hyoke = self.comp_height_yoke()
         if self.is_internal:
-            S_dict["Syoke"] = pi * ((Ryoke + Hyoke) ** 2 - Ryoke**2) - S_dict["Svent"]
+            S_dict["Syoke"] = (
+                np.pi * ((Ryoke + Hyoke) ** 2 - Ryoke**2) - S_dict["Svent"]
+            )
         else:
-            S_dict["Syoke"] = pi * (Ryoke**2 - (Ryoke - Hyoke) ** 2) - S_dict["Svent"]
+            S_dict["Syoke"] = (
+                np.pi * (Ryoke**2 - (Ryoke - Hyoke) ** 2) - S_dict["Svent"]
+            )
 
         S_dict["Smag"] = Smag
         S_dict["Shole"] = Shole
@@ -145,7 +192,9 @@
         S_dict["Steeth"] = S_dict["Slam"] - S_dict["Syoke"]
 
         return S_dict
-    def get_hole_list(self):
+
+    # Inlined from Methods.Machine.LamSquirrelCageMag.get_hole_list
+    def get_hole_list(self) -> list[Hole]:
         """Return the list of all the holes
 
         Parameters
@@ -159,12 +208,11 @@
             List of all the holes
         """
         if self.hole is None:
-            self.hole = list()
+            self.hole = []
         return self.hole
-    # -*- coding: utf-8 -*-
 
-
-    def get_pole_pair_number(self):
+    # Inlined from Methods.Machine.LamSquirrelCageMag.get_pole_pair_number
+    def get_pole_pair_number(self) -> int:
         """Return the number of pair of pole of the Lamination
 
         Parameters
@@ -185,23 +233,23 @@
             assert hole.Zh / 2 == p
 
         return p
-    from ....Functions.init_fig import init_fig
 
-
+    # Inlined from Methods.Machine.LamSquirrelCageMag.plot
     def plot(
         self,
-        fig=None,
-        ax=None,
-        is_lam_only=False,
-        sym=1,
-        alpha=0,
-        delta=0,
-        is_edge_only=False,
-        edgecolor=None,
-        is_add_arrow=False,
-        is_show_fig=True,
-        is_winding_connection=False,
-    ):
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        is_lam_only: bool = False,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_edge_only: bool = False,
+        edgecolor: str | None = None,
+        is_add_arrow: bool = False,
+        is_show_fig: bool = True,
+        is_winding_connection: bool = False,
+        machine: Machine | None = None,
+    ) -> tuple[Figure, Axes]:
         """Plot the Lamination in a matplotlib fig
 
         Parameters
@@ -228,6 +276,8 @@
             To call show at the end of the method
         is_winding_connection : bool
             True to display winding connections (not used)
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -249,6 +299,7 @@
             delta=delta,
             is_edge_only=is_edge_only,
             is_show_fig=is_show_fig,
+            machine=machine,
         )
 
         # Display the result
@@ -270,7 +321,9 @@
         if is_show_fig:
             fig.show()
         return fig, ax
-    def set_pole_pair_number(self, p):
+
+    # Inlined from Methods.Machine.LamSquirrelCageMag.set_pole_pair_number
+    def set_pole_pair_number(self, p: int) -> None:
         """Set the number of pair of pole of the Lamination
 
         Parameters

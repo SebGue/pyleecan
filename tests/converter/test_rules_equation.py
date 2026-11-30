@@ -1,9 +1,9 @@
 import pytest
 
-from pyleecan.Classes.RuleEquation import RuleEquation
-from pyleecan.Classes.MachineSIPMSM import MachineSIPMSM
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.SlotW11 import SlotW11
+from pyleecan.converter.rule_equation import RuleEquation
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.slot.slot_w11 import SlotW11
 
 
 class Test_converter_mot(object):

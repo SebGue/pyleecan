@@ -1,20 +1,68 @@
-    # -*- coding: utf-8 -*-
-    from ....Classes.Circle import Circle
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.Segment import Segment
-    from ....Classes.SurfLine import SurfLine
-    from numpy import exp, pi
-    from ....Functions.labels import (
-        SHAFT_LAB,
-        NO_LAM_LAB,
-        BOUNDARY_PROP_LAB,
-        SHAFTSR_LAB,
-        SHAFTSL_LAB,
-        SHAFTR_LAB,
-    )
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/Shaft.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from matplotlib.patches import Patch
+from pydantic import Field
+
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan.definitions import config_dict
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.circle import Circle
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.material.material import Material
+from pyleecan.utils.init_fig import init_fig
+from pyleecan.utils.labels import (
+    BOUNDARY_PROP_LAB,
+    NO_LAM_LAB,
+    SHAFT_LAB,
+    SHAFTR_LAB,
+    SHAFTSL_LAB,
+    SHAFTSR_LAB,
+)
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 
-    def build_geometry(self, sym=1, alpha=0, delta=0):
+class Shaft(LegacyModel):
+    """machine shaft
+
+    Attributes
+    ----------
+    Lshaft : float
+        length of the rotor shaft [m] (used for weight & cost estimation only)
+        Unit: m; Default: 0.442; Minimum: 0
+    mat_type : Material or None
+        Shaft's Material
+        Default: Material()
+    Drsh : float
+        diameter of the rotor shaft [m], used to estimate bearing diameter for friction losses
+        Unit: m; Default: 0.045; Minimum: 0
+    """
+
+    SHAFT_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["SHAFT_COLOR"]
+
+    Lshaft: float = Field(default=0.442, ge=0, json_schema_extra={"unit": "m"})
+    """length of the rotor shaft [m] (used for weight & cost estimation only)"""
+    mat_type: Material = Field(default_factory=lambda: Material())
+    """Shaft's Material"""
+    Drsh: float = Field(default=0.045, ge=0, json_schema_extra={"unit": "m"})
+    """diameter of the rotor shaft [m], used to estimate bearing diameter for friction losses"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.Shaft.build_geometry
+    def build_geometry(
+        self, sym: int = 1, alpha: float = 0, delta: complex = 0
+    ) -> list:
         """Build the geometry of the shaft
 
         Parameters
@@ -34,7 +82,7 @@
             list of surfaces needed to draw the lamination
 
         """
-        surf_list = list()
+        surf_list = []
 
         if sym == 1:
             surf_list.append(
@@ -47,14 +95,21 @@
             )
         else:
             begin = self.Drsh / 2
-            end = begin * exp(1j * 2 * pi / sym)
+            end = begin * np.exp(1j * 2 * np.pi / sym)
             surface = SurfLine(
                 line_list=[
-                    Segment(0, begin, prop_dict={BOUNDARY_PROP_LAB: SHAFTSR_LAB}),
-                    Arc1(
-                        begin, end, self.Drsh / 2, prop_dict={BOUNDARY_PROP_LAB: SHAFTR_LAB}
+                    Segment(
+                        begin=0, end=begin, prop_dict={BOUNDARY_PROP_LAB: SHAFTSR_LAB}
                     ),
-                    Segment(end, 0, prop_dict={BOUNDARY_PROP_LAB: SHAFTSL_LAB}),
+                    Arc1(
+                        begin=begin,
+                        end=end,
+                        radius=self.Drsh / 2,
+                        prop_dict={BOUNDARY_PROP_LAB: SHAFTR_LAB},
+                    ),
+                    Segment(
+                        begin=end, end=0, prop_dict={BOUNDARY_PROP_LAB: SHAFTSL_LAB}
+                    ),
                 ],
                 label=NO_LAM_LAB + "_" + SHAFT_LAB,
                 point_ref=0,
@@ -65,12 +120,9 @@
             surf.rotate(alpha)
             surf.translate(delta)
         return surf_list
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-
-
-    def comp_mass(self):
+    # Inlined from Methods.Machine.Shaft.comp_mass
+    def comp_mass(self) -> float:
         """Computation of the Shaft mass
 
         Parameters
@@ -86,26 +138,22 @@
         if self.Lshaft is None:
             return 0
         else:
-            return self.Lshaft * pi * ((self.Drsh / 2) ** 2) * self.mat_type.struct.rho
-    from matplotlib.patches import Patch
+            return (
+                self.Lshaft * np.pi * ((self.Drsh / 2) ** 2) * self.mat_type.struct.rho
+            )
 
-    from ....Functions.init_fig import init_fig
-    from ....definitions import config_dict
-
-    SHAFT_COLOR = config_dict["PLOT"]["COLOR_DICT"]["SHAFT_COLOR"]
-
-
+    # Inlined from Methods.Machine.Shaft.plot
     def plot(
         self,
-        fig=None,
-        ax=None,
-        sym=1,
-        alpha=0,
-        delta=0,
-        is_edge_only=False,
-        edgecolor=None,
-        is_show_fig=True,
-    ):
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_edge_only: bool = False,
+        edgecolor: str | None = None,
+        is_show_fig: bool = True,
+    ) -> tuple[Figure, Axes]:
         """Plot the Shaft in a matplotlib fig
 
         Parameters
@@ -140,11 +188,13 @@
         (fig, ax, patch_leg, label_leg) = init_fig(fig=fig, ax=ax, shape="rectangle")
         # Get the shaft surface(s)
         surf_list = self.build_geometry(sym=sym, alpha=alpha, delta=delta)
-        patches = list()
+        patches = []
         for surf in surf_list:
             patches.extend(
                 surf.get_patches(
-                    color=SHAFT_COLOR, is_edge_only=is_edge_only, edgecolor=edgecolor
+                    color=self.SHAFT_COLOR,
+                    is_edge_only=is_edge_only,
+                    edgecolor=edgecolor,
                 )
             )
         ax.set_xlabel("(m)")
@@ -161,7 +211,7 @@
 
         # Add legend
         if not is_edge_only:
-            patch_leg.append(Patch(color=SHAFT_COLOR))
+            patch_leg.append(Patch(color=self.SHAFT_COLOR))
             label_leg.append("Shaft")
 
             ax.legend(patch_leg, label_leg)

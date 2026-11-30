@@ -1,6 +1,54 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/Conductor.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.parents import container_or_parent
+from pyleecan.definitions import config_dict
+from pyleecan.material.material import Material
+
+if TYPE_CHECKING:
+    from pyleecan.machine.lamination import Lamination
+    from pyleecan.machine.winding import Winding
 
 
+class Conductor(LegacyModel):
+    """abstact class for conductors
+
+    Attributes
+    ----------
+    cond_mat : Material or None
+        Material of the conductor
+        Default: Material()
+    ins_mat : Material or None
+        Material of the insulation
+        Default: Material()
+    """
+
+    COND_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][0].copy()
+    INS_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][1].copy()
+
+    cond_mat: Material = Field(default_factory=lambda: Material())
+    """Material of the conductor"""
+    ins_mat: Material = Field(default_factory=lambda: Material())
+    """Material of the insulation"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def comp_surface_active(self, *args: Any, **kwargs: Any) -> float: ...
+
+    # Inlined from Methods.Machine.Conductor.check
     def check(self):
         """Check that the Conductor object is correct
 
@@ -14,12 +62,19 @@
         None
         """
         pass
-    from numpy import pi, sqrt, sin, cos, sinh, cosh
 
-
+    # Inlined from Methods.Machine.Conductor.comp_skin_effect_inductance
     def comp_skin_effect_inductance(
-        self, freq, T_op=20, T_ref=20, b4=None, h4=None, zt=None
-    ):
+        self,
+        freq: float | np.ndarray,
+        T_op: float = 20,
+        T_ref: float = 20,
+        b4: float | None = None,
+        h4: float | None = None,
+        zt: int | None = None,
+        winding: Winding | None = None,
+        lam: Lamination | None = None,
+    ) -> float:
         """Compute the skin effect factor on inductance for the conductors from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition
         All parameters bc, h4, z4, are defined in Fig(4.14) p.249
 
@@ -39,45 +94,51 @@
             Slot height [m]
         zt: int
             Number of radial adjacent conductors
+        winding : Winding, optional
+            Winding holding the object (default: the parent)
+        lam : Lamination, optional
+            Lamination of the winding (default: the parent of the winding)
 
         Returns
         ----------
         kl_skin : float
             skin effect coeff for inductance at given frequency and temperature
         """
+        winding = container_or_parent(self, winding, "winding")
+        lam = container_or_parent(self, lam, "lam", depth=2)
 
         if b4 is None:
             # Compute slot average width
-            slot = self.parent.parent.slot
-            b4 = slot.comp_width()
+            slot = lam.slot
+            b4 = slot.comp_width(lam=lam)
 
         if h4 is None:
             # Compute slot height
-            slot = self.parent.parent.slot
-            h4 = slot.comp_height()
+            slot = lam.slot
+            h4 = slot.comp_height(lam=lam)
 
         if zt is None:
             # Get number of turns in series per coil
-            zt = self.parent.Ntcoil
+            zt = winding.Ntcoil
 
         # conductor width
-        bc = self.comp_width_wire()
+        bc = self.comp_width_wire(winding=winding, lam=lam)
 
         # Electrical conductivity accounting for temperature increase
         sigma = self.cond_mat.elec.get_conductivity(T_op=T_op, T_ref=T_ref)
 
         # Magnetic permeability
-        mu0 = 4 * pi * 1e-7
+        mu0 = 4 * np.pi * 1e-7
         if self.cond_mat.mag is None or self.cond_mat.mag.mur_lin is None:
             mur = 1
         else:
             mur = self.cond_mat.mag.mur_lin
 
         # Electrical pulsation
-        w = 2 * pi * freq
+        w = 2 * np.pi * freq
 
         # reduced conductor height Eq(4.90) p.257 + addind relative permeatibility
-        ksi = h4 * sqrt(w * mu0 * mur * sigma * bc / (2 * b4))
+        ksi = h4 * np.sqrt(w * mu0 * mur * sigma * bc / (2 * b4))
 
         if not isinstance(ksi, float):
             # Avoid numerical error with 0
@@ -85,20 +146,31 @@
 
         # resistance factor function phi prime Eq(4.92) p.257
         phip = (
-            3 / (2 * ksi) * (sinh(2 * ksi) - sin(2 * ksi)) / (cosh(2 * ksi) - cos(2 * ksi))
+            3
+            / (2 * ksi)
+            * (np.sinh(2 * ksi) - np.sin(2 * ksi))
+            / (np.cosh(2 * ksi) - np.cos(2 * ksi))
         )
 
         # resistance factor function psi prime Eq(4.91) p.257
-        psip = 1 / ksi * (sinh(ksi) + sin(ksi)) / (cosh(ksi) + cos(ksi))
+        psip = 1 / ksi * (np.sinh(ksi) + np.sin(ksi)) / (np.cosh(ksi) + np.cos(ksi))
 
         # average resistance factor  Eq(4.91) p.257
         kl_skin = phip / zt**2 + ((zt**2 - 1) / zt**2) * psip
 
         return kl_skin
-    from numpy import pi, sqrt, sin, cos, sinh, cosh
 
-
-    def comp_skin_effect_resistance(self, freq, T_op=20, T_ref=20, b=None, zt=None):
+    # Inlined from Methods.Machine.Conductor.comp_skin_effect_resistance
+    def comp_skin_effect_resistance(
+        self,
+        freq: float | np.ndarray,
+        T_op: float = 20,
+        T_ref: float = 20,
+        b: float | None = None,
+        zt: int | None = None,
+        winding: Winding | None = None,
+        lam: Lamination | None = None,
+    ) -> float:
         """Compute the skin effect factor on resistance for the conductors from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition
         All parameters are defined p.270 / 271
 
@@ -116,29 +188,35 @@
             Conductor operational temperature [degC]
         T_ref: float
             Conductor reference temperature [degC]
+        winding : Winding, optional
+            Winding holding the object (default: the parent)
+        lam : Lamination, optional
+            Lamination of the winding (default: the parent of the winding)
 
         Returns
         ----------
         kr_skin : float
             skin effect coeff for resistance at given frequency and temperature
         """
+        winding = container_or_parent(self, winding, "winding")
+        lam = container_or_parent(self, lam, "lam", depth=2)
 
         if b is None:
             # Compute slot average width
-            slot = self.parent.parent.slot
-            b = slot.comp_width()
+            slot = lam.slot
+            b = slot.comp_width(lam=lam)
 
         if zt is None:
             # Get number of turns in series per coil
-            zt = self.parent.Ntcoil
+            zt = winding.Ntcoil
 
         # check if wires are round or rectangular
         is_round_wire = self.is_round_wire()
 
         # conductor height
-        hc0 = self.comp_height_wire()
+        hc0 = self.comp_height_wire(winding=winding, lam=lam)
         # conductor width
-        bc0 = self.comp_width_wire()
+        bc0 = self.comp_width_wire(winding=winding, lam=lam)
         # Number of circumferential adjacent wires
         za = self.comp_nb_circumferential_wire()
         # Number of radial adjacent wires
@@ -150,17 +228,17 @@
         sigma = self.cond_mat.elec.get_conductivity(T_op=T_op, T_ref=T_ref)
 
         # Magnetic permeability
-        mu0 = 4 * pi * 1e-7
+        mu0 = 4 * np.pi * 1e-7
         if self.cond_mat.mag is None or self.cond_mat.mag.mur_lin is None:
             mur = 1
         else:
             mur = self.cond_mat.mag.mur_lin
 
         # Electrical pulsation
-        w = 2 * pi * freq
+        w = 2 * np.pi * freq
 
         # reduced conductor height Eq(5.24) p.270 + adding relative permeatibility
-        ksi = hc * sqrt((1 / 2) * w * mu0 * mur * sigma * za * bc0 / b)
+        ksi = hc * np.sqrt((1 / 2) * w * mu0 * mur * sigma * za * bc0 / b)
 
         if not isinstance(ksi, float):
             # Avoid numerical error with 0
@@ -172,16 +250,22 @@
             kr_skin = 1 + 0.59 * ((zt**2 - 0.2) / 9) * ksi**4
         else:
             # resistance factor function phi Eq(5.26) p.271
-            phi = ksi * (sinh(2 * ksi) + sin(2 * ksi)) / (cosh(2 * ksi) - cos(2 * ksi))
+            phi = (
+                ksi
+                * (np.sinh(2 * ksi) + np.sin(2 * ksi))
+                / (np.cosh(2 * ksi) - np.cos(2 * ksi))
+            )
 
             # resistance factor function psi Eq(5.27) p.271
-            psi = 2 * ksi * (sinh(ksi) - sin(ksi)) / (cosh(ksi) + cos(ksi))
+            psi = 2 * ksi * (np.sinh(ksi) - np.sin(ksi)) / (np.cosh(ksi) + np.cos(ksi))
 
             kr_skin = phi + ((zt**2 - 1) / 3) * psi  # Eq(5.28) p.271
             # kr_approx = 1 + (zt ** 2 - 0.2) / 9 * ksi ** 4  # Eq(5.29) p.271
 
         return kr_skin
-    def comp_temperature_effect(self, T_op, T_ref=20):
+
+    # Inlined from Methods.Machine.Conductor.comp_temperature_effect
+    def comp_temperature_effect(self, T_op: float, T_ref: float = 20) -> float:
         """Compute the temperature effect factor for the conductor
 
         Parameters
@@ -203,10 +287,12 @@
         Tfact = 1 + alphasw * (T_op - T_ref)
 
         return Tfact
-    from numpy import mod, pi
 
-
-    def comp_cond_function(alpha_cond, W0, alpha_rad):
+    # Inlined from Methods.Machine.Conductor.comp_cond_function
+    @staticmethod
+    def comp_cond_function(
+        alpha_cond: float, W0: float, alpha_rad: np.ndarray
+    ) -> np.ndarray:
         """Single conductor winding function for magnetomotive force calculation
 
         Parameters
@@ -225,28 +311,28 @@
 
         """
 
-        alpha_rad = mod(alpha_rad + pi - alpha_cond, 2 * pi)
+        alpha_rad = np.mod(alpha_rad + np.pi - alpha_cond, 2 * np.pi)
 
         thi = 0
-        thf = 2 * pi
+        thf = 2 * np.pi
         if W0 == 0:
-            A = (alpha_rad < pi) * 1
-            B = (alpha_rad > pi) * 1
+            A = (alpha_rad < np.pi) * 1
+            B = (alpha_rad > np.pi) * 1
 
-            return B * ((alpha_rad - thf) / (pi - thf)) - A * (
-                (alpha_rad - thi) / (pi - thi)
+            return B * ((alpha_rad - thf) / (np.pi - thf)) - A * (
+                (alpha_rad - thi) / (np.pi - thi)
             )
 
         else:
-            x1 = pi - W0 / 2.0
-            x2 = pi + W0 / 2.0
+            x1 = np.pi - W0 / 2.0
+            x2 = np.pi + W0 / 2.0
 
             A = (alpha_rad < x1) * 1
             B = (alpha_rad > x2) * 1
 
             C = 1 - A - B
             return (
-                C * (alpha_rad - pi) / (W0 / 2.0)
+                C * (alpha_rad - np.pi) / (W0 / 2.0)
                 + B * ((alpha_rad - thf) / (x2 - thf))
                 - A * ((alpha_rad - thi) / (x1 - thi))
             )

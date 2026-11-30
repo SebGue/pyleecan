@@ -1,10 +1,10 @@
 import pytest
 from numpy import pi
-from pyleecan.Classes.Winding import Winding
-from pyleecan.Classes.RuleComplex import RuleComplex
-from pyleecan.Classes.MachineSIPMSM import MachineSIPMSM
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.EndWinding import EndWinding
+from pyleecan.machine.winding import Winding
+from pyleecan.converter.rule_complex import RuleComplex
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.end_winding import EndWinding
 
 
 winding_test = list()

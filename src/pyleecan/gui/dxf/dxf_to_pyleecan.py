@@ -1,10 +1,10 @@
-from ...Classes.Segment import Segment
-from ...Classes.Arc1 import Arc1
-from ...Classes.Arc2 import Arc2
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.arc2 import Arc2
 from math import cos, sin, pi
 from logging import getLogger
-from ...loggers import GUI_LOG_NAME
-from ...Classes._FEMMHandler import _FEMMHandler
+from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
 from PySide6.QtWidgets import QMessageBox
 
 
@@ -20,7 +20,7 @@ def dxf_to_pyleecan_list(entities):
         if dxftype == "LINE":  # {"LINE", "XLINE", "RAY"}:
             start = complex(*list(dxf.start)[:-1])
             end = complex(*list(dxf.end)[:-1])
-            obj_list.append(Segment(start, end))
+            obj_list.append(Segment(begin=start, end=end))
         elif dxftype == "ARC":
             start_angle = dxf.start_angle / 180 * pi
             end_angle = dxf.end_angle / 180 * pi
@@ -66,13 +66,16 @@ def convert_dxf_with_FEMM(self, file_path, tol):
     tol : float
         Tolerance to merge point [local unit]
     """
+    # Local import: circular import with the class module
+    from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
+
     conv_path = file_path[:-4] + "_converted.dxf"
     # Read/convert DXF file
     try:
-        femm = _FEMMHandler()
-        femm.openfemm(1)
-        femm.newdocument(0)
-        femm.mi_readdxf2(file_path, tol)
+        femm = femm_pyleecan()
+        femm.handler.openfemm(1)
+        femm.handler.newdocument(0)
+        femm.handler.mi_readdxf2(file_path, tol)
     except Exception as e:
         err_msg = "Error while importing dxf file " + file_path + " :\n" + str(e)
         if "Orphaned" in str(e):  # Some lines may have issues but we can continue
@@ -90,7 +93,7 @@ def convert_dxf_with_FEMM(self, file_path, tol):
 
     # Saving converted file
     try:
-        femm.mi_savedxf2(conv_path, tol)
+        femm.handler.mi_savedxf2(conv_path, tol)
     except Exception as e:
         err_msg = "Error while saving dxf file to " + conv_path + " :\n" + str(e)
         getLogger(GUI_LOG_NAME).error(err_msg)
@@ -103,5 +106,5 @@ def convert_dxf_with_FEMM(self, file_path, tol):
         return file_path  # Continue with original file
 
     # Close FEMM and continue with converted file
-    femm.mi_close()
+    femm.handler.mi_close()
     return conv_path

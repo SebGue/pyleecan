@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to PWSlot14.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -51,10 +49,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ......GUI.Dialog.DMachineSetup.SWSlot.WWSlotOut.WWSlotOut import WWSlotOut
-from ......GUI.Dialog.DMatLib.WMatSelect.WMatSelectV import WMatSelectV
-from ......GUI.Tools.FloatEdit import FloatEdit
-from pyleecan.GUI.Resources import pyleecan_rc
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.ww_slot_out.ww_slot_out import WWSlotOut
+from pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select_v import WMatSelectV
+from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_PWSlot14(object):

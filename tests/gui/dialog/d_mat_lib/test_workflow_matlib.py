@@ -4,22 +4,20 @@ from shutil import copytree, rmtree
 import pytest
 import mock
 from PySide6 import QtWidgets
-from pyleecan.Functions.load import LIB_KEY, MACH_KEY, load, load_matlib
-from pyleecan.GUI.Dialog.DMachineSetup.DMachineSetup import DMachineSetup
-from pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.SMHoleMag import SMHoleMag
-from pyleecan.GUI.Dialog.DMachineSetup.SMachineDimension.SMachineDimension import (
-    SMachineDimension,
-)
-from pyleecan.GUI.Dialog.DMachineSetup.SLamShape.SLamShape import SLamShape
-from pyleecan.GUI.Dialog.DMachineSetup.SWindCond.SWindCond import SWindCond
-from pyleecan.GUI.Dialog.DMachineSetup.SBar.SBar import SBar
-from pyleecan.GUI.Dialog.DMatLib.DMatLib import DMatLib
+from pyleecan._core.io.load import LIB_KEY, MACH_KEY, load, load_matlib
+from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
+from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import SMachineDimension
+from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
+from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib
 
-from Tests import TEST_DATA_DIR
-from Tests import save_gui_path as save_path
+from tests._test_paths import TEST_DATA_DIR
+from tests._test_paths import save_gui_path as save_path
 
 WS_path = join(save_path, "DMatlib_Workspace_test")
-Ref_path = join(TEST_DATA_DIR, "Material", "Workflow")
+Ref_path = join(TEST_DATA_DIR, "material", "workflow")
 
 
 class TestDMatlibWF(object):

@@ -1,20 +1,102 @@
-    # -*- coding: utf-8 -*-
-    from typing import Literal
+# Experimental pydantic model generated from Generator/ClassesRef/Mesh/MeshVTK.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from numpy import arange, array
+from __future__ import annotations
 
-    from ....Classes.ElementMat import ElementMat
-    from ....Classes.FPGNSeg import FPGNSeg
-    from ....Classes.FPGNTri import FPGNTri
-    from ....Classes.Mesh import Mesh
-    from ....Classes.NodeMat import NodeMat
-    from ....Classes.RefLine3 import RefLine3
-    from ....Classes.RefQuad9 import RefQuad9
-    from ....Classes.RefSegmentP1 import RefSegmentP1
-    from ....Classes.RefTriangle3 import RefTriangle3
-    from ....Classes.ScalarProductL2 import ScalarProductL2
+import os
+import shutil
+from typing import TYPE_CHECKING, ClassVar, Literal, Optional
+
+import numpy as np
+import pyvista as pv
+import pyvista.core  # noqa: F401 (loaded on demand)
+from meshio import read
+from pydantic import Field
+from vtk import vtkPointSet
+
+from pyleecan._core.logger_context import get_logger
+from pyleecan._core.pyleecan_model import NDArray
+from pyleecan.definitions import RESULT_DIR
+from pyleecan.mesh.element_mat import ElementMat
+from pyleecan.mesh.fpgn_seg import FPGNSeg
+from pyleecan.mesh.fpgn_tri import FPGNTri
+from pyleecan.mesh.mesh import Mesh
+from pyleecan.mesh.mesh_mat import MeshMat
+from pyleecan.mesh.node_mat import NodeMat
+from pyleecan.mesh.ref_line3 import RefLine3
+from pyleecan.mesh.ref_quad9 import RefQuad9
+from pyleecan.mesh.ref_segment_p1 import RefSegmentP1
+from pyleecan.mesh.ref_triangle3 import RefTriangle3
+from pyleecan.mesh.scalar_product_l2 import ScalarProductL2
+
+if TYPE_CHECKING:
+    from pyleecan.mesh.mesh_vtk import MeshVTK
 
 
+class MeshVTK(Mesh):
+    """Gather the mesh storage format
+
+    Attributes
+    ----------
+    mesh : vtk.vtkPointSet or None
+        Pyvista object of the mesh (optional)
+        Default: None
+    is_pyvista_mesh : bool
+        Store the pyvista object
+        Default: False
+    format : str
+        Format in which the mesh is stored
+        Default: "vtk"
+    path : str or None
+        Path where the mesh is stored
+        Default: None
+    name : str
+        Name of the mesh file
+        Default: "mesh"
+    surf : pyvista.core.pointset.PolyData or None
+        Pyvista object of the outer surface
+        Default: None
+    is_vtk_surf : bool
+        Save the surface mesh in a vtk file
+        Default: False
+    surf_path : str
+        Path where the outer surface is stored
+        Default: ""
+    surf_name : str
+        Name of the outer surface file
+        Default: ""
+    node_normals : ndarray or None
+        Array of normals to nodes (element vertices)
+        Default: None
+    """
+
+    mesh: vtkPointSet | None = Field(default=None, json_schema_extra={"as_dict": "1"})
+    """Pyvista object of the mesh (optional)"""
+    is_pyvista_mesh: bool = False
+    """Store the pyvista object"""
+    format: str = "vtk"
+    """Format in which the mesh is stored"""
+    path: str | None = None
+    """Path where the mesh is stored"""
+    name: str = "mesh"
+    """Name of the mesh file"""
+    surf: pv.core.pointset.PolyData | None = Field(
+        default=None, json_schema_extra={"as_dict": "1"}
+    )
+    """Pyvista object of the outer surface"""
+    is_vtk_surf: bool = False
+    """Save the surface mesh in a vtk file"""
+    surf_path: str = ""
+    """Path where the outer surface is stored"""
+    surf_name: str = ""
+    """Name of the outer surface file"""
+    node_normals: NDArray | None = None
+    """Array of normals to nodes (element vertices)"""
+
+    _package: ClassVar[str] = "Mesh"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Mesh.MeshVTK.convert
     def convert(
         self,
         meshtype: Literal["MeshVTK", "MeshMat"] = "MeshMat",
@@ -42,25 +124,25 @@
             new_mesh.node.coordinate *= scale
         elif meshtype == "MeshMat":
             # Avoid circular import
-            from ....Classes.MeshMat import MeshMat
+            from pyleecan.mesh.mesh_mat import MeshMat
 
             new_mesh = MeshMat(dimension=self.dimension)
 
             connect_all = self.get_element()[0]
-            nodes = array(self.get_node_coordinate())
+            nodes = np.array(self.get_node_coordinate())
             nb_node = nodes.shape[0]
 
             new_mesh.node = NodeMat(
                 coordinate=scale * nodes,
                 nb_node=nb_node,
-                indice=arange(nb_node),
+                indice=np.arange(nb_node),
             )
 
             min_indice = 0
             for key in connect_all:
                 connect = connect_all[key]
                 nb_element = connect.shape[0]
-                indices = arange(min_indice, min_indice + nb_element)
+                indices = np.arange(min_indice, min_indice + nb_element)
                 min_indice += nb_element
 
                 if key == "line":
@@ -106,13 +188,9 @@
             )
 
         return new_mesh
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-    import pyvista as pv
-
-
-    def get_element(self, indices=None):
+    # Inlined from Methods.Mesh.MeshVTK.get_element
+    def get_element(self, indices: list | None = None):
         """Return the elements (connectivities).
 
         Parameters
@@ -159,10 +237,9 @@
             elements[key] = np.array(value)
 
         return elements, mesh.n_cells, {}
-    # -*- coding: utf-8 -*-
 
-
-    def get_element_area(self, indices=None):
+    # Inlined from Methods.Mesh.MeshVTK.get_element_area
+    def get_element_area(self, indices: list | None = None) -> np.ndarray:
         """Return the area of the elements on the outer surface.
 
         Parameters
@@ -181,14 +258,9 @@
         surf = self.get_surf(indices=indices)
 
         return surf.compute_element_sizes(area=True)["Area"]
-    # -*- coding: utf-8 -*-
 
-    import pyvista as pv
-    from meshio import read
-    import numpy as np
-
-
-    def get_mesh_pv(self, indices=None):
+    # Inlined from Methods.Mesh.MeshVTK.get_mesh_pv
+    def get_mesh_pv(self, indices: list | None = None):
         """Return the pyvista mesh object (or submesh).
 
         Parameters
@@ -243,13 +315,11 @@
                 self.mesh = mesh
 
             return mesh
-    # -*- coding: utf-8 -*-
-    import numpy as np
-    from typing import Optional
-    from numpy.typing import ArrayLike
 
-
-    def get_node_coordinate(self, indices: Optional[ArrayLike] = None) -> np.ndarray:
+    # Inlined from Methods.Mesh.MeshVTK.get_node_coordinate
+    def get_node_coordinate(
+        self, indices: Optional[np.typing.ArrayLike] = None
+    ) -> np.ndarray:
         """Return the coordinates of the node with provided indices.
         If indices is not specified, returns every node coordinates
 
@@ -267,10 +337,11 @@
         mesh = self.get_mesh_pv(indices=indices)
 
         return mesh.points
-    # -*- coding: utf-8 -*-
 
-
-    def get_normals(self, indices=None, loc="center"):
+    # Inlined from Methods.Mesh.MeshVTK.get_normals
+    def get_normals(
+        self, indices: list | None = None, loc: str = "center"
+    ) -> np.ndarray:
         """Return the array of the normals coordinates.
 
         Parameters
@@ -309,11 +380,9 @@
 
         else:
             return normals[indices, :]
-    from os.path import join
-    from ....definitions import RESULT_DIR
 
-
-    def get_path(self, name=None, file_format="vtk"):
+    # Inlined from Methods.Mesh.MeshVTK.get_path
+    def get_path(self, name: str | None = None, file_format: str = "vtk") -> str:
         """return the path to the file to save the mesh
 
         Parameters
@@ -339,11 +408,10 @@
         else:
             filename = name + "." + file_format
 
-        return join(self.path, filename).replace("\\", "/")
-    # -*- coding: utf-8 -*-
+        return os.path.join(self.path, filename).replace("\\", "/")
 
-
-    def get_surf(self, indices=None):
+    # Inlined from Methods.Mesh.MeshVTK.get_surf
+    def get_surf(self, indices: list | None = None):
         """Return the surf object if it was already extracted, or extracts it from the mesh.
 
         Parameters
@@ -379,16 +447,13 @@
             self.surf = surf
 
             return surf
-    from ....Classes.ElementMat import ElementMat
-    from ....Classes.MeshMat import MeshMat
-    from ....Classes.NodeMat import NodeMat
 
-
+    # Inlined from Methods.Mesh.MeshVTK.perm_coord
     def perm_coord(
         self,
-        perm_coord_list=[0, 1, 2],
-        path_meshVTK=None,
-    ):
+        perm_coord_list: list = [0, 1, 2],
+        path_meshVTK: str | None = None,
+    ) -> MeshVTK:
         """Returns the current MeshVTK object with permuted coordinates
 
         Parameters
@@ -422,7 +487,7 @@
         nodemat = NodeMat(coordinate=mesh_mat_node, nb_node=nb_node)
 
         # 2. create ElementMat
-        elementMatDict = dict()
+        elementMatDict: dict[str, ElementMat] = {}
 
         for key in mesh_mat_element[0]:
             element_mat = ElementMat(
@@ -444,12 +509,9 @@
         self.mesh = mesh_pv
 
         return self
-    import os
-    from ....Functions.GUI.log_error import log_error
-    import shutil
 
-
-    def save_vtk(self, save_path):
+    # Inlined from Methods.Mesh.MeshVTK.save_vtk
+    def save_vtk(self, save_path: str) -> None:
         """Copy file vtk use for object meshVTK into path give by save_path
 
         Parameters
@@ -467,13 +529,7 @@
         else:
             if save_path_L[-1] != "vtk":
                 err_msg = f"Error save path extension is not .vtk"
-                log_error(
-                    self,
-                    err_msg,
-                    self.get_logger(),
-                    is_popup=False,
-                    is_warning=False,
-                )
+                get_logger(self).error(err_msg)
 
         # Check if save_path exist
         save_path_2 = os.path.dirname(save_path)

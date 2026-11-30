@@ -1,31 +1,29 @@
-# -*- coding: utf-8 -*-
-
 from logging import getLogger
 
 from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
-from .....Classes.LamSlotMag import LamSlotMag
-from .....Classes.LamSlotMagNS import LamSlotMagNS
-from .....Classes.Slot import Slot
-from .....Classes.SlotM10 import SlotM10
-from .....Functions.GUI.log_error import log_error
-from .....Functions.Plot.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10 import PMSlot10
-from .....GUI.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11 import PMSlot11
-from .....GUI.Dialog.DMachineSetup.SMSlot.PMSlot12.PMSlot12 import PMSlot12
-from .....GUI.Dialog.DMachineSetup.SMSlot.PMSlot13.PMSlot13 import PMSlot13
-from .....GUI.Dialog.DMachineSetup.SMSlot.PMSlot14.PMSlot14 import PMSlot14
-from .....GUI.Dialog.DMachineSetup.SMSlot.PMSlot15.PMSlot15 import PMSlot15
-from .....GUI.Dialog.DMachineSetup.SMSlot.PMSlot16.PMSlot16 import PMSlot16
-from .....GUI.Dialog.DMachineSetup.SMSlot.PMSlot17.PMSlot17 import PMSlot17
-from .....GUI.Dialog.DMachineSetup.SMSlot.PMSlot18.PMSlot18 import PMSlot18
-from .....GUI.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19 import PMSlot19
-from .....GUI.Dialog.DMachineSetup.SMSlot.Ui_SMSlot import Ui_SMSlot
-from .....GUI.Dialog.DMachineSetup.SMSlot.WSlotMag.WSlotMag import WSlotMag
-from .....loggers import GUI_LOG_NAME
-from .....Methods.Slot.Slot import SlotCheckError
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.machine.lam_slot_mag_ns import LamSlotMagNS
+from pyleecan.slot.slot import Slot
+from pyleecan.slot.slot_m10 import SlotM10
+from pyleecan.gui.tools.log_error import log_error
+from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot12.pm_slot12 import PMSlot12
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot13.pm_slot13 import PMSlot13
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot14.pm_slot14 import PMSlot14
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot15.pm_slot15 import PMSlot15
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot16.pm_slot16 import PMSlot16
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17 import PMSlot17
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.pm_slot18 import PMSlot18
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSlot19
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.ui_sm_slot import Ui_SMSlot
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag.w_slot_mag import WSlotMag
+from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan._core.errors import SlotCheckError
 
 # List to convert index of combobox to slot type
 WIDGET_LIST = [
@@ -131,7 +129,9 @@ class SMSlot(Ui_SMSlot, QWidget):
         """
         self.tab_slot.clear()  # remove previous tabs
         if isinstance(self.obj, LamSlotMag):  # one pole
-            tab = WSlotMag(lam=self.obj, material_dict=self.material_dict)
+            tab = WSlotMag(
+                lam=self.obj, material_dict=self.material_dict, machine=self.machine
+            )
             tab.saveNeeded.connect(self.emit_save)
             self.tab_slot.addTab(tab, "Pole")
         elif isinstance(self.obj, LamSlotMagNS):  # two poles
@@ -142,6 +142,7 @@ class SMSlot(Ui_SMSlot, QWidget):
             tab_north = WSlotMag(
                 lam=lam_north,
                 material_dict=self.material_dict,
+                machine=self.machine,
             )
             tab_north.typeSlotShanged.connect(self.update_slot_type)
             tab_north.saveNeeded.connect(self.emit_save)
@@ -153,6 +154,7 @@ class SMSlot(Ui_SMSlot, QWidget):
             tab_south = WSlotMag(
                 lam=lam_south,
                 material_dict=self.material_dict,
+                machine=self.machine,
             )
             tab_south.typeSlotShanged.connect(self.update_slot_type)
             tab_south.saveNeeded.connect(self.emit_save)
@@ -277,7 +279,11 @@ class SMSlot(Ui_SMSlot, QWidget):
             QMessageBox().critical(self, self.tr("Error"), self.test_err_msg)
         else:  # No error => Plot the lamination
             try:
-                self.obj.plot(is_show_fig=not self.is_test, is_add_arrow=True)
+                self.obj.plot(
+                    is_show_fig=not self.is_test,
+                    is_add_arrow=True,
+                    machine=self.machine,
+                )
                 set_plot_gui_icon()
             except Exception as e:
                 if self.is_stator:

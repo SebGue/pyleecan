@@ -1,60 +1,60 @@
 import pytest
-from pyleecan.Classes.SlotCirc import SlotCirc
-from pyleecan.Classes.SlotM10 import SlotM10
-from pyleecan.Classes.SlotM11 import SlotM11
-from pyleecan.Classes.SlotM12 import SlotM12
-from pyleecan.Classes.SlotM13 import SlotM13
-from pyleecan.Classes.SlotM14 import SlotM14
-from pyleecan.Classes.SlotM15 import SlotM15
-from pyleecan.Classes.SlotM16 import SlotM16
-from pyleecan.Classes.SlotM17 import SlotM17
-from pyleecan.Classes.SlotM18 import SlotM18
-from pyleecan.Classes.SlotM19 import SlotM19
+from pyleecan.slot.slot_circ import SlotCirc
+from pyleecan.slot.slot_m10 import SlotM10
+from pyleecan.slot.slot_m11 import SlotM11
+from pyleecan.slot.slot_m12 import SlotM12
+from pyleecan.slot.slot_m13 import SlotM13
+from pyleecan.slot.slot_m14 import SlotM14
+from pyleecan.slot.slot_m15 import SlotM15
+from pyleecan.slot.slot_m16 import SlotM16
+from pyleecan.slot.slot_m17 import SlotM17
+from pyleecan.slot.slot_m18 import SlotM18
+from pyleecan.slot.slot_m19 import SlotM19
 
-from pyleecan.Classes.SlotW10 import SlotW10
-from pyleecan.Classes.SlotW11 import SlotW11
-from pyleecan.Classes.SlotW11_2 import SlotW11_2
-from pyleecan.Classes.SlotW12 import SlotW12
-from pyleecan.Classes.SlotW13 import SlotW13
-from pyleecan.Classes.SlotW14 import SlotW14
-from pyleecan.Classes.SlotW15 import SlotW15
-from pyleecan.Classes.SlotW16 import SlotW16
-from pyleecan.Classes.SlotW21 import SlotW21
-from pyleecan.Classes.SlotW22 import SlotW22
-from pyleecan.Classes.SlotW23 import SlotW23
-from pyleecan.Classes.SlotW24 import SlotW24
-from pyleecan.Classes.SlotW25 import SlotW25
-from pyleecan.Classes.SlotW26 import SlotW26
-from pyleecan.Classes.SlotW27 import SlotW27
-from pyleecan.Classes.SlotW28 import SlotW28
-from pyleecan.Classes.SlotW29 import SlotW29
-from pyleecan.Classes.SlotW30 import SlotW30
-from pyleecan.Classes.SlotW60 import SlotW60
-from pyleecan.Classes.SlotW61 import SlotW61
-from pyleecan.Classes.SlotW62 import SlotW62
-from pyleecan.Classes.SlotW63 import SlotW63
-from pyleecan.Classes.SlotWLSRPM import SlotWLSRPM
+from pyleecan.slot.slot_w10 import SlotW10
+from pyleecan.slot.slot_w11 import SlotW11
+from pyleecan.slot.slot_w11_2 import SlotW11_2
+from pyleecan.slot.slot_w12 import SlotW12
+from pyleecan.slot.slot_w13 import SlotW13
+from pyleecan.slot.slot_w14 import SlotW14
+from pyleecan.slot.slot_w15 import SlotW15
+from pyleecan.slot.slot_w16 import SlotW16
+from pyleecan.slot.slot_w21 import SlotW21
+from pyleecan.slot.slot_w22 import SlotW22
+from pyleecan.slot.slot_w23 import SlotW23
+from pyleecan.slot.slot_w24 import SlotW24
+from pyleecan.slot.slot_w25 import SlotW25
+from pyleecan.slot.slot_w26 import SlotW26
+from pyleecan.slot.slot_w27 import SlotW27
+from pyleecan.slot.slot_w28 import SlotW28
+from pyleecan.slot.slot_w29 import SlotW29
+from pyleecan.slot.slot_w30 import SlotW30
+from pyleecan.slot.slot_w60 import SlotW60
+from pyleecan.slot.slot_w61 import SlotW61
+from pyleecan.slot.slot_w62 import SlotW62
+from pyleecan.slot.slot_w63 import SlotW63
+from pyleecan.slot.slot_w_lsrpm import SlotWLSRPM
 
-from pyleecan.Classes.HoleM50 import HoleM50
-from pyleecan.Classes.HoleM51 import HoleM51
-from pyleecan.Classes.HoleM52 import HoleM52
-from pyleecan.Classes.HoleM52R import HoleM52R
-from pyleecan.Classes.HoleM53 import HoleM53
-from pyleecan.Classes.HoleM54 import HoleM54
-from pyleecan.Classes.HoleM57 import HoleM57
-from pyleecan.Classes.HoleM58 import HoleM58
-from pyleecan.Classes.VentilationCirc import VentilationCirc
-from pyleecan.Classes.VentilationPolar import VentilationPolar
-from pyleecan.Classes.VentilationTrap import VentilationTrap
-from pyleecan.Classes.HoleMLSRPM import HoleMLSRPM
-from pyleecan.Classes.BoreFlower import BoreFlower
-from pyleecan.Classes.BoreSinePole import BoreSinePole
-from pyleecan.Classes.HoleM60 import HoleM60
-from pyleecan.Classes.HoleM61 import HoleM61
-from pyleecan.Classes.HoleM62 import HoleM62
-from pyleecan.Classes.HoleM63 import HoleM63
-from Tests import SCHEMATICS_PATH
-from Tests import SCHEMATICS_POINT_PATH
+from pyleecan.slot.hole_m50 import HoleM50
+from pyleecan.slot.hole_m51 import HoleM51
+from pyleecan.slot.hole_m52 import HoleM52
+from pyleecan.slot.hole_m52r import HoleM52R
+from pyleecan.slot.hole_m53 import HoleM53
+from pyleecan.slot.hole_m54 import HoleM54
+from pyleecan.slot.hole_m57 import HoleM57
+from pyleecan.slot.hole_m58 import HoleM58
+from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan.slot.ventilation_polar import VentilationPolar
+from pyleecan.slot.ventilation_trap import VentilationTrap
+from pyleecan.slot.hole_m_lsrpm import HoleMLSRPM
+from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.machine.bore_sine_pole import BoreSinePole
+from pyleecan.slot.hole_m60 import HoleM60
+from pyleecan.slot.hole_m61 import HoleM61
+from pyleecan.slot.hole_m62 import HoleM62
+from pyleecan.slot.hole_m63 import HoleM63
+from tests._test_paths import SCHEMATICS_PATH
+from tests._test_paths import SCHEMATICS_POINT_PATH
 from os.path import join, isdir, isfile
 from os import makedirs, remove
 
@@ -271,7 +271,7 @@ hole_test.append(
 plot_test.extend(hole_test)
 
 
-# python -m pytest ./Tests/Plot/Schematics/test_plot_schematics.py
+# python -m pytest ./tests/plot/schematics/test_plot_schematics.py
 class Test_plot_schematics(object):
     def test_BoreFlower(self):
         """Bore Flower schematics"""

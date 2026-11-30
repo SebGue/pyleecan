@@ -315,7 +315,7 @@ p, li { white-space: pre-wrap; }
   <customwidget>
    <class>FloatEdit</class>
    <extends>QLineEdit</extends>
-   <header>......GUI/Tools/FloatEdit.h</header>
+   <header>pyleecan.gui.tools.float_edit</header>
   </customwidget>
  </customwidgets>
  <tabstops>

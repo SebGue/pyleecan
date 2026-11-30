@@ -1,5 +1,42 @@
-    # -*- coding: utf-8 -*-
-    def check(self):
+# Experimental pydantic model generated from Generator/ClassesRef/Geometry/SurfLine.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from matplotlib.patches import Polygon
+from pydantic import Field
+
+from pyleecan.geometry.line import Line
+from pyleecan.geometry.surface import Surface
+from pyleecan.utils.geometry import comp_surface_num
+from pyleecan.utils.init_fig import init_fig
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+
+class SurfLine(Surface):
+    """SurfLine defined by list of lines that delimit it, label and point reference.
+
+    Attributes
+    ----------
+    line_list : [Line]
+        List of Lines
+        Default: []
+    """
+
+    line_list: list[Line] = Field(default_factory=list)
+    """List of Lines """
+
+    _package: ClassVar[str] = "Geometry"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Geometry.SurfLine.check
+    def check(self) -> None:
         """assert the Surface is correct
 
         Parameters
@@ -14,8 +51,9 @@
         if self.line_list != []:
             for line in self.line_list:
                 line.check()
-    # -*- coding: utf-8 -*-
-    def comp_length(self):
+
+    # Inlined from Methods.Geometry.SurfLine.comp_length
+    def comp_length(self) -> float:
         """Compute the length of the SurfLine object
 
         Parameters
@@ -37,10 +75,9 @@
             length += line.comp_length()
 
         return length
-    from numpy import array, sum, exp, angle, min as np_min, max as np_max, argmin
 
-
-    def comp_point_ref(self, is_set=False):
+    # Inlined from Methods.Geometry.SurfLine.comp_point_ref
+    def comp_point_ref(self, is_set: bool = False) -> complex:
         """Compute the point ref of the Surface
 
         Parameters
@@ -56,27 +93,25 @@
             the reference point of the surface
         """
 
-        middle_array = array([line.get_middle() for line in self.get_lines()])
-        point_ref = sum(middle_array) / middle_array.size
+        middle_array = np.array([line.get_middle() for line in self.get_lines()])
+        point_ref = np.sum(middle_array) / middle_array.size
 
         # Use another method if the point is not is the surface
         if not self.is_inside(Z=point_ref, if_online=False):
             middle_array_abs = abs(middle_array)
             # Find "min abs" middle
-            mid_id = argmin(middle_array_abs)
+            mid_id = np.argmin(middle_array_abs)
             Zmid = middle_array[mid_id]
-            H = np_max(middle_array_abs) - np_min(middle_array_abs)
+            H = np.max(middle_array_abs) - np.min(middle_array_abs)
 
-            point_ref = (abs(Zmid) + H / 100) * exp(1j * angle(Zmid))
+            point_ref = (abs(Zmid) + H / 100) * np.exp(1j * np.angle(Zmid))
 
         if is_set:
             self.point_ref = point_ref
         return point_ref
-    # -*- coding: utf-8 -*-
-    from ....Functions.Geometry.comp_surface_num import comp_surface_num
 
-
-    def comp_surface(self, Ndisc=200):
+    # Inlined from Methods.Geometry.SurfLine.comp_surface
+    def comp_surface(self, Ndisc: int = 200) -> float:
         """Compute the SurfLine surface
 
         Parameters
@@ -97,8 +132,9 @@
         point_list = self.discretize(Ndisc)
 
         return comp_surface_num(point_list)
-    # -*-- coding: utf-8 -*
-    def discretize(self, Npoint=-1):
+
+    # Inlined from Methods.Geometry.SurfLine.discretize
+    def discretize(self, Npoint: int = -1) -> list:
         """Returns the discretize version of the SurfLine
 
         Parameters
@@ -122,7 +158,7 @@
         else:
             closed = False
 
-        point_list = list()
+        point_list = []
         for line in lines:
             if Npoint == -1:
                 point_list.extend(line.discretize())
@@ -134,8 +170,9 @@
                 if closed:  # if the SurfLine is closed
                     point_list.pop()
         return point_list
-    # -*- coding: utf-8 -*-
-    def get_lines(self):
+
+    # Inlined from Methods.Geometry.SurfLine.get_lines
+    def get_lines(self) -> list:
         """The list returned contains all the Line of the SurfLine
 
         Parameters
@@ -153,25 +190,16 @@
         # Check if the surface is correct
         self.check()
         return self.line_list
-    # -*- coding: utf-8 -*-
-    from matplotlib.patches import Polygon
 
-    from ....definitions import config_dict
-
-    PATCH_COLOR = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR"]
-    PATCH_EDGE = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE"]
-    PATCH_COLOR_ALPHA = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR_ALPHA"]
-    PATCH_EDGE_ALPHA = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE_ALPHA"]
-
-
+    # Inlined from Methods.Geometry.SurfLine.get_patches
     def get_patches(
         self,
-        color=PATCH_COLOR,
-        edgecolor=None,
-        is_edge_only=False,
-        linestyle=None,
-        hatch=None,
-    ):
+        color=None,
+        edgecolor: str | None = None,
+        is_edge_only: bool = False,
+        linestyle: str | None = None,
+        hatch: str | None = None,
+    ) -> list[Polygon]:
         """Returns the PolarArc Patch to be display in matplotlib
 
         Parameters
@@ -197,12 +225,10 @@
         """
 
         # Set default color
-        if edgecolor is None and not is_edge_only:
-            edgecolor = PATCH_EDGE
-        elif edgecolor is None and is_edge_only:
-            edgecolor = PATCH_EDGE_ALPHA
+        if edgecolor is None:
+            edgecolor = self.PATCH_EDGE_ALPHA if is_edge_only else self.PATCH_EDGE
         if is_edge_only:
-            color = PATCH_COLOR_ALPHA
+            color = self.PATCH_COLOR_ALPHA
         if "--" in edgecolor:
             edgecolor = edgecolor.replace("-", "")
             linestyle = "--"
@@ -212,17 +238,17 @@
         line_list = self.get_lines()
 
         if len(line_list) == 0:
-            return Polygon([], facecolor=color, edgecolor=edgecolor, hatch=hatch)
+            return []  # Nothing to draw (an empty Polygon raises ValueError)
 
-        Z_list = list()
+        Z_list = []
         # For each Line discretize
         for line in line_list:
             Z_list += list(line.discretize())
 
         # abscissa coordinate
-        Zr_list = list()
+        Zr_list = []
         # ordinate coordinate
-        Zi_list = list()
+        Zi_list = []
 
         for ii in range(len(Z_list)):
             Zr_list.append(Z_list[ii].real)
@@ -237,12 +263,20 @@
                 hatch=hatch,
             )
         ]
-    from numpy import real, imag
 
-    from ....Functions.init_fig import init_fig
+    get_patches.__defaults__ = (
+        get_patches.__defaults__[:0]
+        + (Surface.PATCH_COLOR,)
+        + get_patches.__defaults__[1:]
+    )
 
-
-    def plot_lines(self, fig=None, ax=None, is_show_fig=True):
+    # Inlined from Methods.Geometry.SurfLine.plot_lines
+    def plot_lines(
+        self,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        is_show_fig: bool = True,
+    ) -> tuple[Figure, Axes]:
         """Plot the SurfLine-Contour in a matplotlib fig
         (For plotting unclosed contour, for Polygon use plot method from Surface object)
 
@@ -278,10 +312,9 @@
         if is_show_fig:
             fig.show()
         return fig, ax
-    from numpy import exp
 
-
-    def rotate(self, angle):
+    # Inlined from Methods.Geometry.SurfLine.rotate
+    def rotate(self, angle: float) -> None:
         """Rotate the surface
 
         Parameters
@@ -304,8 +337,10 @@
         for line in self.line_list:
             line.rotate(angle)
         if self.point_ref is not None:
-            self.point_ref = self.point_ref * exp(1j * angle)
-    def scale(self, scale_factor):
+            self.point_ref = self.point_ref * np.exp(1j * angle)
+
+    # Inlined from Methods.Geometry.SurfLine.scale
+    def scale(self, scale_factor: float) -> None:
         """Scale the coordinates of the lines
 
         Parameters
@@ -323,7 +358,9 @@
         for line in self.line_list:
             line.scale(scale_factor)
         self.point_ref = self.point_ref * scale_factor
-    def translate(self, Zt):
+
+    # Inlined from Methods.Geometry.SurfLine.translate
+    def translate(self, Zt: complex) -> None:
         """Translate the surface
 
         Parameters

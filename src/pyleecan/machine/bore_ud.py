@@ -1,4 +1,47 @@
-    def comp_periodicity_spatial(self):
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/BoreUD.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+from pydantic import Field
+
+from pyleecan.geometry.line import Line
+from pyleecan.machine.bore import Bore
+
+if TYPE_CHECKING:
+    from pyleecan.machine.lamination import Lamination
+
+
+class BoreUD(Bore):
+    """User Defined Bore shape
+
+    Attributes
+    ----------
+    line_list : [Line] or None
+        List of line to draw the full bore
+        Default: []
+    sym : int
+        Symmetry factor (1= full machine, 2= half of the machine...)
+        Default: 1; Minimum: 1
+    name : str
+        Name of the bore (for save)
+        Default: ""
+    """
+
+    line_list: list[Line] = Field(default_factory=list)
+    """List of line to draw the full bore"""
+    sym: int = Field(default=1, ge=1)
+    """Symmetry factor (1= full machine, 2= half of the machine...)"""
+    name: str = ""
+    """Name of the bore (for save)"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.BoreUD.comp_periodicity_spatial
+    def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the Bore
 
         Parameters
@@ -15,19 +58,17 @@
         """
 
         return self.sym, False
-    from ....Functions.Geometry.comp_flower_arc import comp_flower_arc
-    from ....Classes.Arc1 import Arc1
-    from ....Methods import ParentMissingError
-    from numpy import pi, exp
 
-
-    def get_bore_line(self, label=None):
+    # Inlined from Methods.Machine.BoreUD.get_bore_line
+    def get_bore_line(self, label=None, lam: Lamination | None = None) -> list:
         """Return the bore line description
 
         Parameters
         ----------
         self : BoreUD
             A BoreUD object
+        lam : Lamination, optional
+            Lamination holding the bore (default: the parent)
 
         Returns
         -------

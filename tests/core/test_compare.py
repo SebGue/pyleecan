@@ -2,16 +2,16 @@ from numpy import ones, pi, array, linspace, zeros
 from os.path import join
 import pytest
 
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.Classes.WindingUD import WindingUD
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.PostPlot import PostPlot
-from pyleecan.Classes.PostFunction import PostFunction
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Functions.load import load
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.machine.winding_ud import WindingUD
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.post.post_plot import PostPlot
+from pyleecan.post.post_function import PostFunction
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
@@ -22,7 +22,7 @@ from pyleecan.definitions import DATA_DIR
 def test_compare():
     """Test the compare method"""
     # Create reference object
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(name="test_compare", machine=Toyota_Prius)
 
     # Initialization of the simulation starting point
@@ -97,7 +97,7 @@ def test_compare():
 def test_compare_ignore():
     """Test the compare method ignore_list parameter"""
     # Create reference object
-    Mat1 = load(join(DATA_DIR, "Material", "M400-50A.json"))
+    Mat1 = load(join(DATA_DIR, "material", "M400-50A.json"))
     Mat2 = Mat1.copy()
     Mat2.name = "test"
     Mat2.path = "different/path"

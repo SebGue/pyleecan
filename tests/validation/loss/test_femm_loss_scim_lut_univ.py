@@ -3,21 +3,21 @@ from os.path import join
 import numpy as np
 import pytest
 
-from pyleecan.Classes.EEC_SCIM import EEC_SCIM
-from pyleecan.Classes.Electrical import Electrical
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.InputVoltage import InputVoltage
-from pyleecan.Classes.Loss import Loss
-from pyleecan.Classes.LossModelJoule import LossModelJoule
-from pyleecan.Classes.LossModelProximity import LossModelProximity
-from pyleecan.Classes.LossModelSteinmetz import LossModelSteinmetz
-from pyleecan.Classes.LUTslip import LUTslip
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPslip import OPslip
-from pyleecan.Classes.Simu1 import Simu1
+from pyleecan.electrical.eec_scim import EEC_SCIM
+from pyleecan.electrical.electrical import Electrical
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.input_voltage import InputVoltage
+from pyleecan.loss.loss import Loss
+from pyleecan.loss.loss_model_joule import LossModelJoule
+from pyleecan.loss.loss_model_proximity import LossModelProximity
+from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
+from pyleecan.output.lut_slip import LUTslip
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_slip import OPslip
+from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
 
 is_show_fig = True
 
@@ -33,7 +33,7 @@ is_show_fig = True
 def test_FEMM_loss_SCIM():
     """Test to calculate losses in Toyota_Prius using Loss model based on motoranalysis validation"""
 
-    machine = load(join(DATA_DIR, "Machine", "SCIM_5kw_Zaheer.json"))
+    machine = load(join(DATA_DIR, "machine", "SCIM_5kw_Zaheer.json"))
 
     simu = Simu1(name="test_FEMM_Loss_SCIM_5kw_Zaheer", machine=machine)
 
@@ -69,7 +69,7 @@ def test_FEMM_loss_SCIM():
 
     out = simu.run()
 
-    print(out.loss.get_power_dict())
+    print(out.loss.get_power_dict(output=out))
 
     # def calc_loss(coeff, B):
     #     f=80
@@ -113,14 +113,14 @@ def test_FEMM_loss_SCIM():
         #             group_names = group_names
         #         )
 
-        out.loss.plot_losses()
+        out.loss.plot_losses(output=out)
 
         # Plot the flux
         out.mag.B.plot_2D_Data("angle", **dict_2D)
         # Plot the torque
         out.mag.Tem.plot_2D_Data("time", **dict_2D)
         # Plot the current
-        out.elec.get_Is().plot_2D_Data("time", "phase[]", **dict_2D)
+        out.elec.get_Is(output=out).plot_2D_Data("time", "phase[]", **dict_2D)
 
     # out.loss.meshsol_list[0].plot_contour(
     #     "freqs=sum",
@@ -158,7 +158,7 @@ def test_FEMM_loss_SCIM():
 def test_FEMM_loss_SCIM_with_param():
     """Test to calculate losses in Toyota_Prius using Loss model based on motoranalysis validation"""
 
-    machine = load(join(DATA_DIR, "Machine", "SCIM_5kw_Zaheer.json"))
+    machine = load(join(DATA_DIR, "machine", "SCIM_5kw_Zaheer.json"))
     machine.rotor.skew = None
 
     simu = Simu1(name="test_FEMM_Loss_SCIM_5kW", machine=machine)
@@ -302,7 +302,7 @@ def test_FEMM_loss_SCIM_with_param():
 
     out = simu.run()
 
-    print(out.loss.get_power_dict())
+    print(out.loss.get_power_dict(output=out))
 
     # def calc_loss(coeff, B):
     #     f=80
@@ -346,14 +346,14 @@ def test_FEMM_loss_SCIM_with_param():
         #             group_names = group_names
         #         )
 
-        out.loss.plot_losses()
+        out.loss.plot_losses(output=out)
 
         # Plot the flux
         out.mag.B.plot_2D_Data("angle", **dict_2D)
         # Plot the torque
         out.mag.Tem.plot_2D_Data("time", **dict_2D)
         # Plot the current
-        out.elec.get_Is().plot_2D_Data("time", "phase[]", **dict_2D)
+        out.elec.get_Is(output=out).plot_2D_Data("time", "phase[]", **dict_2D)
 
     # out.loss.meshsol_list[0].plot_contour(
     #     "freqs=sum",

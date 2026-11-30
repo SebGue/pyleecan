@@ -1,8 +1,26 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Mesh/Interpolation/RefSegmentP1.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    import numpy as np
+from __future__ import annotations
+
+from typing import ClassVar, Optional, Tuple
+
+import numpy as np
+
+from pyleecan.mesh.ref_element import RefElement
 
 
+class RefSegmentP1(RefElement):
+    """Store segment elements for 2D mesh
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "Mesh"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Mesh.RefSegmentP1.get_normal
     def get_normal(self, element_coordinate: np.ndarray) -> np.ndarray:
         """Return the normal vector.
 
@@ -24,11 +42,8 @@
         n = n / np.linalg.norm(n)
 
         return n
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.RefSegmentP1.get_real_point
     def get_real_point(
         self, element_coordinate: np.ndarray, ref_pt: np.ndarray, nb_ref_pt: int = 1
     ) -> np.ndarray:
@@ -67,11 +82,8 @@
             )
 
         return real_points
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.RefSegmentP1.get_ref_point
     def get_ref_point(
         self, element_coordinate: np.ndarray, point: np.ndarray
     ) -> np.ndarray:
@@ -117,11 +129,8 @@
         point_in_ref_elem[0] -= 1  # (-1,0) -- (1,0)
 
         return point_in_ref_elem
-    # -*- coding: utf-8 -*-
 
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.RefSegmentP1.grad_shape_function
     def grad_shape_function(self, points: np.ndarray):
         """Return the values of linear shape functions in reference triangle for a given point"""
 
@@ -132,13 +141,8 @@
             values[0, 1] = 1 / 2
 
         return values
-    # -*- coding: utf-8 -*-
 
-    from typing import Optional, Tuple
-
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.RefSegmentP1.is_inside
     def is_inside(
         self,
         element_coordinate: np.ndarray,
@@ -189,13 +193,8 @@
 
         # TODO return the distance to the element from a different method
         return is_inside, a, b
-    # -*- coding: utf-8 -*-
 
-    from typing import Tuple
-
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.RefSegmentP1.jacobian
     def jacobian(
         self, point: np.ndarray, element_coordinate: np.ndarray
     ) -> Tuple[np.ndarray, float]:
@@ -227,13 +226,8 @@
         )
 
         return jacob, det_jacob
-    # -*- coding: utf-8 -*-
 
-    from typing import Tuple
-
-    import numpy as np
-
-
+    # Inlined from Methods.Mesh.RefSegmentP1.shape_function
     def shape_function(self, points: np.ndarray) -> Tuple[np.ndarray, int]:
         """Return the values of linear shape functions in reference 2 node segment for a given point
 

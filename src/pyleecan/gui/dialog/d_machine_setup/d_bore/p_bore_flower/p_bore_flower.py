@@ -1,16 +1,12 @@
-# -*- coding: utf-8 -*-
-
 import PySide6.QtCore
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QWidget
 
-from ......Classes.BoreFlower import BoreFlower
-from ......GUI import gui_option
-from ......GUI.Dialog.DMachineSetup.DBore.PBoreFlower.Gen_PBoreFlower import (
-    Gen_PBoreFlower,
-)
+from pyleecan.machine.bore_flower import BoreFlower
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.gen_p_bore_flower import Gen_PBoreFlower
 
 translate = PySide6.QtCore.QCoreApplication.translate
 
@@ -114,6 +110,6 @@ class PBoreFlower(Gen_PBoreFlower, QWidget):
         # Check that everything is set right
         # Constraints
         try:
-            lam.bore.get_bore_line()
+            lam.bore.get_bore_line(lam=lam)
         except Exception as error:
             return str(error)

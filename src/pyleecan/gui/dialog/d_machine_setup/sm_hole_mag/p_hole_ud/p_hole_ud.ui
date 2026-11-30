@@ -158,19 +158,19 @@
   <customwidget>
    <class>WPathSelectorV</class>
    <extends>QWidget</extends>
-   <header>......GUI.Tools.WPathSelector.WPathSelectorV</header>
+   <header>pyleecan.gui.tools.w_path_selector.w_path_selector_v</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>MPLCanvas</class>
    <extends>QWidget</extends>
-   <header>......GUI.Tools.MPLCanvas</header>
+   <header>pyleecan.gui.tools.mpl_canvas</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>WMatSelect</class>
    <extends>QWidget</extends>
-   <header>......GUI.Dialog.DMatLib.WMatSelect.WMatSelect.h</header>
+   <header>pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

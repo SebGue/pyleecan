@@ -5,17 +5,17 @@ import pytest
 from numpy import array, linspace, pi, sqrt, zeros
 from numpy.testing import assert_almost_equal
 
-from pyleecan.Classes.EEC_PMSM import EEC_PMSM
-from pyleecan.Classes.Electrical import Electrical
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.VarLoadCurrent import VarLoadCurrent
+from pyleecan.electrical.eec_pmsm import EEC_PMSM
+from pyleecan.electrical.electrical import Electrical
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
-from pyleecan.Functions.SciDataTool.Plot.plot_2D import plot_2D
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
+from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
 
 is_show_fig = False
 
@@ -29,7 +29,7 @@ is_show_fig = False
 def test_EEC_PMSM(nb_worker=int(0.5 * cpu_count())):
     """Validation of the PMSM Electrical Equivalent Circuit by comparing torque with MagFEMM"""
 
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(name="test_EEC_PMSM", machine=Toyota_Prius)
 
     # Definition of the input
@@ -59,7 +59,7 @@ def test_EEC_PMSM(nb_worker=int(0.5 * cpu_count())):
 
     # Plot 3-phase current function of time
     if is_show_fig:
-        out.elec.get_Is().plot_2D_Data(
+        out.elec.get_Is(output=out).plot_2D_Data(
             "time",
             "phase[]",
             # save_path=join(save_path, "EEC_FEMM_IPMSM_currents.png"),
@@ -81,7 +81,7 @@ def test_EEC_PMSM_sync_rel(nb_worker=int(0.5 * cpu_count())):
     Compute Torque from EEC results and compare with Yang et al, 2013
     """
 
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(name="test_EEC_PMSM_sync_rel", machine=Toyota_Prius)
 
     # Definition of the input

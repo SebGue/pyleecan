@@ -1,29 +1,29 @@
 import pytest
 from os.path import join
 from numpy import pi
-from pyleecan.Classes.OPdq import OPdq
+from pyleecan.simulation.op_dq import OPdq
 import matplotlib.pyplot as plt
 
-from pyleecan.Classes.MachineDFIM import MachineDFIM
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.Winding import Winding
-from pyleecan.Classes.SlotW11 import SlotW11
-from pyleecan.Classes.SlotW14 import SlotW14
-from pyleecan.Classes.SlotW21 import SlotW21
-from pyleecan.Classes.SlotW22 import SlotW22
-from pyleecan.Classes.SlotW23 import SlotW23
-from pyleecan.Classes.SlotW25 import SlotW25
-from pyleecan.Classes.SlotW29 import SlotW29
-from pyleecan.Classes.CondType11 import CondType11
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
+from pyleecan.machine.machine_dfim import MachineDFIM
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.winding import Winding
+from pyleecan.slot.slot_w11 import SlotW11
+from pyleecan.slot.slot_w14 import SlotW14
+from pyleecan.slot.slot_w21 import SlotW21
+from pyleecan.slot.slot_w22 import SlotW22
+from pyleecan.slot.slot_w23 import SlotW23
+from pyleecan.slot.slot_w25 import SlotW25
+from pyleecan.slot.slot_w29 import SlotW29
+from pyleecan.machine.cond_type11 import CondType11
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
 
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
-M400_50A = load(join(DATA_DIR, "Material", "M400-50A.json"))
-Copper1 = load(join(DATA_DIR, "Material", "Copper1.json"))
+M400_50A = load(join(DATA_DIR, "material", "M400-50A.json"))
+Copper1 = load(join(DATA_DIR, "material", "Copper1.json"))
 
 machine = MachineDFIM(shaft=None, frame=None)
 machine.stator = LamSlotWind(

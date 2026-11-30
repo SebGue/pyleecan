@@ -1,10 +1,10 @@
 import pytest
 from numpy import pi
 
-from pyleecan.Classes.RuleComplex import RuleComplex
-from pyleecan.Classes.MachineIPMSM import MachineIPMSM
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.Classes.HoleM61 import HoleM61
+from pyleecan.converter.rule_complex import RuleComplex
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.slot.hole_m61 import HoleM61
 
 HoleM61_test = list()
 

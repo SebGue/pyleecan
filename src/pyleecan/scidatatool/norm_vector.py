@@ -1,9 +1,40 @@
-    from ....Functions.SciDataTool import NormError
+# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/Norm_vector.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+
+from pyleecan._core.errors import NormError
+from pyleecan._core.pyleecan_model import NDArray
+from pyleecan.scidatatool.normalization import Normalization
+
+if TYPE_CHECKING:
+    pass
 
 
+class NormVector(Normalization):
+    """Normalization by a given vector
+
+    Attributes
+    ----------
+    vector : ndarray or None
+        vector to replace axis values
+        Default: None
+    """
+
+    vector: NDArray | None = None
+    """vector to replace axis values"""
+
+    _package: ClassVar[str] = "SciDataTool"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.SciDataTool.Norm_vector.normalize
     def normalize(
         self,
-        values,
+        values: np.ndarray,
     ):
         """Normalizes axis values
         Parameters

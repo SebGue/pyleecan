@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to DTableData.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -55,7 +53,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from pyleecan.GUI.Resources import pyleecan_rc
+from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_DTableData(object):

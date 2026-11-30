@@ -1,5 +1,5 @@
-from pyleecan.Classes.Segment import Segment
-from pyleecan.Classes.SurfLine import SurfLine
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surf_line import SurfLine
 import pytest
 
 line_list = list()

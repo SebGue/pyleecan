@@ -3,26 +3,26 @@ from os import makedirs
 from multiprocessing import cpu_count
 import matplotlib.pyplot as plt
 import pytest
-from Tests import save_validation_path as save_path
+from tests._test_paths import save_validation_path as save_path
 
 from numpy import exp, sqrt, pi, max as np_max
 from numpy.testing import assert_array_almost_equal
 
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.LamHoleNS import LamHoleNS
-from pyleecan.Classes.NotchEvenDist import NotchEvenDist
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.ForceMT import ForceMT
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.machine.lam_hole_ns import LamHoleNS
+from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.force.force_mt import ForceMT
 
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
 
 from pyleecan.definitions import DATA_DIR
 
 
-# python -m pytest ./Tests/Validation/Magnetics/test_FEMM_LamHoleNS.py
+# python -m pytest ./tests/validation/magnetics/test_femm_lam_hole_ns.py
 @pytest.mark.long_5s
 @pytest.mark.long_1m
 @pytest.mark.MagFEMM
@@ -34,7 +34,7 @@ def test_FEMM_LamHoleNS():
     res_path = join(save_path, "LamHoleNS")
     if not isdir(res_path):
         makedirs(res_path)
-    TP = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    TP = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     TP.name = "Toyota_Prius_HoleNS_FEMM"
     TPNS = TP.copy()
     # Change rotor type to have different North/South Pole
@@ -66,7 +66,7 @@ def test_FEMM_LamHoleNS():
     fig.savefig(join(res_path, "machine_full.png"))
     fig.savefig(join(res_path, "machine_full.svg"), format="svg")
 
-    fig, ax = TPNS.rotor.plot(is_add_arrow=True, is_clean_plot=True, is_show_fig=False)
+    fig, ax = TPNS.rotor.plot(is_add_arrow=True, is_clean_plot=True, is_show_fig=False, machine=TPNS)
     fig.savefig(join(res_path, "rotor.png"))
     fig.savefig(join(res_path, "rotor.svg"), format="svg")
 

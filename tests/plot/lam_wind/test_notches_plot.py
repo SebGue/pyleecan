@@ -5,22 +5,22 @@ import pytest
 import matplotlib.pyplot as plt
 from numpy import array, pi, zeros
 
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.MachineDFIM import MachineDFIM
-from pyleecan.Classes.Shaft import Shaft
-from pyleecan.Classes.SlotM10 import SlotM10
-from pyleecan.Classes.WindingUD import WindingUD
-from pyleecan.Classes.SlotW10 import SlotW10
-from pyleecan.Classes.NotchEvenDist import NotchEvenDist
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_dfim import MachineDFIM
+from pyleecan.machine.shaft import Shaft
+from pyleecan.slot.slot_m10 import SlotM10
+from pyleecan.machine.winding_ud import WindingUD
+from pyleecan.slot.slot_w10 import SlotW10
+from pyleecan.machine.notch_even_dist import NotchEvenDist
 
-from Tests import save_plot_path as save_path
-from Tests.Plot.LamWind import wind_mat
-from pyleecan.Functions.load import load
+from tests._test_paths import save_plot_path as save_path
+from tests.plot.lam_wind import wind_mat
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
 def test_LamHole_notch():
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     slot_r = SlotW10(Zs=8, W0=5e-3, W1=5e-3, W2=5e-3, H0=0, H1=0, H2=2.5e-3)
     notch = NotchEvenDist(notch_shape=slot_r, alpha=pi / 8)
     Toyota_Prius.rotor.notch = [notch]
@@ -32,7 +32,7 @@ def test_LamHole_notch():
 
 
 def test_LamHole_2_notch(is_show_fig=False):
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     slot1 = SlotM10(H0=0.005, H1=0, W0=0.004, W1=0, Zs=12)
     # alpha=2*pi/Zs == alpha=0
     notch1 = NotchEvenDist(alpha=2 * pi / 12, notch_shape=slot1)
@@ -45,15 +45,19 @@ def test_LamHole_2_notch(is_show_fig=False):
     Toyota_Prius.stator.plot(
         is_show_fig=is_show_fig,
         save_path=join(save_path, "Toyota_2_notch.png"),
+        machine=Toyota_Prius,
     )
     Toyota_Prius.stator.plot(
         sym=4,
         is_show_fig=is_show_fig,
         save_path=join(save_path, "Toyota_2_notch_sym.png"),
+        machine=Toyota_Prius,
     )
 
     # Check surfaces
-    S1 = Toyota_Prius.stator.build_geometry(sym=4)[0].comp_surface()
+    S1 = Toyota_Prius.stator.build_geometry(sym=4, machine=Toyota_Prius)[
+        0
+    ].comp_surface()
     S2 = Toyota_Prius.stator.comp_surfaces()["Slam"] / 4
     assert S1 == pytest.approx(S2, rel=1e-4)
 
@@ -136,13 +140,19 @@ def test_Lam_evenly_dist():
     )
 
     test_obj.stator.plot(
-        sym=2, is_show_fig=False, save_path=join(save_path, "test_Lam_notch_sym_2.png")
+        sym=2,
+        is_show_fig=False,
+        save_path=join(save_path, "test_Lam_notch_sym_2.png"),
+        machine=test_obj,
     )
 
     test_obj.rotor.notch[0].alpha = 0.5 * pi / 6
     test_obj.rotor.notch[1].alpha = 0.5 * pi / 6
     test_obj.rotor.plot(
-        sym=2, is_show_fig=False, save_path=join(save_path, "test_Lam_notch_sym_3.png")
+        sym=2,
+        is_show_fig=False,
+        save_path=join(save_path, "test_Lam_notch_sym_3.png"),
+        machine=test_obj,
     )
 
 

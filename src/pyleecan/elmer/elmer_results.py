@@ -1,7 +1,56 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Elmer/ElmerResults.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+import os
+from typing import Any, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.logger_context import get_logger
+from pyleecan.elmer.elmer import Elmer
 
 
-    def get_data(self):
+class ElmerResults(Elmer):
+    """Class to get 'SaveScalars' and 'SaveLine' data
+
+    Attributes
+    ----------
+    data : dict or None
+        Dict with simulation results
+        Default: {}
+    file : str
+        Filename of the results data file
+        Default: ""
+    usecols : list
+        List integers (starting with 1) of columns to load. If usecols is not set all columns are loaded.
+        Default: []
+    columns : list
+        List of columns data names
+        Default: []
+    is_scalars : bool
+        Determin if data are 'SaveScalars' data, else 'SaveLine' data are assumed
+        Default: False
+    """
+
+    data: dict[str, Any] = Field(default_factory=dict)
+    """Dict with simulation results"""
+    file: str = ""
+    """Filename of the results data file"""
+    usecols: list[Any] = Field(default_factory=list)
+    """List integers (starting with 1) of columns to load. If usecols is not set all columns are loaded."""
+    columns: list[Any] = Field(default_factory=list)
+    """List of columns data names"""
+    is_scalars: bool = False
+    """Determin if data are 'SaveScalars' data, else 'SaveLine' data are assumed"""
+
+    _package: ClassVar[str] = "Elmer"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Elmer.ElmerResults.get_data
+    def get_data(self) -> None:
         """Method to return the Elmer simulation results
 
         Parameters
@@ -19,11 +68,7 @@
         if not self.data:
             self.load_data()
 
-        # output data as SciDataTool data
-        # TODO
-    # -*- coding: utf-8 -*-
-
-
+    # Inlined from Methods.Elmer.ElmerResults.load_columns
     def load_columns(self):
         """Method to load the names of the columns data of the Elmer simulation results
 
@@ -34,13 +79,9 @@
 
         """
         pass
-    # -*- coding: utf-8 -*-
-    from os.path import exists
-    from numpy import loadtxt
-    from ....Methods.Elmer.ElmerResults import ElmerResultsError
 
-
-    def load_data(self):
+    # Inlined from Methods.Elmer.ElmerResults.load_data
+    def load_data(self) -> bool:
         """Method to load the Elmer simulation results (as an alternative for direct input)
 
         Parameters
@@ -50,25 +91,25 @@
 
         Returns
         -------
-        data : list
-            list of data
+        success : bool
+            True if the data are loaded (False: no file or no data)
 
         """
         # TODO allow relative path
         filename = self.file
 
         # some first checks
-        logger = self.get_logger()
+        logger = get_logger(self)
         if filename is None:
             logger.warning("Filename (self.file) not defined.")
             return False
-        if not exists(filename):
+        if not os.path.exists(filename):
             logger.warning(f"Filename '{filename}' not found.")
             return False
 
         # load raw data
         usecols = self.usecols if self.usecols else None
-        data = loadtxt(filename, unpack=False, usecols=usecols)
+        data = np.loadtxt(filename, unpack=False, usecols=usecols)
         data_size = data.shape[1]
 
         # check if columns names are avialable and get names in case

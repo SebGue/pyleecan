@@ -1,4 +1,64 @@
-    def get_machine_from_parent(self):
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/OP.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import OPMatrixException
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.parents import ancestor_with
+
+if TYPE_CHECKING:
+    from pyleecan.machine.machine import Machine
+
+
+class OP(LegacyModel):
+    """Define the Operating Point of the simulation
+
+    Attributes
+    ----------
+    N0 : float or None
+        Rotor speed
+        Unit: rpm; Default: None
+    felec : float or None
+        Electrical Frequency
+        Unit: Hz; Default: None
+    Tem_av_ref : float or None
+        Output average electromagnetic torque
+        Unit: N.m; Default: None
+    Pem_av_ref : float or None
+        Output average Electromagnetic Power
+        Unit: W; Default: None
+    Pem_av_in : float or None
+        Input average power (e.g. for generator mode)
+        Unit: W; Default: None
+    efficiency : float or None
+        Efficiency
+        Default: None
+    """
+
+    N0: float | None = Field(default=None, json_schema_extra={"unit": "rpm"})
+    """Rotor speed"""
+    felec: float | None = Field(default=None, json_schema_extra={"unit": "Hz"})
+    """Electrical Frequency"""
+    Tem_av_ref: float | None = Field(default=None, json_schema_extra={"unit": "N.m"})
+    """Output average electromagnetic torque"""
+    Pem_av_ref: float | None = Field(default=None, json_schema_extra={"unit": "W"})
+    """Output average Electromagnetic Power"""
+    Pem_av_in: float | None = Field(default=None, json_schema_extra={"unit": "W"})
+    """Input average power (e.g. for generator mode)"""
+    efficiency: float | None = None
+    """Efficiency"""
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.OP.get_machine_from_parent
+    def get_machine_from_parent(self) -> Machine | None:
         """Search in the parent to find the machine
 
         Parameters
@@ -12,26 +72,18 @@
             Machine from the parent (or None)
         """
 
-        parent = self.parent
-        while parent is not None and not hasattr(parent, "machine"):
-            parent = parent.parent
+        # The closest container having the machine (a simulation), else the
+        # closest one having a simulation (an output)
+        holder = ancestor_with(self, "machine")
+        if holder is not None:
+            return holder.machine
+        holder = ancestor_with(self, "simu")
+        if holder is not None:
+            return holder.simu.machine
+        return None
 
-        if parent is not None:
-            return parent.machine
-        else:
-            # Try to import machine from simu object
-            parent = self.parent
-            while parent is not None and not hasattr(parent, "simu"):
-                parent = parent.parent
-            if parent is not None:
-                return parent.simu.machine
-            else:
-                return None
-    from numpy import zeros, angle
-    from ..OPMatrix import OPMatrixException
-
-
-    def get_OP_array(self, *arg_list):
+    # Inlined from Methods.Simulation.OP.get_OP_array
+    def get_OP_array(self, *arg_list) -> np.ndarray:
         """get the OP_matrix by identifying the columns
         Ex: get_OP_array("N0", "Iq", "Iq", "Tem")
         get_OP_array(OP_matrix) calls get_OP_array("N0", "Id", "Iq", "Tem", "Pem")
@@ -52,9 +104,7 @@
         # Extract arg_list it the function called from another script with *arg_list
         if len(arg_list) == 1 and type(arg_list[0]) == tuple:
             arg_list = arg_list[0]
-
-        # Init OP_matrix
-        OP_matrix = zeros((1, len(arg_list)))
+        arg_list = list(arg_list)
 
         # Setup default argument (N0, Id, Iq, Tem, Pem)
         Idq_dict = self.get_Id_Iq()
@@ -69,6 +119,9 @@
                 arg_list.append("Tem")
             if self.Pem_av_ref is not None:
                 arg_list.append("Pem")
+
+        # Init OP_matrix
+        OP_matrix = np.zeros((1, len(arg_list)))
 
         # Set column by column according to arg_list
         I0_dict = self.get_I0_Phi0()

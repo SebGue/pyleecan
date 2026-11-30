@@ -1,4 +1,57 @@
-    def get_index_open_circuit(self):
+# Experimental pydantic model generated from Generator/ClassesRef/Output/LUTdq.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
+from warnings import warn
+
+import numpy as np
+import scipy.interpolate as scp_int
+from pydantic import Field
+
+from pyleecan._core.errors import FieldMissingError
+from pyleecan._core.pyleecan_model import NDArray
+from pyleecan.electrical.eec_pmsm import EEC_PMSM
+from pyleecan.electrical.electrical import Electrical
+from pyleecan.output.lut import LUT
+from pyleecan.scidatatool.data_nd import DataND
+from pyleecan.scidatatool.utils.plot.plot_3d import plot_3D
+
+if TYPE_CHECKING:
+    from typing import Any
+
+    from pyleecan.machine.machine import Machine
+    from pyleecan.scidatatool.data_nd import DataND
+
+
+class LUTdq(LUT):
+    """Look Up Table class for dq OP matrix
+
+    Attributes
+    ----------
+    Phi_dqh_mean : ndarray or None
+        RMS stator winding flux table in dqh frame (including magnets and currents given by I_dqh)
+        Unit: Wbrms; Default: None
+    Phi_dqh_mag : DataND or None
+        RMS stator winding flux linkage spectrum in dqh frame including harmonics (only magnets)
+        Unit: Wbrms; Default: None
+    """
+
+    Phi_dqh_mean: NDArray | None = Field(
+        default=None, json_schema_extra={"unit": "Wbrms"}
+    )
+    """RMS stator winding flux table in dqh frame (including magnets and currents given by I_dqh)"""
+    Phi_dqh_mag: DataND | None = Field(
+        default=None, json_schema_extra={"unit": "Wbrms"}
+    )
+    """RMS stator winding flux linkage spectrum in dqh frame including harmonics (only magnets)"""
+
+    _package: ClassVar[str] = "Output"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Output.LUTdq.get_index_open_circuit
+    def get_index_open_circuit(self) -> int | None:
         """Get index of open circuit point in output list
 
         Parameters
@@ -8,8 +61,8 @@
 
         Returns
         -------
-        index : int
-            Index of open circuit point in output list
+        index : int or None
+            Index of open circuit point in output list (None: no Id=Iq=0 point)
 
         """
 
@@ -21,7 +74,15 @@
             index = None
 
         return index
-    def get_L_dqh(self, Id, Iq, L_endwinding=0, Phi_dqh=None):
+
+    # Inlined from Methods.Output.LUTdq.get_L_dqh
+    def get_L_dqh(
+        self,
+        Id: float,
+        Iq: float,
+        L_endwinding: float = 0,
+        Phi_dqh: np.ndarray | None = None,
+    ) -> np.ndarray | None:
         """Get the total dqh inductance
         TODO: calculate end-winding inductance from machine
 
@@ -50,27 +111,31 @@
             return None
         else:
             return Lmdqh + L_endwinding
-    import numpy as np
 
-
-    def get_Lm_dqh(self, Id, Iq, Phi_dqh=None):
+    # Inlined from Methods.Output.LUTdq.get_Lm_dqh
+    def get_Lm_dqh(
+        self,
+        Id: float | np.ndarray,
+        Iq: float | np.ndarray,
+        Phi_dqh: np.ndarray | None = None,
+    ) -> np.ndarray | None:
         """Get the magnetizing dqh inductance
 
         Parameters
         ----------
         self : LUTdq
             a LUTdq object
-        Id : float
+        Id : float or ndarray
             current Id
-        Iq : float
+        Iq : float or ndarray
             current Iq
         Phi_dqh: ndarray
             Stator winding dqh flux
 
         Returns
         ----------
-        Lmdqh : ndarray
-            magnetizing dqh inductance
+        Lmdqh : ndarray or None
+            magnetizing dqh inductance (None without permanent magnet flux)
         """
 
         if Phi_dqh is None:
@@ -84,7 +149,7 @@
             if np.isscalar(Id) and np.isscalar(Iq):
                 I_dqh = np.zeros(3)
             else:
-                I_dqh = np.zeros((3, Id.size))
+                I_dqh = np.zeros((3, np.size(Id)))
                 Phi_dqh_mag = Phi_dqh_mag[:, None]
             I_dqh[0] = Id
             I_dqh[1] = Iq
@@ -96,10 +161,9 @@
             Lmdqh = None
 
         return Lmdqh
-    from ....Functions.Electrical.dqh_transformation import n2dqh_DataTime
 
-
-    def get_Phi_dqh_mag(self):
+    # Inlined from Methods.Output.LUTdq.get_Phi_dqh_mag
+    def get_Phi_dqh_mag(self) -> DataND:
         """Get magnet flux linkage over time in DQH frame
 
         Parameters
@@ -118,7 +182,9 @@
             ii = self.get_index_open_circuit()
 
             if ii is not None:
-                stator_label = self.simu.machine.stator.get_label()
+                stator_label = self.simu.machine.stator.get_label(
+                    machine=self.simu.machine
+                )
 
                 phase_dir = self.output_list[ii].elec.phase_dir
 
@@ -130,8 +196,7 @@
                 )
 
                 # dqh transform
-                Phi_dqh_mag = n2dqh_DataTime(
-                    Phi_wind0,
+                Phi_dqh_mag = Phi_wind0.n2dqh(
                     is_dqh_rms=True,
                     phase_dir=phase_dir,
                 )
@@ -140,13 +205,9 @@
                 self.Phi_dqh_mag = Phi_dqh_mag
 
         return self.Phi_dqh_mag
-    from numpy import array
 
-    from ....Classes.EEC_PMSM import EEC_PMSM
-    from ....Classes.Electrical import Electrical
-
-
-    def get_Phi_dqh_mag_mean(self):
+    # Inlined from Methods.Output.LUTdq.get_Phi_dqh_mag_mean
+    def get_Phi_dqh_mag_mean(self) -> np.ndarray | None:
         """Get the mean magnets flux linkage in DQH frame
 
         Parameters
@@ -163,7 +224,7 @@
         eec = self.get_eec()
 
         if eec is not None and eec.Phid_mag is not None and eec.Phiq_mag is not None:
-            Phi_dqh_mag_mean = array([eec.Phid_mag, eec.Phiq_mag, 0])
+            Phi_dqh_mag_mean = np.array([eec.Phid_mag, eec.Phiq_mag, 0])
         else:
             # Get stator winding flux due to magnets
             Phi_dqh_mag = self.get_Phi_dqh_mag()
@@ -186,14 +247,9 @@
                 Phi_dqh_mag_mean = None
 
         return Phi_dqh_mag_mean
-    from numpy import zeros, array
 
-    from ....Classes.EEC_PMSM import EEC_PMSM
-
-    from ....Functions.Electrical.dqh_transformation import n2dqh_DataTime
-
-
-    def get_Phi_dqh_mean(self):
+    # Inlined from Methods.Output.LUTdq.get_Phi_dqh_mean
+    def get_Phi_dqh_mean(self) -> np.ndarray:
         """Get the mean value of stator flux along dqh axes
 
         Parameters
@@ -210,18 +266,22 @@
         if self.Phi_dqh_mean is None:
             N_OP = len(self.output_list)
 
-            Phi_dqh_mean = zeros((N_OP, 3))
+            Phi_dqh_mean = np.zeros((N_OP, 3))
 
-            stator_label = self.simu.machine.stator.get_label()
+            stator_label = self.simu.machine.stator.get_label(machine=self.simu.machine)
 
             phase_dir = self.output_list[0].elec.phase_dir
 
             for ii in range(N_OP):
                 eec_i = self.output_list[ii].elec.eec
 
-                if eec_i is not None and eec_i.Phid is not None and eec_i.Phiq is not None:
+                if (
+                    eec_i is not None
+                    and eec_i.Phid is not None
+                    and eec_i.Phiq is not None
+                ):
                     # Get values from eec
-                    Phi_dqh_mean[ii, :] = array([eec_i.Phid, eec_i.Phiq, 0])
+                    Phi_dqh_mean[ii, :] = np.array([eec_i.Phid, eec_i.Phiq, 0])
 
                 else:
                     # Integrate stator winding flux contained in LUT over z
@@ -232,8 +292,7 @@
                     )
 
                     # dqh transform
-                    Phi_dqh = n2dqh_DataTime(
-                        Phi_wind,
+                    Phi_dqh = Phi_wind.n2dqh(
                         is_dqh_rms=True,
                         phase_dir=phase_dir,
                     )
@@ -253,11 +312,11 @@
             self.Phi_dqh_mean = Phi_dqh_mean
 
         return self.Phi_dqh_mean
-    import numpy as np
-    import scipy.interpolate as scp_int
 
-
-    def interp_Phi_dqh(self, Id, Iq):
+    # Inlined from Methods.Output.LUTdq.interp_Phi_dqh
+    def interp_Phi_dqh(
+        self, Id: float | np.ndarray, Iq: float | np.ndarray
+    ) -> float | np.ndarray:
         """Interpolate stator winding dqh flux in dq plane
 
         Parameters
@@ -308,17 +367,23 @@
                     else:
                         # Sum flux values for (Id, Iq): Phi_dq(Id, Iq) = Phi_dq(Id, 0) + Phi_dq(0, Iq)
                         Phi_dqh_mean_reg[m, n, :] = (
-                            Phi_dqh_mean[ii, :2] + Phi_dqh_mean[jj, :2] - Phi_dqh_mag[:2]
+                            Phi_dqh_mean[ii, :2]
+                            + Phi_dqh_mean[jj, :2]
+                            - Phi_dqh_mag[:2]
                         )
         else:
             is_rect_interp = False
 
         if nd == 1:
             # 1D interpolation along q axis
-            Phi_dqh_interp = scp_int.interp1d(XIq, Phi_dqh_mean_reg, kind="linear", axis=1)
+            Phi_dqh_interp = scp_int.interp1d(
+                XIq, Phi_dqh_mean_reg, kind="linear", axis=1
+            )
         elif nq == 1:
             # 1D interpolation along d axis
-            Phi_dqh_interp = scp_int.interp1d(XId, Phi_dqh_mean_reg, kind="linear", axis=0)
+            Phi_dqh_interp = scp_int.interp1d(
+                XId, Phi_dqh_mean_reg, kind="linear", axis=0
+            )
         elif is_rect_interp:
             # 2D regular grid interpolation
             Phi_dqh_interp = scp_int.RegularGridInterpolator(
@@ -334,7 +399,7 @@
         if np.isscalar(Id) and np.isscalar(Iq):
             n_OP = 1
         else:
-            n_OP = Id.size
+            n_OP = np.size(Id)
         Phi_dqh = np.zeros((3, n_OP))
 
         if nd == 1:
@@ -350,13 +415,15 @@
                 Phi_dqh[0:2, :] = Phid_dqh_val.T
 
         return Phi_dqh
-    import numpy as np
-    import scipy.interpolate as scp_int
 
-    from ....Functions.Electrical.comp_loss_joule import comp_loss_joule
-
-
-    def interp_Ploss_dqh(self, Id, Iq, N0, exclude_models=[]):
+    # Inlined from Methods.Output.LUTdq.interp_Ploss_dqh
+    def interp_Ploss_dqh(
+        self,
+        Id: float | np.ndarray,
+        Iq: float | np.ndarray,
+        N0: float,
+        exclude_models: list[str] = [],
+    ) -> float | np.ndarray:
         """Interpolate losses in function of Id and Iq and for given speed
         Meant to be used with SIPMSM/IPMSM machine with LossFEA (to have the correct loss models name)
 
@@ -395,7 +462,10 @@
         for name in name_list:
             if name not in out1.loss.loss_dict.keys():
                 raise Exception(
-                    "Error " + name + " is missing in " + str(out1.loss.loss_dict.keys())
+                    "Error "
+                    + name
+                    + " is missing in "
+                    + str(out1.loss.loss_dict.keys())
                 )
 
         p = self.simu.machine.get_pole_pair_number()
@@ -452,10 +522,14 @@
 
         if nd == 1:
             # 1D interpolation along q axis
-            Ploss_dqh_interp = scp_int.interp1d(XIq, Ploss_dqh_mat, kind="linear", axis=1)
+            Ploss_dqh_interp = scp_int.interp1d(
+                XIq, Ploss_dqh_mat, kind="linear", axis=1
+            )
         elif nq == 1:
             # 1D interpolation along d axis
-            Ploss_dqh_interp = scp_int.interp1d(XId, Ploss_dqh_mat, kind="linear", axis=0)
+            Ploss_dqh_interp = scp_int.interp1d(
+                XId, Ploss_dqh_mat, kind="linear", axis=0
+            )
         elif is_rect_interp:
             # regular grid interpolation
             Ploss_dqh_interp = scp_int.RegularGridInterpolator(
@@ -480,11 +554,11 @@
                 Ploss_dqh = Ploss_dqh_interp((Id, Iq))
 
         return Ploss_dqh
-    import numpy as np
-    import scipy.interpolate as scp_int
 
-
-    def interp_Tem_rip_dqh(self, Id, Iq):
+    # Inlined from Methods.Output.LUTdq.interp_Tem_rip_dqh
+    def interp_Tem_rip_dqh(
+        self, Id: float | np.ndarray, Iq: float | np.ndarray
+    ) -> float | np.ndarray | None:
         """Interpolate torque ripple in dq plane
 
         Parameters
@@ -549,7 +623,7 @@
         if np.isscalar(Id) and np.isscalar(Iq):
             n_OP = 1
         else:
-            n_OP = Id.size
+            n_OP = np.size(Id)
         Tem_rip_pp = np.zeros(n_OP)
 
         if nd == 1:
@@ -560,38 +634,34 @@
             Tem_rip_pp = Tem_rip_interp((Id, Iq))
 
         return Tem_rip_pp
-    import numpy as np
 
-    from ...Classes.EEC_PMSM import EEC_PMSM
-    from ...Classes.Electrical import Electrical
-    from ...Classes.InputCurrent import InputCurrent
-    from ...Classes.OPdq import OPdq
-    from ...Classes.Simu1 import Simu1
-    from ...Functions.SciDataTool.Plot.plot_3D import plot_3D
-
-
+    # Inlined from Methods.Output.LUTdq.comp_MTPA
     def comp_MTPA(
-        machine,
-        LUT,
-        N0_min,
-        N0_max,
-        Nspeed,
-        Ntorque,
-        I_max,
-        U_max,
-        Rs=None,
-        Tsta=20,
-        n_Id=100,
-        n_Iq=100,
-        is_plot=False,
-    ):
+        self,
+        machine: Machine,
+        N0_min: float,
+        N0_max: float,
+        Nspeed: int,
+        Ntorque: int,
+        I_max: float,
+        U_max: float,
+        Rs: float | None = None,
+        Tsta: float = 20,
+        n_Id: int = 100,
+        n_Iq: int = 100,
+        is_plot: bool = False,
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Return the Air Gap Surface Force
+
+        Deprecated (removed in Phase 2): written for an older EEC API
+        (comp_parameters on arrays of currents), it does not run with the
+        current one.
 
         Parameters
         ----------
         machine : machine
             A machine object
-        LUT: LUTdq
+        self: LUTdq
             A look up table object
         Tem_vect: ndarray
             Array of requested torque level
@@ -620,8 +690,21 @@
             Output current [Arms]
 
         """
+        warn(
+            "LUTdq.comp_MTPA is deprecated: written for an older EEC API, it does "
+            "not run with the current one (removed in Phase 2)",
+            DeprecationWarning,
+            stacklevel=2,
+        )
 
         # Speed vector
+        # Local import: circular import with the class module
+        from pyleecan.electrical.eec_pmsm import EEC_PMSM
+        from pyleecan.electrical.electrical import Electrical
+        from pyleecan.simulation.input_current import InputCurrent
+        from pyleecan.simulation.op_dq import OPdq
+        from pyleecan.simulation.simu1 import Simu1
+
         N0_vect = np.linspace(N0_min, N0_max, Nspeed)
 
         # Maximum load vector
@@ -635,7 +718,7 @@
         # Stator winding number of phases
         qs = machine.stator.winding.qs
 
-        OP_matrix = LUT.get_OP_array("N0", "Id", "Iq")
+        OP_matrix = self.get_OP_array("N0", "Id", "Iq")
 
         # Get Id_min, Id_max, Iq_min, Iq_max from OP_matrix
         Id_min = OP_matrix[:, 1].min()
@@ -652,20 +735,31 @@
         simu_MTPA = Simu1(name=machine.name + "_comp_MTPA", machine=machine)
 
         # Definition of the input
-        OP_ref = OPdq(N0=OP_matrix[0, 0], Id_ref=OP_matrix[0, 1], Iq_ref=OP_matrix[0, 2])
+        OP_ref = OPdq(
+            N0=OP_matrix[0, 0], Id_ref=OP_matrix[0, 1], Iq_ref=OP_matrix[0, 2]
+        )
         simu_MTPA.input = InputCurrent(OP=OP_ref)
 
         # Stator winding resistance [Ohm]
         ecc = EEC_PMSM(R1=Rs)  # If Rs None => Compute
-        simu_MTPA.elec = Electrical(LUT_enforced=LUT, eec=ecc, Tsta=Tsta)
+        simu_MTPA.elec = Electrical(LUT_enforced=self, eec=ecc, Tsta=Tsta)
+        eec = simu_MTPA.elec.eec
+        if eec is None:
+            raise FieldMissingError(
+                "Electrical.eec is None: the MTPA simulation has no equivalent circuit"
+            )
 
         # Interpolate stator winding flux in dqh frame for all Id/Iq
-        eec_param = simu_MTPA.elec.eec.comp_parameters(
-            machine=machine, OP=OP_ref, Tsta=simu_MTPA.elec.Tsta, Id_array=Id, Iq_array=Iq
+        eec_param = eec.comp_parameters(
+            machine=machine,
+            OP=OP_ref,
+            Tsta=simu_MTPA.elec.Tsta,
+            Id_array=Id,
+            Iq_array=Iq,
         )
 
         # Compute torque
-        Tem_sync, Tem_rel = simu_MTPA.elec.eec.comp_torque_sync_rel(eec_param, qs, p)
+        Tem_sync, Tem_rel = eec.comp_torque_sync_rel(eec_param, qs, p)
         Tem_interp = Tem_sync + Tem_rel
 
         # Init OP_matrix
@@ -680,7 +774,7 @@
             OP_ref.N0 = N0
             OP_ref.felec = None
 
-            eec_param = simu_MTPA.elec.eec.comp_parameters(
+            eec_param = eec.comp_parameters(
                 machine,
                 OP=OP_ref,
                 Tsta=simu_MTPA.elec.Tsta,
@@ -690,7 +784,7 @@
             )
 
             # Calculate voltage
-            out_dict = simu_MTPA.elec.eec.solve(eec_param)
+            out_dict = eec.solve(eec_param)
             U_max_interp = np.sqrt(out_dict["Ud"] ** 2 + out_dict["Uq"] ** 2)
 
             # Finding indices of operating points satisfying Vmax and I_max voltage and torque limitations
@@ -717,7 +811,9 @@
                 if Tem_rate == 0:
                     Tem_k = 0.01 * Tem_max
                     # Finding indices of operating points satisfying Vmax voltage for no torque production
-                    j0 = np.logical_and(U_max_interp <= U_max, np.abs(Tem_interp) < Tem_k)
+                    j0 = np.logical_and(
+                        U_max_interp <= U_max, np.abs(Tem_interp) < Tem_k
+                    )
 
                     # Finding index of operating point for lowest current
                     jmax = np.argmin(np.abs(Imax_interp[j0]))
@@ -744,7 +840,7 @@
 
         if is_plot:
             # Init plot map
-            dict_map = {
+            dict_map: dict[str, Any] = {
                 "Xdata": Id.reshape((n_Iq, n_Id))[0, :],
                 "Ydata": Iq.reshape((n_Iq, n_Id))[:, 0],
                 "xlabel": "d-axis current [Arms]",

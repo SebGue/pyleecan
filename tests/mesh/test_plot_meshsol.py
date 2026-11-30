@@ -1,15 +1,15 @@
 import numpy as np
 import pytest
 
-from pyleecan.Classes.DataFreq import DataFreq
-from pyleecan.Classes.DataLinspace import DataLinspace
-from pyleecan.Classes.ElementMat import ElementMat
-from pyleecan.Classes.MeshMat import MeshMat
-from pyleecan.Classes.MeshSolution import MeshSolution
-from pyleecan.Classes.NodeMat import NodeMat
-from pyleecan.Classes.SolutionVector import SolutionVector
-from pyleecan.Classes.VectorField import VectorField
-from Tests import save_plot_path as save_path
+from pyleecan.scidatatool.data_freq import DataFreq
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.mesh.element_mat import ElementMat
+from pyleecan.mesh.mesh_mat import MeshMat
+from pyleecan.mesh.mesh_solution import MeshSolution
+from pyleecan.mesh.node_mat import NodeMat
+from pyleecan.mesh.solution_vector import SolutionVector
+from pyleecan.scidatatool.vector_field import VectorField
+from tests._test_paths import save_plot_path as save_path
 
 
 def _gen_mesh_solution():

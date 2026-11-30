@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to PWSlot61.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -51,8 +49,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ......GUI.Tools.FloatEdit import FloatEdit
-from pyleecan.GUI.Resources import pyleecan_rc
+from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_PWSlot61(object):

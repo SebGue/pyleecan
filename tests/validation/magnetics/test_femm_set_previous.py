@@ -4,13 +4,13 @@ from time import time
 import pytest
 from numpy.testing import assert_allclose
 
-from Tests import save_validation_path as save_path
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
+from tests._test_paths import save_validation_path as save_path
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
 from pyleecan.definitions import DATA_DIR
 
 
@@ -27,7 +27,7 @@ def test_FEMM_set_previous():
     """test to validate set previous .ans result file in current .fem to use it as initialization
     and speed up calculation time"""
 
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
     simu = Simu1(name="test_FEMM_set_previous", machine=Toyota_Prius)
 

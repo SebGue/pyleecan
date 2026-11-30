@@ -7,10 +7,10 @@ from os.path import basename, isdir, join, splitext
 
 import pytest
 
-from pyleecan.Classes.ImportMeshMat import ImportMeshMat
-from pyleecan.Classes.MeshSolution import MeshSolution
-from pyleecan.definitions import TEST_DIR
-from Tests import save_plot_path as save_path
+from pyleecan.import_data.import_mesh_mat import ImportMeshMat
+from pyleecan.mesh.mesh_solution import MeshSolution
+from tests._test_paths import TEST_DIR
+from tests._test_paths import save_plot_path as save_path
 
 save_path = join(save_path, "Import")
 if not isdir(save_path):

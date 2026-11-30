@@ -1,7 +1,47 @@
-    from ....Classes._check import check_var
+# Experimental pydantic model generated from Generator/ClassesRef/Converter/RuleComplex.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
+
+from pydantic import Field
+
+from pyleecan._core.check import check_var
+from pyleecan.converter.rule import Rule
+
+if TYPE_CHECKING:
+    from pyleecan.machine.machine import Machine
 
 
-    def _set_fct_name(self, value):
+class RuleComplex(Rule):
+    """complex rules
+
+    Attributes
+    ----------
+    fct_name : str or None
+        fonction name to convert
+        Default: None
+    folder : str or None
+        name source
+        Default: None
+    param_dict : dict
+        dict to pass param
+        Default: -1
+    """
+
+    fct_name: str | None = None
+    """fonction name to convert"""
+    folder: str | None = None
+    """name source"""
+    param_dict: dict[str, Any] = Field(default_factory=dict)
+    """dict to pass param """
+
+    _package: ClassVar[str] = "Converter"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Converter.RuleComplex._set_fct_name
+    def _set_fct_name(self, value: str) -> None:
         """find the path of a function
 
         Parameters
@@ -16,17 +56,15 @@
         # Check that value is a str
         check_var("_fct_name", value, "str")
 
+        # The rule functions are found from the name when the rule runs
+        # (convert_to_P / convert_to_other call rule_function_module): the legacy
+        # other_to_P / P_to_other attributes are not set
         self._fct_name = value
 
-        # Load the function
-        if self._fct_name is not None:
-            module = __import__(
-                f"pyleecan.Functions.Converter.MotorCAD.{self.fct_name}",
-                fromlist=(self.fct_name),
-            )
-            self.other_to_P = getattr(module, "other_to_P")
-            self.P_to_other = getattr(module, "P_to_other")
-    def convert_to_other(self, other_dict, machine, other_unit_dict):
+    # Inlined from Methods.Converter.RuleComplex.convert_to_other
+    def convert_to_other(
+        self, other_dict: dict, machine: Machine, other_unit_dict: dict
+    ):
         """Selects value in machine and implements it in other_dict
 
         Parameters
@@ -40,10 +78,19 @@
         other_unit_dict : dict
             dict with unit to make conversion (key: unit family, value: factor)
         """
-        other_dict = self.P_to_other(self, machine, other_dict)
+        # Local import (circular: the registry imports the rule modules)
+        from pyleecan.converter.utils.rule_functions import (
+            rule_function_module,
+        )
+
+        other_dict = rule_function_module(self.fct_name).P_to_other(
+            self, machine, other_dict
+        )
 
         return other_dict
-    def convert_to_P(self, other_dict, machine, other_unit_dict):
+
+    # Inlined from Methods.Converter.RuleComplex.convert_to_P
+    def convert_to_P(self, other_dict: dict, machine: Machine, other_unit_dict: dict):
         """Selects value in other_dict and implements it in machine
 
         Parameters
@@ -57,6 +104,13 @@
         other_unit_dict : dict
             dict with unit to make conversion (key: unit family, value: factor)
         """
-        machine = self.other_to_P(self, machine, other_dict, other_unit_dict)
+        # Local import (circular: the registry imports the rule modules)
+        from pyleecan.converter.utils.rule_functions import (
+            rule_function_module,
+        )
+
+        machine = rule_function_module(self.fct_name).other_to_P(
+            self, machine, other_dict, other_unit_dict
+        )
 
         return machine

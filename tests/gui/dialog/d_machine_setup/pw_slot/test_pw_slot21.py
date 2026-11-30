@@ -6,12 +6,12 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from numpy import pi
-from pyleecan.Classes.Material import Material
-from pyleecan.GUI.Dialog.DMatLib.DMatLib import MACH_KEY, LIB_KEY
-from Tests.GUI import gui_option  # Set unit as [m]
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.SlotW21 import SlotW21
-from pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot21.PWSlot21 import PWSlot21
+from pyleecan.material.material import Material
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import MACH_KEY, LIB_KEY
+from tests.gui import gui_option  # Set unit as [m]
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.slot.slot_w21 import SlotW21
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot21.pw_slot21 import PWSlot21
 
 """Test that the widget PWSlot21 behave like it should"""
 

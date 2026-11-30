@@ -1,13 +1,13 @@
 import sys
-from Tests.GUI import gui_option  # Set unit as [m]
+from tests.gui import gui_option  # Set unit as [m]
 import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
-from pyleecan.Classes.Material import Material
-from pyleecan.Classes.HoleM61 import HoleM61
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.GUI.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
-from pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM61.PHoleM61 import PHoleM61
+from pyleecan.material.material import Material
+from pyleecan.slot.hole_m61 import HoleM61
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m61.p_hole_m61 import PHoleM61
 
 
 class TestPHoleM61(object):
@@ -51,7 +51,7 @@ class TestPHoleM61(object):
             Material(name="Magnet3"),
         ]
 
-        self.widget = PHoleM61(test_obj.hole[0], material_dict)
+        self.widget = PHoleM61(test_obj.hole[0], material_dict, lam=test_obj)
         self.test_obj = test_obj
         self.material_dict = material_dict
 
@@ -71,7 +71,7 @@ class TestPHoleM61(object):
         self.test_obj.hole[0] = HoleM61(
             H0=0.21, H1=0.22, H2=0.18, W0=0.23, W1=0.24, W2=0.25, W3=0.27
         )
-        self.widget = PHoleM61(self.test_obj.hole[0], self.material_dict)
+        self.widget = PHoleM61(self.test_obj.hole[0], self.material_dict, lam=self.test_obj)
         assert self.widget.lf_H0.value() == 0.21
         assert self.widget.lf_H1.value() == 0.22
         assert self.widget.lf_W0.value() == 0.23

@@ -1,23 +1,20 @@
-# -*- coding: utf-8 -*-
-
-
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM50.PHoleM50 import PHoleM50
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM51.PHoleM51 import PHoleM51
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52.PHoleM52 import PHoleM52
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52R.PHoleM52R import PHoleM52R
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM53.PHoleM53 import PHoleM53
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM54.PHoleM54 import PHoleM54
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM57.PHoleM57 import PHoleM57
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM58.PHoleM58 import PHoleM58
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM60.PHoleM60 import PHoleM60
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM61.PHoleM61 import PHoleM61
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM62.PHoleM62 import PHoleM62
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM63.PHoleM63 import PHoleM63
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.PHoleMUD.PHoleMUD import PHoleMUD
-from ......GUI.Dialog.DMachineSetup.SMHoleMag.WHoleMag.Ui_WHoleMag import Ui_WHoleMag
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import PHoleM50
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m51.p_hole_m51 import PHoleM51
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52.p_hole_m52 import PHoleM52
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52r.p_hole_m52r import PHoleM52R
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m53.p_hole_m53 import PHoleM53
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m54.p_hole_m54 import PHoleM54
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m57.p_hole_m57 import PHoleM57
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m58.p_hole_m58 import PHoleM58
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m60.p_hole_m60 import PHoleM60
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m61.p_hole_m61 import PHoleM61
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m62.p_hole_m62 import PHoleM62
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m63.p_hole_m63 import PHoleM63
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_ud.p_hole_ud import PHoleMUD
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.ui_w_hole_mag import Ui_WHoleMag
 
 
 class WHoleMag(Ui_WHoleMag, QWidget):
@@ -103,9 +100,13 @@ class WHoleMag(Ui_WHoleMag, QWidget):
         )
 
         # Regenerate the pages with the new values
-        self.w_hole.setParent(None)
+        self.w_hole.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_hole.deleteLater()
         self.w_hole = self.wid_list[self.c_hole_type.currentIndex()](
-            hole=self.obj.hole[index], material_dict=self.material_dict
+            hole=self.obj.hole[index],
+            material_dict=self.material_dict,
+            lam=self.obj,
+            machine=parent.machine,
         )
         # Refresh the GUI
         self.main_layout.removeWidget(self.w_hole)
@@ -149,9 +150,13 @@ class WHoleMag(Ui_WHoleMag, QWidget):
             self.obj.hole[self.index] = self.previous_hole[self.type_list[c_index]]
 
         # Update the GUI
-        self.w_hole.setParent(None)
+        self.w_hole.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_hole.deleteLater()
         self.w_hole = self.wid_list[c_index](
-            hole=self.obj.hole[self.index], material_dict=self.material_dict
+            hole=self.obj.hole[self.index],
+            material_dict=self.material_dict,
+            lam=self.obj,
+            machine=self.parent.machine,
         )
         self.w_hole.saveNeeded.connect(self.emit_save)
         # Refresh the GUI

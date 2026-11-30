@@ -1,29 +1,77 @@
-    from numpy import arctan, exp, ones, pi, sqrt, zeros
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/InputCurrent.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Classes.Data1D import Data1D
-    from ....Classes.DataFreq import DataFreq
-    from ....Classes.DataTime import DataTime
-    from ....Classes.ElecLUTdq import ElecLUTdq
-    from ....Classes.InputVoltage import InputVoltage
-    from ....Functions.Electrical.dqh_transformation import get_phase_dir, n2dqh_DataTime
-    from ....Methods.Simulation.Input import InputError
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import InputError
+from pyleecan._core.logger_context import get_logger
+from pyleecan._core.parents import container_or_parent
+from pyleecan.electrical.elec_lut_dq import ElecLUTdq
+from pyleecan.import_data.import_data import ImportData
+from pyleecan.import_data.import_matrix import ImportMatrix
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_freq import DataFreq
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.utils.dqh_transformation import get_phase_dir
+from pyleecan.simulation.input_voltage import InputVoltage
+
+if TYPE_CHECKING:
+    from pyleecan.output.output import Output
+    from pyleecan.simulation.simulation import Simulation
 
 
-    def gen_input(self):
+class InputCurrent(InputVoltage):
+    """Input to skip the electrical module and start with the magnetic one
+
+    Attributes
+    ----------
+    Is : ImportMatrix or None
+        Stator currents as a function of time (each column correspond to one phase) to import
+        Unit: A; Default: None
+    Ir : ImportMatrix or None
+        Rotor currents as a function of time (each column correspond to one phase) to import
+        Unit: A; Default: None
+    Is_harm : ImportData or None
+        Stator harmonic currents
+        Unit: A; Default: None
+    """
+
+    Is: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "A"})
+    """Stator currents as a function of time (each column correspond to one phase) to import"""
+    Ir: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "A"})
+    """Rotor currents as a function of time (each column correspond to one phase) to import"""
+    Is_harm: ImportData | None = Field(default=None, json_schema_extra={"unit": "A"})
+    """Stator harmonic currents"""
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.InputCurrent.gen_input
+    def gen_input(
+        self, simu: Simulation | None = None, output: Output | None = None
+    ) -> None:
         """Generate the input for the magnetic module (electrical output)
 
         Parameters
         ----------
         self : InputCurrent
             An InputCurrent object
+        simu : Simulation, optional
+            Simulation holding the input (default: the parent)
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
         """
+        simu = container_or_parent(self, simu, "simu")
+        output = container_or_parent(self, output, "output", depth=2)
 
         # Call InputVoltage.gen_input()
-        InputVoltage.gen_input(self)
+        InputVoltage.gen_input(self, simu=simu, output=output)
 
-        # Get simulation and outputs
-        simu = self.parent
-        output = simu.parent
         outelec = output.elec
 
         # Number of winding phases for stator/rotor
@@ -41,41 +89,49 @@
         # Load and check Is
         if qs > 0:
             if qs == 6 and simu.machine.stator.winding.dual_tri_phase_shift is not None:
-                Is_val = zeros((1, 6), dtype=complex)
+                Is_val = np.zeros((1, 6), dtype=complex)
                 Id = self.OP.get_Id_Iq()["Id"]
                 Iq = self.OP.get_Id_Iq()["Iq"]
-                I0 = sqrt(Id**2 + Iq**2) * sqrt(2)
+                I0 = np.sqrt(Id**2 + Iq**2) * np.sqrt(2)
                 if Iq == 0:
-                    phi0 = 0 if Id >= 0 else -pi
+                    phi0 = 0 if Id >= 0 else -np.pi
                 else:
-                    phi0 = arctan(Id / Iq) - pi / 2
+                    phi0 = np.arctan(Id / Iq) - np.pi / 2
                 if not simu.machine.stator.winding.is_wye:
-                    I0 = I0 / sqrt(3)
-                    phi0 = phi0 + pi / 6
-                Is_val[0, 0] = I0 * exp(1j * phi0)
-                Is_val[0, 1] = I0 * exp(
+                    I0 = I0 / np.sqrt(3)
+                    phi0 = phi0 + np.pi / 6
+                Is_val[0, 0] = I0 * np.exp(1j * phi0)
+                Is_val[0, 1] = I0 * np.exp(
                     1j * (phi0 + simu.machine.stator.winding.dual_tri_phase_shift)
                 )
-                Is_val[0, 2] = I0 * exp(1j * (phi0 + 2 * pi / 3))
-                Is_val[0, 3] = I0 * exp(
+                Is_val[0, 2] = I0 * np.exp(1j * (phi0 + 2 * np.pi / 3))
+                Is_val[0, 3] = I0 * np.exp(
                     1j
-                    * (phi0 + 2 * pi / 3 + simu.machine.stator.winding.dual_tri_phase_shift)
+                    * (
+                        phi0
+                        + 2 * np.pi / 3
+                        + simu.machine.stator.winding.dual_tri_phase_shift
+                    )
                 )
-                Is_val[0, 4] = I0 * exp(1j * (phi0 + 4 * pi / 3))
-                Is_val[0, 5] = I0 * exp(
+                Is_val[0, 4] = I0 * np.exp(1j * (phi0 + 4 * np.pi / 3))
+                Is_val[0, 5] = I0 * np.exp(
                     1j
-                    * (phi0 + 4 * pi / 3 + simu.machine.stator.winding.dual_tri_phase_shift)
+                    * (
+                        phi0
+                        + 4 * np.pi / 3
+                        + simu.machine.stator.winding.dual_tri_phase_shift
+                    )
                 )
                 felec = self.OP.N0 * simu.machine.get_pole_pair_number() / 60
                 # Create Data object
                 Phases = Data1D(
                     name="phase",
                     unit="",
-                    values=["A", "A2", "B", "B2", "C", "C2"],
+                    values=np.array(["A", "A2", "B", "B2", "C", "C2"]),
                     is_components=True,
                 )
                 Freqs = Data1D(
-                    values=[felec],
+                    values=np.array([felec]),
                     unit="Hz",
                     name="freqs",
                     normalizations=Time.normalizations.copy(),
@@ -95,7 +151,10 @@
                 )
                 outelec.Is.axes[0].symmetries = Time.symmetries.copy()
             elif self.Is is None:
-                if self.OP.get_Id_Iq()["Id"] is None and self.OP.get_Id_Iq()["Iq"] is None:
+                if (
+                    self.OP.get_Id_Iq()["Id"] is None
+                    and self.OP.get_Id_Iq()["Iq"] is None
+                ):
                     if not isinstance(simu.elec, ElecLUTdq):
                         raise InputError(
                             "InputCurrent.Is, InputCurrent.OP.Id_ref, and InputCurrent.OP.Iq_ref missing"
@@ -106,12 +165,14 @@
             else:
                 Is_val = self.Is.get_data()
                 Nt_per = Time.get_length(is_smallestperiod=True)
-                Phase_S = outelec.axes_dict["phase_" + simu.machine.stator.get_label()]
+                Phase_S = outelec.axes_dict[
+                    "phase_" + simu.machine.stator.get_label(machine=simu.machine)
+                ]
                 try:
                     # Get phase_dir from Is
                     phase_dir = get_phase_dir(Is_val, current_dir=outelec.current_dir)
                     if phase_dir != outelec.phase_dir:
-                        self.get_logger().warning(
+                        get_logger(self).warning(
                             "Enforcing outelec.phase_dir="
                             + str(phase_dir)
                             + " to comply with input current"
@@ -119,7 +180,7 @@
                         outelec.phase_dir = phase_dir
                 except Exception:
                     # Cannot calculate phase_dir
-                    self.get_logger().warning(
+                    get_logger(self).warning(
                         "phase_dir cannot be calculated, please make sure that input.phase_dir="
                         + str(outelec.phase_dir)
                         + " is compliant with enforced currents"
@@ -142,8 +203,7 @@
                         + " returned"
                     )
                 # Compute corresponding Id/Iq reference
-                Idq = n2dqh_DataTime(
-                    Is,
+                Idq = Is.n2dqh(
                     is_dqh_rms=True,
                     phase_dir=outelec.phase_dir,
                 )
@@ -160,12 +220,14 @@
         # Load and check if Ir is needed
         if qr > 0:
             Nt_per = Time.get_length(is_smallestperiod=True)
-            Phase_R = outelec.axes_dict["phase_" + simu.machine.rotor.get_label()]
+            Phase_R = outelec.axes_dict[
+                "phase_" + simu.machine.rotor.get_label(machine=simu.machine)
+            ]
             qr_per = Phase_R.get_length(is_smallestperiod=True)
             if hasattr(self.OP, "If_ref"):  # WRSM case
-                Ir_val = ones((Nt_per, qr_per)) * self.OP.If_ref
+                Ir_val = np.ones((Nt_per, qr_per)) * self.OP.If_ref
             elif self.Ir is None:
-                Ir_val = zeros((Nt_per, qr_per))
+                Ir_val = np.zeros((Nt_per, qr_per))
             else:
                 Ir_val = self.Ir.get_data()
                 if Ir_val.ndim == 1:
@@ -173,7 +235,7 @@
                     Ir_val = Ir_val[None, :]
                 if Ir_val.shape[1] > qr_per:
                     Ir_val = Ir_val[:, :qr_per]
-                    self.get_logger().info(
+                    get_logger(self).info(
                         "Restrict input rotor bar currents to smallest spatial periodicity"
                     )
 
@@ -202,11 +264,11 @@
             # Check PWM phase voltage consistency in current driven mode
             if outelec.PWM.U0 is not None or Ud_ref is not None or Uq_ref is not None:
                 if outelec.PWM.U0 is not None:
-                    self.get_logger().warning(
+                    get_logger(self).warning(
                         "Neglecting U0 given as input of PWM object since voltage will be calculated"
                     )
                 if Ud_ref is not None or Uq_ref is not None:
-                    self.get_logger().warning(
+                    get_logger(self).warning(
                         "Neglecting Ud_ref/Uq_ref given as input since voltage will be calculated"
                     )
             # Set all voltages to None since they will be calculated by Electrical model
@@ -214,10 +276,9 @@
             outelec.PWM.Phi0 = None
             outelec.OP.Ud_ref = None
             outelec.OP.Uq_ref = None
-    from numpy import cos, sin
 
-
-    def set_Id_Iq(self, I0, Phi0):
+    # Inlined from Methods.Simulation.InputCurrent.set_Id_Iq
+    def set_Id_Iq(self, I0: float, Phi0: float) -> None:
         """Set Id_ref and Iq_ref according to I0, Phi0
 
         Parameters
@@ -230,8 +291,8 @@
             Current phase [rad]
         """
 
-        self.OP.Id_ref = I0 * cos(Phi0)
-        self.OP.Iq_ref = I0 * sin(Phi0)
+        self.OP.Id_ref = I0 * np.cos(Phi0)
+        self.OP.Iq_ref = I0 * np.sin(Phi0)
         if abs(self.OP.Id_ref) < 1e-10:
             self.OP.Id_ref = 0
         if abs(self.OP.Iq_ref) < 1e-10:

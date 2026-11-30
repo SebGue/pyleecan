@@ -1,11 +1,41 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/MachineSRM.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Classes.LamSlot import LamSlot
-    from ....Classes.LamSlotWind import LamSlotWind
-    from ....Methods.Machine import MachineCheckError
+from __future__ import annotations
+
+from typing import ClassVar
+
+from pydantic import Field
+
+from pyleecan._core.errors import SRM_WrongRotor, SRM_WrongStator
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_sync import MachineSync
 
 
-    def check(self):
+class MachineSRM(MachineSync):
+    """Switched Reluctance Machine
+
+    Attributes
+    ----------
+    rotor : LamSlot or None
+        Machine's Rotor
+        Default: LamSlot()
+    stator : LamSlotWind or None
+        Machine's Stator
+        Default: LamSlotWind()
+    """
+
+    rotor: LamSlot = Field(default_factory=lambda: LamSlot())
+    """Machine's Rotor"""
+    stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
+    """Machine's Stator"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.MachineSRM.check
+    def check(self) -> None:
         """Check that the Machine object is correct
 
         Parameters
@@ -30,21 +60,12 @@
         super(type(self), self).check()
 
         if not isinstance(self.rotor, LamSlot):
-            raise SRM_WrongRotor("The Rotor of a MachineSRM must be a " "LamSlot")
+            raise SRM_WrongRotor("The Rotor of a MachineSRM must be a LamSlot")
         if not isinstance(self.stator, LamSlotWind):
-            raise SRM_WrongStator("The Stator of a MachineSRM must be a " "LamSlotWind")
+            raise SRM_WrongStator("The Stator of a MachineSRM must be a LamSlotWind")
 
-
-    class SRM_WrongRotor(MachineCheckError):
-        pass
-
-
-    class SRM_WrongStator(MachineCheckError):
-        pass
-    # -*- coding: utf-8 -*-
-
-
-    def get_machine_type(self):
+    # Inlined from Methods.Machine.MachineSRM.get_machine_type
+    def get_machine_type(self) -> str:
         """Return a string with the main information about the machine architecture
 
         Parameters
@@ -85,10 +106,9 @@
             type_str += " (int rotor)"
 
         return type_str
-    # -*- coding: utf-8 -*-
 
-
-    def get_pole_pair_number(self):
+    # Inlined from Methods.Machine.MachineSRM.get_pole_pair_number
+    def get_pole_pair_number(self) -> int:
         """Returns the number of pole pairs of the machine
 
         Parameters
@@ -103,7 +123,9 @@
         """
 
         return self.rotor.get_Zs()
-    def set_pole_pair_number(self, p):
+
+    # Inlined from Methods.Machine.MachineSRM.set_pole_pair_number
+    def set_pole_pair_number(self, p: int) -> None:
         """Set the number of pole pairs of the machine
 
         Parameters

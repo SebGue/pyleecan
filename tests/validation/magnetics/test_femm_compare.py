@@ -4,19 +4,19 @@ import matplotlib.pyplot as plt
 from multiprocessing import cpu_count
 import pytest
 
-from Tests import save_validation_path as save_path
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.InputFlux import InputFlux
-from pyleecan.Classes.ImportMatlab import ImportMatlab
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
+from tests._test_paths import save_validation_path as save_path
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.input_flux import InputFlux
+from pyleecan.import_data.import_matlab import ImportMatlab
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
 from pyleecan.definitions import DATA_DIR
-from Tests import TEST_DATA_DIR
+from tests._test_paths import TEST_DATA_DIR
 
 
 @pytest.mark.long_5s
@@ -26,7 +26,7 @@ from Tests import TEST_DATA_DIR
 @pytest.mark.SingleOP
 def test_FEMM_compare_IPMSM_xxx():
     """Test compute the Flux in FEMM of machine IPMSM_xxx, with and without symmetry"""
-    IPMSM_xxx = load(join(DATA_DIR, "Machine", "IPMSM_xxx.json"))
+    IPMSM_xxx = load(join(DATA_DIR, "machine", "IPMSM_xxx.json"))
     simu = Simu1(name="test_FEMM_compare_IPMSM_xxx", machine=IPMSM_xxx)
 
     # Initialization of the simulation starting point
@@ -88,7 +88,7 @@ def test_FEMM_compare_IPMSM_xxx():
 @pytest.mark.SingleOP
 def test_FEMM_compare_IPMSM_xxx_lam_sym():
     """Test compute the Flux in FEMM of machine IPMSM_xxx, with is_fast_draw at True (with lamination symetry) or False (without)"""
-    IPMSM_xxx = load(join(DATA_DIR, "Machine", "IPMSM_xxx.json"))
+    IPMSM_xxx = load(join(DATA_DIR, "machine", "IPMSM_xxx.json"))
     simu = Simu1(name="test_FEMM_compare_IPMSM_xxx_lam_sym", machine=IPMSM_xxx)
 
     # Initialization of the simulation starting point
@@ -164,7 +164,7 @@ def test_FEMM_compare_Prius():
     Electric Machines & Drives Conference (IEMDC), 2013 IEEE International, Chicago, IL, 2013, pp. 295-302.
     Test compute the Flux in FEMM, with and without symmetry
     """
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(name="test_FEMM_compare_Toyota_Prius", machine=Toyota_Prius)
 
     # Definition of the enforced output of the electrical module
@@ -233,7 +233,7 @@ def test_FEMM_compare_SCIM():
     and with MANATEE MMF analytical model
     """
 
-    SCIM_006 = load(join(DATA_DIR, "Machine", "SCIM_006.json"))
+    SCIM_006 = load(join(DATA_DIR, "machine", "SCIM_006.json"))
     simu = Simu1(name="test_FEMM_compare_SCIM", machine=SCIM_006)
 
     # Definition of the enforced output of the electrical module
@@ -329,7 +329,7 @@ def test_FEMM_compare_SIPMSM():
     Test compute the Flux in FEMM, with and without symmetry
     and with MANATEE semi-analytical subdomain model
     """
-    SIPMSM_001 = load(join(DATA_DIR, "Machine", "SIPMSM_001.json"))
+    SIPMSM_001 = load(join(DATA_DIR, "machine", "SIPMSM_001.json"))
     simu = Simu1(name="test_FEMM_compare_SIPMSM", machine=SIPMSM_001)
 
     # Definition of the enforced output of the electrical module
@@ -415,7 +415,7 @@ def test_SPMSM_load():
     Test compute the Flux in FEMM, with and without symmetry
     and with MANATEE semi-analytical subdomain model
     """
-    SPMSM_003 = load(join(DATA_DIR, "Machine", "SPMSM_003.json"))
+    SPMSM_003 = load(join(DATA_DIR, "machine", "SPMSM_003.json"))
     simu = Simu1(name="test_FEMM_compare_SPMSM_load", machine=SPMSM_003)
 
     # Definition of the enforced output of the electrical module
@@ -514,7 +514,7 @@ def test_SPMSM_noload():
     and with MANATEE semi-analytical subdomain model
     """
 
-    SPMSM_015 = load(join(DATA_DIR, "Machine", "SPMSM_015.json"))
+    SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
     simu = Simu1(name="test_FEMM_compare_SPMSM_noload", machine=SPMSM_015)
 
     # Definition of the enforced output of the electrical module

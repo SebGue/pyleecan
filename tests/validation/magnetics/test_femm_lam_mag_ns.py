@@ -3,21 +3,21 @@ from os import makedirs
 from multiprocessing import cpu_count
 import matplotlib.pyplot as plt
 import pytest
-from Tests import save_validation_path as save_path
+from tests._test_paths import save_validation_path as save_path
 
 from numpy import exp, sqrt, pi, max as np_max
 from numpy.testing import assert_array_almost_equal
 
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.LamSlotMagNS import LamSlotMagNS
-from pyleecan.Classes.NotchEvenDist import NotchEvenDist
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.ForceMT import ForceMT
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.machine.lam_slot_mag_ns import LamSlotMagNS
+from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.force.force_mt import ForceMT
 
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
 
 from pyleecan.definitions import DATA_DIR
 
@@ -34,7 +34,7 @@ def test_FEMM_LamSlotMagNS():
     res_path = join(save_path, "LamSlotMagNS")
     if not isdir(res_path):
         makedirs(res_path)
-    B = load(join(DATA_DIR, "Machine", "Benchmark.json"))
+    B = load(join(DATA_DIR, "machine", "Benchmark.json"))
     B.name = "Toyota_Benchmark_MagNS_FEMM"
     BNS = B.copy()
     # Change rotor type to have different North/South Pole
@@ -58,7 +58,7 @@ def test_FEMM_LamSlotMagNS():
     fig.savefig(join(res_path, "machine.png"))
     fig.savefig(join(res_path, "machine.svg"), format="svg")
 
-    fig, ax = BNS.rotor.plot(is_add_arrow=True, is_clean_plot=True, is_show_fig=False)
+    fig, ax = BNS.rotor.plot(is_add_arrow=True, is_clean_plot=True, is_show_fig=False, machine=BNS)
     fig.savefig(join(res_path, "rotor_sym.png"))
     fig.savefig(join(res_path, "rotor_sym.svg"), format="svg")
 

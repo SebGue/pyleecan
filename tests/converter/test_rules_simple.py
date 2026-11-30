@@ -1,10 +1,10 @@
 import pytest
 from numpy import pi
-from pyleecan.Classes.RuleSimple import RuleSimple
+from pyleecan.converter.rule_simple import RuleSimple
 
-from pyleecan.Classes.MachineSIPMSM import MachineSIPMSM
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.SlotW11 import SlotW11
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.slot.slot_w11 import SlotW11
 
 
 class TestRuleSimple(object):

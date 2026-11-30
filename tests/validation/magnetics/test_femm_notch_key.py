@@ -3,26 +3,26 @@ from os import makedirs
 from multiprocessing import cpu_count
 import matplotlib.pyplot as plt
 import pytest
-from Tests import save_validation_path as save_path
+from tests._test_paths import save_validation_path as save_path
 
 from numpy import exp, sqrt, pi, max as np_max
 from numpy.testing import assert_array_almost_equal
 
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.SlotM10 import SlotM10
-from pyleecan.Classes.SlotM11 import SlotM11
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.NotchEvenDist import NotchEvenDist
-from pyleecan.Classes.MagFEMM import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.slot.slot_m10 import SlotM10
+from pyleecan.slot.slot_m11 import SlotM11
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.magnetics.mag_femm import MagFEMM
 
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
 
 from pyleecan.definitions import DATA_DIR
 
 
-# python -m pytest ./Tests/Validation/Magnetics/test_FEMM_NotchKey.py
+# python -m pytest ./tests/validation/magnetics/test_femm_notch_key.py
 @pytest.mark.long_5s
 @pytest.mark.long_1m
 @pytest.mark.MagFEMM
@@ -34,8 +34,8 @@ def test_FEMM_NotchKey_Airgap():
     res_path = join(save_path, "NotchKey_Airgap")
     if not isdir(res_path):
         makedirs(res_path)
-    B = load(join(DATA_DIR, "Machine", "Benchmark.json"))
-    Steel = load(join(DATA_DIR, "Material", "Steel1.json"))
+    B = load(join(DATA_DIR, "machine", "Benchmark.json"))
+    Steel = load(join(DATA_DIR, "material", "Steel1.json"))
     Steel2 = Steel.copy()
     Steel2.name = "Steel2"
     Steel2.mag.mur_lin /= 2
@@ -89,7 +89,7 @@ def test_FEMM_NotchKey_Airgap():
     fig.savefig(join(res_path, "machine_full.png"))
     fig.savefig(join(res_path, "machine_full.svg"), format="svg")
 
-    fig, ax = B.rotor.plot(is_add_arrow=True, is_show_fig=False)
+    fig, ax = B.rotor.plot(is_add_arrow=True, is_show_fig=False, machine=B)
     fig.savefig(join(res_path, "rotor.png"))
     fig.savefig(join(res_path, "rotor.svg"), format="svg")
 
@@ -165,8 +165,8 @@ def test_FEMM_NotchKey_inner():
     res_path = join(save_path, "NotchKey_inner")
     if not isdir(res_path):
         makedirs(res_path)
-    B = load(join(DATA_DIR, "Machine", "Benchmark.json"))
-    Steel = load(join(DATA_DIR, "Material", "Steel1.json"))
+    B = load(join(DATA_DIR, "machine", "Benchmark.json"))
+    Steel = load(join(DATA_DIR, "material", "Steel1.json"))
     B.name = "Benchmark_NotchKey_inner_FEMM"
     # Reduce magnet width
     B.rotor.slot.W1 /= 2
@@ -217,7 +217,7 @@ def test_FEMM_NotchKey_inner():
     fig.savefig(join(res_path, "machine_full.png"))
     fig.savefig(join(res_path, "machine_full.svg"), format="svg")
 
-    fig, ax = B.rotor.plot(is_add_arrow=True, is_show_fig=False)
+    fig, ax = B.rotor.plot(is_add_arrow=True, is_show_fig=False, machine=B)
     fig.savefig(join(res_path, "rotor.png"))
     fig.savefig(join(res_path, "rotor.svg"), format="svg")
 
@@ -293,9 +293,9 @@ def test_FEMM_NotchKey_2():
     res_path = join(save_path, "NotchKey_2")
     if not isdir(res_path):
         makedirs(res_path)
-    B = load(join(DATA_DIR, "Machine", "Benchmark.json"))
-    M400 = load(join(DATA_DIR, "Material", "M400-50A.json"))
-    M270 = load(join(DATA_DIR, "Material", "M270-35A.json"))
+    B = load(join(DATA_DIR, "machine", "Benchmark.json"))
+    M400 = load(join(DATA_DIR, "material", "M400-50A.json"))
+    M270 = load(join(DATA_DIR, "material", "M270-35A.json"))
     B.name = "Benchmark_NotchKey_FEMM_2"
     # Reduce magnet width
     B.rotor.slot.W1 /= 2
@@ -337,7 +337,7 @@ def test_FEMM_NotchKey_2():
     fig.savefig(join(res_path, "machine_full.png"))
     fig.savefig(join(res_path, "machine_full.svg"), format="svg")
 
-    fig, ax = B.rotor.plot(is_add_arrow=True, is_show_fig=False)
+    fig, ax = B.rotor.plot(is_add_arrow=True, is_show_fig=False, machine=B)
     fig.savefig(join(res_path, "rotor.png"))
     fig.savefig(join(res_path, "rotor.svg"), format="svg")
 
@@ -382,9 +382,9 @@ def test_FEMM_NotchKey_NoCut():
     res_path = join(save_path, "NotchKey_NoCut")
     if not isdir(res_path):
         makedirs(res_path)
-    B = load(join(DATA_DIR, "Machine", "Benchmark.json"))
-    M400 = load(join(DATA_DIR, "Material", "M400-50A.json"))
-    M270 = load(join(DATA_DIR, "Material", "M270-35A.json"))
+    B = load(join(DATA_DIR, "machine", "Benchmark.json"))
+    M400 = load(join(DATA_DIR, "material", "M400-50A.json"))
+    M270 = load(join(DATA_DIR, "material", "M270-35A.json"))
     B.name = "Benchmark_NotchKey_FEMM_NoCut"
     # Reduce magnet width
     B.rotor.slot.W1 /= 2
@@ -440,7 +440,7 @@ def test_FEMM_NotchKey_NoCut():
     fig.savefig(join(res_path, "machine_full.png"))
     fig.savefig(join(res_path, "machine_full.svg"), format="svg")
 
-    fig, ax = B.rotor.plot(is_add_arrow=True, is_show_fig=False)
+    fig, ax = B.rotor.plot(is_add_arrow=True, is_show_fig=False, machine=B)
     fig.savefig(join(res_path, "rotor.png"))
     fig.savefig(join(res_path, "rotor.svg"), format="svg")
 

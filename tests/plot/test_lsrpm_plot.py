@@ -5,30 +5,30 @@ import pytest
 import matplotlib.pyplot as plt
 
 from numpy import array, pi, zeros
-from pyleecan.Classes.Frame import Frame
-from pyleecan.Classes.LamHole import LamHole
+from pyleecan.machine.frame import Frame
+from pyleecan.machine.lam_hole import LamHole
 
-from pyleecan.Classes.LamSlotWind import LamSlotWind
+from pyleecan.machine.lam_slot_wind import LamSlotWind
 
-from pyleecan.Classes.BoreLSRPM import BoreLSRPM
+from pyleecan.machine.bore_lsrpm import BoreLSRPM
 
-from pyleecan.Classes.MachineIPMSM import MachineIPMSM
-from pyleecan.Classes.Magnet import Magnet
-from pyleecan.Classes.Shaft import Shaft
-from pyleecan.Classes.HoleMLSRPM import HoleMLSRPM
-from Tests import save_plot_path as save_path
-from pyleecan.Classes.SlotWLSRPM import SlotWLSRPM
-from pyleecan.Classes.WindingUD import WindingUD
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.magnet import Magnet
+from pyleecan.machine.shaft import Shaft
+from pyleecan.slot.hole_m_lsrpm import HoleMLSRPM
+from tests._test_paths import save_plot_path as save_path
+from pyleecan.slot.slot_w_lsrpm import SlotWLSRPM
+from pyleecan.machine.winding_ud import WindingUD
 
 
-from pyleecan.Classes.CondType11 import CondType11
-from pyleecan.Classes.Shaft import Shaft
-from pyleecan.Classes.Frame import Frame
-from pyleecan.Classes.Material import Material
-from pyleecan.Classes.MatMagnetics import MatMagnetics
+from pyleecan.machine.cond_type11 import CondType11
+from pyleecan.machine.shaft import Shaft
+from pyleecan.machine.frame import Frame
+from pyleecan.material.material import Material
+from pyleecan.material.mat_magnetics import MatMagnetics
 
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 
 
 def test_LSRPM():
@@ -154,9 +154,9 @@ def test_LSRPM():
     )
 
     # Loading Materials
-    M400_50A = load(join(DATA_DIR, "Material", "M400-50A.json"))
-    Copper1 = load(join(DATA_DIR, "Material", "Copper1.json"))
-    MagnetLSRPM = load(join(DATA_DIR, "Material", "MagnetPrius.json"))
+    M400_50A = load(join(DATA_DIR, "material", "M400-50A.json"))
+    Copper1 = load(join(DATA_DIR, "material", "Copper1.json"))
+    MagnetLSRPM = load(join(DATA_DIR, "material", "MagnetPrius.json"))
 
     # Set Materials
     stator.mat_type = M400_50A
@@ -171,7 +171,7 @@ def test_LSRPM():
     LSRPM = MachineIPMSM(
         name="LSRPM LSEE", stator=stator, rotor=rotor, shaft=shaft, frame=None
     )
-    # LSRPM.save(join(DATA_DIR, "Machine", "LSRPM_001.json"))
+    # LSRPM.save(join(DATA_DIR, "machine", "LSRPM_001.json"))
 
     LSRPM.plot(is_show_fig=False, save_path=join(save_path, "test_LSRPM.png"))
 

@@ -1,14 +1,41 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportGenMatrixSin.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from numpy import vstack, column_stack
-    from ....Methods.Import.ImportGenMatrixSin import (
-        GenSinEmptyError,
-        GenSinDimError,
-        GenSinTransposeError,
-    )
+from __future__ import annotations
+
+from typing import ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import (
+    GenSinDimError,
+    GenSinEmptyError,
+    GenSinTransposeError,
+    InitSinMatDimError,
+)
+from pyleecan.import_data.import_gen_vect_sin import ImportGenVectSin
+from pyleecan.import_data.import_matrix import ImportMatrix
 
 
-    def get_data(self):
+class ImportGenMatrixSin(ImportMatrix):
+    """To generate a Sinus matrix
+
+    Attributes
+    ----------
+    sin_list : [ImportGenVectSin] or None
+        List of sinus vector to generate the matrix lines
+        Default: []
+    """
+
+    sin_list: list[ImportGenVectSin] = Field(default_factory=list)
+    """List of sinus vector to generate the matrix lines"""
+
+    _package: ClassVar[str] = "Import"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Import.ImportGenMatrixSin.get_data
+    def get_data(self) -> np.ndarray:
         """Generate the sinus matrix
 
         Parameters
@@ -51,17 +78,13 @@
                     + ")"
                 )
         if is_T:  # Conctenate the columns
-            matrix = column_stack([sin_obj.get_data() for sin_obj in self.sin_list])
+            matrix = np.column_stack([sin_obj.get_data() for sin_obj in self.sin_list])
         else:  # Concatenate the lines
-            matrix = vstack([sin_obj.get_data() for sin_obj in self.sin_list])
+            matrix = np.vstack([sin_obj.get_data() for sin_obj in self.sin_list])
         return self.edit_matrix(matrix)
-    # -*- coding: utf-8 -*-
 
-    from ....Classes.ImportGenVectSin import ImportGenVectSin
-    from ....Methods.Import.ImportGenMatrixSin import InitSinMatDimError
-
-
-    def init_vector(self, f, A, Phi, N, Tf):
+    # Inlined from Methods.Import.ImportGenMatrixSin.init_vector
+    def init_vector(self, f: list, A: list, Phi: list, N: int, Tf: float) -> None:
         """Create the sin_list according to the input list
 
         Parameters
@@ -85,7 +108,7 @@
         if len(f) != len(Phi):
             raise InitSinMatDimError("ERROR: f and Phi have different dimensions")
 
-        self.sin_list = list()
+        self.sin_list = []
         for ii in range(len(f)):
             self.sin_list.append(
                 ImportGenVectSin(f=f[ii], A=A[ii], Phi=Phi[ii], N=N, Tf=Tf)

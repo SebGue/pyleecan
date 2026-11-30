@@ -1,10 +1,57 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/LamSlotMulti.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Methods.Machine.LamSlotMulti import LamSlotMultiAlphaError
-    from numpy import pi
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
+
+import numpy as np
+from matplotlib.patches import Patch
+from pydantic import Field
+
+from pyleecan._core.errors import LamSlotMultiAlphaError
+from pyleecan._core.logger_context import get_logger
+from pyleecan._core.pyleecan_model import NDArray
+from pyleecan.machine.lamination import Lamination
+from pyleecan.machine.machine import Machine
+from pyleecan.slot.slot import Slot
+from pyleecan.utils.init_fig import init_fig
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.machine.machine import Machine
 
 
-    def check(self):
+class LamSlotMulti(Lamination):
+    """Lamination with list of Slot
+
+    Attributes
+    ----------
+    slot_list : [Slot] or None
+        List of lamination Slot
+        Default: []
+    alpha : ndarray or None
+        Angular position of the Slots
+        Unit: [rad]; Default: None
+    sym_dict_enforced : dict or None
+        Dictionary to enforce the lamination symmetry
+        Default: None
+    """
+
+    slot_list: list[Slot] = Field(default_factory=list)
+    """List of lamination Slot"""
+    alpha: NDArray | None = Field(default=None, json_schema_extra={"unit": "[rad]"})
+    """Angular position of the Slots"""
+    sym_dict_enforced: dict[str, Any] | None = None
+    """Dictionary to enforce the lamination symmetry"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.LamSlotMulti.check
+    def check(self) -> None:
         """Check that the Lamination object is correct
 
         Parameters
@@ -21,13 +68,15 @@
 
         # Check all the slots
         for slot in self.slot_list:
-            slot.check()
+            slot.check(lam=self)
 
         #
         if len(self.alpha.shape) > 1:
             raise LamSlotMultiAlphaError("Alpha should have be a vector (1D array)")
         if len(self.alpha) != len(self.slot_list):
-            raise LamSlotMultiAlphaError("Alpha should have the same length as slot_list")
+            raise LamSlotMultiAlphaError(
+                "Alpha should have the same length as slot_list"
+            )
         if self.alpha[0] < 0:
             raise LamSlotMultiAlphaError(
                 "Alpha should be an ordered array with values between 0 and 2*pi"
@@ -37,14 +86,13 @@
                 raise LamSlotMultiAlphaError(
                     "Alpha should be an ordered array with values between 0 and 2*pi"
                 )
-        if self.alpha[-1] > 2 * pi:
+        if self.alpha[-1] > 2 * np.pi:
             raise LamSlotMultiAlphaError(
                 "Alpha should be an ordered array with values between 0 and 2*pi"
             )
-    # -*- coding: utf-8 -*-
 
-
-    def comp_height_yoke(self):
+    # Inlined from Methods.Machine.LamSlotMulti.comp_height_yoke
+    def comp_height_yoke(self) -> float:
         """Compute the yoke height
 
         Parameters
@@ -60,9 +108,11 @@
         """
         H = 0
         for slot in self.slot_list:
-            H = max(H, slot.comp_height())
+            H = max(H, slot.comp_height(lam=self))
         return self.Rext - self.Rint - H
-    def comp_periodicity_spatial(self):
+
+    # Inlined from Methods.Machine.LamSlotMulti.comp_periodicity_spatial
+    def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination
 
         Parameters
@@ -79,7 +129,7 @@
         """
 
         if self.sym_dict_enforced is not None:
-            self.get_logger().debug("Enforcing symmetry for LamSlotMulti")
+            get_logger(self).debug("Enforcing symmetry for LamSlotMulti")
             return (
                 self.sym_dict_enforced["per_a"],
                 self.sym_dict_enforced["is_antiper_a"],
@@ -88,15 +138,11 @@
             # Zs = self.get_Zs()
             is_aper = False
             # TODO compute it
-            self.get_logger().debug("Symmetry not available yet for LamSlotMulti")
+            get_logger(self).debug("Symmetry not available yet for LamSlotMulti")
             return 1, is_aper
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-    from ....Classes.Lamination import Lamination
-
-
-    def comp_surfaces(self):
+    # Inlined from Methods.Machine.LamSlotMulti.comp_surfaces
+    def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces (Lamination, Ventilation, Slot).
 
         Parameters
@@ -114,15 +160,14 @@
         S_dict = Lamination.comp_surfaces(self)
         Sslot = 0
         for slot in self.slot_list:
-            Sslot += slot.comp_surface()
+            Sslot += slot.comp_surface(lam=self)
 
         S_dict["Sslot"] = Sslot
         S_dict["Slam"] -= Sslot
         return S_dict
-    # -*- coding: utf-8 -*-
 
-
-    def get_pole_pair_number(self):
+    # Inlined from Methods.Machine.LamSlotMulti.get_pole_pair_number
+    def get_pole_pair_number(self) -> int:
         """Return the number of pair of pole of the Lamination
 
         Parameters
@@ -138,7 +183,9 @@
         """
 
         return self.get_Zs() // 2
-    def get_slot_desc_list(self, sym=1, is_bore=True):
+
+    # Inlined from Methods.Machine.LamSlotMulti.get_slot_desc_list
+    def get_slot_desc_list(self, sym: int = 1, is_bore: bool = True) -> list:
         """Returns an ordered description of the slot
 
         Parameters
@@ -161,16 +208,16 @@
                 "label" : Radius/Notch/Slot
         """
 
-        slot_list = list()
+        slot_list = []
         for ii in range(len(self.slot_list) // sym):
             if self.slot_list[ii].is_bore == is_bore:
                 slot = self.slot_list[ii]
-                op = slot.comp_angle_opening()
-                lines = slot.build_geometry()
+                op = slot.comp_angle_opening(lam=self)
+                lines = slot.build_geometry(lam=self)
                 # Apply rotation
                 for line in lines:
                     line.rotate(self.alpha[ii])
-                bore_dict = dict()
+                bore_dict = {}
                 bore_dict["begin_angle"] = self.alpha[ii] - op / 2
                 bore_dict["end_angle"] = self.alpha[ii] + op / 2
                 bore_dict["obj"] = slot
@@ -179,17 +226,9 @@
                 slot_list.append(bore_dict)
 
         return slot_list
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi, angle, exp
-
-    from ....Classes.Circle import Circle
-    from ....Classes.SurfLine import SurfLine
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.Segment import Segment
-
-
-    def get_Zs(self):
+    # Inlined from Methods.Machine.LamSlotMulti.get_Zs
+    def get_Zs(self) -> int:
         """Return the number of Slot of the Lamination
 
         Parameters
@@ -199,13 +238,15 @@
 
         Returns
         -------
-        Zs : float
+        Zs : int
             Number of Slot
 
         """
 
         return len(self.slot_list)
-    def has_slot(self, is_bore=True):
+
+    # Inlined from Methods.Machine.LamSlotMulti.has_slot
+    def has_slot(self, is_bore: bool = True) -> bool:
         """Return if the lamination has slot on the requested radius
         (notches not taken into account, cf has_notch)
 
@@ -230,30 +271,25 @@
             return any([slot.is_bore in [None, True] for slot in self.slot_list])
         else:
             return any([slot.is_bore == False for slot in self.slot_list])
-    from matplotlib.patches import Patch
 
-    from ....Functions.init_fig import init_fig
-    from ....Functions.Plot.get_color_legend_from_surface import (
-        get_color_legend_from_surface,
-    )
-
-
+    # Inlined from Methods.Machine.LamSlotMulti.plot
     def plot(
         self,
-        fig=None,
-        ax=None,
-        is_lam_only=False,
-        sym=1,
-        alpha=0,
-        delta=0,
-        is_edge_only=False,
-        edgecolor=None,
-        is_add_arrow=False,
-        is_display=True,
-        is_show_fig=True,
-        is_clean_plot=False,
-        is_winding_connection=False,
-    ):
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        is_lam_only: bool = False,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        is_edge_only: bool = False,
+        edgecolor: str | None = None,
+        is_add_arrow: bool = False,
+        is_display: bool = True,
+        is_show_fig: bool = True,
+        is_clean_plot: bool = False,
+        is_winding_connection: bool = False,
+        machine: Machine | None = None,
+    ) -> list | tuple[Figure, Axes]:
         """Plot the Lamination with empty Slots in a matplotlib fig
 
         Parameters
@@ -284,6 +320,8 @@
             True to remove title, legend, axis (only machine on plot with white background)
         is_winding_connection : bool
             True to display winding connections (not used)
+        machine : Machine, optional
+            Machine holding the lamination (default: the parent)
 
         Returns
         -------
@@ -295,10 +333,12 @@
 
         (fig, ax, patch_leg, label_leg) = init_fig(fig=fig, ax=ax, shape="rectangle")
 
-        surf_list = self.build_geometry(sym=sym, alpha=alpha, delta=delta)
-        patches = list()
+        surf_list = self.build_geometry(
+            sym=sym, alpha=alpha, delta=delta, machine=machine
+        )
+        patches = []
         for surf in surf_list:
-            color, legend = get_color_legend_from_surface(surf, is_lam_only)
+            color, legend = Machine.get_color_legend_from_surface(surf, is_lam_only)
 
             if color is not None:
                 patches.extend(

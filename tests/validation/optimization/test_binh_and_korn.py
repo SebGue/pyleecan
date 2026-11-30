@@ -10,27 +10,28 @@ In Proceedings of the third international Conference on Genetic Algorithms (Mend
 from os.path import join
 import pytest
 from pyleecan.definitions import PACKAGE_NAME
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.OPslip import OPslip
-from pyleecan.Classes.Output import Output
-from pyleecan.Classes.OptiDesignVarInterval import OptiDesignVarInterval
-from pyleecan.Classes.OptiObjective import OptiObjective
-from pyleecan.Classes.OptiConstraint import OptiConstraint
-from pyleecan.Classes.OptiProblem import OptiProblem
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.OptiGenAlgNsga2Deap import OptiGenAlgNsga2Deap
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.simulation.op_slip import OPslip
+from pyleecan.output.output import Output
+from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
+from pyleecan.optimization.opti_objective import OptiObjective
+from pyleecan.optimization.opti_constraint import OptiConstraint
+from pyleecan.optimization.opti_problem import OptiProblem
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
 
 import matplotlib.pyplot as plt
 import matplotlib.image as img
 import numpy as np
 import random
-from Tests import save_validation_path as save_path
+from tests._test_paths import save_validation_path as save_path
 
-from pyleecan.Functions.load import load
-from pyleecan.definitions import DATA_DIR, TEST_DIR
+from pyleecan._core.io.load import load
+from pyleecan.definitions import DATA_DIR
+from tests._test_paths import TEST_DIR
 
 
 @pytest.mark.long_5s
@@ -39,10 +40,10 @@ from pyleecan.definitions import DATA_DIR, TEST_DIR
 @pytest.mark.periodicity
 @pytest.mark.SingleOP
 def test_Binh_and_Korn():
-    SCIM_001 = load(join(DATA_DIR, "Machine", "Railway_Traction.json"))
+    SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
     # Defining reference Output
     # Definition of the enforced output of the electrical module
-    SCIM_001 = load(join(DATA_DIR, "Machine", "Railway_Traction.json"))
+    SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
     Nt = 2
     N0 = 3000
     Is = ImportMatrixVal(
@@ -154,7 +155,7 @@ def test_Binh_and_Korn():
 
     try:
         img_to_find = img.imread(
-            join(TEST_DIR, "Data", "Optimization", "Binh_and_Korn_function.jpg"),
+            join(TEST_DIR, "data", "optimization", "Binh_and_Korn_function.jpg"),
             format="jpg",
         )
         axs[1].imshow(img_to_find, aspect="auto")

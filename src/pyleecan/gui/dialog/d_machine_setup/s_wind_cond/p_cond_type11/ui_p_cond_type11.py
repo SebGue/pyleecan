@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to PCondType11.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -51,10 +49,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ......GUI.Dialog.DMachineSetup.SWindCond.WCondOut.WCondOut import WCondOut
-from ......GUI.Dialog.DMatLib.WMatSelect.WMatSelectV import WMatSelectV
-from ......GUI.Tools.FloatEdit import FloatEdit
-from pyleecan.GUI.Resources import pyleecan_rc
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.w_cond_out.w_cond_out import WCondOut
+from pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select_v import WMatSelectV
+from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_PCondType11(object):

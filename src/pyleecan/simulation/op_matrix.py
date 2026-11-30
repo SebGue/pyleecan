@@ -1,7 +1,92 @@
-    from ....Methods.Simulation.OPMatrix import OPMatrixException
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/OPMatrix.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import OPMatrixException
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import NDArray
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.op_dqf import OPdqf
+from pyleecan.simulation.op_slip import OPslip
+
+if TYPE_CHECKING:
+    from pyleecan.simulation.op import OP
 
 
-    def get_N_OP(self):
+class OPMatrix(LegacyModel):
+    """Define the Operating Point of a variable speed simulation
+
+    Attributes
+    ----------
+    N0 : ndarray or None
+        Rotor speed
+        Unit: rpm; Default: None
+    Id_ref : ndarray or None
+        d-axis current rms value
+        Unit: Arms; Default: None
+    Iq_ref : ndarray or None
+        q-axis current rms value
+        Unit: Arms; Default: None
+    Ud_ref : ndarray or None
+        d-axis voltage rms value
+        Unit: Vrms; Default: None
+    Uq_ref : ndarray or None
+        q-axis voltage rms value
+        Unit: Vrms; Default: None
+    Tem_av_ref : ndarray or None
+        Output average electromagnetic torque
+        Unit: N.m; Default: None
+    Pem_av_ref : ndarray or None
+        Output/Input average Electromagnetic Power
+        Unit: W; Default: None
+    slip_ref : ndarray or None
+        Rotor mechanical slip
+        Default: None
+    is_output_power : bool
+        True if power given in OP_matrix is the output power, False if it is the input power
+        Default: True
+    If_ref : ndarray or None
+        DC rotor current
+        Unit: Arms; Default: None
+    col_names : list or None
+        Name of the columns from set_OP_matrix
+        Default: None
+    """
+
+    N0: NDArray | None = Field(default=None, json_schema_extra={"unit": "rpm"})
+    """Rotor speed"""
+    Id_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """d-axis current rms value"""
+    Iq_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """q-axis current rms value"""
+    Ud_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
+    """d-axis voltage rms value"""
+    Uq_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
+    """q-axis voltage rms value"""
+    Tem_av_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "N.m"})
+    """Output average electromagnetic torque"""
+    Pem_av_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "W"})
+    """Output/Input average Electromagnetic Power"""
+    slip_ref: NDArray | None = None
+    """Rotor mechanical slip"""
+    is_output_power: bool = True
+    """True if power given in OP_matrix is the output power, False if it is the input power"""
+    If_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """DC rotor current"""
+    col_names: list[Any] | None = None
+    """Name of the columns from set_OP_matrix"""
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.OPMatrix.get_N_OP
+    def get_N_OP(self) -> int:
         """return the number of Operating point in the matrix
 
         Parameters
@@ -25,12 +110,9 @@
             raise OPMatrixException(
                 "Unable to get the size of the Operating Matrix (call set_OP_matrix first)"
             )
-    from ....Classes.OPdq import OPdq
-    from ....Classes.OPdqf import OPdqf
-    from ....Classes.OPslip import OPslip
 
-
-    def get_OP(self, index):
+    # Inlined from Methods.Simulation.OPMatrix.get_OP
+    def get_OP(self, index: int) -> OP:
         """Return the OP at the corresponding index
 
         Parameters
@@ -72,11 +154,9 @@
             OP.If_ref = self.If_ref[index]
 
         return OP
-    from numpy import zeros, angle
-    from . import OPMatrixException
 
-
-    def get_OP_array(self, *arg_list):
+    # Inlined from Methods.Simulation.OPMatrix.get_OP_array
+    def get_OP_array(self, *arg_list) -> np.ndarray:
         """get the OP_matrix by identifying the columns
         Ex: get_OP_array("N0", "Iq", "Iq", "Tem")
         get_OP_array() calls get_OP_array("N0", "Id", "Iq", "Tem", "Pem")
@@ -104,7 +184,7 @@
             if self.col_names is not None and len(self.col_names) > 0:
                 arg_list = self.col_names
             else:
-                arg_list = list()
+                arg_list = []
                 if self.N0 is not None:
                     arg_list.append("N0")
                 if self.Id_ref is not None:
@@ -115,10 +195,6 @@
                     arg_list.append("Tem")
                 if self.Pem_av_ref is not None:
                     arg_list.append("Pem")
-
-        # Init OP_matrix
-        N_OP = self.get_N_OP()
-        OP_matrix = zeros((N_OP, len(arg_list)))
 
         # Setup default argument (N0, Id, Iq, Tem, Pem)
         if len(arg_list) == 0:
@@ -132,6 +208,10 @@
                 arg_list.append("Tem")
             if self.Pem_av_ref is not None:
                 arg_list.append("Pem")
+
+        # Init OP_matrix
+        N_OP = self.get_N_OP()
+        OP_matrix = np.zeros((N_OP, len(arg_list)))
 
         arg_list_lower = [arg.lower() for arg in arg_list]
         # Convertion I0/Phi0 to Id/Iq will be done later
@@ -190,13 +270,15 @@
         if is_convert_I0:
             Z = OP_matrix[:, I0_index] + 1j * OP_matrix[:, Phi0_index]
             OP_matrix[:, I0_index] = abs(Z)
-            OP_matrix[:, Phi0_index] = angle(Z)
+            OP_matrix[:, Phi0_index] = np.angle(Z)
         if is_convert_U0:
             Z = OP_matrix[:, U0_index] + 1j * OP_matrix[:, UPhi0_index]
             OP_matrix[:, U0_index] = abs(Z)
-            OP_matrix[:, UPhi0_index] = angle(Z)
+            OP_matrix[:, UPhi0_index] = np.angle(Z)
         return OP_matrix
-    def get_OP_list(self):
+
+    # Inlined from Methods.Simulation.OPMatrix.get_OP_list
+    def get_OP_list(self) -> list[OP]:
         """Return the list of Operating Point defined by the matrix
 
         Parameters
@@ -212,12 +294,14 @@
 
         N_OP = self.get_N_OP()
 
-        OP_list = list()
+        OP_list = []
         for ii in range(N_OP):
             OP_list.append(self.get_OP(ii))
 
         return OP_list
-    def has_Pem(self):
+
+    # Inlined from Methods.Simulation.OPMatrix.has_Pem
+    def has_Pem(self) -> bool:
         """Check if the Power column is set
 
         Parameters
@@ -232,7 +316,9 @@
         """
 
         return self.Pem_av_ref is not None
-    def has_slip(self):
+
+    # Inlined from Methods.Simulation.OPMatrix.has_slip
+    def has_slip(self) -> bool:
         """Check if the slip column is set
 
         Parameters
@@ -247,7 +333,9 @@
         """
 
         return self.slip_ref is not None
-    def has_Tem(self):
+
+    # Inlined from Methods.Simulation.OPMatrix.has_Tem
+    def has_Tem(self) -> bool:
         """Check if the Torque column is set
 
         Parameters
@@ -262,11 +350,9 @@
         """
 
         return self.Tem_av_ref is not None
-    from numpy import exp, hstack, zeros
-    from . import OPMatrixException
 
-
-    def set_OP_array(self, OP_matrix, *arg_list):
+    # Inlined from Methods.Simulation.OPMatrix.set_OP_array
+    def set_OP_array(self, OP_matrix: np.ndarray, *arg_list) -> None:
         """Set the OP_matrix by identifying the columns
         Ex: set_OP_array(OP_matrix, "N0", "Iq", "Iq", "Tem")
         set_OP_array(OP_matrix) calls set_OP_array(OP_matrix, "N0", "Id", "Iq", "Tem", "Pem")
@@ -329,14 +415,14 @@
                 Phi0_index = arg_list_lower.index("iphi0")
             I0 = OP_matrix[:, I0_index]
             Phi0 = OP_matrix[:, Phi0_index]
-            Z = I0 * exp(1j * Phi0)
+            Z = I0 * np.exp(1j * Phi0)
             OP_matrix[:, I0_index] = Z.real
             OP_matrix[:, Phi0_index] = Z.imag
             arg_list[I0_index] = "Id"
             arg_list[Phi0_index] = "Iq"
         # Convertion I0 to Id (assume Phi0=0)
         elif "i0" in arg_list_lower and "phi0" not in arg_list_lower:
-            OP_matrix = hstack((OP_matrix, zeros((OP_matrix.shape[0], 1))))
+            OP_matrix = np.hstack((OP_matrix, np.zeros((OP_matrix.shape[0], 1))))
             arg_list[arg_list_lower.index("i0")] = "Id"
             arg_list.append("Iq")
 
@@ -348,14 +434,14 @@
             )
             U0 = OP_matrix[:, U0_index]
             UPhi0 = OP_matrix[:, UPhi0_index]
-            Z = U0 * exp(1j * UPhi0)
+            Z = U0 * np.exp(1j * UPhi0)
             OP_matrix[:, U0_index] = Z.real
             OP_matrix[:, UPhi0_index] = Z.imag
             arg_list[U0_index] = "Ud"
             arg_list[UPhi0_index] = "Uq"
         # Convertion U0 to Ud (assume UPhi0=0)
         elif "u0" in arg_list_lower and "uphi0" not in arg_list_lower:
-            OP_matrix = hstack((OP_matrix, zeros((OP_matrix.shape[0], 1))))
+            OP_matrix = np.hstack((OP_matrix, np.zeros((OP_matrix.shape[0], 1))))
             arg_list[arg_list_lower.index("u0")] = "Ud"
             arg_list.append("Uq")
 

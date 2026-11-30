@@ -1,7 +1,7 @@
 from PySide6.QtCore import QSize, Qt, QAbstractTableModel, Signal
 from PySide6.QtGui import QBrush, QColor, QFont
 
-from ....Classes._ClassInfo import ClassInfo
+from pyleecan._core.class_info import ClassInfo
 
 
 NAME_KEY = "name"

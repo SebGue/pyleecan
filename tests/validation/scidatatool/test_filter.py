@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from pyleecan.Classes.Data1D import Data1D
-from pyleecan.Classes.DataLinspace import DataLinspace
-from pyleecan.Classes.DataTime import DataTime
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.scidatatool.data_time import DataTime
 
 
 @pytest.mark.scidatatool

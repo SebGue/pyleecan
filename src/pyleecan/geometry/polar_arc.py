@@ -1,7 +1,43 @@
-    from ....Methods.Geometry.PolarArc import *
+# Experimental pydantic model generated from Generator/ClassesRef/Geometry/PolarArc.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import ClassVar
+
+import numpy as np
+from matplotlib.patches import Polygon
+from pydantic import Field
+
+from pyleecan._core.errors import AnglePolarArcError, NbPointPolarArcError
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surface import Surface
 
 
-    def check(self):
+class PolarArc(Surface):
+    """PolarArc defined by  the center of object(point_ref), the label, the angle and the height
+
+    Attributes
+    ----------
+    angle : float
+        Polar angle
+        Default: 1; Minimum: 0
+    height : float
+        The Heigth of the PolarAngle
+        Unit: m; Default: 1; Minimum: 0
+    """
+
+    angle: float = Field(default=1, ge=0)
+    """Polar angle"""
+    height: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
+    """The Heigth of the PolarAngle"""
+
+    _package: ClassVar[str] = "Geometry"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Geometry.PolarArc.check
+    def check(self) -> None:
         """check if the PolarArc object is correct
 
         Parameters
@@ -21,8 +57,9 @@
         """
         if self.angle == 0:
             raise AnglePolarArcError("The angle of a polar arc must be different to 0")
-    # -*-- coding: utf-8 -*
-    def comp_length(self):
+
+    # Inlined from Methods.Geometry.PolarArc.comp_length
+    def comp_length(self) -> float:
         """Returns the length of the PolarArc
 
         Parameters
@@ -44,7 +81,9 @@
         for line in lines:
             length += line.comp_length()
         return length
-    def comp_point_ref(self, is_set=False):
+
+    # Inlined from Methods.Geometry.PolarArc.comp_point_ref
+    def comp_point_ref(self, is_set: bool = False) -> complex:
         """Compute the point ref of the Surface
 
         Parameters
@@ -64,11 +103,9 @@
         if is_set:
             self.point_ref = point_ref
         return point_ref
-    # -*- coding: utf-8 -*-
-    from numpy import pi
 
-
-    def comp_surface(self):
+    # Inlined from Methods.Geometry.PolarArc.comp_surface
+    def comp_surface(self) -> float:
         """Compute the PolarArc surface
 
         Parameters
@@ -86,9 +123,10 @@
         Rint = abs(self.point_ref) - self.height / 2
         Rext = Rint + self.height
 
-        return (pi * Rext**2 - pi * Rint**2) * (self.angle / (2 * pi))
-    # -*-- coding: utf-8 -*
-    def discretize(self, nb_point):
+        return (np.pi * Rext**2 - np.pi * Rint**2) * (self.angle / (2 * np.pi))
+
+    # Inlined from Methods.Geometry.PolarArc.discretize
+    def discretize(self, nb_point: int) -> list:
         """Returns the discretize version of the PolarArc
 
         Parameters
@@ -112,26 +150,15 @@
 
         # getting lines that delimit the PolarArc
         lines = self.get_lines()
-        point_list = list()
+        point_list = []
         for line in lines:
             point_list.extend(line.discretize(nb_point))
             # The begin of the next line is the end of the current one
             point_list.pop()
         return point_list
 
-
-    class NbPointPolarArcError(Exception):
-        """ """
-
-        pass
-    # -*-- coding: utf-8 -*
-    from numpy import angle, exp
-
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.Segment import Segment
-
-
-    def get_lines(self):
+    # Inlined from Methods.Geometry.PolarArc.get_lines
+    def get_lines(self) -> list:
         """return the list of lines that delimits the PolarArc
 
         Parameters
@@ -148,36 +175,31 @@
         self.check()
 
         Z_ref = self.point_ref
-        center = Z_ref * exp(-1j * angle(Z_ref))
+        center = Z_ref * np.exp(-1j * np.angle(Z_ref))
         H = self.height
         A = self.angle
         # the points of the PolarArc
-        Z2 = (center - (H / 2)) * exp(1j * (-(A / 2))) * exp(1j * angle(Z_ref))
-        Z3 = (center + (H / 2)) * exp(1j * (-(A / 2))) * exp(1j * angle(Z_ref))
-        Z4 = (center + (H / 2)) * exp(1j * (A / 2)) * exp(1j * angle(Z_ref))
-        Z1 = (center - (H / 2)) * exp(1j * (A / 2)) * exp(1j * angle(Z_ref))
+        Z2 = (center - (H / 2)) * np.exp(1j * (-(A / 2))) * np.exp(1j * np.angle(Z_ref))
+        Z3 = (center + (H / 2)) * np.exp(1j * (-(A / 2))) * np.exp(1j * np.angle(Z_ref))
+        Z4 = (center + (H / 2)) * np.exp(1j * (A / 2)) * np.exp(1j * np.angle(Z_ref))
+        Z1 = (center - (H / 2)) * np.exp(1j * (A / 2)) * np.exp(1j * np.angle(Z_ref))
 
         # Lines that delimit the PolarArc
-        line1 = Arc1(Z1, Z2, -abs(Z1), is_trigo_direction=False)
-        line2 = Segment(Z2, Z3)
-        line3 = Arc1(Z3, Z4, abs(Z3))
-        line4 = Segment(Z4, Z1)
+        line1 = Arc1(begin=Z1, end=Z2, radius=-abs(Z1), is_trigo_direction=False)
+        line2 = Segment(begin=Z2, end=Z3)
+        line3 = Arc1(begin=Z3, end=Z4, radius=abs(Z3))
+        line4 = Segment(begin=Z4, end=Z1)
 
         return [line1, line2, line3, line4]
-    # -*- coding: utf-8 -*-
-    from matplotlib.patches import Polygon
 
-    from ....definitions import config_dict
-
-    PATCH_EDGE = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE"]
-    PATCH_COLOR = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR"]
-    PATCH_COLOR_ALPHA = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR_ALPHA"]
-    PATCH_EDGE_ALPHA = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE_ALPHA"]
-
-
+    # Inlined from Methods.Geometry.PolarArc.get_patches
     def get_patches(
-        self, color=PATCH_COLOR, edgecolor=None, is_edge_only=False, linestyle=None
-    ):
+        self,
+        color=None,
+        edgecolor: str | None = None,
+        is_edge_only: bool = False,
+        linestyle: str | None = None,
+    ) -> list[Polygon]:
         """Returns the PolarArc Patch to be display in matplotlib
         Parameters
         ----------
@@ -199,12 +221,10 @@
         """
 
         # Set default color
-        if edgecolor is None and not is_edge_only:
-            edgecolor = PATCH_EDGE
-        elif edgecolor is None and is_edge_only:
-            edgecolor = PATCH_EDGE_ALPHA
+        if edgecolor is None:
+            edgecolor = self.PATCH_EDGE_ALPHA if is_edge_only else self.PATCH_EDGE
         if is_edge_only:
-            color = PATCH_COLOR_ALPHA
+            color = self.PATCH_COLOR_ALPHA
         if "--" in edgecolor:
             edgecolor = edgecolor.replace("-", "")
             linestyle = "--"
@@ -213,28 +233,34 @@
         self.check()
 
         line_list = self.get_lines()
-        Z_list = list()
+        Z_list = []
         # For each  Line discretize
         for line in line_list:
             Z_list.extend(line.discretize())
 
         # abscissa coordinate
-        Zr_list = list()
+        Zr_list = []
         # ordinate coordinate
-        Zi_list = list()
+        Zi_list = []
 
         for ii in range(len(Z_list)):
             Zr_list.append(Z_list[ii].real)
             Zi_list.append(Z_list[ii].imag)
         point_list = list(zip(Zr_list, Zi_list))
         return [
-            Polygon(point_list, facecolor=color, edgecolor=edgecolor, linestyle=linestyle)
+            Polygon(
+                point_list, facecolor=color, edgecolor=edgecolor, linestyle=linestyle
+            )
         ]
-    # -*-- coding: utf-8 -*
-    from numpy import exp
 
+    get_patches.__defaults__ = (
+        get_patches.__defaults__[:0]
+        + (Surface.PATCH_COLOR,)
+        + get_patches.__defaults__[1:]
+    )
 
-    def rotate(self, angle):
+    # Inlined from Methods.Geometry.PolarArc.rotate
+    def rotate(self, angle: float) -> None:
         """Do the rotation of the PolarArc
 
         Parameters
@@ -252,11 +278,10 @@
             return  # Nothing to do
         # check if the PolarArc is correct
         self.check()
-        self.point_ref = self.point_ref * exp(1j * angle)
-    # -*-- coding: utf-8 -*
+        self.point_ref = self.point_ref * np.exp(1j * angle)
 
-
-    def translate(self, Zt):
+    # Inlined from Methods.Geometry.PolarArc.translate
+    def translate(self, Zt: complex) -> None:
         """Do the translation of the PolarArc
 
         Parameters

@@ -6,13 +6,13 @@ from random import uniform
 import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
-from pyleecan.Classes.Material import Material
-from pyleecan.GUI.Dialog.DMatLib.DMatLib import MACH_KEY, LIB_KEY
-from Tests.GUI import gui_option  # Set unit as [m]
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.SlotW14 import SlotW14
-from pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot14.PWSlot14 import PWSlot14
-from pyleecan.GUI.Resources import pixmap_dict
+from pyleecan.material.material import Material
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import MACH_KEY, LIB_KEY
+from tests.gui import gui_option  # Set unit as [m]
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.slot.slot_w14 import SlotW14
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot14.pw_slot14 import PWSlot14
+from pyleecan.gui.resources import pixmap_dict
 
 
 class TestPWSlot14(object):

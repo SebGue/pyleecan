@@ -1,8 +1,60 @@
-    from ....Classes.DataTime import DataTime
-    from ....Classes.VectorField import VectorField
+# Experimental pydantic model generated from Generator/ClassesRef/Output/OutForce.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+from pydantic import Field
+
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan.mesh.mesh_solution import MeshSolution
+from pyleecan.scidatatool.data import Data
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.vector_field import VectorField
+
+if TYPE_CHECKING:
+    from pyleecan.scidatatool.data import Data
 
 
-    def store(self, out_dict, axes_dict):
+class OutForce(LegacyModel):
+    """Gather the structural module outputs
+
+    Attributes
+    ----------
+    axes_dict : {Data} or None
+        Dict containing axes data used for Force
+        Default: None
+    AGSF : VectorField or None
+        Air Gap Surface Force (mainly computed with Maxwell stress tensor)
+        Unit: N.m^2; Default: None
+    logger_name : str
+        Name of the logger to use
+        Default: "Pyleecan.Force"
+    Rag : float or None
+        Radius value for air-gap computation
+        Default: None
+    meshsolution : MeshSolution or None
+        Force computed on a mesh
+        Default: None
+    """
+
+    axes_dict: dict[str, Data] | None = None
+    """Dict containing axes data used for Force"""
+    AGSF: VectorField | None = Field(default=None, json_schema_extra={"unit": "N.m^2"})
+    """Air Gap Surface Force (mainly computed with Maxwell stress tensor)"""
+    logger_name: str = "Pyleecan.Force"
+    """Name of the logger to use"""
+    Rag: float | None = None
+    """Radius value for air-gap computation"""
+    meshsolution: MeshSolution | None = None
+    """Force computed on a mesh"""
+
+    _package: ClassVar[str] = "Output"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Output.OutForce.store
+    def store(self, out_dict: dict, axes_dict: dict[str, Data]) -> None:
         """Store the standard outputs of Force that are temporarily in out_dict as arrays into OutForce as Data object
 
         Parameters
@@ -22,7 +74,7 @@
         # Store air-gap surface force as VectorField object
 
         # Axes for each component
-        axis_list = [axes_dict["time"], axes_dict["angle"]]
+        axis_list: list[Data] = [axes_dict["time"], axes_dict["angle"]]
 
         # Create VectorField with empty components
         self.AGSF = VectorField(

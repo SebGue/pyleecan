@@ -11,13 +11,14 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QMessageBox
-from pyleecan.Classes.MatMagnetics import MatMagnetics
-from pyleecan.Classes.Material import Material
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.GUI.Dialog.DMatLib.DMatLib import DMatLib, LIB_KEY, MACH_KEY
+from pyleecan.material.mat_magnetics import MatMagnetics
+from pyleecan.material.material import Material
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib, LIB_KEY, MACH_KEY
 import matplotlib.pyplot as plt
-from Tests.GUI import gui_option  # Set unit as [m]
-from Tests import save_load_path as save_path, TEST_DATA_DIR
+from tests.gui import gui_option  # Set unit as [m]
+from tests._test_paths import TEST_DATA_DIR
+from tests._test_paths import save_load_path as save_path
 
 work_path = join(save_path, "Material")
 csv_path = join(TEST_DATA_DIR, "test_BH_Import.csv")
@@ -54,7 +55,7 @@ class TestDMatSetup(object):
             rmtree(work_path)
         mkdir(work_path)
         copyfile(
-            join(TEST_DATA_DIR, "Material", "Magnet1.json"),
+            join(TEST_DATA_DIR, "material", "Magnet1.json"),
             join(work_path, "Magnet1.json"),
         )
 

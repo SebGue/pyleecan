@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 pixmap_dict = {
     "End_Random": ":/images/images/MachineSetup/WindParam/End_Random.PNG",
     "End_Preform": ":/images/images/MachineSetup/WindParam/End_Preform.PNG",

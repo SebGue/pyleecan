@@ -1,7 +1,144 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Output/OutMag.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.parents import container_or_parent
+from pyleecan.mesh.mesh_solution import MeshSolution
+from pyleecan.mesh.solution_data import SolutionData
+from pyleecan.mesh.solution_vector import SolutionVector
+from pyleecan.output.out_internal import OutInternal
+from pyleecan.scidatatool.data import Data
+from pyleecan.scidatatool.data_nd import DataND
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.norm_ref import NormRef
+from pyleecan.scidatatool.utils.derivation_integration import integrate
+from pyleecan.scidatatool.vector_field import VectorField
+from pyleecan.simulation.slice_model import SliceModel
+from pyleecan.utils.labels import STATOR_LAB
+
+if TYPE_CHECKING:
+    from pyleecan.mesh.solution import Solution
+    from pyleecan.output.output import Output
+    from pyleecan.scidatatool.data import Data
+    from pyleecan.scidatatool.data_1d import Data1D
 
 
-    def clean(self, clean_level=1):
+class OutMag(LegacyModel):
+    """Gather the magnetic module outputs
+
+    Attributes
+    ----------
+    axes_dict : {Data} or None
+        Dict containing axes data used for Magnetics
+        Default: None
+    B : VectorField or None
+        Airgap flux density VectorField object
+        Unit: H; Default: None
+    Tem : DataND or None
+        Electromagnetic torque DataTime object
+        Unit: N.m; Default: None
+    Tem_av : float or None
+        Average Electromagnetic torque
+        Unit: N.m; Default: None
+    Tem_rip_norm : float or None
+        Peak to Peak Torque ripple normalized according to average torque (None if average torque=0)
+        Default: None
+    Tem_rip_pp : float or None
+        Peak to Peak Torque ripple
+        Unit: N.m; Default: None
+    Phi_wind_stator : DataND or None
+        Stator winding flux DataTime object
+        Unit: Wb; Default: None
+    Phi_wind : {DataND} or None
+        Dict of lamination winding fluxlinkage DataTime objects
+        Unit: Wb; Default: None
+    emf : DataND or None
+        Electromotive force DataTime object
+        Unit: V; Default: None
+    meshsolution : MeshSolution or None
+        FEA software mesh and solution
+        Default: None
+    logger_name : str
+        Name of the logger to use
+        Default: "Pyleecan.Magnetics"
+    internal : OutInternal or None
+        OutInternal object containg outputs related to a specific model
+        Default: None
+    Rag : float or None
+        Radius value for air-gap computation
+        Default: None
+    Pem_av : float or None
+        Average Electromagnetic power
+        Unit: W; Default: None
+    Slice : SliceModel or None
+        Slice model to account for skew
+        Default: None
+    Tem_slice : DataND or None
+        Electromagnetic torque DataTime object including torque per slice
+        Unit: N; Default: None
+    Phi_wind_slice : {DataND} or None
+        Dict of lamination winding fluxlinkage DataTime objects per slice
+        Unit: Wb/m; Default: None
+    Tem_norm : float
+        Torque normalization
+        Unit: N.m; Default: 0.001
+    """
+
+    axes_dict: dict[str, Data] | None = None
+    """Dict containing axes data used for Magnetics"""
+    B: VectorField | None = Field(default=None, json_schema_extra={"unit": "H"})
+    """Airgap flux density VectorField object"""
+    Tem: DataND | None = Field(default=None, json_schema_extra={"unit": "N.m"})
+    """Electromagnetic torque DataTime object"""
+    Tem_av: float | None = Field(default=None, json_schema_extra={"unit": "N.m"})
+    """Average Electromagnetic torque"""
+    Tem_rip_norm: float | None = None
+    """Peak to Peak Torque ripple normalized according to average torque (None if average torque=0)"""
+    Tem_rip_pp: float | None = Field(default=None, json_schema_extra={"unit": "N.m"})
+    """Peak to Peak Torque ripple"""
+    Phi_wind_stator: DataND | None = Field(
+        default=None, json_schema_extra={"unit": "Wb"}
+    )
+    """Stator winding flux DataTime object"""
+    Phi_wind: dict[str, DataND] | None = Field(
+        default=None, json_schema_extra={"unit": "Wb"}
+    )
+    """Dict of lamination winding fluxlinkage DataTime objects"""
+    emf: DataND | None = Field(default=None, json_schema_extra={"unit": "V"})
+    """Electromotive force DataTime object"""
+    meshsolution: MeshSolution | None = None
+    """FEA software mesh and solution"""
+    logger_name: str = "Pyleecan.Magnetics"
+    """Name of the logger to use"""
+    internal: OutInternal | None = None
+    """OutInternal object containg outputs related to a specific model"""
+    Rag: float | None = None
+    """Radius value for air-gap computation"""
+    Pem_av: float | None = Field(default=None, json_schema_extra={"unit": "W"})
+    """Average Electromagnetic power"""
+    Slice: SliceModel | None = None
+    """Slice model to account for skew"""
+    Tem_slice: DataND | None = Field(default=None, json_schema_extra={"unit": "N"})
+    """Electromagnetic torque DataTime object including torque per slice"""
+    Phi_wind_slice: dict[str, DataND] | None = Field(
+        default=None, json_schema_extra={"unit": "Wb/m"}
+    )
+    """Dict of lamination winding fluxlinkage DataTime objects per slice"""
+    Tem_norm: float = Field(default=0.001, json_schema_extra={"unit": "N.m"})
+    """Torque normalization"""
+
+    _package: ClassVar[str] = "Output"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Output.OutMag.clean
+    def clean(self, clean_level: int = 1) -> None:
         """Clean Magnetics standard outputs depending on cleaning level
 
         Parameters
@@ -52,18 +189,25 @@
         else:
             # clean internal depending on log_level
             self.internal.clean(clean_level)
-    def comp_emf(self):
+
+    # Inlined from Methods.Output.OutMag.comp_emf
+    def comp_emf(self, output: Output | None = None) -> None:
         """Compute the Electromotive force [V]
 
         Parameters
         ----------
         self : OutMag
             an OutMag object
+        output : Output, optional
+            Output of the simulation holding the object (default: the parent)
 
         """
+        output = container_or_parent(self, output, "output")
 
         # Get stator winding flux
-        Phi_wind = self.Phi_wind[self.parent.simu.machine.stator.get_label()]
+        Phi_wind = self.Phi_wind[
+            output.simu.machine.stator.get_label(machine=output.simu.machine)
+        ]
 
         EMF = Phi_wind.get_data_along("time=derivate", "phase")
 
@@ -72,46 +216,49 @@
         EMF.symbol = "EMF"
 
         self.emf = EMF
-    from numpy import pi
 
-
-    def comp_power(self):
+    # Inlined from Methods.Output.OutMag.comp_power
+    def comp_power(self, output: Output | None = None) -> None:
         """Compute the Ouput power
 
         Parameters
         ----------
         self : OutMag
             An OutMag object
+        output : Output, optional
+            Output of the simulation holding the object (default: the parent)
         """
+        output = container_or_parent(self, output, "output")
 
         if (
-            self.parent is not None
-            and self.parent.elec is not None
-            and self.parent.elec.OP.get_N0() is not None
+            output is not None
+            and output.elec is not None
+            and output.elec.OP.get_N0() is not None
             and self.Tem_av is not None
         ):
-            self.Pem_av = 2 * pi * self.parent.elec.OP.get_N0() / 60 * self.Tem_av
+            self.Pem_av = 2 * np.pi * output.elec.OP.get_N0() / 60 * self.Tem_av
         else:
             self.Pem_av = None
-    from numpy import pi
 
-    from ....Functions.SciDataTool.derivation_integration import integrate
-
-
-    def comp_torque_MT(self):
+    # Inlined from Methods.Output.OutMag.comp_torque_MT
+    def comp_torque_MT(self, output: Output | None = None) -> np.ndarray | None:
         """Compute the rotor electromagnetic torque from Maxwell Stress Tensor.
 
         Parameters
         ----------
         self : OutMag
             an OutMag object
+        output : Output, optional
+            Output of the simulation holding the object (default: the parent)
 
         Returns
         -------
-        Tem_slice : ndarray
-            Rotor electromagnetic torque per slice [N]
+        Tem_slice : ndarray or None
+            Rotor electromagnetic torque per slice [N] (None without radial and
+            tangential flux density)
 
         """
+        output = container_or_parent(self, output, "output")
         Tem_slice = None
         B = self.B
 
@@ -120,7 +267,7 @@
             and "radial" in B.components.keys()
             and "tangential" in B.components.keys()
         ):
-            machine = self.parent.simu.machine
+            machine = output.simu.machine
 
             # Load airgap Maxwell Stress Tensor
             Brphiz = B.get_rphiz_along(
@@ -139,7 +286,7 @@
                 R = self.Rag
 
             # Magnetic void permeability
-            mu_0 = 4 * pi * 1e-7
+            mu_0 = 4 * np.pi * 1e-7
 
             # Integrate over angle to get the electromagnetic torque per slice
             Nper, _ = B.get_axes()[1].get_periodicity()
@@ -160,12 +307,9 @@
                 Tem_slice = Tem_slice[:, None]
 
         return Tem_slice
-    # -*- coding: utf-8 -*-
-    from ....Functions.MeshSolution.get_area import get_area
-    from ....Functions.MeshSolution.get_indices_limited import get_indices_limited
 
-
-    def get_demag(self, Hmax, group_name=None):
+    # Inlined from Methods.Output.OutMag.get_demag
+    def get_demag(self, Hmax: float, group_name: str | None = None):
         """Get the surface area of the magnets that exceed a given field strenght H
 
         Parameters
@@ -191,26 +335,19 @@
         if group_name is None:
             group_name = "rotor magnets"
         if group_name in self.meshsolution.group.keys():
-            inds = get_indices_limited(
-                self.meshsolution, label="H", group_names=group_name, max_value=Hmax
+            inds = self.meshsolution.get_indices_limited(
+                label="H", group_names=group_name, max_value=Hmax
             )
 
-            area_ref = get_area(self.meshsolution, group_names=group_name)
-            area = get_area(self.meshsolution, group_names=group_name, indices=inds)
+            area_ref = self.meshsolution.get_area(group_names=group_name)
+            area = self.meshsolution.get_area(group_names=group_name, indices=inds)
         else:
             area, area_ref, inds = None, None, []
 
         return area, area_ref, inds
-    import numpy as np
 
-    from ....Classes.MeshSolution import MeshSolution
-    from ....Classes.SolutionData import SolutionData
-    from ....Classes.SolutionVector import SolutionVector
-    from ....Functions.MeshSolution.build_solution_data import build_solution_data
-    from ....Functions.MeshSolution.build_solution_vector import build_solution_vector
-
-
-    def get_meshsolution(self, Time=None):
+    # Inlined from Methods.Output.OutMag.get_meshsolution
+    def get_meshsolution(self, Time: Data1D | None = None) -> MeshSolution | None:
         """Get magnetic meshsolution with solutions of stator and rotor frames merged on the same Time axis.
 
         OutMag.meshsolution stores solutions in stator frame (e.g. "B_S") and in rotor frame (e.g. "B_R"),
@@ -265,7 +402,7 @@
         Nz = self.axes_dict["z"].get_length(is_pattern=True)
 
         # Rebuild solution dict containing both stator and rotor values
-        solution_dict = {}
+        solution_dict: dict[str, Solution] = {}
         for label in label_list:
             sol_S = self.meshsolution[label + "_S"]
             sol_R = self.meshsolution[label + "_R"]
@@ -312,7 +449,7 @@
                         sol_val[:, ind_S, :, ii] = comp_S.values.swapaxes(0, 1)
                         sol_val[:, ind_R, :, ii] = comp_R.values.swapaxes(0, 1)
 
-                solution_dict[label] = build_solution_vector(
+                solution_dict[label] = SolutionVector.build_solution_vector(
                     field=sol_val,
                     axis_list=axis_list,
                     name=vf_S.name,
@@ -347,7 +484,7 @@
                     sol_val[:, ind_S, :] = dt_S.values
                     sol_val[:, ind_R, :] = dt_R.values
 
-                solution_dict[label] = build_solution_data(
+                solution_dict[label] = SolutionData.build_solution_data(
                     field=sol_val,
                     axis_list=axis_list,
                     name=dt_S.name,
@@ -366,17 +503,11 @@
             dimension=self.meshsolution.dimension,
             group=self.meshsolution.group,
         )
-    from numpy import max as np_max
-    from numpy import mean as np_mean
-    from numpy import min as np_min
 
-    from ....Classes.DataTime import DataTime
-    from ....Classes.Norm_ref import Norm_ref
-    from ....Classes.VectorField import VectorField
-    from ....Functions.labels import STATOR_LAB
-
-
-    def store(self, out_dict, axes_dict):
+    # Inlined from Methods.Output.OutMag.store
+    def store(
+        self, out_dict: dict, axes_dict: dict[str, Data], output: Output | None = None
+    ) -> None:
         """Store the standard outputs of Magnetics that are temporarily in out_dict as arrays into OutMag as Data object
 
         Parameters
@@ -387,8 +518,11 @@
             Dict containing all magnetic quantities that have been calculated in comp_flux_airgap
         axes_dict: {Data}
             Dict of axes used for magnetic calculation
+        output : Output, optional
+            Output of the simulation holding the object (default: the parent)
 
         """
+        output = container_or_parent(self, output, "output")
 
         # Store axes dict
         self.axes_dict = axes_dict
@@ -415,7 +549,7 @@
 
         # Store airgap flux as VectorField object
         # Axes for each airgap flux component
-        axis_list = [ax1, ax2, axes_dict["z"]]
+        axis_list: list[Data] = [ax1, ax2, axes_dict["z"]]
 
         # Create VectorField with empty components
         if "B_{rad}" in out_dict or "B_{circ}" in out_dict or "B_{ax}" in out_dict:
@@ -456,9 +590,9 @@
         if (
             "Tem" in out_dict
             or (
-                self.parent is not None
-                and self.parent.simu is not None
-                and self.parent.simu.machine is not None
+                output is not None
+                and output.simu is not None
+                and output.simu.machine is not None
                 and self.B is not None
                 and "radial" in self.B.components.keys()
                 and "tangential" in self.B.components.keys()
@@ -468,7 +602,7 @@
             if "Tem" in out_dict:
                 Tem_slice = out_dict.pop("Tem")
             else:
-                Tem_slice = self.comp_torque_MT()
+                Tem_slice = self.comp_torque_MT(output=output)
 
             # Store electromagnetic torque per slice (in Newton)
             self.Tem_slice = DataTime(
@@ -477,19 +611,21 @@
                 symbol="T_{em}",
                 axes=[ax1_Tem, axes_dict["z"]],
                 values=Tem_slice,
-                normalizations={"ref": Norm_ref(ref=self.Tem_norm)},
+                normalizations={"ref": NormRef(ref=self.Tem_norm)},
             )
 
             # Integrate over slice axis to get overall torque (in Newton meter)
-            self.Tem = self.Tem_slice.get_data_along("time[smallestperiod]", "z=integrate")
+            self.Tem = self.Tem_slice.get_data_along(
+                "time[smallestperiod]", "z=integrate"
+            )
             self.Tem.name = "Electromagnetic torque"
 
             # Calculate average torque in Nm
-            self.Tem_av = np_mean(self.Tem.values)
+            self.Tem_av = np.mean(self.Tem.values)
             # self.Tem_av = float(self.Tem.get_along("time=mean")[self.Tem.symbol])
 
             # Calculate peak to peak torque in absolute value [N.m]
-            self.Tem_rip_pp = abs(np_max(self.Tem.values) - np_min(self.Tem.values))
+            self.Tem_rip_pp = abs(np.max(self.Tem.values) - np.min(self.Tem.values))
 
             # Calculate torque ripple in percentage [%]
             if self.Tem_av != 0:
@@ -500,14 +636,14 @@
         # Store list of winding flux linkage, stator winding fluxlinkage
         # and calculate electromotive force
         if "Phi_wind" in out_dict:
-            machine = self.parent.simu.machine
-            self.Phi_wind_slice = dict()
-            self.Phi_wind = dict()
+            machine = output.simu.machine
+            self.Phi_wind_slice = {}
+            self.Phi_wind = {}
             for key, phi_wind in out_dict["Phi_wind"].items():
                 # Store stator winding flux
                 lam = machine.get_lam_by_label(key)
 
-                Phase = self.parent.elec.axes_dict["phase_" + key]
+                Phase = output.elec.axes_dict["phase_" + key]
                 prefix = "Stator" if lam.is_stator else "Rotor"
 
                 # Store winding flux linkage per phase and per slice (in Weber per meter)

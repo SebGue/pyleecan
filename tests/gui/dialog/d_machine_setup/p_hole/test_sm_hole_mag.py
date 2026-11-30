@@ -7,29 +7,29 @@ import matplotlib.pyplot as plt
 from PySide6 import QtWidgets
 from PySide6.QtWidgets import QTabBar
 
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.MachineIPMSM import MachineIPMSM
-from pyleecan.Classes.MachineSyRM import MachineSyRM
-from pyleecan.Classes.Magnet import Magnet
-from pyleecan.Classes.HoleM50 import HoleM50
-from pyleecan.Classes.HoleM51 import HoleM51
-from pyleecan.Classes.HoleM52 import HoleM52
-from pyleecan.Classes.HoleM52R import HoleM52R
-from pyleecan.Classes.HoleM53 import HoleM53
-from pyleecan.Classes.HoleM54 import HoleM54
-from pyleecan.Classes.HoleM57 import HoleM57
-from pyleecan.Classes.HoleM58 import HoleM58
-from pyleecan.Classes.HoleM60 import HoleM60
-from pyleecan.Classes.HoleM61 import HoleM61
-from pyleecan.Classes.HoleM62 import HoleM62
-from pyleecan.Classes.HoleM63 import HoleM63
-from pyleecan.Classes.HoleUD import HoleUD
-from pyleecan.GUI.Dialog.DMatLib.DMatLib import LIB_KEY, MACH_KEY
-from pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.SMHoleMag import SMHoleMag
-from pyleecan.Classes.Material import Material
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.machine_syrm import MachineSyRM
+from pyleecan.machine.magnet import Magnet
+from pyleecan.slot.hole_m50 import HoleM50
+from pyleecan.slot.hole_m51 import HoleM51
+from pyleecan.slot.hole_m52 import HoleM52
+from pyleecan.slot.hole_m52r import HoleM52R
+from pyleecan.slot.hole_m53 import HoleM53
+from pyleecan.slot.hole_m54 import HoleM54
+from pyleecan.slot.hole_m57 import HoleM57
+from pyleecan.slot.hole_m58 import HoleM58
+from pyleecan.slot.hole_m60 import HoleM60
+from pyleecan.slot.hole_m61 import HoleM61
+from pyleecan.slot.hole_m62 import HoleM62
+from pyleecan.slot.hole_m63 import HoleM63
+from pyleecan.slot.hole_ud import HoleUD
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
+from pyleecan.material.material import Material
 
-from Tests.GUI import gui_option  # Set unit as [m]
+from tests.gui import gui_option  # Set unit as [m]
 
 
 import pytest

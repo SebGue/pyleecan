@@ -3,20 +3,20 @@ from os.path import isfile, join
 import pytest
 
 try:
-    from pyleecan.Functions.GMSH.gen_3D_mesh import gen_3D_mesh
+    from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
 except:
-    gen_3D_mesh = ImportError
+    gmsh_pyleecan = ImportError
 
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.SlotW10 import SlotW10
-from Tests import save_validation_path as save_path
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.slot.slot_w10 import SlotW10
+from tests._test_paths import save_validation_path as save_path
 
 
 @pytest.mark.GMSH
 @pytest.mark.long_5s
 def test_slot_10():
     """Check generation of the 3D mesh of Slot 10 with gmsh"""
-    if isinstance(gen_3D_mesh, ImportError):
+    if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import gen_3D_mesh (gmsh package missing)")
 
     # SetUp
@@ -33,7 +33,7 @@ def test_slot_10():
     stator.slot = SlotW10(
         Zs=36, H0=1e-3, H1=1.5e-3, H2=30e-3, W0=12e-3, W1=14e-3, W2=12e-3
     )
-    gen_3D_mesh(
+    gmsh_pyleecan.gen_3D_mesh(
         lamination=stator,
         save_path=join(save_path, "Lamination.msh"),
         mesh_size=5e-3,

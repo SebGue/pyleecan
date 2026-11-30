@@ -1,12 +1,12 @@
 import numpy as np
 import pytest
 
-from pyleecan.Classes.ElementMat import ElementMat
-from pyleecan.Classes.MeshMat import MeshMat
-from pyleecan.Classes.MeshSolution import MeshSolution
-from pyleecan.Classes.NodeMat import NodeMat
-from pyleecan.Classes.SolutionMat import SolutionMat
-from Tests import save_plot_path as save_path
+from pyleecan.mesh.element_mat import ElementMat
+from pyleecan.mesh.mesh_mat import MeshMat
+from pyleecan.mesh.mesh_solution import MeshSolution
+from pyleecan.mesh.node_mat import NodeMat
+from pyleecan.mesh.solution_mat import SolutionMat
+from tests._test_paths import save_plot_path as save_path
 
 
 @pytest.mark.MeshSol

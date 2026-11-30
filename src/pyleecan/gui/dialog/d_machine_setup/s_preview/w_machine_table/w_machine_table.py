@@ -3,29 +3,27 @@ from os.path import join
 
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QTableWidgetItem, QWidget
 
-from ......Classes._FEMMHandler import _FEMMHandler
-from ......Classes.InputCurrent import InputCurrent
-from ......Classes.OPdq import OPdq
-from ......Classes.OPslip import OPslip
-from ......Classes.Output import Output
-from ......Classes.Simu1 import Simu1
-from ......definitions import config_dict
-from ......Functions.FEMM.draw_FEMM import draw_FEMM
-from ......Functions.FEMM.update_FEMM_simulation import update_FEMM_simulation
-from ......Functions.GUI.log_error import log_error
-from ......Functions.Plot.set_plot_gui_icon import set_plot_gui_icon
-from ......GUI.Dialog.DMachineSetup.SPreview.WMachineTable.Ui_WMachineTable import (
-    Ui_WMachineTable,
-)
-from ......loggers import GUI_LOG_NAME
-from ......Methods.Simulation.MagElmer import MagElmer_BP_dict
+from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.op_slip import OPslip
+from pyleecan.output.output import Output
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.definitions import config_dict
+from pyleecan.gui.tools.log_error import log_error
+from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.dialog.d_machine_setup.s_preview.w_machine_table.ui_w_machine_table import Ui_WMachineTable
+from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan.magnetics.mag_elmer import MagElmer
 
 try:
-    from ......Functions.GMSH.draw_GMSH import draw_GMSH
+    from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
+    draw_GMSH = gmsh_pyleecan.draw_GMSH
 except Exception as e:
     draw_GMSH = e
 try:
-    from pyleecan.Functions.GMSH.gen_3D_mesh import gen_3D_mesh
+    from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
+    gen_3D_mesh = gmsh_pyleecan.gen_3D_mesh
 except Exception as e:
     gen_3D_mesh = e
 
@@ -103,7 +101,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
         try:
             if self.machine is not None:
                 self.fig_mmf = self.machine.stator.plot_mmf_unit(
-                    is_show_fig=not self.is_test
+                    is_show_fig=not self.is_test, machine=self.machine
                 )
         except Exception as e:
             err_msg = "Error while plotting Stator mmf unit:\n" + str(e)
@@ -118,21 +116,24 @@ class WMachineTable(Ui_WMachineTable, QWidget):
     def draw_FEMM(self):
         """Draw the Machine in FEMM"""
 
+        # Local import: circular import with the class module
+        from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
+
         save_file_path = self.get_save_path(ext=".fem", file_type="FEMM (*.fem)")
         # Avoid bug due to user closing the popup witout selecting a file
         if save_file_path is [None, ""]:
             return
 
         try:
-            femm = _FEMMHandler()
+            femm = femm_pyleecan()
 
             # Periodicity
             sym, is_antiper = self.machine.comp_periodicity_spatial()
             if is_antiper:
                 sym *= 2
             # Set Current (constant J in a layer)
-            S_slot = self.machine.stator.slot.comp_surface_active()
-            (Nrad, Ntan) = self.machine.stator.winding.get_dim_wind()
+            S_slot = self.machine.stator.slot.comp_surface_active(lam=self.machine.stator)
+            (Nrad, Ntan) = self.machine.stator.winding.get_dim_wind(lam=self.machine.stator)
             Ntcoil = self.machine.stator.winding.Ntcoil
             Sphase = S_slot / (Nrad * Ntan)
             J = 5e6
@@ -151,10 +152,10 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             )
 
             # Generate time and phase vectors in OutElec
-            output.simu.input.gen_input()
+            output.simu.input.gen_input(simu=output.simu, output=output)
 
             # Get current values for given OP
-            Is = output.elec.get_Is().values
+            Is = output.elec.get_Is(output=output).values
 
             # Divide phase current by the number of parallel circuit per phase of winding
             stator = self.machine.stator
@@ -169,8 +170,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
                 normalization="angle_rotor"
             )
             # Draw the machine
-            FEMM_dict = draw_FEMM(
-                femm,
+            FEMM_dict = femm.draw_FEMM(
                 output,
                 is_mmfr=True,
                 is_mmfs=True,
@@ -182,8 +182,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
                 is_fast_draw=False,
             )
             # Set the current
-            update_FEMM_simulation(
-                femm=femm,
+            femm.update_FEMM_simulation(
                 FEMM_dict=FEMM_dict,
                 is_sliding_band=True,
                 is_internal_rotor=self.machine.rotor.is_internal,
@@ -192,7 +191,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
                 Ir=None,
                 ii=0,
             )
-            femm.mi_saveas(save_file_path)  # Save
+            femm.handler.mi_saveas(save_file_path)  # Save
         except Exception as e:
             err_msg = (
                 "Error while drawing machine "
@@ -201,9 +200,12 @@ class WMachineTable(Ui_WMachineTable, QWidget):
                 + str(e)
             )
             log_error(self, err_msg)
-        femm.closefemm()
+        femm.handler.closefemm()
 
     def draw_GMSH(self):
+        # Local import: circular import with the class module
+        from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
+
         save_file_path = self.get_save_path(ext=".msh", file_type="GMSH (*.msh)")
         # Avoid bug due to user closing the popup witout selecting a file
         if save_file_path is [None, ""]:
@@ -215,10 +217,10 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             sym, is_antiper = self.machine.comp_periodicity_spatial()
             if is_antiper:
                 sym *= 2
-            draw_GMSH(
+            gmsh_pyleecan.draw_GMSH(
                 output=myResults,
                 sym=sym,
-                boundary_prop=MagElmer_BP_dict,
+                boundary_prop=MagElmer._get_BP_dict(),
                 is_lam_only_S=False,
                 is_lam_only_R=False,
                 user_mesh_dict=None,
@@ -236,12 +238,15 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             log_error(self, err_msg)
 
     def draw_GMSH_3D(self):
+        # Local import: circular import with the class module
+        from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
+
         save_file_path = self.get_save_path(ext="_stator.msh", file_type="GMSH (*.msh)")
         # Avoid bug due to user closing the popup witout selecting a file
         if save_file_path is [None, ""]:
             return
         try:
-            gen_3D_mesh(
+            gmsh_pyleecan.gen_3D_mesh(
                 lamination=self.machine.stator,
                 save_path=save_file_path,
                 mesh_size=(self.machine.stator.Rext - self.machine.stator.Rint) / 20,

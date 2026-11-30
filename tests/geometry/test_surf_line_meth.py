@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 import pytest
 from mock import MagicMock
-from pyleecan.Classes.Arc1 import Arc1
-from pyleecan.Classes.Arc2 import Arc2
-from pyleecan.Classes.Segment import Segment
-from pyleecan.Classes.SurfLine import SurfLine
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.arc2 import Arc2
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surf_line import SurfLine
 from numpy import pi
 
 

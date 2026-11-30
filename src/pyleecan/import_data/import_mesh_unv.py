@@ -1,12 +1,34 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportMeshUnv.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    import numpy as np
-    import pyuff
-    from numpy import array as np_array
-    from numpy import hstack, newaxis, stack, vstack
+from __future__ import annotations
+
+from typing import ClassVar
+
+import numpy as np
+import pyuff
+
+from pyleecan.import_data.import_ import Import
 
 
-    def get_data(self):
+class ImportMeshUnv(Import):
+    """Import mesh data from an unv file
+
+    Attributes
+    ----------
+    file_path : str
+        Path of the file to load
+        Default: ""
+    """
+
+    file_path: str = ""
+    """Path of the file to load"""
+
+    _package: ClassVar[str] = "Import"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Import.ImportMeshUnv.get_data
+    def get_data(self) -> tuple[np.ndarray, dict]:
         """Return mesh data (nodes and elements) from a .unv file
 
         Parameters
@@ -31,9 +53,9 @@
         for dataset in datasets:
             # If nodes dataset
             if dataset["type"] == 15:
-                nodes = stack(
+                nodes = np.stack(
                     (
-                        np_array(dataset["node_nums"], np.int32),
+                        np.array(dataset["node_nums"], np.int32),
                         dataset["x"],
                         dataset["y"],
                         dataset["z"],
@@ -44,27 +66,27 @@
             # If element dataset
             elif dataset["type"] == 2412:
                 # Store connectivities
-                elements = dict()
+                elements = {}
                 for elt_type, elt_dict in dataset.items():
                     if (
                         elt_type != "type"
                         and isinstance(elt_type, str)
                         and isinstance(elt_dict, dict)
                     ):
-                        elements[elt_type] = hstack(
+                        elements[elt_type] = np.hstack(
                             (
-                                np_array(elt_dict["element_nums"])[:, newaxis],
+                                np.array(elt_dict["element_nums"])[:, np.newaxis],
                                 elt_dict["nodes_nums"],
                             )
                         )
 
             elif dataset["type"] == 82:
                 # Store connectivities
-                elements = dict()
+                elements = {}
                 nodes_nums = dataset["nodes"]
                 ind = np.where(nodes_nums == 0.0)  ##identify zeros
                 nodes_nums = np.delete(nodes_nums, ind)  # delete zeros
-                indices = list()  ##indices of duplicated node numbers
+                indices = []  ##indices of duplicated node numbers
                 for i in range(1, len(nodes_nums)):
                     if nodes_nums[i] == nodes_nums[i - 1]:
                         indices.append(i)
@@ -80,6 +102,6 @@
                 n = int(len(nodes_nums) / 4)
                 nodes_nums = np.reshape(nodes_nums, (n, 4))
                 element_nums = np.arange(len(nodes_nums))
-                elements["quad"] = vstack((element_nums, nodes_nums.T)).T
+                elements["quad"] = np.vstack((element_nums, nodes_nums.T)).T
 
         return nodes, elements

@@ -5,13 +5,13 @@ from numpy import pi
 
 import pytest
 
-from pyleecan.Classes.LamHole import LamHole
-from pyleecan.Classes.Hole import Hole
-from pyleecan.Classes.LamSlotWind import LamSlotWind
-from pyleecan.Classes.MachineIPMSM import MachineIPMSM
-from pyleecan.Classes.Magnet import Magnet
-from pyleecan.Classes.Shaft import Shaft
-from pyleecan.Classes.HoleM58 import HoleM58
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.slot.hole import Hole
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.magnet import Magnet
+from pyleecan.machine.shaft import Shaft
+from pyleecan.slot.hole_m58 import HoleM58
 
 HoleM58_test = list()
 
@@ -54,8 +54,8 @@ class Test_HoleM58_meth(object):
         """Check that the schematics is correct"""
         test_obj = test_dict["test_obj"]
 
-        point_dict = test_obj.hole[0]._comp_point_coordinate()
-        Rbo = test_obj.hole[0].get_Rbo()
+        point_dict = test_obj.hole[0]._comp_point_coordinate(lam=test_obj)
+        Rbo = test_obj.hole[0].get_Rbo(lam=test_obj)
 
         # W0
         assert abs(point_dict["Z2"] - point_dict["Z11"]) == pytest.approx(
@@ -118,7 +118,7 @@ class Test_HoleM58_meth(object):
         """Magnet None"""
 
         test_obj.hole[0].magnet_0 = None
-        result = test_obj.hole[0].build_geometry()
+        result = test_obj.hole[0].build_geometry(lam=test_obj)
         assert result[0].label == "Rotor_HoleVoid_R0-T0-S0"
 
     @pytest.mark.parametrize("test_dict", HoleM58_test)
@@ -126,14 +126,14 @@ class Test_HoleM58_meth(object):
         """Type Magnetization Parallel"""
 
         test_obj.hole[0].magnet_0 = Magnet(type_magnetization=1)
-        result = test_obj.hole[0].build_geometry()
+        result = test_obj.hole[0].build_geometry(lam=test_obj)
         assert result[1].label == "Rotor_HoleMag_R0-T0-S0"
 
     @pytest.mark.parametrize("test_dict", HoleM58_test)
     def test_comp_radius(self, test_dict):
         """Check that comp_radius return the correct result (analytical+num)"""
         test_obj = test_dict["test_obj"]
-        Rmin, Rmax = test_obj.hole[0].comp_radius()
+        Rmin, Rmax = test_obj.hole[0].comp_radius(lam=test_obj)
 
         Rmax_a = test_dict["Rmax"]
         Rmin_a = test_dict["Rmin"]
@@ -144,7 +144,7 @@ class Test_HoleM58_meth(object):
         msg = f"For Rmax: Return {a} expected {b}"
         assert abs((a - b) / a - 0) < DELTA, msg
 
-        Rmin_a, Rmax_a = Hole.comp_radius(test_obj.hole[0])
+        Rmin_a, Rmax_a = Hole.comp_radius(test_obj.hole[0], lam=test_obj)
         a, b = Rmin, Rmin_a
         msg = f"For Rmin: Return {a} expected {b}"
         assert abs((a - b) / a - 0) < DELTA, msg

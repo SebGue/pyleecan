@@ -1,22 +1,128 @@
-    from numpy import abs as np_abs
-    from numpy import nanmax, nanmin
+# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/DataND.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Functions.SciDataTool.derivation_integration import (
-        antiderivate,
-        derivate,
-        integrate,
-        integrate_local,
-        integrate_local_pattern,
-    )
-    from ....Functions.SciDataTool.sum_mean import (
-        my_mean,
-        my_sum,
-        root_mean_square,
-        root_sum_square,
-    )
+from __future__ import annotations
+
+import csv
+import os
+from typing import TYPE_CHECKING, Any, ClassVar
+
+import imageio
+import matplotlib.pyplot as plt
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.check import check_dimensions, check_var
+from pyleecan._core.class_lookup import import_class
+from pyleecan._core.errors import AxisError, NormError, UnitError
+from pyleecan._core.pyleecan_model import NDArray
+from pyleecan.scidatatool.data import Data
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.norm_indices import NormIndices
+from pyleecan.scidatatool.utils import (
+    axes_dict_transformation,
+    rev_axes_dict,
+)
+from pyleecan.scidatatool.utils.change_referential import (
+    change_referential_spectrum,
+    change_referential_waveform,
+)
+from pyleecan.scidatatool.utils.conversions import (
+    convert,
+    get_unit_derivate,
+    get_unit_integrate,
+    to_dB,
+    to_dBA,
+    to_noct,
+)
+from pyleecan.scidatatool.utils.conversions import convert as convert_unit
+from pyleecan.scidatatool.utils.derivation_integration import (
+    antiderivate,
+    derivate,
+    integrate,
+    integrate_local,
+    integrate_local_pattern,
+)
+from pyleecan.scidatatool.utils.fft_functions import comp_fftn, comp_ifftn
+from pyleecan.scidatatool.utils.filter_spectral_leakage import (
+    filter_spectral_leakage as filter_spectral_leakage_fct,
+)
+from pyleecan.scidatatool.utils.fix_axes_order import fix_axes_order
+from pyleecan.scidatatool.utils.interpolations import (
+    get_common_base,
+    get_interpolation,
+    get_interpolation_step,
+)
+from pyleecan.scidatatool.utils.omp import comp_undersampled_axe, omp
+from pyleecan.scidatatool.utils.parser import read_input_strings
+from pyleecan.scidatatool.utils.plot import (
+    COLORS,
+    PARAM_2D,
+    PARAM_3D,
+    axes_dict,
+    fft_dict,
+    ifft_dict,
+    norm_dict,
+    unit_dict,
+)
+from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
+from pyleecan.scidatatool.utils.plot.plot_3d import plot_3D
+from pyleecan.scidatatool.utils.plot.plot_4d import plot_4D
+from pyleecan.scidatatool.utils.sum_mean import (
+    my_mean,
+    my_sum,
+    root_mean_square,
+    root_sum_square,
+)
+from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries
+from pyleecan.scidatatool.utils.symmetries import (
+    rebuild_symmetries as rebuild_symmetries_fct,
+)
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.scidatatool.data import Data
 
 
-    def _apply_operations(self, values, axes_list, is_magnitude, unit, corr_unit):
+class DataND(Data):
+    """Abstract class for fields (time or frequency domain)
+
+    Attributes
+    ----------
+    axes : [Data] or None
+        List of the Data1D objects corresponding to the axes
+        Default: None
+    FTparameters : dict
+        Tunable parameters for the Fourier Transforms
+        Default: -1
+    values : ndarray or None
+        Values of the field
+        Default: None
+    is_real : bool
+        To indicate if the signal is real (use only positive frequencies)
+        Default: True
+    """
+
+    axes: list[Data] | None = None
+    """List of the Data1D objects corresponding to the axes"""
+    FTparameters: dict[str, Any] = Field(default_factory=dict)
+    """Tunable parameters for the Fourier Transforms"""
+    values: NDArray | None = None
+    """Values of the field"""
+    is_real: bool = True
+    """To indicate if the signal is real (use only positive frequencies)"""
+
+    _custom_setters: ClassVar[tuple[str, ...]] = ("values",)
+    """Fields set by a legacy custom setter (_set_<field>)"""
+    _package: ClassVar[str] = "SciDataTool"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.SciDataTool.DataND._apply_operations
+    def _apply_operations(
+        self, values: np.ndarray, axes_list, is_magnitude, unit, corr_unit
+    ) -> np.ndarray:
         """Returns the values of the field transformed or converted
         Parameters
         ----------
@@ -32,7 +138,7 @@
 
         # Take magnitude before summing
         if is_magnitude and "dB" not in unit:
-            values = np_abs(values)
+            values = np.abs(values)
 
         # Apply sums, means, etc
         for axis_requested in axes_list:
@@ -59,10 +165,10 @@
                 is_fft = False
             # max over max axes
             if extension in "max":
-                values = nanmax(values, axis=index)
+                values = np.nanmax(values, axis=index)
             # min over max axes
             elif extension in "min":
-                values = nanmin(values, axis=index)
+                values = np.nanmin(values, axis=index)
             # sum over sum axes
             elif extension in "sum":
                 values = my_sum(
@@ -108,17 +214,18 @@
                 )
             # derivation over derivation axes
             elif extension == "derivate":
-                values = derivate(values, ax_val, index, Nper, is_aper, is_phys, is_freqs)
+                values = derivate(
+                    values, ax_val, index, Nper, is_aper, is_phys, is_freqs
+                )
 
         if is_magnitude and "dB" in unit:  # Correction for negative/small dB/dBA
             values[values < 2] = 0
-            values = np_abs(values)
+            values = np.abs(values)
 
         return values
-    from ....Functions.SciDataTool import axes_dict, rev_axes_dict
 
-
-    def _comp_axes(self, axes_list):
+    # Inlined from Methods.SciDataTool.DataND._comp_axes
+    def _comp_axes(self, axes_list: list):
         """Completes the RequestedAxis objects in axes_list.
         Parameters
         ----------
@@ -146,17 +253,25 @@
                         transforms.append("fft")
             if axis_requested.index is None:
                 # Check if requested axis is in correspondance dicts
-                if axis_name in axes_dict.keys():
+                if axis_name in axes_dict_transformation.keys():
                     for index, axis in enumerate(self.axes):
-                        if axis.name == axes_dict[axis_name][0]:
-                            axis_requested.corr_name = axes_dict[axis_name][0]
-                            axis_requested.corr_unit = axes_dict[axis_name][2]
+                        if axis.name == axes_dict_transformation[axis_name][0]:
+                            axis_requested.corr_name = axes_dict_transformation[
+                                axis_name
+                            ][0]
+                            axis_requested.corr_unit = axes_dict_transformation[
+                                axis_name
+                            ][2]
                             axis_requested.is_components = axis.is_components
                             axis_requested.operation = (
-                                axes_dict[axis_name][0] + "_to_" + axis_name
+                                axes_dict_transformation[axis_name][0]
+                                + "_to_"
+                                + axis_name
                             )
-                            axis_requested.transform = axes_dict[axis_name][1]
-                            transforms.append(axes_dict[axis_name][1])
+                            axis_requested.transform = axes_dict_transformation[
+                                axis_name
+                            ][1]
+                            transforms.append(axes_dict_transformation[axis_name][1])
                             axis_requested.index = index
                     if axis_requested.index is None:
                         # Axis does not exist and is ignored
@@ -181,16 +296,15 @@
                     axes_list.remove(axis_requested)
         # Extract the requested axes (symmetries + unit)
         for axis_requested in axes_list:
-            axis_requested.get_axis(self.axes[axis_requested.index], is_real=self.is_real)
+            axis_requested.get_axis(
+                self.axes[axis_requested.index], is_real=self.is_real
+            )
         return axes_list, transforms
-    import numpy as np
 
-    from ....Functions.SciDataTool import NormError, UnitError
-    from ....Functions.SciDataTool.conversions import convert as convert_unit
-    from ....Functions.SciDataTool.conversions import to_dB, to_dBA
-
-
-    def _convert(self, values, unit, is_norm, is_squeeze, axes_list):
+    # Inlined from Methods.SciDataTool.DataND._convert
+    def _convert(
+        self, values: np.ndarray, unit: str, is_norm: bool, is_squeeze, axes_list
+    ) -> np.ndarray:
         """Returns the values of the field transformed or converted.
         Parameters
         ----------
@@ -272,10 +386,11 @@
             values = convert_unit(values, self.unit, unit)
 
         return values
-    from numpy import take
 
-
-    def _extract_slices(self, values, axes_list):
+    # Inlined from Methods.SciDataTool.DataND._extract_slices
+    def _extract_slices(
+        self, values: np.ndarray, axes_list: list
+    ) -> tuple[np.ndarray, dict]:
         """Returns the values of the field (with symmetries and transformations).
         Parameters
         ----------
@@ -303,15 +418,14 @@
                         axis_requested.indices is not None
                         and axis_requested.transform != "fft"
                     ):
-                        values = take(values, axis_requested.indices, axis=index)
+                        values = np.take(values, axis_requested.indices, axis=index)
             if not is_match:  # Axis was not specified -> take slice at the first value
                 axes_dict_other[axis.name] = [axis.get_values()[0], axis.unit]
-                values = take(values, [0], axis=index)
+                values = np.take(values, [0], axis=index)
         return values, axes_dict_other
-    from numpy import take
 
-
-    def _extract_slices_fft(self, values, axes_list):
+    # Inlined from Methods.SciDataTool.DataND._extract_slices_fft
+    def _extract_slices_fft(self, values: np.ndarray, axes_list: list) -> np.ndarray:
         """Returns the values of the field (with symmetries and transformations).
         Parameters
         ----------
@@ -337,16 +451,13 @@
                         axis_requested.indices is not None
                         and axis_requested.transform == "fft"
                     ):
-                        values = take(values, axis_requested.indices, axis=index)
+                        values = np.take(values, axis_requested.indices, axis=index)
             if not is_match:  # Axis was not specified -> take slice at the first value
-                values = take(values, [0], axis=index)
+                values = np.take(values, [0], axis=index)
         return values
-    from numpy import take
 
-    from ....Functions.SciDataTool.symmetries import rebuild_symmetries
-
-
-    def _get_field(self, axes_list):
+    # Inlined from Methods.SciDataTool.DataND._get_field
+    def _get_field(self, axes_list: list) -> np.ndarray:
         """Returns the values of the field (with symmetries and sums).
         Parameters
         ----------
@@ -384,27 +495,30 @@
                 and max(axis_requested.indices) >= values.shape[axis_requested.index]
             ):
                 # DataPattern case where all values are requested
-                values = take(values, axis_requested.rebuild_indices, axis_requested.index)
+                values = np.take(
+                    values, axis_requested.rebuild_indices, axis_requested.index
+                )
             elif axis_requested.transform == "fft" and "antiperiod" in axis_symmetries:
                 # FFT case if axis is anti-periodic
                 nper = axis_symmetries["antiperiod"]
                 axis_symmetries["antiperiod"] = 2
-                values = rebuild_symmetries(values, axis_requested.index, axis_symmetries)
+                values = rebuild_symmetries(
+                    values, axis_requested.index, axis_symmetries
+                )
                 axis_symmetries["antiperiod"] = nper
             elif (
                 axis_requested.indices is not None
                 and max(axis_requested.indices) > values.shape[axis_requested.index]
             ):
                 # Slicing case where requested indices are among other periods
-                values = rebuild_symmetries(values, axis_requested.index, axis_symmetries)
-                self.axes[axis_requested.index].symmetries = dict()
+                values = rebuild_symmetries(
+                    values, axis_requested.index, axis_symmetries
+                )
+                self.axes[axis_requested.index].symmetries = {}
 
         return values
-    from numpy import array, meshgrid
 
-    from ....Functions.SciDataTool import AxisError
-
-
+    # Inlined from Methods.SciDataTool.DataND._get_freqs
     def _get_freqs(self):
         """Returns the frequency vector or array, if available.
         Parameters
@@ -454,18 +568,16 @@
                 normalization = None
             speed = self.get_axes()[index_speed].get_values(normalization=normalization)
             order_strings = self.get_axes()[index_order].get_values().tolist()
-            orders = array([int(s.split(";")[0].replace("H", "")) for s in order_strings])
-            os, so = meshgrid(orders, speed)
+            orders = np.array(
+                [int(s.split(";")[0].replace("H", "")) for s in order_strings]
+            )
+            os, so = np.meshgrid(orders, speed)
             freqs = so * 60 / os
 
         return freqs
-    from ....Functions.SciDataTool.interpolations import (
-        get_interpolation,
-        get_interpolation_step,
-    )
 
-
-    def _interpolate(self, values, axes_list):
+    # Inlined from Methods.SciDataTool.DataND._interpolate
+    def _interpolate(self, values: np.ndarray, axes_list: list) -> np.ndarray:
         """Returns the values of the field interpolated over the axes values.
         Parameters
         ----------
@@ -501,17 +613,12 @@
                 # Store new axis data into axis_requested.values
                 axis_requested.values = axis_requested.input_data
         return values
-    from numpy import take
 
-    from ....Functions.SciDataTool.symmetries import (
-        rebuild_symmetries as rebuild_symmetries_fct,
-    )
-
-
+    # Inlined from Methods.SciDataTool.DataND._rebuild_symmetries
     def _rebuild_symmetries(
         self,
-        values,
-        axes_list,
+        values: np.ndarray,
+        axes_list: list,
     ):
         """Reconstructs the field of a Data object taking symmetries into account
         Parameters
@@ -548,7 +655,7 @@
                     and axis.indices is None
                 )
             ):
-                values = take(values, axis.rebuild_indices, axis.index)
+                values = np.take(values, axis.rebuild_indices, axis.index)
             elif axis.transform != "fft" and axis.extension in [
                 "whole",
                 "interval",
@@ -588,56 +695,50 @@
                     if "antiperiod" in axis_symmetries:
                         nper = axis_symmetries["antiperiod"]
                         axis_symmetries["antiperiod"] = 2
-                        values = rebuild_symmetries_fct(values, axis.index, axis_symmetries)
+                        values = rebuild_symmetries_fct(
+                            values, axis.index, axis_symmetries
+                        )
                         axis_symmetries["antiperiod"] = nper
                 elif not is_smallestperiod and not is_antiperiod:
                     values = rebuild_symmetries_fct(values, axis.index, axis_symmetries)
         return values
-    from numpy import array, squeeze
 
-    from ....Classes._check import check_dimensions, check_var
-
-
-    def _set_values(self, value):
+    # Inlined from Methods.SciDataTool.DataND._set_values
+    def _set_values(self, value) -> None:
         """setter of values"""
         if type(value) is int and value == -1:
-            value = array([])
+            value = np.array([])
         elif type(value) is list:
             try:
-                value = array(value)
+                value = np.array(value)
             except:
                 pass
         check_var("values", value, "ndarray")
 
         # Check dimensions
         if value is not None:
-            value = squeeze(value)
+            value = np.squeeze(value)
         value = check_dimensions(value, self.axes)
-        self._values = value
-    import numpy as np
+        self.values = value
 
-    from ....Functions.Load.import_class import import_class
-    from ....Functions.SciDataTool.change_referential import (
-        change_referential_spectrum,
-        change_referential_waveform,
-    )
-
-
+    # Inlined from Methods.SciDataTool.DataND.change_referential
     def change_referential(
         self,
-        rotation_speed,
-        is_waveform,
-        atol=1e-9,
-        axes_list_change=list(),
-        arg_list=list(),
-        freqs_new=np.array([]),
-        I1=np.array([]),
-        Irf_un=np.array([]),
-        sym_t_new=dict(),
-        ta_in=tuple(),
-        ta_out=tuple(),
-        atol_freq=1e-6,
-    ):
+        rotation_speed: float,
+        is_waveform: bool,
+        atol: float = 1e-9,
+        axes_list_change: list[Data] = [],
+        arg_list: list = [],
+        freqs_new: np.ndarray = np.array([]),
+        I1: np.ndarray = np.array([]),
+        Irf_un: np.ndarray = np.array([]),
+        sym_t_new={},
+        ta_in: tuple = tuple(),
+        ta_out: tuple = tuple(),
+        atol_freq: float = 1e-6,
+    ) -> tuple[
+        DataND, list[Data], list, np.ndarray, np.ndarray, np.ndarray, tuple, tuple
+    ]:
         """Change referential of a SciDataTool DataND object
 
         Parameters
@@ -688,14 +789,20 @@
 
         """
 
-        Data1D = import_class("pyleecan.Classes", "Data1D")
-        DataLinspace = import_class("pyleecan.Classes", "DataLinspace")
-        DataPattern = import_class("pyleecan.Classes", "DataPattern")
+        # Local import: avoids circular imports
+        from pyleecan.scidatatool.data_linspace import DataLinspace
+        from pyleecan.scidatatool.data_pattern import DataPattern
 
         if is_waveform:
-            DataClass = import_class("pyleecan.Classes", "DataTime")
+            # Local import: avoids circular imports
+            from pyleecan.scidatatool.data_time import (
+                DataTime as DataClass,
+            )
         else:
-            DataClass = import_class("pyleecan.Classes", "DataFreq")
+            # Local import: avoids circular imports
+            from pyleecan.scidatatool.data_freq import (
+                DataFreq as DataClass,
+            )
 
         # Get axes list
         axes_list = self.get_axes()
@@ -703,7 +810,7 @@
 
         if len(arg_list) == 0:
             # Get fft along frequency axis (keep other axes)
-            arg_list = list()
+            arg_list = []
             for axis in axes_list:
                 if axis.name == "time":
                     if is_waveform:
@@ -793,7 +900,7 @@
                 freqs_store = freqs_new
 
         if len(axes_list_change) == 0:
-            axes_list_change = list()
+            axes_list_change = []
             for axis in axes_list:
                 if axis.name == "time" and is_waveform:
                     axis_new = axis.copy()
@@ -824,7 +931,7 @@
                         unit="Hz",
                         values=freqs_store,
                         normalizations=axis.normalizations.copy(),
-                        symmetries=dict(),  # Don't keep time symmetries, FFT inverse requests axis_data
+                        symmetries={},  # Don't keep time symmetries, FFT inverse requests axis_data
                     )
 
                 elif axis.name == "wavenumber" or (
@@ -857,14 +964,21 @@
             # Reset data
             self.is_real = is_real
 
-        return data_new, axes_list_change, arg_list, freqs_new, I1, Irf_un, ta_in, ta_out
-    from ....Functions.SciDataTool.interpolations import (
-        get_common_base,
-        get_interpolation,
-    )
+        return (
+            data_new,
+            axes_list_change,
+            arg_list,
+            freqs_new,
+            I1,
+            Irf_un,
+            ta_in,
+            ta_out,
+        )
 
-
-    def compare_along(self, *args, data_list=[], unit="SI", is_norm=False):
+    # Inlined from Methods.SciDataTool.DataND.compare_along
+    def compare_along(
+        self, *args, data_list: list = [], unit: str = "SI", is_norm: bool = False
+    ):
         """Returns the ndarrays of both fields interpolated in the same axes, using conversions and symmetries if needed.
         Parameters
         ----------
@@ -900,6 +1014,9 @@
                 data_axis_values.append(results)
             # Get the common bases
             common_axis_values = {}
+            # Index of the current axis in each array (single-value axes squeezed)
+            index = 0
+            data_index = [0] * len(data_list)
             for axis in axes.keys():
                 common_axis_values[axis] = axes[axis]
                 for i, data in enumerate(data_list):
@@ -907,13 +1024,20 @@
                         common_axis_values[axis], data_axis_values[i][axis]
                     )
                 # Interpolate over common axis values
-                values = get_interpolation(values, axes[axis], common_axis_values[axis])
-                for i, data in enumerate(data_list):
-                    data_values[i] = get_interpolation(
-                        data_values[i],
-                        data_axis_values[i][axis],
-                        common_axis_values[axis],
+                if len(axes[axis]) > 1:
+                    values = get_interpolation(
+                        values, axes[axis], common_axis_values[axis], index
                     )
+                    index += 1
+                for i, data in enumerate(data_list):
+                    if len(data_axis_values[i][axis]) > 1:
+                        data_values[i] = get_interpolation(
+                            data_values[i],
+                            data_axis_values[i][axis],
+                            common_axis_values[axis],
+                            data_index[i],
+                        )
+                        data_index[i] += 1
                 return_dict[axis] = common_axis_values[axis]
             # Return axis and values
             return_dict[self.symbol] = values
@@ -922,13 +1046,11 @@
             for i, data in enumerate(data_list):
                 return_dict[data.symbol + "_" + str(i)] = data_values[i]
             return return_dict
-    from ....Functions.SciDataTool.interpolations import (
-        get_common_base,
-        get_interpolation,
-    )
 
-
-    def compare_magnitude_along(self, *args, unit="SI", data_list=[], is_norm=False):
+    # Inlined from Methods.SciDataTool.DataND.compare_magnitude_along
+    def compare_magnitude_along(
+        self, *args, unit: str = "SI", data_list: list = [], is_norm: bool = False
+    ):
         """Returns the ndarrays of both fields interpolated in the same axes, using conversions and symmetries if needed.
         Parameters
         ----------
@@ -964,6 +1086,9 @@
                 data_axis_values.append(results)
             # Get the common bases
             common_axis_values = {}
+            # Index of the current axis in each array (single-value axes squeezed)
+            index = 0
+            data_index = [0] * len(data_list)
             for axis in axes.keys():
                 common_axis_values[axis] = axes[axis]
                 for i, data in enumerate(data_list):
@@ -971,13 +1096,20 @@
                         common_axis_values[axis], data_axis_values[i][axis]
                     )
                 # Interpolate over common axis values
-                values = get_interpolation(values, axes[axis], common_axis_values[axis])
-                for i, data in enumerate(data_list):
-                    data_values[i] = get_interpolation(
-                        data_values[i],
-                        data_axis_values[i][axis],
-                        common_axis_values[axis],
+                if len(axes[axis]) > 1:
+                    values = get_interpolation(
+                        values, axes[axis], common_axis_values[axis], index
                     )
+                    index += 1
+                for i, data in enumerate(data_list):
+                    if len(data_axis_values[i][axis]) > 1:
+                        data_values[i] = get_interpolation(
+                            data_values[i],
+                            data_axis_values[i][axis],
+                            common_axis_values[axis],
+                            data_index[i],
+                        )
+                        data_index[i] += 1
                 return_dict[axis] = common_axis_values[axis]
             # Return axis and values
             return_dict[self.symbol] = values
@@ -986,13 +1118,11 @@
             for i, data in enumerate(data_list):
                 return_dict[data.symbol + "_" + str(i)] = data_values[i]
             return return_dict
-    from ....Functions.SciDataTool.interpolations import (
-        get_common_base,
-        get_interpolation,
-    )
 
-
-    def compare_phase_along(self, *args, unit="SI", data_list=[], is_norm=False):
+    # Inlined from Methods.SciDataTool.DataND.compare_phase_along
+    def compare_phase_along(
+        self, *args, unit: str = "SI", data_list: list = [], is_norm: bool = False
+    ):
         """Returns the ndarrays of both fields interpolated in the same axes, using conversions and symmetries if needed.
         Parameters
         ----------
@@ -1028,6 +1158,9 @@
                 data_axis_values.append(results)
             # Get the common bases
             common_axis_values = {}
+            # Index of the current axis in each array (single-value axes squeezed)
+            index = 0
+            data_index = [0] * len(data_list)
             for axis in axes.keys():
                 common_axis_values[axis] = axes[axis]
                 for i, data in enumerate(data_list):
@@ -1035,13 +1168,20 @@
                         common_axis_values[axis], data_axis_values[i][axis]
                     )
                 # Interpolate over common axis values
-                values = get_interpolation(values, axes[axis], common_axis_values[axis])
-                for i, data in enumerate(data_list):
-                    data_values[i] = get_interpolation(
-                        data_values[i],
-                        data_axis_values[i][axis],
-                        common_axis_values[axis],
+                if len(axes[axis]) > 1:
+                    values = get_interpolation(
+                        values, axes[axis], common_axis_values[axis], index
                     )
+                    index += 1
+                for i, data in enumerate(data_list):
+                    if len(data_axis_values[i][axis]) > 1:
+                        data_values[i] = get_interpolation(
+                            data_values[i],
+                            data_axis_values[i][axis],
+                            common_axis_values[axis],
+                            data_index[i],
+                        )
+                        data_index[i] += 1
                 return_dict[axis] = common_axis_values[axis]
             # Return axis and values
             return_dict[self.symbol] = values
@@ -1050,27 +1190,20 @@
             for i, data in enumerate(data_list):
                 return_dict[data.symbol + "_" + str(i)] = data_values[i]
             return return_dict
-    import csv
-    from os.path import join
 
-    import numpy as np
-
-    from ....Functions.SciDataTool.Plot import unit_dict
-
-    CHAR_LIST = ["$", "{", "}"]
-
-
+    # Inlined from Methods.SciDataTool.DataND.export_along
     def export_along(
         self,
         *args,
-        is_2D=True,
-        unit="SI",
-        save_path=None,
+        is_2D: bool = True,
+        unit: str = "SI",
+        save_path: str | None = None,
         file_name=None,
-        file_format="csv",
-        is_multiple_files=False,
+        file_format: str = "csv",
+        is_multiple_files: bool = False,
         plot_options={},
-    ):
+        CHAR_LIST=["$", "{", "}"],
+    ) -> None:
         """Exports the sliced or interpolated version of the data, using conversions and symmetries if needed, in a file.
         Parameters
         ----------
@@ -1082,8 +1215,8 @@
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         file_format: str
             export format ("csv", ...)
         Returns
@@ -1094,8 +1227,9 @@
         # If args not specified, write only oneperiod/pattern
         if args == tuple():
             # Dynamic import to avoid loop
-            module = __import__("pyleecan.Classes.DataPattern", fromlist=["DataPattern"])
-            DataPattern = module.DataPattern
+            # Local import: avoids circular imports
+            from pyleecan.scidatatool.data_pattern import DataPattern
+
             arg_list = []
             for axis in self.get_axes():
                 if isinstance(axis, DataPattern):
@@ -1194,7 +1328,9 @@
                     file_name_i = file_name
                     slices_i = slices
                 with open(
-                    join(save_path, file_name_i + "." + file_format), "w+", newline=""
+                    os.path.join(save_path, file_name_i + "." + file_format),
+                    "w+",
+                    newline="",
                 ) as my_csv:
                     csvWriter = csv.writer(my_csv, delimiter=",")
                     # First line: meta-data
@@ -1202,7 +1338,10 @@
                         unit = self.unit
                     if "dB" in unit:
                         unit += (
-                            " re. " + str(self.normalizations["ref"].ref) + " " + self.unit
+                            " re. "
+                            + str(self.normalizations["ref"].ref)
+                            + " "
+                            + self.unit
                         )
 
                     meta_data = [self.symbol, self.name, "[" + unit + "]", slices_i]
@@ -1212,7 +1351,7 @@
                         # Second line: axes + second axis values
                         if len(Ydatas) > 1:
                             A2_cell = xlabel + "/" + legends[-1].split("=")[0]
-                            second_line = format_matrix(
+                            second_line = self.format_matrix(
                                 np.insert(
                                     np.array(legends).astype("<U64"),
                                     0,
@@ -1232,8 +1371,10 @@
                             field = np.array(Ydatas)
                         if field.shape[0] != len(Xdata[0]):
                             field = field.T
-                        matrix = format_matrix(
-                            np.column_stack((np.array(Xdata[0]).T, field)).astype("str"),
+                        matrix = self.format_matrix(
+                            np.column_stack((np.array(Xdata[0]).T, field)).astype(
+                                "str"
+                            ),
                             CHAR_LIST,
                         )
                         csvWriter.writerows(matrix)
@@ -1242,7 +1383,10 @@
                         # Second line: axes + second axis values
                         if len(axes_list_new) == 1:
                             A2_cell = (
-                                axes_list_new[0].name + "[" + axes_list_new[0].unit + "]"
+                                axes_list_new[0].name
+                                + "["
+                                + axes_list_new[0].unit
+                                + "]"
                             )
                             second_line = [A2_cell]
                         else:
@@ -1257,7 +1401,7 @@
                                 + axes_list_new[1].unit
                                 + "]"
                             )
-                            second_line = format_matrix(
+                            second_line = self.format_matrix(
                                 np.insert(
                                     results[axes_list_new[1].name].astype("<U64"),
                                     0,
@@ -1276,7 +1420,7 @@
                             field = np.take(results[self.symbol], i, axis=2)
                         else:
                             field = results[self.symbol]
-                        matrix = format_matrix(
+                        matrix = self.format_matrix(
                             np.column_stack(
                                 (results[axes_list_new[0].name].T, field)
                             ).astype("str"),
@@ -1287,27 +1431,22 @@
         else:
             raise Exception("export format not supported")
 
-
+    @staticmethod
     def format_matrix(a, char_list):
         for char in char_list:
             a = np.char.replace(a, char, "")
         return a
-    import numpy as np
 
-    from ....Functions.SciDataTool.filter_spectral_leakage import (
-        filter_spectral_leakage as filter_spectral_leakage_fct,
-    )
-
-
+    # Inlined from Methods.SciDataTool.DataND.filter_spectral_leakage
     def filter_spectral_leakage(
         self,
-        freqs_th,
-        axes_list_filt=list(),
-        arg_list=list(),
-        Wmatf=np.array([]),
-        If=np.array([]),
-        is_return_calc_data=False,
-    ):
+        freqs_th: np.ndarray,
+        axes_list_filt: list[Data] = [],
+        arg_list: list = [],
+        Wmatf: np.ndarray = np.array([]),
+        If: np.ndarray = np.array([]),
+        is_return_calc_data: bool = False,
+    ) -> tuple[DataND, list[Data], list, np.ndarray, np.ndarray, np.ndarray]:
         """Filter spectral leakage from a SciDataTool DataND object
 
         Parameters
@@ -1343,18 +1482,13 @@
             theoretical frequencies
         """
 
-        module = __import__("pyleecan.Classes.DataFreq", fromlist=["DataFreq"])
-        DataFreq = module.DataFreq
-
-        module = __import__("pyleecan.Classes.DataPattern", fromlist=["DataPattern"])
-        DataPattern = module.DataPattern
-
-        module = __import__("pyleecan.Classes.Data1D", fromlist=["Data1D"])
-        Data1D = module.Data1D
+        # Local import: avoids circular imports
+        from pyleecan.scidatatool.data_freq import DataFreq
+        from pyleecan.scidatatool.data_pattern import DataPattern
 
         if len(axes_list_filt) == 0 or len(arg_list) == 0:
             # Get fft along frequency axis (keep other axes)
-            arg_list = list()  # Reinstantiate a different list
+            arg_list = []  # Reinstantiate a different list
             axes_list = self.get_axes()
             for axis in axes_list:
                 if axis.name == "time":
@@ -1439,14 +1573,14 @@
             freqs_th_store = np.array(freqs_th)
 
         if len(axes_list_filt) == 0:
-            axes_list_filt = list()  # Reinstantiate a different list
+            axes_list_filt: list[Data] = []  # Reinstantiate a different list
             axes_list_filt.append(
                 Data1D(
                     name="freqs",
                     unit="Hz",
                     values=freqs_th_store,
                     normalizations=axes_list[0].normalizations,
-                    symmetries=dict(),
+                    symmetries={},
                 )
             )
 
@@ -1457,7 +1591,7 @@
                         unit="dimless",
                         values=result["wavenumber"],
                         normalizations=axes_list[1].normalizations,
-                        symmetries=dict(),
+                        symmetries={},
                     )
                 )
 
@@ -1488,19 +1622,16 @@
 
         else:
             return data_filt
-    from ....Functions.SciDataTool.fft_functions import comp_fftn, comp_ifftn
-    from ....Functions.SciDataTool.fix_axes_order import fix_axes_order
-    from ....Functions.SciDataTool.parser import read_input_strings
 
-
+    # Inlined from Methods.SciDataTool.DataND.get_along
     def get_along(
         self,
         *args,
-        unit="SI",
-        is_norm=False,
-        axis_data=[],
-        is_squeeze=True,
-        is_magnitude=False,
+        unit: str = "SI",
+        is_norm: bool = False,
+        axis_data: dict = {},
+        is_squeeze: bool = True,
+        is_magnitude: bool = False,
         corr_unit=None,
     ):
         """Returns the ndarray of the field, using conversions and symmetries if needed.
@@ -1514,8 +1645,8 @@
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -1595,6 +1726,8 @@
         return_dict["axes_list"] = axes_list
         return_dict["axes_dict_other"] = axes_dict_other
         return return_dict
+
+    # Inlined from Methods.SciDataTool.DataND.get_axes
     def get_axes(self, *args):
         """Returns the list of axes.
         Parameters
@@ -1620,15 +1753,11 @@
             axes_list = axes
 
         return axes_list
-    from ....Classes.Data1D import Data1D
-    from ....Functions.SciDataTool import axes_dict, rev_axes_dict
-    from ....Functions.SciDataTool.conversions import (
-        get_unit_derivate,
-        get_unit_integrate,
-    )
 
-
-    def get_data_along(self, *args, unit="SI", is_norm=False, axis_data=[]):
+    # Inlined from Methods.SciDataTool.DataND.get_data_along
+    def get_data_along(
+        self, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}
+    ):
         """Returns the sliced or interpolated version of the data, using conversions and symmetries if needed.
         Parameters
         ----------
@@ -1640,8 +1769,8 @@
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         a DataND object
@@ -1669,8 +1798,7 @@
             Data_type = "DataND"
 
         # Dynamic import to avoid loop
-        module = __import__("pyleecan.Classes." + Data_type, fromlist=[Data_type])
-        DataClass = getattr(module, Data_type)
+        DataClass = import_class(Data_type)
 
         for axis_name in axes_name_new:
             if not isinstance(results[axis_name], str):
@@ -1681,13 +1809,13 @@
                         is_components = axis.is_components
                         axis_values = results[axis_name]
                         ax_unit = axis.unit
-                    elif axis_name in axes_dict:
-                        if axes_dict[axis_name][0] == axis.name:
+                    elif axis_name in axes_dict_transformation:
+                        if axes_dict_transformation[axis_name][0] == axis.name:
                             index = i
                             name = axis_name
                             is_components = axis.is_components
                             axis_values = results[axis_name]
-                            ax_unit = axes_dict[axis_name][2]
+                            ax_unit = axes_dict_transformation[axis_name][2]
                     elif axis_name in rev_axes_dict:
                         if rev_axes_dict[axis_name][0] == axis.name:
                             index = i
@@ -1708,7 +1836,7 @@
                 ):
                     symmetries = self.axes[index].symmetries.copy()
                 else:
-                    symmetries = dict()
+                    symmetries = {}
                 Axis = Data1D(
                     name=name,
                     unit=ax_unit,
@@ -1744,15 +1872,16 @@
             normalizations=self.normalizations.copy(),
             is_real=self.is_real,
         )
-    from numpy import (
-        argsort,
-        negative,
-        meshgrid,
-    )
 
-
+    # Inlined from Methods.SciDataTool.DataND.get_harmonics
     def get_harmonics(
-        self, N_harm, *args, unit="SI", is_norm=False, axis_data=None, is_flat=False
+        self,
+        N_harm: int,
+        *args,
+        unit: str = "SI",
+        is_norm: bool = False,
+        axis_data=None,
+        is_flat: bool = False,
     ):
         """Returns the complex Fourier Transform of the field, using conversions and symmetries if needed.
         Parameters
@@ -1786,11 +1915,11 @@
             f = return_dict["freqs"]
             # Flatten the data
             values_flat = values.flatten()
-            R, F = meshgrid(r, f)
+            R, F = np.meshgrid(r, f)
             f = F.flatten()
             r = R.flatten()
             # Get the N_harm largest peaks
-            indices = argsort(negative(values_flat))
+            indices = np.argsort(np.negative(values_flat))
             indices = indices[:N_harm]
             values = values_flat[indices]
             f = f[indices]
@@ -1806,7 +1935,7 @@
         # 1D cases
         elif "freqs" in return_dict:
             f = return_dict["freqs"]
-            indices = argsort(negative(values))
+            indices = np.argsort(np.negative(values))
             indices = indices[:N_harm]
             f = f[indices]
             values = values[indices]
@@ -1814,7 +1943,7 @@
             return_dict[self.symbol] = values
         elif "wavenumber" in return_dict:
             r = return_dict["wavenumber"]
-            indices = argsort(negative(values))
+            indices = np.argsort(np.negative(values))
             indices = indices[:N_harm]
             r = r[indices]
             values = values[indices]
@@ -1822,21 +1951,16 @@
             return_dict[self.symbol] = values
 
         return return_dict
-    from numpy import add, apply_along_axis, take
 
-    from ....Functions.SciDataTool import AxisError, NormError, UnitError
-    from ....Functions.SciDataTool.conversions import convert, to_dB, to_dBA, to_noct
-    from ....Functions.SciDataTool.fix_axes_order import fix_axes_order
-
-
+    # Inlined from Methods.SciDataTool.DataND.get_magnitude_along
     def get_magnitude_along(
         self,
         *args,
-        unit="SI",
-        is_norm=False,
-        axis_data=[],
-        is_squeeze=True,
-        is_sum=True,
+        unit: str = "SI",
+        is_norm: bool = False,
+        axis_data: dict = {},
+        is_squeeze: bool = True,
+        is_sum: bool = True,
         corr_unit=None,
     ):
         """Returns the ndarray of the magnitude of the FT, using conversions and symmetries if needed.
@@ -1850,8 +1974,8 @@
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of magnitude values
@@ -2002,7 +2126,7 @@
                 if axis.name == "freqs" or axis.corr_name == "freqs":
                     index = axis.index
                     if axis.noct is not None:
-                        (values, foct) = apply_along_axis(
+                        (values, foct) = np.apply_along_axis(
                             to_noct, index, values, return_dict["freqs"], noct=axis.noct
                         )
                         return_dict[axis.name] = foct
@@ -2012,7 +2136,9 @@
                     try:
                         values = self.normalizations["ref"].normalize(values)
                     except:
-                        raise NormError("Reference value not specified for normalization")
+                        raise NormError(
+                            "Reference value not specified for normalization"
+                        )
             elif unit == "dB":
                 ref_value = 1.0
                 if "ref" in self.normalizations:
@@ -2036,7 +2162,7 @@
                             index_list.append(ii)
                     A_weight = self.normalizations["A-weight"].vector
                     for index in index_list:
-                        A_weight = take(
+                        A_weight = np.take(
                             A_weight,
                             axes_list[index].indices,
                             axis=index,
@@ -2048,7 +2174,7 @@
                         A_weight.shape
                         + shape[len(self.normalizations["A-weight"].vector.shape) :]
                     )
-                    values = apply_along_axis(add, 0, values, A_weight)
+                    values = np.apply_along_axis(np.add, 0, values, A_weight)
                     values = values.reshape(shape)
                 elif "freqs" in return_dict.keys():
                     for axis in return_dict["axes_list"]:
@@ -2065,7 +2191,7 @@
                         freqs = return_dict["axes_list"][index].corr_values
                     else:
                         freqs = return_dict["freqs"]
-                    values = apply_along_axis(
+                    values = np.apply_along_axis(
                         to_dBA, index, values, freqs, self.unit, ref_value
                     )
                 elif "frequency" in return_dict.keys():
@@ -2083,7 +2209,7 @@
                         freqs = return_dict["axes_list"][index].corr_values
                     else:
                         freqs = return_dict["frequency"]
-                    values = apply_along_axis(
+                    values = np.apply_along_axis(
                         to_dBA, index, values, freqs, self.unit, ref_value
                     )
                 elif "order" in return_dict:
@@ -2091,7 +2217,7 @@
                     freqs = freqs.ravel("C")
                     shape = values.shape
                     values = values.reshape(freqs.shape + shape[2:])
-                    values = apply_along_axis(
+                    values = np.apply_along_axis(
                         to_dBA, 0, values, freqs, self.unit, ref_value
                     )
                     values = values.reshape(shape)
@@ -2106,13 +2232,11 @@
                 values = convert(values, self.unit, unit)
             return_dict[self.symbol] = values
             return return_dict
-    from numpy import angle as np_angle
 
-    from ....Functions.SciDataTool import NormError
-    from ....Functions.SciDataTool.conversions import convert
-
-
-    def get_phase_along(self, *args, unit="SI", is_norm=False, axis_data=[]):
+    # Inlined from Methods.SciDataTool.DataND.get_phase_along
+    def get_phase_along(
+        self, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}
+    ):
         """Returns the ndarray of the magnitude of the FT, using conversions and symmetries if needed.
         Parameters
         ----------
@@ -2124,8 +2248,8 @@
             Unit requested by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
-        axis_data: list
-            list of ndarray corresponding to user-input data
+        axis_data: dict
+            user-input axis values, by axis name
         Returns
         -------
         list of 1Darray of axes values, ndarray of magnitude values
@@ -2135,7 +2259,7 @@
         return_dict = self.get_along(args, axis_data=axis_data)
         values = return_dict[self.symbol]
         # Compute magnitude
-        values = np_angle(values)
+        values = np.angle(values)
         # Convert into right unit (apart because of degree conversion)
         if unit == self.unit or unit == "SI":
             if is_norm:
@@ -2151,6 +2275,8 @@
             values = convert(values, self.unit, unit)
         return_dict[self.symbol] = values
         return return_dict
+
+    # Inlined from Methods.SciDataTool.DataND.has_period
     def has_period(self):
         """Indicates if a field has symmetries.
         Parameters
@@ -2164,17 +2290,18 @@
         answer = False
 
         for axis in self.axes:
-
             if axis.symmetries != {}:
                 answer = True
 
         return answer
-    from ....Classes.Data1D import Data1D
-    from ....Functions.SciDataTool.omp import comp_undersampled_axe, omp
 
-
+    # Inlined from Methods.SciDataTool.DataND.orthogonal_mp
     def orthogonal_mp(
-        self, Time: Data1D, n_coefs: int = None, precompute: bool = True, dictionary=None
+        self,
+        Time: Data1D,
+        n_coefs: int | None = None,
+        precompute: bool = True,
+        dictionary=None,
     ):
         """
         Execute the Orthogonal Matching Pursuit, this method returns a DataND object with the Time axe,
@@ -2195,9 +2322,9 @@
         # This method should only be used for 1D or 2D field, where the
         # undersampling is in the time's direction
         nombre_axes = len(self.axes)
-        assert (
-            nombre_axes == 2 or nombre_axes == 1
-        ), "Dimension error: {} not in {1,2}".format(nombre_axes)
+        assert nombre_axes == 2 or nombre_axes == 1, (
+            "Dimension error: {} not in {1,2}".format(nombre_axes)
+        )
 
         axes_name = [self.axes[i].name for i in range(nombre_axes)]
         assert "time" in axes_name, "There is no time axe"
@@ -2216,7 +2343,9 @@
         Y = self.values
 
         # Compute the OMP
-        Y_full = omp(Y, M, n, n_coefs=n_coefs, precompute=precompute, dictionary=dictionary)
+        Y_full = omp(
+            Y, M, n, n_coefs=n_coefs, precompute=precompute, dictionary=dictionary
+        )
 
         # Build the DataND object
         if nombre_axes == 1:
@@ -2239,91 +2368,53 @@
             )
 
         return recovered_dataND
-    from numpy import (
-        argmax,
-        argsort,
-        array,
-        array2string,
-        insert,
-        linspace,
-        log10,
-        nan,
-        split,
-        sqrt,
-        squeeze,
-        take,
-        unique,
-        where,
-        zeros,
-    )
-    from numpy import (
-        nanmax as np_max,
-    )
-    from numpy import (
-        nanmin as np_min,
-    )
-    from numpy import (
-        sum as np_sum,
-    )
 
-    from ....Classes.Norm_indices import Norm_indices
-    from ....Functions.Load.import_class import import_class
-    from ....Functions.SciDataTool.fix_axes_order import fix_axes_order
-    from ....Functions.SciDataTool.parser import read_input_strings
-    from ....Functions.SciDataTool.Plot import (
-        COLORS,
-        axes_dict,
-        norm_dict,
-        unit_dict,
-    )
-    from ....Functions.SciDataTool.Plot.plot_2D import plot_2D
-
-
+    # Inlined from Methods.SciDataTool.DataND.plot_2D_Data
     def plot_2D_Data(
         self,
         *arg_list,
         axis_data=None,
-        is_norm=False,
-        unit="SI",
+        is_norm: bool = False,
+        unit: str = "SI",
         overall_axes=[],
         contribution_axis=None,
-        data_list=[],
-        legend_list=[],
-        color_list=None,
+        data_list: list = [],
+        legend_list: list = [],
+        color_list: list | None = None,
         linestyles=None,
         linewidth_list=[1.5],
-        save_path=None,
-        x_min=None,
-        x_max=None,
-        y_min=None,
-        y_max=None,
-        is_logscale_x=False,
-        is_logscale_y=False,
-        is_disp_title=True,
-        is_grid=True,
-        is_auto_ticks=True,
-        is_auto_range=True,
+        save_path: str | None = None,
+        x_min: float | None = None,
+        x_max: float | None = None,
+        y_min: float | None = None,
+        y_max: float | None = None,
+        is_logscale_x: bool = False,
+        is_logscale_y: bool = False,
+        is_disp_title: bool = True,
+        is_grid: bool = True,
+        is_auto_ticks: bool = True,
+        is_auto_range: bool = True,
         xlabel=None,
         ylabel=None,
         title=None,
-        fig=None,
-        ax=None,
-        barwidth=100,
-        type_plot=None,
-        fund_harm_dict=None,
-        is_show_fig=None,
-        win_title=None,
-        thresh=None,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        barwidth: float = 100,
+        type_plot: str | None = None,
+        fund_harm_dict: dict | None = None,
+        is_show_fig: bool | None = None,
+        win_title: str | None = None,
+        thresh: float | None = None,
         font_name="arial",
         font_size_title=12,
         font_size_label=10,
         font_size_legend=8,
-        is_show_legend=True,
-        is_outside_legend=False,
-        is_frame_legend=True,
-        is_indlabels=False,
+        is_show_legend: bool = True,
+        is_outside_legend: bool = False,
+        is_frame_legend: bool = True,
+        is_indlabels: bool = False,
         annotations=None,
-        is_export=False,
+        is_export: bool = False,
     ):
         """Plots a field as a function of time
 
@@ -2387,8 +2478,8 @@
             True to display legend in a frame
         """
 
-        # Dynamic import to avoid import loop
-        DataPattern = import_class("pyleecan.Classes", "DataPattern")
+        # Local import: avoids circular imports
+        from pyleecan.scidatatool.data_pattern import DataPattern
 
         # Extract arg_list it the function called from another script with *arg_list
         if len(arg_list) == 1 and type(arg_list[0]) == tuple:
@@ -2399,7 +2490,9 @@
         ]
 
         # Fix axes order
-        arg_list_along = fix_axes_order([axis.name for axis in self.get_axes()], arg_list)
+        arg_list_along = fix_axes_order(
+            [axis.name for axis in self.get_axes()], arg_list
+        )
 
         # In case of 1D fft, keep only positive wavenumbers
         for i, arg in enumerate(arg_list_along):
@@ -2432,7 +2525,8 @@
             unit_str = r"$[" + unit + "]$"
         is_fft = False
         if (
-            any("wavenumber" in s for s in arg_list) or any("freqs" in s for s in arg_list)
+            any("wavenumber" in s for s in arg_list)
+            or any("freqs" in s for s in arg_list)
         ) and type_plot != "curve":
             is_fft = True
             if self.symbol == "Magnitude":
@@ -2445,7 +2539,12 @@
             if is_norm:
                 if ylabel is None:
                     ylabel = (
-                        r"$\frac{" + self.symbol + "}{" + self.symbol + "_0}\\,$" + unit_str
+                        r"$\frac{"
+                        + self.symbol
+                        + "}{"
+                        + self.symbol
+                        + "_0}\\,$"
+                        + unit_str
                     )
             else:
                 if self.symbol == "Magnitude":
@@ -2480,9 +2579,10 @@
             # in string case not overlay, Xdatas is a linspace
             if (
                 axes_list[list(result.keys()).index(axes_names[0])].is_components
-                and axes_list[list(result.keys()).index(axes_names[0])].extension != "list"
+                and axes_list[list(result.keys()).index(axes_names[0])].extension
+                != "list"
             ):
-                xdata = linspace(
+                xdata = np.linspace(
                     0, len(result[axes_names[0]]) - 1, len(result[axes_names[0]])
                 )
             else:
@@ -2519,7 +2619,9 @@
                     else:
                         axis_unit = axis.unit
                     if xlabel is None:
-                        xlabel = name[0].capitalize() + name[1:] + " [" + axis_unit + "]"
+                        xlabel = (
+                            name[0].capitalize() + name[1:] + " [" + axis_unit + "]"
+                        )
                     main_axis_name = name
                 elif axis.unit in norm_dict:
                     if xlabel is None:
@@ -2531,14 +2633,16 @@
                 else:
                     axis_unit = axis.unit
                     if xlabel is None:
-                        xlabel = name[0].capitalize() + name[1:] + " [" + axis_unit + "]"
+                        xlabel = (
+                            name[0].capitalize() + name[1:] + " [" + axis_unit + "]"
+                        )
                     main_axis_name = name
                 if (
                     axis.name == "angle"
                     and axis.unit == "°"
-                    and round(np_max(axis.values) / 6) % 5 == 0
+                    and round(np.nanmax(axis.values) / 6) % 5 == 0
                 ):
-                    xticks = [i * round(np_max(axis.values) / 6) for i in range(7)]
+                    xticks = [i * round(np.nanmax(axis.values) / 6) for i in range(7)]
                 else:
                     xticks = None
                 if (
@@ -2571,7 +2675,7 @@
                             fmt = "{:.5g}"
                         else:
                             fmt = "{:.3g}"
-                        axis_str = array2string(
+                        axis_str = np.array2string(
                             result_0[axis.name], formatter={"float_kind": fmt.format}
                         ).replace(" ", ", ")
 
@@ -2584,7 +2688,9 @@
                             if axis_obj.name == axis.name:
                                 index = axis.indices[0]
 
-                    title2 += name + "=" + axis_str.rstrip(", ") + " [" + axis_unit + "]"
+                    title2 += (
+                        name + "=" + axis_str.rstrip(", ") + " [" + axis_unit + "]"
+                    )
                     if index is not None:
                         title2 += " (slice " + str(index + 1) + "), "
                     else:
@@ -2609,7 +2715,7 @@
                     title3 += (
                         axis_name
                         + "="
-                        + array2string(
+                        + np.array2string(
                             axes_dict_other[axis_name][0],
                             formatter={"float_kind": fmt.format},
                         ).replace(" ", ", ")
@@ -2625,7 +2731,7 @@
         for axis in axes_list:
             if axis.unit in self.axes[axis.index].normalizations:
                 if isinstance(
-                    self.axes[axis.index].normalizations[axis.unit], Norm_indices
+                    self.axes[axis.index].normalizations[axis.unit], NormIndices
                 ):
                     type_plot = "bargraph"
 
@@ -2693,13 +2799,13 @@
             Ydata = []
             for d in Ydatas:
                 if d.ndim != 1:
-                    axis_index = where(array(d.shape) == n_curves)[0]
+                    axis_index = np.where(np.array(d.shape) == n_curves)[0]
                     if axis_index.size > 1:
                         print("WARNING, several axes with same dimensions")
-                    Ydata += split(d, n_curves, axis=axis_index[-1])
+                    Ydata += np.split(d, n_curves, axis=axis_index[-1])
                 else:
                     Ydata += [d]
-            Ydatas = [squeeze(d) for d in Ydata]
+            Ydatas = [np.squeeze(d) for d in Ydata]
             Xdata = []
             for i in range(len(data_list2)):
                 Xdata += [Xdatas[i] for x in range(n_curves)]
@@ -2712,7 +2818,11 @@
                 if "=" + ope in title2:
                     title2 = ""
                     title1 = (
-                        ope[0].capitalize() + ope[1:] + " " + title1[0].lower() + title1[1:]
+                        ope[0].capitalize()
+                        + ope[1:]
+                        + " "
+                        + title1[0].lower()
+                        + title1[1:]
                     )
 
             # Concatenate all title parts
@@ -2760,9 +2870,10 @@
             # in string case not overlay, Xdatas is a linspace
             if (
                 axes_list[list(result.keys()).index(axes_names[0])].is_components
-                and axes_list[list(result.keys()).index(axes_names[0])].extension != "list"
+                and axes_list[list(result.keys()).index(axes_names[0])].extension
+                != "list"
             ):
-                xdata = linspace(
+                xdata = np.linspace(
                     0, len(result[axes_names[0]]) - 1, len(result[axes_names[0]])
                 )
             else:
@@ -2786,8 +2897,10 @@
                 sum_index = ["rss" in arg for arg in arg_list_along].index(True)
             contrib_index = None
             if contribution_name in [axis.name for axis in axes_list]:
-                contrib_index = [axis.name for axis in axes_list].index(contribution_name)
-            contrib_array = zeros((contrib_axis.get_length(), len(Y_overall)))
+                contrib_index = [axis.name for axis in axes_list].index(
+                    contribution_name
+                )
+            contrib_array = np.zeros((contrib_axis.get_length(), len(Y_overall)))
             for i in range(contrib_axis.get_length()):
                 if unit == "dBA":
                     arg_list_new = [
@@ -2802,13 +2915,17 @@
                         self.symbol
                     ]
                     symbol = "AS" + self.symbol.capitalize() + "L"
-                    name = "Sound " + self.name.lower().replace("acoustic ", "") + " Level"
+                    name = (
+                        "Sound " + self.name.lower().replace("acoustic ", "") + " Level"
+                    )
                     A_weighting = (
                         self.get_magnitude_along(*arg_list_new, unit="dBA")[self.symbol]
-                        - self.get_magnitude_along(*arg_list_new, unit="dB")[self.symbol]
+                        - self.get_magnitude_along(*arg_list_new, unit="dB")[
+                            self.symbol
+                        ]
                     )
                     if self.unit == "W":
-                        upper_sum = np_sum(
+                        upper_sum = np.sum(
                             10 ** (0.1 * A_weighting)
                             * contrib
                             / self.normalizations["ref"].ref,
@@ -2816,7 +2933,7 @@
                         )
                         cont = upper_sum / (10 ** (0.1 * OVL))
                     else:
-                        upper_sum = np_sum(
+                        upper_sum = np.sum(
                             10 ** (0.1 * A_weighting) * contrib**2, axis=sum_index
                         )
                         cont = upper_sum / (
@@ -2837,7 +2954,9 @@
                     if "acoustic" in self.name.lower():
                         symbol = "S" + self.symbol.capitalize() + "L"
                         name = (
-                            "Sound " + self.name.lower().replace("acoustic ", "") + " Level"
+                            "Sound "
+                            + self.name.lower().replace("acoustic ", "")
+                            + " Level"
                         )
                     else:
                         symbol = self.symbol
@@ -2861,7 +2980,7 @@
             # Remove small contributions
             # Iloads = where(sqrt(np_sum(contrib_array ** 2, 1)) > 1e-2)[0]
             # Sort in decreasing order
-            Isort = argsort(-sqrt(np_sum(contrib_array**2, 1)), axis=0)
+            Isort = np.argsort(-np.sqrt(np.sum(contrib_array**2, 1)), axis=0)
             Ydatas = [Ydatas[0]]
             legends = [r"100% (overall $" + symbol + "$)"]
             new_color_list = [new_color_list[0]]
@@ -2903,7 +3022,7 @@
 
         if "dB" in unit:  # Replace <=0 by nans
             for ydata in Ydatas:
-                ydata[ydata <= 0] = nan
+                ydata[ydata <= 0] = np.nan
 
         # Call generic plot function
         if is_fft:
@@ -2918,7 +3037,8 @@
                 indices = [
                     ind
                     for ind, y in enumerate(Ydatas[0])
-                    if abs(y) > max(10 * log10(thresh) + abs(np_max(Ydatas[0])), 0)
+                    if abs(y)
+                    > max(10 * np.log10(thresh) + abs(np.nanmax(Ydatas[0])), 0)
                 ]
             else:
                 if Ydatas[0].size == 1:
@@ -2927,9 +3047,9 @@
                     indices = [
                         ind
                         for ind, y in enumerate(Ydatas[0])
-                        if abs(y) > abs(thresh * np_max(Ydatas[0]))
+                        if abs(y) > abs(thresh * np.nanmax(Ydatas[0]))
                     ]
-            xticks = unique(insert(freqs[indices], 0, 0))
+            xticks = np.unique(np.insert(freqs[indices], 0, 0))
 
             if is_auto_range:
                 if len(xticks) > 1:
@@ -2943,19 +3063,19 @@
                         x_max = min(x_max, xticks[-1])
                 else:
                     if x_min is None:
-                        x_min = np_min(freqs)
+                        x_min = np.nanmin(freqs)
                     else:
-                        x_min = max(x_min, np_min(freqs))
+                        x_min = max(x_min, np.nanmin(freqs))
                     if x_max is None:
-                        x_max = np_max(freqs)
+                        x_max = np.nanmax(freqs)
                     else:
-                        x_max = min(x_max, np_max(freqs))
+                        x_max = min(x_max, np.nanmax(freqs))
 
             else:
                 if x_min is None:
-                    x_min = np_min(freqs)
+                    x_min = np.nanmin(freqs)
                 if x_max is None:
-                    x_max = np_max(freqs)
+                    x_max = np.nanmax(freqs)
 
             x_min = x_min - x_max * 0.05
             x_max = x_max * 1.05
@@ -3035,13 +3155,13 @@
             # Hidden annotations
             if annotations is not None:
                 try:
-                    annot = list()
+                    annot = []
                     for ii in range(len(self.get_axes(annotations[0])[0].get_values())):
                         if annotations[2] == "max":
-                            index = argmax(take(result[self.symbol], ii, axis=0))
+                            index = np.argmax(np.take(result[self.symbol], ii, axis=0))
                             annot.append("main " + annotations[1].rstrip("s") + ": ")
                     # Keep only requested indices
-                    annot = array(annot)[
+                    annot = np.array(annot)[
                         axes_list[
                             [axis.name for axis in axes_list].index(annotations[0])
                         ].indices
@@ -3090,16 +3210,17 @@
                 is_indlabels=is_indlabels,
                 annotations=annot,
             )
-    import imageio
-    import matplotlib.pyplot as plt
-    from numpy import arange, frombuffer, nanmax, nanmin
 
-    from ....Functions.SciDataTool.Plot import PARAM_3D, fft_dict, ifft_dict
-
-
+    # Inlined from Methods.SciDataTool.DataND.plot_2D_Data_Animated
     def plot_2D_Data_Animated(
-        self, animated_axis, suptitle_ref, *param_list, nb_frames=50, fps=10, **param_dict
-    ):
+        self,
+        animated_axis: str,
+        suptitle_ref,
+        *param_list,
+        nb_frames: int = 50,
+        fps: int = 10,
+        **param_dict,
+    ) -> None:
         """Gen
 
         Parameters
@@ -3111,9 +3232,8 @@
         fps: int
             frames displayed per second
         """
-        # Relative import of DataPattern to prevent circular import
-        module = __import__("pyleecan.Classes.DataPattern", fromlist=["DataPattern"])
-        DataPattern = module.DataPattern
+        # Local import: avoids circular imports
+        from pyleecan.scidatatool.data_pattern import DataPattern
 
         # Making sure that we have the right argument for a plot2D
         plot_options = param_dict.copy()
@@ -3156,23 +3276,25 @@
             ]
             fps = 1
         else:
-            value_max = nanmax(result[animated_axis])
-            value_min = nanmin(result[animated_axis])
+            value_max = np.nanmax(result[animated_axis])
+            value_min = np.nanmin(result[animated_axis])
             variation_step = (value_max - value_min) / nb_frames
 
-            frames_list = arange(start=value_min, stop=value_max, step=variation_step)
+            frames_list = np.arange(
+                start=value_min, stop=value_max, step=variation_step
+            )
             frames_list = ["=" + str(frame) for frame in frames_list]
 
         # detecting if we are animating a regular plot (=> computing limit for y) or a "fft" plot (=> limit already set)
         if plot_options["y_min"] == None or plot_options["y_max"] == None:
             # Setting the options of the plot
-            y_max = nanmax(result[self.symbol])
-            y_min = nanmin(result[self.symbol])
+            y_max = np.nanmax(result[self.symbol])
+            y_min = np.nanmin(result[self.symbol])
             marge = (
                 y_max - y_min
             ) * 0.05  # 5% of the height of plot to add to the border top/bottom of gif
-            plot_options["y_min"] = nanmin(result[self.symbol]) - abs(marge)
-            plot_options["y_max"] = nanmax(result[self.symbol]) + abs(marge)
+            plot_options["y_min"] = np.nanmin(result[self.symbol]) - abs(marge)
+            plot_options["y_max"] = np.nanmax(result[self.symbol]) + abs(marge)
 
         plot_options["is_show_fig"] = False
 
@@ -3180,7 +3302,7 @@
         save_path = plot_options["save_path"].replace(".png", ".gif")
         plot_options["save_path"] = None
 
-        images = list()  # List of images used to build the gif
+        images = []  # List of images used to build the gif
         for val in frames_list:
             # plotting image
             self.plot_2D_Data(
@@ -3194,7 +3316,7 @@
                 fig.suptitle(suptitle_ref)
 
             fig.canvas.draw()
-            image = frombuffer(fig.canvas.tostring_rgb(), dtype="uint8")
+            image = np.frombuffer(fig.canvas.tostring_rgb(), dtype="uint8")
             image = image.reshape(fig.canvas.get_width_height()[::-1] + (3,))
             images.append(image)
 
@@ -3202,67 +3324,38 @@
             plt.close(fig)
 
         imageio.mimsave(save_path, images, format="GIF-PIL", fps=fps)
-    from numpy import (
-        any as np_any,
-    )
-    from numpy import (
-        array,
-        array2string,
-        ceil,
-        floor,
-        linspace,
-        log10,
-        logical_and,
-        meshgrid,
-        where,
-    )
-    from numpy import (
-        nanmax as np_max,
-    )
-    from numpy import (
-        nanmin as np_min,
-    )
-    from numpy.core.numeric import zeros_like
 
-    from ....Classes.Norm_indices import Norm_indices
-    from ....Functions.Load.import_class import import_class
-    from ....Functions.SciDataTool.fix_axes_order import fix_axes_order
-    from ....Functions.SciDataTool.parser import read_input_strings
-    from ....Functions.SciDataTool.Plot import axes_dict, norm_dict, unit_dict
-    from ....Functions.SciDataTool.Plot.plot_3D import plot_3D
-    from ....Functions.SciDataTool.Plot.plot_4D import plot_4D
-
-
+    # Inlined from Methods.SciDataTool.DataND.plot_3D_Data
     def plot_3D_Data(
         self,
         *arg_list,
         axis_data=None,
-        is_norm=False,
-        unit="SI",
-        save_path=None,
-        x_min=None,
-        x_max=None,
-        y_min=None,
-        y_max=None,
-        z_min=None,
-        z_max=None,
-        z_range=None,
-        is_auto_ticks=True,
-        is_auto_range=True,
-        is_2D_view=True,
-        is_contour=False,
-        is_same_size=True,
-        N_stem=100,
-        fig=None,
-        ax=None,
-        is_show_fig=None,
-        is_logscale_x=False,
-        is_logscale_y=False,
-        is_logscale_z=False,
-        thresh=None,
-        is_switch_axes=False,
+        is_norm: bool = False,
+        unit: str = "SI",
+        save_path: str | None = None,
+        x_min: float | None = None,
+        x_max: float | None = None,
+        y_min: float | None = None,
+        y_max: float | None = None,
+        z_min: float | None = None,
+        z_max: float | None = None,
+        z_range: float | None = None,
+        is_auto_ticks: bool = True,
+        is_auto_range: bool = True,
+        is_2D_view: bool = True,
+        is_contour: bool = False,
+        is_same_size: bool = True,
+        N_stem: int = 100,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        is_show_fig: bool | None = None,
+        is_logscale_x: bool = False,
+        is_logscale_y: bool = False,
+        is_logscale_z: bool = False,
+        thresh: float | None = None,
+        is_switch_axes: bool = False,
         colormap="jet",
-        win_title=None,
+        win_title: str | None = None,
         font_name="arial",
         font_size_title=12,
         font_size_label=10,
@@ -3271,15 +3364,15 @@
         ylabel=None,
         zlabel=None,
         title=None,
-        is_disp_title=True,
+        is_disp_title: bool = True,
         type_plot=None,
         annotation_delim=None,
         marker_color="k",
-        is_shading_flat=None,
-        is_hide_annotation=False,
-        is_filter_x=True,
-        is_filter_y=True,
-    ):
+        is_shading_flat: bool | None = None,
+        is_hide_annotation: bool = False,
+        is_filter_x: bool = True,
+        is_filter_y: bool = True,
+    ) -> None:
         """Plots a field as a function of two axes
 
         Parameters
@@ -3340,8 +3433,8 @@
             True to use flat shading instead of Gouraud for pcolormesh or bilinear for pcolor
         """
 
-        # Dynamic import to avoid import loop
-        DataPattern = import_class("pyleecan.Classes", "DataPattern")
+        # Local import: avoids circular imports
+        from pyleecan.scidatatool.data_pattern import DataPattern
 
         if len(arg_list) == 1 and type(arg_list[0]) == tuple:
             arg_list = arg_list[0]  # if called from another script with *arg_list
@@ -3351,7 +3444,9 @@
         ]
 
         # Fix axes order
-        arg_list_along = fix_axes_order([axis.name for axis in self.get_axes()], arg_list)
+        arg_list_along = fix_axes_order(
+            [axis.name for axis in self.get_axes()], arg_list
+        )
 
         # Set unit
         if unit == "SI":
@@ -3367,7 +3462,9 @@
 
         # Detect fft
         is_fft = False
-        if any("wavenumber" in s for s in arg_list) or any("freqs" in s for s in arg_list):
+        if any("wavenumber" in s for s in arg_list) or any(
+            "freqs" in s for s in arg_list
+        ):
             is_fft = True
             if zlabel is None:
                 if self.symbol == "Magnitude":
@@ -3378,7 +3475,12 @@
             if zlabel is None:
                 if is_norm:
                     zlabel = (
-                        r"$\frac{" + self.symbol + "}{" + self.symbol + "_0}$ " + unit_str
+                        r"$\frac{"
+                        + self.symbol
+                        + "}{"
+                        + self.symbol
+                        + "_0}$ "
+                        + unit_str
                     )
                 else:
                     if self.symbol == "Magnitude":
@@ -3412,11 +3514,15 @@
         axes_list = result["axes_list"]
         axes_dict_other = result["axes_dict_other"]
         if axes_list[list(result.keys()).index(axes_names[0])].is_components:
-            Xdata = linspace(0, len(result[axes_names[0]]) - 1, len(result[axes_names[0]]))
+            Xdata = np.linspace(
+                0, len(result[axes_names[0]]) - 1, len(result[axes_names[0]])
+            )
         else:
             Xdata = result[axes_names[0]]
         if axes_list[list(result.keys()).index(axes_names[1])].is_components:
-            Ydata = linspace(0, len(result[axes_names[1]]) - 1, len(result[axes_names[1]]))
+            Ydata = np.linspace(
+                0, len(result[axes_names[1]]) - 1, len(result[axes_names[1]])
+            )
         else:
             Ydata = result[axes_names[1]]
         Zdata = result[self.symbol]
@@ -3430,7 +3536,7 @@
             Z_flat = Zdata
 
         else:
-            Y_map, X_map = meshgrid(Ydata, Xdata)
+            Y_map, X_map = np.meshgrid(Ydata, Xdata)
             X_flat = X_map.flatten()
             Y_flat = Y_map.flatten()
             Z_flat = Zdata.flatten()
@@ -3440,17 +3546,17 @@
                     z_min = 0
                 else:
                     if "dB" in unit:
-                        z_min = floor(np_min(Zdata))
+                        z_min = np.floor(np.nanmin(Zdata))
                     else:
-                        z_min = np_min(Zdata)
+                        z_min = np.nanmin(Zdata)
             if z_max is None:
-                z_max = np_max(Zdata)
+                z_max = np.nanmax(Zdata)
         else:
             if z_min is None and z_max is None:
                 if "dB" in unit:
-                    z_max = ceil(np_max(Zdata))
+                    z_max = np.ceil(np.nanmax(Zdata))
                 else:
-                    z_max = np_max(Zdata)
+                    z_max = np.nanmax(Zdata)
             if z_max is None:
                 z_max = z_min + z_range
             if z_min is None:
@@ -3477,24 +3583,24 @@
         if (
             axis.name == "angle"
             and axis.unit == "°"
-            and round(np_max(axis.values) / 6) % 5 == 0
+            and round(np.nanmax(axis.values) / 6) % 5 == 0
         ):
-            xticks = [i * round(np_max(axis.values) / 6) for i in range(7)]
+            xticks = [i * round(np.nanmax(axis.values) / 6) for i in range(7)]
         else:
             xticks = None
         if axis.is_components:
             xticklabels = result[axis.name]
             xticks = Xdata
             if annotation_delim is not None and annotation_delim in xticklabels[0]:
-                annotations_x = array(
+                annotations_x = np.array(
                     [label.split(annotation_delim)[1] for label in xticklabels]
                 )
-                xticklabels = array(
+                xticklabels = np.array(
                     [label.split(annotation_delim)[0] for label in xticklabels]
                 )
         else:
             xticklabels = None
-            annotations_x = zeros_like(Xdata)
+            annotations_x = np.core.numeric.zeros_like(Xdata)
 
         axis = axes_list[list(result.keys()).index(axes_names[1])]
         if axis.name in axes_dict:
@@ -3515,29 +3621,29 @@
         if (
             axis.name == "angle"
             and axis.unit == "°"
-            and round(np_max(axis.values) / 6) % 5 == 0
+            and round(np.nanmax(axis.values) / 6) % 5 == 0
         ):
-            yticks = [i * round(np_max(axis.values) / 6) for i in range(7)]
+            yticks = [i * round(np.nanmax(axis.values) / 6) for i in range(7)]
         else:
             yticks = None
         if axis.is_components:
             yticklabels = result[axis.name]
             yticks = Ydata
             if annotation_delim is not None and annotation_delim in yticklabels[0]:
-                annotations_y = array(
+                annotations_y = np.array(
                     [label.split(annotation_delim)[1] for label in yticklabels]
                 )
-                yticklabels = array(
+                yticklabels = np.array(
                     [label.split(annotation_delim)[0] for label in yticklabels]
                 )
             else:
-                annotations_y = zeros_like(Ydata)
+                annotations_y = np.core.numeric.zeros_like(Ydata)
         else:
             yticklabels = None
-            annotations_y = zeros_like(Ydata)
+            annotations_y = np.core.numeric.zeros_like(Ydata)
 
         if is_fft and is_2D_view and annotation_delim is not None:
-            _, annotations = meshgrid(annotations_y, annotations_x)
+            _, annotations = np.meshgrid(annotations_y, annotations_x)
             annotations = annotations.flatten()
         else:
             annotations = None
@@ -3549,7 +3655,7 @@
             for axis in axes_list:
                 if axis.unit in self.axes[axis.index].normalizations:
                     if isinstance(
-                        self.axes[axis.index].normalizations[axis.unit], Norm_indices
+                        self.axes[axis.index].normalizations[axis.unit], NormIndices
                     ):
                         is_shading_flat = True
                         flat_indices.append(axes_names.index(axis.name))
@@ -3592,7 +3698,7 @@
                         else:
                             fmt = "{:.3g}"
                         axis_str = (
-                            array2string(
+                            np.array2string(
                                 result[axis.name],
                                 formatter={"float_kind": fmt.format},
                             )
@@ -3632,7 +3738,7 @@
                     else:
                         fmt = "{:.3g}"
                     axis_str = (
-                        array2string(
+                        np.array2string(
                             axes_dict_other[axis_name][0],
                             formatter={"float_kind": fmt.format},
                         ).replace(" ", ", ")
@@ -3663,11 +3769,11 @@
                     thresh = 0.02
 
             if "dB" in unit:
-                threshold = max(10 * log10(thresh) + abs(np_max(Zdata)), 0)
+                threshold = max(10 * np.log10(thresh) + abs(np.nanmax(Zdata)), 0)
             else:
-                threshold = abs(thresh * np_max(Zdata))
-            indices_x = np_any(where(Zdata > threshold, True, False), axis=1)
-            indices_y = np_any(where(Zdata > threshold, True, False), axis=0)
+                threshold = abs(thresh * np.nanmax(Zdata))
+            indices_x = np.any(np.where(Zdata > threshold, True, False), axis=1)
+            indices_y = np.any(np.where(Zdata > threshold, True, False), axis=0)
 
             if is_filter_x:
                 xticks = Xdata[indices_x]
@@ -3697,13 +3803,13 @@
                         x_max = min(x_max, xticks[-1])
                 else:
                     if x_min is None:
-                        x_min = np_min(Xdata)
+                        x_min = np.nanmin(Xdata)
                     else:
-                        x_min = max(x_min, np_min(Xdata))
+                        x_min = max(x_min, np.nanmin(Xdata))
                     if x_max is None:
-                        x_max = np_max(Xdata)
+                        x_max = np.nanmax(Xdata)
                     else:
-                        x_max = min(x_max, np_max(Xdata))
+                        x_max = min(x_max, np.nanmax(Xdata))
                 if len(yticks) > 1:
                     if y_min is None:
                         if (
@@ -3727,22 +3833,22 @@
                         y_max = min(y_max, yticks[-1])
                 else:
                     if y_min is None:
-                        y_min = max(np_min(Ydata), -100)
+                        y_min = max(np.nanmin(Ydata), -100)
                     else:
-                        y_min = max(y_min, np_min(Ydata))
+                        y_min = max(y_min, np.nanmin(Ydata))
                     if y_max is None:
-                        y_max = min(np_max(Ydata), 100)
+                        y_max = min(np.nanmax(Ydata), 100)
                     else:
-                        y_max = min(y_max, np_max(Ydata))
+                        y_max = min(y_max, np.nanmax(Ydata))
             else:
                 if x_min is None:
-                    x_min = np_min(Xdata)
+                    x_min = np.nanmin(Xdata)
                 if x_max is None:
-                    x_max = np_max(Xdata)
+                    x_max = np.nanmax(Xdata)
                 if y_min is None:
-                    y_min = np_min(Ydata)
+                    y_min = np.nanmin(Ydata)
                 if y_max is None:
-                    y_max = np_max(Ydata)
+                    y_max = np.nanmax(Ydata)
 
             x_min = x_min - x_max * 0.05
             x_max = x_max * 1.05
@@ -3750,13 +3856,17 @@
             y_max = y_max * 1.2
 
             if len(xticks) == 0 or (
-                logical_and(xticks > x_min, xticks < x_max).sum() > 20
-                and not axes_list[list(result.keys()).index(axes_names[0])].is_components
+                np.logical_and(xticks > x_min, xticks < x_max).sum() > 20
+                and not axes_list[
+                    list(result.keys()).index(axes_names[0])
+                ].is_components
             ):
                 xticks = None
             if len(yticks) == 0 or (
-                logical_and(yticks > y_min, yticks < y_max).sum() > 20
-                and not axes_list[list(result.keys()).index(axes_names[1])].is_components
+                np.logical_and(yticks > y_min, yticks < y_max).sum() > 20
+                and not axes_list[
+                    list(result.keys()).index(axes_names[1])
+                ].is_components
             ):
                 yticks = None
 
@@ -3846,13 +3956,13 @@
                 )
         else:
             if x_min is None:
-                x_min = np_min(Xdata)
+                x_min = np.nanmin(Xdata)
             if x_max is None:
-                x_max = np_max(Xdata)
+                x_max = np.nanmax(Xdata)
             if y_min is None:
-                y_min = np_min(Ydata)
+                y_min = np.nanmin(Ydata)
             if y_max is None:
-                y_max = np_max(Ydata)
+                y_max = np.nanmax(Ydata)
             if is_2D_view:
                 if type_plot is None:
                     type_plot = "pcolor"
@@ -3866,7 +3976,7 @@
                         Ydata = Ydata - 0.5
                         y_min -= 0.5
                         y_max -= 0.5
-                    Ydata, Xdata = meshgrid(Ydata, Xdata)
+                    Ydata, Xdata = np.meshgrid(Ydata, Xdata)
                 if type_plot == "pcolor":
                     Zdata = Zdata.T
                 plot_3D(
@@ -3942,16 +4052,17 @@
                     is_disp_title=is_disp_title,
                     is_shading_flat=is_shading_flat,
                 )
-    import imageio
-    import matplotlib.pyplot as plt
-    from numpy import arange, frombuffer, nanmax, nanmin
 
-    from ....Functions.SciDataTool.Plot import PARAM_2D, ifft_dict
-
-
+    # Inlined from Methods.SciDataTool.DataND.plot_3D_Data_Animated
     def plot_3D_Data_Animated(
-        self, animated_axis, suptitle_ref, *param_list, nb_frames=50, fps=10, **param_dict
-    ):
+        self,
+        animated_axis: str,
+        suptitle_ref,
+        *param_list,
+        nb_frames: int = 50,
+        fps: int = 10,
+        **param_dict,
+    ) -> None:
         """Gen
 
         Parameters
@@ -3964,9 +4075,8 @@
             frames displayed per second
         """
 
-        # Relative import of DataPattern to prevent circular import
-        module = __import__("pyleecan.Classes.DataPattern", fromlist=["DataPattern"])
-        DataPattern = module.DataPattern
+        # Local import: avoids circular imports
+        from pyleecan.scidatatool.data_pattern import DataPattern
 
         # Making sure that we have the right argument for a plot3D
         plot_options = param_dict.copy()
@@ -4006,11 +4116,13 @@
             ]
             fps = 1
         else:
-            value_max = nanmax(result[animated_axis])
-            value_min = nanmin(result[animated_axis])
+            value_max = np.nanmax(result[animated_axis])
+            value_min = np.nanmin(result[animated_axis])
             variation_step = (value_max - value_min) / nb_frames
 
-            frames_list = arange(start=value_min, stop=value_max, step=variation_step)
+            frames_list = np.arange(
+                start=value_min, stop=value_max, step=variation_step
+            )
             frames_list = ["=" + str(frame) for frame in frames_list]
 
         plot_options["is_show_fig"] = False
@@ -4019,7 +4131,7 @@
         save_path = plot_options["save_path"].replace(".png", ".gif")
         plot_options["save_path"] = None
 
-        images = list()  # List of images used to build the gif
+        images = []  # List of images used to build the gif
         for val in frames_list:
             # plotting image
             self.plot_3D_Data(
@@ -4033,7 +4145,7 @@
                 fig.suptitle(suptitle_ref)
 
             fig.canvas.draw()
-            image = frombuffer(fig.canvas.tostring_rgb(), dtype="uint8")
+            image = np.frombuffer(fig.canvas.tostring_rgb(), dtype="uint8")
             image = image.reshape(fig.canvas.get_width_height()[::-1] + (3,))
             images.append(image)
 

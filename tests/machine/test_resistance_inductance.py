@@ -4,10 +4,10 @@ import pytest
 
 from numpy.testing import assert_almost_equal
 
-from pyleecan.Classes.EndWindingRect import EndWindingRect
-from pyleecan.Classes.EndWindingCirc import EndWindingCirc
+from pyleecan.machine.end_winding_rect import EndWindingRect
+from pyleecan.machine.end_winding_circ import EndWindingCirc
 
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 
 from pyleecan.definitions import DATA_DIR
 
@@ -22,14 +22,16 @@ def test_resistance_inductance():
     # T_op = 100
 
     # Load machines
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius_loss.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius_loss.json"))
     Toyota_Prius.stator.winding.Lewout = 0.003
 
     Ks = Toyota_Prius.stator.comp_fill_factor()
     assert_almost_equal(Ks, 0.46, decimal=2)
 
     Toyota_Prius.stator.winding.end_winding = EndWindingCirc()
-    Lw_circ = Toyota_Prius.stator.winding.end_winding.comp_inductance()
+    Lw_circ = Toyota_Prius.stator.winding.end_winding.comp_inductance(
+        lam=Toyota_Prius.stator, winding=Toyota_Prius.stator.winding
+    )
     Rs = Toyota_Prius.stator.comp_resistance_wind()
     assert_almost_equal(Rs, 0.06, decimal=2)
 
@@ -40,7 +42,9 @@ def test_resistance_inductance():
     Toyota_Prius.stator.winding.end_winding = EndWindingRect(
         lambda_length=lambda_length, lambda_width=lambda_width
     )
-    Lw_rect = Toyota_Prius.stator.winding.end_winding.comp_inductance()
+    Lw_rect = Toyota_Prius.stator.winding.end_winding.comp_inductance(
+        winding=Toyota_Prius.stator.winding, lam=Toyota_Prius.stator.winding
+    )
     Rs = Toyota_Prius.stator.comp_resistance_wind()
     assert_almost_equal(Rs, 0.05, decimal=2)
 

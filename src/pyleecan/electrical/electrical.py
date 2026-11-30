@@ -1,7 +1,84 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/Electrical.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import FieldMissingError, InputError
+from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.logger_context import get_logger
+from pyleecan._core.parents import container_or_parent
+from pyleecan.electrical.eec import EEC
+from pyleecan.electrical.eec_pmsm import EEC_PMSM
+from pyleecan.electrical.eec_scim import EEC_SCIM
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.machine_scim import MachineSCIM
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.output.lut import LUT
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_time import DataTime
+
+if TYPE_CHECKING:
+    from pyleecan.output.output import Output
 
 
-    def comp_power(self, out_dict, machine):
+class Electrical(LegacyModel):
+    """Electric module object for electrical equivalent circuit simulation
+
+    Attributes
+    ----------
+    eec : EEC or None
+        Electrical Equivalent Circuit
+        Default: None
+    logger_name : str
+        Name of the logger to use
+        Default: "Pyleecan.Electrical"
+    freq_max : float
+        Maximum frequency to calculate voltage and current harmonics
+        Unit: Hz; Default: 40000
+    LUT_enforced : LUT or None
+        Look-Up Tables to update equivalent circuit parameters
+        Default: None
+    Tsta : float
+        Average stator temperature for Electrical calculation
+        Unit: deg Celsius; Default: 20
+    Trot : float
+        Average rotor temperature for Electrical calculation
+        Unit: deg Celsius; Default: 20
+    type_skin_effect : int
+        Skin effect for resistance and inductance
+        Default: 1
+    is_skin_effect_inductance : bool
+        True to include skin effect on inductance if type_skin_effect != False
+        Default: True
+    """
+
+    eec: EEC | None = None
+    """Electrical Equivalent Circuit"""
+    logger_name: str = "Pyleecan.Electrical"
+    """Name of the logger to use"""
+    freq_max: float = Field(default=40000, json_schema_extra={"unit": "Hz"})
+    """Maximum frequency to calculate voltage and current harmonics"""
+    LUT_enforced: LUT | None = None
+    """Look-Up Tables to update equivalent circuit parameters"""
+    Tsta: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
+    """Average stator temperature for Electrical calculation"""
+    Trot: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
+    """Average rotor temperature for Electrical calculation"""
+    type_skin_effect: int = 1
+    """Skin effect for resistance and inductance"""
+    is_skin_effect_inductance: bool = True
+    """True to include skin effect on inductance if type_skin_effect != False"""
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.Electrical.comp_power
+    def comp_power(self, out_dict: dict, machine):
         """Compute the electrical average power
 
         Parameters
@@ -22,10 +99,9 @@
         out_dict["Pem_av"] = Pem_av
 
         return out_dict
-    from numpy import pi
 
-
-    def comp_torque(self, out_dict, N0):
+    # Inlined from Methods.Simulation.Electrical.comp_torque
+    def comp_torque(self, out_dict: dict, N0):
         """Compute the electrical average torque
 
         Parameters
@@ -36,7 +112,7 @@
             Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
         """
 
-        omega = 2 * pi * N0 / 60
+        omega = 2 * np.pi * N0 / 60
 
         P = out_dict["Pem_av"]
 
@@ -45,13 +121,9 @@
         out_dict["Tem_av"] = Tem_av
 
         return out_dict
-    import numpy as np
 
-    from ....Classes.Data1D import Data1D
-    from ....Classes.DataTime import DataTime
-
-
-    def gen_drive(self, output):
+    # Inlined from Methods.Simulation.Electrical.gen_drive
+    def gen_drive(self, output: Output) -> None:
         """Generate the drive for the equivalent electrical circuit (only PWM drive for now)
 
         Parameters
@@ -62,12 +134,18 @@
             an Output object
         """
 
-        self.get_logger().info("Calculating PWM voltage")
+        get_logger(self).info("Calculating PWM voltage")
 
         p = output.simu.machine.get_pole_pair_number()
 
         # Get PWM object
         PWM = output.elec.PWM
+        if PWM is None:
+            raise FieldMissingError("OutElec.PWM is None: the output has no PWM drive")
+        if output.elec.axes_dict is None:
+            raise FieldMissingError(
+                "OutElec.axes_dict is None: the electrical axes are not computed"
+            )
 
         if PWM.U0 in [0, None]:
             raise Exception("Cannot calculate PWM voltage if PWM.U0 is None or 0")
@@ -99,7 +177,7 @@
         Uabc = PWM.get_data(is_norm=False, Time=Time_PWM)[0]
 
         # Get phase axis
-        stator_label = output.simu.machine.stator.get_label()
+        stator_label = output.simu.machine.stator.get_label(machine=output.simu.machine)
         Phase = output.elec.axes_dict["phase_" + stator_label]
 
         # Create DataTime object
@@ -136,28 +214,24 @@
         # Store Time_PWM axis in axes_dict
         output.elec.axes_dict["time"] = Time_PWM
 
-        # Us_dt.plot_2D_Data("time", "phase[]")
-    from numpy import angle
+    # Inlined from Methods.Simulation.Electrical.run
+    def run(self, output: Output | None = None) -> None:
+        """Run the Electrical module
 
-    from ....Classes.EEC_SCIM import EEC_SCIM
-    from ....Classes.EEC_PMSM import EEC_PMSM
-    from ....Classes.MachineSCIM import MachineSCIM
-    from ....Classes.MachineSIPMSM import MachineSIPMSM
-    from ....Classes.MachineIPMSM import MachineIPMSM
-
-    from ....Methods.Simulation.Input import InputError
-
-
-    def run(self):
-        """Run the Electrical module"""
-        if self.parent is None:
-            raise InputError("The Electrical object must be in a Simulation object to run")
-        if self.parent.parent is None:
+        Parameters
+        ----------
+        output : Output, optional
+            Output of the simulation (default: the parent of the simulation)
+        """
+        output = container_or_parent(self, output, "output", depth=2)
+        if output is None and container_or_parent(self, None, "simu") is None:
+            raise InputError(
+                "The Electrical object must be in a Simulation object to run"
+            )
+        if output is None:
             raise InputError("The Simulation object must be in an Output object to run")
 
-        self.get_logger().info("Starting Electric module")
-
-        output = self.parent.parent
+        get_logger(self).info("Starting Electric module")
 
         machine = output.simu.machine
 
@@ -192,10 +266,10 @@
         if self.LUT_enforced is not None:
             eec_out.clear_parameters()  # Remove eec enforced parameters to use LUT ones
             eec_out.type_skin_effect = self.LUT_enforced.simu.elec.eec.type_skin_effect
-            eec_out.update_from_ref(self.LUT_enforced)
+            eec_out.update_from_ref(self.LUT_enforced, machine=machine)
         else:
             # Compute/Enforce parameters of the electrical equivalent circuit
-            eec_out.comp_parameters()
+            eec_out.comp_parameters(machine=machine)
 
         if output.elec.PWM is None:
             # Solve the electrical equivalent circuit for fundamental only
@@ -209,7 +283,7 @@
                 out_dict = eec_out.solve()
                 U0c = out_dict["Ud"] + 1j * out_dict["Uq"]
                 output.elec.PWM.U0 = abs(U0c)
-                output.elec.PWM.Phi0 = angle(U0c)
+                output.elec.PWM.Phi0 = np.angle(U0c)
 
                 # Calculate PWM voltage
                 self.gen_drive(output)
@@ -240,4 +314,4 @@
         self.comp_torque(out_dict, output.elec.OP.get_N0())
 
         # Store electrical quantities contained in out_dict in OutElec, as Data object if necessary
-        output.elec.store(out_dict)
+        output.elec.store(out_dict, output=output)

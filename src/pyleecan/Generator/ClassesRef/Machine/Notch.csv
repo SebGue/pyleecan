@@ -1,9 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-key_mat,,"The material of the key (if None, no key to add)",0,Material,None,,,
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Machine,,get_label,VERSION,1,,,,
-,,get_Rbo,,,,,,
-,,get_Ryoke,,,,,,
-,,has_key,,,,,,
-,,is_outwards,,,,,,

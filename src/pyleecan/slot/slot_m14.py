@@ -1,14 +1,91 @@
-    from numpy import arcsin, exp, angle
-    from ....Functions.Geometry.comp_flower_arc import comp_flower_arc
+# Experimental pydantic model generated from Generator/ClassesRef/Slot/SlotM14.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import ParentMissingError, SlotCheckError
+from pyleecan._core.parents import container_or_parent
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.slot.slot import Slot
+from pyleecan.utils.geometry import comp_flower_arc
+from pyleecan.utils.plot import (
+    ARROW_COLOR,
+    ARROW_WIDTH,
+    MAIN_LINE_COLOR,
+    MAIN_LINE_STYLE,
+    MAIN_LINE_WIDTH,
+    P_FONT_SIZE,
+    SC_FONT_SIZE,
+    TEXT_BOX,
+)
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.geometry.line import Line
+    from pyleecan.geometry.surface import Surface
+    from pyleecan.machine.lamination import Lamination
+    from pyleecan.machine.notch import Notch
 
 
-    def _comp_point_coordinate(self):
+class SlotM14(Slot):
+    """Polar Slot with Polar magnet with circular top
+
+    Attributes
+    ----------
+    W0 : float
+        Slot isthmus angular width.
+        Unit: rad; Default: 0.0122; Minimum: 0
+    H0 : float
+        Slot isthmus height.
+        Unit: m; Default: 0.001; Minimum: 0
+    W1 : float
+        Magnet angular width
+        Unit: rad; Default: 0.0122; Minimum: 0
+    H1 : float
+        Magnet Height
+        Unit: m; Default: 0.001; Minimum: 0
+    Rtopm : float
+        Radius of the magnet top
+        Unit: m; Default: 0.001; Minimum: 0
+    """
+
+    IS_SYMMETRICAL: ClassVar = 1
+
+    W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "rad"})
+    """Slot isthmus angular width."""
+    H0: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
+    """Slot isthmus height."""
+    W1: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "rad"})
+    """Magnet angular width"""
+    H1: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
+    """Magnet Height"""
+    Rtopm: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
+    """Radius of the magnet top"""
+
+    _package: ClassVar[str] = "Slot"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Slot.SlotM14._comp_point_coordinate
+    def _comp_point_coordinate(self, lam: Lamination | Notch | None = None) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
         Parameters
         ----------
         self : SlotM14
             A SlotM14 object
+        lam : Lamination or Notch, optional
+            Lamination (or notch) holding the slot (default: the parent)
 
         Returns
         -------
@@ -16,33 +93,33 @@
             A dict of the slot coordinates
         """
 
-        Rbo = self.get_Rbo()
+        Rbo = self.get_Rbo(lam=lam)
 
-        Z1 = Rbo * exp(-1j * self.W0 / 2)
-        Z4 = Rbo * exp(+1j * self.W0 / 2)
+        Z1 = Rbo * np.exp(-1j * self.W0 / 2)
+        Z4 = Rbo * np.exp(+1j * self.W0 / 2)
 
-        if self.is_outwards():
-            Z2 = (Rbo + self.H0) * exp(-1j * self.W0 / 2)
-            Z3 = (Rbo + self.H0) * exp(+1j * self.W0 / 2)
-            ZM1 = (Rbo + self.H0) * exp(-1j * self.W1 / 2)
-            ZM4 = (Rbo + self.H0) * exp(+1j * self.W1 / 2)
+        if self.is_outwards(lam=lam):
+            Z2 = (Rbo + self.H0) * np.exp(-1j * self.W0 / 2)
+            Z3 = (Rbo + self.H0) * np.exp(+1j * self.W0 / 2)
+            ZM1 = (Rbo + self.H0) * np.exp(-1j * self.W1 / 2)
+            ZM4 = (Rbo + self.H0) * np.exp(+1j * self.W1 / 2)
             (alpha_lim, ZM3, ZM2) = comp_flower_arc(
-                abs(angle(ZM1) - angle(ZM4)), self.Rtopm, abs(ZM1) - self.H1
+                abs(np.angle(ZM1) - np.angle(ZM4)), self.Rtopm, abs(ZM1) - self.H1
             )
             ZM0 = Rbo + self.H0 - self.H1
             Zc = ZM0 + self.Rtopm
         else:
-            Z2 = (Rbo - self.H0) * exp(-1j * self.W0 / 2)
-            Z3 = (Rbo - self.H0) * exp(+1j * self.W0 / 2)
-            ZM1 = (Rbo - self.H0) * exp(-1j * self.W1 / 2)
-            ZM4 = (Rbo - self.H0) * exp(+1j * self.W1 / 2)
+            Z2 = (Rbo - self.H0) * np.exp(-1j * self.W0 / 2)
+            Z3 = (Rbo - self.H0) * np.exp(+1j * self.W0 / 2)
+            ZM1 = (Rbo - self.H0) * np.exp(-1j * self.W1 / 2)
+            ZM4 = (Rbo - self.H0) * np.exp(+1j * self.W1 / 2)
             (alpha_lim, ZM3, ZM2) = comp_flower_arc(
-                abs(angle(ZM1) - angle(ZM4)), self.Rtopm, abs(ZM1) + self.H1
+                abs(np.angle(ZM1) - np.angle(ZM4)), self.Rtopm, abs(ZM1) + self.H1
             )
             ZM0 = Rbo - self.H0 + self.H1
             Zc = ZM0 - self.Rtopm
 
-        point_dict = dict()
+        point_dict = {}
         point_dict["Z1"] = Z1
         point_dict["Z2"] = Z2
         point_dict["ZM1"] = ZM1
@@ -56,12 +133,9 @@
         point_dict["ZM4"] = ZM4
 
         return point_dict
-    # -*- coding: utf-8 -*-
-    from ....Classes.Segment import Segment
-    from ....Classes.Arc1 import Arc1
 
-
-    def build_geometry(self):
+    # Inlined from Methods.Slot.SlotM14.build_geometry
+    def build_geometry(self, lam: Lamination | Notch | None = None) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
         the list
@@ -70,6 +144,8 @@
         ----------
         self : SlotM14
             A SlotM14 object
+        lam : Lamination or Notch, optional
+            Lamination (or notch) holding the slot (default: the parent)
 
         Returns
         -------
@@ -77,39 +153,40 @@
             A list of 3 Segments
 
         """
-        Rbo = self.get_Rbo()
-        point_dict = self._comp_point_coordinate()
+        Rbo = self.get_Rbo(lam=lam)
+        point_dict = self._comp_point_coordinate(lam=lam)
         Z1 = point_dict["Z1"]
         Z2 = point_dict["Z2"]
         Z3 = point_dict["Z3"]
         Z4 = point_dict["Z4"]
 
         # Creation of curve
-        curve_list = list()
+        curve_list = []
         if self.H0 > 0:
-            curve_list.append(Segment(Z1, Z2))
-        if self.is_outwards():
-            curve_list.append(Arc1(Z2, Z3, Rbo + self.H0, is_trigo_direction=True))
+            curve_list.append(Segment(begin=Z1, end=Z2))
+        if self.is_outwards(lam=lam):
+            curve_list.append(
+                Arc1(begin=Z2, end=Z3, radius=Rbo + self.H0, is_trigo_direction=True)
+            )
         else:
-            curve_list.append(Arc1(Z2, Z3, Rbo - self.H0, is_trigo_direction=True))
+            curve_list.append(
+                Arc1(begin=Z2, end=Z3, radius=Rbo - self.H0, is_trigo_direction=True)
+            )
         if self.H0 > 0:
-            curve_list.append(Segment(Z3, Z4))
+            curve_list.append(Segment(begin=Z3, end=Z4))
 
         return curve_list
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi
-
-    from ....Methods.Slot.Slot import SlotCheckError
-
-
-    def check(self):
+    # Inlined from Methods.Slot.SlotM14.check
+    def check(self, lam: Lamination | Notch | None = None) -> None:
         """Check that the SlotM11 object is correct
 
         Parameters
         ----------
         self : SlotM14
             A SlotM14 object
+        lam : Lamination or Notch, optional
+            Lamination (or notch) holding the slot (default: the parent)
 
         Returns
         -------
@@ -117,18 +194,17 @@
         """
         if self.W0 < self.W1:
             raise SlotCheckError("You must have W1 <= W0")
-    # -*- coding: utf-8 -*-
 
-    from numpy import arcsin
-
-
-    def comp_angle_opening(self):
+    # Inlined from Methods.Slot.SlotM14.comp_angle_opening
+    def comp_angle_opening(self, lam: Lamination | Notch | None = None) -> float:
         """Compute the average opening angle of the Slot
 
         Parameters
         ----------
         self : SlotM14
             A SlotM14 object
+        lam : Lamination or Notch, optional
+            Lamination (or notch) holding the slot (default: the parent)
 
         Returns
         -------
@@ -138,12 +214,9 @@
         """
 
         return self.W0
-    # -*- coding: utf-8 -*-
 
-    from numpy import cos
-
-
-    def comp_height(self):
+    # Inlined from Methods.Slot.SlotM14.comp_height
+    def comp_height(self, lam: Lamination | Notch | None = None) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
 
@@ -151,6 +224,8 @@
         ----------
         self : SlotM14
             A SlotM14 object
+        lam : Lamination or Notch, optional
+            Lamination (or notch) holding the slot (default: the parent)
 
         Returns
         -------
@@ -160,18 +235,17 @@
         """
 
         return self.H0
-    # -*- coding: utf-8 -*-
 
-    from numpy import abs as np_abs
-
-
-    def comp_height_active(self):
+    # Inlined from Methods.Slot.SlotM14.comp_height_active
+    def comp_height_active(self, lam: Lamination | Notch | None = None) -> float:
         """Compute the height of the active area
 
         Parameters
         ----------
         self : SlotM14
             A SlotM14 object
+        lam : Lamination or Notch, optional
+            Lamination (or notch) holding the slot (default: the parent)
 
         Returns
         -------
@@ -181,12 +255,9 @@
         """
 
         return self.H1
-    # -*- coding: utf-8 -*-
 
-    from numpy import sin, pi
-
-
-    def comp_surface(self):
+    # Inlined from Methods.Slot.SlotM14.comp_surface
+    def comp_surface(self, lam: Lamination | Notch | None = None) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -194,6 +265,8 @@
         ----------
         self : SlotM14
             A SlotM14 object
+        lam : Lamination or Notch, optional
+            Lamination (or notch) holding the slot (default: the parent)
 
         Returns
         -------
@@ -202,28 +275,28 @@
 
         """
 
-        point_dict = self._comp_point_coordinate()
+        point_dict = self._comp_point_coordinate(lam=lam)
         Z1 = point_dict["Z1"]
         Z2 = point_dict["Z2"]
 
         R1 = abs(Z1)
         R2 = abs(Z2)
 
-        S1 = pi * R1**2 * (self.W0 / (2 * pi))
-        S2 = pi * R2**2 * (self.W0 / (2 * pi))
+        S1 = np.pi * R1**2 * (self.W0 / (2 * np.pi))
+        S2 = np.pi * R2**2 * (self.W0 / (2 * np.pi))
 
         return abs(S1 - S2)
-    # -*- coding: utf-8 -*-
-    from numpy import pi, sin, arcsin, angle
 
-
-    def comp_surface_active(self):
+    # Inlined from Methods.Slot.SlotM14.comp_surface_active
+    def comp_surface_active(self, lam: Lamination | Notch | None = None) -> float:
         """Compute the Slot inner active surface (by analytical computation)
 
         Parameters
         ----------
         self : SlotM14
             A SlotM14 object
+        lam : Lamination or Notch, optional
+            Lamination (or notch) holding the slot (default: the parent)
 
         Returns
         -------
@@ -232,35 +305,34 @@
 
         """
 
-        point_dict = self._comp_point_coordinate()
+        point_dict = self._comp_point_coordinate(lam=lam)
         ZM1 = point_dict["ZM1"]
         ZM2 = point_dict["ZM2"]
 
         R1 = abs(ZM1)
         R2 = abs(ZM2)
 
-        S1 = pi * R1**2 * (self.W1 / (2 * pi))
-        S2 = pi * R2**2 * (self.W1 / (2 * pi))
+        S1 = np.pi * R1**2 * (self.W1 / (2 * np.pi))
+        S2 = np.pi * R2**2 * (self.W1 / (2 * np.pi))
 
         # Arc (Zm1,0,Zm2)
-        alpha = -2 * angle(ZM2)
-        Sarc1 = (R2**2.0) / 2.0 * (alpha - sin(alpha))
+        alpha = -2 * np.angle(ZM2)
+        Sarc1 = (R2**2.0) / 2.0 * (alpha - np.sin(alpha))
 
         # Arc (ZM1, Zc, ZM2)
-        alpha = 2 * float(arcsin(-ZM2.imag / self.Rtopm))
-        Sarc2 = (self.Rtopm**2.0) / 2.0 * (alpha - sin(alpha))
+        alpha = 2 * float(np.arcsin(-ZM2.imag / self.Rtopm))
+        Sarc2 = (self.Rtopm**2.0) / 2.0 * (alpha - np.sin(alpha))
 
         return abs(S1 - S2) - Sarc1 + Sarc2
-    # -*- coding: utf-8 -*-
 
-    from numpy import linspace, zeros
-
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.Segment import Segment
-    from ....Classes.SurfLine import SurfLine
-
-
-    def get_surface_active(self, alpha=0, delta=0):
+    # Inlined from Methods.Slot.SlotM14.get_surface_active
+    def get_surface_active(
+        self,
+        alpha: float = 0,
+        delta: complex = 0,
+        lam: Lamination | Notch | None = None,
+        lam_label: str | None = None,
+    ) -> Surface:
         """Return the full active surface
 
         Parameters
@@ -271,6 +343,11 @@
             float number for rotation (Default value = 0) [rad]
         delta : complex
             complex number for translation (Default value = 0)
+        lam : Lamination or Notch, optional
+            Lamination (or notch) holding the slot (default: the parent)
+        lam_label : str, optional
+            Label of the lamination (default: lam.get_label(), which reads
+            the machine holding the lamination)
 
         Returns
         -------
@@ -279,10 +356,10 @@
         """
 
         # get the name of the lamination
-        st = self.get_name_lam()
-        Rbo = self.get_Rbo()
+        st = self.get_name_lam(lam=lam, lam_label=lam_label)
+        Rbo = self.get_Rbo(lam=lam)
 
-        point_dict = self._comp_point_coordinate()
+        point_dict = self._comp_point_coordinate(lam=lam)
         ZM1 = point_dict["ZM1"]
         ZM2 = point_dict["ZM2"]
         ZM3 = point_dict["ZM3"]
@@ -290,30 +367,42 @@
         Z1 = point_dict["Z1"]
         Z4 = point_dict["Z4"]
 
-        curve_list = list()
+        curve_list: list[Line] = []
         # Case Z2-Z1 overlapping with ZM1-ZM2
         if self.H0 != 0 and self.H0 < self.H1 and self.W0 == self.W1:
-            curve_list.append(Segment(ZM1, Z1))
-            curve_list.append(Segment(Z1, ZM2))
+            curve_list.append(Segment(begin=ZM1, end=Z1))
+            curve_list.append(Segment(begin=Z1, end=ZM2))
         else:
-            curve_list.append(Segment(ZM1, ZM2))
+            curve_list.append(Segment(begin=ZM1, end=ZM2))
 
-        if self.is_outwards():
-            curve_list.append(Arc1(ZM2, ZM3, self.Rtopm, is_trigo_direction=True))
+        if self.is_outwards(lam=lam):
+            curve_list.append(
+                Arc1(begin=ZM2, end=ZM3, radius=self.Rtopm, is_trigo_direction=True)
+            )
         else:
-            curve_list.append(Arc1(ZM2, ZM3, self.Rtopm, is_trigo_direction=True))
+            curve_list.append(
+                Arc1(begin=ZM2, end=ZM3, radius=self.Rtopm, is_trigo_direction=True)
+            )
 
         # Case Z3-Z4 overlapping with ZM3-ZM4
         if self.H0 != 0 and self.H0 < self.H1 and self.W0 == self.W1:
-            curve_list.append(Segment(ZM3, Z4))
-            curve_list.append(Segment(Z4, ZM4))
+            curve_list.append(Segment(begin=ZM3, end=Z4))
+            curve_list.append(Segment(begin=Z4, end=ZM4))
         else:
-            curve_list.append(Segment(ZM3, ZM4))
+            curve_list.append(Segment(begin=ZM3, end=ZM4))
 
-        if self.is_outwards():
-            curve_list.append(Arc1(ZM4, ZM1, -Rbo - self.H0, is_trigo_direction=False))
+        if self.is_outwards(lam=lam):
+            curve_list.append(
+                Arc1(
+                    begin=ZM4, end=ZM1, radius=-Rbo - self.H0, is_trigo_direction=False
+                )
+            )
         else:
-            curve_list.append(Arc1(ZM4, ZM1, -Rbo + self.H0, is_trigo_direction=False))
+            curve_list.append(
+                Arc1(
+                    begin=ZM4, end=ZM1, radius=-Rbo + self.H0, is_trigo_direction=False
+                )
+            )
 
         Zmid = (abs(ZM1) + abs(ZM3)) / 2  # ref. point on x-axis with respective radius
 
@@ -326,13 +415,17 @@
         surface.translate(delta)
 
         return surface
-    def is_airgap_active(self):
+
+    # Inlined from Methods.Slot.SlotM14.is_airgap_active
+    def is_airgap_active(self, lam: Lamination | Notch | None = None) -> bool:
         """Return True if a part or the full active surface is in the airgap
 
         Parameters
         ----------
         self : SlotM14
             A SlotM14 object
+        lam : Lamination or Notch, optional
+            Lamination (or notch) holding the slot (default: the parent)
 
         Returns
         -------
@@ -340,11 +433,10 @@
             True if a part or the full active surface is in the airgap
         """
 
-        return self.comp_height_active() > self.H0
-    from numpy import pi
+        return self.comp_height_active(lam=lam) > self.H0
 
-
-    def is_full_pitch_active(self):
+    # Inlined from Methods.Slot.SlotM14.is_full_pitch_active
+    def is_full_pitch_active(self) -> bool:
         """Returns True if the active surface angular width
         matches the slot pitch (like SlotM17 or SlotM18)
         (used to set Boundary conditions in FEMM airgap)
@@ -360,46 +452,23 @@
             True if the active surface angular width matches the slot pitch
         """
 
-        return self.W1 == 2 * pi / self.Zs
-    import matplotlib.pyplot as plt
-    from numpy import pi, exp
+        return self.W1 == 2 * np.pi / self.Zs
 
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.LamSlot import LamSlot
-    from ....Classes.Segment import Segment
-    from ....definitions import config_dict
-    from ....Functions.Plot import (
-        ARROW_COLOR,
-        ARROW_WIDTH,
-        MAIN_LINE_COLOR,
-        MAIN_LINE_STYLE,
-        MAIN_LINE_WIDTH,
-        P_FONT_SIZE,
-        SC_FONT_SIZE,
-        SC_LINE_COLOR,
-        SC_LINE_STYLE,
-        SC_LINE_WIDTH,
-        TEXT_BOX,
-        plot_quote,
-    )
-    from ....Methods import ParentMissingError
-
-    MAGNET_COLOR = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
-
-
+    # Inlined from Methods.Slot.SlotM14.plot_schematics
     def plot_schematics(
         self,
-        is_default=False,
-        is_return_default=False,
-        is_add_point_label=False,
-        is_add_schematics=True,
-        is_add_main_line=True,
+        is_default: bool = False,
+        is_return_default: bool = False,
+        is_add_point_label: bool = False,
+        is_add_schematics: bool = True,
+        is_add_main_line: bool = True,
         type_add_active=True,
-        save_path=None,
-        is_show_fig=True,
-        fig=None,
-        ax=None,
-    ):
+        save_path: str | None = None,
+        is_show_fig: bool = True,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        lam: Lamination | None = None,
+    ) -> tuple[Figure, Axes] | Lamination:
         """Plot the schematics of the slot
 
         Parameters
@@ -426,6 +495,8 @@
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
+        lam : Lamination
+            Lamination of the slot (default: the parent of the slot)
 
         Returns
         -------
@@ -438,11 +509,12 @@
             Default lamination used for the schematics
 
         """
+        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:
             slot = type(self)(
-                Zs=4, W0=pi / 8, H0=0.02, H1=0.02, W1=pi / 8 * 0.75, Rtopm=0.06
+                Zs=4, W0=np.pi / 8, H0=0.02, H1=0.02, W1=np.pi / 8 * 0.75, Rtopm=0.06
             )
             lam = LamSlot(
                 Rint=0.1, Rext=0.135, is_internal=True, is_stator=False, slot=slot
@@ -461,21 +533,21 @@
                     is_show_fig=is_show_fig,
                     fig=fig,
                     ax=ax,
+                    lam=lam,
                 )
         else:
             # Getting the main plot
-            if self.parent is None:
+            if lam is None:
                 raise ParentMissingError("Error: The slot is not inside a Lamination")
-            lam = self.parent
             fig, ax = lam.plot(
-                alpha=pi / self.Zs, is_show_fig=False, fig=fig, ax=ax
+                alpha=np.pi / self.Zs, is_show_fig=False, fig=fig, ax=ax
             )  # center slot on Ox axis
-            point_dict = self._comp_point_coordinate()
-            if self.is_outwards():
+            point_dict = self._comp_point_coordinate(lam=lam)
+            if self.is_outwards(lam=lam):
                 sign = +1
             else:
                 sign = -1
-            Rbo = self.get_Rbo()
+            Rbo = self.get_Rbo(lam=lam)
 
             # Adding point label
             if is_add_point_label:
@@ -493,8 +565,8 @@
                 # W0
                 R = Rbo + sign * self.H0 * 1.1
                 line = Arc1(
-                    begin=R * exp(-1j * self.W0 / 2),
-                    end=R * exp(1j * self.W0 / 2),
+                    begin=R * np.exp(-1j * self.W0 / 2),
+                    end=R * np.exp(1j * self.W0 / 2),
                     radius=R,
                     is_trigo_direction=True,
                 )
@@ -509,10 +581,10 @@
                     fontsize=SC_FONT_SIZE,
                 )
                 # W1
-                R = self.get_Rbo() + sign * (self.H0 - self.H1 * 1.5)
+                R = self.get_Rbo(lam=lam) + sign * (self.H0 - self.H1 * 1.5)
                 line = Arc1(
-                    begin=R * exp(-1j * self.W1 / 2),
-                    end=R * exp(1j * self.W1 / 2),
+                    begin=R * np.exp(-1j * self.W1 / 2),
+                    end=R * np.exp(1j * self.W1 / 2),
                     radius=R,
                     is_trigo_direction=True,
                 )
@@ -526,7 +598,7 @@
                     fontsize=SC_FONT_SIZE,
                 )
                 # H0
-                line = Segment(point_dict["Z1"], point_dict["Z2"])
+                line = Segment(begin=point_dict["Z1"], end=point_dict["Z2"])
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -538,7 +610,7 @@
                     fontsize=SC_FONT_SIZE,
                 )
                 # H1
-                line = Segment(point_dict["ZM3"], point_dict["ZM4"])
+                line = Segment(begin=point_dict["ZM3"], end=point_dict["ZM4"])
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -550,7 +622,7 @@
                     fontsize=SC_FONT_SIZE,
                 )
                 # Rtopm
-                line = Segment(point_dict["Zc"], point_dict["ZM0"])
+                line = Segment(begin=point_dict["Zc"], end=point_dict["ZM0"])
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -565,7 +637,7 @@
 
             if is_add_main_line:
                 # Ox axis
-                line = Segment(0, lam.Rext * 1.5)
+                line = Segment(begin=0, end=lam.Rext * 1.5)
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -574,7 +646,7 @@
                     linewidth=MAIN_LINE_WIDTH,
                 )
                 # Z1 Line
-                line = Segment(0, Rbo * 2 * exp(-1j * self.W0 / 2))
+                line = Segment(begin=0, end=Rbo * 2 * np.exp(-1j * self.W0 / 2))
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -583,7 +655,7 @@
                     linewidth=MAIN_LINE_WIDTH,
                 )
                 # Z2 Line
-                line = Segment(0, Rbo * 2 * exp(1j * self.W0 / 2))
+                line = Segment(begin=0, end=Rbo * 2 * np.exp(1j * self.W0 / 2))
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -592,7 +664,7 @@
                     linewidth=MAIN_LINE_WIDTH,
                 )
                 # ZM1 Line
-                line = Segment(0, Rbo * 2 * exp(-1j * self.W1 / 2))
+                line = Segment(begin=0, end=Rbo * 2 * np.exp(-1j * self.W1 / 2))
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -601,7 +673,7 @@
                     linewidth=MAIN_LINE_WIDTH,
                 )
                 # ZM2 Line
-                line = Segment(0, Rbo * 2 * exp(1j * self.W1 / 2))
+                line = Segment(begin=0, end=Rbo * 2 * np.exp(1j * self.W1 / 2))
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -613,7 +685,7 @@
                 line = Arc1(
                     begin=point_dict["Z1"],
                     end=point_dict["Z4"],
-                    radius=self.get_Rbo(),
+                    radius=self.get_Rbo(lam=lam),
                     is_trigo_direction=True,
                 )
                 line.plot(
@@ -624,7 +696,7 @@
                     linewidth=MAIN_LINE_WIDTH,
                 )
                 # Magnet Arc
-                line = Segment(point_dict["Zc"], point_dict["ZM2"])
+                line = Segment(begin=point_dict["Zc"], end=point_dict["ZM2"])
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -632,7 +704,7 @@
                     linestyle=MAIN_LINE_STYLE,
                     linewidth=MAIN_LINE_WIDTH,
                 )
-                line = Segment(point_dict["Zc"], point_dict["ZM3"])
+                line = Segment(begin=point_dict["Zc"], end=point_dict["ZM3"])
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -642,15 +714,26 @@
                 )
 
             if type_add_active == 1:
-                self.plot_active(fig=fig, ax=ax, is_show_fig=False)
+                self.plot_active(
+                    fig=fig,
+                    ax=ax,
+                    is_show_fig=False,
+                    lam=lam,
+                    lam_label=None if lam is None else lam.get_label(is_add_id=False),
+                )
             elif type_add_active == 2:
                 self.plot_active(
-                    fig=fig, ax=ax, is_show_fig=False, enforced_default_color=MAGNET_COLOR
+                    fig=fig,
+                    ax=ax,
+                    is_show_fig=False,
+                    enforced_default_color=self.MAGNET_COLOR,
+                    lam=lam,
+                    lam_label=None if lam is None else lam.get_label(is_add_id=False),
                 )
 
             # Zooming and cleaning
             W = point_dict["Z4"].imag * 1.2
-            Rint, Rext = self.comp_radius()
+            Rint, Rext = self.comp_radius(lam=lam)
 
             ax.axis("equal")
             ax.set_xlim(Rint, Rext)

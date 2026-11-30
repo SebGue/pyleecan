@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to PBoreSinePole.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -50,9 +48,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ......GUI.Dialog.DMachineSetup.DBore.WBoreOut.WBoreOut import WBoreOut
-from ......GUI.Tools.FloatEdit import FloatEdit
-from pyleecan.GUI.Resources import pyleecan_rc
+from pyleecan.gui.dialog.d_machine_setup.d_bore.w_bore_out.w_bore_out import WBoreOut
+from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_PBoreSinePole(object):

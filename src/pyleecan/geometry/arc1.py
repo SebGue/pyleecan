@@ -1,8 +1,56 @@
-    # -*- coding: utf-8 -*-
-    from ....Methods.Geometry.Arc1 import *
+# Experimental pydantic model generated from Generator/ClassesRef/Geometry/Arc1.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import ClassVar
+
+import numpy as np
+
+from pyleecan._core.errors import (
+    AngleRotationArc1Error,
+    NbPointArc1DError,
+    PointArc1Error,
+    PointTranslateArc1Error,
+    RadiusArc1Error,
+)
+from pyleecan._core.pyleecan_model import Complex
+from pyleecan.geometry.arc import Arc
 
 
-    def check(self):
+class Arc1(Arc):
+    """An arc between two points (defined by a radius)
+
+    Attributes
+    ----------
+    begin : complex
+        begin point of the arc
+        Default: 0
+    end : complex
+        end point of the arc
+        Default: 0
+    radius : float
+        Radius of the arc (can be + or -)
+        Default: 0
+    is_trigo_direction : bool
+        Rotation direction of the arc
+        Default: True
+    """
+
+    begin: Complex = 0
+    """begin point of the arc"""
+    end: Complex = 0
+    """end point of the arc"""
+    radius: float = 0
+    """Radius of the arc (can be + or -)"""
+    is_trigo_direction: bool = True
+    """Rotation direction of the arc"""
+
+    _package: ClassVar[str] = "Geometry"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Geometry.Arc1.check
+    def check(self) -> None:
         """assert that the arc is correct (begin != end; radius !=0)
 
         Parameters
@@ -32,11 +80,9 @@
             )
         if self.radius == 0:
             raise RadiusArc1Error("An Arc1 can't have a null radius")
-    # -*- coding: utf-8 -*-
-    from numpy import pi
 
-
-    def comp_length(self):
+    # Inlined from Methods.Geometry.Arc1.comp_length
+    def comp_length(self) -> float:
         """Compute the length of the arc
 
         Parameters
@@ -59,11 +105,10 @@
 
         # 2*pi*R is the length of the total circle
         # The arc is an alpha / 2pi portion of the cercle
-        return float(2 * pi * R * (alpha / (2 * pi)))
-    # -*- coding: utf-8 -*-
+        return float(2 * np.pi * R * (alpha / (2 * np.pi)))
 
-
-    def comp_radius(self):
+    # Inlined from Methods.Geometry.Arc1.comp_radius
+    def comp_radius(self) -> float:
         """Compute the Radius of the Arc1 (for unification with other arc objects)
 
         Parameters
@@ -80,15 +125,9 @@
         self.check()
 
         return abs(self.radius)  # Radius of the arc
-    # -*- coding: utf-8 -*-
 
-    from numpy import angle as np_angle, exp, linspace
-
-    from ....Methods.Machine import ARC_NPOINT_D
-    from ....Methods.Geometry.Arc1 import NbPointArc1DError
-
-
-    def discretize(self, nb_point=ARC_NPOINT_D):
+    # Inlined from Methods.Geometry.Arc1.discretize
+    def discretize(self, nb_point=Arc.ARC_NPOINT_D) -> list:
         """Return the discretize version of the Arc.
         Begin and end are always returned
 
@@ -123,27 +162,24 @@
         zc = self.get_center()
 
         # Geometric transformation : center is the origin, angle(begin) = 0
-        Zstart = (z1 - zc) * exp(-1j * np_angle(z1 - zc))
-        Zend = (z2 - zc) * exp(-1j * np_angle(z1 - zc))
+        Zstart = (z1 - zc) * np.exp(-1j * np.angle(z1 - zc))
+        Zend = (z2 - zc) * np.exp(-1j * np.angle(z1 - zc))
 
         # Generation of the point by rotation
         if self.is_trigo_direction:
             sign = 1
         else:
             sign = -1
-        t = linspace(0, self.get_angle(), nb_point + 2)
-        list_point = Zstart * exp(1j * t)
+        t = np.linspace(0, self.get_angle(), nb_point + 2)
+        list_point = Zstart * np.exp(1j * t)
 
         # Geometric transformation : return to the main axis
-        list_point = list_point * exp(1j * np_angle(z1 - zc)) + zc
+        list_point = list_point * np.exp(1j * np.angle(z1 - zc)) + zc
 
         return list_point
-    # -*- coding: utf-8 -*-
 
-    from numpy import pi, exp, angle
-
-
-    def get_angle(self, is_deg=False):
+    # Inlined from Methods.Geometry.Arc1.get_angle
+    def get_angle(self, is_deg: bool = False) -> float:
         """Return the angle of the arc
 
         Parameters
@@ -160,31 +196,30 @@
         """
         # Go to center ref with begin on the X > 0 axis
         Zc = self.get_center()
-        Z2 = (self.end - Zc) * exp(-1j * angle(self.begin - Zc))
+        Z2 = (self.end - Zc) * np.exp(-1j * np.angle(self.begin - Zc))
 
         if Z2.imag > 0 and self.is_trigo_direction:
-            alpha = angle(Z2)
+            alpha = np.angle(Z2)
         elif Z2.imag > 0 and not self.is_trigo_direction:
-            alpha = -(2 * pi - angle(Z2))
+            alpha = -(2 * np.pi - np.angle(Z2))
         elif Z2.imag < 0 and self.is_trigo_direction:
-            alpha = 2 * pi - abs(angle(Z2))
+            alpha = 2 * np.pi - abs(np.angle(Z2))
         elif Z2.imag < 0 and not self.is_trigo_direction:
-            alpha = angle(Z2)
+            alpha = np.angle(Z2)
         elif Z2.imag == 0 and self.is_trigo_direction:
-            alpha = abs(angle(Z2))
+            alpha = abs(np.angle(Z2))
         elif Z2.imag == 0 and not self.is_trigo_direction:
-            alpha = -abs(angle(Z2))
+            alpha = -abs(np.angle(Z2))
         else:
             alpha = 0
 
         if is_deg:
-            return alpha * 180 / pi
+            return alpha * 180 / np.pi
         else:
             return alpha
-    # -*- coding: utf-8 -*-
 
-
-    def get_begin(self):
+    # Inlined from Methods.Geometry.Arc1.get_begin
+    def get_begin(self) -> complex:
         """Return the begin point of the arc
 
         Parameters
@@ -199,11 +234,9 @@
         """
 
         return self.begin
-    # -*- coding: utf-8 -*-
-    from numpy import abs as np_abs, angle as np_angle, exp, sqrt
 
-
-    def get_center(self):
+    # Inlined from Methods.Geometry.Arc1.get_center
+    def get_center(self) -> complex:
         """Return the center of the arc
 
         Parameters
@@ -223,29 +256,28 @@
         z1 = self.begin
         z2 = self.end
         R = self.radius
-        D12 = np_abs(z2 - z1)  # length of segment [begin,end]
+        D12 = np.abs(z2 - z1)  # length of segment [begin,end]
 
         # Centre at the middle of begin and end (distance(Z1, Z2) = diameter )
-        if np_abs(D12 - np_abs(2 * R)) < 1e-6:
+        if np.abs(D12 - np.abs(2 * R)) < 1e-6:
             Zc = (z2 + z1) / 2.0
         else:
             # In the coordinate system begin on center and end on X > 0 axis
             if R > 0:  # Center is above the segment
-                Zc = D12 / 2 + 1j * sqrt(R**2 - (D12 / 2) ** 2)
+                Zc = D12 / 2 + 1j * np.sqrt(R**2 - (D12 / 2) ** 2)
             else:
-                Zc = D12 / 2 - 1j * sqrt(R**2 - (D12 / 2) ** 2)
+                Zc = D12 / 2 - 1j * np.sqrt(R**2 - (D12 / 2) ** 2)
             # Go back to the original coordinate system
-            Zc = Zc * exp(1j * np_angle(z2 - z1)) + z1
+            Zc = Zc * np.exp(1j * np.angle(z2 - z1)) + z1
 
         # Return (0,0) if the point is too close from 0
-        if np_abs(Zc) < 1e-6:
+        if np.abs(Zc) < 1e-6:
             Zc = 0
 
         return Zc
-    # -*- coding: utf-8 -*-
 
-
-    def get_end(self):
+    # Inlined from Methods.Geometry.Arc1.get_end
+    def get_end(self) -> complex:
         """Return the end point of the arc
 
         Parameters
@@ -260,12 +292,9 @@
         """
 
         return self.end
-    # -*- coding: utf-8 -*-
 
-    from numpy import abs as np_abs, angle as np_angle, exp
-
-
-    def get_middle(self):
+    # Inlined from Methods.Geometry.Arc1.get_middle
+    def get_middle(self) -> complex:
         """Return the point at the middle of the arc
 
         Parameters
@@ -285,21 +314,23 @@
         zc = self.get_center()
 
         # Geometric transformation : center is the origine, angle(begin) = 0
-        Zstart = (z1 - zc) * exp(-1j * np_angle(z1 - zc))
+        Zstart = (z1 - zc) * np.exp(-1j * np.angle(z1 - zc))
 
         # Generation of the point by rotation
         alpha = self.get_angle()
-        Zmid = Zstart * exp(1j * alpha / 2)
+        Zmid = Zstart * np.exp(1j * alpha / 2)
 
         # Geometric transformation : return to the main axis
-        Zmid = Zmid * exp(1j * np_angle(z1 - zc)) + zc
+        Zmid = Zmid * np.exp(1j * np.angle(z1 - zc)) + zc
 
         # Return (0,0) if the point is too close from 0
-        if np_abs(Zmid) < 1e-6:
+        if np.abs(Zmid) < 1e-6:
             Zmid = 0
 
         return Zmid
-    def reverse(self):
+
+    # Inlined from Methods.Geometry.Arc1.reverse
+    def reverse(self) -> None:
         """Reverse the begin and end point of the Line
 
         Parameters
@@ -316,12 +347,9 @@
         self.begin = end
         self.radius = -self.radius
         self.is_trigo_direction = not self.is_trigo_direction
-    # -*- coding: utf-8 -*-
-    from numpy import exp
-    from ....Methods.Geometry.Arc1 import AngleRotationArc1Error
 
-
-    def rotate(self, angle):
+    # Inlined from Methods.Geometry.Arc1.rotate
+    def rotate(self, angle: float) -> None:
         """Rotation of the Arc1 of <angle> rad with 0 as the center
 
         Parameters
@@ -343,9 +371,11 @@
         self.check()
 
         # Modification from the rotation  of the object
-        self.begin = self.begin * exp(1j * angle)
-        self.end = self.end * exp(1j * angle)
-    def scale(self, scale_factor):
+        self.begin = self.begin * np.exp(1j * angle)
+        self.end = self.end * np.exp(1j * angle)
+
+    # Inlined from Methods.Geometry.Arc1.scale
+    def scale(self, scale_factor: float) -> None:
         """Scale the coordinates of the begin/end
 
         Parameters
@@ -363,10 +393,9 @@
         self.begin = self.begin * scale_factor
         self.end = self.end * scale_factor
         self.radius = self.radius * scale_factor
-    from numpy import pi
 
-
-    def split_half(self, is_begin=True):
+    # Inlined from Methods.Geometry.Arc1.split_half
+    def split_half(self, is_begin: bool = True) -> None:
         """Cut the line in half (modify the object)
 
         Parameters
@@ -391,12 +420,9 @@
         # Correct center if needed
         if abs(Zc - self.get_center()) > 1e-6:
             self.radius = -1 * self.radius
-    from numpy import exp, angle, abs as np_abs
 
-    DELTA = 1e-9  # To remove computing noise
-
-
-    def split_point(self, Z1, is_begin=True):
+    # Inlined from Methods.Geometry.Arc1.split_point
+    def split_point(self, Z1: complex, is_begin: bool = True) -> None:
         """Cut the Arc according to a point on the arc
 
         Parameters
@@ -415,7 +441,7 @@
         # Check if the point is on the circle
         Zc = self.get_center()
         R = self.comp_radius()
-        if abs(np_abs(Z1 - Zc) - R) > 1e-6:
+        if abs(np.abs(Z1 - Zc) - R) > 1e-6:
             raise Exception("Point is not on the line")
 
         # Check that the center is the same
@@ -427,10 +453,9 @@
         # Correct center if needed
         if abs(Zc - self.get_center()) > 1e-6:
             self.radius = -1 * self.radius
-    from ....Methods.Geometry.Arc1 import PointTranslateArc1Error
 
-
-    def translate(self, Zt):
+    # Inlined from Methods.Geometry.Arc1.translate
+    def translate(self, Zt: complex) -> None:
         """Translate the Arc1 object
 
         Parameters

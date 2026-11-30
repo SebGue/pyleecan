@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to DXF_Hole.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -58,9 +56,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ...GUI.Tools.FloatEdit import FloatEdit
-from ...GUI.Tools.WPathSelector.WPathSelector import WPathSelector
-from pyleecan.GUI.Resources import pyleecan_rc
+from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.tools.w_path_selector.w_path_selector import WPathSelector
+from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_DXF_Hole(object):

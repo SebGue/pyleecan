@@ -1,12 +1,22 @@
-from numpy import sin, arcsin
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+import numpy as np
+
+if TYPE_CHECKING:
+    from pyleecan.converter.rule_complex import RuleComplex
+    from pyleecan.machine.machine import Machine
 
 
-def other_to_P(self, machine, other_dict, other_unit_dict):
+def other_to_P(
+    rule: RuleComplex, machine: Machine, other_dict: dict, other_unit_dict: dict
+) -> Machine:
     """Converts motor-cad inset_parallel slot into pyleecan slotM15
     Parameters
     ----------
-    self : ConvertMC
-        A ConvertMC object
+    rule : RuleComplex
+        The complex conversion rule
     machine : Machine
         A pyleecan machine
     other_dict : dict
@@ -21,36 +31,48 @@ def other_to_P(self, machine, other_dict, other_unit_dict):
     """
     Rbo = machine.rotor.get_Rbo()
 
-    self.unit_type = "ED"
+    rule.unit_type = "ED"
     other_path_list = ["[Dimensions]", "Magnet_Arc_[ED]"]
-    W1 = self.get_other(other_dict, other_path_list, other_unit_dict)
+    W1 = rule.get_other(other_dict, other_path_list, other_unit_dict)
 
     # In Pyleecan W1[m] and W0[rad]
     # In MC W1 = W0 [ED]
 
     # Set W1
-    slot_width = (Rbo) * sin(W1 / 2)
-    machine.rotor.slot.W1 = 2 * slot_width
+    slot_width = (Rbo) * np.sin(W1 / 2)
+    from typing import cast
+
+    from pyleecan.slot.slot_m15 import SlotM15
+
+    # Typing only: the rule also converts slots of other classes having
+    # the same fields (the SlotM12 rule on a SlotM15)
+    slot = cast(SlotM15, machine.rotor.slot)
+    slot.W1 = 2 * slot_width
 
     # Set Rtopm
-    machine.rotor.slot.Rtopm = Rbo
+    slot.Rtopm = Rbo
 
-    point_dict = machine.rotor.slot._comp_point_coordinate()
+    point_dict = slot._comp_point_coordinate(lam=machine.rotor)
     ZM4 = point_dict["ZM4"]
 
     # set W0
-    machine.rotor.slot.W0 = 2 * arcsin((machine.rotor.slot.W1 / 2) / abs(ZM4))
+    slot.W0 = 2 * np.arcsin((slot.W1 / 2) / abs(ZM4))
 
     return machine
 
 
-def P_to_other(self, machine, other_dict, other_unit_dict=None):
+def P_to_other(
+    rule: RuleComplex,
+    machine: Machine,
+    other_dict: dict,
+    other_unit_dict: dict | None = None,
+) -> dict:
     """conversion obj machine into dict
 
     Parameters
     ----------
-    self : ConvertMC
-        A ConvertMC object
+    rule : RuleComplex
+        The complex conversion rule
     machine : Machine
         A pyleecan machine
     other_dict : dict

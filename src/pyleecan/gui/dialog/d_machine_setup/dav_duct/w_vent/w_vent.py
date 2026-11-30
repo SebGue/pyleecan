@@ -1,24 +1,13 @@
-# -*- coding: utf-8 -*-
-
-
 from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QApplication, QWidget
 
-from ......Functions.GUI.log_error import log_error
-from ......GUI.Dialog.DMachineSetup.DAVDuct.PVentCirc.PVentCirc import (
-    PVentCirc,
-)
-from ......GUI.Dialog.DMachineSetup.DAVDuct.PVentPolar.PVentPolar import (
-    PVentPolar,
-)
-from ......GUI.Dialog.DMachineSetup.DAVDuct.PVentTrap.PVentTrap import (
-    PVentTrap,
-)
-from ......GUI.Dialog.DMachineSetup.DAVDuct.PVentUD.PVentUD import (
-    PVentUD,
-)
-from ......GUI.Dialog.DMachineSetup.DAVDuct.WVent.Gen_WVent import Gen_WVent
+from pyleecan.gui.tools.log_error import log_error
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import PVentCirc
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.p_vent_polar import PVentPolar
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.p_vent_trap import PVentTrap
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud.p_vent_ud import PVentUD
+from pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent.gen_w_vent import Gen_WVent
 
 # List to convert index of combobox to slot type
 PAGE_INDEX = [PVentCirc, PVentTrap, PVentPolar, PVentUD]
@@ -63,7 +52,8 @@ class WVent(Gen_WVent, QWidget):
 
         self.c_vent_type.setCurrentIndex(INIT_INDEX.index(type(lam.axial_vent[index])))
         # Regenerate the pages with the new values
-        self.w_vent.setParent(None)
+        self.w_vent.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_vent.deleteLater()
         self.w_vent = PAGE_INDEX[self.c_vent_type.currentIndex()](
             lam=lam, vent=lam.axial_vent[index]
         )
@@ -107,7 +97,8 @@ class WVent(Gen_WVent, QWidget):
 
             self.set_Alpha0()  # Take unit into account
             # Update the GUI
-            self.w_vent.setParent(None)
+            self.w_vent.hide()  # Deleted by Qt (no garbage collection crash)
+            self.w_vent.deleteLater()
             self.w_vent = PAGE_INDEX[c_index](
                 lam=self.obj, vent=self.obj.axial_vent[self.index]
             )

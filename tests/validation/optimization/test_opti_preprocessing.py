@@ -9,16 +9,16 @@ In Proceedings of the third international Conference on Genetic Algorithms (Mend
 # Imports
 from os.path import join
 import pytest
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.OptiDesignVarInterval import OptiDesignVarInterval
-from pyleecan.Classes.OptiObjective import OptiObjective
-from pyleecan.Classes.OptiProblem import OptiProblem
-from pyleecan.Classes.OptiGenAlgNsga2Deap import OptiGenAlgNsga2Deap
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
+from pyleecan.optimization.opti_objective import OptiObjective
+from pyleecan.optimization.opti_problem import OptiProblem
+from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
 from itertools import repeat
 
 import random
 
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
@@ -28,7 +28,7 @@ from pyleecan.definitions import DATA_DIR
 def test_opti_preprocessing():
     # Defining reference Output
     # Definition of the enforced output of the electrical module
-    SCIM_001 = load(join(DATA_DIR, "Machine", "Railway_Traction.json"))
+    SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
 
     # Definition of the simulation
     simu = Simu1(name="test_opti_preprocessing", machine=SCIM_001)

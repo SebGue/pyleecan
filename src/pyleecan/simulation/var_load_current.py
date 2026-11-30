@@ -1,7 +1,33 @@
-    from ....Classes.ParamExplorerSet import ParamExplorerSet
+# Experimental pydantic model generated from Generator/ClassesRef/Simulation/VarLoadCurrent.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+from pyleecan._core.functions import SourceFunction
+from pyleecan._core.parents import ancestor_with, container_or_parent
+from pyleecan.simulation.input_voltage import InputVoltage
+from pyleecan.simulation.param_explorer_set import ParamExplorerSet
+from pyleecan.simulation.simulation import Simulation
+from pyleecan.simulation.var_load import VarLoad
+
+if TYPE_CHECKING:
+    from pyleecan.simulation.simulation import Simulation
 
 
-    def generate_simulation_list(self, ref_simu=None):
+class VarLoadCurrent(VarLoad):
+    """Generate a multisimulation with InputCurrent at variable operating point
+
+    Attributes
+    ----------
+    """
+
+    _package: ClassVar[str] = "Simulation"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Simulation.VarLoadCurrent.generate_simulation_list
+    def generate_simulation_list(self, ref_simu: Simulation) -> dict:
         """Generate all the simulation for the multi-simulation
 
         Parameters
@@ -18,7 +44,7 @@
         """
 
         # Get InputCurrent list
-        list_input = self.get_input_list()
+        list_input = self.get_input_list(simu=ref_simu)
 
         multisim_dict = {
             "paramexplorer_list": [],  # Setter's values
@@ -33,8 +59,10 @@
                 name="InputCurrent",
                 symbol="In",
                 unit="-",
-                setter="simu.input",
-                getter="simu.input",
+                setter=SourceFunction(
+                    "lambda simu, val: setattr(eval('simu'), 'input', val)"
+                ),
+                getter=SourceFunction("lambda simu: getattr(eval('simu'), 'input')"),
                 value=list_input,
             )
         )
@@ -50,14 +78,11 @@
             multisim_dict["simulation_list"].append(new_simu)
 
         return multisim_dict
-    from numpy import isnan
-    from ....Classes.Simulation import Simulation
-    from ....Functions.Simulation.VarSimu.get_elec_datakeeper_dict import (
-        get_elec_datakeeper_dict,
-    )
 
-
-    def get_elec_datakeeper(self, symbol_list, is_multi=False):
+    # Inlined from Methods.Simulation.VarLoadCurrent.get_elec_datakeeper
+    def get_elec_datakeeper(
+        self, symbol_list: list, is_multi: bool = False, simu: Simulation | None = None
+    ) -> list:
         """
         Generate DataKeepers to store by default results from electric module
         Parameters
@@ -68,30 +93,24 @@
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
             True for multi-simulation of multi-simulation
+        simu : Simulation, optional
+            Simulation of the object (default: the parent, or its parent for a
+            multi-simulation of multi-simulation)
         Returns
         -------
         dk_list: list
             list of DataKeeper
         """
 
-        dk_dict = get_elec_datakeeper_dict()
+        # The simulation: the parent, or the grandparent (VarSimu in a VarSimu)
+        simu = ancestor_with(self, "machine", simu, "simu")
+        dk_dict = self.get_elec_datakeeper_dict()
         dk_list = []
 
         if not is_multi:
             quantity_list = ["Id", "Iq"]
             # Add "I0, Phi0" for Async machine
-            if (
-                self.parent is not None
-                and isinstance(self.parent, Simulation)
-                and not self.parent.machine.is_synchronous()
-            ):
-                quantity_list.extend(["I0", "Phi0"])
-            elif (
-                self.parent is not None
-                and self.parent.parent is not None
-                and isinstance(self.parent.parent, Simulation)
-                and not self.parent.parent.machine.is_synchronous()
-            ):
+            if isinstance(simu, Simulation) and not simu.machine.is_synchronous():
                 quantity_list.extend(["I0", "Phi0"])
             # Add torque if provided in the OP_matrix
             if self.OP_matrix is not None and self.OP_matrix.has_Tem():
@@ -104,17 +123,23 @@
                     dk_list.append(dk_dict[key])
 
         return dk_list
-    from ....Classes.InputVoltage import InputVoltage
-    from ....Classes.Simulation import Simulation
-    from ....Classes.OPdq import OPdq
 
+    # Inlined from Methods.Simulation.VarLoadCurrent.get_input_list
+    def get_input_list(self, simu: Simulation | None = None):
+        """Return a list of InputCurrent to set the Operating point
 
-    def get_input_list(self):
-        """Return a list of InputCurrent to set the Operating point"""
+        Parameters
+        ----------
+        self : VarLoadCurrent
+            A VarLoadCurrent object
+        simu : Simulation, optional
+            Simulation holding the object (default: the parent)
+        """
+        simu = container_or_parent(self, simu, "simu")
 
         # Check that the object has the correct type
-        assert isinstance(self.parent, Simulation)
-        ref_simu = self.parent
+        assert isinstance(simu, Simulation)
+        ref_simu = simu
         assert isinstance(ref_simu.input, InputVoltage)
 
         OP_list = self.OP_matrix.get_OP_list()

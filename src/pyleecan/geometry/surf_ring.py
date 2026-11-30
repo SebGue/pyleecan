@@ -1,5 +1,45 @@
-    # -*- coding: utf-8 -*-
-    def check(self):
+# Experimental pydantic model generated from Generator/ClassesRef/Geometry/SurfRing.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import numpy as np
+from pydantic import Field
+
+from pyleecan.geometry.surface import Surface
+from pyleecan.utils.init_fig import init_fig
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+    from matplotlib.patches import Polygon
+
+
+class SurfRing(Surface):
+    """SurfRing is a surface between two closed surfaces (lamination surfaces for instance)
+
+    Attributes
+    ----------
+    out_surf : Surface or None
+        Outter surface
+        Default: Surface()
+    in_surf : Surface or None
+        Inner surface
+        Default: Surface()
+    """
+
+    out_surf: Surface = Field(default_factory=lambda: Surface())
+    """Outter surface"""
+    in_surf: Surface = Field(default_factory=lambda: Surface())
+    """Inner surface"""
+
+    _package: ClassVar[str] = "Geometry"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Geometry.SurfRing.check
+    def check(self) -> None:
         """assert the Surface is correct
 
         Parameters
@@ -13,8 +53,9 @@
         """
         self.out_surf.check()
         self.in_surf.check()
-    # -*- coding: utf-8 -*-
-    def comp_length(self):
+
+    # Inlined from Methods.Geometry.SurfRing.comp_length
+    def comp_length(self) -> float:
         """Compute the length of the SurfRing object (length of both surfaces)
 
         Parameters
@@ -30,10 +71,9 @@
 
         """
         return self.out_surf.comp_length() + self.in_surf.comp_length()
-    from numpy import array, sum
 
-
-    def comp_point_ref(self, is_set=False):
+    # Inlined from Methods.Geometry.SurfRing.comp_point_ref
+    def comp_point_ref(self, is_set: bool = False) -> complex:
         """Compute the point ref of the Surface
 
         Parameters
@@ -49,7 +89,7 @@
             the reference point of the surface
         """
 
-        point_list = list()
+        point_list = []
         out_lines = self.out_surf.get_lines()
         in_lines = self.in_surf.get_lines()
         # Compute the ref point as the barycenter of half the lines
@@ -57,15 +97,14 @@
             point_list.append(line.get_middle())
         for line in in_lines[: len(in_lines) / 2]:
             point_list.append(line.get_middle())
-        point_ref = sum(array(point_list)) / len(point_list)
+        point_ref = np.sum(np.array(point_list)) / len(point_list)
 
         if is_set:
             self.point_ref = point_ref
         return point_ref
-    # -*- coding: utf-8 -*-
 
-
-    def comp_surface(self):
+    # Inlined from Methods.Geometry.SurfRing.comp_surface
+    def comp_surface(self) -> float:
         """Compute the SurfRing surface
 
         Parameters
@@ -86,8 +125,9 @@
         assert Sout > Sin
 
         return Sout - Sin
-    # -*-- coding: utf-8 -*
-    def discretize(self, Npoint=-1):
+
+    # Inlined from Methods.Geometry.SurfRing.discretize
+    def discretize(self, Npoint: int = -1) -> list:
         """Returns the discretize version of the SurfRing
 
         Parameters
@@ -109,8 +149,9 @@
         point_list = self.out_surf.discretize(Npoint=Npoint)
         point_list.extend(self.in_surf.discretize(Npoint=Npoint))
         return point_list
-    # -*- coding: utf-8 -*-
-    def get_lines(self):
+
+    # Inlined from Methods.Geometry.SurfRing.get_lines
+    def get_lines(self) -> list:
         """The list returned contains all the Line of the SurRing
 
         Parameters
@@ -125,22 +166,19 @@
             list of lines delimiting the surface
 
         """
-        line_list = list()
+        line_list = []
         line_list.extend(self.out_surf.get_lines())
         line_list.extend(self.in_surf.get_lines())
         return line_list
-    # -*- coding: utf-8 -*-
-    from ....definitions import config_dict
 
-    PATCH_EDGE = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE"]
-    PATCH_COLOR = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR"]
-    PATCH_COLOR_ALPHA = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR_ALPHA"]
-    PATCH_EDGE_ALPHA = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE_ALPHA"]
-
-
+    # Inlined from Methods.Geometry.SurfRing.get_patches
     def get_patches(
-        self, color=PATCH_COLOR, edgecolor=None, is_edge_only=False, linestyle=None
-    ):
+        self,
+        color=None,
+        edgecolor: str | None = None,
+        is_edge_only: bool = False,
+        linestyle: str | None = None,
+    ) -> list[Polygon]:
         """Returns the PolarArc Patch to be display in matplotlib
 
         Parameters
@@ -163,7 +201,10 @@
 
         """
         patch_list = self.out_surf.get_patches(
-            color=color, edgecolor=edgecolor, is_edge_only=is_edge_only, linestyle=linestyle
+            color=color,
+            edgecolor=edgecolor,
+            is_edge_only=is_edge_only,
+            linestyle=linestyle,
         )
         # No color for inner surface
         patch_list.extend(
@@ -172,12 +213,17 @@
             )
         )
         return patch_list
-    from numpy import real, imag
 
-    from ....Functions.init_fig import init_fig
+    get_patches.__defaults__ = (
+        get_patches.__defaults__[:0]
+        + (Surface.PATCH_COLOR,)
+        + get_patches.__defaults__[1:]
+    )
 
-
-    def plot_lines(self, fig=None, ax=None):
+    # Inlined from Methods.Geometry.SurfRing.plot_lines
+    def plot_lines(
+        self, fig: Figure | None = None, ax: Axes | None = None
+    ) -> tuple[Figure, Axes]:
         """Plot the SurfRing-Contour in a matplotlib fig
         (For plotting unclosed contour, for Polygon use plot method from Surface object)
 
@@ -206,20 +252,20 @@
         for idx in range(len(points) - 1):
             z1 = points[idx]
             z2 = points[idx + 1]
-            x1 = real(z1)
-            y1 = imag(z1)
-            x2 = real(z2)
-            y2 = imag(z2)
+            x1 = np.real(z1)
+            y1 = np.imag(z1)
+            x2 = np.real(z2)
+            y2 = np.imag(z2)
             ax.plot([x1, x2], [y1, y2], "k")
 
         points = self.in_surf.discretize(10)
         for idx in range(len(points) - 1):
             z1 = points[idx]
             z2 = points[idx + 1]
-            x1 = real(z1)
-            y1 = imag(z1)
-            x2 = real(z2)
-            y2 = imag(z2)
+            x1 = np.real(z1)
+            y1 = np.imag(z1)
+            x2 = np.real(z2)
+            y2 = np.imag(z2)
             ax.plot([x1, x2], [y1, y2], "k")
 
         # Axis Setup
@@ -227,12 +273,9 @@
 
         fig.show()
         return fig, ax
-    # -*- coding: utf-8 -*-
 
-    from numpy import exp
-
-
-    def rotate(self, angle):
+    # Inlined from Methods.Geometry.SurfRing.rotate
+    def rotate(self, angle: float) -> None:
         """Rotate the surface
 
         Parameters
@@ -255,11 +298,10 @@
         self.out_surf.rotate(angle)
         self.in_surf.rotate(angle)
         if self.point_ref is not None:
-            self.point_ref = self.point_ref * exp(1j * angle)
-    # -*- coding: utf-8 -*-
+            self.point_ref = self.point_ref * np.exp(1j * angle)
 
-
-    def translate(self, Zt):
+    # Inlined from Methods.Geometry.SurfRing.translate
+    def translate(self, Zt: complex) -> None:
         """Translate the surface
 
         Parameters

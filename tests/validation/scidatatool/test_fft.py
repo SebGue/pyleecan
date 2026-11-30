@@ -4,12 +4,12 @@ from numpy import delete, exp, insert, pi, real, take, zeros
 from numpy.fft import fftn, fftshift, ifftn, ifftshift, irfftn, rfftn
 from numpy.testing import assert_array_almost_equal
 
-from pyleecan.Classes.Data1D import Data1D
-from pyleecan.Classes.DataFreq import DataFreq
-from pyleecan.Classes.DataLinspace import DataLinspace
-from pyleecan.Classes.DataTime import DataTime
-from pyleecan.Classes.Norm_indices import Norm_indices
-from pyleecan.Classes.VectorField import VectorField
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_freq import DataFreq
+from pyleecan.scidatatool.data_linspace import DataLinspace
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.norm_indices import NormIndices as Norm_indices
+from pyleecan.scidatatool.vector_field import VectorField
 
 
 @pytest.mark.scidatatool

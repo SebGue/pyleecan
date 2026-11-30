@@ -1,37 +1,33 @@
-# -*- coding: utf-8 -*-
-
-from ....Classes.HoleM50 import HoleM50
-from ....Classes.LamHole import LamHole
-from ....Classes.LamSlot import LamSlot
-from ....Classes.LamSlotMag import LamSlotMag
-from ....Classes.LamSlotWind import LamSlotWind
-from ....Classes.LamSquirrelCage import LamSquirrelCage
-from ....Classes.LamSquirrelCageMag import LamSquirrelCageMag
-from ....Classes.MachineDFIM import MachineDFIM
-from ....Classes.MachineIPMSM import MachineIPMSM
-from ....Classes.MachineLSPM import MachineLSPM
-from ....Classes.MachineSCIM import MachineSCIM
-from ....Classes.MachineSIPMSM import MachineSIPMSM
-from ....Classes.MachineSRM import MachineSRM
-from ....Classes.MachineSyRM import MachineSyRM
-from ....Classes.MachineWRSM import MachineWRSM
-from ....Classes.SlotM10 import SlotM10
-from ....Classes.Winding import Winding
-from ....Classes.WindingSC import WindingSC
-from ....GUI.Dialog.DMachineSetup.SBar.SBar import SBar
-from ....GUI.Dialog.DMachineSetup.SLamShape.SLamShape import SLamShape
-from ....GUI.Dialog.DMachineSetup.SMachineDimension.SMachineDimension import (
-    SMachineDimension,
-)
-from ....GUI.Dialog.DMachineSetup.SMachineType.SMachineType import SMachineType
-from ....GUI.Dialog.DMachineSetup.SMHoleMag.SMHoleMag import SMHoleMag
-from ....GUI.Dialog.DMachineSetup.SMSlot.SMSlot import SMSlot
-from ....GUI.Dialog.DMachineSetup.SSkew.SSkew import SSkew
-from ....GUI.Dialog.DMachineSetup.SWindCond.SWindCond import SWindCond
-from ....GUI.Dialog.DMachineSetup.SWinding.SWinding import SWinding
-from ....GUI.Dialog.DMachineSetup.SWPole.SWPole import SWPole
-from ....GUI.Dialog.DMachineSetup.SWSlot.SWSlot import SWSlot
-from ....GUI.Resources import pixmap_dict
+from pyleecan.slot.hole_m50 import HoleM50
+from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
+from pyleecan.machine.lam_squirrel_cage_mag import LamSquirrelCageMag
+from pyleecan.machine.machine_dfim import MachineDFIM
+from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.machine_lspm import MachineLSPM
+from pyleecan.machine.machine_scim import MachineSCIM
+from pyleecan.machine.machine_sipmsm import MachineSIPMSM
+from pyleecan.machine.machine_srm import MachineSRM
+from pyleecan.machine.machine_syrm import MachineSyRM
+from pyleecan.machine.machine_wrsm import MachineWRSM
+from pyleecan.slot.slot_m10 import SlotM10
+from pyleecan.machine.winding import Winding
+from pyleecan.machine.winding_sc import WindingSC
+from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar
+from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
+from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import SMachineDimension
+from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import SMachineType
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.sm_slot import SMSlot
+from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
+from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.sw_pole import SWPole
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
+from pyleecan.gui.resources import pixmap_dict
 
 # Steps needed to setup a LamSlotWind
 LSW_step = [SWSlot, SLamShape, SWinding, SWindCond]

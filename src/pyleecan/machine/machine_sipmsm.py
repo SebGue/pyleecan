@@ -1,11 +1,47 @@
-    # -*- coding: utf-8 -*-
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/MachineSIPMSM.csv
+"""Generated experimental pydantic model; do not edit by hand."""
 
-    from ....Classes.LamSlotM import LamSlotM
-    from ....Classes.LamSlotWind import LamSlotWind
-    from ....Methods.Machine import MachineCheckError
+from __future__ import annotations
+
+from typing import ClassVar
+
+from pydantic import Field
+
+from pyleecan._core.errors import (
+    M2C_MagnetTooLarge,
+    M2C_PError,
+    M2C_WrongRotor,
+    M2C_WrongStator,
+)
+from pyleecan.machine.lam_slot_m import LamSlotM
+from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.lamination import Lamination
+from pyleecan.machine.machine_sync import MachineSync
 
 
-    def check(self):
+class MachineSIPMSM(MachineSync):
+    """Inset and Surface Permanent Magnet Synchronous Machine
+
+    Attributes
+    ----------
+    rotor : LamSlotM or None
+        Machine's Rotor
+        Default: LamSlotM()
+    stator : Lamination or None
+        Machine's Stator
+        Default: Lamination()
+    """
+
+    rotor: LamSlotM = Field(default_factory=lambda: LamSlotM())
+    """Machine's Rotor"""
+    stator: Lamination = Field(default_factory=lambda: Lamination())
+    """Machine's Stator"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.MachineSIPMSM.check
+    def check(self) -> None:
         """Check that the Machine object is correct
 
         Parameters
@@ -32,12 +68,14 @@
         super(type(self), self).check()
 
         if not isinstance(self.rotor, LamSlotM):
-            raise M2C_WrongRotor("The Rotor of a Machine_Type_2 must be a " "LamSlotM")
+            raise M2C_WrongRotor("The Rotor of a Machine_Type_2 must be a LamSlotM")
         if not isinstance(self.stator, LamSlotWind):
-            raise M2C_WrongStator("The Stator of a Machine_Type_2 must be a " "LamSlotWind")
+            raise M2C_WrongStator(
+                "The Stator of a Machine_Type_2 must be a LamSlotWind"
+            )
 
         if self.rotor.get_pole_pair_number() != self.stator.get_pole_pair_number():
-            raise M2C_PError("The stator and the rotor must have the same value " "for p")
+            raise M2C_PError("The stator and the rotor must have the same value for p")
 
         if self.rotor.is_internal and (
             self.rotor.w_slot.comp_radius_mid_active(self.rotor.Rext)
@@ -46,71 +84,7 @@
         ):
             raise M2C_MagnetTooLarge("The airgap is too small for the magnet")
 
-
-    class M2C_WrongRotor(MachineCheckError):
-        """
-
-        Parameters
-        ----------
-
-        Returns
-        -------
-
-        Raises
-        ------
-        Magnet
-
-
-        """
-
-        pass
-
-
-    class M2C_WrongStator(MachineCheckError):
-        """
-
-        Parameters
-        ----------
-
-        Returns
-        -------
-
-        Raises
-        ------
-        with
-            Winding
-
-        """
-
-        pass
-
-
-    class M2C_PError(MachineCheckError):
-        """
-
-        Parameters
-        ----------
-
-        Returns
-        -------
-
-        Raises
-        ------
-        values
-
-
-        """
-
-        pass
-
-
-    class M2C_MagnetTooLarge(MachineCheckError):
-        """ """
-
-        pass
-    # -*- coding: utf-8 -*-
-
-
+    # Inlined from Methods.Machine.MachineSIPMSM.get_machine_type
     def get_machine_type(self):
         """Return a string with the may information about the machine architecture
 

@@ -4,16 +4,16 @@ from os.path import join
 import pytest
 from numpy.testing import assert_array_almost_equal
 
-from pyleecan.Classes.ImportMeshMat import ImportMeshMat
-from pyleecan.Classes.MeshVTK import MeshVTK
-from Tests import TEST_DATA_DIR
+from pyleecan.import_data.import_mesh_mat import ImportMeshMat
+from pyleecan.mesh.mesh_vtk import MeshVTK
+from tests._test_paths import TEST_DATA_DIR
 
 
 @pytest.mark.MeshSol
 def test_convert_MeshVTK():
     """test convert method of MeshVTK with some vtu file"""
     mesh = MeshVTK(
-        path=join(TEST_DATA_DIR, "StructElmer"), name="case_t0001", format="vtu"
+        path=join(TEST_DATA_DIR, "struct_elmer"), name="case_t0001", format="vtu"
     )
 
     meshmat = mesh.convert(meshtype="MeshMat", scale=1)

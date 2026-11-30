@@ -23,11 +23,11 @@ except Exception as e:
 from matplotlib.colors import ListedColormap
 from numpy import load as np_load
 
-from ..default_config_dict import default_config_dict
-from ..loggers import GUI_LOG_NAME
+from pyleecan.default_config_dict import default_config_dict
+from pyleecan.loggers import GUI_LOG_NAME
 
 
-def save_config_dict(config_dict):
+def save_config_dict(config_dict: dict) -> None:
     """update the config file with config_dict values
 
     Parameters
@@ -76,7 +76,7 @@ REPLACE_ATTEMPTS = 20
 REPLACE_DELAY = 0.05  # [s] between two attempts to replace the config file
 
 
-def init_user_dir():
+def init_user_dir() -> None:
     """Initialize the USER DIR with the default files"""
     # dynamic import to avoid loop
     module = __import__(
@@ -99,28 +99,28 @@ def init_user_dir():
     # Data initialization
     mach_path = join(USER_DIR, "Machine")
     if not isdir(mach_path):
-        shutil.copytree(join(MAIN_DIR, "Data", "Machine"), mach_path)
+        shutil.copytree(join(MAIN_DIR, "data", "machine"), mach_path)
         logger.debug("Initialization USER_DIR Machines in %s", mach_path)
 
     mat_path = join(USER_DIR, "Material")
     if not isdir(mat_path):
-        shutil.copytree(join(MAIN_DIR, "Data", "Material"), mat_path)
+        shutil.copytree(join(MAIN_DIR, "data", "material"), mat_path)
         logger.debug("Initialization USER_DIR Materials in %s", mat_path)
 
     plot_path = join(USER_DIR, "Plot")
     if not isdir(plot_path):
-        shutil.copytree(join(MAIN_DIR, "Data", "Plot"), plot_path)
+        shutil.copytree(join(MAIN_DIR, "data", "plot"), plot_path)
         logger.debug("Initialization USER_DIR Plot in %s", plot_path)
 
     gui_path = join(USER_DIR, "GUI")
     if not isdir(gui_path):
-        shutil.copytree(join(MAIN_DIR, "Data", "GUI"), gui_path)
+        shutil.copytree(join(MAIN_DIR, "data", "gui"), gui_path)
         logger.debug("Initialization USER_DIR GUI in %s", gui_path)
     # Create default config dict
     init_config_dict()
 
 
-def update_user_dir():
+def update_user_dir() -> None:
     """Initialize the USER DIR with the default files"""
     # dynamic import to avoid loop
     module = __import__(
@@ -139,29 +139,29 @@ def update_user_dir():
     mach_path = join(USER_DIR, "Machine")
     if isdir(mach_path):
         shutil.rmtree(mach_path)
-    shutil.copytree(join(MAIN_DIR, "Data", "Machine"), mach_path)
+    shutil.copytree(join(MAIN_DIR, "data", "machine"), mach_path)
     logger.debug("Updating USER_DIR Machines in %s", mach_path)
 
     mat_path = join(USER_DIR, "Material")
     if isdir(mat_path):
         shutil.rmtree(mat_path)
-    shutil.copytree(join(MAIN_DIR, "Data", "Material"), mat_path)
+    shutil.copytree(join(MAIN_DIR, "data", "material"), mat_path)
     logger.debug("Updating USER_DIR Materials in %s", mat_path)
 
     plot_path = join(USER_DIR, "Plot")
     if isdir(plot_path):
         shutil.rmtree(plot_path)
-    shutil.copytree(join(MAIN_DIR, "Data", "Plot"), plot_path)
+    shutil.copytree(join(MAIN_DIR, "data", "plot"), plot_path)
     logger.debug("Updating USER_DIR Plot in %s", plot_path)
 
     gui_path = join(USER_DIR, "GUI")
     if isdir(gui_path):
         shutil.rmtree(gui_path)
-    shutil.copytree(join(MAIN_DIR, "Data", "GUI"), gui_path)
+    shutil.copytree(join(MAIN_DIR, "data", "gui"), gui_path)
     logger.debug("Updating USER_DIR GUI in %s", gui_path)
 
 
-def init_config_dict():
+def init_config_dict() -> None:
     """Create the default config dict and save it in USER_DIR"""
     # dynamic import to avoid loop
     module = __import__(
@@ -195,7 +195,7 @@ def init_config_dict():
     logger.debug("Init config_dict at : %s (version=%s)", CONF_PATH, version)
 
 
-def get_config_dict():
+def get_config_dict() -> dict:
     """Return the config dict (update with default to make sure all parameter exist)
 
     Returns

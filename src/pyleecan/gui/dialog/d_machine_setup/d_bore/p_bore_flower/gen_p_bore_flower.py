@@ -1,35 +1,33 @@
-# -*- coding: utf-8 -*-
-"""File generated according to PBoreFlower/gen_list.json
-WARNING! All changes made in this file will be lost!
+"""Limits and help texts of the widgets of gen_list.json.
+
+Edited by hand, until the widgets read ClassInfo (Phase 2 Step 6).
 """
-from pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreFlower.Ui_PBoreFlower import (
-    Ui_PBoreFlower,
-)
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.ui_p_bore_flower import Ui_PBoreFlower
 
 
 class Gen_PBoreFlower(Ui_PBoreFlower):
     def setupUi(self, PBoreFlower):
-        """Abstract class to update the widget according to the csv doc"""
+        """Set the widget limits and help texts (class information)"""
         Ui_PBoreFlower.setupUi(self, PBoreFlower)
         # Setup of in_N
-        txt = self.tr("""Number of flower arc""")
+        txt = self.tr('Number of flower arc')
         self.in_N.setWhatsThis(txt)
         self.in_N.setToolTip(txt)
 
         # Setup of si_N
         self.si_N.setMinimum(0)
         self.si_N.setMaximum(999999)
-        txt = self.tr("""Number of flower arc""")
+        txt = self.tr('Number of flower arc')
         self.si_N.setWhatsThis(txt)
         self.si_N.setToolTip(txt)
 
         # Setup of in_Rarc
-        txt = self.tr("""Radius of the flower arc""")
+        txt = self.tr('Radius of the flower arc')
         self.in_Rarc.setWhatsThis(txt)
         self.in_Rarc.setToolTip(txt)
 
         # Setup of lf_Rarc
         self.lf_Rarc.validator().setBottom(0)
-        txt = self.tr("""Radius of the flower arc""")
+        txt = self.tr('Radius of the flower arc')
         self.lf_Rarc.setWhatsThis(txt)
         self.lf_Rarc.setToolTip(txt)

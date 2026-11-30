@@ -4,16 +4,16 @@ import pytest
 from os.path import join
 from multiprocessing import cpu_count
 
-from pyleecan.Classes.ForceMT import ForceMT
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.InputCurrent import InputCurrent
+from pyleecan.force.force_mt import ForceMT
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.input_current import InputCurrent
 
-from pyleecan.Functions.load import load
-from pyleecan.Functions.Plot import dict_2D
+from pyleecan._core.io.load import load
+from pyleecan.utils.plot import dict_2D
 from pyleecan.definitions import DATA_DIR
-from Tests import save_validation_path as save_path
+from tests._test_paths import save_validation_path as save_path
 
 DELTA = 1e-6
 
@@ -38,7 +38,7 @@ def test_Benchmark_AGSF_Rag():
     """
 
     # Load machine
-    Benchmark = load(join(DATA_DIR, "Machine", "Benchmark.json"))
+    Benchmark = load(join(DATA_DIR, "machine", "Benchmark.json"))
 
     # Prepare simulation
     simu = Simu1(name="AC_IPMSM_plot", machine=Benchmark)

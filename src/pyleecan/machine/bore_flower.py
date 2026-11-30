@@ -1,4 +1,63 @@
-    def comp_periodicity_spatial(self):
+# Experimental pydantic model generated from Generator/ClassesRef/Machine/BoreFlower.csv
+"""Generated experimental pydantic model; do not edit by hand."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, ClassVar
+
+import matplotlib.pyplot as plt
+import numpy as np
+from pydantic import Field
+
+from pyleecan._core.errors import ParentMissingError
+from pyleecan._core.parents import container_or_parent
+from pyleecan.definitions import config_dict
+from pyleecan.geometry.arc1 import Arc1
+from pyleecan.geometry.segment import Segment
+from pyleecan.machine.bore import Bore
+from pyleecan.machine.lamination import Lamination
+from pyleecan.utils.geometry import comp_flower_arc
+from pyleecan.utils.plot import (
+    ARROW_COLOR,
+    ARROW_WIDTH,
+    MAIN_LINE_COLOR,
+    MAIN_LINE_STYLE,
+    MAIN_LINE_WIDTH,
+    SC_FONT_SIZE,
+)
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    from pyleecan.machine.lamination import Lamination
+
+
+class BoreFlower(Bore):
+    """Class for Bore flower shape
+
+    Attributes
+    ----------
+    N : int
+        Number of flower arc
+        Default: 8; Minimum: 0
+    Rarc : float
+        Radius of the flower arc
+        Unit: m; Default: 0.01; Minimum: 0
+    """
+
+    MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
+
+    N: int = Field(default=8, ge=0)
+    """Number of flower arc"""
+    Rarc: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """Radius of the flower arc"""
+
+    _package: ClassVar[str] = "Machine"
+    """Name of the package of the legacy class module"""
+
+    # Inlined from Methods.Machine.BoreFlower.comp_periodicity_spatial
+    def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the Bore
 
         Parameters
@@ -15,13 +74,11 @@
         """
 
         return self.N, False
-    from ....Functions.Geometry.comp_flower_arc import comp_flower_arc
-    from ....Classes.Arc1 import Arc1
-    from ....Methods import ParentMissingError
-    from numpy import pi, exp
 
-
-    def get_bore_line(self, prop_dict=None):
+    # Inlined from Methods.Machine.BoreFlower.get_bore_line
+    def get_bore_line(
+        self, prop_dict: dict | None = None, lam: Lamination | None = None
+    ) -> list:
         """Return the bore line description
 
         Parameters
@@ -30,67 +87,51 @@
             A BoreFlower object
         prop_dict : dict
             Property dictionary to apply on the lines
+        lam : Lamination, optional
+            Lamination holding the bore (default: the parent)
 
         Returns
         -------
         bore_list : list
             List of bore lines
         """
+        lam = container_or_parent(self, lam, "lam")
 
-        if self.parent is not None:
-            if self.is_yoke():
-                R = self.parent.get_Ryoke()
+        if lam is not None:
+            if self.is_yoke(lam=lam):
+                R = lam.get_Ryoke()
             else:
-                R = self.parent.get_Rbo()
+                R = lam.get_Rbo()
         else:
-            raise ParentMissingError("Error: The Bore object is not inside a Lamination")
+            raise ParentMissingError(
+                "Error: The Bore object is not inside a Lamination"
+            )
 
         # Compute the shape
-        (alpha_lim, zL, zR) = comp_flower_arc(2 * pi / self.N, self.Rarc, R)
+        (alpha_lim, zL, zR) = comp_flower_arc(2 * np.pi / self.N, self.Rarc, R)
 
         # Create the lines
-        bore_list = list()
+        bore_list = []
         for ii in range(self.N):
-            rot = exp(1j * (2 * pi / self.N * (ii - 1) + self.alpha))
-            arc = Arc1(begin=zR * rot, end=zL * rot, radius=self.Rarc, prop_dict=prop_dict)
+            rot = np.exp(1j * (2 * np.pi / self.N * (ii - 1) + self.alpha))
+            arc = Arc1(
+                begin=zR * rot, end=zL * rot, radius=self.Rarc, prop_dict=prop_dict
+            )
             bore_list.append(arc)
         return bore_list
-    import matplotlib.pyplot as plt
-    from numpy import pi, exp, angle
 
-    from ....Classes.Arc1 import Arc1
-    from ....Classes.Lamination import Lamination
-    from ....Classes.Segment import Segment
-    from ....definitions import config_dict
-    from ....Functions.Plot import (
-        ARROW_COLOR,
-        ARROW_WIDTH,
-        MAIN_LINE_COLOR,
-        MAIN_LINE_STYLE,
-        MAIN_LINE_WIDTH,
-        P_FONT_SIZE,
-        SC_FONT_SIZE,
-        SC_LINE_COLOR,
-        SC_LINE_STYLE,
-        SC_LINE_WIDTH,
-        TEXT_BOX,
-        plot_quote,
-    )
-    from ....Methods import ParentMissingError
-
-    MAGNET_COLOR = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
-
-
+    # Inlined from Methods.Machine.BoreFlower.plot_schematics
     def plot_schematics(
         self,
-        is_default=False,
-        is_add_schematics=True,
-        is_add_main_line=True,
-        save_path=None,
-        is_show_fig=True,
-        fig=None,
-        ax=None,
-    ):
+        is_default: bool = False,
+        is_add_schematics: bool = True,
+        is_add_main_line: bool = True,
+        save_path: str | None = None,
+        is_show_fig: bool = True,
+        fig: Figure | None = None,
+        ax: Axes | None = None,
+        lam: Lamination | None = None,
+    ) -> tuple[Figure, Axes]:
         """Plot the schematics of the slot
 
         Parameters
@@ -111,6 +152,8 @@
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
+        lam : Lamination, optional
+            Lamination holding the bore (default: the parent)
 
         Returns
         -------
@@ -119,10 +162,11 @@
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
         """
+        lam = container_or_parent(self, lam, "lam")
 
         # Use some default parameter
         if is_default:
-            bore = type(self)(N=8, Rarc=0.2, alpha=pi / 8)
+            bore = type(self)(N=8, Rarc=0.2, alpha=np.pi / 8)
             lam = Lamination(
                 Rint=0.135, Rext=0.3, is_internal=True, is_stator=False, bore=bore
             )
@@ -134,28 +178,28 @@
                 is_show_fig=is_show_fig,
                 fig=fig,
                 ax=ax,
+                lam=lam,
             )
         else:
             # Getting the main plot
-            if self.parent is None:
+            if lam is None:
                 raise ParentMissingError("Error: The bore is not inside a Lamination")
-            lam = self.parent
             fig, ax = lam.plot(is_show_fig=False, fig=fig, ax=ax)
 
             # Comp point coordinates
-            lines = self.get_bore_line()
+            lines = self.get_bore_line(lam=lam)
             Zc = lines[1].get_center()
             Z1 = lines[1].get_begin()
             Z2 = lines[1].get_end()
             Zm0 = lines[1].get_middle()
             Zm1 = lines[2].get_middle()
-            Rbo = self.parent.get_Rbo()
+            Rbo = lam.get_Rbo()
             H = self.Rarc / 8  # Small distance for label placement
 
             # Adding schematics
             if is_add_schematics:
                 # Rarc
-                line = Segment(Zc, Zm0)
+                line = Segment(begin=Zc, end=Zm0)
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -185,7 +229,7 @@
 
             if is_add_main_line:
                 # Ox axis
-                line = Segment(0, lam.Rext * 1.5)
+                line = Segment(begin=0, end=lam.Rext * 1.5)
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -194,7 +238,7 @@
                     linewidth=MAIN_LINE_WIDTH,
                 )
                 # Rarc
-                line = Segment(Zc, Z1)
+                line = Segment(begin=Zc, end=Z1)
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -202,7 +246,7 @@
                     linestyle=MAIN_LINE_STYLE,
                     linewidth=MAIN_LINE_WIDTH,
                 )
-                line = Segment(Zc, Z2)
+                line = Segment(begin=Zc, end=Z2)
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -211,7 +255,7 @@
                     linewidth=MAIN_LINE_WIDTH,
                 )
                 # Machine center
-                line = Segment(0, Rbo * exp(1j * angle(Z2)))
+                line = Segment(begin=0, end=Rbo * np.exp(1j * np.angle(Z2)))
                 line.plot(
                     fig=fig,
                     ax=ax,
@@ -221,8 +265,8 @@
                 )
                 # Rbo circle arc
                 line = Arc1(
-                    begin=Rbo * exp(-1j * pi / 2),
-                    end=Rbo * exp(1j * pi / 2),
+                    begin=Rbo * np.exp(-1j * np.pi / 2),
+                    end=Rbo * np.exp(1j * np.pi / 2),
                     radius=Rbo,
                     is_trigo_direction=True,
                 )
@@ -234,8 +278,8 @@
                     linewidth=MAIN_LINE_WIDTH,
                 )
                 line = Arc1(
-                    begin=Rbo * exp(1j * pi / 2),
-                    end=Rbo * exp(-1j * pi / 2),
+                    begin=Rbo * np.exp(1j * np.pi / 2),
+                    end=Rbo * np.exp(-1j * np.pi / 2),
                     radius=Rbo,
                     is_trigo_direction=True,
                 )

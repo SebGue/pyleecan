@@ -1,15 +1,12 @@
-# -*- coding: utf-8 -*-
-
-
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QWidget
 
-from .....Functions.GUI.log_error import log_error
-from .....Functions.Plot.set_plot_gui_icon import set_plot_gui_icon
-from .....GUI import gui_option
-from .....GUI.Dialog.DMachineSetup.SBar.Gen_SBar import Gen_SBar
-from .....GUI.Dialog.DMachineSetup.SBar.PCondType21.PCondType21 import PCondType21
-from .....GUI.Dialog.DMachineSetup.SBar.PCondType22.PCondType22 import PCondType22
+from pyleecan.gui.tools.log_error import log_error
+from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.s_bar.gen_s_bar import Gen_SBar
+from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.p_cond_type21 import PCondType21
+from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.p_cond_type22 import PCondType22
 
 # Information to fill the conductor type combobox
 WIDGET_LIST = [PCondType21, PCondType22]
@@ -80,7 +77,7 @@ class SBar(Gen_SBar, QWidget):
         self.w_mat_scr.def_mat = "Copper1"
         self.w_mat_scr.setText("Ring material")
         # self.w_mat_scr.is_hide_button = True
-        self.w_mat_scr.update(self.machine.rotor, "ring_mat", self.material_dict)
+        self.w_mat_scr.update(self.machine.rotor, "ring_mat", self.material_dict, machine=self.machine)
 
         # Initialize the GUI with the current machine value
         self.lf_Hscr.setValue(machine.rotor.Hscr)
@@ -98,7 +95,8 @@ class SBar(Gen_SBar, QWidget):
         if type(conductor) in INIT_INDEX:
             index = INIT_INDEX.index(type(conductor))
             self.g_bar.layout().removeWidget(self.w_bar)
-            self.w_bar.setParent(None)
+            self.w_bar.hide()  # Deleted by Qt (no garbage collection crash)
+            self.w_bar.deleteLater()
             self.w_bar = WIDGET_LIST[index](self.machine, self.material_dict)
             self.g_bar.layout().addWidget(self.w_bar)
             self.c_bar_type.setCurrentIndex(index)
@@ -168,7 +166,8 @@ class SBar(Gen_SBar, QWidget):
         try:
             # Remove the old widget
             self.g_bar.layout().removeWidget(self.w_bar)
-            self.w_bar.setParent(None)
+            self.w_bar.hide()  # Deleted by Qt (no garbage collection crash)
+            self.w_bar.deleteLater()
 
             # Initialize the new widget and conductor
             self.machine.rotor.winding.conductor = INIT_INDEX[index]()

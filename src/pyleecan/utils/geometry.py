@@ -1,8 +1,16 @@
-# -*- coding: utf-8 -*-
-from numpy import sqrt, abs as np_abs
+"""Functions merged from Geometry.inter_line_circle, Geometry.inter_line_line, Geometry.inter_circle_circle, Geometry.circle_from_3_points, Geometry.comp_flower_arc, Geometry.cut_lines_between_angle, Geometry.comp_surface_num (PLAN.md Step 8)."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+import numpy as np
+
+if TYPE_CHECKING:
+    from pyleecan.geometry.line import Line
 
 
-def inter_line_circle(Z1, Z2, R, Zc=0):
+def inter_line_circle(Z1: complex, Z2: complex, R: float, Zc: complex = 0) -> list:
     """INTER_LINE_CIRCLE find the intersection between a circle of center Zc
     and radius r with a line defined by two points
 
@@ -23,7 +31,7 @@ def inter_line_circle(Z1, Z2, R, Zc=0):
         List of the complex coordinates of the intersection
     """
     # Set the coordinate system on the circle center
-    if np_abs(Zc) > 1e-6:
+    if np.abs(Zc) > 1e-6:
         Z1 = Z1 - Zc
         Z2 = Z2 - Zc
     else:
@@ -36,30 +44,29 @@ def inter_line_circle(Z1, Z2, R, Zc=0):
 
     dx = x2 - x1
     dy = y2 - y1
-    dr = sqrt(dx**2 + dy**2)
+    dr = np.sqrt(dx**2 + dy**2)
     D = x1 * y2 - x2 * y1
 
     delta = R**2 * dr**2 - D**2
     if delta < 0:  # 0 point
-        return list()
+        return []
     elif delta == 0:  # 1 point(tangent)
         return [(D * dy - 1j * D * dx) / dr**2 + Zc]
 
     else:  # 2 points
         if dy < 0:
-            xs1 = (D * dy - dx * sqrt(delta)) / dr**2
-            xs2 = (D * dy + dx * sqrt(delta)) / dr**2
+            xs1 = (D * dy - dx * np.sqrt(delta)) / dr**2
+            xs2 = (D * dy + dx * np.sqrt(delta)) / dr**2
         else:
-            xs1 = (D * dy + dx * sqrt(delta)) / dr**2
-            xs2 = (D * dy - dx * sqrt(delta)) / dr**2
-        ys1 = (-D * dx + abs(dy) * sqrt(delta)) / dr**2
-        ys2 = (-D * dx - abs(dy) * sqrt(delta)) / dr**2
+            xs1 = (D * dy + dx * np.sqrt(delta)) / dr**2
+            xs2 = (D * dy - dx * np.sqrt(delta)) / dr**2
+        ys1 = (-D * dx + abs(dy) * np.sqrt(delta)) / dr**2
+        ys2 = (-D * dx - abs(dy) * np.sqrt(delta)) / dr**2
 
         return [xs1 + 1j * ys1 + Zc, xs2 + 1j * ys2 + Zc]
-# -*- coding: utf-8 -*-
 
 
-def inter_line_line(Z1, Z2, Z3, Z4):
+def inter_line_line(Z1: complex, Z2: complex, Z3: complex, Z4: complex) -> list:
     """INTER_LINE_LINE find the intersection between two lines defined by two
     complex
 
@@ -106,7 +113,7 @@ def inter_line_line(Z1, Z2, Z3, Z4):
         return []
 
 
-def find_line_eq(Z1, Z2):
+def find_line_eq(Z1: complex, Z2: complex):
     """Find the line equation (Ax+By=C)
 
     Parameters
@@ -125,16 +132,9 @@ def find_line_eq(Z1, Z2):
     B = Z2.real - Z1.real
     C = Z1.real * Z2.imag - Z2.real * Z1.imag
     return (A, B, -C)
-from numpy import sqrt, exp, angle
-
-# Import for Plot debug
-# import matplotlib.pyplot as plt
-# from ...Functions.Load.import_class import import_class
-# from ...definitions import config_dict
-# PATCH_COLOR_ALPHA = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR_ALPHA"]
 
 
-def inter_circle_circle(Zc1, R1, Zc2, R2):
+def inter_circle_circle(Zc1: complex, R1: float, Zc2: complex, R2: float) -> list:
     """INTER_CIRCLE_CIRCLE find the intersection between two circles
     defined by center and radius
 
@@ -170,45 +170,34 @@ def inter_circle_circle(Zc1, R1, Zc2, R2):
 
     # Set the coordinate system center Zc1, Zc2 on Ox+
     Zc1p = 0
-    Zc2p = (Zc2 - Zc1) * exp(-1j * angle(Zc2 - Zc1))
+    Zc2p = (Zc2 - Zc1) * np.exp(-1j * np.angle(Zc2 - Zc1))
 
     if D > R1 + R2:
         # The two circle are not big enought
         return []
     elif D == (R1 + R2):
         # Only one point between the two circles
-        return [(Zc2p - R2) * exp(1j * angle(Zc2 - Zc1)) + Zc1]
+        return [(Zc2p - R2) * np.exp(1j * np.angle(Zc2 - Zc1)) + Zc1]
     elif R2 > D + R1:
         # Particular cases First circle inside second circle
-        return list()
+        return []
     elif R1 > D + R2:
         # Particular cases Second circle inside first circle
-        return list()
+        return []
     elif R2 == D + R1:
         # Particular cases First circle inside second circle and one intersection
-        return [(-R1) * exp(1j * angle(Zc2 - Zc1)) + Zc1]
+        return [(-R1) * np.exp(1j * np.angle(Zc2 - Zc1)) + Zc1]
     elif R1 == D + R2:
         # Particular cases First circle inside second circle and one intersection
-        return [(Zc2p + R2) * exp(1j * angle(Zc2 - Zc1)) + Zc1]
+        return [(Zc2p + R2) * np.exp(1j * np.angle(Zc2 - Zc1)) + Zc1]
     else:  # D < R1 and D < R2:
         # Intersection between the two circles
         # cf https://mathworld.wolfram.com/Circle-CircleIntersection.html
         x = (D**2 - R2**2 + R1**2) / (2 * D)
-        y = sqrt(R1**2 - x**2)
-        Z1 = (x + 1j * y) * exp(1j * angle(Zc2 - Zc1)) + Zc1
-        Z2 = (x - 1j * y) * exp(1j * angle(Zc2 - Zc1)) + Zc1
+        y = np.sqrt(R1**2 - x**2)
+        Z1 = (x + 1j * y) * np.exp(1j * np.angle(Zc2 - Zc1)) + Zc1
+        Z2 = (x - 1j * y) * np.exp(1j * np.angle(Zc2 - Zc1)) + Zc1
         return [Z1, Z2]
-
-    # In fact two points formula seems to work in all other cases
-    # elif R1 > D:
-    #     # Intersections after Zc2p
-    #     raise Exception("Not implemented yet")
-    # elif R2 > D:
-    #     # Intersections beforz Zc1p
-    #     raise Exception("Not implemented yet")
-    # else:
-    #     raise Exception("Case should not happend")
-from numpy import sqrt
 
 
 def circle_from_3_points(Z1, Z2, Z3):
@@ -271,23 +260,20 @@ def circle_from_3_points(Z1, Z2, Z3):
     # -X1² + X2² - Y1² + Y2² = 2*(X2-X1)*Xc  + A(-X1² + X3² - 2*(X3-X1)*Xc - Y1² + Y3²)
     # -X1² + X2² - Y1² + Y2² + A(X1² -X3² +Y1² -Y3²) = 2*(X2-X1)*Xc - 2*A*(X3-X1)*Xc
     A = (Y2 - Y1) / (Y3 - Y1)
-    Xc = (
-        -(X1**2) + X2**2 - Y1**2 + Y2**2 + A * (X1**2 - X3**2 + Y1**2 - Y3**2)
-    ) / (2 * (X2 - X1) - 2 * A * (X3 - X1))
+    Xc = (-(X1**2) + X2**2 - Y1**2 + Y2**2 + A * (X1**2 - X3**2 + Y1**2 - Y3**2)) / (
+        2 * (X2 - X1) - 2 * A * (X3 - X1)
+    )
 
     # Eq1-Eq3
     Yc = (-(X1**2) + X3**2 - 2 * (X3 - X1) * Xc - Y1**2 + Y3**2) / (2 * (Y3 - Y1))
 
     # Eq1
-    R = sqrt((X1 - Xc) ** 2 + (Y1 - Yc) ** 2)
+    R = np.sqrt((X1 - Xc) ** 2 + (Y1 - Yc) ** 2)
 
     return (R, Xc + 1j * Yc)
-# -*- coding: utf-8 -*-
-
-from numpy import arctan, exp, sqrt, tan
 
 
-def comp_flower_arc(alpha, Rarc, Rext):
+def comp_flower_arc(alpha: float, Rarc: float, Rext: float):
     """Compute the angle and end of a "flower arc".
 
     Parameters
@@ -310,65 +296,29 @@ def comp_flower_arc(alpha, Rarc, Rext):
     """
     # For readibility
     R = Rarc
-    T = tan(alpha / 2)
+    T = np.tan(alpha / 2)
 
     # Computation of the angle of the Arc (analitical solution for
     # equation : tan(alpha_mag/2) = Rsin(alpha)/(Rext-R(1-cos(alpha))
-    alpha_lim1 = -2 * arctan(
-        (R + sqrt(R**2 + 2 * R * Rext * T**2 - Rext**2 * T**2)) / (T * (2 * (R - Rext)))
+    alpha_lim1 = -2 * np.arctan(
+        (R + np.sqrt(R**2 + 2 * R * Rext * T**2 - Rext**2 * T**2))
+        / (T * (2 * (R - Rext)))
     )
-    alpha_lim2 = -2 * arctan(
-        (R - sqrt(R**2 + 2 * R * Rext * T**2 - Rext**2 * T**2)) / (T * (2 * R - Rext))
+    alpha_lim2 = -2 * np.arctan(
+        (R - np.sqrt(R**2 + 2 * R * Rext * T**2 - Rext**2 * T**2))
+        / (T * (2 * R - Rext))
     )
     alpha_lim = min(abs(alpha_lim1), abs(alpha_lim2))
 
-    z_top_left = R * exp(+1j * alpha_lim) + (Rext - R)
-    z_top_right = R * exp(-1j * alpha_lim) + (Rext - R)
+    z_top_left = R * np.exp(+1j * alpha_lim) + (Rext - R)
+    z_top_right = R * np.exp(-1j * alpha_lim) + (Rext - R)
 
     return (alpha_lim, z_top_left, z_top_right)
-# -*- coding: utf-8 -*-
-
-from numpy import array
 
 
-def comp_surface_num(point_list):
-    """Compute the surface of the Polygon defined by the points
-
-    Parameters
-    ----------
-    point_list : list
-        List of complex coordinate of the points
-
-    Returns
-    -------
-    S: float
-        Surface of the closed surface [m**2]
-
-    """
-
-    # We have to be sure that the surface is closed
-    # (ie point_list[0]=point_list[end]) If it's already the case Xi+1 - Xi =0
-    point_list.append(point_list[0])
-
-    point_array = array(point_list)
-
-    # We translate the points so every point have imag >=0
-    min_imag = min(point_array.imag)
-    if min_imag < 0:
-        point_array += abs(min_imag) * 1j
-
-    S_acc = 0
-    for ii in range(point_array.size - 1):
-        Var_X = point_array[ii + 1].real - point_array[ii].real
-        Var_Y = point_array[ii + 1].imag + point_array[ii].imag
-
-        S_acc += Var_Y * Var_X
-
-    return abs(S_acc / 2.0)
-from numpy import exp, angle, pi
-
-
-def cut_lines_between_angles(line_list, begin_angle, end_angle):
+def cut_lines_between_angles(
+    line_list: list[Line], begin_angle: float, end_angle: float
+) -> list[Line]:
     """Cut a list of lines between two angles
     Assume that the lines draw a closed surface centered on O
     Constraint: end_angle - begin_angle < pi (first cut remove half the lines)
@@ -388,19 +338,57 @@ def cut_lines_between_angles(line_list, begin_angle, end_angle):
         Cut lines between the two angles
     """
 
-    first_cut = list()
-    cut_lines = list()
+    first_cut = []
+    cut_lines = []
     # First cut
     for line in line_list:
-        top_split_list, _ = line.split_line(0, exp(1j * begin_angle))
+        top_split_list, _ = line.split_line(0, np.exp(1j * begin_angle))
         first_cut.extend(top_split_list)
     # Second cut
     for line in first_cut:
-        _, bot_split_list = line.split_line(0, exp(1j * end_angle))
+        _, bot_split_list = line.split_line(0, np.exp(1j * end_angle))
         cut_lines.extend(bot_split_list)
 
     # Check that lines are in the correct way
-    if (angle(cut_lines[0].get_begin()) % (2 * pi)) - (begin_angle % (2 * pi)) > 1e-6:
+    if (np.angle(cut_lines[0].get_begin()) % (2 * np.pi)) - (
+        begin_angle % (2 * np.pi)
+    ) > 1e-6:
         cut_lines = cut_lines[::-1]
 
     return cut_lines
+
+
+def comp_surface_num(point_list: list) -> float:
+    """Compute the surface of the Polygon defined by the points
+
+    Parameters
+    ----------
+    point_list : list
+        List of complex coordinate of the points
+
+    Returns
+    -------
+    S: float
+        Surface of the closed surface [m**2]
+
+    """
+
+    # We have to be sure that the surface is closed
+    # (ie point_list[0]=point_list[end]) If it's already the case Xi+1 - Xi =0
+    point_list.append(point_list[0])
+
+    point_array = np.array(point_list)
+
+    # We translate the points so every point have imag >=0
+    min_imag = min(point_array.imag)
+    if min_imag < 0:
+        point_array += abs(min_imag) * 1j
+
+    S_acc = 0
+    for ii in range(point_array.size - 1):
+        Var_X = point_array[ii + 1].real - point_array[ii].real
+        Var_Y = point_array[ii + 1].imag + point_array[ii].imag
+
+        S_acc += Var_Y * Var_X
+
+    return abs(S_acc / 2.0)

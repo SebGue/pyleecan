@@ -5,12 +5,12 @@ import numpy as np
 import pytest
 from numpy.testing import assert_almost_equal
 
-from pyleecan.Classes.EEC_SCIM import EEC_SCIM
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
+from pyleecan.electrical.eec_scim import EEC_SCIM
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from pyleecan.Functions.SciDataTool.Plot.plot_2D import plot_2D
+from pyleecan._core.io.load import load
+from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
 
 is_show_fig = False
 
@@ -20,7 +20,7 @@ def test_EEC_SCIM():
     """Calculate magnetizing flux"""
 
     # Prepare simulation
-    machine = load(join(DATA_DIR, "Machine", "Audi_eTron.json"))
+    machine = load(join(DATA_DIR, "machine", "Audi_eTron.json"))
 
     Rs = machine.stator.comp_resistance_wind()
     Rr = machine.rotor.comp_resistance_wind()

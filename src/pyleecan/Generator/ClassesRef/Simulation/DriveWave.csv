@@ -1,5 +1,0 @@
-Variable name,Unit,Description (EN),Size,Type,Default value,Minimum value,Maximum value,as_dict Type
-wave,,Wave generator,,Import,,,,
-,,,,,,,,
-Package,Inherit,Methods,Constant Name,Constant Value,Class description,,,
-Simulation,Drive,get_wave,VERSION,1,Drive to generate a wave according to an Import object,,,

@@ -1,33 +1,33 @@
 # Multisimulation objects
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.VarParamSweep import VarParamSweep
-from pyleecan.Classes.ParamExplorerSet import ParamExplorerSet
-from pyleecan.Classes.DataKeeper import DataKeeper
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.var_param_sweep import VarParamSweep
+from pyleecan.simulation.param_explorer_set import ParamExplorerSet
+from pyleecan.simulation.data_keeper import DataKeeper
 import numpy as np
 
 ## Reference simulation
-from pyleecan.Classes.Simu1 import Simu1
+from pyleecan.simulation.simu1 import Simu1
 from numpy import pi, ones, zeros, linspace
 from os.path import join
 import matplotlib.pyplot as plt
-from Tests import save_validation_path as save_path
+from tests._test_paths import save_validation_path as save_path
 
-from pyleecan.Classes.Simu1 import Simu1
+from pyleecan.simulation.simu1 import Simu1
 
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.ImportGenVectLin import ImportGenVectLin
-from pyleecan.Classes.ImportGenVectSin import ImportGenVectSin
-from pyleecan.Classes.ImportGenMatrixSin import ImportGenMatrixSin
-from pyleecan.Classes.ImportMatrixVal import ImportMatrixVal
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.ForceMT import ForceMT
-from pyleecan.Classes.EEC_PMSM import EEC_PMSM
-from pyleecan.Classes.DriveWave import DriveWave
-from pyleecan.Classes.Output import Output
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.import_data.import_gen_vect_sin import ImportGenVectSin
+from pyleecan.import_data.import_gen_matrix_sin import ImportGenMatrixSin
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.force.force_mt import ForceMT
+from pyleecan.electrical.eec_pmsm import EEC_PMSM
+from pyleecan.electrical.drive_wave import DriveWave
+from pyleecan.output.output import Output
 
 # Load the machine
 from os.path import join
-from pyleecan.Functions.load import load
+from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 import pytest
@@ -39,7 +39,7 @@ import pytest
 @pytest.mark.VarParam
 @pytest.mark.periodicity
 def test_slot_scale():
-    Toyota_Prius = load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     ref_simu = Simu1(name="test_slot_scale", machine=Toyota_Prius)
 
     # Definition of the enforced output of the electrical module

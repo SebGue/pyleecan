@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import matplotlib.cm as cm
 
 from numpy import sqrt
@@ -6,9 +5,9 @@ from numpy import sqrt
 from PySide6.QtWidgets import QAbstractSpinBox, QSpinBox, QWidget, QLabel
 from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
 
-from ..MPLWidget import MPLWidget
-from ..CheckableComboBox import CheckableComboBox
-from ..FloatEdit import FloatEdit
+from pyleecan.gui.tools.mpl_widget import MPLWidget
+from pyleecan.gui.tools.checkable_combo_box import CheckableComboBox
+from pyleecan.gui.tools.float_edit import FloatEdit
 
 
 ALL_GROUPS = "all"

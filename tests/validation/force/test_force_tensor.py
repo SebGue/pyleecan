@@ -4,18 +4,18 @@ from os.path import join
 import numpy as np
 import pytest
 
-from pyleecan.Classes.Data1D import Data1D
-from pyleecan.Classes.DataTime import DataTime
-from pyleecan.Classes.ForceTensor import ForceTensor
-from pyleecan.Classes.InputCurrent import InputCurrent
-from pyleecan.Classes.MagFEMM import MagFEMM
-from pyleecan.Classes.OPdq import OPdq
-from pyleecan.Classes.Simu1 import Simu1
-from pyleecan.Classes.SolutionVector import SolutionVector
-from pyleecan.Classes.VectorField import VectorField
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.force.force_tensor import ForceTensor
+from pyleecan.simulation.input_current import InputCurrent
+from pyleecan.magnetics.mag_femm import MagFEMM
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.simulation.simu1 import Simu1
+from pyleecan.mesh.solution_vector import SolutionVector
+from pyleecan.scidatatool.vector_field import VectorField
 from pyleecan.definitions import DATA_DIR
-from pyleecan.Functions.load import load
-from Tests import save_plot_path as save_path
+from pyleecan._core.io.load import load
+from tests._test_paths import save_plot_path as save_path
 
 DELTA = 1e-6
 
@@ -30,7 +30,7 @@ def test_Benchmark_Tensor():
     """Validation of the AGSF spectrum calculation for IPMSM machine"""
 
     # Load machine
-    Benchmark = load(join(DATA_DIR, "Machine", "Benchmark.json"))
+    Benchmark = load(join(DATA_DIR, "machine", "Benchmark.json"))
     # Prepare simulation
     simu = Simu1(name="Benchmark_Tensor", machine=Benchmark)
 

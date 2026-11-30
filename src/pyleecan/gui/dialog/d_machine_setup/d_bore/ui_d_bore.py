@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # File generated according to DBore.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
@@ -49,9 +47,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .....GUI.Tools.FloatEdit import FloatEdit
-from .....GUI.Tools.HelpButton import HelpButton
-from pyleecan.GUI.Resources import pyleecan_rc
+from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.tools.help_button import HelpButton
+from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_DBore(object):
