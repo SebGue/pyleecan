@@ -1522,8 +1522,8 @@
 "REPLACE_ATTEMPTS": "from pyleecan.utils.init_environment import REPLACE_ATTEMPTS",
 "REPLACE_DELAY": "from pyleecan.utils.init_environment import REPLACE_DELAY",
 "init_user_dir": "from pyleecan.utils.init_environment import init_user_dir",
-"update_user_dir": "from pyleecan.utils.init_environment import update_user_dir",
-"init_config_dict": "from pyleecan.utils.init_environment import init_config_dict",
+"update_user_dir": "removed, the files of the user are not replaced by the library any more",
+"init_config_dict": "removed, the files of the user are not replaced by the library any more",
 "get_config_dict": "from pyleecan.utils.init_environment import get_config_dict",
 "update_dict": "from pyleecan.utils.init_environment import update_dict"
 },

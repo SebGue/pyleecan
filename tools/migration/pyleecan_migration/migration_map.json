@@ -3487,10 +3487,10 @@
     "to": "pyleecan.utils.init_environment:init_user_dir"
    },
    "update_user_dir": {
-    "to": "pyleecan.utils.init_environment:update_user_dir"
+    "removed": "the files of the user are not replaced by the library any more"
    },
    "init_config_dict": {
-    "to": "pyleecan.utils.init_environment:init_config_dict"
+    "removed": "the files of the user are not replaced by the library any more"
    },
    "get_config_dict": {
     "to": "pyleecan.utils.init_environment:get_config_dict"

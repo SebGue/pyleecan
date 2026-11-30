@@ -29,7 +29,7 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 | 5. Legacy compatibility layer removed | done, except `as_dict` / `from_dict` (Step 8) |
 | 6. Carried over from Phase 1 (type hints, GUI validation) | to do |
 | 7. Tests and configuration | to do |
-| 8. Data, packaging, executables | to do |
+| 8. Data, packaging, executables | in progress (user files done) |
 | 9. Documentation, migration tool, release | to do |
 
 ### Step 0: pydantic backend accepted — done
@@ -176,9 +176,9 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 
 ### Step 8: data, packaging, executables
 
-- [ ] Data: package library and user files separated. **Release blocker**:
-      today a version change deletes the machines and materials saved by the
-      users in their pyleecan folder.
+- [x] Data: package library and user files separated (2026-11-30, backlog). It was a
+      **release blocker**: a version change deleted the machines and materials saved
+      by the users in their pyleecan folder.
 - [ ] Files: one v2 format, `.json` written and read with orjson (decided
       2026-11-29; measures in the backlog):
   - [ ] first, exact round trip of NaN, infinity, complex and arrays (the

@@ -1,5 +1,6 @@
 from logging import getLogger
-from os.path import basename, dirname, join
+from os import listdir
+from os.path import basename, dirname, isdir, join
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
@@ -7,7 +8,7 @@ from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 from pyleecan._core.incomplete import allow_incomplete
 from pyleecan.converter.convert_mc import ConvertMC
 from pyleecan.machine.machine import Machine
-from pyleecan.definitions import config_dict
+from pyleecan.definitions import DATA_DIR, config_dict
 from pyleecan.gui.tools.log_error import log_error
 from pyleecan._core.io.load import load, load_machine_materials
 from pyleecan.gui.dialog.d_machine_setup import mach_index, mach_list
@@ -15,6 +16,7 @@ from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
 from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
 from pyleecan.gui.dialog.d_machine_setup.ui_d_machine_setup import Ui_DMachineSetup
 from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan.utils.init_environment import is_library_file
 
 # Flag for set the enable property of w_nav (List_Widget)
 DISABLE_ITEM = Qt.NoItemFlags
@@ -60,6 +62,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
             self.machine_path = config_dict["MAIN"]["MACHINE_DIR"].replace("\\", "/")
         else:
             self.machine_path = machine_path.replace("\\", "/")
+        self.load_dir = ""  # Last folder a machine was loaded from
 
         # Initialize the machine if needed
         if machine is None:
@@ -130,6 +133,13 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
             )[0]
         save_file_path = save_file_path.replace("\\", "/")
 
+        if is_library_file(save_file_path):
+            log_error(
+                self,
+                "The library of pyleecan can't be modified (its files are replaced by"
+                " each version): please select another folder",
+            )
+            return False
         # Avoid bug due to user closing the popup witout selecting a file
         if save_file_path != "":
             # Set the machine name to match the file name
@@ -168,6 +178,23 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         if to_close:
             self.close()
 
+    def get_load_dir(self):
+        """Folder to load a machine from: the last one, else the one of the user,
+        else the library of pyleecan
+
+        Parameters
+        ----------
+        self : DMachineSetup
+            A DMachineSetup object
+        """
+        if self.load_dir:
+            return self.load_dir
+        if isdir(self.machine_path) and any(
+            name.endswith((".json", ".mot")) for name in listdir(self.machine_path)
+        ):
+            return self.machine_path
+        return join(DATA_DIR, "machine").replace("\\", "/")
+
     def s_load(self):
         """Slot to load a machine from a .json file (triggered by b_load)
 
@@ -183,14 +210,16 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
             QFileDialog.getOpenFileName(
                 self,
                 self.tr("Load file"),
-                self.machine_path,
+                self.get_load_dir(),
                 "Machine (*.json *.mot);; all (*.*)",
             )[0]
         )
         if load_path != "":
             try:
                 # Update the machine path to remember the last used folder
-                self.machine_path = dirname(load_path)
+                self.load_dir = dirname(load_path)
+                if not is_library_file(load_path):
+                    self.machine_path = self.load_dir
 
                 # Load and convert file .mot in obj machine
                 list_path = load_path.split(".")

@@ -28,7 +28,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 | `interfaces/` | `femm/`, `gmsh/`, `pyvista/` |
 | `gui/` | PySide6 GUI; `ui_*` compiled from the `.ui` files (`tools/gui/compile_ui.py`), `gen_*` (limits and help texts of the widgets) edited by hand |
 | `utils/` | Functions without classes (never imports the class packages) |
-| `data/` | Reference machines, materials, configuration |
+| `data/` | Library: machines, materials, colors; read only (`utils/init_environment.py`: folder and configuration of the user) |
 | `_vendor/` | Vendored smoot and swat_em (see `VENDORED.md`), edited as little as possible |
 
 - Public imports (users, tutorials): `from pyleecan.slot import SlotW11`,

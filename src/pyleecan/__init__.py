@@ -1,16 +1,27 @@
 import os
 import platform
+from pathlib import Path
 
 from pyleecan._core.v1_imports import install
 from pyleecan.loggers import init_default_log
 
 PACKAGE_NAME = "pyleecan"
 # User folder (to store machine/materials/config)
-if platform.system() == "Windows":
-    USER_DIR = os.path.join(os.environ["APPDATA"], PACKAGE_NAME)
-    USER_DIR = USER_DIR.replace("\\", "/")
-else:
-    USER_DIR = os.environ["HOME"] + "/.local/share/" + PACKAGE_NAME
+
+
+def _user_dir():
+    home = Path.home()
+    if platform.system() == "Windows":
+        appdata = os.environ.get("APPDATA")
+        folder = Path(appdata) if appdata else home / "AppData" / "Roaming"
+    else:
+        folder = home / ".local" / "share"
+        if platform.system() == "Darwin" and not (folder / PACKAGE_NAME).is_dir():
+            folder = home / "Library" / "Application Support"  # v1: ~/.local/share
+    return (folder / PACKAGE_NAME).as_posix()
+
+
+USER_DIR = _user_dir()
 
 __version__ = "1.5.2"
 

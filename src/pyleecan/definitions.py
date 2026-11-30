@@ -19,12 +19,12 @@ RES_NAME = "pyleecan.qrc"  # Default Resouces file name
 
 TEST_DIR = join(ROOT_DIR, "tests").replace("\\", "/")
 
-CONF_PATH = join(USER_DIR, "main_config_dict.json")
+CONF_PATH = join(USER_DIR, "config.json")
 
 # Matplotlib definitions
 # Get a "sans-serif" font as default (works for Linux and Windows)
 DEFAULT_FONT = font_manager.FontProperties(family=["sans-serif"]).get_name()
 DEFAULT_COLOR_MAP = "RdBu_r"
 
-# Load the config file (create one if it doesn't exist)
+# Default values and config file of the user (if any)
 config_dict = get_config_dict()

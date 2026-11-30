@@ -1,0 +1,500 @@
+{
+"AUDI_eTron.json": [
+"38acbac7797aa1b747c7",
+"5e20a0f765489610e8bb",
+"6085662ec46c449bfbd2",
+"6215eb85db119eceea1e",
+"6def84bc388cf0557233",
+"7f1304a162d0a23541d7",
+"869ffaeebb38507a7010",
+"91c9a00cb914c35cc698",
+"a4bfd6d1562369b25cf7",
+"aee7e49184d961d888fa",
+"e17ba23fa1d985397887"
+],
+"AUDI_eTron_loss.json": [
+"4c84878092594b0792ac",
+"91d1b6e8678f8e5b3d0e",
+"b9b35416787a586a1f02"
+],
+"Air.json": [
+"0ebbef62b6721a251f1b",
+"455c1a460c6401162e7a",
+"6cf8a3cc506c8a34a92c",
+"f957a6813326702e8fea"
+],
+"BMW_i3.json": [
+"114f574a5d0279707f10",
+"21003e2100d0f75c4e64",
+"44de8758bd09bc84eb0e",
+"453d2b8be5d4ea726eca",
+"55af02d6b91c15bf621e",
+"66ec567e41c895300d04",
+"a0daf98d2aa7a1f8a56f",
+"ca269216fdd0d6b3383e",
+"da8f3bea770578fa0b40",
+"f38b9642f42860292151"
+],
+"Benchmark.json": [
+"236edea678818ec8936d",
+"3b0e0a4cfbf25d53266a",
+"435ade9d706578a4e2cb",
+"518dbf9e1831687c521d",
+"5c8ecf65129d2b0f09e0",
+"7cd1fcf4243cdc8a96c3",
+"9a897b9de475c73be874",
+"c81d6aae8f54f9fa65f6",
+"d024740035c31ddc6f4c"
+],
+"Copper1.json": [
+"2a6535d3db1c690bd464",
+"2d55056fea8b2e7c8a34",
+"5ed968cd5c5583c98e99",
+"8730bd27ee8013ad47fe",
+"ef36691c5ca948ad2122"
+],
+"Copper2.json": [
+"81936f83f3e6cc9c2880",
+"8e1d0a47f6acb96c55fa",
+"b1cf4cf0af1d796b3f89",
+"c2a05961f48e2649dce3"
+],
+"HF-10X.json": [
+"7732f828bb88c9a1f6b5"
+],
+"IPMSM_A.json": [
+"13bf66e8974844a720a7",
+"25b6aff6a94513824275",
+"41e01a57ab265fca4891",
+"750c0f018184dedb15c0",
+"7d06cd598ed1d6361edf",
+"a03885d9c635c0221454",
+"aa13143ebdd54c6d28b5",
+"b65f3cc3c5732cf1727e",
+"c0673a613c1f84ea4b4d",
+"dea0c28b7fff21cc4e1c",
+"f63c839e559d803c33f4",
+"fa89ffa5153cca044189"
+],
+"IPMSM_B.json": [
+"0a87372e38d2d699bbd5",
+"58ff716486a599a24871",
+"72d6221d694e134924f4",
+"76dd67624e314e98ecc8",
+"844c7a2002f0f1fea022",
+"92ae5315efbf18b7c8f0"
+],
+"IPMSM_xxx.json": [
+"066ea8e218bfefb39a57",
+"45374db7f0175db6e31f",
+"7a93b1f5127d97d129e1",
+"93888fc8e6e53a295a96",
+"99abad7992517dd02764",
+"dbe67380a60a871ad117",
+"de0f7d061018dd78e230"
+],
+"Insulator1.json": [
+"52a22d852cbb2ceb4166",
+"7bb19d5c9aec2be11da4",
+"c06d7cbf59b2158808dd",
+"f7c717c4baae38fd1dff"
+],
+"Jaguar_I_Pace.json": [
+"068da5e18e758be9f40c",
+"0f975db321c17035b520",
+"3cea8a687ddf465848df",
+"43356c2df8b96b68480f",
+"6d201eb214102ce50fa7",
+"8964012a1e247bdf4dc8",
+"d8dcce271edfcda3ccd9",
+"e31b4a7a46e2e5a24f50"
+],
+"Jaguar_I_Pace_no_skew.json": [
+"1328da945cf0bb5cb93a"
+],
+"Jaguar_I_Pace_wo_skew.json": [
+"b0721bb504f2d80a1677",
+"c9f71d73182a9d46e46d",
+"d737e4f1196582386d75"
+],
+"LSPM_001.json": [
+"75d3701eafbccf5c86cc",
+"91ce733d33d755033bed",
+"a417c99d0c57304b5e27"
+],
+"LSRPM_001.json": [
+"71bb27b7096417566d76",
+"7b5b8e638600a81123b7",
+"9bdcc4a106e490d80b95",
+"d19e23e4eb9bcfa8747b",
+"fd1e98cce1567dd8f903"
+],
+"M19.json": [
+"33e0979f4090d78b3564",
+"4c994b22b36c6c4d908c",
+"61bf6b67ae92e89ca545",
+"7309195b80a661cba4fa",
+"cfe41f032927fba347c8"
+],
+"M19.xlsx": [
+"c3e5ea55e67d4c5dfe31"
+],
+"M19_29Ga.json": [
+"4a0e11736367caa1ed72"
+],
+"M235-35A.json": [
+"2be6da53a71957157946",
+"dae47837dca91d2ef176"
+],
+"M270-35A.json": [
+"0f91681c960fee559754"
+],
+"M400-50A.json": [
+"07ea4b2de170371a0a91",
+"1ad596fc2b62bca9601e",
+"29b322550afcbd12af30",
+"2ac1a8153d421cc52dcd",
+"31835d836bdc9c58376b",
+"89928dfd85a771f1d411",
+"ac2ce6848da140765be3",
+"aef327b5be7bd1f0ad50",
+"b3a64777b2de02cdce5f",
+"df95fbb7d0f2712c35fe"
+],
+"M400-50A.xlsx": [
+"bd36e8d878ed373c837a"
+],
+"M400-50A_Jaguar.json": [
+"b516ec1eabedfcb9bfc0"
+],
+"M530-65A.json": [
+"0a52b2663778e5a653d1",
+"235c29f8acf45e5ecc08",
+"6197184e31cd776dc426",
+"a13f0f264c593082bc2c",
+"fdfc6d8d2483dc77af62"
+],
+"M800-50A.json": [
+"5e606cf59567b9b01e89"
+],
+"Magnet1.json": [
+"026a2b61f3a52f2e84b8",
+"14999f2813ea28392074",
+"4a413a2dd6012573a26f",
+"4f40b0bd6ca9f3676645",
+"a2861da74c5b0b322f79",
+"eed683ba3e6233c2517d"
+],
+"Magnet3.json": [
+"18041b44cfe7e37e06e0",
+"231fb6d298ea6342147a",
+"2d9e5b1552becbd5bc8f",
+"fbceb4cd92757e271384"
+],
+"Magnet5.json": [
+"2205397b7aece9b7ea52",
+"2a390fc4347abdd9a58b",
+"da3d1545624422580ee0",
+"e3d3cce9247d6a46ea35"
+],
+"MagnetPrius.json": [
+"22f02fb72c40dd0d9c52",
+"304ebf1daead89b6d15b",
+"4310b6870bf10b9739de",
+"5676a2b23d121c36ba70",
+"b486eca942e7ac39ccc0",
+"ef83a529a94e002e39a6"
+],
+"Magnet_40SH.json": [
+"9b1d1ee733ccc9bf1921"
+],
+"Magnet_42H.json": [
+"ddf2aeefeb5e634f9713"
+],
+"Magnet_42SH.json": [
+"26f595ad9e948b708732"
+],
+"Magnet_45H.json": [
+"c671170e4a3d4d739981"
+],
+"Magnet_45M.json": [
+"e4c99a83ff292efe9989"
+],
+"Magnet_45SH.json": [
+"294a74b1c541912213aa"
+],
+"Magnet_48H.json": [
+"245951bf2ea5bc45399d"
+],
+"Magnet_48M.json": [
+"2c990a9d3ee9b9af6950"
+],
+"Magnet_48SH.json": [
+"87f2e7735e107dccd094"
+],
+"Magnet_50H.json": [
+"3a082f5f0c60d1dae9c5"
+],
+"Magnet_50M.json": [
+"30c1a8b9f70de48ec8ea"
+],
+"Magnet_50SH.json": [
+"658e2d3b87ec30f2c451"
+],
+"Magnet_52H.json": [
+"8762efec26d6baa96cd2"
+],
+"Magnet_52M.json": [
+"c5324001f192d3d669d1"
+],
+"Magnet_N45.json": [
+"c143b1137d7cb6a3a77e"
+],
+"Magnet_N48.json": [
+"0efd7d8b396c5a914a9c"
+],
+"Magnet_N50.json": [
+"4ad3eddfa1fbc4dec9c4"
+],
+"Magnet_N52.json": [
+"7524e4083a454e68c571"
+],
+"Magnet_N54.json": [
+"8d4029bb52434b4e4b93"
+],
+"N42UH.json": [
+"3122381478874c086293",
+"6b8f9d0967722f0e44c4",
+"70bd82d9740979122925",
+"88dbf497946c9ba266c6",
+"96d450b1ee1ba171c750",
+"e6f2f0732ae294e810d4"
+],
+"PR0138_IPMSM.json": [
+"adf07213f4e6813ba422"
+],
+"PR0185_machine_ok.json": [
+"113f7a46b5a48dd806fd"
+],
+"Protean_InWheel.json": [
+"1817aa6f5230ce89f594",
+"693cdd01b9c77b92513c",
+"7801b154122563a07ee6",
+"7ff20b2a04d701b21f3c",
+"b90a7ca9343a11283300"
+],
+"Railway_Traction.json": [
+"fa460f93733518d2f927"
+],
+"Renault_Zoe.json": [
+"0bf87f5831e872d7d40b",
+"20c939506e37bdbf1595",
+"be6cba1450c500b5b7af",
+"f7ec1cc8d08d248bf571"
+],
+"SCIM_001.json": [
+"01999b4088020837f1d9",
+"01c50b0626e86ff46ffc",
+"23a0245f4a69a87db47d",
+"25a1c6a0b0a51c9c4858",
+"4d4315a31b18d05a4c39",
+"680d524d6cd64317c943",
+"7659e2931010d97962a1",
+"819af3d242e12c87f5f5",
+"a9ee0081f227304bb4ca",
+"ba7046ccbe04285262f4",
+"dfbc6953538408053dd7"
+],
+"SCIM_006.json": [
+"365df332232bf8700717",
+"40091633ce05eb5d65ab",
+"5653a7ec75af2c264a8b",
+"a5bc8376558d452a3797",
+"ac1bae3ea35eb2b759c2",
+"af5c921f740df3f5e620",
+"bd32c36a21eeaa1d4881",
+"ce6b7ddf9fff61818c6a",
+"e2099760612c3c8e294e",
+"f61bd3d1b5bf2fd2b5ea"
+],
+"SCIM_010.json": [
+"44fcf41913cde81d4905",
+"56106d6e66b880055472",
+"849bbb1cdce975de382d"
+],
+"SCIM_5kw_Zaheer.json": [
+"9f3ffbc20eae3b3aa379",
+"b06cc36abc820477644e"
+],
+"SCIM_5kw_Zaheer_no_skew.json": [
+"e48380d397eff53002be"
+],
+"SCIM_5kw_Zaheer_wo_skew.json": [
+"164d403489e683ab52ff"
+],
+"SCIM_L2EP_48s_2p.json": [
+"1e3f44e376c9422e7730"
+],
+"SIPMSM_001.json": [
+"02b4072bbb9c129943f9",
+"0d83c51ab7c33e246d9e",
+"16eed52dc80110227faf",
+"2a9472150f5e0e3ba0f1",
+"5a3b081dcf010dca69ba",
+"5f31a3b1441b29523941",
+"70fbda250cdc74eb3c83",
+"77eebc72112790ce5637",
+"f699571a4d8151640332"
+],
+"SPMSM_001.json": [
+"158e9d8d979310d1b62e",
+"1d9ea775cfd2b6a87d9b",
+"2743794b218cf7095d62",
+"2cbda22fcd7d62b7644b",
+"320fbb3e17cdfe6ed7c3",
+"395a456874ae7b09d0a5",
+"85f0dbf7a97cbf15f8e3",
+"8d25d49ae0fa090ff2a3",
+"b7ff477c1d027c22fcbc",
+"beba1fd4ed50e8c1d137"
+],
+"SPMSM_002.json": [
+"14b978bed029b75c9ccf",
+"39cd2ab5bfd0c4226aed",
+"4b137dfc0021493c702e",
+"524f8b16d5d1a5fc6250",
+"79382af22d1dd8fd5a61",
+"801c203a68334889ec46",
+"94692e8913ba317db826",
+"998aff9d56383e4e69f7",
+"a95f87befbdcf1f97fa6",
+"ff5bc9753dae170728d2"
+],
+"SPMSM_003.json": [
+"09bed7313e4c3c49b9fb",
+"0be4d5d4485c879c69af",
+"376a1fca4ee86339da40",
+"3c87a0cd81b37f546f45",
+"52519f0995fc159e0c34",
+"83fb6a63ec2542cf358a",
+"b71b122fc368ccea202d",
+"ba6c7b8cb9178aaa1458",
+"d1920b611f70762e52d3"
+],
+"SPMSM_015.json": [
+"0400c93b5a610d9e7491",
+"478048f278535a8b42dc",
+"52c5083cf196490461f0",
+"7b2c11cdbe53f4650cd5",
+"84fb1dc395ede9c467ec",
+"a1a4ee33d70458dbdd43",
+"b351010683bad9a24ddf",
+"b732f451263732638949",
+"bb33107550f030d91d17",
+"bd1d7b3f4211ff9a7bf3"
+],
+"SPMSM_020.json": [
+"1eec498e7e1cf82b3df3",
+"5e438cb9214f532589c0",
+"65ef0f871e4ce4da01a2",
+"a2b2ef2b6814118dd765",
+"a767f1e05d9e70a9bdc5",
+"cfd1dca82c8ac73427e7",
+"f61f91b87e06d05af50f"
+],
+"SPMSM_18s16p_loss.json": [
+"00858ad057a12e5646e1",
+"1b1c682f7dbcd74017f5",
+"35c5c6fcc599e1ff1364",
+"52886f066a027044bd20",
+"9d55430ff5236bb92f4c",
+"dbb531a25ecc3177d3f4",
+"e23ec3598a42aff5ef2c"
+],
+"SPMSM_LamSlotMultiWind.json": [
+"4bbe6e558d365869fa11",
+"af8ea79a4c04bce533ca",
+"c0142b0c63f43e17bbb7",
+"d67e45799ad4e0cc8428"
+],
+"SPMSM_skew.json": [
+"33bfd8e64fc02402890a",
+"5449dbcd7395b56c306f",
+"5f63f704c2b52e861906",
+"eac08770bfa61aeaab88"
+],
+"Slotless_CEFC.json": [
+"03fa72fc4db971f1f1bd",
+"0f7991c88f7ce21eaef3",
+"2e98da649a2ffaede5a3",
+"63683bab9a7bdfb15333",
+"9967e5b36e0c03ac9d7c",
+"bc1fcb6e4cc2d9cac259",
+"c2f6f6be09f976e7f012"
+],
+"Steel1.json": [
+"5485f35c55cdf896d306",
+"8ca46e23a52b60a7d39e",
+"ae353964d3e29feb2f45",
+"f42a16686078134db845",
+"fe1fd7aa5b335cec199e"
+],
+"Stellantis_IPMSM_test.json": [
+"23daa71df266fcd33f63"
+],
+"Stellantis_IPMSM_test_doubleV.json": [
+"078550d120de5217c0c8"
+],
+"SynRM_001.json": [
+"6f9fa9be9085d68d78ac",
+"8984ed5e2131676c51c1",
+"973fbe05c2fd06f0ef34",
+"a41c53fea8560458d9b5",
+"d4f2dca924197942fd41",
+"e3696b8d245cf57f73bc"
+],
+"TESLA_S.json": [
+"0fd3c810099458c2d215",
+"43d6fb23fa9072c07ac9",
+"6096ea2bf7bae1a858d4",
+"6fc98ccb609430c92972",
+"7c2d33f05dcd88c68edb",
+"961cd04252b1cbf2e537",
+"a7fcc0b95e9b1fe11953",
+"ba321d2cd72fb4559e90",
+"c5f3e8a3a699c740b33d",
+"f43f31de3ba3dd4f957f"
+],
+"Tesla_model_3.json": [
+"40cdef76c816f9345d0d",
+"f03ef2e60a9085eed202"
+],
+"Toyota_Prius.json": [
+"0cc740a14803e127b71d",
+"3a319a554bb85fc4075b",
+"7ccf63cecbc9c576d95d",
+"a8922c4f712c38696e6d",
+"ea8884c249e34b8fd9af",
+"f8f70f2b153b9706b980",
+"fe81315d0e9828a98211"
+],
+"Toyota_Prius_6phases.json": [
+"07ede2fca56a8c2cf460"
+],
+"Toyota_Prius_DXF.json": [
+"1fd8efcd807c4c8957e4",
+"2e1c55ed3d74623c3171",
+"b8f465013c8c25100b9f"
+],
+"Toyota_Prius_loss.json": [
+"04e7bde033623caaa701",
+"14d4e62b6da305fda200",
+"451a8afcf40eb2c2173c",
+"88a81c20c1dd92357792",
+"b91a03615b101a1241fb"
+],
+"slotless_M18.json": [
+"70d11b2a55bccd5b28fc",
+"ee8590a222493be178ca"
+]
+}

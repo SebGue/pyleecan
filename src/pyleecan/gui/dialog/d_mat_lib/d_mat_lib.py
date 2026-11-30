@@ -1,6 +1,6 @@
 from logging import getLogger
-from os import remove
-from os.path import dirname, join
+from os import makedirs, remove
+from os.path import abspath, basename, dirname, join
 from re import match
 
 from PySide6.QtCore import Signal
@@ -10,7 +10,9 @@ from pyleecan._core.incomplete import allow_incomplete
 from pyleecan.material.material import Material
 from pyleecan._core.io.load import LIB_KEY, MACH_KEY, PATH_KEY, load_machine_materials
 from pyleecan.gui.dialog.d_mat_lib.ui_d_mat_lib import Ui_DMatLib
+from pyleecan.definitions import config_dict
 from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan.utils.init_environment import is_library_file
 
 
 class DMatLib(Ui_DMatLib, QDialog):
@@ -93,6 +95,29 @@ class DMatLib(Ui_DMatLib, QDialog):
         self.w_setup.materialToRevert.connect(self.revert_material)
         self.w_setup.materialToSave.connect(self.save_material)
         self.w_setup.saveNeededChanged.connect(self.update_material_edit_status)
+
+    def user_path(self, path):
+        """Path to save a material: the library of pyleecan is not written
+
+        Parameters
+        ----------
+        self : DMatLib
+            A DMatLib object
+        path : str
+            Path of the material
+
+        Returns
+        -------
+        path : str
+            The path, in the folder of the user for a file of the library
+        """
+        if is_library_file(path):
+            folder = self.material_dict.get(PATH_KEY)
+            if not folder or is_library_file(folder):
+                folder = config_dict["MAIN"]["MATLIB_DIR"]
+            path = join(folder, basename(path)).replace("\\", "/")
+        makedirs(dirname(abspath(path)), exist_ok=True)
+        return path
 
     def update_treeview_material(self):
         """Update the list of Material with the current content of MatLib/Machine
@@ -225,6 +250,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         # Saving material (if in Library only)
         if self.is_lib_mat:
             try:
+                mat.path = self.user_path(mat.path)
                 mat.save(mat.path)
             except Exception as e:
                 err_msg = (
@@ -329,6 +355,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         # Save if in MatLib
         if self.is_lib_mat:
             try:
+                new_mat.path = self.user_path(new_mat.path)
                 new_mat.save(new_mat.path)
             except Exception as e:
                 err_msg = (
@@ -412,6 +439,17 @@ class DMatLib(Ui_DMatLib, QDialog):
         """
         current_mat, key, index = self.get_current_material()
 
+        if self.is_lib_mat and is_library_file(current_mat.path):
+            QMessageBox().critical(
+                self,
+                self.tr("Error"),
+                self.tr(
+                    str(current_mat.name)
+                    + " is a material of the pyleecan library: it can't be deleted"
+                ),
+            )
+            return
+
         # Ask before delete
         msg = self.tr(
             "Do you want to remove material "
@@ -487,7 +525,9 @@ class DMatLib(Ui_DMatLib, QDialog):
         # Rename file only if in Library
         if self.is_lib_mat:
             try:
-                remove(old_path)
+                new_path = self.w_setup.mat.path = self.user_path(new_path)
+                if not is_library_file(old_path):
+                    remove(old_path)
                 self.w_setup.mat.save(new_path)
             except Exception as e:
                 err_msg = (

@@ -242,7 +242,11 @@ def load_machine_materials(material_dict: dict, machine: Machine) -> None:
             name_list.append(mach_mat.name)
 
 
-def load_matlib(matlib_path: str | None = None, machine: Machine | None = None) -> dict:
+def load_matlib(
+    matlib_path: str | None = None,
+    machine: Machine | None = None,
+    is_library: bool = False,
+) -> dict:
     """Load the Material library and the machine materials
 
     Parameters
@@ -251,6 +255,9 @@ def load_matlib(matlib_path: str | None = None, machine: Machine | None = None) 
         path to the Matlib folder to load
     machine : Machine
         Machine object to use the materials from
+    is_library : bool
+        True to add the materials of the pyleecan library (a material of the folder
+        replaces the one of the library having its name)
 
     Returns
     -------
@@ -260,6 +267,16 @@ def load_matlib(matlib_path: str | None = None, machine: Machine | None = None) 
     material_dict = {LIB_KEY: [], MACH_KEY: [], PATH_KEY: matlib_path}
     if matlib_path is not None:
         material_dict[LIB_KEY] = load_matlib_folder(matlib_path)
+    if is_library:
+        from pyleecan.definitions import DATA_DIR
+
+        names = {material.name for material in material_dict[LIB_KEY]}
+        material_dict[LIB_KEY] += [
+            material
+            for material in load_matlib_folder(os.path.join(DATA_DIR, "material"))
+            if material.name not in names
+        ]
+        material_dict[LIB_KEY].sort(key=lambda material: material.name)
     if machine is not None:
         load_machine_materials(material_dict, machine)
     return material_dict

@@ -1,7 +1,7 @@
-from logging import CRITICAL, DEBUG, ERROR, INFO, WARNING, Filter
+from logging import CRITICAL, DEBUG, ERROR, INFO, WARNING, FileHandler, Filter
 from logging.config import dictConfig
 from os import makedirs
-from os.path import isdir
+from os.path import dirname
 
 # Default level in every loggers
 DEFAULT_LOG_NAME = "Pyleecan"
@@ -17,6 +17,23 @@ FILE_FORMAT = "%(asctime)s-%(levelname)7s: %(message)s [%(name)s]"
 FILE_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 
 
+class UserFileHandler(FileHandler):
+    """Log file whose folder is created by the first message.
+
+    Without access to the folder, the messages only go to the console.
+    """
+
+    def _open(self):
+        makedirs(dirname(self.baseFilename), exist_ok=True)
+        return super()._open()
+
+    def emit(self, record):
+        try:
+            super().emit(record)
+        except OSError:
+            self.setLevel(CRITICAL + 1)
+
+
 def gen_logger_config_dict(logger_name):
     module = __import__(
         "pyleecan",
@@ -26,8 +43,6 @@ def gen_logger_config_dict(logger_name):
         level=0,
     )
     USER_DIR = module.USER_DIR
-    if not isdir(USER_DIR):
-        makedirs(USER_DIR)
     log_config_dict = {
         "version": 1,
         # Define loggers
@@ -52,9 +67,10 @@ def gen_logger_config_dict(logger_name):
             "file_handler": {  # <------- FileHandler
                 "level": FILE_LEVEL,
                 "formatter": "file_formatter",
-                "class": "logging.FileHandler",
+                "class": "pyleecan.loggers.UserFileHandler",
                 "filename": USER_DIR + "/Pyleecan.log",  # log file
                 "mode": "a",
+                "delay": True,  # Opened by the first message
             },
         },
         # Define formatters

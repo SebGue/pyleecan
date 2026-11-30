@@ -346,6 +346,9 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Fixed
 
+- **Files of the user deleted by a new version**: the machines and materials saved in
+  the pyleecan folder are never deleted nor replaced; the library is read in the package,
+  v2 has its own folders and copies the files of the user from the ones of v1.
 - Calls that read their container from the parents in v1: losses, `ElecLUTdq` (machine
   and speed of the look-up table), `InputFlux`, `VarLoadVoltage`, `FrameBar`, bore
   shapes merged with slots, MMF of `LamSlotMultiWind`, Elmer.

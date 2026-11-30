@@ -2539,21 +2539,22 @@ do not block the other Phase 2 increments.
       to `USER_DIR` (`%APPDATA%/pyleecan`, `~/.local/share/pyleecan`), where
       the GUI reads them. At the repository root, the data would not be in
       the wheel (no material for a pip install).
-  - [ ] **Release blocker**, data loss (legacy too): when the version of the
-        configuration differs from the package, `update_user_dir` deletes
-        the four folders of `USER_DIR` (`shutil.rmtree`) and copies them
-        again, with the machines and materials the users saved there (the
-        GUI default folders). Installing v2 would erase them. No deletion:
-        the first start of v2 keeps the existing folders as user files (the
-        library files unchanged since v1 can be recognized by content);
-  - [ ] library read from the package (`importlib.resources`), read-only;
-        `USER_DIR` holds the files of the user only; the GUI lists both (a
-        library machine or material is saved as a user copy);
-  - [ ] `USER_DIR` created on demand (GUI start, first save), not by
-        `import pyleecan.definitions` (see the imports check above); user
-        folder per system (macOS: `~/Library/Application Support`);
-  - [ ] `main_config_dict.json`: user values only, over the defaults; its
-        v1 `MACHINE_DIR` / `MATLIB_DIR` kept;
+  - [x] (2026-11-30) **Release blocker**, data loss (legacy too): `update_user_dir` deleted the
+        four folders of `USER_DIR` when the version changed. Now nothing is deleted nor
+        replaced:
+        - library read in the package, never written (GUI: a library material edited or copied
+          is saved in the folder of the user, not deleted; a machine is not saved there);
+        - `USER_DIR/machines` and `materials` hold the files of the user only; the GUI lists the
+          materials of the library and of the user (same name: the one of the user);
+        - v2 has its own folders and `config.json` (changed values only): v1 erases `Machine` and
+          `Material` when it finds another version in `main_config_dict.json`, which v2 only
+          reads; the files of the user are copied from the v1 folders once, the ones of the v1
+          library being recognized by content (`utils/v1_library.json`, every version in git);
+        - nothing written by an import (configuration, folders, log); macOS folder; a config
+          file that can't be read, or a folder not available, does not lose the values.
+  - [ ] `WGuiOption.change_matlib_dir` calls `DMatLib.load_mat_ref` and `add_machine_mat`, which do
+        not exist (also in v1).
+  - [ ] `Pyleecan.log` grows without limit (84 MB seen): rotation.
   - [ ] `DATA_DIR` callers (127 modules of `Tests/New`, tutorials): through
         one helper; tests: fresh start, upgrade from v1 with user files,
         read-only package folder.

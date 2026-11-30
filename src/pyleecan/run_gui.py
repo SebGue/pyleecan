@@ -20,6 +20,7 @@ from pyleecan.gui.tools.gui_option.w_gui_option import WGuiOption
 from pyleecan.gui.tools.machine_plot_widget import MachinePlotWidget
 from pyleecan.gui.tools.sidebar_window import SidebarWindow
 from pyleecan.gui.tools.w_tree_edit.w_tree_edit import WTreeEdit
+from pyleecan.utils.init_environment import init_user_dir
 
 EXT_GUI = True
 
@@ -42,9 +43,10 @@ def run_GUI(argv):
         with open(config_dict["GUI"]["CSS_PATH"], "r") as css_file:
             a.setStyleSheet(css_file.read())
 
-    # Load Material Library
+    # Load Material Library: the one of pyleecan and the one of the user
+    init_user_dir()
     material_dict = load_matlib(
-        machine=None, matlib_path=config_dict["MAIN"]["MATLIB_DIR"]
+        machine=None, matlib_path=config_dict["MAIN"]["MATLIB_DIR"], is_library=True
     )
 
     # MatLib widget
