@@ -1,16 +1,16 @@
-def comp_height_wire(self):
-    """Return wire height
+    def comp_height_wire(self):
+        """Return wire height
 
-    Parameters
-    ----------
-    self : CondType11
-        A CondType11 object
+        Parameters
+        ----------
+        self : CondType11
+            A CondType11 object
 
-    Returns
-    -------
-    H: float
-        Height of the wire [m]
+        Returns
+        -------
+        H: float
+            Height of the wire [m]
 
-    """
+        """
 
-    return self.Hwire
+        return self.Hwire

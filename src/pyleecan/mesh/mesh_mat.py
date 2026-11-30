@@ -1,15 +1,15 @@
-def clear_element(self):
-    """Remove non-used elements based on node indices.
+    def clear_element(self):
+        """Remove non-used elements based on node indices.
 
-    Parameters
-    ----------
-    self : MeshMat
-        an Mesh object
+        Parameters
+        ----------
+        self : MeshMat
+            an Mesh object
 
-    Returns
-    -------
+        Returns
+        -------
 
-    """
+        """
 
-    # TODO
-    raise NotImplementedError("The clear_element method is not yet implemented")
+        # TODO
+        raise NotImplementedError("The clear_element method is not yet implemented")

@@ -1,35 +1,35 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
 
-def comp_height_yoke(self):
-    """Compute the yoke height
+    def comp_height_yoke(self):
+        """Compute the yoke height
 
-    Parameters
-    ----------
-    self : LamH
-        A LamH object
+        Parameters
+        ----------
+        self : LamH
+            A LamH object
 
-    Returns
-    -------
-    Hy: float
-        yoke height [m]
+        Returns
+        -------
+        Hy: float
+            yoke height [m]
 
-    """
+        """
 
-    if self.is_internal:
-        R = self.Rext
-    else:
-        R = self.Rint
-
-    # The yoke is define the greater cylinder without holes
-    for hole in self.get_hole_list():
-        (Rmin, Rmax) = hole.comp_radius()
         if self.is_internal:
-            R = min(R, Rmin)
+            R = self.Rext
         else:
-            R = max(R, Rmax)
+            R = self.Rint
 
-    if self.is_internal:
-        return R - self.Rint
-    else:
-        return self.Rext - R
+        # The yoke is define the greater cylinder without holes
+        for hole in self.get_hole_list():
+            (Rmin, Rmax) = hole.comp_radius()
+            if self.is_internal:
+                R = min(R, Rmin)
+            else:
+                R = max(R, Rmax)
+
+        if self.is_internal:
+            return R - self.Rint
+        else:
+            return self.Rext - R

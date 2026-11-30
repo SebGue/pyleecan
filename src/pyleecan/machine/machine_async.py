@@ -1,18 +1,18 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
 
-def is_synchronous(self):
-    """Return if a machine is synchronous or not
+    def is_synchronous(self):
+        """Return if a machine is synchronous or not
 
-    Parameters
-    ----------
-    self : MachineAsync
-        A MachineAsync
+        Parameters
+        ----------
+        self : MachineAsync
+            A MachineAsync
 
-    Returns
-    -------
-    is_synchronous: bool
-        Asynchronous machines are not synchronous
+        Returns
+        -------
+        is_synchronous: bool
+            Asynchronous machines are not synchronous
 
-    """
-    return False
+        """
+        return False
