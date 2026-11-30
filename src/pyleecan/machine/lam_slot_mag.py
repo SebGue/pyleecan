@@ -43,3 +43,15 @@
             ]
             Brm20_list = [mag.mat_type.mag.Brm20 for mag in mag_list]
             return mag_list[Brm20_list.index(Brm20)]
+    def set_Lmag(self, value):
+        """Set the Length of the magnet
+
+        Parameters
+        ----------
+        self : LamSlotMag
+            A LamSlotMag object
+        value : float
+            Value to set [m]
+        """
+
+        self.magnet.Lmag = value

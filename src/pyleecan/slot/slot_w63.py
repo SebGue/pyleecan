@@ -23,3 +23,26 @@
         Z4 = point_dict["Z4"]
 
         return Rbo - abs((Z5 + Z4) / 2)
+    # -*- coding: utf-8 -*-
+
+
+    def comp_height_active(self):
+        """Compute the height of the winding area
+
+        Parameters
+        ----------
+        self : SlotW63
+            A SlotW63 object
+
+        Returns
+        -------
+        Hwind: float
+            Height of the winding area [m]
+
+        """
+
+        point_dict = self._comp_point_coordinate()
+        Zw1 = point_dict["Zw1"]
+        Zw2 = point_dict["Zw2"]
+
+        return abs(Zw1 - Zw2)

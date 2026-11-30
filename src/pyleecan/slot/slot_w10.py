@@ -31,3 +31,22 @@
             return abs(Rbo - Harc + self.H0 + H1 + self.H2 + 1j * self.W2 / 2.0) - Rbo
         else:
             return self.H0 + H1 + self.H2 + Harc
+    # -*- coding: utf-8 -*-
+
+
+    def comp_height_active(self):
+        """Compute the height of the winding area
+
+        Parameters
+        ----------
+        self : SlotW10
+            A SlotW10 object
+
+        Returns
+        -------
+        Hwind: float
+            Height of the winding area [m]
+
+        """
+
+        return self.H2
