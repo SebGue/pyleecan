@@ -65,8 +65,7 @@ class TestNewMachineRailway(object):
             material_dict=material_dict, machine_path=join(DATA_DIR, "machine")
         )
 
-    @pytest.mark.femm
-    def test_Railway(self):
+    def build_Railway(self, res_path):
         """Create a new machine"""
         # Load data for readibility
         self.widget.nav_step.count() == 12
@@ -666,8 +665,6 @@ class TestNewMachineRailway(object):
         assert self.widget.w_step.le_name.text() == "FEMM_Railway_Test"
 
         ## Define
-        res_path = join(save_path, "Simu_Results")
-        makedirs(res_path)
         with mock.patch(
             "PySide6.QtWidgets.QFileDialog.getExistingDirectory", return_value=res_path
         ):
@@ -680,9 +677,15 @@ class TestNewMachineRailway(object):
         self.widget.w_step.lf_I1.setValue(80)
         self.widget.w_step.lf_I1.editingFinished.emit()
 
-        ## Run (FEMM coupling is Windows only: elsewhere pyfemm waits forever)
-        if sys.platform != "win32":
-            return
+    def test_Railway(self, tmp_path):
+        """Machine set with the GUI, up to the definition of the simulation"""
+        self.build_Railway(tmp_path.as_posix())
+
+    @pytest.mark.femm
+    def test_Railway_femm(self, tmp_path):
+        """Simulation run from the GUI"""
+        res_path = tmp_path.as_posix()
+        self.build_Railway(res_path)
         assert len(listdir(res_path)) == 0
         with mock.patch("PySide6.QtWidgets.QMessageBox.information", return_value=None):
             self.widget.w_step.b_next.clicked.emit()
@@ -692,11 +695,3 @@ class TestNewMachineRailway(object):
         assert np_max(
             self.widget.w_step.last_out.mag.B.components["radial"].values
         ) == pytest.approx(1.1, rel=0.1)
-
-
-if __name__ == "__main__":
-    a = TestNewMachineRailway()
-    a.setup_class()
-    a.setup_method()
-    a.test_Railway()
-    print("Done")

@@ -66,8 +66,7 @@ class TestNewMachineZoe(object):
             material_dict=material_dict, machine_path=join(DATA_DIR, "machine")
         )
 
-    @pytest.mark.femm
-    def test_Zoe(self):
+    def build_Zoe(self, res_path):
         """Create a new machine"""
         # Load data for readibility
         self.widget.nav_step.count() == 12
@@ -763,8 +762,6 @@ class TestNewMachineZoe(object):
         assert self.widget.w_step.le_name.text() == "FEMM_Zoe_Test"
 
         ## Define
-        res_path = join(save_path, "Simu_Results")
-        makedirs(res_path)
         with mock.patch(
             "PySide6.QtWidgets.QFileDialog.getExistingDirectory", return_value=res_path
         ):
@@ -779,9 +776,15 @@ class TestNewMachineZoe(object):
         self.widget.w_step.lf_I2.setValue(80)
         self.widget.w_step.lf_I2.editingFinished.emit()
 
-        ## Run (FEMM coupling is Windows only: elsewhere pyfemm waits forever)
-        if sys.platform != "win32":
-            return
+    def test_Zoe(self, tmp_path):
+        """Machine set with the GUI, up to the definition of the simulation"""
+        self.build_Zoe(tmp_path.as_posix())
+
+    @pytest.mark.femm
+    def test_Zoe_femm(self, tmp_path):
+        """Simulation run from the GUI"""
+        res_path = tmp_path.as_posix()
+        self.build_Zoe(res_path)
         assert len(listdir(res_path)) == 0
         with mock.patch("PySide6.QtWidgets.QMessageBox.information", return_value=None):
             self.widget.w_step.b_next.clicked.emit()
@@ -791,11 +794,3 @@ class TestNewMachineZoe(object):
         assert np_max(
             self.widget.w_step.last_out.mag.B.components["radial"].values
         ) == pytest.approx(1.535, rel=0.1)
-
-
-if __name__ == "__main__":
-    a = TestNewMachineZoe()
-    a.setup_class()
-    a.setup_method()
-    a.test_Zoe()
-    print("Done")

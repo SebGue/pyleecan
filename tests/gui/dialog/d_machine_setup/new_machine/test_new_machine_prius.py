@@ -67,8 +67,7 @@ class TestNewMachinePrius(object):
             material_dict=material_dict, machine_path=join(DATA_DIR, "machine")
         )
 
-    @pytest.mark.femm
-    def test_Toyota_Prius(self):
+    def build_Toyota_Prius(self, res_path):
         """Create a new machine"""
         # Load data for readibility
         self.widget.nav_step.count() == 12
@@ -633,8 +632,6 @@ class TestNewMachinePrius(object):
         assert self.widget.w_step.le_name.text() == "FEMM_Prius_Test"
 
         ## Define
-        res_path = join(save_path, "Simu_Results")
-        makedirs(res_path)
         with mock.patch(
             "PySide6.QtWidgets.QFileDialog.getExistingDirectory", return_value=res_path
         ):
@@ -645,9 +642,15 @@ class TestNewMachinePrius(object):
         self.widget.w_step.lf_Kmesh.setValue(0.6)
         self.widget.w_step.lf_Kmesh.editingFinished.emit()
 
-        ## Run (FEMM coupling is Windows only: elsewhere pyfemm waits forever)
-        if sys.platform != "win32":
-            return
+    def test_Toyota_Prius(self, tmp_path):
+        """Machine set with the GUI, up to the definition of the simulation"""
+        self.build_Toyota_Prius(tmp_path.as_posix())
+
+    @pytest.mark.femm
+    def test_Toyota_Prius_femm(self, tmp_path):
+        """Simulation run from the GUI"""
+        res_path = tmp_path.as_posix()
+        self.build_Toyota_Prius(res_path)
         assert len(listdir(res_path)) == 0
         with mock.patch("PySide6.QtWidgets.QMessageBox.information", return_value=None):
             self.widget.w_step.b_next.clicked.emit()
@@ -657,11 +660,3 @@ class TestNewMachinePrius(object):
         assert np_max(
             self.widget.w_step.last_out.mag.B.components["radial"].values
         ) == pytest.approx(0.548, rel=0.1)
-
-
-if __name__ == "__main__":
-    a = TestNewMachinePrius()
-    a.setup_class()
-    a.setup_method()
-    a.test_Toyota_Prius()
-    print("Done")
