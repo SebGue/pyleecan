@@ -47,3 +47,36 @@
         else:
             self.angle = angle((self.get_end() - Zc) * exp(-1j * angle(Z1)))
             self.begin = Z1
+    from ....Methods.Geometry.Arc2 import PointTranslateArc2Error
+
+
+    def translate(self, Zt):
+        """Translate the Arc2 object with
+
+        Parameters
+        ----------
+        self : Arc2
+            An Arc2 object
+
+        Zt : complex
+            Complex coordinates value for translation
+
+        Returns
+        -------
+        None
+        """
+        if (
+            not isinstance(Zt, complex)
+            and not isinstance(Zt, int)
+            and not isinstance(Zt, float)
+        ):
+            raise PointTranslateArc2Error(
+                "The point must be a complex number or int or float"
+            )
+
+        # check if the Arc2 is correct
+        self.check()
+
+        # Modification from the translation of Arc2
+        self.begin = self.begin + Zt
+        self.center = self.center + Zt
