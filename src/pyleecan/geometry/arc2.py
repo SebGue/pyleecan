@@ -1,18 +1,18 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
 
-def get_begin(self):
-    """Return the begin point of the arc
+    def get_begin(self):
+        """Return the begin point of the arc
 
-    Parameters
-    ----------
-    self : Arc2
-        An Arc2 object
+        Parameters
+        ----------
+        self : Arc2
+            An Arc2 object
 
-    Returns
-    -------
-    begin: complex
-        begin point of the Arc2
-    """
+        Returns
+        -------
+        begin: complex
+            begin point of the Arc2
+        """
 
-    return self.begin
+        return self.begin

@@ -1,17 +1,17 @@
-def comp_height(self):
-    """Compute the height of the Slot.
-    Caution, the bottom of the Slot is an Arc
+    def comp_height(self):
+        """Compute the height of the Slot.
+        Caution, the bottom of the Slot is an Arc
 
-    Parameters
-    ----------
-    self : SlotWLSRPM
-        A SlotWLSRPM object
+        Parameters
+        ----------
+        self : SlotWLSRPM
+            A SlotWLSRPM object
 
-    Returns
-    -------
-    Htot: float
-        Height of the slot [m]
+        Returns
+        -------
+        Htot: float
+            Height of the slot [m]
 
-    """
+        """
 
-    return self.H2
+        return self.H2

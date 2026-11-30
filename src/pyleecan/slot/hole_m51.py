@@ -1,21 +1,21 @@
-def comp_radius(self):
-    """Compute the radius of the min and max circle that contains the hole
+    def comp_radius(self):
+        """Compute the radius of the min and max circle that contains the hole
 
-    Parameters
-    ----------
-    self : HoleM51
-        A HoleM51 object
+        Parameters
+        ----------
+        self : HoleM51
+            A HoleM51 object
 
-    Returns
-    -------
-    (Rmin, Rmax): tuple
-        Radius of the circle that contains the hole [m]
+        Returns
+        -------
+        (Rmin, Rmax): tuple
+            Radius of the circle that contains the hole [m]
 
-    """
+        """
 
-    Rext = self.get_Rext()
+        Rext = self.get_Rext()
 
-    Rmax = Rext - self.H1
-    Rmin = Rext - self.H0 - self.H2
+        Rmax = Rext - self.H1
+        Rmin = Rext - self.H0 - self.H2
 
-    return (Rmin, Rmax)
+        return (Rmin, Rmax)

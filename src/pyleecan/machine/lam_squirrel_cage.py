@@ -1,18 +1,18 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
 
-def comp_number_phase_eq(self):
-    """Compute the equivalent number of phase
+    def comp_number_phase_eq(self):
+        """Compute the equivalent number of phase
 
-    Parameters
-    ----------
-    self : LamSquirrelCage
-        A LamSquirrelCage object
+        Parameters
+        ----------
+        self : LamSquirrelCage
+            A LamSquirrelCage object
 
-    Returns
-    -------
-    qb: float
-        Zs/p
-    """
+        Returns
+        -------
+        qb: float
+            Zs/p
+        """
 
-    return self.slot.Zs / float(self.winding.p)
+        return self.slot.Zs / float(self.winding.p)
