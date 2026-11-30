@@ -341,9 +341,8 @@ class SWinding(Gen_SWinding, QWidget):
             Index of selected type
         """
 
-        init_dict = self.obj.winding.as_dict()
         if index == 0:  # Star of Slot
-            self.obj.winding = Winding(init_dict=init_dict)
+            self.obj.winding = Winding.from_object(self.obj.winding)
             # coil_pitch
             if self.obj.winding.coil_pitch is None:
                 self.obj.winding.coil_pitch = 0
@@ -370,7 +369,7 @@ class SWinding(Gen_SWinding, QWidget):
             self.hide_star_widget(False)
 
         else:  # User Defined
-            self.obj.winding = WindingUD(init_dict=init_dict)
+            self.obj.winding = WindingUD.from_object(self.obj.winding)
             self.hide_star_widget(True)
         self.obj.winding.Npcp = self.si_Npcp.value()
 

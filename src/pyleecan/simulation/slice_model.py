@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/SliceModel.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from pydantic import Field
@@ -73,9 +70,6 @@ class SliceModel(LegacyModel):
     """True to define slices as steps"""
     is_skew: bool | None = None
     """True if slices account for skew"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.SliceModel.get_data
     def get_data(self) -> DataPattern:

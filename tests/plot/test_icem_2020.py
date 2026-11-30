@@ -206,8 +206,8 @@ def test_SlotMulti_sym():
     # Reference slot are duplicated to get 4 of each in alternance
     slot_list = list()
     for ii in range(Zs // 2):
-        slot_list.append(SlotW10(init_dict=Slot1.as_dict()))
-        slot_list.append(SlotW22(init_dict=Slot2.as_dict()))
+        slot_list.append(SlotW10.from_object(Slot1))
+        slot_list.append(SlotW22.from_object(Slot2))
     rotor.slot_list = slot_list
     # Set slot position as linspace
     rotor.alpha = linspace(0, 2 * pi, 8, endpoint=False) + pi / Zs
@@ -310,8 +310,8 @@ def test_SlotMulti_rotor():
     # Reference slot are duplicated to get 5 of each in alternance
     slot_list = list()
     for ii in range(5):
-        slot_list.append(SlotW10(init_dict=Slot1.as_dict()))
-        slot_list.append(SlotW22(init_dict=Slot2.as_dict()))
+        slot_list.append(SlotW10.from_object(Slot1))
+        slot_list.append(SlotW22.from_object(Slot2))
 
     # Two slots in the list are modified (bigger than the others)
     rotor.slot_list = slot_list
@@ -348,8 +348,8 @@ def test_SlotMulti_stator():
     # Reference slot are duplicated to get 5 of each in alternance
     slot_list = list()
     for ii in range(5):
-        slot_list.append(SlotW10(init_dict=Slot1.as_dict()))
-        slot_list.append(SlotW22(init_dict=Slot2.as_dict()))
+        slot_list.append(SlotW10.from_object(Slot1))
+        slot_list.append(SlotW22.from_object(Slot2))
 
     # Two slots in the list are modified (bigger than the others)
     stator.slot_list = slot_list

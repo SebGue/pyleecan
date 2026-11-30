@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/DriveWave.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -31,9 +28,6 @@ class DriveWave(Drive):
 
     wave: Import = Field(default_factory=lambda: Import())
     """Wave generator"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.DriveWave.get_wave
     def get_wave(self, output: Output | None = None) -> DataTime:

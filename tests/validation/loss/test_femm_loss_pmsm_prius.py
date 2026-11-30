@@ -300,7 +300,7 @@ def test_LossFEMM_Prius():
         assert power_dict[key] == pytest.approx(exp_power_dict[key], rel=1e-2)
 
     # Same with temporal approach
-    out_time = out.copy()
+    out_time = out.model_copy(deep=True)
     out_time.simu.loss = LossFEA(
         is_get_meshsolution=True,
         Tsta=100,
@@ -335,7 +335,7 @@ def test_LossFEMM_Prius():
     #     assert power_dict_t[key] == pytest.approx(exp_power_dict_t[key], rel=1e-2)
 
     # Same with Bertotti skew
-    out1 = out.copy()
+    out1 = out.model_copy(deep=True)
     out1.simu.loss = LossFEA(
         is_get_meshsolution=True,
         Tsta=100,
@@ -368,7 +368,7 @@ def test_LossFEMM_Prius():
         assert power_dict1[key] == pytest.approx(exp_power_dict1[key], rel=1e-2)
 
     # Same with linear skew
-    simu_skew = simu.copy()
+    simu_skew = simu.model_copy(deep=True)
     simu_skew.mag.Slice_enforced = None
     simu_skew.name = simu_skew.name + "_Skew"
     simu_skew.machine.rotor.skew = Skew(rate=1, type_skew="linear", Nstep=3)
@@ -395,7 +395,7 @@ def test_LossFEMM_Prius():
         assert power_dict_skew[key] == pytest.approx(exp_power_dict_skew[key], rel=1e-2)
 
     # Same with Bertotti skew
-    out_skew1 = out_skew.copy()
+    out_skew1 = out_skew.model_copy(deep=True)
     out_skew1.simu.loss = LossFEA(
         is_get_meshsolution=True,
         Tsta=100,

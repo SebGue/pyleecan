@@ -1,10 +1,7 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Optimization/OptiBayesAlgSmoot.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from datetime import datetime
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -43,9 +40,6 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
     """Number of individuals for each generation"""
     nb_gen: int = Field(default=100, ge=1)
     """Number of generations for the genetic part"""
-
-    _package: ClassVar[str] = "Optimization"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Optimization.OptiBayesAlgSmoot.check_optimization_input
     def check_optimization_input(self) -> None:

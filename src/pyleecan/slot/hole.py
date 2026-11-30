@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/Hole.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -63,9 +60,6 @@ class Hole(LegacyModel):
     """Dictionary add an offset to the magnetization direction of the magnets (key=magnet_X, value=angle[rad])"""
     Alpha0: float = Field(default=0, ge=0, le=6.29, json_schema_extra={"unit": "rad"})
     """Shift angle of the holes around circumference"""
-
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.Hole.comp_height
     def comp_height(self, *, lam: Lamination) -> float:
@@ -580,7 +574,7 @@ class Hole(LegacyModel):
         surf_list = []
         for ii in range(Zh // sym):
             for surf in hole_surf_list:
-                new_surf = surf.copy()
+                new_surf = surf.model_copy(deep=True)
                 new_surf.rotate(ii * 2 * np.pi / Zh)
                 # Update label like "Rotor-0_HoleVoid_R0-T0-S0"
                 new_surf.label = update_RTS_index(label=new_surf.label, S_id=ii)
@@ -590,13 +584,13 @@ class Hole(LegacyModel):
         if is_split and sym > 1:
             # Add an extra surface for each cut (alpha0 > 0)
             for surf in hole_surf_list:
-                last_surf = surf.copy()
+                last_surf = surf.model_copy(deep=True)
                 last_surf.rotate((ii + 1) * 2 * np.pi / Zh)
                 # Update label like "Rotor-0_HoleVoid_R0-T0-S0"
                 last_surf.label = update_RTS_index(label=last_surf.label, S_id=ii + 1)
                 surf_list.append(last_surf)
 
-                first_surf = surf.copy()
+                first_surf = surf.model_copy(deep=True)
                 first_surf.rotate((Zh - 1) * 2 * np.pi / Zh)
                 # Update label like "Rotor-0_HoleVoid_R0-T0-S0"
                 first_surf.label = update_RTS_index(label=first_surf.label, S_id=Zh - 1)

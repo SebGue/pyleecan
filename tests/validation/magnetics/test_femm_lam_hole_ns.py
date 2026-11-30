@@ -36,13 +36,13 @@ def test_FEMM_LamHoleNS():
         makedirs(res_path)
     TP = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     TP.name = "Toyota_Prius_HoleNS_FEMM"
-    TPNS = TP.copy()
+    TPNS = TP.model_copy(deep=True)
     # Change rotor type to have different North/South Pole
-    TPNS.rotor = LamHoleNS(init_dict=TP.rotor.as_dict())
+    TPNS.rotor = LamHoleNS.from_object(TP.rotor)
     # North pole is unchange
     TPNS.rotor.hole_north = TP.rotor.hole
     # Change magnet dimensions on south pole
-    TPNS.rotor.hole_south = [TP.rotor.hole[0].copy()]
+    TPNS.rotor.hole_south = [TP.rotor.hole[0].model_copy(deep=True)]
     TPNS.rotor.hole_south[0].H3 *= 2
     TPNS.rotor.hole_south[0].H2 *= 8
     # First magnet of south pole have different material
@@ -94,7 +94,7 @@ def test_FEMM_LamHoleNS():
     simu.path_result = join(res_path, simu.name)
 
     # Same simu without symetry
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.name = simu.name + "_Full"
     simu2.path_result = join(res_path, simu2.name)
     simu2.mag.is_periodicity_a = False

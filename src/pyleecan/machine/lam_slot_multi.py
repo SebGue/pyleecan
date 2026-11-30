@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/LamSlotMulti.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from matplotlib.patches import Patch
@@ -46,9 +43,6 @@ class LamSlotMulti(Lamination):
     """Angular position of the Slots"""
     sym_dict_enforced: dict[str, Any] | None = None
     """Dictionary to enforce the lamination symmetry"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.LamSlotMulti.check
     def check(self) -> None:

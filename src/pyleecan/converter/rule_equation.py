@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Converter/RuleEquation.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 from sympy.solvers import solve
 
@@ -35,9 +32,6 @@ class RuleEquation(Rule):
     """conversion paramter to pyleecan (Y are always on other side"""
     file_name: str | None = None
     """use just to debug, give name of file"""
-
-    _package: ClassVar[str] = "Converter"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Converter.RuleEquation.convert_to_other
     def convert_to_other(

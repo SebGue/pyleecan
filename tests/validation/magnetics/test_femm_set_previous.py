@@ -45,7 +45,7 @@ def test_FEMM_set_previous():
     )
 
     # Definition of the magnetic simulation without previous ans file
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.mag.is_set_previous = False
 
     start = time()

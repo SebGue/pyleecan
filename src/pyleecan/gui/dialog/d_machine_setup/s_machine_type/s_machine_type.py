@@ -178,7 +178,7 @@ class SMachineType(Gen_SMachineType, QWidget):
         p = self.machine.stator.get_pole_pair_number()
         # Get the correct machine class
         mach = self.mach_list[index]["init_machine"]
-        self.machine = type(mach)(init_dict=mach.as_dict())
+        self.machine = mach.model_copy(deep=True)
         self.in_machine_desc.setPlaceholderText(self.mach_list[index]["txt"])
         if p is not None:
             self.si_p.setValue(p)

@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Material/Material.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 from pydantic import Field
 
@@ -67,6 +62,3 @@ class Material(LegacyModel):
     """material description"""
     path: str = ""
     """Path to the material file"""
-
-    _package: ClassVar[str] = "Material"
-    """Name of the package of the legacy class module"""

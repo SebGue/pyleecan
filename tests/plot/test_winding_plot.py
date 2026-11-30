@@ -218,7 +218,7 @@ class Test_Winding_plot(object):
             machine = load(join(DATA_DIR, "machine", machine_name + ".json"))
 
             # Plotting the machine with its winding after applying the reverse winding transformation
-            machine_reverse_wind = machine.copy()
+            machine_reverse_wind = machine.model_copy(deep=True)
             machine_reverse_wind.name += " with winding reversed"
             machine_reverse_wind.stator.winding.is_reverse_wind = True
             machine_reverse_wind.stator.plot(
@@ -231,7 +231,7 @@ class Test_Winding_plot(object):
             )
 
             # Plotting the machine with its winding after applying the slot shift transformation
-            machine_Nslot_shift_wind = machine.copy()
+            machine_Nslot_shift_wind = machine.model_copy(deep=True)
             machine_Nslot_shift_wind.name += " with slot shifted"
             machine_Nslot_shift_wind.stator.winding.Nslot_shift_wind = 2
             machine_Nslot_shift_wind.stator.plot(
@@ -245,7 +245,7 @@ class Test_Winding_plot(object):
             )
 
             # Plotting the machine with its winding after applying the reverse layer transformation
-            machine_is_reverse_layer = machine.copy()
+            machine_is_reverse_layer = machine.model_copy(deep=True)
             machine_is_reverse_layer.name += " with layer reversed"
             machine_is_reverse_layer.stator.winding.is_reverse_layer = True
             machine_is_reverse_layer.stator.plot(
@@ -259,7 +259,7 @@ class Test_Winding_plot(object):
             )
 
             # Plotting the machine with its winding after applying the change layer transformation
-            machine_is_change_layer = machine.copy()
+            machine_is_change_layer = machine.model_copy(deep=True)
             machine_is_change_layer.name += " with layer changed"
             machine_is_change_layer.stator.winding.is_change_layer = True
             machine_is_change_layer.stator.plot(
@@ -273,7 +273,7 @@ class Test_Winding_plot(object):
             )
 
             # Plotting the machine with its winding after applying the permute B-C transformation
-            machine_is_permute_B_C = machine.copy()
+            machine_is_permute_B_C = machine.model_copy(deep=True)
             machine_is_permute_B_C.name += " with B-C permuted"
             machine_is_permute_B_C.stator.winding.is_permute_B_C = True
             machine_is_permute_B_C.stator.plot(
@@ -327,7 +327,7 @@ class Test_Winding_plot(object):
             machine = load(join(DATA_DIR, "machine", machine_name + ".json"))
 
             # Plotting the machine with its winding after applying the reverse winding transformation
-            machine_reverse_wind = machine.copy()
+            machine_reverse_wind = machine.model_copy(deep=True)
             machine_reverse_wind.name += " with winding reversed"
             machine_reverse_wind.stator.winding.is_reverse_wind = True
             machine_reverse_wind.stator.winding.plot_linear(
@@ -341,7 +341,7 @@ class Test_Winding_plot(object):
             )
 
             # Plotting the machine with its winding after applying the slot shift transformation
-            machine_Nslot_shift_wind = machine.copy()
+            machine_Nslot_shift_wind = machine.model_copy(deep=True)
             machine_Nslot_shift_wind.name += " with slot shifted"
             machine_Nslot_shift_wind.stator.winding.Nslot_shift_wind = 2
             machine_Nslot_shift_wind.stator.winding.plot_linear(
@@ -356,7 +356,7 @@ class Test_Winding_plot(object):
             )
 
             # Plotting the machine with its winding after applying the reverse layer transformation
-            machine_is_reverse_layer = machine.copy()
+            machine_is_reverse_layer = machine.model_copy(deep=True)
             machine_is_reverse_layer.name += " with layer reversed"
             machine_is_reverse_layer.stator.winding.is_reverse_layer = True
             machine_is_reverse_layer.stator.winding.plot_linear(
@@ -371,7 +371,7 @@ class Test_Winding_plot(object):
             )
 
             # Plotting the machine with its winding after applying the permute B-C transformation
-            machine_is_permute_B_C = machine.copy()
+            machine_is_permute_B_C = machine.model_copy(deep=True)
             machine_is_permute_B_C.name += " with B-C permuted"
             machine_is_permute_B_C.stator.winding.is_permute_B_C = True
             machine_is_permute_B_C.stator.winding.plot_linear(

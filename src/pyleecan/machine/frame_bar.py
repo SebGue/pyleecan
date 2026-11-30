@@ -1,10 +1,7 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/FrameBar.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from copy import deepcopy
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -37,9 +34,6 @@ class FrameBar(Frame):
     """Number of bars"""
     wbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
     """Width of bars"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.FrameBar.build_geometry
     def build_geometry(

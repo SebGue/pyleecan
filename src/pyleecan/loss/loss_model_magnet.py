@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Loss/LossModelMagnet.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -33,9 +30,6 @@ class LossModelMagnet(LossModel):
     Attributes
     ----------
     """
-
-    _package: ClassVar[str] = "Loss"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Loss.LossModelMagnet.comp_kseg
     def comp_kseg(self, machine: Machine) -> float:
@@ -234,7 +228,7 @@ class LossModelMagnet(LossModel):
         Az_dt = solution_A.field
         axes_list = Az_dt.get_axes()
         Time_orig = axes_list[0]
-        Time = Time_orig.copy()
+        Time = Time_orig.model_copy(deep=True)
 
         # Check Time axis periodicity in function of group
         is_change_Time = False

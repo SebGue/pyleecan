@@ -99,7 +99,7 @@ class PVentUD(Gen_PVentUD, QWidget):
     def update_graph(self):
         """Plot the lamination with/without the slot"""
         # Use a copy to avoid changing the main object
-        lam = self.lam.copy()
+        lam = self.lam.model_copy(deep=True)
         try:
             self.vent.check(lam=self.lam)
             lam.axial_vent = [self.vent]
@@ -139,7 +139,8 @@ class PVentUD(Gen_PVentUD, QWidget):
             return
 
         # Update the slot object
-        self.vent.__init__(init_dict=vent.as_dict())  # keep pointer
+        for name in type(vent).model_fields:  # keep pointer
+            setattr(self.vent, name, getattr(vent, name))
         # Update GUI widget according to hole
         self.si_Zh.blockSignals(True)
         self.si_Zh.setValue(self.vent.Zh)

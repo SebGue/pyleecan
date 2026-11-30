@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/EndWindingRect.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -39,9 +36,6 @@ class EndWindingRect(EndWinding):
     """permeance factor related to end winding length"""
     lambda_width: float = Field(default=0, ge=0)
     """permeance factor related to end winding width"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.EndWindingRect.comp_inductance
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:

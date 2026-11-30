@@ -102,7 +102,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
     def update_graph(self):
         """Plot the lamination with/without the hole"""
         # Use a copy to avoid changing the main object
-        lam = self.lam.copy()
+        lam = self.lam.model_copy(deep=True)
         try:
             self.hole.check(lam=self.lam)
             lam.hole = [self.hole]
@@ -146,7 +146,8 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
 
         # Update the hole object
         Zh = self.hole.Zh
-        self.hole.__init__(init_dict=hole.as_dict())  # keep pointer
+        for name in type(hole).model_fields:  # keep pointer
+            setattr(self.hole, name, getattr(hole, name))
         self.hole.Zh = Zh
         if self.lam is not None:
             # Set again in its lamination (the container links the hole)

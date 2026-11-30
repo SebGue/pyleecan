@@ -80,7 +80,6 @@ if TYPE_CHECKING:
     from pyleecan.geometry.line import Line
     from pyleecan.geometry.surface import Surface
     from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
-    from pyleecan.machine.lam_slot import LamSlot
     from pyleecan.machine.lam_slot_wind import LamSlotWind
     from pyleecan.machine.machine import Machine
     from pyleecan.machine.magnet import Magnet
@@ -1238,13 +1237,11 @@ class femm_pyleecan:
         )
 
         # Modifiy the machine to match the conditions
-        machine_edit = machine.copy()
+        machine_edit = machine.model_copy(deep=True)
         if is_remove_slotR:  # Remove all slots on the rotor
-            lam_dict = machine_edit.rotor.as_dict()
-            machine_edit.rotor = Lamination(init_dict=lam_dict)
+            machine_edit.rotor = Lamination.from_object(machine_edit.rotor)
         if is_remove_slotS:  # Remove all slots on the stator
-            lam_dict = machine_edit.stator.as_dict()
-            machine_edit.stator = Lamination(init_dict=lam_dict)
+            machine_edit.stator = Lamination.from_object(machine_edit.stator)
         # Remove ventilations
         if is_remove_ventR:
             for lam in machine_edit.get_lam_list(is_int_to_ext=True):

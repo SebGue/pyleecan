@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/Drive.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 from pydantic import Field
 
@@ -32,6 +27,3 @@ class Drive(LegacyModel):
     """Maximum RMS current of the Drive"""
     is_current: bool = False
     """True to generate current waveform, False for voltage"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""

@@ -74,7 +74,7 @@ def test_FEMM_periodicity_time_no_periodicity_a():
     simu.force = ForceMT()
 
     # Definition of the magnetic simulation: no periodicity
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.name = name + "_2"
     simu2.mag.is_periodicity_t = False
 
@@ -218,7 +218,7 @@ def test_FEMM_periodicity_time():
     simu.force = ForceMT()
 
     # Definition of the magnetic simulation: no periodicity
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.name = name + "_2"
     simu2.mag.is_periodicity_t = False
 
@@ -429,7 +429,7 @@ def test_FEMM_periodicity_angle():
 
     # Definition of the magnetic simulation: no periodicity
     # Definition of the magnetic simulation: no periodicity
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.name = simu.name + "_Full"
     simu2.mag.is_periodicity_a = False
 
@@ -578,7 +578,7 @@ def test_Bore_sym():
     assert TP.comp_periodicity_spatial() == (4, True)
 
     # Add notch on sym line
-    TP2 = TP.copy()
+    TP2 = TP.model_copy(deep=True)
     TP2.rotor.notch.append(NotchEvenDist(alpha=0, notch_shape=NR))
     fig, ax = TP2.plot(sym=8, is_show_fig=False, is_clean_plot=True)
     # fig.savefig(join(save_path, "2_notch_sym.png"))
@@ -613,17 +613,17 @@ def test_Bore_sym():
     )
 
     # Definition of the magnetic simulation: no periodicity
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.name = simu.name + "_Full"
     simu2.path_result = join(res_path, simu2.name)
     simu2.mag.is_periodicity_a = False
 
-    simu3 = simu.copy()
+    simu3 = simu.model_copy(deep=True)
     simu3.machine = TP2
     simu3.name = simu.name + "_2_notch"
     simu3.path_result = join(res_path, simu3.name)
 
-    simu4 = simu.copy()
+    simu4 = simu.model_copy(deep=True)
     simu4.machine = TP2
     simu4.name = simu.name + "_2_notch_Full"
     simu4.path_result = join(res_path, simu4.name)
@@ -691,7 +691,7 @@ def test_Bore_sym():
 def test_Ring_Magnet():
     """Check that a machine with Ring magnet can be simulated with sym"""
     machine = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
-    machine.rotor.slot = SlotM18(init_dict=machine.rotor.slot.as_dict())
+    machine.rotor.slot = SlotM18.from_object(machine.rotor.slot)
     simu = Simu1(name="test_FEMM_periodicity_RingMag", machine=machine)
 
     # Definition of the enforced output of the electrical module
@@ -719,7 +719,7 @@ def test_Ring_Magnet():
     simu.force = ForceMT()
 
     # Definition of the magnetic simulation: no periodicity
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu.name = simu.name + "_no_sym"
     simu2.name = simu2.name + "_sym"
     simu2.mag.is_periodicity_a = True
@@ -782,7 +782,7 @@ def test_Ring_Magnet_2():
     """Check that a machine with 2 Ring magnet can be simulated with sym"""
     machine = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
     H0 = machine.rotor.slot.H0
-    machine.rotor.slot = SlotM18_2(init_dict=machine.rotor.slot.as_dict())
+    machine.rotor.slot = SlotM18_2.from_object(machine.rotor.slot)
     machine.rotor.slot.H0_bore = machine.rotor.Rext - machine.rotor.Rint - H0
     machine.rotor.slot.H0_gap = H0
     machine.rotor.Rext = machine.rotor.Rint
@@ -844,7 +844,7 @@ def test_Ring_Magnet_2():
     simu.force = ForceMT()
 
     # Definition of the magnetic simulation: no periodicity
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu.name = simu.name + "_no_sym"
     simu2.name = simu2.name + "_sym"
     simu2.mag.is_periodicity_a = True

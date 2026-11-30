@@ -985,7 +985,6 @@ class ClassConverter:
                 except SyntaxError:
                     value = repr(value)
                 constants.append(f"{key}: {fields.use('ClassVar')} = {value}")
-        package = f'_package: {fields.use("ClassVar")}[str] = "{legacy.package}"'
         lines = {f"import {module}" for module in fields.modules}
         by_module = {}
         for module, item in fields.imports:
@@ -1013,7 +1012,7 @@ class ClassConverter:
         out.append(f"class {self.names[name]}({base}):")
         out.append("    " + docstring(legacy.desc or self.names[name]))
         body = [*constants, *([""] if constants else [])]
-        body += [*field_lines, *([""] if field_lines else []), package]
+        body += field_lines
         out.append("")
         out += ["    " + line if line else "" for line in body]
         for function in functions:

@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Output/LUTdq.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 import scipy.interpolate as scp_int
@@ -40,9 +37,6 @@ class LUTdq(LUT):
         default=None, json_schema_extra={"unit": "Wbrms"}
     )
     """RMS stator winding flux linkage spectrum in dqh frame including harmonics (only magnets)"""
-
-    _package: ClassVar[str] = "Output"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Output.LUTdq.get_index_open_circuit
     def get_index_open_circuit(self) -> int | None:

@@ -40,7 +40,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         self.setupUi(self)
 
         # Saving arguments
-        self.machine = machine.copy()
+        self.machine = machine.model_copy(deep=True)
         self.is_stator = is_stator
         self.material_dict = material_dict
 

@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Geometry/PolarArc.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 from matplotlib.patches import Polygon
@@ -32,9 +27,6 @@ class PolarArc(Surface):
     """Polar angle"""
     height: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
     """The Heigth of the PolarAngle"""
-
-    _package: ClassVar[str] = "Geometry"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Geometry.PolarArc.check
     def check(self) -> None:

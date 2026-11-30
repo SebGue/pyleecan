@@ -1,10 +1,7 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Post/PostLUT.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
@@ -36,9 +33,6 @@ class PostLUT(PostMethod):
     """True to save LUT in PostLUT"""
     file_name: str = "LUT"
     """File name of the file created if is_save_LUT is True"""
-
-    _package: ClassVar[str] = "Post"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Post.PostLUT.run
     def run(self, LUT: LUT) -> None:

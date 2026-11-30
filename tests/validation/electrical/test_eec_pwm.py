@@ -57,7 +57,7 @@ def test_EEC_PWM(param_dict):
     Us_PWM = np.zeros((M_I_val.size, PWM_orders.shape[0]))
     Is_PWM = np.zeros((M_I_val.size, PWM_orders.shape[0]))
     for ii, M_I in enumerate(M_I_val):
-        simu_M_I = simu.copy()
+        simu_M_I = simu.model_copy(deep=True)
 
         U0 = M_I * Vdc1 / (2 * np.sqrt(2))
         simu_M_I.input.OP.Ud_ref = U0

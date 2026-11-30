@@ -35,7 +35,7 @@ def test_EEC_LSRPM(nb_worker=int(0.5 * cpu_count())):
     simu.input.set_Id_Iq(I0=250 / sqrt(2), Phi0=60 * pi / 180)
 
     # Define second simu for FEMM comparison
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.name = "test_EEC_LSRPM_FEMM"
 
     # Definition of the electrical simulation (FEMM)

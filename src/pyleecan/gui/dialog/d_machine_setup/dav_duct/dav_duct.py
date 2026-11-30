@@ -29,7 +29,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         self.setupUi(self)
 
         self.obj = lamination  # Current object
-        self.lam = lamination.copy()  # Copy to modify
+        self.lam = lamination.model_copy(deep=True)  # Copy to modify
 
         # Init the GUI
         if len(self.lam.axial_vent) == 0:  # No vent => init circle

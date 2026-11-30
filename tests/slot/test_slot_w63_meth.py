@@ -195,7 +195,7 @@ class Test_SlotW63_meth(object):
     def test_check_Inner_error(self, test_dict):
         """Check that the ERROR is raised"""
 
-        test_obj = test_dict["test_obj"].copy()
+        test_obj = test_dict["test_obj"].model_copy(deep=True)
 
         test_obj.is_internal = False
         with pytest.raises(S63_InnerCheckError) as context:

@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/EndWindingCirc.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -28,9 +25,6 @@ class EndWindingCirc(EndWinding):
 
     coil_pitch: float | None = None
     """effective coil pitch (override) for length calculation"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.EndWindingCirc.comp_inductance
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:

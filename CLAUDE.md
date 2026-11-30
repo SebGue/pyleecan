@@ -38,7 +38,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   (`slot.comp_height(lam=lam)`, `eec.comp_parameters(machine=machine)`): keyword-only
   and required when the method always needs it, in all the classes of a family
   (`tests/repository/test_containers.py`).
-- The legacy layer (`LegacyModel`, `as_dict`, `compare`, `copy`...)
+- The legacy layer (`LegacyModel`, `as_dict`, `from_dict`...)
   is removed in Phase 2 Step 5; target API: `model_dump`, `model_validate`,
   `model_copy`, `==`.
 - None only in the fields typed `X | None`; incomplete objects (loaded from a file, edited

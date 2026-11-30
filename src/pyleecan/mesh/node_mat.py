@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Mesh/NodeMat.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import ClassVar, Optional, Union
+from typing import Optional, Union
 
 import numpy as np
 
@@ -38,9 +35,6 @@ class NodeMat(LegacyModel):
     """Sensibility for node searching"""
     indice: NDArray | None = None
     """Nodes unique indices"""
-
-    _package: ClassVar[str] = "Mesh"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Mesh.NodeMat.add_node
     def add_node(self, coordinate: np.typing.ArrayLike) -> Union[None, int]:

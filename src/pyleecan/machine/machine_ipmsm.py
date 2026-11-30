@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/MachineIPMSM.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 from pydantic import Field
 
@@ -32,9 +27,6 @@ class MachineIPMSM(MachineSync):
     """Machine's Rotor"""
     stator: Lamination = Field(default_factory=lambda: Lamination())
     """Machine's Stator"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.MachineIPMSM.check
     def check(self) -> None:

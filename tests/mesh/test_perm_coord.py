@@ -67,7 +67,7 @@ def test_perm_coord():
         solution_dict={solution.label: solution},
         dimension=3,
     )
-    MSol_before = MSol.copy()
+    MSol_before = MSol.model_copy(deep=True)
     MSol.perm_coord(perm_coord_list=[0, 2, 1])
 
     assert (

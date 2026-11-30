@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Geometry/Circle.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from matplotlib.patches import Circle as Circle_patches
@@ -44,9 +41,6 @@ class Circle(Surface):
     """center of the Circle"""
     prop_dict: dict[str, Any] = Field(default_factory=dict)
     """Property dict to apply on the lines"""
-
-    _package: ClassVar[str] = "Geometry"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Geometry.Circle.check
     def check(self) -> None:

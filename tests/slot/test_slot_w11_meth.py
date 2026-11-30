@@ -169,7 +169,7 @@ class Test_SlotW11_meth(object):
     @pytest.mark.parametrize("test_dict", slotW11_test)
     def test_schematics(self, test_dict):
         """Check that the schematics is correct"""
-        test_obj = test_dict["test_obj"].copy()
+        test_obj = test_dict["test_obj"].model_copy(deep=True)
         point_dict = test_obj.slot._comp_point_coordinate(lam=test_obj)
 
         # Check width
@@ -229,7 +229,7 @@ class Test_SlotW11_meth(object):
     @pytest.mark.parametrize("test_dict", slotW11_test)
     def test_comp_surface(self, test_dict):
         """Check that the computation of the surface is correct"""
-        test_obj = test_dict["test_obj"].copy()
+        test_obj = test_dict["test_obj"].model_copy(deep=True)
         result = test_obj.slot.comp_surface(lam=test_obj)
 
         a = result
@@ -244,7 +244,7 @@ class Test_SlotW11_meth(object):
     @pytest.mark.parametrize("test_dict", slotW11_test)
     def test_comp_surface_active(self, test_dict):
         """Check that the computation of the winding surface is correct"""
-        test_obj = test_dict["test_obj"].copy()
+        test_obj = test_dict["test_obj"].model_copy(deep=True)
         result = test_obj.slot.comp_surface_active(lam=test_obj)
 
         a = result
@@ -259,7 +259,7 @@ class Test_SlotW11_meth(object):
     @pytest.mark.parametrize("test_dict", slotW11_test)
     def test_comp_surface_opening(self, test_dict):
         """Check that the computation of the opening surface is correct"""
-        test_obj = test_dict["test_obj"].copy()
+        test_obj = test_dict["test_obj"].model_copy(deep=True)
         result = test_obj.slot.comp_surface_opening(lam=test_obj)
 
         a = result
@@ -275,7 +275,7 @@ class Test_SlotW11_meth(object):
     @pytest.mark.parametrize("test_dict", slotW11_test)
     def test_comp_height(self, test_dict):
         """Check that the computation of the height is correct"""
-        test_obj = test_dict["test_obj"].copy()
+        test_obj = test_dict["test_obj"].model_copy(deep=True)
         result = test_obj.slot.comp_height(lam=test_obj)
 
         a = result
@@ -290,7 +290,7 @@ class Test_SlotW11_meth(object):
     @pytest.mark.parametrize("test_dict", slotW11_test)
     def test_comp_angle_opening(self, test_dict):
         """Check that the computation of the average opening angle iscorrect"""
-        test_obj = test_dict["test_obj"].copy()
+        test_obj = test_dict["test_obj"].model_copy(deep=True)
         a = test_obj.slot.comp_angle_opening(lam=test_obj)
         assert a == 2 * arcsin(test_obj.slot.W0 / (2 * 0.1325))
         # Check that the analytical method returns the same result as the numerical one
@@ -301,7 +301,7 @@ class Test_SlotW11_meth(object):
     @pytest.mark.parametrize("test_dict", slotW11_test)
     def test_comp_angle_active_eq(self, test_dict):
         """Check that the computation of the average angle is correct"""
-        test_obj = test_dict["test_obj"].copy()
+        test_obj = test_dict["test_obj"].model_copy(deep=True)
         result = test_obj.slot.comp_angle_active_eq(lam=test_obj)
 
         a = result
@@ -312,7 +312,7 @@ class Test_SlotW11_meth(object):
     @pytest.mark.parametrize("test_dict", slotW11_test)
     def test_build_geometry_active(self, test_dict):
         """Check that the active geometry is correctly split"""
-        test_obj = test_dict["test_obj"].copy()
+        test_obj = test_dict["test_obj"].model_copy(deep=True)
         surf_list = test_obj.slot.build_geometry_active(Nrad=3, Ntan=2, lam=test_obj)
 
         # Check label
@@ -400,7 +400,7 @@ class Test_SlotW11_meth(object):
 
     def test_comp_surface_change_W3(self):
         # Check surface, change, W3, check surface again
-        test_obj = lam_CT.copy()
+        test_obj = lam_CT.model_copy(deep=True)
 
         assert test_obj.slot.W1 is None
         assert test_obj.slot.W2 is None

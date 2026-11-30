@@ -1,10 +1,7 @@
-# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/DataLinspace.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from importlib import import_module
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from pydantic import Field
@@ -67,9 +64,6 @@ class DataLinspace(Data):
     is_overlay: bool = False
     """True if axis must be used to overlay curves in plots"""
 
-    _package: ClassVar[str] = "SciDataTool"
-    """Name of the package of the legacy class module"""
-
     # Inlined from Methods.SciDataTool.DataLinspace.get_axis_periodic
     def get_axis_periodic(self, Nper: int, is_aper: bool = False) -> DataLinspace:
         """Returns the vector 'axis' taking symmetries into account.
@@ -129,7 +123,7 @@ class DataLinspace(Data):
 
         except AxisError:
             # Periodicity cannot be applied, return full axis
-            New_axis = self.copy()
+            New_axis = self.model_copy(deep=True)
 
         return New_axis
 

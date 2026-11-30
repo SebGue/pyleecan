@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Output/OutGeo.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 from pydantic import Field
 
@@ -101,6 +96,3 @@ class OutGeo(LegacyModel):
     """Number of time periodicities of the machine in rotating referential"""
     is_antiper_t_R: bool | None = None
     """True if an time anti-periodicity is possible after the periodicities in rotating referential"""
-
-    _package: ClassVar[str] = "Output"
-    """Name of the package of the legacy class module"""

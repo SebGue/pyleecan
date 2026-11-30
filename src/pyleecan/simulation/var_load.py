@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/VarLoad.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -8,6 +5,7 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 
 from pyleecan._core.class_lookup import import_class
+from pyleecan._core.equality import differences
 from pyleecan._core.io.load import load_init_dict
 from pyleecan._core.logger_context import get_logger
 from pyleecan.simulation.op_matrix import OPMatrix
@@ -34,8 +32,6 @@ class VarLoad(VarSimu):
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("OP_matrix",)
     """Fields set by a legacy custom setter (_set_<field>)"""
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.VarLoad._set_OP_matrix
     def _set_OP_matrix(self, value) -> None:
@@ -52,7 +48,7 @@ class VarLoad(VarSimu):
                 value = None
         if isinstance(value, dict) and "__class__" in value:
             class_obj = import_class(value.get("__class__"), "OP_matrix")
-            value = class_obj(init_dict=value)
+            value = class_obj.from_dict(value)
         elif isinstance(value, np.ndarray):
             # Conver matrix to OP_matrix object
             # Local import: avoids circular imports
@@ -110,7 +106,7 @@ class VarLoad(VarSimu):
         ref_simu_index = None
         logger = get_logger(self)
         for ii, simu in enumerate(simu_dict["simulation_list"]):
-            diff_list = simu.input.compare(ref_simu.input, name="input")
+            diff_list = differences(simu.input, ref_simu.input, name="input")
             # # Remove not meaningfull differences
             # if "simu.mag.file_name" in diff_list:
             #     diff_list.remove("simu.mag.file_name")

@@ -1,11 +1,8 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Mesh/MeshVTK.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
 import shutil
-from typing import TYPE_CHECKING, ClassVar, Literal, Optional
+from typing import TYPE_CHECKING, Literal, Optional
 
 import numpy as np
 import pyvista as pv
@@ -93,9 +90,6 @@ class MeshVTK(Mesh):
     node_normals: NDArray | None = None
     """Array of normals to nodes (element vertices)"""
 
-    _package: ClassVar[str] = "Mesh"
-    """Name of the package of the legacy class module"""
-
     # Inlined from Methods.Mesh.MeshVTK.convert
     def convert(
         self,
@@ -120,7 +114,7 @@ class MeshVTK(Mesh):
         """
 
         if meshtype == "MeshVTK":
-            new_mesh = self.copy()
+            new_mesh = self.model_copy(deep=True)
             new_mesh.node.coordinate *= scale
         elif meshtype == "MeshMat":
             # Avoid circular import

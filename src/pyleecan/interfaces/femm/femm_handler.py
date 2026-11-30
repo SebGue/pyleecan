@@ -26,13 +26,7 @@ class _FEMMHandler(object):
     enable to start FEMM and run commands in it
     """
 
-    def __init__(self, HandleToFEMM=None, init_dict=None):
-        object.__init__(self)
-        if init_dict is not None:  # Initialisation by dict
-            assert type(init_dict) is dict
-            # Overwrite default value with init_dict content
-            if "HandleToFEMM" in list(init_dict.keys()):
-                HandleToFEMM = init_dict["HandleToFEMM"]
+    def __init__(self, HandleToFEMM=None):
         self.HandleToFEMM = HandleToFEMM
         if is_windows_os:
             pythoncom.CoInitialize()
@@ -49,15 +43,9 @@ class _FEMMHandler(object):
     @classmethod
     def from_dict(cls, data, **kwargs):
         """Handler of a dump (as_dict): not connected to FEMM"""
-        return cls(
-            init_dict={key: value for key, value in data.items() if key != "__class__"}
-        )
+        return cls()
 
     model_validate = from_dict
-
-    def compare(self, other, ignore_list=list(), name="self", is_add_value=False):
-        """Compare two objects and return list of differences"""
-        return list()
 
     def fixpath(self, myPath):
         return myPath.replace("\\", "/").replace("//", "/")

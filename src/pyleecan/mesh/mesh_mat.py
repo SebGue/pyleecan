@@ -1,12 +1,9 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Mesh/MeshMat.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import copy
 import os
 from itertools import repeat
-from typing import ClassVar, Dict, List, Literal, Optional, Tuple, Union
+from typing import Dict, List, Literal, Optional, Tuple, Union
 
 import meshio
 import numpy as np
@@ -60,8 +57,6 @@ class MeshMat(Mesh):
 
     is_renum: bool = Field(default=False, alias="_is_renum")
     """True if renumering the nodes and elements is useful when renum method is called (saving calculation time)"""
-    _package: ClassVar[str] = "Mesh"
-    """Name of the package of the legacy class module"""
 
     @property
     def _is_renum(self):
@@ -187,7 +182,7 @@ class MeshMat(Mesh):
             )
 
         if meshtype == "MeshMat":
-            new_mesh = self.copy()
+            new_mesh = self.model_copy(deep=True)
             new_mesh.node.coordinate *= scale
             return new_mesh
 
@@ -588,7 +583,7 @@ class MeshMat(Mesh):
         """
 
         # Numbering and indices compatible with pyvista
-        mesh_renum = self.copy()
+        mesh_renum = self.model_copy(deep=True)
         mesh_renum.renum()
 
         nodes = mesh_renum.get_node_coordinate()
@@ -705,7 +700,7 @@ class MeshMat(Mesh):
         """
 
         # Dynamic import
-        new_mesh = self.copy()
+        new_mesh = self.model_copy(deep=True)
         new_mesh._is_renum = True
 
         new_mesh.element_dict = {

@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Optimization/OptiProblem.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import Any, Callable, ClassVar
+from typing import Any, Callable
 
 from pydantic import Field
 
@@ -57,6 +54,3 @@ class OptiProblem(LegacyModel):
     """Function to execute a preprocessing on the simulation right before it is run."""
     datakeeper_list: list[DataKeeper] = Field(default_factory=list)
     """List of DataKeepers to run on every output"""
-
-    _package: ClassVar[str] = "Optimization"
-    """Name of the package of the legacy class module"""

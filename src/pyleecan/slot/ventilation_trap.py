@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/VentilationTrap.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -64,9 +61,6 @@ class VentilationTrap(Hole):
     """Hole small basis"""
     W2: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
     """Hole large basis"""
-
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.VentilationTrap._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:

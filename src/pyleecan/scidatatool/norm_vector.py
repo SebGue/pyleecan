@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/Norm_vector.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -27,9 +24,6 @@ class NormVector(Normalization):
 
     vector: NDArray | None = None
     """vector to replace axis values"""
-
-    _package: ClassVar[str] = "SciDataTool"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.SciDataTool.Norm_vector.normalize
     def normalize(

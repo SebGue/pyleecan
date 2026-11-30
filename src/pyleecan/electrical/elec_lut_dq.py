@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/ElecLUTdq.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -99,9 +96,6 @@ class ElecLUTdq(Electrical):
     load_rate: float = Field(default=1, ge=0, le=1)
     """Load rate between 0 (no-load) and 1 (full-load) for MTPA calculation"""
 
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
-
     # Inlined from Methods.Simulation.ElecLUTdq.comp_LUTdq
     def comp_LUTdq(self, *, simu: Simulation) -> LUTdq:
         """Compute Look up table function of Id / Iq
@@ -122,7 +116,7 @@ class ElecLUTdq(Electrical):
         if self.LUT_simu is None:
             raise Exception("Cannot calculate LUTdq if self.LUT_simu is None")
         else:
-            LUT_simu = self.LUT_simu.copy()
+            LUT_simu = self.LUT_simu.model_copy(deep=True)
 
         N0 = simu.input.OP.N0
 

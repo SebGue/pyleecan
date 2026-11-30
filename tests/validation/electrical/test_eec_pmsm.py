@@ -37,7 +37,7 @@ def test_EEC_PMSM(nb_worker=int(0.5 * cpu_count())):
     simu.input.set_Id_Iq(I0=250 / sqrt(2), Phi0=60 * pi / 180)
 
     # Definition of the magnetic simulation
-    simu_mag = simu.copy()
+    simu_mag = simu.model_copy(deep=True)
     simu_mag.mag = MagFEMM(
         is_periodicity_a=True, is_periodicity_t=True, nb_worker=nb_worker, T_mag=60
     )

@@ -5,6 +5,7 @@ from os.path import join
 import pytest
 from numpy import array
 
+from pyleecan._core.equality import differences
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
@@ -58,7 +59,7 @@ def test_copy_out():
     T_new = 0
     for ii in range(Nb_copy):
         T1 = time.time()
-        out_3 = out.copy()
+        out_3 = out.model_copy(deep=True)
         T2 = time.time()
         T_new += T2 - T1
 
@@ -66,14 +67,14 @@ def test_copy_out():
     T_old = 0
     for ii in range(Nb_copy):
         T1 = time.time()
-        out_2 = type(out)(init_dict=out.as_dict())
+        out_2 = type(out).from_dict(out.as_dict())
         T2 = time.time()
         T_old += T2 - T1
 
     print("Old method: " + str(T_old / Nb_copy))
     print("New method: " + str(T_new / Nb_copy))
 
-    assert len(out_3.compare(out_2, is_add_value=True)) == 0
+    assert len(differences(out_3, out_2, is_add_value=True)) == 0
 
 
 if __name__ == "__main__":

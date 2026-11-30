@@ -73,7 +73,7 @@ def find_best_phi0_jaguar():
         is_calc_torque_energy=False,
     )
 
-    simu_vop = simu.copy()
+    simu_vop = simu.model_copy(deep=True)
     simu_vop.var_simu = varload
     simu_vop.var_simu.is_keep_all_output = True
 

@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/LamSquirrelCageMag.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -34,9 +31,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
     hole: list[Hole] = Field(default_factory=list)
     """lamination Hole"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.LamSquirrelCageMag.build_geometry
     def build_geometry(
@@ -107,7 +101,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
             # Copy the hole for Zh / sym
             for ii in range(Zh // sym):
                 for surf in surf_hole:
-                    new_surf = type(surf)(init_dict=surf.as_dict())
+                    new_surf = surf.model_copy(deep=True)
                     new_surf.label = update_RTS_index(label=new_surf.label, S_id=ii)
                     new_surf.rotate(ii * angle)
                     hole_surf_list.append(new_surf)

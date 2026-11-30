@@ -43,11 +43,11 @@ def test_FEMM_parallelization_mag():
         is_periodicity_a=True,
         is_periodicity_t=True,
     )
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.mag.nb_worker = 2
 
     # simlation with Nt_tot < nb_worker
-    simu3 = simu.copy()
+    simu3 = simu.model_copy(deep=True)
     simu3.mag.nb_worker = 8
     simu3.input.Nt_tot = 4
 
@@ -172,7 +172,7 @@ def test_FEMM_parallelization_meshsolution():
     )
     simu.force = None
     simu.struct = None
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.mag.nb_worker = 3
     simu2.name += "_parallel"
 

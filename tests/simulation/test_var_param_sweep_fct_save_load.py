@@ -4,6 +4,7 @@ from os import makedirs, remove
 
 import numpy as np
 
+from pyleecan._core.equality import differences
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
@@ -90,7 +91,7 @@ def test_VarParamSweep_fct_save_load():
 
     out_load = load(out_h5_path)
 
-    diff_list = out.compare(out_load)
+    diff_list = differences(out, out_load)
 
     assert len(diff_list) == 0
 

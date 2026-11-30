@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/SlotW23.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -100,8 +97,6 @@ class SlotW23(Slot):
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("W3",)
     """Fields set by a legacy custom setter (_set_<field>)"""
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.SlotW23._comp_line_dict
     def _comp_line_dict(self, *, lam: Lamination) -> dict:

@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/DataDual.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.scidatatool.data import Data
@@ -41,9 +38,6 @@ class DataDual(DataND):
     """List of the Data1D objects corresponding to the axes in fourier domain"""
     values_df: NDArray | None = None
     """Values of the field in fourier domain"""
-
-    _package: ClassVar[str] = "SciDataTool"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.SciDataTool.DataDual.get_along
     def get_along(

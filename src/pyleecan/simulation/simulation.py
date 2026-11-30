@@ -1,11 +1,8 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/Simulation.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
 from logging.config import dictConfig
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pydantic import Field
 
@@ -87,9 +84,6 @@ class Simulation(LegacyModel):
     """Layer of the simulation in a multi-simulation (0 is top simulation)"""
     layer_log_warn: int | None = Field(default=None, ge=0)
     """Enable to set the log console_handler to warning starting from a particular layer. layer_log_warn=2 => layer 0 and 1 info, layer 2 warning"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

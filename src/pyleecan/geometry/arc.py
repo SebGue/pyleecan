@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Geometry/Arc.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar, cast
@@ -32,9 +29,6 @@ class Arc(Line):
     """
 
     ARC_NPOINT_D: ClassVar = 99
-
-    _package: ClassVar[str] = "Geometry"
-    """Name of the package of the legacy class module"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -501,7 +495,7 @@ class Arc(Line):
 
         if len(Z_int) == 0:
             # No intersection copy the line
-            line = self.copy()
+            line = self.model_copy(deep=True)
             # Begin and end on top
             if Zb.imag >= 0 and Ze.imag >= 0:
                 return [line], []
@@ -540,7 +534,7 @@ class Arc(Line):
                 line2.radius = -1 * line2.radius
 
             # Copy of the complete line (begin or end on cutting line, or cutting line is tangent)
-            line3 = self.copy()
+            line3 = self.model_copy(deep=True)
 
             # If the line is tangent, begin and end are on the same side of the line
             if (Zb.imag > DELTA and Ze.imag > DELTA) or (
@@ -614,7 +608,7 @@ class Arc(Line):
             # Line Intersection 1 => Intersection 2 for join
             seg_join = Segment(begin=Z_int[0], end=Z_int[1], prop_dict=prop_dict_join)
             # If both intersection are Begin and end
-            line4 = self.copy()
+            line4 = self.model_copy(deep=True)
             if is_join:
                 line_list = [line1, seg_join, line3]
             else:

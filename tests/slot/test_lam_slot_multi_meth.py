@@ -27,8 +27,8 @@ class TestLamSlotMulti(object):
         # Reference slot are duplicated to get 5 of each in alternance
         slot_list = list()
         for ii in range(5):
-            slot_list.append(SlotW10(init_dict=Slot1.as_dict()))
-            slot_list.append(SlotW22(init_dict=Slot2.as_dict()))
+            slot_list.append(SlotW10.from_object(Slot1))
+            slot_list.append(SlotW22.from_object(Slot2))
 
         # Two slots in the list are modified (bigger than the others)
         rotor.slot_list = slot_list

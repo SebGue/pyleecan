@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/MachineUD.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 from pydantic import Field
 
@@ -28,9 +23,6 @@ class MachineUD(Machine):
     """List of Lamination"""
     is_sync: bool = True
     """True if the machine should be handled as a Synchronous machine"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.MachineUD.build_geometry
     def build_geometry(

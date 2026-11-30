@@ -47,9 +47,9 @@ class TestSWinding(object):
         test_obj.stator.winding.is_permute_B_C = True
 
         self.widget = SWinding(machine=test_obj, material_dict=dict(), is_stator=True)
-        self.test_obj = test_obj.copy()
+        self.test_obj = test_obj.model_copy(deep=True)
 
-        self.test_obj_2 = test_obj.copy()
+        self.test_obj_2 = test_obj.model_copy(deep=True)
         self.test_obj.stator.winding = WindingUD()
         self.widget_2 = SWinding(
             machine=self.test_obj_2, material_dict=dict(), is_stator=True

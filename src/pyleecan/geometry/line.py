@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Geometry/Line.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -24,9 +21,6 @@ class Line(LegacyModel):
 
     prop_dict: dict[str, Any] | None = None
     """Property dictionary"""
-
-    _package: ClassVar[str] = "Geometry"
-    """Name of the package of the legacy class module"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

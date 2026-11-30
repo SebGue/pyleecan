@@ -59,7 +59,7 @@ def test_param_explorer_setter_and_getter_from_simulation_path():
     # Saved by its lambda source, reloaded the same
     data = explorer.as_dict()
     assert "lambda simu, val" in data["setter"]
-    assert ParamExplorerSet(init_dict=data).as_dict() == data
+    assert ParamExplorerSet.from_dict(data).as_dict() == data
     # A list of plain values keeps the parent of its objects
     current = InputCurrent()
     ParamExplorerSet(setter="simu.input", value=[current])

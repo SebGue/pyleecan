@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/EEC.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pydantic import Field
 
@@ -83,9 +80,6 @@ class EEC(LegacyModel):
     fluxlink: Magnetics | None = None
     """Magnetic model for flux linkage calculation"""
 
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
-
     # Inlined from Methods.Simulation.EEC.comp_fluxlinkage
     def comp_fluxlinkage(
         self, machine: Machine, OP: OP | None = None, Nt_tot=None
@@ -119,7 +113,7 @@ class EEC(LegacyModel):
         if self.fluxlink is None:
             mag_model = MagFEMM()
         else:
-            mag_model = self.fluxlink.copy()
+            mag_model = self.fluxlink.model_copy(deep=True)
 
         get_logger(self).info("Compute flux linkage with FEMM")
 

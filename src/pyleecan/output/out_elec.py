@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Output/OutElec.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -129,9 +126,6 @@ class OutElec(LegacyModel):
     Erms: float | None = Field(default=None, json_schema_extra={"unit": "V"})
     """RMS back-emf"""
 
-    _package: ClassVar[str] = "Output"
-    """Name of the package of the legacy class module"""
-
     # Inlined from Methods.Output.OutElec.get_electrical
     def get_electrical(
         self,
@@ -187,7 +181,7 @@ class OutElec(LegacyModel):
             # Recalculate quantity
             qs = lamination.winding.qs
             phase_label = "phase_" + data_dict["lam_label"]
-            Phase = self.axes_dict[phase_label].copy()
+            Phase = self.axes_dict[phase_label].model_copy(deep=True)
 
             if is_freq:
                 N = 1
@@ -203,7 +197,7 @@ class OutElec(LegacyModel):
                 DataClass = DataFreq
             else:
                 N = Time.get_length(is_smallestperiod=True)
-                Time_bis = Time.copy()
+                Time_bis = Time.model_copy(deep=True)
                 is_aper = False
                 if "antiperiod" in Time_bis.symmetries:
                     is_aper = True
@@ -229,7 +223,7 @@ class OutElec(LegacyModel):
 
             if qs != 3 and A_val.shape[1] != qs:
                 # Case where qs>3, Phase axis contains qs labels but A_val matrix 2nd dimension relates to DQH (size 3 and not qs)
-                Phase_dqh = self.axes_dict[phase_label].copy()
+                Phase_dqh = self.axes_dict[phase_label].model_copy(deep=True)
                 Phase_dqh.values = np.array(["D", "Q", "H"])
                 axes_list[1] = Phase_dqh
 
@@ -285,7 +279,7 @@ class OutElec(LegacyModel):
         if is_fund_only or is_harm_only:
             if Time is None and not is_dqh:
                 # Copy object to leave original object unchanged
-                obj = obj.copy()
+                obj = obj.model_copy(deep=True)
 
             # Fundamental is at felec in ABC frame, 0Hz in dqh frame
             felec = (1 - int(is_dqh)) * self.OP.get_felec()
@@ -568,7 +562,7 @@ class OutElec(LegacyModel):
             norm_freq: dict[str, Normalization] = {}
             if Time.normalizations is not None and len(Time.normalizations) > 0:
                 for key, val in Time.normalizations.items():
-                    norm_freq[key] = val.copy()
+                    norm_freq[key] = val.model_copy(deep=True)
 
             Freqs = Data1D(
                 name="freqs",

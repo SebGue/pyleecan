@@ -135,12 +135,12 @@ slotCirc_test.append(
 # Check Convertion should not change geometry
 ###################
 Conv_test = slotCirc_test[0].copy()
-Conv_test["test_obj"] = Conv_test["test_obj"].copy()
+Conv_test["test_obj"] = Conv_test["test_obj"].model_copy(deep=True)
 Conv_test["test_obj"].slot.convert_to_H0_bore(lam=Conv_test["test_obj"])
 slotCirc_test.append(Conv_test)
 
 Conv_test = slotCirc_test[1].copy()
-Conv_test["test_obj"] = Conv_test["test_obj"].copy()
+Conv_test["test_obj"] = Conv_test["test_obj"].model_copy(deep=True)
 Conv_test["test_obj"].slot.convert_to_H0_bore(lam=Conv_test["test_obj"])
 slotCirc_test.append(Conv_test)
 

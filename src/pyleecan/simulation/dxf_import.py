@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/DXFImport.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import Any
 
 from pydantic import Field
 
@@ -33,9 +30,6 @@ class DXFImport(LegacyModel):
     """dictionary to assign the surfaces: key=complex reference point coordinate, value=label of the surface"""
     BC_list: list[Any] = Field(default_factory=list)
     """List of tuple to apply boundary conditions (complex reference point coordinate, is_arc, label of the BC to apply)"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.DXFImport.get_surfaces
     def get_surfaces(self):

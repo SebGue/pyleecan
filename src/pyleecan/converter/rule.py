@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Converter/Rule.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pyleecan._core.legacy_model import LegacyModel
 
@@ -23,9 +20,6 @@ class Rule(LegacyModel):
 
     unit_type: str = "m"
     """unit"""
-
-    _package: ClassVar[str] = "Converter"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Converter.Rule.get_name
     def get_name(self):

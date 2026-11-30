@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Output/OutLossModel.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
@@ -62,9 +59,6 @@ class OutLossModel(LegacyModel):
     """To store the value of get_loss_scalar (for scalar losses or with coeff_dict cleaned)"""
     loss_data: DataND | None = None
     """DataTime containing losses values over time and for each source of losses : core (hysteresis/eddy/excess) / Joule / proximity / Magnet / Windage"""
-
-    _package: ClassVar[str] = "Output"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Output.OutLossModel.__add__
     def __add__(self, other: OutLossModel | dict | int) -> OutLossModel:

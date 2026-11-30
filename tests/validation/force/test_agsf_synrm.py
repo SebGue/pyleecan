@@ -125,7 +125,7 @@ def test_AGSF_SynRM(nb_worker=int(cpu_count() / 2)):
     # Test to load the Meshsolution object (inside the output):
     with open(load_path) as json_file:
         json_tmp = json.load(json_file)
-        out = Output(init_dict=json_tmp)
+        out = Output.from_dict(json_tmp)
 
     # Plot the AGSF as a function of space with the spatial fft
     r_max = 78

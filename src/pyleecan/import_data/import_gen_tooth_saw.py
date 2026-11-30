@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportGenToothSaw.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -48,9 +43,6 @@ class ImportGenToothSaw(ImportMatrix):
     """End time of the signal generation"""
     Dt: float = Field(default=0, json_schema_extra={"unit": "s"})
     """Time offset"""
-
-    _package: ClassVar[str] = "Import"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Import.ImportGenToothSaw.get_data
     def get_data(self) -> np.ndarray:

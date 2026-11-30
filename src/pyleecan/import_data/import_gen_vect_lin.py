@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportGenVectLin.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 
@@ -38,9 +33,6 @@ class ImportGenVectLin(ImportMatrix):
     """Number of value in the linspace"""
     endpoint: bool = True
     """If True, stop is the last sample. Otherwise, it is not included"""
-
-    _package: ClassVar[str] = "Import"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Import.ImportGenVectLin.check
     def check(self) -> None:

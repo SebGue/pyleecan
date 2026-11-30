@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/DataKeeper.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import Any, Callable, ClassVar
@@ -61,8 +58,6 @@ class DataKeeper(LegacyModel):
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("keeper",)
     """Fields set by a legacy custom setter (_set_<field>)"""
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.DataKeeper._set_keeper
     def _set_keeper(self, value) -> None:

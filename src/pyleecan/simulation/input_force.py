@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/InputForce.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pydantic import Field
 
@@ -31,9 +28,6 @@ class InputForce(Input):
         default=None, json_schema_extra={"unit": "N.m^2"}
     )
     """Magnetic air-gap surface force"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.InputForce.gen_input
     def gen_input(self, *, simu: Simulation, output: Output) -> None:

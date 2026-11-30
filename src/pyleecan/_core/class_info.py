@@ -27,7 +27,7 @@ import numpy as np
 from annotated_types import Ge, Le
 from pydantic_core import PydanticUndefined
 
-from pyleecan._core.base import PyleecanBase, is_generated_class
+from pyleecan._core.base import PyleecanBase, is_pyleecan_class
 from pyleecan._core.class_lookup import ClassLookup, class_module_name
 
 BASE_TYPES = (bool, complex, float, int, str)
@@ -176,7 +176,7 @@ def _all_classes(package):
         module = import_module(f"{package}.{path}")
         for name, value in vars(module).items():
             if (
-                is_generated_class(value)
+                is_pyleecan_class(value)
                 and value.__module__ == module.__name__
                 and class_module_name(name) == module_name
             ):
@@ -187,7 +187,7 @@ def _all_classes(package):
 def _class_info(cls):
     """Information defined by one class (inherited items are added later)."""
     mother_cls = next(
-        (base for base in cls.__bases__ if is_generated_class(base)),
+        (base for base in cls.__bases__ if is_pyleecan_class(base)),
         None,
     )
     mother = "" if mother_cls is None else mother_cls.__name__
@@ -204,7 +204,7 @@ def _class_info(cls):
     return {
         "name": cls.__name__,
         "desc": _class_desc(cls),
-        "package": vars(cls).get("_package", ""),
+        "package": cls.__module__.rpartition(".")[0].rpartition(".")[2],
         "module": cls.__module__,
         "class": cls,
         "mother": mother,

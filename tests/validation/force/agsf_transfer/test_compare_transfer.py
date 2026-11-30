@@ -55,7 +55,7 @@ def test_IPMSM():
     out = simu.run()
 
     # Test 2 : with transfer
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.name = "test_compare_transfer_IPMSM_with_transfer"
 
     simu2.input = InputCurrent(
@@ -147,7 +147,7 @@ def test_Benchmark():
     )
 
     # Test 2 : with transfer
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.name = "test_compare_transfer_Benchmark_Rag_Transfer"
     simu2.force.is_agsf_transfer = True
     simu2.force.max_wavenumber_transfer = 100
@@ -158,7 +158,7 @@ def test_Benchmark():
 
     k = 99.8
     Rag = (Rsbo - Rrbo) * k / 100 + Rrbo
-    simu3 = simu.copy()
+    simu3 = simu.model_copy(deep=True)
     simu2.name = "test_compare_transfer_Benchmark_Rsbo"
     simu3.mag.Rag_enforced = Rag
     # Run simulation with Rag in the middle of the air-gap

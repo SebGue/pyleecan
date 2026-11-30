@@ -115,7 +115,6 @@ def test_fields(user):
         "table: NDArray | None = None",
         "data: dict[str, Any] = Field(default_factory=dict)",
         "IS_SYMMETRICAL: ClassVar = 1",
-        '_package: ClassVar[str] = "Slot"',
         "from my_package.my_bore import MyBore",
         "from pyleecan.slot import Hole, Slot",
     ):

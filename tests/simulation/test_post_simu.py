@@ -30,7 +30,7 @@ def test_post_simu():
     )
 
     # simu2, postprocessing 1 PostFunction, 1 PostMethod
-    simu2 = simu1.copy()
+    simu2 = simu1.model_copy(deep=True)
     simu2.name = "test_post_simu2"
 
     def example_post(output):

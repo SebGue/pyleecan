@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/Data.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
@@ -51,8 +48,6 @@ class Data(LegacyModel):
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("normalizations",)
     """Fields set by a legacy custom setter (_set_<field>)"""
-    _package: ClassVar[str] = "SciDataTool"
-    """Name of the package of the legacy class module"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

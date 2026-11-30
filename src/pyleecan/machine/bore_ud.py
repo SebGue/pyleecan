@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/BoreUD.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pydantic import Field
 
@@ -36,9 +33,6 @@ class BoreUD(Bore):
     """Symmetry factor (1= full machine, 2= half of the machine...)"""
     name: str = ""
     """Name of the bore (for save)"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.BoreUD.comp_periodicity_spatial
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:

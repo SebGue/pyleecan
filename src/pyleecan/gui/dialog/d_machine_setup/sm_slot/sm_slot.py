@@ -136,7 +136,7 @@ class SMSlot(Ui_SMSlot, QWidget):
             self.tab_slot.addTab(tab, "Pole")
         elif isinstance(self.obj, LamSlotMagNS):  # two poles
             # Adding north pole
-            lam_north = LamSlotMag(init_dict=self.obj.as_dict())
+            lam_north = LamSlotMag.from_object(self.obj)
             lam_north.slot = self.obj.slot
             lam_north.magnet = self.obj.magnet_north
             tab_north = WSlotMag(
@@ -148,7 +148,7 @@ class SMSlot(Ui_SMSlot, QWidget):
             tab_north.saveNeeded.connect(self.emit_save)
             self.tab_slot.addTab(tab_north, "North Pole")
             # Adding south pole
-            lam_south = LamSlotMag(init_dict=self.obj.as_dict())
+            lam_south = LamSlotMag.from_object(self.obj)
             lam_south.slot = self.obj.slot_south
             lam_south.magnet = self.obj.magnet_south
             tab_south = WSlotMag(
@@ -190,12 +190,12 @@ class SMSlot(Ui_SMSlot, QWidget):
                 # Keeping the same magnet if switching from even to uneven
                 previous_magnet = self.obj.magnet
                 # Changing the class of the lamination to have uneven pole pairs
-                self.obj = LamSlotMagNS(init_dict=self.obj.as_dict())
+                self.obj = LamSlotMagNS.from_object(self.obj)
                 # Updating slots and magnets of the lamination
-                self.obj.slot = previous_slot.copy()  # north slot
-                self.obj.slot_south = previous_slot.copy()
-                self.obj.magnet_north = previous_magnet.copy()
-                self.obj.magnet_south = previous_magnet.copy()
+                self.obj.slot = previous_slot.model_copy(deep=True)  # north slot
+                self.obj.slot_south = previous_slot.model_copy(deep=True)
+                self.obj.magnet_north = previous_magnet.model_copy(deep=True)
+                self.obj.magnet_south = previous_magnet.model_copy(deep=True)
 
                 self.emit_save()
 
@@ -213,10 +213,10 @@ class SMSlot(Ui_SMSlot, QWidget):
                 # Keeping the north magnet
                 previous_magnet = self.obj.magnet_north
                 # Changing the class of the lamination to have even pole pairs
-                self.obj = LamSlotMag(init_dict=self.obj.as_dict())
+                self.obj = LamSlotMag.from_object(self.obj)
                 # Updating slot and magnet of the lamination
-                self.obj.slot = previous_slot.copy()
-                self.obj.magnet = previous_magnet.copy()
+                self.obj.slot = previous_slot.model_copy(deep=True)
+                self.obj.magnet = previous_magnet.model_copy(deep=True)
 
                 self.emit_save()
 
@@ -337,7 +337,7 @@ class SMSlot(Ui_SMSlot, QWidget):
             # Check that the slot for the south pole is correctly set
             try:
                 # Create a LamSlotMag with the south pole of lamination
-                lamination_south = LamSlotMag(init_dict=lamination.as_dict())
+                lamination_south = LamSlotMag.from_object(lamination)
                 lamination_south.slot = lamination.slot_south
                 lamination_south.magnet = lamination.magnet_south
                 index = INIT_INDEX.index(type(lamination_south.slot))

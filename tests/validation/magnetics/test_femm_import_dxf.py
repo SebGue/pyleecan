@@ -68,7 +68,7 @@ def test_FEMM_import_dxf():
     simu.mag.rotor_dxf.BC_list = BC_list
 
     # Same without Dxf
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.mag.rotor_dxf = None
 
     # Run both simulations

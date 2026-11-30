@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/CondType22.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -27,9 +24,6 @@ class CondType22(Conductor):
 
     Sbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
     """Surface of the Slot"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.CondType22.comp_height_wire
     def comp_height_wire(

@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/Slot19.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -46,9 +43,6 @@ class Slot19(Slot):
     """Slot bottom width."""
     Wx_is_rad: bool = False
     """Wx unit, False for m, True for rad"""
-
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.Slot19._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> list:

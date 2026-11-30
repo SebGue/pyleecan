@@ -2,6 +2,8 @@
 
 import numpy as np
 
+from pyleecan._core.base import PyleecanBase
+
 
 def values_equal(left, right):
     """True if two field values are equal (numpy arrays compared by values).
@@ -41,36 +43,50 @@ def values_equal(left, right):
         return False
 
 
-def compare_values(left, right, path, ignore_list=None, is_add_value=False):
-    """Paths of the differences between two field values (legacy compare).
+def differences(left, right, name="self", ignore=(), is_add_value=False):
+    """Paths of the differences between two values, to explain an inequality.
 
-    Same format as the legacy compare methods: Pyleecan objects are compared
-    with their own compare, lists and dicts of objects item by item
-    ("name.list[0]", "name.dict[key]", "len(name.list)" for a length
+    Pyleecan objects are compared field by field, lists and dicts of objects item by
+    item (``"self.line_list[0].end"``, ``"len(self.line_list)"`` for a length
     difference), the other values as a whole.
 
     Parameters
     ----------
     left, right : object
         Values to compare
-    path : str
-        Path of the value (e.g. "self.stator")
-    ignore_list : list, optional
-        Paths of the differences to ignore (applied by the caller)
+    name : str
+        Name of the values in the paths
+    ignore : list
+        Paths of the differences to ignore
     is_add_value : bool
-        True to add the values to the differences
+        True to add the values to the paths
 
     Returns
     -------
     differences : list
-        Paths of the differences
+        Paths of the differences (empty: equal values)
     """
+    found = _differences(left, right, name, is_add_value)
+    ignore = set(ignore)
+    return [path for path in found if path not in ignore]
+
+
+def _differences(left, right, path, is_add_value):
     if left is None or right is None:
         return [] if left is right else [path + " None mismatch"]
-    if hasattr(left, "compare") and not isinstance(left, type):
-        return left.compare(
-            right, name=path, ignore_list=ignore_list, is_add_value=is_add_value
-        )
+    if _is_object(left):
+        if type(right) is not type(left):
+            return [f"type({path})"]
+        return [
+            difference
+            for name in type(left).model_fields
+            for difference in _differences(
+                getattr(left, name),
+                getattr(right, name),
+                f"{path}.{name}",
+                is_add_value,
+            )
+        ]
     if _holds_objects(left) and type(right) is type(left):
         if len(left) != len(right):
             return ["len(" + path + ")"]
@@ -80,8 +96,8 @@ def compare_values(left, right, path, ignore_list=None, is_add_value=False):
         return [
             difference
             for key in keys
-            for difference in compare_values(
-                left[key], right[key], f"{path}[{key}]", ignore_list, is_add_value
+            for difference in _differences(
+                left[key], right[key], f"{path}[{key}]", is_add_value
             )
         ]
     if values_equal(left, right):
@@ -89,9 +105,11 @@ def compare_values(left, right, path, ignore_list=None, is_add_value=False):
     return [path + (f" (self={left}, other={right})" if is_add_value else "")]
 
 
+def _is_object(value):
+    return isinstance(value, PyleecanBase)
+
+
 def _holds_objects(value):
-    """True for a non empty list or dict holding objects with a compare."""
+    """True for a non empty list or dict holding objects."""
     items = value.values() if isinstance(value, dict) else value
-    return isinstance(value, (list, tuple, dict)) and any(
-        hasattr(item, "compare") for item in items
-    )
+    return isinstance(value, (list, tuple, dict)) and any(map(_is_object, items))

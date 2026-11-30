@@ -95,7 +95,7 @@ def test_EM_Railway_Traction_maxwell_current_enforced():
 
     out = simu.run()
 
-    B_maxwell = out.mag.B.copy()
+    B_maxwell = out.mag.B.model_copy(deep=True)
     B_maxwell.components["radial"].values = param_dict["XBr_m_alpha"][None, :-1, None]
     B_maxwell.components["tangential"].values = param_dict["XBt_m_alpha"][
         None, :-1, None

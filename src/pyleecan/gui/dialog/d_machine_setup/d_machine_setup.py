@@ -63,9 +63,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
 
         # Initialize the machine if needed
         if machine is None:
-            self.machine = type(mach_list[0]["init_machine"])(
-                init_dict=mach_list[0]["init_machine"].as_dict()
-            )
+            self.machine = mach_list[0]["init_machine"].model_copy(deep=True)
 
         self.update_nav()
         self.set_nav(self.last_index)
@@ -311,9 +309,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
             QMessageBox().critical(
                 self, self.tr("Error"), self.tr("Unknown machine type")
             )
-            self.machine = type(mach_list[0]["init_machine"])(
-                init_dict=mach_list[0]["init_machine"].as_dict()
-            )
+            self.machine = mach_list[0]["init_machine"].model_copy(deep=True)
             return self.get_machine_index()
         return index
 

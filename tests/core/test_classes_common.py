@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from pyleecan._core import class_lookup
-from pyleecan._core.base import PyleecanBase, is_generated_class
+from pyleecan._core.base import PyleecanBase, is_pyleecan_class
 from pyleecan._core.class_lookup import (
     ClassLookup,
     class_module_name,
@@ -38,15 +38,15 @@ def test_class_module_name(class_name, module_name):
 def test_bases_share_the_marker():
     for base in PYLEECAN_BASES:
         assert issubclass(base, PyleecanBase)
-        assert not is_generated_class(base)
+        assert not is_pyleecan_class(base)
 
 
-def test_is_generated_class():
+def test_is_pyleecan_class():
     from pyleecan.geometry.segment import Segment
 
-    assert is_generated_class(Segment)
-    assert not is_generated_class(Segment())
-    assert not is_generated_class(int)
+    assert is_pyleecan_class(Segment)
+    assert not is_pyleecan_class(Segment())
+    assert not is_pyleecan_class(int)
 
 
 def test_class_bases():

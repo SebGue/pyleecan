@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/Lamination.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from math import gcd
@@ -144,9 +141,6 @@ class Lamination(LegacyModel):
     """Bore Shape"""
     yoke: Bore | None = None
     """Yoke Shape"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -1734,7 +1728,7 @@ class Lamination(LegacyModel):
                 + " notches were set"
             )
         # Plot the original lamination without notches
-        lam = self.copy()
+        lam = self.model_copy(deep=True)
         lam.notch = []
 
         fig, ax = lam.plot(

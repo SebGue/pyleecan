@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/ForceTensor.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
@@ -40,9 +37,6 @@ class ForceTensor(Force):
     """Name of the group selected for magnetic force computation. If None, all the domain is selected."""
     tensor: dict[str, Any] | None = None
     """Force model(s) to be used"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.ForceTensor.comp_force
     def comp_force(self, output: Output, axes_dict: dict[str, Data]) -> dict:
@@ -116,7 +110,7 @@ class ForceTensor(Force):
             )
 
         # New meshsolution object for output, that could be different from the one inputed
-        meshsolution = MeshSolution(mesh=mesh.copy(), dimension=dim)
+        meshsolution = MeshSolution(mesh=mesh.model_copy(deep=True), dimension=dim)
 
         # Load magnetic flux B and H and mu objects
         B_sol = meshsolution_group.get_solution(label="B")

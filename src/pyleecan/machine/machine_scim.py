@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/MachineSCIM.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 from pyleecan._core.errors import (
     M1C_RingTooLarge,
@@ -22,9 +17,6 @@ class MachineSCIM(MachineDFIM):
     Attributes
     ----------
     """
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.MachineSCIM.check
     def check(self) -> None:

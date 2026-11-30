@@ -190,7 +190,7 @@ class Test_Hole52_meth(object):
     @pytest.mark.parametrize("test_dict", HoleM52R_test)
     def test_build_geometry_no_magnet(self, test_dict):
         """Check that the surf list is correct without magnet"""
-        test_obj = LamHole(init_dict=test_dict["test_obj"].as_dict())
+        test_obj = LamHole.from_object(test_dict["test_obj"])
         test_obj.hole[0].magnet_0 = None
         result = test_obj.hole[0].build_geometry(lam=test_obj)
         assert len(result) == 1

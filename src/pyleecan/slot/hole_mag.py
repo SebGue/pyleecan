@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/HoleMag.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 from pyleecan.slot.hole import Hole
 
@@ -17,9 +14,6 @@ class HoleMag(Hole):
     Attributes
     ----------
     """
-
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

@@ -57,7 +57,7 @@ class Test_StructElmer(object):
         """Test StructElmer simulation with 2 magnets on HoleM50 rotor"""
 
         # copy the machine
-        machine = machine_1.copy()
+        machine = machine_1.model_copy(deep=True)
 
         # some modifications to geometry
         machine.rotor.hole[0].W2 = 1.0e-3
@@ -83,7 +83,7 @@ class Test_StructElmer(object):
         """Test StructElmer simulation without magnets on HoleM50 rotor"""
 
         # get the machine
-        machine = machine_1.copy()
+        machine = machine_1.model_copy(deep=True)
 
         # some modifications to geometry
         machine.rotor.hole[0].W2 = 1.0e-3
@@ -114,12 +114,12 @@ class Test_StructElmer(object):
 
         # setup new machine and copy stator props of ref. machine
         machine = MachineSIPMSM()
-        machine.stator = machine_1.stator.copy()
+        machine.stator = machine_1.stator.model_copy(deep=True)
         machine.rotor = LamSlotMag()
 
         machine.rotor.Rint = machine_1.rotor.Rint
         machine.rotor.Rext = machine_1.rotor.Rext
-        machine.rotor.mat_type = machine_1.rotor.mat_type.copy()
+        machine.rotor.mat_type = machine_1.rotor.mat_type.model_copy(deep=True)
 
         machine.rotor.slot = SlotM11(H0=0, W0=pi / 16)
         machine.rotor.slot.Zs = 8

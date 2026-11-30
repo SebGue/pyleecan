@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Output/LUT.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pyleecan.output.xoutput import XOutput
 
@@ -21,9 +18,6 @@ class LUT(XOutput):
     Attributes
     ----------
     """
-
-    _package: ClassVar[str] = "Output"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Output.LUT.get_eec
     def get_eec(self) -> EEC | None:

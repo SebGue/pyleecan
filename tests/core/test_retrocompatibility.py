@@ -5,6 +5,7 @@ from os.path import isfile, join
 
 import pytest
 from numpy import array_equal
+from pyleecan._core.equality import differences
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
 from pyleecan._core.io.retrocompatibility import convert_init_dict, is_before_version, convert_Wmag_Hmag, is_Wmag_Hmag
@@ -174,7 +175,7 @@ def test_save_OPM_retro(file_dict):
         "Error for "
         + ref.name
         + ": "
-        + str(ref_var.compare(old_var, "var_load", is_add_value=True))
+        + str(differences(ref_var, old_var, "var_load", is_add_value=True))
     )
     assert ref_var == old_var, msg
 
@@ -189,7 +190,7 @@ def test_save_load_hole_retro(file_dict):
     hole_old = old.rotor.hole[0]
 
     # Check old file is converted to current version
-    msg = "Error for " + ref.name + ": " + str(hole_ref.compare(hole_old, "hole"))
+    msg = "Error for " + ref.name + ": " + str(differences(hole_ref, hole_old, "hole"))
     assert hole_ref == hole_old, msg
 
 
@@ -205,7 +206,7 @@ def test_save_load_wind_retro(file_dict):
             "Error for "
             + ref.name
             + ": "
-            + str(ref.rotor.winding.compare(old.rotor.winding, "rotor.winding"))
+            + str(differences(ref.rotor.winding, old.rotor.winding, "rotor.winding"))
         )
         assert ref.rotor.winding == old.rotor.winding, msg
 

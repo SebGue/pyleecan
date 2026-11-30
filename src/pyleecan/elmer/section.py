@@ -1,10 +1,7 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Elmer/Section.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from io import StringIO
-from typing import Any, ClassVar
+from typing import Any
 
 from pydantic import Field
 
@@ -45,8 +42,6 @@ class Section(Elmer):
     """internal dict to store the sections statements"""
     comments: dict[str, Any] = Field(alias="_comments", default_factory=dict)
     """internal dict to store comments on single statements"""
-    _package: ClassVar[str] = "Elmer"
-    """Name of the package of the legacy class module"""
 
     @property
     def _statements(self):

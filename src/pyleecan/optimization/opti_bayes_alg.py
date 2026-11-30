@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Optimization/OptiBayesAlg.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 from pydantic import Field
 
@@ -37,6 +32,3 @@ class OptiBayesAlg(OptiSolver):
     """Point selection criteria"""
     kernel: int = Field(default=0, ge=0, le=0)
     """Type of kernel"""
-
-    _package: ClassVar[str] = "Optimization"
-    """Name of the package of the legacy class module"""

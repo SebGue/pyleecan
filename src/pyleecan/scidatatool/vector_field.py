@@ -1,10 +1,7 @@
-# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/VectorField.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from copy import copy
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import imageio
 import matplotlib.pyplot as plt
@@ -54,9 +51,6 @@ class VectorField(LegacyModel):
     """Symbol of the vector field"""
     components: dict[str, DataND] = Field(default_factory=dict)
     """Dict of the components"""
-
-    _package: ClassVar[str] = "SciDataTool"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.SciDataTool.VectorField.change_periodicity
     def change_periodicity(
@@ -117,7 +111,7 @@ class VectorField(LegacyModel):
 
         if Nrep_t == 1 and Nrep_a == 1:
             # Return VectorField as it is
-            return self.copy()
+            return self.model_copy(deep=True)
 
         # Init periodicity changed VectorField
         vf_new = type(self)(name=self.name, symbol=self.symbol, components={})
@@ -284,7 +278,7 @@ class VectorField(LegacyModel):
             # Filter harmonics that are below input absolute tolerance
             if atol > 0 and not is_waveform:
                 # Copy axis not to change axis in axes_list_change
-                data_new.axes = [axis.copy() for axis in data_new.axes]
+                data_new.axes = [axis.model_copy(deep=True) for axis in data_new.axes]
 
                 # Filter harmonics that are below input absolute tolerance
                 if Imask.size == 0:
@@ -2547,7 +2541,7 @@ class VectorField(LegacyModel):
             or "tangential" in self.components
             or "axial" in self.components
         ):
-            return self.copy()
+            return self.model_copy(deep=True)
 
         else:
             # Coordinate transform
@@ -2563,7 +2557,7 @@ class VectorField(LegacyModel):
             # Store in new VectorField
             comp_dict: dict[str, DataND] = {}
 
-            Comp_r = self.components["comp_x"].copy()
+            Comp_r = self.components["comp_x"].model_copy(deep=True)
             Comp_r.name = "Radial " + self.components["comp_x"].name.lower().replace(
                 " along x-axis", ""
             )
@@ -2571,7 +2565,7 @@ class VectorField(LegacyModel):
             Comp_r.values = result["radial"]
             comp_dict["radial"] = Comp_r
 
-            Comp_t = self.components["comp_x"].copy()
+            Comp_t = self.components["comp_x"].model_copy(deep=True)
             Comp_t.name = "Tangential " + self.components[
                 "comp_x"
             ].name.lower().replace(" along x-axis", "")
@@ -2580,7 +2574,7 @@ class VectorField(LegacyModel):
             comp_dict["comp_y"] = Comp_t
 
             if "axial" in self.components:
-                Comp_z = self.components["axial"].copy()
+                Comp_z = self.components["axial"].model_copy(deep=True)
                 comp_dict["comp_z"] = Comp_z
 
             return type(self)(name=self.name, symbol=self.symbol, components=comp_dict)
@@ -2598,7 +2592,7 @@ class VectorField(LegacyModel):
         """
 
         if "comp_x" in self.components or "comp_y" in self.components:
-            return self.copy()
+            return self.model_copy(deep=True)
 
         else:
             # Coordinate transform
@@ -2614,7 +2608,7 @@ class VectorField(LegacyModel):
             # Store in new VectorField
             comp_dict: dict[str, DataND] = {}
 
-            Comp_x = self.components["radial"].copy()
+            Comp_x = self.components["radial"].model_copy(deep=True)
             Comp_x.name = (
                 self.components["radial"].name.lower().replace("radial ", "")
                 + " along x-axis"
@@ -2623,7 +2617,7 @@ class VectorField(LegacyModel):
             Comp_x.values = result["comp_x"]
             comp_dict["comp_x"] = Comp_x
 
-            Comp_y = self.components["radial"].copy()
+            Comp_y = self.components["radial"].model_copy(deep=True)
             Comp_y.name = (
                 self.components["radial"].name.lower().replace("radial ", "")
                 + " along y-axis"
@@ -2633,7 +2627,7 @@ class VectorField(LegacyModel):
             comp_dict["comp_y"] = Comp_y
 
             if "axial" in self.components:
-                Comp_z = self.components["axial"].copy()
+                Comp_z = self.components["axial"].model_copy(deep=True)
                 comp_dict["comp_z"] = Comp_z
 
             return type(self)(name=self.name, symbol=self.symbol, components=comp_dict)

@@ -65,6 +65,19 @@ def convert(source):
             "from pyleecan.Classes.Segment import Segment\ns = Segment(init_dict=d)\n",
             "from pyleecan.geometry import Segment\ns = Segment.from_dict(d)\n",
         ),
+        (
+            "from pyleecan.Classes.Lamination import Lamination\n"
+            "s = Lamination(init_dict=m.rotor.as_dict())\n",
+            "from pyleecan.machine import Lamination\n"
+            "s = Lamination.from_object(m.rotor)\n",
+        ),
+        (
+            "from pyleecan.Classes.Simu1 import Simu1\n"
+            "simu = Simu1()\nother = simu.copy()\nhole = lam.hole[0].copy()\n",
+            "from pyleecan.simulation import Simu1\n"
+            "simu = Simu1()\nother = simu.model_copy(deep=True)\n"
+            "hole = lam.hole[0].model_copy(deep=True)\n",
+        ),
         # Functions that are methods
         (
             "from pyleecan.Functions.Winding.reverse_wind_mat import reverse_wind_mat\n"

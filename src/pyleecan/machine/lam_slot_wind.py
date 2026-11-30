@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/LamSlotWind.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -76,9 +73,6 @@ class LamSlotWind(LamSlot):
     """Imposed Slot Fill factor (if None, will be computed according to the winding and the slot)"""
     winding: Winding | None = Field(default_factory=lambda: Winding())
     """Lamination's Winding"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.LamSlotWind.build_geometry
     def build_geometry(
@@ -158,7 +152,7 @@ class LamSlotWind(LamSlot):
             for ii in range(Zs // sym):  # for each slot
                 # for each part of the winding surface in the slot
                 for surf in surf_Wind:
-                    new_surf = surf.copy()
+                    new_surf = surf.model_copy(deep=True)
                     # changing the slot reference number
                     new_surf.label = update_RTS_index(
                         label=surf.label, S_id=ii, surf_type_label=WIND_LAB
@@ -211,7 +205,7 @@ class LamSlotWind(LamSlot):
                 for ii in range(Zs // sym):  # for each slot
                     # for each wedges surface in the slot
                     for surf in wedge_list:
-                        new_surf = type(surf)(init_dict=surf.as_dict())
+                        new_surf = surf.model_copy(deep=True)
                         # changing the slot reference number
                         new_surf.label = update_RTS_index(label=surf.label, S_id=ii)
                         new_surf.rotate(ii * slot_pitch)
@@ -980,7 +974,7 @@ class LamSlotWind(LamSlot):
         """
 
         # Copy the lamination
-        polar_eq = type(self)(init_dict=self.as_dict())
+        polar_eq = self.model_copy(deep=True)
 
         # Compute the polar dimension of the slot
         Hwind = self.slot.comp_height_active(lam=self)

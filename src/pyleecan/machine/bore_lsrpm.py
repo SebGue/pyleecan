@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/BoreLSRPM.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -38,9 +35,6 @@ class BoreLSRPM(Bore):
     """Radius of the flower arc"""
     W1: float = Field(default=0.0035, json_schema_extra={"unit": "m"})
     """Width of segement"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.BoreLSRPM.comp_periodicity_spatial
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:

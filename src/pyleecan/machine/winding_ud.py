@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/WindingUD.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
@@ -30,9 +27,6 @@ class WindingUD(Winding):
     """
 
     NAME: ClassVar = "User defined"
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.WindingUD.import_from_csv
     def import_from_csv(

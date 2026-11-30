@@ -107,7 +107,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
     def update_graph(self):
         """Plot the lamination with/without the slot"""
         # Use a copy to avoid changing the main object
-        lam = self.lamination.copy()
+        lam = self.lamination.model_copy(deep=True)
         try:
             self.slot.check(lam=self.lamination)
             lam.slot = self.slot

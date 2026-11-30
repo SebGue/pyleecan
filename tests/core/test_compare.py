@@ -2,6 +2,7 @@ from numpy import ones, pi, array, linspace, zeros
 from os.path import join
 import pytest
 
+from pyleecan._core.equality import differences
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
@@ -58,7 +59,7 @@ def test_compare():
     ]
 
     # Create the differences
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.name = "test_compare2"
     simu2.machine.stator.L1 = 2  # float
     simu2.machine.rotor.hole[0].magnet_0.mat_type.name = "Test "  # str
@@ -79,7 +80,7 @@ def test_compare():
     # SciDataTool dict
 
     # Compare
-    diff_list = simu.compare(simu2, "simu")
+    diff_list = differences(simu, simu2, "simu")
     assert "simu.name" in diff_list
     assert "simu.machine.stator.L1" in diff_list
     assert "simu.machine.rotor.hole[0].magnet_0.mat_type.name" in diff_list
@@ -98,20 +99,20 @@ def test_compare_ignore():
     """Test the compare method ignore_list parameter"""
     # Create reference object
     Mat1 = load(join(DATA_DIR, "material", "M400-50A.json"))
-    Mat2 = Mat1.copy()
+    Mat2 = Mat1.model_copy(deep=True)
     Mat2.name = "test"
     Mat2.path = "different/path"
     Mat2.mag.mur_lin = 2512
     Mat2.elec.rho = 1234
 
-    diff_list = Mat1.compare(Mat2)
+    diff_list = differences(Mat1, Mat2)
     assert len(diff_list) == 4
     assert "self.name" in diff_list
     assert "self.path" in diff_list
     assert "self.mag.mur_lin" in diff_list
     assert "self.elec.rho" in diff_list
 
-    diff_list2 = Mat1.compare(Mat2, ignore_list=["self.name", "self.elec.rho"])
+    diff_list2 = differences(Mat1, Mat2, ignore=["self.name", "self.elec.rho"])
     assert len(diff_list2) == 2
     assert "self.path" in diff_list2
     assert "self.mag.mur_lin" in diff_list2

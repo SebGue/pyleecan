@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/SlotM17.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -40,9 +37,6 @@ class SlotM17(Slot):
     """
 
     IS_SYMMETRICAL: ClassVar = 1
-
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.SlotM17.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:

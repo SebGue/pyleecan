@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Mesh/SolutionData.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pyleecan._core.logger_context import get_logger
 from pyleecan.mesh.solution import Solution
@@ -30,9 +27,6 @@ class SolutionData(Solution):
 
     field: DataND | None = None
     """Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values [\'x\',\'y\'] for example."""
-
-    _package: ClassVar[str] = "Mesh"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Mesh.SolutionData.get_axes_list
     def get_axes_list(self, *args) -> tuple[list, list]:
@@ -152,7 +146,7 @@ class SolutionData(Solution):
         logger = get_logger(self)
 
         # create copy to directly manipulate data
-        solution = self.copy()
+        solution = self.model_copy(deep=True)
 
         if indice:
             axes = solution.field.axes

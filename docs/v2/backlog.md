@@ -2687,6 +2687,23 @@ do not block the other Phase 2 increments.
             (`test_opti_varopti`);
       - [ ] Bayes tests: `Option random_state has not been declared` (vendored smoot and
             installed smt version).
+- [x] (2026-11-30) Step 5, v1 methods of the base:
+      - `copy()`: 374 calls of the code and tests replaced by `model_copy(deep=True)` (found with
+        `ty` and a trace of the tests, the other `.copy()` read one by one); the name raises an
+        error, the `copy` of pydantic being shallow.
+      - `compare()`: `==`; `_core.equality.differences` gives the paths of the differences
+        (loader, multi-simulation, tests).
+      - `init_dict=`: `model_copy(deep=True)`, `from_dict`, or `Class.from_object(other)` (new:
+        class changed, the shared fields copied). `init_str=`: `load`.
+      - `_package` and the headers "generated, do not edit" removed; `ClassInfo` gives the
+        sub-package; base `get_logger` removed (`get_logger(obj)`).
+      - Migration tool: `copy`, `compare`, `init_dict=obj.as_dict()`.
+      - Speed as before the switch (Segment 3.4 us, `build_geometry` 13.5 ms, copy of the Prius
+        0.2 ms, 37 files 75 ms); full benchmark once `as_dict` is removed.
+  - [ ] left in `LegacyModel`: integral float for an int, function given by its source, file
+        path or array given to an object field, custom setters, method replaced on an
+        object (mocks), v1 errors (`CheckTypeError`...), unknown keys ignored on load: to
+        sort into target features (kept in `PyleecanModel`) and v1 only (loader).
 - [x] (2026-11-30) Step 5, `None` and `-1`. Measured first on the tests and the library
       (1184 fields, 376 optional): `-1` used by two tests only; None in fields not optional
       came from the files (170 fields), the GUI (500, "not filled yet") and the code (20).

@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/HoleM52R.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -90,9 +87,6 @@ class HoleM52R(HoleMag):
     """Magnet of the hole"""
     R0: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
     """Void corner radius"""
-
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.HoleM52R._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
@@ -592,7 +586,7 @@ class HoleM52R(HoleMag):
                 )
         elif type_add_active == 0:
             # Remove magnets
-            lam = lam.copy()
+            lam = lam.model_copy(deep=True)
             lam.hole[0].remove_magnet()
             return lam.hole[0].plot_schematics(
                 is_default=False,

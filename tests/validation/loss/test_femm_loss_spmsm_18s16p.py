@@ -93,7 +93,7 @@ def test_LossFEA_SPMSM():
         assert power_dict[key] == pytest.approx(exp_power_dict[key], rel=1e-2)
 
     # Same with temporal approach
-    out_time = out.copy()
+    out_time = out.model_copy(deep=True)
     out_time.simu.loss = LossFEA(
         is_get_meshsolution=True,
         Tsta=100,

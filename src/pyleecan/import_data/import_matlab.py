@@ -1,10 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportMatlab.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
-from typing import ClassVar
 
 import numpy as np
 from scipy.io import loadmat
@@ -30,9 +26,6 @@ class ImportMatlab(ImportMatrix):
     """Path of the file to load"""
     var_name: str = ""
     """Name of the variable to load"""
-
-    _package: ClassVar[str] = "Import"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Import.ImportMatlab.get_data
     def get_data(self):

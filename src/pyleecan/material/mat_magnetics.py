@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Material/MatMagnetics.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -67,9 +64,6 @@ class MatMagnetics(LegacyModel):
     """a model of BH curve with an analytical expression"""
     is_BH_extrapolate: bool = False
     """True to use ModelBH to fit input data and extrapolate BH curve"""
-
-    _package: ClassVar[str] = "Material"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Material.MatMagnetics.get_BH
     def get_BH(self) -> np.ndarray | None:

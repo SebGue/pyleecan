@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/SlotW22.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -70,9 +67,6 @@ class SlotW22(Slot):
     """Slot radial height below wedge """
     W2: float = Field(default=0.08725, ge=0, json_schema_extra={"unit": "rad"})
     """Angle between slot edges"""
-
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.SlotW22._comp_line_dict
     def _comp_line_dict(self, *, lam: Lamination) -> dict:

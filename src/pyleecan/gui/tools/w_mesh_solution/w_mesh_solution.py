@@ -117,7 +117,7 @@ class WMeshSolution(QWidget):
                 self._meshsolution = self.obj
             else:
                 self._meshsolution = self.obj.get_group(groups)
-            self._mesh = self._meshsolution.get_mesh().copy()
+            self._mesh = self._meshsolution.get_mesh().model_copy(deep=True)
             self._mesh.renum()  # TODO a bug? mesh should already be renumbered
 
             axes, siz = self._meshsolution.get_solution(self._label).get_axes_list()

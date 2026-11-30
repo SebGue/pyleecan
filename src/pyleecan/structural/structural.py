@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/Structural.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.legacy_model import LegacyModel
@@ -25,9 +22,6 @@ class Structural(LegacyModel):
 
     logger_name: str = "Pyleecan.Structural"
     """Name of the logger to use"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.Structural.comp_axes
     def comp_axes(self, output: Output) -> None:

@@ -4,6 +4,7 @@ import os
 from typing import TYPE_CHECKING
 
 from pyleecan._core.class_lookup import import_class
+from pyleecan._core.equality import differences
 from pyleecan._core.errors import (
     LoadMissingFolderError,
     LoadWrongDictClassError,
@@ -230,7 +231,7 @@ def load_machine_materials(material_dict: dict, machine: Machine) -> None:
         if mach_mat.name in mat_lib_name:
             # Machine material have a matching name in Library
             lib_mat = material_dict[LIB_KEY][mat_lib_name.index(mach_mat.name)]
-            if mach_mat.compare(lib_mat, ignore_list=["self.name", "self.path"]):
+            if differences(mach_mat, lib_mat, ignore=["self.name", "self.path"]):
                 # Machine material is different from library one : rename + add to list
                 mach_mat.name = mach_mat.name + "_old"
                 if mach_mat.name not in name_list:

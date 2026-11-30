@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Output/OutLoss.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -66,9 +63,6 @@ class OutLoss(LegacyModel):
     """Efficiency (p.u)"""
     Tmech_av: float | None = Field(default=None, json_schema_extra={"unit": "Nm"})
     """Average mechanical torque"""
-
-    _package: ClassVar[str] = "Output"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Output.OutLoss.__getitem__
     def __getitem__(self, idx):
@@ -165,9 +159,15 @@ class OutLoss(LegacyModel):
             Indice_Element = self.axes_dict["indice_element"]
             Nelem = Indice_Element.get_length()
             if list(self.loss_dict.values())[0].loss_density.shape[0] == 1:
-                axis_list = [self.axes_dict["freqs"].copy(), Indice_Element.copy()]
+                axis_list = [
+                    self.axes_dict["freqs"].model_copy(deep=True),
+                    Indice_Element.model_copy(deep=True),
+                ]
             else:
-                axis_list = [self.axes_dict["time"].copy(), Indice_Element.copy()]
+                axis_list = [
+                    self.axes_dict["time"].model_copy(deep=True),
+                    Indice_Element.model_copy(deep=True),
+                ]
 
             # Get loss density values stored in OutLossModelTime objects
             loss_density = np.zeros((Ndim1, Nelem), dtype=float)

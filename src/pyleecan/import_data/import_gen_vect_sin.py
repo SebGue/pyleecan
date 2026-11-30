@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportGenVectSin.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -43,9 +38,6 @@ class ImportGenVectSin(ImportMatrix):
     """Length of the vector to generate"""
     Tf: float = Field(default=1, ge=0, json_schema_extra={"unit": "s"})
     """End time of the sinus generation"""
-
-    _package: ClassVar[str] = "Import"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Import.ImportGenVectSin.get_data
     def get_data(self) -> np.ndarray:

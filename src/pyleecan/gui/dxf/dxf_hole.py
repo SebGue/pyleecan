@@ -99,7 +99,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         if lam is None:
             self.lam = lam
         else:
-            self.lam = lam.copy()
+            self.lam = lam.model_copy(deep=True)
 
         # Init properties
         self.line_list = list()  # List of lines from DXF
@@ -578,12 +578,12 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         pt_start = l2p[ii, 0]
         pt_curr = l2p[ii, 1]
         index_list = [ii]
-        curve_list = [self.line_list[ii].copy()]
+        curve_list = [self.line_list[ii].model_copy(deep=True)]
         while pt_curr != pt_start:
             l_i = p2l_select[pt_curr]
             kk = l_i[1] if l_i[0] in index_list else l_i[0]
             index_list.append(kk)
-            line_k = self.line_list[kk].copy()
+            line_k = self.line_list[kk].model_copy(deep=True)
             if pt_curr == l2p[kk, 0]:
                 pt_curr = l2p[kk, 1]
             elif pt_curr == l2p[kk, 1]:
@@ -719,7 +719,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         # Set labels
         Nmag = 0
         for ii in range(self.w_surface_list.rowCount()):
-            hole.surf_list.append(self.surf_list[ii].copy())
+            hole.surf_list.append(self.surf_list[ii].model_copy(deep=True))
             hole.surf_list[ii].scale(self.lf_scaling.value())
             if self.w_surface_list.cellWidget(ii, TYPE_COL).currentIndex() == 0:
                 hole.surf_list[ii].label = HOLEV_LAB
@@ -760,7 +760,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         Nmag = 0
         for ii in range(len(hole.surf_list)):
             if HOLEM_LAB in hole.surf_list[ii].label:
-                line = bottom_list_sorted[ii].copy()
+                line = bottom_list_sorted[ii].model_copy(deep=True)
                 line.rotate(-1 * np.angle(Zref))
                 mag_dict["magnet_" + str(Nmag)] = line.comp_normal()
                 mag_dict["magnet_" + str(Nmag)] += offset_list_sorted[ii] * np.pi / 180

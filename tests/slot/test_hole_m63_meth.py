@@ -87,7 +87,7 @@ class Test_HoleM63_meth(object):
     @pytest.mark.parametrize("test_dict", holeM63_test)
     def test_comp_surface(self, test_dict):
         """Check that the computation of the surface is correct"""
-        test_obj = test_dict["test_obj"].copy()
+        test_obj = test_dict["test_obj"].model_copy(deep=True)
         result = test_obj.hole[0].comp_surface(lam=test_obj)
 
         a = result

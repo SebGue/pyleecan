@@ -1,10 +1,7 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportMatrixXls.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 from pandas import ExcelFile, read_excel
 from pydantic import Field
@@ -54,9 +51,6 @@ class ImportMatrixXls(ImportMatrix):
     """To read axes in first line/column"""
     is_allsheets: bool = False
     """To read all sheets in a 3D matrix"""
-
-    _package: ClassVar[str] = "Import"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Import.ImportMatrixXls.get_data
     def get_data(self) -> np.ndarray | tuple[np.ndarray, dict]:

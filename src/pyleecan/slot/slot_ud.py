@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/SlotUD.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pydantic import Field
 
@@ -53,9 +50,6 @@ class SlotUD(Slot):
     name: str = ""
     """Name of the slot (for save)"""
 
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
-
     # Inlined from Methods.Slot.SlotUD.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
@@ -76,7 +70,7 @@ class SlotUD(Slot):
 
         """
 
-        return [line.copy() for line in self.line_list]
+        return [line.model_copy(deep=True) for line in self.line_list]
 
     # Inlined from Methods.Slot.SlotUD.check
     def check(self, *, lam: Lamination) -> None:

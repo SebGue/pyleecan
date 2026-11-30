@@ -1,10 +1,7 @@
-# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/DataPattern.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from importlib import import_module
-from typing import Any, ClassVar
+from typing import Any
 
 import numpy as np
 from pydantic import Field
@@ -62,9 +59,6 @@ class DataPattern(Data):
     """Complete axis"""
     is_overlay: bool = False
     """True if axis must be used to overlay curves in plots"""
-
-    _package: ClassVar[str] = "SciDataTool"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.SciDataTool.DataPattern.get_length
     def get_length(self, is_pattern: bool = False, is_smallestperiod: bool = False):

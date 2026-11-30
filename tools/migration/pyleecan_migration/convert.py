@@ -413,7 +413,19 @@ class _Converter:
             self.edit(position, position, f"{name}=")
         for keyword in node.keywords:
             if keyword.arg == "init_dict":
-                if len(node.keywords) == 1 and not node.args:
+                source = keyword.value
+                if (
+                    len(node.keywords) == 1
+                    and not node.args
+                    and isinstance(source, ast.Call)
+                    and isinstance(source.func, ast.Attribute)
+                    and source.func.attr == "as_dict"
+                ):  # Class(init_dict=obj.as_dict()): the class called, not obj's
+                    obj = self.text(source.func.value)
+                    self.edit(
+                        self.end(node.func), self.end(node), f".from_object({obj})"
+                    )
+                elif len(node.keywords) == 1 and not node.args:
                     self.edit(self.end(node.func), self.end(node.func), ".from_dict")
                     self.edit(self.start(keyword), self.start(keyword.value), "")
                 else:
@@ -453,6 +465,9 @@ class _Converter:
                 "get_logger(obj) of pyleecan instead of obj.get_logger()",
             )
             return
+        if method in ("copy", "compare"):
+            self.convert_copy(node)
+            return
         if method not in self.map.container_methods:
             return
         if any(k.arg in (None, "lam", "machine", "output") for k in node.keywords):
@@ -491,6 +506,27 @@ class _Converter:
         if change:
             self.todo(
                 node, "container", f"{method} of {classes} takes {change}: give it"
+            )
+
+    def convert_copy(self, node):
+        """obj.copy() and obj.compare(other) of a pyleecan object."""
+        owner = node.func.value
+        if isinstance(owner, ast.Subscript):  # lam.hole[0].copy()
+            owner = owner.value
+        known = (isinstance(owner, ast.Name) and owner.id in self.known_objects()) or (
+            isinstance(owner, ast.Attribute) and owner.attr in CONTAINER_FIELDS
+        )
+        if node.func.attr == "compare":
+            if known:
+                self.todo(node, "compare", "compare does not exist: use == or !=")
+        elif node.args or node.keywords:
+            return
+        elif known:
+            start = self.end(node.func.value)
+            self.edit(start, self.end(node), ".model_copy(deep=True)")
+        elif self.uses_pyleecan and isinstance(owner, (ast.Name, ast.Attribute)):
+            self.todo(
+                node, "maybe", "copy: model_copy(deep=True) if it is a pyleecan object"
             )
 
     def containers(self, owner, added):

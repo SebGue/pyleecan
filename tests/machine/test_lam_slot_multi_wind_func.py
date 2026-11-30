@@ -15,18 +15,18 @@ def test_wind_func():
     """Test to compute the winding function for a LamSlotMultiWind."""
     # Load machine
     SPMSM_001 = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
-    SPMSM_001_multi = SPMSM_001.copy()
+    SPMSM_001_multi = SPMSM_001.model_copy(deep=True)
 
     # New lamination main dimensions definition
-    stator = LamSlotMultiWind(init_dict=SPMSM_001.stator.as_dict())
+    stator = LamSlotMultiWind.from_object(SPMSM_001.stator)
 
     # New slots definition
-    Slot1 = SPMSM_001.stator.slot.copy()
+    Slot1 = SPMSM_001.stator.slot.model_copy(deep=True)
 
     # Slots are duplicated to get 6 of each in alternance
     slot_list = list()
     for ii in range(12):
-        slot_list.append(Slot1.copy())
+        slot_list.append(Slot1.model_copy(deep=True))
 
     # Assign slots to stator and set positions
     stator.slot_list = slot_list

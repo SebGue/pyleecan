@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/SlotCirc.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -62,9 +59,6 @@ class SlotCirc(Slot):
     is_H0_bore: bool = True
     """True to define H0 from top of arc to bore radius, False top arc to middle of W0 segment"""
 
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
-
     # Inlined from Methods.Slot.SlotCirc._comp_line_dict
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
@@ -109,9 +103,9 @@ class SlotCirc(Slot):
         line_dict = {}
         line_dict["1-2"] = full_arc
         # Split arc to avoid angle > 180 deg (for FEMM)
-        line_dict["1-M"] = full_arc.copy()
+        line_dict["1-M"] = full_arc.model_copy(deep=True)
         line_dict["1-M"].split_half(is_begin=True)
-        line_dict["M-2"] = full_arc.copy()
+        line_dict["M-2"] = full_arc.model_copy(deep=True)
         line_dict["M-2"].split_half(is_begin=False)
         # Closing arc
         line_dict["2-1"] = Arc1(

@@ -81,7 +81,7 @@ def test_mmf_dir(param_dict, nb_worker=int(cpu_count() / 2)):
     ), "mmf_dir_inv should be opposite when reversing current rotating direction"
 
     # Check mmf rotating direction by reversing current rotating direction
-    machine_B = machine.copy()
+    machine_B = machine.model_copy(deep=True)
     machine_B.stator.winding.is_reverse_wind = (
         not machine_B.stator.winding.is_reverse_wind
     )

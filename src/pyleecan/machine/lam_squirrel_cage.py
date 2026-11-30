@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/LamSquirrelCage.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -63,9 +60,6 @@ class LamSquirrelCage(LamSlotWind):
     """short circuit ring section axial length"""
     ring_mat: Material = Field(default_factory=lambda: Material())
     """Material of the Rotor short circuit ring"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.LamSquirrelCage.build_geometry
     def build_geometry(

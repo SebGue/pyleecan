@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Optimization/OptiGenAlgNsga2Deap.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import random
@@ -10,7 +7,7 @@ from copy import deepcopy
 from datetime import datetime
 from io import StringIO
 from random import choice, sample
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -50,9 +47,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
     toolbox: Toolbox | None = None
     """DEAP toolbox"""
-
-    _package: ClassVar[str] = "Optimization"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.check_optimization_input
     def check_optimization_input(self) -> None:
@@ -196,9 +190,9 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         if isinstance(
             self.problem.simu.var_simu, VarSimu
         ):  # Optimization of a multi-simulation
-            output = XOutput(simu=self.problem.simu.copy())
+            output = XOutput(simu=self.problem.simu.model_copy(deep=True))
         else:
-            output = Output(simu=self.problem.simu.copy())
+            output = Output(simu=self.problem.simu.model_copy(deep=True))
 
         # Register individual and population
         self.toolbox.register(
@@ -596,7 +590,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             if xoutput is not None:
                 xoutput = xoutput
             else:
-                xoutput = XOutput(simu=self.problem.simu.copy())
+                xoutput = XOutput(simu=self.problem.simu.model_copy(deep=True))
 
             self.xoutput = xoutput
 
@@ -684,7 +678,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                     child = self.toolbox.individual()
                     for i in range(len(indiv)):
                         child[i] = deepcopy(indiv[i])
-                    child.output = indiv.output.copy()
+                    child.output = indiv.output.model_copy(deep=True)
                     child.fitness = deepcopy(indiv.fitness)
                     children.append(child)
 

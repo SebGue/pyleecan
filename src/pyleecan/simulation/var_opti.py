@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/VarOpti.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -51,9 +48,6 @@ class VarOpti(VarParam):
     """List containing OptiConstraint objects"""
     solver: OptiSolver | None = None
     """Object that solve an OptiProblem"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.VarOpti.check
     def check(self, *, simu: Simulation) -> None:
@@ -189,7 +183,7 @@ class VarOpti(VarParam):
         """
 
         # Create reference simulation
-        ref_simu = simu.copy()
+        ref_simu = simu.model_copy(deep=True)
         ref_simu.var_simu = self.var_simu  # var_simu default is None
         ref_simu.index = None
         ref_simu.layer = simu.layer + 1
@@ -204,7 +198,7 @@ class VarOpti(VarParam):
         )
 
         # Copy the solver to don't rewrite it and give the problem
-        solver = self.solver.copy()
+        solver = self.solver.model_copy(deep=True)
         solver.problem = problem
 
         return solver

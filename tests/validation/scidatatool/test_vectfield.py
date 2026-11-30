@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 from numpy.testing import assert_array_almost_equal
 
+from pyleecan._core.equality import differences
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.scidatatool.data_pattern import DataPattern
@@ -229,10 +230,10 @@ def test_xyz_sym():
     assert VecField_xyz.components["comp_x"].values.shape == (10, 20, 1)
 
     VecField_rphiz = VecField_xyz.to_rphiz()
-    assert VecField_rphiz.compare(VecField) == [
+    assert differences(VecField_rphiz, VecField) == [
         "len(self.components)"
     ]  # Now contains tangential comp
-    assert VecField_rphiz.components["radial"].compare(VecField.components["radial"])
+    assert differences(VecField_rphiz.components["radial"], VecField.components["radial"])
 
 
 @pytest.mark.scidatatool

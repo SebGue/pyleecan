@@ -806,7 +806,7 @@ class Test_Arc1_meth(object):
         )
         assert round(abs(abs(Zc - test_dict["center"]) - 0), 7) == 0, msg
         # Check split
-        arc_split = arc.copy()
+        arc_split = arc.model_copy(deep=True)
         arc_split.split_half(is_begin=test_dict["is_begin"])
         assert round(abs(arc_split.begin - test_dict["N_begin"]), 7) == 0
         assert round(abs(arc_split.end - test_dict["N_end"]), 7) == 0

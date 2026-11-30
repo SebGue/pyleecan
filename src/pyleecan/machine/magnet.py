@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/Magnet.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 from pydantic import Field
 
@@ -38,6 +33,3 @@ class Magnet(LegacyModel):
     """Magnet axial length"""
     Nseg: int = Field(default=1, ge=1)
     """Number of segments"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""

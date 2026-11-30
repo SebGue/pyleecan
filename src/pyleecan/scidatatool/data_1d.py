@@ -1,10 +1,7 @@
-# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/Data1D.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from importlib import import_module
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from pydantic import Field
@@ -67,9 +64,6 @@ class Data1D(Data):
     """Dict of filter keys"""
     char_to_rm: list[Any] | None = None
     """List of characters to remove in filter table"""
-
-    _package: ClassVar[str] = "SciDataTool"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.SciDataTool.Data1D.check_filter
     def check_filter(self) -> list:
@@ -156,7 +150,7 @@ class Data1D(Data):
 
         except AxisError:
             # Periodicity cannot be applied, return full axis
-            New_axis = self.copy()
+            New_axis = self.model_copy(deep=True)
 
         return New_axis
 
@@ -448,6 +442,6 @@ class Data1D(Data):
                 symbol=self.symbol,
             )
         else:
-            New_axis = self.copy()
+            New_axis = self.model_copy(deep=True)
 
         return New_axis

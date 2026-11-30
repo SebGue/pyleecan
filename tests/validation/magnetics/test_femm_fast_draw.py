@@ -53,7 +53,7 @@ machine.rotor.winding = winding
 machine_list = [machine]
 
 # SlotW11 In/Out
-machine11 = machine.copy()
+machine11 = machine.model_copy(deep=True)
 machine11.stator.slot = SlotW11(
     Zs=12, W0=10e-3, H0=20e-3, H1=0, W1=40e-3, W2=40e-3, R1=4e-3, H2=50e-3
 )
@@ -63,13 +63,13 @@ machine11.rotor.slot = SlotW11(
 machine_list.append(machine11)
 
 # SlotW14 In/Out
-machine14 = machine.copy()
+machine14 = machine.model_copy(deep=True)
 machine14.stator.slot = SlotW14(Zs=12, W0=10e-3, H0=20e-3, H1=0, W3=20e-3, H3=50e-3)
 machine14.rotor.slot = SlotW14(Zs=12, W0=10e-3, H0=20e-3, H1=0, W3=20e-3, H3=50e-3)
 machine_list.append(machine14)
 
 # SlotW21 In/Out
-machine21 = machine.copy()
+machine21 = machine.model_copy(deep=True)
 machine21.stator.slot = SlotW21(
     Zs=12, W0=10e-3, H0=20e-3, H1=0, W1=40e-3, W2=40e-3, H2=50e-3
 )
@@ -79,14 +79,14 @@ machine21.rotor.slot = SlotW21(
 machine_list.append(machine21)
 
 # SlotW22 In/Out H0=0 + W0 == W2
-machine22 = machine.copy()
+machine22 = machine.model_copy(deep=True)
 machine22.stator.slot.H0 = 0
 machine22.rotor.slot.H0 = 0
 machine22.rotor.slot.W0 = machine22.rotor.slot.W2
 machine_list.append(machine22)
 
 # SlotW23 In/Out
-machine23 = machine.copy()
+machine23 = machine.model_copy(deep=True)
 machine23.stator.slot = SlotW23(
     Zs=12, W0=10e-3, H0=20e-3, H1=0, W1=40e-3, W2=40e-3, H2=50e-3
 )
@@ -96,13 +96,13 @@ machine23.rotor.slot = SlotW23(
 machine_list.append(machine23)
 
 # SlotW25 In/Out
-machine25 = machine.copy()
+machine25 = machine.model_copy(deep=True)
 machine25.stator.slot = SlotW25(Zs=12, W4=80e-3, H1=20e-3, W3=20e-3, H2=50e-3)
 machine25.rotor.slot = SlotW25(Zs=12, W4=80e-3, H1=20e-3, W3=20e-3, H2=50e-3)
 machine_list.append(machine25)
 
 # SlotW29 In/Out
-machine29 = machine.copy()
+machine29 = machine.model_copy(deep=True)
 machine29.stator.slot = SlotW29(
     Zs=12, W0=5e-3, W1=5e-3, W2=30e-3, H0=10e-3, H1=10e-3, H2=50e-3
 )
@@ -112,7 +112,7 @@ machine29.rotor.slot = SlotW29(
 machine_list.append(machine29)
 
 # SlotW29 In/Out with strange parameters (H1=0 and W1=W2)
-machine292 = machine.copy()
+machine292 = machine.model_copy(deep=True)
 machine292.stator.slot = SlotW29(
     Zs=12, W0=5e-3, W1=30e-3, W2=30e-3, H0=10e-3, H1=0, H2=50e-3
 )

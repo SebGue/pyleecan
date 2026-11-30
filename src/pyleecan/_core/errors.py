@@ -1,4 +1,4 @@
-"""Generated shared exception classes; do not edit by hand."""
+"""Errors shared by the classes (public: ``pyleecan.errors``)."""
 
 
 class AbstractClassError(Exception):

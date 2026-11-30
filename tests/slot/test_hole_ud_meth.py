@@ -33,7 +33,7 @@ if isfile(mach_path):
 
     HUD = HoleUD(Zh=4, surf_list=surf_list, magnet_dict=magnet_dict)
 
-    IPMSM_B = Toyota_Prius.copy()
+    IPMSM_B = Toyota_Prius.model_copy(deep=True)
     IPMSM_B.rotor.hole[0] = HUD
 
     surf_list = Toyota_Prius.rotor.hole[0].build_geometry(
@@ -47,7 +47,7 @@ if isfile(mach_path):
     magnet_dict["magnet_1"].type_magnetization = 0
     HUD2 = HoleUD(Zh=4, surf_list=surf_list, magnet_dict=magnet_dict)
 
-    IPMSM_C = Toyota_Prius.copy()
+    IPMSM_C = Toyota_Prius.model_copy(deep=True)
     IPMSM_C.rotor.hole[0] = HUD2
     IPMSM_C.rotor.is_stator = True
 
@@ -156,7 +156,7 @@ class Test_HoleUD_meth(object):
         simu.force = None
         simu.struct = None
 
-        simu_UD = simu.copy()
+        simu_UD = simu.model_copy(deep=True)
         hole = Toyota_Prius.rotor.hole[0].convert_to_UD(
             lam=Toyota_Prius.rotor,
             lam_label=Toyota_Prius.rotor.get_label(machine=Toyota_Prius),

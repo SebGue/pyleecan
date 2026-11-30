@@ -43,7 +43,7 @@ def test_FEMM_compare_Zoe():
 
     assert Zoe.comp_periodicity_spatial() == (2, True)
     # Copy the simu and activate the symmetry
-    simu_sym = simu.copy()
+    simu_sym = simu.model_copy(deep=True)
     simu_sym.mag.is_periodicity_a = True
 
     out = simu.run()

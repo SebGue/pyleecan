@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Loss/Loss.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -58,9 +55,6 @@ class Loss(LegacyModel):
     """True to save loss density map as meshsolution"""
     is_clean_magmesh: bool = False
     """True to clean meshsolution from OutMag after loss calculation"""
-
-    _package: ClassVar[str] = "Loss"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Loss.Loss.comp_all_losses
     def comp_all_losses(
@@ -169,7 +163,7 @@ class Loss(LegacyModel):
         freqs = Time.get_values(is_oneperiod=True, operation="time_to_freqs")
 
         if "antiperiod" in Time.symmetries:
-            Time_per = Time.copy()
+            Time_per = Time.model_copy(deep=True)
             Time_per.symmetries = {"period": Time.symmetries["antiperiod"]}
             freqs_per = Time_per.get_values(
                 is_oneperiod=True, operation="time_to_freqs"

@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/OPslip.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -44,9 +39,6 @@ class OPslip(OP):
     """stator voltage (phase to neutral)"""
     UPhi0_ref: float | None = Field(default=None, json_schema_extra={"unit": "rad"})
     """Voltage phase"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.OPslip.get_felec
     def get_felec(self, p: int | None = None) -> float:

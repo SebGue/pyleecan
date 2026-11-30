@@ -1,10 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportMeshMat.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
-from typing import ClassVar
 
 import numpy as np
 
@@ -29,9 +25,6 @@ class ImportMeshMat(Import):
 
     file_path: str = ""
     """Path of the file to load"""
-
-    _package: ClassVar[str] = "Import"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Import.ImportMeshMat.get_data
     def get_data(self) -> MeshMat:

@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/SlotW10.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -86,9 +83,6 @@ class SlotW10(Slot):
     """Slot bottom width."""
     H1_is_rad: bool = False
     """H1 unit, False for m, True for rad"""
-
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.SlotW10._comp_line_dict
     def _comp_line_dict(self, *, lam: Lamination) -> dict:

@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/Electrical.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -72,9 +69,6 @@ class Electrical(LegacyModel):
     """Skin effect for resistance and inductance"""
     is_skin_effect_inductance: bool = True
     """True to include skin effect on inductance if type_skin_effect != False"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.Electrical.comp_power
     def comp_power(self, out_dict: dict, machine):
@@ -247,7 +241,7 @@ class Electrical(LegacyModel):
                 )
 
         # Initialize all the parameters of the EEC
-        eec_out = self.eec.copy()  # Keep reference
+        eec_out = self.eec.model_copy(deep=True)  # Keep reference
         output.elec.eec = eec_out  # For parent setup
         # EEC will be computed on:
         eec_out.Tsta = self.Tsta

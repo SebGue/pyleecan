@@ -53,7 +53,7 @@ def test_compare_Rag_variation():
         nb_worker=cpu_count(),
     )
 
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.name = "test_compare_Rag_variation_transfer"
     simu2.force.is_agsf_transfer = True
     simu2.force.max_wavenumber_transfer = 70
@@ -81,7 +81,7 @@ def test_compare_Rag_variation():
         k = K[ik]
         Rag = (Rsbo - Rrbo) * k / 100 + Rrbo
 
-        simu_ik = simu.copy()
+        simu_ik = simu.model_copy(deep=True)
         simu_ik.name += "_" + str(k)
         simu_ik.mag.Rag_enforced = Rag
         simu_list.append(simu_ik)
@@ -89,7 +89,7 @@ def test_compare_Rag_variation():
         legend_list.append(str(k) + "%")
         AGSF_list.append(out_list[ik].force.AGSF)
 
-        simu2_ik = simu2.copy()
+        simu2_ik = simu2.model_copy(deep=True)
         simu2_ik.name += "_" + str(k)
         simu2_ik.force.Rsbo_enforced_transfer = Rag
         simu_list2.append(simu2_ik)
@@ -162,7 +162,7 @@ def test_compare_Rag_variation_Nmax_sensitivity():
         # nb_worker=cpu_count(),
     )
 
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.name = "test_compare_Rag_variation_Nmax_sensitivity_transfer"
     simu2.force.is_agsf_transfer = True
 
@@ -188,7 +188,7 @@ def test_compare_Rag_variation_Nmax_sensitivity():
     for ik in range(Nk):
         k = K[ik]
 
-        sim = simu2.copy()
+        sim = simu2.model_copy(deep=True)
         sim.name += "_" + str(k)
         sim.force.max_wavenumber_transfer = k
         out_tmp = sim.run()

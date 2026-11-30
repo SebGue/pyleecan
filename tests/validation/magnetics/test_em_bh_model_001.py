@@ -78,7 +78,7 @@ def test_EM_BH_Model_001_Toyota_Prius():
 
     fig = simu.machine.stator.mat_type.mag.plot_BH(color="b", is_show_fig=False)
 
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.machine.stator.mat_type.mag.ModelBH = ModelBH_Langevin(
         Bs=1.46,
         a=25,

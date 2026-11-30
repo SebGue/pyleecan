@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Mesh/ElementMat.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import ClassVar, Optional, Union
+from typing import Optional, Union
 
 import numpy as np
 from pydantic import Field
@@ -55,9 +52,6 @@ class ElementMat(LegacyModel):
     ref_element: RefElement | None = None
     gauss_point: GaussPoint | None = None
     scalar_product: ScalarProductL2 = Field(default_factory=lambda: ScalarProductL2())
-
-    _package: ClassVar[str] = "Mesh"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Mesh.ElementMat.add_element
     def add_element(

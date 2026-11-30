@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/LamSlotMultiWind.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -48,9 +45,6 @@ class LamSlotMultiWind(LamSlotMulti):
     """Imposed Slot Fill factor (if None, will be computed according to the winding and the slot)"""
     winding: Winding | None = Field(default_factory=lambda: Winding())
     """Lamination's Winding"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.LamSlotMultiWind.build_geometry
     def build_geometry(
@@ -125,7 +119,7 @@ class LamSlotMultiWind(LamSlotMulti):
 
                     # for each part of the winding surface in the slot
                     for surf in surf_Wind:
-                        new_surf = type(surf)(init_dict=surf.as_dict())
+                        new_surf = surf.model_copy(deep=True)
                         # changing the slot reference number
                         new_surf.label = surf.label[:-1] + str(ii)
                         new_surf.rotate(angle[ii])

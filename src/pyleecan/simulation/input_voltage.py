@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/InputVoltage.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -73,9 +70,6 @@ class InputVoltage(Input):
     is_generator: bool = False
     """True if machine is used as a generator"""
 
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
-
     # Inlined from Methods.Simulation.InputVoltage.gen_input
     def gen_input(self, *, simu: Simulation, output: Output) -> None:
         """Generate the input for the electrical module (electrical output filled with voltage)
@@ -115,7 +109,7 @@ class InputVoltage(Input):
         self.OP.get_felec(p=p)
         if self.OP.N0 is None:
             self.OP.get_N0(p=p)
-        outelec.OP = self.OP.copy()
+        outelec.OP = self.OP.model_copy(deep=True)
 
         # Set rotor rotation direction
         if self.rot_dir is None:
@@ -197,7 +191,7 @@ class InputVoltage(Input):
 
         # Generate PWM signal
         if self.PWM is not None:
-            outelec.PWM = self.PWM.copy()
+            outelec.PWM = self.PWM.model_copy(deep=True)
             Udq_dict = outelec.OP.get_Ud_Uq()
             Ud_ref, Uq_ref = Udq_dict["Ud"], Udq_dict["Uq"]
             # Check PWM phase voltage consistency in voltage driven mode

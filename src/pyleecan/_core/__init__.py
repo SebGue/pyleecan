@@ -8,5 +8,5 @@ The modules of this package do not depend on how the classes are implemented
 - ``class_info``: class information rebuilt from the classes (``ClassInfo``)
 - ``check``: legacy value checks
 - ``femm_handler``: FEMM driver used by ``MagFEMM``
-- ``errors``: generated, do not edit by hand
+- ``errors``: errors of the methods
 """

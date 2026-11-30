@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/EEC_LSRPM.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from scipy import linalg
@@ -20,9 +17,6 @@ class EEC_LSRPM(EEC):
     Attributes
     ----------
     """
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.EEC_LSRPM.comp_joule_losses
     def comp_joule_losses(self, output: Output) -> None:

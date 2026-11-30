@@ -1,10 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Material/ModelBH_Langevin.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from math import isnan
-from typing import ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -39,9 +35,6 @@ class ModelBH_Langevin(ModelBH):
     """Init value for Bs for fitting algorithm"""
     param2: float = 240
     """Init value for a for fitting algorithm"""
-
-    _package: ClassVar[str] = "Material"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Material.ModelBH_Langevin.BH_func
     def BH_func(self, H: float | np.ndarray, Bs: float, a: float) -> float | np.ndarray:

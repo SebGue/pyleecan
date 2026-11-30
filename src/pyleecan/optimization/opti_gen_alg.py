@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Optimization/OptiGenAlg.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import Any, Callable, ClassVar
+from typing import Any, Callable
 
 from pydantic import Field
 
@@ -52,6 +49,3 @@ class OptiGenAlg(OptiSolver):
     """Size of the population"""
     nb_gen: int = Field(default=100, ge=1)
     """Number of generations"""
-
-    _package: ClassVar[str] = "Optimization"
-    """Name of the package of the legacy class module"""

@@ -92,7 +92,7 @@ def test_EM_SCIM_006_maxwell_current_enforced():
     # Run simulation
     out = simu.run()
 
-    B_maxwell = out.mag.B.copy()
+    B_maxwell = out.mag.B.model_copy(deep=True)
     B_maxwell.components["radial"].values = param_dict["XBr_m_alpha"][:, :-1, None]
     B_maxwell.components["tangential"].values = param_dict["XBt_m_alpha"][:, :-1, None]
 

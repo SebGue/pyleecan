@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Geometry/Arc3.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 
@@ -41,9 +36,6 @@ class Arc3(Arc):
     """end of the arc"""
     is_trigo_direction: bool = True
     """Rotation direction of the arc"""
-
-    _package: ClassVar[str] = "Geometry"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Geometry.Arc3.check
     def check(self) -> None:

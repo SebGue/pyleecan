@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/OPdqf.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 from pydantic import Field
 
@@ -22,6 +17,3 @@ class OPdqf(OPdq):
 
     If_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
     """DC rotor current"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""

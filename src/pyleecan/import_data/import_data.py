@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportData.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 from pydantic import Field
 
@@ -60,9 +57,6 @@ class ImportData(LegacyModel):
     """Dict of normalizations"""
     symmetries: dict[str, Any] = Field(default_factory=dict)
     """Dict of symmetries"""
-
-    _package: ClassVar[str] = "Import"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Import.ImportData.get_data
     def get_data(self) -> DataND:

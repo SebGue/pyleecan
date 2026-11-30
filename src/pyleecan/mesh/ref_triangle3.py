@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Mesh/Interpolation/RefTriangle3.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import ClassVar, Optional, Tuple
+from typing import Optional, Tuple
 
 import numpy as np
 
@@ -16,9 +13,6 @@ class RefTriangle3(RefElement):
     Attributes
     ----------
     """
-
-    _package: ClassVar[str] = "Mesh"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Mesh.RefTriangle3.get_element_area
     def get_element_area(self, element_coordinate: np.ndarray) -> np.ndarray:

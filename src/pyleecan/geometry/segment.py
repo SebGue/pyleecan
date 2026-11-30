@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Geometry/Segment.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar, cast
+from typing import TYPE_CHECKING, cast
 
 import numpy as np
 
@@ -47,9 +44,6 @@ class Segment(Line):
     """begin point of the line"""
     end: Complex = 0
     """end point of the line"""
-
-    _package: ClassVar[str] = "Geometry"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Geometry.Segment.check
     def check(self) -> None:
@@ -654,23 +648,23 @@ class Segment(Line):
             # No intersection copy the line
             if Zb.imag >= 0 and Ze.imag >= 0:
                 # Begin and end on top
-                return [self.copy()], []
+                return [self.model_copy(deep=True)], []
             elif Zb.imag <= 0 and Ze.imag <= 0:
                 # Begin and end on bot
-                return [], [self.copy()]
+                return [], [self.model_copy(deep=True)]
             else:
                 raise Exception("Split Segment error (case 0 int)")
             # return [self.copy()], []
         elif len(Z_int) == 1:
             # One intersection => Three possible lines
             # Begin => Intersection
-            line1 = self.copy()
+            line1 = self.model_copy(deep=True)
             line1.end = Z_int[0]
             # Intersection => End
-            line2 = self.copy()
+            line2 = self.model_copy(deep=True)
             line2.begin = Z_int[0]
             # begin or end on cutting line
-            line3 = self.copy()
+            line3 = self.model_copy(deep=True)
 
             # Return the correct line according to the points position
             if Zb.imag > DELTA and abs(Ze.imag) > DELTA:  # begin on top, end != Int
@@ -690,7 +684,7 @@ class Segment(Line):
                 raise Exception("Split Segment error (case 1 int)")
         elif len(Z_int) == 2:
             # The segment is on the line => Copy the line twice
-            return [self.copy()], [self.copy()]
+            return [self.model_copy(deep=True)], [self.model_copy(deep=True)]
 
     # Inlined from Methods.Geometry.Segment.split_point
     def split_point(self, Z1: complex, is_begin: bool = True) -> None:

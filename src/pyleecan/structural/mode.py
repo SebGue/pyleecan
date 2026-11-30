@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/Mode.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -42,9 +39,6 @@ class Mode(SolutionMat):
     """Circumferential order"""
     order_long: int | None = Field(default=None, ge=0)
     """Longitudinal order"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.Mode.get_shape_pol
     def get_shape_pol(self, meshsol: MeshSolution | None = None) -> np.ndarray:

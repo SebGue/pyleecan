@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/DataTime.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -35,9 +32,6 @@ class DataTime(DataND):
     Attributes
     ----------
     """
-
-    _package: ClassVar[str] = "SciDataTool"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.SciDataTool.DataTime.time_to_freq
     def time_to_freq(self):
@@ -104,7 +98,7 @@ class DataTime(DataND):
                         normalizations=axis.normalizations.copy(),
                     ).to_linspace()
                 else:
-                    axis_new = axis.copy()
+                    axis_new = axis.model_copy(deep=True)
                 Axes.append(axis_new)
             return DataFreq(
                 name=self.name,
@@ -207,7 +201,7 @@ class DataTime(DataND):
         normalizations: dict[str, Normalization] = {}
         if self.normalizations is not None and len(self.normalizations) > 0:
             for key, val in self.normalizations.items():
-                normalizations[key] = val.copy()
+                normalizations[key] = val.model_copy(deep=True)
 
         # Create DataTime object in dqh frame
         data_dqh = DataTime(
@@ -276,7 +270,7 @@ class DataTime(DataND):
         normalizations: dict[str, Normalization] = {}
         if self.normalizations is not None and len(self.normalizations) > 0:
             for key, val in self.normalizations.items():
-                normalizations[key] = val.copy()
+                normalizations[key] = val.model_copy(deep=True)
 
         # Create DataTime object in dqh frame
         data_n = DataTime(

@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/SlotUD2.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -49,8 +46,6 @@ class SlotUD2(Slot):
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("split_active_surf_dict",)
     """Fields set by a legacy custom setter (_set_<field>)"""
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.SlotUD2._set_split_active_surf_dict
     def _set_split_active_surf_dict(self, value) -> None:
@@ -63,7 +58,7 @@ class SlotUD2(Slot):
                             class_obj = import_class(
                                 obj["__class__"], "split_active_surf_dict"
                             )
-                            value[key][ii] = class_obj(init_dict=obj)
+                            value[key][ii] = class_obj.from_dict(obj)
         check_var("split_active_surf_dict", value, "dict")
         self.split_active_surf_dict = value
 
@@ -87,7 +82,7 @@ class SlotUD2(Slot):
 
         """
 
-        return [line.copy() for line in self.line_list]
+        return [line.model_copy(deep=True) for line in self.line_list]
 
     # Inlined from Methods.Slot.SlotUD2.build_geometry_active
     def build_geometry_active(
@@ -137,7 +132,9 @@ class SlotUD2(Slot):
             self.split_active_surf_dict is not None
             and key in self.split_active_surf_dict
         ):
-            surf_list = [surf.copy() for surf in self.split_active_surf_dict[key]]
+            surf_list = [
+                surf.model_copy(deep=True) for surf in self.split_active_surf_dict[key]
+            ]
             self.set_label(
                 surf_list, Nrad, Ntan, self.get_name_lam(lam=lam, lam_label=lam_label)
             )
@@ -213,7 +210,7 @@ class SlotUD2(Slot):
             Surface corresponding to the Winding Area
         """
         st = self.get_name_lam(lam=lam, lam_label=lam_label)
-        surface = self.active_surf.copy()
+        surface = self.active_surf.model_copy(deep=True)
 
         surface.label = "Wind_" + st + "_R0_T0_S0"
 

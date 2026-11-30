@@ -53,7 +53,7 @@ class DMatLib(Ui_DMatLib, QDialog):
             if isinstance(material_dict[key], list):
                 self.material_dict[key] = list()
                 for mat in material_dict[key]:
-                    self.material_dict[key].append(mat.copy())
+                    self.material_dict[key].append(mat.model_copy(deep=True))
             elif isinstance(material_dict[key], str):
                 self.material_dict[key] = material_dict[key]
             else:
@@ -212,7 +212,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         """Revert current material"""
 
         mat_ref, key, index = self.get_current_material(is_reference=True)
-        mat = mat_ref.copy()
+        mat = mat_ref.model_copy(deep=True)
         getLogger(GUI_LOG_NAME).debug("DMatLib: reverting " + str(mat.name))
         self.material_dict[key][index] = mat
         self.w_setup.set_material(material=mat, is_save_needed=False)
@@ -248,7 +248,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         getLogger(GUI_LOG_NAME).debug(
             "DMatLib: Updating reference for " + str(mat.name)
         )
-        self.material_dict_ref[key][index] = mat.copy()
+        self.material_dict_ref[key][index] = mat.model_copy(deep=True)
 
         # Update materials in the machine
         if self.machine is not None:
@@ -299,7 +299,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         # Create new material
         if is_copy:
             current_mat, _, _ = self.get_current_material()
-            new_mat = current_mat.copy()
+            new_mat = current_mat.model_copy(deep=True)
             if "_copy" not in str(new_mat.name):
                 new_mat.name = str(new_mat.name) + "_copy"
                 new_mat.path = new_mat.path[:-5] + "_copy.json"
@@ -362,7 +362,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         """Copy the material to be edited in the machine only"""
         # Create new material from unmodified version of material
         current_mat, _, _ = self.get_current_material(is_reference=True)
-        new_mat = current_mat.copy()
+        new_mat = current_mat.model_copy(deep=True)
         if "_edit" not in str(new_mat.name):
             new_mat.name = str(new_mat.name) + "_edit"
             new_mat.path = new_mat.path[:-5] + "_edit.json"
@@ -396,7 +396,7 @@ class DMatLib(Ui_DMatLib, QDialog):
                     setattr(
                         eval(".".join(mat_path_split[:-1])),
                         mat_path_split[-1],
-                        new_mat.copy(),
+                        new_mat.model_copy(deep=True),
                     )
                     self.saveNeeded.emit()
         # Signal set by WMatSelect to update Combobox
@@ -511,7 +511,7 @@ class DMatLib(Ui_DMatLib, QDialog):
         )
         # Update reference (material_dict is already updated)
         mat, key, index = self.get_current_material()
-        self.material_dict_ref[key][index] = mat.copy()
+        self.material_dict_ref[key][index] = mat.model_copy(deep=True)
 
         # Update materials in the machine
         if self.machine is not None:

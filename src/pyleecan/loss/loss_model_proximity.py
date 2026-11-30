@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Loss/LossModelProximity.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -31,9 +28,6 @@ class LossModelProximity(LossModel):
 
     k_p: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
     """Proximity loss coefficient"""
-
-    _package: ClassVar[str] = "Loss"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Loss.LossModelProximity.comp_coeff
     def comp_coeff(self, *, loss: Loss, simu: Simulation) -> None:
@@ -135,7 +129,7 @@ class LossModelProximity(LossModel):
         Bvect = solution_B.field
         axes_list = Bvect.get_axes()
         Time_orig = axes_list[0]
-        Time = Time_orig.copy()
+        Time = Time_orig.model_copy(deep=True)
 
         # Check Time axis periodicity in function of group
         is_change_Time = False

@@ -1,10 +1,7 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Elmer/ElmerResults.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
-from typing import Any, ClassVar
+from typing import Any
 
 import numpy as np
 from pydantic import Field
@@ -45,9 +42,6 @@ class ElmerResults(Elmer):
     """List of columns data names"""
     is_scalars: bool = False
     """Determin if data are 'SaveScalars' data, else 'SaveLine' data are assumed"""
-
-    _package: ClassVar[str] = "Elmer"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Elmer.ElmerResults.get_data
     def get_data(self) -> None:

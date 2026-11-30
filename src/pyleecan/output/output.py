@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Output/Output.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
@@ -94,9 +91,6 @@ class Output(LegacyModel):
     """Force module output"""
     loss: OutLoss = Field(default_factory=lambda: OutLoss())
     """Loss module output"""
-
-    _package: ClassVar[str] = "Output"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Output.Output.getter.comp_angle_rotor
     def comp_angle_rotor(self, Time: Data) -> np.ndarray:

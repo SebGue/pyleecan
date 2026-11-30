@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/Slot.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -70,9 +67,6 @@ class Slot(LegacyModel):
     """Material for the wedge, if None no wedge"""
     is_bore: bool = True
     """True if the Slot is on the bore radius, False for yoke"""
-
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.Slot.build_geometry_active
     def build_geometry_active(
@@ -186,7 +180,7 @@ class Slot(LegacyModel):
                 # Add the last surface
                 surf_list.append(surf)
             else:  # add the radial surfaces without any other cut
-                surf_list.append(surf.copy())
+                surf_list.append(surf.model_copy(deep=True))
 
         # Set all label
         if lam_label is None:
@@ -249,7 +243,7 @@ class Slot(LegacyModel):
                 bot_list.append(line)
             else:  # The line cross the X axis => split
                 # Copy the line (split_half modify the object)
-                line2 = type(line)(init_dict=line.as_dict())
+                line2 = line.model_copy(deep=True)
                 # Split the lines
                 line.split_half(is_begin=True)
                 line2.split_half(is_begin=False)
@@ -1159,7 +1153,7 @@ class Slot(LegacyModel):
             wedge_surf_list = self.get_surface_wedges(lam=lam, lam_label=lam_label)
             for surf in wedge_surf_list:
                 for ii in range(Zs):
-                    surf2 = surf.copy()
+                    surf2 = surf.model_copy(deep=True)
                     surf2.rotate(angle=ii * (2 * np.pi) / self.Zs)
                     surf2.plot(
                         fig=fig, ax=ax, color=self.WEDGE_COLOR, is_show_fig=False

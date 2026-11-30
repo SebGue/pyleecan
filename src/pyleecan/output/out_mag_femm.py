@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Output/OutMagFEMM.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import Any
 
 from pydantic import Field
 
@@ -27,9 +24,6 @@ class OutMagFEMM(OutInternal):
     """dictionary containing the main FEMM parameters"""
     handler_list: list[Any] = Field(default_factory=list)
     """List of FEMM Handler (more than 1 if nb_worker >1)"""
-
-    _package: ClassVar[str] = "Output"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Output.OutMagFEMM.clean
     def clean(self, clean_level: int = 1) -> None:

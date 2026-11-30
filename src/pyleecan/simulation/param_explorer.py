@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/ParamExplorer.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Callable, ClassVar
@@ -47,8 +44,6 @@ class ParamExplorer(LegacyModel):
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("getter", "setter")
     """Fields set by a legacy custom setter (_set_<field>)"""
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.ParamExplorer._set_getter
     def _set_getter(self, value) -> None:

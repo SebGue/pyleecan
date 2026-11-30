@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+from pyleecan._core.equality import differences
 from pyleecan.geometry.circle import Circle
 from pyleecan.geometry.arc3 import Arc3
 from pyleecan._core.errors import AngleRotationCircleError, PointTranslateCircleError
@@ -139,7 +140,7 @@ class Test_Circle_meth(object):
                 "Error for line["
                 + str(ii)
                 + "] :"
-                + str(lines[ii].compare(test_dict["result"][ii]))
+                + str(differences(lines[ii], test_dict["result"][ii]))
             )
             assert lines[ii] == test_dict["result"][ii], msg
 

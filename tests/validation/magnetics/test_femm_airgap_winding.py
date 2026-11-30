@@ -42,7 +42,7 @@ def test_FEMM_airgap_winding(show_fig=False):
 
     out = simu.run()
 
-    simu_sym = simu.copy()
+    simu_sym = simu.model_copy(deep=True)
     simu_sym.mag.is_periodicity_a = True
 
     out_sym = simu_sym.run()

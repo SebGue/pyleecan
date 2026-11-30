@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/Magnetics.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -133,9 +130,6 @@ class Magnetics(LegacyModel):
     type_meshsolution: int = Field(default=0, ge=0, le=1)
     """0 to save all magnetic quantities in meshsolution, 1 to save only B and Az_elem for loss calculation to optimize memory"""
 
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
-
     # Inlined from Methods.Simulation.Magnetics.comp_axes
     def comp_axes(self, output: Output) -> dict[str, Data]:
         """Compute the axes required in any Magnetics module
@@ -197,8 +191,8 @@ class Magnetics(LegacyModel):
 
             # Adjust time periodicity if it is requested but stator and rotor time periodicities don't match
             if self.is_periodicity_t:
-                Time_S = Time.copy()  # Time axis in stator frame
-                Time_R = Time.copy()  # Time axis in rotor frame
+                Time_S = Time.model_copy(deep=True)  # Time axis in stator frame
+                Time_R = Time.model_copy(deep=True)  # Time axis in rotor frame
                 # Get time periodicity in stator and rotor frames
                 pert_S, is_apert_S, pert_R, _ = (
                     output.simu.machine.comp_periodicity_time()
@@ -211,7 +205,7 @@ class Magnetics(LegacyModel):
                 else:
                     # Change stator to rotor periodicity
                     Time_R = Time_S.get_axis_periodic(Nper=pert_R, is_aper=False)
-                    Time = Time_R.copy()
+                    Time = Time_R.model_copy(deep=True)
                     get_logger(self).debug(
                         f"""In {self.__class__.__name__}, calculating magnetic mesh quantities in stator and rotor frames (is_get_meshsolution=True) : 
                 setting time periodicity from stator frame (period={pert_S}, is_antiper={str(is_apert_S)}) to rotor frame (period={pert_R}, is_antiper=False)"""
@@ -250,10 +244,10 @@ class Magnetics(LegacyModel):
         # Add Time axis on which to calculate torque
         if self.is_get_meshsolution and self.is_periodicity_t:
             # Copy from stator referential Time axis
-            Time_Tem = axes_dict["time_S"].copy()
+            Time_Tem = axes_dict["time_S"].model_copy(deep=True)
         else:
             # Copy from standard Time axis
-            Time_Tem = axes_dict["time"].copy()
+            Time_Tem = axes_dict["time"].model_copy(deep=True)
 
         # Remove anti-periodicity if any
         if "antiperiod" in Time_Tem.symmetries:
@@ -603,7 +597,7 @@ class Magnetics(LegacyModel):
 
         if self.is_get_meshsolution and self.is_periodicity_t and "time_S" in axes_dict:
             # Revert time axis to stator referential
-            axes_dict["time"] = axes_dict["time_S"].copy()
+            axes_dict["time"] = axes_dict["time_S"].model_copy(deep=True)
 
         # Store magnetic quantities contained in out_dict in OutMag, as Data object if necessary
         output.mag.store(out_dict, axes_dict, output=output)

@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportMeshUnv.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 import pyuff
@@ -23,9 +18,6 @@ class ImportMeshUnv(Import):
 
     file_path: str = ""
     """Path of the file to load"""
-
-    _package: ClassVar[str] = "Import"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Import.ImportMeshUnv.get_data
     def get_data(self) -> tuple[np.ndarray, dict]:

@@ -21,7 +21,8 @@ inherit during Phase 1.
   the unit is in ``json_schema_extra``: everything is in ``model_fields``.
 """
 
-from typing import Annotated, Any, ClassVar
+from copy import deepcopy
+from typing import Annotated, Any
 
 import numpy as np
 from pydantic import (
@@ -38,7 +39,7 @@ from pydantic_core import PydanticCustomError
 from pyleecan._core.base import PyleecanBase
 from pyleecan._core.class_lookup import LOOKUP, import_class
 from pyleecan._core.equality import values_equal
-from pyleecan._core.incomplete import set_empty
+from pyleecan._core.incomplete import incomplete_allowed, set_empty
 
 
 def _import_model(class_name):
@@ -89,9 +90,6 @@ class PyleecanModel(BaseModel, PyleecanBase):
         validate_by_alias=True,
         serialize_by_alias=True,
     )
-
-    _package: ClassVar[str] = ""
-    """Name of the package of the legacy class module"""
 
     @classmethod
     def __pydantic_init_subclass__(cls, **kwargs):
@@ -149,10 +147,30 @@ class PyleecanModel(BaseModel, PyleecanBase):
 
     __hash__ = None
 
-    def get_logger(self):
-        from pyleecan._core.logger_context import get_logger
+    def __deepcopy__(self, memo=None):
+        values = {
+            name: deepcopy(getattr(self, name), memo)
+            for name in type(self).model_fields
+        }
+        return type(self).model_construct(**values)  # Already valid values
 
-        return get_logger(self)
+    @classmethod
+    def from_object(cls, other):
+        """Object of this class with the fields it shares with another object.
+
+        To change the class of an object (``Lamination.from_object(lam_slot)``); the
+        values are copied, the fields of this class only keep their default value.
+        """
+        names = set(cls.model_fields) & set(type(other).model_fields)
+        values = {name: deepcopy(getattr(other, name)) for name in names}
+        with incomplete_allowed():  # The other object can be incomplete
+            return cls(**values)
+
+    def copy(self, *args, **kwargs):
+        """The copy of pydantic is shallow, the one of v1 was deep."""
+        raise AttributeError(
+            f"{type(self).__name__}.copy() does not exist: use model_copy(deep=True)"
+        )
 
     def save(self, *args, **kwargs):
         from pyleecan._core.io.save import save

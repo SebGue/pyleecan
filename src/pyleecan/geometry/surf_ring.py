@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Geometry/SurfRing.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -34,9 +31,6 @@ class SurfRing(Surface):
     """Outter surface"""
     in_surf: Surface = Field(default_factory=lambda: Surface())
     """Inner surface"""
-
-    _package: ClassVar[str] = "Geometry"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Geometry.SurfRing.check
     def check(self) -> None:

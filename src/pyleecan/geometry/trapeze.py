@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Geometry/Trapeze.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 from matplotlib.patches import Polygon
@@ -36,9 +31,6 @@ class Trapeze(Surface):
     """the big base of Trapeze"""
     W1: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
     """the small base of the Trapeze"""
-
-    _package: ClassVar[str] = "Geometry"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Geometry.Trapeze.check
     def check(self) -> None:

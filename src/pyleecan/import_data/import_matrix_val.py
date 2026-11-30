@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportMatrixVal.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -26,9 +23,6 @@ class ImportMatrixVal(ImportMatrix):
 
     value: NDArray | None = None
     """The matrix to return"""
-
-    _package: ClassVar[str] = "Import"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Import.ImportMatrixVal.get_data
     def get_data(self) -> np.ndarray:

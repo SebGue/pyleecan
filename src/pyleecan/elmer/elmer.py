@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Elmer/Elmer.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import ClassVar
@@ -26,6 +23,3 @@ class Elmer(LegacyModel):
 
     logger_name: str = "Pyleecan.Elmer"
     """Name of the logger to use"""
-
-    _package: ClassVar[str] = "Elmer"
-    """Name of the package of the legacy class module"""

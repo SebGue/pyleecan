@@ -1,11 +1,8 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Optimization/OptiDesignVar.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from copy import deepcopy
 from functools import partial
-from typing import Any, Callable, ClassVar
+from typing import Any, Callable
 
 from pydantic import Field
 
@@ -29,6 +26,3 @@ class OptiDesignVar(ParamExplorer):
     """Space of the variable"""
     get_value: Callable[..., Any] | None = None
     """Function of the space to initiate the variable"""
-
-    _package: ClassVar[str] = "Optimization"
-    """Name of the package of the legacy class module"""

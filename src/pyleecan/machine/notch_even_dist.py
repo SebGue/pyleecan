@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/NotchEvenDist.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from pydantic import Field
@@ -34,9 +31,6 @@ class NotchEvenDist(Notch):
     """angular positon of the first notch (0 is middle of first tooth)"""
     notch_shape: Slot = Field(default_factory=lambda: Slot())
     """Shape of the Notch"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.NotchEvenDist.build_geometry_key
     def build_geometry_key(

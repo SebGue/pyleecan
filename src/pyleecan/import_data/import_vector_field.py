@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportVectorField.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pydantic import Field
 
@@ -37,9 +34,6 @@ class ImportVectorField(LegacyModel):
     """Name of the vector field"""
     symbol: str = ""
     """Symbol of the vector field"""
-
-    _package: ClassVar[str] = "Import"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Import.ImportVectorField.get_data
     def get_data(self) -> VectorField:

@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/Input.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -72,9 +69,6 @@ class Input(LegacyModel):
     """Operating Point"""
     t_final: float | None = None
     """To enforce final time"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.Input.comp_axes
     def comp_axes(
@@ -380,7 +374,7 @@ class Input(LegacyModel):
         Phase = None
 
         if Phase_in is not None:
-            Phase = Phase_in.copy()
+            Phase = Phase_in.model_copy(deep=True)
 
         else:
             name_phase = lamination.get_name_phase()

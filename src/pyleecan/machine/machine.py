@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/Machine.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -96,9 +93,6 @@ class Machine(LegacyModel):
     """Integer to store the machine type (for the GUI, should be replaced by a test of the object type)"""
     logger_name: str = "Pyleecan.Machine"
     """Name of the logger to use"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -987,7 +981,7 @@ class Machine(LegacyModel):
         """
 
         # Copy the machine
-        polar_eq = type(self)(init_dict=self.as_dict())
+        polar_eq = self.model_copy(deep=True)
 
         polar_eq.rotor = polar_eq.rotor.get_polar_eq()
         polar_eq.stator = polar_eq.stator.get_polar_eq()

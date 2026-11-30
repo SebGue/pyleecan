@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Post/PostFunction.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import Any, Callable, ClassVar
+from typing import Any, Callable
 
 from pyleecan.post.post import Post
 
@@ -20,6 +17,3 @@ class PostFunction(Post):
 
     run: Callable[..., Any] | None = None
     """Post-processing that takes an output in argument"""
-
-    _package: ClassVar[str] = "Post"
-    """Name of the package of the legacy class module"""

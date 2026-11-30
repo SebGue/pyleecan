@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Mesh/SolutionMat.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
@@ -42,9 +39,6 @@ class SolutionMat(Solution):
     """List of axis names (e.g. "time", "direction")"""
     axis_size: list[Any] | None = None
     """List of axis sizes"""
-
-    _package: ClassVar[str] = "Mesh"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Mesh.SolutionMat.get_axes_list
     def get_axes_list(self, *args) -> tuple[list | None, list | None]:

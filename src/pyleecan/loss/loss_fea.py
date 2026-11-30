@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Loss/LossFEA.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -100,9 +97,6 @@ class LossFEA(Loss):
     is_dynamic: bool = False
     """False to calculate average losses in frequency domain, True to calculate dynamic losses over time (not validated yet)"""
 
-    _package: ClassVar[str] = "Loss"
-    """Name of the package of the legacy class module"""
-
     # Inlined from Methods.Loss.LossFEA.comp_axes
     def comp_axes(self, output: Output) -> tuple[dict[str, Data], bool]:
         """Compute the axes required in Loss module
@@ -132,8 +126,8 @@ class LossFEA(Loss):
         # Load Time axes depending on stator and rotor periodicities
         # Check if Magnetic mesh data is calculated in rotor and stator frames with different time periodicities
         if "time_S" in axes_dict_mag and "time_R" in axes_dict_mag:
-            Time_S = axes_dict_mag["time_S"].copy()
-            Time_R = axes_dict_mag["time_R"].copy()
+            Time_S = axes_dict_mag["time_S"].model_copy(deep=True)
+            Time_R = axes_dict_mag["time_R"].model_copy(deep=True)
 
             if "antiperiod" in Time_S.symmetries:
                 # There is no anti-periodicity for losses calculation since there is a constant value
@@ -168,7 +162,7 @@ class LossFEA(Loss):
 
         else:
             # Same time periodicity for both stator and rotor frames
-            Time = axes_dict_mag["time"].copy()
+            Time = axes_dict_mag["time"].model_copy(deep=True)
             is_mirror = False
 
         # Store time axes in axes_dict for time calculation
@@ -183,7 +177,9 @@ class LossFEA(Loss):
         )
 
         # Add element indices axis for mesh calculation and plotting
-        axes_dict["indice_element"] = axes_dict_mag["indice_element"].copy()
+        axes_dict["indice_element"] = axes_dict_mag["indice_element"].model_copy(
+            deep=True
+        )
 
         return axes_dict, is_mirror
 
@@ -321,7 +317,7 @@ class LossFEA(Loss):
                     symbol="L",
                     unit="W",
                     values=np.hstack(list_loss_val),
-                    axes=[axes_dict["time"].copy(), Ax_losses],
+                    axes=[axes_dict["time"].model_copy(deep=True), Ax_losses],
                 )
 
             else:

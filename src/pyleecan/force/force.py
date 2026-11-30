@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/Force.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -56,9 +53,6 @@ class Force(LegacyModel):
     """To enforce the value of the radius for AGSF transfer"""
     logger_name: str = "Pyleecan.Force"
     """Name of the logger to use"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.Force.comp_AGSF_transfer
     def comp_AGSF_transfer(self, output: Output, rnoise=None) -> None:

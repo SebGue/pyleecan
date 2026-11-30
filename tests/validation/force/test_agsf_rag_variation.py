@@ -81,7 +81,7 @@ def test_Benchmark_AGSF_Rag():
         k = K[ik]
         Rag = (Rsbo - Rrbo) * k / 100 + Rrbo
 
-        simu_list.append(simu.copy())
+        simu_list.append(simu.model_copy(deep=True))
         simu_list[ik].mag.Rag_enforced = Rag
         out = simu_list[ik].run()
         out_list.append(out)

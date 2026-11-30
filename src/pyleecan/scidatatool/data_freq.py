@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/DataFreq.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -41,9 +38,6 @@ class DataFreq(DataND):
     Attributes
     ----------
     """
-
-    _package: ClassVar[str] = "SciDataTool"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.SciDataTool.DataFreq.conv
     def conv(
@@ -128,7 +122,7 @@ class DataFreq(DataND):
         amp = get_conv_amplitudes(self.values, other.values, I0a, I0b, I1, I2)
 
         # Create Frequency axis
-        Freqs = self.axes[0].copy()
+        Freqs = self.axes[0].model_copy(deep=True)
         Freqs.values = freqs_un
 
         # Create DataFreq resulting from convolution
@@ -200,7 +194,7 @@ class DataFreq(DataND):
                         normalizations=axis.normalizations.copy(),
                     )
                 else:
-                    axis_new = axis.copy()
+                    axis_new = axis.model_copy(deep=True)
                 Axes.append(axis_new)
 
             return DataTime(
@@ -288,7 +282,7 @@ class DataFreq(DataND):
         amp = get_sum_amplitudes(self.values, other.values, I0b)
 
         # Create Frequency axis
-        Freqs = self.axes[0].copy()
+        Freqs = self.axes[0].model_copy(deep=True)
         Freqs.values = freqs_un
 
         # Create DataFreq resulting from convolution
@@ -391,7 +385,7 @@ class DataFreq(DataND):
         ax_freq = self.axes[0]
         if ax_freq.normalizations is not None and len(ax_freq.normalizations) > 0:
             for key, val in ax_freq.normalizations.items():
-                norm_freq[key] = val.copy()
+                norm_freq[key] = val.model_copy(deep=True)
         Freqs = Data1D(
             name="freqs", unit="Hz", values=freqs_dqh, normalizations=norm_freq
         )
@@ -408,7 +402,7 @@ class DataFreq(DataND):
         normalizations: dict[str, Normalization] = {}
         if self.normalizations is not None and len(self.normalizations) > 0:
             for key, val in self.normalizations.items():
-                normalizations[key] = val.copy()
+                normalizations[key] = val.model_copy(deep=True)
 
         # Create DataFreq object in dqh frame
         data_dqh = DataFreq(
@@ -475,7 +469,7 @@ class DataFreq(DataND):
         ax_freq = self.axes[0]
         if ax_freq.normalizations is not None and len(ax_freq.normalizations) > 0:
             for key, val in ax_freq.normalizations.items():
-                norm_freq[key] = val.copy()
+                norm_freq[key] = val.model_copy(deep=True)
         Freqs = Data1D(
             name="freqs", unit="Hz", values=freqs_abc, normalizations=norm_freq
         )
@@ -492,7 +486,7 @@ class DataFreq(DataND):
         normalizations: dict[str, Normalization] = {}
         if self.normalizations is not None and len(self.normalizations) > 0:
             for key, val in self.normalizations.items():
-                normalizations[key] = val.copy()
+                normalizations[key] = val.model_copy(deep=True)
 
         # Create DataFreq object in dqh frame
         data_n = DataFreq(

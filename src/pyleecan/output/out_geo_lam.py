@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Output/OutGeoLam.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import Any
 
 from pydantic import Field
 
@@ -68,6 +65,3 @@ class OutGeoLam(LegacyModel):
     """Number of time periodicities of the lamination"""
     is_antiper_t: bool | None = None
     """True if an time anti-periodicity is possible after the periodicities"""
-
-    _package: ClassVar[str] = "Output"
-    """Name of the package of the legacy class module"""

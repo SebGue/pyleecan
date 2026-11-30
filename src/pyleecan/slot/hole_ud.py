@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/HoleUD.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -43,9 +40,6 @@ class HoleUD(HoleMag):
     name: str = ""
     """Name of the hole (for save)"""
 
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
-
     # Inlined from Methods.Slot.HoleUD.build_geometry
     def build_geometry(
         self,
@@ -82,7 +76,7 @@ class HoleUD(HoleMag):
             List of SurfLine needed to draw the Hole
         """
 
-        surf_list = [surf.copy() for surf in self.surf_list]
+        surf_list = [surf.model_copy(deep=True) for surf in self.surf_list]
 
         # Get correct label for surfaces
         if lam is not None:

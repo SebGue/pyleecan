@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Converter/RuleComplex.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 from pydantic import Field
 
@@ -36,9 +33,6 @@ class RuleComplex(Rule):
     """name source"""
     param_dict: dict[str, Any] = Field(default_factory=dict)
     """dict to pass param """
-
-    _package: ClassVar[str] = "Converter"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Converter.RuleComplex._set_fct_name
     def _set_fct_name(self, value: str) -> None:

@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Material/ModelBH_linear_sat.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -38,9 +33,6 @@ class ModelBH_linear_sat(ModelBH):
     """Init value for Bs for fitting algorithm"""
     param2: float = 240
     """Init value for mu_a for fitting algorithm"""
-
-    _package: ClassVar[str] = "Material"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Material.ModelBH_linear_sat.BH_func
     def BH_func(

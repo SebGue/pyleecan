@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/ParamExplorerInterval.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -43,9 +38,6 @@ class ParamExplorerInterval(ParamExplorer):
     """How to generate the value list. 0: linspace, 1: random (Not available yet)"""
     type_value: int = Field(default=0, ge=0, le=1)
     """Type of the value: 0:float, 1:int"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.ParamExplorerInterval.get_max
     def get_max(self) -> float:

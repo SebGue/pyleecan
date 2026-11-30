@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/DataND.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import csv
@@ -116,8 +113,6 @@ class DataND(Data):
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("values",)
     """Fields set by a legacy custom setter (_set_<field>)"""
-    _package: ClassVar[str] = "SciDataTool"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.SciDataTool.DataND._apply_operations
     def _apply_operations(
@@ -901,7 +896,7 @@ class DataND(Data):
             axes_list_change = []
             for axis in axes_list:
                 if axis.name == "time" and is_waveform:
-                    axis_new = axis.copy()
+                    axis_new = axis.model_copy(deep=True)
                     axis_new.symmetries = sym_t_new
                     axis_new.number = time_new.size
                     if isinstance(axis_new, DataLinspace):
@@ -911,7 +906,7 @@ class DataND(Data):
                         axis_new.values = time0
 
                 elif axis.name == "angle" and is_waveform:
-                    axis_new = axis.copy()
+                    axis_new = axis.model_copy(deep=True)
                     if is_aper_a:
                         axis_new.symmetries = {"antiperiod": int(2 * per_a)}
                     else:
@@ -944,7 +939,7 @@ class DataND(Data):
                     )
 
                 else:
-                    axis_new = axis.copy()
+                    axis_new = axis.model_copy(deep=True)
 
                 axes_list_change.append(axis_new)
 
@@ -1601,7 +1596,7 @@ class DataND(Data):
             else:
                 n = 1
             for axis in axes_list[n:]:
-                axes_list_filt.append(axis.copy())
+                axes_list_filt.append(axis.model_copy(deep=True))
 
         data_filt = DataFreq(
             name=self.name,

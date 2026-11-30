@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/Norm_indices.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 
@@ -16,9 +11,6 @@ class NormIndices(Normalization):
     Attributes
     ----------
     """
-
-    _package: ClassVar[str] = "SciDataTool"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.SciDataTool.Norm_indices.normalize
     def normalize(

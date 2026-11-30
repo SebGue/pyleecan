@@ -1,14 +1,12 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/VarSimu.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from logging import WARNING, getLogger
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.equality import differences
 from pyleecan._core.errors import FieldMissingError, VarSimuError
 from pyleecan._core.functions import SourceFunction
 from pyleecan._core.legacy_model import LegacyModel
@@ -95,9 +93,6 @@ class VarSimu(LegacyModel):
     """List of post-processing to run on output after each simulation (except reference one) after the datakeeper."""
     is_reuse_LUT: bool = True
     """True to reuse the look up table"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.VarSimu.check_param
     def check_param(self, *, simu: Simulation) -> None:
@@ -452,7 +447,7 @@ class VarSimu(LegacyModel):
         """
         ref_simu_index = None
         for ii, simu in enumerate(simu_dict["simulation_list"]):
-            diff_list = simu.compare(ref_simu, name="simu")
+            diff_list = differences(simu, ref_simu, name="simu")
             # Remove not meaningfull differences
             if "simu.mag.file_name" in diff_list:
                 diff_list.remove("simu.mag.file_name")
@@ -486,7 +481,7 @@ class VarSimu(LegacyModel):
         self.check_param(simu=simu)  # Check isinstance(simu, Simulation)
 
         # Create reference simulation
-        ref_simu = simu.copy()
+        ref_simu = simu.model_copy(deep=True)
         ref_simu.var_simu = self.var_simu  # var_simu default is None
         ref_simu.index = None
         ref_simu.layer = simu.layer + 1
@@ -512,7 +507,7 @@ class VarSimu(LegacyModel):
             xoutput.output_list = [None] * self.nb_simu
         keeper_list = []  # Copy keeper to store results in xoutput and not in simu
         for datakeeper in self.datakeeper_list:
-            keeper_list.append(datakeeper.copy())
+            keeper_list.append(datakeeper.model_copy(deep=True))
             xoutput.xoutput_dict[datakeeper.symbol] = keeper_list[-1]
             keeper_list[-1].result = [None] * self.nb_simu
 

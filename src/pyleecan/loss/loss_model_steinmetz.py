@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Loss/LossModelSteinmetz.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -53,9 +50,6 @@ class LossModelSteinmetz(LossModel):
     """Hysteresis loss power coefficient for the flux density magnitude"""
     is_stacking_factor: bool = False
     """True to consider lamination stacking factor when calculating core losses"""
-
-    _package: ClassVar[str] = "Loss"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Loss.LossModelSteinmetz.comp_coeff
     def comp_coeff(self, material: Material) -> None:
@@ -250,7 +244,7 @@ class LossModelSteinmetz(LossModel):
         Bvect = solution_B.field
         axes_list = Bvect.get_axes()
         Time_orig = axes_list[0]
-        Time = Time_orig.copy()
+        Time = Time_orig.model_copy(deep=True)
 
         # Check Time axis periodicity in function of group
         is_change_Time = False

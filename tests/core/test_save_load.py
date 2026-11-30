@@ -6,6 +6,7 @@ from unittest.mock import patch  # for unittest of input
 
 import pytest
 from numpy import array, ones, pi
+from pyleecan._core.equality import differences
 from pyleecan._core.errors import InitUnKnowClassError
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
@@ -205,7 +206,7 @@ def test_save_load_folder_path():
     test_obj3 = load(loc_save_path)
 
     assert test_obj2.simu.machine.stator.L1 == test_obj3.simu.machine.stator.L1
-    assert len(test_obj2.compare(test_obj3)) == 0
+    assert len(differences(test_obj2, test_obj3)) == 0
 
     # Check save with backup folder
     test_obj2.save(loc_save_path, is_folder=True, type_handle_old=2)
@@ -260,7 +261,7 @@ def test_save_load_DXF_flat():
     Prius_2 = load(save_dir)
     assert isinstance(Prius_2.stator.slot, SlotUD)
     assert isinstance(Prius_2.rotor.hole[0], HoleUD)
-    assert len(Prius_DXF.compare(Prius_2)) == 0
+    assert len(differences(Prius_DXF, Prius_2)) == 0
     # Remove file and check None
     remove(join(save_dir, "hole.json"))
     remove(join(save_dir, "slot.json"))

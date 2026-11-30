@@ -198,7 +198,7 @@ class TestDMatlibWF(object):
     def test_edit_machine_material_several(self):
         """Edit a material from the machine with several "old" material"""
         # Change M400-50A as old material
-        machine = self.widget.machine.copy()
+        machine = self.widget.machine.model_copy(deep=True)
         machine.stator.mat_type.elec.rho = 12
         machine.rotor.mat_type.elec.rho = 12
         machine.shaft.mat_type.elec.rho = 12

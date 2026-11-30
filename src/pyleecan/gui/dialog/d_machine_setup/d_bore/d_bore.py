@@ -46,7 +46,7 @@ class DBore(Ui_DBore, QDialog):
 
         # Saving arguments
         self.obj = lam  # Current object backup
-        self.lam = lam.copy()  # Copy to edit
+        self.lam = lam.model_copy(deep=True)  # Copy to edit
 
         self.b_help.hide()
 

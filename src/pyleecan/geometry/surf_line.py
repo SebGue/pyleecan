@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Geometry/SurfLine.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from matplotlib.patches import Polygon
@@ -31,9 +28,6 @@ class SurfLine(Surface):
 
     line_list: list[Line] = Field(default_factory=list)
     """List of Lines """
-
-    _package: ClassVar[str] = "Geometry"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Geometry.SurfLine.check
     def check(self) -> None:

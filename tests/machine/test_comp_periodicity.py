@@ -39,100 +39,100 @@ B7 = BoreFlower(N=7)
 B4 = BoreFlower(N=4)
 
 # Rotor vent matches sym
-TP0 = TP.copy()
+TP0 = TP.model_copy(deep=True)
 TP0.name = TP0.name + "_0"
 TP0.rotor.axial_vent = [v8]
 test_per_list.append({"machine": TP0, "exp": (4, True, 4, True)})
 
 # Two Rotor vents that match sym
-TP1 = TP.copy()
+TP1 = TP.model_copy(deep=True)
 TP1.name = TP1.name + "_1"
 TP1.rotor.axial_vent = [v16, v8]
 test_per_list.append({"machine": TP1, "exp": (4, True, 4, True)})
 
 # Rotor vents that with 1/2 sym
-TP2 = TP.copy()
+TP2 = TP.model_copy(deep=True)
 TP2.name = TP2.name + "_2"
 TP2.rotor.axial_vent = [v8, v4]
 test_per_list.append({"machine": TP2, "exp": (4, False, 4, False)})
 
 # Rotor vent that removes sym
-TP3 = TP.copy()
+TP3 = TP.model_copy(deep=True)
 TP3.name = TP3.name + "_3"
 TP3.rotor.axial_vent = [v9]
 test_per_list.append({"machine": TP3, "exp": (1, False, 1, False)})
 
 # Stator vent matches sym
-TP4 = TP.copy()
+TP4 = TP.model_copy(deep=True)
 TP4.name = TP4.name + "_4"
 TP4.stator.axial_vent = [v8]
 test_per_list.append({"machine": TP4, "exp": (4, True, 4, True)})
 
 # Two Stator vents that match sym
-TP5 = TP.copy()
+TP5 = TP.model_copy(deep=True)
 TP5.name = TP5.name + "_5"
 TP5.stator.axial_vent = [v16, v8]
 test_per_list.append({"machine": TP5, "exp": (4, True, 4, True)})
 
 # Stator vents that with 1/2 sym
-TP6 = TP.copy()
+TP6 = TP.model_copy(deep=True)
 TP6.name = TP6.name + "_6"
 TP6.stator.axial_vent = [v8, v4]
 test_per_list.append({"machine": TP6, "exp": (4, False, 4, True)})
 
 # Stator vent that removes sym
-TP7 = TP.copy()
+TP7 = TP.model_copy(deep=True)
 TP7.name = TP7.name + "_7"
 TP7.stator.axial_vent = [v9]
 test_per_list.append({"machine": TP7, "exp": (1, False, 4, True)})
 
 # Rotor with Bore shape, same sym
-TP8 = TP.copy()
+TP8 = TP.model_copy(deep=True)
 TP8.name = TP8.name + "_8"
 TP8.rotor.bore = B8
 test_per_list.append({"machine": TP8, "exp": (4, True, 4, True)})
 
 # Rotor with Yoke shape, sym/2
-TP9 = TP.copy()
+TP9 = TP.model_copy(deep=True)
 TP9.name = TP9.name + "_9"
 TP9.rotor.yoke = B4
 test_per_list.append({"machine": TP9, "exp": (4, False, 4, False)})
 
 # Stator with Bore shape, sym/2
-TP10 = TP.copy()
+TP10 = TP.model_copy(deep=True)
 TP10.name = TP10.name + "_10"
 TP10.stator.bore = B4
 test_per_list.append({"machine": TP10, "exp": (4, False, 4, True)})
 
 # Rotor with Bore shape, no sym
-TP11 = TP.copy()
+TP11 = TP.model_copy(deep=True)
 TP11.name = TP11.name + "_11"
 TP11.rotor.bore = B7
 test_per_list.append({"machine": TP11, "exp": (1, False, 1, False)})
 
 # No sym, remove antiper
 SC = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
-v9 = v9.copy()
+v9 = v9.model_copy(deep=True)
 v9.H0 = 0.06
 v9.D0 = 0.01
-SC0 = SC.copy()
+SC0 = SC.model_copy(deep=True)
 SC0.name = SC0.name + "_0"
 SC0.rotor.axial_vent = [v9]
 test_per_list.append({"machine": SC0, "exp": (1, False, 1, False)})
 
 # Rotor is 4, True => 1, True
 SP = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
-v2 = v2.copy()
+v2 = v2.model_copy(deep=True)
 v2.H0 = 0.018
 v2.D0 = 0.005
-SP0 = SP.copy()
+SP0 = SP.model_copy(deep=True)
 SP0.name = SP0.name + "_0"
 SP0.rotor.axial_vent = [v2]
 test_per_list.append({"machine": SP0, "exp": (2, False, 2, False)})
 
 # no antiper, remove sym
-SP1 = SP.copy()
-v9 = v9.copy()
+SP1 = SP.model_copy(deep=True)
+v9 = v9.model_copy(deep=True)
 v9.H0 = 0.018
 v9.D0 = 0.005
 SP1.name = SP1.name + "_1"

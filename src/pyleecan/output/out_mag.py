@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Output/OutMag.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -132,9 +129,6 @@ class OutMag(LegacyModel):
     """Dict of lamination winding fluxlinkage DataTime objects per slice"""
     Tem_norm: float | None = Field(default=0.001, json_schema_extra={"unit": "N.m"})
     """Torque normalization"""
-
-    _package: ClassVar[str] = "Output"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Output.OutMag.clean
     def clean(self, clean_level: int = 1) -> None:
@@ -414,7 +408,11 @@ class OutMag(LegacyModel):
                 ind_R = indice_element_R
                 Indice = Indice_Element
 
-            axis_list = [Time.copy(), Indice.copy(), self.axes_dict["z"].copy()]
+            axis_list = [
+                Time.model_copy(deep=True),
+                Indice.model_copy(deep=True),
+                self.axes_dict["z"].model_copy(deep=True),
+            ]
 
             if isinstance(sol_S, SolutionVector):
                 # Case for B, H

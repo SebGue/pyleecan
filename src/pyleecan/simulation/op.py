@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/OP.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -52,9 +49,6 @@ class OP(LegacyModel):
     """Input average power (e.g. for generator mode)"""
     efficiency: float | None = None
     """Efficiency"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.OP.get_OP_array
     def get_OP_array(self, *arg_list) -> np.ndarray:

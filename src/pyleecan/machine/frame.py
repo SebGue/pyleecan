@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/Frame.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -56,9 +53,6 @@ class Frame(LegacyModel):
     """Frame external radius"""
     mat_type: Material = Field(default_factory=lambda: Material())
     """Frame material"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.Frame.build_geometry
     def build_geometry(

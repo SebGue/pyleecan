@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/CondType11.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch, Rectangle
@@ -77,9 +74,6 @@ class CondType11(Conductor):
     """type of winding shape for end winding length calculation\\n0 for hairpin windings\\n1 for normal windings"""
     alpha_ew: float = Field(default=58, ge=0, le=180, json_schema_extra={"unit": "deg"})
     """angle of winding overhang hairpin coils [deg]"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.CondType11.comp_height
     def comp_height(self) -> float:

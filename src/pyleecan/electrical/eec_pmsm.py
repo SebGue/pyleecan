@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/EEC_PMSM.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -62,9 +59,6 @@ class EEC_PMSM(EEC):
     """Stator winding flux along d-axis in open-circuit (rotor flux linkage)"""
     Phiq_mag: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
     """Stator winding flux along q-axis in open-circuit (rotor flux linkage)"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.EEC_PMSM.clear_parameters
     def clear_parameters(self) -> None:
@@ -409,7 +403,7 @@ class EEC_PMSM(EEC):
             Machine of the equivalent circuit
 
         """
-        OP_oc = self.OP.copy()
+        OP_oc = self.OP.model_copy(deep=True)
         OP_oc.Id_ref = 0
         OP_oc.Iq_ref = 0
 
@@ -677,7 +671,7 @@ class EEC_PMSM(EEC):
         norm_freq: dict[str, Normalization] = {}
         if Freqs_PWM.normalizations is not None and len(Freqs_PWM.normalizations) > 0:
             for key, val in Freqs_PWM.normalizations.items():
-                norm_freq[key] = val.copy()
+                norm_freq[key] = val.model_copy(deep=True)
 
         Freqs = Data1D(
             name=Freqs_PWM.name,
@@ -692,7 +686,7 @@ class EEC_PMSM(EEC):
             name="Stator current",
             unit="A",
             symbol="I_s",
-            axes=[Freqs, Us_PWM.axes[1].copy()],
+            axes=[Freqs, Us_PWM.axes[1].model_copy(deep=True)],
             values=Idqh_val,
         )
 

@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/OPdq.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -39,9 +34,6 @@ class OPdq(OP):
     """d-axis voltage rms value"""
     Uq_ref: float | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
     """q-axis voltage rms value"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.OPdq.get_felec
     def get_felec(self, p: int | None = None) -> float:

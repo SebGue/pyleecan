@@ -40,7 +40,7 @@ def test_FEMM_skew():
     p = SPMSM_skew.get_pole_pair_number()  # Pole pair number
     ssp = 2 * pi / Zs  # Stator slot pitch
 
-    SPMSM_no_skew = SPMSM_skew.copy()
+    SPMSM_no_skew = SPMSM_skew.model_copy(deep=True)
     SPMSM_no_skew.rotor.skew = None
     name = "test_FEMM_skew"
 
@@ -65,11 +65,11 @@ def test_FEMM_skew():
     for k in range(2, 6):
         # Set k^th segment skew
         rate_kseg = comp_skew_angle(Zs, p, Nstep=k) / ssp
-        SPMSM_skew_kseg = SPMSM_skew.copy()
+        SPMSM_skew_kseg = SPMSM_skew.model_copy(deep=True)
         SPMSM_skew_kseg.rotor.skew = Skew(
             type_skew="linear", is_step=True, rate=rate_kseg, Nstep=k
         )
-        simu_skew_kseg = simu_no_skew.copy()
+        simu_skew_kseg = simu_no_skew.model_copy(deep=True)
         simu_skew_kseg.machine = SPMSM_skew_kseg
         simu_skew_kseg.name = name + "_" + str(k) + "seg"
         simu_skew_kseg.mag.Slice_enforced = None

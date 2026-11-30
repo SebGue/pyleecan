@@ -36,14 +36,14 @@ def test_FEMM_LamSlotMagNS():
         makedirs(res_path)
     B = load(join(DATA_DIR, "machine", "Benchmark.json"))
     B.name = "Toyota_Benchmark_MagNS_FEMM"
-    BNS = B.copy()
+    BNS = B.model_copy(deep=True)
     # Change rotor type to have different North/South Pole
-    BNS.rotor = LamSlotMagNS(init_dict=B.rotor.as_dict())
+    BNS.rotor = LamSlotMagNS.from_object(B.rotor)
     # North pole is unchange
-    BNS.rotor.magnet_north = B.rotor.magnet.copy()
-    BNS.rotor.magnet_south = B.rotor.magnet.copy()
+    BNS.rotor.magnet_north = B.rotor.magnet.model_copy(deep=True)
+    BNS.rotor.magnet_south = B.rotor.magnet.model_copy(deep=True)
     # Change magnet dimensions on south pole
-    BNS.rotor.slot_south = B.rotor.slot.copy()
+    BNS.rotor.slot_south = B.rotor.slot.model_copy(deep=True)
     BNS.rotor.slot_south.H1 /= 2
     BNS.rotor.slot_south.W1 /= 2
     # South magnet have different material

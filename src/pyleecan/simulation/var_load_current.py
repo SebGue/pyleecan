@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/VarLoadCurrent.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pyleecan._core.functions import SourceFunction
 from pyleecan.simulation.input_voltage import InputVoltage
@@ -21,9 +18,6 @@ class VarLoadCurrent(VarLoad):
     Attributes
     ----------
     """
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.VarLoadCurrent.generate_simulation_list
     def generate_simulation_list(self, ref_simu: Simulation) -> dict:
@@ -69,7 +63,7 @@ class VarLoadCurrent(VarLoad):
         # Create Simulations 1 per load
         for input_obj in list_input:
             # Generate the simulation
-            new_simu = ref_simu.copy()
+            new_simu = ref_simu.model_copy(deep=True)
 
             # Edit simulation
             new_simu.input = input_obj
@@ -142,8 +136,8 @@ class VarLoadCurrent(VarLoad):
         N_simu = len(OP_list)
 
         # Generate initial input_list
-        ref_input = ref_simu.input.copy()
-        input_list = [ref_input.copy() for ii in range(N_simu)]
+        ref_input = ref_simu.input.model_copy(deep=True)
+        input_list = [ref_input.model_copy(deep=True) for ii in range(N_simu)]
 
         # Set default time vector (enforce definition Nt_tot, Nrev)
         if ref_input.Nt_tot is None:

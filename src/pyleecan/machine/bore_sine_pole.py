@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/BoreSinePole.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -69,9 +66,6 @@ class BoreSinePole(Bore):
     """q-axis air gap width"""
     W0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
     """Width of the pole"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.BoreSinePole.comp_periodicity_spatial
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:

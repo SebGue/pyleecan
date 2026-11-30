@@ -127,7 +127,7 @@ class TestDMatSetup(object):
         ).all()
 
         # Test Raw Material
-        backup_mat = self.material_dict[LIB_KEY][0].copy()
+        backup_mat = self.material_dict[LIB_KEY][0].model_copy(deep=True)
         self.material_dict[LIB_KEY][0].mag = None
         self.widget = DMatLib(material_dict=self.material_dict)
 

@@ -3,6 +3,7 @@
 import numpy as np
 import pytest
 
+from pyleecan._core.equality import differences
 from pyleecan._core.errors import CheckError
 from pyleecan._core.functions import SourceFunction
 from pyleecan._core.class_lookup import LOOKUP
@@ -61,31 +62,34 @@ def test_legacy_compare_paths(import_class):
     segment = import_class("Segment")
     left = surf(line_list=[segment(begin=0, end=1), segment(begin=1, end=2)])
     right = surf(line_list=[segment(begin=0, end=1), segment(begin=1, end=3)])
-    assert left.compare(right) == ["self.line_list[1].end"]
-    assert left.compare(surf(line_list=[segment()])) == ["len(self.line_list)"]
+    assert differences(left, right) == ["self.line_list[1].end"]
+    assert differences(left, surf(line_list=[segment()])) == ["len(self.line_list)"]
 
 
-def test_init_dict(import_class):
+def test_from_object(import_class):
+    """Change of class: the values of the shared fields, copied."""
     SlotW10 = import_class("SlotW10")
-    data = SlotW10(W0=1.0, H0=2.0).as_dict()
-    data["__save_date__"] = "2020_01_01"  # Serialization key: ignored
-    slot = SlotW10(init_dict=data, W1=3.0)
-    assert type(slot) is SlotW10
-    assert (slot.W0, slot.H0, slot.W1) == (1.0, 2.0, data["W1"])  # init_dict wins
-    slot = SlotW10(init_dict={"W0": 4.0}, H0=5.0)  # Keyword kept when not in init_dict
-    assert (slot.W0, slot.H0) == (4.0, 5.0)
-    lam = import_class("LamSlot")(init_dict={"slot": data})  # Nested object built
-    assert type(lam.slot) is SlotW10
-    assert getattr(lam.slot, "parent", lam) is lam  # Phase 2 (pydantic): none
-    with pytest.raises(TypeError):
-        SlotW10(init_dict=[1.0])
+    lam = import_class("LamSlotWind")(L1=0.3, slot=SlotW10(W0=1.0, H0=2.0))
+    magnet_lam = import_class("LamSlotMag").from_object(lam)
+    assert type(magnet_lam) is import_class("LamSlotMag")
+    assert magnet_lam.L1 == 0.3 and magnet_lam.slot == lam.slot
+    assert magnet_lam.slot is not lam.slot
+    plain = import_class("Lamination").from_object(lam)
+    assert type(plain) is import_class("Lamination") and plain.L1 == 0.3
 
 
-def test_init_str(import_class, tmp_path):
+def test_init_dict_removed(import_class):
     SlotW10 = import_class("SlotW10")
-    path = str(tmp_path / "slot.json")
-    SlotW10(W0=1.5).save(path)
-    assert SlotW10(init_str=path).W0 == 1.5
+    for name in ("init_dict", "init_str"):
+        with pytest.raises(TypeError, match=name):
+            SlotW10(**{name: {}})
+
+
+def test_copy_and_compare_removed(import_class):
+    slot = import_class("SlotW10")()
+    with pytest.raises(AttributeError, match="model_copy"):
+        slot.copy()
+    assert not hasattr(slot, "compare")
 
 
 def test_custom_setter(import_class):

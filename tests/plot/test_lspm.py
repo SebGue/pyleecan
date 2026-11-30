@@ -104,8 +104,6 @@ def test_plot_LSPM():
         type_connection=0,
         p=3,
         Lewout=17 * mm,
-        init_dict=None,
-        init_str=None,
     )
 
     # Squirrel Cage Conductor bars Setup
@@ -113,8 +111,6 @@ def test_plot_LSPM():
         Hbar=20 * mm,
         Wbar=10 * mm,
         Wins=0,
-        init_dict=None,
-        init_str=None,
     )
     # material setup
     stator.mat_type = M400_50A  # Stator Lamination material

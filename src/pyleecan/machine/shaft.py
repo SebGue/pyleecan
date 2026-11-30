@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/Shaft.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -55,9 +52,6 @@ class Shaft(LegacyModel):
     """Shaft's Material"""
     Drsh: float = Field(default=0.045, ge=0, json_schema_extra={"unit": "m"})
     """diameter of the rotor shaft [m], used to estimate bearing diameter for friction losses"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.Shaft.build_geometry
     def build_geometry(

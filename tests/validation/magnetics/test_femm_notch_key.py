@@ -36,7 +36,7 @@ def test_FEMM_NotchKey_Airgap():
         makedirs(res_path)
     B = load(join(DATA_DIR, "machine", "Benchmark.json"))
     Steel = load(join(DATA_DIR, "material", "Steel1.json"))
-    Steel2 = Steel.copy()
+    Steel2 = Steel.model_copy(deep=True)
     Steel2.name = "Steel2"
     Steel2.mag.mur_lin /= 2
     B.name = "Benchmark_NotchKey_Airgap_FEMM"
@@ -118,7 +118,7 @@ def test_FEMM_NotchKey_Airgap():
     simu.path_result = join(res_path, simu.name)
 
     # Same simu without symetry
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.name = simu.name + "_Full"
     simu2.path_result = join(res_path, simu2.name)
     simu2.mag.is_periodicity_a = False
@@ -246,7 +246,7 @@ def test_FEMM_NotchKey_inner():
     simu.path_result = join(res_path, simu.name)
 
     # Same simu without symetry
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.name = simu.name + "_Full"
     simu2.path_result = join(res_path, simu2.name)
     simu2.mag.is_periodicity_a = False
@@ -468,7 +468,7 @@ def test_FEMM_NotchKey_NoCut():
     simu.path_result = join(res_path, simu.name)
 
     # Same simu without symetry
-    simu2 = simu.copy()
+    simu2 = simu.model_copy(deep=True)
     simu2.name = simu.name + "_Full"
     simu2.path_result = join(res_path, simu2.name)
     simu2.mag.is_periodicity_a = False

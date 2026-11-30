@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Mesh/MeshSolution.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
@@ -73,9 +70,6 @@ class MeshSolution(LegacyModel):
     """Dimension of the physical problem"""
     path: str | None = None
     """Path where the MeshSolution is stored as a file"""
-
-    _package: ClassVar[str] = "Mesh"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Mesh.MeshSolution.__getitem__
     def __getitem__(self, label: Hashable) -> Solution:
@@ -786,7 +780,7 @@ class MeshSolution(LegacyModel):
                 )
             node_indice = np.unique(node_indice)
 
-            mesh_new.node = NodeMat(init_dict=mesh_init.node.as_dict())
+            mesh_new.node = NodeMat.from_object(mesh_init.node)
 
             mesh_list.append(mesh_new)
 
@@ -824,7 +818,7 @@ class MeshSolution(LegacyModel):
             mesh_new.clear_node()
             mesh = mesh_new
 
-        meshsol_grp = self.copy()
+        meshsol_grp = self.model_copy(deep=True)
         meshsol_grp.label = meshsolution_label
         meshsol_grp.mesh = mesh
         meshsol_grp.solution_dict = solution_dict
@@ -878,7 +872,7 @@ class MeshSolution(LegacyModel):
 
         """
 
-        new_mesh = self.mesh.copy()
+        new_mesh = self.mesh.model_copy(deep=True)
 
         if not isinstance(new_mesh, MeshVTK):
             new_mesh.renum()
@@ -1579,7 +1573,7 @@ class MeshSolution(LegacyModel):
         # Get the mesh
         mesh_obj = self.mesh
         if isinstance(mesh_obj, MeshMat):
-            new_mesh = mesh_obj.copy()
+            new_mesh = mesh_obj.model_copy(deep=True)
             new_mesh.renum()
             mesh = new_mesh.get_mesh_pv(indices=indices)
         else:

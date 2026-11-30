@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/Winding.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -146,9 +143,6 @@ class Winding(LegacyModel):
     """Phase shift between both tri-phase systems in dual-tri-phase case"""
     is_wye: bool = True
     """True if the alimentation is wye (else delta)"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.Winding.clean
     def clean(self) -> None:

@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/MagFEMM.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import inspect
@@ -8,7 +5,7 @@ import os
 from multiprocessing import cpu_count
 from multiprocessing.dummy import Pool
 from shutil import copyfile
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from pydantic import Field
@@ -133,9 +130,6 @@ class MagFEMM(Magnetics):
     is_calc_torque_energy: bool = True
     """True to calculate torque from integration of energy derivate over rotor elements"""
 
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
-
     # Inlined from Methods.Simulation.MagFEMM.build_meshsolution
     def build_meshsolution(
         self,
@@ -239,9 +233,9 @@ class MagFEMM(Magnetics):
             is_overlay=False,
         )
         if "time_R" in axes_dict:
-            time_R = axes_dict["time_R"].copy()
+            time_R = axes_dict["time_R"].model_copy(deep=True)
         else:
-            time_R = axes_dict["time"].copy()
+            time_R = axes_dict["time"].model_copy(deep=True)
         axis_list_R = [time_R, Indice_Element_R]
 
         Indice_Element_S = Data1D(
@@ -251,9 +245,9 @@ class MagFEMM(Magnetics):
             is_overlay=False,
         )
         if "time_S" in axes_dict:
-            time_S = axes_dict["time_S"].copy()
+            time_S = axes_dict["time_S"].model_copy(deep=True)
         else:
-            time_S = axes_dict["time"].copy()
+            time_S = axes_dict["time"].model_copy(deep=True)
         axis_list = [time_S, Indice_Element_S]
 
         # Store element values in stator frame
@@ -472,7 +466,7 @@ class MagFEMM(Magnetics):
                 new_field = new_solution.field.values
 
             if "z" in name:
-                axis_slice = axes_list[2].copy()
+                axis_slice = axes_list[2].model_copy(deep=True)
                 axis_slice.values = np.append(axis_slice.values, ii)
                 new_field = np.concatenate((field, new_field[:, :, None]), axis=2)
             else:

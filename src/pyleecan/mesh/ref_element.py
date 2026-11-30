@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Mesh/Interpolation/RefElement.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -23,9 +18,6 @@ class RefElement(LegacyModel):
 
     epsilon: float = Field(default=0.05, ge=0.0)
     """Precision criterion"""
-
-    _package: ClassVar[str] = "Mesh"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Mesh.RefElement.get_element_area
     def get_element_area(self, element_coordinate: np.ndarray) -> np.ndarray:

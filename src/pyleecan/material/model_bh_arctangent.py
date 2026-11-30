@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Material/ModelBH_arctangent.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 from pydantic import Field
 
@@ -27,6 +22,3 @@ class ModelBH_arctangent(ModelBH):
     """BH curve parameter"""
     mu_a: float | None = None
     """Saturation permeability parameter"""
-
-    _package: ClassVar[str] = "Material"
-    """Name of the package of the legacy class module"""

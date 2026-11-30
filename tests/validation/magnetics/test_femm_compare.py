@@ -61,7 +61,7 @@ def test_FEMM_compare_IPMSM_xxx():
 
     assert IPMSM_xxx.comp_periodicity_spatial() == (4, True)
     # Copy the simu and activate the symmetry
-    simu_sym = Simu1(init_dict=simu.as_dict())
+    simu_sym = Simu1.from_object(simu)
     simu_sym.mag.is_periodicity_a = True
 
     out = simu.run()
@@ -130,7 +130,7 @@ def test_FEMM_compare_IPMSM_xxx_lam_sym():
     assert IPMSM_xxx.rotor.comp_periodicity_geo() == (8, False)
 
     # Copy the simu and activate the symmetry
-    simu_sym = Simu1(init_dict=simu.as_dict())
+    simu_sym = Simu1.from_object(simu)
     simu_sym.mag.is_fast_draw = True
 
     out = simu.run()
@@ -196,7 +196,7 @@ def test_FEMM_compare_Prius():
     # simu.struct.force = ForceMT()
     # Copy the simu and activate the symmetry
     assert Toyota_Prius.comp_periodicity_spatial() == (4, True)
-    simu_sym = Simu1(init_dict=simu.as_dict())
+    simu_sym = Simu1.from_object(simu)
     simu_sym.mag.is_periodicity_a = True
 
     out = simu.run()
@@ -263,11 +263,11 @@ def test_FEMM_compare_SCIM():
     simu.struct = None
     # Copy the simu and activate the symmetry
     assert SCIM_006.comp_periodicity_spatial() == (2, True)
-    simu_sym = Simu1(init_dict=simu.as_dict())
+    simu_sym = Simu1.from_object(simu)
     simu_sym.mag.is_periodicity_a = True
 
     # Just load the Output and ends (we could also have directly filled the Output object)
-    simu_load = Simu1(init_dict=simu.as_dict())
+    simu_load = Simu1.from_object(simu)
     simu_load.mag = None
     mat_file = join(TEST_DATA_DIR, "EM_SCIM_NL_006_MANATEE_MMF.mat")
     Br = ImportMatlab(file_path=mat_file, var_name="XBr")
@@ -367,7 +367,7 @@ def test_FEMM_compare_SIPMSM():
     simu.force = None
     simu.struct = None
     # Just load the Output and ends (we could also have directly filled the Output object)
-    simu_load = Simu1(init_dict=simu.as_dict())
+    simu_load = Simu1.from_object(simu)
     simu_load.mag = None
     mat_file = join(TEST_DATA_DIR, "EM_SIPMSM_AL_001_MANATEE_SDM.mat")
     Br = ImportMatlab(file_path=mat_file, var_name="XBr")
@@ -450,11 +450,11 @@ def test_SPMSM_load():
     simu.struct = None
     # Copy the simu and activate the symmetry
     assert SPMSM_003.comp_periodicity_spatial() == (1, True)
-    simu_sym = Simu1(init_dict=simu.as_dict())
+    simu_sym = Simu1.from_object(simu)
     simu_sym.mag.is_periodicity_a = True
 
     # Just load the Output and ends (we could also have directly filled the Output object)
-    simu_load = Simu1(init_dict=simu.as_dict())
+    simu_load = Simu1.from_object(simu)
     simu_load.mag = None
     mat_file = join(TEST_DATA_DIR, "EM_SPMSM_FL_001_MANATEE_SDM.mat")
     Br = ImportMatlab(file_path=mat_file, var_name="XBr")
@@ -544,7 +544,7 @@ def test_SPMSM_noload():
     simu.force = None
     simu.struct = None
     # Just load the Output and ends (we could also have directly filled the Output object)
-    simu_load = Simu1(init_dict=simu.as_dict())
+    simu_load = Simu1.from_object(simu)
     simu_load.mag = None
     mat_file = join(TEST_DATA_DIR, "EM_SPMSM_NL_001_MANATEE_SDM.mat")
     Br = ImportMatlab(file_path=mat_file, var_name="Br")

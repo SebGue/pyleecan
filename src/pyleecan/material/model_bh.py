@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Material/ModelBH.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -34,9 +29,6 @@ class ModelBH(LegacyModel):
     """Max value of H for extrapolation"""
     delta: float | None = Field(default=100, json_schema_extra={"unit": "A/m"})
     """Step value for H"""
-
-    _package: ClassVar[str] = "Material"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Material.ModelBH.fit_model
     def fit_model(self, BH: np.ndarray) -> np.ndarray:

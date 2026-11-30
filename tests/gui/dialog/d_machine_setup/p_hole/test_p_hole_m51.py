@@ -87,7 +87,7 @@ class TestPHoleM51(object):
 
     def test_init_no_mag(self):
         """Init the widget with all magnets at None"""
-        test_obj2 = self.test_obj.copy()
+        test_obj2 = self.test_obj.model_copy(deep=True)
         machine = MachineIPMSM(rotor=test_obj2)
         test_obj2.hole[0].magnet_0 = None
         test_obj2.hole[0].magnet_1 = None

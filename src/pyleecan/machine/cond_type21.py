@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/CondType21.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from matplotlib.patches import Patch, Rectangle
 from pydantic import Field
@@ -41,9 +38,6 @@ class CondType21(Conductor):
     """Bar width"""
     Wins: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
     """Width of insulation"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.CondType21.comp_height
     def comp_height(self) -> float:

@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Material/MatHT.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 from pydantic import Field
 
@@ -42,6 +37,3 @@ class MatHT(LegacyModel):
     """specific heat capacity"""
     alpha: float | None = Field(default=0, ge=0)
     """thermal expansion coefficient"""
-
-    _package: ClassVar[str] = "Material"
-    """Name of the package of the legacy class module"""

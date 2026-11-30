@@ -29,13 +29,13 @@ def test_LamSlotMultiWind(is_show_fig=False):
         Rext=0.05,
         is_internal=False,
         is_stator=True,
-        winding=SPMSM_001.stator.winding.copy(),
-        mat_type=SPMSM_001.stator.mat_type.copy(),
+        winding=SPMSM_001.stator.winding.model_copy(deep=True),
+        mat_type=SPMSM_001.stator.mat_type.model_copy(deep=True),
     )
 
     # New slots definition
-    Slot1 = SPMSM_001.stator.slot.copy()
-    Slot2 = SPMSM_001.stator.slot.copy()
+    Slot1 = SPMSM_001.stator.slot.model_copy(deep=True)
+    Slot2 = SPMSM_001.stator.slot.model_copy(deep=True)
     Slot2.H0 = 0.002
     Slot2.H2 -= 0.002
     Slot2.W0 -= 0.15
@@ -44,8 +44,8 @@ def test_LamSlotMultiWind(is_show_fig=False):
     # Slots are duplicated to get 6 of each in alternance
     slot_list = list()
     for ii in range(6):
-        slot_list.append(SlotW22(init_dict=Slot1.as_dict()))
-        slot_list.append(SlotW22(init_dict=Slot2.as_dict()))
+        slot_list.append(SlotW22.from_object(Slot1))
+        slot_list.append(SlotW22.from_object(Slot2))
 
     # Assign slots to stator and set positions
     stator.slot_list = slot_list

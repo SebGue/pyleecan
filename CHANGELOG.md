@@ -327,6 +327,9 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Removed
 
+- `copy()` (`model_copy(deep=True)`; the old name raises an error), `compare()` (`==`),
+  `init_dict=` and `init_str=` (`from_dict`, `load`, `Class.from_object(other)` to change
+  the class of an object), `obj.get_logger()`.
 - `None` in a field which is not optional: refused by the constructor and the
   assignment (`For W0 : float expected, NoneType given`); kept when a file has it.
 - `-1` as the default value of a field: leave the argument out.

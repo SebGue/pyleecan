@@ -37,8 +37,9 @@ Rules for an AI agent:
 |---|---|
 | `container` | give the container to the method (next section) |
 | `maybe` | the tool does not know the type of the object: if it is a pyleecan object, same as `container`; else nothing |
+| `compare` | use `==` |
 | `parent` | there is no `obj.parent`: use the variable holding the container, or add an argument |
-| `constructor` | keyword arguments only; `init_dict=` becomes `Class.from_dict(data)` |
+| `constructor` | keyword arguments only; `init_dict=`: see Other changes |
 | `removed` | the name does not exist in v2, the message gives the reason |
 | `method` | the function is a method of the class named |
 | `import` | not in the migration map: often a name that no longer existed in v1, or a private module |
@@ -95,6 +96,11 @@ slot.
   hole...): give a value, or leave the argument out to get the default. A file having
   None still loads.
 - `Class(field=-1)`: leave the argument out (same default value).
+- `obj.copy()` is `obj.model_copy(deep=True)` (the old name raises an error: the one of
+  pydantic would be shallow); `obj.compare(other)` is `obj == other`.
+- `Class(init_dict=...)`: `obj.model_copy(deep=True)` to copy, `Class.from_object(obj)` to
+  change the class, `Class.from_dict(data)` for saved data; `Class(init_str=path)` is
+  `load(path)`.
 - **Validation.** A value is checked when it is set: `CheckTypeError`,
   `CheckMinError`, `CheckMaxError` (`pyleecan.errors`). An int given to a float field is
   stored as a float. An unknown attribute is refused: store extra data elsewhere.

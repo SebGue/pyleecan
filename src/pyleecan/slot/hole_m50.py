@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/HoleM50.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -119,9 +116,6 @@ class HoleM50(HoleMag):
     """First Magnet"""
     magnet_1: Magnet | None = Field(default_factory=lambda: Magnet())
     """Second Magnet"""
-
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.HoleM50._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
@@ -467,17 +461,17 @@ class HoleM50(HoleMag):
         # magnet_1 surface
         curve_list = []
         if is_simplified:
-            curve_list.append(L_8cs_3s.copy())
-            curve_list.append(L_6s_8bs.copy())
+            curve_list.append(L_8cs_3s.model_copy(deep=True))
+            curve_list.append(L_6s_8bs.model_copy(deep=True))
         else:
             if Z3s != Z4s:  # Z3 == Z3 if H2 = 0
-                curve_list.append(L_3s_4s.copy())
-            curve_list.append(L_4s_5s.copy())
+                curve_list.append(L_3s_4s.model_copy(deep=True))
+            curve_list.append(L_4s_5s.model_copy(deep=True))
             if Z5s != Z6s:  # Z5 == Z6 if H2 = 0
-                curve_list.append(L_5s_6s.copy())
-            curve_list.append(L_6s_8bs.copy())
-            curve_list.append(L_8bs_8cs.copy())
-            curve_list.append(L_8cs_3s.copy())
+                curve_list.append(L_5s_6s.model_copy(deep=True))
+            curve_list.append(L_6s_8bs.model_copy(deep=True))
+            curve_list.append(L_8bs_8cs.model_copy(deep=True))
+            curve_list.append(L_8cs_3s.model_copy(deep=True))
         point_ref = (Z3s + Z4s + Z5s + Z6s + Z8bs + Z8cs) / 6
         S5 = SurfLine(
             line_list=curve_list, label=mag_label + "T1-S0", point_ref=point_ref
@@ -496,13 +490,13 @@ class HoleM50(HoleMag):
 
         # Air surface both magnets and W1 = 0 (S6 + S3)
         curve_list = []
-        curve_list.append(L_6_7.copy())
-        curve_list.append(L_7_6s.copy())
-        curve_list.append(L_6s_8bs.copy())
+        curve_list.append(L_6_7.model_copy(deep=True))
+        curve_list.append(L_7_6s.model_copy(deep=True))
+        curve_list.append(L_6s_8bs.model_copy(deep=True))
         if self.W2 > 0:  # If W2 = 0: Z8b = Z8 = Z8bs
-            curve_list.append(L_8bs_8s.copy())
-            curve_list.append(L_8s_8b.copy())
-        curve_list.append(L_8b_6.copy())  # == Magnet_0_Left
+            curve_list.append(L_8bs_8s.model_copy(deep=True))
+            curve_list.append(L_8s_8b.model_copy(deep=True))
+        curve_list.append(L_8b_6.model_copy(deep=True))  # == Magnet_0_Left
         point_ref = (Z6 + Z7 + Z6s + Z8s + Z8bs + Z8b) / 6
         S7 = SurfLine(line_list=curve_list, point_ref=point_ref)
 
@@ -557,24 +551,24 @@ class HoleM50(HoleMag):
         # Air surface with magnet_0 without magnet_1 and W1 = 0
         # (S4 + S5 + S7)
         curve_list = []
-        curve_list.append(L_1s_2s.copy())
-        curve_list.append(L_2s_3s.copy())
+        curve_list.append(L_1s_2s.model_copy(deep=True))
+        curve_list.append(L_2s_3s.model_copy(deep=True))
         if self.H2 > 0:
-            curve_list.append(L_3s_4s.copy())
-        curve_list.append(L_4s_5s.copy())
+            curve_list.append(L_3s_4s.model_copy(deep=True))
+        curve_list.append(L_4s_5s.model_copy(deep=True))
         if self.H2 > 0:
-            curve_list.append(L_5s_6s.copy())
-        curve_list.append(L_6s_7s.copy())
-        curve_list.append(L_7s_6.copy())
-        curve_list.append(L_6_8b.copy())
+            curve_list.append(L_5s_6s.model_copy(deep=True))
+        curve_list.append(L_6s_7s.model_copy(deep=True))
+        curve_list.append(L_7s_6.model_copy(deep=True))
+        curve_list.append(L_6_8b.model_copy(deep=True))
         if Z8b != Z8s:
-            curve_list.append(L_8b_8s.copy())
-        curve_list.append(L_8s_9s.copy())
+            curve_list.append(L_8b_8s.model_copy(deep=True))
+        curve_list.append(L_8s_9s.model_copy(deep=True))
         if self.H4 > 0:
-            curve_list.append(L_9s_10s.copy())
-        curve_list.append(L_10s_11s.copy())
+            curve_list.append(L_9s_10s.model_copy(deep=True))
+        curve_list.append(L_10s_11s.model_copy(deep=True))
         if self.H4 > 0:
-            curve_list.append(L_11s_1s.copy())
+            curve_list.append(L_11s_1s.model_copy(deep=True))
         point_ref = (Z1s + Z2s + Z3s + Z8cs + Z9s + Z10s + Z11s) / 7
         S10 = SurfLine(line_list=curve_list, point_ref=point_ref)
 
@@ -1011,7 +1005,7 @@ class HoleM50(HoleMag):
                 )
         elif type_add_active == 0:
             # Remove magnets
-            lam = lam.copy()
+            lam = lam.model_copy(deep=True)
             lam.hole[0].remove_magnet()
             return lam.hole[0].plot_schematics(
                 is_default=False,

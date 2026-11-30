@@ -385,7 +385,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         point_list = list()  # List of all begin, end of all the lines
         for ii, line in enumerate(self.line_list):
             if self.selected_list[ii]:
-                line_list.append(line.copy())
+                line_list.append(line.model_copy(deep=True))
                 line_list[-1].scale(self.lf_scaling.value())
                 point_list.append(line_list[-1].get_begin())
                 point_list.append(line_list[-1].get_end())
@@ -544,7 +544,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
                 lam = LamSlot(slot=slot)
                 Rbo = abs(slot.line_list[0].get_begin())
             else:
-                lam = self.lam.copy()
+                lam = self.lam.model_copy(deep=True)
                 lam.slot = slot
             try:
                 # Left single slot with point index, Right Lamination with slot

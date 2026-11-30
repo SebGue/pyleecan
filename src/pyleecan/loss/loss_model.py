@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Loss/LossModel.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import Any
 
 from pyleecan._core.legacy_model import LegacyModel
 
@@ -30,6 +27,3 @@ class LossModel(LegacyModel):
     """Group in which the loss will be computed"""
     coeff_dict: dict[str, Any] | None = None
     """dict of coefficients to compute losses with respect to frequency"""
-
-    _package: ClassVar[str] = "Loss"
-    """Name of the package of the legacy class module"""

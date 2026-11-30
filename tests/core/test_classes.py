@@ -178,7 +178,7 @@ def test_class_copy(class_dict):
     """Check if the copy method is correct"""
 
     test_obj = import_class(class_dict["name"])()
-    result = test_obj.copy()
+    result = test_obj.model_copy(deep=True)
     assert test_obj == result
 
 

@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/Skew.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Callable, ClassVar
+from typing import TYPE_CHECKING, Any, Callable
 
 import numpy as np
 from pydantic import Field
@@ -74,9 +71,6 @@ class Skew(LegacyModel):
         default=None, ge=0, json_schema_extra={"unit": "rad"}
     )
     """Overall skewing angle"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.Skew.comp_angle
     def comp_angle(self, *, lam: Lamination, machine: Machine) -> None:

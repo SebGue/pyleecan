@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/InputFlux.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from pydantic import Field
@@ -70,9 +67,6 @@ class InputFlux(InputCurrent):
     """Slice axis values"""
     B_enforced: VectorField | None = None
     """Airgap flux density as VectorField object"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.InputFlux.gen_input
     def gen_input(
@@ -196,6 +190,6 @@ class InputFlux(InputCurrent):
             out_mag.axes_dict = {}
             axes_list = self.B_enforced.get_axes()
             for ax in axes_list:
-                out_mag.axes_dict[ax.name] = ax.copy()
+                out_mag.axes_dict[ax.name] = ax.model_copy(deep=True)
 
         output.mag = out_mag

@@ -82,6 +82,6 @@ def test_incomplete_file(tmp_path):
     assert loaded.L1 is None and loaded.slot.W0 is None
     assert loaded.slot.Zs == 12
     assert loaded == lam
-    assert loaded.copy() == lam
-    assert type(lam)(init_dict=lam.as_dict()) == lam
+    assert loaded.model_copy(deep=True) == lam
+    assert type(lam).from_object(lam) == lam
     assert LamSlotWind.from_dict(lam.as_dict()) == lam

@@ -74,15 +74,13 @@ def load_serialized_items(value, import_class):
 
     A field typed ``list`` (``list[Any]``) may hold dumps of objects (dicts
     with "__class__", e.g. ``ParamExplorerSet.value`` or
-    ``OutMagFEMM.handler_list`` after ``init_dict=as_dict()``): they are
+    ``OutMagFEMM.handler_list``): they are
     loaded, as the dataclass legacy layer does, so that a copy and a reload
     hold the same objects. Other items are kept.
     """
     if isinstance(value, dict) and "__class__" in value:
         cls = import_class(value["__class__"])
-        if hasattr(cls, "from_dict"):
-            return cls.from_dict(value)
-        return cls(init_dict=value)
+        return cls.from_dict(value)
     if isinstance(value, list):
         return [load_serialized_items(item, import_class) for item in value]
     if isinstance(value, tuple):
@@ -96,7 +94,7 @@ def load_serialized_items(value, import_class):
 
 
 def _file_dict(path):
-    """init_dict of a file, named in the folder being loaded or by its path.
+    """Content (dict) of a file, named in the folder being loaded or by its path.
 
     While loading a folder, a missing file gives None, as legacy (logged).
     """
@@ -129,7 +127,7 @@ def legacy_object_value(value, annotation, import_class):
     Returns
     -------
     value : object
-        Converted value: the init_dict of the file for a str, an
+        Converted value: the content of the file for a str, an
         ImportMatrixVal for an array or a list given to an ImportMatrix
         property, the value itself otherwise
     """

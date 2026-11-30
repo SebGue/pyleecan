@@ -1,10 +1,7 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Elmer/ElmerResultsVTU.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from meshio import read
@@ -48,9 +45,6 @@ class ElmerResultsVTU(Elmer):
     """Filename of the results VTU data file"""
     store_dict: dict[str, Any] = Field(default_factory=dict)
     """Dict containing the data names to store"""
-
-    _package: ClassVar[str] = "Elmer"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Elmer.ElmerResultsVTU.build_meshsolution
     def build_meshsolution(self) -> MeshSolution:

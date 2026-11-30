@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/ParamExplorerSet.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import Any
 
 from pydantic import Field
 
@@ -22,9 +19,6 @@ class ParamExplorerSet(ParamExplorer):
 
     value: list[Any] = Field(default_factory=list)
     """List containing the different parameter values to explore"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.ParamExplorerSet.get_max
     def get_max(self) -> float | None:

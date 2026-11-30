@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Output/OutStruct.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import Any
 
 from pydantic import Field
 
@@ -39,6 +36,3 @@ class OutStruct(LegacyModel):
     """FEA software mesh and solution"""
     FEA_dict: dict[str, Any] | None = None
     """dictionary containing the main FEA parameter"""
-
-    _package: ClassVar[str] = "Output"
-    """Name of the package of the legacy class module"""

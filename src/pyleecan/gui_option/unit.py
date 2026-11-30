@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/GUI_Option/Unit.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 from pydantic import Field
 
@@ -32,9 +27,6 @@ class Unit(LegacyModel):
     """0: use rad, 1: use deg"""
     unit_m2: int = Field(default=0, ge=0, le=1)
     """0: use m^2, 1: use mm^2"""
-
-    _package: ClassVar[str] = "GUI_Option"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.GUI_Option.Unit.get_m
     def get_m(self, value: float) -> float | None:

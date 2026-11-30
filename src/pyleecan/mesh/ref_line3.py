@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Mesh/Interpolation/RefLine3.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pyleecan.mesh.ref_element import RefElement
 
@@ -17,9 +14,6 @@ class RefLine3(RefElement):
     Attributes
     ----------
     """
-
-    _package: ClassVar[str] = "Mesh"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Mesh.RefLine3.get_real_point
     def get_real_point(

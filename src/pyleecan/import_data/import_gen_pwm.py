@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Import/ImportGenPWM.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -110,9 +105,6 @@ class ImportGenPWM(ImportMatrix):
     """Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)"""
     Phi0: float | None = 0
     """reference voltage phase (rad)"""
-
-    _package: ClassVar[str] = "Import"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Import.ImportGenPWM.comp_carrier
     def comp_carrier(self, time: np.ndarray) -> np.ndarray:

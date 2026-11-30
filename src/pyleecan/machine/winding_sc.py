@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/WindingSC.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -23,9 +20,6 @@ class WindingSC(Winding):
     """
 
     NAME: ClassVar = "short-circuit"
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.WindingSC.comp_connection_mat
     # TODO: update docstring -> there should not be elementary circuits since

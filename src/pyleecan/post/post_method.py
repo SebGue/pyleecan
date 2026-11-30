@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Post/PostMethod.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 from pyleecan.post.post import Post
 
@@ -14,9 +9,6 @@ class PostMethod(Post):
     Attributes
     ----------
     """
-
-    _package: ClassVar[str] = "Post"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Post.PostMethod.run
     def run(self, output):

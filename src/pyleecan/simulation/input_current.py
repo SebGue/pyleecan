@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/InputCurrent.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -46,9 +43,6 @@ class InputCurrent(InputVoltage):
     """Rotor currents as a function of time (each column correspond to one phase) to import"""
     Is_harm: ImportData | None = Field(default=None, json_schema_extra={"unit": "A"})
     """Stator harmonic currents"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.InputCurrent.gen_input
     def gen_input(self, *, simu: Simulation, output: Output) -> None:

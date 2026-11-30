@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Elmer/SolverInputFile.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from io import StringIO
@@ -26,9 +23,6 @@ class SolverInputFile(Elmer):
 
     sections: list[Any] = Field(default_factory=list)
     """List of SIF sections"""
-
-    _package: ClassVar[str] = "Elmer"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Elmer.SolverInputFile.write
     def write(self, stream=None):

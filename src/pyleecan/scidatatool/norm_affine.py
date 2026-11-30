@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/Norm_affine.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pyleecan.scidatatool.normalization import Normalization
 
@@ -28,9 +25,6 @@ class NormAffine(Normalization):
     """slope of the axis function"""
     offset: float = 0
     """offset of the axis function"""
-
-    _package: ClassVar[str] = "SciDataTool"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.SciDataTool.Norm_affine.normalize
     def normalize(

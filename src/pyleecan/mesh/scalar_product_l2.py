@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Mesh/Interpolation/ScalarProductL2.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 
@@ -16,9 +11,6 @@ class ScalarProductL2(ScalarProduct):
     Attributes
     ----------
     """
-
-    _package: ClassVar[str] = "Mesh"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Mesh.ScalarProductL2.scalar_product
     def scalar_product(

@@ -383,60 +383,60 @@ class Test_HoleM50_meth(object):
         lam.hole[0].check(lam=lam)
         # Check all None parameters
         with pytest.raises(S50_NoneError) as context:
-            test_obj = lam.copy()
+            test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].W0 = None
             test_obj.hole[0].check(lam=test_obj)
         with pytest.raises(S50_NoneError) as context:
-            test_obj = lam.copy()
+            test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].W1 = None
             test_obj.hole[0].check(lam=test_obj)
         with pytest.raises(S50_NoneError) as context:
-            test_obj = lam.copy()
+            test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].W2 = None
             test_obj.hole[0].check(lam=test_obj)
         with pytest.raises(S50_NoneError) as context:
-            test_obj = lam.copy()
+            test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].W3 = None
             test_obj.hole[0].check(lam=test_obj)
         with pytest.raises(S50_NoneError) as context:
-            test_obj = lam.copy()
+            test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].W4 = None
             test_obj.hole[0].check(lam=test_obj)
         with pytest.raises(S50_NoneError) as context:
-            test_obj = lam.copy()
+            test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].H0 = None
             test_obj.hole[0].check(lam=test_obj)
         with pytest.raises(S50_NoneError) as context:
-            test_obj = lam.copy()
+            test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].H1 = None
             test_obj.hole[0].check(lam=test_obj)
         with pytest.raises(S50_NoneError) as context:
-            test_obj = lam.copy()
+            test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].H2 = None
             test_obj.hole[0].check(lam=test_obj)
         with pytest.raises(S50_NoneError) as context:
-            test_obj = lam.copy()
+            test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].H3 = None
             test_obj.hole[0].check(lam=test_obj)
         with pytest.raises(S50_NoneError) as context:
-            test_obj = lam.copy()
+            test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].H4 = None
             test_obj.hole[0].check(lam=test_obj)
         # Wrong definition
         with pytest.raises(S50_W01CheckError) as context:
-            test_obj = lam.copy()
+            test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].W0 = test_obj.hole[0].W1 * 0.8
             test_obj.hole[0].check(lam=test_obj)
         with pytest.raises(S50_H23CheckError) as context:
-            test_obj = lam.copy()
+            test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].H3 = test_obj.hole[0].H2 * 0.8
             test_obj.hole[0].check(lam=test_obj)
         with pytest.raises(S50_H01CheckError) as context:
-            test_obj = lam.copy()
+            test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].H0 = test_obj.hole[0].H1 * 0.8
             test_obj.hole[0].check(lam=test_obj)
         with pytest.raises(S50_W3CheckError) as context:
-            test_obj = lam.copy()
+            test_obj = lam.model_copy(deep=True)
             test_obj.hole[0].W3 = 0.1 * 1e-3
             test_obj.hole[0].check(lam=test_obj)
 

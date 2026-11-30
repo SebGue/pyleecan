@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/SlotWLSRPM.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -70,9 +67,6 @@ class SlotWLSRPM(Slot):
     """Top radius"""
     H3: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
     """damper winding height"""
-
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.SlotWLSRPM._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:

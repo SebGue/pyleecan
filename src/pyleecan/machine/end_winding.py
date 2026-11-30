@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/EndWinding.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pydantic import Field
 
@@ -26,9 +23,6 @@ class EndWinding(LegacyModel):
 
     Lew_enforced: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "H"})
     """Enforced end-winding lekage inductance"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.EndWinding.comp_inductance
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:

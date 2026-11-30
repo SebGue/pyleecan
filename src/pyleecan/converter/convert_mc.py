@@ -1,10 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Converter/ConvertMC.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
-from typing import ClassVar
 
 import numpy as np
 
@@ -62,9 +58,6 @@ class ConvertMC(Convert):
     Attributes
     ----------
     """
-
-    _package: ClassVar[str] = "Converter"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Converter.ConvertMC.convert_to_other.convert_conductor_to_other
     def convert_conductor_to_other(self, is_stator) -> None:
@@ -1205,8 +1198,7 @@ class ConvertMC(Convert):
         slot_type = self.other_dict["[Calc_Options]"]["Slot_Type"]
 
         # initialisation to set the slot in stator
-        dict_machine = self.machine.stator.as_dict()
-        self.machine.stator = LamSlotWind(init_dict=dict_machine)
+        self.machine.stator = LamSlotWind.from_object(self.machine.stator)
 
         # set the slot in obj machine, and add particularity
         if slot_type == "Parallel_Tooth":

@@ -54,7 +54,7 @@ def test_FEMM_import_model():
     out = simu.run()
 
     # Second simulation, importing femm file and FEMM_dict
-    simu2 = Simu1(input=simu.input.copy(), machine=simu.machine.copy())
+    simu2 = Simu1(input=simu.input.model_copy(deep=True), machine=simu.machine.model_copy(deep=True))
     simu2.mag = MagFEMM(
         type_BH_stator=2,
         type_BH_rotor=2,

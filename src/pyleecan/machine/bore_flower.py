@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/BoreFlower.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -51,9 +48,6 @@ class BoreFlower(Bore):
     """Number of flower arc"""
     Rarc: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
     """Radius of the flower arc"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.BoreFlower.comp_periodicity_spatial
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:

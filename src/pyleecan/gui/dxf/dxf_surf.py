@@ -79,7 +79,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         if lam is None:
             self.lam = lam
         else:
-            self.lam = lam.copy()
+            self.lam = lam.model_copy(deep=True)
 
         # Init properties
         self.line_list = list()  # List of line from DXF
@@ -362,7 +362,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         for ii, line in enumerate(self.line_list):
             if self.selected_list[ii]:
                 index_list.append(str(ii))
-                line_list.append(line.copy())
+                line_list.append(line.model_copy(deep=True))
         # Sort the lines (begin = end)
         curve_list = list()
         curve_list.append(line_list.pop())

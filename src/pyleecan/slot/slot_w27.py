@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/SlotW27.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -91,9 +88,6 @@ class SlotW27(Slot):
     """Slot bottom width."""
     is_trap_wind: bool = False
     """If True, split the winding on the  trapezium bases. Else split at the middle height as usual"""
-
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.SlotW27._comp_line_dict
     def _comp_line_dict(self, *, lam: Lamination) -> dict:

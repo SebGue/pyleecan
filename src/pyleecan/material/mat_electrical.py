@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Material/MatElectrical.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -33,9 +28,6 @@ class MatElectrical(LegacyModel):
     """Relative dielectric constant"""
     alpha: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "1/K"})
     """Thermal resistivity coefficient"""
-
-    _package: ClassVar[str] = "Material"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Material.MatElectrical.get_conductivity
     def get_conductivity(self, T_op: float | None = None, T_ref: float = 20) -> float:

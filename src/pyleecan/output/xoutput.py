@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Output/XOutput.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from sys import getsizeof
@@ -74,9 +71,6 @@ class XOutput(Output):
     """Xoutput (or Output) of the reference simulation (only if is_keep_all_output is True and not included in output_list)"""
     xoutput_ref_index: int | None = None
     """Index of the Xoutput (or Output) of the reference simulation in the output_list (only if is_keep_all_output is True)"""
-
-    _package: ClassVar[str] = "Output"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Output.XOutput.__delitem__
     def __delitem__(self, key):
@@ -256,7 +250,7 @@ class XOutput(Output):
         ref_simu = self.simu
 
         # Construct the simulation
-        simu = ref_simu.copy()
+        simu = ref_simu.model_copy(deep=True)
         simu.var_simu = None
 
         # Run setters

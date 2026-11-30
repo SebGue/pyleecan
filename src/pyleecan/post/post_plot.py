@@ -1,11 +1,8 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Post/PostPlot.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
 from inspect import signature
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 from pydantic import Field
 
@@ -55,9 +52,6 @@ class PostPlot(PostMethod):
     """File format extension ("png", "svg", "eps") in which to save the figure. The PostPlot automatically saves the figure in the results folder. The user can specify a different folder by specifying "save_path"=path_str or not save the figure by specifying "save_path"=None in param_dict, if the plot_method enables it."""
     quantity: str | None = None
     """Full path to the quantity to which apply the plot_method except Output (e.g. mag.B, elec.get_Is, mag.get_meshsolution)"""
-
-    _package: ClassVar[str] = "Post"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Post.PostPlot.run
     def run(self, output: Output) -> None:

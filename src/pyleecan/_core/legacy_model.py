@@ -25,11 +25,10 @@ Legacy behaviours:
   ``model_validate`` (the classes of the target base ``PyleecanModel`` keep
   the pydantic ``ValidationError``),
 - legacy API: ``as_dict`` (complex as str, ``type_handle_ndarray``),
-  ``from_dict``, ``copy``, ``compare`` and ``_set_None``.
+  ``from_dict`` and ``_set_None``.
 """
 
 from contextvars import ContextVar
-from copy import deepcopy
 from inspect import getattr_static
 from types import FunctionType, UnionType
 from typing import ClassVar, Union, get_args, get_origin
@@ -38,7 +37,6 @@ import numpy as np
 from pydantic import BaseModel, ValidationError, field_validator
 
 from pyleecan._core.custom_setters import call_custom_setter, in_custom_setter
-from pyleecan._core.equality import compare_values
 from pyleecan._core.errors import CheckMaxError, CheckMinError, CheckTypeError
 from pyleecan._core.functions import SourceFunction, is_function_annotation
 from pyleecan._core.incomplete import (
@@ -88,29 +86,10 @@ class LegacyModel(PyleecanModel):
     _custom_setters: ClassVar[tuple[str, ...]] = ()
     """Fields set by a legacy custom setter (_set_<field>, generated)"""
 
-    def __init__(self, /, *, init_dict=None, init_str=None, **data):
-        """Legacy constructor arguments: init_str (file to load) and init_dict.
-
-        The values of init_dict override the keyword arguments; the class built
-        is the class called ("__class__" and the unknown keys are ignored).
-        """
+    def __init__(self, /, **data):
         empty = []
-        if init_str is not None:  # Load from a file
-            from pyleecan._core.io.load import load_init_dict
-
-            init_dict = load_init_dict(init_str)[1]
-        if init_dict is not None:
-            if not isinstance(init_dict, dict):
-                raise TypeError(
-                    f"init_dict must be a dict, not {type(init_dict).__name__}"
-                )
-            loaded, empty = pop_empty(type(self), type(self)._loaded_values(init_dict))
-            data.update(loaded)
-            for name in empty:
-                data.pop(name, None)
         if is_incomplete_allowed():
-            data, names = pop_empty(type(self), data)
-            empty = [*empty, *names]
+            data, empty = pop_empty(type(self), data)
         # The values of the custom setters go through them after the
         # validation of the other fields (e.g. setter="simu.input", converted
         # by ParamExplorer._set_setter), as the legacy constructor
@@ -228,7 +207,7 @@ class LegacyModel(PyleecanModel):
 
     @classmethod
     def _loaded_values(cls, data):
-        """Like the legacy init_dict, the keys that are not fields are ignored.
+        """The keys that are not fields are ignored.
 
         These are the serialization keys ("__class__", "__save_date__",
         "__version__") and the properties removed since the file was saved. The
@@ -283,32 +262,6 @@ class LegacyModel(PyleecanModel):
             )
         values["__class__"] = type(self).__name__
         return values
-
-    def copy(self):
-        """Deep copy of the object."""
-        return deepcopy(self)
-
-    def __deepcopy__(self, memo=None):
-        values = {
-            name: deepcopy(getattr(self, name), memo)
-            for name in type(self).model_fields
-        }
-        return type(self).model_construct(**values)  # Already valid values
-
-    def compare(self, other, name="self", ignore_list=None, is_add_value=False):
-        """Return the paths of the differing values."""
-        if type(other) is not type(self):
-            return [f"type({name})"]
-        differences = []
-        for field_name in type(self).model_fields:
-            left = getattr(self, field_name)
-            right = getattr(other, field_name)
-            path = f"{name}.{field_name}"
-            differences.extend(
-                compare_values(left, right, path, ignore_list, is_add_value)
-            )
-        ignored = set(ignore_list or ())
-        return [item for item in differences if item not in ignored]
 
     def _set_None(self):
         """Set the fields to None, recursively clearing the nested objects."""

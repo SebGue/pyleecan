@@ -1,9 +1,4 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Material/MatStructural.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
-
-from typing import ClassVar
 
 from pydantic import Field
 
@@ -77,6 +72,3 @@ class MatStructural(LegacyModel):
         default=2000000000, ge=0, json_schema_extra={"unit": "Pa"}
     )
     """shear modulus in YZ plane (XY is lamination plane, Z is rotation axis)"""
-
-    _package: ClassVar[str] = "Material"
-    """Name of the package of the legacy class module"""

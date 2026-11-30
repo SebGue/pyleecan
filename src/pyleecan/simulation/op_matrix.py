@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/OPMatrix.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from pydantic import Field
@@ -81,9 +78,6 @@ class OPMatrix(LegacyModel):
     """DC rotor current"""
     col_names: list[Any] | None = None
     """Name of the columns from set_OP_matrix"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.OPMatrix.get_N_OP
     def get_N_OP(self) -> int:

@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Slot/HoleM51.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
@@ -125,9 +122,6 @@ class HoleM51(HoleMag):
     """Second Magnet"""
     magnet_2: Magnet | None = Field(default_factory=lambda: Magnet())
     """Third Magnet"""
-
-    _package: ClassVar[str] = "Slot"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Slot.HoleM51._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:

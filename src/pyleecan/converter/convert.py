@@ -1,10 +1,7 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Converter/Convert.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import os
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any
 
 from pydantic import Field
 
@@ -84,9 +81,6 @@ class Convert(LegacyModel):
     """list differents rules"""
     is_P_to_other: bool = False
     """booleen to select the direction of conversion"""
-
-    _package: ClassVar[str] = "Converter"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Converter.Convert.convert_to_other
     def convert_to_other(self, machine: Machine) -> dict:

@@ -1,6 +1,3 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/VarParamSweep.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 import itertools
@@ -23,9 +20,6 @@ class VarParamSweep(VarParam):
     """
 
     NAME: ClassVar = "Parameter Sweep"
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.VarParamSweep.check_param
     def check_param(self, *, simu: Simulation) -> None:
@@ -122,7 +116,7 @@ class VarParamSweep(VarParam):
         # Cartesian product to generate every simulation
         for simu_param_values in itertools.product(*params_value_list):
             # Generate the simulation
-            new_simu = ref_simu.copy()
+            new_simu = ref_simu.model_copy(deep=True)
 
             # Edit it using setter
             for setter, value, symbol in zip(
@@ -142,7 +136,7 @@ class VarParamSweep(VarParam):
         # Create ParamExplorerSet to be stored in XOutput
         for param_explorer in self.paramexplorer_list:
             multisim_dict["paramexplorer_list"].append(
-                ParamExplorerSet(init_dict=param_explorer.as_dict(keep_function=True))
+                ParamExplorerSet.from_object(param_explorer)
             )
             multisim_dict["paramexplorer_list"][-1].value = params_value_dict[
                 param_explorer.symbol

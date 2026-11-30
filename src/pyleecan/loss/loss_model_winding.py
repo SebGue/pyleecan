@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Loss/LossModelWinding.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -29,9 +26,6 @@ class LossModelWinding(LossModel):
 
     type_skin_effect: int = 1
     """0 to ignore skin effect, 1 to consider it"""
-
-    _package: ClassVar[str] = "Loss"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Loss.LossModelWinding.comp_coeff
     def comp_coeff(

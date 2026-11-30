@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Machine/LamSlotMagNS.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -57,9 +54,6 @@ class LamSlotMagNS(LamSlotM):
     """South Magnet of the lamination"""
     slot_south: Slot = Field(default_factory=lambda: Slot())
     """South slot of the lamination"""
-
-    _package: ClassVar[str] = "Machine"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Machine.LamSlotMagNS.build_geometry
     def build_geometry(
@@ -136,7 +130,7 @@ class LamSlotMagNS(LamSlotM):
             # for each magnet to draw
             for ii in range(Zs // sym // 2):
                 for surf in mag_layer_surf:
-                    mag_surf = surf.copy()
+                    mag_surf = surf.model_copy(deep=True)
                     # changing the slot reference number
                     mag_surf.label = update_RTS_index(
                         label=surf.label, S_id=ii * 2, surf_type_label=MAG_LAB
@@ -196,7 +190,7 @@ class LamSlotMagNS(LamSlotM):
             for ii in range(Zs // sym // 2):
                 id_mag = ii * 2 + 1
                 for surf in mag_layer_surf:
-                    mag_surf = surf.copy()
+                    mag_surf = surf.model_copy(deep=True)
                     # changing the slot reference number
                     mag_surf.label = update_RTS_index(
                         label=surf.label, S_id=id_mag, surf_type_label=MAG_LAB
@@ -447,7 +441,7 @@ class LamSlotMagNS(LamSlotM):
         """
 
         if self.mur_lin_matrix is None and self.Brm20_matrix is None:
-            if len(self.magnet_north.compare(self.magnet_south)) > 0:
+            if self.magnet_north != self.magnet_south:
                 return [self.magnet_north, self.magnet_south]
             else:
                 return [self.magnet_north]

@@ -1,10 +1,7 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Simulation/EEC_SCIM.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
 from multiprocessing import cpu_count
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 import scipy.interpolate as scp_int
@@ -107,9 +104,6 @@ class EEC_SCIM(EEC):
     """Magnetizing inductance (after solve)"""
     Im: Complex | None = Field(default=None, json_schema_extra={"unit": "Arms"})
     """Magnetizing current (after solve)"""
-
-    _package: ClassVar[str] = "Simulation"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Simulation.EEC_SCIM._comp_flux_mean
     def _comp_flux_mean(self, out: Output) -> tuple[float, float]:
@@ -267,7 +261,7 @@ class EEC_SCIM(EEC):
         # TODO compute magnetizing curve as function of I
 
         # setup the simu object
-        simu = Simu1(name="EEC_comp_parameter", machine=machine.copy())
+        simu = Simu1(name="EEC_comp_parameter", machine=machine.model_copy(deep=True))
         # Definition of the enforced output of the electrical module
         simu.input = InputCurrent(
             Is=None,

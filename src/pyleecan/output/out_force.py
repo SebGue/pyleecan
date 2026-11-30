@@ -1,9 +1,6 @@
-# Experimental pydantic model generated from Generator/ClassesRef/Output/OutForce.csv
-"""Generated experimental pydantic model; do not edit by hand."""
-
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 from pydantic import Field
 
@@ -49,9 +46,6 @@ class OutForce(LegacyModel):
     """Radius value for air-gap computation"""
     meshsolution: MeshSolution | None = None
     """Force computed on a mesh"""
-
-    _package: ClassVar[str] = "Output"
-    """Name of the package of the legacy class module"""
 
     # Inlined from Methods.Output.OutForce.store
     def store(self, out_dict: dict, axes_dict: dict[str, Data]) -> None:
