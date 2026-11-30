@@ -138,7 +138,7 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
       edits a draft, given to the machine when it is valid; errors per field; an
       unfinished machine can be saved. [x] Field layer, trial page `SlotW10` (backlog),
       accepted; missing fields shown after a first Next. [x] Slots, magnets, notches, poles,
-      holes, conductors, bars, ventilations, bores. [ ] The rest (dimensions, lamination,
+      holes, conductors, bars, ventilations, bores, dimensions. [ ] The rest (lamination,
       machine type, materials); then `allow_incomplete` and `_set_None`
       removed.
 - [ ] The machines built with the GUI give the same dump as with the legacy
@@ -220,7 +220,7 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 ### Step 10: performance
 
 Asked by the maintainer (2026-11-30). Baseline measured the same day against `legacy` (table of
-the CHANGELOG; Windows 11, Python 3.14). Objectives proposed, to be agreed:
+the CHANGELOG; Windows 11, Python 3.14). Objectives agreed (2026-11-30):
 
 | | v1 | v2 today | objective |
 |---|---:|---:|---:|

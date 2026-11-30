@@ -1,22 +1,28 @@
-from PySide6.QtCore import Signal
-from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QMessageBox, QWidget
-
+from pyleecan._core.incomplete import set_empty
+from pyleecan.gui import gui_option
+from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.ui_s_machine_dimension import (
+    Ui_SMachineDimension,
+)
+from pyleecan.gui.tools.draft import Draft, missing_message
+from pyleecan.gui.tools.draft_page import DraftPage
 from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.shaft import Shaft
-from pyleecan.gui import gui_option
-from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.ui_s_machine_dimension import Ui_SMachineDimension
-from pyleecan.gui.resources import pixmap_dict
+
+RADII = ("Rint", "Rext")
 
 
-class SMachineDimension(Ui_SMachineDimension, QWidget):
-    """Step to setup the Machine dimension"""
+class SMachineDimension(Ui_SMachineDimension, DraftPage):
+    """Step to setup the Machine dimension
 
-    # Signal to DMachineSetup to know that the save popup is needed
-    saveNeeded = Signal()
+    One draft for each object: stator (``draft``), rotor, shaft and frame. The shaft and the
+    frame are added to the machine by their checkboxes, with their materials; their radii
+    follow the ones of the rotor and of the stator.
+    """
+
     # Information for the DMachineSetup nav
     step_name = "Machine Dimensions"
+    image_widget = "img_machine"
 
     def __init__(self, machine, material_dict, is_stator=False):
         """Initialize the widget according to machine
@@ -32,361 +38,191 @@ class SMachineDimension(Ui_SMachineDimension, QWidget):
         is_stator : bool
             To adapt the GUI to set either the stator or the rotor
         """
-
-        # Build the interface according to the .ui file
-        QWidget.__init__(self)
-        self.setupUi(self)
-
         # Saving arguments
         self.machine = machine
         self.material_dict = material_dict
         self.is_stator = is_stator
 
-        # Set FloatEdit unit
-        self.lf_SRint.unit = "m"
-        self.lf_SRext.unit = "m"
-        self.lf_RRext.unit = "m"
-        self.lf_RRint.unit = "m"
-        self.lf_Wfra.unit = "m"
-        self.lf_Lfra.unit = "m"
-        self.lf_Lshaft.unit = "m"
-        # Set unit name (m ou mm)
-        wid_list = [
-            self.unit_SRint,
-            self.unit_SRext,
-            self.unit_RRext,
-            self.unit_RRint,
-            self.unit_Wfra,
-            self.unit_Lfra,
-            self.unit_Lshaft,
-        ]
-        for wid in wid_list:
-            wid.setText("[" + gui_option.unit.get_m_name() + "]")
-
-        # Initialize the GUI with the current machine value
-        self.lf_SRint.setValue(machine.stator.Rint)
-        self.lf_SRext.setValue(machine.stator.Rext)
-        self.lf_RRint.setValue(machine.rotor.Rint)
-        self.lf_RRext.setValue(machine.rotor.Rext)
-
-        self.set_airgap()  # Update out_airgap if possible
-
-        # Set default materials
-        self.w_mat_0.setText("Shaft Material")
-        self.w_mat_0.def_mat = "M400-50A"
-        self.w_mat_1.setText("Frame Material")
-        self.w_mat_1.def_mat = "M400-50A"
-
         # Make sure that the Shaft/Frame is cleaned for External Rotor
-        if not machine.rotor.is_internal:
+        if not machine.rotor.is_internal or not has_width(machine.frame):
+            machine.frame = None
+        if not machine.rotor.is_internal or not has_diameter(machine.shaft):
             machine.shaft = None
-            machine.frame = None
+        if not self.has_rotor_bore(machine.shaft is not None):
+            # If there is no shaft, the rotor doesn't have internal radius
+            machine.rotor.Rint = 0
 
-        if (
-            machine.frame is None
-            or machine.frame.Rint is None
-            or machine.frame.Rext is None
-            or machine.frame.comp_height_eq() == 0
+        self.start(machine.stator)
+
+    @classmethod
+    def all_fields(cls):
+        return RADII
+
+    def init_draft(self):
+        machine = self.machine
+        self.rotor_draft = Draft(machine.rotor, RADII)
+        self.shaft_draft = Draft(machine.shaft or Shaft(Lshaft=None), ())
+        # Frame starting at 0: its Rext is the width of the frame (Wfra)
+        frame = Frame(Rint=0, Rext=0, Lfra=None)
+        if machine.frame is not None:
+            frame.Rext = machine.frame.comp_height_eq()
+            frame.Lfra = machine.frame.Lfra
+        self.frame_draft = Draft(frame, ("Rext",))
+        if machine.frame is None:
+            set_empty(self.frame_draft.obj, "Rext")
+        self.drafts += [self.rotor_draft, self.shaft_draft, self.frame_draft]
+        self.draft.labels = {name: "Stator." + name for name in RADII}
+        self.rotor_draft.labels = {name: "Rotor." + name for name in RADII}
+        self.frame_draft.labels = {"Rext": "Wfra"}
+
+    def init_page(self):
+        for draft, name, widget in (
+            (self.draft, "Rint", "SRint"),
+            (self.draft, "Rext", "SRext"),
+            (self.rotor_draft, "Rint", "RRint"),
+            (self.rotor_draft, "Rext", "RRext"),
+            (self.shaft_draft, "Lshaft", "Lshaft"),
+            (self.frame_draft, "Rext", "Wfra"),
+            (self.frame_draft, "Lfra", "Lfra"),
         ):
-            machine.frame = None
-            self.g_frame.setChecked(False)
-            self.lf_Wfra.clear()  # Empty spinbox
-            self.lf_Lfra.clear()  # Empty spinbox
-        else:
-            self.g_frame.setChecked(True)
-            self.lf_Wfra.setValue(machine.frame.comp_height_eq())
-            if machine.frame.Lfra is not None:
-                self.lf_Lfra.setValue(machine.frame.Lfra)
-            self.w_mat_1.update(self.machine.frame, "mat_type", self.material_dict, machine=self.machine)
+            edit = getattr(self, "lf_" + widget)
+            self.add_field(
+                draft,
+                name,
+                widget=widget,
+                label=getattr(self, "in_" + widget),
+                unit_label=getattr(self, "unit_" + widget),
+                help_text=edit.toolTip() or getattr(self, "in_" + widget).text(),
+            )
+
+        # Materials
+        self.w_mat_0.setText("Shaft Material")
+        self.w_mat_1.setText("Frame Material")
+        for widget in (self.w_mat_0, self.w_mat_1):
+            widget.def_mat = "M400-50A"
+            widget.saveNeeded.connect(self.draft_changed)
 
         # Adapt the GUI to the topology of the machine
         self.out_Drsh.hide()  # Never show Drsh, internal parameter
-        if not machine.rotor.is_internal:  # External Rotor
-            if isinstance(self.machine.rotor, LamSlotMag):
-                self.img_machine.setPixmap(QPixmap(pixmap_dict["Dim_Ext_Rotor_mag"]))
-            else:
-                self.img_machine.setPixmap(QPixmap(pixmap_dict["Dim_Ext_Rotor"]))
-            self.g_shaft.hide()
-            self.g_frame.hide()
-        elif (
-            machine.shaft is None
-            or machine.shaft.Drsh is None
-            or machine.shaft.Drsh == 0
+        self.g_shaft.setVisible(bool(self.machine.rotor.is_internal))
+        self.g_frame.setVisible(bool(self.machine.rotor.is_internal))
+        self.g_shaft.setChecked(self.machine.shaft is not None)
+        self.g_frame.setChecked(self.machine.frame is not None)
+        self.update_materials()
+        self.g_shaft.toggled.connect(self.set_shaft)
+        self.g_frame.toggled.connect(self.set_frame)
+
+    def update_materials(self):
+        """Lists of the materials of the shaft and frame of the machine"""
+        for widget, obj in (
+            (self.w_mat_0, self.machine.shaft),
+            (self.w_mat_1, self.machine.frame),
         ):
-            # Internal Rotor without shaft
-            machine.shaft = None
-            self.g_shaft.show()
-            self.g_frame.show()
-            if isinstance(self.machine.rotor, LamSlotMag):
-                self.img_machine.setPixmap(
-                    QPixmap(pixmap_dict["Dim_In_Rotor_No_Shaft_mag"])
+            if obj is not None:
+                widget.update(
+                    obj, "mat_type", self.material_dict, machine=self.machine
                 )
-            else:
-                self.img_machine.setPixmap(
-                    QPixmap(pixmap_dict["Dim_In_Rotor_No_Shaft"])
-                )
-            self.g_shaft.setChecked(False)
-            # If there is no shaft, the rotor doesn't have internal radius
-            self.lf_RRint.setValue(0)
-            self.lf_RRint.setEnabled(False)
-            self.machine.rotor.Rint = 0
-        else:  # Internal Rotor with shaft
-            self.g_shaft.show()
-            self.g_frame.show()
-            if isinstance(self.machine.rotor, LamSlotMag):
-                self.img_machine.setPixmap(
-                    QPixmap(pixmap_dict["Dim_In_Rotor_Shaft_mag"])
-                )
-            else:
-                self.img_machine.setPixmap(QPixmap(pixmap_dict["Dim_In_Rotor_Shaft"]))
-            self.g_shaft.setChecked(True)
-            self.machine.shaft.Drsh = self.machine.rotor.Rint * 2
-            self.out_Drsh.setText(
-                self.tr("Drsh = ")
-                + format(gui_option.unit.get_m(self.machine.shaft.Drsh), ".4g")
-                + " ["
-                + gui_option.unit.get_m_name()
-                + "]"
-            )
-            self.w_mat_0.update(self.machine.shaft, "mat_type", self.material_dict, machine=self.machine)
-            if self.machine.shaft.Lshaft is None:
-                Lshaft = 0
-            else:
-                Lshaft = self.machine.shaft.Lshaft
-            self.lf_Lshaft.setValue(Lshaft)
 
-        # Connect the widget
-        self.lf_SRint.editingFinished.connect(self.set_stator_Rint)
-        self.lf_SRext.editingFinished.connect(self.set_stator_Rext)
-        self.lf_RRint.editingFinished.connect(self.set_rotor_Rint)
-        self.lf_RRext.editingFinished.connect(self.set_rotor_Rext)
-        self.lf_Lshaft.editingFinished.connect(self.set_Lshaft)
-        self.lf_Wfra.editingFinished.connect(self.set_Wfra)
-        self.lf_Lfra.editingFinished.connect(self.set_Lfra)
+    def has_rotor_bore(self, is_shaft):
+        """True if the internal radius of the rotor has to be set"""
+        return is_shaft or not self.machine.rotor.is_internal
 
-        self.g_shaft.toggled.connect(self.set_Drsh)
-        self.g_frame.toggled.connect(self.clear_frame)
-
-        self.w_mat_0.saveNeeded.connect(self.emit_save)
-        self.w_mat_1.saveNeeded.connect(self.emit_save)
-
-    def set_stator_Rint(self):
-        """Signal to update the value of stator.Rint according to the line edit
-
-        Parameters
-        ----------
-        self : SMachineDimension
-            A SMachineDimension object
-        """
-        if self.machine.stator.Rint != self.lf_SRint.value():
-            self.machine.stator.Rint = self.lf_SRint.value()
-            self.set_airgap()  # Update out_airgap if possible
-            # Notify the machine GUI that the machine has changed
-            self.saveNeeded.emit()
-
-    def set_stator_Rext(self):
-        """Signal to update the value of stator.Rext according to the line edit
-
-        Parameters
-        ----------
-        self : SMachineDimension
-            A SMachineDimension object
-        """
-        if self.machine.stator.Rext != self.lf_SRext.value():
-            Rext = self.lf_SRext.value()
-            self.machine.stator.Rext = Rext
-            if self.machine.frame is not None:
-                try:  # Fail if lf_Wfra empty
-                    self.machine.frame.Rext = Rext + self.lf_Wfra.value()
-                    self.machine.frame.Rint = Rext
-                except TypeError:  # Wfra is None
-                    self.machine.frame.Rext = Rext
-                    self.machine.frame.Rint = Rext
-            self.set_airgap()  # Update out_airgap if possible
-            # Notify the machine GUI that the machine has changed
-            self.saveNeeded.emit()
-
-    def set_rotor_Rint(self):
-        """Signal to update the value of rotor.Rint according to the line edit
-
-        Parameters
-        ----------
-        self : SMachineDimension
-            A SMachineDimension object
-        """
-        self.machine.rotor.Rint = self.lf_RRint.value()
-        if self.machine.rotor.is_internal:  # Update out_Drsh if needed
-            self.set_Drsh(self.g_shaft.isChecked())
-        self.set_airgap()  # Update out_airgap if possible
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def set_rotor_Rext(self):
-        """Signal to update the value of rotor.Rext according to the line edit
-
-        Parameters
-        ----------
-        self : SMachineDimension
-            A SMachineDimension object
-        """
-        self.machine.rotor.Rext = self.lf_RRext.value()
-        self.set_airgap()  # Update out_airgap if possible
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def set_airgap(self):
-        """Signal to update the value of airgap according to the line edit
-
-        Parameters
-        ----------
-        self : SMachineDimension
-            A SMachineDimension object
-        """
-        # For readibility
-        rotor = self.machine.rotor
-        stator = self.machine.stator
-        gap_txt = self.tr("Airgap magnetic width = ")
-        # Airgap definition change accoding to Topology
-        if rotor.is_internal:
-            # Update only if the needed parameters are set
-            if rotor.Rext is not None and stator.Rint is not None:
-                gap = stator.Rint - rotor.Rext
-                airgap = format(gap * 1000, ".6g")
-                self.out_airgap.setText(gap_txt + airgap + " [mm]")
-            else:
-                self.out_airgap.setText(gap_txt + "?")
-        else:
-            # Update only if the needed parameters are set
-            if rotor.Rint is not None and stator.Rext is not None:
-                airgap = format((rotor.Rint - stator.Rext) * 1000, ".6g")
-                self.out_airgap.setText(gap_txt + airgap + " [mm]")
-            else:
-                self.out_airgap.setText(gap_txt + "?")
-
-    def set_Lshaft(self):
-        """Signal to update the value of shaft.Lshaft according to the line edit
-
-        Parameters
-        ----------
-        self : SMachineDimension
-            A SMachineDimension object
-        """
-        self.machine.shaft.Lshaft = self.lf_Lshaft.value()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def set_Wfra(self):
-        """Signal to update the value of Wfra according to the spinbox
-
-        Parameters
-        ----------
-        self : SMachineDimension
-            A SMachineDimension object
-        """
-        if self.machine.stator.Rext is not None:
-            Wfra = self.lf_Wfra.value()
-            self.machine.frame.Rint = self.machine.stator.Rext
-            self.machine.frame.Rext = self.machine.stator.Rext + Wfra
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def set_Lfra(self):
-        """Signal to update the value of Lfra according to the line edit
-
-        Parameters
-        ----------
-        self : SMachineDimension
-            A SMachineDimension object
-        """
-        self.machine.frame.Lfra = self.lf_Lfra.value()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def clear_frame(self, is_checked):
-        """Signal to remove the frame if the checkbox is unchecked
-
-        Parameters
-        ----------
-        self : SMachineDimension
-            A SMachineDimension object
-        is_checked : bool
-            State of the g_frame checkbox
-        """
+    def set_shaft(self, is_checked):
+        """Signal to add or remove the shaft, according to g_shaft"""
+        self.rotor_draft.errors.pop("Rint", None)
         if is_checked:
-            self.machine.frame = Frame()
-            self.machine.frame._set_None()
-            if self.machine.stator.Rext is not None:
-                self.machine.frame.Rint = self.machine.stator.Rext
-                self.machine.frame.Rext = self.machine.stator.Rext
-            else:
-                self.machine.frame.Rint = None
-                self.machine.frame.Rext = None
-            self.w_mat_1.update(self.machine.frame, "mat_type", self.material_dict, machine=self.machine)
-            self.lf_Wfra.clear()
-            self.lf_Lfra.clear()
+            shaft = self.shaft_draft.result()
+            set_empty(shaft, "mat_type")  # Default one set by the widget
+            set_empty(shaft, "Drsh")
+            self.machine.shaft = shaft
+            self.rotor_draft.set("Rint", None)  # To fill
+        else:
+            self.machine.shaft = None
+            self.rotor_draft.set("Rint", 0)
+        self.float_fields["RRint"].show_value()
+        self.update_materials()
+        self.draft_changed()
+
+    def set_frame(self, is_checked):
+        """Signal to add or remove the frame, according to g_frame"""
+        self.frame_draft.errors.clear()
+        for name in ("Rext", "Lfra"):  # To fill
+            self.frame_draft.set(name, None)
+        for name in ("Wfra", "Lfra"):
+            self.float_fields[name].show_value()
+        if is_checked:
+            frame = Frame(Lfra=None)
+            for name in (*RADII, "mat_type"):
+                set_empty(frame, name)
+            self.machine.frame = frame
         else:
             self.machine.frame = None
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
+        self.update_materials()
+        self.draft_changed()
 
-    def set_Drsh(self, is_checked):
-        """Signal to set Drsh according to the page context
+    def update_page(self):
+        is_bore = self.has_rotor_bore(self.g_shaft.isChecked())
+        self.rotor_draft.needed = RADII if is_bore else ("Rext",)
+        self.frame_draft.needed = ("Rext",) if self.g_frame.isChecked() else ()
+        self.lf_RRint.setEnabled(is_bore)
+        super().update_page()
 
-        Parameters
-        ----------
-        self : SMachineDimension
-            A SMachineDimension object
-        is_checked : bool
-            State of g_shaft
-        """
+    def get_image(self):
+        mag = "_mag" if isinstance(self.machine.rotor, LamSlotMag) else ""
+        if not self.machine.rotor.is_internal:
+            return "Dim_Ext_Rotor" + mag
+        shaft = "Shaft" if self.g_shaft.isChecked() else "No_Shaft"
+        return f"Dim_In_Rotor_{shaft}{mag}"
 
-        if is_checked:  # If there is a shaft
-            # Set the corresponding image
-            if isinstance(self.machine.rotor, LamSlotMag):
-                self.img_machine.setPixmap(
-                    QPixmap(pixmap_dict["Dim_In_Rotor_Shaft_mag"])
-                )
-            else:
-                self.img_machine.setPixmap(QPixmap(pixmap_dict["Dim_In_Rotor_Shaft"]))
-            # Set Drsh if machine.rotor.Rint is set
-            if self.machine.rotor.Rint is not None:
-                if self.machine.shaft is None:
-                    self.machine.shaft = Shaft()
-                    self.machine.shaft._set_None()
-                self.machine.shaft.Drsh = self.machine.rotor.Rint * 2
-                self.out_Drsh.setText(
-                    self.tr("Drsh = ")
-                    + format(gui_option.unit.get_m(self.machine.shaft.Drsh), ".4g")
-                    + " ["
-                    + gui_option.unit.get_m_name()
-                    + "]"
-                )
-            else:
-                self.out_Drsh.setText(self.tr("Drsh = "))
-                self.machine.shaft.Drsh = None
-            self.w_mat_0.update(self.machine.shaft, "mat_type", self.material_dict, machine=self.machine)
-            # machine.rotor.Rint editable only if there is a shaft
-            self.lf_RRint.setEnabled(True)
+    def get_out_widget(self):
+        return self.out_airgap
 
-        else:  # If there is no shaft
-            # Set the corresponding image
-            if isinstance(self.machine.rotor, LamSlotMag):
-                self.img_machine.setPixmap(
-                    QPixmap(pixmap_dict["Dim_In_Rotor_No_Shaft_mag"])
-                )
-            else:
-                self.img_machine.setPixmap(
-                    QPixmap(pixmap_dict["Dim_In_Rotor_No_Shaft"])
-                )
+    def comp_output(self):
+        """Update the airgap"""
+        stator, rotor = self.draft.obj, self.rotor_draft.obj
+        inner, outer = rotor.Rext, stator.Rint
+        if not self.machine.rotor.is_internal:
+            inner, outer = stator.Rext, rotor.Rint
+        text = "?"
+        if inner is not None and outer is not None:
+            text = format((outer - inner) * 1000, ".6g") + " [mm]"
+        self.out_airgap.setText(self.tr("Airgap magnetic width = ") + text)
+        if rotor.Rint is not None and self.g_shaft.isChecked():
+            Drsh = format(gui_option.unit.get_m(2 * rotor.Rint), ".4g")
+            unit = gui_option.unit.get_m_name()
+            self.out_Drsh.setText(f"{self.tr('Drsh = ')}{Drsh} [{unit}]")
 
-            self.machine.shaft = None
-            self.machine.rotor.Rint = 0
-            self.lf_RRint.setValue(0)
+    def check_draft(self):
+        update = {
+            name: lam.model_copy(update={key: getattr(draft.obj, key) for key in RADII})
+            for name, lam, draft in (
+                ("stator", self.machine.stator, self.draft),
+                ("rotor", self.machine.rotor, self.rotor_draft),
+            )
+        }
+        if self.g_shaft.isChecked() and self.rotor_draft.obj.Rint == 0:
+            return "You must have Rotor.Rint > 0 with a shaft !"
+        return self.check(self.machine.model_copy(update=update))
 
-            # machine.rotor.Rint editable only if there is a shaft
-            self.lf_RRint.setEnabled(False)
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
+    def get_object(self):
+        return self.machine.stator
+
+    def set_object(self, obj):
+        """Values of the machine set by the page"""
+        machine = self.machine
+        for name in RADII:
+            set_value(machine.stator, name, getattr(obj, name))
+            set_value(machine.rotor, name, getattr(self.rotor_draft.obj, name))
+        if machine.shaft is not None:
+            Rint = machine.rotor.Rint
+            set_value(machine.shaft, "Drsh", None if Rint is None else 2 * Rint)
+            machine.shaft.Lshaft = self.shaft_draft.obj.Lshaft
+        if machine.frame is not None:
+            Rint, Wfra = machine.stator.Rext, self.frame_draft.obj.Rext
+            Rext = None if Rint is None or Wfra is None else Rint + Wfra
+            set_value(machine.frame, "Rint", Rint)
+            set_value(machine.frame, "Rext", Rext)
+            machine.frame.Lfra = self.frame_draft.obj.Lfra
 
     @staticmethod
     def check(machine):
@@ -405,54 +241,48 @@ class SMachineDimension(Ui_SMachineDimension, QWidget):
         """
         try:
             # Check that everything is set
-            if machine.stator.Rint is None:
-                return "You must set Stator.Rint !"
-            if machine.stator.Rext is None:
-                return "You must set Stator.Rext !"
-            if machine.rotor.Rint is None:
-                return "You must set Rotor.Rint !"
-            if machine.rotor.Rext is None:
-                return "You must set Rotor.Rext !"
+            stator, rotor = machine.stator, machine.rotor
+            missing = [
+                f"{label}.{name}"
+                for label, lam in (("Stator", stator), ("Rotor", rotor))
+                for name in RADII
+                if getattr(lam, name) is None
+            ]
+            if missing:
+                return missing_message(missing)
             if machine.shaft is not None and machine.shaft.mat_type is None:
                 return "You must set the shaft material !"
             if machine.frame is not None and machine.frame.mat_type is None:
                 return "You must set the frame material !"
 
             # Check that everything is set right
-            if machine.stator.Rext <= machine.stator.Rint:
+            if stator.Rext <= stator.Rint:
                 return "The Stator can't have an internal radius greater than the external one !"
-            if machine.rotor.Rext <= machine.rotor.Rint:
+            if rotor.Rext <= rotor.Rint:
                 return "The Rotor can't have an internal radius greater than the external one !"
-            if machine.rotor.is_internal and machine.stator.Rint <= machine.rotor.Rext:
+            if rotor.is_internal and stator.Rint <= rotor.Rext:
                 return "For Internal Rotor machine, you must have: Rotor.Rext < Stator.Rint !"
-            if (
-                not machine.rotor.is_internal
-                and machine.stator.Rext >= machine.rotor.Rint
-            ):
+            if not rotor.is_internal and stator.Rext >= rotor.Rint:
                 return "For External Rotor machine, you must have: Stator.Rext < Rotor.Rint !"
         except Exception as e:
             return str(e)
 
-    def check_gui(self):
-        """Check that the widget are set right according to the current machine
 
-        Parameters
-        ----------
-        self : SMachineDimension
-            A SMachineDimension object
-        """
-        machine = self.machine
+def has_width(frame):
+    """True for a frame with a width"""
+    if frame is None or frame.Rint is None or frame.Rext is None:
+        return False
+    return frame.comp_height_eq() != 0
 
-        if machine.rotor.Rint is None and self.g_shaft.isChecked():
-            return self.tr("You must set Rotor.Rint !")
-        if machine.rotor.Rint is None and not self.g_shaft.isChecked():
-            machine.rotor.Rint = 0
-            machine.shaft = None
-        if self.g_frame.isChecked() and machine.frame.Rint is None:
-            return self.tr("You must set Wfra or unchecked Frame !")
-        if not self.g_frame.isChecked():
-            self.machine.frame = None
 
-    def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
-        self.saveNeeded.emit()
+def has_diameter(shaft):
+    """True for a shaft with a diameter"""
+    return shaft is not None and shaft.Drsh not in (None, 0)
+
+
+def set_value(obj, name, value):
+    """Set a field, possibly empty (unfinished machine)"""
+    if value is None:
+        set_empty(obj, name)
+    else:
+        setattr(obj, name, value)

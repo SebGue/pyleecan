@@ -12,7 +12,16 @@ class FloatField:
     Unit, help text and limits come from the class. The errors are shown on the widget.
     """
 
-    def __init__(self, draft, name, edit, label=None, unit_label=None, unit=None):
+    def __init__(
+        self,
+        draft,
+        name,
+        edit,
+        label=None,
+        unit_label=None,
+        unit=None,
+        help_text=None,
+    ):
         """Fill the widgets with the field
 
         Parameters
@@ -30,6 +39,8 @@ class FloatField:
         unit : str
             Unit of the widget ("m", "rad", "deg"), when the class has several ones
             (default: the one of the class)
+        help_text : str
+            Help (default: the description of the field)
         """
         self.draft = draft
         self.name = name
@@ -41,7 +52,7 @@ class FloatField:
             unit_label.setText(f"[{gui_option.unit.get_m_name()}]")
         limits = self._limits(info)
         # tr of the page, whose translation files have the help texts
-        text = edit.parentWidget().tr((info.description or "").strip())
+        text = help_text or edit.parentWidget().tr((info.description or "").strip())
         self.help = "\n".join(line for line in (text, limits) if line)
         for widget in (edit, label):
             if widget is not None:
@@ -51,6 +62,7 @@ class FloatField:
 
     def _limits(self, info):
         """Text of the limits, in the unit of the widget"""
+        label = self.draft.labels.get(self.name, self.name)
         texts = []
         for item in info.metadata:
             for key, sign in (("ge", ">="), ("gt", ">"), ("le", "<="), ("lt", "<")):
@@ -58,7 +70,7 @@ class FloatField:
                 if value is not None:
                     if self.edit.unit == "m":
                         value = gui_option.unit.get_m(value)
-                    texts.append(f"{self.name} {sign} {value:g}")
+                    texts.append(f"{label} {sign} {value:g}")
         return ", ".join(texts)
 
     def show_value(self, is_hidden=False):

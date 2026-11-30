@@ -141,11 +141,12 @@ class DraftPage(QWidget):
             unit=unit,
         )
 
-    def add_field(self, draft, name, **kwargs):
-        """Link the widget lf_X to a field of a draft"""
-        field = FloatField(draft, name, getattr(self, f"lf_{name}"), **kwargs)
+    def add_field(self, draft, name, widget=None, **kwargs):
+        """Link the widget lf_X to a field of a draft (X: widget, or the field)"""
+        widget = widget or name
+        field = FloatField(draft, name, getattr(self, f"lf_{widget}"), **kwargs)
         field.edit.editingFinished.connect(self.read_fields)
-        self.float_fields[name] = field
+        self.float_fields[widget] = field
 
     def set_unit(self, name, index):
         """Signal to update the unit of a field according to its combobox

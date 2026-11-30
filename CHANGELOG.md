@@ -41,7 +41,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **GUI pages with errors per field**: a page edits a draft, given to the machine when it is valid.
   The message of the class is shown on the field and above the outputs, the missing fields
   after a first Next; an unfinished machine can be saved. Slots, magnets, notches, poles,
-  holes, conductors, bars, ventilations and bores; the other pages are being converted.
+  holes, conductors, bars, ventilations, bores and dimensions; the other pages are being converted.
 - `Class.from_object(other)`: object of another class with the shared fields.
 - `PYLEECAN_USER_DIR`: folder of the user files.
 - Installation extras `gmsh`, `optimization`, `omp`, `all`.
@@ -238,6 +238,7 @@ GUI:
 - Hole 62: outputs not updated with W0; hole 63: area of the magnet.
 - New SyRM: its first hole had magnets.
 - Choosing a wedge material did not ask to save.
+- Dimensions: a shaft without diameter or a frame without width was accepted, then lost.
 - Ventilations: values lost when another one is removed, angle lost with a new type.
 - Bore shape: removed (or not) by the checkbox of the notches; error with an empty angle in
   degrees; a shape without geometry (NaN) was accepted.
