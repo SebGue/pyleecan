@@ -109,9 +109,10 @@ Branch `release_v2`. Steps and status: [phase2_release.md](phase2_release.md).
 | Python 3.11 to 3.14 | done (Windows) |
 | Switch to the final layout, legacy deleted | done (2026-11-30) |
 | Legacy compatibility layer removed | done |
-| Type hints, GUI validation (from Phase 1) | to do |
+| Type hints, GUI validation (from Phase 1) | done |
 | Tests refactored, one configuration file | in progress |
 | Data, packaging, executables | done, except the executables |
+| Performance, FEMM 5.0, look-up tables (`LUTdqGrid`): before the release | to do |
 | Documentation, tutorials, migration tool | to do |
 
 ## What changes for the users

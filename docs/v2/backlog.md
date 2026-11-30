@@ -2578,7 +2578,7 @@ do not block the other Phase 2 increments.
       plots.
   - [ ] 39 skipped tests, reasons of v1 kept ("Work in progress", "failed in v1") or "without a
         reason": to try one by one (some run FEMM), then fix or delete.
-  - [ ] FEMM tests: with the branch of the maintainer (FEMM 5.0, EEC, LUT).
+  - [ ] FEMM tests: Step 11 (FEMM 5.0); LUT and MTPA tests (8 of the skipped ones): Step 12 (`LUTdqGrid`).
   - [ ] webinar notebooks using classes removed in v1 already (Step 9).
   - [x] flaky GUI tests (random values): seeded.
 - [x] (2026-11-30) First CI runs (4), all jobs green at the last one (3 to 6 min each). Found: 8
@@ -2998,8 +2998,8 @@ do not block the other Phase 2 increments.
   - [ ] `src/pyleecan/Results`: deleted by the owner (old local results; the results are in the folder
         of the user, kept so). Remove it from `.gitignore`, `pyproject.toml`
         (`source-exclude`) and `OTHER_FOLDERS` of `tests/_test_paths.py`.
-  - [ ] Then Step 7: skipped tests (a reason for each, then fix or delete), `tmp_path`, warnings as
-        errors.
+  - [ ] Then Step 7: skipped tests (a reason for each, then fix or delete; the 8 of the LUT wait for
+        Step 12), `tmp_path`, warnings as errors.
 - [x] (2026-11-30) Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.

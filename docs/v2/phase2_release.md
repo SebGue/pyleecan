@@ -17,7 +17,9 @@ new paths: `tools/migration/name_map.csv`).
 
 ## Steps
 
-Proposed order; Steps 6 to 8 can run in parallel with the others.
+Proposed order; Steps 6 to 8 can run in parallel with the others. Steps 10 to 12 (performance,
+wider tests) come before the release itself, the last items of Step 9 (added by the maintainer,
+2026-11-30).
 
 | Step | Status |
 |---|---|
@@ -27,11 +29,13 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 | 3. Names | done |
 | 4. Switch to the final layout | done |
 | 5. Legacy compatibility layer removed | done |
-| 6. Carried over from Phase 1 (type hints, GUI validation) | to do |
+| 6. Carried over from Phase 1 (type hints, GUI validation) | done, except the comparison of the GUI with v1 |
 | 7. Tests and configuration | in progress (skipped tests, warnings left) |
 | 8. Data, packaging, executables | done, except the executables |
 | 9. Documentation, migration tool, release | to do |
 | 10. Performance (before the release) | to do |
+| 11. FEMM 5.0 (before the release) | to do |
+| 12. Look-up tables: `LUTdqGrid` (before the release) | to do |
 
 ### Step 0: pydantic backend accepted — done
 
@@ -245,10 +249,42 @@ the CHANGELOG; Windows 11, Python 3.14). Objectives agreed (2026-11-30):
 - [ ] Geometry and loading: objects built by the methods without checking them again
       (`model_construct`), cheaper validators of `Segment`, `Arc`...; user input always checked.
 - [ ] `==`: comparison of the field values first (`__dict__`), item by item when needed.
-- [ ] FEMM 5.0: parallel runs (processes instead of threads), Linux without wine; mesh and
-      solution read in memory. See Challenges.
+- FEMM simulations: Step 11.
 - [ ] Post-processing (mesh solutions, forces, losses): profile of a full simulation.
 - [ ] Memory of a full simulation, and of a full test run.
+
+### Step 11: FEMM 5.0
+
+Asked by the maintainer before the release (2026-11-30): speed, and FEMM tests which can run
+everywhere. Background: [Challenges](#challenges).
+
+- [ ] Trial on one machine: API used (`femm_pyleecan.handler`, the only place which knows FEMM), installation,
+      Windows and Linux (without wine), results against FEMM 4.2. Sets the objective of Step 10.
+- [ ] Handler: `interfaces/femm/femm_handler.py` (COM, `win32com`, today) for FEMM 5.0. To decide: FEMM 4.2
+      kept or not.
+- [ ] Mesh and solution read in memory, instead of the lua scripts and files.
+- [ ] Parallel runs: processes instead of threads (`MagFEMM.solve_FEMM_parallel`), one per slice or time
+      step; on Linux too.
+- [ ] Tests: the FEMM tests on Windows and Linux, the short ones in the CI (none runs there today), the
+      long ones on demand (Step 7); tests of the parallel runs.
+- [ ] Guide of the users: installation of FEMM 5.0, files of FEMM 4.2.
+
+### Step 12: look-up tables
+
+Asked by the maintainer before the release (2026-11-30). The LUT tests failed or were not
+finished in v1, so they are skipped: `LUTdq` and `ElecLUTdq` are today checked by reading and
+by the types only.
+
+- [ ] `LUTdqGrid` (class on a private branch of the maintainer): brought to v2 (hand-written pydantic
+      class, containers as arguments, types, tests of every class). Needs the branch.
+- [ ] Use: which parts of `LUTdq` it replaces or completes (`interp_*`, `Electrical.run`,
+      `ElecLUTdq`), to decide with the code. Files of `LUTdq` still load.
+- [ ] MTPA: `ElecLUTdq.solve_MTPA` and `solve_power` on the grid.
+- [ ] Tests, skipped today, run again with results to compare with (references to choose):
+      `test_lut_dq_grid_vect.py`, `test_elec_lut_dq_solve_mtpa.py`, `test_elec_lut_dq_solve_power.py`,
+      `test_mtpa_stel.py`, `test_mtpa_stel_2v.py`, `test_efficiency_map.py`,
+      `test_femm_loss_scim_lut_univ.py` (2). A LUT small enough for the fast tests, without FEMM.
+- [ ] Tutorials of the LUT and of the efficiency map (with Step 9).
 
 ## Decisions
 
