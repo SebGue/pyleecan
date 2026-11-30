@@ -26,3 +26,24 @@
             raise SlotCheckError("You must have W1 < pi/p (use ring magnet instead)")
         if self.W0 >= slot_pitch_tol * 2 * pi / self.Zs:
             raise SlotCheckError("You must have W0 < pi/p")
+    # -*- coding: utf-8 -*-
+
+    from numpy import arcsin
+
+
+    def comp_angle_opening(self):
+        """Compute the average opening angle of the Slot
+
+        Parameters
+        ----------
+        self : SlotM11
+            A SlotM11 object
+
+        Returns
+        -------
+        alpha: float
+            Average opening angle of the slot [rad]
+
+        """
+
+        return self.W0

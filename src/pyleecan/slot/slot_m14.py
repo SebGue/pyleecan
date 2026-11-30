@@ -19,3 +19,24 @@
         """
         if self.W0 < self.W1:
             raise SlotCheckError("You must have W1 <= W0")
+    # -*- coding: utf-8 -*-
+
+    from numpy import arcsin
+
+
+    def comp_angle_opening(self):
+        """Compute the average opening angle of the Slot
+
+        Parameters
+        ----------
+        self : SlotM14
+            A SlotM14 object
+
+        Returns
+        -------
+        alpha: float
+            Average opening angle of the slot [rad]
+
+        """
+
+        return self.W0
