@@ -260,8 +260,9 @@ everywhere. Background: [Challenges](#challenges).
 
 - [ ] Trial on one machine: API used (`femm_pyleecan.handler`, the only place which knows FEMM), installation,
       Windows and Linux (without wine), results against FEMM 4.2. Sets the objective of Step 10.
-- [ ] Handler: `interfaces/femm/femm_handler.py` (COM, `win32com`, today) for FEMM 5.0. To decide: FEMM 4.2
-      kept or not.
+- [ ] Handler: `interfaces/femm/femm_handler.py` (COM, `win32com`, today) for FEMM 5.0. FEMM 4.2
+      is replaced entirely if FEMM 5.0 works without problem on Windows, Linux and macOS, with
+      Python 3.11 to 3.14 (decided 2026-11-30; expected): to check in the trial, before the handler.
 - [ ] Mesh and solution read in memory, instead of the lua scripts and files.
 - [ ] Parallel runs: processes instead of threads (`MagFEMM.solve_FEMM_parallel`), one per slice or time
       step; on Linux too.
@@ -275,12 +276,14 @@ Asked by the maintainer before the release (2026-11-30). The LUT tests failed or
 finished in v1, so they are skipped: `LUTdq` and `ElecLUTdq` are today checked by reading and
 by the types only.
 
-- [ ] `LUTdqGrid` (class on a private branch of the maintainer): brought to v2 (hand-written pydantic
-      class, containers as arguments, types, tests of every class). Needs the branch.
+- [ ] `LUTdqGrid`: the maintainer puts it on a legacy (v1) branch; converted with the migration tool
+      (`pyleecan-migrate classes` and code), which is tested again this way: its failures are fixed
+      in the tool. Then containers as arguments, types, tests of every class.
 - [ ] Use: which parts of `LUTdq` it replaces or completes (`interp_*`, `Electrical.run`,
       `ElecLUTdq`), to decide with the code. Files of `LUTdq` still load.
 - [ ] MTPA: `ElecLUTdq.solve_MTPA` and `solve_power` on the grid.
-- [ ] Tests, skipped today, run again with results to compare with (references to choose):
+- [ ] Tests, skipped today, run again, the LUT first validated against direct
+      calculations (FEMM at the operating points); FEMM and Elmer compared later:
       `test_lut_dq_grid_vect.py`, `test_elec_lut_dq_solve_mtpa.py`, `test_elec_lut_dq_solve_power.py`,
       `test_mtpa_stel.py`, `test_mtpa_stel_2v.py`, `test_efficiency_map.py`,
       `test_femm_loss_scim_lut_univ.py` (2). A LUT small enough for the fast tests, without FEMM.
