@@ -112,3 +112,52 @@
             surf.translate(delta)
 
         return surf_list
+    # -*- coding: utf-8 -*-
+
+
+    def comp_height_gap(self):
+        """Computation of the Height of the gap between the Frame and Outer Lamination
+
+        Parameters
+        ----------
+        self : FrameBar
+            A FrameBar object
+
+        Returns
+        -------
+        Hgap: float
+            Height of the Gap [m]
+
+        """
+        lam_outer = self.parent.get_lam_list()[-1]
+
+        return self.Rint - lam_outer.Rext
+    # -*- coding: utf-8 -*-
+
+    from numpy import pi
+
+
+    def comp_surface(self):
+        """Compute the surface of the Frame including the structural bars
+
+        Parameters
+        ----------
+        self : FrameBar
+            A FrameBar object
+
+        Returns
+        -------
+        Sfra: float
+            Surface of the Frame [m**2]
+
+        """
+
+        # Outer Frame Surface
+        S_ext = (self.Rext**2) * pi
+        S_int = (self.Rint**2) * pi
+        S_outer = S_ext - S_int
+
+        # Bar Surface
+        S_bar = self.comp_surface_bar()
+
+        return S_outer + S_bar

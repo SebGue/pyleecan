@@ -85,3 +85,34 @@
             type_str += " (int rotor)"
 
         return type_str
+    # -*- coding: utf-8 -*-
+
+
+    def get_pole_pair_number(self):
+        """Returns the number of pole pairs of the machine
+
+        Parameters
+        ----------
+        self : MachineSRM
+            MachineSRM object
+
+        Returns
+        -------
+        p: int
+            Pole pair number of the machine
+        """
+
+        return self.rotor.get_Zs()
+    def set_pole_pair_number(self, p):
+        """Set the number of pole pairs of the machine
+
+        Parameters
+        ----------
+        self : MachineSRM
+            MachineSRM object
+        p: int
+            Pole pair number of the machine
+        """
+
+        # Set pole pair number for stator only
+        self.stator.set_pole_pair_number(p)

@@ -46,3 +46,46 @@
             raise SlotCheckError("SlotM17 must have p=1")
         if not self.parent.is_internal:
             raise SlotCheckError("SlotM17 must be inside an internal lamination")
+    # -*- coding: utf-8 -*-
+
+    from numpy import pi
+
+
+    def comp_angle_opening(self):
+        """Compute the average opening angle of the Slot
+
+        Parameters
+        ----------
+        self : SlotM17
+            A SlotM17 object
+
+        Returns
+        -------
+        alpha: float
+            Average opening angle of the slot [rad]
+
+        """
+
+        return pi
+    # -*- coding: utf-8 -*-
+
+    from numpy import cos
+
+
+    def comp_height(self):
+        """Compute the height of the Slot.
+        Caution, the bottom of the Slot is an Arc
+
+        Parameters
+        ----------
+        self : SlotM17
+            A SlotM17 object
+
+        Returns
+        -------
+        Htot: float
+            Height of the slot [m]
+
+        """
+
+        return self.parent.Rext - self.parent.Rint

@@ -76,3 +76,61 @@
                     "HoleUD magnet_dict must use key like 'magnet_X' with X the index of the magnet. Found: "
                     + key
                 )
+    # -*- coding: utf-8 -*-
+    from ....Functions.labels import HOLEM_LAB
+
+
+    def comp_surface_magnet_id(self, index):
+        """Compute the surface of the hole magnet of the corresponding index
+
+        Parameters
+        ----------
+        self : HoleUD
+            A HoleUD object
+        index : int
+            Index of the magnet to compute the surface
+
+        Returns
+        -------
+        Smag: float
+            Surface of the Magnet [m**2]
+        """
+
+        if self.magnet_dict is None:
+            self.magnet_dict = dict()
+
+        label = "magnet_" + str(index)
+        if label in self.magnet_dict:
+            if self.magnet_dict[label] is None:  # Magnet disabled
+                return 0
+            else:
+                # Find the corresponding surface
+                mag_id = 0
+                for surf in self.surf_list:
+                    if HOLEM_LAB in surf.label and mag_id == index:
+                        return surf.comp_surface()
+                    elif HOLEM_LAB in surf.label:
+                        mag_id += 1
+                return 0
+    def has_magnet(self):
+        """Return if the Hole has magnets
+
+        Parameters
+        ----------
+        self : HoleUD
+            A HoleUD object
+
+        Returns
+        -------
+        has_magnet : bool
+            True if the magnets are not None
+        """
+
+        has_mag = False
+        if self.magnet_dict is None:
+            self.magnet_dict = dict()
+            return False
+        for value in self.magnet_dict.values():
+            if value is not None:
+                has_mag = True
+        return has_mag
