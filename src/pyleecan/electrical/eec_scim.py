@@ -71,3 +71,145 @@
             )
         else:
             self.Xkr_skinR, self.Xke_skinR = 1, 1
+    from numpy import sqrt, where
+
+
+    def solve(self):
+        """Solve the equivalent electrical circuit of SCIM
+
+                      --->                     ---->
+         -----Rs------XsIs---- --- -----Rr'----XrIr----
+        |                     |   |                       |
+        |                     Rfe Xm                      Rr*(s-1)/s
+        |                     |   |                       |
+         ---------Is---------- --- ---------Ir------------
+
+                 --->
+                  Us
+
+        Parameters
+        ----------
+        self : EEC_SCIM
+            an EEC_SCIM object
+
+        Returns
+        ----------
+        out_dict: dict
+            Output dict containing EEC values
+        """
+
+        Lm_table = self.Lm_table
+        Im_table = self.Im_table
+
+        # solving elementary system, initial start with unsaturated inductance
+        i_start = where(Im_table > 0)[0][0]
+        self.Lm = Lm_table[i_start]
+        delta_Lm = self.solve_elementary()
+        if Lm_table.size > 1:
+            # iteration until convergence is reached, and max number of iterations on EEC
+            delta_Lm_max = 1e-6
+            Nmax = 20
+            niter_Lm = 1
+            while abs(delta_Lm) > delta_Lm_max and niter_Lm < Nmax:
+                delta_Lm = self.solve_elementary()
+                niter_Lm = niter_Lm + 1
+
+        out_dict = dict()
+
+        # remove Lm and Im (still in simulation.elec.eec)
+        self.Lm_table = None
+        self.Im_table = None
+
+        out_dict["Ud"] = self.U1.real
+        out_dict["Uq"] = self.U1.imag
+        out_dict["Id"] = self.I1.real
+        out_dict["Iq"] = self.I1.imag
+        out_dict["Ir"] = self.I2 * self.K21I * sqrt(2)
+
+        return out_dict
+    from numpy import pi, interp, inf, exp
+    import scipy.interpolate as scp_int
+
+
+    def solve_elementary(self):
+        """Solve the EEC, set the resulting currents and voltages and update the
+        magnetizing inductance.
+
+        Parameters
+        ----------
+        self : EEC_SCIM
+            an EEC_SCIM object
+
+        Returns
+        ----------
+        delta_Lm: float
+            convergence criterion for magnetizing inductance calculation,
+            i.e. relative difference between the recalculated magnetizing inductance
+            and the current magnetizing inductance
+        """
+
+        felec = self.OP.get_felec()
+        slip = self.OP.get_slip()
+        ws = 2 * pi * felec
+
+        Xm = ws * self.Lm
+        X1 = ws * self.L1
+        X2 = ws * self.L2
+        Zm = 1j * Xm
+        # magnetizing branch impedance, including iron loss resistance
+        Zmf = 1 / (1 / Zm + 1 / self.Rfe)
+
+        # rotor impedance
+        if slip == 0:
+            Z2 = inf
+        else:
+            Z2 = 1j * X2 + self.R2 / slip
+
+        # stator impedance
+        Z1 = 1j * X1 + self.R1
+
+        # total impedance
+        Ztot = Z1 + 1 / (1 / Zmf + 1 / Z2)
+
+        U_dict, I_dict = self.OP.get_U0_UPhi0(), self.OP.get_I0_Phi0()
+        if U_dict["U0"] is not None:  # Voltage driven
+            UPhi0_ref = 0 if U_dict["UPhi0"] is None else U_dict["UPhi0"]
+            U1 = U_dict["U0"] * exp(1j * UPhi0_ref)
+            I1 = (U1 + 1j * 0) / Ztot
+            E = U1 - Z1 * I1
+            Im = E / Zm
+        elif I_dict["I0"] is not None:  # Current driven
+            IPhi0_ref = 0 if I_dict["Phi0"] is None else I_dict["Phi0"]
+            I1 = I_dict["I0"] * exp(1j * IPhi0_ref)
+            Im = I1 / (1 + Zm / Z2 + Zm / self.Rfe)
+            E = Zm * Im
+            U1 = E + Z1 * I1
+        else:
+            raise Exception("Either U0_ref or I0_ref must be set to solve EEC_SCIM")
+
+        If = E / self.Rfe
+        I2 = I1 - (Im + If)
+
+        # recalculating magnetizing inductance
+        # linear interpolation with linear extrapolation if Im is outside Im_table
+        Lm1 = scp_int.interp1d(
+            self.Im_table, self.Lm_table, kind="linear", fill_value="extrapolate"
+        )(abs(Im))
+        # linear interpolation with nearest extrapolation if Im is outside Im_table
+        Lm2 = interp(abs(Im), self.Im_table, self.Lm_table)
+        # magnetizing inductance is the average of both to simulate the saturation increase
+        Lm = 0.5 * (Lm1 + Lm2)
+
+        # calculation of non linearity effect (should be ->0 when Lm(Im)=self.Lm"])
+        delta_Lm = abs((Lm - self.Lm) / self.Lm)
+
+        # Update eec parameters
+        self.I1 = I1
+        self.I2 = I2
+        self.Im = Im
+        self.If = If
+        self.U1 = U1
+        self.U2 = E
+        self.Lm = Lm
+
+        return delta_Lm
