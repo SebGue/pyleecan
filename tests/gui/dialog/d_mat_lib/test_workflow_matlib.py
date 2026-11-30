@@ -1,3 +1,4 @@
+# v2
 import sys
 from os.path import isdir, isfile, join
 from shutil import copytree, rmtree

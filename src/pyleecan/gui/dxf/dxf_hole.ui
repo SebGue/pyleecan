@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- v2 -->
 <ui version="4.0">
  <class>DXF_Hole</class>
  <widget class="QDialog" name="DXF_Hole">

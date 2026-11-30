@@ -1,3 +1,4 @@
+# v2
 # File generated according to PMSlot12.ui
 # WARNING! All changes made in this file will be lost!
 ## WARNING! All changes made in this file will be lost when recompiling UI file!

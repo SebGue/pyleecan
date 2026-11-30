@@ -1,3 +1,4 @@
+# v2
 class ObjectItem:
     """TreeEditModel item class."""
 

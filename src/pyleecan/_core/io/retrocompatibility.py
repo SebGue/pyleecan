@@ -1,3 +1,4 @@
+# v2
 """Retrocompatibility of the pyleecan files, on the class lookup given.
 
 From the legacy Functions/Load/retrocompatibility.py, hand-written since

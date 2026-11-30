@@ -1,3 +1,4 @@
+# v2
 from numpy import pi
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QGroupBox, QLabel, QVBoxLayout, QWidget

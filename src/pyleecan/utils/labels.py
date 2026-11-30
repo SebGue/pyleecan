@@ -1,3 +1,4 @@
+# v2
 ## Lamination Label
 STATOR_LAB = "Stator"
 ROTOR_LAB = "Rotor"

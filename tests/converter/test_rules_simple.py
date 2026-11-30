@@ -1,3 +1,4 @@
+# v2
 import pytest
 from numpy import pi
 from pyleecan.Classes_pydantic.converter.rule_simple import RuleSimple

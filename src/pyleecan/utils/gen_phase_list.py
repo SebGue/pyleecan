@@ -1,3 +1,4 @@
+# v2
 import string
 from random import choice
 

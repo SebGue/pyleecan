@@ -1,3 +1,4 @@
+# v2
 """Small QtCharts helpers used by the vendored SWAT-EM plots."""
 
 import math

@@ -1,3 +1,4 @@
+# v2
 from pyleecan.Classes_pydantic.geometry.segment import Segment
 from pyleecan.Classes_pydantic.geometry.arc1 import Arc1
 from pyleecan.Classes_pydantic.geometry.arc2 import Arc2

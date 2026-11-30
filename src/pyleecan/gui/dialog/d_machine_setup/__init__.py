@@ -1,3 +1,4 @@
+# v2
 from pyleecan.Classes_pydantic.slot.hole_m50 import HoleM50
 from pyleecan.Classes_pydantic.machine.lam_hole import LamHole
 from pyleecan.Classes_pydantic.machine.lam_slot import LamSlot

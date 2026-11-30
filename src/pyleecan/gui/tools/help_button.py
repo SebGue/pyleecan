@@ -1,3 +1,4 @@
+# v2
 from PySide6.QtCore import QUrl, Qt
 from PySide6.QtGui import QCursor, QDesktopServices, QPixmap
 from PySide6.QtWidgets import QLabel

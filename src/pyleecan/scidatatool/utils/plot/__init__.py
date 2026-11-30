@@ -1,3 +1,4 @@
+# v2
 unit_dict = {
     "time": "s",
     "angle": "°",

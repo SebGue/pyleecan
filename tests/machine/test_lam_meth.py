@@ -1,3 +1,4 @@
+# v2
 from pyleecan.Classes_pydantic.machine.lamination import Lamination
 from pyleecan.Classes_pydantic.machine.notch_even_dist import NotchEvenDist
 from pyleecan.Classes_pydantic.slot.slot_m10 import SlotM10

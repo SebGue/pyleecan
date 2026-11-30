@@ -1,3 +1,4 @@
+# v2
 import pytest
 
 from pyleecan.Classes_pydantic.converter.rule_complex import RuleComplex

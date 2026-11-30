@@ -1,3 +1,4 @@
+# v2
 from PySide6.QtWidgets import QWidget
 
 from pyleecan.Classes_pydantic.import_data.import_gen_vect_lin import ImportGenVectLin

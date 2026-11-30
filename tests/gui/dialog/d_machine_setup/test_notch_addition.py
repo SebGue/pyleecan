@@ -1,3 +1,4 @@
+# v2
 from PySide6 import QtWidgets
 from PySide6.QtWidgets import QTabBar
 from os.path import join, isfile

@@ -1,3 +1,4 @@
+# v2
 # Experimental pydantic model generated from Generator/ClassesRef/Machine/CondType22.csv
 """Generated experimental pydantic model; do not edit by hand."""
 

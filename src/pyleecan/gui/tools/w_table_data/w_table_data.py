@@ -1,3 +1,4 @@
+# v2
 from numpy import zeros
 from PySide6.QtWidgets import QTableView, QDialog, QVBoxLayout
 from PySide6.QtCore import Qt, QAbstractTableModel, Signal

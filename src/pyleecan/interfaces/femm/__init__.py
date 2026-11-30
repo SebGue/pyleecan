@@ -1,3 +1,4 @@
+# v2
 # regions IDs and names (must be unique)
 FEMM_GROUPS = {}
 

@@ -1,3 +1,4 @@
+# v2
 """Interface of pyleecan with FEMM (pv_plotter_pyleecan), written by the functions
 generator from the modules of Functions/Plot.Pyvista (PLAN.md Step 8).
 """

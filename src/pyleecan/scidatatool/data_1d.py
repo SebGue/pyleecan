@@ -1,3 +1,4 @@
+# v2
 # Experimental pydantic model generated from Generator/ClassesRef/SciDataTool/Data1D.csv
 """Generated experimental pydantic model; do not edit by hand."""
 

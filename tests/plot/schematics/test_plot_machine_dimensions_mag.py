@@ -1,3 +1,4 @@
+# v2
 import pytest
 from pyleecan.Classes_pydantic.machine.machine_ud import MachineUD
 from pyleecan.Classes_pydantic.slot.slot_m11 import SlotM11

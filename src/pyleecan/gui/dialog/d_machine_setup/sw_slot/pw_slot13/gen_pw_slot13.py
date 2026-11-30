@@ -1,3 +1,4 @@
+# v2
 """File generated according to PWSlot13/gen_list.json and the class
 information (ClassInfo): limits and help of the widgets.
 WARNING! All changes made in this file will be lost!

@@ -1,3 +1,4 @@
+# v2
 import pytest
 from pyleecan.Classes_pydantic.slot.slot_circ import SlotCirc
 from pyleecan.Classes_pydantic.slot.slot_m10 import SlotM10

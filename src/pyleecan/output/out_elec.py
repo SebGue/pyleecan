@@ -1,3 +1,4 @@
+# v2
 # Experimental pydantic model generated from Generator/ClassesRef/Output/OutElec.csv
 """Generated experimental pydantic model; do not edit by hand."""
 

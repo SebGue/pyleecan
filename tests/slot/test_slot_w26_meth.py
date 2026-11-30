@@ -1,3 +1,4 @@
+# v2
 # -*- coding: utf-8 -*-
 import pytest
 from pyleecan.Classes_pydantic.slot.slot_w26 import SlotW26

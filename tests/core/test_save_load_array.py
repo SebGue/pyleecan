@@ -1,3 +1,4 @@
+# v2
 # -*- coding: utf-8 -*-
 from os import remove
 from os.path import isfile, join

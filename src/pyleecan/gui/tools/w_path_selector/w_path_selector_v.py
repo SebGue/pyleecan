@@ -1,3 +1,4 @@
+# v2
 from pyleecan.GUI_pydantic.Tools.WPathSelector.Ui_WPathSelector import Ui_WPathSelector
 from PySide6.QtWidgets import (
     QPushButton,

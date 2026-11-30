@@ -1,3 +1,4 @@
+# v2
 # https://gis.stackexchange.com/questions/350148/qcombobox-multiple-selection-pyqt5
 
 from PySide6.QtWidgets import QComboBox, QStyledItemDelegate, QApplication

@@ -1,3 +1,4 @@
+# v2
 from PySide6.QtCore import QSize, Qt, QAbstractTableModel, Signal
 from PySide6.QtGui import QBrush, QColor, QFont
 

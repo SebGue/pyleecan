@@ -1,3 +1,4 @@
+# v2
 # Multisimulation objects
 from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
 from pyleecan.Classes_pydantic.simulation.var_param_sweep import VarParamSweep

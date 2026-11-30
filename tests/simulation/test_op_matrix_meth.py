@@ -1,3 +1,4 @@
+# v2
 import pytest
 from numpy import array, mean, ones, pi
 from numpy.testing import assert_array_almost_equal

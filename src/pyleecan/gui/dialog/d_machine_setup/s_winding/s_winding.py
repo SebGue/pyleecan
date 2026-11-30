@@ -1,3 +1,4 @@
+# v2
 from os.path import isdir, join
 
 from PySide6.QtCore import Qt, Signal

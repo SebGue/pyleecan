@@ -1,3 +1,4 @@
+# v2
 from numpy import inf, pi  # import pi for eval  # noqa: F401
 
 from pyleecan.classes_common.errors import AxisError

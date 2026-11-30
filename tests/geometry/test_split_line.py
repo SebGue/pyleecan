@@ -1,3 +1,4 @@
+# v2
 from pyleecan.Classes_pydantic.geometry.segment import Segment
 from pyleecan.Classes_pydantic.geometry.surf_line import SurfLine
 import pytest

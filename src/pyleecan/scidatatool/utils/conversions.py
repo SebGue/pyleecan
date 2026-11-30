@@ -1,3 +1,4 @@
+# v2
 """Functions merged from SciDataTool.conversions, Structural.conversions (PLAN.md Step 8)."""
 
 from __future__ import annotations

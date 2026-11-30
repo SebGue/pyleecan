@@ -1,3 +1,4 @@
+# v2
 import pytest
 from pyleecan.Classes_pydantic.machine.cond_type11 import CondType11
 from pyleecan.Classes_pydantic.machine.cond_type12 import CondType12

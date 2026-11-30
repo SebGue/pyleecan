@@ -1,3 +1,4 @@
+# v2
 from pyleecan.Classes_pydantic._class_info import ClassInfo
 from pyleecan.GUI_pydantic.Tools.WTreeEdit.TreeEditModelItems import ObjectItem, UnknownItem
 

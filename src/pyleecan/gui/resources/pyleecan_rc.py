@@ -1,3 +1,4 @@
+# v2
 """Qt resources of the GUI (shared with the legacy GUI).
 
 The compiled resources of the legacy GUI are loaded from their file, without

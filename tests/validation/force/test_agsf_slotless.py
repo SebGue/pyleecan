@@ -1,3 +1,4 @@
+# v2
 from pyleecan.Classes_pydantic.simulation.op_dq import OPdq
 from pyleecan.Functions_pydantic.load import load
 from pyleecan.definitions import DATA_DIR

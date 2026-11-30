@@ -1,3 +1,4 @@
+# v2
 import matplotlib.pyplot as plt
 from os.path import join
 from pyleecan.Functions_pydantic.Plot import dict_2D

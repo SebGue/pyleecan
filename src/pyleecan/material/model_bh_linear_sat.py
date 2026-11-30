@@ -1,3 +1,4 @@
+# v2
 # Experimental pydantic model generated from Generator/ClassesRef/Material/ModelBH_linear_sat.csv
 """Generated experimental pydantic model; do not edit by hand."""
 

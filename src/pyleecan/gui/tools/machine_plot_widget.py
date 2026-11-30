@@ -1,3 +1,4 @@
+# v2
 from PySide6 import QtWidgets, QtGui, QtCore
 from matplotlib.backends.backend_qtagg import FigureCanvas
 from matplotlib.pyplot import subplots

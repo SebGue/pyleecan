@@ -1,3 +1,4 @@
+# v2
 """Interface of pyleecan with FEMM (gmsh_pyleecan), written by the functions
 generator from the modules of Functions/GMSH (PLAN.md Step 8).
 """

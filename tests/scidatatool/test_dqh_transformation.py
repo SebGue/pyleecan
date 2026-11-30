@@ -1,3 +1,4 @@
+# v2
 import pytest
 from numpy import array, cos, linspace, mean, pi, sin, sqrt, zeros
 from numpy.testing import assert_array_almost_equal
