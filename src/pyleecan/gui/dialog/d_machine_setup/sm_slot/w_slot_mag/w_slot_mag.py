@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
@@ -33,6 +37,10 @@ SLOT_NAME = [wid.slot_name for wid in WIDGET_LIST]
 
 class WSlotMag(Ui_WSlotMag, QWidget):
     """Widget to Setup a slot"""
+
+    if TYPE_CHECKING:
+        # Page of the slot (of WIDGET_LIST), for the type checkers
+        w_slot: Any
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()

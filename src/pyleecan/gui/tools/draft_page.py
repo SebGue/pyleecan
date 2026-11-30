@@ -29,16 +29,16 @@ class DraftPage(QWidget):
     saveNeeded = Signal()
     # The machine has a new object
     draftApplied = Signal()
-    fields = ()
+    fields: tuple = ()
     """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
-    unit_combos = {}
+    unit_combos: dict = {}
     """Units of the fields having a combobox to choose it (widget c_X_unit); the field
     X_is_rad is set as well, if the class has it"""
     image_widget = "img_slot"
-    direct_fields = ()
+    direct_fields: tuple = ()
     """Fields set in the object of the machine, which the draft follows: the materials
     (the library dialog replaces them in the machine)"""
-    mat_widgets = ()
+    mat_widgets: tuple = ()
     """Widgets of these materials"""
     image = None
     """Schematics (None: the one of the .ui file)"""

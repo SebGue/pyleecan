@@ -1,5 +1,9 @@
 """Base of the pages to set a slot with a magnet, or a notch, on a draft."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage
 
 
@@ -8,6 +12,10 @@ class MagPage(SlotPage):
 
     The magnet is not a draft: its widgets only have valid values.
     """
+
+    if TYPE_CHECKING:
+        # Widgets of the .ui files, for the type checkers
+        w_mag: Any
 
     notch_name = None
     """Name for the combobox of the notches (None: not a notch)"""
@@ -37,6 +45,11 @@ class MagPage(SlotPage):
 class KeyPage(MagPage):
     """Page to set a slot with a magnet, or a notch which can have a key of the size of the
     magnet (W1, H1)"""
+
+    if TYPE_CHECKING:
+        # Widgets of the .ui files, for the type checkers
+        g_key: Any
+        w_key_mat: Any
 
     key_image = None
     """Schematics of the notch with a key, without _int_rotor or _ext_stator"""

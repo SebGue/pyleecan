@@ -1,3 +1,5 @@
+from typing import cast
+
 from logging import getLogger
 
 from numpy import pi
@@ -129,6 +131,10 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
         self.obj.hole.append(self.new_hole(self.obj.hole[0].Zh))
         self.add_tab(len(self.obj.hole) - 1)
 
+    def get_tab(self, index) -> WHoleMag:
+        """Tab of a hole"""
+        return cast(WHoleMag, self.tab_hole.widget(index))
+
     def add_tab(self, index):
         """Add the tab of a hole"""
         tab = WHoleMag(
@@ -142,7 +148,7 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
         problem = None
         count = self.tab_hole.count()
         for ii in range(count):  # All of them: to show their errors
-            error = self.tab_hole.widget(ii).problem()
+            error = self.get_tab(ii).problem()
             if error is not None and problem is None:
                 problem = f"Hole Set {ii + 1}: {error}" if count > 1 else error
         return problem
@@ -150,7 +156,7 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
     def apply_draft(self):
         """Put the holes being edited in the lamination, even if they are not finished"""
         for ii in range(self.tab_hole.count()):
-            self.tab_hole.widget(ii).apply_draft()
+            self.get_tab(ii).apply_draft()
 
     def s_remove(self, index):
         """Signal to remove the last hole

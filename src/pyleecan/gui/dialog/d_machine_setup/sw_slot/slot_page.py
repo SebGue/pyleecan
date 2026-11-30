@@ -1,5 +1,9 @@
 """Base of the pages to set a slot, on a draft."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from math import isfinite
 
 from pyleecan._core.errors import SlotCheckError
@@ -13,6 +17,12 @@ H1_UNITS = ("m", "rad", "deg")
 
 class SlotPage(DraftPage):
     """Page to set a slot"""
+
+    if TYPE_CHECKING:
+        # Widgets of the .ui files, for the type checkers
+        w_out: Any
+        g_wedge: Any
+        w_wedge_mat: Any
 
     # Information for Slot combobox, of each page
     slot_name = None
@@ -41,12 +51,12 @@ class SlotPage(DraftPage):
         machine : Machine
             Machine of the lamination, whose materials can be edited
         """
-        self.edited_lamination = lamination
+        self.edited_lamination: Any = lamination  # Possibly not finished
         self.material_dict = material_dict
-        self.notch_obj = notch_obj
+        self.notch_obj: Any = notch_obj
         self.is_notch = notch_obj is not None  # Read by w_out
         self.machine = machine
-        self.start(lamination.slot)
+        self.start(self.edited_lamination.slot)
 
     def init_page(self):
         if self.wedge_image is not None:
@@ -180,6 +190,13 @@ def empty_slot(page, Zs=None):
 class ToothPage(SlotPage):
     """Page of a slot whose widths W1 and W2 can come from a constant tooth width W3"""
 
+    if TYPE_CHECKING:
+        # Widgets of the .ui files, for the type checkers
+        is_cst_tooth: Any
+        lf_W1: Any
+        lf_W2: Any
+        lf_W3: Any
+
     cst_tooth_image = None
     cst_tooth_wedge_image = None
 
@@ -246,8 +263,8 @@ class ToothPage(SlotPage):
         return self.cst_tooth_image
 
     @classmethod
-    def needed_fields(cls, slot):
-        unused = ("W1", "W2") if slot.is_cstt_tooth else ("W3",)
+    def needed_fields(cls, obj):
+        unused = ("W1", "W2") if obj.is_cstt_tooth else ("W3",)
         return tuple(name for name in cls.all_fields() if name not in unused)
 
     @classmethod
@@ -259,6 +276,10 @@ class ToothPage(SlotPage):
 
 class WedgeTypePage(SlotPage):
     """Page of a slot with two types of wedge"""
+
+    if TYPE_CHECKING:
+        # Widgets of the .ui files, for the type checkers
+        c_wedge_type: Any
 
     wedge_type_image = None
     """Schematics with the wedge of type 1"""

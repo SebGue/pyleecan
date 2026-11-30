@@ -16,52 +16,52 @@ class WCondOut(QGroupBox):
         self.setTitle(self.tr("Output"))
         self.setMinimumSize(QSize(200, 0))
         self.setObjectName("g_output")
-        self.layout = QVBoxLayout(self)
-        self.layout.setObjectName("layout")
+        self.main_layout = QVBoxLayout(self)
+        self.main_layout.setObjectName("layout")
         # The widget is composed of several QLabel in a vertical layout
         self.out_Sslot = QLabel(self)
         self.out_Sslot.setObjectName("out_Sslot")
         self.out_Sslot.setToolTip("Slot surface")
-        self.layout.addWidget(self.out_Sslot)
+        self.main_layout.addWidget(self.out_Sslot)
 
         self.out_Saslot = QLabel(self)
         self.out_Saslot.setObjectName("out_Saslot")
         self.out_Saslot.setToolTip("Slot active surface")
-        self.layout.addWidget(self.out_Saslot)
+        self.main_layout.addWidget(self.out_Saslot)
 
         self.out_Sact = QLabel(self)
         self.out_Sact.setObjectName("out_Sact")
         self.out_Sact.setToolTip("Conductor active surface")
-        self.layout.addWidget(self.out_Sact)
+        self.main_layout.addWidget(self.out_Sact)
 
         self.out_Ncps = QLabel(self)
         self.out_Ncps.setObjectName("out_Ncps")
         self.out_Ncps.setToolTip("Number of conductors per slot")
-        self.layout.addWidget(self.out_Ncps)
+        self.main_layout.addWidget(self.out_Ncps)
 
         self.out_K = QLabel(self)
         self.out_K.setObjectName("out_K")
         self.out_K.setToolTip("Conductor active surface over total slot active surface")
-        self.layout.addWidget(self.out_K)
+        self.main_layout.addWidget(self.out_K)
 
         self.out_MLT = QLabel(self)
         self.out_MLT.setObjectName("out_MLT")
-        self.layout.addWidget(self.out_MLT)
+        self.main_layout.addWidget(self.out_MLT)
         self.out_MLT.setToolTip("Mean Length Turn")
 
         self.out_Mwind = QLabel(self)
         self.out_Mwind.setObjectName("out_Mwind")
-        self.layout.addWidget(self.out_Mwind)
+        self.main_layout.addWidget(self.out_Mwind)
         self.out_Mwind.setToolTip("Total winding mass [kg]")
 
         self.out_Rwind = QLabel(self)
         self.out_Rwind.setObjectName("out_Rwind")
-        self.layout.addWidget(self.out_Rwind)
+        self.main_layout.addWidget(self.out_Rwind)
         self.out_Rwind.setToolTip("Phase winding resistance at 20°C")
 
         self.out_RwindLL = QLabel(self)
         self.out_RwindLL.setObjectName("out_RwindLL")
-        self.layout.addWidget(self.out_RwindLL)
+        self.main_layout.addWidget(self.out_RwindLL)
         self.out_RwindLL.setToolTip("Line-to-line winding resistance at 20°C")
 
     def comp_output(self):

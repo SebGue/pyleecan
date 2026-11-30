@@ -15,16 +15,16 @@ class WBoreOut(QGroupBox):
         self.setTitle(self.tr("Output"))
         self.setMinimumSize(QSize(200, 0))
         self.setObjectName("g_output")
-        self.layout = QVBoxLayout(self)
-        self.layout.setObjectName("layout")
+        self.main_layout = QVBoxLayout(self)
+        self.main_layout.setObjectName("layout")
         # The widget is composed of several QLabel in a vertical layout
         self.out_Rmin = QLabel(self)
         self.out_Rmin.setObjectName("out_Rmin")
-        self.layout.addWidget(self.out_Rmin)
+        self.main_layout.addWidget(self.out_Rmin)
 
         self.out_surface = QLabel(self)
         self.out_surface.setObjectName("out_surface")
-        self.layout.addWidget(self.out_surface)
+        self.main_layout.addWidget(self.out_surface)
 
     def comp_output(self):
         """Update the Output with the computed values

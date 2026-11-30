@@ -1,3 +1,5 @@
+from typing import Any
+
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QGroupBox, QLabel, QVBoxLayout, QWidget
 
@@ -15,34 +17,34 @@ class WWSlotOut(QGroupBox):
         self.setTitle(self.tr("Output"))
         self.setMinimumSize(QSize(200, 0))
         self.setObjectName("g_output")
-        self.layout = QVBoxLayout(self)
-        self.layout.setObjectName("layout")
+        self.main_layout = QVBoxLayout(self)
+        self.main_layout.setObjectName("layout")
         # The widget is composed of several QLabel in a vertical layout
         self.out_Wlam = QLabel(self)
         self.out_Wlam.setObjectName("out_Wlam")
-        self.layout.addWidget(self.out_Wlam)
+        self.main_layout.addWidget(self.out_Wlam)
 
         self.out_slot_height = QLabel(self)
         self.out_slot_height.setObjectName("out_slot_height")
-        self.layout.addWidget(self.out_slot_height)
+        self.main_layout.addWidget(self.out_slot_height)
 
         self.out_yoke_height = QLabel(self)
         self.out_yoke_height.setObjectName("out_yoke_height")
-        self.layout.addWidget(self.out_yoke_height)
+        self.main_layout.addWidget(self.out_yoke_height)
 
         self.out_wind_surface = QLabel(self)
         self.out_wind_surface.setObjectName("out_wind_surface")
-        self.layout.addWidget(self.out_wind_surface)
+        self.main_layout.addWidget(self.out_wind_surface)
 
         self.out_tot_surface = QLabel(self)
         self.out_tot_surface.setObjectName("out_tot_surface")
-        self.layout.addWidget(self.out_tot_surface)
+        self.main_layout.addWidget(self.out_tot_surface)
 
         self.out_op_angle = QLabel(self)
         self.out_op_angle.setObjectName("out_op_angle")
-        self.layout.addWidget(self.out_op_angle)
+        self.main_layout.addWidget(self.out_op_angle)
 
-        # self.layout.addWidget(self)
+        # self.main_layout.addWidget(self)
 
     def comp_output(self):
         """Update the Output with the computed values
@@ -53,10 +55,10 @@ class WWSlotOut(QGroupBox):
             A WWSlotOut object
         """
 
-        obj = self
-        while not hasattr(obj.parent(), "lamination") or obj.parent() is None:
-            obj = obj.parent()
-        parent = obj.parent()
+        # Page of the slot: the first parent with a lamination
+        parent: Any = self.parent()
+        while not hasattr(parent, "lamination"):
+            parent = parent.parent()
         lam = parent.lamination
         if hasattr(parent, "is_notch"):
             is_notch = parent.is_notch

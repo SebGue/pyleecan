@@ -15,22 +15,22 @@ class WBarOut(QGroupBox):
         self.setTitle(self.tr("Output"))
         self.setMinimumSize(QSize(200, 0))
         self.setObjectName("g_output")
-        self.layout = QVBoxLayout(self)
-        self.layout.setObjectName("layout")
+        self.main_layout = QVBoxLayout(self)
+        self.main_layout.setObjectName("layout")
 
         # The widget is composed of 3 QLabel in a vertical layout
         self.out_Sbar = QLabel(self)
         self.out_Sbar.setObjectName("out_Sbar")
-        self.layout.addWidget(self.out_Sbar)
+        self.main_layout.addWidget(self.out_Sbar)
 
         self.out_Sslot = QLabel(self)
         self.out_Sslot.setObjectName("out_Sslot")
-        self.layout.addWidget(self.out_Sslot)
+        self.main_layout.addWidget(self.out_Sslot)
 
         self.out_ratio = QLabel(self)
         self.out_ratio.setMinimumSize(QSize(140, 0))
         self.out_ratio.setObjectName("out_ratio")
-        self.layout.addWidget(self.out_ratio)
+        self.main_layout.addWidget(self.out_ratio)
 
     def comp_output(self):
         """Update the Output text with the computed values

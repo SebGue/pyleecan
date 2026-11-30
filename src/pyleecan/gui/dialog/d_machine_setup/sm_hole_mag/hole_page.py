@@ -1,5 +1,9 @@
 """Base of the pages to set a hole, on a draft."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from functools import partial
 from math import isfinite
 
@@ -36,6 +40,10 @@ class HolePage(DraftPage):
     The magnets are not drafts: their widgets only have valid values.
     """
 
+    if TYPE_CHECKING:
+        # Widgets of the .ui files, for the type checkers
+        g_output: Any
+
     # Information for WHoleMag
     hole_name = None
     hole_type = None
@@ -63,7 +71,7 @@ class HolePage(DraftPage):
             Machine of the lamination, whose materials can be edited
         """
         self.edited_hole = hole
-        self.lam = lam
+        self.lam: Any = lam  # Possibly not finished
         self.material_dict = material_dict
         self.machine = machine
         self.start(hole)

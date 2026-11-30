@@ -1,8 +1,11 @@
+from typing import Any
+
 from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QDialog, QMessageBox, QWidget
 
+from pyleecan._core.check import needed
 from pyleecan.slot.slot_ud import SlotUD
 from pyleecan.slot.slot_ud2 import SlotUD2
 from pyleecan.gui.tools.log_error import log_error
@@ -45,8 +48,8 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
         self.setupUi(self)
 
         # Set properties
-        self.lamination = lamination
-        self.slot = lamination.slot
+        self.lamination: Any = lamination  # Possibly not finished
+        self.slot: Any = self.lamination.slot
         self.u = gui_option.unit
         self.material_dict = material_dict
         self.dxf_gui = None  # Link to the popup
@@ -56,7 +59,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
 
         # Setup Path selector for Json files
         self.w_path_json.obj = None
-        self.w_path_json.param_name = None
+        self.w_path_json.param_name = ""
         self.w_path_json.verbose_name = "Load from json"
         self.w_path_json.extension = "JSON file (*.json)"
         self.w_path_json.update_widget()
@@ -68,11 +71,11 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
         else:
             self.g_wedge.setChecked(self.slot.wedge_mat is not None)
             self.w_wedge_mat.setText("Wedge Material")
-            if lamination.mat_type is not None and lamination.mat_type.name not in [
+            if self.lamination.mat_type is not None and self.lamination.mat_type.name not in [
                 "",
                 None,
             ]:
-                self.w_wedge_mat.def_mat = lamination.mat_type.name
+                self.w_wedge_mat.def_mat = self.lamination.mat_type.name
             else:
                 self.w_wedge_mat.def_mat = "M400-50A"
             self.set_wedge()
@@ -179,7 +182,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
     def set_dxf_path(self):
         """Update the slot according to the file defined by DXF_Slot"""
         # Get the saving path from DXF_Slot
-        self.w_path_json.set_path_txt(self.dxf_gui.save_path)
+        self.w_path_json.set_path_txt(needed(self.dxf_gui, "dxf_gui").save_path)
         # Update slot and GUI
         self.load_slot()
         self.dxf_gui = None

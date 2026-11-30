@@ -2962,6 +2962,8 @@ do not block the other Phase 2 increments.
   - [x] (2026-11-30) GUI, second part: `gui/dxf` (50), `gui/dialog/d_mat_lib` (32). Regression of the
         migration: a hole with magnets read from a DXF was an error (material emptied by an
         assignment: `set_empty`).
+  - [x] (2026-11-30) GUI, third part: slots, magnets and holes (`sw_slot`, `sm_slot`, `sm_hole_mag`: 113).
+        Widgets of the `.ui` files declared in the base pages (`TYPE_CHECKING`).
   - [ ] The rest (the GUI: `gui/dialog/d_machine_setup`).
 - [ ] Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded

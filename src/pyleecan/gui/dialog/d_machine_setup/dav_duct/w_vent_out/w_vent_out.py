@@ -18,34 +18,34 @@ class WVentOut(QGroupBox):
         self.setTitle(self.tr("Output"))
         self.setMinimumSize(QSize(200, 0))
         self.setObjectName("g_output")
-        self.layout = QVBoxLayout(self)
-        self.layout.setObjectName("layout")
+        self.main_layout = QVBoxLayout(self)
+        self.main_layout.setObjectName("layout")
 
         # The widget is composed of several QLabel in a vertical layout
         self.out_Rint = QLabel(self)
         self.out_Rint.setObjectName("out_Rint")
-        self.layout.addWidget(self.out_Rint)
+        self.main_layout.addWidget(self.out_Rint)
 
         self.out_Rext = QLabel(self)
         self.out_Rext.setObjectName("out_Rext")
-        self.layout.addWidget(self.out_Rext)
+        self.main_layout.addWidget(self.out_Rext)
 
         self.out_lam_surface = QLabel(self)
         self.out_lam_surface.setObjectName("out_lam_surface")
-        self.layout.addWidget(self.out_lam_surface)
+        self.main_layout.addWidget(self.out_lam_surface)
 
         self.out_lam_vent_surface = QLabel(self)
         self.out_lam_vent_surface.setObjectName("out_lam_vent_surface")
-        self.layout.addWidget(self.out_lam_vent_surface)
+        self.main_layout.addWidget(self.out_lam_vent_surface)
 
         self.out_vent_surf = QLabel(self)
         self.out_vent_surf.setObjectName("out_vent_surf")
-        self.layout.addWidget(self.out_vent_surf)
+        self.main_layout.addWidget(self.out_vent_surf)
 
         self.out_sp = QLabel(self)
         self.out_sp.setObjectName("out_sp")
-        self.layout.addWidget(self.out_sp)
-        # self.layout.addWidget(self)
+        self.main_layout.addWidget(self.out_sp)
+        # self.main_layout.addWidget(self)
 
     def comp_output(self):
         """Update the Output group according to the current value

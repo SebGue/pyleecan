@@ -1,3 +1,5 @@
+from typing import cast
+
 from logging import getLogger
 
 from numpy import pi
@@ -171,8 +173,8 @@ class SMSlot(Ui_SMSlot, QWidget):
         """
         if not isinstance(self.obj, LamSlotMagNS) or self.tab_slot.count() < 2:
             return
-        self.obj.slot = self.tab_slot.widget(0).lam.slot  # north pole
-        self.obj.slot_south = self.tab_slot.widget(1).lam.slot
+        self.obj.slot = cast(WSlotMag, self.tab_slot.widget(0)).lam.slot  # north pole
+        self.obj.slot_south = cast(WSlotMag, self.tab_slot.widget(1)).lam.slot
 
     def set_lam_type(self):
         "Update the type of lamination according to the combobox to allow/disallow uneven pole pairs"

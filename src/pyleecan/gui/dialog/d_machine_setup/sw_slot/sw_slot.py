@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from logging import getLogger
 
 import matplotlib.pyplot as plt
@@ -65,6 +69,10 @@ SLOT_NAME = [wid.slot_name for wid in WIDGET_LIST]
 class SWSlot(Ui_SWSlot, QWidget):
     """Step to set the slot with winding"""
 
+    if TYPE_CHECKING:
+        # Page of the slot (of WIDGET_LIST), for the type checkers
+        w_slot: Any
+
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
     # Information for DMachineSetup nav
@@ -104,7 +112,7 @@ class SWSlot(Ui_SWSlot, QWidget):
         for slot in SLOT_NAME:
             self.c_slot_type.addItem(slot)
         # Avoid erase all the parameters when navigating though the slots
-        self.previous_slot = dict()
+        self.previous_slot: dict[Any, Any] = dict()
         for slot_type in INIT_INDEX:
             self.previous_slot[slot_type] = None
 

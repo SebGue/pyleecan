@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
@@ -42,6 +46,10 @@ WIDGET_LIST = [
 class WHoleMag(Ui_WHoleMag, QWidget):
     """Widget to Setup a single Hole in a list"""
 
+    if TYPE_CHECKING:
+        # Page of the hole (of WIDGET_LIST), for the type checkers
+        w_hole: Any
+
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
 
@@ -70,7 +78,7 @@ class WHoleMag(Ui_WHoleMag, QWidget):
         self.obj = parent.obj
         self.index = index
         self.is_mag = is_mag
-        self.parent = parent
+        self.machine = parent.machine
         self.material_dict = material_dict
 
         # Adapt the GUI to the current machine: no magnet in PHoleM54
@@ -148,7 +156,7 @@ class WHoleMag(Ui_WHoleMag, QWidget):
             hole=self.obj.hole[self.index],
             material_dict=self.material_dict,
             lam=self.obj,
-            machine=self.parent.machine,
+            machine=self.machine,
         )
         self.w_hole.saveNeeded.connect(self.emit_save)
         # Refresh the GUI
