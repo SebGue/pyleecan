@@ -90,3 +90,24 @@
                 elif not is_smallestperiod and not is_antiperiod:
                     values = rebuild_symmetries_fct(values, axis.index, axis_symmetries)
         return values
+    from numpy import array, squeeze
+
+    from ....Classes._check import check_dimensions, check_var
+
+
+    def _set_values(self, value):
+        """setter of values"""
+        if type(value) is int and value == -1:
+            value = array([])
+        elif type(value) is list:
+            try:
+                value = array(value)
+            except:
+                pass
+        check_var("values", value, "ndarray")
+
+        # Check dimensions
+        if value is not None:
+            value = squeeze(value)
+        value = check_dimensions(value, self.axes)
+        self._values = value
