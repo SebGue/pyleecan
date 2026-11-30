@@ -205,6 +205,7 @@ class TestSSimu(object):
         assert not self.widget.is_mesh_sol.isChecked()
         assert self.widget.simu.mag.is_get_meshsolution == False
 
+    @pytest.mark.femm
     def test_simu(self):
         """Check the simu"""
         self.widget.si_Nt_tot.clear()  # Clear the field before writing

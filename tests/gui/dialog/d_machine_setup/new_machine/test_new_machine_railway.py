@@ -65,6 +65,7 @@ class TestNewMachineRailway(object):
             material_dict=material_dict, machine_path=join(DATA_DIR, "machine")
         )
 
+    @pytest.mark.femm
     def test_Railway(self):
         """Create a new machine"""
         # Load data for readibility

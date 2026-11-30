@@ -5,12 +5,17 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
       - run: uvx ruff check
       - run: uvx ruff format --check src/pyleecan --exclude src/pyleecan/gui,src/pyleecan/_vendor
 
@@ -21,16 +26,30 @@ jobs:
         os: [windows-latest, ubuntu-latest]
         python: ["3.11", "3.14"]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      MPLBACKEND: Agg
+      QT_QPA_PLATFORM: offscreen
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
       - name: Libraries of Qt
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y libegl1 libgl1 libglu1-mesa libxkbcommon0 libdbus-1-3 libxcb-cursor0 libxft2 libxcursor1 libxinerama1
       - run: uv sync --locked --all-extras --python ${{ matrix.python }}
-      - run: uv run --no-sync pytest -q -m "not slow and not very_slow and not femm and not elmer"
-        env:
-          MPLBACKEND: Agg
-          QT_QPA_PLATFORM: offscreen
+      - name: Tests
+        run: |
+          set -o pipefail
+          uv run --no-sync pytest -m "not slow and not very_slow and not femm and not elmer" --timeout=120 --tb=line -rfE -q | tee tests.log
+      - name: Failures in the summary of the run
+        if: failure()
+        run: |
+          text=$(grep -aE "^(FAILED|ERROR) |^E   |passed|failed|Error|Fatal" tests.log | cut -c1-260 | tail -n 120)
+          echo "$text" >> "$GITHUB_STEP_SUMMARY"
+          text="${text//'%'/'%25'}"; text="${text//$'\r'/}"; text="${text//$'\n'/'%0A'}"
+          echo "::error title=Failed tests::$text"

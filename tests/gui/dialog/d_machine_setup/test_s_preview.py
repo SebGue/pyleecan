@@ -80,6 +80,7 @@ class TestSPreview(object):
         cls.app.quit()
 
     @pytest.mark.parametrize("test_dict", load_preview_test)
+    @pytest.mark.femm
     def test_load(self, test_dict):
         """Check that you can load a machine"""
         assert isfile(test_dict["file_path"])

@@ -73,3 +73,16 @@ def same_random_values():
 
     random.seed(0)
     np.random.seed(0)
+
+
+@pytest.fixture(autouse=True)
+def femm_marked(request, monkeypatch):
+    """A test which is not marked "femm" does not start FEMM."""
+    if request.node.get_closest_marker("femm"):
+        return
+    from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
+
+    def openfemm(self, *args, **kwargs):
+        pytest.fail("FEMM is started: the test needs the marker femm")
+
+    monkeypatch.setattr(_FEMMHandler, "openfemm", openfemm)

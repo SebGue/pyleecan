@@ -86,6 +86,7 @@ dev = [
     "pytest>=8.4",
     "pytest-cov>=6",
     "pytest-qt>=3.3.0",
+    "pytest-timeout>=2.3",
     "ruff>=0.17.1",
     "ty>=0.0.88",
 ]
@@ -101,6 +102,7 @@ notebook = [
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config"]
+timeout = 3600  # A test waiting for a window
 markers = [
     "slow: more than 5 seconds",
     "very_slow: more than 1 minute",
