@@ -1,13 +1,13 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
 
-def remove_magnet(self):
-    """Remove the magnet (set to None) of the Hole
+    def remove_magnet(self):
+        """Remove the magnet (set to None) of the Hole
 
-    Parameters
-    ----------
-    self : HoleM62
-        a HoleM62 object
-    """
+        Parameters
+        ----------
+        self : HoleM62
+            a HoleM62 object
+        """
 
-    self.magnet_0 = None
+        self.magnet_0 = None

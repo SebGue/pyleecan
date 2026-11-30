@@ -1,34 +1,34 @@
-# -*- coding: utf-8 -*-
-from typing import Optional
+    # -*- coding: utf-8 -*-
+    from typing import Optional
 
-from ....Classes.Solution import Solution
+    from ....Classes.Solution import Solution
 
 
-def get_solution(self, label: Optional[str] = None) -> Solution:
-    """Return the solution corresponding to label or the first solution by default.
+    def get_solution(self, label: Optional[str] = None) -> Solution:
+        """Return the solution corresponding to label or the first solution by default.
 
-    Parameters
-    ----------
-    self : MeshSolution
-        an MeshSolution object
-    label : str
-        solution label
+        Parameters
+        ----------
+        self : MeshSolution
+            an MeshSolution object
+        label : str
+            solution label
 
-    Returns
-    -------
-    solution: Solution
-        a Solution object
+        Returns
+        -------
+        solution: Solution
+            a Solution object
 
-    """
+        """
 
-    # Return first solution
-    if label is None:
-        return next(iter(self.values()))
+        # Return first solution
+        if label is None:
+            return next(iter(self.values()))
 
-    # Search for the desired solution
-    try:
-        return self[label]
-    except KeyError:
-        raise KeyError(
-            f'Wrong solution label "{label}", please use one of the following values: {list(self.keys())}.'
-        )
+        # Search for the desired solution
+        try:
+            return self[label]
+        except KeyError:
+            raise KeyError(
+                f'Wrong solution label "{label}", please use one of the following values: {list(self.keys())}.'
+            )
