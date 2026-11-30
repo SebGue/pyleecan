@@ -1,33 +1,33 @@
-from ....Methods.Geometry.Segment import PointTranslateSegmentError
+    from ....Methods.Geometry.Segment import PointTranslateSegmentError
 
 
-def translate(self, Zt):
-    """Translate the Segment object
+    def translate(self, Zt):
+        """Translate the Segment object
 
-    Parameters
-    ----------
-    self : Segment
-        An Segment object
+        Parameters
+        ----------
+        self : Segment
+            An Segment object
 
-    Zt : complex
-        Complex value for translation
+        Zt : complex
+            Complex value for translation
 
-    Returns
-    -------
-    None
-    """
-    if (
-        not isinstance(Zt, complex)
-        and not isinstance(Zt, int)
-        and not isinstance(Zt, float)
-    ):
-        raise PointTranslateSegmentError(
-            "The point must be a complex number or int or float"
-        )
+        Returns
+        -------
+        None
+        """
+        if (
+            not isinstance(Zt, complex)
+            and not isinstance(Zt, int)
+            and not isinstance(Zt, float)
+        ):
+            raise PointTranslateSegmentError(
+                "The point must be a complex number or int or float"
+            )
 
-    # check if the Segment is correct
-    self.check()
+        # check if the Segment is correct
+        self.check()
 
-    # Modification from the translation of Segment
-    self.begin = self.begin + Zt
-    self.end = self.end + Zt
+        # Modification from the translation of Segment
+        self.begin = self.begin + Zt
+        self.end = self.end + Zt
