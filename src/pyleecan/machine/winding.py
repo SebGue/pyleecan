@@ -143,6 +143,12 @@ class Winding(PyleecanModel):
     is_wye: bool = True
     """True if the alimentation is wye (else delta)"""
 
+    def needed_conductor(self) -> Conductor:
+        """Conductor of the winding, which must have one"""
+        if self.conductor is None:
+            raise ValueError(f"{type(self).__name__} needs a conductor")
+        return self.conductor
+
     # Inlined from Methods.Machine.Winding.clean
     def clean(self) -> None:
         """Clean the internal properties (wind_mat and periodicity)

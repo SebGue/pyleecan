@@ -57,7 +57,7 @@ class MachineSIPMSM(MachineSync):
             The airgap is too small for the magnet
         """
 
-        super(type(self), self).check()
+        super().check()
 
         if not isinstance(self.rotor, LamSlotM):
             raise M2C_WrongRotor("The Rotor of a Machine_Type_2 must be a LamSlotM")

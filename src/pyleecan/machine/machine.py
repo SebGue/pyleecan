@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import matplotlib.animation as animation
 import matplotlib.pyplot as plt
@@ -103,12 +103,14 @@ class Machine(PyleecanModel):
         @property
         def stator(self) -> Lamination: ...
         @stator.setter
-        def stator(self, value: Lamination) -> None: ...
+        def stator(self, value: Any) -> None: ...
 
         @property
         def rotor(self) -> Lamination: ...
         @rotor.setter
-        def rotor(self, value: Lamination) -> None: ...
+        def rotor(self, value: Any) -> None: ...
+
+        def get_machine_type(self) -> str: ...
 
     # Inlined from Methods.Machine.Machine.build_geometry
     def build_geometry(

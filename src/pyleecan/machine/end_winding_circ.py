@@ -76,7 +76,7 @@ class EndWindingCirc(EndWinding):
         Re = np.pi / Zs * Rmid * coil_pitch
 
         # Eq(5.49) p.234
-        Scond = winding.conductor.comp_surface()
+        Scond = winding.needed_conductor().comp_surface()
         R = 0.4394 * np.sqrt(Scond)
 
         # Eq (5.48) p 233

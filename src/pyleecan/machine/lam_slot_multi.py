@@ -59,7 +59,7 @@ class LamSlotMulti(Lamination):
         None
         """
 
-        super(type(self), self).check()
+        super().check()
 
         # Check all the slots
         for slot in self.slot_list:

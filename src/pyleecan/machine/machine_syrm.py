@@ -51,7 +51,7 @@ class MachineSyRM(MachineSync):
 
         """
 
-        super(type(self), self).check()
+        super().check()
 
         if not isinstance(self.rotor, LamHole):
             raise MSy_WrongRotor("The Rotor of a MachineSyRM must be a LamHole")
@@ -78,13 +78,13 @@ class MachineSyRM(MachineSync):
         """
 
         type_str = "SyRM "
-        if self.stator.slot.Zs is not None:
-            type_str += str(self.stator.slot.Zs) + "s / "
+        if self.stator.needed_slot().Zs is not None:
+            type_str += str(self.stator.needed_slot().Zs) + "s / "
         else:
             type_str += "?s / "
 
-        if self.stator.winding.p is not None:
-            type_str += str(self.stator.winding.p) + "p"
+        if self.stator.needed_winding().p is not None:
+            type_str += str(self.stator.needed_winding().p) + "p"
         else:
             type_str += "?p"
 

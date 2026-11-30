@@ -138,7 +138,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         LamSquirrelCage.check(self)
 
         # Check p
-        p = self.winding.p
+        p = self.needed_winding().p
         assert len(self.hole) > 1
         for hole in self.hole:
             assert hole.Zh / 2 == p
@@ -221,7 +221,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
         """
 
-        p = self.winding.p
+        p = self.needed_winding().p
 
         for hole in self.hole:
             assert hole.Zh / 2 == p
@@ -285,7 +285,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         (fig, ax, patch_leg, label_leg) = init_fig(fig=fig, ax=ax, shape="rectangle")
 
         # Plot the lamination (LamSquirrelCage)
-        super(type(self), self).plot(
+        super().plot(
             fig=fig,
             is_lam_only=is_lam_only,
             sym=sym,

@@ -33,6 +33,12 @@ class LamSlot(Lamination):
     slot: Slot | None = Field(default_factory=lambda: Slot())
     """lamination Slot"""
 
+    def needed_slot(self) -> Slot:
+        """Slot of the lamination, which must have one"""
+        if self.slot is None:
+            raise ValueError(f"{type(self).__name__} needs a slot")
+        return self.slot
+
     # Inlined from Methods.Machine.LamSlot.check
     def check(self) -> None:
         """Check that the Lamination object is correct
@@ -56,9 +62,9 @@ class LamSlot(Lamination):
 
         """
 
-        super(type(self), self).check()
+        super().check()
 
-        self.slot.check(lam=self)
+        self.needed_slot().check(lam=self)
 
         if self.comp_height_yoke() < 0:
             raise LSC_SlotTooLong("The Slot is too long for the lamination (HYoke <0)")
@@ -127,10 +133,10 @@ class LamSlot(Lamination):
         """
 
         Rmec = self.get_Rbo()
-        if self.slot.is_airgap_active(lam=self):
+        if self.needed_slot().is_airgap_active(lam=self):
             # Part of the active surface is in the airgap
             # => Reduce mechanical airgap
-            (Rmin, Rmax) = self.slot.comp_radius(lam=self)
+            (Rmin, Rmax) = self.needed_slot().comp_radius(lam=self)
             if self.is_internal:  # inward Slot
                 # Top radius of the magnet
                 Rmec = max(Rmec, Rmax)
@@ -202,7 +208,7 @@ class LamSlot(Lamination):
 
         """
 
-        return self.slot.Zs // 2
+        return self.needed_slot().Zs // 2
 
     # Inlined from Methods.Machine.LamSlot.get_slot_desc_list
     def get_slot_desc_list(self, sym: int = 1, is_bore: bool = True) -> list:
@@ -228,19 +234,19 @@ class LamSlot(Lamination):
                 "label" : Radius/Notch/Slot
         """
 
-        if self.slot.is_bore != is_bore:
+        if self.needed_slot().is_bore != is_bore:
             return []
 
         slot_list = []
-        op = self.slot.comp_angle_opening(lam=self)
-        Zs = self.slot.Zs
+        op = self.needed_slot().comp_angle_opening(lam=self)
+        Zs = self.needed_slot().Zs
 
         for ii in range(Zs // sym):
             slot_dict = {}
             slot_dict["begin_angle"] = 2 * np.pi / Zs * ii - op / 2 + np.pi / Zs
             slot_dict["end_angle"] = 2 * np.pi / Zs * ii + op / 2 + np.pi / Zs
             slot_dict["obj"] = self.slot
-            slot_dict["lines"] = self.slot.build_geometry(lam=self)
+            slot_dict["lines"] = self.needed_slot().build_geometry(lam=self)
             # Apply rotation
             for line in slot_dict["lines"]:
                 line.rotate((slot_dict["begin_angle"] + slot_dict["end_angle"]) / 2)
@@ -483,4 +489,4 @@ class LamSlot(Lamination):
 
         """
 
-        self.slot.Zs = 2 * p
+        self.needed_slot().Zs = 2 * p

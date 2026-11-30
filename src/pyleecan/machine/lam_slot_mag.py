@@ -78,11 +78,11 @@ class LamSlotMag(LamSlotM):
 
         st = self.get_label(machine=machine)
 
-        assert (self.slot.Zs % sym) == 0, (
+        assert (self.needed_slot().Zs % sym) == 0, (
             "ERROR, Wrong symmetry for "
             + st
             + " "
-            + str(self.slot.Zs)
+            + str(self.needed_slot().Zs)
             + " slots and sym="
             + str(sym)
         )
@@ -96,14 +96,14 @@ class LamSlotMag(LamSlotM):
             machine=machine,
         )
 
-        Zs = self.slot.Zs
+        Zs = self.needed_slot().Zs
         slot_pitch = 2 * np.pi / Zs
 
         # Add the magnet surface(s)
         if is_magnet and self.magnet is not None:
             # Get the active surface to copy rotate
             Nrad, Ntan = self.get_dim_active()
-            mag_layer_surf = self.slot.build_geometry_active(
+            mag_layer_surf = self.needed_slot().build_geometry_active(
                 Nrad=Nrad,
                 Ntan=Ntan,
                 alpha=alpha,
@@ -124,7 +124,7 @@ class LamSlotMag(LamSlotM):
                     mag_surf.rotate(ii * slot_pitch)
                     mag_surf_list.append(mag_surf)
             # Update the magnets BC (if magnet side matches sym lines ex: SlotM18)
-            if self.slot.is_full_pitch_active() and sym > 1:
+            if self.needed_slot().is_full_pitch_active() and sym > 1:
                 for surf in mag_surf_list:
                     label_dict = decode_label(surf.label)
                     # Set BC on Right side / Ox
@@ -202,9 +202,9 @@ class LamSlotMag(LamSlotM):
         LMC_SlotTooLong
             The Slot is too long for the lamination (HYoke <0)
         """
-        super(type(self), self).check()
+        super().check()
 
-        self.slot.check(lam=self)
+        self.needed_slot().check(lam=self)
 
         if self.comp_height_yoke() < 0:
             raise LMC_SlotTooLong("The Slot is too long for the lamination (HYoke <0)")
@@ -232,7 +232,7 @@ class LamSlotMag(LamSlotM):
             2
             * p
             * (
-                self.slot.comp_surface_active(lam=self)
+                self.needed_slot().comp_surface_active(lam=self)
                 * self.magnet.Nseg
                 * self.magnet.Lmag
                 * self.magnet.mat_type.struct.rho
@@ -261,7 +261,7 @@ class LamSlotMag(LamSlotM):
         """
 
         S_dict = LamSlot.comp_surfaces(self)
-        Smag = self.slot.comp_surface_active(lam=self)
+        Smag = self.needed_slot().comp_surface_active(lam=self)
 
         S_dict["Smag"] = Smag
 
@@ -284,7 +284,7 @@ class LamSlotMag(LamSlotM):
         """
 
         V_dict = LamSlot.comp_volumes(self)
-        Vmag = self.slot.comp_surface_active(lam=self) * self.magnet.Lmag
+        Vmag = self.needed_slot().comp_surface_active(lam=self) * self.magnet.Lmag
 
         V_dict["Vmag"] = Vmag
 

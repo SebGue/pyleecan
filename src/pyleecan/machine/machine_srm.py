@@ -49,7 +49,7 @@ class MachineSRM(MachineSync):
 
         """
 
-        super(type(self), self).check()
+        super().check()
 
         if not isinstance(self.rotor, LamSlot):
             raise SRM_WrongRotor("The Rotor of a MachineSRM must be a LamSlot")
@@ -87,8 +87,8 @@ class MachineSRM(MachineSync):
         else:
             type_str += "?r / "
 
-        if self.stator.winding.qs is not None:
-            type_str += str(self.stator.winding.qs) + "qs"
+        if self.stator.needed_winding().qs is not None:
+            type_str += str(self.stator.needed_winding().qs) + "qs"
         else:
             type_str += "?qs"
 

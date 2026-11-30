@@ -74,6 +74,12 @@ class LamSlotWind(LamSlot):
     winding: Winding | None = Field(default_factory=lambda: Winding())
     """Lamination's Winding"""
 
+    def needed_winding(self) -> Winding:
+        """Winding of the lamination, which must have one"""
+        if self.winding is None:
+            raise ValueError(f"{type(self).__name__} needs a winding")
+        return self.winding
+
     # Inlined from Methods.Machine.LamSlotWind.build_geometry
     def build_geometry(
         self,
@@ -243,8 +249,8 @@ class LamSlotWind(LamSlot):
 
         Lamination.check(self)
 
-        self.winding.conductor.check()
-        self.slot.check(lam=self)
+        self.needed_winding().needed_conductor().check()
+        self.needed_slot().check(lam=self)
 
         if self.comp_height_yoke() < 0:
             raise LWC_SlotTooLong("The Slot is too long for the lamination (HYoke <0)")
@@ -350,7 +356,7 @@ class LamSlotWind(LamSlot):
             Ncps = self.winding.comp_Ncps(lam=self)
 
             # compute the winding surfaces
-            S_slot_wind = self.slot.comp_surface_active(lam=self)
+            S_slot_wind = self.needed_slot().comp_surface_active(lam=self)
             S_wind_act = self.winding.conductor.comp_surface_active() * Ncps
 
             return S_wind_act / S_slot_wind
@@ -379,29 +385,29 @@ class LamSlotWind(LamSlot):
         L1vd = self.comp_length()
 
         # end-winding length on one side for a half-turn
-        Lew = self.winding.comp_length_endwinding(lam=self)
+        Lew = self.needed_winding().comp_length_endwinding(lam=self)
 
         # total end-winding length
-        Ntspc = self.winding.comp_Ntsp(self.get_Zs(), lam=self)
+        Ntspc = self.needed_winding().comp_Ntsp(self.get_Zs(), lam=self)
         qb = self.comp_number_phase_eq()
-        Lewt = qb * Ntspc * self.winding.Npcp * 4 * Lew
+        Lewt = qb * Ntspc * self.needed_winding().Npcp * 4 * Lew
 
         # average length of a lamination winding half-turn (one "go" conductor
         # without "return" conductor)
         Lwht = L1vd + 2 * Lew
 
         # total length of lamination winding incl. end windings [m]
-        Lwtot = qb * Ntspc * self.winding.Npcp * 2 * Lwht
+        Lwtot = qb * Ntspc * self.needed_winding().Npcp * 2 * Lwht
 
         # Active length of lamination winding excl. end windings and radial
         # ventilation duct [m]
-        Lwact = qb * Ntspc * self.winding.Npcp * 2 * self.L1
+        Lwact = qb * Ntspc * self.needed_winding().Npcp * 2 * self.L1
 
         # length of lamination winding in the radial ventilation duct [m]
         if self.Nrvd is None or self.Wrvd is None:
             Lwvent = 0
         else:
-            Lwvent = qb * Ntspc * self.winding.Npcp * 2 * self.Nrvd * self.Wrvd
+            Lwvent = qb * Ntspc * self.needed_winding().Npcp * 2 * self.Nrvd * self.Wrvd
 
         return {
             "Lwtot": Lwtot,
@@ -432,12 +438,12 @@ class LamSlotWind(LamSlot):
 
         if self.winding is not None:
             # Check
-            if self.winding.conductor.cond_mat.struct.rho is None:
+            if self.winding.needed_conductor().cond_mat.struct.rho is None:
                 if self.is_stator:
                     lam_name = "Stator"
                 else:
                     lam_name = "Rotor"
-                mat_name = str(self.winding.conductor.cond_mat.name)
+                mat_name = str(self.winding.needed_conductor().cond_mat.name)
                 raise Exception(
                     "Error: The "
                     + lam_name
@@ -448,8 +454,8 @@ class LamSlotWind(LamSlot):
             # Compute
             L_dict = self.comp_lengths_winding()
             Mwind = (
-                self.winding.conductor.comp_surface_active()
-                * self.winding.conductor.cond_mat.struct.rho
+                self.winding.needed_conductor().comp_surface_active()
+                * self.winding.needed_conductor().cond_mat.struct.rho
                 * L_dict["Lwtot"]
             )
         else:
@@ -718,7 +724,7 @@ class LamSlotWind(LamSlot):
             Number of winding phase
         """
 
-        return float(self.winding.qs)
+        return float(self.needed_winding().qs)
 
     # Inlined from Methods.Machine.LamSlotWind.comp_output_geo
     def comp_output_geo(self) -> OutGeoLam:
@@ -765,7 +771,7 @@ class LamSlotWind(LamSlot):
             True if an spatial anti-periodicity is possible after the periodicities
         """
         # get Lamination periodicity
-        per_a, is_antiper_a = super(type(self), self).comp_periodicity_spatial()
+        per_a, is_antiper_a = super().comp_periodicity_spatial()
 
         # Angular periodicity
         if self.winding is not None and self.winding.conductor is not None:
@@ -794,27 +800,31 @@ class LamSlotWind(LamSlot):
             DC winding resistance per phase without skin effect [Ohm]
         """
 
-        Zs = self.slot.Zs
-        Ntspc = self.winding.comp_Ntsp(Zs, lam=self)
+        Zs = self.needed_slot().Zs
+        Ntspc = self.needed_winding().comp_Ntsp(Zs, lam=self)
         # length of the stack including ventilation ducts
         L1vd = self.comp_length()
 
         # end-winding length on one side for a half-turn
         # TODO implement endwinding length (return Enforced endwinding length)
-        Lew = self.winding.comp_length_endwinding(lam=self)
+        Lew = self.needed_winding().comp_length_endwinding(lam=self)
 
         # average length of a lamination winding half-turn (one "go" conductor
         # without "return" conductor)
         Lwht = L1vd + 2 * Lew
 
         # Active surface of conductor
-        Sact = self.winding.conductor.comp_surface_active()
+        Sact = self.needed_winding().needed_conductor().comp_surface_active()
 
         # temperature coefficient and electrical conductivity
-        rhow = self.winding.conductor.cond_mat.elec.get_resistivity(T_op=T, T_ref=20)
+        rhow = (
+            self.needed_winding()
+            .needed_conductor()
+            .cond_mat.elec.get_resistivity(T_op=T, T_ref=20)
+        )
 
         # DC winding resistance per phase at specified temperature
-        R = (1.0 / self.winding.Npcp) * rhow * (Ntspc * 2 * Lwht) / (Sact)
+        R = (1.0 / self.needed_winding().Npcp) * rhow * (Ntspc * 2 * Lwht) / (Sact)
 
         return R
 
@@ -912,16 +922,16 @@ class LamSlotWind(LamSlot):
         else:
             Na = angle.size
 
-        qs = self.winding.qs  # number of phases
+        qs = self.needed_winding().qs  # number of phases
         # Number of point on rad and tan direction
-        Nrad, Ntan = self.winding.get_dim_wind(lam=self)
-        Zs = self.slot.Zs  # Number of slot
+        Nrad, Ntan = self.needed_winding().get_dim_wind(lam=self)
+        Zs = self.needed_slot().Zs  # Number of slot
         Zs0 = int(Zs / per_a)
 
-        slot_angle = self.slot.comp_angle_active_eq(lam=self)
-        slot_opening = self.slot.comp_angle_opening(lam=self)
+        slot_angle = self.needed_slot().comp_angle_active_eq(lam=self)
+        slot_opening = self.needed_slot().comp_angle_opening(lam=self)
 
-        wind_mat = self.winding.get_connection_mat(Zs, lam=self)
+        wind_mat = self.needed_winding().get_connection_mat(Zs, lam=self)
         # sum wind_mat along Nlay_rad axis
         wind_mat = np.sum(wind_mat, axis=0)
 
@@ -977,13 +987,13 @@ class LamSlotWind(LamSlot):
         polar_eq = self.model_copy(deep=True)
 
         # Compute the polar dimension of the slot
-        Hwind = self.slot.comp_height_active(lam=self)
-        Histhmus = self.slot.comp_height(lam=self) - Hwind
-        Wwind = self.slot.comp_angle_active_eq(lam=self)
-        Wisthmus = self.slot.comp_angle_opening(lam=self)
+        Hwind = self.needed_slot().comp_height_active(lam=self)
+        Histhmus = self.needed_slot().comp_height(lam=self) - Hwind
+        Wwind = self.needed_slot().comp_angle_active_eq(lam=self)
+        Wisthmus = self.needed_slot().comp_angle_opening(lam=self)
 
         polar_eq.slot = SlotW22(
-            Zs=self.slot.Zs, H0=Histhmus, W0=Wisthmus, H2=Hwind, W2=Wwind
+            Zs=self.needed_slot().Zs, H0=Histhmus, W0=Wisthmus, H2=Hwind, W2=Wwind
         )
 
         # TODO: Polar eq for ventilations ?
@@ -1143,7 +1153,7 @@ class LamSlotWind(LamSlot):
                     if wind_mat is None:  # No winding, WindingSC: first phase color
                         color, sign = Winding._find_wind_phase_color(surf.label, None)
                     else:
-                        color, sign = self.winding.find_wind_phase_color(
+                        color, sign = self.needed_winding().find_wind_phase_color(
                             label=surf.label, wind_mat=wind_mat, lam=self
                         )
                     if sign == "+" and is_add_sign:
@@ -1178,13 +1188,13 @@ class LamSlotWind(LamSlot):
         # Adding arrows between slots for winding radial pattern
         if head is not None:
             # Taking into account slot shifting transformation
-            if self.winding.Nslot_shift_wind not in [0, None]:
-                Nslot_shift_wind = self.winding.Nslot_shift_wind
+            if self.needed_winding().Nslot_shift_wind not in [0, None]:
+                Nslot_shift_wind = self.needed_winding().Nslot_shift_wind
             else:
                 Nslot_shift_wind = 0
 
             # Permuting B and C if asked
-            if self.winding.is_permute_B_C:
+            if self.needed_winding().is_permute_B_C:
                 head_2 = head.copy()
                 head_2[1] = head[2]
                 head_2[2] = head[1]
@@ -1193,7 +1203,7 @@ class LamSlotWind(LamSlot):
             # Detecting the direction of the layer (tangential or radial)
             # If Nlayer > 1 then we have to precise if the direction is tangential or radial
             # If Nlayer ==1 then checking radial but value always equal to 0
-            Nrad, Ntan = self.winding.get_dim_wind(lam=self)
+            Nrad, Ntan = self.needed_winding().get_dim_wind(lam=self)
             if Nrad < Ntan:
                 layer_id_name = "T_id"
             else:
@@ -1206,7 +1216,7 @@ class LamSlotWind(LamSlot):
                     break
                 for coil in phase:
                     # Recovering the starting and ending slot index of the coil (applying reverse layer transformation if needed)
-                    if self.winding.is_reverse_wind:
+                    if self.needed_winding().is_reverse_wind:
                         start_slot_idx = Zs + Nslot_shift_wind + 1 - coil[0][0]
                         end_slot_idx = Zs + Nslot_shift_wind + 1 - coil[0][1]
                     else:
@@ -1215,10 +1225,13 @@ class LamSlotWind(LamSlot):
 
                     # Recovering the starting and ending slot layer index of the coil (applying reverse layer transformation if needed)
                     if (
-                        self.winding.is_reverse_layer
-                        ^ (self.winding.is_reverse_wind and layer_id_name == "T_id")
+                        self.needed_winding().is_reverse_layer
                         ^ (
-                            self.winding.is_reverse_wind
+                            self.needed_winding().is_reverse_wind
+                            and layer_id_name == "T_id"
+                        )
+                        ^ (
+                            self.needed_winding().is_reverse_wind
                             and layer_id_name == "R_id"
                             and self.is_internal
                         )
@@ -1226,8 +1239,12 @@ class LamSlotWind(LamSlot):
                         start_slot_layer_idx = coil[3][0]
                         end_slot_layer_idx = coil[3][1]
                     else:
-                        start_slot_layer_idx = self.winding.Nlayer - 1 - coil[3][0]
-                        end_slot_layer_idx = self.winding.Nlayer - 1 - coil[3][1]
+                        start_slot_layer_idx = (
+                            self.needed_winding().Nlayer - 1 - coil[3][0]
+                        )
+                        end_slot_layer_idx = (
+                            self.needed_winding().Nlayer - 1 - coil[3][1]
+                        )
 
                     start_slot = (start_slot_idx, start_slot_layer_idx)
                     end_slot = (end_slot_idx, end_slot_layer_idx)
@@ -1240,7 +1257,7 @@ class LamSlotWind(LamSlot):
 
                     # Recovering the winding direction:  1-> from left to right, -1-> from right to left
                     # Applying reverse winding transformation by changing the winding direction as well
-                    if self.winding.is_reverse_wind:
+                    if self.needed_winding().is_reverse_wind:
                         winding_direction = -1 * coil[2]
                     else:
                         winding_direction = coil[2]
@@ -1470,7 +1487,7 @@ class LamSlotWind(LamSlot):
             name += "Rotor "
 
         # Compute the winding function and mmf
-        qs = self.winding.qs
+        qs = self.needed_winding().qs
         p = self.get_pole_pair_number()
         MMF_U, WF = self.comp_mmf_unit(Nt=1, Na=400 * p, machine=machine)
 
@@ -1547,24 +1564,28 @@ class LamSlotWind(LamSlot):
 
         # We compute the wind_mat only if needed
         if wind_mat is None:
-            wind_mat = self.winding.get_connection_mat(self.slot.Zs, lam=self)
+            wind_mat = self.needed_winding().get_connection_mat(
+                self.needed_slot().Zs, lam=self
+            )
 
         # Number of point on rad and tan direction
-        Nrad, Ntan = self.winding.get_dim_wind(lam=self)
-        Zs = self.slot.Zs  # Number of slot
+        Nrad, Ntan = self.needed_winding().get_dim_wind(lam=self)
+        Zs = self.needed_slot().Zs  # Number of slot
 
         # Number of Slot to plot
         if all_slot:  # Every Slot
             Nplot = Zs
         else:  # Only the needed one (sym)
-            Nperw, _ = self.winding.get_periodicity(lam=self)  # Symmetry of the winding
+            Nperw, _ = self.needed_winding().get_periodicity(
+                lam=self
+            )  # Symmetry of the winding
             Nplot = Zs // Nperw
 
         qs = wind_mat.shape[3]  # Number of phase
 
         # Symbole for pole
-        qs_color = gen_color(self.winding.qs)
-        qs_name = gen_name(self.winding.qs)
+        qs_color = gen_color(self.needed_winding().qs)
+        qs_name = gen_name(self.needed_winding().qs)
 
         # Schematic slot without ratio
         Wt = 0.5

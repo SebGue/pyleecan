@@ -93,11 +93,11 @@ class LamSlotMagNS(LamSlotM):
 
         st = self.get_label(machine=machine)
 
-        assert (self.slot.Zs % sym) == 0, (
+        assert (self.needed_slot().Zs % sym) == 0, (
             "ERROR, Wrong symmetry for "
             + st
             + " "
-            + str(self.slot.Zs)
+            + str(self.needed_slot().Zs)
             + " slots and sym="
             + str(sym)
         )
@@ -111,14 +111,14 @@ class LamSlotMagNS(LamSlotM):
             machine=machine,
         )
 
-        Zs = self.slot.Zs
+        Zs = self.needed_slot().Zs
         slot_pitch = 2 * np.pi / Zs
         mag_surf_list = []
         # Add North magnet surface(s)
         if is_magnet and self.magnet_north is not None:
             # Get the active surface to copy rotate
             Nrad, Ntan = self.get_dim_active()
-            mag_layer_surf = self.slot.build_geometry_active(
+            mag_layer_surf = self.needed_slot().build_geometry_active(
                 Nrad=Nrad,
                 Ntan=Ntan,
                 alpha=alpha,
@@ -138,7 +138,7 @@ class LamSlotMagNS(LamSlotM):
                     mag_surf.rotate(ii * 2 * slot_pitch)
                     mag_surf_list.append(mag_surf)
             # Update the magnets BC (if magnet side matches sym lines ex: SlotM18)
-            if self.slot.is_full_pitch_active() and sym > 1:
+            if self.needed_slot().is_full_pitch_active() and sym > 1:
                 for surf in mag_surf_list:
                     label_dict = decode_label(surf.label)
                     # Set BC on Right side / Ox
@@ -258,9 +258,9 @@ class LamSlotMagNS(LamSlotM):
         LMC_SlotTooLong
             The Slot is too long for the lamination (HYoke <0)
         """
-        super(type(self), self).check()
+        super().check()
 
-        self.slot.check(lam=self)
+        self.needed_slot().check(lam=self)
         self.slot_south.check(lam=self)
 
         if self.comp_height_yoke() < 0:
@@ -288,7 +288,7 @@ class LamSlotMagNS(LamSlotM):
         Mmag = 0
         if self.magnet_north is not None:
             Mmag += p * (
-                self.slot.comp_surface_active(lam=self)
+                self.needed_slot().comp_surface_active(lam=self)
                 * self.magnet_north.Nseg
                 * self.magnet_north.Lmag
                 * self.magnet_north.mat_type.struct.rho
@@ -388,7 +388,7 @@ class LamSlotMagNS(LamSlotM):
         S_dict = LamSlot.comp_surfaces(self)
         Smag = 0
         if self.magnet_north is not None:
-            Smag += self.slot.comp_surface_active(lam=self)
+            Smag += self.needed_slot().comp_surface_active(lam=self)
         if self.magnet_south is not None:
             Smag += self.slot_south.comp_surface_active(lam=self)
 
@@ -415,7 +415,10 @@ class LamSlotMagNS(LamSlotM):
         V_dict = LamSlot.comp_volumes(self)
         Vmag = 0
         if self.magnet_north is not None:
-            Vmag += self.slot.comp_surface_active(lam=self) * self.magnet_north.Lmag
+            Vmag += (
+                self.needed_slot().comp_surface_active(lam=self)
+                * self.magnet_north.Lmag
+            )
         if self.magnet_south is not None:
             Vmag += (
                 self.slot_south.comp_surface_active(lam=self) * self.magnet_south.Lmag
@@ -506,21 +509,21 @@ class LamSlotMagNS(LamSlotM):
                 "label" : Radius/Notch/Slot
         """
 
-        if self.slot.is_bore != is_bore and self.slot_south.is_bore != is_bore:
+        if self.needed_slot().is_bore != is_bore and self.slot_south.is_bore != is_bore:
             return []
 
         slot_list = []
-        opN = self.slot.comp_angle_opening(lam=self)
+        opN = self.needed_slot().comp_angle_opening(lam=self)
         opS = self.slot_south.comp_angle_opening(lam=self)
-        Zs = self.slot.Zs
+        Zs = self.needed_slot().Zs
 
         for ii in range(Zs // sym):
-            if ii % 2 == 0 and self.slot.is_bore == is_bore:  # North
+            if ii % 2 == 0 and self.needed_slot().is_bore == is_bore:  # North
                 slot_dict = {}
                 slot_dict["begin_angle"] = 2 * np.pi / Zs * ii - opN / 2 + np.pi / Zs
                 slot_dict["end_angle"] = 2 * np.pi / Zs * ii + opN / 2 + np.pi / Zs
                 slot_dict["obj"] = self.slot
-                slot_dict["lines"] = self.slot.build_geometry(lam=self)
+                slot_dict["lines"] = self.needed_slot().build_geometry(lam=self)
                 # Apply rotation
                 for line in slot_dict["lines"]:
                     line.rotate((slot_dict["begin_angle"] + slot_dict["end_angle"]) / 2)

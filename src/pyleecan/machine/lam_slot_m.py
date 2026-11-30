@@ -105,7 +105,7 @@ class LamSlotM(LamSlot):
             mat = self.mur_lin_matrix
             mat_name = "Brm20_matrix and mur_lin_matrix"
         # Check matrix shape
-        if len(mat.shape) != 3 or mat.shape[2] != self.slot.Zs:
+        if len(mat.shape) != 3 or mat.shape[2] != self.needed_slot().Zs:
             raise Exception("Error " + mat_name + " shape must be [Nrad, Ntan, Zs]!")
 
         return mat.shape[0:2]
@@ -232,8 +232,8 @@ class LamSlotM(LamSlot):
                     mag_type = self.magnet_north.type_magnetization
                 if is_add_arrow and mag_type in [0, 1]:  # Radial or Parallel only
                     # Create arrow coordinates
-                    Zs = self.slot.Zs
-                    H = self.slot.comp_height_active(lam=self)
+                    Zs = self.needed_slot().Zs
+                    H = self.needed_slot().comp_height_active(lam=self)
                     for ii in range(Zs // sym):
                         # if mag is not None and mag.type_magnetization == 3:
                         #     off -= pi / 2

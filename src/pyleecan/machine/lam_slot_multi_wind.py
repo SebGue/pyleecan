@@ -46,6 +46,12 @@ class LamSlotMultiWind(LamSlotMulti):
     winding: Winding | None = Field(default_factory=lambda: Winding())
     """Lamination's Winding"""
 
+    def needed_winding(self) -> Winding:
+        """Winding of the lamination, which must have one"""
+        if self.winding is None:
+            raise ValueError(f"{type(self).__name__} needs a winding")
+        return self.winding
+
     # Inlined from Methods.Machine.LamSlotMultiWind.build_geometry
     def build_geometry(
         self,
@@ -288,9 +294,9 @@ class LamSlotMultiWind(LamSlotMulti):
         else:
             Na = angle.size
 
-        qs = self.winding.qs  # number of phases
+        qs = self.needed_winding().qs  # number of phases
         # Number of point on rad and tan direction
-        Nrad, Ntan = self.winding.get_dim_wind(lam=self)
+        Nrad, Ntan = self.needed_winding().get_dim_wind(lam=self)
         Zs = self.get_Zs()  # Number of slot
         Zs0 = int(Zs / per_a)
 
@@ -299,7 +305,7 @@ class LamSlotMultiWind(LamSlotMulti):
         else:
             slot_list = self.slot_list
 
-        wind_mat = self.winding.get_connection_mat(Zs, lam=self)
+        wind_mat = self.needed_winding().get_connection_mat(Zs, lam=self)
         # sum wind_mat along Nlay_rad axis
         wind_mat = np.sum(wind_mat, axis=0)
 
@@ -453,7 +459,7 @@ class LamSlotMultiWind(LamSlotMulti):
                     if wind_mat is None:  # No winding, WindingSC: first phase color
                         color, sign = Winding._find_wind_phase_color(surf.label, None)
                     else:
-                        color, sign = self.winding.find_wind_phase_color(
+                        color, sign = self.needed_winding().find_wind_phase_color(
                             label=surf.label, wind_mat=wind_mat, lam=self
                         )
                     if sign == "+" and is_add_sign:

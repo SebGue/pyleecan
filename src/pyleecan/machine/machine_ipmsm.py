@@ -53,7 +53,7 @@ class MachineIPMSM(MachineSync):
 
         """
 
-        super(type(self), self).check()
+        super().check()
 
         if not isinstance(self.rotor, LamHole):
             raise M3C_WrongRotor("The Rotor of a Machine_Type_3 must be a LamHole")
