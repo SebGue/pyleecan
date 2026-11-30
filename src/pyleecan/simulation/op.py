@@ -1,15 +1,12 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import OPMatrixException
 from pyleecan._core.pyleecan_model import PyleecanModel
-
-if TYPE_CHECKING:
-    pass
 
 
 class OP(PyleecanModel):
@@ -49,6 +46,12 @@ class OP(PyleecanModel):
     """Input average power (e.g. for generator mode)"""
     efficiency: float | None = None
     """Efficiency"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def get_N0(self, *args: Any, **kwargs: Any) -> float: ...
 
     # Inlined from Methods.Simulation.OP.get_OP_array
     def get_OP_array(self, *arg_list) -> np.ndarray:

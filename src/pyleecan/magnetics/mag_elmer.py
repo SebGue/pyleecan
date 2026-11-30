@@ -594,7 +594,7 @@ class MagElmer(Magnetics):
         # Is = output.elec.Is  # Stator currents waveforms
         # Ir = output.elec.Ir  # Rotor currents waveforms
         Is = needed(Is, "Is")
-        Speed = output.elec.OP.N0
+        Speed = output.elec.OP.get_N0()
         rotor_mat_file = os.path.join(project_name, "rotor_material.pmf")
         stator_mat_file = os.path.join(project_name, "stator_material.pmf")
 

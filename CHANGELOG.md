@@ -212,8 +212,8 @@ Machine, slots and windings:
   (`AttributeError`).
 - `Machine.plot_anim_rotor`: error with a lamination with holes.
 - `ImportMatrixXls(is_allsheets=True)`: read `file.xlsx` whatever the path, and failed.
-- FEMM handler: `callfemm_noeval` (`TypeError`); `MagElmer`: speed of the operating point.
-- Elmer `Section`: value with a comment; `make_ndarray_equal`; Pareto plots of the optimizations (`autoscale`).
+- FEMM handler: `callfemm_noeval` (`TypeError`).
+- Elmer `Section`: value with a comment; `make_ndarray_equal`.
 - `LamH.set_Lmag`: hole with a missing magnet; `CondType12` without insulation thickness.
 - `SlotW11.check`, `SlotW11_2.check`: a missing dimension was returned as a text, not read by the
   callers, in place of an error.
