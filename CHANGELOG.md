@@ -91,8 +91,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **Pydantic**: the validation, copy, dump and errors are those of a library; a user class is
   a normal Python class, without generation.
 - **No parent link**: the inputs of a method are its arguments, seen and checked by the tools.
-- **Type hints**: 75 % of the parameters without the GUI (1 % in v1); checked with `ty`, package by
-  package (in progress).
+- **Type hints**: 75 % of the parameters without the GUI (1 % in v1); checked with `ty`
+  by the CI, package by package (`_core`, `geometry`; the others in progress).
 - **Names**: packages and modules in snake_case, absolute imports, checked by `ruff` and
   tests; editors can navigate, complete and rename.
 - **Normal imports**: the generated classes of v1 imported each method in a `try`, and classes by
@@ -194,6 +194,10 @@ Machine, slots and windings:
 - `BoreSinePole.get_bore_line`: `raise ()`, a `TypeError`.
 - End windings out of a slot winding lamination: `AttributeError` in place of a warning.
 - `SurfLine.get_patches` without line; `Surface.draw_FEMM` without its dict.
+- `SurfRing`: `comp_point_ref` (`TypeError`), `discretize` and `plot_lines` with circles;
+  `SurfLine.scale` without reference point.
+- `Arc.draw_FEMM`, arc above 180 deg: its properties were set on the wrong arcs (angle in degrees
+  taken as radians).
 - `Hole.plot`, arrows of the magnets: magnet surface which is not found.
 - `Winding.export_to_csv`, `WindingUD.import_from_csv`: a default value that always failed.
 - `SlotW16`, `HoleM50` without `H4`: valid values refused, depending on the rounding (so on the

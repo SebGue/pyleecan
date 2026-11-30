@@ -15,7 +15,7 @@ Neither the legacy CSV files nor ``_class_dict.json`` are required.
 import ast
 import re
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import MISSING, fields
 from functools import cache
 from importlib import import_module
@@ -217,10 +217,10 @@ def _class_info(cls):
 
 def _own_annotations(cls):
     """Names annotated in the class body itself (Python 3.14 lazy annotations)."""
-    try:
-        from annotationlib import Format, get_annotations
-    except ImportError:  # Python < 3.14
+    if sys.version_info < (3, 14):
         return vars(cls).get("__annotations__", {})
+    from annotationlib import Format, get_annotations  # New in Python 3.14
+
     return get_annotations(cls, format=Format.FORWARDREF)
 
 
@@ -264,6 +264,8 @@ def _attribute_docstrings(cls):
     """Map each field of the class body to the docstring written below it."""
     try:
         path = getsourcefile(cls)
+        if path is None:
+            return {}
         with open(path, encoding="utf-8") as source_file:
             module = ast.parse(source_file.read())
     except (OSError, TypeError, SyntaxError):  # no source (e.g. frozen app)
@@ -326,7 +328,7 @@ class _FieldRecord(NamedTuple):
 
     name: str
     annotation: Any
-    metadata: dict
+    metadata: Mapping[Any, Any]
     default: Any
     default_factory: Any
     field: Any

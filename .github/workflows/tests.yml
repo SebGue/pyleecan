@@ -18,6 +18,8 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - run: uvx ruff check
       - run: uvx ruff format --check src/pyleecan --exclude src/pyleecan/gui,src/pyleecan/_vendor
+      - run: uv sync --locked --all-extras --python 3.11
+      - run: uv run --no-sync ty check
 
   fast:
     strategy:

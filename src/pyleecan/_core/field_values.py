@@ -9,6 +9,7 @@
 The conversion of a dict into an object is done by the validation.
 """
 
+from collections.abc import Callable
 from types import NoneType, UnionType
 from typing import Annotated, Any, Union, get_args, get_origin
 
@@ -19,7 +20,7 @@ from pyleecan._core.base import PyleecanBase
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.functions import SourceFunction, is_function_annotation
 
-_CONVERSIONS: dict[tuple[type, str], object] = {}
+_CONVERSIONS: dict[tuple[type, str], Callable[[Any], Any] | None] = {}
 """Conversion (or None) of each (class, field), found once"""
 
 

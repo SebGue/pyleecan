@@ -138,6 +138,17 @@ commands = [
     ],
 ]
 
+[tool.ty.environment]
+python-version = "3.11"
+python-platform = "linux"  # Same result on every computer
+
+[tool.ty.src]
+# Packages without any error (checked by the CI), the others to add one by one
+include = [
+    "src/pyleecan/_core",
+    "src/pyleecan/geometry",
+]
+
 [tool.ruff]
 exclude = ["src/pyleecan/Results", "tests/Results", "*.ipynb"]
 

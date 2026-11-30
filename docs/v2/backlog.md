@@ -2910,6 +2910,17 @@ do not block the other Phase 2 increments.
       the `Methods_new` class folders, the GUI dialogs, widgets and their
       `.ui` / `Ui_*` files); one rename table old -> new used for the
       migration map, the release note and the rename-only commits.
+- [ ] Types package by package (Step 6): `[tool.ty.src] include` of `pyproject.toml` lists the
+      packages without error, checked by the CI (`ty check`, version of `uv.lock`, Python 3.11).
+      Start (2026-11-30, without the GUI and `_vendor`): 2892 diagnostics, 1349 of them
+      `unresolved-attribute`.
+  - [x] (2026-11-30) `_core` (25), `geometry` (83). The methods of the daughter classes which a base
+        class calls are declared under `TYPE_CHECKING`; `Surface.needed_point_ref`; the default
+        colors are in the signatures (no `__defaults__` edited). Three `ty: ignore`: JSON methods
+        of `PyleecanModel` (arguments of pydantic not supported), class of an `Arc3` changed.
+        Bugs found: CHANGELOG (`SurfRing`, `SurfLine.scale`, `Arc.draw_FEMM`).
+  - [ ] `slot` (617), `machine` (409), then the rest (scidatatool 356, electrical 283, converter 254,
+        loss 193, output 185, mesh 154, simulation 103, others 250).
 - [ ] Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.

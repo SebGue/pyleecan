@@ -56,9 +56,35 @@ class Surface(PyleecanModel):
         # (not defined at runtime: no field, no method)
         from pyleecan.geometry.line import Line
 
+        def check(self, *args: Any, **kwargs: Any) -> None: ...
+
+        def comp_length(self, *args: Any, **kwargs: Any) -> float: ...
+
+        def comp_point_ref(self, *args: Any, **kwargs: Any) -> complex: ...
+
+        def discretize(self, *args: Any, **kwargs: Any) -> list[complex]: ...
+
+        def get_patches(self, *args: Any, **kwargs: Any) -> list[Any]: ...
+
+        def rotate(self, *args: Any, **kwargs: Any) -> None: ...
+
+        def translate(self, *args: Any, **kwargs: Any) -> None: ...
+
         def get_lines(self, *args: Any, **kwargs: Any) -> list[Line]: ...
 
         def comp_surface(self, *args: Any, **kwargs: Any) -> float: ...
+
+    def needed_point_ref(self) -> complex:
+        """Center of symmetry, for what is not defined without it
+
+        Returns
+        -------
+        point_ref : complex
+            the reference point of the surface
+        """
+        if self.point_ref is None:
+            raise ValueError(f"{type(self).__name__} needs point_ref")
+        return self.point_ref
 
     # Inlined from Methods.Geometry.Surface.comp_mesh_dict
     def comp_mesh_dict(self, element_size: float, prefix: str = "") -> dict:
@@ -313,8 +339,8 @@ class Surface(PyleecanModel):
         self,
         fig: Figure | None = None,
         ax: Axes | None = None,
-        color=None,
-        edgecolor: str = None,
+        color=PATCH_COLOR,
+        edgecolor: str | None = PATCH_EDGE,
         is_edge_only: bool = False,
         linestyle: str | None = None,
         is_disp_point_ref: bool = False,
@@ -367,7 +393,8 @@ class Surface(PyleecanModel):
             ax.add_patch(patch)
 
         if is_disp_point_ref:
-            ax.plot(self.point_ref.real, self.point_ref.imag, "kx")
+            point_ref = self.needed_point_ref()
+            ax.plot(point_ref.real, point_ref.imag, "kx")
 
         if is_disp_line_index:
             for ii, line in enumerate(self.get_lines()):
@@ -379,9 +406,6 @@ class Surface(PyleecanModel):
         if is_show_fig:
             fig.show()
         return fig, ax
-
-    plot.__defaults__ = plot.__defaults__[:2] + (PATCH_COLOR,) + plot.__defaults__[3:]
-    plot.__defaults__ = plot.__defaults__[:3] + (PATCH_EDGE,) + plot.__defaults__[4:]
 
     # Inlined from Methods.Geometry.Surface.split_line
     def split_line(

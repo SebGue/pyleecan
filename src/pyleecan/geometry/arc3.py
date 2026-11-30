@@ -375,7 +375,7 @@ class Arc3(Arc):
                 angle=sign * np.pi / 2,
             )
         # Change the object type from Arc3 => Arc2
-        self.__class__ = Arc2
+        self.__class__ = Arc2  # ty: ignore[invalid-assignment]
         self.__dict__.update(arc.__dict__)
 
     # Inlined from Methods.Geometry.Arc3.split_point
@@ -420,7 +420,7 @@ class Arc3(Arc):
             arc.radius *= -1
 
         # Change the object type from Arc3 => Arc1
-        self.__class__ = Arc1
+        self.__class__ = Arc1  # ty: ignore[invalid-assignment]
         self.__dict__.update(arc.__dict__)
 
     # Inlined from Methods.Geometry.Arc3.translate

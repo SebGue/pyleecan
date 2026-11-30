@@ -180,7 +180,7 @@ class ClassLookup:
     def module_paths(self):
         """{module name: "subpackage.module"} of the class modules (cached)."""
         if self._module_paths is None:
-            package_dir = Path(import_module(self.package).__file__).parent
+            package_dir = Path(import_module(self.package).__path__[0])
             self._module_paths = find_module_paths(package_dir)
         return self._module_paths
 

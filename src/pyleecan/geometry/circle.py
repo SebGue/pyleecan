@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import numpy as np
 from matplotlib.patches import Circle as Circle_patches
@@ -14,9 +14,6 @@ from pyleecan._core.errors import (
 from pyleecan._core.pyleecan_model import Complex
 from pyleecan.geometry.arc3 import Arc3
 from pyleecan.geometry.surface import Surface
-
-if TYPE_CHECKING:
-    from matplotlib.patches import Circle
 
 
 class Circle(Surface):
@@ -127,7 +124,7 @@ class Circle(Surface):
         return np.pi * self.radius**2
 
     # Inlined from Methods.Geometry.Circle.discretize
-    def discretize(self) -> list:
+    def discretize(self, Npoint: int = -1) -> list:
         """Return the discretize version of the Circle.
 
         Parameters
@@ -135,8 +132,8 @@ class Circle(Surface):
         self : Circle
             A Circle Object
 
-        nb_point : int
-            Number of point on the circle
+        Npoint : int
+            Number of point on each line (Default value = -1 => use the line default discretization)
 
         Returns
         -------
@@ -151,8 +148,9 @@ class Circle(Surface):
         # getting Arc which delimit the Circle
         lines = self.get_lines()
         point_list = []
+        args = () if Npoint == -1 else (Npoint,)
         for line in lines:
-            point_list.extend(line.discretize())
+            point_list.extend(line.discretize(*args))
             point_list.pop()
         return point_list
 
@@ -188,11 +186,11 @@ class Circle(Surface):
     # Inlined from Methods.Geometry.Circle.get_patches
     def get_patches(
         self,
-        color=None,
+        color=Surface.PATCH_COLOR,
         edgecolor: str | None = None,
         is_edge_only: bool = False,
         linestyle: str | None = None,
-    ) -> list[Circle]:
+    ) -> list[Circle_patches]:
         """Returns the Circle Patch to be display in matplotlib
 
         Parameters
@@ -238,12 +236,6 @@ class Circle(Surface):
                 linestyle=linestyle,
             )
         ]
-
-    get_patches.__defaults__ = (
-        get_patches.__defaults__[:0]
-        + (Surface.PATCH_COLOR,)
-        + get_patches.__defaults__[1:]
-    )
 
     # Inlined from Methods.Geometry.Circle.rotate
     def rotate(self, angle: float) -> None:

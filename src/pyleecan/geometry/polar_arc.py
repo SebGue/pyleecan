@@ -91,10 +91,7 @@ class PolarArc(Surface):
             the reference point of the surface
         """
 
-        point_ref = self.point_ref
-        if is_set:
-            self.point_ref = point_ref
-        return point_ref
+        return self.needed_point_ref()
 
     # Inlined from Methods.Geometry.PolarArc.comp_surface
     def comp_surface(self) -> float:
@@ -112,19 +109,19 @@ class PolarArc(Surface):
 
         """
 
-        Rint = abs(self.point_ref) - self.height / 2
+        Rint = abs(self.needed_point_ref()) - self.height / 2
         Rext = Rint + self.height
 
         return (np.pi * Rext**2 - np.pi * Rint**2) * (self.angle / (2 * np.pi))
 
     # Inlined from Methods.Geometry.PolarArc.discretize
-    def discretize(self, nb_point: int) -> list:
+    def discretize(self, nb_point: int | None = None) -> list:
         """Returns the discretize version of the PolarArc
 
         Parameters
         ----------
         nb_point : int
-            number of points wanted per line
+            number of points wanted per line (None: default of the lines)
 
         Returns
         -------
@@ -135,16 +132,17 @@ class PolarArc(Surface):
         # check if the PolarArc is correct
         self.check()
 
-        if not isinstance(nb_point, int):
+        if nb_point is not None and not isinstance(nb_point, int):
             raise NbPointPolarArcError("Discretize : the nb_point must be an integer")
-        if nb_point < 0:
+        if nb_point is not None and nb_point < 0:
             raise NbPointPolarArcError("Discretize: nb_point must be >= 0")
 
         # getting lines that delimit the PolarArc
         lines = self.get_lines()
         point_list = []
+        args = () if nb_point is None else (nb_point,)
         for line in lines:
-            point_list.extend(line.discretize(nb_point))
+            point_list.extend(line.discretize(*args))
             # The begin of the next line is the end of the current one
             point_list.pop()
         return point_list
@@ -166,7 +164,7 @@ class PolarArc(Surface):
         # check if the PolarArc is correct
         self.check()
 
-        Z_ref = self.point_ref
+        Z_ref = self.needed_point_ref()
         center = Z_ref * np.exp(-1j * np.angle(Z_ref))
         H = self.height
         A = self.angle
@@ -187,7 +185,7 @@ class PolarArc(Surface):
     # Inlined from Methods.Geometry.PolarArc.get_patches
     def get_patches(
         self,
-        color=None,
+        color=Surface.PATCH_COLOR,
         edgecolor: str | None = None,
         is_edge_only: bool = False,
         linestyle: str | None = None,
@@ -245,12 +243,6 @@ class PolarArc(Surface):
             )
         ]
 
-    get_patches.__defaults__ = (
-        get_patches.__defaults__[:0]
-        + (Surface.PATCH_COLOR,)
-        + get_patches.__defaults__[1:]
-    )
-
     # Inlined from Methods.Geometry.PolarArc.rotate
     def rotate(self, angle: float) -> None:
         """Do the rotation of the PolarArc
@@ -270,7 +262,7 @@ class PolarArc(Surface):
             return  # Nothing to do
         # check if the PolarArc is correct
         self.check()
-        self.point_ref = self.point_ref * np.exp(1j * angle)
+        self.point_ref = self.needed_point_ref() * np.exp(1j * angle)
 
     # Inlined from Methods.Geometry.PolarArc.translate
     def translate(self, Zt: complex) -> None:
@@ -292,4 +284,4 @@ class PolarArc(Surface):
             return  # Nothing to do
         # check if the PolarArc is correct
         self.check()
-        self.point_ref += Zt
+        self.point_ref = self.needed_point_ref() + Zt

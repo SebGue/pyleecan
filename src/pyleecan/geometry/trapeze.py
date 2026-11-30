@@ -101,10 +101,7 @@ class Trapeze(Surface):
             the reference point of the surface
         """
 
-        point_ref = self.point_ref
-        if is_set:
-            self.point_ref = point_ref
-        return point_ref
+        return self.needed_point_ref()
 
     # Inlined from Methods.Geometry.Trapeze.comp_surface
     def comp_surface(self) -> float:
@@ -125,13 +122,15 @@ class Trapeze(Surface):
         return self.height * (self.W2 + self.W1) / 2
 
     # Inlined from Methods.Geometry.Trapeze.discretize
-    def discretize(self) -> list:
+    def discretize(self, Npoint: int = -1) -> list:
         """It returns the discretize version of the Trapeze
 
         Parameters
         ----------
         self : Trapeze
             a Trapeze object
+        Npoint : int
+            Number of point on each line (Default value = -1 => use the line default discretization)
 
         Returns
         -------
@@ -144,8 +143,9 @@ class Trapeze(Surface):
         # getting lines that delimit the Trapeze
         lines = self.get_lines()
         point_list = []
+        args = () if Npoint == -1 else (Npoint,)
         for line in lines:
-            point_list.extend(line.discretize())
+            point_list.extend(line.discretize(*args))
             point_list.pop()
         return point_list
 
@@ -167,7 +167,7 @@ class Trapeze(Surface):
         """
         # Check if the Trapeze is correct
         self.check()
-        Z_ref = self.point_ref
+        Z_ref = self.needed_point_ref()
         H = self.height
         W1 = self.W1
         W2 = self.W2
@@ -189,7 +189,7 @@ class Trapeze(Surface):
     # Inlined from Methods.Geometry.Trapeze.get_patches
     def get_patches(
         self,
-        color=None,
+        color=Surface.PATCH_COLOR,
         edgecolor: str | None = None,
         is_edge_only: bool = False,
         linestyle: str | None = None,
@@ -254,12 +254,6 @@ class Trapeze(Surface):
             )
         ]
 
-    get_patches.__defaults__ = (
-        get_patches.__defaults__[:0]
-        + (Surface.PATCH_COLOR,)
-        + get_patches.__defaults__[1:]
-    )
-
     # Inlined from Methods.Geometry.Trapeze.rotate
     def rotate(self, angle: float) -> None:
         """Rotate the surface
@@ -281,7 +275,7 @@ class Trapeze(Surface):
             return  # Nothing to do
         # check if the Trapeze is correct
         self.check()
-        self.point_ref = self.point_ref * np.exp(1j * angle)
+        self.point_ref = self.needed_point_ref() * np.exp(1j * angle)
 
     # Inlined from Methods.Geometry.Trapeze.translate
     def translate(self, Zt: complex) -> None:
@@ -303,4 +297,4 @@ class Trapeze(Surface):
             return  # Nothing to do
         # check if the Trapeze is correct
         self.check()
-        self.point_ref += Zt
+        self.point_ref = self.needed_point_ref() + Zt

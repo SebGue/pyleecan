@@ -141,19 +141,18 @@ def load_matlib(
     material_dict: dict
         Materials dictionary (library + machine)
     """
-    material_dict = {LIB_KEY: [], MACH_KEY: [], PATH_KEY: matlib_path}
-    if matlib_path is not None:
-        material_dict[LIB_KEY] = load_matlib_folder(matlib_path)
+    materials = [] if matlib_path is None else load_matlib_folder(matlib_path)
     if is_library:
         from pyleecan.definitions import DATA_DIR
 
-        names = {material.name for material in material_dict[LIB_KEY]}
-        material_dict[LIB_KEY] += [
+        names = {material.name for material in materials}
+        materials += [
             material
             for material in load_matlib_folder(os.path.join(DATA_DIR, "material"))
             if material.name not in names
         ]
-        material_dict[LIB_KEY].sort(key=lambda material: material.name)
+        materials.sort(key=lambda material: material.name)
+    material_dict = {LIB_KEY: materials, MACH_KEY: [], PATH_KEY: matlib_path}
     if machine is not None:
         load_machine_materials(material_dict, machine)
     return material_dict

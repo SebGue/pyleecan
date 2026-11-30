@@ -36,6 +36,8 @@ class Arc(Line):
 
         def comp_radius(self, *args: Any, **kwargs: Any) -> float: ...
 
+        def get_angle(self, *args: Any, **kwargs: Any) -> float: ...
+
     # Inlined from Methods.Geometry.Arc.comp_distance
     def comp_distance(self, Z: complex) -> float:
         """Compute the distance of a point to the Arc
@@ -121,8 +123,8 @@ class Arc(Line):
         self,
         femm: femm_pyleecan,
         nodeprop=None,
-        maxseg=None,
-        element_size=None,
+        maxseg: float | None = None,
+        element_size: float | None = None,
         propname=None,
         hide: bool = False,
         group=None,
@@ -204,14 +206,17 @@ class Arc(Line):
         # Set Arc properties
         if angle > 180:
             cent = self.get_center()
-            mid1 = cent + (mid - cent) * np.exp(1j * angle / 4)
-            mid2 = cent + (mid - cent) * np.exp(-1j * angle / 4)
+            quarter = np.exp(1j * np.deg2rad(angle / 4))  # To the middle of each half
+            mid1 = cent + (mid - cent) * quarter
+            mid2 = cent + (mid - cent) / quarter
             femm.handler.mi_selectarcsegment(mid1.real, mid1.imag)
-            femm.handler.mi_selectarcsegment(mid2.real, mid1.imag)
+            femm.handler.mi_selectarcsegment(mid2.real, mid2.imag)
         else:
             femm.handler.mi_selectarcsegment(X2, Y2)
 
-        maxseg = self.comp_maxseg(element_size, maxseg)
+        maxseg = self.comp_maxseg(
+            0 if element_size is None else element_size, 1 if maxseg is None else maxseg
+        )
         femm.handler.mi_setarcsegmentprop(maxseg, propname, hide, group)
         femm.handler.mi_clearselected()
 

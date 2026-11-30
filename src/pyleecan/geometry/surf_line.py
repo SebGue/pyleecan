@@ -188,7 +188,7 @@ class SurfLine(Surface):
     # Inlined from Methods.Geometry.SurfLine.get_patches
     def get_patches(
         self,
-        color=None,
+        color=Surface.PATCH_COLOR,
         edgecolor: str | None = None,
         is_edge_only: bool = False,
         linestyle: str | None = None,
@@ -257,12 +257,6 @@ class SurfLine(Surface):
                 hatch=hatch,
             )
         ]
-
-    get_patches.__defaults__ = (
-        get_patches.__defaults__[:0]
-        + (Surface.PATCH_COLOR,)
-        + get_patches.__defaults__[1:]
-    )
 
     # Inlined from Methods.Geometry.SurfLine.plot_lines
     def plot_lines(
@@ -351,7 +345,8 @@ class SurfLine(Surface):
 
         for line in self.line_list:
             line.scale(scale_factor)
-        self.point_ref = self.point_ref * scale_factor
+        if self.point_ref is not None:
+            self.point_ref = self.point_ref * scale_factor
 
     # Inlined from Methods.Geometry.SurfLine.translate
     def translate(self, Zt: complex) -> None:

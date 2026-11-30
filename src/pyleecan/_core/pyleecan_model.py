@@ -240,7 +240,7 @@ class PyleecanModel(BaseModel, PyleecanBase):
             f"{type(self).__name__}.copy() does not exist: use model_copy(deep=True)"
         )
 
-    def model_dump_json(self, *, indent=None):
+    def model_dump_json(self, *, indent=None):  # ty: ignore[invalid-method-override]
         """JSON text of the object, exact (NaN, arrays...: ``io/encoding``)."""
         import orjson
 
@@ -250,7 +250,7 @@ class PyleecanModel(BaseModel, PyleecanBase):
         return orjson.dumps(encode(self), option=option).decode()
 
     @classmethod
-    def model_validate_json(cls, json_data):
+    def model_validate_json(cls, json_data):  # ty: ignore[invalid-method-override]
         """Object of a JSON text written by ``model_dump_json``."""
         from pyleecan._core.io.encoding import decode
         from pyleecan._core.io.loader import Loader

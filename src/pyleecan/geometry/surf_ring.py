@@ -87,9 +87,9 @@ class SurfRing(Surface):
         out_lines = self.out_surf.get_lines()
         in_lines = self.in_surf.get_lines()
         # Compute the ref point as the barycenter of half the lines
-        for line in out_lines[: len(out_lines) / 2]:
+        for line in out_lines[: len(out_lines) // 2]:
             point_list.append(line.get_middle())
-        for line in in_lines[: len(in_lines) / 2]:
+        for line in in_lines[: len(in_lines) // 2]:
             point_list.append(line.get_middle())
         point_ref = np.sum(np.array(point_list)) / len(point_list)
 
@@ -138,10 +138,9 @@ class SurfRing(Surface):
         """
         # check if the SurfRing is correct
         self.check()
-        # getting lines that delimit the SurfLine
-
-        point_list = self.out_surf.discretize(Npoint=Npoint)
-        point_list.extend(self.in_surf.discretize(Npoint=Npoint))
+        args = () if Npoint == -1 else (Npoint,)
+        point_list = self.out_surf.discretize(*args)
+        point_list.extend(self.in_surf.discretize(*args))
         return point_list
 
     # Inlined from Methods.Geometry.SurfRing.get_lines
@@ -168,7 +167,7 @@ class SurfRing(Surface):
     # Inlined from Methods.Geometry.SurfRing.get_patches
     def get_patches(
         self,
-        color=None,
+        color=Surface.PATCH_COLOR,
         edgecolor: str | None = None,
         is_edge_only: bool = False,
         linestyle: str | None = None,
@@ -207,12 +206,6 @@ class SurfRing(Surface):
             )
         )
         return patch_list
-
-    get_patches.__defaults__ = (
-        get_patches.__defaults__[:0]
-        + (Surface.PATCH_COLOR,)
-        + get_patches.__defaults__[1:]
-    )
 
     # Inlined from Methods.Geometry.SurfRing.plot_lines
     def plot_lines(

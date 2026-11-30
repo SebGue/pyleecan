@@ -4,6 +4,7 @@ From the legacy Functions/Load/retrocompatibility.py, hand-written since
 Phase 2.
 """
 
+from collections.abc import Callable
 from contextvars import ContextVar
 from logging import getLogger
 
@@ -14,7 +15,9 @@ from pyleecan._core.io.encoding import object_data
 from pyleecan.loggers import GUI_LOG_NAME
 from pyleecan.utils.labels import HOLEM_LAB, HOLEV_LAB
 
-_IMPORT_CLASS = ContextVar("import_class", default=None)
+_IMPORT_CLASS: ContextVar[Callable[[str], type] | None] = ContextVar(
+    "import_class", default=None
+)
 """Class lookup of the backend during convert_init_dict"""
 
 
@@ -75,12 +78,12 @@ def convert_init_dict(init_dict, import_class=None):
         update_dict = create_update_dict(file_version)
         # If nothing to update, search is not called
         if any(update_dict.values()):
-            _search_and_update(init_dict, update_dict=update_dict)
+            _search_and_update(init_dict, None, None, update_dict)
     finally:
         _IMPORT_CLASS.reset(token)
 
 
-def _search_and_update(obj_dict, parent=None, parent_index=None, update_dict=None):
+def _search_and_update(obj_dict, parent, parent_index, update_dict):
     """Scan a dict and its sub dict to update the content
     (update in place)
 
@@ -614,7 +617,7 @@ def convert_meshsolution_mesh(meshsolution_dict):
     return {**meshsolution_dict_new, "__class__": "MeshSolution"}
 
 
-def is_before_version(ref_version, check_version=None):
+def is_before_version(ref_version: str, check_version: str) -> bool:
     """Check if a version str is before another version str
 
     Parameters
@@ -644,8 +647,7 @@ def is_before_version(ref_version, check_version=None):
             return False
 
     # Case 2.1.14.2 vs 2.1.14
-    if len(ref_list) > len(check_list):
-        return True
+    return len(ref_list) > len(check_list)
 
 
 # Match object type with compatibility change version

@@ -147,7 +147,7 @@ class Segment(Line):
         return float(abs(z2 - z1))
 
     # Inlined from Methods.Geometry.Segment.discretize
-    def discretize(self, nb_point: int = Line.LINE_NPOINT_D) -> list:
+    def discretize(self, nb_point: int = Line.LINE_NPOINT_D) -> np.ndarray:
         """Return the discretize version of the Segment.
         Begin and end are always returned
 
