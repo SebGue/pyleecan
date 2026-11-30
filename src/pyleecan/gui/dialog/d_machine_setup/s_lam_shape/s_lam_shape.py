@@ -70,7 +70,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.w_mat.setText("Lamination Material")
         self.w_mat.def_mat = "M400-50A"
         set_help(Lamination, "mat_type", self.w_mat)
-        self.w_mat.update(
+        self.w_mat.update_widget(
             self.obj, "mat_type", self.material_dict, machine=self.machine
         )
 

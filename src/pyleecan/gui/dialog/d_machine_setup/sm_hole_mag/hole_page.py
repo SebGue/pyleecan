@@ -100,7 +100,7 @@ class HolePage(DraftPage):
         obj, attribute = self.get_object(), name
         if name != "mat_void":
             obj, attribute = getattr(self.hole, name), "mat_type"
-        w_mat.update(obj, attribute, self.material_dict, machine=self.machine)
+        w_mat.update_widget(obj, attribute, self.material_dict, machine=self.machine)
 
     def get_image(self):
         return self.image if self.has_magnet() else self.empty_image

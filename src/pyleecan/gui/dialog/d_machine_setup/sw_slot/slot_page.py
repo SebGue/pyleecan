@@ -69,7 +69,7 @@ class SlotPage(DraftPage):
     def update_wedge_mat(self):
         """List of the materials (the default one is set if there is none)"""
         if self.g_wedge.isChecked():
-            self.w_wedge_mat.update(
+            self.w_wedge_mat.update_widget(
                 self.get_object(), "wedge_mat", self.material_dict
             )
 

@@ -107,7 +107,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         self.w_path_selector.verbose_name = "DXF File"
         self.w_path_selector.extension = "DXF file (*.dxf)"
         self.w_path_selector.set_path_txt(self.dxf_path)
-        self.w_path_selector.update()
+        self.w_path_selector.update_widget()
 
         # Connect signals to slot
         self.w_path_selector.pathChanged.connect(self.open_document)
@@ -136,6 +136,9 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         self : DXF_Surf
             a DXF_Surf object
         """
+
+        if self.dxf_path is None:
+            return  # No file
 
         # Check convertion
         if self.is_convert.isChecked():
@@ -198,7 +201,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
             if action.text() in icons_buttons and "mpl_" + action.text() in pixmap_dict:
                 action.setIcon(QIcon(pixmap_dict["mpl_" + action.text()]))
         # Change default file name
-        canvas.get_default_filename = "DXF_Surf_visu.png"
+        setattr(canvas, "get_default_filename", lambda: "DXF_Surf_visu.png")
         self.layout_plot.insertWidget(1, toolbar)
         self.layout_plot.insertWidget(2, canvas)
         self.canvas = canvas
@@ -268,10 +271,10 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
                 scale_factor = 1
             # set new limits
             ax.set_xlim(
-                [xdata - cur_xrange * scale_factor, xdata + cur_xrange * scale_factor]
+                xdata - cur_xrange * scale_factor, xdata + cur_xrange * scale_factor
             )
             ax.set_ylim(
-                [ydata - cur_yrange * scale_factor, ydata + cur_yrange * scale_factor]
+                ydata - cur_yrange * scale_factor, ydata + cur_yrange * scale_factor
             )
             self.canvas.draw()  # force re-draw
 
@@ -455,7 +458,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         hole = self.get_hole()
 
         save_file_path = QFileDialog.getSaveFileName(
-            self, self.tr("Save file"), dirname(self.dxf_path), "Json (*.json)"
+            self, self.tr("Save file"), dirname(self.dxf_path or ""), "Json (*.json)"
         )[0]
         if save_file_path not in ["", ".json", None]:
             self.save_path = save_file_path

@@ -119,7 +119,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
             (self.w_mat_1, self.machine.frame),
         ):
             if obj is not None:
-                widget.update(
+                widget.update_widget(
                     obj, "mat_type", self.material_dict, machine=self.machine
                 )
 

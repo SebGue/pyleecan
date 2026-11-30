@@ -18,7 +18,7 @@ class MagPage(SlotPage):
         if self.is_notch:
             self.w_mag.hide()
         else:
-            self.w_mag.update(
+            self.w_mag.update_widget(
                 self.edited_lamination, self.material_dict, machine=self.machine
             )
         self.w_mag.saveNeeded.connect(self.saveNeeded)
@@ -68,7 +68,7 @@ class KeyPage(MagPage):
         """Widgets of the key"""
         is_key = self.g_key.isChecked()
         if is_key:
-            self.w_key_mat.update(self.notch_obj, "key_mat", self.material_dict)
+            self.w_key_mat.update_widget(self.notch_obj, "key_mat", self.material_dict)
         for name in ("W1", "H1"):
             self.float_fields[name].show_value(is_hidden=not is_key)
             for widget in ("lf_", "in_", "unit_"):

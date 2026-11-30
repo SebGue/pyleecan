@@ -94,7 +94,7 @@ class CondPage(DraftPage):
             widget.def_mat = default
             widget.setWhatsThis(text)
             widget.setToolTip(text)
-            widget.update(
+            widget.update_widget(
                 self.get_object(), name, self.material_dict, machine=self.machine
             )
             widget.saveNeeded.connect(self.draft_changed)

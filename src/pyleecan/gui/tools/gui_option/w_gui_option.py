@@ -34,7 +34,7 @@ class WGuiOption(Ui_GUIOption, QDialog):
         self.w_matlib_path.verbose_name = "Matlib directory"
         self.w_matlib_path.is_file = False
         self.w_matlib_path.set_path_txt(config_dict["MAIN"]["MATLIB_DIR"])
-        self.w_matlib_path.update()
+        self.w_matlib_path.update_widget()
 
         self.machine_setup = machine_setup  # DMachineSetup to access to the machine
         self.matlib = matlib  # dmatlib to access to the material library

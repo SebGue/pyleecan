@@ -1,3 +1,4 @@
+from typing import Any, cast
 from pyleecan._core.logger_context import get_logger
 from logging import getLogger
 from os.path import dirname, isfile, join
@@ -83,7 +84,8 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         self.is_save_needed = False
         self.init_name = None  # Initial name of current Material (to revert rename)
         self.init_path = None  # Initial part of current Material (for rename)
-        self.mat = None  # Current material being edited
+        # Current material being edited (set_material), with all its parts
+        self.mat: Any = None
 
         # Unit setup
         self.unit_Wlam.setText("[" + gui_option.unit.get_m_name() + "]")
@@ -211,7 +213,6 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         self.tab_values.setWindowFlags(self.tab_values.windowFlags() & ~Qt.WindowType.Dialog)
         self.tab_values.title = self.g_BH_import.title()
         self.tab_values.N_row_txt = "Nb of Points"
-        self.tab_values.shape_expected = (None, 2)
         self.tab_values.shape_min = (None, 2)
         self.tab_values.col_header = ["H [A/m]", "B [T]"]
         self.tab_values.unit_order = ["First column H", "First column B"]
@@ -245,10 +246,10 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         else:
             self.mat.mag.BH_curve = ImportMatrixVal(value=array([[0, 0]]))
             self.tab_values.data = array([[0, 0]])
-        self.tab_values.update()
+        self.tab_values.update_widget()
 
         if isinstance(self.mat.mag.BH_curve, ImportMatrixVal) and not array_equal(
-            self.mat.mag.BH_curve.value, array([[0, 0]])
+            cast(Any, self.mat.mag.BH_curve.value), array([[0, 0]])
         ):
             self.c_type_material.setCurrentIndex(2)
         elif self.mat.mag.Brm20 is None and self.mat.mag.alpha_Br is None:
@@ -324,7 +325,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
             self.mat.mag.LossData = ImportMatrixVal(value=array([[0, 0, 0]]))
             self.tab_values_losses.data = array([[0], [0], [0]])
 
-        self.tab_values_losses.update()
+        self.tab_values_losses.update_widget()
         self.mat.mag.LossData.value = transpose(self.tab_values_losses.data)
 
     def set_fields(self):
@@ -547,16 +548,14 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         None
         """
         if isinstance(self.mat.mag.LossData, ImportMatrixVal):
-            if not array_equal(
-                self.mat.mag.LossData.value, self.tab_values_losses.get_data()
-            ):
-                self.mat.mag.LossData.value = transpose(
-                    self.tab_values_losses.get_data()
-                )
+            # Three lines in the material, three columns in the table
+            value = transpose(self.tab_values_losses.get_data())
+            if not array_equal(self.mat.mag.LossData.value, value):
+                self.mat.mag.LossData.value = value
                 self.set_save_needed(is_save_needed=True)
         elif isinstance(self.mat.mag.LossData, (ImportMatrixXls, ImportMatrix)):
-            self.mat.mag.LossData = transpose(
-                ImportMatrixVal(value=self.tab_values_losses.get_data())
+            self.mat.mag.LossData = ImportMatrixVal(
+                value=transpose(self.tab_values_losses.get_data())
             )
             self.set_save_needed(is_save_needed=True)
 

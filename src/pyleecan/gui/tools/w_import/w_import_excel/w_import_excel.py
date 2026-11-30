@@ -80,7 +80,7 @@ class WImportExcel(Ui_WImportExcel, QDialog):
             self.in_order.setHidden(True)
 
         # Display current state of ImportMatrixXls
-        self.update()
+        self.update_widget()
 
         # Connect the slot/signal
         self.c_sheet.currentIndexChanged.connect(self.set_sheet)
@@ -88,7 +88,7 @@ class WImportExcel(Ui_WImportExcel, QDialog):
         self.b_ok.clicked.connect(self.save)
         self.b_cancel.clicked.connect(self.cancel)
 
-    def update(self):  # ty: ignore[invalid-method-override]
+    def update_widget(self):
         """Fill the widget with the current value of the data"""
         self.set_sheet_list()
         self.le_range.setText(self.data.usecols)

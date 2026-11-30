@@ -60,7 +60,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
         self.w_path_json.param_name = None
         self.w_path_json.verbose_name = "Load from json"
         self.w_path_json.extension = "JSON file (*.json)"
-        self.w_path_json.update()
+        self.w_path_json.update_widget()
 
         # Update the GUI according to the current hole
         self.update_mag_list()
@@ -74,7 +74,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
     def update_mag_list(self):
         """Update the material selector list according to hole magnet"""
         # Set void material
-        self.w_mat_0.update(self.hole, "mat_void", self.material_dict, machine=self.machine)
+        self.w_mat_0.update_widget(self.hole, "mat_void", self.material_dict, machine=self.machine)
         # Remove previous widget:
         for wid in self.w_mat_dict.values():
             self.g_mat_layout.removeWidget(wid)
@@ -93,7 +93,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
             self.w_mat_dict[key].setText("Magnet " + str(index) + "")
             self.w_mat_dict[key].def_mat = "MagnetPrius"
             self.w_mat_dict[key].is_hide_button = True
-            self.w_mat_dict[key].update(
+            self.w_mat_dict[key].update_widget(
                 self.hole.magnet_dict["magnet_" + str(index)],
                 "mat_type",
                 self.material_dict, machine=self.machine,

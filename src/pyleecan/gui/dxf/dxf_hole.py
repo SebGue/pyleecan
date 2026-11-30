@@ -1,3 +1,4 @@
+from typing import cast
 from logging import getLogger
 from os.path import dirname, isfile, splitext, basename
 import matplotlib.pyplot as plt
@@ -17,6 +18,8 @@ from PySide6.QtWidgets import (
     QPushButton,
     QHeaderView,
 )
+from pyleecan._core.check import needed
+from pyleecan._core.incomplete import set_empty
 from pyleecan.slot.hole_ud import HoleUD
 from pyleecan.machine.magnet import Magnet
 from pyleecan.geometry.surf_line import SurfLine
@@ -132,7 +135,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         self.w_path_selector.verbose_name = "DXF File"
         self.w_path_selector.extension = "DXF file (*.dxf)"
         self.w_path_selector.set_path_txt(self.dxf_path)
-        self.w_path_selector.update()
+        self.w_path_selector.update_widget()
 
         # Set table column width
         header = self.w_surface_list.horizontalHeader()
@@ -169,6 +172,9 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         self : DXF_Hole
             a DXF_Hole object
         """
+
+        if self.dxf_path is None:
+            return  # No file
 
         # Check convertion
         if self.is_convert.isChecked() and "_converted" not in basename(self.dxf_path):
@@ -266,12 +272,13 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
             y coordinate
         """
 
-        point2line = self.point2line
+        point2line = needed(self.point2line, "point2line")
         line_list = self.line_list
 
         # Get 10 closest points to click coordinates
-        x = self.point_coord[:, 0]
-        y = self.point_coord[:, 1]
+        point_coord = needed(self.point_coord, "point_coord")
+        x = point_coord[:, 0]
+        y = point_coord[:, 1]
         Npts = min([10, x.size])
         Ipts = np.argpartition((x - X) ** 2 + (y - Y) ** 2, Npts)[:Npts]
 
@@ -310,8 +317,8 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
             True if the connected lines results in a closed surface
         """
 
-        line2point = self.line2point
-        point2line = self.point2line
+        line2point = needed(self.line2point, "line2point")
+        point2line = needed(self.point2line, "point2line")
 
         is_closed = False
         is_next = True  # Is there another line to select
@@ -365,7 +372,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
             if action.text() in icons_buttons and "mpl_" + action.text() in pixmap_dict:
                 action.setIcon(QIcon(pixmap_dict["mpl_" + action.text()]))
         # Change default file name
-        canvas.get_default_filename = "DXF_hole_visu.png"
+        setattr(canvas, "get_default_filename", lambda: "DXF_hole_visu.png")
         self.layout_plot.insertWidget(1, toolbar)
         self.layout_plot.insertWidget(2, canvas)
         self.canvas = canvas
@@ -399,14 +406,14 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
                 if self.selected_line[closest_id] == 0 and AUTO_SELECT:
                     # Select all points starting from begin point
                     lin_curr = closest_id
-                    pt_curr = self.line2point[closest_id, 0]
+                    pt_curr = needed(self.line2point, "line2point")[closest_id, 0]
                     is_closed = self.get_connected_lines(
                         connected_lines, lin_curr, pt_curr
                     )
                     # Select all points starting from end point
                     if not is_closed:
                         lin_curr = closest_id
-                        pt_curr = self.line2point[closest_id, 1]
+                        pt_curr = needed(self.line2point, "line2point")[closest_id, 1]
                         is_closed = self.get_connected_lines(
                             connected_lines, lin_curr, pt_curr
                         )
@@ -476,10 +483,10 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
                 scale_factor = 1
             # set new limits
             ax.set_xlim(
-                [xdata - cur_xrange * scale_factor, xdata + cur_xrange * scale_factor]
+                xdata - cur_xrange * scale_factor, xdata + cur_xrange * scale_factor
             )
             ax.set_ylim(
-                [ydata - cur_yrange * scale_factor, ydata + cur_yrange * scale_factor]
+                ydata - cur_yrange * scale_factor, ydata + cur_yrange * scale_factor
             )
             self.canvas.draw()  # force re-draw
 
@@ -542,7 +549,9 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         if len(Iselect) == 0:  # No line selected
             return False
         # line2point contains index (int), no need for Z_tol
-        _, count0 = np.unique(self.line2point[Iselect, :].ravel(), return_counts=True)
+        _, count0 = np.unique(
+            needed(self.line2point, "line2point")[Iselect, :].ravel(), return_counts=True
+        )
 
         return np.all(count0 == 2)
 
@@ -565,10 +574,10 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
 
         Iselect = np.where(self.selected_line)[0]
 
-        l2p = self.line2point
+        l2p = needed(self.line2point, "line2point")
 
         p2l_select = list()
-        for lines in self.point2line:
+        for lines in needed(self.point2line, "point2line"):
             if len(lines) == 2:
                 p2l_select.append(lines)
             else:
@@ -667,7 +676,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         lf_off.validator().setTop(360)
         lf_off.setValue(0)
         # lf_off.setText("0")
-        lf_off.setEnabled(int(np.any(self.selected_line == 2)))
+        lf_off.setEnabled(bool(np.any(self.selected_line == 2)))
         self.w_surface_list.setCellWidget(
             nrows,
             OFF_COL,
@@ -677,10 +686,14 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         # Remove selection to start new one
         self.remove_selection()
 
+    def get_combobox(self, row, column) -> QComboBox:
+        """Combobox of the table of the surfaces (type or reference line)"""
+        return cast(QComboBox, self.w_surface_list.cellWidget(row, column))
+
     def enable_magnetization(self):
         """Enable/Disable the combobox/float edit for magnetization according to type"""
         for ii in range(self.w_surface_list.rowCount()):
-            if self.w_surface_list.cellWidget(ii, TYPE_COL).currentIndex() == 0:
+            if self.get_combobox(ii, TYPE_COL).currentIndex() == 0:
                 self.w_surface_list.cellWidget(ii, REF_COL).setEnabled(False)
                 self.w_surface_list.cellWidget(ii, OFF_COL).setEnabled(False)
             else:
@@ -721,24 +734,25 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         for ii in range(self.w_surface_list.rowCount()):
             hole.surf_list.append(self.surf_list[ii].model_copy(deep=True))
             hole.surf_list[ii].scale(self.lf_scaling.value())
-            if self.w_surface_list.cellWidget(ii, TYPE_COL).currentIndex() == 0:
+            if self.get_combobox(ii, TYPE_COL).currentIndex() == 0:
                 hole.surf_list[ii].label = HOLEV_LAB
             else:
                 hole.surf_list[ii].label = HOLEM_LAB
                 Nmag += 1
             bottom_list.append(
                 self.line_list[
-                    int(self.w_surface_list.cellWidget(ii, REF_COL).currentText())
+                    int(self.get_combobox(ii, REF_COL).currentText())
                 ]
             )
-            offset_list.append(self.w_surface_list.cellWidget(ii, OFF_COL).value())
+            lf_off = cast(FloatEdit, self.w_surface_list.cellWidget(ii, OFF_COL))
+            offset_list.append(lf_off.value())
         # Create magnet objects
         hole.magnet_dict = dict()
         for ii in range(Nmag):
             hole.magnet_dict["magnet_" + str(ii)] = Magnet(type_magnetization=1)
 
         # Sort the surfaces
-        angles = [np.angle(surf.point_ref) for surf in hole.surf_list]
+        angles = [np.angle(surf.needed_point_ref()) for surf in hole.surf_list]
         idx = sorted(range(len(angles)), key=lambda k: angles[k])
         surf_list_sorted = [hole.surf_list[ii] for ii in idx]
         bottom_list_sorted = [bottom_list[ii] for ii in idx]
@@ -751,7 +765,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
                 surf.translate(-self.Zcenter * self.lf_scaling.value())
 
         # Rotation
-        Zref = sum([surf.point_ref for surf in hole.surf_list])
+        Zref = sum([surf.needed_point_ref() for surf in hole.surf_list])
         for surf in hole.surf_list:
             surf.rotate(-1 * np.angle(Zref))
 
@@ -770,12 +784,12 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         # Set metadata
         hole.Zh = self.si_Zh.value()
         for magnet in hole.magnet_dict.values():
-            magnet.Lmag = self.lf_mag_len.value()
+            needed(magnet, "magnet").Lmag = self.lf_mag_len.value()
 
         # Remove all materials => To be set in GUI
         hole.mat_void = None
         for magnet in hole.magnet_dict.values():
-            magnet.mat_type = None
+            set_empty(magnet, "mat_type")
 
         # Sort Hole then magnets
         # (for plot when Magnets are inside Hole surface)
@@ -796,9 +810,9 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
                 middle_array = np.array([line.get_middle() for line in line_list])
                 # Get the extrema line on the top or bottom of the hole
                 if np.min(middle_array.imag) > 0 and np.max(middle_array.imag) > 0:
-                    start_idx = np.argmax(middle_array.imag)
+                    start_idx = int(np.argmax(middle_array.imag))
                 else:
-                    start_idx = np.argmin(middle_array.imag)
+                    start_idx = int(np.argmin(middle_array.imag))
                 # Get the two lines middle besides the extrema line middle
                 if start_idx == 0:
                     ref_mid = [middle_array[-1], middle_array[0], middle_array[1]]
@@ -892,7 +906,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         hole = self.get_hole()
 
         save_file_path = QFileDialog.getSaveFileName(
-            self, self.tr("Save file"), dirname(self.dxf_path), "Json (*.json)"
+            self, self.tr("Save file"), dirname(self.dxf_path or ""), "Json (*.json)"
         )[0]
         if save_file_path not in ["", ".json", None]:
             self.save_path = save_file_path

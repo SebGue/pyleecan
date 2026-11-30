@@ -51,7 +51,7 @@ class WMatSelect(Ui_WMatSelect, QWidget):
         self.c_mat_type.currentIndexChanged.connect(self.set_mat_type)
         self.b_matlib.clicked.connect(self.s_open_matlib)
 
-    def update(self, obj, mat_attr_name, material_dict, machine=None):
+    def update_widget(self, obj, mat_attr_name, material_dict, machine=None):
         """
         Set a reference to a material libray and material data path,
         updates the Combobox by the material names of the libary

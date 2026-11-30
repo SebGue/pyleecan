@@ -68,13 +68,13 @@ def run_GUI(argv):
         window.DesignWidget = c
 
         plt_widget = MachinePlotWidget(window)
-        window.addSubWindow("Plot", plt_widget, plt_widget.update)
+        window.addSubWindow("Plot", plt_widget, plt_widget.update_widget)
 
         mat_widget.installEventFilter(window)
         window.addSubWindow("MatLib", mat_widget, mat_widget.update_treeview_material)
 
         tree = WTreeEdit(c.machine)
-        tree_fcn = lambda: tree.update(getattr(c, "machine"))
+        tree_fcn = lambda: tree.update_widget(getattr(c, "machine"))
         window.addSubWindow("TreeEdit", tree, tree_fcn)
 
         option = WGuiOption(machine_setup=c, matlib=mat_widget)

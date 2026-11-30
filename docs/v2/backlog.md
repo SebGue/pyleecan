@@ -2955,11 +2955,14 @@ do not block the other Phase 2 increments.
         a triangle with 3D coordinates (`UnboundLocalError`), 2D `MeshMat` converted to VTK.
   - [x] (2026-11-30) GUI, first part: `run_gui`, `gui/tools` (112), folder by folder (agreed); the
         `ui_*` modules excluded. Enums of Qt with their full name in the whole GUI (141,
-        `Qt.CheckState.Checked`, each one checked to be the same object). To see: 6 widgets define
-        `update()` without the arguments of `QWidget.update` (`ty: ignore`): to rename.
+        `Qt.CheckState.Checked`, each one checked to be the same object). `update()` of 9
+        widgets renamed `update_widget()` (agreed): the one of `QWidget` repaints.
         The 5 `test_*_femm` of `tests/gui/dialog/d_machine_setup/new_machine` failed when the other test
-        of the class was run before (file left): fixed, to run with FEMM.
-  - [ ] The rest (the GUI: `gui/dxf`, `gui/dialog`).
+        of the class was run before (file left): fixed, run with FEMM (passed).
+  - [x] (2026-11-30) GUI, second part: `gui/dxf` (50), `gui/dialog/d_mat_lib` (32). Regression of the
+        migration: a hole with magnets read from a DXF was an error (material emptied by an
+        assignment: `set_empty`).
+  - [ ] The rest (the GUI: `gui/dialog/d_machine_setup`).
 - [ ] Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.

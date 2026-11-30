@@ -100,7 +100,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   a normal Python class, without generation.
 - **No parent link**: the inputs of a method are its arguments, seen and checked by the tools.
 - **Type hints**: 75 % of the parameters without the GUI (1 % in v1); checked with `ty`
-  by the CI, package by package (21 packages of 22 and the tools of the GUI; the rest of the GUI in progress).
+  by the CI, package by package (21 packages of 22, and in the GUI the tools, the materials and the DXF; the machine pages in
+  progress).
 - **Names**: packages and modules in snake_case, absolute imports, checked by `ruff` and
   tests; editors can navigate, complete and rename.
 - **Normal imports**: the generated classes of v1 imported each method in a `try`, and classes by
@@ -211,6 +212,9 @@ Machine, slots and windings:
 - `Bore.plot`: color of the stator for a rotor.
 - `Machine.plot_anim_rotor`: error with a lamination with holes.
 - `ImportMatrixXls(is_allsheets=True)`: read `file.xlsx` whatever the path, and failed.
+- GUI, DXF: the button to save the figure was an error; nothing to open without a file (error).
+- GUI, materials: the table of the losses was always seen as modified, as it was compared with its
+  transposition.
 - GUI tools: the plot of a table without column names or which is not a curve, and the import of an
   Excel file with two columns without names, were errors; single selection of the
   `CheckableComboBox`; the viewer of a `MeshSolution` (`WMeshSolution`) was not up to date with it.

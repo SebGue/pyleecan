@@ -74,6 +74,8 @@ class Surface(PyleecanModel):
 
         def comp_surface(self, *args: Any, **kwargs: Any) -> float: ...
 
+        def scale(self, *args: Any, **kwargs: Any) -> None: ...
+
     def needed_point_ref(self) -> complex:
         """Center of symmetry, for what is not defined without it
 

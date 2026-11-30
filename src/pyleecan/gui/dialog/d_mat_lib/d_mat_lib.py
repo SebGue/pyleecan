@@ -2,10 +2,12 @@ from logging import getLogger
 from os import makedirs, remove
 from os.path import abspath, basename, dirname, join
 from re import match
+from typing import Any
 
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
+from pyleecan._core.check import needed
 from pyleecan.gui.tools.draft import empty_all
 from pyleecan.material.material import Material
 from pyleecan._core.io.load import LIB_KEY, MACH_KEY, PATH_KEY, load_machine_materials
@@ -49,7 +51,7 @@ class DMatLib(Ui_DMatLib, QDialog):
 
         # Deep copy of material dict (edit only on save)
         self.material_dict_ref = material_dict  # Backup for revert
-        self.material_dict = dict()  # Current library being edited
+        self.material_dict: dict[str, Any] = dict()  # Current library being edited
         for key in material_dict:
             if isinstance(material_dict[key], list):
                 self.material_dict[key] = list()
@@ -525,7 +527,7 @@ class DMatLib(Ui_DMatLib, QDialog):
             try:
                 new_path = self.w_setup.mat.path = self.user_path(new_path)
                 if not is_library_file(old_path):
-                    remove(old_path)
+                    remove(needed(old_path, "path"))
                 self.w_setup.mat.save(new_path)
             except Exception as e:
                 err_msg = (
@@ -545,7 +547,7 @@ class DMatLib(Ui_DMatLib, QDialog):
                 return
 
         getLogger(GUI_LOG_NAME).info(
-            self.w_setup.init_name + " was renamed to " + str(self.w_setup.mat.name)
+            str(self.w_setup.init_name) + " was renamed to " + str(self.w_setup.mat.name)
         )
         # Update reference (material_dict is already updated)
         mat, key, index = self.get_current_material()

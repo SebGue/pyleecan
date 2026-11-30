@@ -151,6 +151,8 @@ include = [
     "src/pyleecan/elmer",
     "src/pyleecan/force",
     "src/pyleecan/geometry",
+    "src/pyleecan/gui/dialog/d_mat_lib",
+    "src/pyleecan/gui/dxf",
     "src/pyleecan/gui/tools",
     "src/pyleecan/import_data",
     "src/pyleecan/interfaces",

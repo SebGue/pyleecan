@@ -59,7 +59,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
         self.w_path_json.param_name = None
         self.w_path_json.verbose_name = "Load from json"
         self.w_path_json.extension = "JSON file (*.json)"
-        self.w_path_json.update()
+        self.w_path_json.update_widget()
 
         # Wedge setup
         if self.is_notch:
@@ -97,7 +97,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
                 log_error(self, self.test_err_msg)
                 self.g_wedge.setChecked(False)
                 return
-            self.w_wedge_mat.update(self.slot, "wedge_mat", self.material_dict)
+            self.w_wedge_mat.update_widget(self.slot, "wedge_mat", self.material_dict)
         else:
             self.slot.wedge_mat = None
         self.update_graph()

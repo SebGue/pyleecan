@@ -72,14 +72,14 @@ class DTableData(Ui_DTableData, QDialog):
 
         self.wimport_excel = None
 
-        self.update()
+        self.update_widget()
         self.si_row.valueChanged.connect(self.set_Nrow)
         self.si_col.valueChanged.connect(self.set_Ncol)
         self.b_export.clicked.connect(self.export_csv)
         self.b_import.clicked.connect(self.import_csv)
         self.b_plot.clicked.connect(self.s_plot)
 
-    def update(self):  # ty: ignore[invalid-method-override]
+    def update_widget(self):
         """Update the Widget according to the current data"""
         self.si_row.setValue(self.data.shape[0])
         self.si_col.setValue(self.data.shape[1])
@@ -275,7 +275,7 @@ class DTableData(Ui_DTableData, QDialog):
                     old_data = self.data
                     self.data = val
                     self.col_header = None
-                    self.update()
+                    self.update_widget()
                     self.emit_save()
                 except Exception as e:
                     QMessageBox().critical(
@@ -317,7 +317,7 @@ class DTableData(Ui_DTableData, QDialog):
         try:
             old_data = self.data
             self.data = val
-            self.update()
+            self.update_widget()
             self.emit_save()
         except Exception as e:
             QMessageBox().critical(

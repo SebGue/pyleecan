@@ -45,7 +45,7 @@ class BarPage(DraftPage):
         self.w_mat.def_mat = "Copper1"
         self.w_mat.is_hide_button = True
         self.w_mat.setText("Bar material")
-        self.w_mat.update(
+        self.w_mat.update_widget(
             self.get_object(), "cond_mat", self.material_dict, machine=self.machine
         )
         self.w_mat.saveNeeded.connect(self.draft_changed)

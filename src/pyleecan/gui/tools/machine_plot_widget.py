@@ -23,7 +23,7 @@ class MachinePlotWidget(QtWidgets.QGroupBox):
 
         self.axes.axis("equal")
 
-    def update(self):  # ty: ignore[invalid-method-override]
+    def update_widget(self):
         if self.main_window.DesignWidget.machine is not None:
             self.axes.clear()
             # new method to be compatible with pyleecan's plot-methods

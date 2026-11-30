@@ -71,7 +71,7 @@ class SBar(Ui_SBar, DraftPage):
         self.w_mat_scr.def_mat = "Copper1"
         self.w_mat_scr.setText("Ring material")
         set_help(LamSquirrelCage, "ring_mat", self.w_mat_scr)
-        self.w_mat_scr.update(
+        self.w_mat_scr.update_widget(
             self.machine.rotor,
             "ring_mat",
             self.material_dict,

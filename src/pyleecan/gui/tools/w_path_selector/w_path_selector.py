@@ -38,7 +38,7 @@ class WPathSelector(Ui_WPathSelector, QWidget):
         self.le_path.editingFinished.connect(self.set_obj_path)
         self.b_path.clicked.connect(self.select_path)
 
-    def update(self):  # ty: ignore[invalid-method-override]
+    def update_widget(self):
         """Update the widget to match the value of the properties
 
         Parameters

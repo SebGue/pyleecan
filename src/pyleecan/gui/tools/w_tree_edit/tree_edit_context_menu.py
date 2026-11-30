@@ -166,7 +166,7 @@ class TreeEditContextMenu(QMenu):
                     QMessageBox().critical(self, self.tr("Error"), self.tr(msg))
 
             else:
-                self._parent.update(obj)
+                self._parent.update_widget(obj)
 
     def appendElement(self):
         """Append an element to the list."""

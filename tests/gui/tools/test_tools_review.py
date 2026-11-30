@@ -34,7 +34,7 @@ def app():
 
 @pytest.fixture(scope="module")
 def machine():
-    return load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))
+    return load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
 
 def test_checkable_combo_box():
@@ -63,7 +63,7 @@ def test_tree_edit(machine):
         index = model.index(row, 0, root)
         assert model.parent(index) == root
         tree.treeView.setCurrentIndex(index)
-    tree.update(machine.model_copy(deep=True))
+    tree.update_widget(machine.model_copy(deep=True))
     assert tree.is_save_needed
 
 
@@ -129,7 +129,7 @@ def test_machine_plot(machine):
 
     Window.DesignWidget.machine = machine
     widget = MachinePlotWidget(Window)
-    widget.update()
+    widget.update_widget()
     assert len(widget.axes.patches) > 10
 
 

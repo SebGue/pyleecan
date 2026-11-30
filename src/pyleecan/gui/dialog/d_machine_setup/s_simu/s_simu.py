@@ -158,7 +158,7 @@ class SSimu(Ui_SSimu, QWidget):
         self.w_path_result.verbose_name = "Results folder"
         self.w_path_result.extension = None
         self.w_path_result.is_file = False
-        self.w_path_result.update()
+        self.w_path_result.update_widget()
         if self.test_config_dict is not None:
             if "MAIN" in test_config_dict and "RESULT_DIR" in test_config_dict["MAIN"]:
                 self.w_path_result.set_path_txt(test_config_dict["MAIN"]["RESULT_DIR"])

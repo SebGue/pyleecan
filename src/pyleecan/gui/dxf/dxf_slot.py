@@ -14,6 +14,7 @@ from PySide6.QtGui import QIcon, QPixmap, QFont, QDesktopServices
 from PySide6.QtWidgets import QComboBox, QDialog, QFileDialog, QMessageBox, QPushButton
 
 
+from pyleecan._core.check import needed
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot_ud import SlotUD
 from pyleecan.geometry.segment import Segment
@@ -102,7 +103,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         self.w_path_selector.verbose_name = "DXF File"
         self.w_path_selector.extension = "DXF file (*.dxf)"
         self.w_path_selector.set_path_txt(self.dxf_path)
-        self.w_path_selector.update()
+        self.w_path_selector.update_widget()
 
         # Load the DXF file if provided
         if self.dxf_path is not None and isfile(self.dxf_path):
@@ -141,6 +142,9 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         self : DXF_Slot
             a DXF_Slot object
         """
+
+        if self.dxf_path is None:
+            return  # No file
 
         # Check convertion
         if self.is_convert.isChecked():
@@ -201,7 +205,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
             if action.text() in icons_buttons and "mpl_" + action.text() in pixmap_dict:
                 action.setIcon(QIcon(pixmap_dict["mpl_" + action.text()]))
         # Change default file name
-        canvas.get_default_filename = "DXF_slot_visu.png"
+        setattr(canvas, "get_default_filename", lambda: "DXF_slot_visu.png")
         self.layout_plot.insertWidget(1, toolbar)
         self.layout_plot.insertWidget(2, canvas)
         self.canvas = canvas
@@ -270,10 +274,10 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
                 scale_factor = 1
             # set new limits
             ax.set_xlim(
-                [xdata - cur_xrange * scale_factor, xdata + cur_xrange * scale_factor]
+                xdata - cur_xrange * scale_factor, xdata + cur_xrange * scale_factor
             )
             ax.set_ylim(
-                [ydata - cur_yrange * scale_factor, ydata + cur_yrange * scale_factor]
+                ydata - cur_yrange * scale_factor, ydata + cur_yrange * scale_factor
             )
             self.canvas.draw()  # force re-draw
 
@@ -439,7 +443,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
                 line.translate(-self.Zcenter * self.lf_scaling.value())
 
         # Check the first and last point are matching Rint
-        Rbo = self.lam.get_Rbo()
+        Rbo = needed(self.lam, "lam").get_Rbo()
         Zbegin = curve_list[0].get_begin()
         Zend = curve_list[-1].get_end()
         if abs(abs(Zbegin) - Rbo) > Z_TOL:
@@ -613,7 +617,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
                 )
                 return
             save_file_path = QFileDialog.getSaveFileName(
-                self, self.tr("Save file"), dirname(self.dxf_path), "Json (*.json)"
+                self, self.tr("Save file"), dirname(self.dxf_path or ""), "Json (*.json)"
             )[0]
             if save_file_path not in ["", ".json", None]:
                 self.save_path = save_file_path

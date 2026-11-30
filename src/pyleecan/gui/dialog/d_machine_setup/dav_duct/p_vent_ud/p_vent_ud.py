@@ -54,7 +54,7 @@ class PVentUD(Ui_PVentUD, QWidget):
         self.w_path_json.param_name = None
         self.w_path_json.verbose_name = "Load from json"
         self.w_path_json.extension = "JSON file (*.json)"
-        self.w_path_json.update()
+        self.w_path_json.update_widget()
 
         # Update the GUI according to the current slot
         self.update_graph()

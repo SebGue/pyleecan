@@ -16,6 +16,7 @@ from pyleecan.gui.tools.draft import empty_all
 from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.material.material import Material
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib, LIB_KEY, MACH_KEY
 import matplotlib.pyplot as plt
 from tests.gui import gui_option  # Set unit as [m]
@@ -660,6 +661,24 @@ class TestDMatSetup(object):
 
         assert self.widget.w_setup.mat.mag.BH_curve.value[3, 0] == 5.36544
         assert self.widget.w_setup.mat.mag.BH_curve.value[3, 1] == 0.03
+
+    def test_losses_table(self):
+        """The table has the losses in columns, the material in lines"""
+        setup = self.widget.w_setup
+        setup.set_save_needed(is_save_needed=False)
+        value = setup.mat.mag.LossData.value.copy()
+        # Nothing changed (it was compared without the transposition)
+        setup.tab_values_losses.saveNeeded.emit()
+        assert not setup.is_save_needed
+        setup.tab_values_losses.w_tab.cellWidget(0, 1).setValue(7)
+        setup.tab_values_losses.saveNeeded.emit()
+        assert setup.is_save_needed
+        value[1, 0] = 7
+        assert (setup.mat.mag.LossData.value == value).all()
+        # Data of an Excel file (was an array of objects)
+        setup.mat.mag.LossData = ImportMatrixXls()
+        setup.tab_values_losses.saveNeeded.emit()
+        assert (setup.mat.mag.LossData.value == value).all()
 
     def test_losse_curve(self):
         """Check that the losse curve behave have expected"""

@@ -99,7 +99,7 @@ class WTreeEdit(QWidget):
 
         self.setLayout(self.hLayout)
 
-    def update(self, obj):  # ty: ignore[invalid-method-override]
+    def update_widget(self, obj):
         """Check if object has changed and update tree in case."""
         if not obj is self.obj:
             self.obj = obj
