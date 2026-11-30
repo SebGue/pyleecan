@@ -1,19 +1,19 @@
-def comp_width(self):
-    """Compute the average width of the Slot by dividing its surface by its height
+    def comp_width(self):
+        """Compute the average width of the Slot by dividing its surface by its height
 
-    Parameters
-    ----------
-    self : Slot
-        A Slot object
+        Parameters
+        ----------
+        self : Slot
+            A Slot object
 
-    Returns
-    -------
-    W2: float
-        Average width of the slot [m]
-    """
+        Returns
+        -------
+        W2: float
+            Average width of the slot [m]
+        """
 
-    S = self.comp_surface()
+        S = self.comp_surface()
 
-    H = self.comp_height()
+        H = self.comp_height()
 
-    return S / H
+        return S / H
