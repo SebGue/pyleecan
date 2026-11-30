@@ -76,6 +76,7 @@ class TestPWSlot29(object):
         self.widget.lf_W0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.W0 == 0.31
+        self.widget.apply_draft()
         assert self.test_obj.slot.W0 == 0.31
 
     def test_set_W1(self):
@@ -85,6 +86,7 @@ class TestPWSlot29(object):
         self.widget.lf_W1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.W1 == 0.32
+        self.widget.apply_draft()
         assert self.test_obj.slot.W1 == 0.32
 
     def test_set_W2(self):
@@ -94,6 +96,7 @@ class TestPWSlot29(object):
         self.widget.lf_W2.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.W2 == 0.33
+        self.widget.apply_draft()
         assert self.test_obj.slot.W2 == 0.33
 
     def test_set_H0(self):
@@ -103,6 +106,7 @@ class TestPWSlot29(object):
         self.widget.lf_H0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.H0 == 0.34
+        self.widget.apply_draft()
         assert self.test_obj.slot.H0 == 0.34
 
     def test_set_H1(self):
@@ -112,6 +116,7 @@ class TestPWSlot29(object):
         self.widget.lf_H1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.H1 == 0.35
+        self.widget.apply_draft()
         assert self.test_obj.slot.H1 == 0.35
 
     def test_set_H2(self):
@@ -121,6 +126,7 @@ class TestPWSlot29(object):
         self.widget.lf_H2.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.H2 == 0.36
+        self.widget.apply_draft()
         assert self.test_obj.slot.H2 == 0.36
 
     def test_output_txt(self):
@@ -165,30 +171,36 @@ class TestPWSlot29(object):
 
     def test_set_wedge(self):
         """Check that the GUI enables to edit the wedges"""
+        self.widget.apply_draft()
         assert self.test_obj.slot.wedge_mat is None
         assert not self.widget.g_wedge.isChecked()
         # Add new wedge
         assert self.widget.w_wedge_mat.c_mat_type.count() == 0
         self.widget.g_wedge.setChecked(True)
         assert self.widget.w_wedge_mat.c_mat_type.count() == 4
+        self.widget.apply_draft()
         assert self.test_obj.slot.wedge_mat is not None
         assert self.test_obj.slot.wedge_mat.name == "M400-50A"
         # Change material
         assert self.widget.w_wedge_mat.c_mat_type.currentIndex() == 2
         self.widget.w_wedge_mat.c_mat_type.setCurrentIndex(0)
+        self.widget.apply_draft()
         assert self.test_obj.slot.wedge_mat is not None
         assert self.test_obj.slot.wedge_mat.name == "Mat1"
         # Remove wedge
         self.widget.g_wedge.setChecked(False)
+        self.widget.apply_draft()
         assert self.test_obj.slot.wedge_mat is None
         # Add wedge again
         self.widget.g_wedge.setChecked(True)
         assert self.widget.w_wedge_mat.c_mat_type.count() == 4
+        self.widget.apply_draft()
         assert self.test_obj.slot.wedge_mat is not None
         assert self.test_obj.slot.wedge_mat.name == "M400-50A"
         # Add new type wedge
         self.widget.c_wedge_type.setCurrentIndex(1)
         assert str(self.widget.c_wedge_type.currentText()) == "Standard"
+        self.widget.apply_draft()
         assert self.test_obj.slot.wedge_type == 1
 
 

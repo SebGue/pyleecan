@@ -117,7 +117,7 @@ class SWSlot(Gen_SWSlot, QWidget):
         # If the Slot is not set, initialize it with a UD
         if self.obj.slot is None or type(self.obj.slot) is Slot:
             self.obj.slot = SlotUD()
-            self.obj.slot._set_None()
+            set_empty(self.obj.slot, "Zs")
 
         if self.obj.slot.Zs is None:
             self.si_Zs.clear()
@@ -179,11 +179,10 @@ class SWSlot(Gen_SWSlot, QWidget):
         if self.previous_slot[INIT_INDEX[index]] is None:
             # No previous slot of this type
             self.obj.slot = INIT_INDEX[index]()
-            if issubclass(WIDGET_LIST[index], SlotPage):
-                for name in WIDGET_LIST[index].all_fields():  # No default value
-                    set_empty(self.obj.slot, name)
-            else:
-                self.obj.slot._set_None()  # No default value
+            page = WIDGET_LIST[index]
+            names = page.all_fields() if issubclass(page, SlotPage) else ("Zs",)
+            for name in names:  # No default value
+                set_empty(self.obj.slot, name)
             if Zs is not None:
                 self.obj.slot.Zs = Zs
             self.obj.slot.wedge_mat = wedge_mat

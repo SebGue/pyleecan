@@ -33,6 +33,7 @@ class FloatField:
         """
         self.draft = draft
         self.name = name
+        self.is_missing_shown = False
         self.edit = edit
         info = type(draft.obj).model_fields[name]
         self.edit.unit = unit or (info.json_schema_extra or {}).get("unit", "")
@@ -92,7 +93,7 @@ class FloatField:
         error = self.draft.errors.get(self.name)
         if error:
             style = ERROR_STYLE
-        elif self.name in self.draft.missing:
+        elif self.is_missing_shown and self.name in self.draft.missing:
             style = MISSING_STYLE
         else:
             style = ""

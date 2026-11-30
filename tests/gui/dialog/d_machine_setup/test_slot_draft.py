@@ -50,7 +50,9 @@ def test_forward(widget, way):
             widget.nav_step.setCurrentRow(widget.slot_row + 1)
 
     type_text(widget, "W0", "")
+    assert widget.w_step.w_slot.out_problem.text() == ""
     forward()
+    assert widget.w_step.w_slot.out_problem.text() == "You must set W0 !"
     assert widget.popup.call_args.args[-1] == "You must set W0 !"
     assert widget.nav_step.currentRow() == widget.slot_row
     assert isinstance(widget.w_step, SWSlot)
@@ -72,6 +74,8 @@ def test_backward(widget):
     assert widget.last_index == widget.slot_row
     assert not widget.nav_step.item(widget.slot_row + 1).flags()
     widget.nav_step.setCurrentRow(widget.slot_row)
+    assert widget.w_step.w_slot.out_problem.text() == ""  # Until Next
+    widget.w_step.b_next.clicked.emit()
     assert widget.w_step.w_slot.out_problem.text() == "You must set W0 !"
 
 
@@ -82,7 +86,8 @@ def test_save_unfinished(widget, tmp_path):
         "PySide6.QtWidgets.QFileDialog.getSaveFileName", return_value=(path, "")
     ):
         assert widget.s_save()
-    assert widget.w_step.w_slot.out_problem.text() == "You must set W0 !"
+    assert widget.w_step.w_slot.lf_W0.text() == ""
+    assert widget.w_step.w_slot.out_problem.text() == ""  # Until Next
     machine = load(path)
     assert machine.stator.slot.W0 is None
     assert machine.stator.slot.W1 == SLOT["W1"]

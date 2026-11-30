@@ -5,9 +5,8 @@ from pyleecan._core.incomplete import required_fields, set_empty
 
 
 def missing_fields(obj, names):
-    """Names of the empty fields of an object, among the required ones."""
-    required = required_fields(type(obj))
-    return [name for name in names if name in required and getattr(obj, name) is None]
+    """Names of the empty fields of an object."""
+    return [name for name in names if getattr(obj, name) is None]
 
 
 def missing_message(names):
@@ -31,14 +30,15 @@ class Draft:
             Object to edit, which can be incomplete (unfinished machine)
         fields : iterable of str
             Fields the user fills; the other ones take their default value if they are
-            empty
+            empty and required
         """
         self.obj = obj.model_copy()
-        self.fields = tuple(fields)
+        self.needed = tuple(fields)
+        """Fields to fill, optional or not (the page updates them)"""
         self.errors = {}
         """Message of each field whose last value was refused"""
         self.is_edited = False
-        others = [name for name in type(obj).model_fields if name not in self.fields]
+        others = required_fields(type(obj)).difference(self.needed)
         for name in missing_fields(obj, others):
             default = type(obj).model_fields[name].get_default(call_default_factory=True)
             setattr(self.obj, name, default)
@@ -68,15 +68,18 @@ class Draft:
     @property
     def missing(self):
         """Fields to fill, without the ones having an error"""
-        names = missing_fields(self.obj, self.fields)
+        names = missing_fields(self.obj, self.needed)
         return [name for name in names if name not in self.errors]
 
     @property
     def problem(self):
         """Message of the errors, else of the missing fields (None: every field is set)"""
-        if self.errors:
-            return "\n".join(self.errors.values())
-        return missing_message(self.missing)
+        return self.error_message or missing_message(self.missing)
+
+    @property
+    def error_message(self):
+        """Message of the errors (None if there is none)"""
+        return "\n".join(self.errors.values()) or None
 
     def result(self):
         """Object to put in the machine"""

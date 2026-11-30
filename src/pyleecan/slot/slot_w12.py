@@ -49,7 +49,7 @@ class SlotW12(Slot):
         Unit: m; Default: 0.003; Minimum: 0
     H1 : float
         Slot middle height
-        Unit: m/rad; Default: 0; Minimum: 0
+        Unit: m; Default: 0; Minimum: 0
     R1 : float
         Wedges radius
         Unit: m; Default: 0.001; Minimum: 0
@@ -62,7 +62,7 @@ class SlotW12(Slot):
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus height."""
-    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m/rad"})
+    H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
     """Slot middle height"""
     R1: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
     """Wedges radius"""

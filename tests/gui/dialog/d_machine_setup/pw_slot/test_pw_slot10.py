@@ -232,6 +232,9 @@ class TestPWSlot10(object):
         """An empty field is shown, and the lamination keeps the last valid slot"""
         before = self.test_obj.slot
         self.type_text(name, "")
+        # Shown after the first try to leave the page only
+        assert self.widget.out_problem.text() == ""
+        assert getattr(self.widget, "lf_" + name).styleSheet() == ""
         assert self.widget.problem() == f"You must set {name} !"
         assert self.widget.out_problem.text() == f"You must set {name} !"
         assert "border" in getattr(self.widget, "lf_" + name).styleSheet()
