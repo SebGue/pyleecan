@@ -12,7 +12,6 @@ from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
-from pyleecan.utils.geometry import inter_circle_circle
 from pyleecan.utils.labels import DRAW_PROP_LAB, SOP_LAB, WIND_LAB
 from pyleecan.utils.plot import (
     ARROW_COLOR,
@@ -197,7 +196,9 @@ class SlotW16(Slot):
         x4t = xct
         Z4t = x4t + 1j * y4t
         Zct = xct + 1j * yct
-        Z3t = inter_circle_circle(Zct, self.R1, 0, R2)[0]
+        # The circles are tangent (R3 + R1 = R2): their intersection would depend on
+        # the rounding (no point or two)
+        Z3t = Zct * R2 / abs(Zct)
         Z4 = Z4t * np.exp(-1j * hsp)
         Z3 = Z3t * np.exp(-1j * hsp)
 

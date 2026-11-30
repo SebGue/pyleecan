@@ -195,6 +195,8 @@ Machine, slots and windings:
 - `SurfLine.get_patches` without line; `Surface.draw_FEMM` without its dict.
 - `Hole.plot`, arrows of the magnets: magnet surface which is not found.
 - `Winding.export_to_csv`, `WindingUD.import_from_csv`: a default value that always failed.
+- `SlotW16`, `HoleM50` without `H4`: valid values refused, depending on the rounding (so on the
+  computer).
 - Units in the class definitions: `SlotW12.H1`, `HoleM63.W0` ("m/rad"), `SlotW63.H1` ("m" for an
   angle), `Magnet.Lmag` (none).
 

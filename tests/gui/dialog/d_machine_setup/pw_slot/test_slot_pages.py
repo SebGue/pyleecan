@@ -208,7 +208,7 @@ def test_units(qapp, page_type, slot_type):
 
 def test_no_geometry(qapp):
     """Design rules fulfilled, but no geometry"""
-    lam = make(SlotW16, W0=0.02, W3=6e-3, H0=2e-3, H2=0.02, R1=1e-3)
+    lam = make(SlotW16, W0=0.1, W3=0.36, H0=5e-3, H2=0.03, R1=5e-3)
     assert lam.slot.check(lam=lam) is None
     page = PWSlot16(lam)
     assert page.problem().startswith("Unable to compute")

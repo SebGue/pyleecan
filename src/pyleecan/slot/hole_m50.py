@@ -748,11 +748,13 @@ class HoleM50(HoleMag):
             )
 
         point_dict = self._comp_point_coordinate(lam=lam)
-        if abs(point_dict["Z1"]) > abs(point_dict["Z11"]):
+        # Z1 = Z11 without H4: not an error because of the rounding
+        tol = 1e-9 * abs(point_dict["Z1"])
+        if abs(point_dict["Z1"]) > abs(point_dict["Z11"]) + tol:
             raise S50_W3CheckError(
                 "Points are colliding: unable to fulfill W3 constraints, for instance try increasing W3"
             )
-        if abs(point_dict["Z2"]) > abs(point_dict["Z1"]):
+        if abs(point_dict["Z2"]) > abs(point_dict["Z1"]) + tol:
             raise S50_W3CheckError(
                 "Points are colliding: unable to fulfill W3 constraints, for instance try increasing W3"
             )
