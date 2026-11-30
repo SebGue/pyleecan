@@ -1,17 +1,16 @@
-"""Contract of the target base PyleecanModel (Phase 2 design).
+"""Contract of the target base PyleecanModel .
 
 On small hand-written models: no legacy layer.
 """
 
 import json
-from typing import ClassVar
 
 import numpy as np
 import pytest
 from pydantic import Field
 
-from pyleecan._core.errors import CheckError
 from pyleecan._core import class_lookup as _import
+from pyleecan._core.errors import CheckError
 from pyleecan._core.pyleecan_model import Complex, NDArray, PyleecanModel
 
 INVALID = (ValueError, TypeError, CheckError)
@@ -22,20 +21,17 @@ and the shared check errors (CheckTypeError, CheckMinError...)"""
 # Models
 class MShape(PyleecanModel):
     name: str = ""
-    _package: ClassVar[str] = "Test"
 
 
 class MCircle(MShape):
     radius: float = Field(default=1.0, ge=0)
     center: Complex = 0j
     values: NDArray | None = None
-    _package: ClassVar[str] = "Test"
 
 
 class MDrawing(PyleecanModel):
     main: MShape | None = None
     shapes: list[MShape] = Field(default_factory=list)
-    _package: ClassVar[str] = "Test"
 
 
 @pytest.fixture

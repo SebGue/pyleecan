@@ -108,7 +108,7 @@ Branch `release_v2`. Steps and status: [phase2_release.md](phase2_release.md).
 | Absolute imports | done |
 | Python 3.11 to 3.14 | done (Windows) |
 | Switch to the final layout, legacy deleted | done (2026-11-30) |
-| Legacy compatibility layer removed | in progress (left: value conversions, `as_dict`) |
+| Legacy compatibility layer removed | done, except `as_dict` (with the files) |
 | Type hints, GUI validation (from Phase 1) | to do |
 | Tests refactored, one configuration file | to do |
 | Data, packaging, executables | to do |

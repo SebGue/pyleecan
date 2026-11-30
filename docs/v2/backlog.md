@@ -2700,10 +2700,17 @@ do not block the other Phase 2 increments.
       - Migration tool: `copy`, `compare`, `init_dict=obj.as_dict()`.
       - Speed as before the switch (Segment 3.4 us, `build_geometry` 13.5 ms, copy of the Prius
         0.2 ms, 37 files 75 ms); full benchmark once `as_dict` is removed.
-  - [ ] left in `LegacyModel`: integral float for an int, function given by its source, file
-        path or array given to an object field, custom setters, method replaced on an
-        object (mocks), v1 errors (`CheckTypeError`...), unknown keys ignored on load: to
-        sort into target features (kept in `PyleecanModel`) and v1 only (loader).
+- [x] (2026-11-30) Step 5, value conversions sorted (agreed by the maintainer):
+      - kept, in `PyleecanModel`: integral float for an int, real number for a complex (now
+        converted: files have "0j" where v1 wrote "0"), function given by its source, array given to an
+        `ImportMatrix` (`field_values.py`), custom setters, `CheckTypeError`... (`validation_errors.py`);
+      - loading only (`loading.py`, context of `from_dict` / `load`): unknown keys ignored, None
+        kept, file named for an object (None for a missing one, in a list too);
+      - removed: method replaced on an object, None in a list of objects (`XOutput.output_list`
+        is typed `list[Output | None]`).
+      - `LegacyModel` keeps `as_dict`, `from_dict` (Step 8) and `_set_None` (Step 6).
+      - One validator per field, its conversion found once: Segment 3.4 -> 2.6 us, `build_geometry`
+        13.5 -> 10 ms, 37 files 75 -> 60 ms.
   - [ ] GUI tests with random values (`uniform`): `test_pw_slot16` fails from time to time
         (impossible geometry, `IndexError` in `SlotW16._comp_point_coordinate` not caught by
         the widget): fixed values (Step 7), error of the class (Step 6).

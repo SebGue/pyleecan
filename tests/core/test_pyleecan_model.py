@@ -60,7 +60,7 @@ def test_round_trip_through_a_container():
     data = json.loads(json.dumps(slot.as_dict()))
     assert data["line_list"][0] == {
         "prop_dict": None,
-        "begin": "0",  # Legacy: an int given to a complex is kept (str(0))
+        "begin": "0j",
         "end": "1j",
         "__class__": "Segment",
     }
@@ -86,10 +86,7 @@ def test_load_ignores_unknown_keys_like_init_dict():
         Segment(begin=0, end=1, label="")  # The constructor rejects them
 
 
-def test_existing_method_can_be_replaced_on_an_object():
-    """Like FrozenClass: e.g. a mock in tests (not a field)."""
+def test_method_not_replaced_on_an_object():
     surface = PolarArc()
-    surface.get_lines = MagicMock(return_value=[])
-    assert surface.get_lines() == []
-    assert "get_lines" not in surface.as_dict()
-    assert PolarArc().get_lines() != []
+    with pytest.raises(AttributeError):
+        surface.get_lines = MagicMock(return_value=[])

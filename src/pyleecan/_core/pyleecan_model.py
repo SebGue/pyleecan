@@ -1,28 +1,27 @@
-"""Target base of the Pyleecan classes built on pydantic ``BaseModel`` (hand-written).
-
-``PyleecanModel`` is the Phase 2 design (see PLAN.md): the legacy behaviours
-are in ``LegacyModel`` (``_legacy_model.py``), which the generated classes
-inherit during Phase 1.
+"""Base of the Pyleecan classes, built on pydantic ``BaseModel``.
 
 - Validation: pydantic checks the type of every field, and its bounds (``ge``/``le``
   in ``Field``), at construction AND on assignment (``validate_assignment``).
-  Strict mode, like the legacy ``check_var``: no silent conversion ("3" is not
-  an int, True is not an int), but an int is accepted for a float.
-- Native types: ``complex`` also accepts int, float and its string form;
-  ``NDArray`` (numpy has no pydantic support) accepts a list.
-- API (shared with the dataclass base ``PyleecanClass``):
-  ``model_dump(mode="python"|"json")``, ``model_validate(data)``,
-  ``model_copy(deep=...)`` and ``==`` (numpy arrays compared by values).
+  Strict mode: no silent conversion ("3" is not an int, True is not an int), but an int
+  is accepted for a float; the conversions are in ``field_values``.
+- Errors: ``CheckTypeError``, ``CheckMinError``, ``CheckMaxError`` (the pydantic
+  ``ValidationError`` chained as ``__cause__``), ``TypeError`` for an unknown argument.
+- Optional fields: None only when typed so (``incomplete``).
+- Custom setters: a method ``_set_<field>`` runs when the field is assigned, if the field
+  is in ``_custom_setters`` (``SlotW11.W3``: W1 and W2 cleared).
+- API: ``model_dump(mode="python"|"json")``, ``model_validate(data)``,
+  ``model_copy(deep=...)``, ``from_object`` and ``==`` (arrays compared by values).
 - Polymorphism: the dump has a ``"__class__"`` key, and a dict with
   ``"__class__"`` builds that class, which must be a subclass of the declared
-  type. Unknown keys are rejected.
+  type. Unknown keys are rejected, except when loading (``loading``).
 - Metadata: the attribute docstrings are the field descriptions
   (``use_attribute_docstrings``), bounds are ``annotated_types.Ge``/``Le`` and
   the unit is in ``json_schema_extra``: everything is in ``model_fields``.
 """
 
+from contextvars import ContextVar
 from copy import deepcopy
-from typing import Annotated, Any
+from typing import Annotated, Any, ClassVar
 
 import numpy as np
 from pydantic import (
@@ -31,6 +30,8 @@ from pydantic import (
     PlainSerializer,
     PlainValidator,
     Strict,
+    ValidationError,
+    field_validator,
     model_serializer,
     model_validator,
 )
@@ -38,8 +39,24 @@ from pydantic_core import PydanticCustomError
 
 from pyleecan._core.base import PyleecanBase
 from pyleecan._core.class_lookup import LOOKUP, import_class
+from pyleecan._core.custom_setters import call_custom_setter, in_custom_setter
 from pyleecan._core.equality import values_equal
-from pyleecan._core.incomplete import incomplete_allowed, set_empty
+from pyleecan._core.field_values import convert_value
+from pyleecan._core.incomplete import (
+    incomplete_allowed,
+    is_incomplete_allowed,
+    pop_empty,
+    required_fields,
+    set_empty,
+)
+from pyleecan._core.loading import (
+    is_loading,
+    known_values,
+    pop_empty_items,
+    put_empty_items,
+    read_files,
+)
+from pyleecan._core.validation_errors import check_error
 
 
 def _import_model(class_name):
@@ -73,19 +90,22 @@ Complex = Annotated[complex, Strict(False)]
 """complex number (native pydantic type): int, float and "1+2j" are accepted"""
 
 
+_DEFERRED_SETTERS = ContextVar("_DEFERRED_SETTERS", default=frozenset())
+"""Custom-setter fields of the object being built, set after its validation"""
+
+
 class PyleecanModel(BaseModel, PyleecanBase):
-    """Target base of the Pyleecan classes built on pydantic."""
+    """Base of the Pyleecan classes."""
 
     model_config = ConfigDict(
-        strict=True,  # Like check_var: no silent conversion
+        strict=True,  # No silent conversion
         validate_assignment=True,  # Check on every assignment, not only at init
-        extra="forbid",  # Like FrozenClass: no new attribute
+        extra="forbid",  # No new attribute
         arbitrary_types_allowed=True,
         use_attribute_docstrings=True,  # Attribute docstring -> field description
         revalidate_instances="never",  # Keep the given (sub)class objects
         polymorphic_serialization=True,  # Dump subclass objects with their fields
-        # A legacy field name starting with "_" is the alias of the field (the
-        # generator removes the "_"): both names are accepted, the alias is dumped
+        # A v1 field name starting with "_" is the alias of the field (without the "_"): both names are accepted, the alias is dumped
         validate_by_name=True,
         validate_by_alias=True,
         serialize_by_alias=True,
@@ -96,44 +116,92 @@ class PyleecanModel(BaseModel, PyleecanBase):
         super().__pydantic_init_subclass__(**kwargs)
         LOOKUP.register(cls)  # User classes: loaded by their name
 
+    _custom_setters: ClassVar[tuple[str, ...]] = ()
+    """Fields set by a method (_set_<field>)"""
+
+    def __init__(self, /, **data):
+        empty = []
+        if is_incomplete_allowed():
+            data, empty = pop_empty(type(self), data)
+        # The values of the custom setters go through them after the
+        # validation of the other fields (e.g. setter="simu.input", converted
+        # by ParamExplorer._set_setter)
+        deferred = {
+            name: data.pop(name) for name in self._custom_setters if name in data
+        }
+        token = _DEFERRED_SETTERS.set(frozenset(deferred))
+        try:
+            super().__init__(**data)
+            for name, value in deferred.items():
+                setattr(self, name, value)  # Through the custom setter
+            for name in empty:
+                set_empty(self, name)
+        except ValidationError as error:
+            raise check_error(type(self), error, constructor=True) from error
+        finally:
+            _DEFERRED_SETTERS.reset(token)
+
+    def model_post_init(self, context):
+        deferred = _DEFERRED_SETTERS.get()
+        for name in self._custom_setters:
+            if name not in deferred:  # Called by __init__ with the given value
+                call_custom_setter(self, name, getattr(self, name))
+
+    def __setattr__(self, name, value):
+        if name in self._custom_setters and not in_custom_setter(self, name):
+            call_custom_setter(self, name, value)
+            return
+        if (
+            value is None
+            and is_incomplete_allowed()
+            and name in required_fields(type(self))
+        ):
+            set_empty(self, name)
+            return
+        try:
+            super().__setattr__(name, value)  # Validated by pydantic
+        except ValidationError as error:
+            raise check_error(type(self), error) from error
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def _convert_value(cls, value, info):
+        return convert_value(cls, info.field_name, value)
+
     @model_validator(mode="wrap")
     @classmethod
     def _load_class(cls, data, handler):
         """A dict with "__class__" builds that class (a subclass of cls)."""
-        if isinstance(data, dict) and "__class__" in data:
-            target = _import_model(data["__class__"])
-            data, empty = target._pop_empty(target._loaded_values(data))
-            if target is not cls:
-                if not issubclass(target, cls):
-                    raise PydanticCustomError(
-                        "class_type",
-                        "{target} is not a subclass of {expected}",
-                        {"target": target.__name__, "expected": cls.__name__},
-                    )
-                obj = target.model_validate(data)
-            else:
-                obj = handler(data)
-            for name in empty:
-                set_empty(obj, name)
-            return obj
-        return handler(data)
-
-    @classmethod
-    def _loaded_values(cls, data):
-        """Values of serialized data, without the "__class__" key."""
-        return {key: value for key, value in data.items() if key != "__class__"}
-
-    @classmethod
-    def _pop_empty(cls, data):
-        """Serialized data without the None to keep, names of their fields."""
-        return data, ()
+        if not (isinstance(data, dict) and "__class__" in data):
+            return handler(data)
+        target = _import_model(data["__class__"])
+        empty, items = (), {}
+        if is_loading():
+            data = read_files(target, known_values(target, data))
+            data, empty = pop_empty(target, data)
+            data, items = pop_empty_items(target, data)
+        else:
+            data = {key: value for key, value in data.items() if key != "__class__"}
+        if target is cls:
+            obj = handler(data)
+        elif issubclass(target, cls):
+            obj = target.model_validate(data)
+        else:
+            raise PydanticCustomError(
+                "class_type",
+                "{target} is not a subclass of {expected}",
+                {"target": target.__name__, "expected": cls.__name__},
+            )
+        for name in empty:
+            set_empty(obj, name)
+        put_empty_items(obj, items)
+        return obj
 
     @model_serializer(mode="wrap")
     def _dump_class(self, handler):
         data = handler(self)
         if not isinstance(data, dict):
-            # None in a field typed with a class (accepted by the legacy
-            # layer: Material.mag of a loaded machine): dumped as is
+            # None in a field typed with a class (incomplete object)
             return data
         data["__class__"] = type(self).__name__
         return data

@@ -78,10 +78,11 @@ class Test_PolarArc_meth(object):
         assert cpt_Arc1 == 2
         assert cpt_Segment == 2
 
-    def test_comp_length(self):
+    def test_comp_length(self, monkeypatch):
         """Check that you can compute the length of the polar arc"""
         surface = PolarArc(label="test", point_ref=1, angle=pi / 4, height=2)
-        surface.get_lines = MagicMock(return_value=[Segment(begin=0, end=1)])
+        lines = [Segment(begin=0, end=1)]
+        monkeypatch.setattr(PolarArc, "get_lines", MagicMock(return_value=lines))
         length = surface.comp_length()
         expected = 1
         assert round(abs(abs(length - expected) - 0), 7) == 0

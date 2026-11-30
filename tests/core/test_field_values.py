@@ -1,4 +1,4 @@
-"""The legacy layer (LegacyModel) applies the rules of the legacy classes."""
+"""Conversion and checks of the values of the fields."""
 
 import numpy as np
 import pytest

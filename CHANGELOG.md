@@ -218,6 +218,7 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Changed
 
+- A real number given to a complex field is stored as a complex.
 - **v2 layout** (2026-11-30): class packages at the root of `pyleecan`
   (`pyleecan.slot`, ...), `_core`, `interfaces`, `gui`, `utils`, `data`; `tests`,
   `docs`, `tutorials`, `tools`; names in lowercase. Old and new paths:
@@ -327,6 +328,8 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Removed
 
+- A file path given for an object (`LamSlotWind(slot="slot.json")`): `load(path)`; a method
+  replaced on an object; None in a list of objects.
 - `copy()` (`model_copy(deep=True)`; the old name raises an error), `compare()` (`==`),
   `init_dict=` and `init_str=` (`from_dict`, `load`, `Class.from_object(other)` to change
   the class of an object), `obj.get_logger()`.

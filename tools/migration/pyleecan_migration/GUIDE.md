@@ -96,6 +96,7 @@ slot.
   hole...): give a value, or leave the argument out to get the default. A file having
   None still loads.
 - `Class(field=-1)`: leave the argument out (same default value).
+- `Class(field="file.json")` for an object: `Class(field=load("file.json"))`.
 - `obj.copy()` is `obj.model_copy(deep=True)` (the old name raises an error: the one of
   pydantic would be shallow); `obj.compare(other)` is `obj == other`.
 - `Class(init_dict=...)`: `obj.model_copy(deep=True)` to copy, `Class.from_object(obj)` to

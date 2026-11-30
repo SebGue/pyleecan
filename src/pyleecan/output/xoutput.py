@@ -61,7 +61,7 @@ class XOutput(Output):
 
     paramexplorer_list: list[ParamExplorer] = Field(default_factory=list)
     """List containing ParamExplorer"""
-    output_list: list[Output] = Field(default_factory=list)
+    output_list: list[Output | None] = Field(default_factory=list)
     """List containing Output (or Xoutput) for each simulation"""
     xoutput_dict: dict[str, DataKeeper] = Field(default_factory=dict)
     """dictionary containing DataKeeper"""

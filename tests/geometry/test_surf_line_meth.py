@@ -11,20 +11,23 @@ from numpy import pi
 class Test_SurfLine_meth(object):
     """Unittest for SurfLine methods"""
 
-    def test_comp_length(self):
+    def test_comp_length(self, monkeypatch):
         """Check that you can compute the length of the Surface"""
         line1 = Arc1(begin=1, end=1j, radius=1)
-        line1.comp_length = MagicMock(return_value=1)
+        length1 = MagicMock(return_value=1)
+        monkeypatch.setattr(Arc1, "comp_length", length1)
         line2 = Arc2(begin=1, center=0, angle=pi / 2)
-        line2.comp_length = MagicMock(return_value=1)
+        length2 = MagicMock(return_value=1)
+        monkeypatch.setattr(Arc2, "comp_length", length2)
         line3 = Segment(begin=1j, end=0)
-        line3.comp_length = MagicMock(return_value=1)
+        length3 = MagicMock(return_value=1)
+        monkeypatch.setattr(Segment, "comp_length", length3)
 
         surface = SurfLine(line_list=[line1, line2, line3], label="test", point_ref=0)
         length = surface.comp_length()
-        line1.comp_length.assert_called_once()
-        line2.comp_length.assert_called_once()
-        line3.comp_length.assert_called_once()
+        length1.assert_called_once()
+        length2.assert_called_once()
+        length3.assert_called_once()
         assert round(abs(abs(length - 3) - 0), 7) == 0
 
     def test_rotate(self):

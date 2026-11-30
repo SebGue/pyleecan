@@ -13,25 +13,9 @@ legacy dictionaries:
 - the properties with an ``as_dict`` mode "1" or "2" are written as None.
 """
 
-from types import NoneType, UnionType
-from typing import Annotated, Union, get_args, get_origin
-
 import numpy as np
 
 from pyleecan._core.functions import SourceFunction
-
-
-def is_complex_annotation(annotation):
-    """True for complex, complex | None or an Annotated complex."""
-    if annotation is complex:
-        return True
-    origin = get_origin(annotation)
-    if origin is Annotated:
-        return is_complex_annotation(get_args(annotation)[0])
-    if origin in (Union, UnionType):
-        options = [option for option in get_args(annotation) if option is not NoneType]
-        return len(options) == 1 and is_complex_annotation(options[0])
-    return False
 
 
 def legacy_field(

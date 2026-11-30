@@ -38,9 +38,9 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   (`slot.comp_height(lam=lam)`, `eec.comp_parameters(machine=machine)`): keyword-only
   and required when the method always needs it, in all the classes of a family
   (`tests/repository/test_containers.py`).
-- The legacy layer (`LegacyModel`, `as_dict`, `from_dict`...)
-  is removed in Phase 2 Step 5; target API: `model_dump`, `model_validate`,
-  `model_copy`, `==`.
+- `LegacyModel` only has `as_dict`, `from_dict` (until Step 8) and `_set_None` (GUI, Step 6);
+  API: `model_dump`, `model_validate`, `model_copy`, `from_object`, `==`. Conversions of the
+  values: `_core/field_values.py`; what only a file accepts: `_core/loading.py`.
 - None only in the fields typed `X | None`; incomplete objects (loaded from a file, edited
   by the GUI) in `_core/incomplete.py`.
 - A module loaded lazily or inside a function says why in a comment (circular import,

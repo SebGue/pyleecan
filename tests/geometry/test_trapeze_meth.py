@@ -18,10 +18,11 @@ class Test_Trapeze_meth(object):
         expected = -1
         assert round(abs(abs(surface.point_ref - expected) - 0), 7) == 0
 
-    def test_comp_length(self):
+    def test_comp_length(self, monkeypatch):
         """Check that you can compute the length of the trapeze"""
         surface = Trapeze(point_ref=1j, label="test", height=6, W2=6, W1=3)
-        surface.get_lines = MagicMock(return_value=[Segment(begin=0, end=1)])
+        lines = [Segment(begin=0, end=1)]
+        monkeypatch.setattr(Trapeze, "get_lines", MagicMock(return_value=lines))
         length = surface.comp_length()
         expected = 1
         assert length == expected

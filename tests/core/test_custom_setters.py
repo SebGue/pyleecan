@@ -10,7 +10,7 @@ from pyleecan._core.functions import (
     legacy_function_source,
     resolve_wildcard_path,
 )
-from pyleecan._core.legacy_values import holds_pyleecan_objects
+from pyleecan._core.field_values import holds_pyleecan_objects
 
 
 def test_legacy_function_source():

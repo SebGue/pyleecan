@@ -26,7 +26,7 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 | 2. Absolute imports | done |
 | 3. Names | done |
 | 4. Switch to the final layout | done |
-| 5. Legacy compatibility layer removed | in progress (left: value conversions, `as_dict` with Step 8) |
+| 5. Legacy compatibility layer removed | done, except `as_dict` / `from_dict` (Step 8) |
 | 6. Carried over from Phase 1 (type hints, GUI validation) | to do |
 | 7. Tests and configuration | to do |
 | 8. Data, packaging, executables | to do |
@@ -110,9 +110,9 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 - [x] `None` only in the fields typed `X | None`, `-1` is no default value any more
       (2026-11-30, backlog); incomplete objects (files, GUI) until Step 6.
 - [x] `copy`, `compare`, `init_dict=` / `init_str=`, `_package` removed (2026-11-30).
-- [ ] Value conversions of `LegacyModel` (backlog), root classes on the target base
-      (`PyleecanModel`); no deprecation period.
-- [ ] `as_dict` / `from_dict`: with the file format (Step 8).
+- [x] Value conversions of `LegacyModel` sorted: in `PyleecanModel`, loading only, or
+      removed (2026-11-30, backlog).
+- [ ] `as_dict` / `from_dict`, then `LegacyModel` deleted: with the file format (Step 8).
 - [x] Parent fallback of the loggers and base `get_logger` removed (2026-11-30).
 - [ ] Rerun the Step 18 benchmark once the legacy layer is removed; if a
       scenario misses its acceptance figure (`build_geometry` above 3 times
