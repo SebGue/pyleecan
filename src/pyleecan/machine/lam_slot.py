@@ -1,19 +1,19 @@
-def has_magnet(self):
-    """Return if LamSlot has magnets
+    def has_magnet(self):
+        """Return if LamSlot has magnets
 
-    Parameters
-    ----------
-    self : LamSlot
-        A LamSlot object
+        Parameters
+        ----------
+        self : LamSlot
+            A LamSlot object
 
-    Returns
-    -------
-    has_magnet : bool
-        True if LamSlot has magnets
-    """
+        Returns
+        -------
+        has_magnet : bool
+            True if LamSlot has magnets
+        """
 
-    return (
-        hasattr(self, "magnet")
-        or hasattr(self, "magnet_north")
-        or hasattr(self, "magnet_south")
-    )
+        return (
+            hasattr(self, "magnet")
+            or hasattr(self, "magnet_north")
+            or hasattr(self, "magnet_south")
+        )

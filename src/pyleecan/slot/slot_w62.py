@@ -1,19 +1,19 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
 
-def comp_surface_active(self):
-    """Compute the Slot inner surface for winding
+    def comp_surface_active(self):
+        """Compute the Slot inner surface for winding
 
-    Parameters
-    ----------
-    self : SlotW62
-        A SlotW62 object
+        Parameters
+        ----------
+        self : SlotW62
+            A SlotW62 object
 
-    Returns
-    -------
-    Swind: float
-        Slot inner surface for winding [m**2]
+        Returns
+        -------
+        Swind: float
+            Slot inner surface for winding [m**2]
 
-    """
+        """
 
-    return 2 * self.W2 * self.H2
+        return 2 * self.W2 * self.H2

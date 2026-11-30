@@ -1,14 +1,14 @@
-def reverse(self):
-    """Reverse the begin and end point of the Line
+    def reverse(self):
+        """Reverse the begin and end point of the Line
 
-    Parameters
-    ----------
-    self : Arc2
-        An Arc2 object
+        Parameters
+        ----------
+        self : Arc2
+            An Arc2 object
 
-    Returns
-    -------
-    """
+        Returns
+        -------
+        """
 
-    self.begin = self.get_end()
-    self.angle = -self.angle
+        self.begin = self.get_end()
+        self.angle = -self.angle
