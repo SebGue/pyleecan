@@ -98,12 +98,15 @@ class CondType12(Conductor):
             The wires are too big to fit in the conductor
         """
 
+        if self.Wins_cond is None and self.Nwppc > 1:
+            return  # Conductor diameter unknown
+
         Swire = (
             np.power((self.Wwire + 2 * self._Wins_wire()) / 2.0, 2) * np.pi * self.Nwppc
         )
         Scond = self.comp_surface()
 
-        if Swire > Scond:
+        if Swire > Scond * (1 + 1e-9):  # Same diameters: rounding errors
             if self.Nwppc == 1:
                 raise C12_WireDontFit("The wire is too big to fit in the conductor")
             else:

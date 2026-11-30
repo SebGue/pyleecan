@@ -92,6 +92,10 @@ class LamH(Lamination):
         else:
             return self.Rext - R
 
+    def _comp_vent_radius(self) -> tuple[float, float]:
+        """The ducts can be air cavities between the holes"""
+        return self.Rint, self.Rext
+
     # Inlined from Methods.Machine.LamH.comp_masses
     def comp_masses(self) -> dict:
         """Compute the Lamination masses

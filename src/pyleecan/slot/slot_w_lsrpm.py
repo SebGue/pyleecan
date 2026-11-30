@@ -428,8 +428,8 @@ class SlotWLSRPM(Slot):
 
         """
 
-        if self.is_outwards(lam=lam):
-            raise SLSRPMOutterError("Slot Type LSRPM can’t be used on outer lamination")
+        if not self.is_outwards(lam=lam):
+            raise SLSRPMOutterError("Slot Type LSRPM can’t be used on inner lamination")
 
     # Inlined from Methods.Slot.SlotWLSRPM.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:

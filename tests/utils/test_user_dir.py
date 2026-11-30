@@ -39,12 +39,18 @@ def content(folder):
     }
 
 
+CHANGED = ("SPMSM_002.json",)
+"""Files of the library which are not the ones of v1 any more"""
+
+
 @pytest.fixture
 def v1_dir(user_dir):
     """Folder of a user of v1: copies of the library, own and modified files."""
     for name, v1_name in (("machine", "Machine"), ("material", "Material")):
         (user_dir / v1_name).mkdir(parents=True)
         for path in (LIBRARY / name).glob("*.json"):
+            if path.name in CHANGED:
+                continue
             copyfile(path, user_dir / v1_name / path.name)
     (user_dir / "Machine" / "my_machine.json").write_text("{}")
     (user_dir / "Machine" / "project").mkdir()

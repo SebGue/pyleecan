@@ -819,13 +819,7 @@ class Lamination(PyleecanModel):
 
             # The ventilation duct must be on the yoke
             if vent.Zh > 0:
-                if self.is_internal:
-                    Rin = self.Rint
-                    Rout = self.Rint + self.comp_height_yoke()
-                else:
-                    Rin = self.Rint + self.comp_height_yoke()
-                    Rout = self.Rext
-
+                Rin, Rout = self._comp_vent_radius()
                 (Rmin, Rmax) = vent.comp_radius(lam=self)
 
                 if Rmin < Rin:
@@ -836,6 +830,18 @@ class Lamination(PyleecanModel):
                     raise LC_VentYokeOut(
                         "The ventilation ducts cross the yoke external radius"
                     )
+
+    def _comp_vent_radius(self) -> tuple[float, float]:
+        """Radius between which the ventilation ducts must be (the yoke)
+
+        Returns
+        -------
+        Rin, Rout : float
+            Minimum and maximum radius [m]
+        """
+        if self.is_internal:
+            return self.Rint, self.Rint + self.comp_height_yoke()
+        return self.Rint + self.comp_height_yoke(), self.Rext
 
     # Inlined from Methods.Machine.Lamination.comp_angle_q_axis
     def comp_angle_q_axis(self, *, machine: Machine) -> float:

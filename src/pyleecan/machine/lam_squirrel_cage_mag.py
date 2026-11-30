@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, cast
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.errors import SquirrelCageCheckError
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.slot.hole import Hole
@@ -140,9 +141,13 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
         # Check p
         p = self.needed_winding().p
-        assert len(self.hole) > 1
+        if len(self.hole) == 0:
+            raise SquirrelCageCheckError("LamSquirrelCageMag must have a hole")
         for hole in self.hole:
-            assert hole.Zh / 2 == p
+            if hole.Zh / 2 != p:
+                raise SquirrelCageCheckError(
+                    "The holes and the winding must have the same value for p"
+                )
 
     # Inlined from Methods.Machine.LamSquirrelCageMag.comp_surfaces
     def comp_surfaces(self) -> dict:

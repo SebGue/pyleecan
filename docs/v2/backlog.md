@@ -2826,10 +2826,13 @@ do not block the other Phase 2 increments.
             replaced by the mechanical radius, but `Machine.check` never ran, see below;
       - [x] (2026-11-30) `Machine.check`: infinite recursion for most machines, `shaft.Drsh` without
             shaft (`super(type(self), self)`, also in v1);
-      - [ ] 14 of the 37 machines of the library are refused by `Machine.check`: `CondType12` too big
-            (BMW_i3, SPMSM_002, both Stellantis, TESLA_S; slotless_M18: diameter not set),
-            ventilations out of the yoke (both Jaguar), ring too large (SCIM_006,
-            SCIM_L2EP), slot (SCIM_010, LSRPM_001, SPMSM_LamSlotMultiWind), assertion (LSPM_001);
+      - [ ] 14 of the 37 machines of the library were refused by `Machine.check`. [x] (2026-11-30) five
+            checks fixed (both Jaguar, SCIM_010, LSRPM_001, slotless_M18 accepted), SPMSM_002
+            corrected. Refused on purpose (agreed): SCIM_006, SCIM_L2EP (ring larger than the
+            bore, real values unknown), SPMSM_LamSlotMultiWind (magnets which touch). To decide:
+            `Wins_cond` of BMW_i3, TESLA_S, both Stellantis (diameter of one wire; not emptied: the
+            GUI needs it, the machines would stop at the conductor step); `p` of the cage of LSPM_001
+            (3, with 4 poles and p=2 in the stator; hidden by the assertion fixed);
       - [ ] `EEC_LSRPM.comp_parameters`: unfinished in v1 (`self.N0`, `comp_fluxlinkage`
             of the magnetic model): finish or delete;
       - [ ] `EEC.comp_fluxlinkage`: its simulation took the result path of the simulation

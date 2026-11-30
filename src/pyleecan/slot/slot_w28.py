@@ -326,7 +326,8 @@ class SlotW28(Slot):
 
         alpha = 2 * np.arcsin((2 * self.R1 + self.W3) * 0.5 / R1)
 
-        if alpha > 2 * np.pi / self.Zs:
+        # 0.1 %: the slots can fill the whole pitch
+        if alpha > 1.001 * 2 * np.pi / self.Zs:
             raise S28_ZsCheckError("There are too many slots to match W3 and R1")
 
     # Inlined from Methods.Slot.SlotW28.comp_angle_opening

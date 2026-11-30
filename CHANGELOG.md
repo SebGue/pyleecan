@@ -212,6 +212,9 @@ Machine, slots and windings:
 - `Bore.plot`: color of the stator for a rotor.
 - `Machine.plot_anim_rotor`: error with a lamination with holes.
 - `ImportMatrixXls(is_allsheets=True)`: read `file.xlsx` whatever the path, and failed.
+- `Machine.check` refused valid machines: `SlotWLSRPM` (inverted check), one hole in a
+  `LamSquirrelCageMag`, slots `SlotW28` filling the pitch (rounding), ventilation ducts between the
+  holes, `CondType12` without conductor diameter. `SPMSM_002`: diameter with the insulation.
 - GUI: "draw in GMSH" always failed; a machine of a type the GUI does not know was a `ValueError`
   instead of the message; a simulation which fails raised a second error hiding the first one
   (now shown in a popup).
