@@ -2974,6 +2974,27 @@ do not block the other Phase 2 increments.
         simulation, skew. `ty` checks all of `src/pyleecan` without error, but `_vendor` and the `ui_*`
         modules. A popup shows the error of a
         simulation which fails (only logged in v1; agreed).
+- [ ] **Next session (agreed 2026-11-30), in this order**:
+  - [ ] Full fast suite: not run on `23f1b91c9` since the last fix of a test (`test_user_dir.py`).
+  - [ ] `Wins_cond` of BMW_i3, TESLA_S and both Stellantis: smallest diameter containing the wires
+        (with their insulation); computed, not measured. Remove them from `REFUSED` in
+        `tests/machine/test_machine_check.py`, add them to `CHANGED` in `tests/utils/test_user_dir.py`.
+  - [ ] `LSPM_001`: `p = 2` for the cage (library and `tests/data/load_gui`), same two lists; run
+        `tests/plot/test_lspm.py`.
+  - [ ] Moves, a group of commits for each (renames alone, listed in `.git-blame-ignore-revs`, then the
+        imports): `elmer` -> `interfaces/elmer`; `converter` -> `interfaces/motorcad` (both still found
+        by the class lookup, `CLASS_PACKAGES` has one level of folders); `gui_option` -> ordinary
+        classes in `gui/tools/units.py` (`pyleecan.gui.gui_option` is the variable of the options;
+        Qt not imported by the class lookup); `simulation/dxf_import` -> `machine/dxf_import`;
+        `data/gui/pyleecan.css` -> `gui/resources` (`data/gui` removed; test that the configuration of a
+        user keeps working); `tests/Results` -> `tests/results` (`.gitignore`, `_test_paths.py`,
+        `conftest.py`, `CLAUDE.md`). For each one: `migration_map.json`, `build_v1_imports.py`,
+        tutorials, docs. Files saved by the users not concerned (names of classes only).
+  - [ ] `src/pyleecan/Results`: deleted by the owner (old local results; the results are in the folder
+        of the user, kept so). Remove it from `.gitignore`, `pyproject.toml`
+        (`source-exclude`) and `OTHER_FOLDERS` of `tests/_test_paths.py`.
+  - [ ] Then Step 7: skipped tests (a reason for each, then fix or delete), `tmp_path`, warnings as
+        errors.
 - [x] (2026-11-30) Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.
