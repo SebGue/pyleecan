@@ -167,7 +167,8 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 - [x] **Python 3.11 to 3.14** (2026-11-29): code, dependencies and tox; same
       results on the four versions (details in the backlog).
 - [x] CI (`.github/workflows/tests.yml`, 2026-11-30): lint and fast tests on each push, Windows
-      and Ubuntu, Python 3.11 and 3.14. [ ] First runs checked; long tests (FEMM) on demand.
+      and Ubuntu, Python 3.11 and 3.14; first runs green the same day. [ ] Long tests (FEMM) on
+      demand.
 - [x] The tests are moved once: the rename-only commits of the switch first
       (Step 4), then the refactoring.
 

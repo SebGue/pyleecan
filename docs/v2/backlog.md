@@ -2581,6 +2581,12 @@ do not block the other Phase 2 increments.
   - [ ] FEMM tests: with the branch of the maintainer (FEMM 5.0, EEC, LUT).
   - [ ] webinar notebooks using classes removed in v1 already (Step 9).
   - [x] flaky GUI tests (random values): seeded.
+- [x] (2026-11-30) First CI runs (4), all jobs green at the last one (3 to 6 min each). Found: 8
+      GUI tests running FEMM without the marker (now refused by `tests/conftest.py`; on Windows
+      they waited for a message box), capitals of file names (Linux; checked by
+      `tests/repository/test_names.py`), one exact comparison of floats, VTK crashing without
+      graphic driver (Windows: `pyvista/setup-headless-display-action`).
+  - [ ] the 5 "new machine" GUI tests are skipped without FEMM: split them (Step 6).
 - [ ] Repository layout: see the tree and table of phase2_release.md (decided
       2026-11-29). Functions:
   - `converter/utils/`: the 22 MotorCAD rules, `rule_functions`;
