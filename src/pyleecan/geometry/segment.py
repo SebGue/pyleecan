@@ -68,3 +68,21 @@
         femm.mi_selectsegment((X1 + X2) / 2, (Y1 + Y2) / 2)
         femm.mi_setsegmentprop(propname, element_size, automesh, hide, group)
         femm.mi_clearselected()
+    # -*- coding: utf-8 -*-
+
+
+    def get_begin(self):
+        """Return the begin point of the segment
+
+        Parameters
+        ----------
+        self : Segment
+            A Segment object
+
+        Returns
+        -------
+        begin: complex
+            Begin point of the Segment
+        """
+
+        return self.begin

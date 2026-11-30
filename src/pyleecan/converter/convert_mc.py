@@ -55,3 +55,13 @@
             self.other_dict["[Design_Options]"]["BPM_Rotor"] = name_slot
 
         self.get_logger().info(f"Conversion {magnet_type} into {name_slot}")
+    def convert_material_to_other(self, is_stator, name):
+        """Selects correct material and implements it in dict
+
+        Parameters
+        ----------
+        self : ConvertMC
+            A ConvertMC object
+        """
+
+        return

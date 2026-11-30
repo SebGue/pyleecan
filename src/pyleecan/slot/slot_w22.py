@@ -30,3 +30,22 @@
 
         if 2 * pi / self.Zs <= self.W2:
             raise S22_SpCheckError("You must have W2 < 2*pi/Zs")
+    # -*- coding: utf-8 -*-
+
+
+    def comp_angle_opening(self):
+        """Compute the average opening angle of the Slot
+
+        Parameters
+        ----------
+        self : SlotW22
+            A SlotW22 object
+
+        Returns
+        -------
+        alpha: float
+            Average opening angle of the slot [rad]
+
+        """
+
+        return self.W0

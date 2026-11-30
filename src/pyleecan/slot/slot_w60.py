@@ -45,3 +45,24 @@
 
         if self.W3 >= (self.W1 - self.W2) / 2:
             raise S60_WindWError("You must have W3 < (W1-W2)/2")
+    # -*- coding: utf-8 -*-
+
+    from numpy import pi
+
+
+    def comp_angle_opening(self):
+        """Compute the average opening angle of the Slot
+
+        Parameters
+        ----------
+        self : SlotW60
+            A SlotW60 object
+
+        Returns
+        -------
+        alpha: float
+            Average opening angle of the slot [rad]
+
+        """
+
+        return 2 * pi / self.Zs

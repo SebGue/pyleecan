@@ -35,3 +35,26 @@
 
         if self.H1_is_rad and self.H1 >= pi / 2:
             raise S10_H1rCheckError("With H1 in radian, you must have H1 < pi/2")
+    # -*- coding: utf-8 -*-
+
+    from numpy import arcsin
+
+
+    def comp_angle_opening(self):
+        """Compute the average opening angle of the Slot
+
+        Parameters
+        ----------
+        self : SlotW10
+            A SlotW10 object
+
+        Returns
+        -------
+        alpha: float
+            Average opening angle of the slot [rad]
+
+        """
+
+        Rbo = self.get_Rbo()
+
+        return float(2 * arcsin(self.W0 / (2 * Rbo)))

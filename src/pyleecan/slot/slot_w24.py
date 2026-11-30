@@ -35,3 +35,24 @@
             and 2 * arcsin(self.W3 / (2 * Rbo - self.H2)) > 2 * pi / self.Zs
         ):
             raise S24_HWCheckError("The teeth are too wide, reduce Zs, H2 or W3")
+    # -*- coding: utf-8 -*-
+    from numpy import arcsin, pi
+
+
+    def comp_angle_opening(self):
+        """Compute the average opening angle of the Slot
+
+        Parameters
+        ----------
+        self : SlotW24
+            A SlotW24 object
+
+        Returns
+        -------
+        alpha: float
+            Average opening angle of the slot [rad]
+
+        """
+
+        alpha = float(arcsin(self.W3 / (2 * self.get_Rbo())))
+        return 2 * pi / self.Zs - 2 * alpha
