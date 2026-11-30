@@ -3,7 +3,7 @@ from os.path import isdir, isfile, join
 from shutil import rmtree
 from multiprocessing import cpu_count
 import matplotlib.pyplot as plt
-from os import makedirs, listdir
+from os import makedirs, listdir, remove
 from numpy import max as np_max
 
 from PySide6 import QtWidgets
@@ -321,7 +321,8 @@ class TestNewMachineZoe(object):
             file_path,
             "CSV (*.csv)",
         )
-        assert not isfile(file_path)
+        if isfile(file_path):  # Written by the other test of the class
+            remove(file_path)
         with mock.patch(
             "PySide6.QtWidgets.QFileDialog.getSaveFileName", return_value=return_value
         ):

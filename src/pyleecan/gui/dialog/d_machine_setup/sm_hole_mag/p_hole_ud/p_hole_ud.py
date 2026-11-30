@@ -169,7 +169,7 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
             self.dxf_gui = DXF_Hole(
                 Zh=self.hole.Zh, Lmag=self.lam.L1, lam=self.lam
             )
-            self.dxf_gui.setWindowFlags(Qt.Window)  # To maximize the GUI
+            self.dxf_gui.setWindowFlags(Qt.WindowType.Window)  # To maximize the GUI
             self.dxf_gui.show()
             # Update the hole when saving
             self.dxf_gui.accepted.connect(self.set_dxf_path)

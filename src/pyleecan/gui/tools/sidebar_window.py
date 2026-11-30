@@ -1,5 +1,12 @@
+from __future__ import annotations
+
 import sys
+from typing import TYPE_CHECKING
+
 from PySide6 import QtWidgets, QtGui, QtCore
+
+if TYPE_CHECKING:
+    from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 
 """
 def _setColor(widget):
@@ -11,6 +18,9 @@ def _setColor(widget):
 
 
 class SidebarWindow(QtWidgets.QMainWindow):
+    DesignWidget: DMachineSetup
+    """Machine setup (set by run_GUI)"""
+
     def __init__(self):
         # === App-Init ===
         super(SidebarWindow, self).__init__()
@@ -88,8 +98,8 @@ class SidebarWindow(QtWidgets.QMainWindow):
         To install eventFilter on a Widget:
             widget.installEventFilter(instance_of_main_window)
         """
-        if event.type() == QtCore.QEvent.KeyPress:
-            if event.key() in (QtCore.Qt.Key_Escape,):
+        if event.type() == QtCore.QEvent.Type.KeyPress:
+            if event.key() in (QtCore.Qt.Key.Key_Escape,):
                 return True
         return super(SidebarWindow, self).eventFilter(obj, event)
 

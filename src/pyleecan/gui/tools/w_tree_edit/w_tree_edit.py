@@ -66,12 +66,12 @@ class WTreeEdit(QWidget):
         # self.treeView.setColumnWidth(0, 150)
         self.treeView.setMinimumWidth(100)
 
-        self.treeView.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.treeView.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.selectionModel = self.treeView.selectionModel()
 
         self.statusBar = QStatusBar()
         self.statusBar.setSizeGripEnabled(False)
-        self.statusBar.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Maximum)
+        self.statusBar.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
         self.statusBar.setStyleSheet(
             "QStatusBar {border: 1px solid rgb(200, 200, 200)}"
         )
@@ -99,7 +99,7 @@ class WTreeEdit(QWidget):
 
         self.setLayout(self.hLayout)
 
-    def update(self, obj):
+    def update(self, obj):  # ty: ignore[invalid-method-override]
         """Check if object has changed and update tree in case."""
         if not obj is self.obj:
             self.obj = obj

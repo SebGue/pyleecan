@@ -151,6 +151,7 @@ include = [
     "src/pyleecan/elmer",
     "src/pyleecan/force",
     "src/pyleecan/geometry",
+    "src/pyleecan/gui/tools",
     "src/pyleecan/import_data",
     "src/pyleecan/interfaces",
     "src/pyleecan/loss",
@@ -165,8 +166,10 @@ include = [
     "src/pyleecan/simulation",
     "src/pyleecan/slot",
     "src/pyleecan/structural",
+    "src/pyleecan/run_gui.py",
     "src/pyleecan/utils",
 ]
+exclude = ["src/pyleecan/gui/**/ui_*.py"]  # Compiled from the .ui files (tools/gui/compile_ui.py)
 
 [tool.ruff]
 exclude = ["src/pyleecan/Results", "tests/Results", "*.ipynb"]

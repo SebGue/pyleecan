@@ -67,9 +67,9 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
 
         # Icon preparation
         self.delete_icon = QPixmap(pixmap_dict["cross"])
-        self.delete_icon.scaled(ICON_SIZE, ICON_SIZE, Qt.KeepAspectRatio)
+        self.delete_icon.scaled(ICON_SIZE, ICON_SIZE, Qt.AspectRatioMode.KeepAspectRatio)
         self.highlight_icon = QPixmap(pixmap_dict["search"])
-        self.highlight_icon.scaled(ICON_SIZE, ICON_SIZE, Qt.KeepAspectRatio)
+        self.highlight_icon.scaled(ICON_SIZE, ICON_SIZE, Qt.AspectRatioMode.KeepAspectRatio)
 
         # Tutorial video link
         self.url = "https://pyleecan.org/videos.html#feature-tutorials"
@@ -136,11 +136,11 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
 
         # Set table column width
         header = self.w_surface_list.horizontalHeader()
-        header.setSectionResizeMode(DEL_COL, QHeaderView.ResizeToContents)
-        header.setSectionResizeMode(HL_COL, QHeaderView.ResizeToContents)
-        header.setSectionResizeMode(TYPE_COL, QHeaderView.ResizeToContents)
-        header.setSectionResizeMode(REF_COL, QHeaderView.ResizeToContents)
-        header.setSectionResizeMode(OFF_COL, QHeaderView.ResizeToContents)
+        header.setSectionResizeMode(DEL_COL, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(HL_COL, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(TYPE_COL, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(REF_COL, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(OFF_COL, QHeaderView.ResizeMode.ResizeToContents)
 
         # Connect signals to slot
         self.w_path_selector.pathChanged.connect(self.open_document)

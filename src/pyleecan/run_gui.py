@@ -4,7 +4,7 @@ from os.path import dirname, isfile, join
 from sys import argv, exit
 
 from matplotlib.backends.backend_qtagg import (
-    FigureCanvas,
+    FigureCanvasQTAgg as FigureCanvas,
 )  # needed for proper exe gen.
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import QTranslator

@@ -1,6 +1,6 @@
 import sys
 from os.path import join, isdir, isfile
-from os import makedirs, listdir
+from os import makedirs, listdir, remove
 from multiprocessing import cpu_count
 import matplotlib.pyplot as plt
 from numpy import max as np_max
@@ -303,7 +303,8 @@ class TestNewMachineBenchmarkNS(object):
             file_path,
             "CSV (*.csv)",
         )
-        assert not isfile(file_path)
+        if isfile(file_path):  # Written by the other test of the class
+            remove(file_path)
         with mock.patch(
             "PySide6.QtWidgets.QFileDialog.getSaveFileName", return_value=return_value
         ):

@@ -63,9 +63,9 @@ class WMatSelectV(QGroupBox):
         # To have grey title when disabled
         palette = QPalette()
         palette.setColor(
-            QPalette.Disabled,
-            QPalette.WindowText,
-            QApplication.palette().color(QPalette.Disabled, QPalette.WindowText),
+            QPalette.ColorGroup.Disabled,
+            QPalette.ColorRole.WindowText,
+            QApplication.palette().color(QPalette.ColorGroup.Disabled, QPalette.ColorRole.WindowText),
         )
         self.setPalette(palette)
 

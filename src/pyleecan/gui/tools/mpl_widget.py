@@ -21,14 +21,14 @@ class MPLWidget(QWidget):
     def setupUi(self, is_toolbar=True, is_horizontal=False):
         # toolbar; only use 'vertical' with coordinates 'False' due to size issue
         coords = False
-        orient = Qt.Vertical
+        orient = Qt.Orientation.Vertical
         if is_horizontal:
             coords = True
-            orient = Qt.Horizontal
+            orient = Qt.Orientation.Horizontal
 
         # === Widgets ===
         self.canvas = MPLCanvas()
-        self.canvas.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.canvas.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
 
         self.toolbar = NavigationToolbar2QT(self.canvas, self, coordinates=coords)
         self.toolbar.setOrientation(orient)

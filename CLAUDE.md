@@ -62,7 +62,7 @@ uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fas
 - Every class: `tests/core/test_every_class.py`; layout, wheel, containers, v1 imports:
   `tests/repository`. Data in `tests/data`, paths in `tests/_test_paths.py`.
 - Lint: `ruff check` (no warning), `ruff format` (not the GUI); types: `uv run ty check`
-  (no error in the packages of `[tool.ty.src]`, `pyproject.toml`).
+  (no error in the packages of `[tool.ty.src]`, `pyproject.toml`; the `ui_*` modules excluded).
 
 ## Migration from v1
 

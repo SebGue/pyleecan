@@ -1,4 +1,7 @@
-from numpy import hstack, vstack, zeros, savetxt
+from typing import cast
+
+from pyleecan._core.check import needed
+from numpy import hstack, ndarray, vstack, zeros, savetxt
 from PySide6.QtWidgets import QDialog, QFileDialog
 from pandas import read_csv
 from pyleecan.gui.tools.float_edit import FloatEdit
@@ -50,7 +53,7 @@ class DTableData(Ui_DTableData, QDialog):
         """
         QDialog.__init__(self, parent)
         self.setupUi(self)
-        self.data = data if data is not None else zeros((1, 2))
+        self.data: ndarray = data if data is not None else zeros((1, 2))
         self.Vmin = Vmin
         self.Vmax = Vmax
         self.def_value = 0  # Value to set in empty cell (get_data)
@@ -76,7 +79,7 @@ class DTableData(Ui_DTableData, QDialog):
         self.b_import.clicked.connect(self.import_csv)
         self.b_plot.clicked.connect(self.s_plot)
 
-    def update(self):
+    def update(self):  # ty: ignore[invalid-method-override]
         """Update the Widget according to the current data"""
         self.si_row.setValue(self.data.shape[0])
         self.si_col.setValue(self.data.shape[1])
@@ -148,16 +151,17 @@ class DTableData(Ui_DTableData, QDialog):
 
         for ii in range(nrow):
             for jj in range(ncol):
-                self.w_tab.setCellWidget(ii, jj, FloatEdit())
+                cell = FloatEdit()
+                self.w_tab.setCellWidget(ii, jj, cell)
                 # Add the min/max to the widget
-                self.w_tab.cellWidget(ii, jj).validator().setBottom(self.Vmin)
-                self.w_tab.cellWidget(ii, jj).validator().setTop(self.Vmax)
+                cell.validator().setBottom(self.Vmin)
+                cell.validator().setTop(self.Vmax)
                 # Set the values
-                self.w_tab.cellWidget(ii, jj).setValue(self.data[ii, jj])
+                cell.setValue(self.data[ii, jj])
                 # Enable / Disable
-                self.w_tab.cellWidget(ii, jj).setEnabled(self.isEnabled_widget)
+                cell.setEnabled(self.isEnabled_widget)
                 # Connect the slot
-                self.w_tab.cellWidget(ii, jj).editingFinished.connect(self.emit_save)
+                cell.editingFinished.connect(self.emit_save)
 
         if ncol == 2:
             self.b_plot.setHidden(False)
@@ -203,7 +207,7 @@ class DTableData(Ui_DTableData, QDialog):
         data = zeros((self.si_row.value(), self.si_col.value()))
         for ii in range(self.si_row.value()):
             for jj in range(self.si_col.value()):
-                cellwidget = self.w_tab.cellWidget(ii, jj)
+                cellwidget = cast(FloatEdit | None, self.w_tab.cellWidget(ii, jj))
                 data[ii, jj] = (
                     cellwidget.value() if cellwidget is not None else self.def_value
                 )
@@ -221,7 +225,7 @@ class DTableData(Ui_DTableData, QDialog):
             for jj in range(self.w_tab.columnCount()):
                 wid = self.w_tab.cellWidget(ii, jj)
                 if wid is not None:
-                    self.w_tab.cellWidget(ii, jj).setEnabled(isEnabled)
+                    wid.setEnabled(isEnabled)
 
     def export_csv(self):
         """Write the current table data into a csv file"""
@@ -302,7 +306,7 @@ class DTableData(Ui_DTableData, QDialog):
 
     def validate_wimport_excel(self):
         """UPDATE THE DATA IN THE TAB"""
-        val = self.wimport_excel.datas
+        val = needed(needed(self.wimport_excel, "wimport_excel").datas, "datas")
         # Check Shape
         shape = val.shape
 
@@ -352,21 +356,22 @@ class DTableData(Ui_DTableData, QDialog):
             return
         if len(data.shape) == 2 and data.shape[0] == 2:
             # Data in line
-            fig, axes = plt.subplots()
-            axes.plot(data[0, :], data[1, :])
-            axes.set_xlabel(self.col_header[0])
-            axes.set_ylabel(self.col_header[1])
-            fig.show()
+            x, y = data[0, :], data[1, :]
         elif len(data.shape) == 2 and data.shape[1] == 2:
             # Data in column
-            fig, axes = plt.subplots()
-            axes.plot(data[:, 0], data[:, 1])
+            x, y = data[:, 0], data[:, 1]
+        else:
+            return  # Not a curve
+        fig, axes = plt.subplots()
+        axes.plot(x, y)
+        if self.col_header is not None:
             axes.set_xlabel(self.col_header[0])
             axes.set_ylabel(self.col_header[1])
-            fig.show()
+        fig.show()
 
-        if self.col_header is not None:
-            fig.canvas.manager.set_window_title(self.col_header[0] + " plot")
+        manager = fig.canvas.manager
+        if self.col_header is not None and manager is not None:
+            manager.set_window_title(self.col_header[0] + " plot")
         set_plot_gui_icon()
 
     def accept(self):

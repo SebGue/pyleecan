@@ -1,4 +1,6 @@
-import matplotlib.cm as cm
+from typing import Any
+
+from matplotlib import colormaps
 
 from numpy import sqrt
 
@@ -22,10 +24,10 @@ class WMeshSolution(QWidget):
         # the object and some data cache
         self.obj = obj
         self._meshsolution = None
-        self._mesh = None
+        self._mesh: Any = None  # Any: set with the selection (onSelectionChanged)
         self._label = None
-        self._axes = None
-        self._field = None
+        self._axes: Any = None
+        self._field: Any = None
         self._vmin = 0
         self._vmax = 1
 
@@ -50,14 +52,14 @@ class WMeshSolution(QWidget):
         self.subLayout = QHBoxLayout()
 
         groups = [ALL_GROUPS]
-        groups.extend(list(self.obj.group.keys()))
+        groups.extend(self.obj.group or {})
         self.groupSelection = CheckableComboBox(label="Groups", allowNoSelection=False)
         self.groupSelection.addItems(groups)
 
         self.labelSelection = CheckableComboBox(
             label="Solution", allowNoSelection=False, singleSelection=True
         )
-        self.labelSelection.addItems([sol.label for sol in self.obj.solution])
+        self.labelSelection.addItems(list(self.obj.solution_dict))
 
         self.indexLabel = QLabel()
         self.indexSelection = QSpinBox()
@@ -66,7 +68,7 @@ class WMeshSolution(QWidget):
         self.indexSelection.setValue(0)
 
         self.colorLevelEdit = QSpinBox()
-        self.colorLevelEdit.setButtonSymbols(QAbstractSpinBox.NoButtons)
+        self.colorLevelEdit.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.NoButtons)
         self.colorLevelEdit.setMinimum(256)
         self.colorLevelEdit.setMinimum(2)
         self.colorLevelEdit.setValue(11)
@@ -117,7 +119,7 @@ class WMeshSolution(QWidget):
                 self._meshsolution = self.obj
             else:
                 self._meshsolution = self.obj.get_group(groups)
-            self._mesh = self._meshsolution.get_mesh().model_copy(deep=True)
+            self._mesh = self._meshsolution.mesh.model_copy(deep=True)
             self._mesh.renum()  # TODO a bug? mesh should already be renumbered
 
             axes, siz = self._meshsolution.get_solution(self._label).get_axes_list()
@@ -165,13 +167,13 @@ class WMeshSolution(QWidget):
             index = self.indexSelection.value()
             field = field[index]
 
-        xy = self._mesh.get_node()
+        xy = self._mesh.get_node_coordinate()
         tri = self._mesh.get_element()[0]["triangle"]
 
         # plot
         x, y = xy[:, 0], xy[:, 1]
         kwargs = {
-            "cmap": cm.get_cmap("jet", lut=self.colorLevelEdit.value()),
+            "cmap": colormaps["jet"].resampled(self.colorLevelEdit.value()),
             "vmin": self._vmin,
             "vmax": self._vmax,
             # "shading": "gouraud"  # doesn't work with facecolors

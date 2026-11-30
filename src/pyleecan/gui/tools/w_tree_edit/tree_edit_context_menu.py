@@ -131,10 +131,10 @@ class TreeEditContextMenu(QMenu):
                 "The reference to the 'Design' machine will be lost, if an object is "
                 + "imported. \nSwitching to 'Design' will restore the reference "
                 + "but also replace the imported object without any warning.",
-                QMessageBox.Ok | QMessageBox.Cancel,
-                QMessageBox.Cancel,
+                QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel,
+                QMessageBox.StandardButton.Cancel,
             )
-            if reply != QMessageBox.Ok:
+            if reply != QMessageBox.StandardButton.Ok:
                 return
 
         # Ask the user to select a .json, h5, ... file to load

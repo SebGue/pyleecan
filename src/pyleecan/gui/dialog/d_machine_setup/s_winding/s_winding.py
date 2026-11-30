@@ -152,9 +152,9 @@ class SWinding(Ui_SWinding, QWidget):
         if self.obj.winding.is_reverse_wind is None:
             self.obj.winding.is_reverse_wind = False
         if self.obj.winding.is_reverse_wind:
-            self.is_reverse.setCheckState(Qt.Checked)
+            self.is_reverse.setCheckState(Qt.CheckState.Checked)
         else:
-            self.is_reverse.setCheckState(Qt.Unchecked)
+            self.is_reverse.setCheckState(Qt.CheckState.Unchecked)
         # Nslot_shift_wind
         if self.obj.winding.Nslot_shift_wind is None:
             self.obj.winding.Nslot_shift_wind = 0
@@ -163,9 +163,9 @@ class SWinding(Ui_SWinding, QWidget):
         if self.obj.winding.is_reverse_layer is None:
             self.obj.winding.is_reverse_layer = False
         if self.obj.winding.is_reverse_layer:
-            self.is_reverse_layer.setCheckState(Qt.Checked)
+            self.is_reverse_layer.setCheckState(Qt.CheckState.Checked)
         else:
-            self.is_reverse_layer.setCheckState(Qt.Unchecked)
+            self.is_reverse_layer.setCheckState(Qt.CheckState.Unchecked)
         # is_change_layer
         if self.obj.winding.is_change_layer is None:
             self.obj.winding.is_change_layer = False
@@ -173,9 +173,9 @@ class SWinding(Ui_SWinding, QWidget):
         if self.obj.winding.is_permute_B_C is None:
             self.obj.winding.is_permute_B_C = False
         if self.obj.winding.is_permute_B_C:
-            self.is_permute_B_C.setCheckState(Qt.Checked)
+            self.is_permute_B_C.setCheckState(Qt.CheckState.Checked)
         else:
-            self.is_permute_B_C.setCheckState(Qt.Unchecked)
+            self.is_permute_B_C.setCheckState(Qt.CheckState.Unchecked)
 
         # Update the GUI
         self.update_graph()
@@ -258,9 +258,9 @@ class SWinding(Ui_SWinding, QWidget):
             if self.obj.winding.is_reverse_layer is None:
                 self.obj.winding.is_reverse_layer = False
             if self.obj.winding.is_reverse_layer:
-                self.is_reverse_layer.setCheckState(Qt.Checked)
+                self.is_reverse_layer.setCheckState(Qt.CheckState.Checked)
             else:
-                self.is_reverse_layer.setCheckState(Qt.Unchecked)
+                self.is_reverse_layer.setCheckState(Qt.CheckState.Unchecked)
             # is_change_layer
             if self.obj.winding.is_change_layer is None:
                 self.obj.winding.is_change_layer = False

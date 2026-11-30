@@ -1,5 +1,5 @@
 import sys
-from os import makedirs, listdir
+from os import makedirs, listdir, remove
 from numpy import max as np_max
 from os.path import isdir, isfile, join
 from shutil import rmtree
@@ -320,7 +320,8 @@ class TestNewMachineRailway(object):
             file_path,
             "CSV (*.csv)",
         )
-        assert not isfile(file_path)
+        if isfile(file_path):  # Written by the other test of the class
+            remove(file_path)
         with mock.patch(
             "PySide6.QtWidgets.QFileDialog.getSaveFileName", return_value=return_value
         ):

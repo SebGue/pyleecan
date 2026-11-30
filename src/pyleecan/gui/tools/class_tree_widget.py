@@ -51,38 +51,38 @@ class ClassTreeWidget(QDialog):
     def onSelectionChanged(self, itSelection):
         """ """
         index = itSelection.indexes()[0]
-        desc = index.model().itemFromIndex(index).data()
+        desc = self.model.itemFromIndex(index).data()
         self.text.setText(desc)
 
     def getSelectedClass(self):
         """Get the currently selected class by its name."""
         index = self.selectionModel.selectedIndexes()[0]
-        return index.model().itemFromIndex(index).text()
+        return self.model.itemFromIndex(index).text()
 
     def setupUi(self):
         """Init. the UI."""
         self.setWindowIcon(QIcon(ICON))
         # === Widgets ===
         # TreeView
-        model = QtGui.QStandardItemModel(0, 1)
-        model.setHorizontalHeaderLabels(["Class"])
+        self.model = QtGui.QStandardItemModel(0, 1)
+        self.model.setHorizontalHeaderLabels(["Class"])
 
         self.treeView = QTreeView()
-        self.treeView.rootNode = model.invisibleRootItem()
-        self.treeView.setModel(model)
+        self.rootNode = self.model.invisibleRootItem()
+        self.treeView.setModel(self.model)
         self.treeView.setAlternatingRowColors(False)
 
         # size options
         # setting min. width in self.generate to fit content
 
-        self.treeView.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.treeView.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
 
         # Hide Debug Columns
         # self.treeView.hideColumn(1)
 
         # text output
         self.text = QLabel()
-        self.text.setAlignment(Qt.AlignTop)
+        self.text.setAlignment(Qt.AlignmentFlag.AlignTop)
         self.text.setWordWrap(True)
         self.text.setMinimumWidth(300)
 
@@ -95,7 +95,7 @@ class ClassTreeWidget(QDialog):
 
         # dialog buttons
         self.buttons = QDialogButtonBox(
-            QDialogButtonBox.Ok | QDialogButtonBox.Cancel
+            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
         )  # window to create confirmation and cancellation buttons
 
         # === Layout ===
@@ -139,8 +139,8 @@ class ClassTreeWidget(QDialog):
         """Generate the view item structure on the parent item."""
         # init if root
         if parent is None:
-            parent = self.treeView.rootNode
-            self.treeView.rootNode.removeRows(0, self.treeView.rootNode.rowCount())
+            parent = self.rootNode
+            self.rootNode.removeRows(0, self.rootNode.rowCount())
 
         for key, item in tree.items():
             desc = (

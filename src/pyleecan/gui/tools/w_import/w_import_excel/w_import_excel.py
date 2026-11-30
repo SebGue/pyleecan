@@ -1,4 +1,5 @@
 from os.path import isfile
+from typing import Any
 
 import numpy
 import re
@@ -6,6 +7,7 @@ from pandas import ExcelFile, read_excel
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QDialog
 
+from pyleecan._core.check import needed
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
 from pyleecan.gui.tools.w_import.w_import_excel.ui_w_import_excel import Ui_WImportExcel
@@ -52,6 +54,8 @@ class WImportExcel(Ui_WImportExcel, QDialog):
         self.setupUi(self)
         self.setMaximumHeight(300)
         self.setMaximumWidth(300)
+        # ImportMatrixXls, then ImportMatrixVal (s_convert)
+        self.data: Any
         if data is None or not isinstance(data, ImportMatrixXls):
             self.data = ImportMatrixXls()
         else:
@@ -66,7 +70,7 @@ class WImportExcel(Ui_WImportExcel, QDialog):
         self.datas = None
         self.b_ok.setEnabled(False)
 
-        if nb_cols == 2:
+        if nb_cols == 2 and headers is not None:
             self.c_order.setHidden(False)
             self.c_order.setItemText(0, headers[0])
             self.c_order.setItemText(1, headers[1])
@@ -84,7 +88,7 @@ class WImportExcel(Ui_WImportExcel, QDialog):
         self.b_ok.clicked.connect(self.save)
         self.b_cancel.clicked.connect(self.cancel)
 
-    def update(self):
+    def update(self):  # ty: ignore[invalid-method-override]
         """Fill the widget with the current value of the data"""
         self.set_sheet_list()
         self.le_range.setText(self.data.usecols)
@@ -146,12 +150,13 @@ class WImportExcel(Ui_WImportExcel, QDialog):
 
     def save(self):
         """Update the data before closing"""
-        skipped_rows = self.int_row_list[0] - 1
+        int_row_list = needed(self.int_row_list, "the range")
+        skipped_rows = int_row_list[0] - 1
         data_excel = read_excel(
             self.load_path,
             sheet_name=self.c_sheet.currentText(),
             skiprows=skipped_rows,
-            nrows=self.int_row_list[1] - skipped_rows,
+            nrows=int_row_list[1] - skipped_rows,
             usecols=self.cols,
             header=None,
         )

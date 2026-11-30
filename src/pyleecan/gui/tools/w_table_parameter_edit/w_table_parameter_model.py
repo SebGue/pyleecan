@@ -1,4 +1,4 @@
-from PySide6.QtCore import QSize, Qt, QAbstractTableModel, Signal
+from PySide6.QtCore import QModelIndex, QSize, Qt, QAbstractTableModel, Signal
 from PySide6.QtGui import QBrush, QColor, QFont
 
 from pyleecan._core.pyleecan_model import PyleecanModel
@@ -71,21 +71,21 @@ class WTableParameterModel(QAbstractTableModel):
                         propDict["_editable_"] = False
                     self._propList.append(propDict)
 
-    def data(self, index, role=Qt.UserRole):
+    def data(self, index, role=Qt.ItemDataRole.UserRole):
         propDict = self._propList[index.row()]
         item = self._items[index.column()]
 
         if not item in propDict.keys() and not item == VALUE_KEY:
             return None
 
-        if role == Qt.DisplayRole:
+        if role == Qt.ItemDataRole.DisplayRole:
             if item == VALUE_KEY and propDict["_editable_"]:
                 return str(getattr(self._obj, propDict[NAME_KEY]))  # get actual value
             elif item == VALUE_KEY and not propDict["_editable_"]:
                 return NOT_AVAILABLE
             return str(propDict[item])
 
-        elif role == Qt.EditRole:
+        elif role == Qt.ItemDataRole.EditRole:
             value = getattr(self._obj, propDict[NAME_KEY])  # get actual value
             if value is None:
                 return ""
@@ -95,32 +95,32 @@ class WTableParameterModel(QAbstractTableModel):
                 return value
             return str(value)
 
-        elif role == Qt.FontRole:
+        elif role == Qt.ItemDataRole.FontRole:
             if item == VALUE_KEY and getattr(self._obj, propDict[NAME_KEY]) is None:
                 font = QFont()
                 font.setItalic(True)
                 return font
 
-        elif role == Qt.TextAlignmentRole:
+        elif role == Qt.ItemDataRole.TextAlignmentRole:
             if item == NAME_KEY or item == VALUE_KEY:
-                return int(Qt.AlignRight | Qt.AlignVCenter)
+                return int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
 
-        elif role == Qt.ToolTipRole:
+        elif role == Qt.ItemDataRole.ToolTipRole:
             if item == NAME_KEY or item == DESC_KEY:
                 return propDict[DESC_KEY] if DESC_KEY in propDict else None
             elif item == VALUE_KEY:
                 return propDict[TYPE_KEY] if TYPE_KEY in propDict else None
-        elif role == Qt.BackgroundRole:
+        elif role == Qt.ItemDataRole.BackgroundRole:
             if item != VALUE_KEY:
                 return QBrush(COL_WHITE_SMOKE)
 
-        elif role == Qt.UserRole:
+        elif role == Qt.ItemDataRole.UserRole:
             if item == VALUE_KEY:
                 return getattr(self._obj, propDict[NAME_KEY])
             return propDict[item]
 
-    def setData(self, index, value_str, role):
-        if role == Qt.EditRole:
+    def setData(self, index, value, role=Qt.ItemDataRole.EditRole):
+        if role == Qt.ItemDataRole.EditRole:
             # get the class of the objects property that is edited
             propDict = self._propList[index.row()]
             old_value = getattr(self._obj, propDict[NAME_KEY])
@@ -133,11 +133,11 @@ class WTableParameterModel(QAbstractTableModel):
                 cls = type(old_value)
 
             try:
-                new_value = cls(value_str)
+                new_value = cls(value)
             except:
                 return False
 
-            if self.data(index, role=Qt.EditRole) != new_value:
+            if self.data(index, role=Qt.ItemDataRole.EditRole) != new_value:
                 setattr(self._obj, propDict[NAME_KEY], new_value)
             else:
                 return False
@@ -149,22 +149,22 @@ class WTableParameterModel(QAbstractTableModel):
     def flags(self, index):
         if self._items[index.column()] == VALUE_KEY:
             if self.editable(index.row()):
-                return Qt.ItemIsEnabled | Qt.ItemIsEditable  # | Qt.ItemIsSelectable
-            return Qt.ItemIsEnabled
-        return Qt.ItemIsEnabled  # Qt.NoItemFlags
+                return Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsEditable  # | Qt.ItemIsSelectable
+            return Qt.ItemFlag.ItemIsEnabled
+        return Qt.ItemFlag.ItemIsEnabled  # Qt.NoItemFlags
 
-    def rowCount(self, index=None):
+    def rowCount(self, parent=QModelIndex()):
         return len(self._propList)
 
-    def columnCount(self, index=None):
+    def columnCount(self, parent=QModelIndex()):
         return len(self._items)
 
-    def headerData(self, column, orientation, role=Qt.DisplayRole):
-        if orientation == Qt.Horizontal:
-            if role == Qt.DisplayRole:
+    def headerData(self, column, orientation, role=Qt.ItemDataRole.DisplayRole):
+        if orientation == Qt.Orientation.Horizontal:
+            if role == Qt.ItemDataRole.DisplayRole:
                 return self._items[column]
 
-            elif role == Qt.SizeHintRole:
+            elif role == Qt.ItemDataRole.SizeHintRole:
                 if self._items[column] == NAME_KEY:
                     return QSize(120, HEADER_HEIGHT_HINT)
                 elif self._items[column] == VALUE_KEY:
@@ -174,7 +174,7 @@ class WTableParameterModel(QAbstractTableModel):
                 # elif self._items[column] == DESC_KEY:
                 #     return QSize(300, HEADER_HEIGHT_HINT)
 
-            elif role == Qt.FontRole:
+            elif role == Qt.ItemDataRole.FontRole:
                 font = QFont()
                 font.setBold(True)
                 return font

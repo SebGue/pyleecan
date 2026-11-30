@@ -43,8 +43,8 @@ class DBore(Ui_DBore, QDialog):
 
         # Build the interface according to the .ui file
         QDialog.__init__(self)
-        self.setWindowFlag(Qt.WindowMinimizeButtonHint, True)
-        self.setWindowFlag(Qt.WindowMaximizeButtonHint, True)
+        self.setWindowFlag(Qt.WindowType.WindowMinimizeButtonHint, True)
+        self.setWindowFlag(Qt.WindowType.WindowMaximizeButtonHint, True)
         self.setupUi(self)
 
         # Saving arguments

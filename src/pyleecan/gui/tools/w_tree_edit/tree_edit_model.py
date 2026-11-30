@@ -1,3 +1,5 @@
+from typing import Any
+
 from pyleecan._core.class_info import ClassInfo
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.gui.tools.w_tree_edit.tree_edit_model_items import ObjectItem, UnknownItem
@@ -45,7 +47,7 @@ class TreeEditModel(QAbstractItemModel):
             viewItem = ObjectItem(obj, name, index=index, parent=parent)
 
         # prepare the objects properties
-        props = []
+        props: list[Any] = []
         typ = type(obj).__name__
         if typ in self._class_dict:
             cls_props = self._class_dict[typ]["prop_dict"]
@@ -156,17 +158,13 @@ class TreeEditModel(QAbstractItemModel):
 
         return obj_info
 
-    def index(self, row, column, index=QModelIndex()):
+    def index(self, row, column, parent=QModelIndex()):
         """Get the index of the item in the model."""
-        if not self.hasIndex(row, column, index):
+        if not self.hasIndex(row, column, parent):
             return QModelIndex()
 
-        if not index.isValid():
-            item = self.rootItem
-        else:
-            item = self.item(index)
-
-        child = item.child(row)
+        item = self.item(parent) if parent.isValid() else self.rootItem
+        child = item.child(row) if item is not None else None
         if child:
             return self.createIndex(row, column, child)
         return QModelIndex()
@@ -183,7 +181,7 @@ class TreeEditModel(QAbstractItemModel):
             print("TreeEditModel: Invalid index")
 
     # TODO add check to 'index' and 'parent' method / test rowcount etc.
-    def parent(self, index):
+    def parent(self, index):  # ty: ignore[invalid-method-override]
         """Get the parent of the item with the given index. If the item has no parent,
         an invalid QModelIndex is returned.
         """
@@ -200,16 +198,13 @@ class TreeEditModel(QAbstractItemModel):
 
         return self.createIndex(parent.row(), 0, parent)
 
-    def rowCount(self, index=QModelIndex()):
+    def rowCount(self, parent=QModelIndex()):
         """Get the number of rows of the item of the given index."""
 
-        if index.isValid():
-            item = self.item(index)
-        else:
-            item = self.rootItem
-        return item.childCount()
+        item = self.item(parent) if parent.isValid() else self.rootItem
+        return item.childCount() if item is not None else 0
 
-    def columnCount(self, index=QModelIndex()):
+    def columnCount(self, parent=QModelIndex()):
         """Get the number of columns of the model."""
         if self.rootItem is not None:
             return self.rootItem.columnCount()
@@ -219,16 +214,16 @@ class TreeEditModel(QAbstractItemModel):
         """Get data of the given role for the item referred to by the index."""
         item = self.item(index)
 
-        if role == Qt.DisplayRole:
+        if role == Qt.ItemDataRole.DisplayRole:
             return item.name()
-        elif role == Qt.FontRole:
+        elif role == Qt.ItemDataRole.FontRole:
             obj = item.object()
             is_empty = isinstance(obj, (list, dict)) and not obj
             if isinstance(item, UnknownItem) or is_empty or obj is None:
                 font = QFont()
                 font.setItalic(True)
                 return font
-        elif role == Qt.ForegroundRole:
+        elif role == Qt.ItemDataRole.ForegroundRole:
             if isinstance(item, UnknownItem):
                 return QBrush(QColor("#777777"))
         elif role is None:
@@ -304,11 +299,11 @@ class TreeEditModel(QAbstractItemModel):
 
         return ref_obj
 
-    def headerData(self, section, orientation, role=Qt.DisplayRole):
+    def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
         """Get the data for the given role and section in the header with the specified
         orientation.
         """
-        if orientation == Qt.Horizontal and role == Qt.DisplayRole:
+        if orientation == Qt.Orientation.Horizontal and role == Qt.ItemDataRole.DisplayRole:
             return self._header[section]
 
     def isListType(self, typ):

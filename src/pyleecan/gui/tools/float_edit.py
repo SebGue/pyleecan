@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from re import compile, search
 
 from numpy import pi
@@ -39,8 +43,12 @@ class FloatEdit(QLineEdit):
 
         # Setup the validator
         Validator = FloatValidator(-1e18, 1e18, 10)
-        Validator.Notation = QDoubleValidator.ScientificNotation
+        Validator.setNotation(QDoubleValidator.Notation.ScientificNotation)
         self.setValidator(Validator)
+
+    if TYPE_CHECKING:
+        # Validator of the constructor, for the type checkers (not defined at runtime)
+        def validator(self) -> FloatValidator: ...
 
     def setValue(self, value):
         """Allow to set the containt of the Widget with a float
@@ -125,11 +133,11 @@ class FloatValidator(QDoubleValidator):
         is_intermediate = True if match else False
 
         if valid_float_string(string) or string == "":
-            state = QtGui.QValidator.Acceptable
+            state = QtGui.QValidator.State.Acceptable
         elif is_intermediate:
-            state = QtGui.QValidator.Intermediate
+            state = QtGui.QValidator.State.Intermediate
         else:
-            state = QtGui.QValidator.Invalid
+            state = QtGui.QValidator.State.Invalid
         return (state, string, position)
 
     def fixup_txt(self, text, gui_unit, val_unit):

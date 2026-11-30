@@ -2953,7 +2953,13 @@ do not block the other Phase 2 increments.
         (`get_label`, `is_outwards` of `Notch`). Each bug of the changelog checked in `legacy`.
   - [x] (2026-11-30) `simulation` (103), `mesh` (146): `needed_OP()`, `needed_mesh()`. To see: area of
         a triangle with 3D coordinates (`UnboundLocalError`), 2D `MeshMat` converted to VTK.
-  - [ ] The rest (`run_gui` with the GUI).
+  - [x] (2026-11-30) GUI, first part: `run_gui`, `gui/tools` (112), folder by folder (agreed); the
+        `ui_*` modules excluded. Enums of Qt with their full name in the whole GUI (141,
+        `Qt.CheckState.Checked`, each one checked to be the same object). To see: 6 widgets define
+        `update()` without the arguments of `QWidget.update` (`ty: ignore`): to rename.
+        The 5 `test_*_femm` of `tests/gui/dialog/d_machine_setup/new_machine` failed when the other test
+        of the class was run before (file left): fixed, to run with FEMM.
+  - [ ] The rest (the GUI: `gui/dxf`, `gui/dialog`).
 - [ ] Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.

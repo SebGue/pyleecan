@@ -46,7 +46,7 @@ class WTableParameterEdit(QWidget):
             isEditableRow = False
             for colId in range(self._model.columnCount()):
                 flag = self._model.flags(self._model.index(rowId, colId, rootIndex))
-                if flag & Qt.ItemIsEditable:
+                if flag & Qt.ItemFlag.ItemIsEditable:
                     isEditableRow = True
 
             self._view.setRowHidden(rowId, not isEditableRow and hidden)
@@ -77,9 +77,9 @@ class WTableParameterEdit(QWidget):
         # === table settings ===
         # self._view.resizeColumnsToContents()
         self._view.verticalHeader().setVisible(False)
-        self._view.setFocusPolicy(Qt.NoFocus)
-        self._view.setSelectionMode(QAbstractItemView.SingleSelection)
-        self._view.setEditTriggers(QAbstractItemView.AllEditTriggers)
+        self._view.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self._view.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self._view.setEditTriggers(QAbstractItemView.EditTrigger.AllEditTriggers)
         self._view.horizontalHeader().setStretchLastSection(True)
         self._view.horizontalHeader().setSectionsClickable(False)
         # self._view.setMinimumWidth(650)

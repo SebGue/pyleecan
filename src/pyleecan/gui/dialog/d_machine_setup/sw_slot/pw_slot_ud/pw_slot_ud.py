@@ -171,7 +171,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
         self.dxf_gui = DXF_Slot(
             Zs=self.slot.Zs, lam=self.lamination, is_notch=self.is_notch
         )
-        self.dxf_gui.setWindowFlags(Qt.Window)  # To maximize the GUI
+        self.dxf_gui.setWindowFlags(Qt.WindowType.Window)  # To maximize the GUI
         self.dxf_gui.show()
         # Update the slot when saving
         self.dxf_gui.accepted.connect(self.set_dxf_path)

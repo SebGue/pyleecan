@@ -458,11 +458,11 @@ class DMatLib(Ui_DMatLib, QDialog):
             self,
             self.tr("Deleting material"),
             msg,
-            QMessageBox.Yes,
-            QMessageBox.No,
+            QMessageBox.StandardButton.Yes,
+            QMessageBox.StandardButton.No,
         )
         self.qmessagebox_question = reply
-        if reply == QMessageBox.No:
+        if reply == QMessageBox.StandardButton.No:
             return
 
         # Delete the material (only if in library)

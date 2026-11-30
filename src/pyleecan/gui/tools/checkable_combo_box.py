@@ -1,7 +1,9 @@
 # https://gis.stackexchange.com/questions/350148/qcombobox-multiple-selection-pyqt5
 
-from PySide6.QtWidgets import QComboBox, QStyledItemDelegate, QApplication
-from PySide6.QtGui import QPalette, QStandardItem, QFontMetrics
+from typing import cast
+
+from PySide6.QtWidgets import QComboBox, QLineEdit, QStyledItemDelegate, QApplication
+from PySide6.QtGui import QPalette, QStandardItem, QStandardItemModel, QFontMetrics
 from PySide6.QtCore import QEvent, Qt, Signal
 
 
@@ -27,11 +29,11 @@ class CheckableComboBox(QComboBox):
 
         # Make the combo editable to set a custom text, but readonly
         self.setEditable(True)
-        self.lineEdit().setReadOnly(True)
+        self.line().setReadOnly(True)
         # Make the lineedit the same color as QPushButton
         palette = QApplication.palette()
-        palette.setBrush(QPalette.Base, palette.button())
-        self.lineEdit().setPalette(palette)
+        palette.setBrush(QPalette.ColorRole.Base, palette.button())
+        self.line().setPalette(palette)
 
         # Use custom delegate
         self.setItemDelegate(CheckableComboBox.Delegate())
@@ -40,11 +42,19 @@ class CheckableComboBox(QComboBox):
         self.model().dataChanged.connect(self.onDataChanged)
 
         # Hide and show popup when clicking the line edit
-        self.lineEdit().installEventFilter(self)
+        self.line().installEventFilter(self)
         self.closeOnLineEditClick = False
 
         # Prevent popup from closing when clicking on an item
         self.view().viewport().installEventFilter(self)
+
+    def line(self) -> QLineEdit:
+        """Line of the combobox (editable: it has one)"""
+        return cast(QLineEdit, self.lineEdit())
+
+    def items(self) -> QStandardItemModel:
+        """Model of the combobox (the one of a QComboBox without setModel)"""
+        return cast(QStandardItemModel, self.model())
 
     def resizeEvent(self, event):
         # Recompute text to elide as needed
@@ -53,7 +63,7 @@ class CheckableComboBox(QComboBox):
 
     def eventFilter(self, object, event):
         if object == self.lineEdit():
-            if event.type() == QEvent.MouseButtonRelease:
+            if event.type() == QEvent.Type.MouseButtonRelease:
                 if self.closeOnLineEditClick:
                     self.hidePopup()
                 else:
@@ -62,14 +72,14 @@ class CheckableComboBox(QComboBox):
             return False
 
         if object == self.view().viewport():
-            if event.type() == QEvent.MouseButtonRelease:
+            if event.type() == QEvent.Type.MouseButtonRelease:
                 index = self.view().indexAt(event.pos())
-                item = self.model().item(index.row())
+                item = self.items().item(index.row())
 
-                if item.checkState() == Qt.Checked:
-                    item.setCheckState(Qt.Unchecked)
+                if item.checkState() == Qt.CheckState.Checked:
+                    item.setCheckState(Qt.CheckState.Unchecked)
                 else:
-                    item.setCheckState(Qt.Checked)
+                    item.setCheckState(Qt.CheckState.Checked)
                 return True
         return False
 
@@ -98,19 +108,19 @@ class CheckableComboBox(QComboBox):
 
         item = None
         if topLeft is not None and topLeft.isValid():
-            item = self.model().itemFromIndex(topLeft)
+            item = self.items().itemFromIndex(topLeft)
 
         if not self._allowNoSelection:
             if not current and self.model().rowCount() > 0:
-                self.model().item(0).setCheckState(Qt.Checked)
+                self.items().item(0).setCheckState(Qt.CheckState.Checked)
 
         if self._singleSelection:
-            if item is not None and item.data(Qt.CheckStateRole) == Qt.Checked:
+            if item is not None and item.checkState() == Qt.CheckState.Checked:
                 text = item.text()
                 for i in range(self.model().rowCount()):
-                    others = self.model().item(i)
-                    if others.checkState() == Qt.Checked and others.text() != text:
-                        self.model().item(i).setCheckState(Qt.Unchecked)
+                    others = self.items().item(i)
+                    if others.checkState() == Qt.CheckState.Checked and others.text() != text:
+                        self.items().item(i).setCheckState(Qt.CheckState.Unchecked)
 
         self._selectionChanged = True
         self.updateText()
@@ -118,8 +128,8 @@ class CheckableComboBox(QComboBox):
     def updateText(self):
         texts = []
         for i in range(self.model().rowCount()):
-            if self.model().item(i).checkState() == Qt.Checked:
-                texts.append(self.model().item(i).text())
+            if self.items().item(i).checkState() == Qt.CheckState.Checked:
+                texts.append(self.items().item(i).text())
         text = self._label + ": " if self._label else ""
         text += ", ".join(texts)
 
@@ -128,33 +138,31 @@ class CheckableComboBox(QComboBox):
         # elidedText = metrics.elidedText(text, Qt.ElideRight, self.lineEdit().width())
         # self.lineEdit().setText(elidedText)
 
-        self.lineEdit().setText(text)  # no elided text for now
+        self.line().setText(text)  # no elided text for now
 
-    def addItem(self, text, data=None):
+    def addItem(self, text, data=None):  # ty: ignore[invalid-method-override]
         item = QStandardItem()
         item.setText(text)
         if data is None:
             item.setData(text)
         else:
             item.setData(data)
-        item.setFlags(Qt.ItemIsEnabled | Qt.ItemIsUserCheckable)
-        item.setData(Qt.Unchecked, Qt.CheckStateRole)
-        self.model().appendRow(item)
+        item.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsUserCheckable)
+        item.setData(Qt.CheckState.Unchecked, Qt.ItemDataRole.CheckStateRole)
+        self.items().appendRow(item)
         self.onDataChanged()
 
     def addItems(self, texts, datalist=None):
         for i, text in enumerate(texts):
-            try:
-                data = datalist[i]
-            except (TypeError, IndexError):
-                data = None
+            has_data = datalist is not None and i < len(datalist)
+            data = datalist[i] if has_data else None
             self.addItem(text, data)
         self.onDataChanged()
 
-    def currentData(self):
+    def currentData(self):  # ty: ignore[invalid-method-override]
         # Return the list of selected items data
         res = []
         for i in range(self.model().rowCount()):
-            if self.model().item(i).checkState() == Qt.Checked:
-                res.append(self.model().item(i).data())
+            if self.items().item(i).checkState() == Qt.CheckState.Checked:
+                res.append(self.items().item(i).data())
         return res

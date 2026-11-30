@@ -1,6 +1,6 @@
 from numpy import zeros
 from PySide6.QtWidgets import QTableView, QDialog, QVBoxLayout
-from PySide6.QtCore import Qt, QAbstractTableModel, Signal
+from PySide6.QtCore import Qt, QAbstractTableModel, QModelIndex, Signal
 
 
 class DTableData(QDialog):
@@ -14,7 +14,7 @@ class DTableData(QDialog):
 
 
 class WTableData(QTableView):
-    dataChanged = Signal()
+    dataChanged = Signal()  # ty: ignore[invalid-attribute-override]
 
     def __init__(self, data=zeros((1, 1)), editable=False):
         super(WTableData, self).__init__()
@@ -40,15 +40,15 @@ class TableModelNumpy(QAbstractTableModel):
         self._ndims = len(self._shape)
         self._editable = editable
 
-    def data(self, index, role=Qt.UserRole):
-        if role == Qt.DisplayRole or role == Qt.EditRole:
+    def data(self, index, role=Qt.ItemDataRole.UserRole):
+        if role == Qt.ItemDataRole.DisplayRole or role == Qt.ItemDataRole.EditRole:
             # Note: self._data[index.row()][index.column()] will also work
             return str(self._data[self.dataIndex(index)])
-        elif role == Qt.UserRole:
+        elif role == Qt.ItemDataRole.UserRole:
             return self._data[self.dataIndex(index)]
 
-    def setData(self, index, value, role):
-        if role == Qt.EditRole:
+    def setData(self, index, value, role=Qt.ItemDataRole.EditRole):
+        if role == Qt.ItemDataRole.EditRole:
             try:
                 type(self.data(index))(value)
             except ValueError:
@@ -60,14 +60,14 @@ class TableModelNumpy(QAbstractTableModel):
 
     def flags(self, index):
         if self._editable:
-            return Qt.ItemIsSelectable | Qt.ItemIsEnabled | Qt.ItemIsEditable
+            return Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsEditable
         else:
-            return Qt.ItemIsSelectable | Qt.ItemIsEnabled
+            return Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled
 
-    def rowCount(self, index):
+    def rowCount(self, parent=QModelIndex()):
         return self._shape[0]
 
-    def columnCount(self, index):
+    def columnCount(self, parent=QModelIndex()):
         if self._ndims == 1:
             return 1
         else:
@@ -96,16 +96,16 @@ class TableModelList(QAbstractTableModel):
                 self._valid = False
                 self._editable = False
 
-    def data(self, index, role=Qt.UserRole):
+    def data(self, index, role=Qt.ItemDataRole.UserRole):
         # TODO typ check
-        if role == Qt.DisplayRole or role == Qt.EditRole:
+        if role == Qt.ItemDataRole.DisplayRole or role == Qt.ItemDataRole.EditRole:
             # Note: self._data[index.row()][index.column()] will also work
             return str(self._get_data(index)) if self._valid else "unsupported size"
-        elif role == Qt.UserRole:
+        elif role == Qt.ItemDataRole.UserRole:
             return self._get_data(index) if self._valid else None
 
-    def setData(self, index, value, role):
-        if role == Qt.EditRole:
+    def setData(self, index, value, role=Qt.ItemDataRole.EditRole):
+        if role == Qt.ItemDataRole.EditRole:
             try:
                 value = type(self.data(index))(value)
                 self._set_data(index, value)
@@ -117,14 +117,14 @@ class TableModelList(QAbstractTableModel):
 
     def flags(self, index):
         if self._editable and self._valid:
-            return Qt.ItemIsSelectable | Qt.ItemIsEnabled | Qt.ItemIsEditable
+            return Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsEditable
         else:
-            return Qt.ItemIsSelectable | Qt.ItemIsEnabled
+            return Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled
 
-    def rowCount(self, index):
+    def rowCount(self, parent=QModelIndex()):
         return self._rows
 
-    def columnCount(self, index):
+    def columnCount(self, parent=QModelIndex()):
         return self._columns if self._columns != 0 else 1
 
     def _get_data(self, index):

@@ -13,7 +13,7 @@ class HelpButton(QLabel):
         # Call the QLabel constructor
         super(HelpButton, self).__init__(*args, **kwargs)
 
-        self.setCursor(QCursor(Qt.PointingHandCursor))
+        self.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.setPixmap(QPixmap(":/images/images/icon/help_16.png"))
 
     def mousePressEvent(self, event=None):

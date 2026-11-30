@@ -270,12 +270,12 @@ class SSimu(Ui_SSimu, QWidget):
             femm.handler.closefemm()
         except Exception as e:
             msgBox = QMessageBox()
-            msgBox.setTextFormat(Qt.RichText)
+            msgBox.setTextFormat(Qt.TextFormat.RichText)
             msgBox.warning(
                 None,
                 "Warning",
                 "This pyleecan simulation requires FEMM Software (Finite Element Method Magnetics), its installer can be dowloaded from <a href='https://www.femm.info/wiki/Download'>https://www.femm.info/wiki/Download</a>.",
-                QMessageBox.Ok,
+                QMessageBox.StandardButton.Ok,
             )
             return
         # Run simulation

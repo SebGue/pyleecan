@@ -1,6 +1,9 @@
 """Base of the pages editing a draft of an object."""
 
+from __future__ import annotations
+
 from functools import partial
+from typing import TYPE_CHECKING, Any
 
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
@@ -39,6 +42,10 @@ class DraftPage(QWidget):
     """Widgets of these materials"""
     image = None
     """Schematics (None: the one of the .ui file)"""
+
+    if TYPE_CHECKING:
+        # Method of the .ui file, for the type checkers (not defined at runtime)
+        def setupUi(self, widget: Any, /) -> None: ...
 
     def start(self, obj):
         """Start the edition of an object

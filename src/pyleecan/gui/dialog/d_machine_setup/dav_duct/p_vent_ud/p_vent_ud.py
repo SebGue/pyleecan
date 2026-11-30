@@ -158,7 +158,7 @@ class PVentUD(Ui_PVentUD, QWidget):
         try:
             # Init GUI with lamination parameters
             self.dxf_gui = DXF_Surf(Zh=self.vent.Zh, lam=self.lam)
-            self.dxf_gui.setWindowFlags(Qt.Window)  # To maximize the GUI
+            self.dxf_gui.setWindowFlags(Qt.WindowType.Window)  # To maximize the GUI
             self.dxf_gui.show()
             # Update the vent when saving
             self.dxf_gui.accepted.connect(self.set_dxf_path)

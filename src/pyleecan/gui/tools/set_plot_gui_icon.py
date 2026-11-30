@@ -10,5 +10,5 @@ def set_plot_gui_icon():
     thismanager = plt.get_current_fig_manager()
     if hasattr(thismanager, "window"):  # Not the case without GUI (Agg)
         icon = QIcon()
-        icon.addFile(pixmap_dict["soft_icon"], QSize(), QIcon.Normal, QIcon.Off)
-        thismanager.window.setWindowIcon(icon)
+        icon.addFile(pixmap_dict["soft_icon"], QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        getattr(thismanager, "window").setWindowIcon(icon)

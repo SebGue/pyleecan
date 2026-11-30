@@ -18,8 +18,8 @@ from pyleecan.loggers import GUI_LOG_NAME
 from pyleecan.utils.init_environment import is_library_file
 
 # Flag for set the enable property of w_nav (List_Widget)
-DISABLE_ITEM = Qt.NoItemFlags
-ENABLE_ITEM = Qt.ItemIsSelectable | Qt.ItemIsEnabled
+DISABLE_ITEM = Qt.ItemFlag.NoItemFlags
+ENABLE_ITEM = Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled
 
 
 class DMachineSetup(Ui_DMachineSetup, QWidget):
@@ -46,8 +46,8 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
 
         # Build the interface according to the .ui file
         QWidget.__init__(self)
-        self.setWindowFlag(Qt.WindowMinimizeButtonHint, True)
-        self.setWindowFlag(Qt.WindowMaximizeButtonHint, True)
+        self.setWindowFlag(Qt.WindowType.WindowMinimizeButtonHint, True)
+        self.setWindowFlag(Qt.WindowType.WindowMaximizeButtonHint, True)
         self.setupUi(self)
 
         self.is_save_needed = False
@@ -100,11 +100,11 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
                 self,
                 self.tr("Please save before closing"),
                 quit_msg,
-                QMessageBox.Yes,
-                QMessageBox.No,
+                QMessageBox.StandardButton.Yes,
+                QMessageBox.StandardButton.No,
             )
             self.qmessagebox_question = reply
-            if reply == QMessageBox.Yes:
+            if reply == QMessageBox.StandardButton.Yes:
                 self.s_save()
 
     def reject(self):

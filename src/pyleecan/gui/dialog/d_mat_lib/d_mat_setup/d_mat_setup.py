@@ -76,8 +76,8 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         """
         # Build the interface according to the .ui file
         QDialog.__init__(self)
-        self.setWindowFlag(Qt.WindowMinimizeButtonHint, True)
-        self.setWindowFlag(Qt.WindowMaximizeButtonHint, True)
+        self.setWindowFlag(Qt.WindowType.WindowMinimizeButtonHint, True)
+        self.setWindowFlag(Qt.WindowType.WindowMaximizeButtonHint, True)
         self.setupUi(self)
 
         self.is_save_needed = False
@@ -208,7 +208,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
             self.g_BH_import.setChecked(False)
         else:
             self.g_BH_import.setChecked(True)
-        self.tab_values.setWindowFlags(self.tab_values.windowFlags() & ~Qt.Dialog)
+        self.tab_values.setWindowFlags(self.tab_values.windowFlags() & ~Qt.WindowType.Dialog)
         self.tab_values.title = self.g_BH_import.title()
         self.tab_values.N_row_txt = "Nb of Points"
         self.tab_values.shape_expected = (None, 2)
@@ -276,7 +276,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         else:
             self.g_losses_import.setChecked(True)
         self.tab_values_losses.setWindowFlags(
-            self.tab_values_losses.windowFlags() & ~Qt.Dialog
+            self.tab_values_losses.windowFlags() & ~Qt.WindowType.Dialog
         )
         self.tab_values_losses.title = self.g_losses_import.title()
         self.tab_values_losses.N_row_txt = "Nb of Line"
@@ -401,11 +401,11 @@ class DMatSetup(Ui_DMatSetup, QDialog):
             self,
             self.tr("Renaming material"),
             msg,
-            QMessageBox.Yes,
-            QMessageBox.No,
+            QMessageBox.StandardButton.Yes,
+            QMessageBox.StandardButton.No,
         )
         self.qmessagebox_question = reply
-        if reply == QMessageBox.No:
+        if reply == QMessageBox.StandardButton.No:
             # Revert name
             self.le_name.blockSignals(True)
             self.le_name.setText(self.init_name)
