@@ -61,9 +61,9 @@ class FloatField:
                     texts.append(f"{self.name} {sign} {value:g}")
         return ", ".join(texts)
 
-    def show_value(self):
-        """Put the value of the draft in the widget"""
-        self.edit.setValue(getattr(self.draft.obj, self.name))
+    def show_value(self, is_hidden=False):
+        """Put the value of the draft in the widget (is_hidden: value not used, not shown)"""
+        self.edit.setValue(None if is_hidden else getattr(self.draft.obj, self.name))
         self._shown = self.edit.text()
         self.show_state()
 

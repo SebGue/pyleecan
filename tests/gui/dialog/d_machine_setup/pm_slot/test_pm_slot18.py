@@ -66,6 +66,7 @@ class TestPMSlot18(object):
         self.widget.lf_H0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.H0 == pytest.approx(0.36)
+        self.widget.apply_draft()
         assert self.test_obj.slot.H0 == pytest.approx(0.36)
 
     def test_output_txt(self):

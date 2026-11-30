@@ -13,7 +13,6 @@ from pyleecan.slot.slot_ud2 import SlotUD2
 from pyleecan.slot.slot_w11 import SlotW11
 from pyleecan.slot.slot_w11_2 import SlotW11_2
 from pyleecan._core.class_lookup import import_class
-from pyleecan._core.incomplete import set_empty
 from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.gen_sw_slot import Gen_SWSlot
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.pw_slot10 import PWSlot10
@@ -34,7 +33,7 @@ from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot28.pw_slot28 import PWSl
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29.pw_slot29 import PWSlot29
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot30.pw_slot30 import PWSlot30
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.pw_slot_ud import PWSlotUD
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage, empty_slot
 from pyleecan.loggers import GUI_LOG_NAME
 
 # List to convert index of combobox to slot type
@@ -116,8 +115,7 @@ class SWSlot(Gen_SWSlot, QWidget):
 
         # If the Slot is not set, initialize it with a UD
         if self.obj.slot is None or type(self.obj.slot) is Slot:
-            self.obj.slot = SlotUD()
-            set_empty(self.obj.slot, "Zs")
+            self.obj.slot = empty_slot(PWSlotUD)
 
         if self.obj.slot.Zs is None:
             self.si_Zs.clear()
@@ -178,13 +176,7 @@ class SWSlot(Gen_SWSlot, QWidget):
         wedge_mat = self.obj.slot.wedge_mat
         if self.previous_slot[INIT_INDEX[index]] is None:
             # No previous slot of this type
-            self.obj.slot = INIT_INDEX[index]()
-            page = WIDGET_LIST[index]
-            names = page.all_fields() if issubclass(page, SlotPage) else ("Zs",)
-            for name in names:  # No default value
-                set_empty(self.obj.slot, name)
-            if Zs is not None:
-                self.obj.slot.Zs = Zs
+            self.obj.slot = empty_slot(WIDGET_LIST[index], Zs)
             self.obj.slot.wedge_mat = wedge_mat
         else:  # Load the previous slot of this type
             self.obj.slot = self.previous_slot[INIT_INDEX[index]]

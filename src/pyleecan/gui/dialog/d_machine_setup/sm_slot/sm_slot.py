@@ -21,6 +21,7 @@ from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17 import PMSl
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.pm_slot18 import PMSlot18
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSlot19
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.ui_sm_slot import Ui_SMSlot
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import empty_slot
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag.w_slot_mag import WSlotMag
 from pyleecan.loggers import GUI_LOG_NAME
 from pyleecan._core.errors import SlotCheckError
@@ -95,17 +96,14 @@ class SMSlot(Ui_SMSlot, QWidget):
             self.c_NS_type.setCurrentIndex(0)
             # If the Slot is not set, initialize it with a SlotM10
             if self.obj.slot is None or type(self.obj.slot) is Slot:
-                self.obj.slot = SlotM10()
-                self.obj.slot._set_None()
+                self.obj.slot = empty_slot(PMSlot10)
         elif isinstance(self.obj, LamSlotMagNS):
             self.c_NS_type.setCurrentIndex(1)
             # If the Slot are not set, initialize them with a SlotM10
             if self.obj.slot is None or type(self.obj.slot) is Slot:  # north slot
-                self.obj.slot = SlotM10()
-                self.obj.slot._set_None()
+                self.obj.slot = empty_slot(PMSlot10)
             if self.obj.slot_south is None or type(self.obj.slot_south) is Slot:
-                self.obj.slot_south = SlotM10()
-                self.obj.slot_south._set_None()
+                self.obj.slot_south = empty_slot(PMSlot10)
 
         # Initialize tab widget
         self.update_tab()
@@ -171,17 +169,15 @@ class SMSlot(Ui_SMSlot, QWidget):
         self : SMSlot
             a SMSlot object
         """
-        if not isinstance(self.obj, LamSlotMagNS):
+        if not isinstance(self.obj, LamSlotMagNS) or self.tab_slot.count() < 2:
             return
-
-        if self.tab_slot.currentIndex() == 0:  # north pole
-            self.obj.slot = self.tab_slot.currentWidget().lam.slot
-        else:  # south pole
-            self.obj.slot_south = self.tab_slot.currentWidget().lam.slot
+        self.obj.slot = self.tab_slot.widget(0).lam.slot  # north pole
+        self.obj.slot_south = self.tab_slot.widget(1).lam.slot
 
     def set_lam_type(self):
         "Update the type of lamination according to the combobox to allow/disallow uneven pole pairs"
 
+        self.apply_draft()
         # From even to uneven
         if self.c_NS_type.currentIndex() == 1:
             if not isinstance(self.obj, LamSlotMagNS):
@@ -231,6 +227,26 @@ class SMSlot(Ui_SMSlot, QWidget):
         # Updating tab widget
         self.update_tab()
 
+    def get_tabs(self):
+        """Widgets of the poles, with their name ("" if there is only one)"""
+        tabs = [self.tab_slot.widget(ii) for ii in range(self.tab_slot.count())]
+        names = ("North Pole: ", "South Pole: ") if len(tabs) == 2 else ("",)
+        return list(zip(names, tabs))
+
+    def problem(self):
+        """Message of what is wrong in the slots being edited (None if they are valid)"""
+        problem = None
+        for name, tab in self.get_tabs():  # All of them: to show their errors
+            error = tab.problem()
+            if error is not None and problem is None:
+                problem = name + error
+        return problem
+
+    def apply_draft(self):
+        """Put the slots being edited in the lamination, even if they are not finished"""
+        for _, tab in self.get_tabs():
+            tab.apply_draft()
+
     def emit_save(self):
         """Send a saveNeeded signal to the DMachineSetup"""
         self.saveNeeded.emit()
@@ -267,7 +283,7 @@ class SMSlot(Ui_SMSlot, QWidget):
             A SMSlot object
         """
         # We have to make sure the slot is right before trying to plot it
-        error = self.check(self.obj)
+        error = self.problem() or self.check(self.obj)
         if self.obj.is_stator:
             name = "Stator"
         else:

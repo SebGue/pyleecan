@@ -54,6 +54,7 @@ class TestSlotCirc(object):
         self.widget.lf_W0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.W0 == 0.31
+        self.widget.apply_draft()
         assert self.test_obj.slot.W0 == 0.31
 
     def test_set_H0(self):
@@ -66,17 +67,21 @@ class TestSlotCirc(object):
         self.widget.lf_H0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.H0 == 0.34
+        self.widget.apply_draft()
         assert self.test_obj.slot.H0 == 0.34
 
     def test_set_H0_bore(self):
         """Check that the Widget allow to update is_H0_bore"""
+        self.widget.apply_draft()
         assert not self.test_obj.slot.is_H0_bore
         self.widget.c_H0_bore.setCurrentIndex(0)
         assert self.widget.c_H0_bore.currentText() == "Opening Arc"
 
+        self.widget.apply_draft()
         assert self.test_obj.slot.is_H0_bore
         self.widget.c_H0_bore.setCurrentIndex(1)
         assert self.widget.c_H0_bore.currentText() == "Opening Segment"
+        self.widget.apply_draft()
         assert not self.test_obj.slot.is_H0_bore
 
     def test_output_txt(self):

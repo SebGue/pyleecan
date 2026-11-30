@@ -420,7 +420,7 @@ class TestNotcheAddition(object):
 
         assert (
             self.widget.w_step.notches_win.err_msg
-            == "Error in Notch definition:\nNotch 1: You must set W0 !"
+            == "Error in Notch definition:\nNotch 1: You must set W0, H0 !"
         )
 
         # Detecting that an error is raised after clicking on preview of WNotch
@@ -430,7 +430,7 @@ class TestNotcheAddition(object):
         ):
             notche_wid.b_plot.clicked.emit()
 
-        assert notche_wid.err_msg == "Unable to generate a preview:\nYou must set W0 !"
+        assert notche_wid.err_msg == "Unable to generate a preview:\nYou must set W0, H0 !"
 
         # Detecting that an error is raised after clicking on ok button of DNotchTab
         with mock.patch(
@@ -441,7 +441,7 @@ class TestNotcheAddition(object):
 
         assert (
             self.widget.w_step.notches_win.err_msg
-            == "Error in Notch definition:\nNotch 1: You must set W0 !"
+            == "Error in Notch definition:\nNotch 1: You must set W0, H0 !"
         )
 
         self.widget.w_step.notches_win.b_cancel.clicked.emit()

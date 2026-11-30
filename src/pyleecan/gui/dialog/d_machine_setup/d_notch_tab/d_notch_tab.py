@@ -4,11 +4,12 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
 from pyleecan.machine.notch_even_dist import NotchEvenDist
-from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan._core.errors import NotchError
 from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.ui_d_notch_tab import Ui_DNotchTab
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch.w_notch import WNotch
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import empty_slot
 from pyleecan.loggers import GUI_LOG_NAME
 from pyleecan._core.errors import SlotCheckError
 
@@ -57,11 +58,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         if self.obj.notch is None:
             self.obj.notch = list()
         if len(self.obj.notch) == 0:  # Add first notch
-            self.obj.notch.append(
-                NotchEvenDist(
-                    alpha=0, notch_shape=SlotM10(Zs=self.obj.get_Zs(), W0=None, H0=None)
-                )
-            )
+            self.obj.notch.append(self.new_notch())
 
         # Update all the notch tab
         # (the current notches types will be initialized)
@@ -84,6 +81,11 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         """Send a saveNeeded signal to the DMachineSetup"""
         self.saveNeeded.emit()
 
+    def new_notch(self):
+        """Notch to fill"""
+        shape = empty_slot(PMSlot10, Zs=self.obj.get_Zs())
+        return NotchEvenDist(alpha=0, key_mat=None, notch_shape=shape)
+
     def s_add(self, notch=None, idx_notch=None):
         """Signal to add a new notch
 
@@ -97,17 +99,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         """
         # Create a new notch if needed
         if not notch:
-            self.obj.notch.append(
-                NotchEvenDist(
-                    alpha=0,
-                    key_mat=None,
-                    notch_shape=SlotM10(
-                        Zs=self.obj.get_Zs(),
-                        W0=None,
-                        H0=None,
-                    ),
-                )
-            )
+            self.obj.notch.append(self.new_notch())
             notch = self.obj.notch[-1]
             notch_index = len(self.obj.notch) - 1
         else:
@@ -124,6 +116,9 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         self : DNotchTab
             A DNotchTab widget
         """
+        # The tabs are built again
+        for ii in range(self.tab_notch.count()):
+            self.tab_notch.widget(ii).apply_draft()
         if len(self.obj.notch) > 1:
             self.tab_notch.removeTab(index)
             self.obj.notch.pop(index)

@@ -11,6 +11,7 @@ from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot16.pm_slot16 import PMSl
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17 import PMSlot17
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.pm_slot18 import PMSlot18
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSlot19
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import empty_slot
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag.ui_w_slot_mag import Ui_WSlotMag
 
 # List to convert index of combobox to slot type
@@ -86,6 +87,7 @@ class WSlotMag(Ui_WSlotMag, QWidget):
             material_dict=self.material_dict,
             machine=self.machine,
         )
+        self.connect_slot()
         # Refresh the GUI
         self.main_layout.removeWidget(self.w_slot)
         self.main_layout.insertWidget(1, self.w_slot)
@@ -109,15 +111,14 @@ class WSlotMag(Ui_WSlotMag, QWidget):
         """
 
         # Save the slot
+        self.w_slot.apply_draft()
         self.previous_slot[type(self.lam.slot)] = self.lam.slot
 
         # Call the corresponding constructor
         Zs = self.lam.slot.Zs
         if self.previous_slot[INIT_INDEX[c_index]] is None:
             # No previous slot of this type
-            self.lam.slot = INIT_INDEX[c_index]()
-            self.lam.slot._set_None()  # No default value
-            self.lam.slot.Zs = Zs
+            self.lam.slot = empty_slot(WIDGET_LIST[c_index], Zs)
         else:  # Load the previous slot of this type
             self.lam.slot = self.previous_slot[INIT_INDEX[c_index]]
 
@@ -126,6 +127,12 @@ class WSlotMag(Ui_WSlotMag, QWidget):
 
         # Notify the machine GUI that the machine has changed
         self.saveNeeded.emit()
+
+    def connect_slot(self):
+        """Connect the signals of the page"""
+        self.w_slot.saveNeeded.connect(self.emit_save)
+        # Notify SMSlot that the slot changed
+        self.w_slot.draftApplied.connect(self.typeSlotShanged)
 
     def s_update_slot(self):
         """Update the slot widget
@@ -140,9 +147,11 @@ class WSlotMag(Ui_WSlotMag, QWidget):
         self.w_slot.hide()  # Deleted by Qt (no garbage collection crash)
         self.w_slot.deleteLater()
         self.w_slot = WIDGET_LIST[self.c_slot_type.currentIndex()](
-            self.lam, material_dict=self.material_dict
+            lamination=self.lam,
+            material_dict=self.material_dict,
+            machine=self.machine,
         )
-        self.w_slot.saveNeeded.connect(self.emit_save)
+        self.connect_slot()
         # Refresh the GUI
         self.main_layout.removeWidget(self.w_slot)
         self.main_layout.insertWidget(2, self.w_slot)
@@ -161,18 +170,10 @@ class WSlotMag(Ui_WSlotMag, QWidget):
         self.set_slot_type(index)
         self.s_update_slot()
 
-    def check(self):
-        """Check that the current machine have all the needed field set
+    def problem(self):
+        """Message of what is wrong in the slot being edited (None if it is valid)"""
+        return self.w_slot.problem()
 
-        Parameters
-        ----------
-        self : WSlotMag
-            A WSlotMag widget
-
-        Returns
-        -------
-        error : str
-            Error message (return None if no error)
-        """
-
-        return self.w_slot.check()
+    def apply_draft(self):
+        """Put the slot being edited in the lamination, even if it is not finished"""
+        self.w_slot.apply_draft()

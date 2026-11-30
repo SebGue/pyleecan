@@ -68,6 +68,7 @@ class TestPMSlot11(object):
         self.widget.lf_W0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.W0 == 0.31
+        self.widget.apply_draft()
         assert self.test_obj.slot.W0 == 0.31
 
     def test_set_W0_deg(self):
@@ -81,6 +82,7 @@ class TestPMSlot11(object):
         self.widget.lf_W0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.W0 == pi / 4
+        self.widget.apply_draft()
         assert self.test_obj.slot.W0 == pi / 4
 
     def test_change_unit_W0(self):
@@ -91,8 +93,9 @@ class TestPMSlot11(object):
         self.widget.c_W0_unit.setCurrentIndex(1)
 
         assert self.widget.c_W0_unit.currentText() == "deg"
-        # Only objet is updated, widget value is the same
-        assert self.widget.lf_W0.value() == 0.13
+        # Only objet is updated, the text of the widget is the same
+        assert self.widget.lf_W0.text() == "0.13"
+        self.widget.apply_draft()
         assert self.test_obj.slot.W0 == pytest.approx(0.13 * pi / 180, rel=0.1)
 
     def test_set_W1(self):
@@ -105,6 +108,7 @@ class TestPMSlot11(object):
         self.widget.lf_W1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.W1 == 0.33
+        self.widget.apply_draft()
         assert self.test_obj.slot.W1 == 0.33
 
     def test_set_W1_deg(self):
@@ -118,6 +122,7 @@ class TestPMSlot11(object):
         self.widget.lf_W1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.W1 == pi / 4
+        self.widget.apply_draft()
         assert self.test_obj.slot.W1 == pi / 4
 
     def test_change_unit_W1(self):
@@ -128,8 +133,9 @@ class TestPMSlot11(object):
         self.widget.c_W1_unit.setCurrentIndex(1)
 
         assert self.widget.c_W1_unit.currentText() == "deg"
-        # Only objet is updated, widget value is the same
-        assert self.widget.lf_W1.value() == 0.14
+        # Only objet is updated, the text of the widget is the same
+        assert self.widget.lf_W1.text() == "0.14"
+        self.widget.apply_draft()
         assert self.test_obj.slot.W1 == pytest.approx(0.14 * pi / 180, rel=0.1)
 
     def test_set_H0(self):
@@ -142,6 +148,7 @@ class TestPMSlot11(object):
         self.widget.lf_H0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.H0 == 0.34
+        self.widget.apply_draft()
         assert self.test_obj.slot.H0 == 0.34
 
     def test_set_H1(self):
@@ -154,6 +161,7 @@ class TestPMSlot11(object):
         self.widget.lf_H1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.H1 == pytest.approx(0.36)
+        self.widget.apply_draft()
         assert self.test_obj.slot.H1 == pytest.approx(0.36)
 
     def test_output_txt(self):

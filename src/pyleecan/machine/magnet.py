@@ -19,7 +19,7 @@ class Magnet(PyleecanModel):
         Default: 0; Minimum: 0; Maximum: 3
     Lmag : float or None
         Magnet axial length
-        Default: 0.95; Minimum: 0
+        Unit: m; Default: 0.95; Minimum: 0
     Nseg : int
         Number of segments
         Default: 1; Minimum: 1
@@ -29,7 +29,7 @@ class Magnet(PyleecanModel):
     """The Magnet material"""
     type_magnetization: int = Field(default=0, ge=0, le=3)
     """Permanent magnet magnetization type: 0 for radial, 1 for parallel, 2 for Hallbach, 3 Tangential"""
-    Lmag: float | None = Field(default=0.95, ge=0)
+    Lmag: float | None = Field(default=0.95, ge=0, json_schema_extra={"unit": "m"})
     """Magnet axial length"""
     Nseg: int = Field(default=1, ge=1)
     """Number of segments"""

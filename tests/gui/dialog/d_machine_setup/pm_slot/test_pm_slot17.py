@@ -67,6 +67,7 @@ class TestPMSlot17(object):
         self.widget.lf_Lmag.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.lamination.magnet.Lmag == 0.34
+        self.widget.apply_draft()
         assert self.test_obj.magnet.Lmag == 0.34
 
     def test_check(self):

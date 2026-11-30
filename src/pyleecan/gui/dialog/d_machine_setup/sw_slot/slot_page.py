@@ -7,6 +7,7 @@ from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QLabel, QListView, QWidget
 
 from pyleecan._core.errors import SlotCheckError
+from pyleecan._core.incomplete import set_empty
 from pyleecan.gui import gui_option
 from pyleecan.gui.resources import pixmap_dict
 from pyleecan.gui.tools.draft import Draft, missing_fields, missing_message
@@ -21,13 +22,15 @@ class SlotPage(QWidget):
 
     The page edits a draft of the slot. The lamination gets it at each edit, when it is
     valid, and as it is (empty fields) when the user leaves the page or saves
-    (``apply_draft``).
+    (``apply_draft``), and ``draftApplied`` is emitted.
 
     A page is a class ``(Ui_X, SlotPage)``, with the attributes below.
     """
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    # The lamination has a new slot object
+    draftApplied = Signal()
     # Information for Slot combobox, of each page
     slot_name = None
     slot_type = None
@@ -36,12 +39,16 @@ class SlotPage(QWidget):
     unit_combos = {}
     """Units of the fields having a combobox to choose it (widget c_X_unit); the field
     X_is_rad is set as well, if the class has it"""
+    is_yoke = True
+    """False if the lamination can have no yoke (magnet only)"""
     image = None
     """Schematics of the slot (None: the one of the .ui file)"""
     wedge_image = None
     """Schematics of the slot with a wedge (None: no wedge)"""
 
-    def __init__(self, lamination=None, material_dict=None):
+    def __init__(
+        self, lamination=None, material_dict=None, notch_obj=None, machine=None
+    ):
         """Initialize the page according to the lamination
 
         Parameters
@@ -52,15 +59,23 @@ class SlotPage(QWidget):
             current lamination to edit
         material_dict: dict
             Materials dictionary (library + machine)
+        notch_obj : Notch
+            Notch the slot is the shape of (None: slot)
+        machine : Machine
+            Machine of the lamination, whose materials can be edited
         """
         # Build the interface according to the .ui file
         QWidget.__init__(self)
         self.setupUi(self)
         self.edited_lamination = lamination
         self.material_dict = material_dict
+        self.notch_obj = notch_obj
+        self.is_notch = notch_obj is not None  # Read by w_out
+        self.machine = machine
         self.is_missing_shown = False  # Until the first try to leave the page
 
         self.draft = Draft(lamination.slot, self.all_fields())
+        self.drafts = [self.draft]  # With the ones of the page
         self.init_draft()
 
         self.out_problem = QLabel(self)
@@ -92,9 +107,10 @@ class SlotPage(QWidget):
             unit = "rad" if getattr(self.slot, f"{name}_is_rad", False) else units[0]
             combo = getattr(self, f"c_{name}_unit")
             combo.setView(QListView(combo))
-            combo.clear()
-            names = {"m": gui_option.unit.get_m_name(), "rad": "rad", "deg": "°"}
-            combo.addItems([f"[{names[key]}]" for key in units])
+            if "m" in units:  # Unit chosen by the user
+                combo.clear()
+                names = {"m": gui_option.unit.get_m_name(), "rad": "rad", "deg": "°"}
+                combo.addItems([f"[{names[key]}]" for key in units])
             combo.setCurrentIndex(units.index(unit))
             combo.currentIndexChanged.connect(partial(self.set_unit, name))
         field = FloatField(
@@ -204,16 +220,24 @@ class SlotPage(QWidget):
         if image is not None:
             self.img_slot.setPixmap(QPixmap(pixmap_dict[image]))
         self.w_out.comp_output()
-        if self.draft.missing and not self.is_missing_shown:
-            problem = self.draft.error_message
-        else:
-            problem = self.find_problem()
+        problem = self.find_problem()
+        if not self.is_missing_shown and any(draft.missing for draft in self.drafts):
+            problem = self.error_message()
         self.out_problem.setText(problem or "")
         self.out_problem.setVisible(problem is not None)
 
     def find_problem(self):
         """Message of what is wrong in the draft (None if it is valid)"""
-        return self.draft.problem or self.check(self.lamination)
+        problem = self.error_message()
+        if problem is None:
+            names = [name for draft in self.drafts for name in draft.missing]
+            problem = missing_message(names)
+        return problem or self.check(self.lamination)
+
+    def error_message(self):
+        """Message of the refused values (None if there is none)"""
+        messages = [draft.error_message for draft in self.drafts]
+        return "\n".join(message for message in messages if message) or None
 
     def problem(self):
         """Message of what is wrong in the page (None if it is valid), when the user wants
@@ -223,17 +247,21 @@ class SlotPage(QWidget):
         if problem is not None:
             self.is_missing_shown = True
             self.update_page()
+        elif any(draft.is_edited for draft in self.drafts):  # Values set by the page
+            self.put_in_lamination()
         return problem
 
     def apply_draft(self):
         """Put the draft in the lamination, even if it is not finished"""
         self.read_fields()
-        if self.draft.is_edited:
+        if any(draft.is_edited for draft in self.drafts):
             self.put_in_lamination()
 
     def put_in_lamination(self):
         self.edited_lamination.slot = self.draft.result()
-        self.draft.is_edited = False
+        for draft in self.drafts:
+            draft.is_edited = False
+        self.draftApplied.emit()
 
     @classmethod
     def check(cls, lam):
@@ -264,7 +292,7 @@ class SlotPage(QWidget):
             yoke_height = lam.comp_height_yoke()
         except Exception as error:
             return "Unable to compute yoke height: " + str(error)
-        if yoke_height <= 0:
+        if yoke_height <= 0 and cls.is_yoke:
             return "The slot height is greater than the lamination !"
         try:  # Geometry not possible
             lam.slot.comp_surface(lam=lam)
@@ -283,6 +311,16 @@ class SlotPage(QWidget):
             Slot not valid
         """
         lam.slot.check(lam=lam)
+
+
+def empty_slot(page, Zs=None):
+    """New slot for a page, with the fields to fill empty"""
+    slot = page.slot_type()
+    for name in page.all_fields() if issubclass(page, SlotPage) else ("Zs",):
+        set_empty(slot, name)
+    if Zs is not None:
+        slot.Zs = Zs
+    return slot
 
 
 class ToothPage(SlotPage):

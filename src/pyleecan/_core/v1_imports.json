@@ -2025,7 +2025,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot10.Gen_PMSlot10": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.gen_pm_slot10"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10"
@@ -2037,7 +2037,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot11.Gen_PMSlot11": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.gen_pm_slot11"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11"
@@ -2049,7 +2049,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot12"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot12.Gen_PMSlot12": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot12.gen_pm_slot12"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot12.pm_slot12"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot12.PMSlot12": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot12.pm_slot12"
@@ -2061,7 +2061,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot13"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot13.Gen_PMSlot13": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot13.gen_pm_slot13"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot13.pm_slot13"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot13.PMSlot13": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot13.pm_slot13"
@@ -2073,7 +2073,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot14"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot14.Gen_PMSlot14": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot14.gen_pm_slot14"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot14.pm_slot14"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot14.PMSlot14": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot14.pm_slot14"
@@ -2085,7 +2085,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot15"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot15.Gen_PMSlot15": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot15.gen_pm_slot15"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot15.pm_slot15"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot15.PMSlot15": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot15.pm_slot15"
@@ -2097,7 +2097,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot16"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot16.Gen_PMSlot16": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot16.gen_pm_slot16"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot16.pm_slot16"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot16.PMSlot16": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot16.pm_slot16"
@@ -2109,7 +2109,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot17.Gen_PMSlot17": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.gen_pm_slot17"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot17.PMSlot17": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17"
@@ -2121,7 +2121,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot18.Gen_PMSlot18": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.gen_pm_slot18"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.pm_slot18"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot18.PMSlot18": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.pm_slot18"
@@ -2133,7 +2133,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot19.Gen_PMSlot19": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.gen_pm_slot19"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19"
@@ -2151,7 +2151,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.WSlotCirc.Gen_WSlotCirc": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.gen_w_slot_circ"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMSlot.WSlotCirc.Ui_WSlotCirc": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.ui_w_slot_circ"

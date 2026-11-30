@@ -11,6 +11,17 @@ from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot22.pw_slot22 import PWSl
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot23.pw_slot23 import PWSlot23
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import WIDGET_LIST
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.sm_slot import WIDGET_LIST as MAG_LIST
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17 import PMSlot17
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import (
+    WSlotCirc,
+)
+from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
+from pyleecan.machine.lam_slot_mag import LamSlotMag
+from pyleecan.machine.notch_even_dist import NotchEvenDist
+from pyleecan.material.material import Material
 from pyleecan.gui.resources import pixmap_dict
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_w11_2 import SlotW11_2
@@ -18,8 +29,13 @@ from pyleecan.slot.slot_w16 import SlotW16
 from tests.gui import gui_option as _  # Set unit as [m]
 
 PAGES = [page for page in WIDGET_LIST if issubclass(page, SlotPage)]
+PAGES += [page for page in MAG_LIST if issubclass(page, SlotPage)] + [WSlotCirc]
 CASES = [(page, page.slot_type) for page in PAGES] + [(PWSlot11, SlotW11_2)]
 VALUES = {
+    "M13": {"W0": 0.02, "W1": 0.018, "H0": 2e-3, "H1": 5e-3, "Rtopm": 0.05},
+    "M14": {"W0": 0.15, "W1": 0.14, "H0": 2e-3, "H1": 5e-3, "Rtopm": 0.1},
+    "M15": {"W0": 0.15, "W1": 0.02, "H0": 2e-3, "H1": 5e-3, "Rtopm": 0.1},
+    "M16": {"W0": 4e-3, "W1": 8e-3, "H0": 2e-3, "H1": 0.02},
     "W11": {
         "W0": 3e-3,
         "W1": 8e-3,
@@ -63,6 +79,15 @@ VALUES = {
     "W26": {"W0": 3e-3, "H0": 2e-3, "H1": 5e-3, "R1": 5e-3, "R2": 4e-3},
 }
 
+MATERIALS = {
+    LIB_KEY: [
+        Material(name="M400-50A"),
+        Material(name="MagnetPrius"),
+        Material(name="Steel1"),
+    ],
+    MACH_KEY: [],
+}
+
 
 @pytest.fixture(autouse=True)
 def no_global_switch():
@@ -75,9 +100,14 @@ def no_global_switch():
 
 def make(slot_type, **kwargs):
     values = VALUES.get(slot_type.__name__[4:], {})
-    is_internal = slot_type.__name__ == "SlotW16"
-    lam = LamSlotWind(Rint=0.1, Rext=0.2, is_internal=is_internal, is_stator=True)
-    lam.slot = slot_type(Zs=24, **{**values, **kwargs})
+    name = slot_type.__name__
+    Zs = 2 if name == "SlotM17" else 24
+    if name.startswith("SlotM"):
+        lam = LamSlotMag(Rint=0.05, Rext=0.2, is_internal=True, is_stator=False)
+    else:
+        is_internal = name == "SlotW16"
+        lam = LamSlotWind(Rint=0.1, Rext=0.2, is_internal=is_internal, is_stator=True)
+    lam.slot = slot_type(Zs=Zs, **{**values, **kwargs})
     return lam
 
 
@@ -90,7 +120,7 @@ def type_text(page, name, text):
 @pytest.mark.parametrize("page_type, slot_type", CASES)
 def test_page(qapp, page_type, slot_type):
     lam = make(slot_type)
-    page = page_type(lam)
+    page = page_type(lam, MATERIALS)
     assert page.problem() is None
     assert page.out_problem.isHidden()
     assert "?" not in page.w_out.out_slot_height.text()
@@ -122,7 +152,7 @@ def test_page(qapp, page_type, slot_type):
 @pytest.mark.parametrize("page_type, slot_type", CASES)
 def test_units(qapp, page_type, slot_type):
     """The unit of the class is one of the widgets, or there is a combobox"""
-    page = page_type(make(slot_type))
+    page = page_type(make(slot_type), MATERIALS)
     for name in page.fields:
         unit = page.float_fields[name].edit.unit
         if name in page.unit_combos:
@@ -147,11 +177,15 @@ def test_no_geometry(qapp):
 
 @pytest.mark.parametrize("page_type", PAGES)
 def test_images(qapp, page_type):
-    page = page_type(make(page_type.slot_type))
-    names = [getattr(page, name, None) for name in dir(page) if name.endswith("image")]
-    assert [
-        name for name in names if isinstance(name, str) and name not in pixmap_dict
-    ] == []
+    page = page_type(make(page_type.slot_type), MATERIALS)
+    names = [getattr(page, name) for name in dir(page_type) if name.endswith("image")]
+    for name in [name for name in names if isinstance(name, str)]:
+        if name.endswith(("_empty", "_key")):  # Notch
+            assert name + "_int_rotor" in pixmap_dict
+            assert name + "_ext_stator" in pixmap_dict
+        else:
+            assert name in pixmap_dict
+    assert page.get_image() in (None, page.image) or page_type is WSlotCirc
     if page.wedge_image is not None:
         assert page.get_image() == page.image
 
@@ -171,7 +205,7 @@ def test_units_of_angles(qapp):
 @pytest.mark.parametrize("page_type", [PWSlot11, PWSlot23])
 def test_constant_tooth(qapp, page_type):
     lam = make(page_type.slot_type)
-    page = page_type(lam)
+    page = page_type(lam, MATERIALS)
     wedge_mat = lam.slot.wedge_mat
     page.is_cst_tooth.setChecked(True)
     assert page.get_image() == page.cst_tooth_image
@@ -189,7 +223,7 @@ def test_constant_tooth(qapp, page_type):
     assert (lam.slot.W1, lam.slot.W2) == pytest.approx((W1, lam.slot.W2))
     assert lam.slot.W2 > W2
     # Opened again
-    page = page_type(lam)
+    page = page_type(lam, MATERIALS)
     assert page.is_cst_tooth.isChecked() and page.lf_W1.text() == ""
     assert page.problem() is None
     # Slot mode: widths as computed
@@ -201,11 +235,8 @@ def test_constant_tooth(qapp, page_type):
 
 
 def test_wedge_type(qapp):
-    from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
-    from pyleecan.material.material import Material
-
     lam = make(PWSlot14.slot_type)
-    page = PWSlot14(lam, {LIB_KEY: [Material(name="M400-50A")], MACH_KEY: []})
+    page = PWSlot14(lam, MATERIALS)
     page.g_wedge.setChecked(True)
     assert page.get_image() == page.wedge_image
     page.c_wedge_type.setCurrentIndex(1)
@@ -214,3 +245,59 @@ def test_wedge_type(qapp):
     page.g_wedge.setChecked(False)
     assert lam.slot.wedge_mat is None and lam.slot.wedge_type == 0
     assert page.get_image() == page.image
+
+
+def test_length_of_magnet(qapp):
+    lam = make(PMSlot17.slot_type)
+    lam.magnet.Lmag = None
+    page = PMSlot17(lam, MATERIALS)
+    assert page.lf_Lmag.value() == lam.L1 == lam.magnet.Lmag
+    type_text(page, "Lmag", "")
+    assert page.out_problem.isHidden()
+    assert page.problem() == "You must set Lmag !"
+    assert lam.magnet.Lmag == lam.L1
+    type_text(page, "Lmag", "-1")
+    assert page.problem() == "Lmag must be >= 0"
+    type_text(page, "Lmag", "0.2")
+    assert page.problem() is None
+    assert lam.magnet.Lmag == 0.2
+
+
+@pytest.mark.parametrize("page_type", [PMSlot10, PMSlot11])
+def test_key(qapp, page_type):
+    """The size of the magnet is the one of the key of a notch"""
+    lam = make(page_type.slot_type, W0=0.02, H0=2e-3)
+    notch = NotchEvenDist(notch_shape=lam.slot)
+    page = page_type(lam, MATERIALS, notch_obj=notch)
+    assert page.w_mag.isHidden() and not page.g_key.isHidden()
+    assert page.get_image().endswith("_empty_int_rotor")
+    assert (page.lf_W1.text(), page.lf_H1.text()) == ("", "")
+    assert not page.lf_W1.isEnabled()
+    assert page.problem() is None
+    assert (lam.slot.W1, lam.slot.H1) == (0, 0)
+    # With a key
+    page.g_key.setChecked(True)
+    assert notch.key_mat.name == "Steel1"
+    assert page.get_image().endswith("_key_int_rotor")
+    assert page.lf_W1.isEnabled()
+    assert page.problem() == "You must set W1, H1 !"
+    type_text(page, "W1", "0.001")
+    type_text(page, "H1", "0.001")
+    assert page.problem() is None
+    assert (lam.slot.W1, lam.slot.H1) == (0.001, 0.001)
+    # Opened again
+    page = page_type(lam, MATERIALS, notch_obj=notch)
+    assert page.g_key.isChecked() and page.lf_W1.value() == 0.001
+    # Without
+    type_text(page, "W1", "-1")
+    page.g_key.setChecked(False)
+    assert notch.key_mat is None
+    assert page.problem() is None
+    assert (lam.slot.W1, lam.slot.H1) == (0, 0)
+
+
+def test_circ(qapp):
+    lam = make(WSlotCirc.slot_type)
+    page = WSlotCirc(lam)
+    type_text(page, "W0", "0")
+    assert page.problem() == "W0 must be higher than 0"

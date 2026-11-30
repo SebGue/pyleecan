@@ -4,7 +4,7 @@ import pytest
 
 from pyleecan._core.errors import CheckTypeError
 from pyleecan._core.incomplete import allow_incomplete, is_incomplete_allowed, set_empty
-from pyleecan.gui.tools.draft import Draft
+from pyleecan.gui.tools.draft import Draft, missing_message
 from pyleecan.material.material import Material
 from pyleecan.slot.slot_w10 import SlotW10
 
@@ -33,15 +33,16 @@ def test_copy():
 
 def test_empty():
     draft = Draft(SlotW10(), FIELDS)
-    assert draft.problem is None and not draft.is_edited
+    assert draft.missing == [] and not draft.is_edited
     draft.set("W0", None)
     assert draft.missing == ["W0"] and draft.is_edited
     draft.set("W1", None)
-    assert draft.problem == "You must set W0, W1 !"
+    assert draft.missing == ["W0", "W1"]
+    assert missing_message(draft.missing) == "You must set W0, W1 !"
     draft.set("wedge_mat", None)  # Optional
     draft.set("W0", 1)
     draft.set("W1", 2)
-    assert draft.problem is None
+    assert draft.missing == [] and draft.error_message is None
 
 
 def test_refused():
@@ -54,10 +55,10 @@ def test_refused():
         "W0": "W0 must be >= 0",
         "W1": "For W1 : float expected, str given",
     }
-    assert draft.problem == "W0 must be >= 0\nFor W1 : float expected, str given"
+    assert draft.error_message == "W0 must be >= 0\nFor W1 : float expected, str given"
     draft.set("W0", 1.0)
     draft.set("W1", None)
-    assert draft.problem == "You must set W1 !"
+    assert draft.missing == ["W1"] and draft.error_message is None
 
 
 def test_unfinished_object():

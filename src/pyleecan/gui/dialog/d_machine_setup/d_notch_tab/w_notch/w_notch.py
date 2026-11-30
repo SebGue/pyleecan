@@ -12,6 +12,7 @@ from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSl
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSlot19
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import WSlotCirc
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.pw_slot_ud import PWSlotUD
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage, empty_slot
 from pyleecan.loggers import GUI_LOG_NAME
 
 
@@ -108,6 +109,7 @@ class WNotch(Ui_WNotch, QWidget):
             notch_obj=self.obj.notch[index],
             material_dict=self.material_dict,
         )
+        self.connect_notch()
         # Refresh the GUI
         self.main_layout.removeWidget(self.w_notch)
         self.main_layout.insertWidget(1, self.w_notch)
@@ -152,6 +154,9 @@ class WNotch(Ui_WNotch, QWidget):
         self.lam_notch.slot.Zs = self.si_Zn.value()
         if isinstance(self.w_notch, PWSlotUD):
             self.w_notch.update_graph()
+        elif isinstance(self.w_notch, SlotPage):
+            self.w_notch.draft.set("Zs", self.si_Zn.value())
+            self.w_notch.draft_changed()
 
     def set_alpha_unit(self):
         """Change the current unit of alpha"""
@@ -176,20 +181,20 @@ class WNotch(Ui_WNotch, QWidget):
         """
 
         # Save the notch
+        self.apply_draft()
         notch = self.lam_notch.slot
         self.previous_notch[type(notch)] = notch
 
         # Call the corresponding constructor
         if self.previous_notch[self.type_list[c_index]] is None:
             # No previous notch of this type
-            self.lam_notch.slot = self.type_list[c_index]()
-            self.lam_notch.slot._set_None()  # Clear default value
+            self.lam_notch.slot = empty_slot(self.wid_list[c_index])
         else:  # Load the previous notch of this type
             self.lam_notch.slot = self.previous_notch[self.type_list[c_index]]
         self.lam_notch.slot.is_bore = True  # Default value
         self.set_alpha()
-        self.set_Zn()
-        self.obj.notch[self.index].notch_shape = self.lam_notch.slot
+        self.lam_notch.slot.Zs = self.si_Zn.value()
+        self.update_shape()
 
         # Update the GUI
         self.w_notch.hide()  # Deleted by Qt (no garbage collection crash)
@@ -200,14 +205,28 @@ class WNotch(Ui_WNotch, QWidget):
             material_dict=self.material_dict,
         )
         self.w_notch.saveNeeded.connect(self.emit_save)
+        self.connect_notch()
         # Refresh the GUI
         self.main_layout.removeWidget(self.w_notch)
         self.main_layout.insertWidget(1, self.w_notch)
-        # Update Zs for PWSlotUD
-        if isinstance(self.w_notch, PWSlotUD):
-            self.w_notch.ZsChanged.connect(self.set_Zs_UD)
         # Notify the machine GUI that the machine has changed
         self.saveNeeded.emit()
+
+    def connect_notch(self):
+        """Connect the signals of the page giving the shape of the notch"""
+        if isinstance(self.w_notch, PWSlotUD):  # Update Zs
+            self.w_notch.ZsChanged.connect(self.set_Zs_UD)
+        else:
+            self.w_notch.draftApplied.connect(self.update_shape)
+
+    def update_shape(self):
+        """The notch gets the shape being edited"""
+        self.obj.notch[self.index].notch_shape = self.lam_notch.slot
+
+    def apply_draft(self):
+        """Put the shape being edited in the notch, even if it is not finished"""
+        if isinstance(self.w_notch, SlotPage):
+            self.w_notch.apply_draft()
 
     def set_Zs_UD(self):
         self.si_Zn.blockSignals(True)
@@ -229,4 +248,6 @@ class WNotch(Ui_WNotch, QWidget):
             Error message (return None if no error)
         """
 
+        if isinstance(self.w_notch, SlotPage):
+            return self.w_notch.problem()
         return self.w_notch.check(self.lam_notch)

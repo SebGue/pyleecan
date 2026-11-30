@@ -9,7 +9,12 @@ from PySide6 import QtWidgets
 from pyleecan._core.io.load import load, load_matlib
 from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
+from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.d_notch_tab import DNotchTab
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.sm_slot import SMSlot
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
+from pyleecan.machine.lam_slot_mag_ns import LamSlotMagNS
+from pyleecan.slot.slot_m10 import SlotM10
+from pyleecan.slot.slot_m11 import SlotM11
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.slot.slot_w11 import SlotW11
 from tests._test_paths import TEST_DATA_DIR
@@ -163,3 +168,69 @@ def test_plot(widget):
     step.b_plot.clicked.emit()
     msg = "Error in Stator Slot definition:\nW0 must be >= 0"
     assert step.test_err_msg == msg
+
+
+def test_poles(qapp):
+    """Each pole has its draft"""
+    machine = load(join(TEST_DATA_DIR, "load_gui", "SIPMSM_008.json"))
+    machine.rotor.slot = SlotM11(Zs=8, W0=0.4, W1=0.4, H0=1e-3, H1=5e-3)
+    step = SMSlot(machine, load_matlib(join(DATA_DIR, "material")), is_stator=False)
+    saved = []
+    step.saveNeeded.connect(lambda: saved.append(1))
+    step.c_NS_type.setCurrentIndex(1)
+    assert isinstance(machine.rotor, LamSlotMagNS)
+    north, south = (step.tab_slot.widget(ii).w_slot for ii in (0, 1))
+    assert machine.rotor.slot == machine.rotor.slot_south
+    before = machine.rotor.slot.H0
+    saved.clear()
+    south.lf_H0.setValue(2 * before)
+    south.lf_H0.editingFinished.emit()
+    assert saved
+    assert step.problem() is None
+    assert machine.rotor.slot.H0 == before
+    assert machine.rotor.slot_south.H0 == pytest.approx(2 * before)
+    north.lf_W0.clear()
+    north.lf_W0.editingFinished.emit()
+    assert step.problem() == "North Pole: You must set W0 !"
+    assert machine.rotor.slot.W0 is not None
+    step.apply_draft()
+    assert machine.rotor.slot.W0 is None
+    assert "North Pole" in step.check(machine.rotor)
+    # The draft follows the type of the lamination
+    step.c_NS_type.setCurrentIndex(0)
+    assert step.tab_slot.widget(0).w_slot.lf_W0.text() == ""
+    step.tab_slot.widget(0).c_slot_type.setCurrentIndex(0)
+    assert isinstance(machine.rotor.slot, SlotM10)
+
+
+def test_notches(qapp):
+    """Each notch has its draft, kept when another one is removed"""
+    machine = load(join(TEST_DATA_DIR, "load_gui", "SCIM_001.json"))
+    dialog = DNotchTab(
+        machine, is_stator=True, material_dict=load_matlib(join(DATA_DIR, "material"))
+    )
+    dialog.b_add.clicked.emit()
+    page = dialog.tab_notch.widget(1).w_notch
+    page.lf_W0.setValue(1e-3)
+    page.lf_W0.editingFinished.emit()
+    assert dialog.obj.notch[1].notch_shape.W0 is None  # H0 is missing
+    assert dialog.check() == "Notch 1: You must set W0, H0 !"
+    dialog.s_remove(0)
+    page = dialog.tab_notch.widget(0).w_notch
+    assert page.lf_W0.value() == 1e-3
+    page.lf_H0.setValue(2e-3)
+    page.lf_H0.editingFinished.emit()
+    assert dialog.check() is None
+    shape = dialog.obj.notch[0].notch_shape
+    assert (shape.W0, shape.H0, shape.W1, shape.H1) == (1e-3, 2e-3, 0, 0)
+    tab = dialog.tab_notch.widget(0)
+    tab.si_Zn.setValue(7)
+    tab.si_Zn.editingFinished.emit()
+    assert dialog.obj.notch[0].notch_shape.Zs == 7
+    # Another type and back
+    tab.c_notch_type.setCurrentIndex(2)
+    assert tab.check() == "You must set W0, H0 !"
+    tab.c_notch_type.setCurrentIndex(0)
+    assert tab.check() is None
+    assert dialog.obj.notch[0].notch_shape.W0 == 1e-3
+    assert machine.stator.notch in (None, [])

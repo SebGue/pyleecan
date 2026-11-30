@@ -72,11 +72,6 @@ class Draft:
         return [name for name in names if name not in self.errors]
 
     @property
-    def problem(self):
-        """Message of the errors, else of the missing fields (None: every field is set)"""
-        return self.error_message or missing_message(self.missing)
-
-    @property
     def error_message(self):
         """Message of the errors (None if there is none)"""
         return "\n".join(self.errors.values()) or None
