@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import AxisError
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.data_1d import Data1D
@@ -50,7 +51,7 @@ class DataTime(DataND):
         from pyleecan.scidatatool.data_pattern import DataPattern
 
         axes_str = []
-        for i, axis in enumerate(self.axes):
+        for i, axis in enumerate(self.needed_axes()):
             if axis.is_components:
                 axis_str = axis.name + str(list(range(len(axis.values))))
             elif axis.name == "time":
@@ -62,7 +63,7 @@ class DataTime(DataND):
             else:
                 axis_str = axis.name + "[smallestperiod]"
             axes_str.append(axis_str)
-        if axes_str == [axis.name for axis in self.axes]:
+        if axes_str == [axis.name for axis in self.needed_axes()]:
             raise AxisError(
                 "No available axis is compatible with fft (should be time or angle)"
             )
@@ -70,7 +71,7 @@ class DataTime(DataND):
             results = self.get_along(*axes_str)
             values = results.pop(self.symbol)
             Axes: list[Data] = []
-            for axis in self.axes:
+            for axis in self.needed_axes():
                 if axis.name == "time":
                     if "antiperiod" in axis.symmetries:
                         symmetries = {"period": int(axis.symmetries["antiperiod"] / 2)}
@@ -170,11 +171,11 @@ class DataTime(DataND):
             # and get phase_dir from data object
             phase_dir = get_phase_dir_DataTime(self)
 
-        if "angle_elec" not in self.axes[0].normalizations:
+        if "angle_elec" not in self.needed_axes()[0].normalizations:
             raise Exception("Time axis should contain angle_elec normalization")
 
         # Get values for one time period converted in electrical angle and for all phases
-        angle_elec = self.axes[0].get_values(
+        angle_elec = self.needed_axes()[0].get_values(
             normalization="angle_elec", is_oneperiod=True
         )
         data_n_val = self.get_along("time[oneperiod]", "phase", is_squeeze=False)[
@@ -185,9 +186,9 @@ class DataTime(DataND):
         data_dqh_val = n2dqh_fct(data_n_val, angle_elec, is_dqh_rms, phase_dir)
 
         # Get time axis on one period
-        per_t, is_aper_t = self.axes[0].get_periodicity()
+        per_t, is_aper_t = self.needed_axes()[0].get_periodicity()
         per_t = int(per_t / 2) if is_aper_t else per_t
-        Time = self.axes[0].get_axis_periodic(per_t, is_aper=False)
+        Time = self.needed_axes()[0].get_axis_periodic(per_t, is_aper=False)
 
         # Create DQH axis
         axis_dq = Data1D(
@@ -239,11 +240,11 @@ class DataTime(DataND):
             data object containing values over time and phase axes
         """
 
-        if "angle_elec" not in self.axes[0].normalizations:
+        if "angle_elec" not in self.needed_axes()[0].normalizations:
             raise Exception("Time axis should contain angle_elec normalization")
 
         # Get values for one time period converted in electrical angle and for all phases
-        angle_elec = self.axes[0].get_values(
+        angle_elec = self.needed_axes()[0].get_values(
             normalization="angle_elec", is_oneperiod=True
         )
         data_dqh_val = self.get_along("time[oneperiod]", "phase", is_squeeze=False)[
@@ -254,9 +255,9 @@ class DataTime(DataND):
         data_n_val = dqh2n_fct(data_dqh_val, angle_elec, n, is_n_rms, phase_dir)
 
         # Get time axis on one period
-        per_t, is_aper_t = self.axes[0].get_periodicity()
+        per_t, is_aper_t = self.needed_axes()[0].get_periodicity()
         per_t = int(per_t / 2) if is_aper_t else per_t
-        Time = self.axes[0].get_axis_periodic(per_t, is_aper=False)
+        Time = self.needed_axes()[0].get_axis_periodic(per_t, is_aper=False)
 
         # Create DQH axis
         Phase = Data1D(

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
@@ -107,7 +107,7 @@ def unique_tol(
     if not is_abs_tol:
         tol = get_relative_tolerance(a, tol)
 
-    res_tuple = np.unique(
+    res_tuple: Any = np.unique(
         np.round(a / tol),
         return_index=True,
         return_inverse=return_inverse,
@@ -153,7 +153,7 @@ def intersect1d_tol(
     is_abs_tol: bool = False,
     return_indices: bool = False,
     assume_unique: bool = False,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+) -> Any:
     """Return the intersect1d values of the input array a given tolerance tol
 
     Parameters

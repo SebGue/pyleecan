@@ -3,11 +3,12 @@ from __future__ import annotations
 from copy import copy
 from typing import TYPE_CHECKING
 
-import imageio
 import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
+from pyleecan.scidatatool.utils.plot.gif import figure_to_rgb, save_gif
+from pyleecan._core.check import needed
 from pyleecan._core.errors import AxisError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.scidatatool.data_nd import DataND
@@ -278,17 +279,20 @@ class VectorField(PyleecanModel):
             # Filter harmonics that are below input absolute tolerance
             if atol > 0 and not is_waveform:
                 # Copy axis not to change axis in axes_list_change
-                data_new.axes = [axis.model_copy(deep=True) for axis in data_new.axes]
+                data_new.axes = [
+                    axis.model_copy(deep=True) for axis in data_new.needed_axes()
+                ]
 
                 # Filter harmonics that are below input absolute tolerance
                 if Imask.size == 0:
-                    val = np.abs(data_new.values)
+                    val = np.abs(data_new.needed_values())
                     val_max = np.max(val)
                     while val.ndim > 1:
                         val = np.sum(val, axis=-1)
                     Imask = val > val_max * atol
-                data_new.axes[0].values = data_new.axes[0].values[Imask]
-                data_new.values = data_new.values[Imask, ...]
+                axis_new = data_new.needed_axes()[0]
+                axis_new.values = axis_new.values[Imask]
+                data_new.values = data_new.needed_values()[Imask, ...]
 
             # Store referential changed data in VectorField
             vf_new.components[comp] = data_new
@@ -374,7 +378,7 @@ class VectorField(PyleecanModel):
         if len(args) > 0:
             axes_list = []
             for name in args:
-                for axis in axes:
+                for axis in needed(axes, "axes"):
                     if axis.name == name:
                         axes_list.append(axis)
         else:
@@ -389,7 +393,7 @@ class VectorField(PyleecanModel):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict = {},
+        axis_data: dict | None = {},
     ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
         Parameters
@@ -564,7 +568,7 @@ class VectorField(PyleecanModel):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict = {},
+        axis_data: dict | None = {},
     ):
         """Returns the list of the cartesian (x,y,z) components of the field, using conversions and symmetries if needed.
         Parameters
@@ -806,7 +810,11 @@ class VectorField(PyleecanModel):
 
     # Inlined from Methods.SciDataTool.VectorField.get_mag_rphiz_along
     def get_mag_rphiz_along(
-        self, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}
+        self,
+        *args,
+        unit: str = "SI",
+        is_norm: bool = False,
+        axis_data: dict | None = {},
     ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
         Parameters
@@ -999,7 +1007,11 @@ class VectorField(PyleecanModel):
 
     # Inlined from Methods.SciDataTool.VectorField.get_mag_xyz_along
     def get_mag_xyz_along(
-        self, *args, unit: str = "SI", is_norm: bool = False, axis_data: dict = {}
+        self,
+        *args,
+        unit: str = "SI",
+        is_norm: bool = False,
+        axis_data: dict | None = {},
     ):
         """Returns the list of the cartesian (comp_x,comp_y,comp_z) components of the field, using conversions and symmetries if needed.
         Parameters
@@ -1200,7 +1212,7 @@ class VectorField(PyleecanModel):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict = {},
+        axis_data: dict | None = {},
         is_squeeze: bool = True,
     ):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
@@ -1445,7 +1457,7 @@ class VectorField(PyleecanModel):
 
     # Inlined from Methods.SciDataTool.VectorField.get_vectorfield_along
     def get_vectorfield_along(
-        self, *args, unit="SI", is_norm: bool = False, axis_data: dict = {}
+        self, *args, unit="SI", is_norm: bool = False, axis_data: dict | None = {}
     ):
         """Returns the sliced or interpolated version of the data, using conversions and symmetries if needed.
         Parameters
@@ -1472,7 +1484,7 @@ class VectorField(PyleecanModel):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict = {},
+        axis_data: dict | None = {},
         is_squeeze: bool = True,
     ):
         """Returns the list of the cartesian (comp_x,comp_y,comp_z) components of the field, using conversions and symmetries if needed.
@@ -2019,7 +2031,7 @@ class VectorField(PyleecanModel):
         else:
             # Call the plot on each component
             if component_list is None:  # default: extract all components
-                component_list = self.components.keys()
+                component_list = list(self.components)
             for i, comp in enumerate(component_list):
                 # (fig, axes, patch_leg, label_leg) = init_fig(None, shape="rectangle")
 
@@ -2207,8 +2219,9 @@ class VectorField(PyleecanModel):
             variation_step = (value_max - value_min) / nb_frames
 
             # Getting the name of the gif
-            save_path_gif = save_path.replace(".png", ".gif")
-            fig.suptitle(None)
+            save_path_gif = needed(save_path, "save_path").replace(".png", ".gif")
+            fig = needed(fig, "fig")
+            fig.suptitle("")
             # Copy_fig make a deep copy so that the machine plot is conserved
             deepcopy_fig = copy_fig(fig)
 
@@ -2286,14 +2299,14 @@ class VectorField(PyleecanModel):
                 )
 
                 if is_plot_only:
+                    ax = needed(ax, "ax")
                     ax.set_axis_off()
                     ax.set_title("")
-                    ax.get_legend().remove()
+                    legend = ax.get_legend()
+                    if legend is not None:
+                        legend.remove()
 
-                fig.canvas.draw()
-                image = np.frombuffer(fig.canvas.tostring_rgb(), dtype="uint8")
-                image = image.reshape(fig.canvas.get_width_height()[::-1] + (3,))
-                images.append(image)
+                images.append(figure_to_rgb(fig))
 
                 # Fig and ax reset to default for background
                 fig, ax, _, _ = init_fig()
@@ -2309,18 +2322,18 @@ class VectorField(PyleecanModel):
                 ax.set_xlabel(deepcopy_ax.get_xlabel())
                 ax.set_ylabel(deepcopy_ax.get_ylabel())
                 ax.set_title(deepcopy_ax.get_title())
-                fig.suptitle(None)
+                fig.suptitle("")
                 # While condition incrementation
                 value_min += variation_step
 
             # Creating the gif
             plt.close(fig)
-            imageio.mimsave(save_path_gif, images, format="GIF-PIL", fps=fps)
+            save_gif(save_path_gif, images, fps)
 
         else:
             # Call the plot on each component
             if component_list is None:  # default: extract all components
-                component_list = self.components.keys()
+                component_list = list(self.components)
             for i, comp in enumerate(component_list):
                 # (fig, axes, patch_leg, label_leg) = init_fig(None, shape="rectangle")
 
@@ -2337,6 +2350,7 @@ class VectorField(PyleecanModel):
 
                 self.components[comp].plot_2D_Data_Animated(
                     animated_axis,
+                    "",  # No suptitle
                     *arg_list,
                     nb_frames=nb_frames,
                     fps=fps,
@@ -2464,7 +2478,7 @@ class VectorField(PyleecanModel):
 
         # Call the plot on each component
         if component_list is None:  # default: extract all components
-            component_list = self.components.keys()
+            component_list = list(self.components)
         for i, comp in enumerate(component_list):
             if save_path is not None and len(component_list) > 1:
                 save_path_comp = (
@@ -2551,7 +2565,7 @@ class VectorField(PyleecanModel):
                     if axis.name in ["freqs", "wavenumber"]
                     else axis.name + "[smallestperiod]"
                 )
-                for axis in self.components["comp_x"].axes
+                for axis in self.components["comp_x"].needed_axes()
             ]
             result = self.get_rphiz_along(*arg_list)
             # Store in new VectorField
@@ -2602,7 +2616,7 @@ class VectorField(PyleecanModel):
                     if axis.name in ["freqs", "wavenumber"]
                     else axis.name + "[smallestperiod]"
                 )
-                for axis in self.components["radial"].axes
+                for axis in self.components["radial"].needed_axes()
             ]
             result = self.get_xyz_along(*arg_list, is_squeeze=False)
             # Store in new VectorField

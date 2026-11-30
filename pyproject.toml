@@ -161,6 +161,7 @@ include = [
     "src/pyleecan/optimization",
     "src/pyleecan/output",
     "src/pyleecan/post",
+    "src/pyleecan/scidatatool",
     "src/pyleecan/simulation",
     "src/pyleecan/slot",
     "src/pyleecan/structural",

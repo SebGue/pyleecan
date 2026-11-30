@@ -35,7 +35,7 @@ def plot_2D(
     x_max: float | None = None,
     y_min: float | None = None,
     y_max: float | None = None,
-    xticks: list | None = None,
+    xticks: list | np.ndarray | None = None,
     xticklabels=None,
     save_path: str | None = None,
     barwidth: float = 5,
@@ -200,7 +200,9 @@ def plot_2D(
             plt.xticks(rotation=90, ha="center", va="top")
         if xticklabels is not None:
             if is_indlabels:
-                ax.set_xticklabels([i + 1 for i in range(len(xticklabels))], rotation=0)
+                ax.set_xticklabels(
+                    [str(i + 1) for i in range(len(xticklabels))], rotation=0
+                )
                 ax.annotate(
                     xticklabels, (Xdatas[i_Xdatas[i]], Ydatas[i]), visible=False
                 )
@@ -342,7 +344,9 @@ def plot_2D(
             plt.xticks(rotation=90, ha="center", va="top")
         if xticklabels is not None:
             if is_indlabels:
-                ax.set_xticklabels([i + 1 for i in range(len(xticklabels))], rotation=0)
+                ax.set_xticklabels(
+                    [str(i + 1) for i in range(len(xticklabels))], rotation=0
+                )
                 ax.annotate(
                     xticklabels, (Xdatas[i_Xdatas[i]], Ydatas[i]), visible=False
                 )
@@ -367,13 +371,15 @@ def plot_2D(
             plt.xticks(rotation=90, ha="center", va="top")
         if xticklabels is not None:
             if is_indlabels:
-                ax.set_xticklabels([i + 1 for i in range(len(xticklabels))], rotation=0)
+                ax.set_xticklabels(
+                    [str(i + 1) for i in range(len(xticklabels))], rotation=0
+                )
                 for j, xdata in enumerate(Xdatas[i_Xdatas[i]]):
                     ax.annotate(xticklabels[j], (xdata, Ydatas[i][j]), visible=False)
             else:
                 ax.set_xticklabels(xticklabels, rotation=90)
     elif type_plot == "barStackResultant":
-        data = Ydatas[0:-1]
+        data = np.asarray(Ydatas[0:-1])
 
         def get_cumulated_array(data, **kwargs):
             cum = data.clip(**kwargs)
@@ -456,7 +462,9 @@ def plot_2D(
         ax.yaxis.set_ticks([])
         if xticklabels is not None:
             if is_indlabels:
-                ax.set_xticklabels([i + 1 for i in range(len(xticklabels))], rotation=0)
+                ax.set_xticklabels(
+                    [str(i + 1) for i in range(len(xticklabels))], rotation=0
+                )
                 ax.annotate(
                     xticklabels, (Xdatas[i_Xdatas[i]], Ydatas[i]), visible=False
                 )
@@ -520,8 +528,9 @@ def plot_2D(
             )
 
     if not is_show_legend:
-        if ax.get_legend() is not None:
-            ax.get_legend().remove()
+        legend = ax.get_legend()
+        if legend is not None:
+            legend.remove()
 
     # plt.tight_layout()
     for item in (

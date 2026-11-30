@@ -100,7 +100,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   a normal Python class, without generation.
 - **No parent link**: the inputs of a method are its arguments, seen and checked by the tools.
 - **Type hints**: 75 % of the parameters without the GUI (1 % in v1); checked with `ty`
-  by the CI, package by package (20 packages of 22; the others in progress).
+  by the CI, package by package (21 packages of 22; the others in progress).
 - **Names**: packages and modules in snake_case, absolute imports, checked by `ruff` and
   tests; editors can navigate, complete and rename.
 - **Normal imports**: the generated classes of v1 imported each method in a `try`, and classes by
@@ -211,6 +211,10 @@ Machine, slots and windings:
 - `Bore.plot`: color of the stator for a rotor.
 - `Machine.plot_anim_rotor`: error with a lamination with holes.
 - `ImportMatrixXls(is_allsheets=True)`: read `file.xlsx` whatever the path, and failed.
+- SciDataTool: gif animations, an error with matplotlib 3.10 or above (`tostring_rgb`), and the one
+  of a `VectorField` by component, which took its first axis for the title; `None` as
+  `normalizations` is stored as `{}`; a `DataPattern` without `rebuild_indices` had values in two
+  dimensions; "You must set axes" instead of an error on `None`.
 - Conversion to Motor-CAD: error for the ventilation ducts, `HoleM62` and notches of the rotor; the
   rule of the winding layers lost the result of the other rules.
 - `ElecLUTdq`: a given `Irms_max` was an error (read from the input, which does not have it);

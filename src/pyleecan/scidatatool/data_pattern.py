@@ -6,6 +6,7 @@ from typing import Any
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import NormError
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.scidatatool.data import Data
@@ -74,11 +75,11 @@ class DataPattern(Data):
         Length of axis
         """
         if is_smallestperiod:
-            return len(self.values)
+            return len(needed(self.values, "values"))
         elif is_pattern:
-            return len(self.values)
+            return len(needed(self.values, "values"))
         else:
-            return len(self.rebuild_indices)
+            return len(needed(self.rebuild_indices, "rebuild_indices"))
 
     # Inlined from Methods.SciDataTool.DataPattern.get_values
     def get_values(
@@ -117,15 +118,14 @@ class DataPattern(Data):
         -------
         Vector of axis values
         """
-        values = self.values
-
         # Rebuild pattern
         if is_smallestperiod or is_pattern:
-            pass
+            values = needed(self.values, "values")
+        elif self.values_whole is not None:
+            values = self.values_whole
         else:
-            if self.values_whole is not None:
-                values = self.values_whole
-            else:
+            values = needed(self.values, "values")
+            if self.rebuild_indices is not None:
                 values = values[self.rebuild_indices]
 
         # fft/ifft

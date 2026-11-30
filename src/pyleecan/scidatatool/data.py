@@ -32,7 +32,7 @@ class Data(PyleecanModel):
     unit : str
         Unit of the physical quantity (to be used in plots)
         Default: ""
-    normalizations : {Normalization} or None
+    normalizations : {Normalization}
         Normalizations available for the field and its axes
         Default: {}
     """
@@ -43,11 +43,12 @@ class Data(PyleecanModel):
     """Name of the physical quantity (to be used in plots)"""
     unit: str = ""
     """Unit of the physical quantity (to be used in plots)"""
-    normalizations: dict[str, Normalization] | None = Field(default_factory=dict)
+    normalizations: dict[str, Normalization] = Field(default_factory=dict)
     """Normalizations available for the field and its axes"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("normalizations",)
     """Fields set by a legacy custom setter (_set_<field>)"""
+    _none_is_default: ClassVar[tuple[str, ...]] = ("normalizations",)
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -71,9 +72,23 @@ class Data(PyleecanModel):
         @is_components.setter
         def is_components(self, value: bool) -> None: ...
 
+        @property
+        def values(self) -> Any: ...
+        @values.setter
+        def values(self, value: Any) -> None: ...
+
+        @property
+        def sort_indices(self) -> Any: ...
+        @sort_indices.setter
+        def sort_indices(self, value: Any) -> None: ...
+
+        def get_axes(self, *args: Any, **kwargs: Any) -> Any: ...
+
     # Inlined from Methods.SciDataTool.Data._set_normalizations
     def _set_normalizations(self, value) -> None:
-        """setter of normalizations"""
+        """setter of normalizations (None: no normalization)"""
+        if value is None:
+            value = {}
         if type(value) is dict:
             for key, obj in value.items():
                 if type(obj) is dict:
@@ -136,12 +151,14 @@ class Data(PyleecanModel):
         # Local import: circular import with the class module
         from pyleecan.scidatatool.vector_field import VectorField
 
-        with imageio.get_writer(os.path.join(save_path, file_name), mode="I") as writer:
+        # Any: the writers of imageio are untyped
+        open_writer: Any = imageio.get_writer
+        with open_writer(os.path.join(save_path, file_name), mode="I") as writer:
             if isinstance(data_list, list):
                 for i, data in enumerate(data_list):
                     if isinstance(data, VectorField):
                         if component_list is None:  # default: extract all components
-                            component_list = data.components.keys()
+                            component_list = list(data.components)
                         ncomp = len(component_list)
                         fig, axs = subplots(
                             2, ncomp, tight_layout=True, figsize=(20, 10)
@@ -170,7 +187,7 @@ class Data(PyleecanModel):
             else:
                 if isinstance(data_list, VectorField):
                     if component_list is None:  # default: extract all components
-                        component_list = data_list.components.keys()
+                        component_list = list(data_list.components)
                     ncomp = len(component_list)
                     for j in range(0, index_max, index_step):
                         fig, axs = subplots(

@@ -119,6 +119,9 @@ class PyleecanModel(BaseModel, PyleecanBase):
     _custom_setters: ClassVar[tuple[str, ...]] = ()
     """Fields set by a method (_set_<field>)"""
 
+    _none_is_default: ClassVar[tuple[str, ...]] = ()
+    """Fields whose None, in a file, is the default value"""
+
     def __init__(self, /, **data):
         empty = []
         if is_incomplete_allowed():

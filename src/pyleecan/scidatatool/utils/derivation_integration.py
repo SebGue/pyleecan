@@ -277,7 +277,7 @@ def integrate(
                 values_full[-1, ...] = values[0, ...]
             # Integrate along axis
             try:
-                values = Nper * np.trapz(values_full, x=ax_full, axis=0)
+                values = Nper * getattr(np, "trapz")(values_full, x=ax_full, axis=0)
             except AttributeError:
                 # trapz was deprecated in numpy 2.0
                 values = Nper * np.trapezoid(values_full, x=ax_full, axis=0)

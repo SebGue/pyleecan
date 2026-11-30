@@ -10,14 +10,17 @@ if TYPE_CHECKING:
 
 
 def get_common_base(
-    values1: list, values2: list, is_extrap: bool = False, is_downsample: bool = False
+    values1: np.ndarray,
+    values2: np.ndarray,
+    is_extrap: bool = False,
+    is_downsample: bool = False,
 ):
     """Returns a common base for vectors values1 and values2
     Parameters
     ----------
-    values1: list
+    values1: ndarray
         values of the first axis
-    values2: list
+    values2: ndarray
         values of the second axis
     is_extrap: bool
         Boolean indicating if we want to keep the widest vector and extrapolate the other one
@@ -44,15 +47,15 @@ def get_common_base(
         if length1 > length2:
             number = length1
             if initial not in values1:
-                initial = values1[np.argmin(np.abs([i - initial for i in values1])) + 1]
+                initial = values1[int(np.argmin(np.abs(values1 - initial))) + 1]
             if final not in values1:
-                final = values1[np.argmin(np.abs([i - final for i in values1])) - 1]
+                final = values1[int(np.argmin(np.abs(values1 - final))) - 1]
         else:
             number = length2
             if initial not in values2:
-                initial = values2[np.argmin(np.abs([i - initial for i in values2])) + 1]
+                initial = values2[int(np.argmin(np.abs(values2 - initial))) + 1]
             if final not in values2:
-                final = values2[np.argmin(np.abs([i - final for i in values2])) - 1]
+                final = values2[int(np.argmin(np.abs(values2 - final))) - 1]
     return np.linspace(initial, final, int(number), endpoint=True)
 
 

@@ -87,7 +87,7 @@ def get_dim_prefix(unit_str):
             dim = [p * d for d in key[2]]
             prefix_str = unit_str.rsplit(key[0], 1)[0]
             if prefix_str in unit_prefixes:
-                prefix = (unit_prefixes.get(prefix_str) * key[1]) ** p
+                prefix = (unit_prefixes[prefix_str] * key[1]) ** p
             else:
                 raise UnitError("Prefix " + prefix_str + " unknown")
             break

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import matplotlib
 import matplotlib.pyplot as plt
@@ -33,7 +33,7 @@ def plot_3D(
     xlabel: str = "",
     ylabel: str = "",
     zlabel: str = "",
-    xticks: list | None = None,
+    xticks: list | np.ndarray | None = None,
     yticks=None,
     xticklabels=None,
     yticklabels=None,
@@ -175,6 +175,9 @@ def plot_3D(
         xticks, yticks = yticks, xticks
         is_logscale_x, is_logscale_y = is_logscale_y, is_logscale_x
 
+    # Axes whose members depend on the projection
+    ax3d: Any = ax
+
     # Plot
     if type_plot == "stem":
         if not isinstance(ax, Axes3D):
@@ -210,12 +213,12 @@ def plot_3D(
         if yticklabels is not None:
             ax.set_yticklabels(yticklabels, rotation=90)
         # white background
-        ax.xaxis.pane.fill = False
-        ax.yaxis.pane.fill = False
-        ax.zaxis.pane.fill = False
-        ax.xaxis.pane.set_edgecolor("w")
-        ax.yaxis.pane.set_edgecolor("w")
-        ax.zaxis.pane.set_edgecolor("w")
+        ax3d.xaxis.pane.fill = False
+        ax3d.yaxis.pane.fill = False
+        ax3d.zaxis.pane.fill = False
+        ax3d.xaxis.pane.set_edgecolor("w")
+        ax3d.yaxis.pane.set_edgecolor("w")
+        ax3d.zaxis.pane.set_edgecolor("w")
     elif type_plot == "surf":
         if not isinstance(ax, Axes3D):
             raise TypeError("3D plots need 3D axes (projection=3d)")
@@ -238,15 +241,15 @@ def plot_3D(
         if yticklabels is not None:
             ax.set_yticklabels(yticklabels, rotation=90)
         # white background
-        ax.xaxis.pane.fill = False
-        ax.yaxis.pane.fill = False
-        ax.zaxis.pane.fill = False
-        ax.xaxis.pane.set_edgecolor("w")
-        ax.yaxis.pane.set_edgecolor("w")
-        ax.zaxis.pane.set_edgecolor("w")
+        ax3d.xaxis.pane.fill = False
+        ax3d.yaxis.pane.fill = False
+        ax3d.zaxis.pane.fill = False
+        ax3d.xaxis.pane.set_edgecolor("w")
+        ax3d.yaxis.pane.set_edgecolor("w")
+        ax3d.zaxis.pane.set_edgecolor("w")
     elif type_plot == "pcolor":
         if is_shading_flat:
-            interpolation = None
+            interpolation: Any = None
         else:
             interpolation = "bilinear"
         Zdata[Zdata < z_min] = z_min
@@ -282,7 +285,7 @@ def plot_3D(
         clb.ax.set_title(zlabel, fontsize=font_size_legend, fontname=font_name)
         clb.ax.tick_params(labelsize=font_size_legend)
         for l in clb.ax.yaxis.get_ticklabels():
-            l.set_family(font_name)
+            l.set_fontfamily(font_name)
         if xticks is not None:
             ax.xaxis.set_ticks(xticks)
             plt.xticks(rotation=90, ha="center", va="top")
@@ -292,8 +295,8 @@ def plot_3D(
             ax.set_xticklabels(xticklabels, rotation=90)
         if yticklabels is not None:
             ax.set_yticklabels(yticklabels, rotation=90)
-        ax.set_xlim([x_min, x_max])
-        ax.set_ylim([y_min, y_max])
+        ax.set_xlim(x_min, x_max)
+        ax.set_ylim(y_min, y_max)
     elif type_plot == "pcolormesh":
         if is_shading_flat:
             shading = "flat"
@@ -339,9 +342,15 @@ def plot_3D(
                 CS = ax.contour(
                     Xdata, Ydata, Zdata, colors="black", linewidths=0.8, levels=levels
                 )
-            ax.clabel(CS, CS.levels, inline=True, fmt="%4g", fontsize=font_size_legend)
+            ax.clabel(
+                CS,
+                np.asarray(CS.levels),
+                inline=True,
+                fmt="%4g",
+                fontsize=font_size_legend,
+            )
         for l in clb.ax.yaxis.get_ticklabels():
-            l.set_family(font_name)
+            l.set_fontfamily(font_name)
         if xticks is not None:
             ax.xaxis.set_ticks(xticks)
             plt.xticks(rotation=90, ha="center", va="top")
@@ -351,8 +360,8 @@ def plot_3D(
             ax.set_xticklabels(xticklabels, rotation=90)
         if yticklabels is not None:
             ax.set_yticklabels(yticklabels, rotation=90)
-        ax.set_xlim([x_min, x_max])
-        ax.set_ylim([y_min, y_max])
+        ax.set_xlim(x_min, x_max)
+        ax.set_ylim(y_min, y_max)
     elif type_plot == "scatter":
         c = ax.scatter(
             Xdata,
@@ -370,7 +379,7 @@ def plot_3D(
         clb.ax.set_title(zlabel, fontsize=font_size_legend, fontname=font_name)
         clb.ax.tick_params(labelsize=font_size_legend)
         for l in clb.ax.yaxis.get_ticklabels():
-            l.set_family(font_name)
+            l.set_fontfamily(font_name)
         if xticks is not None:
             ax.xaxis.set_ticks(xticks)
             plt.xticks(rotation=90, ha="center", va="top")
@@ -400,7 +409,7 @@ def plot_3D(
             [ax.xaxis.label, ax.yaxis.label, ax.zaxis.label]
             + ax.get_xticklabels()
             + ax.get_yticklabels()
-            + ax.get_zticklabels()
+            + ax3d.get_zticklabels()
         ):
             item.set_fontsize(font_size_label)
     else:

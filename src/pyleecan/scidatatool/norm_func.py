@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Callable
 
+from pyleecan._core.check import needed
 from pyleecan.scidatatool.normalization import Normalization
 
 if TYPE_CHECKING:
@@ -37,4 +38,4 @@ class NormFunc(Normalization):
         -------
         Vector of axis values
         """
-        return self.function(values)
+        return needed(self.function, "function")(values)

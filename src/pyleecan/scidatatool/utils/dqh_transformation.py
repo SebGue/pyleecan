@@ -265,7 +265,7 @@ def get_phase_dir_DataTime(data_n: DataTime) -> int:
     Z_n = data_n.get_along("time[oneperiod]", "phase")[data_n.symbol]
 
     # Get current_dir
-    current_dir = int(np.sign(data_n.axes[0].normalizations["angle_elec"].ref))
+    current_dir = int(np.sign(data_n.needed_axes()[0].normalizations["angle_elec"].ref))
 
     # Get phase direction
     phase_dir = get_phase_dir(Z_n, current_dir)
@@ -538,7 +538,7 @@ def get_phase_dir_DataFreq(data_n: DataFreq) -> int:
     Z_n = data_n.get_along("freqs", "phase", is_squeeze=False)[data_n.symbol]
 
     # Get current_dir
-    current_dir = int(np.sign(data_n.axes[0].normalizations["angle_elec"].ref))
+    current_dir = int(np.sign(data_n.needed_axes()[0].normalizations["angle_elec"].ref))
 
     # Get phase direction
     phase_dir = get_phase_dir_freq(Z_n, current_dir)

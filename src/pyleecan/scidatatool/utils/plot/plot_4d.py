@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -29,12 +29,12 @@ def plot_4D(
     xlabel: str = "",
     ylabel: str = "",
     zlabel: str = "",
-    xticks: list | None = None,
-    yticks: list | None = None,
-    xticklabels: list | None = None,
-    yticklabels: list | None = None,
-    annotations: list | None = None,
-    annotation_threshold: float = 0.01,
+    xticks: list | np.ndarray | None = None,
+    yticks: list | np.ndarray | None = None,
+    xticklabels: list | np.ndarray | None = None,
+    yticklabels: list | np.ndarray | None = None,
+    annotations: list | np.ndarray | None = None,
+    annotation_threshold: float | None = 0.01,
     fig: Figure | None = None,
     ax: Axes | None = None,
     is_logscale_x: bool = False,
@@ -208,7 +208,7 @@ def plot_4D(
         clb.ax.set_title(zlabel, fontsize=font_size_legend, fontname=font_name)
         clb.ax.tick_params(labelsize=font_size_legend)
         for l in clb.ax.yaxis.get_ticklabels():
-            l.set_family(font_name)
+            l.set_fontfamily(font_name)
         if xticks is not None:
             ax.xaxis.set_ticks(xticks)
             plt.xticks(rotation=90, ha="center", va="top")
@@ -251,8 +251,8 @@ def plot_4D(
 
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
-    ax.set_xlim([x_min, x_max])
-    ax.set_ylim([y_min, y_max])
+    ax.set_xlim(x_min, x_max)
+    ax.set_ylim(y_min, y_max)
 
     if is_logscale_x:
         ax.set_xscale("log")
@@ -264,11 +264,12 @@ def plot_4D(
         ax.set_title(title)
 
     if is_3d:
+        ax3d: Any = ax
         for item in (
-            [ax.xaxis.label, ax.yaxis.label, ax.zaxis.label]
+            [ax.xaxis.label, ax.yaxis.label, ax3d.zaxis.label]
             + ax.get_xticklabels()
             + ax.get_yticklabels()
-            + ax.get_zticklabels()
+            + ax3d.get_zticklabels()
         ):
             item.set_fontsize(font_size_label)
     else:

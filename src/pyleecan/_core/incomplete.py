@@ -80,6 +80,10 @@ def pop_empty(cls, data):
     """
     required = required_fields(cls)
     names = [key for key, value in data.items() if value is None and key in required]
+    defaults = [name for name in cls._none_is_default if name in names]
+    if defaults:
+        names = [name for name in names if name not in defaults]
+        data = {key: value for key, value in data.items() if key not in defaults}
     without_default = _without_default(cls)
     names += [name for name in without_default if name not in data]
     if names:

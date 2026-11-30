@@ -6,15 +6,13 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import AxisError, NormError
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.norm_vector import NormVector
 from pyleecan.scidatatool.utils.conversions import convert
 from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis
-
-if TYPE_CHECKING:
-    from pyleecan.scidatatool.data_1d import Data1D
 
 
 class Data1D(Data):
@@ -65,6 +63,10 @@ class Data1D(Data):
     char_to_rm: list[Any] | None = None
     """List of characters to remove in filter table"""
 
+    def needed_values(self) -> np.ndarray:
+        """Values of the axis, which must be set"""
+        return needed(self.values, "values")
+
     # Inlined from Methods.SciDataTool.Data1D.check_filter
     def check_filter(self) -> list:
         """Check if filter is correctly defined
@@ -78,14 +80,14 @@ class Data1D(Data):
             list of filter keys in same order as in values
         """
         keys = []
-        for i, value in enumerate(self.values):
+        for i, value in enumerate(self.needed_values()):
             items = value.split(self.delimiter)
-            if len(items) != len(self.filter.keys()):
+            if len(items) != len(needed(self.filter, "filter").keys()):
                 raise AxisError("Filter is not correctly defined")
             for item in items:
                 is_match = False
-                for key in self.filter:
-                    if item in self.filter[key]:
+                for key, items_ in needed(self.filter, "filter").items():
+                    if item in items_:
                         is_match = True
                         if i == 0:
                             keys.append(key)
@@ -116,17 +118,17 @@ class Data1D(Data):
         try:
             # Reduce axis to the given periodicity
             Nper = Nper * 2 if is_aper else Nper
-            values = self.values
+            values = self.needed_values()
             N = self.get_length()
 
             if N % Nper != 0:
                 raise AxisError(
                     "length of axis is not divisible by the number of periods"
                 )
-            values_per = values[: int(N / Nper)]
+            values_per = self.needed_values()[: int(N / Nper)]
             for norm in self.normalizations.values():
                 if isinstance(norm, NormVector):
-                    norm.vector = norm.vector[: int(N / Nper)]
+                    norm.vector = needed(norm.vector, "vector")[: int(N / Nper)]
 
             if is_aper:
                 sym = "antiperiod"
@@ -170,17 +172,17 @@ class Data1D(Data):
         """
 
         # Check that keys in filter_dict are correctly defined in self.filter
-        if len(filter_dict.keys()) != len(self.filter.keys()):
+        if len(filter_dict.keys()) != len(needed(self.filter, "filter").keys()):
             raise AxisError("Filter key not defined in Data1D.filter")
         for key in filter_dict:
-            if key not in self.filter:
+            if key not in needed(self.filter, "filter"):
                 raise AxisError("Filter key not defined in Data1D.filter")
 
         # Prepare filtering keys in correct order
         keys = self.check_filter()
 
         indices = []
-        for i, value in enumerate(self.values):
+        for i, value in enumerate(self.needed_values()):
             items = value.split(self.delimiter)
             nb_match = 0
             for j, item in enumerate(items):
@@ -211,7 +213,7 @@ class Data1D(Data):
         -------
         Length of axis
         """
-        N = len(self.values)
+        N = len(self.needed_values())
         # Rebuild symmetries
         if is_smallestperiod:
             return N
@@ -302,7 +304,7 @@ class Data1D(Data):
                 normalization = unit
                 unit = "SI"
 
-        values = self.values
+        values = self.needed_values()
         norm_vector = None
 
         # Ignore symmetries if fft axis
@@ -335,9 +337,9 @@ class Data1D(Data):
                 and isinstance(self.normalizations[normalization], NormVector)
             ):
                 norm_vector = self.normalizations[normalization].vector.copy()
-                self.normalizations[normalization].vector = rebuild_symmetries_axis(
-                    norm_vector, self.symmetries
-                )
+                self.normalizations[
+                    needed(normalization, "normalization")
+                ].vector = rebuild_symmetries_axis(norm_vector, self.symmetries)
 
         # fft/ifft
         if operation is not None:
@@ -374,7 +376,9 @@ class Data1D(Data):
                 values = convert(values, self.unit, unit)
 
         if norm_vector is not None:
-            self.normalizations[normalization].vector = norm_vector
+            self.normalizations[
+                needed(normalization, "normalization")
+            ].vector = norm_vector
 
         return values
 
@@ -415,7 +419,7 @@ class Data1D(Data):
         # Local import: avoids circular imports
         from pyleecan.scidatatool.data_linspace import DataLinspace
 
-        values = self.values
+        values = self.needed_values()
         number = values.size
 
         if (

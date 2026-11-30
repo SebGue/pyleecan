@@ -1,10 +1,11 @@
 from numpy import inf, pi  # import pi for eval  # noqa: F401
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import AxisError
 from pyleecan.scidatatool.requested_axis import RequestedAxis
 
 
-def read_input_strings(args: list, axis_data: dict):
+def read_input_strings(args: list | tuple, axis_data: dict | None):
     """Reads the string input into the "get_along" methods to define the axes
     Parameters
     ----------
@@ -109,10 +110,11 @@ def read_input_strings(args: list, axis_data: dict):
         elif "axis_data" in axis_str:
             elems = axis_str.split("=axis_data")
             name = elems[0]
-            if name in axis_data:
-                if axis_data[name] is not None:
+            data = needed(axis_data, "axis_data")
+            if name in data:
+                if data[name] is not None:
                     extension = "axis_data"
-                    input_data = axis_data[name]
+                    input_data = data[name]
                 else:
                     extension = "whole"
             else:

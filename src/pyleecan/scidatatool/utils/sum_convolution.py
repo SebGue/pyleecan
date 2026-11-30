@@ -4,7 +4,11 @@ from pyleecan.scidatatool.utils.set_routines import unique_tol
 
 
 def get_conv_indices(
-    freqs1: np.ndarray, freqs2: np.ndarray, f_min: float, f_max: float, tol_freq: float
+    freqs1: np.ndarray,
+    freqs2: np.ndarray,
+    f_min: float | None,
+    f_max: float,
+    tol_freq: float,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Compute frequency array and return indices to perform DataFreq convolution
 
@@ -37,7 +41,7 @@ def get_conv_indices(
     """
 
     # In case f_min is zero, consider also negative frequencies larger than tol_freq
-    if f_min in [0, None]:
+    if f_min is None or f_min == 0:
         f_min = -tol_freq
 
     # Get harmonic numbers in both spectrums
@@ -56,7 +60,7 @@ def get_conv_indices(
     freqs = f1_1.ravel("C") + f2_1.ravel("C")
 
     # Restrict convolution to f_min, f_max
-    I0 = np.logical_and.reduce((freqs >= f_min, freqs <= f_max))
+    I0 = np.logical_and(freqs >= f_min, freqs <= f_max)
 
     # Keep only unique rows in order array
 

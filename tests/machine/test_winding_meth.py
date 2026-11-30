@@ -89,7 +89,10 @@ def test_export_import_Data_Full(test_dict):
     # Header=True, Skip=False
     save_path_2 = join(save_path, wind_name + "_" + "Data_Full.csv")
     test_dict["test_obj"].winding.export_to_csv(
-        file_path=save_path_2, is_add_header=False, is_skip_empty=False
+        file_path=save_path_2,
+        is_add_header=False,
+        is_skip_empty=False,
+        lam=test_dict["test_obj"],
     )
     result = WindingUD()
     result.import_from_csv(save_path_2)
@@ -110,7 +113,10 @@ def test_export_import_Head_Empty(test_dict):
     # Header=True, Skip=True
     save_path_3 = join(save_path, wind_name + "_" + "Head_Empty.csv")
     test_dict["test_obj"].winding.export_to_csv(
-        file_path=save_path_3, is_add_header=True, is_skip_empty=True
+        file_path=save_path_3,
+        is_add_header=True,
+        is_skip_empty=True,
+        lam=test_dict["test_obj"],
     )
     result = WindingUD()
     result.import_from_csv(save_path_3)
@@ -131,7 +137,10 @@ def test_export_import_Data_Empty(test_dict):
     # Header=False, Skip=True
     save_path_4 = join(save_path, wind_name + "_" + "Data_Empty.csv")
     test_dict["test_obj"].winding.export_to_csv(
-        file_path=save_path_4, is_add_header=False, is_skip_empty=True
+        file_path=save_path_4,
+        is_add_header=False,
+        is_skip_empty=True,
+        lam=test_dict["test_obj"],
     )
     result = WindingUD()
     result.import_from_csv(save_path_4)

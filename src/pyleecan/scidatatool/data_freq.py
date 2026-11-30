@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import AxisError
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.data_1d import Data1D
@@ -83,23 +84,23 @@ class DataFreq(DataND):
         if not isinstance(other, type(self)):
             raise Exception("other is not a DataFreq object")
 
-        if len(self.axes) > 1:
+        if len(self.needed_axes()) > 1:
             raise Exception("self contains more than one axis")
 
-        if len(other.axes) > 1:
+        if len(other.needed_axes()) > 1:
             raise Exception("other contains more than one axis")
 
-        if self.axes[0].name != "freqs":
+        if self.needed_axes()[0].name != "freqs":
             raise Exception("self axis is not frequency axis")
         else:
-            freqs1 = self.axes[0].get_values()
+            freqs1 = self.needed_axes()[0].get_values()
             if np.any(freqs1) < 0:
                 raise Exception("self contains negative frequency values")
 
-        if other.axes[0].name != "freqs":
+        if other.needed_axes()[0].name != "freqs":
             raise Exception("other axis is not frequency axis")
         else:
-            freqs2 = other.axes[0].get_values()
+            freqs2 = other.needed_axes()[0].get_values()
             if np.any(freqs2) < 0:
                 raise Exception("other contains negative frequency values")
 
@@ -119,10 +120,12 @@ class DataFreq(DataND):
         )
 
         # Compute spectrum amplitudes resulting from convolution
-        amp = get_conv_amplitudes(self.values, other.values, I0a, I0b, I1, I2)
+        amp = get_conv_amplitudes(
+            self.needed_values(), other.needed_values(), I0a, I0b, I1, I2
+        )
 
         # Create Frequency axis
-        Freqs = self.axes[0].model_copy(deep=True)
+        Freqs = self.needed_axes()[0].model_copy(deep=True)
         Freqs.values = freqs_un
 
         # Create DataFreq resulting from convolution
@@ -154,7 +157,7 @@ class DataFreq(DataND):
         from pyleecan.scidatatool.data_time import DataTime
 
         axes_str = []
-        for i, axis in enumerate(self.axes):
+        for i, axis in enumerate(self.needed_axes()):
             if axis.is_components:
                 axis_str = axis.name + str(list(range(len(axis.values))))
             elif axis.name == "freqs":
@@ -166,7 +169,7 @@ class DataFreq(DataND):
             else:
                 axis_str = axis.name + "[smallestperiod]"
             axes_str.append(axis_str)
-        if axes_str == [axis.name for axis in self.axes]:
+        if axes_str == [axis.name for axis in self.needed_axes()]:
             raise AxisError(
                 "No available axis is compatible with fft (should be time or angle)"
             )
@@ -174,7 +177,7 @@ class DataFreq(DataND):
             results = self.get_along(*axes_str)
             values = results.pop(self.symbol)
             Axes: list[Data] = []
-            for axis in self.axes:
+            for axis in self.needed_axes():
                 if axis.name == "freqs":
                     axis_new = Data1D(
                         name="time",
@@ -245,23 +248,23 @@ class DataFreq(DataND):
         if not isinstance(other, type(self)):
             raise Exception("other is not a DataFreq object")
 
-        if len(self.axes) > 1:
+        if len(self.needed_axes()) > 1:
             raise Exception("self contains more than one axis")
 
-        if len(other.axes) > 1:
+        if len(other.needed_axes()) > 1:
             raise Exception("other contains more than one axis")
 
-        if self.axes[0].name != "freqs":
+        if self.needed_axes()[0].name != "freqs":
             raise Exception("self axis is not frequency axis")
         else:
-            freqs1 = self.axes[0].get_values()
+            freqs1 = self.needed_axes()[0].get_values()
             if np.any(freqs1) < 0:
                 raise Exception("self contains negative frequency values")
 
-        if other.axes[0].name != "freqs":
+        if other.needed_axes()[0].name != "freqs":
             raise Exception("other axis is not frequency axis")
         else:
-            freqs2 = other.axes[0].get_values()
+            freqs2 = other.needed_axes()[0].get_values()
             if np.any(freqs2) < 0:
                 raise Exception("other contains negative frequency values")
 
@@ -279,10 +282,10 @@ class DataFreq(DataND):
         freqs_un, I0b = get_sum_indices(freqs1, freqs2, tol_freq)
 
         # Compute spectrum amplitudes resulting from convolution
-        amp = get_sum_amplitudes(self.values, other.values, I0b)
+        amp = get_sum_amplitudes(self.needed_values(), other.needed_values(), I0b)
 
         # Create Frequency axis
-        Freqs = self.axes[0].model_copy(deep=True)
+        Freqs = self.needed_axes()[0].model_copy(deep=True)
         Freqs.values = freqs_un
 
         # Create DataFreq resulting from convolution
@@ -382,7 +385,7 @@ class DataFreq(DataND):
 
         # Create frequency axis
         norm_freq: dict[str, Normalization] = {}
-        ax_freq = self.axes[0]
+        ax_freq = self.needed_axes()[0]
         if ax_freq.normalizations is not None and len(ax_freq.normalizations) > 0:
             for key, val in ax_freq.normalizations.items():
                 norm_freq[key] = val.model_copy(deep=True)
@@ -466,7 +469,7 @@ class DataFreq(DataND):
 
         # Create frequency axis
         norm_freq: dict[str, Normalization] = {}
-        ax_freq = self.axes[0]
+        ax_freq = self.needed_axes()[0]
         if ax_freq.normalizations is not None and len(ax_freq.normalizations) > 0:
             for key, val in ax_freq.normalizations.items():
                 norm_freq[key] = val.model_copy(deep=True)

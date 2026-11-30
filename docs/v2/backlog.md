@@ -2940,6 +2940,12 @@ do not block the other Phase 2 increments.
         (mesh solution in parallel), Elmer not run.
         The CI runs on Linux, without `win32com`: checked with the Linux packages of `uv.lock`
         (`uv pip install --python-platform x86_64-manylinux_2_34 --target`, `ty --extra-search-path`).
+  - [x] (2026-11-30) `scidatatool` (356). `normalizations` never None (agreed: None given or in a
+        file is `{}`, `_none_is_default`); `needed_axes()`, `needed_values()`. Run time of 12
+        operations, old and new code by turns: -5 % to +2 % (limit agreed: 5 %).
+        `DataPattern.rebuild_indices` may be None (found by the tests). To see:
+        `np.any(freqs1) < 0` in `DataFreq` (never true, the negative frequencies are not refused).
+        Two tests of `test_winding_meth.py` depended on the order of the tests.
   - [x] (2026-11-30) `converter` (245). `winding_layer.P_to_other` is not written (as in v1).
   - [x] (2026-11-30) `electrical` (256): the EEC and look-up table validation tests are still to run.
   - [x] (2026-11-30) `loss` (161), `output` (179). Regressions of the migration found by `ty` (worked in
@@ -2947,8 +2953,7 @@ do not block the other Phase 2 increments.
         (`get_label`, `is_outwards` of `Notch`). Each bug of the changelog checked in `legacy`.
   - [x] (2026-11-30) `simulation` (103), `mesh` (146): `needed_OP()`, `needed_mesh()`. To see: area of
         a triangle with 3D coordinates (`UnboundLocalError`), 2D `MeshMat` converted to VTK.
-  - [ ] The rest (`run_gui` with the GUI; scidatatool 356, electrical 283, converter 254,
-        loss 193, output 185, mesh 154, simulation 103, others 250).
+  - [ ] The rest (`run_gui` with the GUI).
 - [ ] Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.

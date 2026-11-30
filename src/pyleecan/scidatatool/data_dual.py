@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.data_nd import DataND
@@ -45,7 +46,7 @@ class DataDual(DataND):
         *args,
         unit: str = "SI",
         is_norm: bool = False,
-        axis_data: dict = {},
+        axis_data: dict | None = {},
         is_squeeze: bool = True,
         is_magnitude: bool = False,
         corr_unit=None,
@@ -126,7 +127,7 @@ class DataDual(DataND):
         """
 
         if self.axes is None:
-            axes = self.axes_dt + self.axes_df
+            axes = needed(self.axes_dt, "axes_dt") + needed(self.axes_df, "axes_df")
         else:
             axes = self.axes
 

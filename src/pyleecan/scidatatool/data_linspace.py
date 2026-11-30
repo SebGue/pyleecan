@@ -6,14 +6,12 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import AxisError, NormError
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.norm_vector import NormVector
 from pyleecan.scidatatool.utils.conversions import convert
 from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis
-
-if TYPE_CHECKING:
-    from pyleecan.scidatatool.data_linspace import DataLinspace
 
 
 class DataLinspace(Data):
@@ -96,7 +94,7 @@ class DataLinspace(Data):
             values_per = values[: int(N / Nper)]
             for norm in self.normalizations.values():
                 if isinstance(norm, NormVector):
-                    norm.vector = norm.vector[: int(N / Nper)]
+                    norm.vector = needed(norm.vector, "vector")[: int(N / Nper)]
 
             if is_aper:
                 sym = "antiperiod"
@@ -149,7 +147,11 @@ class DataLinspace(Data):
         """
 
         if self.number is None:
-            N = round((self.final - self.initial + self.step) / self.step)
+            step = needed(self.step, "step")
+            N = round(
+                (needed(self.final, "final") - needed(self.initial, "initial") + step)
+                / step
+            )
         else:
             N = self.number
 
@@ -242,13 +244,14 @@ class DataLinspace(Data):
                 normalization = unit
                 unit = "SI"
 
-        initial = self.initial
-        if self.number == None:
-            final = self.final
-            number = (final - initial + self.step) / self.step
-        elif self.final == None:
+        initial = needed(self.initial, "initial")
+        if self.number is None:
+            final = needed(self.final, "final")
+            step = needed(self.step, "step")
+            number = (final - initial + step) / step
+        elif self.final is None:
             number = self.number
-            final = self.initial + (number - 1) * self.step
+            final = initial + (number - 1) * needed(self.step, "step")
         else:
             number = self.number
             final = self.final
@@ -288,9 +291,9 @@ class DataLinspace(Data):
                 and isinstance(self.normalizations[normalization], NormVector)
             ):
                 norm_vector = self.normalizations[normalization].vector.copy()
-                self.normalizations[normalization].vector = rebuild_symmetries_axis(
-                    norm_vector, self.symmetries
-                )
+                self.normalizations[
+                    needed(normalization, "normalization")
+                ].vector = rebuild_symmetries_axis(norm_vector, self.symmetries)
 
         # fft/ifft
         if operation is not None:
@@ -327,7 +330,9 @@ class DataLinspace(Data):
                 values = convert(values, self.unit, unit)
 
         if norm_vector is not None:
-            self.normalizations[normalization].vector = norm_vector
+            self.normalizations[
+                needed(normalization, "normalization")
+            ].vector = norm_vector
 
         return values
 
