@@ -2,10 +2,11 @@ from __future__ import annotations
 
 import os
 from logging.config import dictConfig
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger, logger_context
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.loggers import DEFAULT_LOG_NAME, gen_logger_config_dict
@@ -119,6 +120,8 @@ class Simulation(PyleecanModel):
         @loss.setter
         def loss(self, value: Loss | None) -> None: ...
 
+        def run_single(self, *args: Any, **kwargs: Any) -> None: ...
+
     # Inlined from Methods.Simulation.Simulation.get_OP_array
     def get_OP_array(self, *arg_list) -> np.ndarray:
         """Return the OP matrix of the simulation
@@ -139,7 +142,7 @@ class Simulation(PyleecanModel):
 
         var_load = self.get_var_load()
         if var_load is None:  # Single speed
-            return self.input.OP.get_OP_array(arg_list)
+            return self.input.needed_OP().get_OP_array(arg_list)
         else:
             return var_load.get_OP_array(arg_list)
 
@@ -162,7 +165,7 @@ class Simulation(PyleecanModel):
         return None
 
     # Inlined from Methods.Simulation.Simulation.init_logger
-    def init_logger(self, output: XOutput) -> None:
+    def init_logger(self, output: Output) -> None:
         """Create all the logger for the simulation
 
         Parameters

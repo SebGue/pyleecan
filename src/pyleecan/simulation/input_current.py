@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.electrical.elec_lut_dq import ElecLUTdq
@@ -79,8 +80,8 @@ class InputCurrent(InputVoltage):
         if qs > 0:
             if qs == 6 and simu.machine.stator.winding.dual_tri_phase_shift is not None:
                 Is_val = np.zeros((1, 6), dtype=complex)
-                Id = self.OP.get_Id_Iq()["Id"]
-                Iq = self.OP.get_Id_Iq()["Iq"]
+                Id = self.needed_OP().get_Id_Iq()["Id"]
+                Iq = self.needed_OP().get_Id_Iq()["Iq"]
                 I0 = np.sqrt(Id**2 + Iq**2) * np.sqrt(2)
                 if Iq == 0:
                     phi0 = 0 if Id >= 0 else -np.pi
@@ -111,7 +112,11 @@ class InputCurrent(InputVoltage):
                         + simu.machine.stator.winding.dual_tri_phase_shift
                     )
                 )
-                felec = self.OP.N0 * simu.machine.get_pole_pair_number() / 60
+                felec = (
+                    needed(self.needed_OP().N0, "N0")
+                    * simu.machine.get_pole_pair_number()
+                    / 60
+                )
                 # Create Data object
                 Phases = Data1D(
                     name="phase",
@@ -123,7 +128,7 @@ class InputCurrent(InputVoltage):
                     values=np.array([felec]),
                     unit="Hz",
                     name="freqs",
-                    normalizations=Time.normalizations.copy(),
+                    normalizations=dict(Time.normalizations or {}),
                 )
                 Is = DataFreq(
                     name="Stator current",
@@ -141,8 +146,8 @@ class InputCurrent(InputVoltage):
                 outelec.Is.axes[0].symmetries = Time.symmetries.copy()
             elif self.Is is None:
                 if (
-                    self.OP.get_Id_Iq()["Id"] is None
-                    and self.OP.get_Id_Iq()["Iq"] is None
+                    self.needed_OP().get_Id_Iq()["Id"] is None
+                    and self.needed_OP().get_Id_Iq()["Iq"] is None
                 ):
                     if not isinstance(simu.elec, ElecLUTdq):
                         raise InputError(
@@ -154,12 +159,14 @@ class InputCurrent(InputVoltage):
             else:
                 Is_val = self.Is.get_data()
                 Nt_per = Time.get_length(is_smallestperiod=True)
-                Phase_S = outelec.axes_dict[
+                Phase_S = needed(outelec.axes_dict, "axes_dict")[
                     "phase_" + simu.machine.stator.get_label(machine=simu.machine)
                 ]
                 try:
                     # Get phase_dir from Is
-                    phase_dir = get_phase_dir(Is_val, current_dir=outelec.current_dir)
+                    phase_dir = get_phase_dir(
+                        Is_val, current_dir=needed(outelec.current_dir, "current_dir")
+                    )
                     if phase_dir != outelec.phase_dir:
                         get_logger(self).warning(
                             "Enforcing outelec.phase_dir="
@@ -198,7 +205,7 @@ class InputCurrent(InputVoltage):
                 )
                 Idq_mean = Idq.get_along("time=mean", "phase")[Is.symbol]
                 # Store currents in OutElec
-                outelec.OP.set_Id_Iq(Idq_mean[0], Idq_mean[1])
+                outelec.needed_OP().set_Id_Iq(Idq_mean[0], Idq_mean[1])
                 outelec.Is = Is
 
             if self.Is_harm is not None:
@@ -209,12 +216,12 @@ class InputCurrent(InputVoltage):
         # Load and check if Ir is needed
         if qr > 0:
             Nt_per = Time.get_length(is_smallestperiod=True)
-            Phase_R = outelec.axes_dict[
+            Phase_R = needed(outelec.axes_dict, "axes_dict")[
                 "phase_" + simu.machine.rotor.get_label(machine=simu.machine)
             ]
             qr_per = Phase_R.get_length(is_smallestperiod=True)
             if hasattr(self.OP, "If_ref"):  # WRSM case
-                Ir_val = np.ones((Nt_per, qr_per)) * self.OP.If_ref
+                Ir_val = np.ones((Nt_per, qr_per)) * self.needed_OP().If_ref
             elif self.Ir is None:
                 Ir_val = np.zeros((Nt_per, qr_per))
             else:
@@ -248,7 +255,7 @@ class InputCurrent(InputVoltage):
             outelec.Ir = Ir
 
         if outelec.PWM is not None:
-            Udq_dict = outelec.OP.get_Ud_Uq()
+            Udq_dict = outelec.needed_OP().get_Ud_Uq()
             Ud_ref, Uq_ref = Udq_dict["Ud"], Udq_dict["Uq"]
             # Check PWM phase voltage consistency in current driven mode
             if outelec.PWM.U0 is not None or Ud_ref is not None or Uq_ref is not None:
@@ -263,8 +270,8 @@ class InputCurrent(InputVoltage):
             # Set all voltages to None since they will be calculated by Electrical model
             outelec.PWM.U0 = None
             outelec.PWM.Phi0 = None
-            outelec.OP.Ud_ref = None
-            outelec.OP.Uq_ref = None
+            outelec.needed_OP().Ud_ref = None
+            outelec.needed_OP().Uq_ref = None
 
     # Inlined from Methods.Simulation.InputCurrent.set_Id_Iq
     def set_Id_Iq(self, I0: float, Phi0: float) -> None:
@@ -280,9 +287,9 @@ class InputCurrent(InputVoltage):
             Current phase [rad]
         """
 
-        self.OP.Id_ref = I0 * np.cos(Phi0)
-        self.OP.Iq_ref = I0 * np.sin(Phi0)
-        if abs(self.OP.Id_ref) < 1e-10:
-            self.OP.Id_ref = 0
-        if abs(self.OP.Iq_ref) < 1e-10:
-            self.OP.Iq_ref = 0
+        self.needed_OP().Id_ref = I0 * np.cos(Phi0)
+        self.needed_OP().Iq_ref = I0 * np.sin(Phi0)
+        if abs(self.needed_OP().Id_ref) < 1e-10:
+            self.needed_OP().Id_ref = 0
+        if abs(self.needed_OP().Iq_ref) < 1e-10:
+            self.needed_OP().Iq_ref = 0

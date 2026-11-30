@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 import shutil
-from typing import TYPE_CHECKING, Literal, Optional
+from typing import TYPE_CHECKING, Literal, Optional, Any
 
 import numpy as np
 import pyvista as pv
@@ -11,6 +11,7 @@ from meshio import read
 from pydantic import Field
 from vtk import vtkPointSet
 
+from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.definitions import RESULT_DIR
@@ -25,9 +26,6 @@ from pyleecan.mesh.ref_quad9 import RefQuad9
 from pyleecan.mesh.ref_segment_p1 import RefSegmentP1
 from pyleecan.mesh.ref_triangle3 import RefTriangle3
 from pyleecan.mesh.scalar_product_l2 import ScalarProductL2
-
-if TYPE_CHECKING:
-    from pyleecan.mesh.mesh_vtk import MeshVTK
 
 
 class MeshVTK(Mesh):
@@ -115,7 +113,8 @@ class MeshVTK(Mesh):
 
         if meshtype == "MeshVTK":
             new_mesh = self.model_copy(deep=True)
-            new_mesh.node.coordinate *= scale
+            new_mesh.mesh = new_mesh.get_mesh_pv().copy()
+            new_mesh.mesh.points *= scale
         elif meshtype == "MeshMat":
             # Avoid circular import
             from pyleecan.mesh.mesh_mat import MeshMat
@@ -217,7 +216,9 @@ class MeshVTK(Mesh):
         }
 
         # Initialize the element dictionary with the keys
-        elements = {pv_to_str[cell_type]: [] for cell_type in np.unique(mesh.celltypes)}
+        elements: dict[str, Any] = {
+            pv_to_str[cell_type]: [] for cell_type in np.unique(mesh.celltypes)
+        }
 
         # Get the connectivity of each element
         for cell_type, start_offset, end_offset in zip(
@@ -254,7 +255,7 @@ class MeshVTK(Mesh):
         return surf.compute_element_sizes(area=True)["Area"]
 
     # Inlined from Methods.Mesh.MeshVTK.get_mesh_pv
-    def get_mesh_pv(self, indices: list | None = None):
+    def get_mesh_pv(self, indices: np.typing.ArrayLike | None = None):
         """Return the pyvista mesh object (or submesh).
 
         Parameters
@@ -274,7 +275,7 @@ class MeshVTK(Mesh):
         if self.mesh is not None:
             # Extract submesh
             if indices is not None:
-                mesh = self.mesh
+                mesh: Any = self.mesh
                 mesh["mask"] = np.zeros(mesh.points.shape)
                 mesh["mask"][indices] = 1
                 mesh.set_active_scalars("mask")
@@ -299,7 +300,9 @@ class MeshVTK(Mesh):
                 use_this_format = self.format
 
             # Read .vtk file with pyvista
-            mesh = pv.read(self.get_path(name=self.name, file_format=use_this_format))
+            mesh: Any = pv.read(
+                self.get_path(name=self.name, file_format=use_this_format)
+            )
 
             # Extract submesh
             if indices is not None:
@@ -312,7 +315,7 @@ class MeshVTK(Mesh):
 
     # Inlined from Methods.Mesh.MeshVTK.get_node_coordinate
     def get_node_coordinate(
-        self, indices: Optional[np.typing.ArrayLike] = None
+        self, indices: np.typing.ArrayLike | None = None
     ) -> np.ndarray:
         """Return the coordinates of the node with provided indices.
         If indices is not specified, returns every node coordinates
@@ -361,11 +364,12 @@ class MeshVTK(Mesh):
 
         elif loc == "point":
             if self.node_normals is None:
-                self.surf.compute_normals(
+                surface: Any = needed(self.surf, "surf")
+                surface.compute_normals(
                     cell_normals=False, point_normals=True, inplace=True
                 )
 
-                self.node_normals = self.surf["Normals"]
+                self.node_normals = surface["Normals"]
 
             normals = self.node_normals
 
@@ -533,4 +537,4 @@ class MeshVTK(Mesh):
                 f"Error while saving mesh to vtk, save path doesn't exist: {save_path}"
             )
 
-        shutil.copy(self.path, save_path)
+        shutil.copy(needed(self.path, "path"), save_path)

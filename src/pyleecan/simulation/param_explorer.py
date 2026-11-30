@@ -45,6 +45,21 @@ class ParamExplorer(PyleecanModel):
     _custom_setters: ClassVar[tuple[str, ...]] = ("getter", "setter")
     """Fields set by a legacy custom setter (_set_<field>)"""
 
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def get_N(self, *args: Any, **kwargs: Any) -> int: ...
+
+        def get_min(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def get_max(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        @property
+        def get_value(self) -> Any: ...
+        @get_value.setter
+        def get_value(self, value: Any) -> None: ...
+
     # Inlined from Methods.Simulation.ParamExplorer._set_getter
     def _set_getter(self, value) -> None:
         """setter of getter

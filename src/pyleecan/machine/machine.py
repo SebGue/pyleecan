@@ -113,6 +113,8 @@ class Machine(PyleecanModel):
 
         def get_machine_type(self) -> str: ...
 
+        def is_synchronous(self, *args: Any, **kwargs: Any) -> bool: ...
+
     # Inlined from Methods.Machine.Machine.build_geometry
     def build_geometry(
         self, sym: int = 1, alpha: float = 0, delta: complex = 0

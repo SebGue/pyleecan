@@ -3,7 +3,7 @@ from __future__ import annotations
 import copy
 import os
 from itertools import repeat
-from typing import Dict, List, Literal, Optional, Tuple, Union
+from typing import Dict, List, Literal, Optional, Tuple, Union, Any
 
 import meshio
 import numpy as np
@@ -11,6 +11,7 @@ import pyvista as pv
 import pyvista.core  # noqa: F401 (loaded on demand)
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan.definitions import RESULT_DIR
 from pyleecan.mesh.element_mat import ElementMat
@@ -183,7 +184,8 @@ class MeshMat(Mesh):
 
         if meshtype == "MeshMat":
             new_mesh = self.model_copy(deep=True)
-            new_mesh.node.coordinate *= scale
+            node = new_mesh.node
+            node.coordinate = needed(node.coordinate, "coordinate") * scale
             return new_mesh
 
         # Avoiding circular import
@@ -193,7 +195,7 @@ class MeshMat(Mesh):
         element_types = []
 
         # Map between pyleecan and pyvista element type
-        element_types_dict = {
+        element_types_dict: dict[type, Any] = {
             RefTriangle3: pv.CellType.TRIANGLE,
             RefTriangle6: pv.CellType.QUADRATIC_TRIANGLE,
             RefQuad4: pv.CellType.QUAD,
@@ -203,7 +205,7 @@ class MeshMat(Mesh):
         # Construct the element connectivity and element type vector to create the pyvista unstructured grid
         # https://docs.pyvista.org/version/stable/examples/00-load/create-unstructured-surface.html#creating-an-unstructured-grid
         for element in self.element_dict.values():
-            connectivity = element.connectivity
+            connectivity = needed(element.connectivity, "connectivity")
             nb_element = connectivity.shape[0]
             element_types.extend(
                 list(
@@ -229,7 +231,7 @@ class MeshMat(Mesh):
         elements = np.hstack(elements_).astype(np.int32)
 
         pv_mesh = pv.UnstructuredGrid(
-            elements, element_types, self.node.coordinate * scale
+            elements, element_types, needed(self.node.coordinate, "coordinate") * scale
         )
         mesh_vtk = MeshVTK(mesh=pv_mesh, is_pyvista_mesh=True)
 
@@ -264,7 +266,7 @@ class MeshMat(Mesh):
         element_prop_list = []
 
         nodes = self.node
-        point_coord = nodes.coordinate
+        point_coord = needed(nodes.coordinate, "coordinate")
         nb_mesh_point = nodes.nb_node
 
         for point in points:
@@ -277,8 +279,8 @@ class MeshMat(Mesh):
 
             for key in self.element_dict:
                 elements = self.element_dict[key]
-                ref_element = elements.ref_element
-                connect = elements.connectivity
+                ref_element = needed(elements.ref_element, "ref_element")
+                connect = needed(elements.connectivity, "connectivity")
 
                 # All selected nodes from the closest to the farthest are tested
                 # get elements that contain the closest node and test if point is inside
@@ -348,7 +350,7 @@ class MeshMat(Mesh):
         self,
         element_indices: Optional[Union[int, List[int]]] = None,
         element_name: Union[List[str], str] = [],
-    ) -> Tuple[Dict[str, np.ndarray], int, Dict[str, np.ndarray]]:
+    ) -> Tuple[Dict[str, Any], int, Dict[str, Any]]:
         """Return the connectivity for one selected element
 
         Parameters
@@ -371,7 +373,7 @@ class MeshMat(Mesh):
         """
 
         if isinstance(element_indices, (int, np.integer)):
-            element_indices = (element_indices,)
+            element_indices = [int(element_indices)]
 
         element_name = self._check_element_name(
             element_mat_dict=self.element_dict, element_name=element_name
@@ -393,7 +395,8 @@ class MeshMat(Mesh):
             for key in element_name:
                 element = self.element_dict[key]
                 list_connectivity = [
-                    element.get_connectivity(index) for index in element_indices
+                    needed(element.get_connectivity(index), "connectivity")
+                    for index in element_indices
                 ]
                 # Extract connectivity if the element index is present
                 dict_connectivity[key] = np.array(
@@ -485,9 +488,10 @@ class MeshMat(Mesh):
         for element_name, element_coordinate in element_coordinate_dict.items():
             if len(element_coordinate) != 0:
                 try:
-                    A = self.element_dict[element_name].ref_element.get_element_area(
-                        element_coordinate
-                    )
+                    ref_element = self.element_dict[element_name].ref_element
+                    if ref_element is None:
+                        raise NotImplementedError
+                    A = ref_element.get_element_area(element_coordinate)
 
                 except (AttributeError, NotImplementedError):
                     logger.warning(
@@ -566,7 +570,7 @@ class MeshMat(Mesh):
     # Inlined from Methods.Mesh.MeshMat.get_mesh_pv
     def get_mesh_pv(
         self, path: str = f"{RESULT_DIR}/temp.vtk", indices: Optional[List[int]] = None
-    ) -> pv.core.pointset.UnstructuredGrid:
+    ) -> Any:
         """Return the pyvista mesh object (or submesh).
 
         Parameters
@@ -589,7 +593,7 @@ class MeshMat(Mesh):
         nodes = mesh_renum.get_node_coordinate()
         cells, _, _ = mesh_renum.get_element()
 
-        cells_meshio = []
+        cells_meshio: list[Any] = []
         for key in cells:
             cells_meshio.append((key, cells[key]))
             # Write .vtk file using meshio
@@ -655,7 +659,7 @@ class MeshMat(Mesh):
             nodes coordinates
         """
         if indices is None:
-            return self.node.coordinate
+            return needed(self.node.coordinate, "coordinate")
         else:
             return self.node.get_coord(indices)
 
@@ -712,8 +716,12 @@ class MeshMat(Mesh):
         for key in self.element_dict:
             # Developer info: IDK if this code works with other than triangle elements. To be checked.
             if self.element_dict[key].nb_node_per_element == 3:  # Triangle case
-                connect = self.element_dict[key].get_connectivity()
-                connect2 = other_mesh.element_dict[key].get_connectivity()
+                connect = needed(
+                    self.element_dict[key].get_connectivity(), "connectivity"
+                )
+                connect2 = needed(
+                    other_mesh.element_dict[key].get_connectivity(), "connectivity"
+                )
 
                 nb_elem_mesh1 = self.element_dict[key].nb_node_per_element
                 nb_elem_mesh2 = other_mesh.element_dict[key].nb_node_per_element
@@ -773,7 +781,7 @@ class MeshMat(Mesh):
 
         if self._is_renum:
             coord_init = self.get_node_coordinate()
-            node_indice = self.get_node_indice()
+            node_indice = np.asarray(self.get_node_indice())
             connect_dict, *_ = self.get_element()
 
             if max(node_indice) != len(node_indice) - 1:

@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.electrical.eec import EEC
 from pyleecan.import_data.import_gen_pwm import ImportGenPWM
@@ -125,6 +126,10 @@ class OutElec(PyleecanModel):
     """RMS linear current density along airgap"""
     Erms: float | None = Field(default=None, json_schema_extra={"unit": "V"})
     """RMS back-emf"""
+
+    def needed_OP(self) -> _field_type_OP:
+        """Operating point, which must be set"""
+        return needed(self.OP, "OP")
 
     # Inlined from Methods.Output.OutElec.get_electrical
     def get_electrical(

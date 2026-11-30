@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import OPMatrixException
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.simulation.op_dq import OPdq
@@ -236,21 +237,21 @@ class OPMatrix(PyleecanModel):
         # Set column by column according to arg_list
         for ii in range(len(arg_list)):
             if arg_list[ii].lower() in ["n0", "no", "0n", "on"]:
-                OP_matrix[:, ii] = self.N0[:]
+                OP_matrix[:, ii] = needed(self.N0, "N0")[:]
             elif arg_list[ii].lower() in ["id", "di", "id_ref"]:
-                OP_matrix[:, ii] = self.Id_ref[:]
+                OP_matrix[:, ii] = needed(self.Id_ref, "Id_ref")[:]
             elif arg_list[ii].lower() in ["iq", "qi", "iq_ref"]:
-                OP_matrix[:, ii] = self.Iq_ref[:]
+                OP_matrix[:, ii] = needed(self.Iq_ref, "Iq_ref")[:]
             elif arg_list[ii].lower() in ["tem", "t", "tem_av", "tem_av_ref"]:
-                OP_matrix[:, ii] = self.Tem_av_ref[:]
+                OP_matrix[:, ii] = needed(self.Tem_av_ref, "Tem_av_ref")[:]
             elif arg_list[ii].lower() in ["pem", "p", "pem_av", "pem_av_ref"]:
-                OP_matrix[:, ii] = self.Pem_av_ref[:]
+                OP_matrix[:, ii] = needed(self.Pem_av_ref, "Pem_av_ref")[:]
             elif arg_list[ii].lower() in ["ud", "du", "ud_ref"]:
-                OP_matrix[:, ii] = self.Ud_ref[:]
+                OP_matrix[:, ii] = needed(self.Ud_ref, "Ud_ref")[:]
             elif arg_list[ii].lower() in ["uq", "qu", "uq_ref"]:
-                OP_matrix[:, ii] = self.Uq_ref[:]
+                OP_matrix[:, ii] = needed(self.Uq_ref, "Uq_ref")[:]
             elif arg_list[ii].lower() in ["if", "fi"]:
-                OP_matrix[:, ii] = self.If_ref[:]
+                OP_matrix[:, ii] = needed(self.If_ref, "If_ref")[:]
             else:
                 raise OPMatrixException(
                     "Error in OP_matrix.get_OP_array, unknow column name for index "

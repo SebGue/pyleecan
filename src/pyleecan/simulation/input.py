@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan.scidatatool.data_1d import Data1D
@@ -69,6 +70,31 @@ class Input(PyleecanModel):
     """Operating Point"""
     t_final: float | None = None
     """To enforce final time"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        @property
+        def angle_rotor_initial(self) -> Any: ...
+        @angle_rotor_initial.setter
+        def angle_rotor_initial(self, value: Any) -> None: ...
+
+        @property
+        def current_dir(self) -> Any: ...
+        @current_dir.setter
+        def current_dir(self, value: Any) -> None: ...
+
+        @property
+        def rot_dir(self) -> Any: ...
+        @rot_dir.setter
+        def rot_dir(self, value: Any) -> None: ...
+
+        def gen_input(self, *args: Any, **kwargs: Any) -> None: ...
+
+    def needed_OP(self) -> _field_type_OP:
+        """Operating point, which must be set"""
+        return needed(self.OP, "OP")
 
     # Inlined from Methods.Simulation.Input.comp_axes
     def comp_axes(
@@ -456,8 +482,8 @@ class Input(PyleecanModel):
             Requested Time axis
         """
 
-        f_elec = self.OP.get_felec(p=p)
-        N0 = self.OP.get_N0(p=p)
+        f_elec = self.needed_OP().get_felec(p=p)
+        N0 = self.needed_OP().get_N0(p=p)
         A0 = self.angle_rotor_initial
 
         # Setup normalizations for time and angle axes
@@ -488,7 +514,7 @@ class Input(PyleecanModel):
                 t_final = self.t_final
             elif self.Nrev is not None:
                 # Set final time depending on rotor speed and number of revolutions
-                t_final = 60 / self.OP.N0 * self.Nrev
+                t_final = 60 / N0 * self.Nrev
             else:
                 # Set final time to p times the number of electrical periods
                 t_final = p / f_elec

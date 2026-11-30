@@ -3,6 +3,7 @@ from __future__ import annotations
 import itertools
 from typing import TYPE_CHECKING, ClassVar
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import DataKeeperError, ParamExplorerError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.simulation.param_explorer_set import ParamExplorerSet
@@ -123,7 +124,7 @@ class VarParamSweep(VarParam):
                 setter_list, simu_param_values, params_symbol_list
             ):
                 params_value_dict[symbol].append(value)
-                setter(new_simu, value)
+                needed(setter, "setter")(new_simu, value)
 
             # Add the simulation
             multisim_dict["simulation_list"].append(new_simu)

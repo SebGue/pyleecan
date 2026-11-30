@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan.mesh.solution import Solution
 from pyleecan.scidatatool.data_1d import Data1D
@@ -51,12 +52,12 @@ class SolutionVector(Solution):
         ax_name = []
         ax_size = []
 
-        axes = self.field.get_axes(*args)
+        axes = needed(self.field, "field").get_axes(*args)
 
-        if "comp_x" in self.field.components:
-            comp = self.field.components["comp_x"]
-        elif "radial" in self.field.components:
-            comp = self.field.components["radial"]
+        if "comp_x" in needed(self.field, "field").components:
+            comp = needed(self.field, "field").components["comp_x"]
+        elif "radial" in needed(self.field, "field").components:
+            comp = needed(self.field, "field").components["radial"]
         else:
             raise Exception(
                 "self.field.components shall have either comp_x or radial key"
@@ -67,7 +68,7 @@ class SolutionVector(Solution):
             ax_size.append(axis.get_length())
 
         ax_name.append("component")
-        ax_size.append(len(self.field.components))
+        ax_size.append(len(needed(self.field, "field").components))
 
         return ax_name, ax_size
 
@@ -102,12 +103,14 @@ class SolutionVector(Solution):
         else:
             axname, axsize = self.get_axes_list()
 
-        components = self.field.components
+        components = needed(self.field, "field").components
         ind_0 = axname.index("component")
 
         field_list = []
         if "comp_x" in components:
-            results = self.field.get_xyz_along(args, is_squeeze=is_squeeze)
+            results = needed(self.field, "field").get_xyz_along(
+                args, is_squeeze=is_squeeze
+            )
 
             if "comp_x" in results:
                 field_list.append(results["comp_x"])
@@ -119,7 +122,9 @@ class SolutionVector(Solution):
                 field_list.append(results["comp_z"])
 
         else:
-            results = self.field.get_rphiz_along(args, is_squeeze=is_squeeze)
+            results = needed(self.field, "field").get_rphiz_along(
+                args, is_squeeze=is_squeeze
+            )
 
             if "radial" in results:
                 field_list.append(results["radial"])
@@ -139,7 +144,7 @@ class SolutionVector(Solution):
         return field
 
     # Inlined from Methods.Mesh.SolutionVector.get_solution
-    def get_solution(self, indice=None) -> SolutionMat:
+    def get_solution(self, indice=None) -> SolutionVector:
         """Return a copy of the solution with the option to only include specified indices.
 
         Parameters
@@ -161,10 +166,10 @@ class SolutionVector(Solution):
         solution = self.model_copy(deep=True)
 
         if indice:
-            for field in solution.field.components.values():
+            for field in needed(solution.field, "field").components.values():
                 # get axes data
-                axes = field.axes
-                axes_names = [axis.name for axis in field.axes]
+                axes = needed(field.axes, "axes")
+                axes_names = [axis.name for axis in axes]
                 ax_idx = axes_names.index("indice")
 
                 org_indice = axes[ax_idx].get_values()

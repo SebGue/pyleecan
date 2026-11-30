@@ -131,7 +131,8 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
       `Methods_new` and 126 on `Functions_new` (2026-11-28, vendored code
       included); review lists in the backlog; package by package (`_core`,
       `geometry`, `slot`, `machine`, the rest), each one checked by the CI at zero.
-      [x] `_core`, `geometry`, `slot`, `machine`, and the small packages (2026-11-30).
+      [x] `_core`, `geometry`, `slot`, `machine`, `simulation`, `mesh` and the small
+      packages (2026-11-30).
 - [ ] Type hints of the GUI: widgets, dialogs and their slots, checked with
       `ty`; the generated Qt Designer modules (`Ui_*`) excluded or typed by
       their generator.

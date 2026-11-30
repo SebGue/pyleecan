@@ -6,6 +6,7 @@ import numpy as np
 from pydantic import Field
 from scipy.stats import norm
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import InputError
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.scidatatool.data_pattern import DataPattern
@@ -91,7 +92,10 @@ class SliceModel(PyleecanModel):
 
         # Keep only unique values of relative skew between stator and rotor
         (_, unique_indices, rebuild_indices) = np.unique(
-            (self.angle_stator - self.angle_rotor).round(decimals=4),
+            (
+                needed(self.angle_stator, "angle_stator")
+                - needed(self.angle_rotor, "angle_rotor")
+            ).round(decimals=4),
             return_index=True,
             return_inverse=True,
         )
@@ -141,7 +145,7 @@ class SliceModel(PyleecanModel):
             if type_distribution not in ["uniform", "gauss", "user-defined"]:
                 raise InputError(
                     "Unknow skew slice distribution: "
-                    + type_distribution
+                    + str(type_distribution)
                     + ". Choose from "
                     "uniform"
                     ", "
@@ -206,7 +210,8 @@ class SliceModel(PyleecanModel):
 
         """
 
-        angle_list, z_list = self.comp_pattern()
+        angle_list = needed(self.angle_rotor, "angle_rotor")
+        z_list = needed(self.z_list, "z_list")
 
         plot_2D(
             [z_list],

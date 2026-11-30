@@ -2,11 +2,12 @@ from __future__ import annotations
 
 from copy import deepcopy
 from logging import WARNING, getLogger
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.equality import differences
 from pyleecan._core.errors import FieldMissingError, VarSimuError
 from pyleecan._core.functions import SourceFunction
@@ -94,6 +95,12 @@ class VarSimu(PyleecanModel):
     """List of post-processing to run on output after each simulation (except reference one) after the datakeeper."""
     is_reuse_LUT: bool = True
     """True to reuse the look up table"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        NAME: ClassVar[str]
 
     # Inlined from Methods.Simulation.VarSimu.check_param
     def check_param(self, *, simu: Simulation) -> None:
@@ -485,7 +492,7 @@ class VarSimu(PyleecanModel):
         ref_simu = simu.model_copy(deep=True)
         ref_simu.var_simu = self.var_simu  # var_simu default is None
         ref_simu.index = None
-        ref_simu.layer = simu.layer + 1
+        ref_simu.layer = needed(simu.layer, "layer") + 1
         # None clean-up
         if xoutput.xoutput_dict is None:
             xoutput.xoutput_dict = {}
@@ -549,6 +556,7 @@ class VarSimu(PyleecanModel):
                 setattr(xoutput, key, deepcopy(getattr(xoutput_ref, key)))
 
         # Reuse some intermediate results from reference simulation (if requested)
+        xoutput_ref = needed(xoutput_ref, "the reference simulation")
         for ii, simu in enumerate(simulation_list):
             # Log only for first simulation
             self.set_reused_data(

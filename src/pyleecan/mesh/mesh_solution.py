@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import os
 from collections.abc import ItemsView, KeysView, ValuesView
-from typing import TYPE_CHECKING, Any, ClassVar, Hashable, Iterator, Optional
+from typing import TYPE_CHECKING, Any, ClassVar, Hashable, Iterator, Optional, cast
 
 import numpy as np
 from pydantic import Field
 from scipy.io import savemat
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import DimError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
@@ -25,9 +26,6 @@ from pyleecan.scidatatool.utils.conversions import (
 from pyleecan.scidatatool.utils.conversions import (
     pol2cart_points as pol2cart,
 )
-
-if TYPE_CHECKING:
-    from pyleecan.mesh.mesh_solution import MeshSolution
 
 
 class MeshSolution(PyleecanModel):
@@ -71,8 +69,12 @@ class MeshSolution(PyleecanModel):
     path: str | None = None
     """Path where the MeshSolution is stored as a file"""
 
+    def needed_mesh(self) -> Mesh:
+        """Mesh of the solutions, which must be set"""
+        return needed(self.mesh, "mesh")
+
     # Inlined from Methods.Mesh.MeshSolution.__getitem__
-    def __getitem__(self, label: Hashable) -> Solution:
+    def __getitem__(self, label: str) -> Solution:
         """Mimic dict behaviour
 
         Parameters
@@ -99,12 +101,12 @@ class MeshSolution(PyleecanModel):
                 )
 
     # Inlined from Methods.Mesh.MeshSolution.__iter__
-    def __iter__(self) -> Iterator[str]:
+    def __iter__(self) -> Iterator[str]:  # ty: ignore[invalid-method-override]
         """Mimic dict behaviour"""
         return iter(self.solution_dict)
 
     # Inlined from Methods.Mesh.MeshSolution.__setitem__
-    def __setitem__(self, label: Hashable, solution: Solution) -> None:
+    def __setitem__(self, label: str, solution: Solution) -> None:
         """Mimic dict behaviour self[__key] = __value"""
         if label in self.solution_dict:
             self.replace_solution(solution, label)
@@ -128,7 +130,7 @@ class MeshSolution(PyleecanModel):
             The solution label must be unique
         """
         if not label:
-            label = solution.label
+            label = needed(solution.label, "label")
 
         if label in self.keys():
             raise ValueError(
@@ -169,8 +171,10 @@ class MeshSolution(PyleecanModel):
         # dict to save
         mesh_dict = {}
         mesh_dict["mesh"] = {}
-        mesh_dict["mesh"]["points_coordinates"] = self.mesh.get_mesh_pv().points
-        mesh_dict["mesh"]["cells_connectivity"] = self.mesh.get_mesh_pv().cells
+        mesh_dict["mesh"]["points_coordinates"] = (
+            self.needed_mesh().get_mesh_pv().points
+        )
+        mesh_dict["mesh"]["cells_connectivity"] = self.needed_mesh().get_mesh_pv().cells
 
         mesh_dict["solution"] = {}
         for key in self.solution_dict:
@@ -214,7 +218,9 @@ class MeshSolution(PyleecanModel):
         return mesh_dict
 
     # Inlined from Methods.Mesh.MeshSolution.get_deflection
-    def get_deflection(self, *args, label: str, indices: list, field_name: str):
+    def get_deflection(
+        self, *args, label: str | None, indices: list | None, field_name: str | None
+    ):
         """Get the vector field, the field name and the corresponding pyvista mesh in format adapted to a glyph plot.
 
         Parameters
@@ -347,7 +353,7 @@ class MeshSolution(PyleecanModel):
 
         if (
             isinstance(solution, SolutionVector)
-            and "comp_x" not in solution.field.components
+            and "comp_x" not in needed(solution.field, "field").components
         ):
             is_pol2cart = True
 
@@ -426,15 +432,15 @@ class MeshSolution(PyleecanModel):
                 raise DimError("The field should be a vector field")
 
         # Get mesh if necessary
+        mesh: Any = None
+        mesh_pv: Any = None
         if is_center or is_normal or is_rthetaz or is_surf or is_pol2cart:
             is_recursive = True
             # Get the mesh
-            mesh = self.mesh
+            mesh = cast(Any, self.needed_mesh())
             mesh_pv = mesh.get_mesh_pv(indices=indices_normals)
             if isinstance(mesh, MeshMat):
                 mesh = MeshVTK(mesh=mesh_pv, is_pyvista_mesh=True)
-        else:
-            mesh, mesh_pv = None, None
         # Get nodes coordinates if necessary
         if is_rthetaz or is_pol2cart:
             is_recursive = True
@@ -528,7 +534,7 @@ class MeshSolution(PyleecanModel):
         cell_area,
         shape_result,
         dtype,
-        indices: list,
+        indices: list | None,
         ind_indices,
     ) -> np.ndarray:
         """Perform the required operation on the input field by performing a recursive call on all axes.
@@ -650,7 +656,9 @@ class MeshSolution(PyleecanModel):
             return result
 
     # Inlined from Methods.Mesh.MeshSolution.get_glyph
-    def get_glyph(self, *args, label: str, indices: list, field_name: str):
+    def get_glyph(
+        self, *args, label: str | None, indices: list | None, field_name: str | None
+    ):
         """Get the vector field, the field name and the corresponding pyvista mesh in format adapted to a glyph plot.
 
         Parameters
@@ -742,23 +750,23 @@ class MeshSolution(PyleecanModel):
                     group_indices = []
                     sep_list.append(group_indices_init)
                 else:
-                    group_indices.extend(self.group[grp])
+                    group_indices.extend(needed(self.group, "group")[grp])
                     meshsolution_label += f"{grp}_"
         elif isinstance(group_names, str):
-            if group_names not in self.group:
+            if group_names not in needed(self.group, "group"):
                 raise KeyError(
                     group_names
                     + " group doesn't exist (available groups: "
-                    + str(list(self.group.keys()))
+                    + str(list(needed(self.group, "group").keys()))
                     + ")"
                 )
-            group_indices.extend(self.group[group_names])
+            group_indices.extend(needed(self.group, "group")[group_names])
             meshsolution_label += group_names
 
         sep_list.append(np.sort(group_indices))
 
         # 2) extract the corresponding connectivity and create a new mesh
-        mesh_init = self.mesh
+        mesh_init = self.needed_mesh()
         mesh_list = []
         for sep in sep_list:
             connect_dict, nb_element, indice_dict = mesh_init.get_element(sep)
@@ -987,7 +995,7 @@ class MeshSolution(PyleecanModel):
             solution.field = meshsol_field
 
         # swap mesh VTK
-        self.mesh = self.mesh.perm_coord(perm_coord_list=perm_coord_list)
+        self.mesh = self.needed_mesh().perm_coord(perm_coord_list=perm_coord_list)
 
     # Inlined from Methods.Mesh.MeshSolution.plot_contour
     def plot_contour(
@@ -1006,7 +1014,7 @@ class MeshSolution(PyleecanModel):
         is_animated: bool = False,
         title: str = "",
         pv_plotter=None,
-        colormap: str = None,
+        colormap: str = COLOR_MAP,
     ) -> None:
         """Plot the contour of a field on a mesh using pyvista plotter.
 
@@ -1060,10 +1068,10 @@ class MeshSolution(PyleecanModel):
             if title != "" and win_title == "":
                 win_title = title
             elif win_title != "" and title == "":
-                title = win_title
+                title = str(win_title)
 
             pv_plotter, sargs = pv_plotter_pyleecan.configure_plot(
-                pv_plotter=pv_plotter, win_title=win_title
+                pv_plotter=pv_plotter, win_title=win_title or ""
             )
 
             pv_plotter.add_text(
@@ -1176,8 +1184,6 @@ class MeshSolution(PyleecanModel):
             elif save_path is not None:
                 pv_plotter.show(interactive=False, screenshot=save_path)
 
-    plot_contour.__kwdefaults__["colormap"] = COLOR_MAP
-
     # Inlined from Methods.Mesh.MeshSolution.plot_deflection
     def plot_deflection(
         self,
@@ -1233,10 +1239,10 @@ class MeshSolution(PyleecanModel):
             if title != "" and win_title == "":
                 win_title = title
             elif win_title != "" and title == "":
-                title = win_title
+                title = str(win_title)
 
             pv_plotter, sargs = pv_plotter_pyleecan.configure_plot(
-                pv_plotter=pv_plotter, win_title=win_title
+                pv_plotter=pv_plotter, win_title=win_title or ""
             )
 
             pv_plotter.add_text(
@@ -1421,10 +1427,10 @@ class MeshSolution(PyleecanModel):
             if title != "" and win_title == "":
                 win_title = title
             elif win_title != "" and title == "":
-                title = win_title
+                title = str(win_title)
 
             pv_plotter, _ = pv_plotter_pyleecan.configure_plot(
-                pv_plotter=pv_plotter, win_title=win_title
+                pv_plotter=pv_plotter, win_title=win_title or ""
             )
 
             pv_plotter.add_text(
@@ -1565,13 +1571,15 @@ class MeshSolution(PyleecanModel):
 
         if pv_plotter is None:
             pv_plotter, _ = pv_plotter_pyleecan.configure_plot(
-                pv_plotter=pv_plotter, win_title=win_title, is_show_axes=is_show_axes
+                pv_plotter=pv_plotter,
+                win_title=win_title or "",
+                is_show_axes=is_show_axes,
             )
         else:
             is_show_fig = False
 
         # Get the mesh
-        mesh_obj = self.mesh
+        mesh_obj = self.needed_mesh()
         if isinstance(mesh_obj, MeshMat):
             new_mesh = mesh_obj.model_copy(deep=True)
             new_mesh.renum()
@@ -1647,9 +1655,9 @@ class MeshSolution(PyleecanModel):
             label of the solution corresponding , by default ""
         """
         if not label:
-            label = solution.label
+            label = needed(solution.label, "label")
 
-        self[label] = solution
+        self.solution_dict[label] = solution
 
     # Inlined from Methods.Mesh.MeshSolution.values
     def values(self) -> ValuesView:

@@ -162,7 +162,7 @@ class pv_plotter_pyleecan:
     @staticmethod
     def plot_surf_deflection(
         pv_plotter: Any,
-        sargs: dict,
+        sargs: dict | None,
         surf_pv: Any,
         vect_field: np.ndarray,
         field: np.ndarray,

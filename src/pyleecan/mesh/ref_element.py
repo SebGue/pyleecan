@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
@@ -18,6 +19,18 @@ class RefElement(PyleecanModel):
 
     epsilon: float = Field(default=0.05, ge=0.0)
     """Precision criterion"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def get_ref_point(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def shape_function(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def is_inside(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def get_element_area(self, *args: Any, **kwargs: Any) -> Any: ...
 
     # Inlined from Methods.Mesh.RefElement.get_element_area
     def get_element_area(self, element_coordinate: np.ndarray) -> np.ndarray:

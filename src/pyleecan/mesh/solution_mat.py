@@ -4,12 +4,10 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.mesh.solution import Solution
-
-if TYPE_CHECKING:
-    from pyleecan.mesh.solution_mat import SolutionMat
 
 
 class SolutionMat(Solution):
@@ -95,7 +93,7 @@ class SolutionMat(Solution):
             if len(args) == 1 and type(args[0]) == tuple:
                 args = args[0]
 
-        field_new = self.field.copy()
+        field_new = needed(self.field, "field").copy()
 
         if len(args) > 0:
             if self.axis_name is not None:
@@ -161,7 +159,7 @@ class SolutionMat(Solution):
         axis_name, axis_size = self.get_axes_list()
         s_indice = self.indice
 
-        Iindice = axis_name.index("indice")
+        Iindice = needed(axis_name, "axis_name").index("indice")
 
         # create indices of solution if None
         if s_indice is None:
@@ -184,6 +182,7 @@ class SolutionMat(Solution):
         array_indice = [np.where(np.array(s_indice) == ii)[0][0] for ii in new_indice]
 
         # setup requested solution
+        axis_size = needed(axis_size, "axis_size")
         axis_size[Iindice] = len(new_indice)
         new_field_sol = np.take(field_sol, array_indice, axis=Iindice)
 

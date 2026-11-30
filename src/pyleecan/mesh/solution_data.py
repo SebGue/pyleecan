@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan.mesh.solution import Solution
 from pyleecan.scidatatool.data_1d import Data1D
@@ -50,7 +51,7 @@ class SolutionData(Solution):
         ax_name = []
         ax_size = []
 
-        axes = self.field.get_axes()
+        axes = needed(self.field, "field").get_axes()
 
         ax_name_orig = [axis.name for axis in axes]
 
@@ -115,19 +116,23 @@ class SolutionData(Solution):
 
         """
         axname, _ = self.get_axes_list()
-        symbol = self.field.symbol
+        symbol = needed(self.field, "field").symbol
 
         if len(args) == 0:
-            field_dict = self.field.get_along(tuple(axname), is_squeeze=is_squeeze)
+            field_dict = needed(self.field, "field").get_along(
+                tuple(axname), is_squeeze=is_squeeze
+            )
         else:
-            field_dict = self.field.get_along(*args, is_squeeze=is_squeeze)
+            field_dict = needed(self.field, "field").get_along(
+                *args, is_squeeze=is_squeeze
+            )
 
         field = field_dict[symbol]
 
         return field
 
     # Inlined from Methods.Mesh.SolutionData.get_solution
-    def get_solution(self, indice: list | None = None) -> SolutionMat:
+    def get_solution(self, indice: list | None = None) -> SolutionData:
         """Return a copy of the solution with the option to only include specified indice.
 
         Parameters
@@ -149,7 +154,8 @@ class SolutionData(Solution):
         solution = self.model_copy(deep=True)
 
         if indice:
-            axes = solution.field.axes
+            field = needed(solution.field, "field")
+            axes = needed(field.axes, "axes")
             axes_names = solution.get_axes_list()[0]
             ax_idx = axes_names.index("indice")
 
@@ -172,9 +178,7 @@ class SolutionData(Solution):
             args[ax_idx] += "=axis_data"
 
             # get the field values
-            field_dict = solution.field.get_along(
-                *args, axis_data={"indice": new_indice}
-            )
+            field_dict = field.get_along(*args, axis_data={"indice": new_indice})
 
             # set new indice axis
             axes[ax_idx] = Data1D(
@@ -188,7 +192,7 @@ class SolutionData(Solution):
             )
 
             # set new field data
-            solution.field.values = field_dict[self.field.symbol]
+            field.values = field_dict[field.symbol]
 
         return solution
 

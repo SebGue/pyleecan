@@ -2936,7 +2936,10 @@ do not block the other Phase 2 increments.
         to unify. Bugs found: CHANGELOG.
   - [x] (2026-11-30) `elmer`, `post`, `force`, `material`, `utils`, `structural`, `import_data`,
         `optimization`, `magnetics`, `interfaces` (about 190). The CI checks with Python 3.11, whose
-        numpy (and its types) is not the one of 3.14: check with both. FEMM and Elmer not run.
+        numpy (and its types) is not the one of 3.14: check with both. Two short FEMM tests run
+        (mesh solution in parallel), Elmer not run.
+  - [x] (2026-11-30) `simulation` (103), `mesh` (146): `needed_OP()`, `needed_mesh()`. To see: area of
+        a triangle with 3D coordinates (`UnboundLocalError`), 2D `MeshMat` converted to VTK.
   - [ ] The rest (`run_gui` with the GUI; scidatatool 356, electrical 283, converter 254,
         loss 193, output 185, mesh 154, simulation 103, others 250).
 - [ ] Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`

@@ -4,6 +4,7 @@ from typing import Optional, Union
 
 import numpy as np
 
+from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 
 
@@ -52,7 +53,7 @@ class NodeMat(PyleecanModel):
         Union[None,int]
             Index of the new node or None if the node already exists
         """
-        if self.is_exist(coordinate):
+        if self.is_exist(np.asarray(coordinate)):
             return None
 
         # Empty coordinate case
@@ -65,8 +66,10 @@ class NodeMat(PyleecanModel):
 
         # Add node only if it doesn't already exist
         self.coordinate = np.vstack((self.coordinate, coordinate))
-        new_index = np.max(self.indice) + 1
-        self.indice = np.concatenate((self.indice, np.array([new_index])))
+        new_index = np.max(needed(self.indice, "indice")) + 1
+        self.indice = np.concatenate(
+            (needed(self.indice, "indice"), np.array([new_index]))
+        )
         self.nb_node += 1
 
         return new_index
@@ -87,11 +90,12 @@ class NodeMat(PyleecanModel):
         """
 
         # Extract position of the given node indices in the index vector
+        indice = np.asarray(needed(self.indice, "indice"))
         coord_indices = [
-            (self.indice == index).nonzero()[0][0] for index in node_indices
+            (indice == index).nonzero()[0][0] for index in np.asarray(node_indices)
         ]
 
-        return self.coordinate[coord_indices]
+        return needed(self.coordinate, "coordinate")[coord_indices]
 
     # Inlined from Methods.Mesh.NodeMat.get_indice
     def get_indice(
@@ -113,14 +117,14 @@ class NodeMat(PyleecanModel):
         """
 
         if coordinate is None:
-            return self.indice
+            return needed(self.indice, "indice")
 
         # The distance-based method is more time-consuming, but could provide a tolerance in the search of the node.
         # Compute the distance between nodes coordinates and the given ones
         dist_node = np.linalg.norm(self.coordinate - coordinate, axis=1)
         index_min = np.argmin(dist_node)
         if dist_node[index_min] < self.delta:
-            return self.indice[index_min]
+            return needed(self.indice, "indice")[index_min]
         else:
             raise ValueError(
                 f"The node with coordinate {coordinate} has not been retrieved with tolerance {self.delta}, increasing the tolerance value may solve the issue."

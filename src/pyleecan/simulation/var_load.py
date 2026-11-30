@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
+from pyleecan._core.check import needed
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.equality import differences
 from pyleecan._core.io.loader import Loader
@@ -83,7 +84,7 @@ class VarLoad(VarSimu):
             Operating Points matrix
         """
 
-        return self.OP_matrix.get_OP_array(*arg_list)
+        return needed(self.OP_matrix, "OP_matrix").get_OP_array(*arg_list)
 
     # Inlined from Methods.Simulation.VarLoad.get_ref_simu_index
     def get_ref_simu_index(self, ref_simu: Simulation, simu_dict: dict) -> int | None:

@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
@@ -106,8 +107,7 @@ class InputFlux(InputCurrent):
             is_antiper_a = self.is_antiper_a
             is_antiper_t = self.is_antiper_t
             out_dict = {}
-            for key in self.B_dict:
-                comp = self.B_dict[key]
+            for key, comp in needed(self.B_dict, "B_dict").items():
                 if isinstance(comp, list):
                     for i, B_import in enumerate(comp):
                         if i == 0:

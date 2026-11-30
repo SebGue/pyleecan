@@ -4,9 +4,7 @@ from typing import TYPE_CHECKING
 
 from pydantic import Field
 
-from pyleecan._core.errors import InputError
 from pyleecan.import_data.import_vector_field import ImportVectorField
-from pyleecan.output.out_force import OutForce
 from pyleecan.simulation.input import Input
 
 if TYPE_CHECKING:
@@ -43,30 +41,6 @@ class InputForce(Input):
             Output of the simulation
         """
 
-        if self.AGSF is None and self.AGSF_enforced is None:
-            raise InputError("Input AGSF are missing")
-        else:
-            # generate OutElec from parent InputCurrent
-            super(type(self), self).gen_input(simu=simu, output=output)
-
-            # generate OutForce
-            outforce = OutForce()
-
-            if self.AGSF_enforced is not None:
-                outforce.AGSF = self.AGSF_enforced
-            else:
-                if self.AGSF.name is None:
-                    self.AGSF.name = "Magnetic airgap surface force"
-                if self.AGSF.symbol is None:
-                    self.AGSF.symbol = "AGSF"
-                AGSF = self.AGSF.get_data()
-                outforce.AGSF = AGSF
-
-            # Update axes_dict
-            outforce.axes_dict = {}
-            axes_list = outforce.AGSF.get_axes()
-            for ax in axes_list:
-                outforce.axes_dict[ax.name] = ax
-
-            # Save the Output in the correct place
-            output.force = outforce
+        raise NotImplementedError(
+            "InputForce does not work (nor in v1): its fields are not the ones it reads"
+        )
