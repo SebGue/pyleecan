@@ -2586,7 +2586,7 @@ do not block the other Phase 2 increments.
       they waited for a message box), capitals of file names (Linux; checked by
       `tests/repository/test_names.py`), one exact comparison of floats, VTK crashing without
       graphic driver (Windows: `pyvista/setup-headless-display-action`).
-  - [ ] the 5 "new machine" GUI tests are skipped without FEMM: split them (Step 6).
+  - [x] the 5 "new machine" GUI tests split from their simulation (Step 6).
 - [ ] Repository layout: see the tree and table of phase2_release.md (decided
       2026-11-29). Functions:
   - `converter/utils/`: the 22 MotorCAD rules, `rule_functions`;
@@ -2759,7 +2759,21 @@ do not block the other Phase 2 increments.
               before); choosing a wedge material asks to save; a page which is not valid
               can't be left forward by the list of steps either; a new slot keeps
               the defaults of the fields not shown (`is_bore` was None).
-        - [ ] Decision of the maintainer after the trial, then the other pages.
+        - [x] (2026-11-30) Trial accepted: the other pages. Missing fields shown only after a
+              first Next (or Plot); wrong values at once.
+        - [x] (2026-11-30) Slots: 17 winding slots, 10 magnet slots, circular notch, 4 poles
+              (`SlotPage`, `ToothPage`, `WedgeTypePage`, `MagPage`, `KeyPage`, `PolePage`),
+              `SWSlot`, `SMSlot`, `SWPole`, notches; 32 `gen_*` files less.
+              `test_slot_pages.py`: every page, and unit of every field.
+              Bugs found: units of `SlotW12.H1`, `SlotW63.H1`, `Magnet.Lmag` in the classes;
+              degrees of the page of `SlotW63` read as radians; a slot without geometry
+              stopped its page with an error; constant tooth (`SlotW11`): a wedge was added,
+              and W1, W2 did not follow the other fields; key of a notch without size
+              accepted; first page of a pole: no "save?" question; notches: values lost when
+              another one is removed.
+        - [x] (2026-11-30) The 5 "new machine" tests run without FEMM (the simulation apart).
+        - [ ] Holes, windings, conductors, ventilations, bores, dimensions, materials, DXF.
+        - [ ] `PWSlotUD` (slot from a file, no field) still edits the slot itself.
         - [ ] The GUI without `allow_incomplete`, which is still called by `DMachineSetup`.
       - [ ] Step 8: what loading an incomplete file gives (today None kept, no message).
       - [ ] migration tool: `field=-1` in a constructor removed (same default), `field=None`

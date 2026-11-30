@@ -57,7 +57,7 @@ class SlotW63(Slot):
         Unit: m; Default: 0.003; Minimum: 0
     H1 : float
         Pole top height
-        Unit: m; Default: 0.05; Minimum: 0
+        Unit: rad; Default: 0.05; Minimum: 0
     H2 : float
         Heigh Ploe
         Unit: m; Default: 0.0; Minimum: 0
@@ -74,7 +74,7 @@ class SlotW63(Slot):
     """Pole top width"""
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
     """Pole bottom height"""
-    H1: float = Field(default=0.05, ge=0, json_schema_extra={"unit": "m"})
+    H1: float = Field(default=0.05, ge=0, json_schema_extra={"unit": "rad"})
     """Pole top height"""
     H2: float = Field(default=0.0, ge=0, json_schema_extra={"unit": "m"})
     """Heigh Ploe"""

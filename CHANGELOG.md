@@ -218,8 +218,9 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Changed
 
-- **Page of the slot 10 (trial, Phase 2 Step 6)**: edits a draft of the slot, given to the
-  machine when it is valid; the errors of the class are shown on the fields.
+- **GUI, pages of the slots, magnets, notches and poles** (Phase 2 Step 6): a page edits a
+  draft, given to the machine when it is valid; the errors of the class are shown on the
+  fields, the missing fields after a first Next.
 - **Installation**: `pip install pyleecan` is enough for the machines, the GUI and FEMM; extras
   `gmsh`, `optimization`, `omp`, `all`. Wheel of 10 MB. Default results in the folder of the
   user (`PYLEECAN_USER_DIR` changes it).

@@ -19,6 +19,10 @@ from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import 
     WSlotCirc,
 )
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSlot60
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.pw_slot61 import PWSlot61
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62.pw_slot62 import PWSlot62
+from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot63.pw_slot63 import PWSlot63
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.material.material import Material
@@ -28,10 +32,44 @@ from pyleecan.slot.slot_w11_2 import SlotW11_2
 from pyleecan.slot.slot_w16 import SlotW16
 from tests.gui import gui_option as _  # Set unit as [m]
 
+INTERNAL = ("SlotW16", "SlotW60", "SlotW61", "SlotW62", "SlotW63")
 PAGES = [page for page in WIDGET_LIST if issubclass(page, SlotPage)]
 PAGES += [page for page in MAG_LIST if issubclass(page, SlotPage)] + [WSlotCirc]
+PAGES += [PWSlot60, PWSlot61, PWSlot62, PWSlot63]
 CASES = [(page, page.slot_type) for page in PAGES] + [(PWSlot11, SlotW11_2)]
 VALUES = {
+    "W60": {
+        "R1": 0.2,
+        "W1": 25e-3,
+        "W2": 12e-3,
+        "H1": 2e-2,
+        "H2": 2e-2,
+        "W3": 2e-3,
+        "H3": 2e-3,
+        "H4": 1e-3,
+    },
+    "W61": {
+        "W0": 30e-3,
+        "W1": 25e-3,
+        "W2": 12e-3,
+        "H0": 1e-2,
+        "H1": 2e-2,
+        "H2": 2e-2,
+        "W3": 1e-3,
+        "H3": 1e-3,
+        "H4": 1e-3,
+    },
+    "W62": {
+        "W0": 2e-2,
+        "W1": 3e-2,
+        "W2": 3e-3,
+        "H0": 2e-2,
+        "H1": 1e-2,
+        "H2": 1e-2,
+        "W3": 1e-3,
+        "H3": 1e-3,
+    },
+    "W63": {"W0": 2e-2, "W1": 3e-2, "W2": 3e-3, "H0": 3e-2, "H1": 0.7, "H2": 1e-2},
     "M13": {"W0": 0.02, "W1": 0.018, "H0": 2e-3, "H1": 5e-3, "Rtopm": 0.05},
     "M14": {"W0": 0.15, "W1": 0.14, "H0": 2e-3, "H1": 5e-3, "Rtopm": 0.1},
     "M15": {"W0": 0.15, "W1": 0.02, "H0": 2e-3, "H1": 5e-3, "Rtopm": 0.1},
@@ -105,7 +143,7 @@ def make(slot_type, **kwargs):
     if name.startswith("SlotM"):
         lam = LamSlotMag(Rint=0.05, Rext=0.2, is_internal=True, is_stator=False)
     else:
-        is_internal = name == "SlotW16"
+        is_internal = name in INTERNAL
         lam = LamSlotWind(Rint=0.1, Rext=0.2, is_internal=is_internal, is_stator=True)
     lam.slot = slot_type(Zs=Zs, **{**values, **kwargs})
     return lam
@@ -123,9 +161,11 @@ def test_page(qapp, page_type, slot_type):
     page = page_type(lam, MATERIALS)
     assert page.problem() is None
     assert page.out_problem.isHidden()
-    assert "?" not in page.w_out.out_slot_height.text()
-    layout = page.w_out.parentWidget().layout()
-    assert layout.indexOf(page.out_problem) == layout.indexOf(page.w_out) - 1 >= 0
+    w_out = page.get_out_widget()
+    out_slot_height = getattr(page, "out_slot_height", None) or w_out.out_slot_height
+    assert "?" not in out_slot_height.text()
+    layout = w_out.parentWidget().layout()
+    assert layout.indexOf(page.out_problem) == layout.indexOf(w_out) - 1 >= 0
     for name in page.needed_fields(lam.slot)[1:]:
         # Missing
         before = lam.slot
@@ -301,3 +341,12 @@ def test_circ(qapp):
     page = WSlotCirc(lam)
     type_text(page, "W0", "0")
     assert page.problem() == "W0 must be higher than 0"
+
+
+def test_angle_of_pole(qapp):
+    """The unit of the combobox was ignored"""
+    lam = make(PWSlot63.slot_type)
+    page = PWSlot63(lam)
+    page.c_H1_unit.setCurrentIndex(1)
+    type_text(page, "H1", "45")
+    assert lam.slot.H1 == pytest.approx(0.785398)

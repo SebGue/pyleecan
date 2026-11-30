@@ -82,8 +82,9 @@ class SlotPage(QWidget):
         self.out_problem.setObjectName("out_problem")
         self.out_problem.setWordWrap(True)
         self.out_problem.setStyleSheet("QLabel { color: #d03030; }")
-        layout = self.w_out.parentWidget().layout()
-        layout.insertWidget(layout.indexOf(self.w_out), self.out_problem)
+        w_out = self.get_out_widget()
+        layout = w_out.parentWidget().layout()
+        layout.insertWidget(layout.indexOf(w_out), self.out_problem)
 
         self.float_fields = {}
         for name in self.fields:
@@ -219,12 +220,20 @@ class SlotPage(QWidget):
         image = self.get_image()
         if image is not None:
             self.img_slot.setPixmap(QPixmap(pixmap_dict[image]))
-        self.w_out.comp_output()
+        self.comp_output()
         problem = self.find_problem()
         if not self.is_missing_shown and any(draft.missing for draft in self.drafts):
             problem = self.error_message()
         self.out_problem.setText(problem or "")
         self.out_problem.setVisible(problem is not None)
+
+    def get_out_widget(self):
+        """Widget of the output, below the message"""
+        return self.w_out
+
+    def comp_output(self):
+        """Update the output with the computed values"""
+        self.w_out.comp_output()
 
     def find_problem(self):
         """Message of what is wrong in the draft (None if it is valid)"""

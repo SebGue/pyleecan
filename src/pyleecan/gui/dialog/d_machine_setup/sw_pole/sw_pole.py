@@ -14,6 +14,7 @@ from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSl
 from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.pw_slot61 import PWSlot61
 from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62.pw_slot62 import PWSlot62
 from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot63.pw_slot63 import PWSlot63
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import empty_slot
 from pyleecan.gui.dialog.d_machine_setup.sw_pole.ui_sw_pole import Ui_SWPole
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29.pw_slot29 import PWSlot29
 
@@ -74,13 +75,11 @@ class SWPole(Ui_SWPole, QWidget):
 
         # If the Slot is not set, initialize it with a SlotW60
         if self.obj.slot is None or type(self.obj.slot) not in INIT_INDEX:
-            self.obj.slot = SlotW60()
-            self.obj.slot._set_None()
+            self.obj.slot = empty_slot(PWSlot60)
 
         # Avoid error when loading WRSM with wrong rotor slot
         if type(self.obj.slot) not in INIT_INDEX:
-            self.obj.slot = SlotW60()
-            self.obj.slot._set_None()
+            self.obj.slot = empty_slot(PWSlot60)
 
         self.obj.slot.Zs = self.obj.winding.p * 2
         self.update_slot_text(self.obj.slot.Zs)
@@ -95,6 +94,14 @@ class SWPole(Ui_SWPole, QWidget):
         # Connect the slot/signal
         self.c_slot_type.currentIndexChanged.connect(self.s_change_slot)
         self.b_plot.clicked.connect(self.s_plot)
+
+    def problem(self):
+        """Message of what is wrong in the pole being edited (None if it is valid)"""
+        return self.w_slot.problem()
+
+    def apply_draft(self):
+        """Put the pole being edited in the lamination, even if it is not finished"""
+        self.w_slot.apply_draft()
 
     def emit_save(self):
         """Send a saveNeeded signal to the DMachineSetup"""
@@ -112,15 +119,14 @@ class SWPole(Ui_SWPole, QWidget):
         """
 
         # Save the slot
+        self.apply_draft()
         self.previous_slot[type(self.obj.slot)] = self.obj.slot
 
         # Call the corresponding constructor
         Zs = self.obj.slot.Zs
         if self.previous_slot[INIT_INDEX[index]] is None:
             # No previous slot of this type
-            self.obj.slot = INIT_INDEX[index]()
-            self.obj.slot._set_None()  # No default value
-            self.obj.slot.Zs = Zs
+            self.obj.slot = empty_slot(WIDGET_LIST[index], Zs)
         else:  # Load the previous slot of this type
             self.obj.slot = self.previous_slot[INIT_INDEX[index]]
 
@@ -166,7 +172,9 @@ class SWPole(Ui_SWPole, QWidget):
         # Regenerate the pages with the new values
         self.w_slot.hide()  # Deleted by Qt (no garbage collection crash)
         self.w_slot.deleteLater()
-        self.w_slot = WIDGET_LIST[self.c_slot_type.currentIndex()](self.obj)
+        self.w_slot = WIDGET_LIST[self.c_slot_type.currentIndex()](
+            self.obj, material_dict=self.material_dict
+        )
         self.w_slot.saveNeeded.connect(self.emit_save)
         # Refresh the GUI
         self.main_layout.removeWidget(self.w_slot)
@@ -195,7 +203,7 @@ class SWPole(Ui_SWPole, QWidget):
             A SWPole object
         """
         # We have to make sure the slot is right before trying to plot it
-        error = self.check(self.obj)
+        error = self.problem() or self.check(self.obj)
 
         if error:  # Error => Display it
             self.test_err_msg = error

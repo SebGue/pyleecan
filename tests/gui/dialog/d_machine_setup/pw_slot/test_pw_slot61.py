@@ -77,7 +77,7 @@ class TestPWSlot61(object):
             W3=3e-3,
         )
         self.widget = PWSlot61(self.test_obj)
-        assert self.widget.out_slot_height.text() == "Slot height: 0.05994 m"
+        assert self.widget.out_slot_height.text() == "Slot height: 0.05994 [m]"
         assert self.widget.out_tooth_width.isHidden()
 
     def test_set_W0(self):
@@ -87,6 +87,7 @@ class TestPWSlot61(object):
         self.widget.lf_W0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.W0 == 0.31
+        self.widget.apply_draft()
         assert self.test_obj.slot.W0 == 0.31
 
     def test_set_W1(self):
@@ -96,6 +97,7 @@ class TestPWSlot61(object):
         self.widget.lf_W1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.W1 == 0.32
+        self.widget.apply_draft()
         assert self.test_obj.slot.W1 == 0.32
 
     def test_set_W2(self):
@@ -105,6 +107,7 @@ class TestPWSlot61(object):
         self.widget.lf_W2.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.W2 == 0.33
+        self.widget.apply_draft()
         assert self.test_obj.slot.W2 == 0.33
 
     def test_set_H0(self):
@@ -114,6 +117,7 @@ class TestPWSlot61(object):
         self.widget.lf_H0.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.H0 == 0.34
+        self.widget.apply_draft()
         assert self.test_obj.slot.H0 == 0.34
 
     def test_set_H1(self):
@@ -123,6 +127,7 @@ class TestPWSlot61(object):
         self.widget.lf_H1.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.H1 == 0.35
+        self.widget.apply_draft()
         assert self.test_obj.slot.H1 == 0.35
 
     def test_set_H2(self):
@@ -132,6 +137,7 @@ class TestPWSlot61(object):
         self.widget.lf_H2.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.H2 == 0.36
+        self.widget.apply_draft()
         assert self.test_obj.slot.H2 == 0.36
 
     def test_set_W3(self):
@@ -141,6 +147,7 @@ class TestPWSlot61(object):
         self.widget.lf_W3.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.W3 == 0.37
+        self.widget.apply_draft()
         assert self.test_obj.slot.W3 == 0.37
 
     def test_set_H3(self):
@@ -150,6 +157,7 @@ class TestPWSlot61(object):
         self.widget.lf_H3.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.H3 == 0.38
+        self.widget.apply_draft()
         assert self.test_obj.slot.H3 == 0.38
 
     def test_set_H4(self):
@@ -159,6 +167,7 @@ class TestPWSlot61(object):
         self.widget.lf_H4.editingFinished.emit()  # To trigger the slot
 
         assert self.widget.slot.H4 == 0.39
+        self.widget.apply_draft()
         assert self.test_obj.slot.H4 == 0.39
 
     def test_check(self):

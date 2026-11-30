@@ -460,7 +460,9 @@ class TestNewMachineZoe(object):
             return_value=QtWidgets.QMessageBox.Ok,
         ):
             self.widget.w_step.b_plot.clicked.emit()
-        assert self.widget.w_step.test_err_msg == "You must set R1 !"
+        assert self.widget.w_step.test_err_msg == (
+            "You must set R1, W1, W2, H1, H2, W3, H3, H4 !"
+        )
 
         wid_pole = self.widget.w_step.w_slot
         assert isinstance(self.widget.w_step.w_slot, PWSlot60)

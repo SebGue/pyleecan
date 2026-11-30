@@ -26,7 +26,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 | `converter/`, `electrical/`, `elmer/`, `force/`, `geometry/`, `gui_option/`, `import_data/`, `loss/`, `machine/`, `magnetics/`, `material/`, `mesh/`, `optimization/`, `output/`, `post/`, `scidatatool/`, `simulation/`, `slot/`, `structural/` | Classes, one module per class (`slot/slot_w11.py`); functions of the package in `<package>/utils/` |
 | `_core/` | Base class (`PyleecanModel`), class lookup, `ClassInfo`, errors, checks, equality; `_core/io/`: load, save, retrocompatibility |
 | `interfaces/` | `femm/`, `gmsh/`, `pyvista/` |
-| `gui/` | PySide6 GUI; `ui_*` compiled from the `.ui` files (`tools/gui/compile_ui.py`), `gen_*` (limits and help texts of the widgets) edited by hand. Pages being converted to drafts (`tools/draft.py`, `float_field.py`, `sw_slot/slot_page.py`; trial: `PWSlot10`) |
+| `gui/` | PySide6 GUI; `ui_*` compiled from the `.ui` files (`tools/gui/compile_ui.py`), `gen_*` (limits and help texts of the widgets) edited by hand. Pages on drafts (`tools/draft.py`, `tools/float_field.py`): slots, magnets, notches, poles (`sw_slot/slot_page.py`, `sm_slot/mag_page.py`, `sw_pole/pole_page.py`); the others to convert |
 | `utils/` | Functions without classes (never imports the class packages) |
 | `data/` | Library: machines, materials, colors; read only (`utils/init_environment.py`: folder and configuration of the user) |
 | `_vendor/` | Vendored smoot and swat_em (see `VENDORED.md`), edited as little as possible |
