@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, ClassVar, cast
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -101,7 +101,7 @@ class LamSlotMultiWind(LamSlotMulti):
             else:
                 st = "Rotor"
             # getting angle between Slot
-            angle = self.alpha
+            angle = self.needed_alpha()
             # getting Nrad and Ntan
             if self.winding is None or self.winding.conductor is None:
                 Nrad, Ntan = 1, 1
@@ -158,7 +158,9 @@ class LamSlotMultiWind(LamSlotMulti):
         # Local import: avoids circular imports
         from pyleecan.machine.lam_slot_wind import LamSlotWind
 
-        d_angle = LamSlotWind.comp_angle_d_axis(self, is_plot=is_plot, machine=machine)
+        d_angle = LamSlotWind.comp_angle_d_axis(
+            cast("LamSlotWind", self), is_plot=is_plot, machine=machine
+        )
 
         return d_angle
 
@@ -198,7 +200,7 @@ class LamSlotMultiWind(LamSlotMulti):
         from pyleecan.machine.lam_slot_wind import LamSlotWind
 
         rot_dir = LamSlotWind.comp_mmf_dir(
-            self, current_dir, phase_dir, is_plot, machine=machine
+            cast("LamSlotWind", self), current_dir, phase_dir, is_plot, machine=machine
         )
 
         return rot_dir
@@ -246,7 +248,7 @@ class LamSlotMultiWind(LamSlotMulti):
         from pyleecan.machine.lam_slot_wind import LamSlotWind
 
         MMF_U, WF = LamSlotWind.comp_mmf_unit(
-            self,
+            cast("LamSlotWind", self),
             Na=Na,
             Nt=Nt,
             felec=felec,
@@ -311,7 +313,7 @@ class LamSlotMultiWind(LamSlotMulti):
 
         # angle of the center of the slots
         # By convention a tooth is centered on the X axis
-        alpha_slot = self.alpha[:Zs0]
+        alpha_slot = self.needed_alpha()[:Zs0]
 
         if alpha_mmf0 != 0:
             angle = (angle - alpha_mmf0) % (2 * np.pi)
@@ -366,7 +368,7 @@ class LamSlotMultiWind(LamSlotMulti):
             return None
 
     # Inlined from Methods.Machine.LamSlotMultiWind.plot
-    def plot(
+    def plot(  # ty: ignore[invalid-method-override]
         self,
         fig: Figure | None = None,
         ax: Axes | None = None,
@@ -613,5 +615,8 @@ class LamSlotMultiWind(LamSlotMulti):
         from pyleecan.machine.lam_slot_wind import LamSlotWind
 
         return LamSlotWind.plot_mmf_unit(
-            self, save_path=save_path, is_show_fig=is_show_fig, machine=machine
+            cast("LamSlotWind", self),
+            save_path=save_path,
+            is_show_fig=is_show_fig,
+            machine=machine,
         )

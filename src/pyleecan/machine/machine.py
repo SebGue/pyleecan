@@ -9,6 +9,7 @@ from matplotlib.patches import Patch, Polygon
 from matplotlib.pyplot import subplots
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import (
     KeyInputError,
     LabelInputError,
@@ -158,7 +159,7 @@ class Machine(PyleecanModel):
                 )
             )
             # Add the shaft only for Internal Rotor
-            if self.rotor.Rint > 0:
+            if self.rotor.Rint > 0 and self.shaft is not None:
                 surf_list.extend(
                     self.shaft.build_geometry(sym=sym, alpha=alpha, delta=delta)
                 )
@@ -235,10 +236,11 @@ class Machine(PyleecanModel):
         if self.rotor.is_internal:
             if self.rotor.Rext > self.stator.Rint:
                 raise MC_RotorDontFit("The Rotor is too big to fit in the Stator")
-            if self.shaft.Drsh / 2.0 > self.rotor.Rint:
-                raise MC_ShaftTooBig("The Shaft is too big to fit in the Rotor")
-            if self.shaft.Drsh / 2.0 < self.rotor.Rint:
-                raise MC_ShaftTooSmall("The Shaft is too small to fit in the Rotor")
+            if self.shaft is not None:
+                if self.shaft.Drsh / 2.0 > self.rotor.Rint:
+                    raise MC_ShaftTooBig("The Shaft is too big to fit in the Rotor")
+                if self.shaft.Drsh / 2.0 < self.rotor.Rint:
+                    raise MC_ShaftTooSmall("The Shaft is too small to fit in the Rotor")
         else:
             if self.stator.Rext > self.rotor.Rint:
                 raise MC_StatorDontFit("The Stator is too big to fit in the Rotor")
@@ -676,6 +678,8 @@ class Machine(PyleecanModel):
             # so there is no (anti)-periodicity in time domain
             pert_S, is_apert_S, pert_R, is_apert_R = 1, False, 1, False
 
+        pert_S = needed(pert_S, "the poles of the rotor")
+        pert_R = needed(pert_R, "the poles of the stator")
         return pert_S, is_apert_S, pert_R, is_apert_R
 
     # Inlined from Methods.Machine.Machine.comp_Rgap_mec
@@ -821,7 +825,9 @@ class Machine(PyleecanModel):
             return None
 
     # Inlined from Methods.Machine.Machine.get_lam_list
-    def get_lam_list(self, is_int_to_ext: bool = True, key: str | None = None) -> list:
+    def get_lam_list(
+        self, is_int_to_ext: bool | None = True, key: str | None = None
+    ) -> list:
         """Returns the ordered list of lamination of the machine
 
         Parameters
@@ -839,9 +845,9 @@ class Machine(PyleecanModel):
             Ordered lamination list, for abstract Machine objects list will be empty
         """
         # Extract all laminations
-        lam_list = []
+        lam_list: list = []
         if hasattr(self, "lam_list"):
-            lam_list = self.lam_list
+            lam_list = getattr(self, "lam_list")
         else:
             if hasattr(self, "stator"):
                 lam_list.append(self.stator)
@@ -1004,7 +1010,7 @@ class Machine(PyleecanModel):
         is_add_id = len(lam_list) > 2
 
         lam_0 = lam_list.pop()
-        p = lam_0.get_pole_pair_number()
+        p = lam_0.needed_pole_pair_number()
         lab_0 = lam_0.get_label(is_add_id=is_add_id, machine=self)
 
         # Get pole pair number for all laminations
@@ -1093,6 +1099,7 @@ class Machine(PyleecanModel):
         # Get maximum symetry for plot
         if is_max_sym:
             pera, is_apera = self.comp_periodicity_spatial()
+            pera = needed(pera, "the poles")
             sym = 2 * pera if is_apera else pera
 
         if edgecolor is None:
@@ -1268,31 +1275,30 @@ class Machine(PyleecanModel):
         # Rotation angle between each frame
         Dalpha = 2 * np.pi * Nrot / Nframe
 
+        # Patches of the first image
+        for surf in self.stator.build_geometry(machine=self):
+            for patch in surf.get_patches():
+                axes.add_patch(patch)
+        rotor_patches = [surf.get_patches() for surf in Rsurf]
+        for patches in rotor_patches:
+            for patch in patches:
+                axes.add_patch(patch)
+        all_patches = [patch for patches in rotor_patches for patch in patches]
+        axes.set_xlim(-Lim, Lim)
+        axes.set_ylim(-Lim, Lim)
+
         def init():
-            """Create the patches for the first image"""
-            Spatches = self.stator.plot(is_display=False)
-            Rpatches = self.rotor.plot(is_display=False)
-            for patch in Spatches:
-                axes.add_patch(patch)
-            for patch in Rpatches:
-                axes.add_patch(patch)
-            return []
+            """Rotor of the first image"""
+            return all_patches
 
         def update_rotor(ii):
             """Rotate and update the rotor patches"""
-            for ii in range(len(Rsurf)):
-                Rsurf[ii].rotate(Dalpha)
-                patches = Rsurf[ii].get_patches()
-                for patch in patches:
-                    rotor_patch = axes.patches[-len(Rsurf) + ii]
-                    if type(patch) is Polygon and isinstance(rotor_patch, Polygon):
+            for surf, patches in zip(Rsurf, rotor_patches):
+                surf.rotate(Dalpha)
+                for patch, rotor_patch in zip(surf.get_patches(), patches):
+                    if isinstance(patch, Polygon):
                         rotor_patch.set_xy(patch.get_xy())
-                # elif type(patch) is Circle:
-                #     pass
-
-            axes.set_xlim(-Lim, Lim)
-            axes.set_ylim(-Lim, Lim)
-            return []
+            return all_patches
 
         # Animation definition
         anim = animation.FuncAnimation(
@@ -1319,6 +1325,7 @@ class Machine(PyleecanModel):
         """
 
         # Set pole pair number for all laminations
+        # Not sorted: the radii can be missing (unfinished machine of the GUI)
         for lam in self.get_lam_list(is_int_to_ext=None):
             try:
                 lam.set_pole_pair_number(p)

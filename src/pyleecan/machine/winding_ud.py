@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import (
     WindingDefMsError,
     WindingError,
@@ -444,7 +445,7 @@ class WindingUD(Winding):
         assert Zs % 1 == 0, "Zs must be an integer"
         assert nlay in [1, 2], "Number of layer must be 1 or 2"
 
-        coil_pitch = self.coil_pitch
+        coil_pitch = needed(self.coil_pitch, "coil_pitch")
         p = self.p
         qs = self.qs
         ms = Zs / 2.0 / float(p) / float(qs)

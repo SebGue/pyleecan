@@ -193,7 +193,7 @@ class LamSlot(Lamination):
         return S_dict
 
     # Inlined from Methods.Machine.LamSlot.get_pole_pair_number
-    def get_pole_pair_number(self) -> int:
+    def get_pole_pair_number(self) -> int | None:
         """Return the number of pair of pole of the Lamination
 
         Parameters
@@ -366,7 +366,7 @@ class LamSlot(Lamination):
         return self.slot.Zs != 0 and self.slot.is_bore == is_bore
 
     # Inlined from Methods.Machine.LamSlot.plot
-    def plot(
+    def plot(  # ty: ignore[invalid-method-override]
         self,
         fig: Figure | None = None,
         ax: Axes | None = None,

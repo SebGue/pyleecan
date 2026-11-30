@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any, Callable
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
@@ -107,10 +108,11 @@ class Skew(PyleecanModel):
             # Set rate value by default
             logger.info("Skew rate is " + str(rate) + ", setting it to 1 by default")
             rate = 1
+            angle_overall = rate * sp
 
         elif angle_overall is None:
             # Calculate overall angle from skew rate
-            angle_overall = rate * sp
+            angle_overall = needed(rate, "rate") * sp
 
         elif rate is None:
             # Calculate skew rate from overall angle
@@ -124,7 +126,7 @@ class Skew(PyleecanModel):
         # Continuous skew
         if is_step:
             if type_skew in TYPE_SKEW_LIST and type_skew != "user-defined":
-                if Nstep in [None, 0, 1]:
+                if Nstep is None or Nstep < 2:
                     raise Exception(
                         "Number of steps= "
                         + str(Nstep)
@@ -164,6 +166,9 @@ class Skew(PyleecanModel):
                     except Exception:
                         raise Exception("Error in skew function definition")
 
+                else:
+                    raise Exception("Unknown stepped-skew type: " + str(type_skew))
+
                 # Put average skew angle to zero
                 angle_list = list(np.array(angle_list) - np.mean(angle_list))
 
@@ -196,7 +201,7 @@ class Skew(PyleecanModel):
                         )
 
             else:
-                raise Exception("Unknown stepped-skew type: " + self.type_skew)
+                raise Exception("Unknown stepped-skew type: " + str(self.type_skew))
 
         else:
             if type_skew == "linear":
@@ -249,11 +254,11 @@ class Skew(PyleecanModel):
         """
 
         if self.angle_list is None or self.z_list is None:
-            self.comp_angle(lam=lam, machine=machine)
+            self.comp_angle(lam=needed(lam, "lam"), machine=needed(machine, "machine"))
 
         is_step = self.is_step
-        z_list = self.z_list
-        angle_list = self.angle_list
+        z_list = needed(self.z_list, "z_list")
+        angle_list = needed(self.angle_list, "angle_list")
 
         if is_step:
             # Duplicate points at z_start and z_end of each segment

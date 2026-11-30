@@ -8,6 +8,7 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import (
     LC_RadiusError,
     LC_VentYokeIn,
@@ -167,7 +168,7 @@ class Lamination(PyleecanModel):
 
         def comp_resistance_wind(self, *args: Any, **kwargs: Any) -> float: ...
 
-        def get_pole_pair_number(self, *args: Any, **kwargs: Any) -> int: ...
+        def get_pole_pair_number(self, *args: Any, **kwargs: Any) -> int | None: ...
 
         def get_slot_desc_list(self, *args: Any, **kwargs: Any) -> list[dict]: ...
 
@@ -176,6 +177,10 @@ class Lamination(PyleecanModel):
         def get_magnet_number(self, *args: Any, **kwargs: Any) -> int: ...
 
         def get_hole_list(self, *args: Any, **kwargs: Any) -> list[Hole]: ...
+
+    def needed_pole_pair_number(self) -> int:
+        """Number of pole pairs of the lamination, which must have poles"""
+        return needed(self.get_pole_pair_number(), "the pole pair number")
 
     # Inlined from Methods.Machine.Lamination.build_geometry
     def build_geometry(
@@ -613,7 +618,7 @@ class Lamination(PyleecanModel):
 
         elif is_shape and not is_notch and not is_slot:
             # Bore/Yoke shape only
-            radius_lines = shape_obj.get_bore_line(lam=self)
+            radius_lines = needed(shape_obj, "the shape").get_bore_line(lam=self)
             if sym > 1:  # Ox cut
                 lines = []
                 for line in radius_lines:
@@ -634,7 +639,7 @@ class Lamination(PyleecanModel):
                     line.prop_dict.update(prop_dict)
         else:  # Bore/Yoke shape to merge with slot/notch
             radius_desc_list = self.build_radius_desc(is_bore=is_bore, sym=sym)
-            radius_lines = shape_obj.merge_slot(
+            radius_lines = needed(shape_obj, "the shape").merge_slot(
                 radius_desc_list, prop_dict=prop_dict, sym=sym, lam=self
             )
 
@@ -841,7 +846,7 @@ class Lamination(PyleecanModel):
         """
 
         q_angle = self.comp_angle_d_axis(machine=machine)
-        p = self.get_pole_pair_number()
+        p = self.needed_pole_pair_number()
         return q_angle + np.pi / p / 2
 
     # Inlined from Methods.Machine.Lamination.comp_height_yoke
@@ -926,7 +931,7 @@ class Lamination(PyleecanModel):
 
         output = OutGeoLam()
         output.name_phase = self.get_name_phase()
-        output.BH_curve = self.mat_type.mag.get_BH()
+        output.BH_curve = needed(self.mat_type.mag, "mat_type.mag").get_BH()
 
         return output
 
@@ -984,7 +989,7 @@ class Lamination(PyleecanModel):
 
         # if hasattr(self, "get_Zs") and hasattr(self, "get_pole_pair_number"):
         #     Zs = self.get_Zs()
-        #     p = self.get_pole_pair_number()
+        #     p = self.needed_pole_pair_number()
         #     if per_a == 1:
         #         is_antiper_a = bool(Zs % 2 == 0)
         #     else:
@@ -1065,7 +1070,7 @@ class Lamination(PyleecanModel):
 
         if hasattr(self, "get_Zs") and hasattr(self, "get_pole_pair_number"):
             Zs = self.get_Zs()
-            p = self.get_pole_pair_number()
+            p = self.needed_pole_pair_number()
 
             nb_list = [p, Zs]
             # account for notches and bore

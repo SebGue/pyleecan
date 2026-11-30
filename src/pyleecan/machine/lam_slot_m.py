@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Patch
 
+from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.machine import Machine
@@ -38,6 +39,11 @@ class LamSlotM(LamSlot):
     Brm20_matrix: NDArray | None = None
     """Matrix to enforce a different magnet remanence induction at 20degC for each magnet layer (shape: [Nrad, Ntan, Zs])"""
 
+    def _magnets(self) -> list:
+        """Magnets of the lamination (the north one first)"""
+        names = ("magnet", "magnet_north", "magnet_south")
+        return [getattr(self, name) for name in names if hasattr(self, name)]
+
     # Inlined from Methods.Machine.LamSlotM.comp_angle_d_axis
     def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
@@ -57,17 +63,10 @@ class LamSlotM(LamSlot):
             angle between the X axis and the first d+ axis
         """
 
-        angle = np.pi / self.get_pole_pair_number() / 2
+        angle = np.pi / self.needed_pole_pair_number() / 2
 
         if self.has_magnet():
-            if hasattr(self, "magnet") and self.magnet.type_magnetization == 3:
-                angle = 0
-            elif (
-                hasattr(self, "magnet_north")
-                and hasattr(self, "magnet_south")
-                and self.magnet_north.type_magnetization == 3
-                and self.magnet_south.type_magnetization == 3
-            ):
+            if all(magnet.type_magnetization == 3 for magnet in self._magnets()):
                 angle = 0
 
         return angle
@@ -91,10 +90,10 @@ class LamSlotM(LamSlot):
             return (1, 1)  # Default case
 
         # Get number of layer from enforced property matrix
-        if self.mur_lin_matrix is None and self.Brm20_matrix is not None:
-            mat = self.Brm20_matrix
+        if self.mur_lin_matrix is None:
+            mat = needed(self.Brm20_matrix, "Brm20_matrix")
             mat_name = "Brm20_matrix"
-        elif self.mur_lin_matrix is not None and self.Brm20_matrix is None:
+        elif self.Brm20_matrix is None:
             mat = self.mur_lin_matrix
             mat_name = "mur_lin_matrix"
         else:
@@ -127,11 +126,11 @@ class LamSlotM(LamSlot):
             Number of magnets on the lamination
         """
 
-        p = self.get_pole_pair_number()
+        p = self.needed_pole_pair_number()
         return int(2 * p / sym)
 
     # Inlined from Methods.Machine.LamSlotM.plot
-    def plot(
+    def plot(  # ty: ignore[invalid-method-override]
         self,
         fig: Figure | None = None,
         ax: Axes | None = None,
@@ -226,10 +225,7 @@ class LamSlotM(LamSlot):
                 and MAG_LAB in label_dict["surf_type"]
                 and label_dict["S_id"] == 0
             ):
-                if hasattr(self, "magnet"):
-                    mag_type = self.magnet.type_magnetization
-                else:
-                    mag_type = self.magnet_north.type_magnetization
+                mag_type = self._magnets()[0].type_magnetization
                 if is_add_arrow and mag_type in [0, 1]:  # Radial or Parallel only
                     # Create arrow coordinates
                     Zs = self.needed_slot().Zs

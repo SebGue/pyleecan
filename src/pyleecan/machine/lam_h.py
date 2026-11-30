@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, cast
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -13,6 +13,7 @@ from pyleecan.utils.init_fig import init_fig
 from pyleecan.utils.plot import remove_legend
 
 if TYPE_CHECKING:
+    from pyleecan.slot.hole_mag import HoleMag
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
@@ -25,6 +26,12 @@ class LamH(Lamination):
     Attributes
     ----------
     """
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def _plot_arrow_mag(self, *args: Any, **kwargs: Any) -> None: ...
 
     # Inlined from Methods.Machine.LamH.comp_angle_d_axis
     def comp_angle_d_axis(self, *, machine: Machine) -> float:
@@ -45,7 +52,7 @@ class LamH(Lamination):
             angle between the X axis and the first d+ axis
         """
 
-        p = self.get_pole_pair_number()
+        p = self.needed_pole_pair_number()
         if self.has_magnet():
             return np.pi / p / 2
         else:
@@ -106,7 +113,7 @@ class LamH(Lamination):
         Mmag = 0
         for hole in self.get_hole_list():
             if hole.has_magnet():
-                Mmag += hole.Zh * hole.comp_mass_magnets(lam=self)
+                Mmag += hole.Zh * cast("HoleMag", hole).comp_mass_magnets(lam=self)
 
         M_dict["Mmag"] = Mmag
         M_dict["Mtot"] += Mmag
@@ -165,7 +172,7 @@ class LamH(Lamination):
         for hole in self.get_hole_list():
             Shole += hole.Zh * hole.comp_surface(lam=self)
             if hole.has_magnet():
-                Smag += hole.Zh * hole.comp_surface_magnets(lam=self)
+                Smag += hole.Zh * cast("HoleMag", hole).comp_surface_magnets(lam=self)
 
         Ryoke = self.get_Ryoke()
         Hyoke = self.comp_height_yoke()
@@ -209,7 +216,7 @@ class LamH(Lamination):
         for hole in self.get_hole_list():
             Vhole += hole.Zh * hole.comp_surface(lam=self) * Lt
             if hole.has_magnet():
-                Vmag += hole.Zh * hole.comp_volume_magnets(lam=self)
+                Vmag += hole.Zh * cast("HoleMag", hole).comp_volume_magnets(lam=self)
 
         V_dict["Vmag"] = Vmag
         V_dict["Vhole"] = Vhole
@@ -254,7 +261,7 @@ class LamH(Lamination):
 
         """
 
-        return self.get_pole_pair_number() * 2
+        return self.needed_pole_pair_number() * 2
 
     # Inlined from Methods.Machine.LamH.has_magnet
     def has_magnet(self) -> bool:
@@ -275,7 +282,7 @@ class LamH(Lamination):
         return any(has_mag)
 
     # Inlined from Methods.Machine.LamH.plot
-    def plot(
+    def plot(  # ty: ignore[invalid-method-override]
         self,
         fig: Figure | None = None,
         ax: Axes | None = None,
@@ -429,7 +436,8 @@ class LamH(Lamination):
         for hole in self.get_hole_list():
             mag_dict = hole.get_magnet_dict()
             for mag in mag_dict.values():
-                mag.Lmag = value
+                if mag is not None:
+                    mag.Lmag = value
 
     # Inlined from Methods.Machine.LamH.set_pole_pair_number
     def set_pole_pair_number(self, p: int) -> None:

@@ -68,6 +68,8 @@ class Hole(PyleecanModel):
 
         def build_geometry(self, *args: Any, **kwargs: Any) -> list[Surface]: ...
 
+        def check(self, *args: Any, **kwargs: Any) -> None: ...
+
     # Inlined from Methods.Slot.Hole.comp_height
     def comp_height(self, *, lam: Lamination) -> float:
         """Compute the height of the Hole (Rmax-Rmin)

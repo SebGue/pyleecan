@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from pyleecan.machine.machine import Machine
 from pyleecan._core.errors import (
     M1C_RingTooLarge,
     M1C_SquirrelCagePError,
@@ -43,7 +44,7 @@ class MachineSCIM(MachineDFIM):
             The Ring is larger than the stator internal radius
         """
         # Call Machine check, skip MachineDFIM check
-        self.__class__.__bases__[0].__bases__[0].check(self)
+        Machine.check(self)
 
         if not isinstance(self.rotor, LamSquirrelCage):
             raise M1C_WrongRotor("The Rotor of a MachineSCIM must be a LamSquirrelCage")

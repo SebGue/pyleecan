@@ -8,6 +8,7 @@ from matplotlib.patches import Circle as Circle_patches
 from matplotlib.patches import Patch
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import C12_WireDontFit, NotPlotableError
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.segment import Segment
@@ -68,6 +69,14 @@ class CondType12(Conductor):
     Kwoh: float | None = Field(default=0.5, ge=0)
     """winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)"""
 
+    def _Wins_wire(self) -> float:
+        """Thickness of the strand insulation (None: no insulation)"""
+        return 0 if self.Wins_wire is None else self.Wins_wire
+
+    def _Wins_cond(self) -> float:
+        """Conductor diameter"""
+        return needed(self.Wins_cond, "Wins_cond")
+
     # Inlined from Methods.Machine.CondType12.check
     def check(self) -> None:
         """Check that the Conductor object is correct
@@ -90,7 +99,7 @@ class CondType12(Conductor):
         """
 
         Swire = (
-            np.power((self.Wwire + 2 * self.Wins_wire) / 2.0, 2) * np.pi * self.Nwppc
+            np.power((self.Wwire + 2 * self._Wins_wire()) / 2.0, 2) * np.pi * self.Nwppc
         )
         Scond = self.comp_surface()
 
@@ -234,7 +243,7 @@ class CondType12(Conductor):
 
         if self.Wins_cond is None:
             if self.Nwppc == 1:
-                Wins_wire = self.Wins_wire if self.Wins_wire is not None else 0
+                Wins_wire = self._Wins_wire() if self._Wins_wire() is not None else 0
                 width = self.Wwire + 2 * Wins_wire
             else:
                 raise Exception("Conductor diameter not set")
@@ -322,7 +331,7 @@ class CondType12(Conductor):
 
         # Conductor insultation
         patches_list.append(
-            Circle_patches((0, 0), self.Wins_cond / 2, color=self.COND_INS_COLOR)
+            Circle_patches((0, 0), self._Wins_cond() / 2, color=self.COND_INS_COLOR)
         )
 
         # Computation of the center of the wire
@@ -330,13 +339,13 @@ class CondType12(Conductor):
         if self.Nwppc == 1:
             center_list.append((0, 0))
         elif self.Nwppc == 2:
-            center_list.append((0, self.Wwire / 2 + self.Wins_wire))
-            center_list.append((0, -self.Wwire / 2 - self.Wins_wire))
+            center_list.append((0, self.Wwire / 2 + self._Wins_wire()))
+            center_list.append((0, -self.Wwire / 2 - self._Wins_wire()))
         elif self.Nwppc == 3:
             # The 3 centers are on the edges of an Equilateral Triangle
             # (side length : a = Dwire + 2Wins_wire)
             # The Radius of the circumscribed cercle is : a *sqrt(3)/3
-            R = (self.Wwire + 2 * self.Wins_wire) * np.sqrt(3) / 3.0
+            R = (self.Wwire + 2 * self._Wins_wire()) * np.sqrt(3) / 3.0
             center_list.append((0, R))
             # We found the coordinate of the other center by complex rotation
             Z2 = R * 1j * np.exp(1j * 2 * np.pi / 3)
@@ -346,7 +355,7 @@ class CondType12(Conductor):
         elif self.Nwppc == 4:
             # The 4 centers are on the edges of a square
             # (side length : a =Dwire + 2Wins_wire)
-            a = self.Wwire / 2 + self.Wins_wire
+            a = self.Wwire / 2 + self._Wins_wire()
             center_list.append((a, a))
             center_list.append((a, -a))
             center_list.append((-a, a))
@@ -359,7 +368,7 @@ class CondType12(Conductor):
             # Wire insulation
             patches_list.append(
                 Circle_patches(
-                    center, self.Wwire / 2 + self.Wins_wire, color=self.INS_COLOR
+                    center, self.Wwire / 2 + self._Wins_wire(), color=self.INS_COLOR
                 )
             )
             # Wire conductor
@@ -376,7 +385,7 @@ class CondType12(Conductor):
         ax.axis("equal")
 
         # The conductor is centered
-        ax_lim = self.Wins_cond / 2 + self.Wins_cond / 10
+        ax_lim = self._Wins_cond() / 2 + self._Wins_cond() / 10
         ax.set_xlim(-ax_lim, ax_lim)
         ax.set_ylim(-ax_lim, ax_lim)
 
@@ -465,7 +474,7 @@ class CondType12(Conductor):
             fig, ax = self.plot(
                 is_show_fig=False, fig=fig, ax=ax
             )  # center slot on Ox axis
-            a = self.Wwire / 2 + self.Wins_wire
+            a = self.Wwire / 2 + self._Wins_wire()
 
             # Adding schematics
             if is_add_schematics:
@@ -478,13 +487,13 @@ class CondType12(Conductor):
                         color=ARROW_COLOR,
                         linewidth=ARROW_WIDTH,
                         label="Conductor diameter",
-                        offset_label=1j * self.Wins_wire / 2,
+                        offset_label=1j * self._Wins_wire() / 2,
                         is_arrow=True,
                         fontsize=SC_FONT_SIZE,
                     )
                     # Wins_wire
                     line = Segment(
-                        begin=1j * (self.Wwire / 2 + self.Wins_wire),
+                        begin=1j * (self.Wwire / 2 + self._Wins_wire()),
                         end=1j * self.Wwire / 2,
                     )
                     line.plot(
@@ -493,7 +502,7 @@ class CondType12(Conductor):
                         color=ARROW_COLOR,
                         linewidth=ARROW_WIDTH,
                         label="Insulator thickness",
-                        offset_label=self.Wins_wire / 2,
+                        offset_label=self._Wins_wire() / 2,
                         is_arrow=True,
                         fontsize=SC_FONT_SIZE,
                     )
@@ -509,14 +518,16 @@ class CondType12(Conductor):
                         color=ARROW_COLOR,
                         linewidth=ARROW_WIDTH,
                         label="Strand diameter",
-                        offset_label=1j * self.Wins_wire,
+                        offset_label=1j * self._Wins_wire(),
                         is_arrow=True,
                         fontsize=SC_FONT_SIZE,
                     )
                     # Wins_wire
                     line = Segment(
-                        begin=-self.Wwire / 2 - self.Wins_wire + 1j * self.Wins_wire,
-                        end=-self.Wwire / 2 - self.Wins_wire,
+                        begin=-self.Wwire / 2
+                        - self._Wins_wire()
+                        + 1j * self._Wins_wire(),
+                        end=-self.Wwire / 2 - self._Wins_wire(),
                     )
                     line.plot(
                         fig=fig,
@@ -524,13 +535,14 @@ class CondType12(Conductor):
                         color=ARROW_COLOR,
                         linewidth=ARROW_WIDTH,
                         label="Insulator thickness",
-                        offset_label=-8 * self.Wins_wire,
+                        offset_label=-8 * self._Wins_wire(),
                         is_arrow=True,
                         fontsize=SC_FONT_SIZE,
                     )
                     # Wins_cond
                     line = Segment(
-                        begin=-1j * self.Wins_cond / 2, end=1j * self.Wins_cond / 2
+                        begin=-1j * self._Wins_cond() / 2,
+                        end=1j * self._Wins_cond() / 2,
                     )
                     line.plot(
                         fig=fig,
@@ -538,7 +550,8 @@ class CondType12(Conductor):
                         color=ARROW_COLOR,
                         linewidth=ARROW_WIDTH,
                         label="Overall diameter",
-                        offset_label=-1j * self.Wins_cond * 0.25 + self.Wins_wire / 2,
+                        offset_label=-1j * self._Wins_cond() * 0.25
+                        + self._Wins_wire() / 2,
                         is_arrow=True,
                         fontsize=SC_FONT_SIZE,
                     )

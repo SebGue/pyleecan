@@ -51,6 +51,9 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **Layout**: class packages at the root (`pyleecan.slot`, `pyleecan.machine`...), functions of a
   package in `<package>/utils`, `interfaces` (FEMM, GMSH, PyVista), `gui`, `data`. Old and
   new paths: `tools/migration/name_map.csv`.
+- A method which can't do without an optional object or value says so (`LamSlot needs a slot`, `You
+  must set Lmag`: `ValueError`) in place of an `AttributeError` on None.
+- `LamSlotMag.build_geometry`: `is_magnet` is the last argument, as in the other laminations.
 - `Ndisc` is accepted by `comp_height` and `comp_surface` of every slot (not used by the analytical
   ones); `Slot.build_geometry_active(Nrad, Ntan, is_simplified, ...)` on every slot.
 - **Containers given as arguments**: `slot.comp_height()` -> `slot.comp_height(lam=lam)`
@@ -97,7 +100,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   a normal Python class, without generation.
 - **No parent link**: the inputs of a method are its arguments, seen and checked by the tools.
 - **Type hints**: 75 % of the parameters without the GUI (1 % in v1); checked with `ty`
-  by the CI, package by package (`_core`, `geometry`, `slot`; the others in progress).
+  by the CI, package by package (`_core`, `geometry`, `slot`, `machine`; the others in progress).
 - **Names**: packages and modules in snake_case, absolute imports, checked by `ruff` and
   tests; editors can navigate, complete and rename.
 - **Normal imports**: the generated classes of v1 imported each method in a `try`, and classes by
@@ -203,6 +206,12 @@ Machine, slots and windings:
   removed the magnets of the machine.
 - `Slot.plot`: color of the stator for a rotor; `Hole.plot(is_add_ref=True)`: `AttributeError`;
   `SlotM18_2.plot_schematics`: `H0` does not exist.
+- `Machine.check`: infinite recursion for most machines, error without shaft, bars of `CondType22`
+  refused; the checks of the laminations did not work in a class of the user.
+- `Bore.plot`: color of the stator for a rotor; `NotchEvenDist`: key without label, outer lamination
+  (`AttributeError`).
+- `Machine.plot_anim_rotor`: error with a lamination with holes.
+- `LamH.set_Lmag`: hole with a missing magnet; `CondType12` without insulation thickness.
 - `SlotW11.check`, `SlotW11_2.check`: a missing dimension was returned as a text, not read by the
   callers, in place of an error.
 - `HoleMLSRPM.comp_volume_magnet`, `comp_mass_magnet`: magnet without length or density.
@@ -270,7 +279,8 @@ GUI:
 
 ### Known issues
 
-- `Machine.check`: infinite recursion for most machines (also in v1); `MachineSIPMSM.check`.
+- `Machine.check` refuses 14 of the 37 machines of the library (it never ran in v1 for most of them):
+  machine or check to review. The GUI and the simulations do not call it.
 - `EEC_LSRPM.comp_parameters` is not finished (also in v1).
 - `XOutput.plot_pareto`, plots of `test_opti_varopti`, Bayesian optimization with the current
   `smt`.

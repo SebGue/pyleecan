@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.errors import LMC_SlotTooLong
 from pyleecan.machine.lam_slot import LamSlot
@@ -58,12 +59,12 @@ class LamSlotMagNS(LamSlotM):
     # Inlined from Methods.Machine.LamSlotMagNS.build_geometry
     def build_geometry(
         self,
-        is_magnet: bool = True,
         sym: int = 1,
         alpha: float = 0,
         delta: complex = 0,
         is_circular_radius: bool = False,
         machine: Machine | None = None,
+        is_magnet: bool = True,
     ) -> list:
         """Build the geometry of the LamSlotMag
 
@@ -283,22 +284,22 @@ class LamSlotMagNS(LamSlotM):
         """
 
         M_dict = LamSlot.comp_masses(self)
-        p = self.get_pole_pair_number()
+        p = self.needed_pole_pair_number()
 
         Mmag = 0
         if self.magnet_north is not None:
             Mmag += p * (
                 self.needed_slot().comp_surface_active(lam=self)
                 * self.magnet_north.Nseg
-                * self.magnet_north.Lmag
-                * self.magnet_north.mat_type.struct.rho
+                * needed(self.magnet_north.Lmag, "Lmag")
+                * needed(self.magnet_north.mat_type.struct.rho, "rho")
             )
         if self.magnet_south is not None:
             Mmag += p * (
                 self.slot_south.comp_surface_active(lam=self)
                 * self.magnet_south.Nseg
-                * self.magnet_south.Lmag
-                * self.magnet_south.mat_type.struct.rho
+                * needed(self.magnet_south.Lmag, "Lmag")
+                * needed(self.magnet_south.mat_type.struct.rho, "rho")
             )
         M_dict["Mmag"] = Mmag
         M_dict["Mtot"] += Mmag
@@ -341,7 +342,7 @@ class LamSlotMagNS(LamSlotM):
             True if an spatial anti-periodicity is possible after the periodicities
         """
 
-        p = self.get_pole_pair_number()
+        p = self.needed_pole_pair_number()
 
         nb_list = [p]
         # account for notches and bore
@@ -415,13 +416,12 @@ class LamSlotMagNS(LamSlotM):
         V_dict = LamSlot.comp_volumes(self)
         Vmag = 0
         if self.magnet_north is not None:
-            Vmag += (
-                self.needed_slot().comp_surface_active(lam=self)
-                * self.magnet_north.Lmag
+            Vmag += self.needed_slot().comp_surface_active(lam=self) * needed(
+                self.magnet_north.Lmag, "Lmag"
             )
         if self.magnet_south is not None:
-            Vmag += (
-                self.slot_south.comp_surface_active(lam=self) * self.magnet_south.Lmag
+            Vmag += self.slot_south.comp_surface_active(lam=self) * needed(
+                self.magnet_south.Lmag, "Lmag"
             )
 
         V_dict["Vmag"] = Vmag
@@ -445,9 +445,12 @@ class LamSlotMagNS(LamSlotM):
 
         if self.mur_lin_matrix is None and self.Brm20_matrix is None:
             if self.magnet_north != self.magnet_south:
-                return [self.magnet_north, self.magnet_south]
+                return [
+                    needed(self.magnet_north, "magnet_north"),
+                    needed(self.magnet_south, "magnet_south"),
+                ]
             else:
-                return [self.magnet_north]
+                return [needed(self.magnet_north, "magnet_north")]
         else:
             raise NotImplementedError(
                 "Error, Magnet matrix is not available yet for uneven North/South machines"
@@ -481,9 +484,9 @@ class LamSlotMagNS(LamSlotM):
             label_dict = decode_label(label)
 
         if label_dict["S_id"] % 2 == 0:
-            return self.magnet_north
+            return needed(self.magnet_north, "magnet_north")
         else:
-            return self.magnet_south
+            return needed(self.magnet_south, "magnet_south")
 
     # Inlined from Methods.Machine.LamSlotMagNS.get_slot_desc_list
     def get_slot_desc_list(self, sym: int = 1, is_bore: bool = True) -> list:
@@ -554,5 +557,5 @@ class LamSlotMagNS(LamSlotM):
             Value to set [m]
         """
 
-        self.magnet_north.Lmag = value
-        self.magnet_south.Lmag = value
+        needed(self.magnet_north, "magnet_north").Lmag = value
+        needed(self.magnet_south, "magnet_south").Lmag = value

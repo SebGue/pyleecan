@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.material.mat_economical import MatEconomical
 from pyleecan.material.mat_electrical import MatElectrical
@@ -62,3 +63,7 @@ class Material(PyleecanModel):
     """material description"""
     path: str = ""
     """Path to the material file"""
+
+    def needed_mag(self) -> MatMagnetics:
+        """Magnetic properties of the material, which must have some"""
+        return needed(self.mag, "the magnetic properties")

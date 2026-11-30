@@ -37,7 +37,7 @@ class BoreLSRPM(Bore):
     """Width of segement"""
 
     # Inlined from Methods.Machine.BoreLSRPM.comp_periodicity_spatial
-    def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
+    def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore
 
         Parameters

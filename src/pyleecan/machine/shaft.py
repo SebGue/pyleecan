@@ -6,6 +6,7 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
@@ -133,7 +134,10 @@ class Shaft(PyleecanModel):
             return 0
         else:
             return (
-                self.Lshaft * np.pi * ((self.Drsh / 2) ** 2) * self.mat_type.struct.rho
+                self.Lshaft
+                * np.pi
+                * ((self.Drsh / 2) ** 2)
+                * needed(self.mat_type.struct.rho, "rho")
             )
 
     # Inlined from Methods.Machine.Shaft.plot

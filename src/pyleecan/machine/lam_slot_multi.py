@@ -6,6 +6,7 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import LamSlotMultiAlphaError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray
@@ -45,6 +46,10 @@ class LamSlotMulti(Lamination):
     sym_dict_enforced: dict[str, Any] | None = None
     """Dictionary to enforce the lamination symmetry"""
 
+    def needed_alpha(self) -> np.ndarray:
+        """Angular position of the slots, which must be set"""
+        return needed(self.alpha, "alpha")
+
     # Inlined from Methods.Machine.LamSlotMulti.check
     def check(self) -> None:
         """Check that the Lamination object is correct
@@ -66,22 +71,22 @@ class LamSlotMulti(Lamination):
             slot.check(lam=self)
 
         #
-        if len(self.alpha.shape) > 1:
+        if len(self.needed_alpha().shape) > 1:
             raise LamSlotMultiAlphaError("Alpha should have be a vector (1D array)")
-        if len(self.alpha) != len(self.slot_list):
+        if len(self.needed_alpha()) != len(self.slot_list):
             raise LamSlotMultiAlphaError(
                 "Alpha should have the same length as slot_list"
             )
-        if self.alpha[0] < 0:
+        if self.needed_alpha()[0] < 0:
             raise LamSlotMultiAlphaError(
                 "Alpha should be an ordered array with values between 0 and 2*pi"
             )
-        for ii in range(len(self.alpha) - 1):
-            if self.alpha[ii] > self.alpha[ii + 1]:
+        for ii in range(len(self.needed_alpha()) - 1):
+            if self.needed_alpha()[ii] > self.needed_alpha()[ii + 1]:
                 raise LamSlotMultiAlphaError(
                     "Alpha should be an ordered array with values between 0 and 2*pi"
                 )
-        if self.alpha[-1] > 2 * np.pi:
+        if self.needed_alpha()[-1] > 2 * np.pi:
             raise LamSlotMultiAlphaError(
                 "Alpha should be an ordered array with values between 0 and 2*pi"
             )
@@ -162,7 +167,7 @@ class LamSlotMulti(Lamination):
         return S_dict
 
     # Inlined from Methods.Machine.LamSlotMulti.get_pole_pair_number
-    def get_pole_pair_number(self) -> int:
+    def get_pole_pair_number(self) -> int | None:
         """Return the number of pair of pole of the Lamination
 
         Parameters
@@ -211,10 +216,10 @@ class LamSlotMulti(Lamination):
                 lines = slot.build_geometry(lam=self)
                 # Apply rotation
                 for line in lines:
-                    line.rotate(self.alpha[ii])
+                    line.rotate(self.needed_alpha()[ii])
                 bore_dict = {}
-                bore_dict["begin_angle"] = self.alpha[ii] - op / 2
-                bore_dict["end_angle"] = self.alpha[ii] + op / 2
+                bore_dict["begin_angle"] = self.needed_alpha()[ii] - op / 2
+                bore_dict["end_angle"] = self.needed_alpha()[ii] + op / 2
                 bore_dict["obj"] = slot
                 bore_dict["lines"] = lines
                 bore_dict["label"] = "Slot"
@@ -268,7 +273,7 @@ class LamSlotMulti(Lamination):
             return any([slot.is_bore == False for slot in self.slot_list])
 
     # Inlined from Methods.Machine.LamSlotMulti.plot
-    def plot(
+    def plot(  # ty: ignore[invalid-method-override]
         self,
         fig: Figure | None = None,
         ax: Axes | None = None,

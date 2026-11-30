@@ -41,7 +41,8 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 - API: `model_dump`, `model_validate`, `model_copy`, `from_object`, `save`, `==`. Conversions
   of the values: `_core/field_values.py`; what only a file accepts: `_core/loading.py`; files:
   `_core/io` (`encoding.py`, `loader.py`, `saver.py`).
-- None only in the fields typed `X | None`; incomplete objects (loaded from a file, drafts
+- None only in the fields typed `X | None`; a method which needs the value:
+  `lam.needed_slot()`, `needed(value, name)` (`_core/check.py`); incomplete objects (loaded from a file, drafts
   of the GUI, converters) in `_core/incomplete.py`: `set_empty`, `incomplete_object`, no global switch.
 - A module loaded lazily or inside a function says why in a comment (circular import,
   heavy optional dependency).

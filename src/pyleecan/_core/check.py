@@ -1,3 +1,4 @@
+from typing import TypeVar
 from importlib import import_module
 
 from numpy import array, expand_dims, int32, int64
@@ -8,6 +9,8 @@ from pyleecan._core.errors import (
     CheckMinError,
     CheckTypeError,
 )
+
+_T = TypeVar("_T")
 
 
 def set_array(obj, prop, value):
@@ -397,3 +400,23 @@ def check_dimensions(values, axes):
                     + ") do not match"
                 )
         return values
+
+
+def needed(value: _T | None, name: str) -> _T:
+    """Value of an optional field, for a method which can't do without it
+
+    Parameters
+    ----------
+    value : any
+        Value of the field
+    name : str
+        Name of the field, for the error
+
+    Raises
+    ------
+    ValueError
+        The value is None
+    """
+    if value is None:
+        raise ValueError(f"You must set {name}")
+    return value

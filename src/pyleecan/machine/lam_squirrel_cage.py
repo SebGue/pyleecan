@@ -7,6 +7,8 @@ import numpy as np
 from matplotlib.patches import Patch, Rectangle, Wedge
 from pydantic import Field
 
+from pyleecan.machine.cond_type22 import CondType22
+from pyleecan._core.check import needed
 from pyleecan._core.errors import SCC_NotARotor, SCC_WrongCond
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.segment import Segment
@@ -128,7 +130,7 @@ class LamSquirrelCage(LamSlotWind):
         SCC_NotARotor
             A LamSquirrelCage Lamination can't be a stator
         SCC_WrongCond
-            A LamSquirrelCage's conductor must be a type 2_1
+            A LamSquirrelCage's conductor must be a type 2_1 or 2_2
         """
 
         LamSlotWind.check(self)
@@ -136,11 +138,13 @@ class LamSquirrelCage(LamSlotWind):
         if self.is_stator:
             raise SCC_NotARotor("A LamSquirrelCage Lamination can't be a stator")
 
-        if not isinstance(self.needed_winding().conductor, CondType21):
-            raise SCC_WrongCond("A LamSquirrelCage's conductor must be a type 2_1")
+        if not isinstance(self.needed_winding().conductor, (CondType21, CondType22)):
+            raise SCC_WrongCond(
+                "A LamSquirrelCage's conductor must be a type 2_1 or 2_2"
+            )
 
     # Inlined from Methods.Machine.LamSquirrelCage.comp_angle_d_axis
-    def comp_angle_d_axis(self, *, machine: Machine) -> float:
+    def comp_angle_d_axis(self, is_plot: bool = False, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
 
@@ -217,7 +221,7 @@ class LamSquirrelCage(LamSlotWind):
             Mwind = (
                 self.winding.needed_conductor().comp_surface_active()
                 * self.get_Zs()
-                * self.winding.needed_conductor().cond_mat.struct.rho
+                * needed(self.winding.needed_conductor().cond_mat.struct.rho, "rho")
                 * L_dict["Lwht"]
             )
         else:
@@ -307,7 +311,7 @@ class LamSquirrelCage(LamSlotWind):
         Sring = self.comp_surface_ring()
         lring = self.comp_length_ring()
         Zr = self.get_Zs()
-        P = self.get_pole_pair_number()
+        P = self.needed_pole_pair_number()
         # total ring resistance (not yet divided by Zr to take average resistance seen by one bar)
         Rring = rho * lring / Sring
 
@@ -375,7 +379,7 @@ class LamSquirrelCage(LamSlotWind):
         return ["Bar " + str(ii + 1) for ii in range(qs)]
 
     # Inlined from Methods.Machine.LamSquirrelCage.plot
-    def plot(
+    def plot(  # ty: ignore[invalid-method-override]
         self,
         fig: Figure | None = None,
         ax: Axes | None = None,

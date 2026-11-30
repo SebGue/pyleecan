@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.material.material import Material
@@ -40,6 +41,20 @@ class Conductor(PyleecanModel):
         # (not defined at runtime: no field, no method)
 
         def comp_surface_active(self, *args: Any, **kwargs: Any) -> float: ...
+
+        def comp_surface(self, *args: Any, **kwargs: Any) -> float: ...
+
+        def comp_surface_active(self, *args: Any, **kwargs: Any) -> float: ...
+
+        def comp_width_wire(self, *args: Any, **kwargs: Any) -> float: ...
+
+        def comp_height_wire(self, *args: Any, **kwargs: Any) -> float: ...
+
+        def is_round_wire(self, *args: Any, **kwargs: Any) -> bool: ...
+
+        def comp_nb_circumferential_wire(self, *args: Any, **kwargs: Any) -> int: ...
+
+        def comp_nb_radial_wire(self, *args: Any, **kwargs: Any) -> int: ...
 
     # Inlined from Methods.Machine.Conductor.check
     def check(self):
@@ -100,17 +115,17 @@ class Conductor(PyleecanModel):
 
         if b4 is None:
             # Compute slot average width
-            slot = lam.slot
-            b4 = slot.comp_width(lam=lam)
+            lam = needed(lam, "lam")
+            b4 = lam.needed_slot().comp_width(lam=lam)
 
         if h4 is None:
             # Compute slot height
-            slot = lam.slot
-            h4 = slot.comp_height(lam=lam)
+            lam = needed(lam, "lam")
+            h4 = lam.needed_slot().comp_height(lam=lam)
 
         if zt is None:
             # Get number of turns in series per coil
-            zt = winding.Ntcoil
+            zt = needed(winding, "winding").Ntcoil
 
         # conductor width
         bc = self.comp_width_wire(winding=winding, lam=lam)
@@ -192,12 +207,12 @@ class Conductor(PyleecanModel):
 
         if b is None:
             # Compute slot average width
-            slot = lam.slot
-            b = slot.comp_width(lam=lam)
+            lam = needed(lam, "lam")
+            b = lam.needed_slot().comp_width(lam=lam)
 
         if zt is None:
             # Get number of turns in series per coil
-            zt = winding.Ntcoil
+            zt = needed(winding, "winding").Ntcoil
 
         # check if wires are round or rectangular
         is_round_wire = self.is_round_wire()
@@ -272,7 +287,7 @@ class Conductor(PyleecanModel):
             temperature effect coeff for resistance at T_op
         """
 
-        alphasw = self.cond_mat.elec.alpha
+        alphasw = needed(self.cond_mat.elec.alpha, "alpha")
         Tfact = 1 + alphasw * (T_op - T_ref)
 
         return Tfact
@@ -280,7 +295,9 @@ class Conductor(PyleecanModel):
     # Inlined from Methods.Machine.Conductor.comp_cond_function
     @staticmethod
     def comp_cond_function(
-        alpha_cond: float, W0: float, alpha_rad: np.ndarray
+        alpha_cond: float | np.ndarray,
+        W0: float | np.ndarray,
+        alpha_rad: np.ndarray,
     ) -> np.ndarray:
         """Single conductor winding function for magnetomotive force calculation
 

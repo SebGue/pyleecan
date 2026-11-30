@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
 from pydantic import Field
@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from matplotlib.figure import Figure
 
     from pyleecan.geometry.surface import Surface
+    from pyleecan.geometry.line import Line
     from pyleecan.machine.lamination import Lamination
 
 
@@ -40,6 +41,16 @@ class Bore(PyleecanModel):
     """how to merge slot/notch into the bore radius (0: connect the dot, 1: intersection, 2: translate)"""
     alpha: float = Field(default=0, json_schema_extra={"unit": "rad"})
     """Angular offset for the bore shape"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def get_bore_line(self, *args: Any, **kwargs: Any) -> list[Line]: ...
+
+        def comp_periodicity_spatial(
+            self, *args: Any, **kwargs: Any
+        ) -> tuple[int, bool]: ...
 
     # Inlined from Methods.Machine.Bore.comp_Rmax
     def comp_Rmax(self, *, lam: Lamination) -> float:
@@ -152,7 +163,12 @@ class Bore(PyleecanModel):
 
     # Inlined from Methods.Machine.Bore.merge_slot
     def merge_slot(
-        self, radius_desc_list: list, prop_dict: dict, sym: int, *, lam: Lamination
+        self,
+        radius_desc_list: list,
+        prop_dict: dict | None,
+        sym: int,
+        *,
+        lam: Lamination,
     ) -> list:
         """Merge the Bore shape with notches/slot on the bore/yoke
 
@@ -189,7 +205,12 @@ class Bore(PyleecanModel):
 
     # Inlined from Methods.Machine.Bore.merge_slot_connect
     def merge_slot_connect(
-        self, radius_desc_list: list, prop_dict: dict, sym: int, *, lam: Lamination
+        self,
+        radius_desc_list: list,
+        prop_dict: dict | None,
+        sym: int,
+        *,
+        lam: Lamination,
     ) -> list:
         """Merge the Bore shape with notches/slot on the bore/yoke
         Connect method: Add lines between radius and notch/slot
@@ -291,7 +312,12 @@ class Bore(PyleecanModel):
 
     # Inlined from Methods.Machine.Bore.merge_slot_intersect
     def merge_slot_intersect(
-        self, radius_desc_list: list, prop_dict: dict, sym: int, *, lam: Lamination
+        self,
+        radius_desc_list: list,
+        prop_dict: dict | None,
+        sym: int,
+        *,
+        lam: Lamination,
     ) -> list:
         """Merge the Bore shape with notches/slot on the bore/yoke
         Intersect method: cut lines of notch/slot to make the radius end match notch/slot begin
@@ -450,7 +476,7 @@ class Bore(PyleecanModel):
 
     # Inlined from Methods.Machine.Bore.merge_slot_translate
     def merge_slot_translate(
-        self, radius_desc_list: list, prop_dict: dict, sym: int
+        self, radius_desc_list: list, prop_dict: dict | None, sym: int
     ) -> list:
         """Merge the Bore shape with notches/slot on the bore/yoke
         Translate method: Translate lines of notch/slot to match the radius of the shape
@@ -505,10 +531,10 @@ class Bore(PyleecanModel):
         ax.set_title("Bore")
 
         # Add the Bore to the fig
-        if self.get_is_stator:
+        if lam.is_stator:
             patches = surf.get_patches(color=self.STATOR_COLOR)
         else:
-            patches = surf.get_patch(color=self.ROTOR_COLOR)
+            patches = surf.get_patches(color=self.ROTOR_COLOR)
         for patch in patches:
             ax.add_patch(patch)
 

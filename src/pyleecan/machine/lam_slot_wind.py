@@ -9,6 +9,7 @@ from matplotlib.patches import FancyArrowPatch, Patch
 from matplotlib.pyplot import plot, subplots
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import LWC_SlotTooLong
 from pyleecan._vendor.swat_em import datamodel
 from pyleecan.definitions import config_dict
@@ -249,7 +250,9 @@ class LamSlotWind(LamSlot):
 
         Lamination.check(self)
 
-        self.needed_winding().needed_conductor().check()
+        conductor = self.needed_winding().conductor
+        if conductor is not None:
+            conductor.check()
         self.needed_slot().check(lam=self)
 
         if self.comp_height_yoke() < 0:
@@ -287,7 +290,7 @@ class LamSlotWind(LamSlot):
         ):
             return 0
 
-        p = self.get_pole_pair_number()
+        p = self.needed_pole_pair_number()
 
         MMF, _ = self.comp_mmf_unit(Nt=100, Na=400 * p, machine=machine)
 
@@ -455,7 +458,7 @@ class LamSlotWind(LamSlot):
             L_dict = self.comp_lengths_winding()
             Mwind = (
                 self.winding.needed_conductor().comp_surface_active()
-                * self.winding.needed_conductor().cond_mat.struct.rho
+                * needed(self.winding.needed_conductor().cond_mat.struct.rho, "rho")
                 * L_dict["Lwtot"]
             )
         else:
@@ -465,7 +468,7 @@ class LamSlotWind(LamSlot):
         else:
             Lf = self.comp_length()  # Include radial ventilation ducts
             M_dict["Mwedge"] = (
-                self.slot.wedge_mat.struct.rho
+                needed(self.slot.wedge_mat.struct.rho, "rho")
                 * Lf
                 * self.get_Zs()
                 * self.slot.comp_surface_wedges(lam=self)
@@ -505,7 +508,7 @@ class LamSlotWind(LamSlot):
         mmf_dir : int
             -1 or +1
         """
-        p = self.get_pole_pair_number()
+        p = self.needed_pole_pair_number()
 
         # Compute unit mmf
         # 20 points per pole over time and space is enough to capture rotating direction of fundamental mmf
@@ -664,7 +667,7 @@ class LamSlotWind(LamSlot):
                 values=np.array([felec]),
                 unit="Hz",
                 name="freqs",
-                normalizations=axes_dict["time"].normalizations.copy(),
+                normalizations=dict(axes_dict["time"].normalizations or {}),
             )
             Is = DataFreq(
                 name="Stator current",
@@ -779,6 +782,7 @@ class LamSlotWind(LamSlot):
             per_a = int(np.gcd(per_a, per_a_w))
             is_antiper_a = is_antiper_a and is_antiper_a_w
 
+        per_a = needed(per_a, "the slots or the poles")
         per_a, is_antiper_a = self.comp_periodicity_duct_spatial(per_a, is_antiper_a)
 
         return int(per_a), bool(is_antiper_a)
@@ -1023,7 +1027,7 @@ class LamSlotWind(LamSlot):
             return None
 
     # Inlined from Methods.Machine.LamSlotWind.plot
-    def plot(
+    def plot(  # ty: ignore[invalid-method-override]
         self,
         fig: Figure | None = None,
         ax: Axes | None = None,
@@ -1128,7 +1132,7 @@ class LamSlotWind(LamSlot):
                         # generate winding from inputs
                         wdg.genwdg(
                             Q=self.get_Zs(),
-                            P=2 * self.get_pole_pair_number(),
+                            P=2 * self.needed_pole_pair_number(),
                             m=qs,
                             layers=self.winding.Nlayer,
                             turns=self.winding.Ntcoil,
@@ -1488,7 +1492,7 @@ class LamSlotWind(LamSlot):
 
         # Compute the winding function and mmf
         qs = self.needed_winding().qs
-        p = self.get_pole_pair_number()
+        p = self.needed_pole_pair_number()
         MMF_U, WF = self.comp_mmf_unit(Nt=1, Na=400 * p, machine=machine)
 
         color_list = config_dict["PLOT"]["COLOR_DICT"]["COLOR_LIST"][:qs]

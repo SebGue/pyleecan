@@ -7,6 +7,7 @@ import numpy as np
 from matplotlib.patches import FancyArrowPatch, Patch, Rectangle
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import WindingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
@@ -201,7 +202,7 @@ class Winding(PyleecanModel):
             if lam is None:
                 raise WindingError("The Winding object must be in a Lamination object.")
 
-            p = lam.get_pole_pair_number()
+            p = lam.needed_pole_pair_number()
 
         assert Zs > 0, "Zs must be >0"
         assert Zs % 1 == 0, "Zs must be an integer"
@@ -337,6 +338,7 @@ class Winding(PyleecanModel):
         if self.end_winding is None:
             return self.Lewout
         else:
+            lam = needed(lam, "lam")
             return self.Lewout + self.end_winding.comp_length(winding=self, lam=lam)
 
     # Inlined from Methods.Machine.Winding.comp_Ncps
@@ -890,7 +892,7 @@ class Winding(PyleecanModel):
 
         # Step 1 : Generate a datamodel for the winding
         Zs = lam.get_Zs()
-        p = lam.get_pole_pair_number()
+        p = lam.needed_pole_pair_number()
 
         # Generating the winding from inputs and recovering its attributes
         wdg = datamodel()
@@ -915,7 +917,9 @@ class Winding(PyleecanModel):
         bz = 0.5  # tooth width
         hz = 0.5  # slot height
         h1 = 0.6  # height of the coil side
-        h2 = 0.5 + self.coil_pitch / 6  # height of the winding overhang
+        h2 = (
+            0.5 + needed(self.coil_pitch, "coil_pitch") / 6
+        )  # height of the winding overhang
         db1 = (
             0 if self.Nlayer == 1 or not is_tangential_layer else 0.1
         )  # distance between coil side and slot center
@@ -1245,7 +1249,7 @@ class Winding(PyleecanModel):
         """
         Zs = lam.get_Zs()
 
-        p = lam.get_pole_pair_number()
+        p = lam.needed_pole_pair_number()
 
         # generate a datamodel for the winding
         wdg = datamodel()
@@ -1533,7 +1537,7 @@ class Winding(PyleecanModel):
         Zs: int,
         wind_mat: np.ndarray | None = None,
         lam: Lamination | None = None,
-    ) -> int:
+    ) -> int | None:
         """Return the id of the corresponding phase for the zone (Nrad,Ntan,Zs)
 
         Parameters

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import numpy as np
 from pydantic import Field
@@ -12,6 +12,7 @@ from pyleecan.utils.init_fig import init_fig
 from pyleecan.utils.labels import update_RTS_index
 
 if TYPE_CHECKING:
+    from pyleecan.slot.hole_mag import HoleMag
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
@@ -167,7 +168,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         for hole in self.hole:
             Shole += hole.Zh * hole.comp_surface(lam=self)
             if hole.has_magnet():
-                Smag += hole.Zh * hole.comp_surface_magnets(lam=self)
+                Smag += hole.Zh * cast("HoleMag", hole).comp_surface_magnets(lam=self)
 
         Ryoke = self.get_Ryoke()
         Hyoke = self.comp_height_yoke()

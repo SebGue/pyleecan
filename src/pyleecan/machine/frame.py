@@ -6,6 +6,7 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
@@ -56,7 +57,12 @@ class Frame(PyleecanModel):
 
     # Inlined from Methods.Machine.Frame.build_geometry
     def build_geometry(
-        self, sym: int = 1, alpha: float = 0, delta: complex = 0, *, machine: Machine
+        self,
+        sym: int = 1,
+        alpha: float = 0,
+        delta: complex = 0,
+        *,
+        machine: Machine | None,
     ) -> list:
         """Build the geometry of the Frame
 
@@ -168,7 +174,7 @@ class Frame(PyleecanModel):
         if Vfra == 0:
             return 0
         else:
-            return Vfra * self.mat_type.struct.rho
+            return Vfra * needed(self.mat_type.struct.rho, "rho")
 
     # Inlined from Methods.Machine.Frame.comp_surface
     def comp_surface(self, *, machine: Machine) -> float:
@@ -236,7 +242,7 @@ class Frame(PyleecanModel):
         """
 
         if self.comp_height_eq() > 0:
-            return self.Lfra
+            return needed(self.Lfra, "Lfra")
         else:
             return 0
 

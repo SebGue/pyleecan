@@ -51,7 +51,7 @@ class BoreFlower(Bore):
     """Radius of the flower arc"""
 
     # Inlined from Methods.Machine.BoreFlower.comp_periodicity_spatial
-    def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
+    def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore
 
         Parameters

@@ -7,6 +7,7 @@ import numpy as np
 from pydantic import Field
 from scipy.optimize import fmin
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import ParentMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.definitions import config_dict
@@ -69,7 +70,7 @@ class BoreSinePole(Bore):
     """Width of the pole"""
 
     # Inlined from Methods.Machine.BoreSinePole.comp_periodicity_spatial
-    def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
+    def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore
 
         Parameters
@@ -130,12 +131,13 @@ class BoreSinePole(Bore):
 
         Zedge = self.get_pole_shape(-phi_max, lam=lam)
         xedge = (Zedge * np.exp(1j * alpha1)).real
-        Rq = Rbo + self.delta_d - self.delta_q
+        delta_q = needed(self.delta_q, "delta_q")
+        Rq = Rbo + self.delta_d - delta_q
 
         # Create the first pole bore line
         Z = [self.get_pole_shape(p, lam=lam) for p in phi]
 
-        if self.delta_q is not None and Rq < xedge:
+        if Rq < xedge:
             line = Segment(
                 begin=Zedge * np.exp(1j * alpha1),
                 end=1j * Zedge.imag * np.exp(1j * alpha1),
@@ -342,7 +344,8 @@ class BoreSinePole(Bore):
             # Adding schematics
             if is_add_schematics:
                 # delta_q
-                p1 = Rbo + self.delta_d - self.delta_q
+                delta_q = needed(self.delta_q, "delta_q")
+                p1 = Rbo + self.delta_d - delta_q
                 p2 = Rbo + self.delta_d
                 line = Segment(
                     begin=p1 * np.exp(2j * alpha), end=p2 * np.exp(2j * alpha)
@@ -353,7 +356,7 @@ class BoreSinePole(Bore):
                     color=ARROW_COLOR,
                     linewidth=ARROW_WIDTH,
                     label="delta_q",
-                    offset_label=self.delta_q / 2,
+                    offset_label=delta_q / 2,
                     is_arrow=True,
                     fontsize=SC_FONT_SIZE,
                 )

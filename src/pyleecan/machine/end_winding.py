@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 
 if TYPE_CHECKING:
@@ -43,7 +44,7 @@ class EndWinding(PyleecanModel):
             end winding inductance [H]
         """
 
-        return self.Lew_enforced
+        return needed(self.Lew_enforced, "Lew_enforced")
 
     # Inlined from Methods.Machine.EndWinding.comp_length
     def comp_length(self, *, winding: Winding, lam: Lamination) -> float:

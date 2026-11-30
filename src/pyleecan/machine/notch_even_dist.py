@@ -78,7 +78,7 @@ class NotchEvenDist(Notch):
 
         # Get the original surface
         if lam_label is None:
-            lam_label = self.get_label(lam=lam)
+            lam_label = lam.get_label()
         Nsurf = self.notch_shape.get_surface_active(lam=lam, lam_label=lam_label)
         Nsurf.label = lam_label + "_" + KEY_LAB + "_R" + str(index) + "-T0-S0"
         Nsurf.rotate(angle=self.alpha)
@@ -109,7 +109,7 @@ class NotchEvenDist(Notch):
         return surf_list
 
     # Inlined from Methods.Machine.NotchEvenDist.comp_periodicity_spatial
-    def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
+    def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the notch
 
         Parameters
@@ -182,7 +182,7 @@ class NotchEvenDist(Notch):
         Rright = [Z.real for Z in Z_list if Z.real > 0]
         if len(Rright) == 0:
             return None
-        elif self.is_outwards(lam=lam):  # Outer lamination
+        elif self.notch_shape.is_outwards(lam=lam):  # Outer lamination
             return min(Rright)
         else:
             return max(Rright)
