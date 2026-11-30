@@ -8,7 +8,7 @@ from tests._test_paths import save_path
 from pyleecan.elmer.elmer_results import ElmerResults
 
 
-@pytest.mark.StructElmer
+@pytest.mark.elmer
 class Test_ElmerResults(object):
     def test_ElmerResults(self):
         """Test that load_data method is working"""

@@ -35,8 +35,6 @@ class TestSSkew(object):
         """Exit the app after the test"""
         cls.app.quit()
 
-    @pytest.mark.SkewR
-    @pytest.mark.IPMSM
     def test_init(self):
         """Check that the Widget init is correct"""
         assert self.widget.machine.rotor.skew is None
@@ -86,8 +84,6 @@ class TestSSkew(object):
             == 3.75
         )
 
-    @pytest.mark.SkewR
-    @pytest.mark.IPMSM
     def test_set_continuous(self):
         """Check that you can set a continuous skew"""
         self.widget.g_activate.setChecked(True)
@@ -131,8 +127,6 @@ class TestSSkew(object):
             == 3.75
         )
 
-    @pytest.mark.SkewR
-    @pytest.mark.IPMSM
     def test_set_user_defined(self):
         """Check that you can set a continuous skew"""
         self.widget.g_activate.setChecked(True)  # Activate skew
@@ -173,8 +167,6 @@ class TestSSkew(object):
             4 * pi / 180,
         ]
 
-    @pytest.mark.SkewR
-    @pytest.mark.IPMSM
     def test_init_skew(self):
         """Check that the GUI can be initialize with a skew"""
         self.machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))

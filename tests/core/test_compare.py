@@ -16,10 +16,7 @@ from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
-@pytest.mark.MagFEMM
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.femm
 def test_compare():
     """Test the compare method"""
     # Create reference object

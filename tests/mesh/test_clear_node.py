@@ -10,7 +10,6 @@ from pyleecan.mesh.node_mat import NodeMat
 DELTA = 1e-10
 
 
-@pytest.mark.MeshSol
 def test_MeshMat():
     """Test for 1 group"""
 

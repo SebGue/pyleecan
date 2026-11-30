@@ -20,12 +20,8 @@ from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
 is_show_fig = False
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.EEC_PMSM
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_EEC_PMSM(nb_worker=int(0.5 * cpu_count())):
     """Validation of the PMSM Electrical Equivalent Circuit by comparing torque with MagFEMM"""
 
@@ -70,12 +66,9 @@ def test_EEC_PMSM(nb_worker=int(0.5 * cpu_count())):
     return out
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.EEC_PMSM
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_EEC_PMSM_sync_rel(nb_worker=int(0.5 * cpu_count())):
     """Validation of the PMSM Electrical Equivalent Circuit with the Prius machine
     Compute Torque from EEC results and compare with Yang et al, 2013

@@ -25,12 +25,9 @@ from pyleecan.scidatatool.utils.plot.plot_3d import plot_3D
 is_show_fig = True
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.EEC_PMSM
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 @pytest.mark.skip(reason="Work in progress")
 def test_efficiency_map():
     """Validation of the efficiency map of the Toyota Prius motor, based on the one presented in

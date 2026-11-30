@@ -55,7 +55,6 @@ class TestDAVDuct(object):
         self.widget.is_test = True
         self.widget.tab_vent.widget(0).is_test = True
 
-    @pytest.mark.Vent
     def test_init_all_type(self):
         """Check that you can combine several kind of ventilations"""
         test_obj = Lamination(Rint=0.1, Rext=1, is_stator=True, is_internal=True)

@@ -97,10 +97,7 @@ def test_save_load_machine():
     assert result.frame == None
 
 
-@pytest.mark.IPMSM
-@pytest.mark.MagFEMM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.femm
 def test_save_load_folder_path():
     """Save with a folder path"""
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
@@ -285,11 +282,7 @@ def test_load_error_wrong_class():
         load(load_file_2)
 
 
-@pytest.mark.MagFEMM
-@pytest.mark.FEMM
-@pytest.mark.IPMSM
-@pytest.mark.SingleOP
-@pytest.mark.periodicity
+@pytest.mark.femm
 def test_save_load_simu():
     """Save the results of a simulation"""
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))

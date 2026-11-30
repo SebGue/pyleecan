@@ -19,7 +19,6 @@ from pyleecan._core.io.load import load
 from tests._test_paths import save_validation_path as save_path
 from pyleecan.definitions import DATA_DIR
 
-@pytest.mark.VarParam
 def test_VarParamSweep_fct_save_load():
     """Test to check keeper, setter and getter functions defined as path containing
     global variable <PARAM_DIR>"""

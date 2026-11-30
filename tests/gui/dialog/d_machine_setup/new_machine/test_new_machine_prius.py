@@ -67,7 +67,6 @@ class TestNewMachinePrius(object):
             material_dict=material_dict, machine_path=join(DATA_DIR, "machine")
         )
 
-    @pytest.mark.IPMSM
     def test_Toyota_Prius(self):
         """Create a new machine"""
         # Load data for readibility

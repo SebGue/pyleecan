@@ -28,8 +28,8 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 | 4. Switch to the final layout | done |
 | 5. Legacy compatibility layer removed | done |
 | 6. Carried over from Phase 1 (type hints, GUI validation) | to do |
-| 7. Tests and configuration | to do |
-| 8. Data, packaging, executables | in progress (user files and file format done) |
+| 7. Tests and configuration | in progress (skipped tests, warnings left) |
+| 8. Data, packaging, executables | done, except the executables |
 | 9. Documentation, migration tool, release | to do |
 
 ### Step 0: pydantic backend accepted — done
@@ -149,31 +149,26 @@ collection errors in `Functions` (fixed since); 136 failures of the older genera
 no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 3.13 and installed an external SciDataTool (replaced since).
 
-- [ ] Coverage measured first (`pytest-cov`), per package: what is tested,
-      what is not, what is tested several times.
-- [ ] Tests organized as the package (`tests/slot/`, `tests/machine/`, ...),
-      with separate `gui`, `validation` and `tutorials` folders; the legacy
-      split Classes / Methods / Functions / Plot dropped; generator tests
-      removed with the generator.
-- [ ] Generated class tests (2865) replaced by a few parametrized contract
-      tests where they check the same thing.
-- [ ] Markers reduced to what is used to select tests: cost (`slow`,
-      `very_slow`), external tool (`femm`, `gmsh`, `elmer`, `gui`), domain if
-      needed; `--strict-markers`; a test needing a missing tool is skipped
-      automatically.
-- [ ] Every `skip`, `failed` and `xfail` mark: fixed, deleted, or kept with its
-      reason. Warnings as errors where possible.
-- [ ] Isolation: `tmp_path` instead of `Results`, machines from shared fixtures
-      (not modified by a test), no figure or window left open; memory of a
-      full run (stopped at 2 GB, backlog).
-- [ ] `pyproject.toml` as the single configuration file: pytest, coverage,
-      ruff, `ty` and tox (`[tool.tox]`, done); `pytest.ini` and `.pylintrc`
-      deleted.
+- [x] Coverage measured first (`pytest-cov`, 2026-11-30): 74 % with the fast tests (per
+      package in the backlog).
+- [x] Tests organized as the package (`tests/slot/`, `tests/machine/`, ...), with separate `gui`,
+      `validation`, `plot`, `repository` and `tutorials` folders (at the switch).
+- [x] Generated class tests (2250) replaced by one contract of every class
+      (`tests/core/test_every_class.py`, 2026-11-30).
+- [x] Markers reduced to what selects tests: `slow`, `very_slow`, `femm`, `gmsh`, `elmer`, `gui`
+      (45 before); `--strict-markers`; a test whose tool is missing is skipped.
+- [ ] Skipped tests (39): each one has a reason; to fix or delete (backlog).
+- [x] Isolation: folder of the user, results and configuration in `tests/Results`, no window,
+      same random values in every run (2026-11-30).
+- [ ] `tmp_path` instead of `tests/Results`, machines from shared fixtures; warnings as errors;
+      memory of a full run.
+- [x] `pyproject.toml` as the single configuration file: pytest, coverage, ruff, `ty` and tox;
+      `ruff check` passes (syntax, undefined names, module names, imports).
 - [x] **Python 3.11 to 3.14** (2026-11-29): code, dependencies and tox; same
       results on the four versions (details in the backlog).
-- [ ] CI: lint, types and fast tests on each push; long tests (FEMM, GUI) on
-      demand or nightly.
-- [ ] The tests are moved once: the rename-only commits of the switch first
+- [x] CI (`.github/workflows/tests.yml`, 2026-11-30): lint and fast tests on each push, Windows
+      and Ubuntu, Python 3.11 and 3.14. [ ] First runs checked; long tests (FEMM) on demand.
+- [x] The tests are moved once: the rename-only commits of the switch first
       (Step 4), then the refactoring.
 
 ### Step 8: data, packaging, executables
@@ -186,8 +181,9 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
       more than 1000 values in base64; `Loader` and `Saver` in `_core/io`; folder mode kept;
       v1 `.json` and `.json.gz` files load; `.h5` converted by `pyleecan-migrate files`,
       `.pkl` dropped (`h5py` and `cloudpickle` are no dependencies any more).
-- [ ] Packaging: content of the wheel and sdist set in `pyproject.toml`,
-      `MANIFEST.in` deleted.
+- [x] Packaging (2026-11-30, backlog): content of the wheel set in `pyproject.toml` and tested
+      (44 -> 10 MB), dependencies and extras (`gmsh`, `optimization`, `omp`, `all`), installed
+      in a clean environment; default results in the folder of the user.
 - [ ] Executables for Windows, Ubuntu and macOS: to discuss.
 
 ### Step 9: documentation, migration tool, release

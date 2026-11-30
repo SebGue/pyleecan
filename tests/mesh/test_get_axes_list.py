@@ -12,7 +12,6 @@ from pyleecan.mesh.solution_vector import SolutionVector
 from pyleecan.scidatatool.vector_field import VectorField
 
 
-@pytest.mark.MeshSol
 class Test_get_axes_list(TestCase):
     """Tests for get_axis_list method from Solution classes"""
 

@@ -33,11 +33,8 @@ from pyleecan.definitions import DATA_DIR
 import pytest
 
 
-@pytest.mark.MagFEMM
-@pytest.mark.long_5s
-@pytest.mark.IPMSM
-@pytest.mark.VarParam
-@pytest.mark.periodicity
+@pytest.mark.femm
+@pytest.mark.slow
 def test_slot_scale():
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     ref_simu = Simu1(name="test_slot_scale", machine=Toyota_Prius)

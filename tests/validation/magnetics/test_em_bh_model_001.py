@@ -23,11 +23,8 @@ from pyleecan.definitions import DATA_DIR
 import matplotlib.pyplot as plt
 
 
-@pytest.mark.long_5s
-@pytest.mark.IPMSM
-@pytest.mark.FEMM
-@pytest.mark.MagFEMM
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_EM_BH_Model_001_Toyota_Prius():
     """Validation of the TOYOTA Prius 2004 interior magnet (V shape) with distributed winding
     50 kW peak, 400 Nm peak at 1500 rpm from publication

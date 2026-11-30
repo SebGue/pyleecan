@@ -5,7 +5,6 @@ from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
-@pytest.mark.IPMSM
 def test_material_dict():
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     mat_dict = Toyota_Prius.get_material_dict()
@@ -28,7 +27,6 @@ def test_material_dict():
     assert mat_dict == exp_dict
 
 
-@pytest.mark.IPMSM
 def test_material_dict_unique():
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     mat_dict = Toyota_Prius.get_material_dict(is_unique=True)

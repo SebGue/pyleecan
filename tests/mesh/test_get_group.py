@@ -11,7 +11,6 @@ from pyleecan.mesh.solution_mat import SolutionMat
 DELTA = 1e-10
 
 
-@pytest.mark.MeshSol
 def test_MeshMat_1group():
     """unittest for 1 group"""
 

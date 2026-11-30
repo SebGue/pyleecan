@@ -20,11 +20,9 @@ from tests._test_paths import save_validation_path as save_path
 is_show_fig = False
 
 
-@pytest.mark.SIPMSM
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.SliceModel
-@pytest.mark.MagFEMM
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_FEMM_skew():
     """Validate skew effect on cogging torque inspired from SPMSM 12s/4p from W. Fei and Z. Q. Zhu,
     'Comparison of Cogging Torque Reduction in Permanent Magnet Brushless Machines by Conventional

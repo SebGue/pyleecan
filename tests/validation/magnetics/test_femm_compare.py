@@ -19,11 +19,8 @@ from pyleecan.definitions import DATA_DIR
 from tests._test_paths import TEST_DATA_DIR
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_compare_IPMSM_xxx():
     """Test compute the Flux in FEMM of machine IPMSM_xxx, with and without symmetry"""
     IPMSM_xxx = load(join(DATA_DIR, "machine", "IPMSM_xxx.json"))
@@ -81,11 +78,8 @@ def test_FEMM_compare_IPMSM_xxx():
     )
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_compare_IPMSM_xxx_lam_sym():
     """Test compute the Flux in FEMM of machine IPMSM_xxx, with is_fast_draw at True (with lamination symetry) or False (without)"""
     IPMSM_xxx = load(join(DATA_DIR, "machine", "IPMSM_xxx.json"))
@@ -149,11 +143,8 @@ def test_FEMM_compare_IPMSM_xxx_lam_sym():
     )
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_compare_Prius():
     """Validation of the TOYOTA Prius 2004 interior magnet (V shape) with distributed winding
     50 kW peak, 400 Nm peak at 1500 rpm from publication
@@ -216,11 +207,8 @@ def test_FEMM_compare_Prius():
     )
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.SCIM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_compare_SCIM():
     """Validation of the FEMM model of a polar SCIM machine
     Only one time step
@@ -313,11 +301,8 @@ def test_FEMM_compare_SCIM():
     )
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.SIPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_compare_SIPMSM():
     """Validation of a polar SIPMSM with inset magnet
     Armature load (magnet field canceled by is_mmfr=False)
@@ -399,11 +384,8 @@ def test_FEMM_compare_SIPMSM():
     )
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.SPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_SPMSM_load():
     """Validation of a polar SPMSM with surface magnet
     Linear lamination material
@@ -498,11 +480,8 @@ def test_SPMSM_load():
     )
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.SPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_SPMSM_noload():
     """Validation of External Rotor SPMSM
     Open circuit (Null Stator currents)

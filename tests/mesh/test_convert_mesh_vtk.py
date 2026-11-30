@@ -9,7 +9,6 @@ from pyleecan.mesh.mesh_vtk import MeshVTK
 from tests._test_paths import TEST_DATA_DIR
 
 
-@pytest.mark.MeshSol
 def test_convert_MeshVTK():
     """test convert method of MeshVTK with some vtu file"""
     mesh = MeshVTK(
@@ -27,9 +26,7 @@ def test_convert_MeshVTK():
     assert_array_almost_equal(elements_pv["quad9"], elements["quad9"], decimal=1)
 
 
-@pytest.mark.MeshSol
-@pytest.mark.failed
-@pytest.mark.skip(reason="Test Failed: Need further investigation")
+@pytest.mark.skip(reason="failed in v1: to investigate")
 def test_convert_MeshMat():
     meshmat = ImportMeshMat(
         file_path=join(TEST_DATA_DIR, "Mesh\\mesh_test_mixte.unv"),

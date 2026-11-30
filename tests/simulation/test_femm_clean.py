@@ -10,11 +10,7 @@ from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
-@pytest.mark.FEMM
-@pytest.mark.IPMSM
-@pytest.mark.MagFEMM
-@pytest.mark.SingleOP
-@pytest.mark.periodicity
+@pytest.mark.femm
 def test_FEMM_clean():
     """test clean of MagFEMM"""
 

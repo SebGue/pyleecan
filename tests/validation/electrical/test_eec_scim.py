@@ -15,7 +15,7 @@ from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
 is_show_fig = False
 
 
-@pytest.mark.skip
+@pytest.mark.skip(reason="EEC: outdated, improved in another branch")
 def test_EEC_SCIM():
     """Calculate magnetizing flux"""
 

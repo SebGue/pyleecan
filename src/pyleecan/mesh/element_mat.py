@@ -49,8 +49,11 @@ class ElementMat(PyleecanModel):
     indice: NDArray | None = None
     """Element indices"""
     ref_element: RefElement | None = None
+    """Reference element"""
     gauss_point: GaussPoint | None = None
+    """Gauss points of the element"""
     scalar_product: ScalarProductL2 = Field(default_factory=lambda: ScalarProductL2())
+    """Scalar product used for the projections"""
 
     # Inlined from Methods.Mesh.ElementMat.add_element
     def add_element(

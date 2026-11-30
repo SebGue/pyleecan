@@ -11,7 +11,6 @@ from tests._test_paths import TEST_DATA_DIR
 from tests._test_paths import save_validation_path
 
 
-@pytest.mark.scidatatool
 def test_plot_octave():
 
     # Load data

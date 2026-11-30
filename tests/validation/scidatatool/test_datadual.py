@@ -9,7 +9,6 @@ from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.scidatatool.data_time import DataTime
 
 
-@pytest.mark.scidatatool
 def test_datadual():
     f = 50
     time = np.linspace(0, 1 / f, 10, endpoint=False)

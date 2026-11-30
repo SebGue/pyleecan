@@ -8,7 +8,6 @@ from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
 
 
-@pytest.mark.MeshSol
 class Test_get_element_MeshMat(object):
     """unittest for Mesh get_element methods. Indirect test add_element"""
 

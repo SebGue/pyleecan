@@ -10,7 +10,6 @@ from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
-@pytest.mark.IPMSM
 def test_temperature_effect_magnet():
     """Validation of temperature effects on magnet properties"""
 

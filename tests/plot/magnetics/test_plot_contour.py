@@ -14,10 +14,9 @@ from pyleecan._core.io.load import load
 from tests._test_paths import save_plot_path as save_path
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.SPMSM
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_SPMSM015_plot_contour_B_FEMM():
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
@@ -66,10 +65,9 @@ def test_SPMSM015_plot_contour_B_FEMM():
     # )
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.SPMSM
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_Benchmark_plot_contour_B_FEMM():
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
@@ -111,10 +109,9 @@ def test_Benchmark_plot_contour_B_FEMM():
     )
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.SPMSM
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_Benchmark_skew_plot_contour_B_FEMM():
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 

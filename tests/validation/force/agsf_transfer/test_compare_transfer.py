@@ -18,12 +18,8 @@ from tests._test_paths import save_validation_path as save_path
 DELTA = 1e-6
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.ForceMT
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_IPMSM():
     """Validation of the AGSF transfer calculation for IPMSM machine"""
 
@@ -104,13 +100,8 @@ def test_IPMSM():
     return out, out2
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.ForceMT
-@pytest.mark.SIPMSM
-@pytest.mark.parallel
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_Benchmark():
     """Validation test using AGSF transfer for the 12s10p benchmark
     machine from publication:

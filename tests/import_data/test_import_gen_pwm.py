@@ -12,8 +12,8 @@ if not isdir(save_path):
     mkdir(save_path)
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
+@pytest.mark.slow
+@pytest.mark.very_slow
 def testSPWM(is_save_fig=False):
     """Check"""
     # fs, duration, f,fmax,fmode, fswimode,fswi, fswi_max,typePWM, Vdc1, U0, type_carrier
@@ -65,7 +65,7 @@ def testSPWM(is_save_fig=False):
                     )
 
 
-@pytest.mark.long_5s
+@pytest.mark.slow
 def testDPWM(is_save_fig=False):
     """Check"""
     for ii in range(9):

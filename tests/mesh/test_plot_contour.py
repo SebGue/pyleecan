@@ -9,7 +9,6 @@ from pyleecan.mesh.solution_mat import SolutionMat
 from tests._test_paths import save_plot_path as save_path
 
 
-@pytest.mark.MeshSol
 def test_plot_contour_1group():
     mesh = MeshMat(dimension=3)
     mesh.node = NodeMat()

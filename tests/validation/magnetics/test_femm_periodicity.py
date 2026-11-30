@@ -31,13 +31,9 @@ from pyleecan.definitions import DATA_DIR
 
 
 # python -m pytest ./tests/validation/magnetics/test_femm_periodicity.py
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.SPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
-@pytest.mark.ForceMT
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_FEMM_periodicity_time_no_periodicity_a():
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
@@ -176,12 +172,8 @@ def test_FEMM_periodicity_time_no_periodicity_a():
     assert_array_almost_equal(time3, time4, decimal=6)
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.SPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
-@pytest.mark.ForceMT
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_periodicity_time():
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
@@ -339,13 +331,9 @@ def test_FEMM_periodicity_time():
     assert_array_almost_equal(Prad / 100000, Prad2 / 100000, decimal=2)
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.SPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
-@pytest.mark.ForceMT
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_FEMM_periodicity_angle():
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
@@ -519,8 +507,8 @@ def test_FEMM_periodicity_angle():
     assert_array_almost_equal(Brad, Brad2, decimal=1)
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
+@pytest.mark.slow
+@pytest.mark.femm
 def test_Bore_sym():
     """Check that angular periodicity can be applied on Bore shape"""
     res_path = join(save_path, "test_Bore_sym")
@@ -681,13 +669,9 @@ def test_Bore_sym():
     assert_array_almost_equal(Brad, Brad2, decimal=1)
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.SPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
-@pytest.mark.ForceMT
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_Ring_Magnet():
     """Check that a machine with Ring magnet can be simulated with sym"""
     machine = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
@@ -776,8 +760,8 @@ def test_Ring_Magnet():
     assert_array_almost_equal(time, time2, decimal=6)
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
+@pytest.mark.slow
+@pytest.mark.femm
 def test_Ring_Magnet_2():
     """Check that a machine with 2 Ring magnet can be simulated with sym"""
     machine = load(join(DATA_DIR, "machine", "SPMSM_001.json"))

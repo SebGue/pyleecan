@@ -17,12 +17,8 @@ from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
 from tests._test_paths import save_validation_path as save_path
 
 
-@pytest.mark.MagFEMM
-@pytest.mark.ForceMT
-@pytest.mark.long_5s
-@pytest.mark.IPMSM
-@pytest.mark.VarLoadCurrent
-@pytest.mark.periodicity
+@pytest.mark.femm
+@pytest.mark.slow
 def test_varload():
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 

@@ -13,7 +13,6 @@ from pyleecan.mesh.solution_vector import SolutionVector
 from pyleecan.scidatatool.vector_field import VectorField
 
 
-@pytest.mark.MeshSol
 class Test_get_solution(TestCase):
     """Tests for get_solution method from Solution classes"""
 

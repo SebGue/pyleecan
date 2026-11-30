@@ -20,7 +20,7 @@ from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
-@pytest.mark.long_5s
+@pytest.mark.slow
 def test_elec_simulation_with_pwm():
     machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(name="test_elec_pwm_dqh", machine=machine)

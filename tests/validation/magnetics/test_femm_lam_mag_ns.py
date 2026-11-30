@@ -23,12 +23,9 @@ from pyleecan.definitions import DATA_DIR
 
 
 # python -m pytest ./Tests/Validation/Magnetics/test_FEMM_LamSlotMagNS.py
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_FEMM_LamSlotMagNS():
     """Validation of LamSlotMagNS in FEMM"""
     res_path = join(save_path, "LamSlotMagNS")

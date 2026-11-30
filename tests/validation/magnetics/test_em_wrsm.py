@@ -19,9 +19,8 @@ from pyleecan.definitions import DATA_DIR
 from tests._test_paths import TEST_DATA_DIR
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.WRSM
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_compare_Zoe():
     """Test compute the Flux in FEMM of machine Zoe, with and without symmetry"""
     Zoe = load(join(DATA_DIR, "machine", "Renault_Zoe.json"))

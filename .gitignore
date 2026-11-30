@@ -31,3 +31,6 @@ node_modules
 
 # Files written at the root by the tests
 /test_*.json
+
+# Coverage
+.coverage

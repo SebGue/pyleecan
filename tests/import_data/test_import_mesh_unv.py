@@ -47,7 +47,6 @@ list_param = [
 ]
 
 
-@pytest.mark.MeshSol
 @pytest.mark.parametrize(
     "unv_file",
     list_param,

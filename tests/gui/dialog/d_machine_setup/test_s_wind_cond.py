@@ -70,7 +70,6 @@ class TestSWindCond(object):
         """Exit the app after the test"""
         cls.app.quit()
 
-    @pytest.mark.SCIM
     def test_init(self):
         assert self.widget.c_cond_type.currentIndex() == 0
         assert self.widget.w_cond.si_Nwpc1_rad.value() == 2
@@ -97,7 +96,6 @@ class TestSWindCond(object):
 
         assert type(self.test_obj.stator.winding.conductor) is CondType11
 
-    @pytest.mark.SCIM
     def test_set_si_Nwpc1_rad(self):
         """Check that the Widget allow to update si_Nwpc1_rad"""
         # Clear the field before writing the new value
@@ -110,7 +108,6 @@ class TestSWindCond(object):
         assert self.widget.w_cond.in_Wwire.text() == "Strand width"
         assert self.widget.w_cond.w_mat_0.title() == "Strand material"
 
-    @pytest.mark.SCIM
     def test_set_si_Nwpc1_tan(self):
         """Check that the Widget allow to update si_Nwpc1_tan"""
         # Clear the field before writing the new value
@@ -123,7 +120,6 @@ class TestSWindCond(object):
         assert self.widget.w_cond.in_Wwire.text() == "Strand width"
         assert self.widget.w_cond.w_mat_0.title() == "Strand material"
 
-    @pytest.mark.SCIM
     def test_set_si_Nwpc1(self):
         """Check that the Widget allow to update si_Nwpc1"""
         # Clear the field before writing the new value
@@ -137,7 +133,6 @@ class TestSWindCond(object):
         assert self.widget2.w_cond.w_mat_0.title() == "Strand material"
         assert not self.widget2.w_cond.lf_Wins_cond.isHidden()
 
-    @pytest.mark.SCIM
     def test_set_Wins_wire(self):
         """Check that the Widget allow to update Wins_wire"""
         # Clear the field before writing the new value
@@ -156,7 +151,6 @@ class TestSWindCond(object):
 
         assert self.test_obj.rotor.winding.conductor.Wins_wire == value
 
-    @pytest.mark.SCIM
     def test_set_Wwire(self):
         """Check that the Widget allow to update Wins_wire"""
         # Clear the field before writing the new value
@@ -175,7 +169,6 @@ class TestSWindCond(object):
 
         assert self.test_obj.rotor.winding.conductor.Wwire == value
 
-    @pytest.mark.SCIM
     def test_set_Lewout(self):
         """Check that the Widget allow to update Lewout"""
         # Clear the field before writing the new value
@@ -194,7 +187,6 @@ class TestSWindCond(object):
 
         assert self.test_obj.rotor.winding.Lewout == value
 
-    @pytest.mark.SCIM
     def test_set_Wins_cond(self):
         """Check that the Widget allow to update Wins_cond"""
         # Clear the field before writing the new value
@@ -206,7 +198,6 @@ class TestSWindCond(object):
 
         assert self.test_obj.rotor.winding.conductor.Wins_cond == value
 
-    @pytest.mark.SCIM
     def test_set_cond_type(self):
         """Check that the Widget allow to update conductor type"""
         assert type(self.test_obj.stator.winding.conductor) is CondType11
@@ -217,7 +208,6 @@ class TestSWindCond(object):
         self.widget.c_cond_type.setCurrentIndex(0)
         assert type(self.test_obj.stator.winding.conductor) is CondType11
 
-    @pytest.mark.SCIM
     def test_check(self):
         """Check that the check method return errors"""
         rotor = LamSlotWind(is_stator=False)
@@ -229,7 +219,6 @@ class TestSWindCond(object):
 
         assert self.widget2.check(rotor) == "Strand diameter must be set"
 
-    @pytest.mark.SCIM
     def test_init_PCondType12(self):
         """Check that the init is setting a conductor if None"""
         lam = LamSlotWind(is_stator=False)
@@ -243,7 +232,6 @@ class TestSWindCond(object):
         assert widget.cond.Wins_cond is None
         assert widget.lam.winding.Lewout == 0
 
-    @pytest.mark.SCIM
     def test_check_PCondType12(self):
         """Check that the check methods is correctly working"""
         lam = LamSlotWind(is_stator=False)

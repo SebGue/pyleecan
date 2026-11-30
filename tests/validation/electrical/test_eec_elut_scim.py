@@ -40,8 +40,6 @@ param_list_Audi_eTron = [
 ]
 
 
-@pytest.mark.SCIM
-@pytest.mark.Electrical
 def test_EEC_ELUT_Railway_Traction(is_run=True, is_linear=False):
     """Validation of the Railway Traction SCIM electrical equivalent circuits"""
 
@@ -150,8 +148,6 @@ def test_EEC_ELUT_Railway_Traction(is_run=True, is_linear=False):
         )
 
 
-@pytest.mark.SCIM
-@pytest.mark.Electrical
 @pytest.mark.parametrize("param_dict", param_list_Audi_eTron)
 def test_EEC_ELUT_SCIM_Audi_eTron(param_dict, is_run=True, is_linear=False):
     """Validation of the Audi eTron SCIM electrical equivalent circuits"""

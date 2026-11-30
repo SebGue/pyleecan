@@ -16,13 +16,8 @@ from pyleecan._core.io.load import load
 is_show_fig = False
 
 
-@pytest.mark.long_5s
-@pytest.mark.FEMM
-@pytest.mark.MagFEMM
-@pytest.mark.periodicity
-@pytest.mark.SPMSM
-@pytest.mark.SingleOP
-@pytest.mark.Loss
+@pytest.mark.slow
+@pytest.mark.femm
 @pytest.mark.skip(reason="Work in progress")
 def test_FEMM_Loss_Prius():
     """Test to calculate losses in Toyota_Prius for different values of input current"""

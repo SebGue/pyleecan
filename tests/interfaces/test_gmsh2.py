@@ -40,10 +40,8 @@ mesh_dict = {
 }
 
 
-@pytest.mark.long_5s
-@pytest.mark.GMSH
-@pytest.mark.IPMSM
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.gmsh
 def test_gmsh_ipm():
     """Check generation of the 2D mesh with gmsh"""
     if isinstance(gmsh_pyleecan, ImportError):
@@ -80,10 +78,8 @@ def test_gmsh_ipm():
     return gmsh_dict
 
 
-@pytest.mark.long_5s
-@pytest.mark.GMSH
-@pytest.mark.SPMSM
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.gmsh
 def test_gmsh_spm():
     """Check generation of the 2D mesh with gmsh"""
     if isinstance(gmsh_pyleecan, ImportError):
@@ -121,10 +117,9 @@ def test_gmsh_spm():
     return gmsh_dict
 
 
-@pytest.mark.long_5s
-@pytest.mark.GMSH
+@pytest.mark.slow
+@pytest.mark.gmsh
 # @pytest.mark.SPMSM
-@pytest.mark.SingleOP
 def test_gmsh_benchmark():
     """Check generation of the 2D mesh with gmsh"""
     if isinstance(gmsh_pyleecan, ImportError):

@@ -26,14 +26,9 @@ from tests._test_paths import save_validation_path as save_path
 DELTA = 1e-6
 
 
-@pytest.mark.MagFEMM
-@pytest.mark.ForceMT
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.long_10m
+@pytest.mark.femm
+@pytest.mark.slow
+@pytest.mark.very_slow
 def test_IPMSM_AGSF_spectrum_no_sym():
     """Validation of the AGSF spectrum calculation for IPMSM machine"""
 
@@ -121,12 +116,8 @@ def test_IPMSM_AGSF_spectrum_no_sym():
     return out
 
 
-@pytest.mark.MagFEMM
-@pytest.mark.ForceMT
-@pytest.mark.long_5s
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.femm
+@pytest.mark.slow
 def test_IPMSM_AGSF_spectrum_sym():
     """Validation of the AGSF spectrum calculation for IPMSM machine with symmetries"""
     # Test 2 : With sym

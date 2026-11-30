@@ -43,8 +43,7 @@ def harm1(output):
     return harm_list[1]
 
 
-@pytest.mark.SCIM
-@pytest.mark.MagFEMM
+@pytest.mark.femm
 def test_opti_varopti():
     # Import the machine from a script
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))

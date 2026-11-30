@@ -36,7 +36,6 @@ class TestDAVDuctCirc(object):
 
         self.app.quit()
 
-    @pytest.mark.Vent
     def test_init_circ(self, setup):
         """Check that the Widget initialise for circular ventilations"""
         assert setup["widget"].tab_vent.count() == 2
@@ -88,7 +87,6 @@ class TestDAVDuctCirc(object):
         setup["widget"].tab_vent.widget(0).lf_Alpha0.editingFinished.emit()
         assert setup["widget"].lam.axial_vent[0].Alpha0 == pi / 10
 
-    @pytest.mark.Vent
     def test_add_circ(self, setup):
         """Test that you can add circ ventilation"""
         setup["widget"].b_new.clicked.emit()
@@ -129,7 +127,6 @@ class TestDAVDuctCirc(object):
         assert setup["widget"].tab_vent.widget(2).w_vent.lf_D0.value() == None
         assert setup["widget"].tab_vent.widget(2).lf_Alpha0.value() == 0
 
-    @pytest.mark.Vent
     def test_remove_circ(self, setup):
         """Test that you can remove circ ventilation"""
 
@@ -153,7 +150,6 @@ class TestDAVDuctCirc(object):
         assert setup["widget"].tab_vent.widget(0).w_vent.lf_D0.value() == 40e-3
         assert setup["widget"].tab_vent.widget(0).lf_Alpha0.value() == 0
 
-    @pytest.mark.Vent
     def test_check_PVentCirc(self, setup):
         """Test that check of PVentCirc"""
         lam = Lamination(Rint=0.1, Rext=1, is_stator=True, is_internal=True)

@@ -67,12 +67,9 @@ on Pyleecan open-source object-oriented software"
 """
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.SCIM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_FEMM_sym():
     """Figure 9: Check that the FEMM can handle symmetry
     From pyleecan/Tests/Validation/Simulation/test_EM_SCIM_NL_006.py
@@ -119,7 +116,7 @@ def test_FEMM_sym():
     )
 
 
-@pytest.mark.GMSH
+@pytest.mark.gmsh
 def test_gmsh_mesh_dict():
     """Figure 10: Generate a 3D mesh with Gmsh by setting the
     number of element on each lines
@@ -179,8 +176,8 @@ def test_gmsh_mesh_dict():
     # opened in Gmsh
 
 
-@pytest.mark.skip
-@pytest.mark.GMSH
+@pytest.mark.skip(reason="skipped in v1 without a reason: to investigate")
+@pytest.mark.gmsh
 def test_SlotMulti_sym():
     """Figure 11: Genera
     te a 3D mesh with GMSH for a lamination
@@ -237,7 +234,6 @@ def test_SlotMulti_sym():
     # opened in Gmsh
 
 
-@pytest.mark.MachineUD
 def test_MachineUD():
     """Figure 12: Check that you can plot a machine with 4 laminations"""
     machine = MachineUD()
@@ -371,7 +367,6 @@ def test_SlotMulti_stator():
     assert len(fig.axes[0].patches) == 2
 
 
-@pytest.mark.SlotUD
 def test_SlotUD():
     """Figure 14: User Defined slot "snowflake" """
 
@@ -556,11 +551,8 @@ def test_BoreFlower(is_show_fig=False):
     assert len(fig.axes[0].patches) == 7
 
 
-@pytest.mark.SPMSM
-@pytest.mark.MagFEMM
-@pytest.mark.long_5s
-@pytest.mark.SingleOP
-@pytest.mark.periodicity
+@pytest.mark.femm
+@pytest.mark.slow
 def test_ecc_FEMM():
     """Figure 19: transfrom_list in FEMM for eccentricities"""
     SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
@@ -626,11 +618,8 @@ def test_ecc_FEMM():
     )
 
 
-@pytest.mark.skip
-@pytest.mark.long_5s
-@pytest.mark.SPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.skip(reason="skipped in v1 without a reason: to investigate")
+@pytest.mark.slow
 def test_Optimization_problem():
     """
     Figure19: Machine topology before optimization

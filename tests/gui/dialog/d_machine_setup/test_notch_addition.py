@@ -66,9 +66,7 @@ class TestNotcheAddition(object):
         """Exit the app after the test"""
         cls.app.quit()
 
-    @pytest.mark.long_5s
-    @pytest.mark.Notches
-    @pytest.mark.IPMSM
+    @pytest.mark.slow
     def test_notch_addition(self):
         """Checking that the UI allow the definition and the addition to a machine"""
 
@@ -331,8 +329,6 @@ class TestNotcheAddition(object):
         remove(file_path)
         assert not isfile(file_path)
 
-    @pytest.mark.Notches
-    @pytest.mark.IPMSM
     def test_cancel_button(self):
         """Checking that when clicking on cancel button, the machine is not update (no new notches added)"""
 
@@ -386,8 +382,6 @@ class TestNotcheAddition(object):
         ):
             self.widget.close()
 
-    @pytest.mark.Notches
-    @pytest.mark.IPMSM
     def test_notch_addition_without_input(self):
         """Checking that if the UI is not completely defined, then we can not add a notch and a error message is shown"""
         assert self.widget.machine.name == "Toyota_Prius"
@@ -458,8 +452,6 @@ class TestNotcheAddition(object):
         ):
             self.widget.close()
 
-    @pytest.mark.Notches
-    @pytest.mark.IPMSM
     def test_notch_addition_wrong_input(self):
         """Checking that if the UI is wrongly defined, then we can not add a notch and a error message is shown"""
         assert self.widget.machine.name == "Toyota_Prius"

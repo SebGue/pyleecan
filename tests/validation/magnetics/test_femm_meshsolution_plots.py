@@ -16,12 +16,8 @@ from pyleecan._core.io.load import load
 from tests._test_paths import save_load_path, save_plot_path
 
 
-@pytest.mark.long_5s
-@pytest.mark.SPMSM
-@pytest.mark.MagFEMM
-@pytest.mark.MeshSol
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_meshsolution_plots_SPMSM():
     """Validation of a polar SIPMSM with surface magnet
     Linear lamination material
@@ -135,12 +131,8 @@ def test_FEMM_meshsolution_plots_SPMSM():
     return out
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.MeshSol
-@pytest.mark.periodicity
-@pytest.mark.IPMSM
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_meshsolution_plots_slotless():
     """Validation of extracting FEMM data with MeshSolution.
 
@@ -257,12 +249,8 @@ def test_FEMM_meshsolution_plots_slotless():
     )
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.MeshSol
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_meshsolution_plots_Prius():
     """Validation of extracting FEMM data with MeshSolution with Toyota Prius electrical machine."""
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))

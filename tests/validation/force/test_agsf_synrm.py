@@ -23,13 +23,9 @@ from pyleecan.definitions import DATA_DIR
 from tests._test_paths import save_validation_path as save_path
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.ForceMT
-@pytest.mark.SynRM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_AGSF_SynRM(nb_worker=int(cpu_count() / 2)):
     """Validation of a SynRM machine from Syr-e r29 open source software
     https://sourceforge.net/projects/syr-e/

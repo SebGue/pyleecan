@@ -1,40 +1,75 @@
 """Shared configuration of the tests."""
 
-import atexit
-import logging
 import os
+import random
 import shutil
-import tempfile
+import sys
+from importlib.util import find_spec
 from pathlib import Path
 
+import pytest
+
+RESULTS = Path(__file__).resolve().parent / "Results"
+
 # Before any import of pyleecan, matplotlib or Qt: no window, and the folder of the user
-# (configuration, log, machines, results) is a temporary one
+# (configuration, log, machines, results) is one of the tests
 os.environ.setdefault("MPLBACKEND", "Agg")
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-USER_DIR = tempfile.mkdtemp(prefix="pyleecan_tests_")
-os.environ["PYLEECAN_USER_DIR"] = USER_DIR
+os.environ["PYLEECAN_USER_DIR"] = (RESULTS / "User").as_posix()
 
 
 def pytest_sessionstart(session):
-    """Start the GUI, save and load tests on empty result folders.
+    """Start on empty result folders (GUI, save and load, folder of the user).
 
     The GUI tests check that their output files do not exist yet
     (``assert not isfile(...)``, ``makedirs``): the files left by a run
-    stopped midway made the next run fail. Only ``Results/GUI`` and ``Results/Save_Load`` are
-    emptied; under pytest-xdist, only by the controller.
+    stopped midway made the next run fail. Under pytest-xdist, only by the controller.
     """
     if os.environ.get("PYTEST_XDIST_WORKER"):
         return
-    from tests._test_paths import save_gui_path, save_load_path
-
-    for folder in (save_gui_path, save_load_path):
-        path = Path(folder)
+    for name in ("GUI", "Save_Load", "User"):
+        path = RESULTS / name
         if path.is_dir():
             shutil.rmtree(path)
         path.mkdir(parents=True, exist_ok=True)
 
 
-@atexit.register
-def remove_user_dir():
-    logging.shutdown()  # Log file
-    shutil.rmtree(USER_DIR, ignore_errors=True)
+def has_femm():
+    """FEMM is installed (Windows)."""
+    if sys.platform != "win32":
+        return False
+    import winreg
+
+    try:
+        winreg.CloseKey(winreg.OpenKey(winreg.HKEY_CLASSES_ROOT, "femm.ActiveFEMM"))
+    except OSError:
+        return False
+    return True
+
+
+TOOLS = {
+    "femm": has_femm,
+    "gmsh": lambda: find_spec("gmsh") is not None,
+    "elmer": lambda: shutil.which("ElmerSolver") is not None,
+}
+"""{marker: is the tool available}"""
+
+
+def pytest_collection_modifyitems(config, items):
+    """Skip the tests whose tool is missing, mark the tests of the GUI."""
+    missing = [name for name, is_available in TOOLS.items() if not is_available()]
+    for item in items:
+        if "gui" in item.path.parts:
+            item.add_marker(pytest.mark.gui)
+        for name in missing:
+            if item.get_closest_marker(name):
+                item.add_marker(pytest.mark.skip(reason=f"{name} is needed"))
+
+
+@pytest.fixture(autouse=True)
+def same_random_values():
+    """The tests using random values get the same ones in every run."""
+    import numpy as np
+
+    random.seed(0)
+    np.random.seed(0)

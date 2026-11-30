@@ -122,9 +122,8 @@ machine292.rotor.slot = SlotW29(
 machine_list.append(machine292)
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 @pytest.mark.parametrize("test_machine", machine_list)
 def test_FEMM_fast_draw(test_machine, is_plot=False):
     """Test to check that the fast draw method works on machine with overlapping winding/slot lines

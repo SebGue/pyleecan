@@ -15,11 +15,7 @@ from pyleecan.mesh.node_mat import NodeMat
 from tests._test_paths import save_plot_path as save_path
 
 
-@pytest.mark.skip
-@pytest.mark.NodeMat
-@pytest.mark.MeshMat
-@pytest.mark.ElementMat
-@pytest.mark.ForceTensor
+@pytest.mark.skip(reason="skipped in v1 without a reason: to investigate")
 def test_element_loop_1element():
     """Validation of element_loop method from ForceTensor module by comparing with analytical solution on an elementary triangle."""
 
@@ -69,7 +65,6 @@ def test_element_loop_1element():
     # print("test_element_loop succeeded")
 
 
-@pytest.mark.ForceTensor
 def test_comp_magnetostrictive_tensor_1element():
     """Validation of comp_magnetostrictive_tensor method from ForceTensor module by comparing with analytical solution on an elementary triangle."""
 

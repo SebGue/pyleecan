@@ -24,13 +24,8 @@ from pyleecan._core.io.load import load
 is_show_fig = False
 
 
-@pytest.mark.long_5s
-@pytest.mark.FEMM
-@pytest.mark.MagFEMM
-@pytest.mark.periodicity
-@pytest.mark.SPMSM
-@pytest.mark.SingleOP
-@pytest.mark.Loss
+@pytest.mark.slow
+@pytest.mark.femm
 @pytest.mark.skip(reason="Work in progress")
 def test_FEMM_Loss_Prius():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
@@ -135,13 +130,8 @@ def test_FEMM_Loss_Prius():
     return out
 
 
-@pytest.mark.long_5s
-@pytest.mark.FEMM
-@pytest.mark.MagFEMM
-@pytest.mark.periodicity
-@pytest.mark.SPMSM
-@pytest.mark.SingleOP
-@pytest.mark.Loss
+@pytest.mark.slow
+@pytest.mark.femm
 @pytest.mark.skip(reason="Work in progress")
 def test_FEMM_Loss_diff():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
@@ -226,12 +216,9 @@ def test_FEMM_Loss_diff():
     return out
 
 
-@pytest.mark.Loss
-@pytest.mark.FEMM
-@pytest.mark.MagFEMM
-@pytest.mark.IPMSM
-@pytest.mark.long_5s
-@pytest.mark.long_1m
+@pytest.mark.femm
+@pytest.mark.slow
+@pytest.mark.very_slow
 def test_LossFEMM_Prius():
     """Test to calculate losses in Toyota_Prius using LossFEA model"""
 
@@ -446,13 +433,8 @@ def test_LossFEMM_Prius():
     return out
 
 
-@pytest.mark.long_5s
-@pytest.mark.FEMM
-@pytest.mark.MagFEMM
-@pytest.mark.periodicity
-@pytest.mark.SPMSM
-@pytest.mark.SingleOP
-@pytest.mark.Loss
+@pytest.mark.slow
+@pytest.mark.femm
 @pytest.mark.skip(reason="Work in progress")
 def test_FEMM_Id_Iq():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""

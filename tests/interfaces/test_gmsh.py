@@ -12,8 +12,8 @@ from pyleecan.slot.slot_w10 import SlotW10
 from tests._test_paths import save_validation_path as save_path
 
 
-@pytest.mark.GMSH
-@pytest.mark.long_5s
+@pytest.mark.gmsh
+@pytest.mark.slow
 def test_slot_10():
     """Check generation of the 3D mesh of Slot 10 with gmsh"""
     if isinstance(gmsh_pyleecan, ImportError):

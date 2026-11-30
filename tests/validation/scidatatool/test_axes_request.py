@@ -9,7 +9,6 @@ from pyleecan.scidatatool.data_time import DataTime
 from tests._test_paths import save_validation_path
 
 
-@pytest.mark.scidatatool
 def test_request_sum():
     f = 50
     Time = DataLinspace(
@@ -44,7 +43,6 @@ def test_request_sum():
     )
 
 
-@pytest.mark.scidatatool
 def test_request_largest():
     X = DataLinspace(name="time", unit="s", initial=0, final=10, number=11)
     Y = Data1D(

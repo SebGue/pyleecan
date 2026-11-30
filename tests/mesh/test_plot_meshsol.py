@@ -87,9 +87,7 @@ def gen_mesh_solution():
     return _gen_mesh_solution()
 
 
-@pytest.mark.MeshSol
-@pytest.mark.failed
-@pytest.mark.skip(reason="Test Failed: Need further investigation")
+@pytest.mark.skip(reason="failed in v1: to investigate")
 def test_plot_glyph(gen_mesh_solution):
     mesh, solution = gen_mesh_solution
     MSol = MeshSolution(
@@ -104,8 +102,7 @@ def test_plot_glyph(gen_mesh_solution):
     )
 
 
-@pytest.mark.MeshSol
-@pytest.mark.skip
+@pytest.mark.skip(reason="skipped in v1 without a reason: to investigate")
 def test_plot_glyph_animated(gen_mesh_solution):
     mesh, solution = gen_mesh_solution
     MSol = MeshSolution(
@@ -120,9 +117,7 @@ def test_plot_glyph_animated(gen_mesh_solution):
     )
 
 
-@pytest.mark.MeshSol
-@pytest.mark.failed
-@pytest.mark.skip(reason="Test Failed: Need further investigation")
+@pytest.mark.skip(reason="failed in v1: to investigate")
 def test_plot_deflection(gen_mesh_solution):
     mesh, solution = gen_mesh_solution
     MSol = MeshSolution(
@@ -135,8 +130,7 @@ def test_plot_deflection(gen_mesh_solution):
     )
 
 
-@pytest.mark.MeshSol
-@pytest.mark.skip
+@pytest.mark.skip(reason="skipped in v1 without a reason: to investigate")
 def test_plot_deflection_animated(gen_mesh_solution):
     mesh, solution = gen_mesh_solution
     MSol = MeshSolution(

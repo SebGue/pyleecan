@@ -15,11 +15,8 @@ from pyleecan.utils.plot import dict_2D
 from pyleecan.definitions import DATA_DIR
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_import_dxf():
     """Validation of the TOYOTA Prius electrical machine.
 

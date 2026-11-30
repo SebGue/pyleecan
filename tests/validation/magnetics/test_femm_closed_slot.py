@@ -10,11 +10,8 @@ from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.periodicity
-@pytest.mark.IPMSM
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_closed_slot():
     """Test to compute the Flux in FEMM with closed slots and make sure that the simulation is running."""
 

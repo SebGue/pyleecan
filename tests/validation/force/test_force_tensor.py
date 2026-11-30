@@ -20,12 +20,8 @@ from tests._test_paths import save_plot_path as save_path
 DELTA = 1e-6
 
 
-@pytest.mark.skip
-@pytest.mark.SIPMSM
-@pytest.mark.periodicity
-@pytest.mark.long_5s
-@pytest.mark.ForceTensor
-@pytest.mark.MeshSol
+@pytest.mark.skip(reason="skipped in v1 without a reason: to investigate")
+@pytest.mark.slow
 def test_Benchmark_Tensor():
     """Validation of the AGSF spectrum calculation for IPMSM machine"""
 

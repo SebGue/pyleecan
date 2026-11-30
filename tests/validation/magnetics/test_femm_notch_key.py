@@ -23,12 +23,9 @@ from pyleecan.definitions import DATA_DIR
 
 
 # python -m pytest ./tests/validation/magnetics/test_femm_notch_key.py
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.SPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_FEMM_NotchKey_Airgap():
     """Validation of NotchKey in FEMM"""
     res_path = join(save_path, "NotchKey_Airgap")
@@ -154,12 +151,9 @@ def test_FEMM_NotchKey_Airgap():
     return out
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.SPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_FEMM_NotchKey_inner():
     """Validation of NotchKey in FEMM"""
     res_path = join(save_path, "NotchKey_inner")
@@ -282,12 +276,9 @@ def test_FEMM_NotchKey_inner():
     return out
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.SPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_FEMM_NotchKey_2():
     """Validation of NotchKey in FEMM, 2 key with B(H) curves"""
     res_path = join(save_path, "NotchKey_2")
@@ -371,12 +362,9 @@ def test_FEMM_NotchKey_2():
     return out
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.SPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_FEMM_NotchKey_NoCut():
     """Validation of NotchKey in FEMM, No key on Ox axis"""
     res_path = join(save_path, "NotchKey_NoCut")

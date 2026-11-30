@@ -81,6 +81,7 @@ class EEC_PMSM(EEC):
         self.Xkr_skinR, self.Xke_skinR = 1, 1
 
     # Inlined from Methods.Simulation.EEC_PMSM.comp_BEMF_harmonics
+    @staticmethod
     def comp_BEMF_harmonics(Phi_A, Phi_B, Phi_C, delta, time, is_test=False_):
         """
         Compute the back electromotive force harmonics from magnet fluxes (PMSM)
@@ -224,7 +225,7 @@ class EEC_PMSM(EEC):
             )
             delta = 50.0 * 2.0 * np.pi * time
 
-            E_d, E_q, E_h, freqs_d, freqs_q, freqs_h = comp_BEMF_harmonics(
+            E_d, E_q, E_h, freqs_d, freqs_q, freqs_h = EEC_PMSM.comp_BEMF_harmonics(
                 Phi_A=Phi_A, Phi_B=Phi_B, Phi_C=Phi_C, delta=delta, time=time
             )
 

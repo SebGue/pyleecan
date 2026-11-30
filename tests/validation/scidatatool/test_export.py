@@ -9,7 +9,6 @@ from pyleecan.scidatatool.data_time import DataTime
 from tests._test_paths import save_validation_path
 
 
-@pytest.mark.scidatatool
 def test_export_2D():
     """Test export"""
     X = DataLinspace(name="time", unit="s", initial=0, final=10, number=11)

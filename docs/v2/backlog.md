@@ -2558,14 +2558,29 @@ do not block the other Phase 2 increments.
   - [ ] `DATA_DIR` callers (127 modules of `Tests/New`, tutorials): through
         one helper; tests: fresh start, upgrade from v1 with user files,
         read-only package folder.
-- [ ] Packaging: `MANIFEST.in` deleted (setuptools file, not read by
-      `uv_build`). Checked 2026-11-29 with `uv build --wheel --list`: the
-      wheel would hold the local `Results` (220 files), `Generator` (358),
-      281 CSV files and `.ruff_cache`, which `MANIFEST.in` excludes in part.
-      The rules go to `[tool.uv.build-backend]` (`source-include`,
-      `source-exclude`, `wheel-exclude`; to decide for the `.ui` files); a
-      test checks the content of the wheel (`data/` in; no `Results`, tests,
-      generator nor CSV).
+- [x] (2026-11-30) Packaging: wheel of 10 MB (44 before: it held the 114 MB of `Results`), without
+      the `.ui`, `.qrc` and images already compiled; `tests/repository/test_packaging.py`
+      compares it with the files in git.
+      - Found: with its declared dependencies the package could not import a machine (meshio,
+        pyuff, pyvista, scikit-learn were developer groups; `distutils`, gone in Python 3.12,
+        came from setuptools). meshio, pyuff and pyvista are dependencies (as v1); gmsh,
+        scikit-learn, deap, pymoo and smt are extras, imported when used
+        (`utils/optional_module.py`); `black` removed.
+      - Wheel installed in a clean Python 3.12: machine loaded, geometry, GUI opened.
+      - Default results in `USER_DIR/results` (they were in the package);
+        `PYLEECAN_USER_DIR` changes the folder of the user.
+      - Developers: `uv sync --all-extras` (the extras were dependency groups).
+- [x] (2026-11-30) Tests: coverage of the fast tests (74 % of 77 700 statements): slot 92, _core 91,
+      geometry 87, gui 86, utils 83, machine 78, mesh 68, simulation 67, material 66,
+      scidatatool 64, post 58, import_data 53, output 49, magnetics 48, elmer 47, interfaces 46,
+      converter 40, loss 39, electrical 34, force 32, optimization 24, structural 15 (the
+      last ones: FEMM, long or skipped tests). Nothing: `run_gui`, vendored smoot and the swat_em
+      plots.
+  - [ ] 39 skipped tests, reasons of v1 kept ("Work in progress", "failed in v1") or "without a
+        reason": to try one by one (some run FEMM), then fix or delete.
+  - [ ] FEMM tests: with the branch of the maintainer (FEMM 5.0, EEC, LUT).
+  - [ ] webinar notebooks using classes removed in v1 already (Step 9).
+  - [x] flaky GUI tests (random values): seeded.
 - [ ] Repository layout: see the tree and table of phase2_release.md (decided
       2026-11-29). Functions:
   - `converter/utils/`: the 22 MotorCAD rules, `rule_functions`;

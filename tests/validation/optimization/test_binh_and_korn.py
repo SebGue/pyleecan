@@ -34,11 +34,8 @@ from pyleecan.definitions import DATA_DIR
 from tests._test_paths import TEST_DIR
 
 
-@pytest.mark.long_5s
-@pytest.mark.SCIM
-@pytest.mark.MagFEMM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_Binh_and_Korn():
     SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
     # Defining reference Output

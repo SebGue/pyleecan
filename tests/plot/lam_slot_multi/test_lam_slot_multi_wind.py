@@ -14,7 +14,6 @@ from pyleecan.definitions import DATA_DIR
 from tests._test_paths import save_plot_path as save_path
 
 
-@pytest.mark.LamSlotMulti
 def test_LamSlotMultiWind(is_show_fig=False):
     # Load machine
     SPMSM_001 = load(join(DATA_DIR, "machine", "SPMSM_001.json"))

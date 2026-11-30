@@ -10,7 +10,6 @@ from pyleecan._core.io.load import load
 from tests._test_paths import save_plot_path as save_path
 
 
-@pytest.mark.LamSlotMulti
 def test_wind_func():
     """Test to compute the winding function for a LamSlotMultiWind."""
     # Load machine

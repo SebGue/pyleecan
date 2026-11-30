@@ -6,7 +6,6 @@ from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.scidatatool.data_time import DataTime
 
 
-@pytest.mark.scidatatool
 def test_filter_meth():
     X = Data1D(
         name="loadcases",
@@ -59,7 +58,6 @@ def test_filter_meth():
     assert indices == [6, 7, 8, 9, 10, 11]
 
 
-@pytest.mark.scidatatool
 def test_filter_field():
     X = DataLinspace(name="time", unit="s", initial=0, final=10, number=11)
     Y = Data1D(

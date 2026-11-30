@@ -7,7 +7,6 @@ from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
 
 
-@pytest.mark.MeshSol
 class Test_get_node2element(object):
     """unittest to get element containing specific node"""
 

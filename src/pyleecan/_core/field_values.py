@@ -13,6 +13,7 @@ from types import NoneType, UnionType
 from typing import Annotated, Any, Union, get_args, get_origin
 
 import numpy as np
+from pydantic_core import PydanticCustomError
 
 from pyleecan._core.base import PyleecanBase
 from pyleecan._core.class_lookup import import_class
@@ -106,7 +107,9 @@ def _integral(value):
 
 
 def _complex(value):
-    if isinstance(value, (int, float)) and not isinstance(value, bool):
+    if isinstance(value, bool):
+        raise PydanticCustomError("complex_type", "Input should be a complex")
+    if isinstance(value, (int, float)):
         return complex(value)
     return value
 

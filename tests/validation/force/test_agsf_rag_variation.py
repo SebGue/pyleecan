@@ -18,13 +18,9 @@ from tests._test_paths import save_validation_path as save_path
 DELTA = 1e-6
 
 
-@pytest.mark.SIPMSM
-@pytest.mark.ForceMT
-@pytest.mark.MagFEMM
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.femm
+@pytest.mark.slow
+@pytest.mark.very_slow
 @pytest.mark.skip(reason="Research only")
 def test_Benchmark_AGSF_Rag():
     """Comparison of AGSF at different radius for the 12s10p benchmark

@@ -21,10 +21,7 @@ from pyleecan.definitions import DATA_DIR
 IPMSM_xxx = load(join(DATA_DIR, "machine", "IPMSM_xxx.json"))
 
 
-@pytest.mark.MagFEMM
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.femm
 def test_FEMM_import_model():
     """Test to compute a simulation with/without reusing femm file"""
     # First simulation creating femm file

@@ -15,13 +15,9 @@ from pyleecan.definitions import DATA_DIR
 from tests._test_paths import save_validation_path as save_path
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.ForceMT
-@pytest.mark.SIPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_compare_Kmesh():
     """Validation of the AGSF transfer algorithm for SPMSM benchmark machine: sensitivity to the maximum considered wavenumbers"""
 

@@ -75,7 +75,6 @@ class TestSLamShape(object):
 
         self.app.quit()
 
-    @pytest.mark.SCIM
     def test_init(self, setup):
         """Check that the Widget spinbox initialise to the lamination value"""
 
@@ -91,7 +90,6 @@ class TestSLamShape(object):
         assert setup["widget2"].si_Nrvd.value() == 22
         assert setup["widget2"].w_mat.c_mat_type.currentIndex() == 1
 
-    @pytest.mark.SCIM
     def test_set_L1(self, setup):
         """Check that the Widget allow to update L1"""
         # Clear the field before writing the new value
@@ -109,7 +107,6 @@ class TestSLamShape(object):
         assert setup["test_obj"].stator.L1 == value_1
         assert setup["test_obj"].rotor.L1 == value_2
 
-    @pytest.mark.SCIM
     def test_set_Kf1(self, setup):
         """Check that the Widget allow to update Kf1"""
         # Clear the field before writing the new value
@@ -127,7 +124,6 @@ class TestSLamShape(object):
         assert setup["test_obj"].stator.Kf1 == value_1
         assert setup["test_obj"].rotor.Kf1 == value_2
 
-    @pytest.mark.SCIM
     def test_set_Wrvd(self, setup):
         """Check that the Widget allow to update Wrvd"""
         # Clear the field before writing the new value
@@ -145,7 +141,6 @@ class TestSLamShape(object):
         assert setup["test_obj"].stator.Wrvd == value_1
         assert setup["test_obj"].rotor.Wrvd == value_2
 
-    @pytest.mark.SCIM
     def test_set_Nrvd(self, setup):
         """Check that the Widget allow to update Nrvd"""
         # Clear the field before writing the new value
@@ -161,7 +156,6 @@ class TestSLamShape(object):
         assert setup["test_obj"].stator.Nrvd == value_1
         assert setup["test_obj"].rotor.Nrvd == value_2
 
-    @pytest.mark.SCIM
     def test_set_material(self, setup):
         """Check that the combobox update the material"""
         setup["widget"].w_mat.c_mat_type.setCurrentIndex(0)
@@ -172,7 +166,6 @@ class TestSLamShape(object):
         assert setup["test_obj"].rotor.mat_type.name == "test3"
         assert setup["test_obj"].rotor.mat_type.elec.rho == 0.33
 
-    @pytest.mark.SCIM
     def test_clean_vent(self, setup):
         """Test that you can clean the ventilation"""
 
@@ -191,7 +184,6 @@ class TestSLamShape(object):
         setup["widget"].g_axial.setChecked(False)
         assert setup["test_obj"].stator.axial_vent == list()
 
-    @pytest.mark.SCIM
     def test_text_vent(self, setup):
         """Test the text avd"""
         assert setup["widget"].out_axial_duct.text() == "Axial: 0 set (0 ducts)"

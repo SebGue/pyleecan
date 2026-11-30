@@ -15,7 +15,6 @@ from pyleecan.mesh.ref_triangle3 import RefTriangle3
 from pyleecan.mesh.scalar_product_l2 import ScalarProductL2
 
 
-@pytest.mark.MeshSol
 class unittest_ref_nodes(TestCase):
     """Tests for get_ref_point methods"""
 

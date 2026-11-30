@@ -7,7 +7,6 @@ from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
 
 
-@pytest.mark.MeshSol
 def test_MeshMat():
     """unittest with Meshmat object"""
     mesh = MeshMat()

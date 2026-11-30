@@ -7,8 +7,6 @@ from pyleecan.scidatatool.data_pattern import DataPattern
 from pyleecan.scidatatool.data_time import DataTime
 
 
-@pytest.mark.scidatatool
-# @pytest.mark.DEV
 def test_slice():
     """Test slicing"""
     X = DataLinspace(name="time", unit="m", initial=0, final=10, number=11)

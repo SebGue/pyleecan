@@ -22,13 +22,8 @@ from pyleecan.utils.plot import dict_2D
 is_show_fig = True
 
 
-@pytest.mark.long_5s
-@pytest.mark.FEMM
-@pytest.mark.MagFEMM
-@pytest.mark.periodicity
-@pytest.mark.SPMSM
-@pytest.mark.SingleOP
-@pytest.mark.Loss
+@pytest.mark.slow
+@pytest.mark.femm
 @pytest.mark.skip(reason="Work in progress")
 def test_FEMM_loss_SCIM():
     """Test to calculate losses in Toyota_Prius using Loss model based on motoranalysis validation"""
@@ -147,13 +142,8 @@ def test_FEMM_loss_SCIM():
     return out
 
 
-@pytest.mark.long_5s
-@pytest.mark.FEMM
-@pytest.mark.MagFEMM
-@pytest.mark.periodicity
-@pytest.mark.SPMSM
-@pytest.mark.SingleOP
-@pytest.mark.Loss
+@pytest.mark.slow
+@pytest.mark.femm
 @pytest.mark.skip(reason="Work in progress")
 def test_FEMM_loss_SCIM_with_param():
     """Test to calculate losses in Toyota_Prius using Loss model based on motoranalysis validation"""

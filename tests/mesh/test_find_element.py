@@ -9,7 +9,6 @@ from pyleecan.mesh.ref_segment_p1 import RefSegmentP1
 from pyleecan.mesh.ref_triangle3 import RefTriangle3
 
 
-@pytest.mark.MeshSol
 def test_line():
     DELTA = 1e-10
 
@@ -54,7 +53,6 @@ def test_line():
     assert testA is True
 
 
-@pytest.mark.MeshSol
 def test_triangle3():
     DELTA = 1e-10
 

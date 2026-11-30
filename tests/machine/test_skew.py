@@ -16,9 +16,6 @@ from tests._test_paths import save_path
 is_show_fig = False
 
 
-@pytest.mark.IPMSM
-@pytest.mark.SCIM
-@pytest.mark.SliceModel
 def test_skew_pattern():
     """Validation of the structural module for IPMSM machine"""
 

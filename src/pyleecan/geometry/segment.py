@@ -20,6 +20,7 @@ from pyleecan.utils.init_fig import init_fig
 from pyleecan.utils.plot import TEXT_BOX
 
 if TYPE_CHECKING:
+    from pyleecan.geometry.arc import Arc
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 

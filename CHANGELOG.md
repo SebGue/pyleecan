@@ -218,6 +218,9 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Changed
 
+- **Installation**: `pip install pyleecan` is enough for the machines, the GUI and FEMM; extras
+  `gmsh`, `optimization`, `omp`, `all`. Wheel of 10 MB. Default results in the folder of the
+  user (`PYLEECAN_USER_DIR` changes it).
 - **Files**: one `.json` format, exact for every value (NaN, infinity, complex, arrays,
   tuples), faster to write; the GUI saves `Result.json`.
 - A real number given to a complex field is stored as a complex.

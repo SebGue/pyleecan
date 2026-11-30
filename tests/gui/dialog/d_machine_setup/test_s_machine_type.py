@@ -53,8 +53,6 @@ class TestSMachineType(object):
         """Exit the app after the test"""
         cls.app.quit()
 
-    @pytest.mark.SCIM
-    @pytest.mark.IPMSM
     def test_init(self):
         """Check that the Widget spinbox initialise to the lamination value"""
 
@@ -187,7 +185,6 @@ class TestSMachineType(object):
         assert self.widget.c_topology.currentText() == "External Rotor"
         assert self.widget.in_machine_desc.toPlainText() == "SCIM Machine"
 
-    @pytest.mark.SCIM
     def test_set_name(self):
         """Check that the Widget allow to update name"""
         # Clear the field before writing the new value
@@ -198,7 +195,6 @@ class TestSMachineType(object):
 
         assert self.test_obj.name == "test_" + str(value)
 
-    @pytest.mark.SCIM
     def test_set_desc(self):
         """Check if the machine description changes are updated into machine object"""
         self.widget.in_machine_desc.clear()
@@ -208,7 +204,6 @@ class TestSMachineType(object):
 
         assert self.test_obj.desc == "My machine_" + str(value)
 
-    @pytest.mark.SCIM
     def test_set_is_inner_rotor(self):
         """Check that the Widget allow to update is_inner_rotor"""
         self.widget.c_topology.setCurrentIndex(0)
@@ -216,7 +211,6 @@ class TestSMachineType(object):
         self.widget.c_topology.setCurrentIndex(1)
         assert not self.test_obj.rotor.is_internal
 
-    @pytest.mark.SCIM
     def test_set_p_scim(self):
         """Check that the Widget allow to update p"""
         # Clear the field before writing the new value
@@ -252,7 +246,6 @@ class TestSMachineType(object):
         assert self.test_obj.stator.winding.p == value
         assert self.test_obj.rotor.winding.p == value
 
-    @pytest.mark.IPMSM
     def test_set_p_sipmsm(self):
         """Check that the Widget allow to update p"""
         self.test_obj = MachineSIPMSM(name="test_machine_ipmsm", type_machine=7)
@@ -276,7 +269,6 @@ class TestSMachineType(object):
         assert self.test_obj.stator.winding.p == value
         assert self.test_obj.rotor.slot.Zs == 2 * value
 
-    @pytest.mark.IPMSM
     def test_set_p_ipmsm(self):
         """Check that the Widget allow to update p"""
         self.test_obj = MachineIPMSM(name="test_machine_ipmsm", type_machine=8)

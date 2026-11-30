@@ -10,7 +10,6 @@ from pyleecan.mesh.solution_vector import SolutionVector
 from pyleecan.scidatatool.vector_field import VectorField
 
 
-@pytest.mark.MeshSol
 def test_SolutionMat():
     """Tests for get_field method from SolutionMat class"""
     DELTA = 1e-10
@@ -45,7 +44,6 @@ def test_SolutionMat():
     np.testing.assert_almost_equal(result, 0, err_msg=msg)
 
 
-@pytest.mark.MeshSol
 def test_SolutionVector():
     DELTA = 1e-10
 
@@ -98,7 +96,6 @@ def test_SolutionVector():
     np.testing.assert_almost_equal(result, 0, err_msg=msg)
 
 
-@pytest.mark.MeshSol
 def test_SolutionData():
     DELTA = 1e-10
 

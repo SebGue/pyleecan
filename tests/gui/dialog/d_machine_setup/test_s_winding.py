@@ -60,7 +60,6 @@ class TestSWinding(object):
         """Exit the app after the test"""
         cls.app.quit()
 
-    @pytest.mark.SCIM
     def test_init(self):
         """Check that the Widget spinbox initialise to the lamination value"""
         assert self.widget.in_Zs.text() == "Slot number: 36"
@@ -112,7 +111,6 @@ class TestSWinding(object):
         assert self.widget.machine.stator.winding.Ntcoil == 1
         assert not self.widget.machine.stator.winding.is_reverse_wind
 
-    @pytest.mark.SCIM
     def test_set_wind_type(self):
         """Check that the Widget allow to update type_winding"""
 
@@ -122,7 +120,6 @@ class TestSWinding(object):
         self.widget.c_wind_type.setCurrentIndex(0)
         assert type(self.widget.obj.winding) == Winding
 
-    @pytest.mark.SCIM
     def test_generate(self):
         """Check that the Widget allow to update qs"""
         self.widget.si_qs.setValue(3)
@@ -139,7 +136,6 @@ class TestSWinding(object):
         assert self.widget.out_Ncspc.text() == "Coils in series per parallel circuit: 6"
         assert self.widget.out_Ntspc.text() == "Turns in series per phase: 54"
 
-    @pytest.mark.SCIM
     def test_export_import(self):
         return_value = (
             join(save_gui_path, "test_SWinding_export.csv"),
@@ -163,7 +159,6 @@ class TestSWinding(object):
             # To trigger the slot
             self.widget.b_import.clicked.emit()
 
-    @pytest.mark.SCIM
     def test_set_is_reverse(self):
         """Check that the Widget allow to update is_reverse_wind"""
         self.widget.is_reverse.setCheckState(Qt.Unchecked)
@@ -171,7 +166,6 @@ class TestSWinding(object):
         self.widget.is_reverse.setCheckState(Qt.Checked)
         assert self.widget.obj.winding.is_reverse_wind
 
-    @pytest.mark.SCIM
     def test_set_is_reverse_layer(self):
         """Check that the Widget allow to update is_reverse_layer"""
         self.widget.is_reverse_layer.setCheckState(Qt.Unchecked)
@@ -179,7 +173,6 @@ class TestSWinding(object):
         self.widget.is_reverse_layer.setCheckState(Qt.Checked)
         assert self.widget.obj.winding.is_reverse_layer
 
-    @pytest.mark.SCIM
     def test_set_is_permute_B_C(self):
         """Check that the Widget allow to update is_permute_B_C"""
         self.widget.is_permute_B_C.setCheckState(Qt.Unchecked)
@@ -187,7 +180,6 @@ class TestSWinding(object):
         self.widget.is_permute_B_C.setCheckState(Qt.Checked)
         assert self.widget.obj.winding.is_permute_B_C
 
-    @pytest.mark.SCIM
     def test_set_c_layer_def(self):
         """Check that the Widget allow to update layer definition"""
 
@@ -211,7 +203,6 @@ class TestSWinding(object):
         assert self.widget.obj.winding.Nlayer == 2
         assert self.widget.obj.winding.is_change_layer
 
-    @pytest.mark.SCIM
     def test_set_Nslot(self):
         """Check that the Widget allow to update Nslot"""
         self.widget.si_Nslot.clear()  # Clear the field before writing
@@ -220,7 +211,6 @@ class TestSWinding(object):
 
         assert self.widget.obj.winding.Nslot_shift_wind == value
 
-    @pytest.mark.SCIM
     def test_set_Npcp(self):
         """Check that the Widget allow to update Npcp"""
         self.widget.si_Npcp.clear()  # Clear the field before writing
@@ -229,7 +219,6 @@ class TestSWinding(object):
 
         assert self.widget.obj.winding.Npcp == value
 
-    @pytest.mark.SCIM
     def test_check(self):
         """Check that the check works correctly"""
         rotor = LamSlotWind()

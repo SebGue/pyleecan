@@ -96,14 +96,9 @@ Iq_MTPA = [
 ]
 
 
-@pytest.mark.MagFEMM
-@pytest.mark.ForceMT
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.IPMSM
-@pytest.mark.VarLoadCurrent
-@pytest.mark.VarParam
-@pytest.mark.periodicity
+@pytest.mark.femm
+@pytest.mark.slow
+@pytest.mark.very_slow
 def test_multi_multi():
     """Run a multi-simulation of multi-simulation"""
 

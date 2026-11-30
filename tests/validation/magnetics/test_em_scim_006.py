@@ -23,10 +23,8 @@ from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
 is_show_fig = False
 
 
-@pytest.mark.long_5s
-@pytest.mark.SCIM
-@pytest.mark.MagFEMM
-@pytest.mark.ImportMatlab
+@pytest.mark.slow
+@pytest.mark.femm
 def test_EM_SCIM_006_maxwell_current_enforced():
     """Validation of linear femm for SCIM_006 machine with current enforced and
     comparison with Maxwell linear transient"""
@@ -156,10 +154,9 @@ def test_EM_SCIM_006_maxwell_current_enforced():
     return out
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.SCIM
-@pytest.mark.MagFEMM
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_EM_SCIM_006_varslip():
     """Validation of linear femm for SCIM_006 machine
     with current calculated with fundamental EEC"""

@@ -8,7 +8,6 @@ from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
 
 
-@pytest.mark.MeshSol
 class Test_interface(object):
     """unittest for elements and nodes getter methods"""
 

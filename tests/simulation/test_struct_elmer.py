@@ -45,10 +45,8 @@ mesh_dict_1 = {
 }
 
 
-@pytest.mark.long_5s
-@pytest.mark.StructElmer
-@pytest.mark.IPMSM
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.elmer
 class Test_StructElmer(object):
     """Test some basic workflow of StructElmer simulations"""
 

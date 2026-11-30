@@ -121,7 +121,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
 
         save_file_path = self.get_save_path(ext=".fem", file_type="FEMM (*.fem)")
         # Avoid bug due to user closing the popup witout selecting a file
-        if save_file_path is [None, ""]:
+        if save_file_path in [None, ""]:
             return
 
         try:
@@ -208,7 +208,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
 
         save_file_path = self.get_save_path(ext=".msh", file_type="GMSH (*.msh)")
         # Avoid bug due to user closing the popup witout selecting a file
-        if save_file_path is [None, ""]:
+        if save_file_path in [None, ""]:
             return
         # Create the Simulation
         try:
@@ -243,7 +243,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
 
         save_file_path = self.get_save_path(ext="_stator.msh", file_type="GMSH (*.msh)")
         # Avoid bug due to user closing the popup witout selecting a file
-        if save_file_path is [None, ""]:
+        if save_file_path in [None, ""]:
             return
         try:
             gmsh_pyleecan.gen_3D_mesh(

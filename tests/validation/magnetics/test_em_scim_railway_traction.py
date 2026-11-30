@@ -23,11 +23,8 @@ from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
 is_show_fig = False
 
 
-@pytest.mark.long_5s
-@pytest.mark.SCIM
-@pytest.mark.MagPMMF
-@pytest.mark.MagFEMM
-@pytest.mark.ImportMatlab
+@pytest.mark.slow
+@pytest.mark.femm
 def test_EM_Railway_Traction_maxwell_current_enforced():
     """Validation of pmmf / linear femm for Railway_Traction machine with current enforced and
     comparison with Maxwell linear transient"""
@@ -138,10 +135,9 @@ def test_EM_Railway_Traction_maxwell_current_enforced():
     return out
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.SCIM
-@pytest.mark.MagFEMM
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_EM_Railway_Traction_varslip():
     """Validation of pmmf / linear femm for Railway_Traction machine
     with current calculated with fundamental EEC"""

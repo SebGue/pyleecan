@@ -6,7 +6,6 @@ from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
 
 
-@pytest.mark.MeshSol
 class Test_add_element(object):
     """unittest for add_element method in Mesh classes"""
 

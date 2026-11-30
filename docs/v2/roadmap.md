@@ -110,8 +110,8 @@ Branch `release_v2`. Steps and status: [phase2_release.md](phase2_release.md).
 | Switch to the final layout, legacy deleted | done (2026-11-30) |
 | Legacy compatibility layer removed | done |
 | Type hints, GUI validation (from Phase 1) | to do |
-| Tests refactored, one configuration file | to do |
-| Data, packaging, executables | to do |
+| Tests refactored, one configuration file | in progress |
+| Data, packaging, executables | done, except the executables |
 | Documentation, tutorials, migration tool | to do |
 
 ## What changes for the users

@@ -9,8 +9,6 @@ from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
 
 
-@pytest.mark.IPMSM
-@pytest.mark.SCIM
 def test_notch(is_show_fig=False):
     """Validation of rotor and stator notches"""
 

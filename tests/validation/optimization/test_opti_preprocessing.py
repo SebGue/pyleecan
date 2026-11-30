@@ -22,9 +22,7 @@ from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
-@pytest.mark.SCIM
-@pytest.mark.MagFEMM
-@pytest.mark.SingleOP
+@pytest.mark.femm
 def test_opti_preprocessing():
     # Defining reference Output
     # Definition of the enforced output of the electrical module

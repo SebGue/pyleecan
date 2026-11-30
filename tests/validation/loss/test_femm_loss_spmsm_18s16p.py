@@ -16,13 +16,9 @@ from pyleecan._core.io.load import load
 is_show_fig = False
 
 
-@pytest.mark.Loss
-@pytest.mark.FEMM
-@pytest.mark.MagFEMM
-@pytest.mark.IPMSM
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.long_10m
+@pytest.mark.femm
+@pytest.mark.slow
+@pytest.mark.very_slow
 def test_LossFEA_SPMSM():
     """Test to calculate losses in SPMSM using LossFEA model from https://www.femm.info/wiki/SPMLoss"""
 

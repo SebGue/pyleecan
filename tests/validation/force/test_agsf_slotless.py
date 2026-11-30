@@ -14,12 +14,8 @@ from os.path import join
 import pytest
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.ForceMT
-@pytest.mark.periodicity
-@pytest.mark.IPMSM
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_AGSF_slotless():
     """Validation of AGSF calculation on slotless machine.
 

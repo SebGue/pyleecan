@@ -84,13 +84,8 @@ def find_best_phi0_jaguar():
     return Xout_vop
 
 
-@pytest.mark.long_5s
-@pytest.mark.FEMM
-@pytest.mark.MagFEMM
-@pytest.mark.periodicity
-@pytest.mark.SPMSM
-@pytest.mark.SingleOP
-@pytest.mark.Loss
+@pytest.mark.slow
+@pytest.mark.femm
 @pytest.mark.skip(reason="Work in progress")
 def test_FEMM_Loss_Jaguar():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
@@ -199,13 +194,8 @@ def test_FEMM_Loss_Jaguar():
     return out
 
 
-@pytest.mark.long_5s
-@pytest.mark.FEMM
-@pytest.mark.MagFEMM
-@pytest.mark.periodicity
-@pytest.mark.SPMSM
-@pytest.mark.SingleOP
-@pytest.mark.Loss
+@pytest.mark.slow
+@pytest.mark.femm
 @pytest.mark.skip(reason="Work in progress")
 def test_FEMM_Loss_Jaguar_no_skew():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""

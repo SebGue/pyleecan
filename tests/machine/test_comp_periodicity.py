@@ -140,7 +140,6 @@ SP1.rotor.axial_vent = [v9]
 test_per_list.append({"machine": SP1, "exp": (1, False, 1, False)})
 
 
-@pytest.mark.periodicity
 @pytest.mark.parametrize("test_dict", test_per_list)
 def test_comp_periodicity(test_dict):
     if isinstance(test_dict["machine"], str):

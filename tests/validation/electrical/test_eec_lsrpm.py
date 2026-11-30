@@ -17,12 +17,8 @@ from pyleecan.utils.plot import dict_2D
 from tests._test_paths import save_validation_path as save_path
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.EEC_LSRPM
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 @pytest.mark.skip(reason="Work in progress")
 def test_EEC_LSRPM(nb_worker=int(0.5 * cpu_count())):
     """Validation of LSRPM EEC from Sijie's PhD thesis"""

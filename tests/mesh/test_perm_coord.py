@@ -9,9 +9,7 @@ from pyleecan.mesh.node_mat import NodeMat
 from pyleecan.mesh.solution_mat import SolutionMat
 
 
-@pytest.mark.MeshSol
-@pytest.mark.failed
-@pytest.mark.skip(reason="Test Failed: Need further investigation")
+@pytest.mark.skip(reason="failed in v1: to investigate")
 def test_perm_coord():
     # Generate mesh
     mesh = MeshMat(dimension=3)

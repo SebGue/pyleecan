@@ -12,7 +12,6 @@ from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 
-@pytest.mark.IPMSM
 def test_resistance_inductance():
     """Validation of resistance and inductance calculation in comparison with
     "Electromagnetic Analysis and Design Methodology

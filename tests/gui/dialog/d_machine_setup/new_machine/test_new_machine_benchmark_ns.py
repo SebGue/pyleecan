@@ -65,7 +65,6 @@ class TestNewMachineBenchmarkNS(object):
             material_dict=material_dict, machine_path=join(DATA_DIR, "machine")
         )
 
-    @pytest.mark.IPMSM
     def test_Benchmark(self):
         """Create a new machine"""
         # Load data for readibility

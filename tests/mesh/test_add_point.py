@@ -5,7 +5,6 @@ from pyleecan.mesh.node_mat import NodeMat
 import numpy as np
 
 
-@pytest.mark.MeshSol
 class Test_add_node(object):
     """unittest for nodes getter methods"""
 

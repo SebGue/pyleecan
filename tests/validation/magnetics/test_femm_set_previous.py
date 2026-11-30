@@ -17,12 +17,8 @@ from pyleecan.definitions import DATA_DIR
 is_show_fig = False
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.IPMSM
-@pytest.mark.parallel
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_set_previous():
     """test to validate set previous .ans result file in current .fem to use it as initialization
     and speed up calculation time"""

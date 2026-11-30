@@ -10,8 +10,6 @@ from pyleecan.scidatatool.norm_affine import NormAffine as Norm_affine
 from tests._test_paths import save_validation_path
 
 
-@pytest.mark.scidatatool
-# @pytest.mark.DEV
 @pytest.mark.parametrize(
     ("axis1", "axis2", "plot_name"),
     [
@@ -37,8 +35,6 @@ def test_plot_2D(axis1, axis2, plot_name):
     )
 
 
-@pytest.mark.scidatatool
-# @pytest.mark.DEV
 @pytest.mark.parametrize(
     ("axis1", "axis2", "view_2D", "plot_name"),
     [

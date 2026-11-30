@@ -40,7 +40,6 @@ class TestDAVDuctPolar(object):
 
         self.app.quit()
 
-    @pytest.mark.Vent
     def test_init_polar(self, setup):
         """Check that the Widget initialise for polar ventilations"""
         # Init the widget with Polar vent
@@ -130,7 +129,6 @@ class TestDAVDuctPolar(object):
         setup["widget"].tab_vent.widget(0).w_vent.lf_W1.editingFinished.emit()
         assert setup["widget"].lam.axial_vent[0].W1 == pi / 20
 
-    @pytest.mark.Vent
     def test_add_polar(self, setup):
         """Test that you can add polar ventilation"""
         setup["widget"].b_new.clicked.emit()
@@ -175,7 +173,6 @@ class TestDAVDuctPolar(object):
         assert setup["widget"].tab_vent.widget(2).w_vent.lf_W1.value() == None
         assert setup["widget"].tab_vent.widget(2).lf_Alpha0.value() == 0
 
-    @pytest.mark.Vent
     def test_remove_polar(self, setup):
         """Test that you can remove polar ventilation"""
         b_remove = (
@@ -198,7 +195,6 @@ class TestDAVDuctPolar(object):
         assert setup["widget"].tab_vent.widget(0).w_vent.lf_W1.value() == 41e-3
         assert setup["widget"].tab_vent.widget(0).lf_Alpha0.value() == 0
 
-    @pytest.mark.Vent
     def test_check_PVentPolar(self, setup):
         """Test that check of PVentPolar"""
         lam = Lamination(Rint=0.1, Rext=1, is_stator=True, is_internal=True)

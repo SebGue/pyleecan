@@ -52,7 +52,6 @@ if isfile(mach_path):
     IPMSM_C.rotor.is_stator = True
 
 
-@pytest.mark.HoleUD
 class Test_HoleUD_meth(object):
     def test_comp_magnet_surface(self):
         """Check that the computation of the magnet surface"""
@@ -124,10 +123,7 @@ class Test_HoleUD_meth(object):
             surf.label = ""
         assert IPMSM_C.rotor.hole[0].comp_surface_magnet_id(0, lam=IPMSM_C.rotor) == 0
 
-    @pytest.mark.MagFEMM
-    @pytest.mark.periodicity
-    @pytest.mark.IPMSM
-    @pytest.mark.SingleOP
+    @pytest.mark.femm
     def test_convert_UD(self):
         """Check that the simulation is the same with the usual hole and the UD equivalent"""
         Toyota_Prius = load(mach_path)

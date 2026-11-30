@@ -16,13 +16,9 @@ from pyleecan.definitions import DATA_DIR
 from tests._test_paths import save_validation_path as save_path
 
 
-@pytest.mark.MagFEMM
-@pytest.mark.ForceMT
-@pytest.mark.SIPMSM
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.femm
+@pytest.mark.slow
+@pytest.mark.very_slow
 @pytest.mark.skip(reason="Research only")
 def test_compare_Rag_variation():
     """Validation of the AGSF transfer algorithm for SIPMSM benchmark machine"""
@@ -124,13 +120,9 @@ def test_compare_Rag_variation():
         )
 
 
-@pytest.mark.MagFEMM
-@pytest.mark.ForceMT
-@pytest.mark.SIPMSM
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.femm
+@pytest.mark.slow
+@pytest.mark.very_slow
 def test_compare_Rag_variation_Nmax_sensitivity():
     """Validation of the AGSF transfer algorithm for SPMSM benchmark machine: sensitivity to the maximum considered wavenumbers"""
 

@@ -42,13 +42,9 @@ mesh_dict = {
 }
 
 
-@pytest.mark.MagElmer
-@pytest.mark.long_5s
-@pytest.mark.IPMSM
-@pytest.mark.SingleOP
-@pytest.mark.periodicity
-@pytest.mark.failed
-@pytest.mark.skip(reason="Test Failed: Need further investigation")
+@pytest.mark.elmer
+@pytest.mark.slow
+@pytest.mark.skip(reason="failed in v1: to investigate")
 def test_ipm_Elmer():
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     Toyota_Prius.stator.slot.H1 = 1e-3
@@ -115,13 +111,9 @@ def test_ipm_Elmer():
     # outp.mag.get_meshsolution().plot_contour(label="J")
 
 
-@pytest.mark.MagElmer
-@pytest.mark.long_5s
-@pytest.mark.SPMSM
-@pytest.mark.SingleOP
-@pytest.mark.periodicity
-@pytest.mark.failed
-@pytest.mark.skip(reason="Test Failed: Need further investigation")
+@pytest.mark.elmer
+@pytest.mark.slow
+@pytest.mark.skip(reason="failed in v1: to investigate")
 def test_spm_Elmer():
     # Import the machine from a script
     PMSM_A = load(join(DATA_DIR, "machine", "SPMSM_001.json"))

@@ -15,8 +15,6 @@ class ExamplePostMethod(PostMethod):
         output.simu.machine.stator.slot.W0 += 2
 
 
-@pytest.mark.IPMSM
-@pytest.mark.SingleOP
 def test_post_simu():
     """Test the simulation.post_list"""
 

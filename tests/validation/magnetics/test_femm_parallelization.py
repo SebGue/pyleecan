@@ -17,12 +17,8 @@ from pyleecan.utils.plot import dict_2D
 from tests._test_paths import save_validation_path as save_path
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.IPMSM
-@pytest.mark.parallel
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_parallelization_mag():
     """test parallelization of FEMM to get B, Tem, PhiWind"""
 
@@ -124,13 +120,8 @@ def test_FEMM_parallelization_mag():
     return out, out2
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.SPMSM
-@pytest.mark.parallel
-@pytest.mark.MeshSol
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_parallelization_meshsolution():
     """test parallelization of FEMM to get meshsolution"""
 

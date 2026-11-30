@@ -11,7 +11,6 @@ from pyleecan.mesh.node_mat import NodeMat
 from tests._test_paths import save_plot_path as save_path
 
 
-@pytest.mark.MeshSol
 def test_plot_mesh():
     mesh = MeshMat(dimension=3)
     mesh.node = NodeMat()

@@ -6,7 +6,6 @@ from pyleecan.mesh.element_mat import ElementMat
 import numpy as np
 
 
-@pytest.mark.MeshSol
 class Test_get_node_coordinate(object):
     """unittest for nodes getter methods"""
 

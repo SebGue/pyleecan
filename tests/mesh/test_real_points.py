@@ -13,7 +13,6 @@ from pyleecan.mesh.node_mat import NodeMat
 from pyleecan.mesh.ref_segment_p1 import RefSegmentP1
 
 
-@pytest.mark.MeshSol
 class unittest_real_nodes(TestCase):
     """Tests for get_real_point methods"""
 

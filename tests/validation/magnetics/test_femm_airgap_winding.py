@@ -13,11 +13,8 @@ from tests._test_paths import save_validation_path as save_path
 from numpy.testing import assert_array_almost_equal
 
 
-@pytest.mark.long_5s
-@pytest.mark.MagFEMM
-@pytest.mark.periodicity
-@pytest.mark.IPMSM
-@pytest.mark.SingleOP
+@pytest.mark.slow
+@pytest.mark.femm
 def test_FEMM_airgap_winding(show_fig=False):
     """Test to compute the Flux in FEMM with winding in the airgap and make sure that the simulation is running."""
 

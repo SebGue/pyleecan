@@ -16,12 +16,9 @@ from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
 from tests._test_paths import save_validation_path as save_path
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.SynRM
-@pytest.mark.VarLoadCurrent
-@pytest.mark.periodicity
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_FEMM_torque():
     """Validation of a SynRM machine from Syr-e r29 open source software
     https://sourceforge.net/projects/syr-e/

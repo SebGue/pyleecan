@@ -40,7 +40,6 @@ class TestDAVDuctTrap(object):
 
         self.app.quit()
 
-    @pytest.mark.Vent
     def test_init_trap(self, setup):
         """Check that the Widget initialise for trap ventilations"""
         # Init the widget with Polar vent
@@ -97,7 +96,6 @@ class TestDAVDuctTrap(object):
         setup["widget"].tab_vent.widget(0).lf_Alpha0.editingFinished.emit()
         assert setup["widget"].lam.axial_vent[0].Alpha0 == pi / 10
 
-    @pytest.mark.Vent
     def test_add_trap(self, setup):
         """Test that you can add trap ventilation"""
         setup["widget"].b_new.clicked.emit()
@@ -145,7 +143,6 @@ class TestDAVDuctTrap(object):
         assert setup["widget"].tab_vent.widget(2).w_vent.lf_W2.value() == None
         assert setup["widget"].tab_vent.widget(2).lf_Alpha0.value() == 0
 
-    @pytest.mark.Vent
     def test_remove_trap(self, setup):
         """Test that you can remove trap ventilation"""
         b_remove = (
@@ -170,7 +167,6 @@ class TestDAVDuctTrap(object):
         assert setup["widget"].tab_vent.widget(0).w_vent.lf_W2.value() == 54e-3
         assert setup["widget"].tab_vent.widget(0).lf_Alpha0.value() == 0
 
-    @pytest.mark.Vent
     def test_check_PVentTrap(self, setup):
         """Test that check of PVentTrap"""
         VentilationTrap(Zh=4, H0=24e-3, D0=34e-3, W1=44e-3, W2=54e-3, Alpha0=0)

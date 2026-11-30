@@ -35,8 +35,6 @@ class ExamplePostMethod(PostMethod):
 
 
 
-@pytest.mark.IPMSM
-@pytest.mark.VarParam
 def test_post_var_simu():
     """Test the simulation.var_simu.post_list"""
 

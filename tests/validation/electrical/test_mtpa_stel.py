@@ -18,12 +18,9 @@ from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
 is_show_fig = True
 
 
-@pytest.mark.long_5s
-@pytest.mark.long_1m
-@pytest.mark.MagFEMM
-@pytest.mark.EEC_PMSM
-@pytest.mark.IPMSM
-@pytest.mark.periodicity
+@pytest.mark.slow
+@pytest.mark.very_slow
+@pytest.mark.femm
 @pytest.mark.skip(reason="Work in progress")
 def test_ElecLUTdq_solve_MTPA():
     """Validation of the PMSM Electrical Equivalent Circuit with the Prius machine for MTPA calculation"""
@@ -90,6 +87,7 @@ def test_ElecLUTdq_solve_MTPA():
     I_MTPA = np.zeros((Nspeed, Nload, 3))
     Phidq_MTPA = np.zeros((Nspeed, Nload, 2))
     out_load = list()
+    out = None
     for ii, load_rate in enumerate(load_vect):
         if ii > 0 and LUT_enforced is None:
             simu.elec.LUT_enforced = out.output_list[0].simu.elec.LUT_enforced

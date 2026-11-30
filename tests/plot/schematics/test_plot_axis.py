@@ -163,11 +163,8 @@ def test_axis_LamHole():
     plt.close("all")
 
 
-@pytest.mark.MagFEMM
-@pytest.mark.SCIM
-@pytest.mark.long_5s
-@pytest.mark.periodicity
-@pytest.mark.SingleOP
+@pytest.mark.femm
+@pytest.mark.slow
 def test_axis_LamWind():
     """Axis convention for LamWind"""
     SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
