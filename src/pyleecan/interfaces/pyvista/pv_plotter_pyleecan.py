@@ -8,6 +8,7 @@ import numpy as np
 import pyvista as pv
 import pyvista.plotting  # noqa: F401 (loaded on demand)
 
+from pyleecan._core.check import needed
 from pyleecan.definitions import config_dict
 
 FONT_FAMILY_PYVISTA = config_dict["PLOT"]["FONT_FAMILY_PYVISTA"]
@@ -31,10 +32,10 @@ class pv_plotter_pyleecan:
 
     @staticmethod
     def configure_plot(
-        pv_plotter: Optional[pv.plotting.BasePlotter],
+        pv_plotter: Any,
         win_title: str,
         is_show_axes: bool = True,
-    ) -> Tuple[pv.plotting.BasePlotter, Dict[str, Any]]:
+    ) -> Tuple[Any, Dict[str, Any]]:
         """Configure a pyvista plot. If the plotter doesn't exist, create one depending on available package: PyVista or PyVistaQt.
 
         Parameters
@@ -56,10 +57,11 @@ class pv_plotter_pyleecan:
             )
 
         # isometric view with z towards left
-        pv_plotter.view_isometric()
+        plotter: Any = pv_plotter
+        plotter.view_isometric()
 
         if is_show_axes:
-            pv_plotter.add_axes(
+            plotter.add_axes(
                 color="k", x_color="#da3061", y_color="#0069a1", z_color="#bbcf1c"
             )
         sargs = dict(
@@ -145,8 +147,8 @@ class pv_plotter_pyleecan:
         phase: complex = 1,
         colormap: str = COLOR_MAP,
     ) -> None:
-        mesh_pv[field_name] = np.real(field * phase)
-        mesh_field = mesh_pv
+        mesh_field = needed(mesh_pv, "mesh_pv")
+        mesh_field[field_name] = np.real(needed(field, "field") * phase)
 
         pv_plotter.add_mesh(
             mesh_field,

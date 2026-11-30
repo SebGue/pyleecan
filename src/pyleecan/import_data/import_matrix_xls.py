@@ -3,15 +3,13 @@ from __future__ import annotations
 import os
 from typing import TYPE_CHECKING, Any
 
+import numpy as np
 from pandas import ExcelFile, read_excel
 from pydantic import Field
 
 from pyleecan._core.errors import XlsFileError
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan.utils.path_tools import abs_file_path
-
-if TYPE_CHECKING:
-    import numpy as np
 
 
 class ImportMatrixXls(ImportMatrix):
@@ -53,7 +51,9 @@ class ImportMatrixXls(ImportMatrix):
     """To read all sheets in a 3D matrix"""
 
     # Inlined from Methods.Import.ImportMatrixXls.get_data
-    def get_data(self) -> np.ndarray | tuple[np.ndarray, dict]:
+    def get_data(  # ty: ignore[invalid-method-override]
+        self,
+    ) -> np.ndarray | tuple[np.ndarray, dict]:
         """Return the object's matrix
 
         Parameters
@@ -74,8 +74,10 @@ class ImportMatrixXls(ImportMatrix):
             self.usecols = None
 
         if self.is_allsheets:
-            xl = ExcelFile("file.xlsx")
-            Nsheets = len(xl.sheet_names)
+            with ExcelFile(file_path) as xl:
+                Nsheets = len(xl.sheet_names)
+            values_list = []
+            axes_dict = {}
             for i in range(Nsheets):
                 df = read_excel(
                     file_path,
@@ -115,12 +117,10 @@ class ImportMatrixXls(ImportMatrix):
                 # Transpose if necessary
                 values = self.edit_matrix(values)
 
-                # Store in 3D matrix
-                if i == 0:
-                    values_3d = values[..., None]
-                else:
-                    values_3d.append(values_3d, values[..., None], axis=-1)
+                values_list.append(values)
 
+            # Store in 3D matrix
+            values_3d = np.stack(values_list, axis=-1)
             if self.axes_colrows is not None:
                 return values_3d, axes_dict
             else:

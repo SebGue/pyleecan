@@ -331,7 +331,7 @@ class LamSlotMag(LamSlotM):
                         self.Brm20_matrix.flat[flat_index]
                     )
         else:  # Only change Brm20
-            Brm20_val = np.unique(self.Brm20_matrix)
+            Brm20_val = np.unique(needed(self.Brm20_matrix, "Brm20_matrix"))
             for ii, Brm20 in enumerate(Brm20_val):
                 mag_list.append(self.needed_magnet().model_copy(deep=True))
                 mag_list[-1].mat_type.needed_mag().Brm20 = float(Brm20)

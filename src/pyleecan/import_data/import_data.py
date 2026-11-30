@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.import_data.import_ import Import
 from pyleecan.scidatatool.data_1d import Data1D
@@ -81,7 +82,7 @@ class ImportData(PyleecanModel):
                 is_freq = True
             axes_list.append(
                 Data1D(
-                    values=axis.field.get_data(),
+                    values=needed(axis.field, "field").get_data(),
                     name=axis.name,
                     unit=axis.unit,
                     symmetries=axis.symmetries,
@@ -92,7 +93,7 @@ class ImportData(PyleecanModel):
         if is_freq:
             data = DataFreq(
                 axes=axes_list,
-                values=self.field.get_data(),
+                values=needed(self.field, "field").get_data(),
                 name=self.name,
                 symbol=self.symbol,
                 unit=self.unit,
@@ -101,7 +102,7 @@ class ImportData(PyleecanModel):
         else:
             data = DataTime(
                 axes=axes_list,
-                values=self.field.get_data(),
+                values=needed(self.field, "field").get_data(),
                 name=self.name,
                 symbol=self.symbol,
                 unit=self.unit,

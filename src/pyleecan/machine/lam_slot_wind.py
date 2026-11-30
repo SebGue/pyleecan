@@ -775,6 +775,7 @@ class LamSlotWind(LamSlot):
         """
         # get Lamination periodicity
         per_a, is_antiper_a = super().comp_periodicity_spatial()
+        per_a = needed(per_a, "the slots or the poles")
 
         # Angular periodicity
         if self.winding is not None and self.winding.conductor is not None:
@@ -782,7 +783,6 @@ class LamSlotWind(LamSlot):
             per_a = int(np.gcd(per_a, per_a_w))
             is_antiper_a = is_antiper_a and is_antiper_a_w
 
-        per_a = needed(per_a, "the slots or the poles")
         per_a, is_antiper_a = self.comp_periodicity_duct_spatial(per_a, is_antiper_a)
 
         return int(per_a), bool(is_antiper_a)

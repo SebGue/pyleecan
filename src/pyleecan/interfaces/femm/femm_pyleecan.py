@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import (
     FEMMError,
     FieldMissingError,
@@ -722,17 +723,18 @@ class femm_pyleecan:
 
         # Load parameter for readibility
         rho = (
-            lam.winding.conductor.cond_mat.elec.get_resistivity()
+            lam.needed_winding().needed_conductor().cond_mat.elec.get_resistivity()
         )  # Resistivity at 20°C
-        wind_mat = lam.winding.get_connection_mat(lam.get_Zs())
-        Swire = lam.winding.conductor.comp_surface_active()
+        winding = lam.needed_winding()
+        wind_mat = winding.get_connection_mat(lam.get_Zs())
+        Swire = winding.needed_conductor().comp_surface_active()
 
         # Decode the label
         Nrad_id = label_dict["R_id"]  # zone radial coordinate
         Ntan_id = label_dict["T_id"]  # zone tangential coordinate
         Zs_id = label_dict["S_id"]  # Zone slot number coordinate
         # Get the phase value in the correct slot zone
-        q_id = lam.winding.get_phase_id(Nrad_id, Ntan_id, Zs_id, wind_mat=wind_mat)
+        q_id = winding.get_phase_id(Nrad_id, Ntan_id, Zs_id, wind_mat=wind_mat)
         s = np.sign(wind_mat[Nrad_id, Ntan_id, Zs_id, q_id])
 
         # circuit definition
@@ -798,9 +800,11 @@ class femm_pyleecan:
 
         """
 
-        rho = mag_obj.mat_type.elec.rho  # Resistivity
-        Hcm = mag_obj.mat_type.mag.get_Hc(T_op=T_mag)  # Magnet coercitivity field
-        mur = mag_obj.mat_type.mag.mur_lin
+        rho = needed(mag_obj.mat_type.elec.rho, "rho")  # Resistivity
+        Hcm = mag_obj.mat_type.needed_mag().get_Hc(
+            T_op=T_mag
+        )  # Magnet coercitivity field
+        mur = mag_obj.mat_type.needed_mag().mur_lin
 
         mat_name = mag_obj.mat_type.name
         if mat_name not in materials:
@@ -914,7 +918,7 @@ class femm_pyleecan:
                 if type_BH_rotor == 2:
                     mu_ir = 100000  # Infinite permeability
                 else:
-                    mu_ir = rotor.mat_type.mag.mur_lin  # Relative
+                    mu_ir = rotor.mat_type.needed_mag().mur_lin  # Relative
                 # Check if the property already exist in FEMM
                 if mat_name not in materials:
                     # magnetic permeability
@@ -2131,8 +2135,8 @@ class femm_pyleecan:
         is_internal_rotor: bool,
         is_sliding_band: bool,
         angle_rotor: np.ndarray,
-        Is: np.ndarray,
-        Ir: np.ndarray,
+        Is: np.ndarray | None,
+        Ir: np.ndarray | None,
         ii: int,
     ) -> None:
         """Update the simulation by changing the rotor position and

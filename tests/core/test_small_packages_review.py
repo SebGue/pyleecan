@@ -1,0 +1,83 @@
+"""Step 6 review of the small packages: bugs found by ty."""
+
+import mock
+import numpy as np
+import pandas as pd
+import pytest
+
+from pyleecan.elmer.section import Section
+from pyleecan.import_data.import_data import ImportData
+from pyleecan.import_data.import_matrix_val import ImportMatrixVal
+from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
+from pyleecan.interfaces.femm import femm_handler
+from pyleecan.material.mat_electrical import MatElectrical
+from pyleecan.structural.mode import Mode
+from pyleecan.utils.make_ndarray_equal import make_ndarray_equal
+
+
+def test_section_comment():
+    section = Section(section="Body")
+    section["a"] = (1, "comment")
+    section["b"] = (2,)
+    assert section._statements == {"a": 1, "b": 2}
+    assert section._comments == {"a": "comment", "b": None}
+
+
+def test_xls_all_sheets(tmp_path):
+    path = (tmp_path / "data.xlsx").as_posix()
+    sheets = [np.arange(6.0).reshape(2, 3) + 10 * ii for ii in range(3)]
+    with pd.ExcelWriter(path) as writer:
+        for ii, values in enumerate(sheets):
+            pd.DataFrame(values).to_excel(
+                writer, sheet_name=f"S{ii}", header=False, index=False
+            )
+    obj = ImportMatrixXls(file_path=path, is_allsheets=True)
+    data = obj.get_data()
+    assert data.shape == (2, 3, 3)
+    for ii, values in enumerate(sheets):
+        assert np.array_equal(data[..., ii], values)
+
+
+def test_make_ndarray_equal():
+    order, vector = make_ndarray_equal(np.array([3, 1, 2]), np.array([1, 2, 3]))
+    assert vector.tolist() == [3, 1, 2]
+    assert order.tolist() == [2, 0, 1]
+
+
+@pytest.mark.parametrize("is_windows", [True, False])
+def test_femm_noeval(is_windows):
+    handler = femm_handler._FEMMHandler()
+    names = ("callfemm_noeval_Windows", "callfemm_noeval_Linux")
+    with (
+        mock.patch.object(femm_handler, "is_windows_os", is_windows),
+        mock.patch.object(handler, names[0]) as windows,
+        mock.patch.object(handler, names[1]) as linux,
+    ):
+        handler.callfemm_noeval("quit()")
+    used, other = (windows, linux) if is_windows else (linux, windows)
+    used.assert_called_once_with("quit()")
+    other.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "method, message",
+    [
+        (ImportData().get_data, "You must set field"),
+        (
+            lambda: MatElectrical(rho=1, alpha=None).get_resistivity(T_op=50),
+            "You must set alpha",
+        ),
+    ],
+)
+def test_missing_value(method, message):
+    with pytest.raises(ValueError, match=message):
+        method()
+
+
+def test_no_matrix():
+    assert ImportMatrixVal().get_data() is None  # Material without B(H) curve
+
+
+def test_mode():
+    with pytest.raises(NotImplementedError):
+        Mode().get_shape_xyz()

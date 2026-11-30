@@ -5,6 +5,7 @@ import numpy as np
 from pydantic import Field
 from scipy import integrate, signal
 
+from pyleecan._core.check import needed
 from pyleecan.import_data.import_matrix import ImportMatrix
 
 
@@ -201,7 +202,7 @@ class ImportGenPWM(ImportMatrix):
         fswi = self.fswi
         fswi_max = self.fswi_max
         qs = self.qs
-        Vdc1 = self.Vdc1
+        Vdc1 = needed(self.Vdc1, "Vdc1")
         phase_dir = self.phase_dir
         type_DPWM = self.typePWM
         var_amp = self.var_amp
@@ -249,14 +250,14 @@ class ImportGenPWM(ImportMatrix):
             if fswimode == 3:
                 num_slice = round((fswi_max + fswi) / 2 * Tpwmu[-1])
                 delta_fswi = np.random.randint(
-                    fswi, high=fswi_max + 1, size=num_slice * 2, dtype=int
+                    int(fswi), high=int(fswi_max + 1), size=num_slice * 2, dtype=int
                 )
                 delta_fswi[1::2] = delta_fswi[0::2] * -1
 
             else:
                 num_slice = round((fswi_max + fswi) / 2 * Tpwmu[-1])
                 delta_fswi = np.random.randint(
-                    fswi, high=fswi_max + 1, size=num_slice * 2, dtype=int
+                    int(fswi), high=int(fswi_max + 1), size=num_slice * 2, dtype=int
                 )
                 delta_fswi[1::2] = delta_fswi[1::2] * -1
 
@@ -443,7 +444,7 @@ class ImportGenPWM(ImportMatrix):
         return v_pwm, Vas, M_I, carrier
 
     # Inlined from Methods.Import.ImportGenPWM.get_data
-    def get_data(
+    def get_data(  # ty: ignore[invalid-method-override]
         self, is_norm: bool = True, is_plot: bool = False, Time=None
     ) -> tuple[np.ndarray, np.ndarray, float, np.ndarray, np.ndarray]:
         """Generate the PWM matrix

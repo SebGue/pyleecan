@@ -2934,7 +2934,10 @@ do not block the other Phase 2 increments.
         `needed_pole_pair_number()`, `_core.check.needed(value, name)` raise a clear error.
         `ty: ignore` on 7 `plot` (each class has its own options) and `WindingSC.comp_periodicity`:
         to unify. Bugs found: CHANGELOG.
-  - [ ] The rest (scidatatool 356, electrical 283, converter 254,
+  - [x] (2026-11-30) `elmer`, `post`, `force`, `material`, `utils`, `structural`, `import_data`,
+        `optimization`, `magnetics`, `interfaces` (about 190). The CI checks with Python 3.11, whose
+        numpy (and its types) is not the one of 3.14: check with both. FEMM and Elmer not run.
+  - [ ] The rest (`run_gui` with the GUI; scidatatool 356, electrical 283, converter 254,
         loss 193, output 185, mesh 154, simulation 103, others 250).
 - [ ] Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded

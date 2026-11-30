@@ -8,11 +8,12 @@ from datetime import datetime
 from importlib import import_module
 from io import StringIO
 from random import choice, sample
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 import matplotlib.pyplot as plt
 import numpy as np
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import OptimizationAttributeError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.optimization.opti_design_var_interval import (
@@ -33,6 +34,7 @@ creator = OptionalModule("deap.creator", "optimization")
 tools = OptionalModule("deap.tools", "optimization")
 
 if TYPE_CHECKING:
+    from matplotlib.figure import Figure
     from typing import Any
 
     from matplotlib.axes import Axes
@@ -303,8 +305,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         # Delete creator classes
         module = import_module("deap.creator")
-        del module.FitnessMin
-        del module.Individual
+        delattr(module, "FitnessMin")
+        delattr(module, "Individual")
 
     # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.mutate
     def mutate(self, indiv) -> bool:
@@ -403,7 +405,9 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         is_valid = np.array(self.xoutput["is_valid"].result)
         # ngen = np.array(self["ngen"].result)  # unused
 
-        design_var_list = [pe.value for pe in self.xoutput.paramexplorer_list]
+        design_var_list = [
+            getattr(pe, "value") for pe in self.xoutput.paramexplorer_list
+        ]
         design_var = np.array(design_var_list).T
 
         # Keep only valid values
@@ -450,7 +454,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             return_ax = False
         else:
             return_ax = True
-            fig = ax.get_figure()
+            fig = cast("Figure", ax.get_figure())
 
         if c_symbol is None:
             colors = pyleecan_color
@@ -479,7 +483,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             )
             ax.add_artist(legend1)
 
-        ax.autoscale(1, 1)
+        ax.autoscale(True)
 
         ax.set_title("Pareto Front")
         ax.set_xlabel(x_label)
@@ -503,13 +507,15 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         def update_annot(ind):
             """Update annotation"""
             # Get ind position
-            pos = sc.get_offsets()[ind["ind"][0]]
-            annot.xy = pos
+            pos = np.asarray(sc.get_offsets())[ind["ind"][0]]
+            annot.xy = (pos[0], pos[1])
 
             # Set the annotation
             annot.set_text(legend_annot[ind["ind"][0]])
-            annot.get_bbox_patch().set_facecolor(pyleecan_color)
-            annot.get_bbox_patch().set_alpha(0.4)
+            box = annot.get_bbox_patch()
+            if box is not None:
+                box.set_facecolor(pyleecan_color)
+                box.set_alpha(0.4)
 
         def hover(event):
             # Check if annotation is visible
@@ -564,7 +570,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         # Display information
         try:
-            filename = get_logger(self).handlers[0].stream.name
+            filename = getattr(get_logger(self).handlers[0], "stream").name
             print(
                 "{} Starting optimization... \n\tLog file: {}\n\tNumber of generations: {}\n\tPopulation size: {}\n".format(
                     datetime.now().strftime("%H:%M:%S"),
@@ -781,6 +787,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             paramexplorer_value = np.array(paramexplorer_value)
 
             # Storing number of simulations
+            xoutput = needed(self.xoutput, "xoutput")
             xoutput.nb_simu = shape
 
             # Save design variable values in ParamExplorerSet
@@ -877,7 +884,9 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             fitness = []
             for obj_func in self.problem.obj_func:
                 try:
-                    fitness.append(float(obj_func.keeper(indiv.output)))
+                    fitness.append(
+                        float(needed(obj_func.keeper, "keeper")(indiv.output))
+                    )
                 # Raise KeyboardInterrupt to stop optimization
                 except KeyboardInterrupt:
                     raise KeyboardInterrupt
@@ -911,7 +920,9 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             # Execute the DataKeepers
             for datakeeper in self.problem.datakeeper_list:
                 try:
-                    datakeeper.result.append(datakeeper.keeper(indiv.output))
+                    datakeeper.result.append(
+                        needed(datakeeper.keeper, "keeper")(indiv.output)
+                    )
                 except KeyboardInterrupt:
                     raise KeyboardInterrupt("Stopped by the user.")
                 except Exception as err:
@@ -1015,7 +1026,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         # Browse constraints
         for constraint in self.problem.constraint:
             # Compute value to compare
-            var_val = constraint.keeper(indiv.output)
+            var_val = needed(constraint.keeper, "keeper")(indiv.output)
 
             # Compare the value with the constraint
             type_const = constraint.type_const

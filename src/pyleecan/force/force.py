@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
@@ -53,6 +53,12 @@ class Force(PyleecanModel):
     """To enforce the value of the radius for AGSF transfer"""
     logger_name: str = "Pyleecan.Force"
     """Name of the logger to use"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def comp_force(self, *args: Any, **kwargs: Any) -> dict: ...
 
     # Inlined from Methods.Simulation.Force.comp_AGSF_transfer
     def comp_AGSF_transfer(self, output: Output, rnoise=None) -> None:

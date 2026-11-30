@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 
 
@@ -89,6 +90,6 @@ class MatElectrical(PyleecanModel):
             raise Exception("Cannot calculate resistivity if rho is None")
 
         # Update resistivity
-        rho = self.rho * (1 + self.alpha * (T_op - T_ref))
+        rho = self.rho * (1 + needed(self.alpha, "alpha") * (T_op - T_ref))
 
         return rho

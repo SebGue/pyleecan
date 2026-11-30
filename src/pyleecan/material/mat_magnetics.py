@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import BHShapeError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.import_data.import_matrix import ImportMatrix
@@ -137,7 +138,7 @@ class MatMagnetics(PyleecanModel):
             Brm20 = self.Brm20
 
         # Update magnetic remanent flux density
-        Brm = Brm20 * (1 + self.alpha_Br * (T_op - T_ref))
+        Brm = Brm20 * (1 + needed(self.alpha_Br, "alpha_Br") * (T_op - T_ref))
 
         return Brm
 
@@ -172,7 +173,7 @@ class MatMagnetics(PyleecanModel):
         Hc20 = self.Brm20 / (4 * np.pi * 1e-7 * self.mur_lin)
 
         # Update magnetic coercitivity
-        Hc = Hc20 * (1 + self.alpha_Br * (T_op - T_ref))
+        Hc = Hc20 * (1 + needed(self.alpha_Br, "alpha_Br") * (T_op - T_ref))
 
         return Hc
 

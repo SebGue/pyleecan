@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
@@ -130,6 +131,14 @@ class Magnetics(PyleecanModel):
     type_meshsolution: int = Field(default=0, ge=0, le=1)
     """0 to save all magnetic quantities in meshsolution, 1 to save only B and Az_elem for loss calculation to optimize memory"""
 
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def comp_flux_airgap(self, *args: Any, **kwargs: Any) -> dict: ...
+
+        def build_MS_sliced(self, *args: Any, **kwargs: Any) -> Any: ...
+
     # Inlined from Methods.Simulation.Magnetics.comp_axes
     def comp_axes(self, output: Output) -> dict[str, Data]:
         """Compute the axes required in any Magnetics module
@@ -173,7 +182,7 @@ class Magnetics(PyleecanModel):
             self.is_periodicity_t = False
             if outgeo.per_t_S != 1:
                 Nt_tot = axes_dict["time"].get_length(is_oneperiod=False)
-                per_t_S = outgeo.per_t_S
+                per_t_S = needed(outgeo.per_t_S, "per_t_S")
                 if outgeo.is_antiper_t_S:
                     per_t_S *= 2
                 get_logger(self).warning(
@@ -224,7 +233,7 @@ class Magnetics(PyleecanModel):
             self.is_periodicity_a = False
             if outgeo.per_a != 1:
                 Na_tot = axes_dict["angle"].get_length(is_oneperiod=False)
-                per_a = outgeo.per_a
+                per_a = needed(outgeo.per_a, "per_a")
                 if outgeo.is_antiper_a:
                     per_a *= 2
                 get_logger(self).warning(
@@ -236,7 +245,7 @@ class Magnetics(PyleecanModel):
                 )
 
         # Compute slice axis
-        Slice = self.Slice_enforced.get_data()
+        Slice = needed(self.Slice_enforced, "Slice_enforced").get_data()
 
         # Add slice axis
         axes_dict["z"] = Slice
@@ -259,7 +268,9 @@ class Magnetics(PyleecanModel):
         return axes_dict
 
     # Inlined from Methods.Simulation.Magnetics.comp_I_mag
-    def comp_I_mag(self, output: Output, Time: Data) -> tuple[np.ndarray, np.ndarray]:
+    def comp_I_mag(
+        self, output: Output, Time: Data
+    ) -> tuple[np.ndarray | None, np.ndarray | None]:
         """Compute the currents on both stator and rotor laminations for given Magnetics time axis
         Phase currents are divided by the number of parallel circuits per pole and per phase to account
         for actual current in slot conductors
@@ -361,7 +372,7 @@ class Magnetics(PyleecanModel):
         return Is_val, Ir_val
 
     # Inlined from Methods.Simulation.Magnetics.get_slice_model
-    def get_slice_model(self, *, simu: Simulation) -> DataPattern:
+    def get_slice_model(self, *, simu: Simulation) -> SliceModel:
         """Compute the slice axis required in any Magnetics module
 
         Parameters
@@ -444,7 +455,7 @@ class Magnetics(PyleecanModel):
             # Store values in slice model
             slice_model.z_list = z_list
             slice_model.Nslices = Nslices
-            slice_model.angle_rotor = angle_rotor
+            slice_model.angle_rotor = np.asarray(angle_rotor)
             slice_model.angle_stator = np.zeros(Nslices)
             slice_model.is_step = is_step
             slice_model.is_skew = is_rotor_skew
@@ -474,8 +485,8 @@ class Magnetics(PyleecanModel):
         axes_dict = self.comp_axes(output)
 
         # Get z axis
-        Slice_axis = axes_dict["z"]
-        unique_indices = Slice_axis.unique_indices
+        Slice_axis = cast("DataPattern", axes_dict["z"])
+        unique_indices = needed(Slice_axis.unique_indices, "unique_indices")
 
         # Get stator and rotor currents if requested
         if "time" in axes_dict:
@@ -485,8 +496,10 @@ class Magnetics(PyleecanModel):
 
         # First iteration to check dimensions
         # Assign stator and rotor angle shifts
-        self.angle_stator_shift = float(slice_model.angle_stator[unique_indices[0]])
-        self.angle_rotor_shift = float(slice_model.angle_rotor[unique_indices[0]])
+        angle_stator = needed(slice_model.angle_stator, "angle_stator")
+        angle_rotor = needed(slice_model.angle_rotor, "angle_rotor")
+        self.angle_stator_shift = float(angle_stator[unique_indices[0]])
+        self.angle_rotor_shift = float(angle_rotor[unique_indices[0]])
 
         # Calculate airgap flux
         Nslices = len(unique_indices)
@@ -565,8 +578,8 @@ class Magnetics(PyleecanModel):
                     "Solving slice " + str(ii + 2) + " / " + str(Nslices)
                 )
                 # Assign stator and rotor angle shifts
-                self.angle_stator_shift = float(slice_model.angle_stator[index])
-                self.angle_rotor_shift = float(slice_model.angle_rotor[index])
+                self.angle_stator_shift = float(angle_stator[index])
+                self.angle_rotor_shift = float(angle_rotor[index])
 
                 # Calculate airgap flux
                 out_dict_index = self.comp_flux_airgap(

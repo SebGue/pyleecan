@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.interfaces.femm import FEMM_GROUPS
@@ -35,6 +36,17 @@ if TYPE_CHECKING:
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.data import Data
     from pyleecan.simulation.simulation import Simulation
+
+    # B, H, mu (elements), A (nodes), mesh, groups, A (elements): None without mesh solution
+    FEMMResults = tuple[
+        np.ndarray | None,
+        np.ndarray | None,
+        np.ndarray | None,
+        np.ndarray | None,
+        MeshMat | None,
+        dict | None,
+        np.ndarray | None,
+    ]
 
 
 class MagFEMM(Magnetics):
@@ -289,11 +301,11 @@ class MagFEMM(Magnetics):
 
             # Build solution vector/data dicts
             solution_dict = {
-                solution.label + "_S": solution for solution in [B_sol, Ae_sol]
+                str(solution.label) + "_S": solution for solution in [B_sol, Ae_sol]
             }
 
             for solution in [B_sol_R, Ae_sol_R]:
-                solution_dict[solution.label + "_R"] = solution
+                solution_dict[str(solution.label) + "_R"] = solution
 
         elif self.type_meshsolution == 0:
             Indice_Node = Data1D(
@@ -368,12 +380,12 @@ class MagFEMM(Magnetics):
 
             # Build solution vector dicts
             solution_dict = {
-                solution.label + "_S": solution
+                str(solution.label) + "_S": solution
                 for solution in [B_sol, H_sol, mu_sol, Ae_sol, An_sol_S]
             }
 
             for solution in [B_sol_R, H_sol_R, mu_sol_R, Ae_sol_R, An_sol_R]:
-                solution_dict[solution.label + "_R"] = solution
+                solution_dict[str(solution.label) + "_R"] = solution
 
             # Store node indices axes in axes_dict
             axes_dict["indice_node"] = Indice_Node
@@ -728,13 +740,13 @@ class MagFEMM(Magnetics):
             self.build_meshsolution(
                 out_dict,
                 axes_dict,
-                B_elem,
-                H_elem,
-                mu_elem,
-                A_node,
+                needed(B_elem, "B_elem"),
+                needed(H_elem, "H_elem"),
+                needed(mu_elem, "mu_elem"),
+                needed(A_node, "A_node"),
                 meshFEMM,
-                groups,
-                A_elem,
+                needed(groups, "groups"),
+                needed(A_elem, "A_elem"),
                 simu=output.simu,
             )
 
@@ -750,7 +762,13 @@ class MagFEMM(Magnetics):
         id_worker: int = 0,
         is_get_mesh: bool = False,
     ) -> tuple[
-        MeshMat, np.ndarray, np.ndarray, np.ndarray, np.ndarray, dict, np.ndarray
+        MeshMat | None,
+        np.ndarray,
+        np.ndarray,
+        np.ndarray,
+        np.ndarray,
+        dict | None,
+        np.ndarray,
     ]:
         """Load the mesh data and solution data. FEMM must be working and a simulation must have been solved.
 
@@ -855,6 +873,7 @@ class MagFEMM(Magnetics):
             )
             # get all groups that are in the FEMM model
             groups = {}
+            triangle_indices = np.arange(NbElem, dtype=int)
             for grp, val in FEMM_dict["groups"].items():
                 if grp != "lam_group_list":
                     idx = FEMM_GROUPS[grp]["ID"]
@@ -867,9 +886,7 @@ class MagFEMM(Magnetics):
                             ind_i = np.where(listElem0[:, 6] == id_i)[0]
                             if ind_i.size > 0:
                                 # Store the list of indices for the ith subgroup
-                                groups[name_i] = (
-                                    mesh.element_dict["triangle"].indice[ind_i].tolist()
-                                )
+                                groups[name_i] = triangle_indices[ind_i].tolist()
                                 # Concatenate all sub groups to keep the main group of rotor magnets
                                 ind = np.concatenate((ind, ind_i))
                     else:
@@ -877,9 +894,7 @@ class MagFEMM(Magnetics):
                         ind = np.where(listElem0[:, 6] == idx)[0]
 
                     if ind.size > 0:
-                        groups[name] = (
-                            mesh.element_dict["triangle"].indice[ind].tolist()
-                        )
+                        groups[name] = triangle_indices[ind].tolist()
         else:
             mesh = None
             groups = None
@@ -971,17 +986,15 @@ class MagFEMM(Magnetics):
         sym: int,
         Nt: int,
         angle: np.ndarray,
-        Is: np.ndarray,
-        Ir: np.ndarray,
+        Is: np.ndarray | None,
+        Ir: np.ndarray | None,
         angle_rotor: np.ndarray,
         is_close_femm: bool,
         filename: str | None = None,
         start_t: int = 0,
         end_t: int | None = None,
         Nmess=4,
-    ) -> tuple[
-        np.ndarray, np.ndarray, np.ndarray, np.ndarray, MeshMat, dict, np.ndarray
-    ]:
+    ) -> FEMMResults:
         """
         Solve FEMM model to calculate airgap flux density, torque instantaneous/average/ripple values,
         flux induced in stator windings and flux density, field and permeability maps
@@ -1128,9 +1141,9 @@ class MagFEMM(Magnetics):
         A_elem = None
 
         # Check current values
-        if np.all(Is == 0):
+        if Is is not None and np.all(Is == 0):
             Is = None
-        if np.all(Ir == 0):
+        if Ir is not None and np.all(Ir == 0):
             Ir = None
 
         k1 = 0
@@ -1239,7 +1252,7 @@ class MagFEMM(Magnetics):
 
                 # Initialize mesh and magnetic quantities for first time step
                 if ii == start_t:
-                    meshFEMM = meshFEMMi
+                    meshFEMM = needed(meshFEMMi, "meshFEMM")
                     groups = groupsi
                     Nelem = meshFEMM.element_dict["triangle"].nb_element
                     Nnode = meshFEMM.node.nb_node
@@ -1253,11 +1266,11 @@ class MagFEMM(Magnetics):
                 # Shift time index ii in case start_t is not 0 (parallelization)
                 ii0 = ii - start_t
 
-                B_elem[ii0, :, 0:2] = Bi
-                H_elem[ii0, :, 0:2] = Hi
-                mu_elem[ii0, :] = mui
-                A_node[ii0, :] = Ani
-                A_elem[ii0, :] = Aei
+                needed(B_elem, "B_elem")[ii0, :, 0:2] = Bi
+                needed(H_elem, "H_elem")[ii0, :, 0:2] = Hi
+                needed(mu_elem, "mu_elem")[ii0, :] = mui
+                needed(A_node, "A_node")[ii0, :] = Ani
+                needed(A_elem, "A_elem")[ii0, :] = Aei
 
             if not is_sliding_band:
                 femm.handler.mi_close()
@@ -1302,11 +1315,11 @@ class MagFEMM(Magnetics):
         sym: int,
         Nt: int,
         angle: np.ndarray,
-        Is: np.ndarray,
-        Ir: np.ndarray,
+        Is: np.ndarray | None,
+        Ir: np.ndarray | None,
         angle_rotor: np.ndarray,
-        filename: str,
-    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, MeshMat, dict]:
+        filename: str | None,
+    ) -> FEMMResults:
         """
         Same as solve_FEMM including parallelization on several workers
 

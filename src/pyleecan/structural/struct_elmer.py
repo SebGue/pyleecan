@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan.elmer.elmer_results_vtu import ElmerResultsVTU
 from pyleecan.elmer.section import MATC, File, Section, Variable
@@ -291,11 +292,12 @@ class StructElmer(Structural):
 
         # add materials to material sections
         for idx in range(len(mat_section)):
-            ID = mat_section[idx].id
+            ID = needed(mat_section[idx].id, "id")
+            struct = materials[ID].struct
             mat_section[idx]["Name"] = materials[ID].name
-            mat_section[idx]["Density"] = float(materials[ID].struct.rho)
-            mat_section[idx]["Youngs modulus"] = float(materials[ID].struct.Ex)
-            mat_section[idx]["Poisson ratio"] = float(materials[ID].struct.nu_xy)
+            mat_section[idx]["Density"] = float(needed(struct.rho, "rho"))
+            mat_section[idx]["Youngs modulus"] = float(needed(struct.Ex, "Ex"))
+            mat_section[idx]["Poisson ratio"] = float(needed(struct.nu_xy, "nu_xy"))
             # TODO check anisotropy
 
         # --- boundary conditions -------------------------------------------------------- #
@@ -368,7 +370,7 @@ class StructElmer(Structural):
         boundaries.append(bnd)
 
         # --- body force ----------------------------------------------------------------- #
-        omega = 2 * np.pi * simu.input.OP.N0 / 60
+        omega = 2 * np.pi * needed(needed(simu.input.OP, "OP").N0, "N0") / 60
         bfs = []
 
         ID_list = [
@@ -517,7 +519,7 @@ class StructElmer(Structural):
             is_get_magnet=False,
         )
 
-        if self.include_magnets:
+        if mag_name is not None:
             _, _, names["Magnets"] = self.process_mesh(
                 file_gmsh_geo,
                 os.path.join(save_dir, mag_name),

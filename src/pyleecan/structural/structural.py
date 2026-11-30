@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
@@ -22,6 +22,15 @@ class Structural(PyleecanModel):
 
     logger_name: str = "Pyleecan.Structural"
     """Name of the logger to use"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        @property
+        def force(self) -> Any: ...
+
+        def init_mechanical_model(self, *args: Any, **kwargs: Any) -> None: ...
 
     # Inlined from Methods.Simulation.Structural.comp_axes
     def comp_axes(self, output: Output) -> None:

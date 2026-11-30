@@ -39,7 +39,10 @@ def abs_file_path(file_path, is_check: bool = True):
     """check a file path for a wildcard and replace it to get the abs path"""
     file_path = file_path.replace("\\", "/")
     if "<" in file_path and ">" in file_path:
-        wildcard = re.search(r"\<([A-Za-z0-9_]+)\>", file_path).group(1)
+        match = re.search(r"\<([A-Za-z0-9_]+)\>", file_path)
+        if match is None:
+            raise FileError("ERROR: wrong wildcard in the path " + file_path)
+        wildcard = match.group(1)
         root_path = importName("pyleecan.definitions", wildcard)
         file_path = file_path.replace("<" + wildcard + ">/", "")
         file_path = join(root_path, file_path).replace("\\", "/")

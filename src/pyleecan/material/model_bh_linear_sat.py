@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan.material.model_bh import ModelBH
 
 
@@ -82,7 +83,7 @@ class ModelBH_linear_sat(ModelBH):
         Bmax = self.Bmax
         if self.Bs is not None and self.mu_a is not None:
             if Bmax is not None:
-                delta = self.delta
+                delta = needed(self.delta, "delta")
                 Hmax = H0
                 iteration = 0
                 new_B = 0

@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 from typing import TYPE_CHECKING
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.output.out_elec import OutElec
@@ -35,7 +36,7 @@ class PostLUT(PostMethod):
     """File name of the file created if is_save_LUT is True"""
 
     # Inlined from Methods.Post.PostLUT.run
-    def run(self, LUT: LUT) -> None:
+    def run(self, LUT: LUT) -> None:  # ty: ignore[invalid-method-override]
         """PostProcessing to clean a LUT from un-necessary output
         after the corresponding simulation
 
@@ -62,6 +63,7 @@ class PostLUT(PostMethod):
 
         # Clean all un-necessary data from output_list
         for out in LUT.output_list:
+            out = needed(out, "output_list")
             # out.elec is not cleaned
             out.mag.clean(clean_level=5)
             out.struct = OutStruct()

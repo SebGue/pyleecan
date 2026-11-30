@@ -23,9 +23,9 @@ def make_ndarray_equal(
     """
 
     nb = len(vec_ref)
-    Isort = np.zeros(nb)
+    Isort = np.zeros(nb, dtype=int)
 
     for i in range(nb):
-        Isort[i] = np.where(vec_ref[i] == vec_to_sort)
+        Isort[i] = np.where(vec_ref[i] == vec_to_sort)[0][0]
 
     return Isort, vec_to_sort[Isort]

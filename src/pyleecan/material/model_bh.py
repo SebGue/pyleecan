@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 from scipy.optimize import curve_fit
@@ -29,6 +30,12 @@ class ModelBH(PyleecanModel):
     """Max value of H for extrapolation"""
     delta: float | None = Field(default=100, json_schema_extra={"unit": "A/m"})
     """Step value for H"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def BH_func(self, *args: Any, **kwargs: Any) -> Any: ...
 
     # Inlined from Methods.Material.ModelBH.fit_model
     def fit_model(self, BH: np.ndarray) -> np.ndarray:

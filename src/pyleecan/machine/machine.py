@@ -631,6 +631,8 @@ class Machine(PyleecanModel):
         pera_r, is_antipera_r = self.rotor.comp_periodicity_spatial()
 
         # Get machine spatial periodicity
+        pera_s = needed(pera_s, "the poles of the stator")
+        pera_r = needed(pera_r, "the poles of the rotor")
         pera = int(np.gcd(np.gcd(pera_s, pera_r), p))
 
         # Get machine time and spatial anti-periodicities

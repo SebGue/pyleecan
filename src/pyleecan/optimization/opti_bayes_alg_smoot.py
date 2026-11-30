@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import OptimizationAttributeError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.optimization.opti_bayes_alg import OptiBayesAlg
@@ -19,6 +20,7 @@ from pyleecan.output.xoutput import XOutput
 from pyleecan.simulation.data_keeper import DataKeeper
 
 if TYPE_CHECKING:
+    from matplotlib.figure import Figure
     from matplotlib.axes import Axes
 
 
@@ -155,10 +157,10 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
         for x in input_x:
             i = 0
             for var in self.problem.design_var:
-                var.setter(self.xoutput.simu, x[i])
+                needed(var.setter, "setter")(self.xoutput.simu, x[i])
                 i += 1
 
-            const_value = constraint.keeper(self.xoutput)
+            const_value = needed(constraint.keeper, "keeper")(self.xoutput)
             if constraint.type_const == "<=":
                 constraint_values.append(const_value - constraint.value)
             elif constraint.type_const == ">=":
@@ -176,7 +178,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             # Add simulation input value
             i = 0
             for var in solver.problem.design_var:
-                var.setter(solver.problem.simu, x[i])
+                needed(var.setter, "setter")(solver.problem.simu, x[i])
                 i += 1
 
             # Start the simulation
@@ -186,7 +188,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                 solver.problem.eval_func(solver.xoutput)
 
             for obj in solver.problem.obj_func:
-                obj.result.append(obj.keeper(solver.xoutput))
+                obj.result.append(needed(obj.keeper, "keeper")(solver.xoutput))
 
         # Get the requested result value(s)
         result = np.atleast_2d([obj.result for obj in solver.problem.obj_func])
@@ -256,7 +258,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             return_ax = False
         else:
             return_ax = True
-            fig = ax.get_figure()
+            fig = cast("Figure", ax.get_figure())
 
         # Plot Pareto front
         sc = ax.scatter(
@@ -275,7 +277,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             )
             ax.add_artist(legend1)
 
-        ax.autoscale(1, 1)
+        ax.autoscale(True)
 
         ax.set_title("Pareto Front")
         ax.set_xlabel(x_symbol)
@@ -319,7 +321,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
 
         # Display information
         try:
-            filename = get_logger(self).handlers[0].stream.name
+            filename = getattr(get_logger(self).handlers[0], "stream").name
             print(
                 "{} Starting optimization... \n\tLog file: {}\n\tNumber of generations: {}\n\tPopulation size: {}\n".format(
                     datetime.now().strftime("%H:%M:%S"), filename, self.nb_iter
@@ -400,8 +402,8 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             )
             res = moo.result
 
-            xoutput.xoutput_dict["x_opt"].result = res.X.tolist()
-            xoutput.xoutput_dict["y_opt"].result = res.F.tolist()
+            xoutput.xoutput_dict["x_opt"].result = getattr(res, "X").tolist()
+            xoutput.xoutput_dict["y_opt"].result = getattr(res, "F").tolist()
 
             return xoutput
 

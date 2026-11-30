@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.force.force import Force
 from pyleecan.mesh.mesh_mat import MeshMat
@@ -166,7 +167,7 @@ class ForceTensor(Force):
         # Loop on elements and nodes for nodal forces
         f, connect = self.element_loop(mesh, B, H, mu, indice, dim, Nt_tot)
 
-        indices_nodes = mesh.node.indice.copy()
+        indices_nodes = needed(mesh.node.indice, "indice").copy()
         Indices_Point = Data1D(name="indice", values=indices_nodes, is_components=True)
 
         # Time axis goes back to first axis
@@ -346,7 +347,7 @@ class ForceTensor(Force):
                 total_tensor = np.zeros((dim, dim, Nt_tot))
 
                 # elt magnetostrictive tensor
-                if self.tensor["magnetostriction"]:
+                if needed(self.tensor, "tensor")["magnetostriction"]:
                     tme = self.comp_magnetostrictive_tensor(
                         M=Me, Nt_tot=Nt_tot, polynomial_coeffs=polynomial_coeffs
                     )
@@ -361,12 +362,13 @@ class ForceTensor(Force):
                 )
 
                 # Loop on edges
+                node_indices = np.asarray(needed(mesh.node.indice, "indice"))
                 for n in range(nb_node_per_element):
                     # Get current node + next node indices (both needed since pression will be computed on edges because of Green Ostrogradski)
-                    node_indice = np.where(mesh.node.indice == node_number[n])[0][0]
+                    node_indice = np.where(node_indices == node_number[n])[0][0]
 
                     next_node_indice = np.where(
-                        mesh.node.indice == node_number[(n + 1) % nb_node_per_element]
+                        node_indices == node_number[(n + 1) % nb_node_per_element]
                     )[0][0]
 
                     # Edge cooordinates
@@ -391,7 +393,7 @@ class ForceTensor(Force):
 
                     # Green Ostrogradski <tensor, normal> scalar product
                     edge_force = np.tensordot(
-                        total_tensor, normal_to_edge, [[1], [0]]
+                        total_tensor, normal_to_edge, ([1], [0])
                     )  # [[1],[0]] means sum product over rows for normal (which is vertical) and over rows for tme
 
                     # Total edge force contribution, to be added to the 2 nodes that made the edge

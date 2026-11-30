@@ -8,6 +8,7 @@ import numpy as np
 from meshio import read
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan import __version__
 from pyleecan._core.errors import FieldMissingError, NotImplementedYetError
 from pyleecan._core.logger_context import get_logger
@@ -389,7 +390,7 @@ class MagElmer(Magnetics):
         #         "norm": 1,
         #     }
         # }
-        store_dict = {
+        store_dict: dict[str, dict[str, Any]] = {
             "magnetic flux density e": {
                 "name": "Magnetic Flux Density B",
                 "unit": "T",
@@ -416,7 +417,7 @@ class MagElmer(Magnetics):
             },
         }
         comp_ext = ["x", "y", "z"]
-        sol_dict = {}
+        sol_dict: dict[str, Any] = {}
         # for key, value in pt_data.items():
         for key, value in cell_data.items():
             if key in store_dict:
@@ -543,8 +544,8 @@ class MagElmer(Magnetics):
         angle: np.ndarray,
         time: np.ndarray,
         angle_rotor: np.ndarray,
-        Is: np.ndarray,
-        Ir: np.ndarray,
+        Is: np.ndarray | None,
+        Ir: np.ndarray | None,
     ):
         """
         Solve Elmer model to calculate airgap flux density, torque instantaneous/average/ripple values,
@@ -592,7 +593,8 @@ class MagElmer(Magnetics):
             )
         # Is = output.elec.Is  # Stator currents waveforms
         # Ir = output.elec.Ir  # Rotor currents waveforms
-        Speed = output.elec.OP.get_N0()
+        Is = needed(Is, "Is")
+        Speed = output.elec.OP.N0
         rotor_mat_file = os.path.join(project_name, "rotor_material.pmf")
         stator_mat_file = os.path.join(project_name, "stator_material.pmf")
 
@@ -671,9 +673,9 @@ class MagElmer(Magnetics):
 
             if isinstance(machine, MachineSIPMSM):
                 # magnet_0 = machine.rotor.slot.magnet[0]
-                magnet_0 = machine.rotor.magnet
+                magnet_0 = getattr(machine.rotor, "magnet")
             elif isinstance(machine, MachineIPMSM):
-                magnet_dict = machine.rotor.hole[0].get_magnet_dict()
+                magnet_dict = machine.rotor.get_hole_list()[0].get_magnet_dict()
                 magnet_0 = magnet_dict["magnet_0"]
             else:
                 get_logger(self).info(
@@ -683,7 +685,7 @@ class MagElmer(Magnetics):
 
             surf_list = machine.build_geometry(sym=sym)
             pm_index = 6
-            Mangle = []
+            Mangle: list[Any] = []
             Ncond_Aplus = 1
             Ncond_Aminus = 1
             Ncond_Bplus = 1
@@ -859,9 +861,11 @@ class MagElmer(Magnetics):
 
             No_Magnets = pm_index - 6
             magnet_temp = self.T_mag
-            Hcm20 = magnet_0.mat_type.mag.get_Hc()
-            Br = magnet_0.mat_type.mag.get_Brm(T_op=self.T_mag)
-            magnet_permeability = magnet_0.mat_type.mag.mur_lin
+            magnet_0 = needed(magnet_0, "magnet_0")
+            magnet_mag = magnet_0.mat_type.needed_mag()
+            Hcm20 = magnet_mag.get_Hc()
+            Br = magnet_mag.get_Brm(T_op=self.T_mag)
+            magnet_permeability = magnet_mag.mur_lin
             conductivity_m = magnet_0.mat_type.elec.get_conductivity(
                 T_op=magnet_temp, T_ref=20.0
             )

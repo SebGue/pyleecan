@@ -1,3 +1,4 @@
+from typing import Any
 import os
 import re
 import time
@@ -17,7 +18,13 @@ except:
 
 from six import string_types
 
+from pyleecan._core.check import needed
+
 sleeptime = 0.01
+
+
+ifile = ""  # File exchanged with FEMM (Linux)
+ofile = ""
 
 
 class _FEMMHandler(object):
@@ -91,7 +98,7 @@ class _FEMMHandler(object):
                 )
         else:
             # check all environment paths for wine
-            envpath = os.getenv("PATH").split(":")
+            envpath = os.getenv("PATH", "").split(":")
             # add good guesses
             envpath.extend(
                 [
@@ -194,7 +201,7 @@ class _FEMMHandler(object):
     def closefemm_Linux(self):
         global ifile, ofile
         self.callfemm("quit()")
-        del ifile, ofile
+        ifile = ofile = ""
 
     def closefemm(self):
         global is_windows_os
@@ -205,7 +212,7 @@ class _FEMMHandler(object):
             self.closefemm_Linux()
 
     def callfemm_Windows(self, myString):
-        HandleToFEMM = self.HandleToFEMM
+        HandleToFEMM: Any = needed(self.HandleToFEMM, "HandleToFEMM: FEMM is not open")
         x = (
             HandleToFEMM.mlab2femm(myString)
             .replace("[ ", "[")
@@ -322,7 +329,7 @@ class _FEMMHandler(object):
         return 8.2514694 * exp(-0.115943 * awg)
 
     def callfemm_noeval_Windows(self, myString):
-        HandleToFEMM = self.HandleToFEMM
+        HandleToFEMM: Any = needed(self.HandleToFEMM, "HandleToFEMM: FEMM is not open")
         HandleToFEMM.mlab2femm(myString)
 
     def callfemm_noeval_Linux(self, myString):
@@ -363,9 +370,9 @@ class _FEMMHandler(object):
         global is_windows_os
 
         if is_windows_os:
-            self.callfemm_Windows(self, myString)
+            self.callfemm_noeval_Windows(myString)
         else:
-            self.callfemm_Linux(self, myString)
+            self.callfemm_noeval_Linux(myString)
 
     def ci_addarc(self, *arg):
         self.callfemm("ci_addarc" + self.doargs(*arg))

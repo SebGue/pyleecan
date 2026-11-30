@@ -6,12 +6,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan.mesh.solution_mat import SolutionMat
-from pyleecan.scidatatool.utils.conversions import (
-    cart2pol_points as cart2pol,
-)
-from pyleecan.scidatatool.utils.conversions import (
-    pol2cart_points as pol2cart,
-)
 
 if TYPE_CHECKING:
     from pyleecan.mesh.mesh_solution import MeshSolution
@@ -56,13 +50,9 @@ class Mode(SolutionMat):
         shape : ndarray
             ndarray of the shape (Nnodes*Ndof)
         """
-
-        if self.shape_pol is not None and self.shape_pol.size != 0:
-            return self.shape_pol
-        else:
-            shape_xyz = self.shape_xyz
-            points = meshsol.mesh.get_points()
-            return cart2pol(shape_xyz, points)
+        raise NotImplementedError(
+            "Mode.get_shape_pol is not written for the mesh of v2"
+        )
 
     # Inlined from Methods.Simulation.Mode.get_shape_xyz
     def get_shape_xyz(self, meshsol: MeshSolution | None = None) -> np.ndarray:
@@ -80,13 +70,9 @@ class Mode(SolutionMat):
         shape : ndarray
             ndarray of the shape (Nnodes*Ndof)
         """
-
-        if self.shape_xyz is not None and self.shape_xyz.size != 0:
-            return self.shape_xyz
-        else:
-            shape_pol = self.shape_pol
-            points = meshsol.mesh.get_points()
-            return pol2cart(shape_pol, points)
+        raise NotImplementedError(
+            "Mode.get_shape_xyz is not written for the mesh of v2"
+        )
 
     # Inlined from Methods.Simulation.Mode.plot
     def plot(self, i: int, *, meshsol: MeshSolution) -> None:
@@ -106,12 +92,7 @@ class Mode(SolutionMat):
         mesh : pyvista.core.pointset.StructuredGrid
             a pyvista StructuredGrid object
         """
-
-        radial_shape = self.get_shape_pol(meshsol=meshsol)[:, 0]
-        clim = [np.min(radial_shape), np.max(radial_shape)]
-        meshsol.mesh.plot_contour(
-            radial_shape, field_name="Radial displacement", clim=clim
-        )
+        raise NotImplementedError("Mode.plot is not written for the mesh of v2")
 
     # Inlined from Methods.Simulation.Mode.plot_animated
     def plot_animated(self, i: int, *, meshsol: MeshSolution) -> None:
@@ -131,14 +112,6 @@ class Mode(SolutionMat):
         mesh : pyvista.core.pointset.StructuredGrid
             a pyvista StructuredGrid object
         """
-
-        radial_shape = self.get_shape_pol(meshsol=meshsol)[:, 0]
-        shape_xyz = self.get_shape_xyz(meshsol=meshsol)
-        clim = [np.min(radial_shape), np.max(radial_shape)]
-        meshsol.mesh.plot_deformation_animated(
-            shape_xyz,
-            radial_shape,
-            factor=0.05,
-            field_name="Radial displacement",
-            clim=clim,
+        raise NotImplementedError(
+            "Mode.plot_animated is not written for the mesh of v2"
         )

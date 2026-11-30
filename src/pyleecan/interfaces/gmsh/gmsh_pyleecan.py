@@ -7,7 +7,7 @@ from __future__ import annotations
 import cmath
 import os
 from math import ceil, sqrt
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
@@ -241,7 +241,7 @@ class gmsh_pyleecan:
         #####################
         # set origin
         oo = factory.addPoint(0, 0, 0, 0, tag=-1)
-        gmsh_dict = {
+        gmsh_dict: dict[Any, dict[Any, Any]] = {
             0: {
                 "tag": 0,
                 "label": "origin",
@@ -371,7 +371,7 @@ class gmsh_pyleecan:
         # Adding Stator
         #####################
         # init new dict for stator
-        gmsh_dict = {
+        gmsh_dict: dict[Any, dict[Any, Any]] = {
             0: {
                 "tag": 0,
                 "label": "origin",
@@ -1052,20 +1052,21 @@ class gmsh_pyleecan:
             # Gmsh built-in engine does not allow arcs larger than 180deg
             # so arcs are split into two
             if isinstance(line, Arc) and abs(line.get_angle() * 180.0 / np.pi) >= 180.0:
-                rot_dir = 1 if line.is_trigo_direction == True else -1
+                is_trigo_direction: bool = getattr(line, "is_trigo_direction")
+                rot_dir = 1 if is_trigo_direction else -1
                 arc1 = Arc1(
                     begin=line.get_begin(),
                     end=line.get_middle(),
                     radius=rot_dir * line.comp_radius(),
                     prop_dict=line.prop_dict,
-                    is_trigo_direction=line.is_trigo_direction,
+                    is_trigo_direction=is_trigo_direction,
                 )
                 arc2 = Arc1(
                     begin=line.get_middle(),
                     end=line.get_end(),
                     radius=rot_dir * line.comp_radius(),
                     prop_dict=line.prop_dict,
-                    is_trigo_direction=line.is_trigo_direction,
+                    is_trigo_direction=is_trigo_direction,
                 )
                 for arc in [arc1, arc2]:
                     gmsh_pyleecan._add_agline_to_dict(
@@ -1397,7 +1398,7 @@ class gmsh_pyleecan:
         """
         # The defaut symmetry is Zs => We draw only one tooth
         if sym == -1:
-            tooth_surf = lamination.slot.get_surface_tooth(lam=lamination)
+            tooth_surf = lamination.needed_slot().get_surface_tooth(lam=lamination)
             Zs = lamination.get_Zs()
         else:
             tooth_surf = lamination.build_geometry(sym=sym)[0]

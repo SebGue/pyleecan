@@ -40,4 +40,6 @@ class ImportMatrixVal(ImportMatrix):
 
         """
 
+        if self.value is None:  # No data (material without B(H) curve)
+            return None  # ty: ignore[invalid-return-type]
         return self.edit_matrix(self.value)
