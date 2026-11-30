@@ -140,3 +140,343 @@
                 self.Phi_dqh_mag = Phi_dqh_mag
 
         return self.Phi_dqh_mag
+    from numpy import array
+
+    from ....Classes.EEC_PMSM import EEC_PMSM
+    from ....Classes.Electrical import Electrical
+
+
+    def get_Phi_dqh_mag_mean(self):
+        """Get the mean magnets flux linkage in DQH frame
+
+        Parameters
+        ----------
+        self : LUTdq
+            a LUTdq object
+
+        Returns
+        ----------
+        Phi_dqh_mag_mean : ndarray
+            mean magnets flux linkage in dqh frame (3,)
+        """
+
+        eec = self.get_eec()
+
+        if eec is not None and eec.Phid_mag is not None and eec.Phiq_mag is not None:
+            Phi_dqh_mag_mean = array([eec.Phid_mag, eec.Phiq_mag, 0])
+        else:
+            # Get stator winding flux due to magnets
+            Phi_dqh_mag = self.get_Phi_dqh_mag()
+
+            if Phi_dqh_mag is not None:
+                # Get mean value
+                Phi_dqh_mag_mean = Phi_dqh_mag.get_along("time=mean", "phase")[
+                    Phi_dqh_mag.symbol
+                ]
+                # Store in eec for further use
+                if eec is None:
+                    eec = EEC_PMSM()
+                    if self.simu.elec is None:
+                        self.simu.elec = Electrical()
+                    self.simu.elec.eec = eec
+                eec.Phid_mag = float(Phi_dqh_mag_mean[0])
+                eec.Phiq_mag = float(Phi_dqh_mag_mean[1])
+
+            else:
+                Phi_dqh_mag_mean = None
+
+        return Phi_dqh_mag_mean
+    from numpy import zeros, array
+
+    from ....Classes.EEC_PMSM import EEC_PMSM
+
+    from ....Functions.Electrical.dqh_transformation import n2dqh_DataTime
+
+
+    def get_Phi_dqh_mean(self):
+        """Get the mean value of stator flux along dqh axes
+
+        Parameters
+        ----------
+        self : LUTdq
+            a LUTdq object
+
+        Returns
+        ----------
+        Phi_dqh_mean : ndarray
+            mean flux linkage in dqh frame (N_dq, 3)
+        """
+
+        if self.Phi_dqh_mean is None:
+            N_OP = len(self.output_list)
+
+            Phi_dqh_mean = zeros((N_OP, 3))
+
+            stator_label = self.simu.machine.stator.get_label()
+
+            phase_dir = self.output_list[0].elec.phase_dir
+
+            for ii in range(N_OP):
+                eec_i = self.output_list[ii].elec.eec
+
+                if eec_i is not None and eec_i.Phid is not None and eec_i.Phiq is not None:
+                    # Get values from eec
+                    Phi_dqh_mean[ii, :] = array([eec_i.Phid, eec_i.Phiq, 0])
+
+                else:
+                    # Integrate stator winding flux contained in LUT over z
+                    Phi_wind = (
+                        self.output_list[ii]
+                        .mag.Phi_wind_slice[stator_label]
+                        .get_data_along("time", "phase", "z=integrate")
+                    )
+
+                    # dqh transform
+                    Phi_dqh = n2dqh_DataTime(
+                        Phi_wind,
+                        is_dqh_rms=True,
+                        phase_dir=phase_dir,
+                    )
+                    # mean over time axis
+                    Phi_dqh_mean[ii, :] = Phi_dqh.get_along("time=mean", "phase")[
+                        Phi_dqh.symbol
+                    ]
+
+                    # Store values in eec for further use
+                    if eec_i is None:
+                        eec_i = EEC_PMSM()
+                        self.output_list[ii].elec.eec = eec_i
+                    eec_i.Phid = float(Phi_dqh_mean[ii, 0])
+                    eec_i.Phiq = float(Phi_dqh_mean[ii, 1])
+
+            # Store for next call
+            self.Phi_dqh_mean = Phi_dqh_mean
+
+        return self.Phi_dqh_mean
+    import numpy as np
+    import scipy.interpolate as scp_int
+
+
+    def interp_Phi_dqh(self, Id, Iq):
+        """Interpolate stator winding dqh flux in dq plane
+
+        Parameters
+        ----------
+        self : LUTdq
+            a LUTdq object
+        Id : float or ndarray
+            current Id
+        Iq : float or ndarray
+            current Iq
+
+        Returns
+        ----------
+        Phi_dqh : float or ndarray
+            interpolated flux in dqh frame (3)
+        """
+
+        # Calculate average value of dqh flux linkage
+        Phi_dqh_mean = self.get_Phi_dqh_mean()
+
+        # Get unique Id, Iq sorted in ascending order
+        OP_matrix = self.get_OP_array("N0", "Id", "Iq")
+        XId, jd = np.unique(OP_matrix[:, 1], return_inverse=True)
+        XIq, jq = np.unique(OP_matrix[:, 2], return_inverse=True)
+        nd, nq = XId.size, XIq.size
+
+        Phi_dqh_mean_reg = np.zeros((nd, nq, 2))
+        if nd * nq == OP_matrix.shape[0]:
+            # sort flux linkage matrix and reshape to (nd, nq, 2)
+            is_rect_interp = True
+            for ii, (m, n) in enumerate(zip(jd, jq)):
+                Phi_dqh_mean_reg[m, n, :] = Phi_dqh_mean[ii, 0:2]
+        elif nd + nq - 1 == OP_matrix.shape[0]:
+            # Rebuild 2D grid from xId and xIq
+            is_rect_interp = True
+            Phi_dqh_mag = self.get_Phi_dqh_mag_mean()
+            for m, x in enumerate(XId):
+                for n, y in enumerate(XIq):
+                    # Find indice of current Id value in OP_matrix
+                    ii = np.where(OP_matrix[:, 1] == x)[0]
+                    # Find indice of current Iq value in OP_matrix
+                    jj = np.where(OP_matrix[:, 2] == y)[0]
+                    # check if (Id, Iq) is in OP_matrix
+                    kk = np.intersect1d(ii, jj)
+                    if kk.size > 0:
+                        # take values directly from Phi_dqh_mean if (Id, Iq) is in OP_matrix
+                        Phi_dqh_mean_reg[m, n, :] = Phi_dqh_mean[kk, 0:2]
+                    else:
+                        # Sum flux values for (Id, Iq): Phi_dq(Id, Iq) = Phi_dq(Id, 0) + Phi_dq(0, Iq)
+                        Phi_dqh_mean_reg[m, n, :] = (
+                            Phi_dqh_mean[ii, :2] + Phi_dqh_mean[jj, :2] - Phi_dqh_mag[:2]
+                        )
+        else:
+            is_rect_interp = False
+
+        if nd == 1:
+            # 1D interpolation along q axis
+            Phi_dqh_interp = scp_int.interp1d(XIq, Phi_dqh_mean_reg, kind="linear", axis=1)
+        elif nq == 1:
+            # 1D interpolation along d axis
+            Phi_dqh_interp = scp_int.interp1d(XId, Phi_dqh_mean_reg, kind="linear", axis=0)
+        elif is_rect_interp:
+            # 2D regular grid interpolation
+            Phi_dqh_interp = scp_int.RegularGridInterpolator(
+                (XId, XIq), Phi_dqh_mean_reg, method="linear"
+            )
+        else:
+            # 2D scattered interpolation
+            Phi_dqh_interp = scp_int.LinearNDInterpolator(
+                (OP_matrix[:, 1], OP_matrix[:, 2]), Phi_dqh_mean[:, 0:2]
+            )
+
+        # Init dqh flux linkage
+        if np.isscalar(Id) and np.isscalar(Iq):
+            n_OP = 1
+        else:
+            n_OP = Id.size
+        Phi_dqh = np.zeros((3, n_OP))
+
+        if nd == 1:
+            Phi_dqh[0:2, :] = np.squeeze(Phi_dqh_interp(Iq)).T
+        elif nq == 1:
+            Phi_dqh[0:2, :] = np.squeeze(Phi_dqh_interp(Id)).T
+        else:
+            Phid_dqh_val = Phi_dqh_interp((Id, Iq))
+            # Interpolate Phid and Phiq, Phih is enforced to 0
+            if n_OP == 1:
+                Phi_dqh[0:2, :] = Phid_dqh_val[:, None]
+            else:
+                Phi_dqh[0:2, :] = Phid_dqh_val.T
+
+        return Phi_dqh
+    import numpy as np
+    import scipy.interpolate as scp_int
+
+    from ....Functions.Electrical.comp_loss_joule import comp_loss_joule
+
+
+    def interp_Ploss_dqh(self, Id, Iq, N0, exclude_models=[]):
+        """Interpolate losses in function of Id and Iq and for given speed
+        Meant to be used with SIPMSM/IPMSM machine with LossFEA (to have the correct loss models name)
+
+        Parameters
+        ----------
+        self : LUTdq
+            a LUTdq object
+        Id : float or ndarray
+            current Id
+        Iq : float or ndarray
+            current Iq
+        N0: float
+            rotation speed [rpm]
+        exclude_models: list of strings
+            list of LossModel names to exclude from the interpolation
+
+        Returns
+        ----------
+        Ploss_dqh : float or ndarray
+            interpolated losses function of dq currents (N_OP, 5)
+            - 1st column : Joule losses
+            - 2nd column : stator core losses
+            - 3rd column : magnet losses
+            - 4th column : rotor core losses
+            - 5th column : proximity losses
+        """
+
+        # Name of the losses model to interpolate (in order)
+        name_list = ["joule", "stator core", "magnets", "rotor core", "proximity"]
+        # Check that all the losses are available
+        if self.output_list is None or len(self.output_list) == 0:
+            raise Exception(
+                "Error, interpolation requires output_list, check is_keep_all_output"
+            )
+        out1 = self.output_list[0]
+        for name in name_list:
+            if name not in out1.loss.loss_dict.keys():
+                raise Exception(
+                    "Error " + name + " is missing in " + str(out1.loss.loss_dict.keys())
+                )
+
+        p = self.simu.machine.get_pole_pair_number()
+
+        felec = N0 / 60 * p
+
+        Ploss_dqh = np.zeros(
+            (len(self.output_list), len(self.output_list[0].loss.loss_dict))
+        )
+        for ii, out in enumerate(self.output_list):
+            for kk, loss_name in enumerate(name_list):
+                loss = out.loss.loss_dict[loss_name]
+                if loss.loss_model not in exclude_models:
+                    Ploss_dqh[ii, kk] = loss.get_loss_scalar(felec)
+
+        # Get unique Id, Iq sorted in ascending order
+        OP_matrix = self.get_OP_array("N0", "Id", "Iq")
+        XId, jd = np.unique(OP_matrix[:, 1], return_inverse=True)
+        XIq, jq = np.unique(OP_matrix[:, 2], return_inverse=True)
+        nd, nq = XId.size, XIq.size
+
+        Ploss_dqh_mat = np.zeros((nd, nq, 5))
+        # Perform 2D interpolation
+        if nd * nq == OP_matrix.shape[0]:
+            # sort flux linkage matrix and reshape to (nd, nq, 2)
+            is_rect_interp = True
+            for ii, (m, n) in enumerate(zip(jd, jq)):
+                Ploss_dqh_mat[m, n, :] = Ploss_dqh[ii, :]
+        elif nd + nq - 1 == OP_matrix.shape[0]:
+            # Rebuild 2D grid from xId and xIq
+            is_rect_interp = True
+            # Find Id=Iq=0
+            i0 = self.get_index_open_circuit()
+            Ploss_dqh_mag = Ploss_dqh[i0, :]
+            for m, x in enumerate(XId):
+                for n, y in enumerate(XIq):
+                    # Find indice of current Id value in OP_matrix
+                    ii = np.where(OP_matrix[:, 1] == x)[0]
+                    # Find indice of current Iq value in OP_matrix
+                    jj = np.where(OP_matrix[:, 2] == y)[0]
+                    # check if (Id, Iq) is in OP_matrix
+                    kk = np.intersect1d(ii, jj)
+                    if kk.size > 0:
+                        # take values directly from Phi_dqh_mean if (Id, Iq) is in OP_matrix
+                        Ploss_dqh_mat[m, n, :] = Ploss_dqh[kk, :]
+                    else:
+                        # Sum flux values for (Id, Iq): Phi_dq(Id, Iq) = Phi_dq(Id, 0) + Phi_dq(0, Iq)
+                        Ploss_dqh_mat[m, n, :] = (
+                            Ploss_dqh[ii, :] + Ploss_dqh[jj, :] - Ploss_dqh_mag
+                        )
+
+        else:
+            is_rect_interp = False
+
+        if nd == 1:
+            # 1D interpolation along q axis
+            Ploss_dqh_interp = scp_int.interp1d(XIq, Ploss_dqh_mat, kind="linear", axis=1)
+        elif nq == 1:
+            # 1D interpolation along d axis
+            Ploss_dqh_interp = scp_int.interp1d(XId, Ploss_dqh_mat, kind="linear", axis=0)
+        elif is_rect_interp:
+            # regular grid interpolation
+            Ploss_dqh_interp = scp_int.RegularGridInterpolator(
+                (XId, XIq), Ploss_dqh_mat, method="linear"
+            )
+        else:
+            # scattered interpolation
+            # not working since LinearNDInterpolator is not of same class as RegularGridInterpolator
+            Ploss_dqh_interp = scp_int.LinearNDInterpolator(
+                (OP_matrix[:, 1], OP_matrix[:, 2]), Ploss_dqh
+            )
+
+        # Interpolate losses function of dq currents
+        if nd == 1:
+            Ploss_dqh = np.squeeze(Ploss_dqh_interp(Iq))
+        elif nq == 1:
+            Ploss_dqh = np.squeeze(Ploss_dqh_interp(Id))
+        else:
+            if np.isscalar(Id) and np.isscalar(Iq):
+                Ploss_dqh = Ploss_dqh_interp((Id, Iq))[:, None]
+            else:
+                Ploss_dqh = Ploss_dqh_interp((Id, Iq))
+
+        return Ploss_dqh
