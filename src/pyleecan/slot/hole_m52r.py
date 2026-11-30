@@ -393,7 +393,7 @@ class HoleM52R(HoleMag):
             mag_dict["magnet_0"] += np.pi
 
         if self.magnetization_dict_offset is not None:
-            for key, value in self.magnetization_dict_offset:
+            for key, value in self.magnetization_dict_offset.items():
                 mag_dict[key] += value
 
         return mag_dict
@@ -585,10 +585,10 @@ class HoleM52R(HoleMag):
                     lam=lam,
                 )
         elif type_add_active == 0:
-            # Remove magnets
-            lam = lam.model_copy(deep=True)
-            lam.hole[0].remove_magnet()
-            return lam.hole[0].plot_schematics(
+            if lam is None:
+                raise ParentMissingError("Error: The hole is not inside a Lamination")
+            hole, lam = self._without_magnet(lam)
+            return hole.plot_schematics(
                 is_default=False,
                 is_add_point_label=is_add_point_label,
                 is_add_schematics=is_add_schematics,

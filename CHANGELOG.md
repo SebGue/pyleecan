@@ -51,9 +51,14 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **Layout**: class packages at the root (`pyleecan.slot`, `pyleecan.machine`...), functions of a
   package in `<package>/utils`, `interfaces` (FEMM, GMSH, PyVista), `gui`, `data`. Old and
   new paths: `tools/migration/name_map.csv`.
+- `Ndisc` is accepted by `comp_height` and `comp_surface` of every slot (not used by the analytical
+  ones); `Slot.build_geometry_active(Nrad, Ntan, is_simplified, ...)` on every slot.
 - **Containers given as arguments**: `slot.comp_height()` -> `slot.comp_height(lam=lam)`
   (about 730 methods). Without it, a `TypeError` names the argument.
 - **Constructors**: keyword arguments only; unknown arguments and attributes are refused.
+- **Dimensions to give**: `SlotW11`, `SlotW11_2`, `SlotW23`, `HoleM60` to `HoleM63` had None as default
+  dimensions (`SlotW11()` gave a slot that fails later); they must be given, except `W1`, `W2` or
+  `W3` (constant tooth) and the magnets of `HoleM61`. Files with missing values load.
 - **None** only in the fields typed `X | None`; `-1` is no default value any more (leave the
   argument out).
 - **API**: `model_dump` / `model_validate` for `as_dict` / `from_dict` and `init_dict=`,
@@ -92,7 +97,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   a normal Python class, without generation.
 - **No parent link**: the inputs of a method are its arguments, seen and checked by the tools.
 - **Type hints**: 75 % of the parameters without the GUI (1 % in v1); checked with `ty`
-  by the CI, package by package (`_core`, `geometry`; the others in progress).
+  by the CI, package by package (`_core`, `geometry`, `slot`; the others in progress).
 - **Names**: packages and modules in snake_case, absolute imports, checked by `ruff` and
   tests; editors can navigate, complete and rename.
 - **Normal imports**: the generated classes of v1 imported each method in a `try`, and classes by
@@ -153,8 +158,8 @@ faster.
 
 ### Maintainability
 
-- **Python 3.11 to 3.14**, Windows and Ubuntu, tested on each push (macOS: added to the CI, to be
-  confirmed by its first run). v1 had no CI in its repository.
+- **Python 3.11 to 3.14**, Windows and Ubuntu, tested on each push (macOS: every week and on
+  demand, to be confirmed by its first run). v1 had no CI in its repository.
 - **Dependencies**: pydantic and orjson (maintained, widely used) replace generated code and four
   file formats; `h5py`, `cloudpickle`, `setuptools` and SciDataTool are not needed any more. v1
   installed SWAT-EM from a git repository when it was installed.
@@ -193,6 +198,14 @@ Machine, slots and windings:
   exist): None in place of an error.
 - `BoreSinePole.get_bore_line`: `raise ()`, a `TypeError`.
 - End windings out of a slot winding lamination: `AttributeError` in place of a warning.
+- `magnetization_dict_offset` with a value: `ValueError` in the 12 hole classes using it.
+- `plot_schematics(type_add_active=0)` of `HoleM51`, `HoleM57`, `HoleM58`, `HoleM60` to `HoleM63`
+  removed the magnets of the machine.
+- `Slot.plot`: color of the stator for a rotor; `Hole.plot(is_add_ref=True)`: `AttributeError`;
+  `SlotM18_2.plot_schematics`: `H0` does not exist.
+- `SlotW11.check`, `SlotW11_2.check`: a missing dimension was returned as a text, not read by the
+  callers, in place of an error.
+- `HoleMLSRPM.comp_volume_magnet`, `comp_mass_magnet`: magnet without length or density.
 - `SurfLine.get_patches` without line; `Surface.draw_FEMM` without its dict.
 - `SurfRing`: `comp_point_ref` (`TypeError`), `discretize` and `plot_lines` with circles;
   `SurfLine.scale` without reference point.

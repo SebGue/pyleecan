@@ -4,6 +4,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"
 
 concurrency:
   group: tests-${{ github.ref }}
@@ -25,7 +27,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        # macOS: every week, on demand, or with [macos] in the commit message (few runners)
+        os: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+          || contains(github.event.head_commit.message || '', '[macos]'))
+          && '["windows-latest", "ubuntu-latest", "macos-latest"]'
+          || '["windows-latest", "ubuntu-latest"]') }}
         python: ["3.11", "3.14"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30

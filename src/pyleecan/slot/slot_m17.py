@@ -18,6 +18,7 @@ from pyleecan.utils.plot import (
     MAIN_LINE_STYLE,
     MAIN_LINE_WIDTH,
     SC_FONT_SIZE,
+    remove_legend,
 )
 
 if TYPE_CHECKING:
@@ -101,7 +102,7 @@ class SlotM17(Slot):
         return np.pi
 
     # Inlined from Methods.Slot.SlotM17.comp_height
-    def comp_height(self, *, lam: Lamination) -> float:
+    def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
 
@@ -109,6 +110,8 @@ class SlotM17(Slot):
         ----------
         self : SlotM17
             A SlotM17 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination of the slot
 
@@ -122,13 +125,15 @@ class SlotM17(Slot):
         return lam.Rext - lam.Rint
 
     # Inlined from Methods.Slot.SlotM17.comp_height_active
-    def comp_height_active(self, *, lam: Lamination) -> float:
+    def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the active area
 
         Parameters
         ----------
         self : SlotM17
             A SlotM17 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -142,7 +147,7 @@ class SlotM17(Slot):
         return lam.Rext - lam.Rint
 
     # Inlined from Methods.Slot.SlotM17.comp_surface
-    def comp_surface(self, *, lam: Lamination) -> float:
+    def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -150,6 +155,8 @@ class SlotM17(Slot):
         ----------
         self : SlotM17
             A SlotM17 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination of the slot
 
@@ -163,13 +170,15 @@ class SlotM17(Slot):
         return np.pi / 2 * (lam.Rext**2 - lam.Rint**2)
 
     # Inlined from Methods.Slot.SlotM17.comp_surface_active
-    def comp_surface_active(self, *, lam: Lamination) -> float:
+    def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner active surface (by analytical computation)
 
         Parameters
         ----------
         self : SlotM17
             A SlotM17 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination of the slot
 
@@ -441,7 +450,7 @@ class SlotM17(Slot):
             if manager is not None:
                 manager.set_window_title(type(self).__name__ + " Schematics")
             ax.set_title("")
-            ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_axis_off()
             fig.tight_layout()
 

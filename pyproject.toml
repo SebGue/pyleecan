@@ -147,6 +147,7 @@ python-platform = "linux"  # Same result on every computer
 include = [
     "src/pyleecan/_core",
     "src/pyleecan/geometry",
+    "src/pyleecan/slot",
 ]
 
 [tool.ruff]

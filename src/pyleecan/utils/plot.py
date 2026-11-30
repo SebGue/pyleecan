@@ -118,3 +118,10 @@ def plot_quote(
         linestyle=SC_LINE_STYLE,
         linewidth=SC_LINE_WIDTH,
     )
+
+
+def remove_legend(ax: Axes) -> None:
+    """Remove the legend of an axis, if there is one"""
+    legend = ax.get_legend()
+    if legend is not None:
+        legend.remove()

@@ -54,6 +54,9 @@ def check_error(cls, error, constructor=False):
                 f"{cls.__name__}.__init__() got an unexpected keyword argument {name!r}"
             )
         return CheckTypeError(f"{name} is not a property of the object")
+    if kind == "missing":
+        names = [str(item["loc"][-1]) for item in details if item["type"] == "missing"]
+        return CheckTypeError(f"You must set {', '.join(names)} ({cls.__name__})")
     if kind == "no_such_attribute":
         return AttributeError(f'{cls.__name__} class has no "{name}" property')
     for errors, error_class in (

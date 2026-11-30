@@ -1,3 +1,4 @@
+from pyleecan._core.incomplete import incomplete_object
 import pytest
 from numpy import pi
 
@@ -43,7 +44,7 @@ class TestComplexRuleHoleM61(object):
         # Construct the machine in which the hole will be set
         machine = MachineIPMSM()
         machine.rotor = LamHole()
-        machine.rotor.hole.append(HoleM61())
+        machine.rotor.hole.append(incomplete_object(HoleM61))
         machine.rotor.is_stator = False
         machine.rotor.is_internal = True
 

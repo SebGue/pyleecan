@@ -22,6 +22,7 @@ from pyleecan.utils.plot import (
     P_FONT_SIZE,
     SC_FONT_SIZE,
     TEXT_BOX,
+    remove_legend,
 )
 
 if TYPE_CHECKING:
@@ -451,7 +452,7 @@ class SlotWLSRPM(Slot):
         return 2 * (np.pi / self.Zs - np.arcsin(self.W3 / 2 / Rbo))
 
     # Inlined from Methods.Slot.SlotWLSRPM.comp_height
-    def comp_height(self, *, lam: Lamination) -> float:
+    def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
 
@@ -459,6 +460,8 @@ class SlotWLSRPM(Slot):
         ----------
         self : SlotWLSRPM
             A SlotWLSRPM object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -805,7 +808,7 @@ class SlotWLSRPM(Slot):
             if manager is not None:
                 manager.set_window_title(type(self).__name__ + " Schematics")
             ax.set_title("")
-            ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_axis_off()
             fig.tight_layout()
 

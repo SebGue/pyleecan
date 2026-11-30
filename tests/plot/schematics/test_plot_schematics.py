@@ -1,3 +1,4 @@
+from pyleecan._core.incomplete import incomplete_object
 import pytest
 from pyleecan.slot.slot_circ import SlotCirc
 from pyleecan.slot.slot_m10 import SlotM10
@@ -80,8 +81,8 @@ SlotM_list = [
 
 SlotW_list = [
     SlotW10(),
-    SlotW11(),
-    SlotW11_2(),
+    incomplete_object(SlotW11),
+    incomplete_object(SlotW11_2),
     SlotW12(),
     SlotW13(),
     SlotW14(),
@@ -89,7 +90,7 @@ SlotW_list = [
     SlotW16(),
     SlotW21(),
     SlotW22(),
-    SlotW23(),
+    incomplete_object(SlotW23),
     SlotW24(),
     SlotW25(),
     SlotW26(),
@@ -117,10 +118,10 @@ Hole_list = [
     VentilationCirc(),
     VentilationPolar(),
     VentilationTrap(),
-    HoleM60(),
-    HoleM61(),
-    HoleM62(),
-    HoleM63(),
+    incomplete_object(HoleM60),
+    incomplete_object(HoleM61),
+    incomplete_object(HoleM62),
+    incomplete_object(HoleM63),
 ]
 
 
@@ -207,7 +208,7 @@ plot_test.append(
 
 plot_test.append(
     {
-        "test_obj": SlotW11(),
+        "test_obj": incomplete_object(SlotW11),
         "type_add_active": 1,
         "method_name": "plot_schematics_constant_tooth",
     }
@@ -215,7 +216,7 @@ plot_test.append(
 
 plot_test.append(
     {
-        "test_obj": SlotW11_2(),
+        "test_obj": incomplete_object(SlotW11_2),
         "type_add_active": 1,
         "method_name": "plot_schematics_constant_tooth",
     }
@@ -230,7 +231,7 @@ plot_test.append(
 
 plot_test.append(
     {
-        "test_obj": SlotW23(),
+        "test_obj": incomplete_object(SlotW23),
         "type_add_active": 1,
         "method_name": "plot_schematics_constant_tooth",
     }
@@ -255,14 +256,14 @@ for hole in Hole_list:
 
 hole_test.append(
     {
-        "test_obj": HoleM62(),
+        "test_obj": incomplete_object(HoleM62),
         "type_add_active": 2,
         "method_name": "plot_schematics_radial",
     }
 )
 hole_test.append(
     {
-        "test_obj": HoleM63(),
+        "test_obj": incomplete_object(HoleM63),
         "type_add_active": 2,
         "method_name": "plot_schematics_top_flat",
     }

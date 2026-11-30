@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Self, cast
 
 from pyleecan.slot.hole import Hole
 
@@ -20,6 +20,8 @@ class HoleMag(Hole):
         # (not defined at runtime: no field, no method)
 
         def comp_surface_magnet_id(self, *args: Any, **kwargs: Any) -> float: ...
+
+        def remove_magnet(self, *args: Any, **kwargs: Any) -> None: ...
 
     # Inlined from Methods.Slot.HoleMag.comp_mass_magnet_id
     def comp_mass_magnet_id(self, index: int, *, lam: Lamination) -> float:
@@ -140,6 +142,27 @@ class HoleMag(Hole):
 
         return V
 
+    def _without_magnet(self, lam: Lamination) -> tuple[Self, Lamination]:
+        """Copy of the hole and of its lamination, without the magnets of the hole
+
+        Parameters
+        ----------
+        self : HoleMag
+            A HoleMag object
+        lam : Lamination
+            Lamination of the hole
+
+        Returns
+        -------
+        hole, lam : HoleMag, Lamination
+            The hole without magnet, in the copy of the lamination
+        """
+        index = [hole is self for hole in lam.get_hole_list()].index(True)
+        lam = lam.model_copy(deep=True)
+        hole = cast("Self", lam.get_hole_list()[index])
+        hole.remove_magnet()
+        return hole, lam
+
     # Inlined from Methods.Slot.HoleMag.get_magnet_list
     def get_magnet_list(self) -> list:
         """Return the list of magnet (including None)
@@ -158,8 +181,7 @@ class HoleMag(Hole):
 
         magnet_list = []
         if hasattr(self, "magnet_dict"):
-            for value in self.magnet_dict.values():
-                magnet_list.append(value)
+            magnet_list.extend(getattr(self, "magnet_dict").values())
         else:
             mag_id = 0
             while hasattr(self, "magnet_" + str(mag_id)):

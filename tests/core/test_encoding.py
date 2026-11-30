@@ -1,5 +1,6 @@
 """Exact round trip of the files, for every kind of value."""
 
+from pyleecan._core.incomplete import incomplete_object
 import gzip
 import json
 import math
@@ -175,7 +176,7 @@ def test_interrupted_save_keeps_the_file(tmp_path, monkeypatch):
 
 def test_collections(tmp_path):
     path = (tmp_path / "objects.json").as_posix()
-    objects = [SlotW10(W0=1e-3), [SlotW11(), None], {"a": LamSlotWind()}, (1, 2)]
+    objects = [SlotW10(W0=1e-3), [incomplete_object(SlotW11), None], {"a": LamSlotWind()}, (1, 2)]
     save(objects, path)
     assert load_list(path) == objects
     save({"a": objects[0], "b": [objects[2]]}, path)

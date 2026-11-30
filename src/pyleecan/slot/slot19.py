@@ -195,7 +195,7 @@ class Slot19(Slot):
             return float(2 * np.arcsin(self.W0 / (2 * Rbo)))
 
     # Inlined from Methods.Slot.Slot19.comp_height
-    def comp_height(self, *, lam: Lamination) -> float:
+    def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
 
@@ -203,6 +203,8 @@ class Slot19(Slot):
         ----------
         self : Slot19
             A Slot19 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -216,7 +218,7 @@ class Slot19(Slot):
         return self.H0
 
     # Inlined from Methods.Slot.Slot19.comp_surface
-    def comp_surface(self, *, lam: Lamination) -> float:
+    def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -224,6 +226,8 @@ class Slot19(Slot):
         ----------
         self : Slot19
             A Slot19 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 

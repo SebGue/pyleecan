@@ -42,7 +42,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   of the values: `_core/field_values.py`; what only a file accepts: `_core/loading.py`; files:
   `_core/io` (`encoding.py`, `loader.py`, `saver.py`).
 - None only in the fields typed `X | None`; incomplete objects (loaded from a file, drafts
-  of the GUI) in `_core/incomplete.py`: `set_empty`, no global switch.
+  of the GUI, converters) in `_core/incomplete.py`: `set_empty`, `incomplete_object`, no global switch.
 - A module loaded lazily or inside a function says why in a comment (circular import,
   heavy optional dependency).
 

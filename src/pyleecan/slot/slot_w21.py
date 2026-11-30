@@ -27,6 +27,7 @@ from pyleecan.utils.plot import (
     SC_FONT_SIZE,
     TEXT_BOX,
     plot_quote,
+    remove_legend,
 )
 
 if TYPE_CHECKING:
@@ -218,6 +219,7 @@ class SlotW21(Slot):
         self,
         Nrad: int,
         Ntan: int,
+        is_simplified: bool = False,
         alpha: float = 0,
         delta: complex = 0,
         lam_label: str | None = None,
@@ -234,6 +236,8 @@ class SlotW21(Slot):
             Number of radial layer
         Ntan : int
             Number of tangentiel layer
+        is_simplified : bool
+            Not used (the zones are the same)
         alpha : float
             Angle for rotation (Default value = 0) [rad]
         delta : Complex
@@ -388,7 +392,7 @@ class SlotW21(Slot):
         return float(2 * np.arcsin(self.W0 / (2 * Rbo)))
 
     # Inlined from Methods.Slot.SlotW21.comp_height
-    def comp_height(self, *, lam: Lamination) -> float:
+    def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
 
@@ -396,6 +400,8 @@ class SlotW21(Slot):
         ----------
         self : SlotW21
             A SlotW21 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -419,13 +425,15 @@ class SlotW21(Slot):
             return self.H0 + H1 + self.H2 + Harc
 
     # Inlined from Methods.Slot.SlotW21.comp_height_active
-    def comp_height_active(self, *, lam: Lamination) -> float:
+    def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the winding area
 
         Parameters
         ----------
         self : SlotW21
             A SlotW21 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -439,7 +447,7 @@ class SlotW21(Slot):
         return self.H2
 
     # Inlined from Methods.Slot.SlotW21.comp_surface
-    def comp_surface(self, *, lam: Lamination) -> float:
+    def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -447,6 +455,8 @@ class SlotW21(Slot):
         ----------
         self : SlotW21
             A SlotW21 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -459,13 +469,15 @@ class SlotW21(Slot):
         return self.comp_surface_active(lam=lam) + self.comp_surface_opening(lam=lam)
 
     # Inlined from Methods.Slot.SlotW21.comp_surface_active
-    def comp_surface_active(self, *, lam: Lamination) -> float:
+    def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner surface for winding (by analytical computation)
 
         Parameters
         ----------
         self : SlotW21
             A SlotW21 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -481,7 +493,7 @@ class SlotW21(Slot):
         return S3
 
     # Inlined from Methods.Slot.SlotW21.comp_surface_opening
-    def comp_surface_opening(self, *, lam: Lamination) -> float:
+    def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -489,6 +501,8 @@ class SlotW21(Slot):
         ----------
         self : SlotW21
             A SlotW21 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -911,7 +925,7 @@ class SlotW21(Slot):
             if manager is not None:
                 manager.set_window_title(type(self).__name__ + " Schematics")
             ax.set_title("")
-            ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_axis_off()
             fig.tight_layout()
 

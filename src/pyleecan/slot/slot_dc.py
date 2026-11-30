@@ -254,7 +254,7 @@ class SlotDC(Slot):
         return float(2 * np.arcsin(self.W1 / (2 * Rbo)))
 
     # Inlined from Methods.Slot.SlotDC.comp_height
-    def comp_height(self, *, lam: Lamination) -> float:
+    def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the top of the Slot is an Arc
 
@@ -262,6 +262,8 @@ class SlotDC(Slot):
         ----------
         self : SlotDC
             A SlotDC object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -285,13 +287,15 @@ class SlotDC(Slot):
             return H + Harc
 
     # Inlined from Methods.Slot.SlotDC.comp_height_active
-    def comp_height_active(self, *, lam: Lamination) -> float:
+    def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the winding area
 
         Parameters
         ----------
         self : SlotDC
             A SlotDC object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -310,7 +314,7 @@ class SlotDC(Slot):
         )
 
     # Inlined from Methods.Slot.SlotDC.comp_surface
-    def comp_surface(self, *, lam: Lamination) -> float:
+    def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the top of the Slot is an Arc
 
@@ -318,6 +322,8 @@ class SlotDC(Slot):
         ----------
         self : SlotDC
             A SlotDC object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -361,13 +367,15 @@ class SlotDC(Slot):
             return Swind + S6 + Sarc
 
     # Inlined from Methods.Slot.SlotDC.comp_surface_active
-    def comp_surface_active(self, *, lam: Lamination) -> float:
+    def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner surface for winding (by analytical computation)
 
         Parameters
         ----------
         self : SlotDC
             A SlotDC object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 

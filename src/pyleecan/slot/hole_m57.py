@@ -25,6 +25,7 @@ from pyleecan.utils.plot import (
     P_FONT_SIZE,
     SC_FONT_SIZE,
     TEXT_BOX,
+    remove_legend,
 )
 
 if TYPE_CHECKING:
@@ -510,7 +511,7 @@ class HoleM57(HoleMag):
             mag_dict["magnet_1"] += np.pi
 
         if self.magnetization_dict_offset is not None:
-            for key, value in self.magnetization_dict_offset:
+            for key, value in self.magnetization_dict_offset.items():
                 mag_dict[key] += value
 
         return mag_dict
@@ -672,8 +673,20 @@ class HoleM57(HoleMag):
                 raise ParentMissingError("Error: The hole is not inside a Lamination")
 
             # Remove the magnets
-            if type_add_active == 0:
-                lam.hole[0].remove_magnet()
+            if type_add_active == 0 and self.has_magnet():
+                hole, lam = self._without_magnet(lam)
+                return hole.plot_schematics(
+                    is_default=False,
+                    is_add_point_label=is_add_point_label,
+                    is_add_schematics=is_add_schematics,
+                    is_add_main_line=is_add_main_line,
+                    type_add_active=type_add_active,
+                    save_path=save_path,
+                    is_show_fig=is_show_fig,
+                    fig=fig,
+                    ax=ax,
+                    lam=lam,
+                )
 
             alpha = np.pi / 2  # To rotate the schematics
             fig, ax = lam.plot(
@@ -941,7 +954,7 @@ class HoleM57(HoleMag):
             if manager is not None:
                 manager.set_window_title(type(self).__name__ + " Schematics")
             ax.set_title("")
-            ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_axis_off()
             fig.tight_layout()
 

@@ -1,7 +1,7 @@
 """Draft of an object edited by a page: the only object of the GUI with empty fields."""
 
 from pyleecan._core.errors import CheckError, CheckMaxError, CheckMinError
-from pyleecan._core.incomplete import required_fields, set_empty
+from pyleecan._core.incomplete import incomplete_object, required_fields, set_empty
 from pyleecan._core.pyleecan_model import PyleecanModel
 
 
@@ -17,7 +17,7 @@ def missing_message(names):
 
 def empty_object(cls, names):
     """New object with empty fields, the ones the user has to fill."""
-    obj = cls()
+    obj = incomplete_object(cls)
     for name in names:
         set_empty(obj, name)
     return obj
@@ -62,8 +62,9 @@ class Draft:
         self.is_edited = False
         others = required_fields(type(obj)).difference(self.needed)
         for name in missing_fields(obj, others):
-            default = type(obj).model_fields[name].get_default(call_default_factory=True)
-            setattr(self.obj, name, default)
+            info = type(obj).model_fields[name]
+            if not info.is_required():  # The ones without default value stay empty
+                setattr(self.obj, name, info.get_default(call_default_factory=True))
 
     def set(self, name, value):
         """Set a field: None empties it, a value refused by the class too (``errors``)"""

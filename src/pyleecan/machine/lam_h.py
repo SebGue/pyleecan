@@ -10,6 +10,7 @@ from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
 from pyleecan.slot.hole import Hole
 from pyleecan.utils.init_fig import init_fig
+from pyleecan.utils.plot import remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -403,8 +404,7 @@ class LamH(Lamination):
         if is_clean_plot:
             ax.set_axis_off()
             ax.axis("equal")
-            if ax.get_legend() is not None:
-                ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_title("")
 
         if is_show_fig:

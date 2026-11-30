@@ -1,9 +1,13 @@
 import sys
 
+import pytest
+
 from numpy import pi
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
+from tests.gui import incomplete
+from pyleecan._core.errors import SlotCheckError
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.material.material import Material
 from pyleecan.slot.slot_w11 import SlotW11
@@ -289,7 +293,7 @@ class TestPWSlot11:
         """Check that the check is working correctly"""
         self.test_obj = LamSlotWind(Rint=0.7, Rext=0.5)
 
-        self.test_obj.slot = SlotW11(
+        self.test_obj.slot = incomplete(SlotW11,
             H0=None,
             H1=0.11,
             H2=0.12,
@@ -299,44 +303,49 @@ class TestPWSlot11:
             R1=0.5,
         )
         # self.widget = PWSlot11(self.test_obj)
-        assert self.test_obj.slot.check(lam=self.test_obj) == "You must set H0 !"
+        with pytest.raises(SlotCheckError, match="You must set H0 !"):
+            self.test_obj.slot.check(lam=self.test_obj)
 
-        self.test_obj.slot = SlotW11(
+        self.test_obj.slot = incomplete(SlotW11,
             H0=0.10, H1=None, H2=0.12, W0=0.11, W1=0.14, W2=0.15, R1=0.5
         )
-        assert self.test_obj.slot.check(lam=self.test_obj) == "You must set H1 !"
+        with pytest.raises(SlotCheckError, match="You must set H1 !"):
+            self.test_obj.slot.check(lam=self.test_obj)
 
-        self.test_obj.slot = SlotW11(
+        self.test_obj.slot = incomplete(SlotW11,
             H0=0.10, H1=0.11, H2=None, W0=0.11, W1=0.14, W2=0.15, R1=0.5
         )
-        assert self.test_obj.slot.check(lam=self.test_obj) == "You must set H2 !"
+        with pytest.raises(SlotCheckError, match="You must set H2 !"):
+            self.test_obj.slot.check(lam=self.test_obj)
 
-        self.test_obj.slot = SlotW11(
+        self.test_obj.slot = incomplete(SlotW11,
             H0=0.10, H1=0.11, H2=0.12, W0=None, W1=0.14, W2=0.15, R1=0.5
         )
-        assert self.test_obj.slot.check(lam=self.test_obj) == "You must set W0 !"
+        with pytest.raises(SlotCheckError, match="You must set W0 !"):
+            self.test_obj.slot.check(lam=self.test_obj)
 
         self.test_obj.slot = SlotW11(
             H0=0.10, H1=0.11, H2=0.12, W0=0.11, W1=None, W2=0.15, R1=0.5
         )
-        assert self.test_obj.slot.check(lam=self.test_obj) == "You must set W1 !"
+        with pytest.raises(SlotCheckError, match="You must set W1 !"):
+            self.test_obj.slot.check(lam=self.test_obj)
         self.test_obj.slot = SlotW11(
             H0=0.10, H1=0.11, H2=0.12, W0=0.11, W1=0.14, W2=None, R1=0.5
         )
-        assert self.test_obj.slot.check(lam=self.test_obj) == "You must set W2 !"
+        with pytest.raises(SlotCheckError, match="You must set W2 !"):
+            self.test_obj.slot.check(lam=self.test_obj)
 
-        self.test_obj.slot = SlotW11(
+        self.test_obj.slot = incomplete(SlotW11,
             H0=0.10, H1=5.3, H2=0.12, W0=0.11, W1=0.14, W2=0.15, R1=None
         )
-        assert self.test_obj.slot.check(lam=self.test_obj) == "You must set R1 !"
+        with pytest.raises(SlotCheckError, match="You must set R1 !"):
+            self.test_obj.slot.check(lam=self.test_obj)
 
         self.test_obj.slot = SlotW11(
             H0=0.10, H1=5.3, H2=0.12, W0=0.11, W3=None, R1=0.5, is_cstt_tooth=True
         )
-        assert (
+        with pytest.raises(SlotCheckError, match="You must set W3 !"):
             self.test_obj.slot.check(lam=self.test_obj)
-            == "In constant tooth mode, you must set W3 !"
-        )
 
 
 if __name__ == "__main__":

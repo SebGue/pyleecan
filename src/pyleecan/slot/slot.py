@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
 from matplotlib.patches import Patch, Polygon
@@ -68,11 +68,24 @@ class Slot(PyleecanModel):
     is_bore: bool = True
     """True if the Slot is on the bore radius, False for yoke"""
 
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def build_geometry(self, *args: Any, **kwargs: Any) -> list[Line]: ...
+
+        def get_surface_active(self, *args: Any, **kwargs: Any) -> Surface: ...
+
+        def get_surface_opening(self, *args: Any, **kwargs: Any) -> list[Surface]: ...
+
+        def get_surface_wedge(self, *args: Any, **kwargs: Any) -> list[Surface]: ...
+
     # Inlined from Methods.Slot.Slot.build_geometry_active
     def build_geometry_active(
         self,
         Nrad: int,
         Ntan: int,
+        is_simplified: bool = False,
         alpha: float = 0,
         delta: complex = 0,
         lam_label: str | None = None,
@@ -91,6 +104,8 @@ class Slot(PyleecanModel):
             Number of radial layer
         Ntan : int
             Number of tangentiel layer
+        is_simplified : bool
+            Not used (the zones are the same)
         alpha : float
             Angle for rotation (Default value = 0) [rad]
         delta : Complex
@@ -1039,10 +1054,10 @@ class Slot(PyleecanModel):
         ax.set_title("Slot")
 
         # Add the slot to the fig
-        if self.get_is_stator:
+        if self.get_is_stator(lam=lam):
             patches = surf.get_patches(color=self.STATOR_COLOR)
         else:
-            patches = surf.get_patch(color=self.ROTOR_COLOR)
+            patches = surf.get_patches(color=self.ROTOR_COLOR)
         for patch in patches:
             ax.add_patch(patch)
 

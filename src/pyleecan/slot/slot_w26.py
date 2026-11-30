@@ -28,6 +28,7 @@ from pyleecan.utils.plot import (
     SC_FONT_SIZE,
     TEXT_BOX,
     plot_quote,
+    remove_legend,
 )
 
 if TYPE_CHECKING:
@@ -300,7 +301,7 @@ class SlotW26(Slot):
         return float(2 * np.arcsin(self.W0 / (2 * Rbo)))
 
     # Inlined from Methods.Slot.SlotW26.comp_height
-    def comp_height(self, *, lam: Lamination) -> float:
+    def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
 
@@ -308,6 +309,8 @@ class SlotW26(Slot):
         ----------
         self : SlotW26
             A SlotW26 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -332,13 +335,15 @@ class SlotW26(Slot):
             return self.H0 + Hwind + Harc
 
     # Inlined from Methods.Slot.SlotW26.comp_height_active
-    def comp_height_active(self, *, lam: Lamination) -> float:
+    def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the winding area
 
         Parameters
         ----------
         self : SlotW26
             A SlotW26 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -356,7 +361,7 @@ class SlotW26(Slot):
         return self.H1 + self.R2 + self.R1 - Harc2
 
     # Inlined from Methods.Slot.SlotW26.comp_surface
-    def comp_surface(self, *, lam: Lamination) -> float:
+    def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -364,6 +369,8 @@ class SlotW26(Slot):
         ----------
         self : SlotW26
             A SlotW26 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -376,13 +383,15 @@ class SlotW26(Slot):
         return self.comp_surface_active(lam=lam) + self.comp_surface_opening(lam=lam)
 
     # Inlined from Methods.Slot.SlotW26.comp_surface_active
-    def comp_surface_active(self, *, lam: Lamination) -> float:
+    def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner surface for winding (by analytical computation)
 
         Parameters
         ----------
         self : SlotW26
             A SlotW26 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -408,7 +417,7 @@ class SlotW26(Slot):
         return S1 + S2 + S3 - Sarc
 
     # Inlined from Methods.Slot.SlotW26.comp_surface_opening
-    def comp_surface_opening(self, *, lam: Lamination) -> float:
+    def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -416,6 +425,8 @@ class SlotW26(Slot):
         ----------
         self : SlotW26
             A SlotW26 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -853,7 +864,7 @@ class SlotW26(Slot):
             if manager is not None:
                 manager.set_window_title(type(self).__name__ + " Schematics")
             ax.set_title("")
-            ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_axis_off()
             fig.tight_layout()
 

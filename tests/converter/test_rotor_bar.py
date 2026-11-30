@@ -1,3 +1,4 @@
+from pyleecan._core.incomplete import incomplete_object
 import pytest
 from numpy import pi
 
@@ -35,7 +36,7 @@ class TestComplexRuleRotorBar(object):
         machine = MachineSCIM()
         machine.rotor = LamSquirrelCage()
 
-        machine.rotor.slot = SlotW11()
+        machine.rotor.slot = incomplete_object(SlotW11)
 
         machine.rotor.slot.W0 = 0.0024
         machine.rotor.slot.W3 = 0.079

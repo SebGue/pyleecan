@@ -29,8 +29,14 @@ def cls(request):
     return LOOKUP.import_class(request.param)
 
 
+def new(cls, **kwargs):
+    """Object with the default values (a number in the fields without default)"""
+    required = [name for name, info in cls.model_fields.items() if info.is_required()]
+    return cls(**dict.fromkeys(required, 1.5), **kwargs)
+
+
 def test_default_object(cls):
-    obj = cls()
+    obj = new(cls)
     assert isinstance(obj, PyleecanModel)
     assert cls.__module__.startswith("pyleecan.")
     copy = obj.model_copy(deep=True)
@@ -56,7 +62,7 @@ def test_every_field_is_documented(cls):
 
 
 def test_types_checked(cls):
-    obj = cls()
+    obj = new(cls)
     for name, info in cls.model_fields.items():
         if name in cls._custom_setters:
             continue
@@ -73,7 +79,7 @@ def test_types_checked(cls):
 
 
 def test_bounds_checked(cls):
-    obj = cls()
+    obj = new(cls)
     for name, info in cls.model_fields.items():
         if name in cls._custom_setters:
             continue
@@ -90,9 +96,9 @@ def test_bounds_checked(cls):
 
 def test_unknown_names(cls):
     with pytest.raises(TypeError):
-        cls(unknown_name=1)
+        new(cls, unknown_name=1)
     with pytest.raises(AttributeError):
-        cls().unknown_name = 1
+        new(cls).unknown_name = 1
 
 
 def test_field_name_of_the_files():

@@ -5,7 +5,8 @@ can have empty fields all the same, until they are filled:
 
 - an object loaded from a file having None (files of v1, machine saved by the GUI
   before its end): the None is kept, as in v1;
-- a draft of the GUI (``gui/tools/draft.py``), filled by the user: ``set_empty``.
+- a draft of the GUI (``gui/tools/draft.py``) or an object of a converter, filled step by
+  step: ``set_empty``, ``incomplete_object``.
 
 The fields are not checked again later: the methods of an incomplete object fail where
 they read the empty field.
@@ -70,6 +71,8 @@ def set_empty(obj, name):
 def pop_empty(cls, data):
     """Take the None of the fields which are not optional out of loaded data.
 
+    A field without default value which is missing is empty too.
+
     Returns
     -------
     data, names : dict, list
@@ -77,6 +80,21 @@ def pop_empty(cls, data):
     """
     required = required_fields(cls)
     names = [key for key, value in data.items() if value is None and key in required]
+    without_default = _without_default(cls)
+    names += [name for name in without_default if name not in data]
     if names:
         data = {key: value for key, value in data.items() if key not in names}
+        # Replaced by None (set_empty) after the validation
+        data.update((name, 0.0) for name in names if name in without_default)
     return data, names
+
+
+def _without_default(cls):
+    """Names of the fields which must be given to the constructor (dimensions)."""
+    return [name for name, info in cls.model_fields.items() if info.is_required()]
+
+
+def incomplete_object(cls, **kwargs):
+    """Object of a class, the fields which need a value being empty if it is not given."""
+    with incomplete_allowed():
+        return cls(**kwargs)

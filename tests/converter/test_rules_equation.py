@@ -1,3 +1,4 @@
+from pyleecan._core.incomplete import incomplete_object
 import pytest
 
 from pyleecan.converter.rule_equation import RuleEquation
@@ -27,7 +28,7 @@ class Test_converter_mot(object):
         # Construct the machine in which the slot will be set
         machine = MachineSIPMSM()
         machine.stator = LamSlotWind()
-        machine.stator.slot = SlotW11()
+        machine.stator.slot = incomplete_object(SlotW11)
         machine.stator.slot.W0 = 4
 
         # Define and apply the slot rule
@@ -69,7 +70,7 @@ class Test_converter_mot(object):
         # Construct the machine in which the slot will be set
         machine = MachineSIPMSM()
         machine.stator = LamSlotWind()
-        machine.stator.slot = SlotW11()
+        machine.stator.slot = incomplete_object(SlotW11)
         machine.stator.slot.W0 = 12.5
         machine.stator.slot.H2 = 5.75
 

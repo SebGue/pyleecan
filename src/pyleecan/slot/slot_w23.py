@@ -11,6 +11,7 @@ from pyleecan._core.errors import (
     ParentMissingError,
     S23_H1rCheckError,
     S23_W01CheckError,
+    SlotCheckError,
 )
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
@@ -29,6 +30,7 @@ from pyleecan.utils.plot import (
     SC_FONT_SIZE,
     TEXT_BOX,
     plot_quote,
+    remove_legend,
 )
 
 if TYPE_CHECKING:
@@ -45,21 +47,21 @@ class SlotW23(Slot):
 
     Attributes
     ----------
-    W0 : float or None
+    W0 : float
         Slot isthmus width.
-        Unit: m; Default: None; Minimum: 0
-    H0 : float or None
+        Unit: m; Minimum: 0
+    H0 : float
         Slot isthmus height.
-        Unit: m; Default: None; Minimum: 0
-    H1 : float or None
+        Unit: m; Minimum: 0
+    H1 : float
         height or angle  (See Schematics)
-        Unit: m/rad; Default: None; Minimum: 0
+        Unit: m/rad; Minimum: 0
     W1 : float or None
         Slot top width.
         Unit: m; Default: None; Minimum: 0
-    H2 : float or None
+    H2 : float
         Slot height below wedge
-        Unit: m; Default: None; Minimum: 0
+        Unit: m; Minimum: 0
     W2 : float or None
         Slot bottom width.
         Unit: m; Default: None; Minimum: 0
@@ -76,15 +78,15 @@ class SlotW23(Slot):
 
     IS_SYMMETRICAL: ClassVar = 1
 
-    W0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    W0: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus width."""
-    H0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    H0: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus height."""
-    H1: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m/rad"})
+    H1: float = Field(ge=0, json_schema_extra={"unit": "m/rad"})
     """height or angle  (See Schematics)"""
     W1: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
     """Slot top width."""
-    H2: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    H2: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """Slot height below wedge """
     W2: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
     """Slot bottom width."""
@@ -170,6 +172,7 @@ class SlotW23(Slot):
         point_dict: dict
             A dict of the slot point coordinates
         """
+        W1, W2 = self._get_W1_W2(lam=lam)
 
         if self.is_cstt_tooth:
             # Compute W1 and W2 to match W3 tooth constraint
@@ -186,16 +189,16 @@ class SlotW23(Slot):
 
         if self.is_outwards(lam=lam):
             Z2 = (Rbo + self.H0) * np.exp(-1j * alpha)
-            Z3 = Z2.real + self.get_H1(lam=lam) - 1j * self.W1 / 2
+            Z3 = Z2.real + self.get_H1(lam=lam) - 1j * W1 / 2
 
-            H2 = np.sqrt(self.H2**2 - ((self.W2 - self.W1) / 2.0) ** 2)
-            Z4 = Z3.real + H2 - 1j * self.W2 / 2
+            H2 = np.sqrt(self.H2**2 - ((W2 - W1) / 2.0) ** 2)
+            Z4 = Z3.real + H2 - 1j * W2 / 2
         else:  # inward slot
             Z2 = (Rbo - self.H0) * np.exp(-1j * alpha)
-            Z3 = Z2.real - self.get_H1(lam=lam) - 1j * self.W1 / 2
+            Z3 = Z2.real - self.get_H1(lam=lam) - 1j * W1 / 2
 
-            H2 = np.sqrt(self.H2**2 - ((self.W2 - self.W1) / 2.0) ** 2)
-            Z4 = Z3.real - H2 - 1j * self.W2 / 2
+            H2 = np.sqrt(self.H2**2 - ((W2 - W1) / 2.0) ** 2)
+            Z4 = Z3.real - H2 - 1j * W2 / 2
 
         point_dict = {}
         # symetry
@@ -208,6 +211,33 @@ class SlotW23(Slot):
         point_dict["Z7"] = Z2.conjugate()
         point_dict["Z8"] = Z1.conjugate()
         return point_dict
+
+    def _get_W1_W2(self, *, lam: Lamination) -> tuple[float, float]:
+        """W1 and W2, computed first from W3 with a constant tooth
+
+        Parameters
+        ----------
+        self : SlotW23
+            A SlotW23 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        W1, W2 : float, float
+            Slot widths [m]
+        """
+        if self.is_cstt_tooth and (self.W1 is None or self.W2 is None):
+            self._comp_W(lam=lam)
+        if self.W1 is None or self.W2 is None:
+            raise SlotCheckError("You must set W1 and W2, or W3 (constant tooth)")
+        return self.W1, self.W2
+
+    def _get_W3(self) -> float:
+        """Tooth width, needed with a constant tooth"""
+        if self.W3 is None:
+            raise SlotCheckError("In constant tooth mode, you must set W3 !")
+        return self.W3
 
     # Inlined from Methods.Slot.SlotW23._comp_W
     def _comp_W(self, *, lam: Lamination) -> None:
@@ -227,6 +257,7 @@ class SlotW23(Slot):
         None
 
         """
+        W3 = self._get_W3()
         Rbo = self.get_Rbo(lam=lam)
 
         # To compute the slot width we use the fact that
@@ -239,7 +270,7 @@ class SlotW23(Slot):
         else:
             R1 = Rbo - self.get_H1(lam=lam) - self.H0
 
-        alpha_T1 = float(np.arcsin(self.W3 / (2 * R1)))
+        alpha_T1 = float(np.arcsin(W3 / (2 * R1)))
         alpha_S1 = slot_pitch - 2 * alpha_T1
         self.W1 = 2 * np.sin(alpha_S1 / 2) * R1
 
@@ -249,7 +280,7 @@ class SlotW23(Slot):
         else:
             R2 = np.abs(R1 * np.exp(1j * alpha_T1) - self.H2)
 
-        alpha_T2 = float(np.arcsin(self.W3 / (2 * R2)))
+        alpha_T2 = float(np.arcsin(W3 / (2 * R2)))
         alpha_S2 = slot_pitch - 2 * alpha_T2
         self.W2 = 2 * np.sin(alpha_S2 / 2) * R2
 
@@ -365,7 +396,7 @@ class SlotW23(Slot):
         return float(2 * np.arcsin(self.W0 / (2 * Rbo)))
 
     # Inlined from Methods.Slot.SlotW23.comp_height
-    def comp_height(self, *, lam: Lamination) -> float:
+    def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
 
@@ -373,6 +404,8 @@ class SlotW23(Slot):
         ----------
         self : SlotW23
             A SlotW23 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -393,13 +426,15 @@ class SlotW23(Slot):
             return Rbo - abs(Z4)
 
     # Inlined from Methods.Slot.SlotW23.comp_height_active
-    def comp_height_active(self, *, lam: Lamination) -> float:
+    def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the winding area
 
         Parameters
         ----------
         self : SlotW23
             A SlotW23 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -421,7 +456,7 @@ class SlotW23(Slot):
             return abs(Z3) - abs(Z4)
 
     # Inlined from Methods.Slot.SlotW23.comp_surface
-    def comp_surface(self, *, lam: Lamination) -> float:
+    def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -429,6 +464,8 @@ class SlotW23(Slot):
         ----------
         self : SlotW23
             A SlotW23 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -442,13 +479,15 @@ class SlotW23(Slot):
         return self.comp_surface_active(lam=lam) + self.comp_surface_opening(lam=lam)
 
     # Inlined from Methods.Slot.SlotW23.comp_surface_active
-    def comp_surface_active(self, *, lam: Lamination) -> float:
+    def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner surface for winding (by analytical computation)
 
         Parameters
         ----------
         self : SlotW23
             A SlotW23 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -458,30 +497,28 @@ class SlotW23(Slot):
             Slot inner surface for winding [m**2]
 
         """
-        if self.is_cstt_tooth and (self.W1 is None or self.W2 is None):
-            # Compute W1 and W2 to match W3 tooth constraint
-            self._comp_W(lam=lam)
+        W1, W2 = self._get_W1_W2(lam=lam)
 
         Rbo = self.get_Rbo(lam=lam)
 
         # By Pythagore
         # self.H2 projection
-        H2 = np.sqrt(self.H2**2 - ((self.W2 - self.W1) / 2.0) ** 2)
-        S2 = 0.5 * (self.W1 + self.W2) * H2
+        H2 = np.sqrt(self.H2**2 - ((W2 - W1) / 2.0) ** 2)
+        S2 = 0.5 * (W1 + W2) * H2
 
         if self.is_outwards(lam=lam):
             Rslot = Rbo + self.comp_height(lam=lam)  # External radius of the slot
-            alpha = float(2 * np.arcsin(self.W2 / (2 * Rslot)))  # W2 in rad
+            alpha = float(2 * np.arcsin(W2 / (2 * Rslot)))  # W2 in rad
             S3 = (Rslot**2.0) / 2.0 * (alpha - np.sin(alpha))
             return S2 + S3
         else:
             Rslot = Rbo - self.comp_height(lam=lam)  # External radius of the slot
-            alpha = float(2 * np.arcsin(self.W2 / (2 * Rslot)))  # W2 in rad
+            alpha = float(2 * np.arcsin(W2 / (2 * Rslot)))  # W2 in rad
             S3 = (Rslot**2.0) / 2.0 * (alpha - np.sin(alpha))
             return S2 - S3
 
     # Inlined from Methods.Slot.SlotW23.comp_surface_opening
-    def comp_surface_opening(self, *, lam: Lamination) -> float:
+    def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -489,6 +526,8 @@ class SlotW23(Slot):
         ----------
         self : SlotW23
             A SlotW23 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -498,9 +537,7 @@ class SlotW23(Slot):
             Slot opening surface [m**2]
 
         """
-        if self.is_cstt_tooth and (self.W1 is None or self.W2 is None):
-            # Compute W1 and W2 to match W3 tooth constraint
-            self._comp_W(lam=lam)
+        W1, W2 = self._get_W1_W2(lam=lam)
 
         Rbo = self.get_Rbo(lam=lam)
 
@@ -523,7 +560,7 @@ class SlotW23(Slot):
                 2 * np.pi
             ) + Sarc
 
-        S2 = 0.5 * self.get_H1(lam=lam) * (Wint + self.W1)
+        S2 = 0.5 * self.get_H1(lam=lam) * (Wint + W1)
 
         return S1 + S2
 
@@ -564,14 +601,16 @@ class SlotW23(Slot):
             Z2t = Z2 * np.exp(1j * np.pi / self.Zs)
             Zangle = np.exp(-1j * ((np.pi / 2) - self.H1)) + Z2t
 
-            Zt1 = 1j * (self.W3 / 2)
-            Zt2 = 1 + (1j * self.W3) / 2
+            W3 = self._get_W3()
+            Zt1 = 1j * (W3 / 2)
+            Zt2 = 1 + (1j * W3) / 2
             L = inter_line_line(Zt1, Zt2, Z2t, Zangle)
             Z3 = L[0]
             return abs(Z3.real - Z2.real)
 
         else:
-            return (self.W1 - self.W0) * np.tan(self.H1) / 2.0  # convertion to m
+            W1, _ = self._get_W1_W2(lam=lam)
+            return (W1 - self.W0) * np.tan(self.H1) / 2.0  # convertion to m
 
     # Inlined from Methods.Slot.SlotW23.get_surface_active
     def get_surface_active(
@@ -800,6 +839,7 @@ class SlotW23(Slot):
             # Getting the main plot
             if lam is None:
                 raise ParentMissingError("Error: The slot is not inside a Lamination")
+            W1, W2 = self._get_W1_W2(lam=lam)
             fig, ax = lam.plot(
                 alpha=np.pi / self.Zs, is_show_fig=False, fig=fig, ax=ax
             )  # center slot on Ox axis
@@ -1006,7 +1046,7 @@ class SlotW23(Slot):
                 )
 
             # Zooming and cleaning
-            W = max(self.W1, self.W2) * 0.7
+            W = max(W1, W2) * 0.7
             Rint = min(point_dict["Z4"].real, point_dict["Z1"].real)
             Rext = max(point_dict["Z4"].real, point_dict["Z1"].real)
 
@@ -1017,7 +1057,7 @@ class SlotW23(Slot):
             if manager is not None:
                 manager.set_window_title(type(self).__name__ + " Schematics")
             ax.set_title("")
-            ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_axis_off()
             fig.tight_layout()
 
@@ -1367,7 +1407,7 @@ class SlotW23(Slot):
             if manager is not None:
                 manager.set_window_title(type(self).__name__ + " Schematics")
             ax.set_title("")
-            ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_axis_off()
             fig.tight_layout()
 

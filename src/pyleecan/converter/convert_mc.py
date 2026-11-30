@@ -4,6 +4,7 @@ import os
 
 import numpy as np
 
+from pyleecan._core.incomplete import incomplete_object
 from pyleecan._core.logger_context import get_logger
 from pyleecan.converter.convert import Convert
 from pyleecan.converter.rule_complex import RuleComplex
@@ -682,19 +683,19 @@ class ConvertMC(Convert):
 
         # set the hole in obj machine, and add particularity to hole
         if hole_type == "Embedded_Parallel":
-            self.machine.rotor.hole.append(HoleM62())
+            self.machine.rotor.hole.append(incomplete_object(HoleM62))
             self.machine.rotor.hole[0].W0_is_rad = False
 
         elif hole_type == "Embedded_Radial":
-            self.machine.rotor.hole.append(HoleM62())
+            self.machine.rotor.hole.append(incomplete_object(HoleM62))
             self.machine.rotor.hole[0].W0_is_rad = True
 
         elif hole_type == "Embedded_Breadloaf":
-            self.machine.rotor.hole.append(HoleM63())
+            self.machine.rotor.hole.append(incomplete_object(HoleM63))
             self.machine.rotor.hole[0].top_flat = False
 
         elif hole_type == "Interior_Flat_Simple":
-            self.machine.rotor.hole.append(HoleM63())
+            self.machine.rotor.hole.append(incomplete_object(HoleM63))
             self.machine.rotor.hole[0].top_flat = True
             get_logger(self).warning(
                 f"HoleM63 : Approximation for H1, Pole Arc isn't present in Pyleecan"
@@ -708,7 +709,7 @@ class ConvertMC(Convert):
         elif hole_type == "Interior_VSimple":
             number_hole = self.other_dict["[Dimensions]"]["VMagnet_Layers"]
             for hole_id in range(number_hole):
-                self.machine.rotor.hole.append(HoleM60())
+                self.machine.rotor.hole.append(incomplete_object(HoleM60))
 
         elif hole_type == "Interior_VShape":
             number_hole = self.other_dict["[Dimensions]"]["VMagnet_Layers"]
@@ -721,7 +722,7 @@ class ConvertMC(Convert):
         elif hole_type == "Interior_UShape":
             number_hole = self.other_dict["[Dimensions]"]["Magnet_Layers"]
             for hole_id in range(number_hole):
-                self.machine.rotor.hole.append(HoleM61())
+                self.machine.rotor.hole.append(incomplete_object(HoleM61))
 
         else:
             raise NotImplementedError(
@@ -1154,7 +1155,7 @@ class ConvertMC(Convert):
 
         # set the slot in obj machine, and add particularity
         if slot_type == "Parallel_Tooth":
-            self.machine.rotor.slot = SlotW11_2()
+            self.machine.rotor.slot = incomplete_object(SlotW11_2)
             self.machine.rotor.slot.is_cstt_tooth = True
             self.machine.rotor.slot.H1_is_rad = True
 
@@ -1164,7 +1165,7 @@ class ConvertMC(Convert):
             self.machine.rotor.slot.R2 = 0
 
         elif slot_type == "Rectangular":
-            self.machine.rotor.slot = SlotW23()
+            self.machine.rotor.slot = incomplete_object(SlotW23)
             self.machine.rotor.slot.H1_is_rad = True
 
         elif slot_type == "Pear":
@@ -1203,13 +1204,13 @@ class ConvertMC(Convert):
         # set the slot in obj machine, and add particularity
         if slot_type == "Parallel_Tooth":
             if self.other_dict["[Dimensions]"]["Slot_Corner_Radius"] == 0:
-                self.machine.stator.slot = SlotW23()
+                self.machine.stator.slot = incomplete_object(SlotW23)
                 self.machine.stator.slot.is_cstt_tooth = True
                 self.machine.stator.slot.H1_is_rad = True
                 self.machine.stator.is_internal = False
 
             else:
-                self.machine.stator.slot = SlotW11()
+                self.machine.stator.slot = incomplete_object(SlotW11)
                 self.machine.stator.slot.is_cstt_tooth = True
                 self.machine.stator.slot.H1_is_rad = True
                 self.machine.stator.is_internal = False
@@ -1230,13 +1231,13 @@ class ConvertMC(Convert):
 
         elif slot_type == "Tapered_Slot":
             if self.other_dict["[Dimensions]"]["Slot_Corner_Radius"] == 0:
-                self.machine.stator.slot = SlotW23()
+                self.machine.stator.slot = incomplete_object(SlotW23)
                 self.machine.stator.slot.is_cstt_tooth = False
                 self.machine.stator.slot.H1_is_rad = True
                 self.machine.stator.is_internal = False
 
             else:
-                self.machine.stator.slot = SlotW11()
+                self.machine.stator.slot = incomplete_object(SlotW11)
                 self.machine.stator.slot.is_cstt_tooth = False
                 self.machine.stator.slot.H1_is_rad = True
                 self.machine.stator.is_internal = False

@@ -1,3 +1,4 @@
+from pyleecan._core.incomplete import incomplete_object
 import pytest
 from numpy import pi
 from pyleecan.converter.rule_simple import RuleSimple
@@ -23,7 +24,7 @@ class TestRuleSimple(object):
         """test rule simple"""
         machine = MachineSIPMSM()
         machine.stator = LamSlotWind()
-        machine.stator.slot = SlotW11()
+        machine.stator.slot = incomplete_object(SlotW11)
 
         rule = RuleSimple(
             other_key_list=["[Dimensions]", "Slot_Opening"],
@@ -43,7 +44,7 @@ class TestRuleSimple(object):
         """test rule simple"""
         machine = MachineSIPMSM()
         machine.stator = LamSlotWind()
-        machine.stator.slot = SlotW11()
+        machine.stator.slot = incomplete_object(SlotW11)
         rule = RuleSimple(
             other_key_list=["[Dimensions]", "Slot_tooth"],
             P_obj_path=f"machine.stator.slot.W2",
@@ -62,7 +63,7 @@ class TestRuleSimple(object):
         """test rule simple"""
         machine = MachineSIPMSM()
         machine.stator = LamSlotWind()
-        machine.stator.slot = SlotW11()
+        machine.stator.slot = incomplete_object(SlotW11)
         rule = RuleSimple(
             other_key_list=["[Dimensions]", "Slot_Depth"],
             P_obj_path=f"machine.stator.slot.W1",

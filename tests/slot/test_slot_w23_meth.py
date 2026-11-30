@@ -309,7 +309,7 @@ class Test_SlotW23_meth(object):
         """Check that the check method is correctly raising an error"""
         lam = LamSlot(is_internal=True, Rext=0.1325)
         lam.slot = SlotW23(
-            Zs=69, H2=0.0015, W3=12e-3, H1_is_rad=True, H1=3.14, is_cstt_tooth=True
+            Zs=69, W0=1e-3, H0=1e-3, H2=0.0015, W3=12e-3, H1_is_rad=True, H1=3.14, is_cstt_tooth=True
         )
 
         with pytest.raises(S23_H1rCheckError) as context:

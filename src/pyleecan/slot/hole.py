@@ -26,6 +26,7 @@ if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
+    from pyleecan.geometry.surface import Surface
     from pyleecan.machine.lamination import Lamination
     from pyleecan.machine.magnet import Magnet
 
@@ -60,6 +61,12 @@ class Hole(PyleecanModel):
     """Dictionary add an offset to the magnetization direction of the magnets (key=magnet_X, value=angle[rad])"""
     Alpha0: float = Field(default=0, ge=0, le=6.29, json_schema_extra={"unit": "rad"})
     """Shift angle of the holes around circumference"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def build_geometry(self, *args: Any, **kwargs: Any) -> list[Surface]: ...
 
     # Inlined from Methods.Slot.Hole.comp_height
     def comp_height(self, *, lam: Lamination) -> float:
@@ -236,15 +243,16 @@ class Hole(PyleecanModel):
         label = "magnet_" + str(index)
         if hasattr(self, label):
             return getattr(self, label)
-        elif hasattr(self, "magnet_dict") and label in self.magnet_dict:
-            return self.magnet_dict[label]
+        magnet_dict = getattr(self, "magnet_dict", {})
+        if label in magnet_dict:
+            return magnet_dict[label]
         else:
             raise MagnetIndexError(
                 "Hole of type " + str(type(self)) + " has no magnet " + label
             )
 
     # Inlined from Methods.Slot.Hole.get_magnet_dict
-    def get_magnet_dict(self) -> dict[str, Magnet]:
+    def get_magnet_dict(self) -> dict[str, Magnet | None]:
         """Return a dictionary with all the magnets of the Hole
 
         Parameters
@@ -259,7 +267,7 @@ class Hole(PyleecanModel):
         """
 
         if hasattr(self, "magnet_dict"):
-            return self.magnet_dict
+            return getattr(self, "magnet_dict")
         else:
             ii = 0
             magnet_dict = {}
@@ -457,8 +465,8 @@ class Hole(PyleecanModel):
                         "in the geometry of the hole"
                     )
                 # Create arrow coordinates
-                Z1 = mag_surf.point_ref
-                Z2 = mag_surf.point_ref + H / 5 * np.exp(1j * mag_dir)
+                Z1 = mag_surf.needed_point_ref()
+                Z2 = Z1 + H / 5 * np.exp(1j * mag_dir)
                 ax.annotate(
                     text="",
                     xy=(Z2.real, Z2.imag),
@@ -470,8 +478,9 @@ class Hole(PyleecanModel):
 
         # Add reference point
         if is_add_ref:
-            for surf in self.surf_list:
-                ax.plot(surf.point_ref.real, surf.point_ref.imag, "rx")
+            for surf in surf_hole:
+                point_ref = surf.needed_point_ref()
+                ax.plot(point_ref.real, point_ref.imag, "rx")
 
         # Axis Setup
         ax.axis("equal")
@@ -508,8 +517,10 @@ class Hole(PyleecanModel):
         label = "magnet_" + str(index)
         if hasattr(self, label):
             setattr(self, label, magnet)
-        elif hasattr(self, "magnet_dict") and label in self.magnet_dict:
-            self.magnet_dict[label] = magnet
+            return
+        magnet_dict = getattr(self, "magnet_dict", {})
+        if label in magnet_dict:
+            magnet_dict[label] = magnet
         else:
             raise MagnetIndexError(
                 "Hole of type " + str(type(self)) + " has no magnet " + label

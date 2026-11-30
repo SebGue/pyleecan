@@ -6,7 +6,7 @@ from math import isfinite
 from numpy import pi
 
 from pyleecan._core.errors import SlotCheckError
-from pyleecan._core.incomplete import set_empty
+from pyleecan._core.incomplete import incomplete_object, set_empty
 from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag import DEFAULT_MAG_MAT
 from pyleecan.gui.tools.draft import missing_fields, missing_message
@@ -202,7 +202,7 @@ def empty_hole(page, Zh=None, magnet=None):
     magnet : Magnet
         First magnet, copied (None: no magnet in the hole)
     """
-    hole = page.hole_type()
+    hole = incomplete_object(page.hole_type)
     for name in getattr(page, "fields", ()):
         set_empty(hole, name)
     if Zh is None:

@@ -1,3 +1,4 @@
+from pyleecan._core.incomplete import incomplete_object
 import pytest
 from numpy import pi
 
@@ -65,7 +66,7 @@ class TestComplexRuleholeM62(object):
         # Construct the machine in which the hole will be set
         machine = MachineIPMSM()
         machine.rotor = LamHole()
-        machine.rotor.hole.append(HoleM62())
+        machine.rotor.hole.append(incomplete_object(HoleM62))
 
         # Define and apply the hole rule
         rule = RuleComplex(fct_name="embedded_parallel_holeM62", folder="MotorCAD")

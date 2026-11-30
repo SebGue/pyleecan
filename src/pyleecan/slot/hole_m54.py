@@ -28,6 +28,7 @@ from pyleecan.utils.plot import (
     P_FONT_SIZE,
     SC_FONT_SIZE,
     TEXT_BOX,
+    remove_legend,
 )
 
 if TYPE_CHECKING:
@@ -540,7 +541,7 @@ class HoleM54(Hole):
             if manager is not None:
                 manager.set_window_title(type(self).__name__ + " Schematics")
             ax.set_title("")
-            ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_axis_off()
             fig.tight_layout()
 

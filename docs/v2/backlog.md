@@ -2916,10 +2916,16 @@ do not block the other Phase 2 increments.
       `unresolved-attribute`.
   - [x] (2026-11-30) `_core` (25), `geometry` (83). The methods of the daughter classes which a base
         class calls are declared under `TYPE_CHECKING`; `Surface.needed_point_ref`; the default
-        colors are in the signatures (no `__defaults__` edited). Three `ty: ignore`: JSON methods
+        colors are in the signatures (no `__defaults__` edited). Four `ty: ignore`: JSON methods
         of `PyleecanModel` (arguments of pydantic not supported), class of an `Arc3` changed.
         Bugs found: CHANGELOG (`SurfRing`, `SurfLine.scale`, `Arc.draw_FEMM`).
-  - [ ] `slot` (617), `machine` (409), then the rest (scidatatool 356, electrical 283, converter 254,
+  - [x] (2026-11-30) `slot` (611). Dimensions without default value in the 7 classes having None
+        (agreed): given to the constructor, empty when a file does not have them
+        (`incomplete.pop_empty`) or in an `incomplete_object` (GUI, Motor-CAD converter). `SlotW11()`
+        raises an error, so `SlotW11().plot_schematics()` too, while the 40 other slots and holes have
+        default dimensions: to review. `Ndisc` accepted by every slot (same signature as `Slot`).
+        `remove_legend`; `HoleMag._without_magnet`. Bugs found: CHANGELOG.
+  - [ ] `machine` (409), then the rest (scidatatool 356, electrical 283, converter 254,
         loss 193, output 185, mesh 154, simulation 103, others 250).
 - [ ] Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
@@ -2968,4 +2974,5 @@ do not block the other Phase 2 increments.
     test_efficiency_map.py` has a 3.14 `except`, left as is until the switch);
   - the oldest version reviewed at each release (end of life of 3.11:
     October 2027);
-  - [ ] CI on the four versions, Ubuntu and macOS not tested yet.
+  - [ ] CI on Python 3.11 and 3.14: Windows and Ubuntu pass; macOS every week, on demand or with
+        `[macos]` in the commit message (no runner free on 2026-11-30: never run).

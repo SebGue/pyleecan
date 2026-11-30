@@ -30,6 +30,7 @@ from pyleecan.utils.plot import (
     SC_FONT_SIZE,
     TEXT_BOX,
     plot_quote,
+    remove_legend,
 )
 
 if TYPE_CHECKING:
@@ -358,7 +359,7 @@ class HoleM52(HoleMag):
             mag_dict["magnet_0"] += np.pi
 
         if self.magnetization_dict_offset is not None:
-            for key, value in self.magnetization_dict_offset:
+            for key, value in self.magnetization_dict_offset.items():
                 mag_dict[key] += value
 
         return mag_dict
@@ -588,10 +589,10 @@ class HoleM52(HoleMag):
                     lam=lam,
                 )
         elif type_add_active == 0:
-            # Remove magnets
-            lam = lam.model_copy(deep=True)
-            lam.hole[0].remove_magnet()
-            return lam.hole[0].plot_schematics(
+            if lam is None:
+                raise ParentMissingError("Error: The hole is not inside a Lamination")
+            hole, lam = self._without_magnet(lam)
+            return hole.plot_schematics(
                 is_default=False,
                 is_add_point_label=is_add_point_label,
                 is_add_schematics=is_add_schematics,
@@ -814,7 +815,7 @@ class HoleM52(HoleMag):
             if manager is not None:
                 manager.set_window_title(type(self).__name__ + " Schematics")
             ax.set_title("")
-            ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_axis_off()
             fig.tight_layout()
 

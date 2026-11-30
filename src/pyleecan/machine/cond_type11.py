@@ -17,6 +17,7 @@ from pyleecan.utils.plot import (
     MAIN_LINE_WIDTH,
     SC_FONT_SIZE,
     TEXT_BOX,
+    remove_legend,
 )
 
 if TYPE_CHECKING:
@@ -556,7 +557,7 @@ class CondType11(Conductor):
             if manager is not None:
                 manager.set_window_title(type(self).__name__ + " Schematics")
             ax.set_title("")
-            ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_axis_off()
 
             # Save / Show

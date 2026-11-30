@@ -1,3 +1,4 @@
+from pyleecan._core.incomplete import incomplete_object
 import pytest
 
 from pyleecan.converter.rule_complex import RuleComplex
@@ -25,7 +26,7 @@ class TestComplexRulePolePairNumber(object):
 
         machine = MachineSIPMSM()
         machine.stator = LamSlotWind()
-        machine.stator.slot = SlotW11()
+        machine.stator.slot = incomplete_object(SlotW11)
         rule = RuleComplex(fct_name="set_pole_pair_number", folder="MotorCAD")
         # first rule complex use to define a slot
         machine = rule.convert_to_P(self.other_dict, machine, other_unit_dict=None)
@@ -47,7 +48,7 @@ class TestComplexRulePolePairNumber(object):
 
         machine = MachineIPMSM()
         machine.stator = LamSlotWind()
-        machine.stator.slot = SlotW11()
+        machine.stator.slot = incomplete_object(SlotW11)
 
         machine.rotor = LamHole()
         machine.rotor.hole.append(HoleM50())

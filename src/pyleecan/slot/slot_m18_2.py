@@ -28,6 +28,7 @@ from pyleecan.utils.plot import (
     P_FONT_SIZE,
     SC_FONT_SIZE,
     TEXT_BOX,
+    remove_legend,
 )
 
 if TYPE_CHECKING:
@@ -137,6 +138,7 @@ class SlotM18_2(Slot):
         self,
         Nrad: int,
         Ntan: int,
+        is_simplified: bool = False,
         alpha: float = 0,
         delta: complex = 0,
         lam_label: str | None = None,
@@ -153,6 +155,8 @@ class SlotM18_2(Slot):
             Number of radial layer
         Ntan : int
             Number of tangentiel layer
+        is_simplified : bool
+            Not used (the zones are the same)
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -351,7 +355,7 @@ class SlotM18_2(Slot):
         return 2 * np.pi / self.Zs
 
     # Inlined from Methods.Slot.SlotM18_2.comp_height
-    def comp_height(self, *, lam: Lamination) -> float:
+    def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
 
@@ -359,6 +363,8 @@ class SlotM18_2(Slot):
         ----------
         self : SlotM18_2
             A SlotM18_2 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -372,13 +378,15 @@ class SlotM18_2(Slot):
         return 0
 
     # Inlined from Methods.Slot.SlotM18_2.comp_height_active
-    def comp_height_active(self, *, lam: Lamination) -> float:
+    def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the active area
 
         Parameters
         ----------
         self : SlotM18_2
             A SlotM18_2 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -391,7 +399,7 @@ class SlotM18_2(Slot):
         return self.H0_bore + self.H0_gap
 
     # Inlined from Methods.Slot.SlotM18_2.comp_surface
-    def comp_surface(self, *, lam: Lamination) -> float:
+    def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
 
@@ -399,6 +407,8 @@ class SlotM18_2(Slot):
         ----------
         self : SlotM18_2
             A SlotM18_2 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -412,13 +422,15 @@ class SlotM18_2(Slot):
         return 0
 
     # Inlined from Methods.Slot.SlotM18_2.comp_surface_active
-    def comp_surface_active(self, *, lam: Lamination) -> float:
+    def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner active surface (by analytical computation)
 
         Parameters
         ----------
         self : SlotM18_2
             A SlotM18_2 object
+        Ndisc : int
+            Not used (analytical computation)
         lam : Lamination
             Lamination holding the slot
 
@@ -626,7 +638,7 @@ class SlotM18_2(Slot):
 
         # Use some default parameter
         if is_default:
-            slot = type(self)(Zs=16, H0=15e-3)
+            slot = type(self)(Zs=16, H0_bore=8e-3, H0_gap=7e-3)
             lam = LamSlot(
                 Rint=0.1, Rext=0.135, is_internal=True, is_stator=False, slot=slot
             )
@@ -673,18 +685,21 @@ class SlotM18_2(Slot):
 
             # Adding schematics
             if is_add_schematics:
-                # H0
-                line = Segment(begin=point_dict["ZM3"], end=point_dict["ZM4"])
-                line.plot(
-                    fig=fig,
-                    ax=ax,
-                    color=ARROW_COLOR,
-                    linewidth=ARROW_WIDTH,
-                    label="H0",
-                    offset_label=1j * self.H0 * 0.7,
-                    is_arrow=True,
-                    fontsize=SC_FONT_SIZE,
-                )
+                for name, begin, end in (
+                    ("H0_bore", "ZM5", "ZM6"),
+                    ("H0_gap", "ZM4", "ZM5"),
+                ):
+                    line = Segment(begin=point_dict[begin], end=point_dict[end])
+                    line.plot(
+                        fig=fig,
+                        ax=ax,
+                        color=ARROW_COLOR,
+                        linewidth=ARROW_WIDTH,
+                        label=name,
+                        offset_label=1j * getattr(self, name) * 0.7,
+                        is_arrow=True,
+                        fontsize=SC_FONT_SIZE,
+                    )
 
             if is_add_main_line:
                 # Ox axis
@@ -739,7 +754,7 @@ class SlotM18_2(Slot):
             if manager is not None:
                 manager.set_window_title(type(self).__name__ + " Schematics")
             ax.set_title("")
-            ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_axis_off()
             fig.tight_layout()
 

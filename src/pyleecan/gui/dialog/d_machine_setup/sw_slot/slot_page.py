@@ -3,7 +3,7 @@
 from math import isfinite
 
 from pyleecan._core.errors import SlotCheckError
-from pyleecan._core.incomplete import set_empty
+from pyleecan._core.incomplete import incomplete_object, set_empty
 from pyleecan.gui.tools.draft import missing_fields, missing_message
 from pyleecan.gui.tools.draft_page import DraftPage
 
@@ -169,7 +169,7 @@ class SlotPage(DraftPage):
 
 def empty_slot(page, Zs=None):
     """New slot for a page, with the fields to fill empty"""
-    slot = page.slot_type()
+    slot = incomplete_object(page.slot_type)
     for name in page.all_fields() if issubclass(page, SlotPage) else ("Zs",):
         set_empty(slot, name)
     if Zs is not None:

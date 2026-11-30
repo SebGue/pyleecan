@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 from PySide6 import QtWidgets
 from PySide6.QtWidgets import QTabBar
 
+from pyleecan._core.incomplete import incomplete_object
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
@@ -301,7 +302,7 @@ class TestSMHoleMag(object):
 
     def test_init_60(self):
         """Check that you can edit a hole 60"""
-        self.test_obj.rotor.hole[0] = HoleM60(Zh=18)
+        self.test_obj.rotor.hole[0] = incomplete_object(HoleM60, Zh=18)
         self.test_obj.rotor.hole[0].magnet_0.mat_type.name = "Magnet1"
         self.widget = SMHoleMag(
             machine=self.test_obj,
@@ -319,7 +320,7 @@ class TestSMHoleMag(object):
 
     def test_init_61(self):
         """Check that you can edit a hole 61"""
-        self.test_obj.rotor.hole[0] = HoleM61(Zh=18)
+        self.test_obj.rotor.hole[0] = incomplete_object(HoleM61, Zh=18)
         self.test_obj.rotor.hole[0].magnet_0.mat_type.name = "Magnet1"
         self.widget = SMHoleMag(
             machine=self.test_obj,
@@ -337,7 +338,7 @@ class TestSMHoleMag(object):
 
     def test_init_62(self):
         """Check that you can edit a hole 62"""
-        self.test_obj.rotor.hole[0] = HoleM62(Zh=18)
+        self.test_obj.rotor.hole[0] = incomplete_object(HoleM62, Zh=18)
         self.test_obj.rotor.hole[0].magnet_0.mat_type.name = "Magnet1"
         self.widget = SMHoleMag(
             machine=self.test_obj,
@@ -355,7 +356,7 @@ class TestSMHoleMag(object):
 
     def test_init_63(self):
         """Check that you can edit a hole 63"""
-        self.test_obj.rotor.hole[0] = HoleM63(Zh=18)
+        self.test_obj.rotor.hole[0] = incomplete_object(HoleM63, Zh=18)
         self.test_obj.rotor.hole[0].magnet_0.mat_type.name = "Magnet1"
         self.widget = SMHoleMag(
             machine=self.test_obj,

@@ -275,7 +275,7 @@ class SlotUD(Slot):
                 Z_list.append(point.conjugate())
 
         # Creation of curve
-        line_list = []
+        line_list: list[Line] = []
         for ii in range(len(Z_list) - 1):
             line_list.append(Segment(begin=Z_list[ii], end=Z_list[ii + 1]))
 

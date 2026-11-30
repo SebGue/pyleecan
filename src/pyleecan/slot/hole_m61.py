@@ -33,6 +33,7 @@ from pyleecan.utils.plot import (
     SC_FONT_SIZE,
     TEXT_BOX,
     plot_quote,
+    remove_legend,
 )
 
 if TYPE_CHECKING:
@@ -48,27 +49,27 @@ class HoleM61(HoleMag):
 
     Attributes
     ----------
-    W0 : float or None
+    W0 : float
         Distance beetween two Hole
-        Unit: m; Default: None; Minimum: 0
+        Unit: m; Minimum: 0
     W1 : float or None
         Magnet width
         Unit: m; Default: None; Minimum: 0
     W2 : float or None
         Magnet width
         Unit: m; Default: None; Minimum: 0
-    W3 : float or None
+    W3 : float
         Tooth width
-        Unit: m; Default: None; Minimum: 0
-    H0 : float or None
+        Unit: m; Minimum: 0
+    H0 : float
         Distance from the lamination bore
-        Unit: m; Default: None; Minimum: 0
-    H1 : float or None
+        Unit: m; Minimum: 0
+    H1 : float
         Magnet height
-        Unit: m; Default: None; Minimum: 0
-    H2 : float or None
+        Unit: m; Minimum: 0
+    H2 : float
         Distance beetween the lamination bore and top of the slot
-        Unit: m; Default: None; Minimum: 0
+        Unit: m; Minimum: 0
     magnet_0 : Magnet or None
         First Magnet
         Default: Magnet()
@@ -86,19 +87,19 @@ class HoleM61(HoleMag):
     IS_SYMMETRICAL: ClassVar = 1
     MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
 
-    W0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    W0: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """Distance beetween two Hole"""
     W1: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
     """Magnet width"""
     W2: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
     """Magnet width"""
-    W3: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    W3: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """Tooth width"""
-    H0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    H0: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """Distance from the lamination bore"""
-    H1: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    H1: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """Magnet height"""
-    H2: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    H2: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """Distance beetween the lamination bore and top of the slot"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
     """First Magnet"""
@@ -164,7 +165,7 @@ class HoleM61(HoleMag):
             Z4 = Zint4[1]
 
         # add possibility to create hole without magnet
-        if self.W1 != None and self.W2 != None:
+        if self.W1 is not None and self.W2 is not None:
             # draw magnet
             Zm1 = Z1
             Zm2 = Z2
@@ -188,7 +189,7 @@ class HoleM61(HoleMag):
         point_dict["Z6"] = Z6
 
         # add possibility to create hole without magnet
-        if self.W1 != None and self.W2 != None:
+        if self.W1 is not None and self.W2 is not None:
             point_dict["ZM1"] = Zm1
             point_dict["ZM2"] = Zm2
             point_dict["ZM3"] = Zm3
@@ -207,7 +208,7 @@ class HoleM61(HoleMag):
         point_dict["Z12"] = Z6.conjugate()
 
         # add possibility to create hole without magnet
-        if self.W1 != None and self.W2 != None:
+        if self.W1 is not None and self.W2 is not None:
             point_dict["ZM9"] = Zm1.conjugate()
             point_dict["ZM10"] = Zm2.conjugate()
             point_dict["ZM11"] = Zm3.conjugate()
@@ -281,7 +282,7 @@ class HoleM61(HoleMag):
         Z12 = point_dict["Z12"]
 
         # add possibility to create hole without magnet
-        if self.W1 != None and self.W2 != None:
+        if self.W1 is not None and self.W2 is not None:
             ZM1 = point_dict["ZM1"]
             ZM2 = point_dict["ZM2"]
             ZM3 = point_dict["ZM3"]
@@ -340,7 +341,7 @@ class HoleM61(HoleMag):
         S1 = SurfLine(line_list=curve_list, point_ref=point_ref)
 
         # add possibility to create hole without magnet
-        if self.W1 != None and self.W2 != None:
+        if self.W1 is not None and self.W2 is not None:
             # Magnet_2 surface
             curve_list = []
             curve_list.append(Segment(begin=ZM1, end=ZM2))
@@ -479,7 +480,7 @@ class HoleM61(HoleMag):
 
         # add possibility to create hole without magnet
         surf_list = []
-        if self.W1 != None and self.W2 != None:
+        if self.W1 is not None and self.W2 is not None:
             if self.magnet_0:
                 SM0.label = mag_label + "T0-S0"
                 S0T.label = vent_label + "T0-S0"
@@ -623,10 +624,6 @@ class HoleM61(HoleMag):
             raise S61_NoneError("You must set W0 !")
 
         # add possibility to create hole without magnet
-        # elif self.W1 is None:
-        #    raise S61_NoneError("You must set W1 !")
-        # elif self.W2 is None:
-        #    raise S61_NoneError("You must set W2 !")
         elif self.W3 is None:
             raise S61_NoneError("You must set W3 !")
         elif self.H0 is None:
@@ -682,7 +679,7 @@ class HoleM61(HoleMag):
             mag_dict["magnet_3"] += np.pi
 
         if self.magnetization_dict_offset is not None:
-            for key, value in self.magnetization_dict_offset:
+            for key, value in self.magnetization_dict_offset.items():
                 mag_dict[key] += value
 
         return mag_dict
@@ -711,6 +708,12 @@ class HoleM61(HoleMag):
 
         return (Rmin, Rmax)
 
+    def _magnet_widths(self) -> tuple[float, float]:
+        """Widths of the magnets (None in a hole without magnet)"""
+        if self.W1 is None or self.W2 is None:
+            raise S61_NoneError("You must set W1 and W2 (hole with magnets) !")
+        return self.W1, self.W2
+
     # Inlined from Methods.Slot.HoleM61.comp_surface_magnet_id
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
         """Compute the surface of the hole magnet of the corresponding index
@@ -733,9 +736,9 @@ class HoleM61(HoleMag):
         label = "magnet_" + str(index)
 
         if index in [1, 2] and getattr(self, label) is not None:
-            return self.W1 * self.H1
+            return self._magnet_widths()[0] * self.H1
         if index in [0, 3] and getattr(self, label) is not None:
-            return self.W2 * self.H1
+            return self._magnet_widths()[1] * self.H1
         if index not in [0, 1, 2, 3]:
             raise Exception("Error index isn't equal at 0, 1, 2 or 3")
         return 0
@@ -853,8 +856,20 @@ class HoleM61(HoleMag):
             raise ParentMissingError("Error: The hole is not inside a Lamination")
 
         # Remove the magnets
-        if type_add_active == 0:
-            lam.hole[0].remove_magnet()
+        if type_add_active == 0 and self.has_magnet():
+            hole, lam = self._without_magnet(lam)
+            return hole.plot_schematics(
+                is_default=False,
+                is_add_point_label=is_add_point_label,
+                is_add_schematics=is_add_schematics,
+                is_add_main_line=is_add_main_line,
+                type_add_active=type_add_active,
+                save_path=save_path,
+                is_show_fig=is_show_fig,
+                fig=fig,
+                ax=ax,
+                lam=lam,
+            )
 
         alpha = np.pi / 2  # To rotate the schematics
         fig, ax = lam.plot(
@@ -1023,6 +1038,7 @@ class HoleM61(HoleMag):
                 )
 
                 # W1
+                _, W2 = self._magnet_widths()
                 Zlim1 = point_dict["ZM1"] - self.H1
                 Zlim2 = point_dict["ZM4"] - self.H1
                 plot_quote(
@@ -1030,7 +1046,7 @@ class HoleM61(HoleMag):
                     Zlim1 * np.exp(1j * alpha),
                     Zlim2 * np.exp(1j * alpha),
                     point_dict["ZM4"] * np.exp(1j * alpha),
-                    offset_label=-1j * self.H1 * 0.6 - 0.2 * self.W2,
+                    offset_label=-1j * self.H1 * 0.6 - 0.2 * W2,
                     fig=fig,
                     ax=ax,
                     label="W1",
@@ -1043,7 +1059,7 @@ class HoleM61(HoleMag):
                     Zlim1 * np.exp(1j * alpha),
                     Zlim2 * np.exp(1j * alpha),
                     point_dict["ZM12"] * np.exp(1j * alpha),
-                    offset_label=-1j * self.H1 * 0.6 - 0.2 * self.W2,
+                    offset_label=-1j * self.H1 * 0.6 - 0.2 * W2,
                     fig=fig,
                     ax=ax,
                     label="W1",
@@ -1300,7 +1316,7 @@ class HoleM61(HoleMag):
         if manager is not None:
             manager.set_window_title(type(self).__name__ + " Schematics")
         ax.set_title("")
-        ax.get_legend().remove()
+        remove_legend(ax)
         ax.set_axis_off()
         fig.tight_layout()
 

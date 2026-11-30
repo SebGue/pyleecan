@@ -45,6 +45,7 @@ from pyleecan.utils.labels import (
     WEDGE_LAB,
     decode_label,
 )
+from pyleecan.utils.plot import remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -1212,8 +1213,7 @@ class Machine(PyleecanModel):
         if is_clean_plot:
             ax.set_axis_off()
             ax.axis("equal")
-            if ax.get_legend() is not None:
-                ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_title("")
 
         if save_path is not None:

@@ -1,3 +1,4 @@
+from pyleecan._core.incomplete import incomplete_object
 import pytest
 from numpy import pi
 
@@ -14,7 +15,7 @@ class TestComplexRuleSlotW11(object):
         # Construct the machine in which the slot will be set
         machine = MachineSIPMSM()
         machine.stator = LamSlot()
-        machine.stator.slot = SlotW11()
+        machine.stator.slot = incomplete_object(SlotW11)
 
         machine.stator.slot.W0 = 0.0024
         machine.stator.slot.W3 = 0.079

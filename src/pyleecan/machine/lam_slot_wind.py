@@ -42,7 +42,7 @@ from pyleecan.utils.labels import (
     decode_label,
     update_RTS_index,
 )
-from pyleecan.utils.plot import dict_2D
+from pyleecan.utils.plot import dict_2D, remove_legend
 
 if TYPE_CHECKING:
     from typing import Any
@@ -1425,8 +1425,7 @@ class LamSlotWind(LamSlot):
             if is_clean_plot:
                 ax.set_axis_off()
                 ax.axis("equal")
-                if ax.get_legend() is not None:
-                    ax.get_legend().remove()
+                remove_legend(ax)
                 ax.set_title("")
 
             if is_show_fig:

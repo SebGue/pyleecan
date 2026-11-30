@@ -24,6 +24,7 @@ from pyleecan.utils.plot import (
     P_FONT_SIZE,
     SC_FONT_SIZE,
     TEXT_BOX,
+    remove_legend,
 )
 
 if TYPE_CHECKING:
@@ -421,7 +422,7 @@ class HoleMLSRPM(HoleMag):
             mag_dict["magnet_0"] += np.pi
 
         if self.magnetization_dict_offset is not None:
-            for key, value in self.magnetization_dict_offset:
+            for key, value in self.magnetization_dict_offset.items():
                 mag_dict[key] += value
 
         return mag_dict
@@ -444,13 +445,7 @@ class HoleMLSRPM(HoleMag):
 
         """
 
-        # Simplify the calculate of the magnet surface
-        V_magnet = self.comp_volume_magnet(lam=lam)
-
-        if self.magnet_0:
-            return V_magnet * self.magnet_0.mat_type.struct.rho
-        else:
-            return 0
+        return self.comp_mass_magnets(lam=lam)
 
     # Inlined from Methods.Slot.HoleMLSRPM.comp_surface_magnet
     def comp_surface_magnet(self, *, lam: Lamination) -> float:
@@ -515,7 +510,8 @@ class HoleMLSRPM(HoleMag):
         S_magnet = self.comp_surface_magnet(lam=lam)
 
         if self.magnet_0:
-            return S_magnet * self.magnet_0.Lmag
+            Lmag = self.magnet_0.Lmag
+            return S_magnet * (lam.L1 if Lmag is None else Lmag)
         else:
             return 0
 
@@ -630,10 +626,10 @@ class HoleMLSRPM(HoleMag):
                     lam=lam,
                 )
         elif type_add_active == 0:
-            # Remove magnets
-            lam = lam.model_copy(deep=True)
-            lam.hole[0].remove_magnet()
-            return lam.hole[0].plot_schematics(
+            if lam is None:
+                raise ParentMissingError("Error: The hole is not inside a Lamination")
+            hole, lam = self._without_magnet(lam)
+            return hole.plot_schematics(
                 is_default=False,
                 is_add_point_label=is_add_point_label,
                 is_add_schematics=is_add_schematics,
@@ -893,7 +889,7 @@ class HoleMLSRPM(HoleMag):
             if manager is not None:
                 manager.set_window_title(type(self).__name__ + " Schematics")
             ax.set_title("")
-            ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_axis_off()
             fig.tight_layout()
 

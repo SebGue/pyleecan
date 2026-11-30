@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from tests.gui import gui_option  # Set unit as [m]
+from pyleecan._core.incomplete import incomplete_object
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.slot.slot_ud import SlotUD
@@ -106,7 +107,7 @@ class TestSWSlot(object):
     def test_set_slot_11(self):
         """Check that you can edit a Slot 11"""
         Zs = int(uniform(1, 100))
-        self.test_obj.stator.slot = SlotW11(Zs=Zs)
+        self.test_obj.stator.slot = incomplete_object(SlotW11, Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
 
         assert self.widget.si_Zs.value() == Zs
@@ -194,7 +195,7 @@ class TestSWSlot(object):
     def test_set_slot_23(self):
         """Check that you can edit a Slot 23"""
         Zs = int(uniform(1, 100))
-        self.test_obj.stator.slot = SlotW23(Zs=Zs)
+        self.test_obj.stator.slot = incomplete_object(SlotW23, Zs=Zs)
         self.widget = SWSlot(self.test_obj, material_dict=dict(), is_stator=True)
 
         assert self.widget.si_Zs.value() == Zs

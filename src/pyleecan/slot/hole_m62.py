@@ -25,6 +25,7 @@ from pyleecan.utils.plot import (
     SC_FONT_SIZE,
     TEXT_BOX,
     plot_quote,
+    remove_legend,
 )
 
 if TYPE_CHECKING:
@@ -40,15 +41,15 @@ class HoleM62(HoleMag):
 
     Attributes
     ----------
-    W0 : float or None
+    W0 : float
         Length or Angle Opening
-        Unit: m/rad; Default: None; Minimum: 0
-    H0 : float or None
+        Unit: m/rad; Minimum: 0
+    H0 : float
         Distance from the lamination bore
-        Unit: m; Default: None; Minimum: 0
-    H1 : float or None
+        Unit: m; Minimum: 0
+    H1 : float
         Magnet height
-        Unit: m; Default: None; Minimum: 0
+        Unit: m; Minimum: 0
     W0_is_rad : bool
         W0  unit, False for m, True for rad
         Default: False
@@ -60,11 +61,11 @@ class HoleM62(HoleMag):
     IS_SYMMETRICAL: ClassVar = 1
     MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
 
-    W0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m/rad"})
+    W0: float = Field(ge=0, json_schema_extra={"unit": "m/rad"})
     """Length or Angle Opening"""
-    H0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    H0: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """Distance from the lamination bore"""
-    H1: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    H1: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """Magnet height"""
     W0_is_rad: bool = False
     """W0  unit, False for m, True for rad"""
@@ -275,7 +276,7 @@ class HoleM62(HoleMag):
             mag_dict["magnet_0"] += np.pi
 
         if self.magnetization_dict_offset is not None:
-            for key, value in self.magnetization_dict_offset:
+            for key, value in self.magnetization_dict_offset.items():
                 mag_dict[key] += value
 
         return mag_dict
@@ -478,8 +479,20 @@ class HoleM62(HoleMag):
                 raise ParentMissingError("Error: The hole is not inside a Lamination")
 
             # Remove the magnets
-            if type_add_active == 0:
-                lam.hole[0].remove_magnet()
+            if type_add_active == 0 and self.has_magnet():
+                hole, lam = self._without_magnet(lam)
+                return hole.plot_schematics(
+                    is_default=False,
+                    is_add_point_label=is_add_point_label,
+                    is_add_schematics=is_add_schematics,
+                    is_add_main_line=is_add_main_line,
+                    type_add_active=type_add_active,
+                    save_path=save_path,
+                    is_show_fig=is_show_fig,
+                    fig=fig,
+                    ax=ax,
+                    lam=lam,
+                )
 
             alpha = np.pi / 2  # To rotate the schematics
             fig, ax = lam.plot(
@@ -621,7 +634,7 @@ class HoleM62(HoleMag):
             if manager is not None:
                 manager.set_window_title(type(self).__name__ + " Schematics")
             ax.set_title("")
-            ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_axis_off()
 
             # Save / Show
@@ -722,8 +735,20 @@ class HoleM62(HoleMag):
                 raise ParentMissingError("Error: The hole is not inside a Lamination")
 
             # Remove the magnets
-            if type_add_active == 0:
-                lam.hole[0].remove_magnet()
+            if type_add_active == 0 and self.has_magnet():
+                hole, lam = self._without_magnet(lam)
+                return hole.plot_schematics_radial(
+                    is_default=False,
+                    is_add_point_label=is_add_point_label,
+                    is_add_schematics=is_add_schematics,
+                    is_add_main_line=is_add_main_line,
+                    type_add_active=type_add_active,
+                    save_path=save_path,
+                    is_show_fig=is_show_fig,
+                    fig=fig,
+                    ax=ax,
+                    lam=lam,
+                )
 
             alpha = np.pi / 2  # To rotate the schematics
             fig, ax = lam.plot(
@@ -871,7 +896,7 @@ class HoleM62(HoleMag):
             if manager is not None:
                 manager.set_window_title(type(self).__name__ + " Schematics")
             ax.set_title("")
-            ax.get_legend().remove()
+            remove_legend(ax)
             ax.set_axis_off()
             fig.tight_layout()
 
