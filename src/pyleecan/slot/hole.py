@@ -185,3 +185,364 @@
                 magnet_dict["magnet_" + str(ii)] = getattr(self, "magnet_" + str(ii))
                 ii += 1
             return magnet_dict
+    from ....Functions.labels import HOLEV_LAB, VENT_LAB
+
+
+    def get_R_id(self):
+        """Return the "Radial" index for label (index in lam.hole or lam.axial_vent)
+
+        Parameters
+        ----------
+        self : Hole
+            A Hole object
+
+        Returns
+        -------
+        R_id : int
+            "Radial" index of the hole in the lamination
+        surf_type : str
+            Label to use for the surface type (HoleV or Vent)
+        """
+
+        if self.parent is None:  # Compatibility For plotting
+            return (0, HOLEV_LAB)
+        elif hasattr(self.parent, "get_hole_list") and self in self.parent.get_hole_list():
+            return (self.parent.get_hole_list().index(self), HOLEV_LAB)
+        elif self.parent.axial_vent is not None and self in self.parent.axial_vent:
+            return (self.parent.axial_vent.index(self), VENT_LAB)
+        else:
+            raise Exception("Error, impossible to get Hole R-id")
+    from ....Methods import ParentMissingError
+
+
+    def get_Rbo(self):
+        """Return the parent lamination bore radius
+
+        Parameters
+        ----------
+        self : Hole
+            A Hole object
+
+        Returns
+        -------
+        Rbo: float
+            The parent lamination bore radius [m]
+
+        """
+
+        if self.parent is not None:
+            return self.parent.get_Rbo()
+        else:
+            raise ParentMissingError("Error: The hole is not inside a Lamination")
+    from ....Methods import ParentMissingError
+
+
+    def get_Rext(self):
+        """Return the parent lamination exterior radius
+
+        Parameters
+        ----------
+        self : Hole
+            A Hole object
+
+        Returns
+        -------
+        Rext: float
+            The parent lamination exterior radius [m]
+
+        """
+
+        if self.parent is not None:
+            return self.parent.Rext
+        else:
+            raise ParentMissingError("Error: The hole is not inside a Lamination")
+    # -*- coding: utf-8 -*-
+
+
+    def has_magnet(self):
+        """Return if the Hole has magnets
+
+        Parameters
+        ----------
+        self : Hole
+            A Hole object
+
+        Returns
+        -------
+        has_magnet : bool
+            False
+
+        """
+
+        return False
+    from matplotlib.patches import Patch
+    from numpy import exp
+
+    from ....Functions.init_fig import init_fig
+    from ....Functions.labels import HOLEM_LAB, decode_label
+    from ....Functions.Geometry.transform_hole_surf import transform_hole_surf
+    from ....definitions import config_dict
+    from ....Methods import ParentMissingError
+
+    MAGNET_COLOR = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
+    ARROW_COLOR = config_dict["PLOT"]["COLOR_DICT"]["STATOR_COLOR"]
+
+
+    def plot(
+        self,
+        fig=None,
+        ax=None,
+        title=None,
+        display_magnet=True,
+        is_add_arrow=False,
+        is_add_ref=False,
+        is_show_fig=True,
+        is_all_hole=False,
+    ):
+        """Plot the Hole in a matplotlib fig
+
+        Parameters
+        ----------
+        self : Hole
+            A Hole object
+        fig :
+            if None, open a new fig and plot, else add to the current
+            one (Default value = None)
+        title: str
+            Figure title
+        display_magnet : bool
+            if True, plot the magnet inside the hole, if there is any (Default value = True)
+        is_add_arrow : bool
+            To add an arrow for the magnetization
+        is_add_ref : bool
+            True to add the reference points of the surfaces
+        is_all_hole : bool
+            True to plot the Zh holes
+
+        Returns
+        -------
+        fig : Matplotlib.figure.Figure
+            Figure containing the plot
+        ax : Matplotlib.axes.Axes object
+            Axis containing the plot
+        """
+
+        display = fig is None
+        if display:
+            color = "k"
+        else:
+            color = "w"
+
+        surf_hole = self.build_geometry()
+        if is_all_hole:
+            # Duplicate the hole surfaces
+            surf_hole = transform_hole_surf(
+                hole_surf_list=surf_hole, Zh=self.Zh, sym=1, alpha=0, delta=0
+            )
+
+        patches = list()
+        for surf in surf_hole:
+            label_dict = decode_label(surf.label)
+            if HOLEM_LAB in label_dict["surf_type"] and display_magnet:
+                patches.extend(surf.get_patches(color=MAGNET_COLOR))
+            else:
+                patches.extend(surf.get_patches(color=color))
+
+        # Display the result
+        (fig, ax, patch_leg, label_leg) = init_fig(fig, ax)
+        ax.set_xlabel("(m)")
+        ax.set_ylabel("(m)")
+        if title is None:
+            ax.set_title("Hole")
+        else:
+            ax.set_title(title)
+        # Add all the hole (and magnet) to fig
+        for patch in patches:
+            ax.add_patch(patch)
+
+        # Magnetization
+        if is_add_arrow:
+            H = self.comp_height()
+            mag_dict = self.comp_magnetization_dict()
+            for magnet_name, mag_dir in mag_dict.items():
+                # Get the correct surface
+                mag_surf = None
+                mag_id = int(magnet_name.split("_")[-1])
+                for surf in surf_hole:
+                    label_dict = decode_label(surf.label)
+                    if (
+                        HOLEM_LAB in label_dict["surf_type"]
+                        and label_dict["T_id"] == mag_id
+                    ):
+                        mag_surf = surf
+                        break
+                # Create arrow coordinates
+                Z1 = mag_surf.point_ref
+                Z2 = mag_surf.point_ref + H / 5 * exp(1j * mag_dir)
+                ax.annotate(
+                    text="",
+                    xy=(Z2.real, Z2.imag),
+                    xytext=(Z1.real, Z1.imag),
+                    arrowprops=dict(arrowstyle="->", linewidth=1, color=ARROW_COLOR),
+                )
+
+        # Add reference point
+        if is_add_ref:
+            for surf in self.surf_list:
+                ax.plot(surf.point_ref.real, surf.point_ref.imag, "rx")
+
+        # Axis Setup
+        ax.axis("equal")
+        try:
+            Lim = self.get_Rbo() * 1.2
+            ax.set_xlim(-Lim, Lim)
+            ax.set_ylim(-Lim, Lim)
+        except ParentMissingError:
+            pass
+
+        if display_magnet and HOLEM_LAB in [surf.label for surf in surf_hole]:
+            patch_leg.append(Patch(color=MAGNET_COLOR))
+            label_leg.append("Magnet")
+            ax.legend(patch_leg, label_leg)
+        if is_show_fig:
+            fig.show()
+        return fig, ax
+    from ....Methods.Slot.Hole import MagnetIndexError
+
+
+    def set_magnet_by_id(self, index, magnet):
+        """Set the magnet at the corresponding index
+        Raise error if the hole doesn't have a magnet for the corresponding index
+
+        Parameters
+        ----------
+        self : Hole
+            A Hole object
+        index : int
+            Index of the magnet to return
+        magnet : Magnet
+            Magnet object to set (or None)
+        """
+
+        label = "magnet_" + str(index)
+        if hasattr(self, label):
+            setattr(self, label, magnet)
+        elif hasattr(self, "magnet_dict") and label in self.magnet_dict:
+            self.magnet_dict[label] = magnet
+        else:
+            raise MagnetIndexError(
+                "Hole of type " + str(type(self)) + " has no magnet " + label
+            )
+    from numpy import pi, exp
+    from ...Functions.labels import (
+        update_RTS_index,
+        decode_label,
+        BOUNDARY_PROP_LAB,
+        YSR_LAB,
+        YSL_LAB,
+    )
+
+
+    def transform_hole_surf(
+        hole_surf_list,
+        Zh,
+        sym,
+        alpha,
+        delta,
+        is_split=False,
+        BC_prop_right=None,
+        BC_prop_left=None,
+    ):
+        """Take a list of surface for a single hole and apply the
+        transformation (rotate, translate, duplicate)
+
+        Parameters
+        ----------
+        surf_list : list
+            List of the surface to edit (single hole)
+        sym : int
+            Symetry to apply 2 = half the machine (Default value = 1 => full machine)
+        alpha : float
+            Angle for rotation (Default value = 0) [rad]
+        delta : complex
+            Complex for translation (Default value = 0)
+        is_stator : bool
+            True if ventilation is on the stator and 0 on the rotor (Default value = True)
+        is_split : bool
+            When sym>1, call surf.split_line to cut the surfaces
+        BC_prop_right : str
+            BOUNDARY_PROP_LAB to set on right cut
+        BC_prop_left : str
+            BOUNDARY_PROP_LAB to set on left cut
+
+        Returns
+        -------
+        surf_list: list
+            A list of transformed surface
+        """
+
+        assert Zh % sym == 0
+
+        # Default BC
+        lam_label = decode_label(hole_surf_list[0].label)["lam_label"]
+        if BC_prop_right is None:
+            BC_prop_right = lam_label + "_" + YSR_LAB
+        if BC_prop_left is None:
+            BC_prop_left = lam_label + "_" + YSL_LAB
+
+        # Rotate/translate
+        if alpha != 0 or delta != 0:
+            for surf in hole_surf_list:
+                surf.rotate(alpha)
+                surf.translate(delta)
+
+        # Duplicate to have Zh/sym all the hole surfaces
+        surf_list = list()
+        for ii in range(Zh // sym):
+            for surf in hole_surf_list:
+                new_surf = surf.copy()
+                new_surf.rotate(ii * 2 * pi / Zh)
+                # Update label like "Rotor-0_HoleVoid_R0-T0-S0"
+                new_surf.label = update_RTS_index(label=new_surf.label, S_id=ii)
+                surf_list.append(new_surf)
+
+        # Split the surfaces for symmetry
+        if is_split and sym > 1:
+            # Add an extra surface for each cut (alpha0 > 0)
+            for surf in hole_surf_list:
+                last_surf = surf.copy()
+                last_surf.rotate((ii + 1) * 2 * pi / Zh)
+                # Update label like "Rotor-0_HoleVoid_R0-T0-S0"
+                last_surf.label = update_RTS_index(label=last_surf.label, S_id=ii + 1)
+                surf_list.append(last_surf)
+
+                first_surf = surf.copy()
+                first_surf.rotate((Zh - 1) * 2 * pi / Zh)
+                # Update label like "Rotor-0_HoleVoid_R0-T0-S0"
+                first_surf.label = update_RTS_index(label=first_surf.label, S_id=Zh - 1)
+                surf_list.append(first_surf)
+
+            cut_list = list()
+            for surf in surf_list:
+                # Cut Ox axis
+                top, _ = surf.split_line(
+                    0,
+                    100,
+                    is_join=True,
+                    prop_dict_join={BOUNDARY_PROP_LAB: BC_prop_right},
+                )
+                if top is not None and sym > 2:
+                    # Cut O-"sym angle" axis
+                    _, bot = top.split_line(
+                        0,
+                        100 * exp(1j * 2 * pi / sym),
+                        is_join=True,
+                        prop_dict_join={BOUNDARY_PROP_LAB: BC_prop_left},
+                    )
+                    if bot is not None:
+                        cut_list.append(bot)
+                elif top is not None:  # Half the machine => Only one cut required
+                    cut_list.append(top)
+            surf_list = cut_list
+
+        return surf_list
