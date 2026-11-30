@@ -1,20 +1,20 @@
-def time_to_freq(self):
-    """Performs the Fourier Transform and stores the resulting field in a VectorField of DataFreq objects.
-    Parameters
-    ----------
-    self : VectorField
+    def time_to_freq(self):
+        """Performs the Fourier Transform and stores the resulting field in a VectorField of DataFreq objects.
+        Parameters
+        ----------
+        self : VectorField
+            a VectorField object
+        Returns
+        -------
         a VectorField object
-    Returns
-    -------
-    a VectorField object
-    """
+        """
 
-    # Dynamic import to avoid loop
-    module = __import__("pyleecan.Classes.VectorField", fromlist=["VectorField"])
-    VectorField = module.VectorField
+        # Dynamic import to avoid loop
+        module = __import__("pyleecan.Classes.VectorField", fromlist=["VectorField"])
+        VectorField = module.VectorField
 
-    comp_dict = dict()
-    for key, comp in self.components.items():
-        comp_dict[key] = comp.time_to_freq()
+        comp_dict = dict()
+        for key, comp in self.components.items():
+            comp_dict[key] = comp.time_to_freq()
 
-    return VectorField(name=self.name, symbol=self.symbol, components=comp_dict)
+        return VectorField(name=self.name, symbol=self.symbol, components=comp_dict)
