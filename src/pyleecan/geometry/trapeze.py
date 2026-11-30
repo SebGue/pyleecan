@@ -1,23 +1,23 @@
-# -*-- coding: utf-8 -*
+    # -*-- coding: utf-8 -*
 
 
-def translate(self, Zt):
-    """Translate the Trapeze
+    def translate(self, Zt):
+        """Translate the Trapeze
 
-    Parameters
-    ----------
-    self : Trapeze
-        a Trapeze object
+        Parameters
+        ----------
+        self : Trapeze
+            a Trapeze object
 
-    Zt : complex
-        Complex value for translation
+        Zt : complex
+            Complex value for translation
 
-    Returns
-    -------
-    None
-    """
-    if Zt == 0:
-        return  # Nothing to do
-    # check if the Trapeze is correct
-    self.check()
-    self.point_ref += Zt
+        Returns
+        -------
+        None
+        """
+        if Zt == 0:
+            return  # Nothing to do
+        # check if the Trapeze is correct
+        self.check()
+        self.point_ref += Zt

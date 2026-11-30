@@ -1,16 +1,16 @@
-def comp_width_wire(self):
-    """Return wire diameter
+    def comp_width_wire(self):
+        """Return wire diameter
 
-    Parameters
-    ----------
-    self : CondType12
-        A CondType12 object
+        Parameters
+        ----------
+        self : CondType12
+            A CondType12 object
 
-    Returns
-    -------
-    W: float
-        Wire diameter [m]
+        Returns
+        -------
+        W: float
+            Wire diameter [m]
 
-    """
+        """
 
-    return self.Wwire
+        return self.Wwire

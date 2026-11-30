@@ -1,19 +1,19 @@
-# -*- coding: utf-8 -*-
-from ..EEC import AbstractClassError
+    # -*- coding: utf-8 -*-
+    from ..EEC import AbstractClassError
 
 
-def update_from_ref(self, LUT_ref):
-    """Compute and set the parameter attributes of the EEC from a reference LUT
+    def update_from_ref(self, LUT_ref):
+        """Compute and set the parameter attributes of the EEC from a reference LUT
 
-    Parameters
-    ----------
-    self : EEC
-        an EEC object
-    LUT_ref : LUTdq
-        a LUTdq object
+        Parameters
+        ----------
+        self : EEC
+            an EEC object
+        LUT_ref : LUTdq
+            a LUTdq object
 
-    """
+        """
 
-    raise AbstractClassError(
-        "EEC is an abstract class, please create one of its daughters."
-    )
+        raise AbstractClassError(
+            "EEC is an abstract class, please create one of its daughters."
+        )
