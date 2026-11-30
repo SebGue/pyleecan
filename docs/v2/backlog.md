@@ -2988,6 +2988,9 @@ do not block the other Phase 2 increments.
         Qt not imported by the class lookup); `simulation/dxf_import` -> `machine/dxf_import`;
         `utils/geometry.py` (intersections, arcs, surface of points; 22 files use it) ->
         `geometry/utils/plane_geometry.py` (functions of a package in its `utils`, name to confirm);
+        `utils/labels.py` (72 files) and `utils/gen_phase_list.py` (13) -> `machine/utils` (new folder;
+        `geometry`, `slot`, `_core`, `scidatatool` then import from `machine`: no import loop, as they
+        import no class, but `scidatatool` is not independent of `machine` any more: to confirm);
         `data/gui/pyleecan.css` -> `gui/resources` (`data/gui` removed; test that the configuration of a
         user keeps working); `tests/Results` -> `tests/results` (`.gitignore`, `_test_paths.py`,
         `conftest.py`, `CLAUDE.md`). For each one: `migration_map.json`, `build_v1_imports.py`,
