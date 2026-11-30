@@ -1,24 +1,24 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
 
-def comp_power(self, out_dict, machine):
-    """Compute the electrical average power
+    def comp_power(self, out_dict, machine):
+        """Compute the electrical average power
 
-    Parameters
-    ----------
-    self : Electrical
-        an Electrical object
-    out_dict : dict
-        Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
-    """
+        Parameters
+        ----------
+        self : Electrical
+            an Electrical object
+        out_dict : dict
+            Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
+        """
 
-    qs = machine.stator.winding.qs
-    Id, Iq = out_dict["Id"], out_dict["Iq"]
-    Ud, Uq = out_dict["Ud"], out_dict["Uq"]
+        qs = machine.stator.winding.qs
+        Id, Iq = out_dict["Id"], out_dict["Iq"]
+        Ud, Uq = out_dict["Ud"], out_dict["Uq"]
 
-    # All quantities are in RMS
-    Pem_av = qs * (Ud * Id + Uq * Iq)
+        # All quantities are in RMS
+        Pem_av = qs * (Ud * Id + Uq * Iq)
 
-    out_dict["Pem_av"] = Pem_av
+        out_dict["Pem_av"] = Pem_av
 
-    return out_dict
+        return out_dict

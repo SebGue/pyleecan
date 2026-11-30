@@ -1,25 +1,25 @@
-from ....Classes.VectorField import VectorField
+    from ....Classes.VectorField import VectorField
 
 
-def get_data(self):
-    """Generate VectorField object
+    def get_data(self):
+        """Generate VectorField object
 
-    Parameters
-    ----------
-    self : ImportVectorField
-        An ImportVectorField object
+        Parameters
+        ----------
+        self : ImportVectorField
+            An ImportVectorField object
 
-    Returns
-    -------
-    VectField: VectorField
-        The generated VectorField object
+        Returns
+        -------
+        VectField: VectorField
+            The generated VectorField object
 
-    """
+        """
 
-    comp_dict = {}
-    for key, component in self.components.items():
-        comp_dict[key] = component.get_data()
+        comp_dict = {}
+        for key, component in self.components.items():
+            comp_dict[key] = component.get_data()
 
-    VectField = VectorField(name=self.name, symbol=self.symbol, components=comp_dict)
+        VectField = VectorField(name=self.name, symbol=self.symbol, components=comp_dict)
 
-    return VectField
+        return VectField

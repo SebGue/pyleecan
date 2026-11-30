@@ -1,40 +1,40 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
-from ....Methods.Machine.LamSlot import *
+    from ....Methods.Machine.LamSlot import *
 
 
-def check(self):
-    """Check that the Lamination object is correct
+    def check(self):
+        """Check that the Lamination object is correct
 
-    Parameters
-    ----------
-    self : LamSlot
-        A LamSlot object
+        Parameters
+        ----------
+        self : LamSlot
+            A LamSlot object
 
-    Returns
-    -------
-    None
+        Returns
+        -------
+        None
 
-    Raises
-    _______
-    LSC_SlotTooLong
-        The Slot is too long for the lamination (HYoke <0)
+        Raises
+        _______
+        LSC_SlotTooLong
+            The Slot is too long for the lamination (HYoke <0)
 
-    LSC_OverlappingSlot
-        The Lamination has overlapping slot
+        LSC_OverlappingSlot
+            The Lamination has overlapping slot
 
-    """
+        """
 
-    super(type(self), self).check()
+        super(type(self), self).check()
 
-    self.slot.check()
+        self.slot.check()
 
-    if self.comp_height_yoke() < 0:
-        raise LSC_SlotTooLong("The Slot is too long for the lamination " "(HYoke <0)")
+        if self.comp_height_yoke() < 0:
+            raise LSC_SlotTooLong("The Slot is too long for the lamination " "(HYoke <0)")
 
-    """
-    Wt = self.slot.comp_tooth_widths()["WTooth_min"]
+        """
+        Wt = self.slot.comp_tooth_widths()["WTooth_min"]
 
-    if Wt < 0:
-        raise LSC_OverlappingSlot("The Lamination has overlapping slot")
-    """
+        if Wt < 0:
+            raise LSC_OverlappingSlot("The Lamination has overlapping slot")
+        """

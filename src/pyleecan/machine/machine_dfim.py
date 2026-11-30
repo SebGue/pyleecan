@@ -1,95 +1,95 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
-from ....Classes.LamSlotWind import LamSlotWind
-from ....Methods.Machine import MachineCheckError
-
-
-def check(self):
-    """Check that the Machine object is correct
-
-    Parameters
-    ----------
-    self : MachineDFIM
-        A MachineDFIM object
-
-    Returns
-    -------
-    None
-
-    Raises
-    _______
-    M4C_WrongRotor
-        The Rotor of a MachineDFIM must be a LamSlotWind
-    M4C_WrongStator
-        The Stator of a MachineDFIM must be a LamSlotWind
-    M4C_PError
-        The stator and the rotor winding must have the same value for p
-    """
-
-    super(type(self), self).check()
-
-    if not isinstance(self.rotor, LamSlotWind):
-        raise M4C_WrongRotor("The Rotor of a MachineDFIM must be a LamSlotWind")
-    if not isinstance(self.stator, LamSlotWind):
-        raise M4C_WrongStator("The Stator of a MachineDFIM must be a " "LamSlotWind")
-    if self.rotor.winding.p != self.stator.winding.p:
-        raise M4C_PError(
-            "The stator and the rotor winding must have the " "same value for p"
-        )
+    from ....Classes.LamSlotWind import LamSlotWind
+    from ....Methods.Machine import MachineCheckError
 
 
-class M4C_WrongRotor(MachineCheckError):
-    """
+    def check(self):
+        """Check that the Machine object is correct
 
-    Parameters
-    ----------
+        Parameters
+        ----------
+        self : MachineDFIM
+            A MachineDFIM object
 
-    Returns
-    -------
+        Returns
+        -------
+        None
 
-    Raises
-    ------
-    with
-        Winding
+        Raises
+        _______
+        M4C_WrongRotor
+            The Rotor of a MachineDFIM must be a LamSlotWind
+        M4C_WrongStator
+            The Stator of a MachineDFIM must be a LamSlotWind
+        M4C_PError
+            The stator and the rotor winding must have the same value for p
+        """
 
-    """
+        super(type(self), self).check()
 
-    pass
-
-
-class M4C_WrongStator(MachineCheckError):
-    """
-
-    Parameters
-    ----------
-
-    Returns
-    -------
-
-    Raises
-    ------
-    with
-        Winding
-
-    """
-
-    pass
+        if not isinstance(self.rotor, LamSlotWind):
+            raise M4C_WrongRotor("The Rotor of a MachineDFIM must be a LamSlotWind")
+        if not isinstance(self.stator, LamSlotWind):
+            raise M4C_WrongStator("The Stator of a MachineDFIM must be a " "LamSlotWind")
+        if self.rotor.winding.p != self.stator.winding.p:
+            raise M4C_PError(
+                "The stator and the rotor winding must have the " "same value for p"
+            )
 
 
-class M4C_PError(MachineCheckError):
-    """
+    class M4C_WrongRotor(MachineCheckError):
+        """
 
-    Parameters
-    ----------
+        Parameters
+        ----------
 
-    Returns
-    -------
+        Returns
+        -------
 
-    Raises
-    ------
-    different
-        p value
+        Raises
+        ------
+        with
+            Winding
 
-    """
+        """
 
-    pass
+        pass
+
+
+    class M4C_WrongStator(MachineCheckError):
+        """
+
+        Parameters
+        ----------
+
+        Returns
+        -------
+
+        Raises
+        ------
+        with
+            Winding
+
+        """
+
+        pass
+
+
+    class M4C_PError(MachineCheckError):
+        """
+
+        Parameters
+        ----------
+
+        Returns
+        -------
+
+        Raises
+        ------
+        different
+            p value
+
+        """
+
+        pass
