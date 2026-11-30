@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import AbstractClassError, FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
@@ -19,7 +20,7 @@ if TYPE_CHECKING:
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.data_freq import DataFreq
     from pyleecan.scidatatool.data_nd import DataND
-    from pyleecan.simulation.op import OP
+    from pyleecan.simulation.op import OP as _OP
 
 
 class EEC(PyleecanModel):
@@ -104,9 +105,11 @@ class EEC(PyleecanModel):
         @Phiq_mag.setter
         def Phiq_mag(self, value: Any) -> None: ...
 
+        def clear_parameters(self, *args: Any, **kwargs: Any) -> None: ...
+
     # Inlined from Methods.Simulation.EEC.comp_fluxlinkage
     def comp_fluxlinkage(
-        self, machine: Machine, OP: OP | None = None, Nt_tot=None
+        self, machine: Machine, OP: _OP | None = None, Nt_tot=None
     ) -> tuple[np.ndarray, DataND]:
         """Compute flux linkage using magnetic model in self.fluxlink
 
@@ -154,7 +157,7 @@ class EEC(PyleecanModel):
         if Nt_tot is not None:
             simu.input.Nt_tot = Nt_tot
         else:
-            simu.input.Nt_tot = int(max(simu.mag.nb_worker * 5, 10) * p)
+            simu.input.Nt_tot = int(max(getattr(simu.mag, "nb_worker") * 5, 10) * p)
 
         # Run Simulation
         out = simu.run()
@@ -166,7 +169,7 @@ class EEC(PyleecanModel):
             raise FieldMissingError(
                 "OutMag.Phi_wind is None: the simulation stored no winding flux linkage"
             )
-        Phi_wind = out.mag.Phi_wind[stator_label]
+        Phi_wind: Any = out.mag.Phi_wind[stator_label]
 
         Phidqh = Phi_wind.n2dqh(phase_dir=out.elec.phase_dir)
         Phi_dqh_mean = Phidqh.get_along("time=mean", "phase")[Phidqh.symbol]
@@ -269,7 +272,7 @@ class EEC(PyleecanModel):
         assert self.Tsta is not None
         assert self.Trot is not None
         CondS = machine.stator.winding.conductor
-        felec = self.OP.get_felec()
+        felec = needed(self.OP, "OP").get_felec()
 
         # compute skin_effect on stator side
         self.Xkr_skinS = CondS.comp_skin_effect_resistance(
@@ -308,7 +311,12 @@ class EEC(PyleecanModel):
         )
 
     # Inlined from Methods.Simulation.EEC.solve_PWM
-    def solve_PWM(self, output: Output) -> DataFreq:
+    def solve_PWM(
+        self,
+        output: Output,
+        is_dqh_freq: bool = False,
+        is_skin_effect_inductance: bool = False,
+    ) -> DataFreq:
         """Get stator current harmonics due to PWM harmonics
 
         Parameters
@@ -319,6 +327,8 @@ class EEC(PyleecanModel):
             An Output object
         is_dqh_freq: bool
             True to consider frequencies in dqh frame
+        is_skin_effect_inductance : bool
+            True to include skin effect on inductance
 
         Returns
         ------
@@ -330,7 +340,7 @@ class EEC(PyleecanModel):
         )
 
     # Inlined from Methods.Simulation.EEC.update_from_ref
-    def update_from_ref(self, LUT_ref: LUTdq, *, machine: Machine):
+    def update_from_ref(self, LUT_ref: Any, *, machine: Machine) -> None:
         """Compute and set the parameter attributes of the EEC from a reference LUT
 
         Parameters

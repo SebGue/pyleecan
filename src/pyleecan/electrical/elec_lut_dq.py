@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.electrical import Electrical
@@ -14,6 +15,7 @@ from pyleecan.output.out_loss_model import OutLossModel
 from pyleecan.simulation.simulation import Simulation
 
 if TYPE_CHECKING:
+    from pyleecan.simulation.var_load import VarLoad
     from pyleecan.output.lut_dq import LUTdq
     from pyleecan.output.output import Output
     from pyleecan.simulation.simulation import Simulation
@@ -118,17 +120,19 @@ class ElecLUTdq(Electrical):
         else:
             LUT_simu = self.LUT_simu.model_copy(deep=True)
 
-        N0 = simu.input.OP.N0
+        N0 = simu.input.needed_OP().N0
 
+        Id_min, Id_max = needed(self.Id_min, "Id_min"), needed(self.Id_max, "Id_max")
+        Iq_min, Iq_max = needed(self.Iq_min, "Iq_min"), needed(self.Iq_max, "Iq_max")
         if self.is_grid_dq:
             N_OP = self.n_Id * self.n_Iq
             Id, Iq = np.meshgrid(
-                np.linspace(self.Id_min, self.Id_max, self.n_Id),
-                np.linspace(self.Iq_min, self.Iq_max, self.n_Iq),
+                np.linspace(Id_min, Id_max, self.n_Id),
+                np.linspace(Iq_min, Iq_max, self.n_Iq),
             )
         else:
-            Id0 = np.linspace(self.Id_min, self.Id_max, self.n_Id)
-            Iq0 = np.linspace(self.Iq_min, self.Iq_max, self.n_Iq)
+            Id0 = np.linspace(Id_min, Id_max, self.n_Id)
+            Iq0 = np.linspace(Iq_min, Iq_max, self.n_Iq)
             if 0 in Id0 and 0 in Iq0:
                 Iq0 = np.array([val for val in Iq0 if val != 0])
             N_OP = self.n_Id + Iq0.size
@@ -143,7 +147,7 @@ class ElecLUTdq(Electrical):
         OP_matrix[:, 2] = Iq.ravel()
 
         LUT_simu.machine = simu.machine
-        LUT_simu.var_simu.set_OP_array(
+        cast("VarLoad", needed(LUT_simu.var_simu, "var_simu")).set_OP_array(
             OP_matrix,
             "N0",
             "Id",
@@ -174,7 +178,7 @@ class ElecLUTdq(Electrical):
         # Get output, machine and OP
 
         machine = output.simu.machine
-        OP = output.elec.OP
+        OP = output.elec.needed_OP()
 
         # Get winding resistance
         Rs = machine.stator.comp_resistance_wind(T=self.Tsta)
@@ -200,12 +204,10 @@ class ElecLUTdq(Electrical):
             Swire = machine.stator.winding.conductor.comp_surface_active()
             Npcp = machine.stator.winding.Npcp
             self.Irms_max = self.Jrms_max * Swire * Npcp
-        else:
-            self.Irms_max = output.simu.input.Irms_max
 
         if self.LUT_enforced is not None:
             # Take enforced LUT
-            LUT = self.LUT_enforced
+            LUT = cast("LUTdq", self.LUT_enforced)
 
             # Get Id_min, Id_max, Iq_min, Iq_max from OP_matrix
             OP_matrix = LUT.get_OP_array("N0", "Id", "Iq")
@@ -244,7 +246,7 @@ class ElecLUTdq(Electrical):
             # LUT.save(save_path=r"C:\Users\LAP10\Documents\Loss\LUT_eff.h5")
 
             # Store LUT
-            output.simu.elec.LUT_enforced = LUT
+            needed(output.simu.elec, "elec").LUT_enforced = LUT
 
         if OP.Pem_av_ref is not None or OP.Pem_av_in is not None:
             out_dict = self.solve_power(LUT, Rs, output=output)
@@ -257,15 +259,15 @@ class ElecLUTdq(Electrical):
         if "P_in" in out_dict:
             output.elec.P_in = out_dict["P_in"]
         if "efficiency" in out_dict:
-            output.elec.OP.efficiency = out_dict["efficiency"]
+            output.elec.needed_OP().efficiency = out_dict["efficiency"]
         if "Tem_av" in out_dict:
             output.elec.Tem_av = out_dict["Tem_av"]
 
         # Store voltage and currents
-        output.elec.OP.Id_ref = out_dict["Id"]
-        output.elec.OP.Iq_ref = out_dict["Iq"]
-        output.elec.OP.Ud_ref = out_dict["Ud"]
-        output.elec.OP.Uq_ref = out_dict["Uq"]
+        output.elec.needed_OP().Id_ref = out_dict["Id"]
+        output.elec.needed_OP().Iq_ref = out_dict["Iq"]
+        output.elec.needed_OP().Ud_ref = out_dict["Ud"]
+        output.elec.needed_OP().Uq_ref = out_dict["Uq"]
 
         # Store EEC parameters
         output.elec.eec = EEC_PMSM(
@@ -308,7 +310,9 @@ class ElecLUTdq(Electrical):
         output.elec.get_Jrms(output=output)
 
         # Calculate linear current density along airgap
-        Irms = np.sqrt(output.elec.OP.Id_ref**2 + output.elec.OP.Iq_ref**2)
+        Irms = np.sqrt(
+            output.elec.needed_OP().Id_ref ** 2 + output.elec.needed_OP().Iq_ref ** 2
+        )
         Irms_slot = Irms * machine.stator.winding.Ntcoil / machine.stator.winding.Npcp
         slot_pitch = 2 * np.pi / machine.stator.get_Zs() * machine.stator.Rint
         output.elec.Arms = Irms_slot / slot_pitch
@@ -351,7 +355,7 @@ class ElecLUTdq(Electrical):
         # Get output, machine and OP
 
         machine = output.simu.machine
-        OP = output.elec.OP
+        OP = output.elec.needed_OP()
 
         # Maximum voltage
         Urms_max = self.Urms_max
@@ -373,10 +377,10 @@ class ElecLUTdq(Electrical):
         niter_Tem = 1
         Tem_max_old = 0
         Id_old = 0
-        Id_min = self.Id_min
-        Id_max = self.Id_max
-        Iq_min = self.Iq_min
-        Iq_max = self.Iq_max
+        Id_min = needed(self.Id_min, "Id_min")
+        Id_max = needed(self.Id_max, "Id_max")
+        Iq_min = needed(self.Iq_min, "Iq_min")
+        Iq_max = needed(self.Iq_max, "Iq_max")
         Nd = (
             self.n_Id
             if self.n_Id == 1
@@ -402,7 +406,7 @@ class ElecLUTdq(Electrical):
             Imax_interp = np.sqrt(Id**2 + Iq**2)
 
             # Interpolate Phid/Phiq on the refined mesh
-            (Phid, Phiq, Phih) = LUT.interp_Phi_dqh(Id, Iq)
+            (Phid, Phiq, Phih) = np.asarray(LUT.interp_Phi_dqh(Id, Iq))
 
             # Calculate voltage (Ud/Uq) for the refined mesh
             Ud = Rs * Id - Phiq * ws
@@ -417,10 +421,15 @@ class ElecLUTdq(Electrical):
 
             if is_loss_model:
                 # Interpolate losses from LUT
-                Ploss_dqh = LUT.interp_Ploss_dqh(Id, Iq, N0=OP.N0)
+                Ploss_dqh = np.asarray(
+                    LUT.interp_Ploss_dqh(Id, Iq, N0=needed(OP.N0, "N0"))
+                )
                 Ploss_ovl = np.sum(Ploss_dqh, axis=1)
                 Ploss_dqh_wo_Joule = LUT.interp_Ploss_dqh(
-                    Id, Iq, N0=OP.N0, exclude_models=["LossModelWinding"]
+                    Id,
+                    Iq,
+                    N0=needed(OP.N0, "N0"),
+                    exclude_models=["LossModelWinding"],
                 )
                 # The input power must cover electrical power + additional losses
                 P_in = qs * (Ud * Id + Uq * Iq) + np.sum(Ploss_dqh_wo_Joule, axis=1)
@@ -518,7 +527,7 @@ class ElecLUTdq(Electrical):
         out_dict["Phiq"] = Phiq[i0][imin]
 
         # Calculate flux linkage and back-emf
-        Phidqh_mag = LUT.get_Phi_dqh_mag_mean()
+        Phidqh_mag = needed(LUT.get_Phi_dqh_mag_mean(), "the flux of the magnets")
         out_dict["Phid_mag"] = Phidqh_mag[0]
         out_dict["Phiq_mag"] = Phidqh_mag[1]
         out_dict["Erms"] = ws * Phidqh_mag[0]
@@ -569,7 +578,7 @@ class ElecLUTdq(Electrical):
         # Get output, machine and OP
 
         machine = output.simu.machine
-        OP = output.elec.OP
+        OP = output.elec.needed_OP()
 
         # Maximum voltage
         Urms_max = self.Urms_max
@@ -590,10 +599,10 @@ class ElecLUTdq(Electrical):
         delta_Pem_max = 0.1
         Nmax = 20
         niter_Pem = 1
-        Id_min = self.Id_min
-        Id_max = self.Id_max
-        Iq_min = self.Iq_min
-        Iq_max = self.Iq_max
+        Id_min = needed(self.Id_min, "Id_min")
+        Id_max = needed(self.Id_max, "Id_max")
+        Iq_min = needed(self.Iq_min, "Iq_min")
+        Iq_max = needed(self.Iq_max, "Iq_max")
         Nd = (
             self.n_Id
             if self.n_Id == 1
@@ -615,7 +624,7 @@ class ElecLUTdq(Electrical):
             Imax_interp = np.sqrt(Id**2 + Iq**2)
 
             # Interpolate Phid/Phiq on the refined mesh
-            (Phid, Phiq, Phih) = LUT.interp_Phi_dqh(Id, Iq)
+            (Phid, Phiq, Phih) = np.asarray(LUT.interp_Phi_dqh(Id, Iq))
 
             # Calculate voltage (Ud/Uq) for the refined mesh
             Ud = Rs * Id - Phiq * ws
@@ -629,7 +638,9 @@ class ElecLUTdq(Electrical):
                 # - 3rd column : magnet losses
                 # - 4th column : rotor core losses
                 # - 5th column : proximity losses
-                Ploss_dqh = LUT.interp_Ploss_dqh(Id, Iq, N0=OP.N0)
+                Ploss_dqh = np.asarray(
+                    LUT.interp_Ploss_dqh(Id, Iq, N0=needed(OP.N0, "N0"))
+                )
                 Ploss_ovl = np.sum(Ploss_dqh, axis=1)
             else:
                 # Only consider stator Joule losses
@@ -658,7 +669,7 @@ class ElecLUTdq(Electrical):
             I_cond = Imax_interp <= Irms_max
 
             # Finding indices of operating points satisfying voltage, current and power conditions
-            i0 = np.logical_and.reduce((U_cond, I_cond, P_cond))
+            i0 = U_cond & I_cond & P_cond
 
             if np.any(i0):
                 # Finding index of operating point with lowest losses among feasible operating points
@@ -781,12 +792,16 @@ class ElecLUTdq(Electrical):
         out_dict["P_in"] = P_in[i0][imin]
         out_dict["P_out"] = P_out[i0][imin]
         out_dict["efficiency"] = out_dict["P_out"] / out_dict["P_in"]
-        if output.simu.input.is_generator:
+        if getattr(output.simu.input, "is_generator"):
             # Calculate torque from input power
-            out_dict["Tem_av"] = out_dict["P_in"] / (2 * np.pi * OP.N0 / 60)
+            out_dict["Tem_av"] = out_dict["P_in"] / (
+                2 * np.pi * needed(OP.N0, "N0") / 60
+            )
         else:
             # Calculate torque from output power
-            out_dict["Tem_av"] = out_dict["P_out"] / (2 * np.pi * OP.N0 / 60)
+            out_dict["Tem_av"] = out_dict["P_out"] / (
+                2 * np.pi * needed(OP.N0, "N0") / 60
+            )
 
         # Store voltage and currents
         out_dict["Id"] = Id[i0][imin]
@@ -799,7 +814,7 @@ class ElecLUTdq(Electrical):
         out_dict["Phiq"] = Phiq[i0][imin]
 
         # Calculate flux linkage and back-emf
-        Phidqh_mag = LUT.get_Phi_dqh_mag_mean()
+        Phidqh_mag = needed(LUT.get_Phi_dqh_mag_mean(), "the flux of the magnets")
         out_dict["Phid_mag"] = Phidqh_mag[0]
         out_dict["Phiq_mag"] = Phidqh_mag[1]
         out_dict["Erms"] = ws * Phidqh_mag[0]

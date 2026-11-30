@@ -1,18 +1,16 @@
 from __future__ import annotations
 
-from multiprocessing import cpu_count
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import numpy as np
 import scipy.interpolate as scp_int
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import Complex, NDArray
 from pyleecan.electrical.eec import EEC
-from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
-from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.scidatatool.utils.dqh_transformation import abc2n, n2abc
 from pyleecan.utils.labels import ROTOR_LAB, STATOR_LAB
 
@@ -133,6 +131,7 @@ class EEC_SCIM(EEC):
         p = machine.rotor.winding.p
         qsr = machine.rotor.winding.qs
         sym, is_anti_per = machine.comp_periodicity_spatial()
+        sym = needed(sym, "the poles")
 
         # get the fluxlinkages
         if out.mag.Phi_wind is None:
@@ -221,107 +220,7 @@ class EEC_SCIM(EEC):
             Stator magnetizing current [A]
         """
 
-        # Local import: avoids circular imports
-        from pyleecan.magnetics.mag_femm import MagFEMM
-        from pyleecan.simulation.input_current import InputCurrent
-        from pyleecan.simulation.op_dq import OPdq
-        from pyleecan.simulation.simu1 import Simu1
-
-        p = machine.get_pole_pair_number()
-
-        qsr = machine.rotor.winding.Zs
-
-        par = self.parameters
-
-        # setup a MagFEMM simulation to get the parameters
-        # TODO maybe use IndMagFEMM or FluxlinkageFEMM
-        #      but for now they are not suitable so I utilize 'normal' MagFEMM simu
-
-        # set frequency, time and number of revolutions
-        # TODO what will be the best settings to get a good average with min. samples
-        if self.N0 is None and self.felec is None:
-            N0 = 50 * 60 / p
-            felec = 50
-        elif self.N0 is None and self.felec is not None:
-            N0 = self.felec * 60 / p
-        elif self.N0 is not None and self.felec is None:
-            N0 = self.N0
-            felec = N0 / 60 * p
-        else:
-            N0 = self.N0
-            felec = self.felec
-
-        Nrev = self.Nrev
-
-        T = Nrev / (N0 / 60)
-        Ir = ImportMatrixVal(value=np.zeros((self.Nt_tot, qsr)))
-        time = ImportGenVectLin(start=0, stop=T, num=self.Nt_tot, endpoint=False)
-
-        # TODO estimate magnetizing current if self.I == None
-        # TODO compute magnetizing curve as function of I
-
-        # setup the simu object
-        simu = Simu1(name="EEC_comp_parameter", machine=machine.model_copy(deep=True))
-        # Definition of the enforced output of the electrical module
-        simu.input = InputCurrent(
-            Is=None,
-            # The operating point (the legacy call gave Id_ref, Iq_ref, N0 and
-            # felec to InputCurrent, which takes none of them: TypeError)
-            OP=OPdq(Id_ref=self.I, Iq_ref=0, N0=N0, felec=felec),
-            Ir=Ir,  # zero current for the rotor
-            time=time,
-        )
-
-        # Definition of the magnetic simulation (no symmetry)
-        nb_worker = self.nb_worker if self.nb_worker else cpu_count()
-
-        simu.mag = MagFEMM(
-            type_BH_stator=0,
-            type_BH_rotor=0,
-            is_periodicity_a=self.is_periodicity_a,
-            is_periodicity_t=False,
-            Kgeo_fineness=0.5,
-            Kmesh_fineness=0.5,
-            nb_worker=nb_worker,
-        )
-        simu.force = None
-        simu.struct = None
-
-        # --- compute the main inductance and stator stray inductance ---
-        # set output and run first simulation
-        out = simu.run()
-
-        # compute average rotor and stator fluxlinkage
-        # TODO check wind_mat that the i-th bars is in the i-th slots
-        Phi_s, Phi_r = self._comp_flux_mean(out)
-
-        par["Lm"] = (Phi_r * K21Z * qsr / 3) / self.I
-        L1 = (Phi_s - (Phi_r * K21Z * qsr / 3)) / self.I
-        par["L1"] = L1 * Xke_skinS
-
-        # set current values
-        Ir_ = np.zeros([self.Nt_tot, 2])
-        Ir_[:, 0] = self.I * K21Z * np.sqrt(2)
-        Ir = abc2n(Ir_, n=qsr // p)  # TODO no rotation for now
-
-        Ir = ImportMatrixVal(value=np.tile(Ir, (1, p)))
-
-        simu.input.Is = None
-        simu.input.Id_ref = 0
-        simu.input.Iq_ref = 0
-        simu.input.Ir = Ir
-
-        out2 = simu.run()
-
-        # compute average rotor and stator fluxlinkage
-        # TODO check wind_mat that the i-th bars is in the i-th slots
-        Phi_s, Phi_r = self._comp_flux_mean(out2)
-        K21Z = par["K21Z"]
-        I_m = self.I
-        Lm = Phi_s / I_m
-        L2 = ((Phi_r * K21Z * qsr / 3) - Phi_s) / self.I
-
-        return Phi_s, I_m
+        raise NotImplementedError("EEC_SCIM._comp_Lm_FEA is not finished (as in v1)")
 
     # Inlined from Methods.Simulation.EEC_SCIM.clear_parameters
     def clear_parameters(self) -> None:
@@ -367,8 +266,8 @@ class EEC_SCIM(EEC):
         # compute stator joule losses
         qs = machine.stator.winding.qs
 
-        P_joule_s = qs * self.R1 * abs(self.I1) ** 2
-        P_joule_r = qs * self.R2 * abs(self.I2) ** 2
+        P_joule_s = qs * needed(self.R1, "R1") * abs(needed(self.I1, "I1")) ** 2
+        P_joule_r = qs * needed(self.R2, "R2") * abs(needed(self.I2, "I2")) ** 2
 
         out_dict["Pj_losses"] = P_joule_s + P_joule_r
 
@@ -534,7 +433,7 @@ class EEC_SCIM(EEC):
             # putting resistance on stator side in EEC
             if self.K21Z is None:
                 self.comp_K21(machine=machine)
-            R2_ref = R2_ref * self.K21Z
+            R2_ref = R2_ref * needed(self.K21Z, "K21Z")
         elif T_ref is None:
             # Assume that the reference match EEC temperature (should not happend)
             pass
@@ -566,8 +465,8 @@ class EEC_SCIM(EEC):
         assert self.Trot is not None
         CondS = machine.stator.winding.conductor
         CondR = machine.rotor.winding.conductor
-        felec = self.OP.get_felec()
-        slip = self.OP.get_slip()
+        felec = needed(self.OP, "OP").get_felec()
+        slip = needed(self.OP, "OP").get_slip()
 
         # compute skin_effect on stator side
         self.Xkr_skinS = CondS.comp_skin_effect_resistance(
@@ -631,8 +530,8 @@ class EEC_SCIM(EEC):
             Output dict containing EEC values
         """
 
-        Lm_table = self.Lm_table
-        Im_table = self.Im_table
+        Lm_table = needed(self.Lm_table, "Lm_table")
+        Im_table = needed(self.Im_table, "Im_table")
 
         # solving elementary system, initial start with unsaturated inductance
         i_start = np.where(Im_table > 0)[0][0]
@@ -653,11 +552,13 @@ class EEC_SCIM(EEC):
         self.Lm_table = None
         self.Im_table = None
 
-        out_dict["Ud"] = self.U1.real
-        out_dict["Uq"] = self.U1.imag
-        out_dict["Id"] = self.I1.real
-        out_dict["Iq"] = self.I1.imag
-        out_dict["Ir"] = self.I2 * self.K21I * np.sqrt(2)
+        U1 = needed(self.U1, "U1")
+        I1 = needed(self.I1, "I1")
+        out_dict["Ud"] = U1.real
+        out_dict["Uq"] = U1.imag
+        out_dict["Id"] = I1.real
+        out_dict["Iq"] = I1.imag
+        out_dict["Ir"] = needed(self.I2, "I2") * needed(self.K21I, "K21I") * np.sqrt(2)
 
         return out_dict
 
@@ -679,30 +580,35 @@ class EEC_SCIM(EEC):
             and the current magnetizing inductance
         """
 
-        felec = self.OP.get_felec()
-        slip = self.OP.get_slip()
+        felec = needed(self.OP, "OP").get_felec()
+        slip = needed(self.OP, "OP").get_slip()
         ws = 2 * np.pi * felec
 
-        Xm = ws * self.Lm
-        X1 = ws * self.L1
-        X2 = ws * self.L2
+        Xm = ws * needed(self.Lm, "Lm")
+        X1 = ws * needed(self.L1, "L1")
+        X2 = ws * needed(self.L2, "L2")
+        R1 = needed(self.R1, "R1")
+        Rfe = needed(self.Rfe, "Rfe")
         Zm = 1j * Xm
         # magnetizing branch impedance, including iron loss resistance
-        Zmf = 1 / (1 / Zm + 1 / self.Rfe)
+        Zmf = 1 / (1 / Zm + 1 / Rfe)
 
         # rotor impedance
         if slip == 0:
             Z2 = np.inf
         else:
-            Z2 = 1j * X2 + self.R2 / slip
+            Z2 = 1j * X2 + needed(self.R2, "R2") / slip
 
         # stator impedance
-        Z1 = 1j * X1 + self.R1
+        Z1 = 1j * X1 + R1
 
         # total impedance
         Ztot = Z1 + 1 / (1 / Zmf + 1 / Z2)
 
-        U_dict, I_dict = self.OP.get_U0_UPhi0(), self.OP.get_I0_Phi0()
+        U_dict, I_dict = (
+            needed(self.OP, "OP").get_U0_UPhi0(),
+            needed(self.OP, "OP").get_I0_Phi0(),
+        )
         if U_dict["U0"] is not None:  # Voltage driven
             UPhi0_ref = 0 if U_dict["UPhi0"] is None else U_dict["UPhi0"]
             U1 = U_dict["U0"] * np.exp(1j * UPhi0_ref)
@@ -712,13 +618,13 @@ class EEC_SCIM(EEC):
         elif I_dict["I0"] is not None:  # Current driven
             IPhi0_ref = 0 if I_dict["Phi0"] is None else I_dict["Phi0"]
             I1 = I_dict["I0"] * np.exp(1j * IPhi0_ref)
-            Im = I1 / (1 + Zm / Z2 + Zm / self.Rfe)
+            Im = I1 / (1 + Zm / Z2 + Zm / Rfe)
             E = Zm * Im
             U1 = E + Z1 * I1
         else:
             raise Exception("Either U0_ref or I0_ref must be set to solve EEC_SCIM")
 
-        If = E / self.Rfe
+        If = E / Rfe
         I2 = I1 - (Im + If)
 
         # recalculating magnetizing inductance
@@ -727,7 +633,11 @@ class EEC_SCIM(EEC):
             self.Im_table, self.Lm_table, kind="linear", fill_value="extrapolate"
         )(abs(Im))
         # linear interpolation with nearest extrapolation if Im is outside Im_table
-        Lm2 = np.interp(abs(Im), self.Im_table, self.Lm_table)
+        Lm2 = np.interp(
+            abs(Im),
+            needed(self.Im_table, "Im_table"),
+            needed(self.Lm_table, "Lm_table"),
+        )
         # magnetizing inductance is the average of both to simulate the saturation increase
         Lm = 0.5 * (Lm1 + Lm2)
 
@@ -767,7 +677,7 @@ class EEC_SCIM(EEC):
         # Calculate transformation coefficients
         self.comp_K21(machine=machine)
 
-        eec_ref = LUT_ref.get_eec()
+        eec_ref = cast("EEC_SCIM | None", LUT_ref.get_eec())
         if eec_ref is None:
             raise FieldMissingError(
                 "The reference LUT has no equivalent circuit (LUT.simu.elec.eec)"

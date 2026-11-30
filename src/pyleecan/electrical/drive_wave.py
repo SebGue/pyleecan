@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan.electrical.drive import Drive
 from pyleecan.import_data.import_ import Import
 from pyleecan.scidatatool.data_1d import Data1D
@@ -46,7 +47,7 @@ class DriveWave(Drive):
             Voltage / current waveform (Nt, qs)
         """
 
-        wave = self.wave.get_data()
+        wave = needed(self.wave, "wave").get_data()
 
         Phase = Data1D(
             name="phase",
@@ -57,10 +58,12 @@ class DriveWave(Drive):
         # Ouput.Simulation.Electrical.EEC.Drive
         if (
             output is not None
-            and output.elec.time is not None
-            and len(output.elec.time) > 1
+            and output.elec.axes_dict is not None
+            and "time" in output.elec.axes_dict
+            and output.elec.axes_dict["time"].get_length() > 1
         ):
-            Time = Data1D(name="time", unit="s", values=output.elec.time)
+            values = output.elec.axes_dict["time"].get_values()
+            Time = Data1D(name="time", unit="s", values=values)
         else:
             Nt = wave.shape[1]
             Time = DataLinspace(

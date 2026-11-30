@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
@@ -144,7 +145,7 @@ class Electrical(PyleecanModel):
             raise Exception("Cannot calculate PWM voltage if PWM.U0 is None or 0")
 
         # Get operating point
-        OP = output.elec.OP
+        OP = output.elec.needed_OP()
 
         if PWM.is_star:
             # Calculate modulation index to account for quick variations
@@ -157,7 +158,8 @@ class Electrical(PyleecanModel):
         Nt_tot = int(PWM.fs * PWM.duration)
 
         # Get time axis
-        input_pwm = type(output.simu.input)(
+        input_class: Any = type(output.simu.input)
+        input_pwm = input_class(
             OP=OP,
             Nt_tot=Nt_tot,
             t_final=PWM.duration,
@@ -241,7 +243,7 @@ class Electrical(PyleecanModel):
                 )
 
         # Initialize all the parameters of the EEC
-        eec_out = self.eec.model_copy(deep=True)  # Keep reference
+        eec_out = needed(self.eec, "eec").model_copy(deep=True)  # Keep reference
         output.elec.eec = eec_out  # For parent setup
         # EEC will be computed on:
         eec_out.Tsta = self.Tsta
@@ -251,7 +253,8 @@ class Electrical(PyleecanModel):
         # LUT should contains a full EEC at given OP/T
         if self.LUT_enforced is not None:
             eec_out.clear_parameters()  # Remove eec enforced parameters to use LUT ones
-            eec_out.type_skin_effect = self.LUT_enforced.simu.elec.eec.type_skin_effect
+            elec_ref = needed(self.LUT_enforced.simu.elec, "elec")
+            eec_out.type_skin_effect = needed(elec_ref.eec, "eec").type_skin_effect
             eec_out.update_from_ref(self.LUT_enforced, machine=machine)
         else:
             # Compute/Enforce parameters of the electrical equivalent circuit
@@ -297,7 +300,7 @@ class Electrical(PyleecanModel):
         out_dict = self.comp_power(out_dict, machine)
 
         # Compute torque
-        self.comp_torque(out_dict, output.elec.OP.get_N0())
+        self.comp_torque(out_dict, output.elec.needed_OP().get_N0())
 
         # Store electrical quantities contained in out_dict in OutElec, as Data object if necessary
         output.elec.store(out_dict, output=output)
