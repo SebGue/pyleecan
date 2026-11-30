@@ -4,7 +4,7 @@ from typing import Any, Callable
 
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.optimization.opti_constraint import OptiConstraint
 from pyleecan.optimization.opti_design_var import OptiDesignVar
 from pyleecan.optimization.opti_objective import OptiObjective
@@ -12,7 +12,7 @@ from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.simulation import Simulation
 
 
-class OptiProblem(LegacyModel):
+class OptiProblem(PyleecanModel):
     """Multi-objectives optimization problem with some constraints
 
     Attributes

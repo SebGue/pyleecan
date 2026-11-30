@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 
-class Elmer(LegacyModel):
+class Elmer(PyleecanModel):
     """Abstract parent class for all Elmer related convienence classes
 
     Attributes

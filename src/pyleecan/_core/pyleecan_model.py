@@ -197,6 +197,16 @@ class PyleecanModel(BaseModel, PyleecanBase):
         put_empty_items(obj, items)
         return obj
 
+    def _set_None(self):
+        """Empty the fields, of the nested objects too (GUI, until Phase 2 Step 6)."""
+        with incomplete_allowed():
+            for name in type(self).model_fields:
+                value = getattr(self, name)
+                if isinstance(value, PyleecanModel):
+                    value._set_None()
+                else:
+                    setattr(self, name, None)
+
     @model_serializer(mode="wrap")
     def _dump_class(self, handler):
         data = handler(self)
@@ -240,7 +250,35 @@ class PyleecanModel(BaseModel, PyleecanBase):
             f"{type(self).__name__}.copy() does not exist: use model_copy(deep=True)"
         )
 
-    def save(self, *args, **kwargs):
-        from pyleecan._core.io.save import save
+    def model_dump_json(self, *, indent=None):
+        """JSON text of the object, exact (NaN, arrays...: ``io/encoding``)."""
+        import orjson
 
-        return save(self, *args, **kwargs)
+        from pyleecan._core.io.encoding import encode
+
+        option = orjson.OPT_INDENT_2 if indent else 0
+        return orjson.dumps(encode(self), option=option).decode()
+
+    @classmethod
+    def model_validate_json(cls, json_data):
+        """Object of a JSON text written by ``model_dump_json``."""
+        from pyleecan._core.io.encoding import decode
+        from pyleecan._core.io.loader import Loader
+
+        return cls.model_validate(decode(Loader.parse(json_data)))
+
+    def save(self, save_path="", is_folder=False, type_handle_old=2):
+        """Save the object in a .json file
+
+        Parameters
+        ----------
+        save_path : str
+            Path of the file, or of the folder in folder mode
+        is_folder : bool
+            True to save the simulation, the machine and the materials in their own files
+        type_handle_old : int
+            Old files in folder mode: 0 nothing, 1 deleted, 2 moved to "Backup"
+        """
+        from pyleecan._core.io.saver import save
+
+        save(self, save_path, is_folder=is_folder, type_handle_old=type_handle_old)

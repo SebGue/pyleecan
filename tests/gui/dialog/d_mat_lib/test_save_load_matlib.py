@@ -101,7 +101,7 @@ class Testsave_load_matlib(object):
         for mat in self.material_dict[LIB_KEY]:
             mat.save(mat.path)
             mat2 = load(mat.path)
-            assert mat.as_dict() == mat2.as_dict()
+            assert mat == mat2
 
 
 def compare_file(file_path1, file_path2):

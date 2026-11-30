@@ -85,7 +85,7 @@ def test_VarParamSweep_fct_save_load():
 
     out = simu.run()
 
-    out_h5_path = join(result_folder, simu.name + ".h5")
+    out_h5_path = join(result_folder, simu.name + ".json")
 
     out.save(out_h5_path)
 

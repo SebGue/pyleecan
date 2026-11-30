@@ -63,7 +63,7 @@ def convert(source):
         ),
         (
             "from pyleecan.Classes.Segment import Segment\ns = Segment(init_dict=d)\n",
-            "from pyleecan.geometry import Segment\ns = Segment.from_dict(d)\n",
+            "from pyleecan import load\nfrom pyleecan.geometry import Segment\ns = load(d)\n",
         ),
         (
             "from pyleecan.Classes.Lamination import Lamination\n"
@@ -183,3 +183,35 @@ def test_command(tmp_path, capsys):
     assert path.read_text() == "from pyleecan import load\n"
     assert command.main(["--lookup", "pyleecan.Functions.load"]) == 0
     assert "pyleecan:load" in capsys.readouterr().out
+
+
+def test_h5_file(tmp_path, capsys):
+    """A file as v1 wrote it: texts in bytes, "NoneValue", lists item by item."""
+    h5py = pytest.importorskip("h5py")
+    import numpy as np
+
+    from pyleecan import load
+
+    path = tmp_path / "matrix.h5"
+    with h5py.File(path, "w") as file:
+        file["__class__"] = np.bytes_("DataTime")
+        file["__version__"] = np.bytes_("pyleecan_1.5.2")
+        file["name"] = np.bytes_("field")
+        file["symbol"] = "NoneValue"
+        file["values"] = np.where(np.arange(2000) % 7, 1.5, np.nan)
+        axes = file.create_group("axes")
+        axes.attrs["length_list"] = 1
+        axis = axes.create_group("list_0")
+        axis["__class__"] = np.bytes_("Data1D")
+        axis["name"] = np.bytes_("time")
+        axis["values"] = np.linspace(0, 1, 2000)
+        axis["is_components"] = False
+        file.create_group("normalizations")
+    assert command.main(["files", str(tmp_path)]) == 0
+    data = load((tmp_path / "matrix.json").as_posix())
+    assert type(data).__name__ == "DataTime" and data.name == "field"
+    expected = np.where(np.arange(2000) % 7, 1.5, np.nan)
+    assert np.array_equal(data.values, expected, equal_nan=True)
+    assert np.array_equal(data.axes[0].values, np.linspace(0, 1, 2000))
+    assert data.axes[0].is_components is False
+    assert command.main(["files", str(tmp_path)]) == 1  # Not overwritten

@@ -26,10 +26,10 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 | 2. Absolute imports | done |
 | 3. Names | done |
 | 4. Switch to the final layout | done |
-| 5. Legacy compatibility layer removed | done, except `as_dict` / `from_dict` (Step 8) |
+| 5. Legacy compatibility layer removed | done |
 | 6. Carried over from Phase 1 (type hints, GUI validation) | to do |
 | 7. Tests and configuration | to do |
-| 8. Data, packaging, executables | in progress (user files done) |
+| 8. Data, packaging, executables | in progress (user files and file format done) |
 | 9. Documentation, migration tool, release | to do |
 
 ### Step 0: pydantic backend accepted — done
@@ -112,9 +112,11 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 - [x] `copy`, `compare`, `init_dict=` / `init_str=`, `_package` removed (2026-11-30).
 - [x] Value conversions of `LegacyModel` sorted: in `PyleecanModel`, loading only, or
       removed (2026-11-30, backlog).
-- [ ] `as_dict` / `from_dict`, then `LegacyModel` deleted: with the file format (Step 8).
+- [x] `as_dict` / `from_dict` and `LegacyModel` deleted (2026-11-30, with the file format).
 - [x] Parent fallback of the loggers and base `get_logger` removed (2026-11-30).
-- [ ] Rerun the Step 18 benchmark once the legacy layer is removed; if a
+- [x] Benchmark without the legacy layer (2026-11-30, v2 / v1): `build_geometry` 1.4 (accepted
+      3), 37 machine files 1.8 (2), copy 0.75, save 0.4, `LamSlotWind()` 0.5. No need to:
+      if a
       scenario misses its acceptance figure (`build_geometry` above 3 times
       legacy first), investigate skipping the validation where the values
       are already valid: objects built by the methods from validated data
@@ -179,21 +181,11 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 - [x] Data: package library and user files separated (2026-11-30, backlog). It was a
       **release blocker**: a version change deleted the machines and materials saved
       by the users in their pyleecan folder.
-- [ ] Files: one v2 format, `.json` written and read with orjson (decided
-      2026-11-29; measures in the backlog):
-  - [ ] first, exact round trip of NaN, infinity, complex and arrays (the
-        pydantic JSON export loses them today), with its test;
-  - [ ] small arrays as lists, large arrays in base64 (`dtype`, `shape`,
-        `data`; limit to set, about 1000 values);
-  - [ ] one class to load (retrocompatibility included) and one to save, in
-        `_core/io` (from Step 4);
-  - [ ] folder mode (`is_folder`) kept;
-  - [ ] v1 `.json` and `.json.gz` files load (converters kept in the package,
-        the GUI users need them; tested on the v1 files); `.json.gz` no longer
-        written;
-  - [ ] `.h5` read by the migration tool only; pickle files (`.pkl`) dropped;
-        the GUI saves `Result.json`; `h5py` and `cloudpickle` dependencies
-        reviewed.
+- [x] Files: one v2 format, `.json` written and read with orjson (2026-11-30, backlog):
+      exact round trip of every value (NaN, infinity, complex, arrays, tuples...), arrays of
+      more than 1000 values in base64; `Loader` and `Saver` in `_core/io`; folder mode kept;
+      v1 `.json` and `.json.gz` files load; `.h5` converted by `pyleecan-migrate files`,
+      `.pkl` dropped (`h5py` and `cloudpickle` are no dependencies any more).
 - [ ] Packaging: content of the wheel and sdist set in `pyproject.toml`,
       `MANIFEST.in` deleted.
 - [ ] Executables for Windows, Ubuntu and macOS: to discuss.
@@ -207,7 +199,7 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
   - [x] conversion tool (`tools/migration/pyleecan_migration`, 2026-11-29):
         imports, class names, keyword calls, containers; without AI;
   - [x] CSV classes of the users in the tool (`pyleecan-migrate classes`,
-        2026-11-29); [ ] `.h5` files;
+        2026-11-29); `.h5` files (`pyleecan-migrate files`, 2026-11-30);
   - [x] guide for AI agents and people (`GUIDE.md` of the tool,
         `pyleecan-migrate --guide`, 2026-11-29); [ ] shipped in the package and
         in `docs/` (at the switch);

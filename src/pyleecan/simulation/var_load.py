@@ -6,7 +6,7 @@ import numpy as np
 
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.equality import differences
-from pyleecan._core.io.load import load_init_dict
+from pyleecan._core.io.loader import Loader
 from pyleecan._core.logger_context import get_logger
 from pyleecan.simulation.op_matrix import OPMatrix
 from pyleecan.simulation.var_simu import VarSimu
@@ -40,7 +40,7 @@ class VarLoad(VarSimu):
             value = np.array(value)
         if isinstance(value, str):  # Load from file
             try:
-                value = load_init_dict(value)[1]
+                value = Loader.load(value)
             except Exception as e:
                 get_logger(self).error(
                     "Error while loading " + value + ", setting None instead"
@@ -48,7 +48,7 @@ class VarLoad(VarSimu):
                 value = None
         if isinstance(value, dict) and "__class__" in value:
             class_obj = import_class(value.get("__class__"), "OP_matrix")
-            value = class_obj.from_dict(value)
+            value = class_obj.model_validate(value)
         elif isinstance(value, np.ndarray):
             # Conver matrix to OP_matrix object
             # Local import: avoids circular imports

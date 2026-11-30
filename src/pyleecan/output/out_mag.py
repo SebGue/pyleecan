@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
 from pyleecan.mesh.solution_vector import SolutionVector
@@ -26,7 +26,7 @@ if TYPE_CHECKING:
     from pyleecan.scidatatool.data_1d import Data1D
 
 
-class OutMag(LegacyModel):
+class OutMag(PyleecanModel):
     """Gather the magnetic module outputs
 
     Attributes

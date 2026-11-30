@@ -129,7 +129,7 @@ def _import_matrix(value):
 def _serialized_items(value):
     if isinstance(value, dict):
         if "__class__" in value:
-            return import_class(value["__class__"]).from_dict(value)
+            return import_class(value["__class__"]).model_validate(value)
         return {key: _serialized_items(item) for key, item in value.items()}
     if isinstance(value, list):
         return [_serialized_items(item) for item in value]

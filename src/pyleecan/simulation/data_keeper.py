@@ -5,10 +5,10 @@ from typing import Any, Callable, ClassVar
 from pydantic import Field
 
 from pyleecan._core.functions import legacy_function_source
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 
-class DataKeeper(LegacyModel):
+class DataKeeper(PyleecanModel):
     """Class for defining data to keep on a multi-simulation
 
     Attributes

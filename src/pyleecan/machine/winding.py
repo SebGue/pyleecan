@@ -8,9 +8,8 @@ from matplotlib.patches import FancyArrowPatch, Patch, Rectangle
 from pydantic import Field
 
 from pyleecan._core.errors import WindingError
-from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.pyleecan_model import NDArray
+from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan._vendor.swat_em import datamodel
 from pyleecan._vendor.swat_em.config import config
 from pyleecan.definitions import config_dict
@@ -29,7 +28,7 @@ if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
 
 
-class Winding(LegacyModel):
+class Winding(PyleecanModel):
     """Winding class generating connection matrix using Star of slots method (coupling with SWAT-EM)
 
     Attributes

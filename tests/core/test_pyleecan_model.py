@@ -8,6 +8,8 @@ import pytest
 from pydantic import ValidationError
 
 from pyleecan._core.errors import CheckMinError, CheckTypeError
+from pyleecan._core.io.encoding import encode
+from pyleecan._core.io.load import load
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.polar_arc import PolarArc
@@ -57,21 +59,15 @@ def test_no_parent_links():
 
 def test_round_trip_through_a_container():
     slot = SlotUD(line_list=[Segment(begin=0, end=1j), Arc1(begin=1j, end=1, radius=1)])
-    data = json.loads(json.dumps(slot.as_dict()))
-    assert data["line_list"][0] == {
-        "prop_dict": None,
-        "begin": "0j",
-        "end": "1j",
-        "__class__": "Segment",
-    }
-    loaded = SlotUD.from_dict(data)
+    data = encode(slot)
+    loaded = load(data)
     assert [type(line) for line in loaded.line_list] == [Segment, Arc1]
     assert loaded == slot
 
 
 def test_load_ignores_unknown_keys_like_init_dict():
     """Saved files hold keys that are not fields (metadata, removed properties)."""
-    segment = Segment.from_dict(
+    segment = load(
         {
             "__class__": "Segment",
             "__save_date__": "2021_10_21",

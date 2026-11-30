@@ -27,9 +27,9 @@ from pyleecan.slot.slot_ud import SlotUD
 from pyleecan.slot.hole_ud import HoleUD
 from pyleecan.machine.winding import Winding
 from pyleecan.simulation.op_dq import OPdq
-from pyleecan._core.io.load import load, load_dict, load_list; from pyleecan._core.errors import LoadWrongDictClassError, LoadWrongTypeError
+from pyleecan._core.io.load import load, load_list
+from pyleecan._core.errors import LoadWrongDictClassError, LoadWrongTypeError
 from pyleecan._core.errors import LoadMissingFileError
-from pyleecan._core.io.save_json import save_json
 from tests._test_paths import TEST_DATA_DIR
 from tests._test_paths import save_load_path as save_path
 from tests._test_paths import logger
@@ -95,19 +95,6 @@ def test_save_load_machine():
     assert result.shaft.Lshaft == 0.65
 
     assert result.frame == None
-
-
-def test_save_load_json_compressed():
-    """Check that you can save/load a compressed json file"""
-    test_obj = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
-    # Check save
-    file_path = join(save_path, "Toyota_Prius_compressed")
-    assert not isfile(file_path + ".json.gz")
-    test_obj.save(file_path, type_compression=1)
-    assert isfile(file_path + ".json.gz")
-    # Check load
-    test_obj2 = load(file_path + ".json.gz")
-    assert test_obj == test_obj2
 
 
 @pytest.mark.IPMSM
@@ -254,7 +241,7 @@ def test_save_load_DXF_flat():
     Prius_DXF.save(save_path=save_dir, is_folder=True)
     assert isdir(save_dir)
     file_list = listdir(save_dir)
-    assert len(file_list) == 12
+    assert len(file_list) == 11
     assert "hole.json" in file_list
     assert "slot.json" in file_list
     # Check load
@@ -298,94 +285,13 @@ def test_load_error_wrong_class():
         load(load_file_2)
 
 
-@pytest.mark.skip
-def test_save_load_list():
-    """Test the save and load function of data structures"""
-    # SetUp
-    test_obj_1 = MachineSIPMSM(name="test", desc="test\non\nseveral lines")
-    test_obj_1.stator = LamSlotWind(L1=0.45)
-    test_obj_1.stator.slot = SlotW10(Zs=10, H0=0.21, W0=0.23)
-    test_obj_1.stator.winding = Winding(qs=5, p=3, Nlayer=1)
-    test_obj_1.rotor = LamSlotMag(L1=0.55)
-    test_obj_1.rotor.slot = SlotM11(W0=pi / 4, W1=pi / 4, H1=3)
-    test_obj_1.shaft = Shaft(Lshaft=0.65)
-    test_obj_1.frame = None
-
-    test_obj_2 = LamSlotWind(L1=0.45)
-
-    test_obj_3 = {"H0": 0.001, "Zs": 10, "__class__": "ClassDoesntExist"}
-
-    test_obj_4 = tuple([1, 2, 3])
-
-    test_list = [
-        test_obj_4,
-        [test_obj_1, None],
-        {"test_obj_2": test_obj_2, "test_obj_list": [test_obj_3, None]},
-    ]
-
-    # Save Test
-    file_path = join(save_path, "test_list.json")
-    if isfile(file_path):
-        remove(file_path)
-    assert isfile(file_path) == False
-    save_json(test_list, file_path)
-    assert isfile(file_path)
-
-    # Load Test
-    result_list = load_list(file_path)
-    # set tuple to None as save will do
-    test_list[0] = None
-    assert result_list == test_list
-
-
-@pytest.mark.skip
-def test_save_load_dict():
-    """Test the save and load function of data structures"""
-    # SetUp
-    test_obj_1 = MachineSIPMSM(name="test", desc="test\non\nseveral lines")
-    test_obj_1.stator = LamSlotWind(L1=0.45)
-    test_obj_1.stator.slot = SlotW10(Zs=10, H0=0.21, W0=0.23)
-    test_obj_1.stator.winding = Winding(qs=5, p=3)
-    test_obj_1.rotor = LamSlotMag(L1=0.55)
-    test_obj_1.rotor.slot = SlotM11(W0=pi / 4, W1=pi / 4, H1=3)
-    test_obj_1.shaft = Shaft(Lshaft=0.65)
-    test_obj_1.frame = None
-
-    test_obj_2 = LamSlotWind(L1=0.45)
-
-    test_obj_3 = {"H0": 0.001, "Zs": 10, "__class__": "ClassDoesntExist"}
-
-    test_obj_4 = tuple([1, 2, 3])
-
-    test_dict = {
-        "tuple": test_obj_4,
-        "list": [test_obj_1, None],
-        "dict": {"test_obj_2": test_obj_2, "test_obj_list": [test_obj_3, None]},
-    }
-
-    # Save Test
-    file_path = join(save_path, "test_dict.json")
-    if isfile(file_path):
-        remove(file_path)
-    assert isfile(file_path) == False
-    save_json(test_dict, file_path)
-    assert isfile(file_path)
-
-    # Load Test
-    result_dict = load_dict(file_path)
-    # set tuple to None as save will do
-    test_dict["tuple"] = None
-    assert result_dict == test_dict
-
-
 @pytest.mark.MagFEMM
 @pytest.mark.FEMM
 @pytest.mark.IPMSM
 @pytest.mark.SingleOP
 @pytest.mark.periodicity
-@pytest.mark.parametrize("type_file", ["json", "h5", "pkl"])
-def test_save_load_simu(type_file):
-    """Save in hdf5 file"""
+def test_save_load_simu():
+    """Save the results of a simulation"""
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(name="test_save_load_simu", machine=Toyota_Prius, struct=None)
 
@@ -415,7 +321,7 @@ def test_save_load_simu(type_file):
     test_obj.simu.run()
     test_obj.post.legend_name = "Slotless lamination"
 
-    file_path = join(save_path, "test_save_{}.{}".format(type_file, type_file))
+    file_path = join(save_path, "test_save_simu.json")
     logger.debug(file_path)
 
     if isfile(file_path):
@@ -428,13 +334,13 @@ def test_save_load_simu(type_file):
     assert test_obj == test_obj2
 
 
-def test_save_load_slash_h5():
+def test_save_load_slash():
     """Check that str with "/" can be save/load"""
     test_obj = XOutput()
     test_obj._set_None()
     test_obj.xoutput_dict = {"x/y": DataKeeper(name="x/y")}
 
-    file_path = join(save_path, "test_save_slash.h5")
+    file_path = join(save_path, "test_save_slash.json")
     logger.debug(file_path)
 
     if isfile(file_path):
@@ -446,11 +352,3 @@ def test_save_load_slash_h5():
     test_obj2 = load(file_path)
     assert test_obj2 == test_obj
 
-
-if __name__ == "__main__":
-    test_save_load_slash_h5()
-    # test_save_load_DXF_flat()
-    # test_save_load_simu("json")
-    # test_save_load_simu("h5")
-    # test_save_load_simu("pkl")
-    print("Done")

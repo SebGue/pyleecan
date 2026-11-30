@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from pyleecan._core.errors import FieldMissingError
-from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_freq import DataFreq
 from pyleecan.scidatatool.vector_field import VectorField
@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from pyleecan.scidatatool.data import Data
 
 
-class Force(LegacyModel):
+class Force(PyleecanModel):
     """Forces module abstract object
 
     Attributes

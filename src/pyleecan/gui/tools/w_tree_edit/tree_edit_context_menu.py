@@ -5,7 +5,7 @@ from pyleecan._core.io.load import load
 
 from pyleecan.gui.tools.class_tree_widget import ClassTreeWidget
 
-FILE_TYPES = "Json (*.json);;HDF5 (*.h5)"
+FILE_TYPES = "Json (*.json)"
 
 
 class TreeEditContextMenu(QMenu):

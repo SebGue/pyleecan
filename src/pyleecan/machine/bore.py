@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from pyleecan.machine.lamination import Lamination
 
 
-class Bore(LegacyModel):
+class Bore(PyleecanModel):
     """Abstract class for Bore shape
 
     Attributes

@@ -3,13 +3,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, Callable, ClassVar
 
 from pyleecan._core.functions import legacy_function_source
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 if TYPE_CHECKING:
     from pyleecan.simulation.simulation import Simulation
 
 
-class ParamExplorer(LegacyModel):
+class ParamExplorer(PyleecanModel):
     """Abstract class for the multi-simulation
 
     Attributes

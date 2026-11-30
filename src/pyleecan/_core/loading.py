@@ -1,4 +1,4 @@
-"""What only the loading of saved data accepts (``from_dict``, ``load``).
+"""What only the loading of saved data accepts (``Loader``).
 
 - the keys which are not fields are ignored (fields removed since the file was saved),
 - the None of the fields which are not optional are kept (``incomplete``),
@@ -96,12 +96,12 @@ def _file_content(path):
     A missing file gives None (logged) when a folder is loaded.
     """
     from pyleecan._core.errors import LoadMissingFileError
-    from pyleecan._core.io.load import load_init_dict
+    from pyleecan._core.io.loader import Loader
 
     folder = _FOLDER.get()
     in_folder = os.path.join(folder or "", path)
     try:
-        return load_init_dict(in_folder if os.path.exists(in_folder) else path)[1]
+        return Loader.read(in_folder if os.path.exists(in_folder) else path)[1]
     except LoadMissingFileError:
         if not folder:
             raise

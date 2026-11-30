@@ -3,8 +3,7 @@ from __future__ import annotations
 from math import ceil
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.pyleecan_model import Complex
+from pyleecan._core.pyleecan_model import Complex, PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc2 import Arc2
@@ -29,7 +28,7 @@ if TYPE_CHECKING:
     from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
 
 
-class Surface(LegacyModel):
+class Surface(PyleecanModel):
     """SurfLine define by list of lines that delimit it
 
     Attributes

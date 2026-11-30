@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 
-class OutInternal(LegacyModel):
+class OutInternal(PyleecanModel):
     """Abstract class whose childs enable to store outputs related to a specific model
 
     Attributes

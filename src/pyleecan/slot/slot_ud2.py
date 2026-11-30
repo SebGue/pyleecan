@@ -58,7 +58,7 @@ class SlotUD2(Slot):
                             class_obj = import_class(
                                 obj["__class__"], "split_active_surf_dict"
                             )
-                            value[key][ii] = class_obj.from_dict(obj)
+                            value[key][ii] = class_obj.model_validate(obj)
         check_var("split_active_surf_dict", value, "dict")
         self.split_active_surf_dict = value
 

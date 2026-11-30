@@ -4,14 +4,14 @@ from typing import TYPE_CHECKING
 
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 if TYPE_CHECKING:
     from pyleecan.machine.lamination import Lamination
     from pyleecan.machine.winding import Winding
 
 
-class EndWinding(LegacyModel):
+class EndWinding(PyleecanModel):
     """Abstract Class of the machine's end winding
 
     Attributes

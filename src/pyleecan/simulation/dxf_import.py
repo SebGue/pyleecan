@@ -4,11 +4,11 @@ from typing import Any
 
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.geometry.surf_line import SurfLine
 
 
-class DXFImport(LegacyModel):
+class DXFImport(PyleecanModel):
     """Use a DXF to define a lamination
 
     Attributes

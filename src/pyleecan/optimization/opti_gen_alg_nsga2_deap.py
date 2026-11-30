@@ -253,7 +253,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         ind.cstr_viol = 0
 
         # Output with the design variables set
-        ind.output = type(output)(simu=output.simu.as_dict(keep_function=True))
+        ind.output = type(output)(simu=output.simu.model_copy(deep=True))
 
         return ind
 
@@ -1138,7 +1138,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         """
 
-        indiv.output = type(indiv.output)(simu=indiv.output.simu.as_dict())
+        indiv.output = type(indiv.output)(simu=indiv.output.simu.model_copy(deep=True))
 
         for k, setter in enumerate(indiv.setter_list):
             setter(indiv.output.simu, indiv[k])

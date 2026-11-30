@@ -2,13 +2,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
 
 
-class Rule(LegacyModel):
+class Rule(PyleecanModel):
     """abstract class for rules
 
     Attributes

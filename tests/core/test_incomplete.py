@@ -10,6 +10,7 @@ from pyleecan._core.incomplete import (
     is_optional,
     required_fields,
 )
+from pyleecan._core.io.encoding import encode
 from pyleecan._core.io.load import load
 from pyleecan.machine import LamSlotWind, MachineSIPMSM
 from pyleecan.slot import HoleM50, SlotW10
@@ -84,4 +85,4 @@ def test_incomplete_file(tmp_path):
     assert loaded == lam
     assert loaded.model_copy(deep=True) == lam
     assert type(lam).from_object(lam) == lam
-    assert LamSlotWind.from_dict(lam.as_dict()) == lam
+    assert load(encode(lam)) == lam

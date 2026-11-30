@@ -6,8 +6,8 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError
-from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.loss.loss_model import LossModel
 from pyleecan.output.out_loss_model import OutLossModel
 from pyleecan.scidatatool.data_1d import Data1D
@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     from pyleecan.scidatatool.data import Data
 
 
-class Loss(LegacyModel):
+class Loss(PyleecanModel):
     """Loss module object that contain the loss models.
 
     Attributes

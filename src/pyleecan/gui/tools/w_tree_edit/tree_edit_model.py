@@ -1,4 +1,5 @@
 from pyleecan._core.class_info import ClassInfo
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.gui.tools.w_tree_edit.tree_edit_model_items import ObjectItem, UnknownItem
 
 from PySide6.QtCore import Qt, QAbstractItemModel, QModelIndex, Signal
@@ -51,9 +52,8 @@ class TreeEditModel(QAbstractItemModel):
             for prop_name, prop_info in cls_props.items():
                 prop = getattr(obj, prop_name)
                 props.append([prop, prop_name, prop_info["type"], None])
-        elif hasattr(obj, "as_dict"):
-            obj_dict = obj.as_dict()
-            for prop_name in obj_dict.keys():
+        elif isinstance(obj, PyleecanModel):
+            for prop_name in type(obj).model_fields:
                 if not prop_name.startswith("_"):
                     prop = getattr(obj, prop_name)
                     prop_type = type(prop).__name__

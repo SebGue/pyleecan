@@ -7,6 +7,8 @@ what it reports.
 
 - With **v1**, save every `.pkl` file again as `.json`: pickle files do not load
   in v2.
+- `.h5` files: `uvx --with h5py ... pyleecan-migrate files my_results/` writes the `.json`
+  ones next to them (v1 `.json` and `.json.gz` files load as they are).
 - Put the code under version control: the tool edits the files in place.
 - To stay on v1: `pip install "pyleecan<2"`.
 
@@ -44,7 +46,8 @@ Rules for an AI agent:
 | `method` | the function is a method of the class named |
 | `import` | not in the migration map: often a name that no longer existed in v1, or a private module |
 | `string` | a v1 module name in a string |
-| `file` | a `.pkl` or `.h5` file: use `.json` |
+| `file` | a `.pkl` or `.h5` file: use `.json` (next line) |
+| `as_dict` | `as_dict` and `from_dict` do not exist, see Other changes |
 | `logger` | `from pyleecan._core.logger_context import get_logger`, `get_logger(obj)` |
 | `notebook` | the cell does not parse (incomplete or not Python): convert it by hand |
 
@@ -100,15 +103,17 @@ slot.
 - `obj.copy()` is `obj.model_copy(deep=True)` (the old name raises an error: the one of
   pydantic would be shallow); `obj.compare(other)` is `obj == other`.
 - `Class(init_dict=...)`: `obj.model_copy(deep=True)` to copy, `Class.from_object(obj)` to
-  change the class, `Class.from_dict(data)` for saved data; `Class(init_str=path)` is
+  change the class, `load(data)` for saved data; `Class(init_str=path)` is
   `load(path)`.
 - **Validation.** A value is checked when it is set: `CheckTypeError`,
   `CheckMinError`, `CheckMaxError` (`pyleecan.errors`). An int given to a float field is
   stored as a float. An unknown attribute is refused: store extra data elsewhere.
 - **Lists and dicts are copied** when they are assigned to a field: change
   `obj.field`, not the variable given.
-- **Enough to read:** `obj.as_dict()`, `Class.from_dict(data)`, `obj.copy()` still
-  exist; `obj.model_dump()`, `obj.model_copy(deep=True)` are the pydantic names.
+- `obj.as_dict()` is `obj.model_dump()` to read the values, `obj.model_dump_json()` for a
+  JSON text (`Class.model_validate_json(text)`); `Class.from_dict(data)` is `load(data)`.
+- **Files.** Objects are saved in `.json` files only (arrays, NaN and complex exact);
+  `save(type_compression=1)` does not exist.
 - **FEMM.** The functions are methods of `femm_pyleecan`, one object per FEMM
   instance: `femm = femm_pyleecan()`, `femm.draw_FEMM(...)`, and the FEMM commands with
   `femm.handler.mi_...`. The gmsh and PyVista functions are static methods of

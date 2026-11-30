@@ -4,10 +4,10 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 
-class Line(LegacyModel):
+class Line(PyleecanModel):
     """Abstract geometry class (A line between two points)
 
     Attributes

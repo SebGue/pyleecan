@@ -55,4 +55,4 @@ def test_save_load_round_trip(tmp_path):
     machine.save(path)
     loaded = load(path)
     assert type(loaded) is type(machine)
-    assert values_equal(loaded.as_dict(), machine.as_dict())
+    assert values_equal(loaded.model_dump(), machine.model_dump())

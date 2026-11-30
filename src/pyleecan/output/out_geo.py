@@ -2,12 +2,12 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.output.out_geo_lam import OutGeoLam
 from pyleecan.scidatatool.data import Data
 
 
-class OutGeo(LegacyModel):
+class OutGeo(PyleecanModel):
     """Gather the geometrical and the global outputs
 
     Attributes

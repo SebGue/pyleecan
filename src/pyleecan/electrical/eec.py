@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING
 from pydantic import Field
 
 from pyleecan._core.errors import AbstractClassError, FieldMissingError
-from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.magnetics.magnetics import Magnetics
 from pyleecan.simulation.op import OP
 from pyleecan.simulation.op import OP as _field_type_OP
@@ -22,7 +22,7 @@ if TYPE_CHECKING:
     from pyleecan.simulation.op import OP
 
 
-class EEC(LegacyModel):
+class EEC(PyleecanModel):
     """Equivalent Electrical Circuit abstract class
 
     Attributes

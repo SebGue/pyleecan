@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.material.material import Material
 
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from pyleecan.machine.winding import Winding
 
 
-class Conductor(LegacyModel):
+class Conductor(PyleecanModel):
     """abstact class for conductors
 
     Attributes

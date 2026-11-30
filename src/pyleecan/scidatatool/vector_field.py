@@ -9,7 +9,7 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import AxisError
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.scidatatool.data_nd import DataND
 from pyleecan.scidatatool.utils.conversions import (
     cart2pol,
@@ -29,7 +29,7 @@ if TYPE_CHECKING:
     from pyleecan.scidatatool.data_nd import DataND
 
 
-class VectorField(LegacyModel):
+class VectorField(PyleecanModel):
     """Class for 2D or 3D vector fields (time or frequency domain)
 
     Attributes

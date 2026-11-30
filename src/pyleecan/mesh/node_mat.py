@@ -4,11 +4,10 @@ from typing import Optional, Union
 
 import numpy as np
 
-from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.pyleecan_model import NDArray
+from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 
 
-class NodeMat(LegacyModel):
+class NodeMat(PyleecanModel):
     """Class to define nodes coordinates and getter.
 
     Attributes

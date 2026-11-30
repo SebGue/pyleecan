@@ -31,21 +31,20 @@ class _FEMMHandler(object):
         if is_windows_os:
             pythoncom.CoInitialize()
 
-    def as_dict(self, **kwargs):
-        _FEMMHandler_dict = dict()
-        _FEMMHandler_dict["__class__"] = "_FEMMHandler"
-        _FEMMHandler_dict["HandleToFEMM"] = None
-        return _FEMMHandler_dict
-
-    def copy(self):
-        return _FEMMHandler(HandleToFEMM=None)
+    def model_dump(self, **kwargs):
+        """Saved data: the connection to FEMM is not saved"""
+        return {"__class__": "_FEMMHandler"}
 
     @classmethod
-    def from_dict(cls, data, **kwargs):
-        """Handler of a dump (as_dict): not connected to FEMM"""
+    def model_validate(cls, data, **kwargs):
+        """Handler of saved data: not connected to FEMM"""
         return cls()
 
-    model_validate = from_dict
+    def __deepcopy__(self, memo=None):
+        return _FEMMHandler()
+
+    def copy(self):
+        return _FEMMHandler()
 
     def __eq__(self, other):
         # The connection to FEMM is not a value: it is neither saved nor copied

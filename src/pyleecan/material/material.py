@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.material.mat_economical import MatEconomical
 from pyleecan.material.mat_electrical import MatElectrical
 from pyleecan.material.mat_ht import MatHT
@@ -10,7 +10,7 @@ from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.material.mat_structural import MatStructural
 
 
-class Material(LegacyModel):
+class Material(PyleecanModel):
     """Material
 
     Attributes

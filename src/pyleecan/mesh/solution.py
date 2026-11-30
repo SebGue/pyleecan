@@ -4,10 +4,10 @@ from typing import TYPE_CHECKING, Any
 
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 
-class Solution(LegacyModel):
+class Solution(PyleecanModel):
     """Abstract class for solution related classes.
 
     Attributes

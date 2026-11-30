@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_linspace import DataLinspace
@@ -27,7 +27,7 @@ CURRENT_DIR_REF = -1
 PHASE_DIR_REF = -1
 
 
-class Input(LegacyModel):
+class Input(PyleecanModel):
     """Starting data of the simulation
 
     Attributes

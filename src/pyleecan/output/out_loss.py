@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
 from pyleecan.output.out_loss_model import OutLossModel
@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     from pyleecan.output.output import Output
 
 
-class OutLoss(LegacyModel):
+class OutLoss(PyleecanModel):
     """Gather the loss module outputs
 
     Attributes

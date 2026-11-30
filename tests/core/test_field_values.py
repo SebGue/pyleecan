@@ -6,6 +6,8 @@ import pytest
 from pyleecan._core.equality import differences
 from pyleecan._core.errors import CheckError
 from pyleecan._core.functions import SourceFunction
+from pyleecan._core.io.encoding import encode
+from pyleecan._core.io.load import load
 from pyleecan._core.class_lookup import LOOKUP
 
 INVALID = (ValueError, TypeError, CheckError)
@@ -40,8 +42,8 @@ def test_type_still_checked(import_class):
 def test_function_source(import_class):
     post = import_class("PostFunction")(run="lambda x: 2 * x")
     assert isinstance(post.run, SourceFunction) and post.run(2) == 4
-    assert post.as_dict()["run"] == "lambda x: 2 * x"
-    assert import_class("PostFunction").from_dict(post.as_dict()) == post
+    assert encode(post)["run"] == {"__function__": "lambda x: 2 * x"}
+    assert load(encode(post)) == post
     with pytest.raises(INVALID):
         post.run = "not a function"
 

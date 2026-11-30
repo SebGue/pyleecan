@@ -11,14 +11,14 @@ from pydantic import Field
 
 from pyleecan._core.check import check_var
 from pyleecan._core.class_lookup import import_class
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.scidatatool.normalization import Normalization
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
 
-class Data(LegacyModel):
+class Data(PyleecanModel):
     """Abstract class for all kinds of data
 
     Attributes
@@ -78,7 +78,7 @@ class Data(LegacyModel):
             for key, obj in value.items():
                 if type(obj) is dict:
                     class_obj = import_class(obj.get("__class__"), "normalizations")
-                    value[key] = class_obj.from_dict(obj)
+                    value[key] = class_obj.model_validate(obj)
                 elif isinstance(
                     obj, (float, int, np.int32, np.int64, np.float32, np.float64)
                 ):

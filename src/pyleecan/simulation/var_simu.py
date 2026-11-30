@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from copy import deepcopy
 from logging import WARNING, getLogger
 from typing import TYPE_CHECKING
 
@@ -9,8 +10,8 @@ from pydantic import Field
 from pyleecan._core.equality import differences
 from pyleecan._core.errors import FieldMissingError, VarSimuError
 from pyleecan._core.functions import SourceFunction
-from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.loggers import CONSOLE_LEVEL
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.post.post import Post
@@ -26,7 +27,7 @@ if TYPE_CHECKING:
     from pyleecan.simulation.simulation import Simulation
 
 
-class VarSimu(LegacyModel):
+class VarSimu(PyleecanModel):
     """Abstract class for the multi-simulation
 
     Attributes
@@ -543,12 +544,9 @@ class VarSimu(LegacyModel):
         self.print_progress_bar(nb_simu, progress, ref_simu.layer)
 
         # Store the Ouput part of the xoutput_ref into the main xoutput
-        ref_out_dict = Output.as_dict(xoutput_ref)
-        if "simu" in ref_out_dict:  # Avoid erasing original simulation
-            ref_out_dict.pop("simu")
-        ref_out_dict.pop("__class__")
-        for key, value in ref_out_dict.items():
-            setattr(xoutput, key, value)
+        for key in Output.model_fields:
+            if key != "simu":  # Avoid erasing original simulation
+                setattr(xoutput, key, deepcopy(getattr(xoutput_ref, key)))
 
         # Reuse some intermediate results from reference simulation (if requested)
         for ii, simu in enumerate(simulation_list):

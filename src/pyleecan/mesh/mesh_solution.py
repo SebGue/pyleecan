@@ -9,8 +9,8 @@ from pydantic import Field
 from scipy.io import savemat
 
 from pyleecan._core.errors import DimError
-from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh import Mesh
@@ -30,7 +30,7 @@ if TYPE_CHECKING:
     from pyleecan.mesh.mesh_solution import MeshSolution
 
 
-class MeshSolution(LegacyModel):
+class MeshSolution(PyleecanModel):
     """Abstract class to associate a mesh with one or several solutions
 
     Attributes
@@ -174,7 +174,7 @@ class MeshSolution(LegacyModel):
 
         mesh_dict["solution"] = {}
         for key in self.solution_dict:
-            mesh_dict["solution"][key] = self.solution_dict[f"{key}"].as_dict()
+            mesh_dict["solution"][key] = self.solution_dict[f"{key}"].model_dump()
 
         # To save meshsolution in file .mat, dict mesh_dict must not have value = None and value = {} (empty dict)
         mesh_dict["solution"] = self.del_value_None(mesh_dict["solution"])
@@ -206,7 +206,7 @@ class MeshSolution(LegacyModel):
                     if isinstance(ele, dict):
                         MeshSolution.del_value_None(ele)
 
-            elif value == None:
+            elif value is None:
                 del mesh_dict[key]
                 MeshSolution.del_value_None(mesh_dict)
                 break

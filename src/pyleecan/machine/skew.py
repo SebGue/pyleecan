@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING, Any, Callable
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
 from pyleecan.utils.plot import dict_2D
 
@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 TYPE_SKEW_LIST = ["linear", "vshape", "zig-zag", "user-defined", "function"]
 
 
-class Skew(LegacyModel):
+class Skew(PyleecanModel):
     """Class for the skew (rotor or stator)
 
     Attributes

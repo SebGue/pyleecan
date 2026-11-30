@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.material.material import Material
 
 
-class Magnet(LegacyModel):
+class Magnet(PyleecanModel):
     """Magnet class
 
     Attributes

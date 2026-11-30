@@ -2,12 +2,12 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.optimization.opti_problem import OptiProblem
 from pyleecan.output.xoutput import XOutput
 
 
-class OptiSolver(LegacyModel):
+class OptiSolver(PyleecanModel):
     """Optimization solver class
 
     Attributes

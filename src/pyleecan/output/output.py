@@ -9,8 +9,8 @@ from pydantic import Field
 from scipy.io import savemat
 
 from pyleecan._core.errors import GetOutError
-from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import RESULT_DIR, config_dict
 from pyleecan.output.out_elec import OutElec
 from pyleecan.output.out_force import OutForce
@@ -31,7 +31,7 @@ if TYPE_CHECKING:
     from pyleecan.scidatatool.data_nd import DataND
 
 
-class Output(LegacyModel):
+class Output(PyleecanModel):
     """Main Output object: gather all the outputs of all the modules
 
     Attributes

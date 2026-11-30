@@ -7,8 +7,8 @@ from pydantic import Field
 
 from pyleecan import __version__
 from pyleecan._core.errors import ConvertionError
-from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.machine.cond_type11 import CondType11
 from pyleecan.machine.cond_type12 import CondType12
 from pyleecan.machine.machine import Machine
@@ -49,7 +49,7 @@ if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
 
 
-class Convert(LegacyModel):
+class Convert(PyleecanModel):
     """initialisation of conversion abstract
 
     Attributes

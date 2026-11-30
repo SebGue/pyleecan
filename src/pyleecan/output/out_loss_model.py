@@ -4,8 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.pyleecan_model import NDArray
+from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
 from pyleecan.scidatatool.data_freq import DataFreq
@@ -17,7 +16,7 @@ if TYPE_CHECKING:
     from pyleecan.output.output import Output
 
 
-class OutLossModel(LegacyModel):
+class OutLossModel(PyleecanModel):
     """Gather the loss module outputs
 
     Attributes

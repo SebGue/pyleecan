@@ -6,13 +6,13 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import OPMatrixException
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 if TYPE_CHECKING:
     pass
 
 
-class OP(LegacyModel):
+class OP(PyleecanModel):
     """Define the Operating Point of the simulation
 
     Attributes

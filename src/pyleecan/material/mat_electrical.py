@@ -3,10 +3,10 @@ from __future__ import annotations
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 
-class MatElectrical(LegacyModel):
+class MatElectrical(PyleecanModel):
     """material electrical properties
 
     Attributes

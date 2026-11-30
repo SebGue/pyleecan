@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING
 
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger, logger_context
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.loggers import DEFAULT_LOG_NAME, gen_logger_config_dict
 from pyleecan.machine.machine import Machine
 from pyleecan.post.post import Post
@@ -22,7 +22,7 @@ if TYPE_CHECKING:
     from pyleecan.output.xoutput import XOutput
 
 
-class Simulation(LegacyModel):
+class Simulation(PyleecanModel):
     """Abstract class for the simulation
 
     Attributes

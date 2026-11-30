@@ -15,6 +15,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from pyleecan_migration import files
 from pyleecan_migration.classes import convert_classes
 from pyleecan_migration.convert import MigrationMap, convert_file
 
@@ -95,10 +96,34 @@ def classes(argv):
     return 0
 
 
+def convert_files(argv):
+    """Convert the .h5 files of a user."""
+    parser = argparse.ArgumentParser(
+        prog="pyleecan-migrate files",
+        description="Convert .h5 files of pyleecan v1 to .json (needs h5py).",
+    )
+    parser.add_argument("paths", nargs="+", help=".h5 files, or folders")
+    args = parser.parse_args(argv)
+    failed = 0
+    for path in map(Path, args.paths):
+        for file in sorted(path.rglob("*.h5")) if path.is_dir() else [path]:
+            try:
+                print(f"{file} -> {files.convert_file(file)}")
+            except ImportError:
+                print("h5py is needed: uvx --with h5py ...")
+                return 2
+            except (OSError, ValueError) as error:
+                failed += 1
+                print(f"{file}: not converted, {error}")
+    return 1 if failed else 0
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["classes"]:
         return classes(argv[1:])
+    if argv[:1] == ["files"]:
+        return convert_files(argv[1:])
     parser = argparse.ArgumentParser(
         prog="pyleecan-migrate", description="Convert code using pyleecan v1 to v2."
     )

@@ -103,19 +103,22 @@ class femm_pyleecan:
             handler = _FEMMHandler()
         self.handler = handler
 
-    def as_dict(self, **kwargs) -> dict:
-        """Dictionary of the handler (the FEMM instance is not saved)."""
-        return self.handler.as_dict(**kwargs)
+    def model_dump(self, **kwargs) -> dict:
+        """Saved data of the handler (the FEMM instance is not saved)."""
+        return self.handler.model_dump(**kwargs)
+
+    def __eq__(self, other):
+        # No value: equal to another interface, or to the handler saved for it
+        return isinstance(other, femm_pyleecan) or other == self.handler
+
+    __hash__ = None
+
+    def __deepcopy__(self, memo=None):
+        return self.copy()
 
     def copy(self) -> "femm_pyleecan":
         """New object with a new handler (the FEMM instance is not copied)."""
         return femm_pyleecan(handler=self.handler.copy())
-
-    def compare(
-        self, other, ignore_list=None, name="self", is_add_value: bool = False
-    ) -> list:
-        """No difference between two FEMM interface objects (as the handler)."""
-        return []
 
     def assign_FEMM_surface(
         self, surf: Surface, prop: str, FEMM_dict: dict, machine: Machine

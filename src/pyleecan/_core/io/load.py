@@ -1,19 +1,13 @@
+"""Loading functions (``from pyleecan import load``)."""
+
 from __future__ import annotations
 
 import os
 from typing import TYPE_CHECKING
 
-from pyleecan._core.class_lookup import import_class
 from pyleecan._core.equality import differences
-from pyleecan._core.errors import (
-    LoadMissingFolderError,
-    LoadWrongDictClassError,
-    LoadWrongTypeError,
-)
-from pyleecan._core.io.load_hdf5 import load_hdf5
-from pyleecan._core.io.load_json import load_json
-from pyleecan._core.io.load_pkl import load_pkl
-from pyleecan._core.io.retrocompatibility import convert_init_dict
+from pyleecan._core.errors import LoadMissingFolderError
+from pyleecan._core.io.loader import Loader
 
 if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
@@ -24,143 +18,26 @@ MACH_KEY = "MachineMatLib"
 PATH_KEY = "MATLIB_PATH"
 
 
-def load(file_path: str):
-    """Load a pyleecan object from a json file
+def load(source: str | dict):
+    """Load a pyleecan object
 
     Parameters
     ----------
-    file_path: str
-        path to the file to load
+    source: str or dict
+        Path of a .json file (of a folder, for an object saved in folder mode), or the data
+        of an object (content of a file)
     """
-    if file_path.endswith(".pkl"):
-        return load_pkl(file_path)
-    file_path, init_dict = load_init_dict(file_path)
-
-    # Check that loaded data are of type dict
-    if not isinstance(init_dict, dict):
-        raise LoadWrongTypeError(
-            'Loaded file is of type "'
-            + type(init_dict).__name__
-            + '", type "dict" expected.'
-        )
-    # Check that the dictionay has a "__class__" key
-    if "__class__" not in init_dict:
-        raise LoadWrongDictClassError('Key "__class__" missing in loaded file')
-
-    # Retrocompatibility
-    convert_init_dict(init_dict)
-
-    return init_data(init_dict, file_path)
+    return Loader.load(source)
 
 
-def load_init_dict(file_path):
-    """load the init_dict from a h5 or json file"""
-    if file_path.endswith("hdf5") or file_path.endswith("h5"):
-        return load_hdf5(file_path)
-    elif file_path.endswith((".json", ".json.gz")) or os.path.isdir(file_path):
-        return load_json(file_path)
-    else:
-        raise Exception(
-            "Load error: Only hdf5, h5, mot and json format supported: " + file_path
-        )
+def load_list(file_path: str) -> list:
+    """Load a list of pyleecan objects"""
+    return Loader.load_collection(file_path, list)
 
 
-def init_data(obj, file_path: str):
-    """
-    Initialize pyleecan objects (by init_dict) within list and/or dict data structure.
-    Non pyleecan, list or dict type data will be kept as they are.
-
-    Parameters
-    ----------
-    obj: object
-        list/dict containing pyleecan init_dict data
-
-    file_path: str
-        path of the obj loaded
-
-    Returns
-    -------
-    data:
-        initialized pyleecan objects within a list or dict
-    """
-
-    # Find the folder path
-    idx = max(file_path.rfind("/"), file_path.rfind("\\"))
-    if idx == -1:
-        folder_path = ""
-    else:
-        folder_path = file_path[: idx + 1]
-
-    # --- list type ---
-    if isinstance(obj, list):
-        data = []
-        for elem in obj:
-            data.append(init_data(elem, file_path))
-        return data
-    # --- dict type ---
-    if isinstance(obj, dict):
-        # --- pyleecan class (has to be checked befor 'normal' dict) ---
-        # Check if the dictionay has a "__class__" key
-        if "__class__" in obj:
-            # Check if data is a pyleecan class
-            class_obj = import_class(obj.get("__class__"))
-            return class_obj.from_dict(obj, base_path=folder_path)
-
-        # --- 'normal' dict ---
-        data = {}
-        for key in obj:
-            data[key] = init_data(obj[key], file_path)
-        return data
-
-    # --- other type ---
-    # keep all other (json) types as they are
-    else:
-        return obj
-
-
-def _load(file_path: str, cls_type=None):
-    """Load a list of pyleecan objects from a json file
-
-    Parameters
-    ----------
-    file_path: str
-        path to the file to load
-    """
-    file_path, obj = load_json(file_path)
-
-    # check the initial object's type if set
-    if cls_type is not None:
-        if type(obj).__name__ != cls_type:
-            raise LoadWrongTypeError(
-                'Object is of type "'
-                + type(obj).__name__
-                + '", type "'
-                + cls_type
-                + '" expected.'
-            )
-
-    if isinstance(obj, dict):
-        convert_init_dict(obj)
-    elif isinstance(obj, list):
-        for item in obj:
-            _convert_collections(item)
-    return init_data(obj, file_path)
-
-
-def _convert_collections(obj) -> None:
-    if isinstance(obj, dict):
-        convert_init_dict(obj)
-    elif isinstance(obj, list):
-        for item in obj:
-            _convert_collections(item)
-
-
-def load_list(file_path):
-    return _load(file_path, "list")
-
-
-def load_dict(file_path):
-    return _load(file_path, "dict")
+def load_dict(file_path: str) -> dict:
+    """Load a dict of pyleecan objects"""
+    return Loader.load_collection(file_path, dict)
 
 
 def load_matlib_folder(matlib_path: str) -> list:
@@ -193,7 +70,7 @@ def load_matlib_folder(matlib_path: str) -> list:
         dirnames.sort()
         for file_name in sorted(filenames):
             # For all json file in the folder and subfolder
-            if file_name.endswith(".json") or file_name.endswith(".h5"):
+            if file_name.endswith(".json"):
                 file_path = os.path.join(dirpath, file_name).replace("\\", "/")
                 try:
                     mat = load(file_path)

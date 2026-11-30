@@ -1139,16 +1139,16 @@
 "load_array": "from pyleecan._core.io.load_array import load_array"
 },
 "pyleecan.Functions.Load.load_hdf5": {
-"load_hdf5": "from pyleecan._core.io.load_hdf5 import load_hdf5",
-"construct_dict_from_group": "from pyleecan._core.io.load_hdf5 import construct_dict_from_group",
-"is_int": "from pyleecan._core.io.load_hdf5 import is_int"
+"load_hdf5": "removed, .h5 files are converted by pyleecan-migrate files",
+"construct_dict_from_group": "removed, .h5 files are converted by pyleecan-migrate files",
+"is_int": "removed, .h5 files are converted by pyleecan-migrate files"
 },
 "pyleecan.Functions.Load.load_json": {
-"load_json": "from pyleecan._core.io.load_json import load_json",
+"load_json": "method Loader.read (from pyleecan._core.io.loader import Loader)",
 "LoadMissingFileError": "from pyleecan.errors import LoadMissingFileError"
 },
 "pyleecan.Functions.Load.load_pkl": {
-"load_pkl": "from pyleecan._core.io.load_pkl import load_pkl"
+"load_pkl": "removed, pickle files are not read"
 },
 "pyleecan.Functions.Load.retrocompatibility": {
 "RetroCompatibilityError": "from pyleecan.errors import RetroCompatibilityError",
@@ -1298,23 +1298,23 @@
 "save_array": "from pyleecan._core.io.save_array import save_array"
 },
 "pyleecan.Functions.Save.save_hdf5": {
-"save_hdf5": "from pyleecan._core.io.save_hdf5 import save_hdf5",
-"pyleecan_dict_to_hdf5": "from pyleecan._core.io.save_hdf5 import pyleecan_dict_to_hdf5",
-"list_to_hdf5": "from pyleecan._core.io.save_hdf5 import list_to_hdf5",
-"dict_to_hdf5": "from pyleecan._core.io.save_hdf5 import dict_to_hdf5",
-"variable_to_hdf5": "from pyleecan._core.io.save_hdf5 import variable_to_hdf5"
+"save_hdf5": "removed, objects are saved in .json files",
+"pyleecan_dict_to_hdf5": "removed, objects are saved in .json files",
+"list_to_hdf5": "removed, objects are saved in .json files",
+"dict_to_hdf5": "removed, objects are saved in .json files",
+"variable_to_hdf5": "removed, objects are saved in .json files"
 },
 "pyleecan.Functions.Save.save_json": {
-"save_json": "from pyleecan._core.io.save_json import save_json",
-"setup_save_path": "from pyleecan._core.io.save_json import setup_save_path",
-"build_data": "from pyleecan._core.io.save_json import build_data",
-"split_obj_dict": "from pyleecan._core.io.save_json import split_obj_dict",
-"create_folder": "from pyleecan._core.io.save_json import create_folder",
-"is_json_serializable": "from pyleecan._core.io.save_json import is_json_serializable",
-"get_filename": "from pyleecan._core.io.save_json import get_filename"
+"save_json": "from pyleecan._core.io.saver import save",
+"setup_save_path": "removed, objects are saved by obj.save(path)",
+"build_data": "removed, objects are saved by obj.save(path)",
+"split_obj_dict": "removed, objects are saved by obj.save(path)",
+"create_folder": "removed, objects are saved by obj.save(path)",
+"is_json_serializable": "removed, objects are saved by obj.save(path)",
+"get_filename": "removed, objects are saved by obj.save(path)"
 },
 "pyleecan.Functions.Save.save_pkl": {
-"save_pkl": "from pyleecan._core.io.save_pkl import save_pkl"
+"save_pkl": "removed, objects are saved in .json files"
 },
 "pyleecan.Functions.SciDataTool": {
 "FTError": "from pyleecan.errors import FTError",
@@ -1614,8 +1614,8 @@
 "MACH_KEY": "from pyleecan._core.io.load import MACH_KEY",
 "PATH_KEY": "from pyleecan._core.io.load import PATH_KEY",
 "load": "from pyleecan import load",
-"load_init_dict": "from pyleecan._core.io.load import load_init_dict",
-"init_data": "from pyleecan._core.io.load import init_data",
+"load_init_dict": "method Loader.read (from pyleecan._core.io.loader import Loader)",
+"init_data": "method Loader.build (from pyleecan._core.io.loader import Loader)",
 "load_list": "from pyleecan._core.io.load import load_list",
 "load_dict": "from pyleecan._core.io.load import load_dict",
 "load_matlib_folder": "from pyleecan._core.io.load import load_matlib_folder",
@@ -1641,7 +1641,7 @@
 },
 "pyleecan.Functions.save": {
 "FormatError": "from pyleecan.errors import FormatError",
-"save": "from pyleecan._core.io.save import save"
+"save": "from pyleecan._core.io.saver import save"
 },
 "pyleecan.Functions.short_filepath": {
 "short_filepath": "removed, it is not used by pyleecan"

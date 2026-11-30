@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 
-class Normalization(LegacyModel):
+class Normalization(PyleecanModel):
     """Abstract class for normalizations
 
     Attributes

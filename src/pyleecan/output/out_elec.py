@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.electrical.eec import EEC
 from pyleecan.import_data.import_gen_pwm import ImportGenPWM
 from pyleecan.output.out_internal import OutInternal
@@ -23,7 +23,7 @@ if TYPE_CHECKING:
     from pyleecan.scidatatool.normalization import Normalization
 
 
-class OutElec(LegacyModel):
+class OutElec(PyleecanModel):
     """Gather the electric module outputs
 
     Attributes

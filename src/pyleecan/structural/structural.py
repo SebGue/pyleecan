@@ -3,14 +3,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from pyleecan._core.errors import FieldMissingError
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.output.out_struct import OutStruct
 
 if TYPE_CHECKING:
     from pyleecan.output.output import Output
 
 
-class Structural(LegacyModel):
+class Structural(PyleecanModel):
     """Structural module abstract object
 
     Attributes

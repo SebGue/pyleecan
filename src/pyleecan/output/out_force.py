@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.data_time import DataTime
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from pyleecan.scidatatool.data import Data
 
 
-class OutForce(LegacyModel):
+class OutForce(PyleecanModel):
     """Gather the structural module outputs
 
     Attributes

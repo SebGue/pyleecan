@@ -7,7 +7,7 @@ from matplotlib.patches import Patch
 from pydantic import Field
 
 from pyleecan._core.errors import MagnetIndexError, ParentMissingError
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.material.material import Material
 from pyleecan.utils.init_fig import init_fig
@@ -30,7 +30,7 @@ if TYPE_CHECKING:
     from pyleecan.machine.magnet import Magnet
 
 
-class Hole(LegacyModel):
+class Hole(PyleecanModel):
     """Holes for lamination (abstract)
 
     Attributes

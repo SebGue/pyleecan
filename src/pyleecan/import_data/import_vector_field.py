@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.import_data.import_data import ImportData
 from pyleecan.scidatatool.vector_field import VectorField
 
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from pyleecan.scidatatool.data_nd import DataND
 
 
-class ImportVectorField(LegacyModel):
+class ImportVectorField(PyleecanModel):
     """Abstract class for Data Import/Generation
 
     Attributes

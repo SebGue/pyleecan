@@ -2643,7 +2643,7 @@ do not block the other Phase 2 increments.
       - [x] found with it: constructor arguments in parentheses were badly converted;
             `import_class("pyleecan.Classes", "X")` becomes an import; constants of the
             v1 methods written in the converted code;
-      - [ ] `.h5` files;
+      - [x] `.h5` files (2026-11-30);
       - [ ] before the release: the tool published with the package (uvx path of
             the README).
 - [x] (2026-11-30) At the switch: `pyleecan/__init__.py` gives `load` (lazy), `pyleecan/errors.py`
@@ -2777,7 +2777,17 @@ do not block the other Phase 2 increments.
       errors. To extract before the generator is deleted. Old names in
       objects saved in files too (functions given by their source, `.py`
       paths of `ParamExplorer` / `DataKeeper`).
-- [ ] Format of the v2 files. Requested 2026-11-29: orjson for every save and
+- [x] (2026-11-30) Files of v2 done: `_core/io/encoding.py` (markers `{"__array__": ...}`,
+      `{"__complex__": ...}`...), `loader.py`, `saver.py` (file written then renamed: an
+      interrupted save keeps the previous one); `as_dict`, `from_dict`, `LegacyModel` and the
+      `.h5` / `.pkl` / `.json.gz` writing removed; `load` takes a path or the data of an object;
+      `model_dump_json` / `model_validate_json` are exact too. In folder mode the object saved
+      is no longer written twice (11 files instead of 12). Time of 37 machines: save 30 ms
+      (v1: 75), load 60 ms (v1: 33).
+      Tried on a v1 `.h5` of 2020 (webinar): converted by `pyleecan-migrate files`, loaded.
+  - [ ] a file with a function given by its source runs it when it is loaded (also in v1): say
+        so in the documentation.
+- [x] (decided 2026-11-29) Format of the v2 files. Requested 2026-11-29: orjson for every save and
       load, no `.h5` saving, no pickle. Decided: no pickle files (never
       needed by the workflow; a pickle runs code when it is opened, and depends
       on the module paths), objects kept picklable in memory (processes of FEMM

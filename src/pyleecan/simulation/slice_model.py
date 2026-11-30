@@ -7,8 +7,7 @@ from pydantic import Field
 from scipy.stats import norm
 
 from pyleecan._core.errors import InputError
-from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.pyleecan_model import NDArray
+from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.scidatatool.data_pattern import DataPattern
 from pyleecan.scidatatool.norm_ref import NormRef
 from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
@@ -21,7 +20,7 @@ if TYPE_CHECKING:
     from pyleecan.scidatatool.normalization import Normalization
 
 
-class SliceModel(LegacyModel):
+class SliceModel(PyleecanModel):
     """Class to hande slices in magnetics model
 
     Attributes

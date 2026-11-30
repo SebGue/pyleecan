@@ -38,7 +38,7 @@ def test_efficiency_map():
     available at https://www.mdpi.com/2075-1702/7/4/75."""
 
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
-    LUT_file_name = "LUT_eff_Toyota_Prius.h5"
+    LUT_file_name = "LUT_eff_Toyota_Prius.json"
     path_to_LUT = join(RESULT_DIR, LUT_file_name)
 
     if not exists(split(path_to_LUT)[0]):

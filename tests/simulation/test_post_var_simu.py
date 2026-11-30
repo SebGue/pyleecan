@@ -33,8 +33,6 @@ class ExamplePostMethod(PostMethod):
     def copy(self, **kwargs):
         return copy(self)
 
-    def as_dict(self, **kwargs):
-        return copy(self)
 
 
 @pytest.mark.IPMSM

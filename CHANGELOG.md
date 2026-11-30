@@ -218,6 +218,8 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Changed
 
+- **Files**: one `.json` format, exact for every value (NaN, infinity, complex, arrays,
+  tuples), faster to write; the GUI saves `Result.json`.
 - A real number given to a complex field is stored as a complex.
 - **v2 layout** (2026-11-30): class packages at the root of `pyleecan`
   (`pyleecan.slot`, ...), `_core`, `interfaces`, `gui`, `utils`, `data`; `tests`,
@@ -328,6 +330,9 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Removed
 
+- `as_dict` and `from_dict` (`model_dump`, `model_validate`, `load(data)`); `.h5`, `.pkl` and
+  `.json.gz` files are not written any more: `.h5` files are converted by `pyleecan-migrate
+  files`, `.json` and `.json.gz` files of v1 load.
 - A file path given for an object (`LamSlotWind(slot="slot.json")`): `load(path)`; a method
   replaced on an object; None in a list of objects.
 - `copy()` (`model_copy(deep=True)`; the old name raises an error), `compare()` (`==`),

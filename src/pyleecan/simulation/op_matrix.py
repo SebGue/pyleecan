@@ -6,8 +6,7 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import OPMatrixException
-from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.pyleecan_model import NDArray
+from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.op_dqf import OPdqf
 from pyleecan.simulation.op_slip import OPslip
@@ -16,7 +15,7 @@ if TYPE_CHECKING:
     from pyleecan.simulation.op import OP
 
 
-class OPMatrix(LegacyModel):
+class OPMatrix(PyleecanModel):
     """Define the Operating Point of a variable speed simulation
 
     Attributes

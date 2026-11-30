@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 
-class LossModel(LegacyModel):
+class LossModel(PyleecanModel):
     """Abstract Loss Model Class
 
     Attributes

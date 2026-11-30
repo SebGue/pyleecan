@@ -24,7 +24,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 | Folder | Role |
 |---|---|
 | `converter/`, `electrical/`, `elmer/`, `force/`, `geometry/`, `gui_option/`, `import_data/`, `loss/`, `machine/`, `magnetics/`, `material/`, `mesh/`, `optimization/`, `output/`, `post/`, `scidatatool/`, `simulation/`, `slot/`, `structural/` | Classes, one module per class (`slot/slot_w11.py`); functions of the package in `<package>/utils/` |
-| `_core/` | Base classes (`PyleecanModel`, `LegacyModel`), class lookup, `ClassInfo`, errors, checks, equality; `_core/io/`: load, save, retrocompatibility |
+| `_core/` | Base class (`PyleecanModel`), class lookup, `ClassInfo`, errors, checks, equality; `_core/io/`: load, save, retrocompatibility |
 | `interfaces/` | `femm/`, `gmsh/`, `pyvista/` |
 | `gui/` | PySide6 GUI; `ui_*` compiled from the `.ui` files (`tools/gui/compile_ui.py`), `gen_*` (limits and help texts of the widgets) edited by hand |
 | `utils/` | Functions without classes (never imports the class packages) |
@@ -38,9 +38,9 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   (`slot.comp_height(lam=lam)`, `eec.comp_parameters(machine=machine)`): keyword-only
   and required when the method always needs it, in all the classes of a family
   (`tests/repository/test_containers.py`).
-- `LegacyModel` only has `as_dict`, `from_dict` (until Step 8) and `_set_None` (GUI, Step 6);
-  API: `model_dump`, `model_validate`, `model_copy`, `from_object`, `==`. Conversions of the
-  values: `_core/field_values.py`; what only a file accepts: `_core/loading.py`.
+- API: `model_dump`, `model_validate`, `model_copy`, `from_object`, `save`, `==`. Conversions
+  of the values: `_core/field_values.py`; what only a file accepts: `_core/loading.py`; files:
+  `_core/io` (`encoding.py`, `loader.py`, `saver.py`).
 - None only in the fields typed `X | None`; incomplete objects (loaded from a file, edited
   by the GUI) in `_core/incomplete.py`.
 - A module loaded lazily or inside a function says why in a comment (circular import,

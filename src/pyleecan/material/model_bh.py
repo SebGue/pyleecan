@@ -4,10 +4,10 @@ import numpy as np
 from pydantic import Field
 from scipy.optimize import curve_fit
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 
-class ModelBH(LegacyModel):
+class ModelBH(PyleecanModel):
     """Abstract class for BH curve model
 
     Attributes

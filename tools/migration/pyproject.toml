@@ -6,6 +6,9 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+h5 = ["h5py", "numpy"]  # pyleecan-migrate files
+
 [project.scripts]
 pyleecan-migrate = "pyleecan_migration.__main__:main"
 

@@ -4,12 +4,12 @@ from typing import Any
 
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.scidatatool.data import Data
 
 
-class OutStruct(LegacyModel):
+class OutStruct(PyleecanModel):
     """Gather the structural module outputs
 
     Attributes

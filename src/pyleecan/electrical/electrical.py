@@ -6,8 +6,8 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError
-from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.electrical.eec import EEC
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.eec_scim import EEC_SCIM
@@ -22,7 +22,7 @@ if TYPE_CHECKING:
     from pyleecan.output.output import Output
 
 
-class Electrical(LegacyModel):
+class Electrical(PyleecanModel):
     """Electric module object for electrical equivalent circuit simulation
 
     Attributes

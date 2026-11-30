@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.material.material import Material
 
 if TYPE_CHECKING:
     pass
 
 
-class Notch(LegacyModel):
+class Notch(PyleecanModel):
     """Notch
 
     Attributes

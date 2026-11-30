@@ -5,15 +5,14 @@ from typing import Optional, Union
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
-from pyleecan._core.pyleecan_model import NDArray
+from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.mesh.gauss_point import GaussPoint
 from pyleecan.mesh.ref_element import RefElement
 from pyleecan.mesh.scalar_product_l2 import ScalarProductL2
 
 
-class ElementMat(LegacyModel):
+class ElementMat(PyleecanModel):
     """Define the connectivity under matricial format containing one type of element (example: only triangles with 3 nodes).
 
     Attributes

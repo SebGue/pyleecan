@@ -1,6 +1,7 @@
 from PySide6.QtCore import QSize, Qt, QAbstractTableModel, Signal
 from PySide6.QtGui import QBrush, QColor, QFont
 
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan._core.class_info import ClassInfo
 
 
@@ -56,9 +57,8 @@ class WTableParameterModel(QAbstractTableModel):
                     propDict["_editable_"] = False
                 self._propList.append(propDict)
 
-        elif hasattr(obj, "as_dict"):
-            objDict = obj.as_dict()
-            for key in objDict.keys():
+        elif isinstance(obj, PyleecanModel):
+            for key in type(obj).model_fields:
                 if not key.startswith("_"):
                     value = getattr(obj, key)
                     typ = type(value).__name__

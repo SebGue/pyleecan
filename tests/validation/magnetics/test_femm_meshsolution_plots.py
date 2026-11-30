@@ -230,7 +230,7 @@ def test_FEMM_meshsolution_plots_slotless():
     )
 
     # Test save with MeshSolution object in out
-    load_path = join(save_load_path, simu.name + ".h5")
+    load_path = join(save_load_path, simu.name + ".json")
 
     out.save(save_path=load_path)
 
@@ -355,7 +355,7 @@ def test_FEMM_meshsolution_plots_Prius():
     )
 
     # Test save with MeshSolution object in out
-    load_path = join(save_load_path, simu.name + ".h5")
+    load_path = join(save_load_path, simu.name + ".json")
 
     out.save(save_path=load_path)
 

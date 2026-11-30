@@ -292,7 +292,7 @@ class TestSSimu(object):
             "Losses_meshsolution_stator.png",
             "MagMesh.vtk",
             "MagMeshSolution.mat",
-            "Result.h5",
+            "Result.json",
             "Result.mat",
             "Stator winding flux.png",
             "torque as fct of time.png",

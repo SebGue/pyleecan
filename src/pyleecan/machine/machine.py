@@ -23,7 +23,7 @@ from pyleecan._core.errors import (
     MC_StatorDontFit,
     MC_StatorNotStator,
 )
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.machine.frame import Frame
 from pyleecan.machine.shaft import Shaft
@@ -54,7 +54,7 @@ if TYPE_CHECKING:
     from pyleecan.machine.lamination import Lamination
 
 
-class Machine(LegacyModel):
+class Machine(PyleecanModel):
     """Abstract class for machines
 
     Attributes
@@ -943,24 +943,17 @@ class Machine(LegacyModel):
         """
         materials = {}
         path += "."
-        for key, value in obj.as_dict().items():
-            # Get an object attribute
-            sub_obj = getattr(obj, key)
-
-            # Add it if it's a Material
-            if isinstance(sub_obj, Material):
-                materials[path + key] = sub_obj
-
-            # Check the sub object if it's a Pyleecan object
-            elif isinstance(value, dict) and "__class__" in value:
-                materials.update(Machine.get_material(sub_obj, path=path + key))
+        for key in type(obj).model_fields:
+            value = getattr(obj, key)
+            if isinstance(value, Material):
+                materials[path + key] = value
+            elif isinstance(value, PyleecanModel):
+                materials.update(Machine.get_material(value, path=path + key))
             elif isinstance(value, list):
-                for ii, v in enumerate(value):
-                    if isinstance(v, dict) and "__class__" in v:
+                for ii, item in enumerate(value):
+                    if isinstance(item, PyleecanModel):
                         materials.update(
-                            Machine.get_material(
-                                sub_obj[ii], path=path + key + "[" + str(ii) + "]"
-                            )
+                            Machine.get_material(item, path=f"{path}{key}[{ii}]")
                         )
 
         return materials

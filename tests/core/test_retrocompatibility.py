@@ -244,8 +244,8 @@ def test_load_opti(file_dict):
     for ii in range(len(old.problem.constraint)):
         if hasattr(old.problem.constraint[ii], "keeper"):
             assert (
-                old.problem.constraint[ii].as_dict()["keeper"]
-                == ref.problem.constraint[ii].as_dict()["keeper"]
+                old.problem.constraint[ii].keeper.source
+                == ref.problem.constraint[ii].keeper.source
             )
         else:
             assert False, msg

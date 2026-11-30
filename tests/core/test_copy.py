@@ -67,7 +67,7 @@ def test_copy_out():
     T_old = 0
     for ii in range(Nb_copy):
         T1 = time.time()
-        out_2 = type(out).from_dict(out.as_dict())
+        out_2 = type(out).model_validate_json(out.model_dump_json())
         T2 = time.time()
         T_old += T2 - T1
 

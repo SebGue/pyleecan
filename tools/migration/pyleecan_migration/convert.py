@@ -126,6 +126,7 @@ class _Converter:
         self.tree = ast.parse(source)
         self.report = Report(path)
         self.edits = []  # (start, end, text)
+        self.converted = set()  # Calls already converted
         self.offsets = [0]
         for index, value in enumerate(self.data):
             if value == 10:
@@ -422,17 +423,19 @@ class _Converter:
                     and source.func.attr == "as_dict"
                 ):  # Class(init_dict=obj.as_dict()): the class called, not obj's
                     obj = self.text(source.func.value)
+                    self.converted.add(source)
                     self.edit(
                         self.end(node.func), self.end(node), f".from_object({obj})"
                     )
-                elif len(node.keywords) == 1 and not node.args:
-                    self.edit(self.end(node.func), self.end(node.func), ".from_dict")
+                elif len(node.keywords) == 1 and not node.args:  # Saved data
+                    self.edit(self.start(node.func), self.end(node.func), "load")
                     self.edit(self.start(keyword), self.start(keyword.value), "")
+                    self.new_imports.add(("pyleecan", "load"))
                 else:
                     self.todo(
                         node,
                         "constructor",
-                        "init_dict= with other arguments: from_dict",
+                        "init_dict= with other arguments: load(data)",
                     )
             elif keyword.arg == "init_str":
                 self.todo(node, "constructor", "init_str=: use pyleecan.load(path)")
@@ -467,6 +470,14 @@ class _Converter:
             return
         if method in ("copy", "compare"):
             self.convert_copy(node)
+            return
+        if method == "as_dict" and self.uses_pyleecan and node not in self.converted:
+            self.todo(
+                node,
+                "as_dict",
+                "as_dict: model_copy(deep=True) to copy, model_dump() to read the values,"
+                " save to write a file",
+            )
             return
         if method not in self.map.container_methods:
             return

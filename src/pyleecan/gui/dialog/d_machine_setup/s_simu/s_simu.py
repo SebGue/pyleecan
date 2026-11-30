@@ -240,7 +240,7 @@ class SSimu(Gen_SSimu, QWidget):
         self.last_out = out
         # Save results
         try:
-            out.save(join(self.simu.path_result, "Result.h5"))
+            out.save(join(self.simu.path_result, "Result.json"))
             out.export_to_mat(join(self.simu.path_result, "Result.mat"))
         except Exception as e:
             self.test_err_msg = "Error while saving results:\n" + str(e)

@@ -6,13 +6,12 @@ from typing import Any
 import numpy as np
 
 from pyleecan._core.errors import AxisError
-from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.pyleecan_model import NDArray
+from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.scidatatool.data_pattern import DataPattern
 from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis
 
 
-class RequestedAxis(LegacyModel):
+class RequestedAxis(PyleecanModel):
     """Class to handle requested axes during get_along methods
 
     Attributes

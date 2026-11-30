@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
 from pyleecan._core.logger_context import get_logger
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.simulation.slice_model import SliceModel
 
@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from pyleecan.simulation.simulation import Simulation
 
 
-class Magnetics(LegacyModel):
+class Magnetics(PyleecanModel):
     """Magnetic module abstract object
 
     Attributes

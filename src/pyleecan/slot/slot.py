@@ -6,7 +6,7 @@ import numpy as np
 from matplotlib.patches import Patch, Polygon
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
@@ -38,7 +38,7 @@ if TYPE_CHECKING:
     from pyleecan.slot.slot_ud2 import SlotUD2
 
 
-class Slot(LegacyModel):
+class Slot(PyleecanModel):
     """Generic class for slot (abstract)
 
     Attributes

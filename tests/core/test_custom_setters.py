@@ -5,6 +5,8 @@ from typing import Any
 import pytest
 
 from pyleecan._core.class_lookup import import_class
+from pyleecan._core.io.encoding import encode
+from pyleecan._core.io.load import load
 from pyleecan._core.functions import (
     SourceFunction,
     legacy_function_source,
@@ -57,9 +59,9 @@ def test_param_explorer_setter_and_getter_from_simulation_path():
     explorer.setter(simu, 3)
     assert simu.input == 3 and explorer.getter(simu) == 3
     # Saved by its lambda source, reloaded the same
-    data = explorer.as_dict()
-    assert "lambda simu, val" in data["setter"]
-    assert ParamExplorerSet.from_dict(data).as_dict() == data
+    data = encode(explorer)
+    assert "lambda simu, val" in data["setter"]["__function__"]
+    assert encode(load(data)) == data
     # A list of plain values keeps the parent of its objects
     current = InputCurrent()
     ParamExplorerSet(setter="simu.input", value=[current])
@@ -95,7 +97,7 @@ def test_femm_handler_dump_is_loaded():
     assert import_class("_FEMMHandler") is _FEMMHandler
     OutMagFEMM = import_class("OutMagFEMM")
     dump = {"__class__": "_FEMMHandler", "HandleToFEMM": None}
-    out = OutMagFEMM.from_dict({"__class__": "OutMagFEMM", "handler_list": [dump]})
+    out = load({"__class__": "OutMagFEMM", "handler_list": [dump]})
     assert isinstance(out.handler_list[0], _FEMMHandler)  # Loaded (both backends)
 
 

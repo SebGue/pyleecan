@@ -6,7 +6,7 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.circle import Circle
@@ -24,7 +24,7 @@ if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
 
 
-class Frame(LegacyModel):
+class Frame(PyleecanModel):
     """machine frame
 
     Attributes

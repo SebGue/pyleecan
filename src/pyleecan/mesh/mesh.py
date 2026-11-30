@@ -5,10 +5,10 @@ from typing import TYPE_CHECKING, Any, Optional
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 
-class Mesh(LegacyModel):
+class Mesh(PyleecanModel):
     """Abstract Class for mesh related classes
 
     Attributes

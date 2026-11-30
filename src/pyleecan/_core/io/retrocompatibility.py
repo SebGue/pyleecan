@@ -10,6 +10,7 @@ from logging import getLogger
 import numpy as np
 
 from pyleecan._core.errors import RetroCompatibilityError
+from pyleecan._core.io.encoding import object_data
 from pyleecan.loggers import GUI_LOG_NAME
 from pyleecan.utils.labels import HOLEM_LAB, HOLEV_LAB
 
@@ -101,21 +102,21 @@ def _search_and_update(obj_dict, parent=None, parent_index=None, update_dict=Non
     if update_dict["HoleUD"] and is_HoleUD_dict(obj_dict):
         _converted = convert_HoleUD(obj_dict)
         if not isinstance(_converted, dict):
-            _converted = _converted.as_dict()
+            _converted = object_data(_converted)
         if _converted is not obj_dict:
             obj_dict.clear()
             obj_dict.update(_converted)
     elif update_dict["OP"] and is_OP_dict(obj_dict):
         _converted = convert_OP(obj_dict)
         if not isinstance(_converted, dict):
-            _converted = _converted.as_dict()
+            _converted = object_data(_converted)
         if _converted is not obj_dict:
             obj_dict.clear()
             obj_dict.update(_converted)
     elif update_dict["OP_matrix"] and is_OP_matrix_dict(obj_dict):
         _converted = convert_OP_matrix(obj_dict)
         if not isinstance(_converted, dict):
-            _converted = _converted.as_dict()
+            _converted = object_data(_converted)
         if _converted is not obj_dict:
             obj_dict.clear()
             obj_dict.update(_converted)
@@ -129,7 +130,7 @@ def _search_and_update(obj_dict, parent=None, parent_index=None, update_dict=Non
             obj_dict["Zs"] = parent["slot"]["Zs"]
         _converted = convert_Winding(obj_dict)
         if not isinstance(_converted, dict):
-            _converted = _converted.as_dict()
+            _converted = object_data(_converted)
         if _converted is not obj_dict:
             obj_dict.clear()
             obj_dict.update(_converted)
@@ -140,28 +141,28 @@ def _search_and_update(obj_dict, parent=None, parent_index=None, update_dict=Non
     elif update_dict["OptiConstraint"] and is_OptiConstraint_dict(obj_dict):
         _converted = convert_opticonstraint(obj_dict)
         if not isinstance(_converted, dict):
-            _converted = _converted.as_dict()
+            _converted = object_data(_converted)
         if _converted is not obj_dict:
             obj_dict.clear()
             obj_dict.update(_converted)
     elif update_dict["OptiDesignVar"] and is_OptiDesignVar_dict(obj_dict):
         _converted = convert_optidesignvar(obj_dict)
         if not isinstance(_converted, dict):
-            _converted = _converted.as_dict()
+            _converted = object_data(_converted)
         if _converted is not obj_dict:
             obj_dict.clear()
             obj_dict.update(_converted)
     elif update_dict["WmagHmag"] and is_Wmag_Hmag(obj_dict):
         _converted = convert_Wmag_Hmag(obj_dict)
         if not isinstance(_converted, dict):
-            _converted = _converted.as_dict()
+            _converted = object_data(_converted)
         if _converted is not obj_dict:
             obj_dict.clear()
             obj_dict.update(_converted)
     elif update_dict["MeshSolution"] and is_MeshSolution_dict(obj_dict):
         _converted = convert_meshsolution_mesh(obj_dict)
         if not isinstance(_converted, dict):
-            _converted = _converted.as_dict()
+            _converted = object_data(_converted)
         if _converted is not obj_dict:
             obj_dict.clear()
             obj_dict.update(_converted)
@@ -285,7 +286,7 @@ def convert_OP(obj_dict):
     Tem = obj_dict_new.pop("Tem_av_ref")
     class_obj = obj_dict_new
     OP = OPdq(N0=N0, Id_ref=Id, Iq_ref=Iq, Tem_av_ref=Tem)
-    class_obj["OP"] = OP.as_dict()
+    class_obj["OP"] = OP
     return class_obj
 
 

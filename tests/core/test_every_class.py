@@ -1,4 +1,4 @@
-"""Every class: schema, default object, legacy dictionary."""
+"""Every class: schema, default object, data."""
 
 
 import pytest
@@ -17,7 +17,8 @@ def test_pydantic_class(class_name):
     assert issubclass(cls, PyleecanModel)
     assert cls.__module__.startswith("pyleecan.")
     obj = cls()
-    assert type(obj).from_dict(obj.as_dict()) == obj
+    assert cls.model_validate(obj.model_dump()) == obj
+    assert cls.model_validate_json(obj.model_dump_json()) == obj
 
 
 def test_pydantic_legacy_field_name():
@@ -27,7 +28,7 @@ def test_pydantic_legacy_field_name():
     section = Section(section="Body")
     section["a"] = 1  # methods use self._statements
     assert section.statements == section._statements == {"a": 1}
-    data = section.as_dict()
+    data = section.model_dump()
     assert data["_statements"] == {"a": 1} and "statements" not in data
-    assert Section.from_dict(data) == section
+    assert Section.model_validate(data) == section
     assert Section(_statements={"b": 2}).statements == {"b": 2}

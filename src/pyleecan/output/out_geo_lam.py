@@ -4,11 +4,10 @@ from typing import Any
 
 from pydantic import Field
 
-from pyleecan._core.legacy_model import LegacyModel
-from pyleecan._core.pyleecan_model import NDArray
+from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 
 
-class OutGeoLam(LegacyModel):
+class OutGeoLam(PyleecanModel):
     """Gather the geometrical and the global outputs of a lamination
 
     Attributes
