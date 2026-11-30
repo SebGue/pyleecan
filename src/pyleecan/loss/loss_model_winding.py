@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 
@@ -139,7 +140,7 @@ class LossModelWinding(LossModel):
 
         machine = output.simu.machine
 
-        OP = output.elec.OP
+        OP = output.elec.needed_OP()
         felec = OP.get_felec()
 
         lam = machine.stator
@@ -162,7 +163,7 @@ class LossModelWinding(LossModel):
         coeff = qs * Rs * (Id_Iq["Id"] ** 2 + Id_Iq["Iq"] ** 2)
         Pjoule = coeff * (1 + k * felec**2)
 
-        per_a = output.geo.per_a
+        per_a = needed(output.geo.per_a, "per_a")
         if output.geo.is_antiper_a:
             per_a *= 2
 
@@ -178,7 +179,7 @@ class LossModelWinding(LossModel):
             raise FieldMissingError(
                 "MeshSolution.group is None: the mesh solution has no element groups"
             )
-        Se = ms.mesh.get_element_area()[ms.group[self.group]]
+        Se = ms.mesh.get_element_area()[needed(ms.group, "group")[self.group]]
 
         # Constant component and twice the electrical frequency have same joule density values
         freqs = np.array([felec])

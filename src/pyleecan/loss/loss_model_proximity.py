@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 
@@ -80,7 +81,7 @@ class LossModelProximity(LossModel):
 
         machine = output.simu.machine
 
-        per_a = output.geo.per_a
+        per_a = needed(output.geo.per_a, "per_a")
         if output.geo.is_antiper_a:
             per_a *= 2
 
@@ -93,7 +94,7 @@ class LossModelProximity(LossModel):
         k_p = self.k_p
 
         # Get fundamental frequency
-        felec = output.elec.OP.get_felec()
+        felec = output.elec.needed_OP().get_felec()
 
         if output.mag is None:
             raise Exception("Cannot calculate core losses if OutMag is None")
@@ -104,7 +105,7 @@ class LossModelProximity(LossModel):
                     "Cannot calculate core losses if OutMag.meshsolution is None"
                 )
             # Merge stator and rotor frame solutions on the same Time axis
-            meshsol = output.mag.get_meshsolution()
+            meshsol = needed(output.mag.get_meshsolution(), "meshsolution")
 
         if meshsol.group is None:
             raise FieldMissingError(
@@ -121,7 +122,7 @@ class LossModelProximity(LossModel):
             raise ValueError("Cannot calculate core losses if B is not in meshsolution")
 
         # Get element indices associated to group
-        Igrp = meshsol.group[self.group]
+        Igrp = needed(meshsol.group, "group")[self.group]
 
         # Get element surface associated to group
         Se = meshsol.mesh.get_element_area()[Igrp]
@@ -211,7 +212,7 @@ class LossModelProximity(LossModel):
         k_p = self.k_p
 
         # Get fundamental frequency
-        felec = output.elec.OP.get_felec()
+        felec = output.elec.needed_OP().get_felec()
 
         # Get magnetic meshsolution and label suffix of the frame in which group quantities are calculated
         meshsol, suffix = output.get_frame_meshsolution(self.group, "proximity losses")
@@ -227,7 +228,7 @@ class LossModelProximity(LossModel):
         per_a = meshsol.mesh.sym
 
         # Get element indices associated to group
-        Igrp = meshsol.group[self.group]
+        Igrp = needed(meshsol.group, "group")[self.group]
 
         # Get element surface associated to group
         Se = meshsol.mesh.get_element_area()[Igrp]
@@ -318,7 +319,7 @@ class LossModelProximity(LossModel):
         Se_all = meshsol.mesh.get_element_area()
 
         # Get element indices associated to group
-        Igrp = meshsol.group[self.group]
+        Igrp = needed(meshsol.group, "group")[self.group]
 
         # Get element surface associated to group
         Se = Se_all[Igrp]
@@ -342,7 +343,9 @@ class LossModelProximity(LossModel):
 
         # Compute the loss density for each element function of time
         Pprox_density = (
-            k_p / (2 * np.pi**2) * (dB_dt["comp_x"] ** 2 + dB_dt["comp_y"] ** 2)
+            needed(k_p, "k_p")
+            / (2 * np.pi**2)
+            * (dB_dt["comp_x"] ** 2 + dB_dt["comp_y"] ** 2)
         )
 
         # Integrate volumic density over core volume
@@ -351,7 +354,7 @@ class LossModelProximity(LossModel):
         Pprox_dict = {self.group + " losses": Pprox}
 
         # Get fundamental frequency
-        felec = output.elec.OP.get_felec()
+        felec = output.elec.needed_OP().get_felec()
 
         # Save coefficients to rebuild losses for same (Id,Iq) but at a different speed
         A = Pprox.mean() / felec**2

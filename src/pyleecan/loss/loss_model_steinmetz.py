@@ -7,6 +7,7 @@ import numpy as np
 from pydantic import Field
 from scipy.optimize import curve_fit
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 
@@ -95,7 +96,7 @@ class LossModelSteinmetz(LossModel):
 
             return self.comp_loss_val(xdata, *fitted_parameters)
 
-        loss_data = material.mag.LossData.get_data()
+        loss_data = material.needed_mag().LossData.get_data()
 
         f = loss_data[0]
         B = loss_data[1]
@@ -179,7 +180,7 @@ class LossModelSteinmetz(LossModel):
 
         machine = output.simu.machine
 
-        per_a = output.geo.per_a
+        per_a = needed(output.geo.per_a, "per_a")
         if output.geo.is_antiper_a:
             per_a *= 2
 
@@ -187,7 +188,7 @@ class LossModelSteinmetz(LossModel):
         Lst = lamination.L1
         # Taking into account the stacking factor
         Kf = lamination.Kf1
-        rho = lamination.mat_type.struct.rho
+        rho = needed(lamination.mat_type.struct.rho, "rho")
 
         # Compute the coefficients only if at least one is not provided
         if None in [
@@ -201,13 +202,13 @@ class LossModelSteinmetz(LossModel):
 
         # Get loss coefficients
         # The loss data are given in W/kg, but the loss density in pyleecan are computed in W/m^3
-        k_hy = self.k_hy / Kf * rho
-        k_ed = self.k_ed / Kf * rho
-        alpha_f = self.alpha_f
-        alpha_B = self.alpha_B
+        k_hy = needed(self.k_hy, "k_hy") / Kf * rho
+        k_ed = needed(self.k_ed, "k_ed") / Kf * rho
+        alpha_f = needed(self.alpha_f, "alpha_f")
+        alpha_B = needed(self.alpha_B, "alpha_B")
 
         # Get fundamental frequency
-        felec = output.elec.OP.get_felec()
+        felec = output.elec.needed_OP().get_felec()
 
         if output.mag is None:
             raise ValueError("Cannot calculate core losses if OutMag is None")
@@ -218,7 +219,7 @@ class LossModelSteinmetz(LossModel):
                     "Cannot calculate core losses if OutMag.meshsolution is None"
                 )
             # Merge stator and rotor frame solutions on the same Time axis
-            meshsol = output.mag.get_meshsolution()
+            meshsol = needed(output.mag.get_meshsolution(), "meshsolution")
 
         if meshsol.group is None:
             raise FieldMissingError(
@@ -236,7 +237,7 @@ class LossModelSteinmetz(LossModel):
             raise ValueError("Cannot calculate core losses if B is not in meshsolution")
 
         # Get element indices associated to group
-        Igrp = meshsol.group[self.group]
+        Igrp = needed(meshsol.group, "group")[self.group]
 
         # Get element surface associated to group
         Se = meshsol.mesh.get_element_area()[Igrp]
@@ -321,7 +322,7 @@ class LossModelSteinmetz(LossModel):
             Kf = lamination.Kf1
         else:
             Kf = 1
-        rho = lamination.mat_type.struct.rho
+        rho = needed(lamination.mat_type.struct.rho, "rho")
 
         # Compute the coefficients only if at least one is not provided (the others being enforced by Loss.run())
         if None in [self.k_hy, self.k_ed, self.alpha_f, self.alpha_B]:
@@ -330,13 +331,13 @@ class LossModelSteinmetz(LossModel):
 
         # Get loss coefficients
         # The loss data are given in W/kg, but the loss density in pyleecan are computed in W/m^3
-        k_hy = self.k_hy * rho
-        k_ed = self.k_ed * rho
-        alpha_f = self.alpha_f
-        alpha_B = self.alpha_B
+        k_hy = needed(self.k_hy, "k_hy") * rho
+        k_ed = needed(self.k_ed, "k_ed") * rho
+        alpha_f = needed(self.alpha_f, "alpha_f")
+        alpha_B = needed(self.alpha_B, "alpha_B")
 
         # Get fundamental frequency
-        felec = output.elec.OP.get_felec()
+        felec = output.elec.needed_OP().get_felec()
 
         # Get magnetic meshsolution and label suffix of the frame in which group quantities are calculated
         meshsol, suffix = output.get_frame_meshsolution(self.group, "core losses")
@@ -350,7 +351,7 @@ class LossModelSteinmetz(LossModel):
         per_a = meshsol.mesh.sym
 
         # Get element indices associated to group
-        Igrp = meshsol.group[self.group]
+        Igrp = needed(meshsol.group, "group")[self.group]
 
         # Get element surface associated to group
         Se = meshsol.mesh.get_element_area()[Igrp]
@@ -439,7 +440,7 @@ class LossModelSteinmetz(LossModel):
             Kf = lamination.Kf1
         else:
             Kf = 1
-        rho = lamination.mat_type.struct.rho
+        rho = needed(lamination.mat_type.struct.rho, "rho")
 
         # Compute the coefficients only if at least one is not provided
         if None in [self.k_hy, self.k_ed, self.alpha_f, self.alpha_B]:
@@ -448,12 +449,14 @@ class LossModelSteinmetz(LossModel):
 
         # Get loss coefficients
         # The loss data are given in W/kg, but the loss density in pyleecan are computed in W/m^3
-        k_hy = self.k_hy * rho  # Not used in Bertotti time-dependant model
-        k_ed = self.k_ed * rho
+        k_hy = (
+            needed(self.k_hy, "k_hy") * rho
+        )  # Not used in Bertotti time-dependant model
+        k_ed = needed(self.k_ed, "k_ed") * rho
 
         # B exponent in hysteresis loss model
-        alpha_f = self.alpha_f
-        alpha_B = self.alpha_B
+        alpha_f = needed(self.alpha_f, "alpha_f")
+        alpha_B = needed(self.alpha_B, "alpha_B")
 
         # Get magnetic meshsolution and label suffix of the frame in which group quantities are calculated
         meshsol, suffix = output.get_frame_meshsolution(self.group, "core losses")
@@ -475,7 +478,7 @@ class LossModelSteinmetz(LossModel):
         Se_all = meshsol.mesh.get_element_area()
 
         # Get element indices associated to group
-        Igrp = meshsol.group[self.group]
+        Igrp = needed(meshsol.group, "group")[self.group]
 
         # Get element surface associated to group
         Se = Se_all[Igrp]
@@ -536,7 +539,7 @@ class LossModelSteinmetz(LossModel):
         }
 
         # Get fundamental frequency
-        felec = output.elec.OP.get_felec()
+        felec = output.elec.needed_OP().get_felec()
 
         # Save coefficients to rebuild losses for same (Id,Iq) but at a different speed
         A = Pcore_hys.mean() / felec**alpha_f
@@ -562,7 +565,7 @@ class LossModelSteinmetz(LossModel):
             True to show figure
         """
 
-        loss_data = material.mag.LossData.get_data()
+        loss_data = material.needed_mag().LossData.get_data()
         f = loss_data[0]
         B = loss_data[1]
         loss = loss_data[2]
@@ -596,7 +599,11 @@ class LossModelSteinmetz(LossModel):
             )
 
             loss_val = self.comp_loss_val(
-                x_check, self.k_hy, self.k_ed, self.alpha_f, self.alpha_B
+                x_check,
+                needed(self.k_hy, "k_hy"),
+                needed(self.k_ed, "k_ed"),
+                needed(self.alpha_f, "alpha_f"),
+                needed(self.alpha_B, "alpha_B"),
             )
             plt.plot(
                 B_check,

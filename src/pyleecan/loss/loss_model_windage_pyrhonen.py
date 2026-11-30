@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 
@@ -55,7 +56,7 @@ class LossModelWindagePyrhonen(LossModel):
 
         machine = output.simu.machine
         L = machine.rotor.L1
-        OP = output.elec.OP
+        OP = output.elec.needed_OP()
         felec = OP.get_felec()
 
         Ploss = self.comp_loss_value(loss=loss, output=output)
@@ -64,7 +65,7 @@ class LossModelWindagePyrhonen(LossModel):
 
         coeff = Ploss / felec**power
 
-        per_a = output.geo.per_a
+        per_a = needed(output.geo.per_a, "per_a")
         if output.geo.is_antiper_a:
             per_a *= 2
 
@@ -78,7 +79,7 @@ class LossModelWindagePyrhonen(LossModel):
             raise FieldMissingError(
                 "MeshSolution.group is None: the mesh solution has no element groups"
             )
-        Se = ms.mesh.get_element_area()[ms.group["rotor core"]]
+        Se = ms.mesh.get_element_area()[needed(ms.group, "group")["rotor core"]]
 
         # Constant component and twice the electrical frequency have same joule density values
         freqs = np.array([felec])
@@ -125,11 +126,11 @@ class LossModelWindagePyrhonen(LossModel):
         meshsol, _ = output.get_frame_meshsolution(self.group, "windage losses")
 
         # Get element indices associated to airgap group
-        Igrp = list(meshsol.group[self.group])
+        Igrp = list(needed(meshsol.group, "group")[self.group])
 
         machine = output.simu.machine
         L = machine.rotor.L1
-        OP = output.elec.OP
+        OP = output.elec.needed_OP()
         felec = OP.get_felec()
 
         Ploss = self.comp_loss_value(loss=loss, output=output)
@@ -195,7 +196,7 @@ class LossModelWindagePyrhonen(LossModel):
         Nt = axes_dict["time"].get_length(is_smallestperiod=True)
 
         # Get element indices associated to airgap group
-        Igrp = list(meshsol.group[self.group])
+        Igrp = list(needed(meshsol.group, "group")[self.group])
 
         # Get mesh spatial symmetries (including (anti)-periodicities)
         per_a = meshsol.mesh.sym
@@ -222,7 +223,7 @@ class LossModelWindagePyrhonen(LossModel):
         Pwindage_dict = {"Airgap windage losses": Pwindage}
 
         # Get fundamental frequency
-        felec = output.elec.OP.get_felec()
+        felec = output.elec.needed_OP().get_felec()
 
         # Save coefficients to rebuild losses for same (Id,Iq) but at a different speed
         self.coeff_dict = {"3": Ploss / felec**3}
@@ -257,7 +258,7 @@ class LossModelWindagePyrhonen(LossModel):
 
         machine = output.simu.machine
 
-        OP = output.elec.OP
+        OP = output.elec.needed_OP()
         felec = OP.get_felec()
 
         Dr = machine.rotor.Rext * 2

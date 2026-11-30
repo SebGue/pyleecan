@@ -180,6 +180,8 @@ class Lamination(PyleecanModel):
 
         def comp_mmf_dir(self, *args: Any, **kwargs: Any) -> int: ...
 
+        def comp_fill_factor(self, *args: Any, **kwargs: Any) -> float: ...
+
     def needed_pole_pair_number(self) -> int:
         """Number of pole pairs of the lamination, which must have poles"""
         return needed(self.get_pole_pair_number(), "the pole pair number")

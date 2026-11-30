@@ -70,6 +70,8 @@ class Hole(PyleecanModel):
 
         def check(self, *args: Any, **kwargs: Any) -> None: ...
 
+        def comp_surface_magnet_id(self, *args: Any, **kwargs: Any) -> float: ...
+
     # Inlined from Methods.Slot.Hole.comp_height
     def comp_height(self, *, lam: Lamination) -> float:
         """Compute the height of the Hole (Rmax-Rmin)

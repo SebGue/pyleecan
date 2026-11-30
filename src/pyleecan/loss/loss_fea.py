@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError, InputError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.loss.loss import Loss
@@ -98,7 +99,9 @@ class LossFEA(Loss):
     """False to calculate average losses in frequency domain, True to calculate dynamic losses over time (not validated yet)"""
 
     # Inlined from Methods.Loss.LossFEA.comp_axes
-    def comp_axes(self, output: Output) -> tuple[dict[str, Data], bool]:
+    def comp_axes(  # ty: ignore[invalid-method-override]
+        self, output: Output
+    ) -> tuple[dict[str, Data], bool]:
         """Compute the axes required in Loss module
 
         Parameters
@@ -173,7 +176,7 @@ class LossFEA(Loss):
             name="freqs",
             unit="Hz",
             values=np.array([0.0]),
-            normalizations=Time.normalizations.copy(),
+            normalizations=dict(Time.normalizations or {}),
         )
 
         # Add element indices axis for mesh calculation and plotting
@@ -204,7 +207,7 @@ class LossFEA(Loss):
         # get output
 
         # Get fundamental frequency
-        felec = output.elec.OP.get_felec()
+        felec = output.elec.needed_OP().get_felec()
 
         if output.mag.meshsolution is None:
             raise InputError(
@@ -219,7 +222,7 @@ class LossFEA(Loss):
         axes_dict, is_mirror = self.comp_axes(output)
 
         # Get mesh groups names
-        list_group = list(output.mag.meshsolution.group)
+        list_group = list(needed(output.mag.meshsolution.group, "group"))
 
         # Define all relevant loss models
         self.model_dict = {}
@@ -325,7 +328,7 @@ class LossFEA(Loss):
                     name="freqs",
                     unit="Hz",
                     values=freqs,
-                    normalizations=axes_dict["time"].normalizations.copy(),
+                    normalizations=dict(axes_dict["time"].normalizations or {}),
                 )
                 loss_data = DataFreq(
                     name=group_name,
@@ -342,7 +345,7 @@ class LossFEA(Loss):
                 group=model.group,
                 loss_model=type(model).__name__,
                 loss_data=loss_data,
-                coeff_dict=model.coeff_dict.copy(),
+                coeff_dict=needed(model.coeff_dict, "coeff_dict").copy(),
             )
 
             if not self.is_dynamic:
@@ -363,7 +366,9 @@ class LossFEA(Loss):
 
         # Calculate meshsolution to get overall loss density
         output.loss.get_meshsolution(output=output)
-        loss_density_all = output.loss.meshsolution["L"].field.values
+        loss_density_all = needed(output.loss.meshsolution, "meshsolution")[
+            "L"
+        ].field.values
 
         # Add overall OutLossModel by adding all losses sources
         coeff_dict_all = {}
@@ -386,7 +391,9 @@ class LossFEA(Loss):
         )
 
         # Store input power
-        output.loss.P_in = output.mag.Pem_av + loss_dict["stator joule"].scalar_value
+        output.loss.P_in = needed(output.mag.Pem_av, "Pem_av") + needed(
+            loss_dict["stator joule"].scalar_value, "the Joule losses of the stator"
+        )
 
         # Store output power
         loss_overall = loss_dict["overall"].get_loss_scalar(felec, output=output)
@@ -396,12 +403,17 @@ class LossFEA(Loss):
         output.loss.efficiency = output.loss.P_out / output.loss.P_in
 
         # Store mechanical torque
-        output.loss.Tmech_av = output.loss.P_out / (2 * np.pi * output.elec.OP.N0 / 60)
+        output.loss.Tmech_av = output.loss.P_out / (
+            2 * np.pi * needed(output.elec.needed_OP().N0, "N0") / 60
+        )
 
         if not self.is_get_meshsolution:
             # Remove meshsolution in OutLoss if loss meshsolution not requested
             output.loss.meshsolution = None
 
-        if self.is_clean_magmesh and not output.simu.mag.is_get_meshsolution:
+        if (
+            self.is_clean_magmesh
+            and not needed(output.simu.mag, "mag").is_get_meshsolution
+        ):
             # Remove magnetic meshsolution in OutMag if clean is requested
             output.mag.meshsolution = None

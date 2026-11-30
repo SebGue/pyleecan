@@ -151,6 +151,7 @@ include = [
     "src/pyleecan/geometry",
     "src/pyleecan/import_data",
     "src/pyleecan/interfaces",
+    "src/pyleecan/loss",
     "src/pyleecan/machine",
     "src/pyleecan/magnetics",
     "src/pyleecan/material",

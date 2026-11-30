@@ -2938,6 +2938,9 @@ do not block the other Phase 2 increments.
         `optimization`, `magnetics`, `interfaces` (about 190). The CI checks with Python 3.11, whose
         numpy (and its types) is not the one of 3.14: check with both. Two short FEMM tests run
         (mesh solution in parallel), Elmer not run.
+        The CI runs on Linux, without `win32com`: checked with the Linux packages of `uv.lock`
+        (`uv pip install --python-platform x86_64-manylinux_2_34 --target`, `ty --extra-search-path`).
+  - [x] (2026-11-30) `loss` (161).
   - [x] (2026-11-30) `simulation` (103), `mesh` (146): `needed_OP()`, `needed_mesh()`. To see: area of
         a triangle with 3D coordinates (`UnboundLocalError`), 2D `MeshMat` converted to VTK.
   - [ ] The rest (`run_gui` with the GUI; scidatatool 356, electrical 283, converter 254,

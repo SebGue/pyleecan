@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
@@ -90,7 +91,7 @@ class Loss(PyleecanModel):
                 )
 
         if meshsol is None:
-            meshsol = output.mag.get_meshsolution()
+            meshsol = needed(output.mag.get_meshsolution(), "meshsolution")
             if meshsol is None:
                 raise FieldMissingError(
                     "OutMag.meshsolution is None: the magnetic simulation stored no mesh solution"
@@ -104,7 +105,7 @@ class Loss(PyleecanModel):
         Nelem = meshsol.mesh.element_dict["triangle"].nb_element
 
         out_loss.loss_dict = {}
-        for key, model in self.model_dict.items():
+        for key, model in needed(self.model_dict, "model_dict").items():
             # Compute losses for each model
             P_density, f_array = model.comp_loss(
                 meshsol=meshsol, loss=self, output=output
@@ -151,7 +152,7 @@ class Loss(PyleecanModel):
         """
 
         if meshsol is None:
-            meshsol = output.mag.get_meshsolution()
+            meshsol = needed(output.mag.get_meshsolution(), "meshsolution")
             if meshsol is None:
                 raise FieldMissingError(
                     "OutMag.meshsolution is None: the magnetic simulation stored no mesh solution"
@@ -198,7 +199,7 @@ class Loss(PyleecanModel):
         # get output
 
         # Merge stator and rotor frame magnetic solutions once for all loss models
-        meshsol = output.mag.get_meshsolution()
+        meshsol = needed(output.mag.get_meshsolution(), "meshsolution")
 
         axes_dict = self.comp_axes(output, meshsol=meshsol)
         # Comp and store in output
