@@ -19,12 +19,12 @@ class EndWinding(LegacyModel):
 
     Attributes
     ----------
-    Lew_enforced : float
+    Lew_enforced : float or None
         Enforced end-winding lekage inductance
         Unit: H; Default: 0; Minimum: 0
     """
 
-    Lew_enforced: float = Field(default=0, ge=0, json_schema_extra={"unit": "H"})
+    Lew_enforced: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "H"})
     """Enforced end-winding lekage inductance"""
 
     _package: ClassVar[str] = "Machine"

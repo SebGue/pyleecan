@@ -89,7 +89,7 @@ class VarOpti(VarParam):
             )
 
         # Check objectives
-        if self.objective_list == -1 or not isinstance(self.objective_list, list):
+        if not isinstance(self.objective_list, list):
             raise VarOptiError("VarOpti object must have a list in objective_list")
         elif len(self.objective_list) == 0:
             raise VarOptiError(
@@ -107,7 +107,7 @@ class VarOpti(VarParam):
                     raise VarOptiObjectiveError("OptiObjective.keeper must be defined")
 
         # Check constraints
-        if self.constraint_list == -1 or not isinstance(self.constraint_list, list):
+        if not isinstance(self.constraint_list, list):
             raise VarOptiError("VarOpti object must have a list in constraint_list")
         elif not len(self.constraint_list) == 0:
             for constraint in self.constraint_list:
@@ -125,9 +125,7 @@ class VarOpti(VarParam):
                     )
 
         # Check design variables
-        if self.paramexplorer_list == -1 or not isinstance(
-            self.paramexplorer_list, list
-        ):
+        if not isinstance(self.paramexplorer_list, list):
             raise VarOptiError("VarOpti object must have a list in paramexplorer_list")
         elif len(self.paramexplorer_list) == 0:
             raise VarOptiError(

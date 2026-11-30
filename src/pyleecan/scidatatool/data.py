@@ -35,7 +35,7 @@ class Data(LegacyModel):
     unit : str
         Unit of the physical quantity (to be used in plots)
         Default: ""
-    normalizations : {Normalization}
+    normalizations : {Normalization} or None
         Normalizations available for the field and its axes
         Default: {}
     """
@@ -46,7 +46,7 @@ class Data(LegacyModel):
     """Name of the physical quantity (to be used in plots)"""
     unit: str = ""
     """Unit of the physical quantity (to be used in plots)"""
-    normalizations: dict[str, Normalization] = Field(default_factory=dict)
+    normalizations: dict[str, Normalization] | None = Field(default_factory=dict)
     """Normalizations available for the field and its axes"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("normalizations",)
@@ -98,8 +98,6 @@ class Data(LegacyModel):
                     )
 
                     value[key] = NormVector(vector=np.asarray(obj))
-        if type(value) is int and value == -1:
-            value = {}
         check_var("normalizations", value, "{Normalization}")
         self.normalizations = value
 

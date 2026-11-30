@@ -48,7 +48,7 @@ class OPMatrix(LegacyModel):
     slip_ref : ndarray or None
         Rotor mechanical slip
         Default: None
-    is_output_power : bool
+    is_output_power : bool or None
         True if power given in OP_matrix is the output power, False if it is the input power
         Default: True
     If_ref : ndarray or None
@@ -75,7 +75,7 @@ class OPMatrix(LegacyModel):
     """Output/Input average Electromagnetic Power"""
     slip_ref: NDArray | None = None
     """Rotor mechanical slip"""
-    is_output_power: bool = True
+    is_output_power: bool | None = True
     """True if power given in OP_matrix is the output power, False if it is the input power"""
     If_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
     """DC rotor current"""
@@ -369,9 +369,9 @@ class OPMatrix(LegacyModel):
         """
 
         # Clean previous data (keep is_output_power)
-        is_output_power = self.is_output_power
-        self._set_None()
-        self.is_output_power = is_output_power
+        for name in type(self).model_fields:
+            if name != "is_output_power":
+                setattr(self, name, None)
 
         # Extract arg_list it the function called from another script with *arg_list
         if len(arg_list) == 1 and type(arg_list[0]) == tuple:

@@ -36,7 +36,7 @@ class Shaft(LegacyModel):
 
     Attributes
     ----------
-    Lshaft : float
+    Lshaft : float or None
         length of the rotor shaft [m] (used for weight & cost estimation only)
         Unit: m; Default: 0.442; Minimum: 0
     mat_type : Material or None
@@ -49,7 +49,7 @@ class Shaft(LegacyModel):
 
     SHAFT_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["SHAFT_COLOR"]
 
-    Lshaft: float = Field(default=0.442, ge=0, json_schema_extra={"unit": "m"})
+    Lshaft: float | None = Field(default=0.442, ge=0, json_schema_extra={"unit": "m"})
     """length of the rotor shaft [m] (used for weight & cost estimation only)"""
     mat_type: Material = Field(default_factory=lambda: Material())
     """Shaft's Material"""

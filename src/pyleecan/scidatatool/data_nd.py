@@ -706,9 +706,7 @@ class DataND(Data):
     # Inlined from Methods.SciDataTool.DataND._set_values
     def _set_values(self, value) -> None:
         """setter of values"""
-        if type(value) is int and value == -1:
-            value = np.array([])
-        elif type(value) is list:
+        if type(value) is list:
             try:
                 value = np.array(value)
             except:

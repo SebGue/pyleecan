@@ -17,7 +17,7 @@ class OptiSolver(LegacyModel):
 
     Attributes
     ----------
-    problem : OptiProblem or None
+    problem : OptiProblem
         Problem to solve
         Default: OptiProblem()
     xoutput : XOutput or None

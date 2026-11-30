@@ -17,22 +17,22 @@ class ModelBH(LegacyModel):
 
     Attributes
     ----------
-    Bmax : float
+    Bmax : float or None
         Max value of B for extrapolation
         Unit: T; Default: 2.31
     Hmax : float or None
         Max value of H for extrapolation
         Unit: A/m; Default: None
-    delta : float
+    delta : float or None
         Step value for H
         Unit: A/m; Default: 100
     """
 
-    Bmax: float = Field(default=2.31, json_schema_extra={"unit": "T"})
+    Bmax: float | None = Field(default=2.31, json_schema_extra={"unit": "T"})
     """Max value of B for extrapolation"""
     Hmax: float | None = Field(default=None, json_schema_extra={"unit": "A/m"})
     """Max value of H for extrapolation"""
-    delta: float = Field(default=100, json_schema_extra={"unit": "A/m"})
+    delta: float | None = Field(default=100, json_schema_extra={"unit": "A/m"})
     """Step value for H"""
 
     _package: ClassVar[str] = "Material"

@@ -15,57 +15,67 @@ class MatStructural(LegacyModel):
 
     Attributes
     ----------
-    rho : float
+    rho : float or None
         mass per unit volume [kg/m3]
         Unit: kg/m^3; Default: 7650; Minimum: 0
-    Ex : float
+    Ex : float or None
         equivalent Young modulus (XY is lamination plane, Z is rotation axis)
         Unit: Pa; Default: 215000000000.0; Minimum: 0
-    Ey : float
+    Ey : float or None
         equivalent Young modulus (XY is lamination plane, Z is rotation axis)
         Unit: Pa; Default: 215000000000.0; Minimum: 0
-    Ez : float
+    Ez : float or None
         equivalent Young modulus (XY is lamination plane, Z is rotation axis)
         Unit: Pa; Default: 80000000000; Minimum: 0
-    nu_xy : float
+    nu_xy : float or None
         equivalent Poisson ratio in the XY plane (XY is lamination plane, Z is rotation axis)
         Default: 0.3; Minimum: 0
-    nu_xz : float
+    nu_xz : float or None
         equivalent Poisson ratio in the XZ plane (XY is lamination plane, Z is rotation axis)
         Default: 0.03; Minimum: 0
-    nu_yz : float
+    nu_yz : float or None
         equivalent Poisson ratio in the YZ plane (XY is lamination plane, Z is rotation axis)
         Default: 0.03; Minimum: 0
-    Gxz : float
+    Gxz : float or None
         shear modulus in XY plane (XY is lamination plane, Z is rotation axis)
         Unit: Pa; Default: 2000000000; Minimum: 0
-    Gxy : float
+    Gxy : float or None
         shear modulus in XZ plane (XY is lamination plane, Z is rotation axis)
         Unit: Pa; Default: 0; Minimum: 0
-    Gyz : float
+    Gyz : float or None
         shear modulus in YZ plane (XY is lamination plane, Z is rotation axis)
         Unit: Pa; Default: 2000000000; Minimum: 0
     """
 
-    rho: float = Field(default=7650, ge=0, json_schema_extra={"unit": "kg/m^3"})
+    rho: float | None = Field(default=7650, ge=0, json_schema_extra={"unit": "kg/m^3"})
     """mass per unit volume [kg/m3]"""
-    Ex: float = Field(default=215000000000.0, ge=0, json_schema_extra={"unit": "Pa"})
+    Ex: float | None = Field(
+        default=215000000000.0, ge=0, json_schema_extra={"unit": "Pa"}
+    )
     """equivalent Young modulus (XY is lamination plane, Z is rotation axis)"""
-    Ey: float = Field(default=215000000000.0, ge=0, json_schema_extra={"unit": "Pa"})
+    Ey: float | None = Field(
+        default=215000000000.0, ge=0, json_schema_extra={"unit": "Pa"}
+    )
     """equivalent Young modulus (XY is lamination plane, Z is rotation axis)"""
-    Ez: float = Field(default=80000000000, ge=0, json_schema_extra={"unit": "Pa"})
+    Ez: float | None = Field(
+        default=80000000000, ge=0, json_schema_extra={"unit": "Pa"}
+    )
     """equivalent Young modulus (XY is lamination plane, Z is rotation axis)"""
-    nu_xy: float = Field(default=0.3, ge=0)
+    nu_xy: float | None = Field(default=0.3, ge=0)
     """equivalent Poisson ratio in the XY plane (XY is lamination plane, Z is rotation axis)"""
-    nu_xz: float = Field(default=0.03, ge=0)
+    nu_xz: float | None = Field(default=0.03, ge=0)
     """equivalent Poisson ratio in the XZ plane (XY is lamination plane, Z is rotation axis)"""
-    nu_yz: float = Field(default=0.03, ge=0)
+    nu_yz: float | None = Field(default=0.03, ge=0)
     """equivalent Poisson ratio in the YZ plane (XY is lamination plane, Z is rotation axis)"""
-    Gxz: float = Field(default=2000000000, ge=0, json_schema_extra={"unit": "Pa"})
+    Gxz: float | None = Field(
+        default=2000000000, ge=0, json_schema_extra={"unit": "Pa"}
+    )
     """shear modulus in XY plane (XY is lamination plane, Z is rotation axis)"""
-    Gxy: float = Field(default=0, ge=0, json_schema_extra={"unit": "Pa"})
+    Gxy: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "Pa"})
     """shear modulus in XZ plane (XY is lamination plane, Z is rotation axis)"""
-    Gyz: float = Field(default=2000000000, ge=0, json_schema_extra={"unit": "Pa"})
+    Gyz: float | None = Field(
+        default=2000000000, ge=0, json_schema_extra={"unit": "Pa"}
+    )
     """shear modulus in YZ plane (XY is lamination plane, Z is rotation axis)"""
 
     _package: ClassVar[str] = "Material"

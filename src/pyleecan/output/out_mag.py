@@ -85,7 +85,7 @@ class OutMag(LegacyModel):
     Phi_wind_slice : {DataND} or None
         Dict of lamination winding fluxlinkage DataTime objects per slice
         Unit: Wb/m; Default: None
-    Tem_norm : float
+    Tem_norm : float or None
         Torque normalization
         Unit: N.m; Default: 0.001
     """
@@ -130,7 +130,7 @@ class OutMag(LegacyModel):
         default=None, json_schema_extra={"unit": "Wb/m"}
     )
     """Dict of lamination winding fluxlinkage DataTime objects per slice"""
-    Tem_norm: float = Field(default=0.001, json_schema_extra={"unit": "N.m"})
+    Tem_norm: float | None = Field(default=0.001, json_schema_extra={"unit": "N.m"})
     """Torque normalization"""
 
     _package: ClassVar[str] = "Output"

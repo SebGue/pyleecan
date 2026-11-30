@@ -32,7 +32,7 @@ class Frame(LegacyModel):
 
     Attributes
     ----------
-    Lfra : float
+    Lfra : float or None
         frame length [m]
         Unit: m; Default: 0.35; Minimum: 0
     Rint : float
@@ -48,7 +48,7 @@ class Frame(LegacyModel):
 
     FRAME_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["FRAME_COLOR"]
 
-    Lfra: float = Field(default=0.35, ge=0, json_schema_extra={"unit": "m"})
+    Lfra: float | None = Field(default=0.35, ge=0, json_schema_extra={"unit": "m"})
     """frame length [m]"""
     Rint: float = Field(default=0.2, ge=0, json_schema_extra={"unit": "m"})
     """frame internal radius"""

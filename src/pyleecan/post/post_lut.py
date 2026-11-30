@@ -8,6 +8,11 @@ from typing import TYPE_CHECKING, ClassVar
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
+from pyleecan.output.out_elec import OutElec
+from pyleecan.output.out_force import OutForce
+from pyleecan.output.out_loss import OutLoss
+from pyleecan.output.out_mag import OutMag
+from pyleecan.output.out_struct import OutStruct
 from pyleecan.post.post_method import PostMethod
 
 if TYPE_CHECKING:
@@ -55,18 +60,18 @@ class PostLUT(PostMethod):
         assert LUT.simu.var_simu.is_keep_all_output is True
 
         # Clean all reference Output (only use output_list)
-        LUT.elec = None
-        LUT.mag = None
-        LUT.struct = None
-        LUT.force = None
-        LUT.loss = None
+        LUT.elec = OutElec()
+        LUT.mag = OutMag()
+        LUT.struct = OutStruct()
+        LUT.force = OutForce()
+        LUT.loss = OutLoss()
 
         # Clean all un-necessary data from output_list
         for out in LUT.output_list:
             # out.elec is not cleaned
             out.mag.clean(clean_level=5)
-            out.struct = None
-            out.force = None
+            out.struct = OutStruct()
+            out.force = OutForce()
             # out.loss = None
 
         # Save/Store LUT object

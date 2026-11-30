@@ -39,22 +39,22 @@ class Output(LegacyModel):
 
     Attributes
     ----------
-    simu : Simulation or None
+    simu : Simulation
         Simulation object that generated the Output
         Default: Simulation()
     path_result : str
         Path to the folder to same the results
         Default: ""
-    geo : OutGeo or None
+    geo : OutGeo
         Geometry output
         Default: OutGeo()
-    elec : OutElec or None
+    elec : OutElec
         Electrical module output
         Default: OutElec()
-    mag : OutMag or None
+    mag : OutMag
         Magnetic module output
         Default: OutMag()
-    struct : OutStruct or None
+    struct : OutStruct
         Structural module output
         Default: OutStruct()
     post : OutPost or None
@@ -63,10 +63,10 @@ class Output(LegacyModel):
     logger_name : str
         Name of the logger to use
         Default: "Pyleecan.Output"
-    force : OutForce or None
+    force : OutForce
         Force module output
         Default: OutForce()
-    loss : OutLoss or None
+    loss : OutLoss
         Loss module output
         Default: OutLoss()
     """
@@ -321,7 +321,6 @@ class Output(LegacyModel):
         BH = mat_type.mag.get_BH()
         if self.geo.rotor is None:
             self.geo.rotor = OutGeoLam()
-            self.geo.rotor._set_None()
         self.geo.rotor.BH_curve = BH
 
         return BH
@@ -368,7 +367,6 @@ class Output(LegacyModel):
         BH = mat_type.mag.get_BH()
         if self.geo.stator is None:
             self.geo.stator = OutGeoLam()
-            self.geo.stator._set_None()
         self.geo.stator.BH_curve = BH
 
         return BH

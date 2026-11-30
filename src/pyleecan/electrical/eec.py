@@ -36,10 +36,10 @@ class EEC(LegacyModel):
     OP : OP or None
         Operating Point
         Default: None
-    Tsta : float
+    Tsta : float or None
         Average stator temperature for operational EEC calculation
         Unit: deg Celsius; Default: 20
-    Trot : float
+    Trot : float or None
         Average rotor temperature for operational EEC calculation
         Unit: deg Celsius; Default: 20
     Xkr_skinS : float
@@ -66,9 +66,9 @@ class EEC(LegacyModel):
     """Skin effect for resistance and inductance"""
     OP: _field_type_OP | None = None
     """Operating Point"""
-    Tsta: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
+    Tsta: float | None = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
     """Average stator temperature for operational EEC calculation"""
-    Trot: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
+    Trot: float | None = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
     """Average rotor temperature for operational EEC calculation"""
     Xkr_skinS: float = 1
     """Skin effect coefficient for resistances at stator side"""

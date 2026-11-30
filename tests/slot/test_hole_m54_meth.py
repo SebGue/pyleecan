@@ -2,6 +2,7 @@
 
 import pytest
 
+from pyleecan._core.incomplete import incomplete_allowed
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.geometry.arc1 import Arc1
@@ -83,6 +84,7 @@ class Test_HoleM54_meth(object):
         result = test_obj.hole[0].build_geometry(lam=test_obj)
         assert result[0].label == "Stator_HoleVoid_R0-T0-S0"
 
+    @incomplete_allowed()
     def test_check(self):
         """Check that the check function can raise error"""
         test_obj = LamHole(is_internal=True, is_stator=False, hole=list(), Rext=0.1)

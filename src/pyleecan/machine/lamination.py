@@ -72,10 +72,10 @@ class Lamination(LegacyModel):
     mat_type : Material or None
         Lamination's material
         Default: Material()
-    Nrvd : int
+    Nrvd : int or None
         number of radial air ventilation ducts in lamination
         Default: 0; Minimum: 0
-    Wrvd : float
+    Wrvd : float or None
         axial width of ventilation ducts in lamination
         Unit: m; Default: 0; Minimum: 0
     Kf1 : float
@@ -120,9 +120,9 @@ class Lamination(LegacyModel):
     """Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets"""
     mat_type: Material = Field(default_factory=lambda: Material())
     """Lamination's material"""
-    Nrvd: int = Field(default=0, ge=0)
+    Nrvd: int | None = Field(default=0, ge=0)
     """number of radial air ventilation ducts in lamination"""
-    Wrvd: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    Wrvd: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
     """axial width of ventilation ducts in lamination"""
     Kf1: float = Field(default=0.95, ge=0, le=1)
     """lamination stacking / packing factor"""

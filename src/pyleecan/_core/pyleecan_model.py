@@ -38,6 +38,7 @@ from pydantic_core import PydanticCustomError
 from pyleecan._core.base import PyleecanBase
 from pyleecan._core.class_lookup import LOOKUP, import_class
 from pyleecan._core.equality import values_equal
+from pyleecan._core.incomplete import set_empty
 
 
 def _import_model(class_name):
@@ -103,7 +104,7 @@ class PyleecanModel(BaseModel, PyleecanBase):
         """A dict with "__class__" builds that class (a subclass of cls)."""
         if isinstance(data, dict) and "__class__" in data:
             target = _import_model(data["__class__"])
-            data = target._loaded_values(data)
+            data, empty = target._pop_empty(target._loaded_values(data))
             if target is not cls:
                 if not issubclass(target, cls):
                     raise PydanticCustomError(
@@ -111,13 +112,23 @@ class PyleecanModel(BaseModel, PyleecanBase):
                         "{target} is not a subclass of {expected}",
                         {"target": target.__name__, "expected": cls.__name__},
                     )
-                return target.model_validate(data)
+                obj = target.model_validate(data)
+            else:
+                obj = handler(data)
+            for name in empty:
+                set_empty(obj, name)
+            return obj
         return handler(data)
 
     @classmethod
     def _loaded_values(cls, data):
         """Values of serialized data, without the "__class__" key."""
         return {key: value for key, value in data.items() if key != "__class__"}
+
+    @classmethod
+    def _pop_empty(cls, data):
+        """Serialized data without the None to keep, names of their fields."""
+        return data, ()
 
     @model_serializer(mode="wrap")
     def _dump_class(self, handler):

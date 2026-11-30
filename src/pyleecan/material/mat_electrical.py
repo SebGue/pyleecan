@@ -16,22 +16,22 @@ class MatElectrical(LegacyModel):
 
     Attributes
     ----------
-    rho : float
+    rho : float or None
         Resistivity at 20 deg C
         Unit: ohm.m; Default: 0; Minimum: 0
-    epsr : float
+    epsr : float or None
         Relative dielectric constant
         Default: 1; Minimum: 0
-    alpha : float
+    alpha : float or None
         Thermal resistivity coefficient
         Unit: 1/K; Default: 0; Minimum: 0
     """
 
-    rho: float = Field(default=0, ge=0, json_schema_extra={"unit": "ohm.m"})
+    rho: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "ohm.m"})
     """Resistivity at 20 deg C"""
-    epsr: float = Field(default=1, ge=0)
+    epsr: float | None = Field(default=1, ge=0)
     """Relative dielectric constant"""
-    alpha: float = Field(default=0, ge=0, json_schema_extra={"unit": "1/K"})
+    alpha: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "1/K"})
     """Thermal resistivity coefficient"""
 
     _package: ClassVar[str] = "Material"

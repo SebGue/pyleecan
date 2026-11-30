@@ -2687,6 +2687,21 @@ do not block the other Phase 2 increments.
             (`test_opti_varopti`);
       - [ ] Bayes tests: `Option random_state has not been declared` (vendored smoot and
             installed smt version).
+- [x] (2026-11-30) Step 5, `None` and `-1`. Measured first on the tests and the library
+      (1184 fields, 376 optional): `-1` used by two tests only; None in fields not optional
+      came from the files (170 fields), the GUI (500, "not filled yet") and the code (20).
+      - 83 more fields are optional: magnets of the holes, frame, shaft, winding, conductor,
+        slot of a lamination, material properties, what the methods test; not the parts of
+        `Output` nor `Simulation.machine` (never None, `PostLUT` empties them instead).
+      - None refused elsewhere (constructor, assignment), `-1` too.
+      - Incomplete objects (`_core/incomplete.py`): the None of a file are kept as in v1;
+        the GUI allows them (`allow_incomplete`, `_set_None`) until Step 6.
+      - `ty`: 2476 diagnostics before, about 2880 after, outside the GUI (an optional field
+        read without check); they go with Step 6.
+      - [ ] Step 6: GUI on a working copy, `allow_incomplete` and `_set_None` removed.
+      - [ ] Step 8: what loading an incomplete file gives (today None kept, no message).
+      - [ ] migration tool: `field=-1` in a constructor removed (same default), `field=None`
+            in a required field reported.
 - [x] (2026-11-30) Step 5, parent fallbacks: `container_or_parent`, `ancestor_with`,
       `get_machine_from_parent` and `_core/parents.py` deleted. Rule: a container is a
       required keyword-only argument of every class of a family (`Slot`, `Hole`,

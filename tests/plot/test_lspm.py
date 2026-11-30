@@ -104,7 +104,6 @@ def test_plot_LSPM():
         type_connection=0,
         p=3,
         Lewout=17 * mm,
-        conductor=-1,
         init_dict=None,
         init_str=None,
     )
@@ -114,8 +113,6 @@ def test_plot_LSPM():
         Hbar=20 * mm,
         Wbar=10 * mm,
         Wins=0,
-        cond_mat=-1,
-        ins_mat=-1,
         init_dict=None,
         init_str=None,
     )

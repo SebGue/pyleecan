@@ -2,6 +2,7 @@
 
 import pytest
 
+from pyleecan._core.incomplete import incomplete_allowed
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 
@@ -215,6 +216,7 @@ class Test_Hole52_meth(object):
         with pytest.raises(IndexError) as context:
             a[1].line_list[2]
 
+    @incomplete_allowed()
     def test_check(self):
         """Check that the check function can raise error"""
         test_obj = LamHole(is_internal=True, is_stator=False, hole=list(), Rext=0.1)

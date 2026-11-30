@@ -42,9 +42,6 @@ def test_validation_at_construction_and_assignment():
 def test_legacy_values():
     segment = Segment(begin=np.complex128(1 + 1j), end=2)
     assert segment.begin == 1 + 1j and segment.end == 2 + 0j
-    segment.prop_dict = None  # Every field accepts None
-    ring = SurfRing(out_surf=-1)  # -1 sets the default object
-    assert type(ring.out_surf).__name__ == "Surface"
 
 
 def test_no_parent_links():

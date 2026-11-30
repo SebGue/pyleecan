@@ -26,7 +26,7 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 | 2. Absolute imports | done |
 | 3. Names | done |
 | 4. Switch to the final layout | done |
-| 5. Legacy compatibility layer removed | in progress (parent fallbacks done) |
+| 5. Legacy compatibility layer removed | in progress (parent fallbacks, `None` and `-1` done) |
 | 6. Carried over from Phase 1 (type hints, GUI validation) | to do |
 | 7. Tests and configuration | to do |
 | 8. Data, packaging, executables | to do |
@@ -107,9 +107,11 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 
 - [x] Parent fallbacks and their helpers removed, the container arguments are
       required where the method always needs them (2026-11-30, backlog).
-- [ ] Root classes on the target base (`PyleecanModel`): nullable fields typed,
-      `-1` and `None` conventions, `as_dict` / `from_dict` / `copy` / `compare`
-      and `init_dict=`, `_package`; no deprecation period.
+- [x] `None` only in the fields typed `X | None`, `-1` is no default value any more
+      (2026-11-30, backlog); incomplete objects (files, GUI) until Step 6.
+- [ ] Root classes on the target base (`PyleecanModel`): `as_dict` / `from_dict` /
+      `copy` / `compare` and `init_dict=`, the other value conversions, `_package`;
+      no deprecation period.
 - [x] Parent fallback of the loggers removed (2026-11-30). [ ] Base `get_logger`.
 - [ ] Rerun the Step 18 benchmark once the legacy layer is removed; if a
       scenario misses its acceptance figure (`build_geometry` above 3 times

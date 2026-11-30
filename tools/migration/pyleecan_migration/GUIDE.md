@@ -91,6 +91,10 @@ slot.
 
 ## Other changes
 
+- `None` is accepted by the optional fields only (`Machine.frame`, the magnets of a
+  hole...): give a value, or leave the argument out to get the default. A file having
+  None still loads.
+- `Class(field=-1)`: leave the argument out (same default value).
 - **Validation.** A value is checked when it is set: `CheckTypeError`,
   `CheckMinError`, `CheckMaxError` (`pyleecan.errors`). An int given to a float field is
   stored as a float. An unknown attribute is refused: store extra data elsewhere.

@@ -1,0 +1,87 @@
+"""None in a field: only in the optional ones, or in an incomplete object."""
+
+import pytest
+
+from pyleecan._core.errors import CheckTypeError
+from pyleecan._core.incomplete import (
+    allow_incomplete,
+    incomplete_allowed,
+    is_incomplete_allowed,
+    is_optional,
+    required_fields,
+)
+from pyleecan._core.io.load import load
+from pyleecan.machine import LamSlotWind, MachineSIPMSM
+from pyleecan.slot import HoleM50, SlotW10
+
+
+def test_is_optional():
+    assert is_optional(float | None)
+    assert not is_optional(float)
+    assert not is_optional(list[float | None])
+
+
+def test_optional_fields():
+    hole = HoleM50(magnet_0=None)
+    assert hole.magnet_0 is None
+    machine = MachineSIPMSM(frame=None, shaft=None)
+    assert machine.frame is None and machine.shaft is None
+    assert "frame" not in required_fields(MachineSIPMSM)
+    assert "W0" in required_fields(SlotW10)
+
+
+def test_none_rejected():
+    slot = SlotW10(W0=1e-3)
+    with pytest.raises(CheckTypeError, match="For W0 : float expected, NoneType given"):
+        slot.W0 = None
+    assert slot.W0 == 1e-3
+    with pytest.raises(CheckTypeError):
+        SlotW10(W0=None)
+
+
+def test_minus_one_is_no_default():
+    with pytest.raises(CheckTypeError):
+        LamSlotWind(slot=-1)
+
+
+def test_incomplete_object():
+    """Edited by the GUI."""
+    slot = SlotW10(W0=1e-3)
+    with incomplete_allowed():
+        slot.W0 = None
+        empty = SlotW10(W0=None, H0=2e-3)
+    assert slot.W0 is None
+    assert empty.W0 is None and empty.H0 == 2e-3
+    with pytest.raises(CheckTypeError):  # Out of the block
+        slot.H0 = None
+    slot.H0 = 3e-3  # The other fields are assigned as usual
+    slot.W0 = 2e-3
+    assert (slot.W0, slot.H0) == (2e-3, 3e-3)
+    slot._set_None()
+    assert slot.W0 is None and slot.H0 is None
+    assert not is_incomplete_allowed()
+
+
+def test_allow_incomplete():
+    allow_incomplete()
+    try:
+        assert SlotW10(W0=None).W0 is None
+    finally:
+        allow_incomplete(False)
+
+
+def test_incomplete_file(tmp_path):
+    """The None of a file are kept, in the nested objects too."""
+    lam = LamSlotWind(slot=SlotW10(W0=1e-3, Zs=12), L1=0.2)
+    with incomplete_allowed():
+        lam.slot.W0 = None
+        lam.L1 = None
+    path = (tmp_path / "lam.json").as_posix()
+    lam.save(path)
+    loaded = load(path)
+    assert loaded.L1 is None and loaded.slot.W0 is None
+    assert loaded.slot.Zs == 12
+    assert loaded == lam
+    assert loaded.copy() == lam
+    assert type(lam)(init_dict=lam.as_dict()) == lam
+    assert LamSlotWind.from_dict(lam.as_dict()) == lam

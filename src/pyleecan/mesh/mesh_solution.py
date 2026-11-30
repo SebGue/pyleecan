@@ -41,7 +41,7 @@ class MeshSolution(LegacyModel):
     label : str
         (Optional) Descriptive name of the mesh
         Default: ""
-    mesh : Mesh or None
+    mesh : Mesh
         A Mesh object.
         Default: Mesh()
     solution_dict : {Solution} or None

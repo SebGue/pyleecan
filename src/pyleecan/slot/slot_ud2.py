@@ -64,8 +64,6 @@ class SlotUD2(Slot):
                                 obj["__class__"], "split_active_surf_dict"
                             )
                             value[key][ii] = class_obj(init_dict=obj)
-        if value == -1:
-            value = {}
         check_var("split_active_surf_dict", value, "dict")
         self.split_active_surf_dict = value
 

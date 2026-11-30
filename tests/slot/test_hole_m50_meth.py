@@ -2,6 +2,7 @@
 
 import pytest
 
+from pyleecan._core.incomplete import incomplete_allowed
 from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.geometry.surf_line import SurfLine
@@ -356,6 +357,7 @@ class Test_HoleM50_meth(object):
         )
         assert hole.comp_surface_magnet_id(3, lam=LamHole(Rint=0.01, Rext=0.1, hole=[hole])) == 0
 
+    @incomplete_allowed()
     def test_check(self):
         """Check that the check method can detect incorrect definitions"""
         # Prius config

@@ -23,16 +23,16 @@ class MatMagnetics(LegacyModel):
 
     Attributes
     ----------
-    mur_lin : float
+    mur_lin : float or None
         Relative magnetic permeability
         Default: 1; Minimum: 0
-    Brm20 : float
+    Brm20 : float or None
         magnet remanence induction at 20degC
         Unit: T; Default: 0
-    alpha_Br : float
+    alpha_Br : float or None
         temperature coefficient for remanent flux density
         Default: 0
-    Wlam : float
+    Wlam : float or None
         lamination sheet width without insulation [m] (0 == not laminated)
         Unit: m; Default: 0; Minimum: 0
     BH_curve : ImportMatrix or None
@@ -49,15 +49,15 @@ class MatMagnetics(LegacyModel):
         Default: False
     """
 
-    mur_lin: float = Field(default=1, ge=0)
+    mur_lin: float | None = Field(default=1, ge=0)
     """Relative magnetic permeability"""
-    Brm20: float = Field(default=0, json_schema_extra={"unit": "T"})
+    Brm20: float | None = Field(default=0, json_schema_extra={"unit": "T"})
     """magnet remanence induction at 20degC"""
-    alpha_Br: float = 0
+    alpha_Br: float | None = 0
     """temperature coefficient for remanent flux density"""
-    Wlam: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    Wlam: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
     """lamination sheet width without insulation [m] (0 == not laminated)"""
-    BH_curve: ImportMatrix = Field(default_factory=lambda: ImportMatrix())
+    BH_curve: ImportMatrix | None = Field(default_factory=lambda: ImportMatrix())
     """nonlinear B(H) curve (two columns matrix, H and B(H))"""
     LossData: ImportMatrix = Field(
         default_factory=lambda: ImportMatrix(), json_schema_extra={"unit": "W/kg"}

@@ -50,7 +50,7 @@ class CondType11(Conductor):
     Wins_wire : float
         (advanced) cf schematics, winding strand insulation thickness
         Unit: m; Default: 0; Minimum: 0
-    Wins_coil : float
+    Wins_coil : float or None
         (advanced) cf schematics, winding coil insulation  thickness
         Unit: m; Default: 0; Minimum: 0
     type_winding_shape : int
@@ -71,7 +71,7 @@ class CondType11(Conductor):
     """number of form wound strands in parallel per conductor along tangential (horizontal) direction"""
     Wins_wire: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
     """(advanced) cf schematics, winding strand insulation thickness"""
-    Wins_coil: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    Wins_coil: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
     """(advanced) cf schematics, winding coil insulation  thickness"""
     type_winding_shape: int = Field(default=0, ge=0, le=1)
     """type of winding shape for end winding length calculation\\n0 for hairpin windings\\n1 for normal windings"""

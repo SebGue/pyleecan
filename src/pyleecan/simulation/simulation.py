@@ -36,7 +36,7 @@ class Simulation(LegacyModel):
     desc : str
         Simulation description
         Default: ""
-    machine : Machine or None
+    machine : Machine
         Machine to simulate
         Default: Machine()
     input : Input or None

@@ -15,13 +15,6 @@ def import_class():
     return LOOKUP.import_class
 
 
-def test_none_everywhere(import_class):
-    lam = import_class("Lamination")(L1=None)  # float field, not optional
-    assert lam.L1 is None
-    lam.is_internal = None
-    assert lam.is_internal is None
-
-
 def test_integral_float_for_int(import_class):
     obj = import_class("InputCurrent")(Nt_tot=8.0)
     assert obj.Nt_tot == 8 and type(obj.Nt_tot) is int
@@ -56,12 +49,6 @@ def test_import_matrix_from_array(import_class):
     obj = import_class("InputCurrent")(Is=np.array([[1.0, 2.0]]))
     assert type(obj.Is).__name__ == "ImportMatrixVal"
     assert np.array_equal(obj.Is.value, [[1.0, 2.0]])
-
-
-def test_minus_one_default(import_class):
-    obj = import_class("InputCurrent")()
-    obj.Is = -1
-    assert type(obj.Is).__name__ == "ImportMatrix"
 
 
 def test_parent_links(import_class):

@@ -45,7 +45,7 @@ class ImportGenPWM(ImportMatrix):
     typePWM : int
         0: GDPWM 1: DPWMMIN 2: DPWMMAX 3: DPWM0 4: DPWM1 5: DPWM2 6: DPWM3 7: SVPWM 8: SPWM
         Default: 8
-    Vdc1 : float
+    Vdc1 : float or None
         DC BUS voltage
         Unit: V; Default: 2
     U0 : float or None
@@ -69,7 +69,7 @@ class ImportGenPWM(ImportMatrix):
     current_dir : int
         Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)
         Default: -1; Minimum: -1; Maximum: 1
-    Phi0 : float
+    Phi0 : float or None
         reference voltage phase (rad)
         Default: 0
     """
@@ -92,7 +92,7 @@ class ImportGenPWM(ImportMatrix):
     """maximal switching frequency"""
     typePWM: int = 8
     """0: GDPWM 1: DPWMMIN 2: DPWMMAX 3: DPWM0 4: DPWM1 5: DPWM2 6: DPWM3 7: SVPWM 8: SPWM"""
-    Vdc1: float = Field(default=2, json_schema_extra={"unit": "V"})
+    Vdc1: float | None = Field(default=2, json_schema_extra={"unit": "V"})
     """DC BUS voltage"""
     U0: float | None = Field(default=None, json_schema_extra={"unit": "V"})
     """reference voltage amplitude (rms)"""
@@ -108,7 +108,7 @@ class ImportGenPWM(ImportMatrix):
     """Rotation direction of the stator phases (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)"""
     current_dir: int = Field(default=-1, ge=-1, le=1)
     """Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)"""
-    Phi0: float = 0
+    Phi0: float | None = 0
     """reference voltage phase (rad)"""
 
     _package: ClassVar[str] = "Import"

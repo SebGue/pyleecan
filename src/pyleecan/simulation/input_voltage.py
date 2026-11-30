@@ -33,7 +33,7 @@ class InputVoltage(Input):
     rot_dir : int or None
         Rotation direction of the rotor (rot_dir*N0, default value given by ROT_DIR_REF)
         Default: None; Minimum: -1; Maximum: 1
-    angle_rotor_initial : float
+    angle_rotor_initial : float or None
         Initial angular position of the rotor at t=0
         Default: 0
     PWM : ImportGenPWM or None
@@ -58,7 +58,7 @@ class InputVoltage(Input):
 
     rot_dir: int | None = Field(default=None, ge=-1, le=1)
     """Rotation direction of the rotor (rot_dir*N0, default value given by ROT_DIR_REF)"""
-    angle_rotor_initial: float = 0
+    angle_rotor_initial: float | None = 0
     """Initial angular position of the rotor at t=0"""
     PWM: ImportGenPWM | None = None
     """Object to generate PWM signal"""

@@ -166,8 +166,8 @@ def test_save_OPM_retro(file_dict):
     ref_var = ref.get_var_load()
     old_var = old.get_var_load()
     # Datakeeper were added between the 2 versions
-    ref_var.datakeeper_list = None
-    old_var.datakeeper_list = None
+    ref_var.datakeeper_list = []
+    old_var.datakeeper_list = []
 
     # Check old file is converted to current version
     msg = (

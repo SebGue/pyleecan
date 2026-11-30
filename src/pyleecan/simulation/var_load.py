@@ -60,8 +60,7 @@ class VarLoad(VarSimu):
                 OPMatrix as class_obj,
             )
 
-            value_obj = class_obj()
-            value_obj._set_None()
+            value_obj = class_obj(is_output_power=None)
             # N0, Id, Iq, Tem, Pem is the most commun OP_matrix format
             if value.shape[1] == 5:
                 value_obj.set_OP_array(value, "N0", "Id", "Iq", "Tem", "Pem")
@@ -70,14 +69,7 @@ class VarLoad(VarSimu):
             else:
                 value_obj.set_OP_array(value, "N0", "Id", "Iq")
             value = value_obj
-        elif type(value) is int and value == -1:  # Default constructor
-            # Local import: avoids circular imports
-            from pyleecan.simulation.op_matrix import (
-                OPMatrix as OP_matrix,
-            )
-
-            value = OP_matrix()
-        # Validated and stored by the field (the legacy layer sets the parent)
+        # Validated and stored by the field
         self.OP_matrix = value
 
     # Inlined from Methods.Simulation.VarLoad.get_OP_array

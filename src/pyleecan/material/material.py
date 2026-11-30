@@ -26,19 +26,19 @@ class Material(LegacyModel):
     is_isotropic : bool
         If Isotropic, uniformity in all orientations
         Default: False
-    elec : MatElectrical or None
+    elec : MatElectrical
         Electrical properties of the material
         Default: MatElectrical()
     mag : MatMagnetics or None
         Magnetic properties of the material
         Default: MatMagnetics()
-    struct : MatStructural or None
+    struct : MatStructural
         Structural properties of the material
         Default: MatStructural()
-    HT : MatHT or None
+    HT : MatHT
         Heat Transfer properties of the material
         Default: MatHT()
-    eco : MatEconomical or None
+    eco : MatEconomical
         Economical properties of the material
         Default: MatEconomical()
     desc : str
@@ -55,7 +55,7 @@ class Material(LegacyModel):
     """If Isotropic, uniformity in all orientations"""
     elec: MatElectrical = Field(default_factory=lambda: MatElectrical())
     """Electrical properties of the material"""
-    mag: MatMagnetics = Field(default_factory=lambda: MatMagnetics())
+    mag: MatMagnetics | None = Field(default_factory=lambda: MatMagnetics())
     """Magnetic properties of the material"""
     struct: MatStructural = Field(default_factory=lambda: MatStructural())
     """Structural properties of the material"""

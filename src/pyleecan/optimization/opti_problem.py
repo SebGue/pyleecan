@@ -20,7 +20,7 @@ class OptiProblem(LegacyModel):
 
     Attributes
     ----------
-    simu : Simulation or None
+    simu : Simulation
         Default simulation
         Default: Simulation()
     design_var : [OptiDesignVar] or None

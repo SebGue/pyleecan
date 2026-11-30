@@ -41,6 +41,8 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 - The legacy layer (`LegacyModel`, `as_dict`, `compare`, `copy`...)
   is removed in Phase 2 Step 5; target API: `model_dump`, `model_validate`,
   `model_copy`, `==`.
+- None only in the fields typed `X | None`; incomplete objects (loaded from a file, edited
+  by the GUI) in `_core/incomplete.py`.
 - A module loaded lazily or inside a function says why in a comment (circular import,
   heavy optional dependency).
 

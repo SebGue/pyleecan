@@ -327,6 +327,9 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 
 ### Removed
 
+- `None` in a field which is not optional: refused by the constructor and the
+  assignment (`For W0 : float expected, NoneType given`); kept when a file has it.
+- `-1` as the default value of a field: leave the argument out.
 - Parent links, last fallbacks: a method called without the container it needs raises
   a `TypeError` naming the argument (`slot.comp_height()` ->
   `slot.comp_height(lam=lam)`); `get_machine_from_parent` (`OP`, `EEC`), `get_Rbo`,

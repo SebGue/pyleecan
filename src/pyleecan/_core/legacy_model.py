@@ -9,8 +9,6 @@ branch release_v2): the methods get their containers as arguments
 
 Legacy behaviours:
 
-- every field accepts None (legacy setters skipped the checks for None),
-- ``-1`` sets the default value (e.g. a default object) of a field,
 - an int field accepts a float with an integer value (converted to int),
 - a function field accepts its source (lambda or path to a python file,
   converted to a ``SourceFunction`` and saved by its source),
@@ -43,6 +41,13 @@ from pyleecan._core.custom_setters import call_custom_setter, in_custom_setter
 from pyleecan._core.equality import compare_values
 from pyleecan._core.errors import CheckMaxError, CheckMinError, CheckTypeError
 from pyleecan._core.functions import SourceFunction, is_function_annotation
+from pyleecan._core.incomplete import (
+    incomplete_allowed,
+    is_incomplete_allowed,
+    pop_empty,
+    required_fields,
+    set_empty,
+)
 from pyleecan._core.legacy_dump import is_complex_annotation, legacy_field
 from pyleecan._core.legacy_values import (
     annotation_classes,
@@ -89,6 +94,7 @@ class LegacyModel(PyleecanModel):
         The values of init_dict override the keyword arguments; the class built
         is the class called ("__class__" and the unknown keys are ignored).
         """
+        empty = []
         if init_str is not None:  # Load from a file
             from pyleecan._core.io.load import load_init_dict
 
@@ -98,7 +104,13 @@ class LegacyModel(PyleecanModel):
                 raise TypeError(
                     f"init_dict must be a dict, not {type(init_dict).__name__}"
                 )
-            data.update(type(self)._loaded_values(init_dict))
+            loaded, empty = pop_empty(type(self), type(self)._loaded_values(init_dict))
+            data.update(loaded)
+            for name in empty:
+                data.pop(name, None)
+        if is_incomplete_allowed():
+            data, names = pop_empty(type(self), data)
+            empty = [*empty, *names]
         # The values of the custom setters go through them after the
         # validation of the other fields (e.g. setter="simu.input", converted
         # by ParamExplorer._set_setter), as the legacy constructor
@@ -110,6 +122,8 @@ class LegacyModel(PyleecanModel):
             super().__init__(**data)
             for name, value in deferred.items():
                 setattr(self, name, value)  # Through the custom setter
+            for name in empty:
+                set_empty(self, name)
         except ValidationError as error:
             raise legacy_check_error(type(self), error, constructor=True) from error
         finally:
@@ -133,6 +147,13 @@ class LegacyModel(PyleecanModel):
                 # dumped or copied
                 object.__setattr__(self, name, value)
                 return
+        if (
+            value is None
+            and is_incomplete_allowed()
+            and name in required_fields(type(self))
+        ):
+            set_empty(self, name)
+            return
         try:
             super().__setattr__(name, value)  # Validated by pydantic
         except ValidationError as error:
@@ -141,9 +162,9 @@ class LegacyModel(PyleecanModel):
     @field_validator("*", mode="wrap")
     @classmethod
     def _legacy_values(cls, value, handler, info):
-        """Legacy values: None, -1, integral float for int, function source."""
+        """Legacy values: integral float for int, function source."""
         if value is None:
-            return None
+            return handler(value)
         field_info = cls.model_fields[info.field_name]
         # Fast paths (Phase 2, bulk creation of the geometry objects): a number
         # or an object needs none of the conversions of the other values
@@ -157,12 +178,6 @@ class LegacyModel(PyleecanModel):
                 and not isinstance(value, bool)
             ):
                 return value  # Legacy: an int or a float given to a complex is kept
-            if type(value) is int and value == -1:
-                if field_info.default_factory is not None:
-                    return field_info.default_factory()
-                classes = annotation_classes(field_info.annotation)
-                if classes:  # Like the legacy setters: the declared class
-                    return classes[0]()
             if is_int and isinstance(value, (float, np.floating)) and value % 1 == 0:
                 value = int(value)
             return handler(value)
@@ -172,12 +187,6 @@ class LegacyModel(PyleecanModel):
             and is_complex_annotation(field_info.annotation)
         ):
             return value  # Legacy: an int or a float given to a complex is kept
-        if type(value) is int and value == -1:
-            if field_info.default_factory is not None:
-                return field_info.default_factory()
-            classes = annotation_classes(field_info.annotation)
-            if classes:  # Like the legacy setters: the declared class
-                return classes[0]()
         if (
             isinstance(value, (float, np.floating))
             and value % 1 == 0
@@ -230,6 +239,11 @@ class LegacyModel(PyleecanModel):
             info.alias for info in cls.model_fields.values() if info.alias
         )
         return {key: value for key, value in data.items() if key in keys}
+
+    @classmethod
+    def _pop_empty(cls, data):
+        """The None of a file are kept (incomplete object)."""
+        return pop_empty(cls, data)
 
     # Legacy API
     @classmethod
@@ -298,12 +312,13 @@ class LegacyModel(PyleecanModel):
 
     def _set_None(self):
         """Set the fields to None, recursively clearing the nested objects."""
-        for name in type(self).model_fields:
-            value = getattr(self, name)
-            if isinstance(value, LegacyModel):
-                value._set_None()
-            else:
-                setattr(self, name, None)
+        with incomplete_allowed():
+            for name in type(self).model_fields:
+                value = getattr(self, name)
+                if isinstance(value, LegacyModel):
+                    value._set_None()
+                else:
+                    setattr(self, name, None)
 
 
 _MIN_ERRORS = {"greater_than_equal": ("ge", ">="), "greater_than": ("gt", ">")}

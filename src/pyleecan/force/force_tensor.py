@@ -28,7 +28,7 @@ class ForceTensor(Force):
 
     Attributes
     ----------
-    group : str
+    group : str or None
         Name of the group selected for magnetic force computation. If None, all the domain is selected.
         Default: "stator core"
     tensor : dict or None
@@ -36,7 +36,7 @@ class ForceTensor(Force):
         Default: None
     """
 
-    group: str = "stator core"
+    group: str | None = "stator core"
     """Name of the group selected for magnetic force computation. If None, all the domain is selected."""
     tensor: dict[str, Any] | None = None
     """Force model(s) to be used"""
