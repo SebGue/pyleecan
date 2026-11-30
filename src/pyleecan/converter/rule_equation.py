@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from sympy.solvers import solve
 
+from pyleecan._core.check import needed
 from pyleecan.converter.rule import Rule
 
 if TYPE_CHECKING:
@@ -56,7 +57,7 @@ class RuleEquation(Rule):
         )
 
         # adding value in other_dict
-        for variable in self.param:
+        for variable in needed(self.param, "param"):
             if variable["variable"] == "y":
                 list_path = variable["path"]
                 other_dict = self.set_other(
@@ -86,7 +87,7 @@ class RuleEquation(Rule):
             other_dict, machine, other_unit_dict, is_P_to_other=True
         )
 
-        for param in self.param:
+        for param in needed(self.param, "param"):
             if param["variable"] == "x":
                 self.set_P(machine, value, param["path"])
 
@@ -100,9 +101,9 @@ class RuleEquation(Rule):
             name_var = "y"
 
         # we must have the same unit for all parameters used in equation
-        equation = self.equation
+        equation = needed(self.equation, "equation")
 
-        for param in self.param:
+        for param in needed(self.param, "param"):
             if param["src"] == "other":
                 if (
                     param["src"] == "other"
@@ -113,7 +114,7 @@ class RuleEquation(Rule):
                     )
                     equation = equation.replace(param["variable"], str(other_value))
 
-        for param in self.param:
+        for param in needed(self.param, "param"):
             if param["src"] == "pyleecan":
                 if not param["variable"] == name_var:
                     P_value = self.get_P(param["path"], machine)

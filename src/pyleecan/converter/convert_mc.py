@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from typing import Any, cast
 import os
 
 import numpy as np
@@ -71,9 +72,9 @@ class ConvertMC(Convert):
         """
         # selection if conductor is in stator or rotor
         if is_stator:
-            conductor_type = self.machine.stator.winding.conductor
+            conductor_type = self.needed_machine().stator.winding.conductor
         else:
-            conductor_type = self.machine.rotor.winding.conductor
+            conductor_type = self.needed_machine().rotor.winding.conductor
 
         if isinstance(conductor_type, CondType12):
             conductor_name = "AWG_Table"
@@ -111,11 +112,11 @@ class ConvertMC(Convert):
 
         if is_stator:
             lam_name_MC = "Stator"
-            axial_vent = self.machine.stator.axial_vent
+            axial_vent = self.needed_machine().stator.axial_vent
 
         else:
             lam_name_MC = "Rotor"
-            axial_vent = self.machine.rotor.axial_vent
+            axial_vent = self.needed_machine().rotor.axial_vent
 
         # If there is any axial_vent, then do nothing
         if len(axial_vent) == 0:
@@ -143,7 +144,7 @@ class ConvertMC(Convert):
             duct_MC_name = "Rotor_Rectangular_Ducts"
         else:
             raise NotImplementedError(
-                f"Type of duct {axial_vent[0].__name__} has not equivalent or has not been implementated"
+                f"Type of duct {type(axial_vent[0]).__name__} has not equivalent or has not been implementated"
             )
 
         # writting in dict
@@ -155,7 +156,7 @@ class ConvertMC(Convert):
             self.other_dict["[Through_Vent]"][f"{lam_name_MC}_Duct_Type"] = duct_MC_name
 
         get_logger(self).info(
-            f"Conversion {axial_vent[0].__name__} into {duct_MC_name}"
+            f"Conversion {type(axial_vent[0]).__name__} into {duct_MC_name}"
         )
 
     # Inlined from Methods.Converter.ConvertMC.convert_to_other.convert_hole_to_other
@@ -174,11 +175,11 @@ class ConvertMC(Convert):
         """
 
         # conversion to motor-cad
-        hole = self.machine.rotor.hole[0]
+        hole = self.needed_machine().rotor.hole[0]
         hole_type = type(hole).__name__
 
         # Check that every set of hole have the same type
-        for current_hole in self.machine.rotor.hole:
+        for current_hole in self.needed_machine().rotor.hole:
             if isinstance(current_hole, hole.__class__):
                 get_logger(self).error(
                     "In motor-cad, we have just the possibility to set the same type of hole, so we select the first hole"
@@ -199,7 +200,7 @@ class ConvertMC(Convert):
             name_hole = "Interior_U-Shape"
 
         elif isinstance(hole, HoleM62):
-            if self.machine.rotor.hole.W0_is_rad == False:
+            if hole.W0_is_rad == False:
                 name_hole = "Embedded_Parallel"
             else:
                 name_hole = "Embedded_Radial"
@@ -273,11 +274,11 @@ class ConvertMC(Convert):
         """
 
         # conversion to Motor-CAD
-        slot = self.machine.rotor.slot
+        slot = self.needed_machine().rotor.slot
         magnet_type = type(slot).__name__
 
         # selection type of Slot
-        if isinstance(slot, SlotM11) and self.machine.rotor.slot.H0 == 0:
+        if isinstance(slot, SlotM11) and self.needed_machine().rotor.slot.H0 == 0:
             if slot.H0 == 0:
                 # magnet is on surface of rotor
                 name_slot = "Surface_Radial"
@@ -338,9 +339,9 @@ class ConvertMC(Convert):
         """
 
         if is_stator:
-            len_nocth = len(self.machine.stator.notch)
+            len_nocth = len(self.needed_machine().stator.notch)
         else:
-            len_nocth = len(self.machine.rotor.notch)
+            len_nocth = len(self.needed_machine().rotor.notch)
 
         # If there is any notch, then do nothing
         if len_nocth == 0:
@@ -352,8 +353,7 @@ class ConvertMC(Convert):
                 get_logger(self).info("A Motor-cad machine can only have one notch set")
                 get_logger(self).info("Only the first notch set will be added")
 
-            if isinstance(self.machine.rotor.notch[0].notch_shape, SlotM19):
-                self.add_rule_notch(is_stator)
+            if isinstance(self.needed_machine().rotor.notch[0].notch_shape, SlotM19):
                 get_logger(self).warning(
                     "Approximation: top of slot is flat in Pyleecan contrary to MC top is rounded"
                 )
@@ -375,7 +375,7 @@ class ConvertMC(Convert):
         ---------
         """
         # conversion to motor-cad
-        pole_type = self.machine.rotor.slot
+        pole_type = self.needed_machine().rotor.slot
 
         # selection type of pole
         if isinstance(pole_type, SlotW61):
@@ -413,7 +413,7 @@ class ConvertMC(Convert):
         ---------
         """
 
-        if isinstance(self.machine.rotor.skew, Skew):
+        if isinstance(self.needed_machine().rotor.skew, Skew):
             self.add_rule_skew()
 
     # Inlined from Methods.Converter.ConvertMC.convert_to_other.convert_slot_rotor_to_other
@@ -426,7 +426,7 @@ class ConvertMC(Convert):
             A ConvertMC object
         """
         # conversion to pyleecan
-        slot = self.machine.rotor.slot
+        slot = self.needed_machine().rotor.slot
 
         # selection type of Slot
         if isinstance(slot, SlotW11_2):
@@ -465,7 +465,7 @@ class ConvertMC(Convert):
         """
 
         # conversion to pyleecan
-        slot = self.machine.stator.slot
+        slot = self.needed_machine().stator.slot
 
         # selection type of Slot
         if isinstance(slot, SlotW11):
@@ -515,10 +515,11 @@ class ConvertMC(Convert):
         self.other_unit_dict["deg"] = 180 / np.pi
 
         # conversion electrical degree
-        pole_pair_number = self.machine.get_pole_pair_number()
+        pole_pair_number = self.needed_machine().get_pole_pair_number()
         self.other_unit_dict["ED"] = (4 / pole_pair_number) * (np.pi / 180)
 
-        self.other_unit_dict[None] = 1  # No unit => No scale
+        unit_dict: dict[Any, Any] = self.other_unit_dict
+        unit_dict[None] = 1  # No unit => No scale
         self.other_unit_dict[""] = 1  # No unit => No scale
         self.other_unit_dict["-"] = 1  # No unit => No scale
         self.other_unit_dict["[]"] = 1  # No unit => No scale
@@ -533,9 +534,9 @@ class ConvertMC(Convert):
             A ConvertMC object
         """
         if is_stator:
-            winding = self.machine.stator.winding
+            winding = self.needed_machine().stator.winding
         else:
-            winding = self.machine.rotor.winding
+            winding = self.needed_machine().rotor.winding
 
         conductor_type = self.other_dict["[Winding_Design]"]["Wire_Type"]
 
@@ -575,7 +576,7 @@ class ConvertMC(Convert):
         # selection of lamination
         if is_stator:
             lam_name = "Stator"
-            axial_vent = self.machine.stator.axial_vent
+            axial_vent = self.needed_machine().stator.axial_vent
 
             # selection type layers
             if f"{lam_name}_Duct_Type" in self.other_dict["[Through_Vent]"]:
@@ -608,7 +609,7 @@ class ConvertMC(Convert):
 
         else:
             lam_name = "Rotor"
-            axial_vent = self.machine.rotor.axial_vent
+            axial_vent = self.needed_machine().rotor.axial_vent
 
             # selection type layers
             if f"{lam_name}_Duct_Type" in self.other_dict["[Through_Vent]"]:
@@ -677,44 +678,44 @@ class ConvertMC(Convert):
 
         # Motor-CAD cannot have 2 different types of holes
         # initialisation to set the hole in rotor
-        self.machine.rotor = LamHole()
-        self.machine.rotor.is_stator = False
-        self.machine.rotor.is_internal = True
+        self.needed_machine().rotor = LamHole()
+        self.needed_machine().rotor.is_stator = False
+        self.needed_machine().rotor.is_internal = True
 
         # set the hole in obj machine, and add particularity to hole
         if hole_type == "Embedded_Parallel":
-            self.machine.rotor.hole.append(incomplete_object(HoleM62))
-            self.machine.rotor.hole[0].W0_is_rad = False
+            self.needed_machine().rotor.hole.append(incomplete_object(HoleM62))
+            self.needed_machine().rotor.hole[0].W0_is_rad = False
 
         elif hole_type == "Embedded_Radial":
-            self.machine.rotor.hole.append(incomplete_object(HoleM62))
-            self.machine.rotor.hole[0].W0_is_rad = True
+            self.needed_machine().rotor.hole.append(incomplete_object(HoleM62))
+            self.needed_machine().rotor.hole[0].W0_is_rad = True
 
         elif hole_type == "Embedded_Breadloaf":
-            self.machine.rotor.hole.append(incomplete_object(HoleM63))
-            self.machine.rotor.hole[0].top_flat = False
+            self.needed_machine().rotor.hole.append(incomplete_object(HoleM63))
+            self.needed_machine().rotor.hole[0].top_flat = False
 
         elif hole_type == "Interior_Flat_Simple":
-            self.machine.rotor.hole.append(incomplete_object(HoleM63))
-            self.machine.rotor.hole[0].top_flat = True
+            self.needed_machine().rotor.hole.append(incomplete_object(HoleM63))
+            self.needed_machine().rotor.hole[0].top_flat = True
             get_logger(self).warning(
                 f"HoleM63 : Approximation for H1, Pole Arc isn't present in Pyleecan"
             )
 
         elif hole_type == "Interior_Flat_Web":
-            self.machine.rotor.hole.append(HoleM52())
-            self.machine.rotor.hole[0].H2 = 0
+            self.needed_machine().rotor.hole.append(HoleM52())
+            self.needed_machine().rotor.hole[0].H2 = 0
 
         # possibility to have many set for the same Hole
         elif hole_type == "Interior_VSimple":
             number_hole = self.other_dict["[Dimensions]"]["VMagnet_Layers"]
             for hole_id in range(number_hole):
-                self.machine.rotor.hole.append(incomplete_object(HoleM60))
+                self.needed_machine().rotor.hole.append(incomplete_object(HoleM60))
 
         elif hole_type == "Interior_VShape":
             number_hole = self.other_dict["[Dimensions]"]["VMagnet_Layers"]
             for hole_id in range(number_hole):
-                self.machine.rotor.hole.append(HoleM57())
+                self.needed_machine().rotor.hole.append(HoleM57())
                 get_logger(self).warning(
                     "HoleM57 : Approximation check the settings for HoleM57"
                 )
@@ -722,7 +723,7 @@ class ConvertMC(Convert):
         elif hole_type == "Interior_UShape":
             number_hole = self.other_dict["[Dimensions]"]["Magnet_Layers"]
             for hole_id in range(number_hole):
-                self.machine.rotor.hole.append(incomplete_object(HoleM61))
+                self.needed_machine().rotor.hole.append(incomplete_object(HoleM61))
 
         else:
             raise NotImplementedError(
@@ -730,19 +731,19 @@ class ConvertMC(Convert):
             )
 
         # writing exception/approximation for Hole
-        if isinstance(self.machine.rotor.hole[0], HoleM60):
+        if isinstance(self.needed_machine().rotor.hole[0], HoleM60):
             get_logger(self).warning(f"HoleM60 : Approximation for W3, Magnet_Post")
 
-        if isinstance(self.machine.rotor.hole[0], HoleM63):
+        if isinstance(self.needed_machine().rotor.hole[0], HoleM63):
             get_logger(self).warning(f"HoleM63 : Approximation for W0")
 
-        if isinstance(self.machine.rotor.hole[0], HoleM57):
+        if isinstance(self.needed_machine().rotor.hole[0], HoleM57):
             get_logger(self).warning(
                 f"HoleM57 : Approximation Pole Arc has not equivalent in pyleecan "
             )
 
         get_logger(self).info(
-            f"Conversion {hole_type} into {type(self.machine.rotor.hole[0]).__name__}"
+            f"Conversion {hole_type} into {type(self.needed_machine().rotor.hole[0]).__name__}"
         )
 
     # Inlined from Methods.Converter.ConvertMC.convert_to_P.convert_machine_to_P
@@ -810,49 +811,51 @@ class ConvertMC(Convert):
         magnet_type = self.other_dict["[Design_Options]"]["BPM_Rotor"]
 
         # initialisation to set the slot in stator
-        self.machine.rotor = LamSlotMag()
+        self.needed_machine().rotor = LamSlotMag()
 
         # set the slot in obj machine, and add particularity
         if magnet_type == "Surface_Radial":
-            self.machine.rotor.slot = SlotM14()
-            self.machine.rotor.slot.H0 = 0  # slot is on surface
+            self.needed_machine().rotor.slot = SlotM14()
+            self.needed_machine().rotor.slot.H0 = 0  # slot is on surface
 
         elif magnet_type == "Surface_Parallel":
-            self.machine.rotor.slot = SlotM15()
-            self.machine.rotor.slot.H0 = 0  # slot is on surface
+            self.needed_machine().rotor.slot = SlotM15()
+            self.needed_machine().rotor.slot.H0 = 0  # slot is on surface
 
         elif magnet_type == "Surface_Breadloaf":
-            self.machine.rotor.slot = SlotM13()
-            self.machine.rotor.slot.H0 = 0  # slot is on surface
+            self.needed_machine().rotor.slot = SlotM13()
+            self.needed_machine().rotor.slot.H0 = 0  # slot is on surface
 
         elif magnet_type == "Inset_Radial":
-            self.machine.rotor.slot = SlotM11()
+            self.needed_machine().rotor.slot = SlotM11()
 
         elif magnet_type == "Inset_Parallel":
-            self.machine.rotor.slot = SlotM15()
-            self.machine.rotor.slot.H0 = 0.001  # To pass the check for inset parallel
+            self.needed_machine().rotor.slot = SlotM15()
+            self.needed_machine().rotor.slot.H0 = (
+                0.001  # To pass the check for inset parallel
+            )
             get_logger(self).warning(
                 "Approximation for slotM15 hasn't equivalent in Pyleecan"
             )
 
         elif magnet_type == "Inset_Breadloaf":
-            self.machine.rotor.slot = SlotM12()
+            self.needed_machine().rotor.slot = SlotM12()
 
         elif magnet_type == "Spoke":
-            self.machine.rotor.slot = SlotM16()
+            self.needed_machine().rotor.slot = SlotM16()
 
         else:
             raise NotImplementedError(
                 f"type of magnet {magnet_type} has not equivalent in pyleecan or has not been implementated"
             )
 
-        self.machine.rotor.is_stator = False
-        self.machine.rotor.is_internal = True
+        self.needed_machine().rotor.is_stator = False
+        self.needed_machine().rotor.is_internal = True
         other_value = self.other_dict["[Dimensions]"]["Pole_Number"]
-        self.machine.rotor.set_pole_pair_number(other_value // 2)
+        self.needed_machine().rotor.set_pole_pair_number(other_value // 2)
 
         get_logger(self).info(
-            f"Conversion {magnet_type} into {type(self.machine.rotor.slot).__name__}"
+            f"Conversion {magnet_type} into {type(self.needed_machine().rotor.slot).__name__}"
         )
 
     # Inlined from Methods.Converter.ConvertMC.convert_to_P.convert_material_to_P
@@ -929,8 +932,8 @@ class ConvertMC(Convert):
 
             if Notch_depth != 0:
                 # MC has one set of notch and just equivalent of slotM19
-                self.machine.rotor.notch.append(NotchEvenDist())
-                self.machine.rotor.notch[0].notch_shape = SlotM19()
+                self.needed_machine().rotor.notch.append(NotchEvenDist())
+                self.needed_machine().rotor.notch[0].notch_shape = SlotM19()
 
                 get_logger(self).info("Add notch for rotor")
                 get_logger(self).warning(
@@ -1052,7 +1055,7 @@ class ConvertMC(Convert):
                 other_unit_dict["[]"] = 1  # No unit => No scale
 
                 self.other_dict = other_dict
-                self.other_unit_dict = other_unit_dict
+                self.other_unit_dict = cast(dict, other_unit_dict)
 
     @staticmethod
     def isfloat(value):
@@ -1084,20 +1087,20 @@ class ConvertMC(Convert):
         pole_type = self.other_dict["[Design_Options]"]["Sync_Rotor"]
 
         # initialisation to set the pole in rotor
-        self.machine.rotor = LamSlotWind()
-        self.machine.rotor.is_stator = False
-        self.machine.rotor.is_internal = True
+        self.needed_machine().rotor = LamSlotWind()
+        self.needed_machine().rotor.is_stator = False
+        self.needed_machine().rotor.is_internal = True
 
         # set the pole in obj machine, and add particularity to pole
         if pole_type == "Sync_Salient_Pole":
-            self.machine.rotor.slot = SlotW62()
+            self.needed_machine().rotor.slot = SlotW62()
 
         elif pole_type == "Sync_Parallel_Tooth":
-            self.machine.rotor.slot = SlotW63()
+            self.needed_machine().rotor.slot = SlotW63()
 
         elif pole_type == "Sync_Parallel_Slot":
-            self.machine.rotor.slot = SlotW29()
-            self.machine.rotor.slot.H1 = 0
+            self.needed_machine().rotor.slot = SlotW29()
+            self.needed_machine().rotor.slot.H1 = 0
             get_logger(self).info(
                 "Approximation for tip angle, not possible in pyleecan"
             )
@@ -1108,7 +1111,7 @@ class ConvertMC(Convert):
             )
 
         get_logger(self).info(
-            f"Conversion {pole_type} into {type(self.machine.rotor.slot).__name__}"
+            f"Conversion {pole_type} into {type(self.needed_machine().rotor.slot).__name__}"
         )
 
         if isinstance(pole_type, SlotW63):
@@ -1133,7 +1136,7 @@ class ConvertMC(Convert):
 
         if skew_type == 2:
             # initialisation to set the skew in rotor
-            self.machine.rotor.skew = Skew()
+            self.needed_machine().rotor.skew = Skew()
 
             get_logger(self).info(f"Conversion skew ")
 
@@ -1149,27 +1152,27 @@ class ConvertMC(Convert):
         slot_type = self.other_dict["[Design_Options]"]["Top_Bar"]
 
         # initialisation to set the slot in rotor
-        self.machine.rotor = LamSquirrelCage()
-        self.machine.rotor.is_stator = False
-        self.machine.rotor.is_internal = True
+        self.needed_machine().rotor = LamSquirrelCage()
+        self.needed_machine().rotor.is_stator = False
+        self.needed_machine().rotor.is_internal = True
 
         # set the slot in obj machine, and add particularity
         if slot_type == "Parallel_Tooth":
-            self.machine.rotor.slot = incomplete_object(SlotW11_2)
-            self.machine.rotor.slot.is_cstt_tooth = True
-            self.machine.rotor.slot.H1_is_rad = True
+            self.needed_machine().rotor.slot = incomplete_object(SlotW11_2)
+            self.needed_machine().rotor.slot.is_cstt_tooth = True
+            self.needed_machine().rotor.slot.H1_is_rad = True
 
         elif slot_type == "Round":
-            self.machine.rotor.slot = SlotW26()
-            self.machine.rotor.slot.H1 = 0
-            self.machine.rotor.slot.R2 = 0
+            self.needed_machine().rotor.slot = SlotW26()
+            self.needed_machine().rotor.slot.H1 = 0
+            self.needed_machine().rotor.slot.R2 = 0
 
         elif slot_type == "Rectangular":
-            self.machine.rotor.slot = incomplete_object(SlotW23)
-            self.machine.rotor.slot.H1_is_rad = True
+            self.needed_machine().rotor.slot = incomplete_object(SlotW23)
+            self.needed_machine().rotor.slot.H1_is_rad = True
 
         elif slot_type == "Pear":
-            self.machine.rotor.slot = SlotW30()
+            self.needed_machine().rotor.slot = SlotW30()
 
         else:
             raise NotImplementedError(
@@ -1177,7 +1180,7 @@ class ConvertMC(Convert):
             )
 
         get_logger(self).info(
-            f"Conversion {slot_type} into {type(self.machine.rotor.slot).__name__}"
+            f"Conversion {slot_type} into {type(self.needed_machine().rotor.slot).__name__}"
         )
 
         # Motor-Cad has possibility to have 2 slots, nested one on top of the other
@@ -1199,56 +1202,58 @@ class ConvertMC(Convert):
         slot_type = self.other_dict["[Calc_Options]"]["Slot_Type"]
 
         # initialisation to set the slot in stator
-        self.machine.stator = LamSlotWind.from_object(self.machine.stator)
+        self.needed_machine().stator = LamSlotWind.from_object(
+            self.needed_machine().stator
+        )
 
         # set the slot in obj machine, and add particularity
         if slot_type == "Parallel_Tooth":
             if self.other_dict["[Dimensions]"]["Slot_Corner_Radius"] == 0:
-                self.machine.stator.slot = incomplete_object(SlotW23)
-                self.machine.stator.slot.is_cstt_tooth = True
-                self.machine.stator.slot.H1_is_rad = True
-                self.machine.stator.is_internal = False
+                self.needed_machine().stator.slot = incomplete_object(SlotW23)
+                self.needed_machine().stator.slot.is_cstt_tooth = True
+                self.needed_machine().stator.slot.H1_is_rad = True
+                self.needed_machine().stator.is_internal = False
 
             else:
-                self.machine.stator.slot = incomplete_object(SlotW11)
-                self.machine.stator.slot.is_cstt_tooth = True
-                self.machine.stator.slot.H1_is_rad = True
-                self.machine.stator.is_internal = False
+                self.needed_machine().stator.slot = incomplete_object(SlotW11)
+                self.needed_machine().stator.slot.is_cstt_tooth = True
+                self.needed_machine().stator.slot.H1_is_rad = True
+                self.needed_machine().stator.is_internal = False
                 get_logger(self).warning(
                     "Approximation: top of slot is flat in Pyleecan contrary to MC top is rounded"
                 )
 
         elif slot_type == "Parallel_Tooth_SqBase":
-            self.machine.stator.slot = SlotW14()
-            self.machine.stator.is_internal = False
-            self.machine.stator.slot.H1_is_rad = True
-            self.machine.stator.slot.wedge_type = 1
+            self.needed_machine().stator.slot = SlotW14()
+            self.needed_machine().stator.is_internal = False
+            self.needed_machine().stator.slot.H1_is_rad = True
+            self.needed_machine().stator.slot.wedge_type = 1
 
         elif slot_type == "Parallel_Slot":
-            self.machine.stator.slot = SlotW21()
-            self.machine.stator.slot.H1_is_rad = True
-            self.machine.stator.is_internal = False
+            self.needed_machine().stator.slot = SlotW21()
+            self.needed_machine().stator.slot.H1_is_rad = True
+            self.needed_machine().stator.is_internal = False
 
         elif slot_type == "Tapered_Slot":
             if self.other_dict["[Dimensions]"]["Slot_Corner_Radius"] == 0:
-                self.machine.stator.slot = incomplete_object(SlotW23)
-                self.machine.stator.slot.is_cstt_tooth = False
-                self.machine.stator.slot.H1_is_rad = True
-                self.machine.stator.is_internal = False
+                self.needed_machine().stator.slot = incomplete_object(SlotW23)
+                self.needed_machine().stator.slot.is_cstt_tooth = False
+                self.needed_machine().stator.slot.H1_is_rad = True
+                self.needed_machine().stator.is_internal = False
 
             else:
-                self.machine.stator.slot = incomplete_object(SlotW11)
-                self.machine.stator.slot.is_cstt_tooth = False
-                self.machine.stator.slot.H1_is_rad = True
-                self.machine.stator.is_internal = False
+                self.needed_machine().stator.slot = incomplete_object(SlotW11)
+                self.needed_machine().stator.slot.is_cstt_tooth = False
+                self.needed_machine().stator.slot.H1_is_rad = True
+                self.needed_machine().stator.is_internal = False
                 get_logger(self).warning(
                     "Approximation: top of slot is flat in Pyleecan contrary to MC top is rounded"
                 )
 
         elif slot_type == "Form_Wound":
-            self.machine.stator.slot = SlotW29()
-            self.machine.stator.is_internal = False
-            self.machine.stator.slot.wedge_type = 1
+            self.needed_machine().stator.slot = SlotW29()
+            self.needed_machine().stator.is_internal = False
+            self.needed_machine().stator.slot.wedge_type = 1
 
         elif slot_type == "Slotless":
             get_logger(self).error("Slotless has not equivalent in Pyleecan")
@@ -1259,7 +1264,7 @@ class ConvertMC(Convert):
             )
 
         get_logger(self).info(
-            f"Conversion {slot_type} into {type(self.machine.stator.slot).__name__}"
+            f"Conversion {slot_type} into {type(self.needed_machine().stator.slot).__name__}"
         )
 
         # selection type of wedge
@@ -1271,17 +1276,17 @@ class ConvertMC(Convert):
 
         # set the correct wedge
         if wedge == "Air":
-            self.machine.stator.slot.wedge_mat = None
+            self.needed_machine().stator.slot.wedge_mat = None
         elif wedge == "Wedge":
-            self.machine.stator.slot.wedge_mat = Material()
+            self.needed_machine().stator.slot.wedge_mat = Material()
         elif wedge == "Wound_Space":
-            self.machine.stator.slot.wedge_mat = None
+            self.needed_machine().stator.slot.wedge_mat = None
             get_logger(self).info(
-                f"Conversion Wound_Space for {type(self.machine.stator.slot).__name__} has no equivalent in pyleecan. No wedge defined in the converted slot"
+                f"Conversion Wound_Space for {type(self.needed_machine().stator.slot).__name__} has no equivalent in pyleecan. No wedge defined in the converted slot"
             )
 
         else:
-            self.machine.stator.slot.wedge_mat = None
+            self.needed_machine().stator.slot.wedge_mat = None
             get_logger(self).warning(
                 f"Error for conversion of wedge (unknow wedge type: {wedge}). No wedge defined in the converted slot"
             )
@@ -2254,7 +2259,7 @@ class ConvertMC(Convert):
             )
         )
 
-        if not self.machine.rotor.hole[hole_id].W0_is_rad:
+        if not self.needed_machine().rotor.hole[hole_id].W0_is_rad:
             self.rules_list.append(
                 RuleComplex(
                     fct_name="embedded_parallel_holeM62",
@@ -2319,7 +2324,7 @@ class ConvertMC(Convert):
             )
         )
 
-        if self.machine.rotor.hole[hole_id].top_flat == False:
+        if self.needed_machine().rotor.hole[hole_id].top_flat == False:
             self.rules_list.append(
                 RuleComplex(
                     fct_name="embedded_breadloaf_holeM63",
@@ -3384,7 +3389,7 @@ class ConvertMC(Convert):
             )
         )
 
-        if self.machine.rotor.slot.H0 != 0:
+        if self.needed_machine().rotor.slot.H0 != 0:
             self.rules_list.append(
                 RuleSimple(
                     other_key_list=["[Dimensions]", "Magnet_Thickness"],
@@ -3504,7 +3509,7 @@ class ConvertMC(Convert):
             )
         )
 
-        if self.machine.stator.slot.is_cstt_tooth:
+        if self.needed_machine().stator.slot.is_cstt_tooth:
             self.rules_list.append(
                 RuleSimple(
                     other_key_list=["[Dimensions]", "Tooth_Width"],
@@ -3855,7 +3860,7 @@ class ConvertMC(Convert):
             )
         )
 
-        if self.machine.stator.slot.is_cstt_tooth:
+        if self.needed_machine().stator.slot.is_cstt_tooth:
             self.rules_list.append(
                 RuleSimple(
                     other_key_list=["[Dimensions]", "Tooth_Width"],
@@ -4585,10 +4590,10 @@ class ConvertMC(Convert):
             A ConvertMC object
         """
         if self.is_P_to_other:
-            magnet_name = type(self.machine.rotor.slot).__name__
+            magnet_name = type(self.needed_machine().rotor.slot).__name__
             if (
                 magnet_name in ["SlotM11", "SlotM13", "SlotM15"]
-                and self.machine.rotor.slot.H0 == 0
+                and self.needed_machine().rotor.slot.H0 == 0
             ):
                 self.add_rule_machine_dimension_surface_magnet()
             else:

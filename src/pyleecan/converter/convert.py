@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 from pydantic import Field
 
+from pyleecan._core.check import needed
 from pyleecan import __version__
 from pyleecan._core.errors import ConvertionError
 from pyleecan._core.logger_context import get_logger
@@ -81,6 +82,140 @@ class Convert(PyleecanModel):
     """list differents rules"""
     is_P_to_other: bool = False
     """booleen to select the direction of conversion"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        def add_rule_condtype11(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_condtype12(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_holeM52(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_holeM57(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_holeM60(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_holeM61(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_holeM62(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_holeM63(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_lamination(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_machine_dimension(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_machine_type(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_material(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_material_magnetics(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_notch_slotM19(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_parallel_slot_slotW29(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_parallel_tooth_slotW63(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_rotor_bar(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_rotor_slotW11_2(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_rotor_slotW23(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_rotor_slotW26(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_rotor_slotW30(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_salient_pole_slotW62(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_skew(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_slotM11(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_slotM12(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_slotM13(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_slotM14(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_slotM15(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_slotM16(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_slotW11(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_slotW14(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_slotW21(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_slotW23(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_slotW29(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_ventilationCirc(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_ventilationPolar(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_ventilationTrap(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def add_rule_winding(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_conductor_to_P(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_conductor_to_other(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_duct_to_P(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_duct_to_other(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_hole_to_P(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_hole_to_other(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_machine_to_P(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_machine_to_other(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_magnet_to_P(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_magnet_to_other(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_material_to_P(self, *args: Any, **kwargs: Any) -> str: ...
+
+        def convert_material_to_other(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_notch_to_P(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_notch_to_other(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_other_to_dict(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_pole_to_P(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_pole_to_other(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_skew_to_P(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_skew_to_other(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_slot_rotor_to_P(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_slot_rotor_to_other(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_slot_to_P(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def convert_slot_to_other(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def init_other_unit(self, *args: Any, **kwargs: Any) -> Any: ...
+
+        def select_SIPMSM_machine_dimension(self, *args: Any, **kwargs: Any) -> Any: ...
+
+    def needed_machine(self) -> Machine:
+        """Machine to convert, which must be set"""
+        return needed(self.machine, "machine")
 
     # Inlined from Methods.Converter.Convert.convert_to_other
     def convert_to_other(self, machine: Machine) -> dict:
@@ -180,11 +315,11 @@ class Convert(PyleecanModel):
         #   file_path = \path\to\your\mot\file\SCIM.mot
         #   => self.machine.name = SCIM
         file_name_extension = os.path.basename(file_path)
-        self.machine.name = os.path.splitext(file_name_extension)[0]
+        self.needed_machine().name = os.path.splitext(file_name_extension)[0]
 
         get_logger(self).info("End of conversion, obj machine is create\n\n\n")
 
-        return self.machine
+        return self.needed_machine()
 
     # Inlined from Methods.Converter.Convert.machine_type.select_IPMSM_rules
     def select_IPMSM_rules(self) -> None:
@@ -364,9 +499,9 @@ class Convert(PyleecanModel):
             self.convert_conductor_to_P(is_stator)
 
         if is_stator:
-            conductor = self.machine.stator.winding.conductor
+            conductor = self.needed_machine().stator.winding.conductor
         else:
-            conductor = self.machine.rotor.winding.conductor
+            conductor = self.needed_machine().rotor.winding.conductor
 
         # add the correct rule depending on the rotor
         if isinstance(conductor, CondType12):
@@ -414,9 +549,9 @@ class Convert(PyleecanModel):
             self.convert_duct_to_P(is_stator)
 
         if is_stator:
-            axial_vent = self.machine.stator.axial_vent
+            axial_vent = self.needed_machine().stator.axial_vent
         else:
-            axial_vent = self.machine.rotor.axial_vent
+            axial_vent = self.needed_machine().rotor.axial_vent
 
         # add rules based on the number of duct in the machine
         duct_id = 0
@@ -475,13 +610,13 @@ class Convert(PyleecanModel):
 
         # The counter solve the case where self.machine.rotor.hole = [HoleM62, HoleM57, HoleM62]
         hole_id = 0
-        for hole in self.machine.rotor.hole:
+        for hole in self.needed_machine().rotor.hole:
             # Ensure that all the added rules are for the same slot type
-            if not isinstance(hole, self.machine.rotor.hole[0].__class__):
+            if not isinstance(hole, self.needed_machine().rotor.hole[0].__class__):
                 continue
 
             number_magnet = dict_nb_magnet[
-                self.machine.rotor.hole[0].__class__.__name__
+                self.needed_machine().rotor.hole[0].__class__.__name__
             ]
 
             # add the correct rule depending on the hole
@@ -569,22 +704,22 @@ class Convert(PyleecanModel):
 
         # add the correct rule depending on the hole
 
-        if isinstance(self.machine.rotor.slot, SlotM11):
+        if isinstance(self.needed_machine().rotor.slot, SlotM11):
             self.add_rule_slotM11()
 
-        elif isinstance(self.machine.rotor.slot, SlotM12):
+        elif isinstance(self.needed_machine().rotor.slot, SlotM12):
             self.add_rule_slotM12()
 
-        elif isinstance(self.machine.rotor.slot, SlotM13):
+        elif isinstance(self.needed_machine().rotor.slot, SlotM13):
             self.add_rule_slotM13()
 
-        elif isinstance(self.machine.rotor.slot, SlotM14):
+        elif isinstance(self.needed_machine().rotor.slot, SlotM14):
             self.add_rule_slotM14()
 
-        elif isinstance(self.machine.rotor.slot, SlotM15):
+        elif isinstance(self.needed_machine().rotor.slot, SlotM15):
             self.add_rule_slotM15()
 
-        elif isinstance(self.machine.rotor.slot, SlotM16):
+        elif isinstance(self.needed_machine().rotor.slot, SlotM16):
             self.add_rule_slotM16()
 
         self.select_material_rules("machine.rotor.magnet.mat_type")
@@ -636,9 +771,9 @@ class Convert(PyleecanModel):
             self.convert_notch_to_P(is_stator)
 
         if is_stator:
-            notch = self.machine.stator.notch
+            notch = self.needed_machine().stator.notch
         else:
-            notch = self.machine.rotor.notch
+            notch = self.needed_machine().rotor.notch
 
         # add rules based on the number of notch in the machine
         for nb_notch, notch in enumerate(notch):
@@ -669,7 +804,7 @@ class Convert(PyleecanModel):
         else:
             self.convert_pole_to_P()
 
-        slot = self.machine.rotor.slot
+        slot = self.needed_machine().rotor.slot
         # add the correct rule depending on the pole
         if isinstance(slot, SlotW62):
             self.add_rule_salient_pole_slotW62()
@@ -700,7 +835,7 @@ class Convert(PyleecanModel):
         else:
             self.convert_skew_to_P()
 
-        if isinstance(self.machine.rotor.skew, Skew):
+        if isinstance(self.needed_machine().rotor.skew, Skew):
             self.add_rule_skew()
 
     # Inlined from Methods.Converter.Convert.Step.select_slot_rotor_rules
@@ -728,7 +863,7 @@ class Convert(PyleecanModel):
         else:
             self.convert_slot_rotor_to_P()
 
-        slot = self.machine.rotor.slot
+        slot = self.needed_machine().rotor.slot
         # add the correct rule depending on the slot
         if isinstance(slot, SlotW11_2):
             self.add_rule_rotor_slotW11_2(is_stator)
@@ -767,7 +902,7 @@ class Convert(PyleecanModel):
         else:
             self.convert_slot_to_P()
 
-        slot = self.machine.stator.slot
+        slot = self.needed_machine().stator.slot
         # add the correct rule depending on the slot
         if isinstance(slot, SlotW11):
             self.add_rule_slotW11(is_stator)
@@ -780,7 +915,7 @@ class Convert(PyleecanModel):
         elif isinstance(slot, SlotW29):
             self.add_rule_slotW29(is_stator)
 
-        if isinstance(self.machine.stator.slot.wedge_mat, Material):
+        if isinstance(self.needed_machine().stator.slot.wedge_mat, Material):
             self.select_material_rules("machine.stator.slot.wedge_mat")
 
     # Inlined from Methods.Converter.Convert.Step.select_winding_rules
@@ -797,10 +932,10 @@ class Convert(PyleecanModel):
 
         if isinstance(self.machine, MachineWRSM) and not is_stator:
             # WRSM has particular winding
-            self.machine.rotor.winding.qs = 1
-            self.machine.rotor.winding.Nlayer = 2
-            self.machine.rotor.winding.is_change_layer = False
-            self.machine.rotor.winding.coil_pitch = 1
-            self.machine.rotor.winding.Ntcoil = 1
+            self.needed_machine().rotor.winding.qs = 1
+            self.needed_machine().rotor.winding.Nlayer = 2
+            self.needed_machine().rotor.winding.is_change_layer = False
+            self.needed_machine().rotor.winding.coil_pitch = 1
+            self.needed_machine().rotor.winding.Ntcoil = 1
         else:
             self.add_rule_winding(is_stator)

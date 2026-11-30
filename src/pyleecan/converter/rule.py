@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from pyleecan._core.pyleecan_model import PyleecanModel
 
@@ -20,6 +20,20 @@ class Rule(PyleecanModel):
 
     unit_type: str = "m"
     """unit"""
+
+    if TYPE_CHECKING:
+        # Members of the daughter classes, for the type checkers
+        # (not defined at runtime: no field, no method)
+
+        @property
+        def fct_name(self) -> Any: ...
+        @fct_name.setter
+        def fct_name(self, value: Any) -> None: ...
+
+        @property
+        def file_name(self) -> Any: ...
+        @file_name.setter
+        def file_name(self, value: Any) -> None: ...
 
     # Inlined from Methods.Converter.Rule.get_name
     def get_name(self):

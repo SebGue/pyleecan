@@ -2940,6 +2940,7 @@ do not block the other Phase 2 increments.
         (mesh solution in parallel), Elmer not run.
         The CI runs on Linux, without `win32com`: checked with the Linux packages of `uv.lock`
         (`uv pip install --python-platform x86_64-manylinux_2_34 --target`, `ty --extra-search-path`).
+  - [x] (2026-11-30) `converter` (245). `winding_layer.P_to_other` is not written (as in v1).
   - [x] (2026-11-30) `electrical` (256): the EEC and look-up table validation tests are still to run.
   - [x] (2026-11-30) `loss` (161), `output` (179). Regressions of the migration found by `ty` (worked in
         v1): `XOutput.plot_multi`, `plot_generation` (one `self` too many), key of `NotchEvenDist`

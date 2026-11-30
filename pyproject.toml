@@ -146,6 +146,7 @@ python-platform = "linux"  # Same result on every computer
 # Packages without any error (checked by the CI), the others to add one by one
 include = [
     "src/pyleecan/_core",
+    "src/pyleecan/converter",
     "src/pyleecan/electrical",
     "src/pyleecan/elmer",
     "src/pyleecan/force",

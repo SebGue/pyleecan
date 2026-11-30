@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from pyleecan._core.check import needed
 from pyleecan.converter.rule import Rule
 
 if TYPE_CHECKING:
@@ -54,7 +55,7 @@ class RuleSimple(Rule):
             dict with unit to make conversion (key: unit family, value: factor)
         """
 
-        P_value = self.get_P(self.P_obj_path, machine)
+        P_value = self.get_P(needed(self.P_obj_path, "P_obj_path"), machine)
 
         # possibility to have str in other_value, if other_value is a str we have an equivalent, and we can't multiply a str.
         # The "if" here handles this issue
@@ -63,7 +64,10 @@ class RuleSimple(Rule):
 
         # set value in other_dict
         other_dict = self.set_other(
-            other_dict, P_value, other_unit_dict, self.other_key_list
+            other_dict,
+            P_value,
+            other_unit_dict,
+            needed(self.other_key_list, "other_key_list"),
         )
 
         return other_dict
@@ -86,13 +90,17 @@ class RuleSimple(Rule):
 
         # select correct value
         # The value is return in pyleecan unit (SI)
-        other_value = self.get_other(other_dict, self.other_key_list, other_unit_dict)
+        other_value = self.get_other(
+            other_dict, needed(self.other_key_list, "other_key_list"), other_unit_dict
+        )
 
         # possibility to have str in other_value, if other_value is a str we have an equivalent, and we can't multiply a str.
         # The "if" here handles this issue
         if self.scaling_to_P != 1:
             other_value = other_value * self.scaling_to_P
 
-        machine = self.set_P(machine, other_value, self.P_obj_path)
+        machine = self.set_P(
+            machine, other_value, needed(self.P_obj_path, "P_obj_path")
+        )
 
         return machine

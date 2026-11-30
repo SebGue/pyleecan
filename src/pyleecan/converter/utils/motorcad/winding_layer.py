@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pyleecan._core.check import needed
+
 if TYPE_CHECKING:
     from pyleecan.converter.rule_complex import RuleComplex
     from pyleecan.machine.machine import Machine
@@ -31,13 +33,14 @@ def other_to_P(
     machine : Machine
         A pyleecan machine
     """
+    unit_dict = needed(other_unit_dict, "other_unit_dict")
     rule.unit_type = ""
     other_path_list = ["[Winding_Design]", "Winding_Type"]
-    Nlayer = rule.get_other(other_dict, other_path_list, other_unit_dict)
+    Nlayer = rule.get_other(other_dict, other_path_list, unit_dict)
 
     rule.unit_type = ""
     other_path_list = ["[Magnetics]", "MagPathType"]
-    type = rule.get_other(other_dict, other_path_list, other_unit_dict)
+    type = rule.get_other(other_dict, other_path_list, unit_dict)
 
     if Nlayer == "Overlapping":
         machine.stator.winding.Nlayer = 2
@@ -76,4 +79,4 @@ def P_to_other(
         A dict with the conversion obj machine
     """
 
-    pass
+    return other_dict  # Not written: the number of layers is not converted
