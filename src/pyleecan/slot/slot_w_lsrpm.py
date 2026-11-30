@@ -1,22 +1,22 @@
-from ....Methods.Slot.SlotWLSRPM import SLSRPMOutterError
+    from ....Methods.Slot.SlotWLSRPM import SLSRPMOutterError
 
 
-def check(self):
-    """Check that the SlotW16 object is correct
+    def check(self):
+        """Check that the SlotW16 object is correct
 
-    Parameters
-    ----------
-    self : SlotWLSRPM
-        A SlotWLSRPM object
+        Parameters
+        ----------
+        self : SlotWLSRPM
+            A SlotWLSRPM object
 
-    Returns
-    -------
-    None
+        Returns
+        -------
+        None
 
-    Raises
-    -------
+        Raises
+        -------
 
-    """
+        """
 
-    if self.is_outwards():
-        raise SLSRPMOutterError("Slot Type LSRPM can’t be used on outer lamination")
+        if self.is_outwards():
+            raise SLSRPMOutterError("Slot Type LSRPM can’t be used on outer lamination")

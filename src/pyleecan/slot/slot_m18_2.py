@@ -1,20 +1,20 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
-from numpy import pi
+    from numpy import pi
 
-from ....Methods.Slot.Slot import SlotCheckError
+    from ....Methods.Slot.Slot import SlotCheckError
 
 
-def check(self):
-    """Check that the SlotM18_2 object is correct
+    def check(self):
+        """Check that the SlotM18_2 object is correct
 
-    Parameters
-    ----------
-    self : SlotM18_2
-        A SlotM18_2 object
+        Parameters
+        ----------
+        self : SlotM18_2
+            A SlotM18_2 object
 
-    Returns
-    -------
-    None
-    """
-    pass
+        Returns
+        -------
+        None
+        """
+        pass
