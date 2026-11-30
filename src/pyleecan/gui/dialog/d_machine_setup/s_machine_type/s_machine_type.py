@@ -1,3 +1,5 @@
+from typing import Any
+
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QMessageBox, QWidget
@@ -186,10 +188,11 @@ class SMachineType(Ui_SMachineType, QWidget):
             self.si_p.setValue(p)
             self.set_p()
         # Update the GUI with the new machine
-        self.parent().machine = self.machine
-        self.parent().update_nav(next_step=0)
-        if self.parent() is not None:
-            self.parent().main_layout.removeWidget(self)
+        parent: Any = self.parent()  # DMachineSetup
+        parent.machine = self.machine
+        parent.update_nav(next_step=0)
+        if self.parent() is not None:  # Not replaced by update_nav
+            parent.main_layout.removeWidget(self)
 
     @staticmethod
     def check(machine):

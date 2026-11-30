@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from logging import getLogger
 
 from numpy import pi
@@ -18,6 +22,10 @@ from pyleecan.loggers import GUI_LOG_NAME
 
 class WNotch(Ui_WNotch, QWidget):
     """Widget to Setup a single notch in a list"""
+
+    if TYPE_CHECKING:
+        # Page of the notch (of wid_list), for the type checkers
+        w_notch: Any
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
@@ -44,7 +52,7 @@ class WNotch(Ui_WNotch, QWidget):
         self.is_stator = False
         # Lamination to edit
         self.obj = parent.obj
-        self.lam_notch = LamSlot(
+        self.lam_notch: Any = LamSlot(
             is_stator=self.obj.is_stator,
             is_internal=self.obj.is_internal,
             Rint=self.obj.Rint,
@@ -53,7 +61,6 @@ class WNotch(Ui_WNotch, QWidget):
         self.material_dict = material_dict
         self.lam_notch.slot = self.obj.notch[index].notch_shape
         self.index = index
-        self.parent = parent
         self.is_test = False  # To skip show fig in tests
 
         # Adding tooltip + setting the min and max value for si_Zn
@@ -86,7 +93,7 @@ class WNotch(Ui_WNotch, QWidget):
         self.name_list = [wid.notch_name for wid in self.wid_list]
 
         # Avoid erase all the parameters when navigating though the notchs
-        self.previous_notch = dict()
+        self.previous_notch: dict[Any, Any] = dict()
         for notch_type in self.type_list:
             self.previous_notch[notch_type] = None
 

@@ -72,7 +72,6 @@ build-backend = "uv_build"
 # Sources of compiled files (kept in the source distribution), files of the users
 source-exclude = ["src/pyleecan/Results/**", "__pycache__", "*.log", ".ruff_cache"]
 wheel-exclude = [
-    "src/pyleecan/gui/resources/images/**",
     "*.ui",
     "*.qrc",
 ]
@@ -143,42 +142,12 @@ python-version = "3.11"
 python-platform = "linux"  # Same result on every computer
 
 [tool.ty.src]
-# Packages without any error (checked by the CI), the others to add one by one
-include = [
-    "src/pyleecan/_core",
-    "src/pyleecan/converter",
-    "src/pyleecan/electrical",
-    "src/pyleecan/elmer",
-    "src/pyleecan/force",
-    "src/pyleecan/geometry",
-    "src/pyleecan/gui/dialog/d_machine_setup/d_bore",
-    "src/pyleecan/gui/dialog/d_machine_setup/dav_duct",
-    "src/pyleecan/gui/dialog/d_machine_setup/s_bar",
-    "src/pyleecan/gui/dialog/d_machine_setup/s_wind_cond",
-    "src/pyleecan/gui/dialog/d_machine_setup/sm_hole_mag",
-    "src/pyleecan/gui/dialog/d_machine_setup/sm_slot",
-    "src/pyleecan/gui/dialog/d_machine_setup/sw_slot",
-    "src/pyleecan/gui/dialog/d_mat_lib",
-    "src/pyleecan/gui/dxf",
-    "src/pyleecan/gui/tools",
-    "src/pyleecan/import_data",
-    "src/pyleecan/interfaces",
-    "src/pyleecan/loss",
-    "src/pyleecan/machine",
-    "src/pyleecan/magnetics",
-    "src/pyleecan/material",
-    "src/pyleecan/mesh",
-    "src/pyleecan/optimization",
-    "src/pyleecan/output",
-    "src/pyleecan/post",
-    "src/pyleecan/scidatatool",
-    "src/pyleecan/simulation",
-    "src/pyleecan/slot",
-    "src/pyleecan/structural",
-    "src/pyleecan/run_gui.py",
-    "src/pyleecan/utils",
+# Checked by the CI, without any error
+include = ["src/pyleecan"]
+exclude = [
+    "src/pyleecan/_vendor",
+    "src/pyleecan/gui/**/ui_*.py",  # Compiled from the .ui files (tools/gui/compile_ui.py)
 ]
-exclude = ["src/pyleecan/gui/**/ui_*.py"]  # Compiled from the .ui files (tools/gui/compile_ui.py)
 
 [tool.ruff]
 exclude = ["src/pyleecan/Results", "tests/Results", "*.ipynb"]

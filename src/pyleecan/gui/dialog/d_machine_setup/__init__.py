@@ -1,3 +1,5 @@
+from typing import Any
+
 from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot import LamSlot
@@ -146,7 +148,7 @@ machine11.stator.is_stator = True
 machine11.rotor.is_stator = False
 
 # dictionary with all the information to set a SCIM
-SCIM_dict = {
+SCIM_dict: dict[str, Any] = {
     "machine_type": MachineSCIM,
     "init_machine": machine1,
     "start_step": S_step,
@@ -157,7 +159,7 @@ SCIM_dict = {
     "txt": "SCIM (Squirrel Cage Induction Machine)",
 }
 # dictionary with all the information to set a DFIM
-DFIM_dict = {
+DFIM_dict: dict[str, Any] = {
     "machine_type": MachineDFIM,
     "init_machine": machine4,
     "start_step": S_step,
@@ -168,7 +170,7 @@ DFIM_dict = {
     "txt": "DFIM (Doubly Fed Induction Machine)",
 }
 # dictionary with all the information to set a SynRM
-SynRM_dict = {
+SynRM_dict: dict[str, Any] = {
     "machine_type": MachineSyRM,
     "init_machine": machine5,
     "start_step": S_step,
@@ -179,7 +181,7 @@ SynRM_dict = {
     "txt": "SynRM (Synchronous Reluctance Machine)",
 }
 # dictionary with all the information to set a SIPMSM
-SIPMSM_dict = {
+SIPMSM_dict: dict[str, Any] = {
     "machine_type": MachineSIPMSM,
     "init_machine": machine7,
     "start_step": S_step,
@@ -190,7 +192,7 @@ SIPMSM_dict = {
     "txt": "SPMSM (Surface Permanent Magnet Synchronous Machine)",
 }
 # dictionary with all the information to set a IPMSM
-IPMSM_dict = {
+IPMSM_dict: dict[str, Any] = {
     "machine_type": MachineIPMSM,
     "init_machine": machine8,
     "start_step": S_step,
@@ -201,7 +203,7 @@ IPMSM_dict = {
     "txt": "IPMSM (Interior Permanent Magnet Synchronous Machine)",
 }
 # dictionary with all the information to set a WRSM
-WRSM_dict = {
+WRSM_dict: dict[str, Any] = {
     "machine_type": MachineWRSM,
     "init_machine": machine9,
     "start_step": S_step,
@@ -212,7 +214,7 @@ WRSM_dict = {
     "txt": "WRSM (Wound Rotor Synchronous Machine)",
 }
 # dictionary with all the information to set a SCIM
-SRM_dict = {
+SRM_dict: dict[str, Any] = {
     "machine_type": MachineSRM,
     "init_machine": machine10,
     "start_step": S_step,
@@ -223,7 +225,7 @@ SRM_dict = {
     "txt": "SRM (Switched Reluctance Machine)",
 }
 # dictionary with all the information to set a LSPM
-LSPM_dict = {
+LSPM_dict: dict[str, Any] = {
     "machine_type": MachineLSPM,
     "init_machine": machine11,
     "start_step": S_step,
@@ -235,7 +237,7 @@ LSPM_dict = {
 }
 
 # List of machine types available in the GUI
-mach_list = [
+mach_list: list[dict[str, Any]] = [
     SCIM_dict,
     DFIM_dict,
     SynRM_dict,
@@ -246,4 +248,4 @@ mach_list = [
     LSPM_dict,
 ]
 # To find the correct index according to the machine
-mach_index = [mach_dict["machine_type"] for mach_dict in mach_list]
+mach_index: list[Any] = [mach_dict["machine_type"] for mach_dict in mach_list]

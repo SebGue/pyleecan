@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
@@ -26,6 +30,10 @@ WIDGET_LIST = [PWSlot60, PWSlot61, PWSlot62, PWSlot63, PWSlot29]
 
 class SWPole(Ui_SWPole, QWidget):
     """Step to set the lamination pole (for WRSM)"""
+
+    if TYPE_CHECKING:
+        # Page of the pole (of WIDGET_LIST), for the type checkers
+        w_slot: Any
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()

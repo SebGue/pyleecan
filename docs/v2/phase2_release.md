@@ -127,13 +127,13 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 
 ### Step 6: carried over from Phase 1
 
-- [ ] Type hints left by Steps 14 and 15: `ty` at 287 diagnostics on
+- [x] Type hints left by Steps 14 and 15: `ty` at 287 diagnostics on
       `Methods_new` and 126 on `Functions_new` (2026-11-28, vendored code
       included); review lists in the backlog; package by package (`_core`,
       `geometry`, `slot`, `machine`, the rest), each one checked by the CI at zero.
       [x] `_core`, `geometry`, `slot`, `machine`, `simulation`, `mesh`, `loss`, `output`, `electrical`, `converter`, `scidatatool` and the small
-      packages (2026-11-30).
-- [ ] Type hints of the GUI: widgets, dialogs and their slots, checked with
+      packages (2026-11-30); all of `src/pyleecan`, but `_vendor` and the `ui_*` modules.
+- [x] (2026-11-30) Type hints of the GUI: widgets, dialogs and their slots, checked with
       `ty`; the generated Qt Designer modules (`Ui_*`) excluded or typed by
       their generator.
 - [x] GUI input validation on the target model (Step 17): decided (2026-11-30): a page

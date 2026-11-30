@@ -2967,8 +2967,10 @@ do not block the other Phase 2 increments.
   - [x] (2026-11-30) GUI, fourth part: conductors, bars, ventilations, bores (`s_wind_cond`, `s_bar`,
         `dav_duct`, `d_bore`: 124). To see: the page of the bores does not know `BoreLSRPM` and `BoreUD`
         (`ValueError` when it opens, as in v1).
-  - [ ] The rest (the GUI: `gui/dialog/d_machine_setup`).
-- [ ] Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
+  - [x] (2026-11-30) GUI, last part (105): machine setup, notches, poles, lamination, preview,
+        simulation, skew. `ty` checks all of `src/pyleecan` without error, but `_vendor` and the `ui_*`
+        modules. To see: a simulation which fails in the GUI is only logged (no popup, as in v1).
+- [x] (2026-11-30) Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.
 - [ ] Validation skipping, if the kept backend is too slow (noted

@@ -1,3 +1,5 @@
+from typing import Any
+
 from pyleecan._core.logger_context import get_logger
 from datetime import datetime
 from logging import getLogger
@@ -108,7 +110,7 @@ class SSimu(Ui_SSimu, QWidget):
         self.unit_T_mag.setHidden(hide_mag)
 
         # Init default simulation to edit
-        self.simu = Simu1(name="FEMM_" + self.machine.name, machine=self.machine)
+        self.simu: Any = Simu1(name="FEMM_" + self.machine.name, machine=self.machine)
         p = self.machine.get_pole_pair_number()
         Zs = self.machine.stator.slot.Zs
         self.simu.input = InputCurrent(Na_tot=2 * 2 * 3 * 5 * 7 * p, Nt_tot=10 * Zs)
@@ -154,14 +156,15 @@ class SSimu(Ui_SSimu, QWidget):
 
         # Setup path result selection
         self.w_path_result.obj = None
-        self.w_path_result.param_name = None
+        self.w_path_result.param_name = ""
         self.w_path_result.verbose_name = "Results folder"
-        self.w_path_result.extension = None
+        self.w_path_result.extension = ""
         self.w_path_result.is_file = False
         self.w_path_result.update_widget()
         if self.test_config_dict is not None:
-            if "MAIN" in test_config_dict and "RESULT_DIR" in test_config_dict["MAIN"]:
-                self.w_path_result.set_path_txt(test_config_dict["MAIN"]["RESULT_DIR"])
+            main = self.test_config_dict.get("MAIN", {})
+            if "RESULT_DIR" in main:
+                self.w_path_result.set_path_txt(main["RESULT_DIR"])
         elif "MAIN" in config_dict and "RESULT_DIR" in config_dict["MAIN"]:
             self.w_path_result.set_path_txt(config_dict["MAIN"]["RESULT_DIR"])
 
@@ -280,7 +283,7 @@ class SSimu(Ui_SSimu, QWidget):
             return
         # Run simulation
         try:
-            out = self.simu.run()
+            out: Any = self.simu.run()
         except Exception as e:
             self.test_err_msg = "Error while running simulation:\n" + str(e)
             log_error(
@@ -290,6 +293,7 @@ class SSimu(Ui_SSimu, QWidget):
                 is_popup=False,
                 is_warning=False,
             )
+            return  # No result
         # Store output for test
         self.last_out = out
         # Save results

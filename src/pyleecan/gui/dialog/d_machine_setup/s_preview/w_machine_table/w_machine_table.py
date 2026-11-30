@@ -1,8 +1,11 @@
+from typing import Any
+
 from logging import getLogger
 from os.path import join
 
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QTableWidgetItem, QWidget
 
+from pyleecan._core.check import needed
 from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
@@ -44,7 +47,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
         QWidget.__init__(self, parent)
         self.setupUi(self)
 
-        self.machine = None
+        self.machine: Any = None  # Set by update_tab
         self.fig_mmf = None  # To store the fig for tests
         self.is_test = False  # True to hide the plots in tests
 
@@ -155,7 +158,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             output.simu.input.gen_input(simu=output.simu, output=output)
 
             # Get current values for given OP
-            Is = output.elec.get_Is(output=output).values
+            Is = needed(output.elec.get_Is(output=output).values, "Is")
 
             # Divide phase current by the number of parallel circuit per phase of winding
             stator = self.machine.stator
@@ -166,7 +169,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             Is /= Npcp
 
             # Get rotor angular position in degress
-            angle_rotor = output.elec.axes_dict["time"].get_values(
+            angle_rotor = needed(output.elec.axes_dict, "axes_dict")["time"].get_values(
                 normalization="angle_rotor"
             )
             # Draw the machine
@@ -223,7 +226,6 @@ class WMachineTable(Ui_WMachineTable, QWidget):
                 boundary_prop=MagElmer._get_BP_dict(),
                 is_lam_only_S=False,
                 is_lam_only_R=False,
-                user_mesh_dict=None,
                 is_sliding_band=True,
                 is_airbox=True,
                 path_save=save_file_path,

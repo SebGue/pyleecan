@@ -1,11 +1,26 @@
 """Base of the pages to set a pole, on a draft."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage
 
 
 class PolePage(SlotPage):
     """Page to set the slot of a salient pole (outputs in the .ui file)"""
+
+    if TYPE_CHECKING:
+        # Widgets of the .ui files, for the type checkers
+        g_output: Any
+        out_tooth_width: Any
+        out_Wlam: Any
+        out_wind_surface: Any
+        out_tot_surface: Any
+        out_op_angle: Any
+        out_slot_height: Any
+        out_yoke_height: Any
 
     def get_out_widget(self):
         return self.g_output

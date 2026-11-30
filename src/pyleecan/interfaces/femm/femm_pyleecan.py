@@ -1130,7 +1130,7 @@ class femm_pyleecan:
         kgeo_fineness: float = 1,
         kmesh_fineness: float = 1,
         user_FEMM_dict: dict = {},
-        path_save: str = "FEMM_model.fem",
+        path_save: str | None = "FEMM_model.fem",
         is_sliding_band: bool = True,
         transform_list: list = [],
         rotor_dxf: DXFImport | None = None,

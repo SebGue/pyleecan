@@ -1,8 +1,11 @@
+from typing import cast
+
 from logging import getLogger
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
+from pyleecan._core.check import needed
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan._core.errors import NotchError
 from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
@@ -81,6 +84,10 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         """Send a saveNeeded signal to the DMachineSetup"""
         self.saveNeeded.emit()
 
+    def get_tab(self, index) -> WNotch:
+        """Tab of a notch"""
+        return cast(WNotch, self.tab_notch.widget(index))
+
     def new_notch(self):
         """Notch to fill"""
         shape = empty_slot(PMSlot10, Zs=self.obj.get_Zs())
@@ -103,7 +110,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
             notch = self.obj.notch[-1]
             notch_index = len(self.obj.notch) - 1
         else:
-            notch_index = idx_notch
+            notch_index = needed(idx_notch, "idx_notch")
         tab = WNotch(self, index=notch_index, material_dict=self.material_dict)
         tab.saveNeeded.connect(self.emit_save)
         self.tab_notch.addTab(tab, "Notch Set " + str(notch_index + 1))
@@ -118,7 +125,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         """
         # The tabs are built again
         for ii in range(self.tab_notch.count()):
-            self.tab_notch.widget(ii).apply_draft()
+            self.get_tab(ii).apply_draft()
         if len(self.obj.notch) > 1:
             self.tab_notch.removeTab(index)
             self.obj.notch.pop(index)
@@ -172,7 +179,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         # Check that everything is set
         for ii in range(len(self.obj.notch)):
             try:
-                wid = self.tab_notch.widget(ii)
+                wid = self.get_tab(ii)
                 self.err_msg = wid.check()
                 if self.err_msg is not None:
                     return "Notch " + str(ii + 1) + ": " + self.err_msg

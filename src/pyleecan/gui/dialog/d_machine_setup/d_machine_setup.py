@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from logging import getLogger
 from os import listdir
 from os.path import basename, dirname, isdir, join
@@ -25,6 +29,10 @@ ENABLE_ITEM = Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled
 class DMachineSetup(Ui_DMachineSetup, QWidget):
     """Main windows of the Machine Setup Tools"""
 
+    if TYPE_CHECKING:
+        # Page of the current step, for the type checkers
+        w_step: Any
+
     # Signal to update the simulation
     machineChanged = Signal()
     rejected = Signal()
@@ -51,12 +59,12 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         self.setupUi(self)
 
         self.is_save_needed = False
-        self.material_dict = material_dict
+        self.material_dict: Any = material_dict
         self.last_index = 0  # Index of the last step available
         self.step_index = 0  # Index of the current step
 
         # Saving arguments
-        self.machine = machine
+        self.machine: Any = machine  # Possibly not finished
         if machine_path == "":
             self.machine_path = config_dict["MAIN"]["MACHINE_DIR"].replace("\\", "/")
         else:
@@ -335,14 +343,12 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
     def get_machine_index(self):
         """Get the index corresponding to the current machine in the mach_list"""
         # Get the correct machine dictionary
-        index = mach_index.index(type(self.machine))
-        if index == -1:
+        if type(self.machine) not in mach_index:
             QMessageBox().critical(
                 self, self.tr("Error"), self.tr("Unknown machine type")
             )
             self.machine = mach_list[0]["init_machine"].model_copy(deep=True)
-            return self.get_machine_index()
-        return index
+        return mach_index.index(type(self.machine))
 
     def set_nav(self, index):
         """Select the current widget according to the current machine type

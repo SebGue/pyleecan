@@ -1,7 +1,10 @@
+from typing import cast
+
 from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
+from pyleecan._core.check import needed
 from pyleecan.machine.skew import TYPE_SKEW_LIST, Skew
 from pyleecan.gui.dialog.d_machine_setup.s_skew.ui_s_skew import Ui_SSkew
 from pyleecan.gui.tools.float_edit import FloatEdit
@@ -317,7 +320,7 @@ class SSkew(Ui_SSkew, QWidget):
         if self.skew_object is None:
             angle_list = [0 for ii in range(self.Nslice)]
         else:
-            angle_list = self.skew_object.angle_list
+            angle_list = needed(self.skew_object.angle_list, "angle_list")
 
         for ii in range(Nlines):
             widget = FloatEdit()
@@ -357,10 +360,7 @@ class SSkew(Ui_SSkew, QWidget):
             if Nlines > 0:
                 angle_list = list()
                 for ii in range(Nlines):
-                    wid = self.tab_angle.cellWidget(
-                        ii,
-                        0,
-                    )
+                    wid = cast(FloatEdit, self.tab_angle.cellWidget(ii, 0))
                     if wid.value() is not None:
                         angle_list.append(wid.value() * pi / 180)
                     else:

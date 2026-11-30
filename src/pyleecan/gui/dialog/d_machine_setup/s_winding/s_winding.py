@@ -506,7 +506,7 @@ class SWinding(Ui_SWinding, QWidget):
         """Import the winding matrix to csv"""
         load_path = str(
             QFileDialog.getOpenFileName(
-                self, self.tr("Load file"), None, "CSV (*.csv);;All files (*.*)"
+                self, self.tr("Load file"), "", "CSV (*.csv);;All files (*.*)"
             )[0]
         )
         if load_path != "":
