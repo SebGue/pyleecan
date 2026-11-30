@@ -4,8 +4,8 @@
     uv run python tools/gui/compile_ui.py --all          # every .ui file
     uv run python tools/gui/compile_ui.py --resources    # pyleecan_rc.py (icons, images)
 
-pyside6-uic and pyside6-rcc come with PySide6. The gen_*.py modules (limits and help
-texts of the widgets) are edited by hand.
+pyside6-uic and pyside6-rcc come with PySide6. The limits and help texts of the
+widgets come from the classes.
 """
 
 import argparse

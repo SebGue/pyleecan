@@ -4,7 +4,6 @@ import pytest
 
 from pyleecan._core.errors import CheckTypeError
 from pyleecan._core.incomplete import (
-    allow_incomplete,
     incomplete_allowed,
     is_incomplete_allowed,
     is_optional,
@@ -46,7 +45,7 @@ def test_minus_one_is_no_default():
 
 
 def test_incomplete_object():
-    """Edited by the GUI."""
+    """Fields empty in a block."""
     slot = SlotW10(W0=1e-3)
     with incomplete_allowed():
         slot.W0 = None
@@ -58,17 +57,14 @@ def test_incomplete_object():
     slot.H0 = 3e-3  # The other fields are assigned as usual
     slot.W0 = 2e-3
     assert (slot.W0, slot.H0) == (2e-3, 3e-3)
-    slot._set_None()
-    assert slot.W0 is None and slot.H0 is None
     assert not is_incomplete_allowed()
 
 
-def test_allow_incomplete():
-    allow_incomplete()
-    try:
+def test_incomplete_allowed_only_in_the_block():
+    with incomplete_allowed():
         assert SlotW10(W0=None).W0 is None
-    finally:
-        allow_incomplete(False)
+    with pytest.raises(CheckTypeError):
+        SlotW10(W0=None)
 
 
 def test_incomplete_file(tmp_path):

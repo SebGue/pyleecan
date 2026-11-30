@@ -7,6 +7,7 @@ from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from numpy import pi
 from pyleecan._core.incomplete import set_empty
+from pyleecan._core.io.load import load
 from pyleecan.material.material import Material
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import MACH_KEY, LIB_KEY
 from tests.gui import gui_option  # Set unit as [m]
@@ -277,14 +278,16 @@ class TestPWSlot10(object):
         self.type_text("W0", "")
         assert self.test_obj.slot.W0 == 0.0145
 
-    def test_unfinished(self):
+    def test_unfinished(self, tmp_path):
         """The lamination gets an unfinished slot when the user leaves the page"""
         self.type_text("W0", "")
         self.widget.apply_draft()
         assert self.test_obj.slot.W0 is None
         assert self.test_obj.slot.W1 == 0.014
         # Saved and loaded, shown with the empty field
-        slot = SlotW10.model_validate_json(self.test_obj.slot.model_dump_json())
+        path = (tmp_path / "slot.json").as_posix()
+        self.test_obj.slot.save(path)
+        slot = load(path)
         assert slot.W0 is None
         self.test_obj.slot = slot
         self.widget = PWSlot10(self.test_obj, self.material_dict)

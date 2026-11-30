@@ -2,6 +2,7 @@
 
 from pyleecan._core.errors import CheckError, CheckMaxError, CheckMinError
 from pyleecan._core.incomplete import required_fields, set_empty
+from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 def missing_fields(obj, names):
@@ -19,6 +20,17 @@ def empty_object(cls, names):
     obj = cls()
     for name in names:
         set_empty(obj, name)
+    return obj
+
+
+def empty_all(obj):
+    """Empty every field of an object and of its objects (machine or material to fill)."""
+    for name in type(obj).model_fields:
+        value = getattr(obj, name)
+        if isinstance(value, PyleecanModel):
+            empty_all(value)
+        else:
+            set_empty(obj, name)
     return obj
 
 
@@ -89,3 +101,32 @@ class Draft:
     def result(self):
         """Object to put in the machine"""
         return self.obj.model_copy()
+
+
+class DirectDraft(Draft):
+    """Draft which is the object itself: a simulation or a copy of a material, used when
+    it is valid only"""
+
+    def __init__(self, obj, needed=(), links=()):
+        """Edit the object
+
+        Parameters
+        ----------
+        obj : PyleecanModel
+            Object to edit
+        needed : iterable of str
+            Fields to fill
+        links : iterable of str
+            Fields with the same value as the one which is set (isotropic material)
+        """
+        self.obj = obj
+        self.needed = tuple(needed)
+        self.links = tuple(links)
+        self.errors = {}
+        self.labels = {}
+        self.is_edited = False
+
+    def set(self, name, value):
+        super().set(name, value)
+        for link in self.links:
+            setattr(self.obj, link, getattr(self.obj, name))

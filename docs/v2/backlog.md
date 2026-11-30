@@ -2323,8 +2323,8 @@ do not block the other Phase 2 increments.
 - [ ] GUI input validation design (Step 17).
 - [x] (2026-11-29) Generators kept: none (16 modules deleted at the switch).
   - [x] `tools/gui/compile_ui.py`: `.ui` files and resources (checked in the v2 tree);
-  - [ ] Step 6: `gen_*.py` (hand-edited from the switch, 64 modules) replaced by code
-        reading `ClassInfo` and the `gen_list.json` files.
+  - [x] (2026-11-30) Step 6: `gen_*.py` (64 modules) replaced by the fields of the classes
+        (`float_field.py`, `spin_info.py`).
 - [ ] Executables for Windows, Ubuntu and macOS: how to build them (below).
 
 ### Tasks
@@ -2747,7 +2747,7 @@ do not block the other Phase 2 increments.
         the GUI allows them (`allow_incomplete`, `_set_None`) until Step 6.
       - `ty`: 2476 diagnostics before, about 2880 after, outside the GUI (an optional field
         read without check); they go with Step 6.
-      - [ ] Step 6: GUI on a working copy, `allow_incomplete` and `_set_None` removed.
+      - [x] (2026-11-30) Step 6: GUI on a working copy, `allow_incomplete` and `_set_None` removed.
         - [x] (2026-11-30) Layer: `gui/tools/draft.py` (copy of the object, empty fields and
               refused values, no Qt, no global switch), `gui/tools/float_field.py` (widget
               and field: unit, help, limits of the class; red or orange border),
@@ -2791,7 +2791,13 @@ do not block the other Phase 2 increments.
               `empty_object`; `test_vent_bore_pages.py`. Bugs found: CHANGELOG.
         - [x] (2026-11-30) Dimensions: one draft for each of the stator, rotor, shaft and frame;
               the radii of the shaft and frame follow. A shaft needs a radius, a frame a width.
-        - [ ] Lamination, machine type, materials, simulation, DXF.
+        - [x] (2026-11-30) Lamination; machine type, slot number (limits of the class);
+              simulation and materials (`DirectDraft`: checked before the run and the save).
+        - [x] (2026-11-30) `allow_incomplete`, `_set_None` and the last `gen_*` files removed. An
+              empty field only comes from `set_empty` (drafts, machines to fill: `empty_all`) or
+              from a file; `incomplete_allowed` (context manager) for `from_object` and the tests.
+              The fixture of `tests/gui` which accepted None everywhere is removed.
+        - [ ] `gui/tools/w_import`: only `WImportExcel` is used, the rest to delete.
         - [ ] `PWSlotUD`, `PHoleMUD` (from a file, no field) still edit the object itself.
         - [ ] The GUI without `allow_incomplete`, which is still called by `DMachineSetup`.
       - [ ] Step 8: what loading an incomplete file gives (today None kept, no message).

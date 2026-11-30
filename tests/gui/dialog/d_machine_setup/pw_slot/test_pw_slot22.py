@@ -8,7 +8,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtCore import Qt
 from pyleecan.material.material import Material
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import MACH_KEY, LIB_KEY
-from tests.gui import gui_option  # Set unit as [m]
+from tests.gui import gui_option, incomplete  # Set unit as [m]
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_w22 import SlotW22
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot22.pw_slot22 import PWSlot22
@@ -150,16 +150,16 @@ class TestPWSlot22(object):
     def test_check(self):
         """Check that the check is working correctly"""
         self.test_obj = LamSlotWind(Rint=0.1, Rext=0.2)
-        self.test_obj.slot = SlotW22(H0=None, H2=0.12, W0=0.13, W2=0.15)
+        self.test_obj.slot = incomplete(SlotW22, H0=None, H2=0.12, W0=0.13, W2=0.15)
         self.widget = PWSlot22(self.test_obj)
         assert self.widget.check(self.test_obj) == "You must set H0 !"
-        self.test_obj.slot = SlotW22(H0=0.10, H2=None, W0=0.13, W2=0.15)
+        self.test_obj.slot = incomplete(SlotW22, H0=0.10, H2=None, W0=0.13, W2=0.15)
         assert self.widget.check(self.test_obj) == "You must set H2 !"
-        self.test_obj.slot = SlotW22(H0=0.10, H2=0.12, W0=None, W2=0.15)
+        self.test_obj.slot = incomplete(SlotW22, H0=0.10, H2=0.12, W0=None, W2=0.15)
         assert self.widget.check(self.test_obj) == "You must set W0 !"
-        self.test_obj.slot = SlotW22(H0=0.10, H2=0.12, W0=0.13, W2=None)
+        self.test_obj.slot = incomplete(SlotW22, H0=0.10, H2=0.12, W0=0.13, W2=None)
         assert self.widget.check(self.test_obj) == "You must set W2 !"
-        self.test_obj.slot = SlotW22(H0=0.10, H2=0.12, W0=0.13, W2=0.15, Zs=None)
+        self.test_obj.slot = incomplete(SlotW22, H0=0.10, H2=0.12, W0=0.13, W2=0.15, Zs=None)
         assert self.widget.check(self.test_obj) == "You must set Zs !"
 
     def test_set_wedge(self):

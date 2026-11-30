@@ -5,7 +5,6 @@ from os.path import join
 import mock
 import pytest
 
-from pyleecan._core.incomplete import allow_incomplete, is_incomplete_allowed
 from pyleecan._core.io.load import load, load_matlib
 from pyleecan.definitions import DATA_DIR
 from pyleecan.gui import gui_option
@@ -129,15 +128,6 @@ VALUES = {
     "M63": {"Zh": 4, "W0": 80e-3, "H0": 20e-3, "H1": 30e-3, "top_flat": False},
 }
 NAMES = ("Air", "MagnetPrius", "Steel")
-
-
-@pytest.fixture(autouse=True)
-def no_global_switch():
-    """The pages do not need the empty fields to be accepted everywhere"""
-    before = is_incomplete_allowed()
-    allow_incomplete(False)
-    yield
-    allow_incomplete(before)
 
 
 @pytest.fixture

@@ -134,13 +134,13 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 - [ ] Type hints of the GUI: widgets, dialogs and their slots, checked with
       `ty`; the generated Qt Designer modules (`Ui_*`) excluded or typed by
       their generator.
-- [ ] GUI input validation on the target model (Step 17): decided (2026-11-30): a page
+- [x] GUI input validation on the target model (Step 17): decided (2026-11-30): a page
       edits a draft, given to the machine when it is valid; errors per field; an
       unfinished machine can be saved. [x] Field layer, trial page `SlotW10` (backlog),
       accepted; missing fields shown after a first Next. [x] Slots, magnets, notches, poles,
-      holes, conductors, bars, ventilations, bores, dimensions. [ ] The rest (lamination,
-      machine type, materials); then `allow_incomplete` and `_set_None`
-      removed.
+      holes, conductors, bars, ventilations, bores, dimensions, lamination,
+      materials, simulation; `allow_incomplete`, `_set_None` and the `gen_*` files removed
+      (2026-11-30). The pages from a DXF file edit the object itself.
 - [ ] The machines built with the GUI give the same dump as with the legacy
       GUI: checked for one edited machine (Step 18), to extend before the legacy
       GUI is deleted.

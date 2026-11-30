@@ -14,7 +14,8 @@ from pyleecan.slot.slot_w11 import SlotW11
 from pyleecan.slot.slot_w11_2 import SlotW11_2
 from pyleecan._core.class_lookup import import_class
 from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.dialog.d_machine_setup.sw_slot.gen_sw_slot import Gen_SWSlot
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.ui_sw_slot import Ui_SWSlot
+from pyleecan.gui.tools.spin_info import set_spin_info
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.pw_slot10 import PWSlot10
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot11.pw_slot11 import PWSlot11
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot12.pw_slot12 import PWSlot12
@@ -61,7 +62,7 @@ INIT_INDEX = [wid.slot_type for wid in WIDGET_LIST]
 SLOT_NAME = [wid.slot_name for wid in WIDGET_LIST]
 
 
-class SWSlot(Gen_SWSlot, QWidget):
+class SWSlot(Ui_SWSlot, QWidget):
     """Step to set the slot with winding"""
 
     # Signal to DMachineSetup to know that the save popup is needed
@@ -87,6 +88,7 @@ class SWSlot(Gen_SWSlot, QWidget):
         # Build the interface according to the .ui file
         QWidget.__init__(self)
         self.setupUi(self)
+        set_spin_info(self.si_Zs, Slot, "Zs", self.in_Zs)
 
         # Saving arguments
         self.machine = machine

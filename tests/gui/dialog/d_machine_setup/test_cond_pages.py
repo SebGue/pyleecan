@@ -3,8 +3,6 @@
 import pytest
 
 from pyleecan._core.incomplete import (
-    allow_incomplete,
-    is_incomplete_allowed,
     required_fields,
 )
 from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar
@@ -20,15 +18,6 @@ from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.material.material import Material
 from pyleecan.slot.slot_w22 import SlotW22
 from tests.gui import gui_option as _  # Set unit as [m]
-
-
-@pytest.fixture(autouse=True)
-def no_global_switch():
-    """The pages do not need the empty fields to be accepted everywhere"""
-    before = is_incomplete_allowed()
-    allow_incomplete(False)
-    yield
-    allow_incomplete(before)
 
 
 @pytest.fixture

@@ -5,7 +5,7 @@ import sys
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from numpy import pi
-from tests.gui import gui_option  # Set unit as [m]
+from tests.gui import gui_option, incomplete  # Set unit as [m]
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.slot.slot_circ import SlotCirc
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import WSlotCirc
@@ -98,11 +98,11 @@ class TestSlotCirc(object):
         """Check that the check is working correctly"""
         self.test_obj = LamSlotMag(Rint=0.1, Rext=0.2)
         # H0
-        self.test_obj.slot = SlotCirc(H0=None, W0=0.10)
+        self.test_obj.slot = incomplete(SlotCirc, H0=None, W0=0.10)
         self.widget = WSlotCirc(self.test_obj)
         assert self.widget.check(self.test_obj) == "You must set H0 !"
         # W0
-        self.test_obj.slot = SlotCirc(H0=0.10, W0=None)
+        self.test_obj.slot = incomplete(SlotCirc, H0=0.10, W0=None)
         assert self.widget.check(self.test_obj) == "You must set W0 !"
 
 

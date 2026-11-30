@@ -1839,7 +1839,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_lam_shape"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SLamShape.Gen_SLamShape": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.s_lam_shape.gen_s_lam_shape"
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SLamShape.SLamShape": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape"
@@ -2184,7 +2184,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_machine_type"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMachineType.Gen_SMachineType": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.s_machine_type.gen_s_machine_type"
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SMachineType.SMachineType": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type"
@@ -2214,7 +2214,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_simu"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SSimu.Gen_SSimu": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.s_simu.gen_s_simu"
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SSimu.SSimu": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu"
@@ -2292,7 +2292,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SWSlot.Gen_SWSlot": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.gen_sw_slot"
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot10": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10"
@@ -2586,7 +2586,7 @@
 "*": "module pyleecan.gui.dialog.d_mat_lib.d_mat_setup.d_mat_setup"
 },
 "pyleecan.GUI.Dialog.DMatLib.DMatSetup.Gen_DMatSetup": {
-"*": "module pyleecan.gui.dialog.d_mat_lib.d_mat_setup.gen_d_mat_setup"
+"*": "module pyleecan.gui.dialog.d_mat_lib.d_mat_setup.d_mat_setup"
 },
 "pyleecan.GUI.Dialog.DMatLib.DMatSetup.Ui_DMatSetup": {
 "*": "module pyleecan.gui.dialog.d_mat_lib.d_mat_setup.ui_d_mat_setup"
@@ -2685,7 +2685,7 @@
 "*": "module pyleecan.gui.tools.w_import.w_import_excel"
 },
 "pyleecan.GUI.Tools.WImport.WImportExcel.Gen_WImportExcel": {
-"*": "module pyleecan.gui.tools.w_import.w_import_excel.gen_w_import_excel"
+"*": "module pyleecan.gui.tools.w_import.w_import_excel.w_import_excel"
 },
 "pyleecan.GUI.Tools.WImport.WImportExcel.Ui_WImportExcel": {
 "*": "module pyleecan.gui.tools.w_import.w_import_excel.ui_w_import_excel"

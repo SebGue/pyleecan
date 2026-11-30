@@ -5,18 +5,18 @@ can have empty fields all the same, until they are filled:
 
 - an object loaded from a file having None (files of v1, machine saved by the GUI
   before its end): the None is kept, as in v1;
-- an object edited by the GUI (``allow_incomplete``), until the GUI edits a working copy
-  (Phase 2 Step 6).
+- a draft of the GUI (``gui/tools/draft.py``), filled by the user: ``set_empty``.
 
 The fields are not checked again later: the methods of an incomplete object fail where
 they read the empty field.
 """
 
 from contextlib import contextmanager
+from contextvars import ContextVar
 from types import NoneType, UnionType
 from typing import Annotated, Any, Union, get_args, get_origin
 
-_STATE = {"allowed": False}
+_ALLOWED = ContextVar("_ALLOWED", default=False)
 
 _REQUIRED: dict[type, frozenset[str]] = {}
 """Fields of each class which are not optional, computed once"""
@@ -47,24 +47,18 @@ def required_fields(cls):
     return fields
 
 
-def allow_incomplete(allowed=True):
-    """Accept None in every field when it is assigned (GUI)."""
-    _STATE["allowed"] = allowed
-
-
 def is_incomplete_allowed():
-    return _STATE["allowed"]
+    return _ALLOWED.get()
 
 
 @contextmanager
 def incomplete_allowed():
-    """Accept None in every field assigned in the block."""
-    before = _STATE["allowed"]
-    _STATE["allowed"] = True
+    """Accept None in every field in the block (object of an incomplete one, tests)."""
+    token = _ALLOWED.set(True)
     try:
         yield
     finally:
-        _STATE["allowed"] = before
+        _ALLOWED.reset(token)
 
 
 def set_empty(obj, name):

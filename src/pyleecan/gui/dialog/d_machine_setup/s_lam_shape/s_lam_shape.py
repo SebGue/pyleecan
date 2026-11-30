@@ -1,7 +1,3 @@
-from logging import getLogger
-
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
@@ -11,17 +7,21 @@ from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
 from pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore import DBore
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.d_notch_tab import DNotchTab
-from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.gen_s_lam_shape import Gen_SLamShape
-from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.ui_s_lam_shape import Ui_SLamShape
+from pyleecan.gui.tools.draft import missing_fields, missing_message
+from pyleecan.gui.tools.draft_page import DraftPage
+from pyleecan.gui.tools.spin_info import set_help, set_spin_info
+from pyleecan._core.incomplete import set_empty
+from pyleecan.machine.lamination import Lamination
 
 
-class SLamShape(Gen_SLamShape, QWidget):
+class SLamShape(Ui_SLamShape, DraftPage):
     """Step to define the Lamination Shape and parameters"""
 
-    # Signal to DMachineSetup to know that the save popup is needed
-    saveNeeded = Signal()
     # Information for DMachineSetup nav
     step_name = "Lamination"
+    fields = ("L1", "Kf1", "Wrvd")
+    direct_fields = ("mat_type", "Nrvd")
 
     def __init__(self, machine, material_dict, is_stator=False):
         """Initialize the GUI according to machine
@@ -38,24 +38,11 @@ class SLamShape(Gen_SLamShape, QWidget):
             To adapt the GUI to set either the stator or the rotor
         """
 
-        # Build the interface according to the .ui file
-        QWidget.__init__(self)
-        self.setupUi(self)
-
-        # Set Help URL
-        # self.b_help.url = "https://pyleecan.org/winding.convention.html"
-
         # Saving arguments
         self.machine = machine
         self.material_dict = material_dict
         self.is_stator = is_stator
-
-        # Set FloatEdit unit
-        self.lf_L1.unit = "m"
-        self.lf_Wrvd.unit = "m"
         self.u = gui_option.unit
-        self.unit_L1.setText("[" + self.u.get_m_name() + "]")
-        self.unit_Wrvd.setText("[" + self.u.get_m_name() + "]")
 
         # Get the correct object to set
         if self.is_stator:
@@ -64,21 +51,28 @@ class SLamShape(Gen_SLamShape, QWidget):
                 self.obj.Kf1 = 0.95  # Defaut value
         else:  # Rotor use Stator parameters as default
             self.obj = machine.rotor
-            if self.obj.L1 is None:
+            if self.obj.L1 is None and machine.stator.L1 is not None:
                 # Default value for rotor is the stator one
-                self.obj.L1 = self.machine.stator.L1
+                self.obj.L1 = machine.stator.L1
                 if self.obj.has_magnet():
-                    self.obj.set_Lmag(self.machine.stator.L1)
-            if self.obj.Kf1 is None:
+                    self.obj.set_Lmag(machine.stator.L1)
+            if self.obj.Kf1 is None and machine.stator.Kf1 is not None:
                 # Default value for rotor is the stator one
-                self.obj.Kf1 = self.machine.stator.Kf1
-        self.lf_L1.setValue(self.obj.L1)
-        self.lf_Kf1.setValue(self.obj.Kf1)
+                self.obj.Kf1 = machine.stator.Kf1
+        self.start(self.obj)
 
+    @classmethod
+    def all_fields(cls):
+        return ("L1", "Kf1")  # Wrvd: with radial ventilations
+
+    def init_page(self):
         # Material setup
         self.w_mat.setText("Lamination Material")
         self.w_mat.def_mat = "M400-50A"
-        self.w_mat.update(self.obj, "mat_type", self.material_dict, machine=self.machine)
+        set_help(Lamination, "mat_type", self.w_mat)
+        self.w_mat.update(
+            self.obj, "mat_type", self.material_dict, machine=self.machine
+        )
 
         # Ventilation setup
         if self.obj.axial_vent is None:
@@ -87,17 +81,9 @@ class SLamShape(Gen_SLamShape, QWidget):
         if len(self.obj.axial_vent) > 0 and self.obj.axial_vent[0].Zh > 0:
             self.g_axial.setChecked(True)
 
-        if self.obj.Nrvd is None or self.obj.Nrvd == 0:
-            self.si_Nrvd.setValue(0)
-        else:
-            self.si_Nrvd.setValue(self.obj.Nrvd)
-            self.g_radial.setChecked(True)
-
-        if self.obj.Wrvd is None or self.obj.Wrvd == 0:
-            self.lf_Wrvd.setValue(0)
-        else:
-            self.lf_Wrvd.setValue(self.obj.Wrvd)
-            self.g_radial.setChecked(True)
+        set_spin_info(self.si_Nrvd, Lamination, "Nrvd", self.in_Nrvd)
+        self.si_Nrvd.setValue(self.obj.Nrvd or 0)
+        self.g_radial.setChecked(bool(self.obj.Nrvd or self.obj.Wrvd))
 
         # Notches setup
         if isinstance(self.machine, MachineWRSM) and not self.is_stator:
@@ -114,18 +100,15 @@ class SLamShape(Gen_SLamShape, QWidget):
             self.g_bore.setChecked(True)
 
         # Only for IPMSM rotor
-        if not is_stator and isinstance(self.machine, MachineIPMSM):
+        if not self.is_stator and isinstance(self.machine, MachineIPMSM):
             self.g_bore.show()
         else:
             self.g_bore.hide()
 
         # Setup Output
         self.update_graph()
-        self.update_lenght()  # Update out_length if possible
 
         # Connecting the signal
-        self.lf_L1.editingFinished.connect(self.set_L1)
-        self.lf_Kf1.editingFinished.connect(self.set_Kf1)
         self.g_radial.toggled.connect(self.enable_rad_vent)
         self.g_axial.toggled.connect(self.enable_ax_vent)
         self.b_axial_duct.clicked.connect(self.set_avd)
@@ -134,39 +117,35 @@ class SLamShape(Gen_SLamShape, QWidget):
         self.g_bore.toggled.connect(self.enable_bore)
         self.b_bore.clicked.connect(self.set_bore)
         self.si_Nrvd.valueChanged.connect(self.set_Nrvd)
-        self.lf_Wrvd.editingFinished.connect(self.set_Wrvd)
-        self.w_mat.saveNeeded.connect(self.emit_save)
+        self.w_mat.saveNeeded.connect(self.draft_changed)
 
-    def emit_save(self):
-        self.saveNeeded.emit()
+    def page_needed(self):
+        needed = self.all_fields()
+        return (*needed, "Wrvd") if self.g_radial.isChecked() else needed
 
-    def set_L1(self):
-        """Signal to update the value of L1 according to the line edit
+    def get_out_widget(self):
+        return self.g_radial
 
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
-        if self.lf_L1.value() != self.obj.L1:
-            self.obj.L1 = self.lf_L1.value()
-            if self.obj.has_magnet():
-                self.obj.set_Lmag(self.lf_L1.value())
-            self.update_lenght()
-            # Notify the machine GUI that the machine has changed
-            self.saveNeeded.emit()
+    def comp_output(self):
+        self.update_lenght()
 
-    def set_Kf1(self):
-        """Signal to update the value of Kf1 according to the line edit
+    def get_object(self):
+        return self.obj
 
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
-        self.obj.Kf1 = self.lf_Kf1.value()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
+    def set_object(self, obj):
+        """Values of the lamination set by the page"""
+        is_L1_changed = obj.L1 != self.obj.L1
+        for name in self.fields:
+            value = getattr(obj, name)
+            if value is None:
+                set_empty(self.obj, name)
+            else:
+                setattr(self.obj, name, value)
+        if is_L1_changed and obj.L1 is not None and self.obj.has_magnet():
+            self.obj.set_Lmag(obj.L1)
+
+    def check_draft(self):
+        return self.check(self.draft.obj)
 
     def enable_rad_vent(self, is_checked):
         """Clear radial vent value if g_radial is unselected
@@ -179,13 +158,11 @@ class SLamShape(Gen_SLamShape, QWidget):
             State of the g_radial checkbox
         """
         if not is_checked:
-            self.lf_Wrvd.setValue(0)
             self.si_Nrvd.setValue(0)
-            self.set_Nrvd()
-            self.set_Wrvd()
-            self.update_lenght()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
+            self.draft.errors.pop("Wrvd", None)
+            self.draft.set("Wrvd", 0)
+            self.float_fields["Wrvd"].show_value()
+        self.draft_changed()
 
     def enable_ax_vent(self, is_checked):
         """Clear axial vent value if g_axial is unselected
@@ -263,22 +240,7 @@ class SLamShape(Gen_SLamShape, QWidget):
             A SLamShape object
         """
         self.obj.Nrvd = self.si_Nrvd.value()
-        self.update_lenght()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def set_Wrvd(self):
-        """Signal to update the value of Wrvd according to the line edit
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
-        self.obj.Wrvd = self.lf_Wrvd.value()
-        self.update_lenght()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
+        self.draft_changed()
 
     def enable_notches(self):
         """Clear notches values if g_notches is unselected"""
@@ -378,12 +340,11 @@ class SLamShape(Gen_SLamShape, QWidget):
         else:
             lam_txt = self.tr("Rotor total length = ")
 
-        if self.obj.L1 is None or self.obj.Nrvd is None or self.obj.Wrvd is None:
+        lam = self.draft.obj
+        if lam.L1 is None or lam.Wrvd is None:
             self.out_length.setText(lam_txt + "?")
         else:
-            length = format(
-                self.u.get_m(self.obj.L1 + self.obj.Nrvd * self.obj.Wrvd), ".4g"
-            )
+            length = format(self.u.get_m(lam.L1 + (lam.Nrvd or 0) * lam.Wrvd), ".4g")
             self.out_length.setText(lam_txt + length + " [" + self.u.get_m_name() + "]")
 
     @staticmethod
@@ -403,38 +364,13 @@ class SLamShape(Gen_SLamShape, QWidget):
 
         # Check that everything is set
         try:
-            if lamination.L1 is None:
-                return "You must set L1 !"
-            elif lamination.Kf1 is None:
-                return "You must set Kf1 !"
+            missing = missing_fields(lamination, ("L1", "Kf1"))
+            if missing:
+                return missing_message(missing)
             elif lamination.mat_type is None:
                 return "You must set the lamination material !"
         except Exception as e:
             return str(e)
-
-    def check_gui(self):
-        """Check that the widget are set right according to the current machine
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
-        if self.g_radial.isChecked() and self.obj.Nrvd is None:
-            return self.tr("You must set Nrvd or unchecked " "radial Ventilation !")
-        if self.g_radial.isChecked() and self.obj.Wrvd is None:
-            return self.tr("You must set Wrvd or unchecked " "radial Ventilation !")
-        if self.g_axial.isChecked() and len(self.obj.axial_vent) == 0:
-            return self.tr(
-                "You must add some Axial Ventilation Ducts or "
-                "unchecked Axial Ventilation !"
-            )
-
-        if not self.g_radial.isChecked():
-            self.obj.Nrvd = 0
-            self.obj.Wrvd = 0
-        if not self.g_axial.isChecked():
-            self.obj.axial_vent = list()  # Default empty
 
     def update_graph(self):
         """Plot the lamination without the winding"""

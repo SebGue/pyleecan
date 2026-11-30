@@ -6,7 +6,7 @@ from re import match
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from pyleecan._core.incomplete import allow_incomplete
+from pyleecan.gui.tools.draft import empty_all
 from pyleecan.material.material import Material
 from pyleecan._core.io.load import LIB_KEY, MACH_KEY, PATH_KEY, load_machine_materials
 from pyleecan.gui.dialog.d_mat_lib.ui_d_mat_lib import Ui_DMatLib
@@ -41,7 +41,6 @@ class DMatLib(Ui_DMatLib, QDialog):
 
         # Build the interface according to the .ui file
         QDialog.__init__(self)
-        allow_incomplete()  # Fields not filled yet (Phase 2 Step 6)
         self.setupUi(self)
 
         # material_dict contains two list, library or machine
@@ -330,8 +329,7 @@ class DMatLib(Ui_DMatLib, QDialog):
                 new_mat.name = str(new_mat.name) + "_copy"
                 new_mat.path = new_mat.path[:-5] + "_copy.json"
         else:
-            new_mat = Material()
-            new_mat._set_None()
+            new_mat = empty_all(Material())
             new_mat.name = "New Material"
             new_mat.path = join(self.material_dict[PATH_KEY], new_mat.name + ".json")
         # Adapt name to be unique

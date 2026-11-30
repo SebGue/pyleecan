@@ -1,3 +1,4 @@
+from tests.gui import incomplete
 import sys
 from random import uniform
 
@@ -5,6 +6,7 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
+from pyleecan._core.incomplete import set_empty
 from pyleecan.machine.cond_type11 import CondType11
 from pyleecan.machine.cond_type12 import CondType12
 from pyleecan.machine.lam_slot_wind import LamSlotWind
@@ -213,8 +215,8 @@ class TestSWindCond(object):
         """Check that the check method return errors"""
         rotor = LamSlotWind(is_stator=False)
         rotor.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
-        rotor.winding = Winding(Npcp=20, Ntcoil=None)
-        rotor.winding.conductor = CondType12(
+        rotor.winding = incomplete(Winding, Npcp=20, Ntcoil=None)
+        rotor.winding.conductor = incomplete(CondType12,
             Nwppc=4, Wwire=None, Wins_wire=21e-3, Wins_cond=31e-3
         )
 
@@ -224,7 +226,7 @@ class TestSWindCond(object):
         """Check that the init is setting a conductor if None"""
         lam = LamSlotWind(is_stator=False)
         lam.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
-        lam.winding = Winding(Npcp=20, Ntcoil=21, Lewout=None)
+        lam.winding = incomplete(Winding, Npcp=20, Ntcoil=21, Lewout=None)
         lam.winding.conductor = None
         widget = PCondType12(lamination=lam, material_dict=self.material_dict)
         assert type(widget.cond) is CondType12
@@ -244,7 +246,7 @@ class TestSWindCond(object):
         assert check(lam) == "Overall diameter must be larger than strand diameter"
         cond.Wins_cond = 0.6
         assert check(lam) is None
-        lam.winding.Lewout = None
+        set_empty(lam.winding, "Lewout")
         assert check(lam) == "You must set End winding length !"
         cond.Nwppc = 2
         cond.Wins_cond = None
@@ -252,9 +254,9 @@ class TestSWindCond(object):
         cond.Wins_wire = None  # No insulation
         assert check(lam) == "You must set End winding length !"
         lam.winding.Lewout = 0.1
-        cond.Wwire = None
+        set_empty(cond, "Wwire")
         assert check(lam) == "You must set Strand diameter !"
-        cond.Nwppc = None
+        set_empty(cond, "Nwppc")
         assert check(lam) == "You must set Strands per hand, Conductor diameter !"
 
     def test_insulation_group(self):

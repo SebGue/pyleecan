@@ -5,7 +5,6 @@ from os.path import basename, dirname, isdir, join
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 
-from pyleecan._core.incomplete import allow_incomplete
 from pyleecan.converter.convert_mc import ConvertMC
 from pyleecan.machine.machine import Machine
 from pyleecan.definitions import DATA_DIR, config_dict
@@ -47,7 +46,6 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
 
         # Build the interface according to the .ui file
         QWidget.__init__(self)
-        allow_incomplete()  # Fields not filled yet (Phase 2 Step 6)
         self.setWindowFlag(Qt.WindowMinimizeButtonHint, True)
         self.setWindowFlag(Qt.WindowMaximizeButtonHint, True)
         self.setupUi(self)

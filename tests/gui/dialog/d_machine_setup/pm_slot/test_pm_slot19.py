@@ -5,7 +5,7 @@ import sys
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from numpy import pi
-from tests.gui import gui_option  # Set unit as [m]
+from tests.gui import gui_option, incomplete  # Set unit as [m]
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.slot.slot_m19 import SlotM19
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSlot19
@@ -110,13 +110,13 @@ class TestPMSlot19(object):
         """Check that the check is working correctly"""
         self.test_obj = LamSlotMag(Rint=0.1, Rext=0.2)
         # H0
-        self.test_obj.slot = SlotM19(H0=None, W0=0.10, W1=0.10)
+        self.test_obj.slot = incomplete(SlotM19, H0=None, W0=0.10, W1=0.10)
         assert self.widget.check(self.test_obj) == "You must set H0 !"
         # W0
-        self.test_obj.slot = SlotM19(H0=0.10, W0=None, W1=0.10)
+        self.test_obj.slot = incomplete(SlotM19, H0=0.10, W0=None, W1=0.10)
         assert self.widget.check(self.test_obj) == "You must set W0 !"
         # W1
-        self.test_obj.slot = SlotM19(H0=0.10, W0=0.10, W1=None)
+        self.test_obj.slot = incomplete(SlotM19, H0=0.10, W0=0.10, W1=None)
         assert self.widget.check(self.test_obj) == "You must set W1 !"
 
     def test_set_material(self):

@@ -5,7 +5,7 @@ import sys
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from numpy import pi
-from tests.gui import gui_option  # Set unit as [m]
+from tests.gui import gui_option, incomplete  # Set unit as [m]
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.slot.slot_m15 import SlotM15
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot15.pm_slot15 import PMSlot15
@@ -135,20 +135,20 @@ class TestPMSlot15(object):
         """Check that the check is working correctly"""
         self.test_obj = LamSlotMag(Rint=0.1, Rext=0.2)
         # H0
-        self.test_obj.slot = SlotM15(H0=None, H1=0.10, W0=0.10, W1=0.10, Rtopm=0.1)
+        self.test_obj.slot = incomplete(SlotM15, H0=None, H1=0.10, W0=0.10, W1=0.10, Rtopm=0.1)
         self.widget = PMSlot15(self.test_obj, self.material_dict)
         assert self.widget.check(self.test_obj) == "You must set H0 !"
         # H1
-        self.test_obj.slot = SlotM15(H0=0.10, H1=None, W0=0.10, W1=0.10, Rtopm=0.1)
+        self.test_obj.slot = incomplete(SlotM15, H0=0.10, H1=None, W0=0.10, W1=0.10, Rtopm=0.1)
         assert self.widget.check(self.test_obj) == "You must set H1 !"
         # W0
-        self.test_obj.slot = SlotM15(H0=0.10, H1=0.10, W0=None, W1=0.10, Rtopm=0.1)
+        self.test_obj.slot = incomplete(SlotM15, H0=0.10, H1=0.10, W0=None, W1=0.10, Rtopm=0.1)
         assert self.widget.check(self.test_obj) == "You must set W0 !"
         # W1
-        self.test_obj.slot = SlotM15(H0=0.10, H1=0.10, W0=0.10, W1=None, Rtopm=0.1)
+        self.test_obj.slot = incomplete(SlotM15, H0=0.10, H1=0.10, W0=0.10, W1=None, Rtopm=0.1)
         assert self.widget.check(self.test_obj) == "You must set W1 !"
         # Rtopm
-        self.test_obj.slot = SlotM15(H0=0.10, H1=0.10, W0=0.10, W1=0.1, Rtopm=None)
+        self.test_obj.slot = incomplete(SlotM15, H0=0.10, H1=0.10, W0=0.10, W1=0.1, Rtopm=None)
         assert self.widget.check(self.test_obj) == "You must set Rtopm !"
         # W1 <= W0
         self.test_obj.slot = SlotM15(H0=0.10, H1=0.10, W0=0.10, W1=0.8, Rtopm=0.1)

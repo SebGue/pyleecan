@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+from tests.gui import incomplete
 import sys
 from random import uniform
 
@@ -7,7 +8,6 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
-from pyleecan._core.incomplete import allow_incomplete, is_incomplete_allowed
 from pyleecan._core.io.load import load
 from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_slot_wind import LamSlotWind
@@ -79,7 +79,7 @@ class TestSMachineDimension(object):
             is_stator=False,
         )
         assert setup["widget"].g_shaft.isChecked() == False
-        setup["test_obj"].shaft = Shaft(Drsh=None)
+        setup["test_obj"].shaft = incomplete(Shaft, Drsh=None)
         setup["widget"] = SMachineDimension(
             machine=setup["test_obj"],
             material_dict=setup["material_dict"],
@@ -173,8 +173,6 @@ def machine():
 @pytest.fixture
 def make_page(qapp):
     """Page, without empty fields accepted everywhere"""
-    before = is_incomplete_allowed()
-    allow_incomplete(False)
     names = ("M400-50A", "Steel")
     materials = {LIB_KEY: [Material(name=name) for name in names], MACH_KEY: []}
     pages = []
@@ -184,7 +182,6 @@ def make_page(qapp):
         return pages[-1]
 
     yield make
-    allow_incomplete(before)
 
 
 def type_text(page, name, text):

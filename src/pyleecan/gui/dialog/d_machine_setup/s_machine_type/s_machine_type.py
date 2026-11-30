@@ -6,10 +6,12 @@ from pyleecan.machine.machine_srm import MachineSRM
 from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.machine.winding import Winding
 from pyleecan.definitions import PACKAGE_NAME
-from pyleecan.gui.dialog.d_machine_setup.s_machine_type.gen_s_machine_type import Gen_SMachineType
+from pyleecan.gui.dialog.d_machine_setup.s_machine_type.ui_s_machine_type import Ui_SMachineType
+from pyleecan.gui.tools.draft import empty_all
+from pyleecan.gui.tools.spin_info import set_spin_info
 
 
-class SMachineType(Gen_SMachineType, QWidget):
+class SMachineType(Ui_SMachineType, QWidget):
     """First Step to setup the Machine Type"""
 
     # Signal to DMachineSetup to know that the save popup is needed
@@ -34,6 +36,7 @@ class SMachineType(Gen_SMachineType, QWidget):
         # Build the interface according to the .ui file
         QWidget.__init__(self)
         self.setupUi(self)
+        set_spin_info(self.si_p, Winding, "p", self.in_p)
 
         # Saving arguments
         self.machine = machine
@@ -133,8 +136,7 @@ class SMachineType(Gen_SMachineType, QWidget):
         """
         value = self.si_p.value()
         if self.machine.stator.winding is None:
-            self.machine.stator.winding = Winding()
-            self.machine.stator.winding._set_None()
+            self.machine.stator.winding = empty_all(Winding())
         else:
             # If a winding is defined, clearing it as it will have to be re-generated
             self.machine.stator.winding.clean()

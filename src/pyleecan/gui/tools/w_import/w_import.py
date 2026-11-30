@@ -2,6 +2,7 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QWidget
 
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
+from pyleecan.gui.tools.draft import empty_all
 from pyleecan.gui.tools.w_import.ui_w_import import Ui_WImport
 from pyleecan.gui.tools.w_import.w_import_excel.w_import_excel import WImportExcel
 from pyleecan.gui.tools.w_import.w_import_linspace.w_import_linspace import WImportLinspace
@@ -44,8 +45,7 @@ class WImport(Ui_WImport, QWidget):
         data = getattr(self.obj, self.param_name)
         if type(data) not in type_list:
             # Initialization with first time
-            data = type_list[0]()
-            data._set_None()
+            data = empty_all(type_list[0]())
             setattr(self.obj, self.param_name, data)
             self.emit_save()
         self.c_type_import.setCurrentIndex(type_list.index(type(data)))
@@ -54,8 +54,9 @@ class WImport(Ui_WImport, QWidget):
 
     def set_type_import(self):
         """Change the type of the import object according to the combobox"""
-        data = self.widget_list[self.c_type_import.currentIndex()].import_type()
-        data._set_None()
+        data = empty_all(
+            self.widget_list[self.c_type_import.currentIndex()].import_type()
+        )
         setattr(self.obj, self.param_name, data)
         self.emit_save()
         self.set_import_widget()

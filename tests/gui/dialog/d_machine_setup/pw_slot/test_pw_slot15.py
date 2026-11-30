@@ -8,7 +8,7 @@ from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from pyleecan.material.material import Material
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import MACH_KEY, LIB_KEY
-from tests.gui import gui_option  # Set unit as [m]
+from tests.gui import gui_option, incomplete  # Set unit as [m]
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_w15 import SlotW15
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot15.pw_slot15 import PWSlot15
@@ -141,32 +141,32 @@ class TestPWSlot15(object):
         """Check that the check is working correctly"""
 
         self.test_obj = LamSlotWind(Rint=92.5e-3, Rext=0.2, is_internal=False)
-        self.test_obj.slot = SlotW15(
+        self.test_obj.slot = incomplete(SlotW15,
             H0=None, H1=0.11, H2=0.12, W0=0.13, W3=0.14, R1=0.15, R2=0.16
         )
         self.widget = PWSlot15(self.test_obj)
         assert self.widget.check(self.test_obj) == "You must set H0 !"
-        self.test_obj.slot = SlotW15(
+        self.test_obj.slot = incomplete(SlotW15,
             H0=0.10, H1=None, H2=0.12, W0=0.13, W3=0.14, R1=0.15, R2=0.16
         )
         assert self.widget.check(self.test_obj) == "You must set H1 !"
-        self.test_obj.slot = SlotW15(
+        self.test_obj.slot = incomplete(SlotW15,
             H0=0.10, H1=0.11, H2=None, W0=0.13, W3=0.14, R1=0.15, R2=0.16
         )
         assert self.widget.check(self.test_obj) == "You must set H2 !"
-        self.test_obj.slot = SlotW15(
+        self.test_obj.slot = incomplete(SlotW15,
             H0=0.10, H1=0.11, H2=0.12, W0=None, W3=0.14, R1=0.15, R2=0.16
         )
         assert self.widget.check(self.test_obj) == "You must set W0 !"
-        self.test_obj.slot = SlotW15(
+        self.test_obj.slot = incomplete(SlotW15,
             H0=0.10, H1=0.11, H2=0.12, W0=0.13, W3=None, R1=0.15, R2=0.16
         )
         assert self.widget.check(self.test_obj) == "You must set W3 !"
-        self.test_obj.slot = SlotW15(
+        self.test_obj.slot = incomplete(SlotW15,
             H0=0.10, H1=0.11, H2=0.12, W0=0.13, W3=0.14, R1=None, R2=0.16
         )
         assert self.widget.check(self.test_obj) == "You must set R1 !"
-        self.test_obj.slot = SlotW15(
+        self.test_obj.slot = incomplete(SlotW15,
             H0=0.10, H1=0.11, H2=0.12, W0=0.13, W3=0.14, R1=0.15, R2=None
         )
         assert self.widget.check(self.test_obj) == "You must set R2 !"

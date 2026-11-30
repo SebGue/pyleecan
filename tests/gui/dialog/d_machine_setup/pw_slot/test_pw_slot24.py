@@ -7,7 +7,7 @@ from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from pyleecan.material.material import Material
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import MACH_KEY, LIB_KEY
-from tests.gui import gui_option  # Set unit as [m]
+from tests.gui import gui_option, incomplete  # Set unit as [m]
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_w24 import SlotW24
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot24.pw_slot24 import PWSlot24
@@ -98,10 +98,10 @@ class TestPWSlot24(object):
     def test_check(self):
         """Check that the check is working correctly"""
         self.test_obj = LamSlotWind(Rint=0.7, Rext=0.5)
-        self.test_obj.slot = SlotW24(H2=0.12, W3=None)
+        self.test_obj.slot = incomplete(SlotW24, H2=0.12, W3=None)
         self.widget = PWSlot24(self.test_obj)
         assert self.widget.check(self.test_obj) == "You must set W3 !"
-        self.test_obj.slot = SlotW24(H2=None, W3=0.13)
+        self.test_obj.slot = incomplete(SlotW24, H2=None, W3=0.13)
         assert self.widget.check(self.test_obj) == "You must set H2 !"
         self.test_obj.slot = SlotW24(H2=0.12, W3=0.100e-3)
         assert (

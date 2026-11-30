@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
 
+from tests.gui import incomplete
 import sys
 
 import pytest
 from PySide6 import QtWidgets
 from PySide6.QtWidgets import QTabBar
 
+from pyleecan._core.incomplete import set_empty
 from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
@@ -153,16 +155,16 @@ class TestDAVDuctCirc(object):
     def test_check_PVentCirc(self, setup):
         """Test that check of PVentCirc"""
         lam = Lamination(Rint=0.1, Rext=1, is_stator=True, is_internal=True)
-        vent = VentilationCirc(Zh=8, H0=10e-3, D0=40e-3, Alpha0=None)
+        vent = incomplete(VentilationCirc, Zh=8, H0=10e-3, D0=40e-3, Alpha0=None)
         assert PVentCirc(vent=vent, lam=lam).check() is None
         assert vent.Alpha0 == 0  # check set default value to 0
 
-        vent = VentilationCirc(Zh=8, H0=10e-3, D0=None, Alpha0=None)
+        vent = incomplete(VentilationCirc, Zh=8, H0=10e-3, D0=None, Alpha0=None)
         assert PVentCirc(vent=vent, lam=lam).check() == "You must set D0 !"
 
-        vent = VentilationCirc(Zh=8, H0=None, D0=None, Alpha0=None)
+        vent = incomplete(VentilationCirc, Zh=8, H0=None, D0=None, Alpha0=None)
         assert PVentCirc(vent=vent, lam=lam).check() == "You must set H0, D0 !"
 
-        vent.Zh = None  # Default value
+        set_empty(vent, "Zh")  # Default value
         PVentCirc(vent=vent, lam=lam)
         assert vent.Zh == 8

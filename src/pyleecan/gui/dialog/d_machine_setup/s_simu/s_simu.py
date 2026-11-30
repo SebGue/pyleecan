@@ -21,11 +21,14 @@ from pyleecan.definitions import config_dict
 from pyleecan.gui.tools.log_error import log_error
 from pyleecan.utils.init_environment import save_config_dict
 from pyleecan.gui import gui_option
-from pyleecan.gui.dialog.d_machine_setup.s_simu.gen_s_simu import Gen_SSimu
+from pyleecan.gui.dialog.d_machine_setup.s_simu.ui_s_simu import Ui_SSimu
+from pyleecan.gui.tools.draft import DirectDraft, missing_message
+from pyleecan.gui.tools.float_field import FloatField
+from pyleecan.gui.tools.spin_info import set_help, set_spin_info
 from pyleecan.loggers import GUI_LOG_NAME
 
 
-class SSimu(Gen_SSimu, QWidget):
+class SSimu(Ui_SSimu, QWidget):
     """Step to define and run a simulation"""
 
     # Signal to DMachineSetup to know that the save popup is needed
@@ -80,7 +83,7 @@ class SSimu(Gen_SSimu, QWidget):
             log_error(
                 self,
                 self.test_err_msg,
-                get_logger(self.simu),
+                get_logger(self.machine),
                 is_popup=False,
                 is_warning=False,
             )
@@ -124,16 +127,28 @@ class SSimu(Gen_SSimu, QWidget):
         self.simu.force = None
 
         # Init widget according to defaut simulation
-        self.lf_N0.setValue(self.simu.input.OP.N0)
+        self.float_fields = {}
+        self.add_field(self.simu.input.OP, "N0", "N0")
+        self.add_field(self.simu.mag, "T_mag", "T_mag")
+        self.add_field(self.simu.mag, "Kmesh_fineness", "Kmesh")
         self.lf_I1.setValue(0)
         self.lf_I2.setValue(0)
         self.lf_I3.setValue(5)  # Hidden if not used
-        self.lf_T_mag.setValue(self.simu.mag.T_mag)
+        for widget in (self.in_I3, self.lf_I3, self.unit_I3):
+            set_help(OPdqf, "If_ref", widget)
+        for cls, name, widget in (
+            (InputCurrent, "Na_tot", "Na_tot"),
+            (InputCurrent, "Nt_tot", "Nt_tot"),
+            (MagFEMM, "nb_worker", "nb_worker"),
+        ):
+            spin, label = getattr(self, "si_" + widget), getattr(self, "in_" + widget)
+            set_spin_info(spin, cls, name, label)
+        set_help(MagFEMM, "is_periodicity_a", self.is_per_a)
+        set_help(MagFEMM, "is_periodicity_t", self.is_per_t)
         self.si_Na_tot.setValue(self.simu.input.Na_tot)
         self.si_Nt_tot.setValue(self.simu.input.Nt_tot)
         self.is_per_a.setChecked(True)
         self.is_per_t.setChecked(True)
-        self.lf_Kmesh.setValue(1)
         self.si_nb_worker.setValue(self.simu.mag.nb_worker)
         self.le_name.setText(self.simu.name)
 
@@ -160,27 +175,66 @@ class SSimu(Gen_SSimu, QWidget):
             self.g_losses_model.hide()
 
         # Connecting the signal
-        self.lf_N0.editingFinished.connect(self.set_N0)
         self.lf_I1.editingFinished.connect(self.set_Id_Iq)
         self.lf_I2.editingFinished.connect(self.set_Id_Iq)
         self.lf_I3.editingFinished.connect(self.set_I3)
-        self.lf_T_mag.editingFinished.connect(self.set_T_mag)
         self.si_Na_tot.editingFinished.connect(self.set_Na_tot)
         self.si_Nt_tot.editingFinished.connect(self.set_Nt_tot)
         self.is_per_a.toggled.connect(self.set_per_a)
         self.is_per_t.toggled.connect(self.set_per_t)
-        self.lf_Kmesh.editingFinished.connect(self.set_Kmesh)
         self.si_nb_worker.editingFinished.connect(self.set_nb_worker)
 
         self.is_mesh_sol.toggled.connect(self.set_mesh_sol)
         self.g_losses_model.toggled.connect(self.set_g_losses_model)
-        self.lf_Tsta.editingFinished.connect(self.set_Tsta)
-        self.lf_Trot.editingFinished.connect(self.set_Trot)
 
         self.b_next.clicked.connect(self.run)
 
+    def add_field(self, obj, name, widget):
+        """Link a widget to a field of the simulation, which has to be set"""
+        draft = DirectDraft(obj, needed=(name,))
+        draft.labels = {name: widget}
+        edit = getattr(self, "lf_" + widget)
+        field = FloatField(
+            draft,
+            name,
+            edit,
+            label=getattr(self, "in_" + widget, None),
+            unit_label=getattr(self, "unit_" + widget, None),
+        )
+        field.is_missing_shown = True
+        field.show_state()
+        if widget not in self.float_fields:
+            edit.editingFinished.connect(self.read_fields)
+        self.float_fields[widget] = field
+
+    def read_fields(self):
+        """Put the values typed by the user in the simulation"""
+        for field in self.float_fields.values():
+            field.read()
+
+    def problem(self):
+        """Message of what is wrong in the simulation (None if it is valid)"""
+        self.read_fields()
+        drafts = [field.draft for field in self.float_fields.values()]
+        if self.simu.loss is None:  # Fields of the losses, not used
+            losses = [self.float_fields.get(name) for name in ("Tsta", "Trot")]
+            unused = [field.draft for field in losses if field is not None]
+            drafts = [draft for draft in drafts if draft not in unused]
+        errors = [draft.error_message for draft in drafts]
+        errors = [error for error in errors if error is not None]
+        missing = [draft.labels[name] for draft in drafts for name in draft.missing]
+        for widget in ("I1", "I2", "I3"):
+            edit = getattr(self, "lf_" + widget)
+            if edit.value() is None and not edit.isHidden():
+                missing.append(getattr(self, "in_" + widget).text().strip(" :"))
+        return "\n".join(errors) or missing_message(missing)
+
     def run(self):
         """Run the current simulation"""
+        problem = self.problem()
+        if problem is not None:
+            QMessageBox().critical(self, self.tr("Error"), problem)
+            return
         # Local import: circular import with the class module
         from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
 
@@ -483,12 +537,10 @@ class SSimu(Gen_SSimu, QWidget):
             self.test_err_msg,
         )
 
-    def set_N0(self):
-        """Update N0 according to the widget"""
-        self.simu.input.OP.N0 = self.lf_N0.value()
-
     def set_Id_Iq(self):
         """Update Id/Iq according to the widget"""
+        if None in (self.lf_I1.value(), self.lf_I2.value()):
+            return  # Refused by run
         if self.machine.is_synchronous():
             self.simu.input.OP.Id_ref = self.lf_I1.value()
             self.simu.input.OP.Iq_ref = self.lf_I2.value()
@@ -500,10 +552,6 @@ class SSimu(Gen_SSimu, QWidget):
     def set_I3(self):
         """Update If according to the widget"""
         self.simu.input.OP.If_ref = self.lf_I3.value()
-
-    def set_T_mag(self):
-        """Update T_mag according to the widget"""
-        self.simu.mag.T_mag = self.lf_T_mag.value()
 
     def set_Na_tot(self):
         """Update Na_tot according to the widget"""
@@ -521,10 +569,6 @@ class SSimu(Gen_SSimu, QWidget):
         """Update is_per_t according to the widget"""
         self.simu.mag.is_periodicity_t = self.is_per_t.isChecked()
 
-    def set_Kmesh(self):
-        """Update Kmesh according to the widget"""
-        self.simu.mag.Kmesh_fineness = self.lf_Kmesh.value()
-
     def set_nb_worker(self):
         """Update nb_worker according to the widget"""
         self.simu.mag.nb_worker = self.si_nb_worker.value()
@@ -534,6 +578,8 @@ class SSimu(Gen_SSimu, QWidget):
         if self.g_losses_model.isChecked():
             self.simu.loss = LossFEA()
             self.simu.loss.is_get_meshsolution = True
+            for name in ("Tsta", "Trot"):
+                self.add_field(self.simu.loss, name, name)
             self.simu.mag.is_get_meshsolution = True
             self.simu.mag.is_save_meshsolution_as_file = True
 
@@ -543,14 +589,6 @@ class SSimu(Gen_SSimu, QWidget):
         else:
             self.simu.loss = None
             self.is_mesh_sol.setDisabled(False)
-
-    def set_Tsta(self):
-        """Update lf_Tsta according to the widget"""
-        self.simu.loss.Tsta = self.lf_Tsta.value()
-
-    def set_Trot(self):
-        """Update lf_Tsta according to the widget"""
-        self.simu.loss.Trot = self.lf_Trot.value()
 
     def set_mesh_sol(self):
         """Update is_mesh_sol according to the widget"""

@@ -5,7 +5,6 @@ from os.path import join
 import mock
 import pytest
 
-from pyleecan._core.incomplete import allow_incomplete, is_incomplete_allowed
 from pyleecan._core.io.load import load, load_matlib
 from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore import DBore
@@ -26,15 +25,6 @@ VALUES = {
     VentilationPolar: {"H0": 0.02, "D0": 0.01, "W1": 0.1},
     VentilationTrap: {"H0": 0.02, "D0": 0.01, "W1": 0.01, "W2": 0.02},
 }
-
-
-@pytest.fixture(autouse=True)
-def no_global_switch():
-    """The pages do not need the empty fields to be accepted everywhere"""
-    before = is_incomplete_allowed()
-    allow_incomplete(False)
-    yield
-    allow_incomplete(before)
 
 
 def type_text(page, name, text):

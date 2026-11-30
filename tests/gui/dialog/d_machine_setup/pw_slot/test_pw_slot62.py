@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+from tests.gui import incomplete
 import sys
 import pytest
 from PySide6 import QtWidgets
@@ -160,7 +161,7 @@ class TestPWSlot62(object):
         """Check that the check is working correctly"""
 
         self.test_obj = LamSlotWind(Rint=0.7, Rext=0.5)
-        self.test_obj.slot = SlotW62(
+        self.test_obj.slot = incomplete(SlotW62,
             H0=None,
             H1=0.11,
             H2=0.12,
@@ -172,7 +173,7 @@ class TestPWSlot62(object):
         )
         self.widget = PWSlot62(self.test_obj)
         assert self.widget.check(self.test_obj) == "You must set H0 !"
-        self.test_obj.slot = SlotW62(
+        self.test_obj.slot = incomplete(SlotW62,
             H0=0.10,
             H1=None,
             H2=0.12,
@@ -183,7 +184,7 @@ class TestPWSlot62(object):
             W3=0.18,
         )
         assert self.widget.check(self.test_obj) == "You must set H1 !"
-        self.test_obj.slot = SlotW62(
+        self.test_obj.slot = incomplete(SlotW62,
             H0=0.10,
             H1=0.11,
             H2=None,
@@ -194,7 +195,7 @@ class TestPWSlot62(object):
             W3=0.18,
         )
         assert self.widget.check(self.test_obj) == "You must set H2 !"
-        self.test_obj.slot = SlotW62(
+        self.test_obj.slot = incomplete(SlotW62,
             H0=0.10,
             H1=0.11,
             H2=0.12,
@@ -205,7 +206,7 @@ class TestPWSlot62(object):
             W3=0.18,
         )
         assert self.widget.check(self.test_obj) == "You must set W0 !"
-        self.test_obj.slot = SlotW62(
+        self.test_obj.slot = incomplete(SlotW62,
             H0=0.10,
             H1=0.11,
             H2=0.12,
@@ -216,7 +217,7 @@ class TestPWSlot62(object):
             W3=0.18,
         )
         assert self.widget.check(self.test_obj) == "You must set W1 !"
-        self.test_obj.slot = SlotW62(
+        self.test_obj.slot = incomplete(SlotW62,
             H0=0.10,
             H1=0.11,
             H2=0.12,
@@ -227,7 +228,7 @@ class TestPWSlot62(object):
             W3=0.18,
         )
         assert self.widget.check(self.test_obj) == "You must set W2 !"
-        self.test_obj.slot = SlotW62(
+        self.test_obj.slot = incomplete(SlotW62,
             H0=0.10,
             H1=0.11,
             H2=0.12,
@@ -239,7 +240,7 @@ class TestPWSlot62(object):
         )
         assert self.widget.check(self.test_obj) == "You must set H3 !"
 
-        self.test_obj.slot = SlotW62(
+        self.test_obj.slot = incomplete(SlotW62,
             H0=0.10,
             H1=0.11,
             H2=0.12,

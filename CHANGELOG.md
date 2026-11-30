@@ -40,8 +40,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   multi-simulations, input and output power, efficiency and torque in `OutLoss`.
 - **GUI pages with errors per field**: a page edits a draft, given to the machine when it is valid.
   The message of the class is shown on the field and above the outputs, the missing fields
-  after a first Next; an unfinished machine can be saved. Slots, magnets, notches, poles,
-  holes, conductors, bars, ventilations, bores and dimensions; the other pages are being converted.
+  after a first Next; an unfinished machine can be saved. Simulation and materials: a refused
+  or missing value is shown, and stops the run or the save.
 - `Class.from_object(other)`: object of another class with the shared fields.
 - `PYLEECAN_USER_DIR`: folder of the user files.
 - Installation extras `gmsh`, `optimization`, `omp`, `all`.
@@ -100,7 +100,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **Errors** in one module (255 classes, one each; v1 had a copy in each class), public names in
   `pyleecan.errors`.
 - **Duplicates removed**: functions of SciDataTool copied in pyleecan, intersection and circle
-  helpers, dqh transformations; one loader and one saver; 58 of the 64 GUI modules which
+  helpers, dqh transformations; one loader and one saver; the 64 GUI modules which
   copied the limits and texts of the classes.
 - **Git history** kept through the move (blame and log of the v1 lines).
 
@@ -240,6 +240,11 @@ GUI:
 - Hole 62: outputs not updated with W0; hole 63: area of the magnet.
 - New SyRM: its first hole had magnets.
 - Choosing a wedge material did not ask to save.
+- Materials: error when E, G or the coefficient of Br is emptied; a value was rounded to the digits
+  shown when its widget was visited.
+- Simulation: run with an empty speed, current or temperature; error in the message when the
+  machine can't be plotted.
+- Lamination: a rotor without length took the one of the stator, even if it is not set.
 - Dimensions: a shaft without diameter or a frame without width was accepted, then lost.
 - Ventilations: values lost when another one is removed, angle lost with a new type.
 - Bore shape: removed (or not) by the checkbox of the notches; error with an empty angle in

@@ -69,5 +69,5 @@ Names decided on 2026-11-29, applied by the switch on 2026-11-30 (Step 4 of
 
 1. **Generators** (16 modules): deleted at the switch (decided 2026-11-29): the
    migration tool converts the user classes without them, and nothing is generated
-   any more. The `gen_*.py` modules of the GUI are edited by hand until they read
-   `ClassInfo` (Step 6); `tools/gui/compile_ui.py` compiles the `.ui` and `.qrc` files.
+   any more. The `gen_*.py` modules of the GUI are replaced by the fields of the
+   classes (Step 6, 2026-11-30); `tools/gui/compile_ui.py` compiles the `.ui` and `.qrc` files.

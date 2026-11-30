@@ -26,7 +26,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 | `converter/`, `electrical/`, `elmer/`, `force/`, `geometry/`, `gui_option/`, `import_data/`, `loss/`, `machine/`, `magnetics/`, `material/`, `mesh/`, `optimization/`, `output/`, `post/`, `scidatatool/`, `simulation/`, `slot/`, `structural/` | Classes, one module per class (`slot/slot_w11.py`); functions of the package in `<package>/utils/` |
 | `_core/` | Base class (`PyleecanModel`), class lookup, `ClassInfo`, errors, checks, equality; `_core/io/`: load, save, retrocompatibility |
 | `interfaces/` | `femm/`, `gmsh/`, `pyvista/` |
-| `gui/` | PySide6 GUI; `ui_*` compiled from the `.ui` files (`tools/gui/compile_ui.py`), `gen_*` (limits and help texts of the widgets) edited by hand. Pages on drafts (`tools/draft_page.py`, `draft.py`, `float_field.py`): slots, magnets, notches, poles, holes (`sw_slot/slot_page.py`, `sm_slot/mag_page.py`, `sw_pole/pole_page.py`, `sm_hole_mag/hole_page.py`), conductors, bars, ventilations, bores; the others to convert |
+| `gui/` | PySide6 GUI; `ui_*` compiled from the `.ui` files (`tools/gui/compile_ui.py`), limits and help texts from the classes. Pages on drafts (`tools/draft_page.py`, `draft.py`, `float_field.py`): slots, magnets, notches, poles, holes (`sw_slot/slot_page.py`, `sm_slot/mag_page.py`, `sw_pole/pole_page.py`, `sm_hole_mag/hole_page.py`), conductors, bars, ventilations, bores, dimensions, lamination; simulation and materials checked before the run or save (`DirectDraft`) |
 | `utils/` | Functions without classes (never imports the class packages) |
 | `data/` | Library: machines, materials, colors; read only (`utils/init_environment.py`: folder and configuration of the user) |
 | `_vendor/` | Vendored smoot and swat_em (see `VENDORED.md`), edited as little as possible |
@@ -41,8 +41,8 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 - API: `model_dump`, `model_validate`, `model_copy`, `from_object`, `save`, `==`. Conversions
   of the values: `_core/field_values.py`; what only a file accepts: `_core/loading.py`; files:
   `_core/io` (`encoding.py`, `loader.py`, `saver.py`).
-- None only in the fields typed `X | None`; incomplete objects (loaded from a file, edited
-  by the GUI) in `_core/incomplete.py`.
+- None only in the fields typed `X | None`; incomplete objects (loaded from a file, drafts
+  of the GUI) in `_core/incomplete.py`: `set_empty`, no global switch.
 - A module loaded lazily or inside a function says why in a comment (circular import,
   heavy optional dependency).
 

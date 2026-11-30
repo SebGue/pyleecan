@@ -16,11 +16,45 @@ from pyleecan.material.material import Material
 from pyleecan.utils.path_tools import rel_file_path
 from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui import gui_option
-from pyleecan.gui.dialog.d_mat_lib.d_mat_setup.gen_d_mat_setup import Gen_DMatSetup
+from pyleecan.gui.dialog.d_mat_lib.d_mat_setup.ui_d_mat_setup import Ui_DMatSetup
+from pyleecan.gui.tools.draft import DirectDraft
+from pyleecan.gui.tools.float_field import FloatField
+from pyleecan.gui.tools.spin_info import set_help
 from pyleecan.loggers import GUI_LOG_NAME
 
 
-class DMatSetup(Gen_DMatSetup, QDialog):
+FIELDS = (
+    # widget, part of the material, field, unit of the widget, fields with the same value
+    ("rho_elec", "elec", "rho", None, ()),
+    ("alpha_elec", "elec", "alpha", None, ()),
+    ("mur_lin", "mag", "mur_lin", None, ()),
+    ("Brm20", "mag", "Brm20", None, ()),
+    ("alpha_Br", "mag", "alpha_Br", "%", ()),
+    ("Wlam", "mag", "Wlam", "m", ()),
+    ("cost_unit", "eco", "cost_unit", None, ()),
+    ("Cp", "HT", "Cp", None, ()),
+    ("alpha", "HT", "alpha", None, ()),
+    ("L", "HT", "lambda_x", None, ("lambda_y", "lambda_z")),
+    ("Lx", "HT", "lambda_x", None, ()),
+    ("Ly", "HT", "lambda_y", None, ()),
+    ("Lz", "HT", "lambda_z", None, ()),
+    ("rho_meca", "struct", "rho", None, ()),
+    ("E", "struct", "Ex", "GPa", ("Ey", "Ez")),
+    ("Ex", "struct", "Ex", "GPa", ()),
+    ("Ey", "struct", "Ey", "GPa", ()),
+    ("Ez", "struct", "Ez", "GPa", ()),
+    ("G", "struct", "Gxy", "GPa", ("Gxz", "Gyz")),
+    ("Gxy", "struct", "Gxy", "GPa", ()),
+    ("Gxz", "struct", "Gxz", "GPa", ()),
+    ("Gyz", "struct", "Gyz", "GPa", ()),
+    ("nu", "struct", "nu_xy", None, ("nu_xz", "nu_yz")),
+    ("nu_xy", "struct", "nu_xy", None, ()),
+    ("nu_xz", "struct", "nu_xz", None, ()),
+    ("nu_yz", "struct", "nu_yz", None, ()),
+)
+
+
+class DMatSetup(Ui_DMatSetup, QDialog):
     # Signal to DMatLib to update material treeview
     saveNeededChanged = Signal()  # Modified / Saved / Canceled (add/remove *)
     materialToDelete = Signal()  # Material will be deleted in DMatLib
@@ -52,8 +86,13 @@ class DMatSetup(Gen_DMatSetup, QDialog):
         self.mat = None  # Current material being edited
 
         # Unit setup
-        self.lf_Wlam.unit = "m"
         self.unit_Wlam.setText("[" + gui_option.unit.get_m_name() + "]")
+
+        set_help(Material, "name", self.in_name, self.le_name)
+        set_help(
+            Material, "is_isotropic", self.cb_material_type, self.in_material_type
+        )
+        self.float_fields = {}
 
         # Set initial material
         if material is not None:
@@ -62,42 +101,19 @@ class DMatSetup(Gen_DMatSetup, QDialog):
         # === setup signals ===
         # General
         self.le_name.editingFinished.connect(self.set_name)
+        for widget, *_ in FIELDS:
+            edit = getattr(self, "lf_" + widget)
+            edit.editingFinished.connect(self.read_fields)
         self.cb_material_type.currentIndexChanged.connect(self.set_is_isotropic)
         # Elec
-        self.lf_rho_elec.editingFinished.connect(self.set_rho_elec)
-        self.lf_alpha_elec.editingFinished.connect(self.set_alpha_elec)
         # Magnetics
-        self.lf_mur_lin.editingFinished.connect(self.set_mur_lin)
-        self.lf_Brm20.editingFinished.connect(self.set_Brm20)
-        self.lf_alpha_Br.editingFinished.connect(self.set_alpha_Br)
-        self.lf_Wlam.editingFinished.connect(self.set_Wlam)
         self.b_plot_BrmHc.clicked.connect(self.plot_BrmHc)
         self.b_plot_BrmHc.setToolTip(
             "Plot Magnetic remanent flux density and Magnetic \nexcitation coercitivity as a function of temperature"
         )
         # Economical
-        self.lf_cost_unit.editingFinished.connect(self.set_cost_unit)
         # Thermics
-        self.lf_Cp.editingFinished.connect(self.set_Cp)
-        self.lf_alpha.editingFinished.connect(self.set_alpha)
-        self.lf_L.editingFinished.connect(self.set_lambda)
-        self.lf_Lx.editingFinished.connect(self.set_lambda_x)
-        self.lf_Ly.editingFinished.connect(self.set_lambda_y)
-        self.lf_Lz.editingFinished.connect(self.set_lambda_z)
         # Mechanics
-        self.lf_rho_meca.editingFinished.connect(self.set_rho_meca)
-        self.lf_E.editingFinished.connect(self.set_E)
-        self.lf_Ex.editingFinished.connect(self.set_Ex)
-        self.lf_Ey.editingFinished.connect(self.set_Ey)
-        self.lf_Ez.editingFinished.connect(self.set_Ez)
-        self.lf_G.editingFinished.connect(self.set_G)
-        self.lf_Gxy.editingFinished.connect(self.set_Gxy)
-        self.lf_Gxz.editingFinished.connect(self.set_Gxz)
-        self.lf_Gyz.editingFinished.connect(self.set_Gyz)
-        self.lf_nu.editingFinished.connect(self.set_nu)
-        self.lf_nu_xy.editingFinished.connect(self.set_nu_xy)
-        self.lf_nu_xz.editingFinished.connect(self.set_nu_xz)
-        self.lf_nu_yz.editingFinished.connect(self.set_nu_yz)
         self.tab_values.saveNeeded.connect(self.set_table_values)
         self.c_type_material.currentIndexChanged.connect(self.change_type_material)
 
@@ -110,7 +126,7 @@ class DMatSetup(Gen_DMatSetup, QDialog):
 
         # Connect buttons
         self.b_delete.clicked.connect(lambda: self.materialToDelete.emit())
-        self.b_save.clicked.connect(lambda: self.materialToSave.emit())
+        self.b_save.clicked.connect(self.save)
         self.b_cancel.clicked.connect(lambda: self.materialToRevert.emit())
 
     def set_save_needed(self, is_save_needed=True):
@@ -169,72 +185,22 @@ class DMatSetup(Gen_DMatSetup, QDialog):
         # Elec
         if self.mat.elec is None:
             self.set_default("elec")
-        self.lf_rho_elec.setValue(self.mat.elec.rho)
-        self.lf_alpha_elec.setValue(self.mat.elec.alpha)
 
         # Economical
         if self.mat.eco is None:
             self.set_default("eco")
-        self.lf_cost_unit.setValue(self.mat.eco.cost_unit)
 
         # Thermics
         if self.mat.HT is None:
             self.set_default("HT")
-        self.lf_Cp.setValue(self.mat.HT.Cp)
-        self.lf_alpha.setValue(self.mat.HT.alpha)
-        self.lf_L.setValue(self.mat.HT.lambda_x)
-        self.lf_Lx.setValue(self.mat.HT.lambda_x)
-        self.lf_Ly.setValue(self.mat.HT.lambda_y)
-        self.lf_Lz.setValue(self.mat.HT.lambda_z)
         # Structural
         if self.mat.struct is None:
             self.set_default("struct")
-        self.lf_rho_meca.setValue(self.mat.struct.rho)
-
-        if self.mat.struct.Ex not in [0, None]:
-            self.lf_E.setValue(self.mat.struct.Ex / 1e9)
-            self.lf_Ex.setValue(self.mat.struct.Ex / 1e9)
-        else:
-            self.lf_E.setValue(self.mat.struct.Ex)
-            self.lf_Ex.setValue(self.mat.struct.Ex)
-        if self.mat.struct.Ey not in [0, None]:
-            self.lf_Ey.setValue(self.mat.struct.Ey / 1e9)
-        else:
-            self.lf_Ey.setValue(self.mat.struct.Ey)
-        if self.mat.struct.Ez not in [0, None]:
-            self.lf_Ez.setValue(self.mat.struct.Ez / 1e9)
-        else:
-            self.lf_Ez.setValue(self.mat.struct.Ez)
-        if self.mat.struct.Gxy not in [0, None]:
-            self.lf_G.setValue(self.mat.struct.Gxy / 1e9)
-            self.lf_Gxy.setValue(self.mat.struct.Gxy / 1e9)
-        else:
-            self.lf_G.setValue(self.mat.struct.Gxy)
-            self.lf_Gxy.setValue(self.mat.struct.Gxy)
-        if self.mat.struct.Gxz not in [0, None]:
-            self.lf_Gxz.setValue(self.mat.struct.Gxz / 1e9)
-        else:
-            self.lf_Gxz.setValue(self.mat.struct.Gxz)
-        if self.mat.struct.Gyz not in [0, None]:
-            self.lf_Gyz.setValue(self.mat.struct.Gyz / 1e9)
-        else:
-            self.lf_Gyz.setValue(self.mat.struct.Gyz)
-        self.lf_nu.setValue(self.mat.struct.nu_xy)
-        self.lf_nu_xy.setValue(self.mat.struct.nu_xy)
-        self.lf_nu_xz.setValue(self.mat.struct.nu_xz)
-        self.lf_nu_yz.setValue(self.mat.struct.nu_yz)
-
         # Magnetical
         if self.mat.mag is None:
             self.set_default("mag")
 
-        self.lf_mur_lin.setValue(self.mat.mag.mur_lin)
-        self.lf_Brm20.setValue(self.mat.mag.Brm20)
-        if self.mat.mag.alpha_Br is None:
-            self.lf_alpha_Br.setValue(None)
-        else:
-            self.lf_alpha_Br.setValue(self.mat.mag.alpha_Br * 100)
-        self.lf_Wlam.setValue(self.mat.mag.Wlam)
+        self.set_fields()
         # Setup tab values
         if not isinstance(self.mat.mag.BH_curve, ImportMatrixVal):
             self.g_BH_import.setChecked(False)
@@ -361,6 +327,38 @@ class DMatSetup(Gen_DMatSetup, QDialog):
         self.tab_values_losses.update()
         self.mat.mag.LossData.value = transpose(self.tab_values_losses.data)
 
+    def set_fields(self):
+        """Link the widgets to the fields of the material"""
+        for widget, part, name, unit, links in FIELDS:
+            draft = DirectDraft(getattr(self.mat, part), links=links)
+            self.float_fields[widget] = FloatField(
+                draft,
+                name,
+                getattr(self, "lf_" + widget),
+                label=getattr(self, "in_" + widget, None),
+                unit=unit,
+            )
+
+    def read_fields(self):
+        """Put the values typed by the user in the material"""
+        changes = [field.read() for field in self.float_fields.values()]
+        if any(changes):
+            self.set_save_needed(is_save_needed=True)
+
+    def problem(self):
+        """Message of the refused values (None if there is none)"""
+        self.read_fields()  # Text being typed
+        errors = [field.draft.error_message for field in self.float_fields.values()]
+        return "\n".join(error for error in errors if error is not None) or None
+
+    def save(self):
+        """Ask to save the material, if its values are valid"""
+        problem = self.problem()
+        if problem is not None:
+            QMessageBox().critical(self, self.tr("Error"), problem)
+            return
+        self.materialToSave.emit()
+
     def set_default(self, attr):
         """When mat.elec or mat.mag are None, initialize with default values
 
@@ -385,6 +383,13 @@ class DMatSetup(Gen_DMatSetup, QDialog):
         file_name = str(self.le_name.text())
         if file_name == self.init_name:
             return  # New name is the same as the previous one
+        problem = self.problem()  # The material is saved with its new name
+        if problem is not None:
+            self.le_name.blockSignals(True)
+            self.le_name.setText(self.init_name)
+            self.le_name.blockSignals(False)
+            QMessageBox().critical(self, self.tr("Error"), problem)
+            return
 
         # Check that the user wants to rename the materials
         msg = self.tr(
@@ -461,104 +466,6 @@ class DMatSetup(Gen_DMatSetup, QDialog):
 
         self.set_save_needed(is_save_needed=True)
 
-    def set_rho_elec(self):
-        """Signal to update the value of rho_elec according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.elec.rho != self.lf_rho_elec.value():
-            self.mat.elec.rho = self.lf_rho_elec.value()
-            self.set_save_needed(is_save_needed=True)
-
-    def set_alpha_elec(self):
-        """Signal to update the value of alpha_elec according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.elec.alpha != self.lf_alpha_elec.value():
-            self.mat.elec.alpha = self.lf_alpha_elec.value()
-            self.set_save_needed(is_save_needed=True)
-
-    def set_mur_lin(self):
-        """Signal to update the value of mur_lin according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.mag.mur_lin != self.lf_mur_lin.value():
-            self.mat.mag.mur_lin = self.lf_mur_lin.value()
-
-            self.set_save_needed(is_save_needed=True)
-
-    def set_Brm20(self):
-        """Signal to update the value of Brm20 according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.mag.Brm20 != self.lf_Brm20.value():
-            self.mat.mag.Brm20 = self.lf_Brm20.value()
-
-            self.set_save_needed(is_save_needed=True)
-
-    def set_alpha_Br(self):
-        """Signal to update the value of alpha_Br according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.mag.alpha_Br != self.lf_alpha_Br.value() / 100:
-            self.mat.mag.alpha_Br = self.lf_alpha_Br.value() / 100
-            self.set_save_needed(is_save_needed=True)
-
-    def set_Wlam(self):
-        """Signal to update the value of Wlam according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.mag.Wlam != self.lf_Wlam.value():
-            self.mat.mag.Wlam = self.lf_Wlam.value()
-            self.set_save_needed(is_save_needed=True)
-
     def plot_BrmHc(self):
         """Plot the magnet material property as fct of temperature
 
@@ -571,334 +478,6 @@ class DMatSetup(Gen_DMatSetup, QDialog):
             self.mat.mag.plot_BrmHc()
         except Exception as e:
             log_error(self, "Error while for Brm/Hc plot:\n" + str(e))
-
-    def set_cost_unit(self):
-        """Signal to update the value of cost_unit according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.eco.cost_unit != self.lf_cost_unit.value():
-            self.mat.eco.cost_unit = self.lf_cost_unit.value()
-            self.set_save_needed(is_save_needed=True)
-
-    def set_Cp(self):
-        """Signal to update the value of Cp according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.HT.Cp != self.lf_Cp.value():
-            self.mat.HT.Cp = self.lf_Cp.value()
-            self.set_save_needed(is_save_needed=True)
-
-    def set_alpha(self):
-        """Signal to update the value of alpha according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.HT.alpha != self.lf_alpha.value():
-            self.mat.HT.alpha = self.lf_alpha.value()
-            self.set_save_needed(is_save_needed=True)
-
-    def set_lambda(self):
-        """Signal to update the value of lambda according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.HT.lambda_x != self.lf_L.value():
-            self.mat.HT.lambda_x = self.lf_L.value()
-            self.mat.HT.lambda_y = self.lf_L.value()
-            self.mat.HT.lambda_z = self.lf_L.value()
-            self.set_save_needed(is_save_needed=True)
-
-    def set_lambda_x(self):
-        """Signal to update the value of lambda_x according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.HT.lambda_x != self.lf_Lx.value():
-            self.mat.HT.lambda_x = self.lf_Lx.value()
-            self.set_save_needed(is_save_needed=True)
-
-    def set_lambda_y(self):
-        """Signal to update the value of lambda_y according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.HT.lambda_y != self.lf_Ly.value():
-            self.mat.HT.lambda_y = self.lf_Ly.value()
-            self.set_save_needed(is_save_needed=True)
-
-    def set_lambda_z(self):
-        """Signal to update the value of lambda_z according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.HT.lambda_z != self.lf_Lz.value():
-            self.mat.HT.lambda_z = self.lf_Lz.value()
-            self.set_save_needed(is_save_needed=True)
-
-    def set_rho_meca(self):
-        """Signal to update the value of rho_meca according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.struct.rho != self.lf_rho_meca.value():
-            self.mat.struct.rho = self.lf_rho_meca.value()
-            self.set_save_needed(is_save_needed=True)
-
-    def set_E(self):
-        """Signal to update the value of Ex according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.struct.Ex != self.lf_E.value() * 1e9:
-            self.mat.struct.Ex = self.lf_E.value() * 1e9
-            self.mat.struct.Ey = self.lf_E.value() * 1e9
-            self.mat.struct.Ez = self.lf_E.value() * 1e9
-            self.set_save_needed(is_save_needed=True)
-
-    def set_Ex(self):
-        """Signal to update the value of Ex according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.struct.Ex != self.lf_Ex.value() * 1e9:
-            self.mat.struct.Ex = self.lf_Ex.value() * 1e9
-            self.set_save_needed(is_save_needed=True)
-
-    def set_Ey(self):
-        """Signal to update the value of Ey according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.struct.Ey != self.lf_Ey.value() * 1e9:
-            self.mat.struct.Ey = self.lf_Ey.value() * 1e9
-            self.set_save_needed(is_save_needed=True)
-
-    def set_Ez(self):
-        """Signal to update the value of Ez according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.struct.Ez != self.lf_Ez.value() * 1e9:
-            self.mat.struct.Ez = self.lf_Ez.value() * 1e9
-            self.set_save_needed(is_save_needed=True)
-
-    def set_G(self):
-        """Signal to update the value of G according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.struct.Gxy != self.lf_G.value() * 1e9:
-            self.mat.struct.Gxy = self.lf_G.value() * 1e9
-            self.mat.struct.Gxz = self.lf_G.value() * 1e9
-            self.mat.struct.Gyz = self.lf_G.value() * 1e9
-            self.set_save_needed(is_save_needed=True)
-
-    def set_Gxy(self):
-        """Signal to update the value of Gxy according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.struct.Gxy != self.lf_Gxy.value() * 1e9:
-            self.mat.struct.Gxy = self.lf_Gxy.value() * 1e9
-            self.set_save_needed(is_save_needed=True)
-
-    def set_Gxz(self):
-        """Signal to update the value of Gxz according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.struct.Gxz != self.lf_Gxz.value() * 1e9:
-            self.mat.struct.Gxz = self.lf_Gxz.value() * 1e9
-            self.set_save_needed(is_save_needed=True)
-
-    def set_Gyz(self):
-        """Signal to update the value of Gyz according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.struct.Gyz != self.lf_Gyz.value() * 1e9:
-            self.mat.struct.Gyz = self.lf_Gyz.value() * 1e9
-            self.set_save_needed(is_save_needed=True)
-
-    def set_nu(self):
-        """Signal to update the value of nu_xy according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.struct.nu_xy != self.lf_nu.value():
-            self.mat.struct.nu_xy = self.lf_nu.value()
-            self.mat.struct.nu_xz = self.lf_nu.value()
-            self.mat.struct.nu_yz = self.lf_nu.value()
-            self.set_save_needed(is_save_needed=True)
-
-    def set_nu_xy(self):
-        """Signal to update the value of nu_xy according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.struct.nu_xy != self.lf_nu_xy.value():
-            self.mat.struct.nu_xy = self.lf_nu_xy.value()
-            self.set_save_needed(is_save_needed=True)
-
-    def set_nu_xz(self):
-        """Signal to update the value of nu_xz according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.struct.nu_xz != self.lf_nu_xz.value():
-            self.mat.struct.nu_xz = self.lf_nu_xz.value()
-            self.set_save_needed(is_save_needed=True)
-
-    def set_nu_yz(self):
-        """Signal to update the value of nu_yz according to the line edit
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        if self.mat.struct.nu_yz != self.lf_nu_yz.value():
-            self.mat.struct.nu_yz = self.lf_nu_yz.value()
-            self.set_save_needed(is_save_needed=True)
 
     def set_table_values(self):
         """Signal to update the value of the table according to the table

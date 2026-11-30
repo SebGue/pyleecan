@@ -2,7 +2,6 @@
 
 import pytest
 
-from pyleecan._core.incomplete import allow_incomplete, is_incomplete_allowed
 from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot11.pw_slot11 import PWSlot11
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot14.pw_slot14 import PWSlot14
@@ -125,15 +124,6 @@ MATERIALS = {
     ],
     MACH_KEY: [],
 }
-
-
-@pytest.fixture(autouse=True)
-def no_global_switch():
-    """The pages do not need the empty fields to be accepted everywhere"""
-    before = is_incomplete_allowed()
-    allow_incomplete(False)
-    yield
-    allow_incomplete(before)
 
 
 def make(slot_type, **kwargs):

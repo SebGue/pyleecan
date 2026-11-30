@@ -6,6 +6,7 @@ from unittest.mock import patch  # for unittest of input
 
 import pytest
 from numpy import array, ones, pi
+from pyleecan.gui.tools.draft import empty_all
 from pyleecan._core.equality import differences
 from pyleecan._core.errors import InitUnKnowClassError
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
@@ -170,7 +171,7 @@ def test_save_load_folder_path():
     test_obj2.simu.machine.stator.L1 = 999
     test_obj2.simu.machine.name = "Toyota2"
     # Check that empty materials are not save in separate file
-    test_obj2.simu.machine.stator.winding.conductor.ins_mat._set_None()
+    empty_all(test_obj2.simu.machine.stator.winding.conductor.ins_mat)
 
     test_obj2.save(loc_save_path, is_folder=True, type_handle_old=1)
     assert isfile(join(loc_save_path, "MagnetPrius.json"))
@@ -330,7 +331,7 @@ def test_save_load_simu():
 def test_save_load_slash():
     """Check that str with "/" can be save/load"""
     test_obj = XOutput()
-    test_obj._set_None()
+    empty_all(test_obj)
     test_obj.xoutput_dict = {"x/y": DataKeeper(name="x/y")}
 
     file_path = join(save_path, "test_save_slash.json")

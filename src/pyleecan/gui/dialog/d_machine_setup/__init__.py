@@ -16,6 +16,7 @@ from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_sc import WindingSC
+from pyleecan.gui.tools.draft import empty_all
 from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import SMachineDimension
@@ -57,7 +58,7 @@ machine1.stator = LamSlotWind()
 machine1.stator.winding = Winding()
 machine1.rotor = LamSquirrelCage()
 machine1.rotor.winding = WindingSC()
-machine1._set_None()  # Empty machine
+empty_all(machine1)  # Empty machine
 machine1.type_machine = 1
 machine1.stator.is_stator = True
 machine1.rotor.is_stator = False
@@ -71,7 +72,7 @@ machine4.stator = LamSlotWind()
 machine4.stator.winding = Winding()
 machine4.rotor = LamSlotWind()
 machine4.rotor.winding = Winding()
-machine4._set_None()  # Empty machine
+empty_all(machine4)  # Empty machine
 machine4.type_machine = 4
 machine4.stator.is_stator = True
 machine4.rotor.is_stator = False
@@ -80,7 +81,7 @@ machine5 = MachineSyRM(frame=None, shaft=None)
 machine5.stator = LamSlotWind()
 machine5.stator.winding = Winding()
 machine5.rotor = LamHole()
-machine5._set_None()  # Empty machine
+empty_all(machine5)  # Empty machine
 machine5.rotor.hole = list()
 machine5.rotor.hole.append(empty_hole(PHoleM50))
 machine5.type_machine = 5
@@ -92,7 +93,7 @@ machine7.stator = LamSlotWind()
 machine7.stator.winding = Winding()
 machine7.rotor = LamSlotMag()
 machine7.rotor.slot = SlotM10()
-machine7._set_None()  # Empty machine
+empty_all(machine7)  # Empty machine
 machine7.type_machine = 7
 machine7.stator.is_stator = True
 machine7.rotor.is_stator = False
@@ -101,7 +102,7 @@ machine8 = MachineIPMSM(frame=None, shaft=None)
 machine8.stator = LamSlotWind()
 machine8.stator.winding = Winding()
 machine8.rotor = LamHole()
-machine8._set_None()  # Empty machine
+empty_all(machine8)  # Empty machine
 machine8.rotor.hole = list()
 machine8.rotor.hole.append(empty_hole(PHoleM50, magnet=empty_magnet()))
 machine8.type_machine = 8
@@ -113,7 +114,7 @@ machine9.stator = LamSlotWind()
 machine9.stator.winding = Winding()
 machine9.rotor = LamSlotWind()
 machine9.rotor.winding = Winding()
-machine9._set_None()  # Empty machine
+empty_all(machine9)  # Empty machine
 machine9.rotor.winding.qs = 1
 machine9.rotor.winding.Nlayer = 2
 machine9.rotor.winding.is_change_layer = False
@@ -127,7 +128,7 @@ machine10 = MachineSRM(frame=None, shaft=None)
 machine10.stator = LamSlotWind()
 machine10.stator.winding = Winding()
 machine10.rotor = LamSlot()
-machine10._set_None()  # Empty machine
+empty_all(machine10)  # Empty machine
 machine10.type_machine = 10
 machine10.stator.is_stator = True
 machine10.rotor.is_stator = False
@@ -139,7 +140,7 @@ machine11.rotor = LamSquirrelCageMag()
 machine11.rotor.winding = WindingSC()
 machine11.rotor.hole = list()
 machine11.rotor.hole.append(HoleM50())
-machine11._set_None()  # Empty machine
+empty_all(machine11)  # Empty machine
 machine11.type_machine = 11
 machine11.stator.is_stator = True
 machine11.rotor.is_stator = False

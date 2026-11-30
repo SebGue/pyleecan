@@ -3,21 +3,12 @@
 import pytest
 
 from pyleecan._core.errors import CheckTypeError
-from pyleecan._core.incomplete import allow_incomplete, is_incomplete_allowed, set_empty
+from pyleecan._core.incomplete import set_empty
 from pyleecan.gui.tools.draft import Draft, missing_message
 from pyleecan.material.material import Material
 from pyleecan.slot.slot_w10 import SlotW10
 
 FIELDS = ("W0", "W1")
-
-
-@pytest.fixture(autouse=True)
-def no_global_switch():
-    """The draft does not need the empty fields to be accepted everywhere"""
-    before = is_incomplete_allowed()
-    allow_incomplete(False)
-    yield
-    allow_incomplete(before)
 
 
 def test_copy():

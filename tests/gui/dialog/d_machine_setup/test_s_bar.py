@@ -7,13 +7,14 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
+from pyleecan._core.incomplete import set_empty
 from pyleecan.machine.cond_type21 import CondType21
 from pyleecan.machine.cond_type22 import CondType22
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.material.material import Material
 from pyleecan.slot.slot_w22 import SlotW22
-from tests.gui import gui_option  # Set unit as [m]
+from tests.gui import gui_option, incomplete  # Set unit as [m]
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.p_cond_type21 import PCondType21
 from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.p_cond_type22 import PCondType22
@@ -232,25 +233,25 @@ class TestSBar(object):
         """Check that the check method return errors"""
         lam = LamSquirrelCage(Hscr=0.21, Lscr=0.22)
         lam.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
-        lam.winding.Lewout = None
+        set_empty(lam.winding, "Lewout")
         lam.ring_mat.name = "test2"
         lam.winding.conductor = None
         assert self.widget.check(lam) == "You must set Lewout !"
 
-        lam = LamSquirrelCage(Hscr=None, Lscr=0.22)
+        lam = incomplete(LamSquirrelCage, Hscr=None, Lscr=0.22)
         assert self.widget.check(lam) == "You must set Hscr !"
 
-        lam = LamSquirrelCage(Hscr=0.21, Lscr=None)
+        lam = incomplete(LamSquirrelCage, Hscr=0.21, Lscr=None)
         assert self.widget.check(lam) == "You must set Lscr !"
 
         lam = LamSquirrelCage(Hscr=0.21, Lscr=0.22)
         lam.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         lam.winding.Lewout = 0.23
         lam.ring_mat.name = "test2"
-        lam.winding.conductor = CondType21(Hbar=None, Wbar=0.015)
+        lam.winding.conductor = incomplete(CondType21, Hbar=None, Wbar=0.015)
         assert self.widget.check(lam) == "You must set Hbar !"
 
-        lam.winding.conductor = CondType21(Hbar=0.014, Wbar=None)
+        lam.winding.conductor = incomplete(CondType21, Hbar=0.014, Wbar=None)
         assert self.widget.check(lam) == "You must set Wbar !"
 
 

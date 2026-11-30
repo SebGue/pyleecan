@@ -11,6 +11,8 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QMessageBox
+from pyleecan._core.incomplete import set_empty
+from pyleecan.gui.tools.draft import empty_all
 from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.material.material import Material
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
@@ -112,9 +114,9 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.lf_mur_lin.value() == 0.12
         assert self.widget.w_setup.lf_Wlam.value() == 0.13
         assert self.widget.w_setup.lf_rho_meca.value() == 0.14
-        assert self.widget.w_setup.lf_E.value() == 0.15 / 1e9
+        assert self.widget.w_setup.lf_E.value() == pytest.approx(0.15)
         assert self.widget.w_setup.lf_nu.value() == 0.16
-        assert self.widget.w_setup.lf_G.value() == 0.17 / 1e9
+        assert self.widget.w_setup.lf_G.value() == pytest.approx(0.17)
         assert self.widget.w_setup.lf_L.value() == 0.18
         assert self.widget.w_setup.lf_Cp.value() == 0.19
         assert self.widget.w_setup.lf_alpha.value() == 0.2
@@ -128,7 +130,7 @@ class TestDMatSetup(object):
 
         # Test Raw Material
         backup_mat = self.material_dict[LIB_KEY][0].model_copy(deep=True)
-        self.material_dict[LIB_KEY][0].mag = None
+        set_empty(self.material_dict[LIB_KEY][0], "mag")
         self.widget = DMatLib(material_dict=self.material_dict)
 
         assert self.widget.w_setup.nav_ther.currentIndex() == 1
@@ -138,9 +140,9 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.lf_rho_elec.value() == 0.11
         assert self.widget.w_setup.lf_alpha_elec.value() == 0.1155
         assert self.widget.w_setup.lf_rho_meca.value() == 0.14
-        assert self.widget.w_setup.lf_E.value() == 0.15 / 1e9
+        assert self.widget.w_setup.lf_E.value() == pytest.approx(0.15)
         assert self.widget.w_setup.lf_nu.value() == 0.16
-        assert self.widget.w_setup.lf_G.value() == 0.17 / 1e9
+        assert self.widget.w_setup.lf_G.value() == pytest.approx(0.17)
         assert self.widget.w_setup.lf_L.value() == 0.18
         assert self.widget.w_setup.lf_Cp.value() == 0.19
         assert self.widget.w_setup.lf_alpha.value() == 0.2
@@ -161,20 +163,20 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.lf_alpha_elec.value() == 0.1155
         assert self.widget.w_setup.lf_mur_lin.value() == 0.22
         assert self.widget.w_setup.lf_Brm20.value() == 0.23
-        assert self.widget.w_setup.lf_alpha_Br.value() == -24
+        assert self.widget.w_setup.lf_alpha_Br.value() == -0.24
         assert self.widget.w_setup.lf_rho_meca.value() == 0.14
 
-        assert self.widget.w_setup.lf_Ex.value() == 0.15 / 1e9
-        assert self.widget.w_setup.lf_Ey.value() == 0.152 / 1e9
-        assert self.widget.w_setup.lf_Ez.value() == 0.153 / 1e9
+        assert self.widget.w_setup.lf_Ex.value() == pytest.approx(0.15)
+        assert self.widget.w_setup.lf_Ey.value() == pytest.approx(0.152)
+        assert self.widget.w_setup.lf_Ez.value() == pytest.approx(0.153)
 
         assert self.widget.w_setup.lf_nu_xy.value() == 0.16
         assert self.widget.w_setup.lf_nu_yz.value() == 0.162
         assert self.widget.w_setup.lf_nu_xz.value() == 0.163
 
-        assert self.widget.w_setup.lf_Gxy.value() == 0.17 / 1e9
-        assert self.widget.w_setup.lf_Gyz.value() == pytest.approx(0.172 / 1e9, 0.01)
-        assert self.widget.w_setup.lf_Gxz.value() == 0.173 / 1e9
+        assert self.widget.w_setup.lf_Gxy.value() == pytest.approx(0.17)
+        assert self.widget.w_setup.lf_Gyz.value() == pytest.approx(0.172)
+        assert self.widget.w_setup.lf_Gxz.value() == pytest.approx(0.173)
 
         assert self.widget.w_setup.lf_Lx.value() == 0.18
         assert self.widget.w_setup.lf_Ly.value() == 0.182
@@ -185,31 +187,31 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.lf_cost_unit.value() == 0.21
 
         # Test Magnet material None elec
-        self.material_dict[LIB_KEY][0].elec = None
+        set_empty(self.material_dict[LIB_KEY][0], "elec")
         self.widget = DMatLib(material_dict=self.material_dict)
         assert self.widget.w_setup.mat.elec is not None
 
         # Test Magnet material None eco
-        self.material_dict[LIB_KEY][0].eco = None
+        set_empty(self.material_dict[LIB_KEY][0], "eco")
         self.widget = DMatLib(material_dict=self.material_dict)
 
         assert self.widget.w_setup.mat.eco is not None
 
         # Test Magnet material None HT
-        self.material_dict[LIB_KEY][0].HT = None
+        set_empty(self.material_dict[LIB_KEY][0], "HT")
         self.widget = DMatLib(material_dict=self.material_dict)
 
         assert self.widget.w_setup.mat.HT is not None
 
         # Test Magnet material None struct
-        self.material_dict[LIB_KEY][0].struct = None
+        set_empty(self.material_dict[LIB_KEY][0], "struct")
         self.widget = DMatLib(material_dict=self.material_dict)
 
         assert self.widget.w_setup.mat.struct is not None
 
         # Test material with all at None (in particular name and alpha_Br)
         self.material_dict[LIB_KEY][0] = backup_mat
-        self.material_dict[LIB_KEY][0]._set_None()
+        empty_all(self.material_dict[LIB_KEY][0])
         self.widget = DMatLib(material_dict=self.material_dict)
 
     def test_set_name(self):

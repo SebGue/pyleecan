@@ -104,7 +104,7 @@ def generate_executable(
         # Delete all .ui files
         for root, dirs, files in os.walk(join(PRJ_PATH, "pyleecan", "GUI")):
             for name in files:
-                if name[-3:] == ".ui" or name == "gen_list.json":
+                if name[-3:] == ".ui":
                     print("Deleting " + join(root, name))
                     os.remove(join(root, name))
     else:

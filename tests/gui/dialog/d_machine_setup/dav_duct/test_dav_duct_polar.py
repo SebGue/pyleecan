@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
 
+from tests.gui import incomplete
 import sys
 
 import pytest
 from PySide6 import QtWidgets
 from PySide6.QtWidgets import QTabBar
 
+from pyleecan._core.incomplete import set_empty
 from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.ventilation_polar import VentilationPolar
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
@@ -198,19 +200,19 @@ class TestDAVDuctPolar(object):
     def test_check_PVentPolar(self, setup):
         """Test that check of PVentPolar"""
         lam = Lamination(Rint=0.1, Rext=1, is_stator=True, is_internal=True)
-        vent = VentilationPolar(Zh=1, H0=21e-3, D0=31e-3, W1=41e-3, Alpha0=None)
+        vent = incomplete(VentilationPolar, Zh=1, H0=21e-3, D0=31e-3, W1=41e-3, Alpha0=None)
         assert PVentPolar(vent=vent, lam=lam).check() is None
         assert vent.Alpha0 == 0  # check set default value to 0
 
-        vent = VentilationPolar(Zh=1, H0=21e-3, D0=31e-3, W1=None, Alpha0=0)
+        vent = incomplete(VentilationPolar, Zh=1, H0=21e-3, D0=31e-3, W1=None, Alpha0=0)
         assert PVentPolar(vent=vent, lam=lam).check() == "You must set W1 !"
 
-        vent = VentilationPolar(Zh=1, H0=21e-3, D0=None, W1=41e-3, Alpha0=0)
+        vent = incomplete(VentilationPolar, Zh=1, H0=21e-3, D0=None, W1=41e-3, Alpha0=0)
         assert PVentPolar(vent=vent, lam=lam).check() == "You must set D0 !"
 
-        vent = VentilationPolar(Zh=1, H0=None, D0=31e-3, W1=41e-3, Alpha0=0)
+        vent = incomplete(VentilationPolar, Zh=1, H0=None, D0=31e-3, W1=41e-3, Alpha0=0)
         assert PVentPolar(vent=vent, lam=lam).check() == "You must set H0 !"
 
-        vent.Zh = None  # Default value
+        set_empty(vent, "Zh")  # Default value
         PVentPolar(vent=vent, lam=lam)
         assert vent.Zh == 8

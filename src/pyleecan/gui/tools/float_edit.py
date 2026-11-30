@@ -63,6 +63,10 @@ class FloatEdit(QLineEdit):
                 self.setText(format(self.u.get_m(value), ".8g"))
             elif self.unit == "deg":  # Value in rad
                 self.setText(format(value / pi * 180, ".8g"))
+            elif self.unit == "GPa":  # Value in Pa
+                self.setText(format(value / 1e9, ".8g"))
+            elif self.unit == "%":
+                self.setText(format(value * 100, ".8g"))
             else:
                 self.setText(format(value, ".8g"))
 
@@ -88,6 +92,10 @@ class FloatEdit(QLineEdit):
                 return self.u.set_m(value)
             elif self.unit == "deg":
                 return value / 180 * pi
+            elif self.unit == "GPa":
+                return value * 1e9
+            elif self.unit == "%":
+                return value / 100
             else:
                 return value
         except Exception:

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+from tests.gui import incomplete
 import sys
 from os.path import join, isfile
 from random import uniform
@@ -7,6 +8,7 @@ from PySide6 import QtWidgets
 from PySide6.QtCore import Qt
 import mock
 import pytest
+from pyleecan._core.incomplete import set_empty
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.slot.slot_w22 import SlotW22
@@ -91,11 +93,11 @@ class TestSWinding(object):
         self.test_obj.stator = LamSlotWind()
         self.test_obj.stator.slot = SlotW22(Zs=36, H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         self.test_obj.stator.winding = Winding()
-        self.test_obj.stator.winding.qs = None
+        set_empty(self.test_obj.stator.winding, "qs")
         self.test_obj.stator.winding.coil_pitch = None
-        self.test_obj.stator.winding.Nslot_shift_wind = None
-        self.test_obj.stator.winding.Ntcoil = None
-        self.test_obj.stator.winding.is_reverse_wind = None
+        set_empty(self.test_obj.stator.winding, "Nslot_shift_wind")
+        set_empty(self.test_obj.stator.winding, "Ntcoil")
+        set_empty(self.test_obj.stator.winding, "is_reverse_wind")
 
         self.widget = SWinding(
             machine=self.test_obj, material_dict=dict(), is_stator=True
@@ -223,7 +225,7 @@ class TestSWinding(object):
         """Check that the check works correctly"""
         rotor = LamSlotWind()
         rotor.slot = SlotW22(Zs=36, H0=0.001, H2=0.01, W0=0.1, W2=0.2)
-        rotor.winding = Winding(p=8, qs=None)
+        rotor.winding = incomplete(Winding, p=8, qs=None)
 
         assert "Error in winding matrix gen" in self.widget.check(rotor)
 

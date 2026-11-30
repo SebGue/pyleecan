@@ -197,16 +197,6 @@ class PyleecanModel(BaseModel, PyleecanBase):
         put_empty_items(obj, items)
         return obj
 
-    def _set_None(self):
-        """Empty the fields, of the nested objects too (GUI, until Phase 2 Step 6)."""
-        with incomplete_allowed():
-            for name in type(self).model_fields:
-                value = getattr(self, name)
-                if isinstance(value, PyleecanModel):
-                    value._set_None()
-                else:
-                    setattr(self, name, None)
-
     @model_serializer(mode="wrap")
     def _dump_class(self, handler):
         data = handler(self)
