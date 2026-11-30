@@ -20,7 +20,7 @@ def test_EEC_SCIM():
     """Calculate magnetizing flux"""
 
     # Prepare simulation
-    machine = load(join(DATA_DIR, "machine", "Audi_eTron.json"))
+    machine = load(join(DATA_DIR, "machine", "AUDI_eTron.json"))
 
     Rs = machine.stator.comp_resistance_wind()
     Rr = machine.rotor.comp_resistance_wind()

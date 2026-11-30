@@ -29,7 +29,7 @@ def test_convert_MeshVTK():
 @pytest.mark.skip(reason="failed in v1: to investigate")
 def test_convert_MeshMat():
     meshmat = ImportMeshMat(
-        file_path=join(TEST_DATA_DIR, "Mesh\\mesh_test_mixte.unv"),
+        file_path=join(TEST_DATA_DIR, "mesh/mesh_test_mixte.unv"),
     ).get_data()
 
     meshvtk = meshmat.convert("MeshVTK")

@@ -14,7 +14,7 @@ def test_notch(is_show_fig=False):
 
     # Load machines
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
-    Audi_eTron = load(join(DATA_DIR, "machine", "Audi_eTron.json"))
+    Audi_eTron = load(join(DATA_DIR, "machine", "AUDI_eTron.json"))
 
     # Add notches to Toyota_Prius
     p = Toyota_Prius.get_pole_pair_number()

@@ -12,7 +12,7 @@ from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
 from pyleecan.definitions import DATA_DIR as data_test, MAIN_DIR
 from pyleecan._core.io.load import load_matlib
 
-matlib_path = join(data_test, "Material")
+matlib_path = join(data_test, "material")
 machine_path = join(MAIN_DIR, "data", "machine")
 
 SCIM_dict = {

@@ -216,7 +216,7 @@ def test_comp_normal_to_edge():
 
     plt.xlim([-lim, lim])
     plt.ylim([-lim, lim])
-    plt.savefig(save_path + "\\normal_edge_.png")
+    plt.savefig(save_path + "/normal_edge_.png")
 
 
 if __name__ == "__main__":

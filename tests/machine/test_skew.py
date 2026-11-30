@@ -21,7 +21,7 @@ def test_skew_pattern():
 
     # Load machines
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
-    Audi_eTron = load(join(DATA_DIR, "machine", "Audi_eTron.json"))
+    Audi_eTron = load(join(DATA_DIR, "machine", "AUDI_eTron.json"))
 
     Z1 = Toyota_Prius.stator.get_Zs()
     ssp1 = 2 * pi / Z1
