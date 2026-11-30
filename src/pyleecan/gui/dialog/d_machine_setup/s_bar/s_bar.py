@@ -1,5 +1,10 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from PySide6.QtWidgets import QListView
 
+from pyleecan._core.check import needed
 from pyleecan._core.incomplete import set_empty
 from pyleecan.gui.dialog.d_machine_setup.s_bar.ui_s_bar import Ui_SBar
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.cond_page import empty_cond
@@ -20,6 +25,10 @@ COND_NAME = [wid.cond_name for wid in WIDGET_LIST]
 
 class SBar(Ui_SBar, DraftPage):
     """Step to setup the Rotor Bar for SCIM machine"""
+
+    if TYPE_CHECKING:
+        # Page of the conductor (of WIDGET_LIST), for the type checkers
+        w_bar: Any
 
     # Information for the DMachineSetup nav
     step_name = "Bar"
@@ -133,12 +142,13 @@ class SBar(Ui_SBar, DraftPage):
 
     def show_bar(self, index):
         """Show the page of a conductor"""
-        self.g_bar.layout().removeWidget(self.w_bar)
+        layout = needed(self.g_bar.layout(), "layout")
+        layout.removeWidget(self.w_bar)
         self.w_bar.hide()  # Deleted by Qt (no garbage collection crash)
         self.w_bar.deleteLater()
         self.w_bar = WIDGET_LIST[index](self.machine, self.material_dict)
         self.w_bar.saveNeeded.connect(self.saveNeeded)
-        self.g_bar.layout().addWidget(self.w_bar)
+        layout.addWidget(self.w_bar)
 
     def s_set_bar_type(self, index):
         """Setup the Gui for the selected conductor type

@@ -1,5 +1,9 @@
 """Base of the pages to set a ventilation, on a draft."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from pyleecan.gui.tools.draft import missing_fields, missing_message
 from pyleecan.gui.tools.draft_page import DraftPage
 from pyleecan.gui.tools.spin_info import set_spin_info
@@ -7,6 +11,12 @@ from pyleecan.gui.tools.spin_info import set_spin_info
 
 class VentPage(DraftPage):
     """Page to set a ventilation"""
+
+    if TYPE_CHECKING:
+        # Widgets of the .ui files, for the type checkers
+        si_Zh: Any
+        in_Zh: Any
+        w_out: Any
 
     # Information for Hole combobox
     hole_name = None
@@ -25,12 +35,12 @@ class VentPage(DraftPage):
         vent : Hole
             current ventilation to edit
         """
-        self.edited_lam = lam
-        self.edited_vent = vent
-        if vent.Zh is None:
-            vent.Zh = 8
-        if vent.Alpha0 is None:
-            vent.Alpha0 = 0
+        self.edited_lam: Any = lam  # Possibly not finished
+        self.edited_vent: Any = vent
+        if self.edited_vent.Zh is None:
+            self.edited_vent.Zh = 8
+        if self.edited_vent.Alpha0 is None:
+            self.edited_vent.Alpha0 = 0
         self.start(vent)
 
     @property

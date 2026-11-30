@@ -1,3 +1,5 @@
+from typing import Any
+
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QGroupBox, QLabel, QVBoxLayout, QWidget
 
@@ -42,7 +44,7 @@ class WBarOut(QGroupBox):
         """
 
         # For readibility
-        parent = self.parent()
+        parent: Any = self.parent()
         while not hasattr(parent, "lam"):
             parent = parent.parent()
         lam = parent.lam

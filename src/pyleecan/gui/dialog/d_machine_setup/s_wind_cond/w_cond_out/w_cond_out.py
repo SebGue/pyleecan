@@ -1,3 +1,5 @@
+from typing import Any
+
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QGroupBox, QLabel, QVBoxLayout, QWidget
 
@@ -73,10 +75,10 @@ class WCondOut(QGroupBox):
             A WCondOut object
         """
 
-        obj = self
-        while not hasattr(obj.parent(), "lam") or obj.parent() is None:
-            obj = obj.parent()
-        parent = obj.parent()
+        # Page of the conductor: the first parent with a lamination
+        parent: Any = self.parent()
+        while not hasattr(parent, "lam"):
+            parent = parent.parent()
         lam = parent.lam
 
         Sslot_txt = self.tr("Slot surface: ")

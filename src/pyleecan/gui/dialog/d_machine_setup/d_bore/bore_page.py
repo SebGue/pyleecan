@@ -1,5 +1,9 @@
 """Base of the pages to set a bore shape, on a draft."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from math import isfinite
 
 from pyleecan.gui.tools.draft import missing_fields, missing_message
@@ -9,6 +13,12 @@ from pyleecan.gui.tools.spin_info import set_spin_info
 
 class BorePage(DraftPage):
     """Page to set a bore shape"""
+
+    if TYPE_CHECKING:
+        # Widgets of the .ui files, for the type checkers
+        si_N: Any
+        in_N: Any
+        w_out: Any
 
     # Information for bore combobox
     bore_name = None
@@ -25,10 +35,10 @@ class BorePage(DraftPage):
         lamination : Lamination
             current lamination to edit
         """
-        self.edited_lamination = lamination
-        bore = lamination.bore
+        self.edited_lamination: Any = lamination  # Possibly not finished
+        bore = self.edited_lamination.bore
         if bore.N in (None, 0):
-            bore.N = 2 * lamination.get_pole_pair_number()
+            bore.N = 2 * self.edited_lamination.get_pole_pair_number()
         if bore.alpha is None:
             bore.alpha = 0
         self.start(bore)

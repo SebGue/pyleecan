@@ -1,8 +1,11 @@
+from typing import Any, cast
+
 from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QDialog, QMessageBox, QWidget
 
+from pyleecan._core.check import needed
 from pyleecan.slot.hole_ud import HoleUD
 from pyleecan.gui.tools.log_error import log_error
 from pyleecan._core.io.load import load
@@ -39,8 +42,8 @@ class PVentUD(Ui_PVentUD, QWidget):
         self.setupUi(self)
 
         # Set properties
-        self.lam = lam
-        self.vent = vent
+        self.lam: Any = lam  # Possibly not finished
+        self.vent: Any = vent
         self.u = gui_option.unit
 
         # Set vent values
@@ -51,7 +54,7 @@ class PVentUD(Ui_PVentUD, QWidget):
 
         # Setup Path selector for Json files
         self.w_path_json.obj = None
-        self.w_path_json.param_name = None
+        self.w_path_json.param_name = ""
         self.w_path_json.verbose_name = "Load from json"
         self.w_path_json.extension = "JSON file (*.json)"
         self.w_path_json.update_widget()
@@ -147,7 +150,7 @@ class PVentUD(Ui_PVentUD, QWidget):
         self.si_Zh.blockSignals(True)
         self.si_Zh.setValue(self.vent.Zh)
         self.si_Zh.blockSignals(False)
-        self.vent.Alpha0 = self.parent().lf_Alpha0.value()
+        self.vent.Alpha0 = cast(Any, self.parent()).lf_Alpha0.value()
 
         # Update the new GUI according to the new vent
         self.update_graph()
@@ -170,7 +173,7 @@ class PVentUD(Ui_PVentUD, QWidget):
     def set_dxf_path(self):
         """Update the vent according to the file defined by DXF_Slot"""
         # Get the saving path from DXF_Slot
-        self.w_path_json.set_path_txt(self.dxf_gui.save_path)
+        self.w_path_json.set_path_txt(needed(self.dxf_gui, "dxf_gui").save_path)
         # Update vent and GUI
         self.load_hole()
         self.dxf_gui = None

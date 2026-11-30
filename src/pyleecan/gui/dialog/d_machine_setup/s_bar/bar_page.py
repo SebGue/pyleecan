@@ -1,5 +1,9 @@
 """Base of the pages to set a bar, on a draft."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.cond_page import empty_cond
 from pyleecan.gui.tools.draft import missing_fields, missing_message
 from pyleecan.gui.tools.draft_page import DraftPage
@@ -8,8 +12,13 @@ from pyleecan.gui.tools.draft_page import DraftPage
 class BarPage(DraftPage):
     """Page to set the bar of a squirrel cage"""
 
+    if TYPE_CHECKING:
+        # Widgets of the .ui files, for the type checkers
+        w_mat: Any
+        w_out: Any
+
     # Information for SBar combobox
-    cond_type = None
+    cond_type: Any = None
     cond_name = None
     direct_fields = ("cond_mat",)
 
@@ -25,9 +34,9 @@ class BarPage(DraftPage):
         material_dict: dict
             Materials dictionary (library + machine)
         """
-        self.machine = machine
+        self.machine: Any = machine  # Possibly not finished
         self.material_dict = material_dict
-        winding = machine.rotor.winding
+        winding = self.machine.rotor.winding
         if not isinstance(winding.conductor, self.cond_type):
             winding.conductor = empty_cond(type(self))
         winding.conductor.ins_mat = None  # No insulation for Bar

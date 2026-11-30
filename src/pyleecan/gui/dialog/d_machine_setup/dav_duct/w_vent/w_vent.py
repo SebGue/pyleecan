@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from numpy import pi
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QApplication, QWidget
@@ -21,6 +25,10 @@ HOLE_NAME = [wid.hole_name for wid in PAGE_INDEX]
 
 class WVent(Ui_WVent, QWidget):
     """Widget to setup a Ventilation in the list"""
+
+    if TYPE_CHECKING:
+        # Page of the ventilation (of PAGE_INDEX), for the type checkers
+        w_vent: Any
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()

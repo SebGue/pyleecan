@@ -1,3 +1,5 @@
+from typing import Any
+
 from numpy import pi
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QGroupBox, QLabel, QVBoxLayout, QWidget
@@ -56,12 +58,12 @@ class WVentOut(QGroupBox):
             A WVentOut object
         """
 
-        if hasattr(self.parent(), "lam"):
-            lam = self.parent().lam
-            vent = self.parent().vent
-        else:  # For VentUD
-            lam = self.parent().parent().parent().parent().lam
-            vent = self.parent().parent().parent().parent().vent
+        # Page of the ventilation: the first parent with a lamination
+        parent: Any = self.parent()
+        while not hasattr(parent, "lam"):
+            parent = parent.parent()
+        lam = parent.lam
+        vent = parent.vent
 
         # Lamination output
         lam_name = lam.get_label(is_add_id=False)

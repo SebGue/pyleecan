@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from logging import getLogger
 
 from numpy import pi
@@ -20,12 +24,16 @@ WIDGET_LIST = [
     PBoreFlower,
     PBoreSinePole,
 ]
-INIT_INDEX = [wid.bore_type for wid in WIDGET_LIST]
+INIT_INDEX: list[Any] = [wid.bore_type for wid in WIDGET_LIST]
 BORE_NAME = [wid.bore_name for wid in WIDGET_LIST]
 
 
 class DBore(Ui_DBore, QDialog):
     """Step to set the bore with winding"""
+
+    if TYPE_CHECKING:
+        # Page of the bore (of WIDGET_LIST), for the type checkers
+        w_bore: Any
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
@@ -58,7 +66,7 @@ class DBore(Ui_DBore, QDialog):
         for bore in BORE_NAME:
             self.c_bore_type.addItem(bore)
         # Avoid erase all the parameters when navigating though the bores
-        self.previous_bore = dict()
+        self.previous_bore: dict[Any, Any] = dict()
         for bore_type in INIT_INDEX:
             self.previous_bore[bore_type] = None
 

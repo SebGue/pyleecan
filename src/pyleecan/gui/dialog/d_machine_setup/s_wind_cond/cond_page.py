@@ -1,5 +1,9 @@
 """Base of the pages to set a conductor, on a draft."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from pyleecan._core.incomplete import set_empty
 from pyleecan.gui.tools.draft import Draft, missing_fields, missing_message
 from pyleecan.gui.tools.draft_page import DraftPage
@@ -9,14 +13,23 @@ from pyleecan.gui.tools.spin_info import set_spin_info
 class CondPage(DraftPage):
     """Page to set the conductor of a winding, and the length of its end winding"""
 
+    if TYPE_CHECKING:
+        # Widgets of the .ui files, for the type checkers
+        in_Lewout: Any
+        unit_Lewout: Any
+        g_ins: Any
+        w_mat_0: Any
+        w_mat_1: Any
+        w_out: Any
+
     # Information for the combobox
-    cond_type = None
+    cond_type: Any = None
     cond_name = None
     strands = {}
     """Numbers of strands: name of the spinbox of each field (si_X, in_X)"""
     single_image = None
     """Schematics with one strand"""
-    insulation = ()
+    insulation: tuple = ()
     """Fields of the insulation, not used without it"""
     strand_labels = ()
     """Name of the fields for the user: field, text with several strands, with one"""
@@ -39,10 +52,10 @@ class CondPage(DraftPage):
         machine : Machine
             Machine holding the lamination (for the material library)
         """
-        self.edited_lam = lamination
+        self.edited_lam: Any = lamination  # Possibly not finished
         self.material_dict = material_dict
         self.machine = machine
-        winding = lamination.winding
+        winding = self.edited_lam.winding
         if not isinstance(winding.conductor, self.cond_type):
             winding.conductor = empty_cond(type(self))
         if winding.Lewout is None:

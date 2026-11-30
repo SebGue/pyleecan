@@ -1,3 +1,5 @@
+from typing import Any
+
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QGroupBox, QLabel, QVBoxLayout, QWidget
 
@@ -35,10 +37,10 @@ class WBoreOut(QGroupBox):
             A WBoreOut object
         """
 
-        obj = self
-        while not hasattr(obj.parent(), "lamination") or obj.parent() is None:
-            obj = obj.parent()
-        parent = obj.parent()
+        # Page of the bore: the first parent with a lamination
+        parent: Any = self.parent()
+        while not hasattr(parent, "lamination"):
+            parent = parent.parent()
         lam = parent.lamination
 
         if lam.is_stator:

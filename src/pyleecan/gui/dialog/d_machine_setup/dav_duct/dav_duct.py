@@ -1,7 +1,10 @@
+from typing import cast
+
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import QDialog, QMessageBox
 
+from pyleecan._core.check import needed
 from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
@@ -56,6 +59,10 @@ class DAVDuct(Ui_DAVDuct, QDialog):
             self.valid_vent()
         event.accept()
 
+    def get_tab(self, index) -> WVent:
+        """Tab of a ventilation"""
+        return cast(WVent, self.tab_vent.widget(index))
+
     def new_vent(self):
         """Ventilation to fill"""
         return empty_object(VentilationCirc, (*PVentCirc.fields, "Zh"))
@@ -76,7 +83,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
             self.lam.axial_vent.append(self.new_vent())
             index = len(self.lam.axial_vent) - 1
         else:
-            index = idx_vent
+            index = needed(idx_vent, "idx_vent")
         tab = WVent(self.lam, index=index)
         self.tab_vent.addTab(tab, "Set " + str(index + 1))
 
@@ -90,7 +97,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         """
         # The tabs are built again
         for ii in range(self.tab_vent.count()):
-            self.tab_vent.widget(ii).apply_draft()
+            self.get_tab(ii).apply_draft()
         if len(self.lam.axial_vent) > 1:
             self.tab_vent.removeTab(index)
             self.lam.axial_vent.pop(index)
@@ -142,7 +149,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
             a DAVDuct object
         """
         for ii in range(self.tab_vent.count()):
-            error = self.tab_vent.widget(ii).check()
+            error = self.get_tab(ii).check()
             if error is not None:
                 return "Vent " + str(ii + 1) + ": " + error
         return None

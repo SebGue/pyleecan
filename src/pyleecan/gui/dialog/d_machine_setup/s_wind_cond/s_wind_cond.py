@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
@@ -14,6 +18,10 @@ name_list = [wid.cond_name for wid in wid_list]
 
 class SWindCond(Ui_SWindCond, QWidget):
     """Step to define the winding conductor"""
+
+    if TYPE_CHECKING:
+        # Page of the conductor (of wid_list), for the type checkers
+        w_cond: Any
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
