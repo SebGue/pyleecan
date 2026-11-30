@@ -27,3 +27,20 @@
         # Modification from the rotation  of the object
         self.begin = self.begin * exp(1j * angle)
         self.center = self.center * exp(1j * angle)
+    def scale(self, scale_factor):
+        """Scale the coordinates of the begin/end
+
+        Parameters
+        ----------
+        self : Arc2
+            An Arc2 Object
+        scale_factor : float
+            the Scale factor [-]
+
+        Returns
+        -------
+        None
+        """
+
+        self.begin = self.begin * scale_factor
+        self.center = self.center * scale_factor
