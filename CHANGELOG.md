@@ -325,6 +325,12 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
 - The dataclass `model_validate` caches the type hints of each class (twice
   as fast on a machine).
 
+### Removed
+
+- v1 imports: the error names the v2 import, or why the name is removed.
+- `LUTdq.comp_MTPA` (legacy `Functions.Electrical.comp_MTPA`, written for an older
+  equivalent circuit API, it did not run), `EquivalentError` (never raised).
+
 ### Deprecated
 
 - Reading a container through the parent links: a method called without
@@ -333,9 +339,6 @@ validated against it (Phase 1). The legacy code is removed in Phase 2.
   `classes_common.parents.ContainerFallbackWarning`
   (a `PendingDeprecationWarning`, silent by default) when a parent link
   provides it; Phase 2 turns it into a `DeprecationWarning`.
-- `LUTdq.comp_MTPA` (and the legacy path `Functions.Electrical.comp_MTPA`):
-  written for an older equivalent circuit API, it does not run with the
-  current one; it warns and is removed in Phase 2.
 
 ### Fixed
 

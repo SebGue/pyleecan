@@ -1,0 +1,4290 @@
+{
+"pyleecan.Classes.Arc": {
+"Arc": "from pyleecan.geometry import Arc"
+},
+"pyleecan.Classes.Arc1": {
+"Arc1": "from pyleecan.geometry import Arc1"
+},
+"pyleecan.Classes.Arc2": {
+"Arc2": "from pyleecan.geometry import Arc2"
+},
+"pyleecan.Classes.Arc3": {
+"Arc3": "from pyleecan.geometry import Arc3"
+},
+"pyleecan.Classes.Bore": {
+"Bore": "from pyleecan.machine import Bore"
+},
+"pyleecan.Classes.BoreFlower": {
+"BoreFlower": "from pyleecan.machine import BoreFlower"
+},
+"pyleecan.Classes.BoreLSRPM": {
+"BoreLSRPM": "from pyleecan.machine import BoreLSRPM"
+},
+"pyleecan.Classes.BoreSinePole": {
+"BoreSinePole": "from pyleecan.machine import BoreSinePole"
+},
+"pyleecan.Classes.BoreUD": {
+"BoreUD": "from pyleecan.machine import BoreUD"
+},
+"pyleecan.Classes.Circle": {
+"Circle": "from pyleecan.geometry import Circle"
+},
+"pyleecan.Classes.CondType11": {
+"CondType11": "from pyleecan.machine import CondType11"
+},
+"pyleecan.Classes.CondType12": {
+"CondType12": "from pyleecan.machine import CondType12"
+},
+"pyleecan.Classes.CondType13": {
+"CondType13": "from pyleecan.machine import CondType13"
+},
+"pyleecan.Classes.CondType21": {
+"CondType21": "from pyleecan.machine import CondType21"
+},
+"pyleecan.Classes.CondType22": {
+"CondType22": "from pyleecan.machine import CondType22"
+},
+"pyleecan.Classes.Conductor": {
+"Conductor": "from pyleecan.machine import Conductor"
+},
+"pyleecan.Classes.Convert": {
+"Convert": "from pyleecan.converter import Convert"
+},
+"pyleecan.Classes.ConvertMC": {
+"ConvertMC": "from pyleecan.converter import ConvertMC"
+},
+"pyleecan.Classes.DXFImport": {
+"DXFImport": "from pyleecan.simulation import DXFImport"
+},
+"pyleecan.Classes.Data": {
+"Data": "from pyleecan.scidatatool import Data"
+},
+"pyleecan.Classes.Data1D": {
+"Data1D": "from pyleecan.scidatatool import Data1D"
+},
+"pyleecan.Classes.DataDual": {
+"DataDual": "from pyleecan.scidatatool import DataDual"
+},
+"pyleecan.Classes.DataFreq": {
+"DataFreq": "from pyleecan.scidatatool import DataFreq"
+},
+"pyleecan.Classes.DataKeeper": {
+"DataKeeper": "from pyleecan.simulation import DataKeeper"
+},
+"pyleecan.Classes.DataLinspace": {
+"DataLinspace": "from pyleecan.scidatatool import DataLinspace"
+},
+"pyleecan.Classes.DataND": {
+"DataND": "from pyleecan.scidatatool import DataND"
+},
+"pyleecan.Classes.DataPattern": {
+"DataPattern": "from pyleecan.scidatatool import DataPattern"
+},
+"pyleecan.Classes.DataTime": {
+"DataTime": "from pyleecan.scidatatool import DataTime"
+},
+"pyleecan.Classes.Drive": {
+"Drive": "from pyleecan.electrical import Drive"
+},
+"pyleecan.Classes.DriveWave": {
+"DriveWave": "from pyleecan.electrical import DriveWave"
+},
+"pyleecan.Classes.EEC": {
+"EEC": "from pyleecan.electrical import EEC"
+},
+"pyleecan.Classes.EEC_LSRPM": {
+"EEC_LSRPM": "from pyleecan.electrical import EEC_LSRPM"
+},
+"pyleecan.Classes.EEC_PMSM": {
+"EEC_PMSM": "from pyleecan.electrical import EEC_PMSM"
+},
+"pyleecan.Classes.EEC_SCIM": {
+"EEC_SCIM": "from pyleecan.electrical import EEC_SCIM"
+},
+"pyleecan.Classes.ElecLUTdq": {
+"ElecLUTdq": "from pyleecan.electrical import ElecLUTdq"
+},
+"pyleecan.Classes.Electrical": {
+"Electrical": "from pyleecan.electrical import Electrical"
+},
+"pyleecan.Classes.ElementMat": {
+"ElementMat": "from pyleecan.mesh import ElementMat"
+},
+"pyleecan.Classes.Elmer": {
+"Elmer": "from pyleecan.elmer import Elmer"
+},
+"pyleecan.Classes.ElmerResults": {
+"ElmerResults": "from pyleecan.elmer import ElmerResults"
+},
+"pyleecan.Classes.ElmerResultsVTU": {
+"ElmerResultsVTU": "from pyleecan.elmer import ElmerResultsVTU"
+},
+"pyleecan.Classes.EndWinding": {
+"EndWinding": "from pyleecan.machine import EndWinding"
+},
+"pyleecan.Classes.EndWindingCirc": {
+"EndWindingCirc": "from pyleecan.machine import EndWindingCirc"
+},
+"pyleecan.Classes.EndWindingRect": {
+"EndWindingRect": "from pyleecan.machine import EndWindingRect"
+},
+"pyleecan.Classes.FPGNSeg": {
+"FPGNSeg": "from pyleecan.mesh import FPGNSeg"
+},
+"pyleecan.Classes.FPGNTri": {
+"FPGNTri": "from pyleecan.mesh import FPGNTri"
+},
+"pyleecan.Classes.Force": {
+"Force": "from pyleecan.force import Force"
+},
+"pyleecan.Classes.ForceMT": {
+"ForceMT": "from pyleecan.force import ForceMT"
+},
+"pyleecan.Classes.ForceTensor": {
+"ForceTensor": "from pyleecan.force import ForceTensor"
+},
+"pyleecan.Classes.Frame": {
+"Frame": "from pyleecan.machine import Frame"
+},
+"pyleecan.Classes.FrameBar": {
+"FrameBar": "from pyleecan.machine import FrameBar"
+},
+"pyleecan.Classes.GUIOption": {
+"GUIOption": "from pyleecan.gui_option import GUIOption"
+},
+"pyleecan.Classes.GaussPoint": {
+"GaussPoint": "from pyleecan.mesh import GaussPoint"
+},
+"pyleecan.Classes.Hole": {
+"Hole": "from pyleecan.slot import Hole"
+},
+"pyleecan.Classes.HoleM50": {
+"HoleM50": "from pyleecan.slot import HoleM50"
+},
+"pyleecan.Classes.HoleM51": {
+"HoleM51": "from pyleecan.slot import HoleM51"
+},
+"pyleecan.Classes.HoleM52": {
+"HoleM52": "from pyleecan.slot import HoleM52"
+},
+"pyleecan.Classes.HoleM52R": {
+"HoleM52R": "from pyleecan.slot import HoleM52R"
+},
+"pyleecan.Classes.HoleM53": {
+"HoleM53": "from pyleecan.slot import HoleM53"
+},
+"pyleecan.Classes.HoleM54": {
+"HoleM54": "from pyleecan.slot import HoleM54"
+},
+"pyleecan.Classes.HoleM57": {
+"HoleM57": "from pyleecan.slot import HoleM57"
+},
+"pyleecan.Classes.HoleM58": {
+"HoleM58": "from pyleecan.slot import HoleM58"
+},
+"pyleecan.Classes.HoleM60": {
+"HoleM60": "from pyleecan.slot import HoleM60"
+},
+"pyleecan.Classes.HoleM61": {
+"HoleM61": "from pyleecan.slot import HoleM61"
+},
+"pyleecan.Classes.HoleM62": {
+"HoleM62": "from pyleecan.slot import HoleM62"
+},
+"pyleecan.Classes.HoleM63": {
+"HoleM63": "from pyleecan.slot import HoleM63"
+},
+"pyleecan.Classes.HoleMLSRPM": {
+"HoleMLSRPM": "from pyleecan.slot import HoleMLSRPM"
+},
+"pyleecan.Classes.HoleMag": {
+"HoleMag": "from pyleecan.slot import HoleMag"
+},
+"pyleecan.Classes.HoleUD": {
+"HoleUD": "from pyleecan.slot import HoleUD"
+},
+"pyleecan.Classes.Import": {
+"Import": "from pyleecan.import_data import Import"
+},
+"pyleecan.Classes.ImportData": {
+"ImportData": "from pyleecan.import_data import ImportData"
+},
+"pyleecan.Classes.ImportGenMatrixSin": {
+"ImportGenMatrixSin": "from pyleecan.import_data import ImportGenMatrixSin"
+},
+"pyleecan.Classes.ImportGenPWM": {
+"ImportGenPWM": "from pyleecan.import_data import ImportGenPWM"
+},
+"pyleecan.Classes.ImportGenToothSaw": {
+"ImportGenToothSaw": "from pyleecan.import_data import ImportGenToothSaw"
+},
+"pyleecan.Classes.ImportGenVectLin": {
+"ImportGenVectLin": "from pyleecan.import_data import ImportGenVectLin"
+},
+"pyleecan.Classes.ImportGenVectSin": {
+"ImportGenVectSin": "from pyleecan.import_data import ImportGenVectSin"
+},
+"pyleecan.Classes.ImportMatlab": {
+"ImportMatlab": "from pyleecan.import_data import ImportMatlab"
+},
+"pyleecan.Classes.ImportMatrix": {
+"ImportMatrix": "from pyleecan.import_data import ImportMatrix"
+},
+"pyleecan.Classes.ImportMatrixVal": {
+"ImportMatrixVal": "from pyleecan.import_data import ImportMatrixVal"
+},
+"pyleecan.Classes.ImportMatrixXls": {
+"ImportMatrixXls": "from pyleecan.import_data import ImportMatrixXls"
+},
+"pyleecan.Classes.ImportMeshMat": {
+"ImportMeshMat": "from pyleecan.import_data import ImportMeshMat"
+},
+"pyleecan.Classes.ImportMeshUnv": {
+"ImportMeshUnv": "from pyleecan.import_data import ImportMeshUnv"
+},
+"pyleecan.Classes.ImportVectorField": {
+"ImportVectorField": "from pyleecan.import_data import ImportVectorField"
+},
+"pyleecan.Classes.Input": {
+"Input": "from pyleecan.simulation import Input"
+},
+"pyleecan.Classes.InputCurrent": {
+"InputCurrent": "from pyleecan.simulation import InputCurrent"
+},
+"pyleecan.Classes.InputFlux": {
+"InputFlux": "from pyleecan.simulation import InputFlux"
+},
+"pyleecan.Classes.InputForce": {
+"InputForce": "from pyleecan.simulation import InputForce"
+},
+"pyleecan.Classes.InputVoltage": {
+"InputVoltage": "from pyleecan.simulation import InputVoltage"
+},
+"pyleecan.Classes.LUT": {
+"LUT": "from pyleecan.output import LUT"
+},
+"pyleecan.Classes.LUTdq": {
+"LUTdq": "from pyleecan.output import LUTdq"
+},
+"pyleecan.Classes.LUTslip": {
+"LUTslip": "from pyleecan.output import LUTslip"
+},
+"pyleecan.Classes.LamH": {
+"LamH": "from pyleecan.machine import LamH"
+},
+"pyleecan.Classes.LamHole": {
+"LamHole": "from pyleecan.machine import LamHole"
+},
+"pyleecan.Classes.LamHoleNS": {
+"LamHoleNS": "from pyleecan.machine import LamHoleNS"
+},
+"pyleecan.Classes.LamSlot": {
+"LamSlot": "from pyleecan.machine import LamSlot"
+},
+"pyleecan.Classes.LamSlotM": {
+"LamSlotM": "from pyleecan.machine import LamSlotM"
+},
+"pyleecan.Classes.LamSlotMag": {
+"LamSlotMag": "from pyleecan.machine import LamSlotMag"
+},
+"pyleecan.Classes.LamSlotMagNS": {
+"LamSlotMagNS": "from pyleecan.machine import LamSlotMagNS"
+},
+"pyleecan.Classes.LamSlotMulti": {
+"LamSlotMulti": "from pyleecan.machine import LamSlotMulti"
+},
+"pyleecan.Classes.LamSlotMultiWind": {
+"LamSlotMultiWind": "from pyleecan.machine import LamSlotMultiWind"
+},
+"pyleecan.Classes.LamSlotWind": {
+"LamSlotWind": "from pyleecan.machine import LamSlotWind"
+},
+"pyleecan.Classes.LamSquirrelCage": {
+"LamSquirrelCage": "from pyleecan.machine import LamSquirrelCage"
+},
+"pyleecan.Classes.LamSquirrelCageMag": {
+"LamSquirrelCageMag": "from pyleecan.machine import LamSquirrelCageMag"
+},
+"pyleecan.Classes.Lamination": {
+"Lamination": "from pyleecan.machine import Lamination"
+},
+"pyleecan.Classes.Line": {
+"Line": "from pyleecan.geometry import Line"
+},
+"pyleecan.Classes.Loss": {
+"Loss": "from pyleecan.loss import Loss"
+},
+"pyleecan.Classes.LossFEA": {
+"LossFEA": "from pyleecan.loss import LossFEA"
+},
+"pyleecan.Classes.LossModel": {
+"LossModel": "from pyleecan.loss import LossModel"
+},
+"pyleecan.Classes.LossModelBertotti": {
+"LossModelBertotti": "from pyleecan.loss import LossModelBertotti"
+},
+"pyleecan.Classes.LossModelJoule": {
+"LossModelJoule": "from pyleecan.loss import LossModelJoule"
+},
+"pyleecan.Classes.LossModelMagnet": {
+"LossModelMagnet": "from pyleecan.loss import LossModelMagnet"
+},
+"pyleecan.Classes.LossModelProximity": {
+"LossModelProximity": "from pyleecan.loss import LossModelProximity"
+},
+"pyleecan.Classes.LossModelSteinmetz": {
+"LossModelSteinmetz": "from pyleecan.loss import LossModelSteinmetz"
+},
+"pyleecan.Classes.LossModelWindagePyrhonen": {
+"LossModelWindagePyrhonen": "from pyleecan.loss import LossModelWindagePyrhonen"
+},
+"pyleecan.Classes.LossModelWinding": {
+"LossModelWinding": "from pyleecan.loss import LossModelWinding"
+},
+"pyleecan.Classes.Machine": {
+"Machine": "from pyleecan.machine import Machine"
+},
+"pyleecan.Classes.MachineAsync": {
+"MachineAsync": "from pyleecan.machine import MachineAsync"
+},
+"pyleecan.Classes.MachineDFIM": {
+"MachineDFIM": "from pyleecan.machine import MachineDFIM"
+},
+"pyleecan.Classes.MachineIPMSM": {
+"MachineIPMSM": "from pyleecan.machine import MachineIPMSM"
+},
+"pyleecan.Classes.MachineLSPM": {
+"MachineLSPM": "from pyleecan.machine import MachineLSPM"
+},
+"pyleecan.Classes.MachineSCIM": {
+"MachineSCIM": "from pyleecan.machine import MachineSCIM"
+},
+"pyleecan.Classes.MachineSIPMSM": {
+"MachineSIPMSM": "from pyleecan.machine import MachineSIPMSM"
+},
+"pyleecan.Classes.MachineSRM": {
+"MachineSRM": "from pyleecan.machine import MachineSRM"
+},
+"pyleecan.Classes.MachineSyRM": {
+"MachineSyRM": "from pyleecan.machine import MachineSyRM"
+},
+"pyleecan.Classes.MachineSync": {
+"MachineSync": "from pyleecan.machine import MachineSync"
+},
+"pyleecan.Classes.MachineUD": {
+"MachineUD": "from pyleecan.machine import MachineUD"
+},
+"pyleecan.Classes.MachineWRSM": {
+"MachineWRSM": "from pyleecan.machine import MachineWRSM"
+},
+"pyleecan.Classes.MagElmer": {
+"MagElmer": "from pyleecan.magnetics import MagElmer"
+},
+"pyleecan.Classes.MagFEMM": {
+"MagFEMM": "from pyleecan.magnetics import MagFEMM"
+},
+"pyleecan.Classes.Magnet": {
+"Magnet": "from pyleecan.machine import Magnet"
+},
+"pyleecan.Classes.Magnetics": {
+"Magnetics": "from pyleecan.magnetics import Magnetics"
+},
+"pyleecan.Classes.MatEconomical": {
+"MatEconomical": "from pyleecan.material import MatEconomical"
+},
+"pyleecan.Classes.MatElectrical": {
+"MatElectrical": "from pyleecan.material import MatElectrical"
+},
+"pyleecan.Classes.MatHT": {
+"MatHT": "from pyleecan.material import MatHT"
+},
+"pyleecan.Classes.MatMagnetics": {
+"MatMagnetics": "from pyleecan.material import MatMagnetics"
+},
+"pyleecan.Classes.MatStructural": {
+"MatStructural": "from pyleecan.material import MatStructural"
+},
+"pyleecan.Classes.Material": {
+"Material": "from pyleecan.material import Material"
+},
+"pyleecan.Classes.Mesh": {
+"Mesh": "from pyleecan.mesh import Mesh"
+},
+"pyleecan.Classes.MeshMat": {
+"MeshMat": "from pyleecan.mesh import MeshMat"
+},
+"pyleecan.Classes.MeshSolution": {
+"MeshSolution": "from pyleecan.mesh import MeshSolution"
+},
+"pyleecan.Classes.MeshVTK": {
+"MeshVTK": "from pyleecan.mesh import MeshVTK"
+},
+"pyleecan.Classes.Mode": {
+"Mode": "from pyleecan.structural import Mode"
+},
+"pyleecan.Classes.ModelBH": {
+"ModelBH": "from pyleecan.material import ModelBH"
+},
+"pyleecan.Classes.ModelBH_Langevin": {
+"ModelBH_Langevin": "from pyleecan.material import ModelBH_Langevin"
+},
+"pyleecan.Classes.ModelBH_arctangent": {
+"ModelBH_arctangent": "from pyleecan.material import ModelBH_arctangent"
+},
+"pyleecan.Classes.ModelBH_exponential": {
+"ModelBH_exponential": "from pyleecan.material import ModelBH_exponential"
+},
+"pyleecan.Classes.ModelBH_linear_sat": {
+"ModelBH_linear_sat": "from pyleecan.material import ModelBH_linear_sat"
+},
+"pyleecan.Classes.NodeMat": {
+"NodeMat": "from pyleecan.mesh import NodeMat"
+},
+"pyleecan.Classes.Norm_affine": {
+"Norm_affine": "from pyleecan.scidatatool import NormAffine"
+},
+"pyleecan.Classes.Norm_func": {
+"Norm_func": "from pyleecan.scidatatool import NormFunc"
+},
+"pyleecan.Classes.Norm_indices": {
+"Norm_indices": "from pyleecan.scidatatool import NormIndices"
+},
+"pyleecan.Classes.Norm_ref": {
+"Norm_ref": "from pyleecan.scidatatool import NormRef"
+},
+"pyleecan.Classes.Norm_vector": {
+"Norm_vector": "from pyleecan.scidatatool import NormVector"
+},
+"pyleecan.Classes.Normalization": {
+"Normalization": "from pyleecan.scidatatool import Normalization"
+},
+"pyleecan.Classes.Notch": {
+"Notch": "from pyleecan.machine import Notch"
+},
+"pyleecan.Classes.NotchEvenDist": {
+"NotchEvenDist": "from pyleecan.machine import NotchEvenDist"
+},
+"pyleecan.Classes.OP": {
+"OP": "from pyleecan.simulation import OP"
+},
+"pyleecan.Classes.OPMatrix": {
+"OPMatrix": "from pyleecan.simulation import OPMatrix"
+},
+"pyleecan.Classes.OPdq": {
+"OPdq": "from pyleecan.simulation import OPdq"
+},
+"pyleecan.Classes.OPdqf": {
+"OPdqf": "from pyleecan.simulation import OPdqf"
+},
+"pyleecan.Classes.OPslip": {
+"OPslip": "from pyleecan.simulation import OPslip"
+},
+"pyleecan.Classes.OptiBayesAlg": {
+"OptiBayesAlg": "from pyleecan.optimization import OptiBayesAlg"
+},
+"pyleecan.Classes.OptiBayesAlgSmoot": {
+"OptiBayesAlgSmoot": "from pyleecan.optimization import OptiBayesAlgSmoot"
+},
+"pyleecan.Classes.OptiConstraint": {
+"OptiConstraint": "from pyleecan.optimization import OptiConstraint"
+},
+"pyleecan.Classes.OptiDesignVar": {
+"OptiDesignVar": "from pyleecan.optimization import OptiDesignVar"
+},
+"pyleecan.Classes.OptiDesignVarInterval": {
+"OptiDesignVarInterval": "from pyleecan.optimization import OptiDesignVarInterval"
+},
+"pyleecan.Classes.OptiDesignVarSet": {
+"OptiDesignVarSet": "from pyleecan.optimization import OptiDesignVarSet"
+},
+"pyleecan.Classes.OptiGenAlg": {
+"OptiGenAlg": "from pyleecan.optimization import OptiGenAlg"
+},
+"pyleecan.Classes.OptiGenAlgNsga2Deap": {
+"OptiGenAlgNsga2Deap": "from pyleecan.optimization import OptiGenAlgNsga2Deap"
+},
+"pyleecan.Classes.OptiObjective": {
+"OptiObjective": "from pyleecan.optimization import OptiObjective"
+},
+"pyleecan.Classes.OptiProblem": {
+"OptiProblem": "from pyleecan.optimization import OptiProblem"
+},
+"pyleecan.Classes.OptiSolver": {
+"OptiSolver": "from pyleecan.optimization import OptiSolver"
+},
+"pyleecan.Classes.OutElec": {
+"OutElec": "from pyleecan.output import OutElec"
+},
+"pyleecan.Classes.OutForce": {
+"OutForce": "from pyleecan.output import OutForce"
+},
+"pyleecan.Classes.OutGeo": {
+"OutGeo": "from pyleecan.output import OutGeo"
+},
+"pyleecan.Classes.OutGeoLam": {
+"OutGeoLam": "from pyleecan.output import OutGeoLam"
+},
+"pyleecan.Classes.OutInternal": {
+"OutInternal": "from pyleecan.output import OutInternal"
+},
+"pyleecan.Classes.OutLoss": {
+"OutLoss": "from pyleecan.output import OutLoss"
+},
+"pyleecan.Classes.OutLossModel": {
+"OutLossModel": "from pyleecan.output import OutLossModel"
+},
+"pyleecan.Classes.OutMag": {
+"OutMag": "from pyleecan.output import OutMag"
+},
+"pyleecan.Classes.OutMagElmer": {
+"OutMagElmer": "from pyleecan.output import OutMagElmer"
+},
+"pyleecan.Classes.OutMagFEMM": {
+"OutMagFEMM": "from pyleecan.output import OutMagFEMM"
+},
+"pyleecan.Classes.OutPost": {
+"OutPost": "from pyleecan.output import OutPost"
+},
+"pyleecan.Classes.OutStruct": {
+"OutStruct": "from pyleecan.output import OutStruct"
+},
+"pyleecan.Classes.Output": {
+"Output": "from pyleecan.output import Output"
+},
+"pyleecan.Classes.ParamExplorer": {
+"ParamExplorer": "from pyleecan.simulation import ParamExplorer"
+},
+"pyleecan.Classes.ParamExplorerInterval": {
+"ParamExplorerInterval": "from pyleecan.simulation import ParamExplorerInterval"
+},
+"pyleecan.Classes.ParamExplorerSet": {
+"ParamExplorerSet": "from pyleecan.simulation import ParamExplorerSet"
+},
+"pyleecan.Classes.PolarArc": {
+"PolarArc": "from pyleecan.geometry import PolarArc"
+},
+"pyleecan.Classes.Post": {
+"Post": "from pyleecan.post import Post"
+},
+"pyleecan.Classes.PostFunction": {
+"PostFunction": "from pyleecan.post import PostFunction"
+},
+"pyleecan.Classes.PostLUT": {
+"PostLUT": "from pyleecan.post import PostLUT"
+},
+"pyleecan.Classes.PostMethod": {
+"PostMethod": "from pyleecan.post import PostMethod"
+},
+"pyleecan.Classes.PostPlot": {
+"PostPlot": "from pyleecan.post import PostPlot"
+},
+"pyleecan.Classes.RefElement": {
+"RefElement": "from pyleecan.mesh import RefElement"
+},
+"pyleecan.Classes.RefLine3": {
+"RefLine3": "from pyleecan.mesh import RefLine3"
+},
+"pyleecan.Classes.RefQuad4": {
+"RefQuad4": "from pyleecan.mesh import RefQuad4"
+},
+"pyleecan.Classes.RefQuad9": {
+"RefQuad9": "from pyleecan.mesh import RefQuad9"
+},
+"pyleecan.Classes.RefSegmentP1": {
+"RefSegmentP1": "from pyleecan.mesh import RefSegmentP1"
+},
+"pyleecan.Classes.RefTriangle3": {
+"RefTriangle3": "from pyleecan.mesh import RefTriangle3"
+},
+"pyleecan.Classes.RefTriangle6": {
+"RefTriangle6": "from pyleecan.mesh import RefTriangle6"
+},
+"pyleecan.Classes.RequestedAxis": {
+"RequestedAxis": "from pyleecan.scidatatool import RequestedAxis"
+},
+"pyleecan.Classes.Rule": {
+"Rule": "from pyleecan.converter import Rule"
+},
+"pyleecan.Classes.RuleComplex": {
+"RuleComplex": "from pyleecan.converter import RuleComplex"
+},
+"pyleecan.Classes.RuleEquation": {
+"RuleEquation": "from pyleecan.converter import RuleEquation"
+},
+"pyleecan.Classes.RuleSimple": {
+"RuleSimple": "from pyleecan.converter import RuleSimple"
+},
+"pyleecan.Classes.ScalarProduct": {
+"ScalarProduct": "from pyleecan.mesh import ScalarProduct"
+},
+"pyleecan.Classes.ScalarProductL2": {
+"ScalarProductL2": "from pyleecan.mesh import ScalarProductL2"
+},
+"pyleecan.Classes.Section": {
+"Section": "from pyleecan.elmer import Section"
+},
+"pyleecan.Classes.Segment": {
+"Segment": "from pyleecan.geometry import Segment"
+},
+"pyleecan.Classes.Shaft": {
+"Shaft": "from pyleecan.machine import Shaft"
+},
+"pyleecan.Classes.Simu1": {
+"Simu1": "from pyleecan.simulation import Simu1"
+},
+"pyleecan.Classes.Simulation": {
+"Simulation": "from pyleecan.simulation import Simulation"
+},
+"pyleecan.Classes.Skew": {
+"Skew": "from pyleecan.machine import Skew"
+},
+"pyleecan.Classes.SliceModel": {
+"SliceModel": "from pyleecan.simulation import SliceModel"
+},
+"pyleecan.Classes.Slot": {
+"Slot": "from pyleecan.slot import Slot"
+},
+"pyleecan.Classes.Slot19": {
+"Slot19": "from pyleecan.slot import Slot19"
+},
+"pyleecan.Classes.SlotCirc": {
+"SlotCirc": "from pyleecan.slot import SlotCirc"
+},
+"pyleecan.Classes.SlotDC": {
+"SlotDC": "from pyleecan.slot import SlotDC"
+},
+"pyleecan.Classes.SlotM10": {
+"SlotM10": "from pyleecan.slot import SlotM10"
+},
+"pyleecan.Classes.SlotM11": {
+"SlotM11": "from pyleecan.slot import SlotM11"
+},
+"pyleecan.Classes.SlotM12": {
+"SlotM12": "from pyleecan.slot import SlotM12"
+},
+"pyleecan.Classes.SlotM13": {
+"SlotM13": "from pyleecan.slot import SlotM13"
+},
+"pyleecan.Classes.SlotM14": {
+"SlotM14": "from pyleecan.slot import SlotM14"
+},
+"pyleecan.Classes.SlotM15": {
+"SlotM15": "from pyleecan.slot import SlotM15"
+},
+"pyleecan.Classes.SlotM16": {
+"SlotM16": "from pyleecan.slot import SlotM16"
+},
+"pyleecan.Classes.SlotM17": {
+"SlotM17": "from pyleecan.slot import SlotM17"
+},
+"pyleecan.Classes.SlotM18": {
+"SlotM18": "from pyleecan.slot import SlotM18"
+},
+"pyleecan.Classes.SlotM18_2": {
+"SlotM18_2": "from pyleecan.slot import SlotM18_2"
+},
+"pyleecan.Classes.SlotM19": {
+"SlotM19": "from pyleecan.slot import SlotM19"
+},
+"pyleecan.Classes.SlotUD": {
+"SlotUD": "from pyleecan.slot import SlotUD"
+},
+"pyleecan.Classes.SlotUD2": {
+"SlotUD2": "from pyleecan.slot import SlotUD2"
+},
+"pyleecan.Classes.SlotW10": {
+"SlotW10": "from pyleecan.slot import SlotW10"
+},
+"pyleecan.Classes.SlotW11": {
+"SlotW11": "from pyleecan.slot import SlotW11"
+},
+"pyleecan.Classes.SlotW11_2": {
+"SlotW11_2": "from pyleecan.slot import SlotW11_2"
+},
+"pyleecan.Classes.SlotW12": {
+"SlotW12": "from pyleecan.slot import SlotW12"
+},
+"pyleecan.Classes.SlotW13": {
+"SlotW13": "from pyleecan.slot import SlotW13"
+},
+"pyleecan.Classes.SlotW14": {
+"SlotW14": "from pyleecan.slot import SlotW14"
+},
+"pyleecan.Classes.SlotW15": {
+"SlotW15": "from pyleecan.slot import SlotW15"
+},
+"pyleecan.Classes.SlotW16": {
+"SlotW16": "from pyleecan.slot import SlotW16"
+},
+"pyleecan.Classes.SlotW21": {
+"SlotW21": "from pyleecan.slot import SlotW21"
+},
+"pyleecan.Classes.SlotW22": {
+"SlotW22": "from pyleecan.slot import SlotW22"
+},
+"pyleecan.Classes.SlotW23": {
+"SlotW23": "from pyleecan.slot import SlotW23"
+},
+"pyleecan.Classes.SlotW24": {
+"SlotW24": "from pyleecan.slot import SlotW24"
+},
+"pyleecan.Classes.SlotW25": {
+"SlotW25": "from pyleecan.slot import SlotW25"
+},
+"pyleecan.Classes.SlotW26": {
+"SlotW26": "from pyleecan.slot import SlotW26"
+},
+"pyleecan.Classes.SlotW27": {
+"SlotW27": "from pyleecan.slot import SlotW27"
+},
+"pyleecan.Classes.SlotW28": {
+"SlotW28": "from pyleecan.slot import SlotW28"
+},
+"pyleecan.Classes.SlotW29": {
+"SlotW29": "from pyleecan.slot import SlotW29"
+},
+"pyleecan.Classes.SlotW30": {
+"SlotW30": "from pyleecan.slot import SlotW30"
+},
+"pyleecan.Classes.SlotW60": {
+"SlotW60": "from pyleecan.slot import SlotW60"
+},
+"pyleecan.Classes.SlotW61": {
+"SlotW61": "from pyleecan.slot import SlotW61"
+},
+"pyleecan.Classes.SlotW62": {
+"SlotW62": "from pyleecan.slot import SlotW62"
+},
+"pyleecan.Classes.SlotW63": {
+"SlotW63": "from pyleecan.slot import SlotW63"
+},
+"pyleecan.Classes.SlotWLSRPM": {
+"SlotWLSRPM": "from pyleecan.slot import SlotWLSRPM"
+},
+"pyleecan.Classes.Solution": {
+"Solution": "from pyleecan.mesh import Solution"
+},
+"pyleecan.Classes.SolutionData": {
+"SolutionData": "from pyleecan.mesh import SolutionData"
+},
+"pyleecan.Classes.SolutionMat": {
+"SolutionMat": "from pyleecan.mesh import SolutionMat"
+},
+"pyleecan.Classes.SolutionVector": {
+"SolutionVector": "from pyleecan.mesh import SolutionVector"
+},
+"pyleecan.Classes.SolverInputFile": {
+"SolverInputFile": "from pyleecan.elmer import SolverInputFile"
+},
+"pyleecan.Classes.StructElmer": {
+"StructElmer": "from pyleecan.structural import StructElmer"
+},
+"pyleecan.Classes.Structural": {
+"Structural": "from pyleecan.structural import Structural"
+},
+"pyleecan.Classes.SurfLine": {
+"SurfLine": "from pyleecan.geometry import SurfLine"
+},
+"pyleecan.Classes.SurfRing": {
+"SurfRing": "from pyleecan.geometry import SurfRing"
+},
+"pyleecan.Classes.Surface": {
+"Surface": "from pyleecan.geometry import Surface"
+},
+"pyleecan.Classes.Trapeze": {
+"Trapeze": "from pyleecan.geometry import Trapeze"
+},
+"pyleecan.Classes.Unit": {
+"Unit": "from pyleecan.gui_option import Unit"
+},
+"pyleecan.Classes.VarLoad": {
+"VarLoad": "from pyleecan.simulation import VarLoad"
+},
+"pyleecan.Classes.VarLoadCurrent": {
+"VarLoadCurrent": "from pyleecan.simulation import VarLoadCurrent"
+},
+"pyleecan.Classes.VarLoadVoltage": {
+"VarLoadVoltage": "from pyleecan.simulation import VarLoadVoltage"
+},
+"pyleecan.Classes.VarOpti": {
+"VarOpti": "from pyleecan.simulation import VarOpti"
+},
+"pyleecan.Classes.VarParam": {
+"VarParam": "from pyleecan.simulation import VarParam"
+},
+"pyleecan.Classes.VarParamSweep": {
+"VarParamSweep": "from pyleecan.simulation import VarParamSweep"
+},
+"pyleecan.Classes.VarSimu": {
+"VarSimu": "from pyleecan.simulation import VarSimu"
+},
+"pyleecan.Classes.VectorField": {
+"VectorField": "from pyleecan.scidatatool import VectorField"
+},
+"pyleecan.Classes.VentilationCirc": {
+"VentilationCirc": "from pyleecan.slot import VentilationCirc"
+},
+"pyleecan.Classes.VentilationPolar": {
+"VentilationPolar": "from pyleecan.slot import VentilationPolar"
+},
+"pyleecan.Classes.VentilationTrap": {
+"VentilationTrap": "from pyleecan.slot import VentilationTrap"
+},
+"pyleecan.Classes.Winding": {
+"Winding": "from pyleecan.machine import Winding"
+},
+"pyleecan.Classes.WindingSC": {
+"WindingSC": "from pyleecan.machine import WindingSC"
+},
+"pyleecan.Classes.WindingUD": {
+"WindingUD": "from pyleecan.machine import WindingUD"
+},
+"pyleecan.Classes.XOutput": {
+"XOutput": "from pyleecan.output import XOutput"
+},
+"pyleecan.Classes._FEMMHandler": {
+"_FEMMHandler": "from pyleecan.interfaces.femm.femm_handler import _FEMMHandler"
+},
+"pyleecan.Classes._check": {
+"set_array": "removed, done by the validation of the classes",
+"check_var": "removed, done by the validation of the classes",
+"check_type": "removed, done by the validation of the classes",
+"check_min": "removed, done by the validation of the classes",
+"check_max": "removed, done by the validation of the classes",
+"raise_": "removed, done by the validation of the classes",
+"check_dimensions": "removed, done by the validation of the classes",
+"CheckDimError": "from pyleecan.errors import CheckDimError",
+"CheckError": "from pyleecan.errors import CheckError",
+"CheckMinError": "from pyleecan.errors import CheckMinError",
+"CheckMaxError": "from pyleecan.errors import CheckMaxError",
+"CheckTypeError": "from pyleecan.errors import CheckTypeError",
+"InitUnKnowClassError": "from pyleecan.errors import InitUnKnowClassError",
+"UnknowInitDictKeyError": "from pyleecan.errors import UnknowInitDictKeyError",
+"NotADictError": "from pyleecan.errors import NotADictError"
+},
+"pyleecan.Classes._frozen": {
+"FrozenClass": "removed, base of the v1 classes: use PyleecanModel",
+"FrozenError": "removed, an unknown attribute raises AttributeError"
+},
+"pyleecan.Classes.import_all": {
+"*": "removed, import each class from its package"
+},
+"pyleecan.Functions.Converter.MotorCAD.add_notch_slotM19": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.add_notch_slotm19 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.add_notch_slotm19 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.arc_duct_polar": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.arc_duct_polar import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.arc_duct_polar import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.curve_B(H)": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.curve_bh import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.curve_bh import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.embedded_breadloaf_holeM63": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.embedded_breadloaf_holem63 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.embedded_breadloaf_holem63 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.embedded_parallel_holeM62": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.embedded_parallel_holem62 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.embedded_parallel_holem62 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.end_winding_lenght": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.end_winding_length import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.end_winding_length import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.inset_breadloaf_slotM12": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.inset_breadloaf_slotm12 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.inset_breadloaf_slotm12 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.inset_parallel_slotM15": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.inset_parallel_slotm15 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.inset_parallel_slotm15 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.interior_U_shape_holeM61": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.interior_u_shape_holem61 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.interior_u_shape_holem61 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.interior_V_web_holeM57": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.interior_v_web_holem57 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.interior_v_web_holem57 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.rotor_bar": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.rotor_bar import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.rotor_bar import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.rotor_slotW11_H1": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.rotor_slotw11_h1 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.rotor_slotw11_h1 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.salient_pole_slotW62": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.salient_pole_slotw62 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.salient_pole_slotw62 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.set_pole_pair_number": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.set_pole_pair_number import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.set_pole_pair_number import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.skew": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.skew import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.skew import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.slotW11_H1": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.slotw11_h1 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.slotw11_h1 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.slotW14_H1": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.slotw14_h1 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.slotw14_h1 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.slotW21_H1": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.slotw21_h1 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.slotw21_h1 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.slotW23_H1": {
+"other_to_P": "removed, it is not used by the MotorCAD conversion rules",
+"P_to_other": "removed, it is not used by the MotorCAD conversion rules"
+},
+"pyleecan.Functions.Converter.MotorCAD.surface_breadloaf_slotM13": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.surface_breadloaf_slotm13 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.surface_breadloaf_slotm13 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.surface_parallel_slotM15": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.surface_parallel_slotm15 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.surface_parallel_slotm15 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.surface_radial_slotM14": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.surface_radial_slotm14 import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.surface_radial_slotm14 import P_to_other"
+},
+"pyleecan.Functions.Converter.MotorCAD.winding_layer": {
+"other_to_P": "from pyleecan.converter.utils.motorcad.winding_layer import other_to_P",
+"P_to_other": "from pyleecan.converter.utils.motorcad.winding_layer import P_to_other"
+},
+"pyleecan.Functions.Converter.Utils.ConvertionError": {
+"ConvertionError": "from pyleecan.errors import ConvertionError"
+},
+"pyleecan.Functions.Converter.Utils.EquivalentError": {
+"EquivalentError": "removed, no pyleecan code raises it"
+},
+"pyleecan.Functions.Electrical.comp_MTPA": {
+"comp_MTPA": "removed, it was written for an older EEC API and did not run"
+},
+"pyleecan.Functions.Electrical.comp_loss_joule": {
+"comp_loss_joule": "removed, it is not used by pyleecan"
+},
+"pyleecan.Functions.Electrical.dqh_transformation": {
+"n2dqh_DataTime": "method DataTime.n2dqh",
+"n2dqh": "from pyleecan.scidatatool.utils.dqh_transformation import n2dqh",
+"n2abc": "from pyleecan.scidatatool.utils.dqh_transformation import n2abc",
+"abc2dqh": "from pyleecan.scidatatool.utils.dqh_transformation import abc2dqh",
+"dqh2n_DataTime": "method DataTime.dqh2n",
+"dqh2n": "from pyleecan.scidatatool.utils.dqh_transformation import dqh2n",
+"abc2n": "from pyleecan.scidatatool.utils.dqh_transformation import abc2n",
+"dqh2abc": "from pyleecan.scidatatool.utils.dqh_transformation import dqh2abc",
+"comp_Clarke_transform": "from pyleecan.scidatatool.utils.dqh_transformation import comp_Clarke_transform",
+"get_phase_dir_DataTime": "from pyleecan.scidatatool.utils.dqh_transformation import get_phase_dir_DataTime",
+"get_phase_dir": "from pyleecan.scidatatool.utils.dqh_transformation import get_phase_dir"
+},
+"pyleecan.Functions.Electrical.dqh_transformation_freq": {
+"n2dqh_DataFreq": "method DataFreq.n2dqh",
+"n2dqh": "from pyleecan.scidatatool.utils.dqh_transformation import n2dqh_freq",
+"abc2dqh": "from pyleecan.scidatatool.utils.dqh_transformation import abc2dqh_freq",
+"dqh2n_DataFreq": "method DataFreq.dqh2n",
+"dqh2n": "from pyleecan.scidatatool.utils.dqh_transformation import dqh2n_freq",
+"dqh2abc": "from pyleecan.scidatatool.utils.dqh_transformation import dqh2abc_freq",
+"get_phase_dir_DataFreq": "from pyleecan.scidatatool.utils.dqh_transformation import get_phase_dir_DataFreq",
+"get_phase_dir": "from pyleecan.scidatatool.utils.dqh_transformation import get_phase_dir_freq"
+},
+"pyleecan.Functions.FEMM": {
+"FEMM_GROUPS": "from pyleecan.interfaces.femm import FEMM_GROUPS",
+"pbtype": "from pyleecan.interfaces.femm import pbtype",
+"precision": "from pyleecan.interfaces.femm import precision",
+"is_eddies": "from pyleecan.interfaces.femm import is_eddies",
+"hidebc": "from pyleecan.interfaces.femm import hidebc",
+"type_yokeS": "from pyleecan.interfaces.femm import type_yokeS",
+"minangle": "from pyleecan.interfaces.femm import minangle",
+"is_middleag": "from pyleecan.interfaces.femm import is_middleag",
+"acsolver": "from pyleecan.interfaces.femm import acsolver",
+"LAM_MAT_NAME": "from pyleecan.interfaces.femm import LAM_MAT_NAME",
+"AIRGAP_MAT_NAME": "from pyleecan.interfaces.femm import AIRGAP_MAT_NAME"
+},
+"pyleecan.Functions.FEMM.assign_FEMM_surface": {
+"assign_FEMM_surface": "method femm_pyleecan.assign_FEMM_surface (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.comp_FEMM_Jcus": {
+"comp_FEMM_Jcus": "removed, it is not used by pyleecan"
+},
+"pyleecan.Functions.FEMM.comp_FEMM_Phi_wind": {
+"comp_FEMM_Phi_wind": "method femm_pyleecan.comp_FEMM_Phi_wind (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.comp_FEMM_dict": {
+"comp_FEMM_dict": "method femm_pyleecan.comp_FEMM_dict (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.comp_FEMM_torque": {
+"comp_FEMM_torque": "method femm_pyleecan.comp_FEMM_torque (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.create_FEMM_bar": {
+"create_FEMM_bar": "removed, it is not used by pyleecan"
+},
+"pyleecan.Functions.FEMM.create_FEMM_boundary_conditions": {
+"create_FEMM_boundary_conditions": "method femm_pyleecan.create_FEMM_boundary_conditions (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.create_FEMM_circuit_material": {
+"create_FEMM_circuit_material": "method femm_pyleecan.create_FEMM_circuit_material (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.create_FEMM_magnet": {
+"create_FEMM_magnet": "method femm_pyleecan.create_FEMM_magnet (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.create_FEMM_materials": {
+"create_FEMM_materials": "method femm_pyleecan.create_FEMM_materials (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)",
+"add_BH_curve": "method femm_pyleecan.add_BH_curve (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.draw_FEMM": {
+"draw_FEMM": "method femm_pyleecan.draw_FEMM (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)",
+"FEMMError": "from pyleecan.errors import FEMMError"
+},
+"pyleecan.Functions.FEMM.draw_FEMM_lamination": {
+"draw_FEMM_lamination": "method femm_pyleecan.draw_FEMM_lamination (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.draw_FEMM_surfaces": {
+"draw_FEMM_surfaces": "method femm_pyleecan.draw_FEMM_surfaces (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.get_FEMM_BC_propname": {
+"get_FEMM_BC_propname": "method femm_pyleecan.get_FEMM_BC_propname (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.get_airgap_surface": {
+"get_airgap_surface": "method femm_pyleecan.get_airgap_surface (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.get_mesh_param": {
+"get_mesh_param": "method femm_pyleecan.get_mesh_param (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.get_sliding_band": {
+"get_sliding_band": "method femm_pyleecan.get_sliding_band (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.set_FEMM_circuit_prop": {
+"set_FEMM_circuit_prop": "method femm_pyleecan.set_FEMM_circuit_prop (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.set_FEMM_wind_material": {
+"set_FEMM_wind_material": "method femm_pyleecan.set_FEMM_wind_material (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.FEMM.update_FEMM_simulation": {
+"update_FEMM_simulation": "method femm_pyleecan.update_FEMM_simulation (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+},
+"pyleecan.Functions.GMSH": {
+"InputError": "from pyleecan.errors import GMSHInputError"
+},
+"pyleecan.Functions.GMSH.comp_gmsh_mesh_dict": {
+"comp_gmsh_mesh_dict": "method gmsh_pyleecan.comp_gmsh_mesh_dict (from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan)"
+},
+"pyleecan.Functions.GMSH.draw_GMSH": {
+"draw_GMSH": "method gmsh_pyleecan.draw_GMSH (from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan)"
+},
+"pyleecan.Functions.GMSH.draw_surf_line": {
+"tol": "from pyleecan.interfaces.gmsh.gmsh_pyleecan import tol",
+"draw_surf_line": "method gmsh_pyleecan.draw_surf_line (from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan)"
+},
+"pyleecan.Functions.GMSH.gen_3D_mesh": {
+"gen_3D_mesh": "method gmsh_pyleecan.gen_3D_mesh (from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan)"
+},
+"pyleecan.Functions.GMSH.get_air_box": {
+"get_air_box": "method gmsh_pyleecan.get_air_box (from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan)"
+},
+"pyleecan.Functions.GMSH.get_boundary_condition": {
+"get_boundary_condition": "method gmsh_pyleecan.get_boundary_condition (from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan)"
+},
+"pyleecan.Functions.GMSH.get_sliding_band": {
+"get_sliding_band": "method gmsh_pyleecan.get_sliding_band (from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan)"
+},
+"pyleecan.Functions.GUI.log_error": {
+"log_error": "from pyleecan.gui.tools.log_error import log_error"
+},
+"pyleecan.Functions.Geometry.circle_from_3_points": {
+"circle_from_3_points": "from pyleecan.utils.geometry import circle_from_3_points"
+},
+"pyleecan.Functions.Geometry.comp_flower_arc": {
+"comp_flower_arc": "from pyleecan.utils.geometry import comp_flower_arc"
+},
+"pyleecan.Functions.Geometry.comp_surface_num": {
+"comp_surface_num": "from pyleecan.utils.geometry import comp_surface_num"
+},
+"pyleecan.Functions.Geometry.create_surface": {
+"SurfaceError": "from pyleecan.errors import SurfaceError",
+"create_surface": "removed, it is not used by pyleecan"
+},
+"pyleecan.Functions.Geometry.cut_lines_between_angle": {
+"cut_lines_between_angles": "from pyleecan.utils.geometry import cut_lines_between_angles"
+},
+"pyleecan.Functions.Geometry.inter_circle_circle": {
+"inter_circle_circle": "from pyleecan.utils.geometry import inter_circle_circle"
+},
+"pyleecan.Functions.Geometry.inter_line_circle": {
+"inter_line_circle": "from pyleecan.utils.geometry import inter_line_circle"
+},
+"pyleecan.Functions.Geometry.inter_line_line": {
+"inter_line_line": "from pyleecan.utils.geometry import inter_line_line",
+"find_line_eq": "from pyleecan.utils.geometry import find_line_eq"
+},
+"pyleecan.Functions.Geometry.merge_notch_list": {
+"merge_notch_list": "method Lamination.merge_notch_list",
+"NotchError": "from pyleecan.errors import NotchError"
+},
+"pyleecan.Functions.Geometry.transform_hole_surf": {
+"transform_hole_surf": "method Hole.transform_hole_surf"
+},
+"pyleecan.Functions.Load.import_class": {
+"import_class": "removed, import the class from its package"
+},
+"pyleecan.Functions.Load.load_array": {
+"load_array": "from pyleecan._core.io.load_array import load_array"
+},
+"pyleecan.Functions.Load.load_hdf5": {
+"load_hdf5": "from pyleecan._core.io.load_hdf5 import load_hdf5",
+"construct_dict_from_group": "from pyleecan._core.io.load_hdf5 import construct_dict_from_group",
+"is_int": "from pyleecan._core.io.load_hdf5 import is_int"
+},
+"pyleecan.Functions.Load.load_json": {
+"load_json": "from pyleecan._core.io.load_json import load_json",
+"LoadMissingFileError": "from pyleecan.errors import LoadMissingFileError"
+},
+"pyleecan.Functions.Load.load_pkl": {
+"load_pkl": "from pyleecan._core.io.load_pkl import load_pkl"
+},
+"pyleecan.Functions.Load.retrocompatibility": {
+"RetroCompatibilityError": "from pyleecan.errors import RetroCompatibilityError",
+"convert_init_dict": "from pyleecan._core.io.retrocompatibility import convert_init_dict",
+"Yoke_Notch_VERSION": "from pyleecan._core.io.retrocompatibility import Yoke_Notch_VERSION",
+"is_yoke_notch": "from pyleecan._core.io.retrocompatibility import is_yoke_notch",
+"move_yoke_notch": "from pyleecan._core.io.retrocompatibility import move_yoke_notch",
+"OP_MAT_VERSION": "from pyleecan._core.io.retrocompatibility import OP_MAT_VERSION",
+"is_OP_matrix_dict": "from pyleecan._core.io.retrocompatibility import is_OP_matrix_dict",
+"convert_OP_matrix": "from pyleecan._core.io.retrocompatibility import convert_OP_matrix",
+"OP_VERSION": "from pyleecan._core.io.retrocompatibility import OP_VERSION",
+"is_OP_dict": "from pyleecan._core.io.retrocompatibility import is_OP_dict",
+"convert_OP": "from pyleecan._core.io.retrocompatibility import convert_OP",
+"HoleUD_VERSION": "from pyleecan._core.io.retrocompatibility import HoleUD_VERSION",
+"is_HoleUD_dict": "from pyleecan._core.io.retrocompatibility import is_HoleUD_dict",
+"convert_HoleUD": "from pyleecan._core.io.retrocompatibility import convert_HoleUD",
+"WIND_VERSION": "from pyleecan._core.io.retrocompatibility import WIND_VERSION",
+"is_Winding_dict": "from pyleecan._core.io.retrocompatibility import is_Winding_dict",
+"convert_Winding": "from pyleecan._core.io.retrocompatibility import convert_Winding",
+"VARPARAM_VERSION": "from pyleecan._core.io.retrocompatibility import VARPARAM_VERSION",
+"is_VarParam_dict": "from pyleecan._core.io.retrocompatibility import is_VarParam_dict",
+"rename_varparam": "from pyleecan._core.io.retrocompatibility import rename_varparam",
+"OptiConstraint_VERSION": "from pyleecan._core.io.retrocompatibility import OptiConstraint_VERSION",
+"is_OptiConstraint_dict": "from pyleecan._core.io.retrocompatibility import is_OptiConstraint_dict",
+"convert_opticonstraint": "from pyleecan._core.io.retrocompatibility import convert_opticonstraint",
+"OptiDesignVar_VERSION": "from pyleecan._core.io.retrocompatibility import OptiDesignVar_VERSION",
+"is_OptiDesignVar_dict": "from pyleecan._core.io.retrocompatibility import is_OptiDesignVar_dict",
+"convert_optidesignvar": "from pyleecan._core.io.retrocompatibility import convert_optidesignvar",
+"WmagRenaming_VERSION": "from pyleecan._core.io.retrocompatibility import WmagRenaming_VERSION",
+"is_Wmag_Hmag": "from pyleecan._core.io.retrocompatibility import is_Wmag_Hmag",
+"convert_Wmag_Hmag": "from pyleecan._core.io.retrocompatibility import convert_Wmag_Hmag",
+"MeshSolution_VERSION": "from pyleecan._core.io.retrocompatibility import MeshSolution_VERSION",
+"is_MeshSolution_dict": "from pyleecan._core.io.retrocompatibility import is_MeshSolution_dict",
+"convert_meshsolution_mesh": "from pyleecan._core.io.retrocompatibility import convert_meshsolution_mesh",
+"is_before_version": "from pyleecan._core.io.retrocompatibility import is_before_version",
+"OBJECT_VERSION_DICT": "from pyleecan._core.io.retrocompatibility import OBJECT_VERSION_DICT",
+"create_update_dict": "from pyleecan._core.io.retrocompatibility import create_update_dict"
+},
+"pyleecan.Functions.MeshSolution.build_meshsolution": {
+"build_meshsolution": "removed, use MeshSolution(label=, mesh=, solution_dict=, dimension=, group=)"
+},
+"pyleecan.Functions.MeshSolution.build_solution_data": {
+"build_solution_data": "method SolutionData.build_solution_data"
+},
+"pyleecan.Functions.MeshSolution.build_solution_vector": {
+"build_solution_vector": "method SolutionVector.build_solution_vector"
+},
+"pyleecan.Functions.MeshSolution.get_area": {
+"get_area": "method MeshSolution.get_area"
+},
+"pyleecan.Functions.MeshSolution.get_frame_meshsolution": {
+"get_frame_meshsolution": "method Output.get_frame_meshsolution"
+},
+"pyleecan.Functions.MeshSolution.get_indices_limited": {
+"get_indices_limited": "method MeshSolution.get_indices_limited"
+},
+"pyleecan.Functions.Optimization.check_cstr": {
+"check_cstr": "method OptiGenAlgNsga2Deap.check_cstr"
+},
+"pyleecan.Functions.Optimization.evaluate": {
+"evaluate": "method OptiGenAlgNsga2Deap.evaluate"
+},
+"pyleecan.Functions.Optimization.tournamentDCD": {
+"choseDCD": "method OptiGenAlgNsga2Deap.choseDCD",
+"tournamentDCD": "method OptiGenAlgNsga2Deap.tournamentDCD"
+},
+"pyleecan.Functions.Optimization.update": {
+"update": "method OptiGenAlgNsga2Deap.update"
+},
+"pyleecan.Functions.Plot": {
+"dict_2D": "from pyleecan.utils.plot import dict_2D",
+"dict_3D": "from pyleecan.utils.plot import dict_3D",
+"unit_dict": "from pyleecan.utils.plot import unit_dict",
+"norm_dict": "from pyleecan.utils.plot import norm_dict",
+"axes_dict": "from pyleecan.utils.plot import axes_dict",
+"fft_dict": "from pyleecan.utils.plot import fft_dict",
+"ifft_dict": "from pyleecan.utils.plot import ifft_dict",
+"P_FONT_SIZE": "from pyleecan.utils.plot import P_FONT_SIZE",
+"SC_FONT_SIZE": "from pyleecan.utils.plot import SC_FONT_SIZE",
+"TEXT_BOX": "from pyleecan.utils.plot import TEXT_BOX",
+"ARROW_WIDTH": "from pyleecan.utils.plot import ARROW_WIDTH",
+"ARROW_COLOR": "from pyleecan.utils.plot import ARROW_COLOR",
+"SC_LINE_COLOR": "from pyleecan.utils.plot import SC_LINE_COLOR",
+"SC_LINE_STYLE": "from pyleecan.utils.plot import SC_LINE_STYLE",
+"SC_LINE_WIDTH": "from pyleecan.utils.plot import SC_LINE_WIDTH",
+"MAIN_LINE_COLOR": "from pyleecan.utils.plot import MAIN_LINE_COLOR",
+"MAIN_LINE_STYLE": "from pyleecan.utils.plot import MAIN_LINE_STYLE",
+"MAIN_LINE_WIDTH": "from pyleecan.utils.plot import MAIN_LINE_WIDTH",
+"plot_quote": "from pyleecan.utils.plot import plot_quote"
+},
+"pyleecan.Functions.Plot.Pyvista.configure_plot": {
+"FONT_FAMILY_PYVISTA": "from pyleecan.interfaces.pyvista.pv_plotter_pyleecan import FONT_FAMILY_PYVISTA",
+"configure_plot": "method pv_plotter_pyleecan.configure_plot (from pyleecan.interfaces.pyvista.pv_plotter_pyleecan import pv_plotter_pyleecan)"
+},
+"pyleecan.Functions.Plot.Pyvista.get_arrows_plt": {
+"get_arrows_plt": "removed, it is not used by pyleecan"
+},
+"pyleecan.Functions.Plot.Pyvista.plot_glyph_pv": {
+"COLOR_MAP": "from pyleecan.interfaces.pyvista.pv_plotter_pyleecan import COLOR_MAP",
+"plot_glyph_pv": "method pv_plotter_pyleecan.plot_glyph_pv (from pyleecan.interfaces.pyvista.pv_plotter_pyleecan import pv_plotter_pyleecan)"
+},
+"pyleecan.Functions.Plot.Pyvista.plot_mesh_field": {
+"COLOR_MAP": "from pyleecan.interfaces.pyvista.pv_plotter_pyleecan import COLOR_MAP",
+"plot_mesh_field": "method pv_plotter_pyleecan.plot_mesh_field (from pyleecan.interfaces.pyvista.pv_plotter_pyleecan import pv_plotter_pyleecan)"
+},
+"pyleecan.Functions.Plot.Pyvista.plot_surf_deflection": {
+"COLOR_MAP": "from pyleecan.interfaces.pyvista.pv_plotter_pyleecan import COLOR_MAP",
+"plot_surf_deflection": "method pv_plotter_pyleecan.plot_surf_deflection (from pyleecan.interfaces.pyvista.pv_plotter_pyleecan import pv_plotter_pyleecan)"
+},
+"pyleecan.Functions.Plot.animate_as_gif": {
+"animate_as_gif": "method Data.animate_as_gif"
+},
+"pyleecan.Functions.Plot.get_color_legend_from_surface": {
+"WEDGE_COLOR": "removed, read it from pyleecan.definitions.config_dict[\"PLOT\"][\"COLOR_DICT\"] or from the class constants",
+"KEY_COLOR": "removed, read it from pyleecan.definitions.config_dict[\"PLOT\"][\"COLOR_DICT\"] or from the class constants",
+"VENT_COLOR": "removed, read it from pyleecan.definitions.config_dict[\"PLOT\"][\"COLOR_DICT\"] or from the class constants",
+"ROTOR_COLOR": "removed, read it from pyleecan.definitions.config_dict[\"PLOT\"][\"COLOR_DICT\"] or from the class constants",
+"STATOR_COLOR": "removed, read it from pyleecan.definitions.config_dict[\"PLOT\"][\"COLOR_DICT\"] or from the class constants",
+"MAGNET_COLOR": "removed, read it from pyleecan.definitions.config_dict[\"PLOT\"][\"COLOR_DICT\"] or from the class constants",
+"PHASE_COLORS": "removed, read it from pyleecan.definitions.config_dict[\"PLOT\"][\"COLOR_DICT\"] or from the class constants",
+"BAR_COLOR": "removed, read it from pyleecan.definitions.config_dict[\"PLOT\"][\"COLOR_DICT\"] or from the class constants",
+"PLUS_HATCH": "removed, read it from pyleecan.definitions.config_dict[\"PLOT\"][\"COLOR_DICT\"] or from the class constants",
+"MINUS_HATCH": "removed, read it from pyleecan.definitions.config_dict[\"PLOT\"][\"COLOR_DICT\"] or from the class constants",
+"get_color_legend_from_surface": "method Machine.get_color_legend_from_surface"
+},
+"pyleecan.Functions.Plot.plot_2D_Data": {
+"COLOR_LIST": "removed, use the plot_2D_Data method of the Data object",
+"FONT_NAME": "removed, use the plot_2D_Data method of the Data object",
+"FONT_SIZE_TITLE": "removed, use the plot_2D_Data method of the Data object",
+"FONT_SIZE_LABEL": "removed, use the plot_2D_Data method of the Data object",
+"FONT_SIZE_LEGEND": "removed, use the plot_2D_Data method of the Data object",
+"plot_2D_Data": "removed, use the plot_2D_Data method of the Data object"
+},
+"pyleecan.Functions.Plot.plot_3D_Data": {
+"COLOR_LIST": "removed, use the plot_3D_Data method of the Data object",
+"COLORMAP": "removed, use the plot_3D_Data method of the Data object",
+"FONT_NAME": "removed, use the plot_3D_Data method of the Data object",
+"FONT_SIZE_TITLE": "removed, use the plot_3D_Data method of the Data object",
+"FONT_SIZE_LABEL": "removed, use the plot_3D_Data method of the Data object",
+"FONT_SIZE_LEGEND": "removed, use the plot_3D_Data method of the Data object",
+"plot_3D_Data": "removed, use the plot_3D_Data method of the Data object"
+},
+"pyleecan.Functions.Plot.set_plot_gui_icon": {
+"set_plot_gui_icon": "from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon"
+},
+"pyleecan.Functions.Save.save_array": {
+"save_array": "from pyleecan._core.io.save_array import save_array"
+},
+"pyleecan.Functions.Save.save_hdf5": {
+"save_hdf5": "from pyleecan._core.io.save_hdf5 import save_hdf5",
+"pyleecan_dict_to_hdf5": "from pyleecan._core.io.save_hdf5 import pyleecan_dict_to_hdf5",
+"list_to_hdf5": "from pyleecan._core.io.save_hdf5 import list_to_hdf5",
+"dict_to_hdf5": "from pyleecan._core.io.save_hdf5 import dict_to_hdf5",
+"variable_to_hdf5": "from pyleecan._core.io.save_hdf5 import variable_to_hdf5"
+},
+"pyleecan.Functions.Save.save_json": {
+"save_json": "from pyleecan._core.io.save_json import save_json",
+"setup_save_path": "from pyleecan._core.io.save_json import setup_save_path",
+"build_data": "from pyleecan._core.io.save_json import build_data",
+"split_obj_dict": "from pyleecan._core.io.save_json import split_obj_dict",
+"create_folder": "from pyleecan._core.io.save_json import create_folder",
+"is_json_serializable": "from pyleecan._core.io.save_json import is_json_serializable",
+"get_filename": "from pyleecan._core.io.save_json import get_filename"
+},
+"pyleecan.Functions.Save.save_pkl": {
+"save_pkl": "from pyleecan._core.io.save_pkl import save_pkl"
+},
+"pyleecan.Functions.SciDataTool": {
+"FTError": "from pyleecan.errors import FTError",
+"AxisError": "from pyleecan.errors import AxisError",
+"UnitError": "from pyleecan.errors import UnitError",
+"NormError": "from pyleecan.errors import NormError",
+"axes_dict": "from pyleecan.scidatatool.utils import axes_dict",
+"axes_dict_transformation": "from pyleecan.scidatatool.utils import axes_dict_transformation",
+"rev_axes_dict": "from pyleecan.scidatatool.utils import rev_axes_dict"
+},
+"pyleecan.Functions.SciDataTool.Plot": {
+"unit_dict": "from pyleecan.scidatatool.utils.plot import unit_dict",
+"axis_norm_dict": "from pyleecan.scidatatool.utils.plot import axis_norm_dict",
+"norm_name_dict": "from pyleecan.scidatatool.utils.plot import norm_name_dict",
+"norm_dict": "from pyleecan.scidatatool.utils.plot import norm_dict",
+"axes_dict": "from pyleecan.scidatatool.utils.plot import axes_dict",
+"fft_dict": "from pyleecan.scidatatool.utils.plot import fft_dict",
+"ifft_dict": "from pyleecan.scidatatool.utils.plot import ifft_dict",
+"COLORS": "from pyleecan.scidatatool.utils.plot import COLORS",
+"LINESTYLES": "from pyleecan.scidatatool.utils.plot import LINESTYLES",
+"P_FONT_SIZE": "from pyleecan.scidatatool.utils.plot import P_FONT_SIZE",
+"SC_FONT_SIZE": "from pyleecan.scidatatool.utils.plot import SC_FONT_SIZE",
+"TEXT_BOX": "from pyleecan.scidatatool.utils.plot import TEXT_BOX",
+"ARROW_WIDTH": "from pyleecan.scidatatool.utils.plot import ARROW_WIDTH",
+"ARROW_COLOR": "from pyleecan.scidatatool.utils.plot import ARROW_COLOR",
+"SC_LINE_COLOR": "from pyleecan.scidatatool.utils.plot import SC_LINE_COLOR",
+"SC_LINE_STYLE": "from pyleecan.scidatatool.utils.plot import SC_LINE_STYLE",
+"SC_LINE_WIDTH": "from pyleecan.scidatatool.utils.plot import SC_LINE_WIDTH",
+"MAIN_LINE_COLOR": "from pyleecan.scidatatool.utils.plot import MAIN_LINE_COLOR",
+"MAIN_LINE_STYLE": "from pyleecan.scidatatool.utils.plot import MAIN_LINE_STYLE",
+"MAIN_LINE_WIDTH": "from pyleecan.scidatatool.utils.plot import MAIN_LINE_WIDTH",
+"REV_COMP_DICT": "from pyleecan.scidatatool.utils.plot import REV_COMP_DICT",
+"PARAM_3D": "from pyleecan.scidatatool.utils.plot import PARAM_3D",
+"PARAM_2D": "from pyleecan.scidatatool.utils.plot import PARAM_2D"
+},
+"pyleecan.Functions.SciDataTool.Plot.init_fig": {
+"init_fig": "from pyleecan.scidatatool.utils.plot.init_fig import init_fig",
+"init_subplot": "from pyleecan.scidatatool.utils.plot.init_fig import init_subplot",
+"copy_fig": "from pyleecan.scidatatool.utils.plot.init_fig import copy_fig"
+},
+"pyleecan.Functions.SciDataTool.Plot.plot_2D": {
+"plot_2D": "from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D"
+},
+"pyleecan.Functions.SciDataTool.Plot.plot_3D": {
+"plot_3D": "from pyleecan.scidatatool.utils.plot.plot_3d import plot_3D"
+},
+"pyleecan.Functions.SciDataTool.Plot.plot_4D": {
+"plot_4D": "from pyleecan.scidatatool.utils.plot.plot_4d import plot_4D"
+},
+"pyleecan.Functions.SciDataTool.change_referential": {
+"change_referential_spectrum": "from pyleecan.scidatatool.utils.change_referential import change_referential_spectrum",
+"change_referential_waveform": "from pyleecan.scidatatool.utils.change_referential import change_referential_waveform"
+},
+"pyleecan.Functions.SciDataTool.conversions": {
+"unit_symbols": "from pyleecan.scidatatool.utils.conversions import unit_symbols",
+"unit_prefixes": "from pyleecan.scidatatool.utils.conversions import unit_prefixes",
+"get_dim_prefix": "from pyleecan.scidatatool.utils.conversions import get_dim_prefix",
+"get_unit_derivate": "from pyleecan.scidatatool.utils.conversions import get_unit_derivate",
+"get_unit_integrate": "from pyleecan.scidatatool.utils.conversions import get_unit_integrate",
+"convert": "from pyleecan.scidatatool.utils.conversions import convert",
+"to_dB": "from pyleecan.scidatatool.utils.conversions import to_dB",
+"to_dBA": "from pyleecan.scidatatool.utils.conversions import to_dBA",
+"dB_to_dBA": "from pyleecan.scidatatool.utils.conversions import dB_to_dBA",
+"to_noct": "from pyleecan.scidatatool.utils.conversions import to_noct",
+"xyz_to_rphiz": "from pyleecan.scidatatool.utils.conversions import xyz_to_rphiz",
+"rphiz_to_xyz": "from pyleecan.scidatatool.utils.conversions import rphiz_to_xyz",
+"xyz_to_rphiz_field": "from pyleecan.scidatatool.utils.conversions import xyz_to_rphiz_field",
+"rphiz_to_xyz_field": "from pyleecan.scidatatool.utils.conversions import rphiz_to_xyz_field",
+"time_to_freqs": "from pyleecan.scidatatool.utils.conversions import time_to_freqs",
+"freqs_to_time": "from pyleecan.scidatatool.utils.conversions import freqs_to_time",
+"angle_to_wavenumber": "from pyleecan.scidatatool.utils.conversions import angle_to_wavenumber",
+"wavenumber_to_angle": "from pyleecan.scidatatool.utils.conversions import wavenumber_to_angle",
+"xy_to_rphi": "from pyleecan.scidatatool.utils.conversions import xy_to_rphi",
+"rphi_to_xy": "from pyleecan.scidatatool.utils.conversions import rphi_to_xy",
+"cart2pol": "from pyleecan.scidatatool.utils.conversions import cart2pol",
+"pol2cart": "from pyleecan.scidatatool.utils.conversions import pol2cart"
+},
+"pyleecan.Functions.SciDataTool.derivation_integration": {
+"antiderivate": "from pyleecan.scidatatool.utils.derivation_integration import antiderivate",
+"integrate_local": "from pyleecan.scidatatool.utils.derivation_integration import integrate_local",
+"integrate_local_pattern": "from pyleecan.scidatatool.utils.derivation_integration import integrate_local_pattern",
+"integrate": "from pyleecan.scidatatool.utils.derivation_integration import integrate",
+"derivate": "from pyleecan.scidatatool.utils.derivation_integration import derivate"
+},
+"pyleecan.Functions.SciDataTool.fft_functions": {
+"comp_fft_freqs": "from pyleecan.scidatatool.utils.fft_functions import comp_fft_freqs",
+"comp_fft_time": "from pyleecan.scidatatool.utils.fft_functions import comp_fft_time",
+"comp_nthoctave_axis": "from pyleecan.scidatatool.utils.fft_functions import comp_nthoctave_axis",
+"comp_fftn": "from pyleecan.scidatatool.utils.fft_functions import comp_fftn",
+"comp_ifftn": "from pyleecan.scidatatool.utils.fft_functions import comp_ifftn",
+"rect_window": "from pyleecan.scidatatool.utils.fft_functions import rect_window"
+},
+"pyleecan.Functions.SciDataTool.filter_spectral_leakage": {
+"filter_spectral_leakage": "from pyleecan.scidatatool.utils.filter_spectral_leakage import filter_spectral_leakage",
+"my_doorwin": "from pyleecan.scidatatool.utils.filter_spectral_leakage import my_doorwin"
+},
+"pyleecan.Functions.SciDataTool.fix_axes_order": {
+"fix_axes_order": "from pyleecan.scidatatool.utils.fix_axes_order import fix_axes_order"
+},
+"pyleecan.Functions.SciDataTool.interpolations": {
+"get_common_base": "from pyleecan.scidatatool.utils.interpolations import get_common_base",
+"get_interpolation": "from pyleecan.scidatatool.utils.interpolations import get_interpolation",
+"get_interpolation_step": "from pyleecan.scidatatool.utils.interpolations import get_interpolation_step"
+},
+"pyleecan.Functions.SciDataTool.is_axes_in_order": {
+"is_axes_in_order": "from pyleecan.scidatatool.utils.is_axes_in_order import is_axes_in_order"
+},
+"pyleecan.Functions.SciDataTool.nudft_functions": {
+"matrice_D": "from pyleecan.scidatatool.utils.nudft_functions import matrice_D",
+"nudftn": "from pyleecan.scidatatool.utils.nudft_functions import nudftn",
+"matrice_E": "from pyleecan.scidatatool.utils.nudft_functions import matrice_E",
+"inudftn": "from pyleecan.scidatatool.utils.nudft_functions import inudftn",
+"is_uniform": "from pyleecan.scidatatool.utils.nudft_functions import is_uniform"
+},
+"pyleecan.Functions.SciDataTool.omp": {
+"comp_DST": "from pyleecan.scidatatool.utils.omp import comp_DST",
+"comp_undersampling": "from pyleecan.scidatatool.utils.omp import comp_undersampling",
+"comp_dictionary": "from pyleecan.scidatatool.utils.omp import comp_dictionary",
+"comp_undersampled_axe": "from pyleecan.scidatatool.utils.omp import comp_undersampled_axe",
+"omp": "from pyleecan.scidatatool.utils.omp import omp"
+},
+"pyleecan.Functions.SciDataTool.parser": {
+"read_input_strings": "from pyleecan.scidatatool.utils.parser import read_input_strings"
+},
+"pyleecan.Functions.SciDataTool.set_routines": {
+"union1d_tol": "from pyleecan.scidatatool.utils.set_routines import union1d_tol",
+"unique_tol": "from pyleecan.scidatatool.utils.set_routines import unique_tol",
+"intersect1d_tol": "from pyleecan.scidatatool.utils.set_routines import intersect1d_tol",
+"get_relative_tolerance": "from pyleecan.scidatatool.utils.set_routines import get_relative_tolerance"
+},
+"pyleecan.Functions.SciDataTool.sum_convolution": {
+"get_conv_indices": "from pyleecan.scidatatool.utils.sum_convolution import get_conv_indices",
+"get_conv_amplitudes": "from pyleecan.scidatatool.utils.sum_convolution import get_conv_amplitudes",
+"get_sum_indices": "from pyleecan.scidatatool.utils.sum_convolution import get_sum_indices",
+"get_sum_amplitudes": "from pyleecan.scidatatool.utils.sum_convolution import get_sum_amplitudes"
+},
+"pyleecan.Functions.SciDataTool.sum_mean": {
+"my_sum": "from pyleecan.scidatatool.utils.sum_mean import my_sum",
+"my_mean": "from pyleecan.scidatatool.utils.sum_mean import my_mean",
+"root_mean_square": "from pyleecan.scidatatool.utils.sum_mean import root_mean_square",
+"root_sum_square": "from pyleecan.scidatatool.utils.sum_mean import root_sum_square"
+},
+"pyleecan.Functions.SciDataTool.symmetries": {
+"rebuild_symmetries": "from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries",
+"rebuild_symmetries_axis": "from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis",
+"mytile": "from pyleecan.scidatatool.utils.symmetries import mytile"
+},
+"pyleecan.Functions.Simulation.VarSimu.get_elec_datakeeper_dict": {
+"get_elec_datakeeper_dict": "method VarSimu.get_elec_datakeeper_dict"
+},
+"pyleecan.Functions.Simulation.VarSimu.log_datakeeper_step_result": {
+"log_datakeeper_step_result": "method VarSimu.log_datakeeper_step_result"
+},
+"pyleecan.Functions.Simulation.VarSimu.run_multisim_step": {
+"run_multisim_step": "method VarSimu.run_multisim_step"
+},
+"pyleecan.Functions.Structural.conversions": {
+"DimError": "from pyleecan.errors import DimError",
+"xyz_to_rphiz": "from pyleecan.scidatatool.utils.conversions import xyz_to_rphiz",
+"rphiz_to_xyz": "from pyleecan.scidatatool.utils.conversions import rphiz_to_xyz_3d",
+"xyz_to_rphiz_field": "from pyleecan.scidatatool.utils.conversions import xyz_to_rphiz_field",
+"rphiz_to_xyz_field": "from pyleecan.scidatatool.utils.conversions import rphiz_to_xyz_field",
+"cart2pol": "from pyleecan.scidatatool.utils.conversions import cart2pol_points",
+"pol2cart": "from pyleecan.scidatatool.utils.conversions import pol2cart_points"
+},
+"pyleecan.Functions.Winding.comp_cond_function": {
+"comp_cond_function": "method Conductor.comp_cond_function"
+},
+"pyleecan.Functions.Winding.find_wind_phase_color": {
+"PHASE_COLORS": "removed, read it from pyleecan.definitions.config_dict[\"PLOT\"][\"COLOR_DICT\"] or from the class constants",
+"find_wind_phase_color": "method Winding._find_wind_phase_color, or Winding.find_wind_phase_color, on the object",
+"get_phase_id": "method Winding._get_phase_id, or Winding.get_phase_id, on the object"
+},
+"pyleecan.Functions.Winding.gen_phase_list": {
+"PHASE_COLORS": "from pyleecan.utils.gen_phase_list import PHASE_COLORS",
+"gen_color": "from pyleecan.utils.gen_phase_list import gen_color",
+"gen_name": "from pyleecan.utils.gen_phase_list import gen_name"
+},
+"pyleecan.Functions.Winding.reverse_wind_mat": {
+"reverse_wind_mat": "method Winding.reverse_wind_mat",
+"reverse_layer": "method Winding.reverse_layer",
+"change_layer": "method Winding.change_layer",
+"permute_B_C": "method Winding.permute_B_C"
+},
+"pyleecan.Functions.Winding.shift_wind_mat": {
+"shift_wind_mat": "method Winding.shift_wind_mat"
+},
+"pyleecan.Functions.check_parent": {
+"check_parent": "removed, no parent links: the container is an argument"
+},
+"pyleecan.Functions.copy": {
+"copy": "removed, unused legacy function (copy objects through init_dict): the new classes use model_copy (or the legacy copy)"
+},
+"pyleecan.Functions.get_logger": {
+"get_logger": "removed, use classes_common.logger_context.get_logger"
+},
+"pyleecan.Functions.get_path_binary": {
+"get_path_binary": "from pyleecan.utils.get_path_binary import get_path_binary"
+},
+"pyleecan.Functions.getattr_recursive": {
+"getattr_recursive": "removed, it is not used by pyleecan"
+},
+"pyleecan.Functions.init_environment": {
+"save_config_dict": "from pyleecan.utils.init_environment import save_config_dict",
+"REPLACE_ATTEMPTS": "from pyleecan.utils.init_environment import REPLACE_ATTEMPTS",
+"REPLACE_DELAY": "from pyleecan.utils.init_environment import REPLACE_DELAY",
+"init_user_dir": "from pyleecan.utils.init_environment import init_user_dir",
+"update_user_dir": "from pyleecan.utils.init_environment import update_user_dir",
+"init_config_dict": "from pyleecan.utils.init_environment import init_config_dict",
+"get_config_dict": "from pyleecan.utils.init_environment import get_config_dict",
+"update_dict": "from pyleecan.utils.init_environment import update_dict"
+},
+"pyleecan.Functions.init_fig": {
+"init_fig": "from pyleecan.utils.init_fig import init_fig",
+"init_subplot": "from pyleecan.utils.init_fig import init_subplot",
+"copy_fig": "from pyleecan.utils.init_fig import copy_fig"
+},
+"pyleecan.Functions.labels": {
+"STATOR_LAB": "from pyleecan.utils.labels import STATOR_LAB",
+"ROTOR_LAB": "from pyleecan.utils.labels import ROTOR_LAB",
+"NO_LAM_LAB": "from pyleecan.utils.labels import NO_LAM_LAB",
+"STATOR_LAB_S": "from pyleecan.utils.labels import STATOR_LAB_S",
+"ROTOR_LAB_S": "from pyleecan.utils.labels import ROTOR_LAB_S",
+"LAM_LAB": "from pyleecan.utils.labels import LAM_LAB",
+"SHAFT_LAB": "from pyleecan.utils.labels import SHAFT_LAB",
+"BORE_LAB": "from pyleecan.utils.labels import BORE_LAB",
+"YOKE_LAB": "from pyleecan.utils.labels import YOKE_LAB",
+"SLID_LAB": "from pyleecan.utils.labels import SLID_LAB",
+"WIND_LAB": "from pyleecan.utils.labels import WIND_LAB",
+"SOP_LAB": "from pyleecan.utils.labels import SOP_LAB",
+"WEDGE_LAB": "from pyleecan.utils.labels import WEDGE_LAB",
+"BAR_LAB": "from pyleecan.utils.labels import BAR_LAB",
+"HOLEV_LAB": "from pyleecan.utils.labels import HOLEV_LAB",
+"HOLEM_LAB": "from pyleecan.utils.labels import HOLEM_LAB",
+"MAG_LAB": "from pyleecan.utils.labels import MAG_LAB",
+"AIRGAP_LAB": "from pyleecan.utils.labels import AIRGAP_LAB",
+"NO_MESH_LAB": "from pyleecan.utils.labels import NO_MESH_LAB",
+"VENT_LAB": "from pyleecan.utils.labels import VENT_LAB",
+"TOOTH_LAB": "from pyleecan.utils.labels import TOOTH_LAB",
+"AIRBOX_LAB": "from pyleecan.utils.labels import AIRBOX_LAB",
+"NOTCH_LAB": "from pyleecan.utils.labels import NOTCH_LAB",
+"KEY_LAB": "from pyleecan.utils.labels import KEY_LAB",
+"LAM_LAB_S": "from pyleecan.utils.labels import LAM_LAB_S",
+"HOLEV_LAB_S": "from pyleecan.utils.labels import HOLEV_LAB_S",
+"WIND_LAB_S": "from pyleecan.utils.labels import WIND_LAB_S",
+"HOLEM_LAB_S": "from pyleecan.utils.labels import HOLEM_LAB_S",
+"VENT_LAB_S": "from pyleecan.utils.labels import VENT_LAB_S",
+"DRAW_PROP_LAB": "from pyleecan.utils.labels import DRAW_PROP_LAB",
+"BOUNDARY_PROP_LAB": "from pyleecan.utils.labels import BOUNDARY_PROP_LAB",
+"COND_BOUNDARY_PROP_LAB": "from pyleecan.utils.labels import COND_BOUNDARY_PROP_LAB",
+"RIGHT_LAB": "from pyleecan.utils.labels import RIGHT_LAB",
+"LEFT_LAB": "from pyleecan.utils.labels import LEFT_LAB",
+"BOT_LAB": "from pyleecan.utils.labels import BOT_LAB",
+"TOP_LAB": "from pyleecan.utils.labels import TOP_LAB",
+"YS_LAB": "from pyleecan.utils.labels import YS_LAB",
+"YSN_LAB": "from pyleecan.utils.labels import YSN_LAB",
+"YSM_LAB": "from pyleecan.utils.labels import YSM_LAB",
+"YSK_LAB": "from pyleecan.utils.labels import YSK_LAB",
+"YSR_LAB": "from pyleecan.utils.labels import YSR_LAB",
+"YSL_LAB": "from pyleecan.utils.labels import YSL_LAB",
+"YSNR_LAB": "from pyleecan.utils.labels import YSNR_LAB",
+"YSNL_LAB": "from pyleecan.utils.labels import YSNL_LAB",
+"YSMR_LAB": "from pyleecan.utils.labels import YSMR_LAB",
+"YSML_LAB": "from pyleecan.utils.labels import YSML_LAB",
+"YSKR_LAB": "from pyleecan.utils.labels import YSKR_LAB",
+"YSKL_LAB": "from pyleecan.utils.labels import YSKL_LAB",
+"SHAFTS_LAB": "from pyleecan.utils.labels import SHAFTS_LAB",
+"SHAFTSR_LAB": "from pyleecan.utils.labels import SHAFTSR_LAB",
+"SHAFTSL_LAB": "from pyleecan.utils.labels import SHAFTSL_LAB",
+"SHAFTR_LAB": "from pyleecan.utils.labels import SHAFTR_LAB",
+"AIRBOX_S_LAB": "from pyleecan.utils.labels import AIRBOX_S_LAB",
+"AIRBOX_SR_LAB": "from pyleecan.utils.labels import AIRBOX_SR_LAB",
+"AIRBOX_SL_LAB": "from pyleecan.utils.labels import AIRBOX_SL_LAB",
+"AIRBOX_R_LAB": "from pyleecan.utils.labels import AIRBOX_R_LAB",
+"SBS_TR_LAB": "from pyleecan.utils.labels import SBS_TR_LAB",
+"SBS_TL_LAB": "from pyleecan.utils.labels import SBS_TL_LAB",
+"SBS_BR_LAB": "from pyleecan.utils.labels import SBS_BR_LAB",
+"SBS_BL_LAB": "from pyleecan.utils.labels import SBS_BL_LAB",
+"SBR_B_LAB": "from pyleecan.utils.labels import SBR_B_LAB",
+"SBR_T_LAB": "from pyleecan.utils.labels import SBR_T_LAB",
+"AS_TR_LAB": "from pyleecan.utils.labels import AS_TR_LAB",
+"AS_TL_LAB": "from pyleecan.utils.labels import AS_TL_LAB",
+"AS_BR_LAB": "from pyleecan.utils.labels import AS_BR_LAB",
+"AS_BL_LAB": "from pyleecan.utils.labels import AS_BL_LAB",
+"AR_B_LAB": "from pyleecan.utils.labels import AR_B_LAB",
+"AR_T_LAB": "from pyleecan.utils.labels import AR_T_LAB",
+"RADIUS_PROP_LAB": "from pyleecan.utils.labels import RADIUS_PROP_LAB",
+"MAGNET_PROP_LAB": "from pyleecan.utils.labels import MAGNET_PROP_LAB",
+"MESH_PROP_LAB": "from pyleecan.utils.labels import MESH_PROP_LAB",
+"decode_label": "from pyleecan.utils.labels import decode_label",
+"update_RTS_index": "from pyleecan.utils.labels import update_RTS_index",
+"get_obj_from_label": "from pyleecan.utils.labels import get_obj_from_label",
+"short_label": "from pyleecan.utils.labels import short_label"
+},
+"pyleecan.Functions.load": {
+"LIB_KEY": "from pyleecan._core.io.load import LIB_KEY",
+"MACH_KEY": "from pyleecan._core.io.load import MACH_KEY",
+"PATH_KEY": "from pyleecan._core.io.load import PATH_KEY",
+"load": "from pyleecan import load",
+"load_init_dict": "from pyleecan._core.io.load import load_init_dict",
+"init_data": "from pyleecan._core.io.load import init_data",
+"load_list": "from pyleecan._core.io.load import load_list",
+"load_dict": "from pyleecan._core.io.load import load_dict",
+"load_matlib_folder": "from pyleecan._core.io.load import load_matlib_folder",
+"load_machine_materials": "from pyleecan._core.io.load import load_machine_materials",
+"load_matlib": "from pyleecan._core.io.load import load_matlib",
+"LoadMissingFolderError": "from pyleecan.errors import LoadMissingFolderError",
+"LoadWrongDictClassError": "from pyleecan.errors import LoadWrongDictClassError",
+"LoadWrongTypeError": "from pyleecan.errors import LoadWrongTypeError",
+"LoadSwitchError": "from pyleecan.errors import LoadSwitchError"
+},
+"pyleecan.Functions.load_switch": {
+"load_switch": "removed, registry of the legacy classes (from Classes.import_all import *), imported by no new module: the class lookup of each backend replaces it"
+},
+"pyleecan.Functions.make_ndarray_equal": {
+"make_ndarray_equal": "from pyleecan.utils.make_ndarray_equal import make_ndarray_equal"
+},
+"pyleecan.Functions.path_tools": {
+"importName": "from pyleecan.utils.path_tools import importName",
+"rel_file_path": "from pyleecan.utils.path_tools import rel_file_path",
+"abs_file_path": "from pyleecan.utils.path_tools import abs_file_path",
+"FileError": "from pyleecan.errors import FileError",
+"ImportError": "from pyleecan.errors import PathImportError"
+},
+"pyleecan.Functions.save": {
+"FormatError": "from pyleecan.errors import FormatError",
+"save": "from pyleecan._core.io.save import save"
+},
+"pyleecan.Functions.short_filepath": {
+"short_filepath": "removed, it is not used by pyleecan"
+},
+"pyleecan.GUI": {
+"*": "module pyleecan.gui"
+},
+"pyleecan.GUI.Dialog": {
+"*": "module pyleecan.gui.dialog"
+},
+"pyleecan.GUI.Dialog.DMachineSetup": {
+"*": "module pyleecan.gui.dialog.d_machine_setup"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.DAVDuct": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentCirc": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentCirc.Gen_PVentCirc": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.gen_p_vent_circ"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentCirc.PVentCirc": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentCirc.Ui_PVentCirc": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.ui_p_vent_circ"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentPolar": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentPolar.Gen_PVentPolar": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.gen_p_vent_polar"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentPolar.PVentPolar": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.p_vent_polar"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentPolar.Ui_PVentPolar": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.ui_p_vent_polar"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentTrap": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentTrap.Gen_PVentTrap": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.gen_p_vent_trap"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentTrap.PVentTrap": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.p_vent_trap"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentTrap.Ui_PVentTrap": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.ui_p_vent_trap"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentUD": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentUD.Gen_PVentUD": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud.gen_p_vent_ud"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentUD.PVentUD": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud.p_vent_ud"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.PVentUD.Ui_PVentUD": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_ud.ui_p_vent_ud"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.Ui_DAVDuct": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.ui_dav_duct"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.WVent": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.WVent.Gen_WVent": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent.gen_w_vent"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.WVent.Ui_WVent": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent.ui_w_vent"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.WVent.WVent": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent.w_vent"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.WVentOut": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent_out"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DAVDuct.WVentOut.WVentOut": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent_out.w_vent_out"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DBore": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DBore.DBore": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DBore.Gen_DBore": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.gen_d_bore"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreFlower": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreFlower.Gen_PBoreFlower": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.gen_p_bore_flower"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreFlower.PBoreFlower": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreFlower.Ui_PBoreFlower": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.ui_p_bore_flower"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreSinePole": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreSinePole.Gen_PBoreSinePole": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.gen_p_bore_sine_pole"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreSinePole.PBoreSinePole": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DBore.PBoreSinePole.Ui_PBoreSinePole": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.ui_p_bore_sine_pole"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DBore.Ui_DBore": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.ui_d_bore"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DBore.WBoreOut": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.w_bore_out"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DBore.WBoreOut.WBoreOut": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_bore.w_bore_out.w_bore_out"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DMachineSetup": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_machine_setup"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DNotchTab": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_notch_tab"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DNotchTab.DNotchTab": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_notch_tab.d_notch_tab"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DNotchTab.Ui_DNotchTab": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_notch_tab.ui_d_notch_tab"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DNotchTab.WNotch": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DNotchTab.WNotch.Ui_WNotch": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch.ui_w_notch"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.DNotchTab.WNotch.WNotch": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch.w_notch"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SBar": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SBar.Gen_SBar": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.gen_s_bar"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SBar.PCondType21": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SBar.PCondType21.Gen_PCondType21": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.gen_p_cond_type21"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SBar.PCondType21.PCondType21": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.p_cond_type21"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SBar.PCondType21.Ui_PCondType21": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.ui_p_cond_type21"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SBar.PCondType22": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SBar.PCondType22.Gen_PCondType22": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.gen_p_cond_type22"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SBar.PCondType22.PCondType22": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.p_cond_type22"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SBar.PCondType22.Ui_PCondType22": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.ui_p_cond_type22"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SBar.SBar": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SBar.Ui_SBar": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.ui_s_bar"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SBar.WBarOut": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.w_bar_out"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SBar.WBarOut.WBarOut": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.w_bar_out.w_bar_out"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SLamShape": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_lam_shape"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SLamShape.Gen_SLamShape": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_lam_shape.gen_s_lam_shape"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SLamShape.SLamShape": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SLamShape.Ui_SLamShape": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_lam_shape.ui_s_lam_shape"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM50": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM50.Gen_PHoleM50": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.gen_p_hole_m50"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM50.PHoleM50": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM50.Ui_PHoleM50": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.ui_p_hole_m50"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM51": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m51"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM51.Gen_PHoleM51": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m51.gen_p_hole_m51"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM51.PHoleM51": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m51.p_hole_m51"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM51.Ui_PHoleM51": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m51.ui_p_hole_m51"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52.Gen_PHoleM52": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52.gen_p_hole_m52"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52.PHoleM52": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52.p_hole_m52"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52.Ui_PHoleM52": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52.ui_p_hole_m52"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52R": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52r"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52R.Gen_PHoleM52R": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52r.gen_p_hole_m52r"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52R.PHoleM52R": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52r.p_hole_m52r"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM52R.Ui_PHoleM52R": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m52r.ui_p_hole_m52r"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM53": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m53"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM53.Gen_PHoleM53": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m53.gen_p_hole_m53"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM53.PHoleM53": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m53.p_hole_m53"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM53.Ui_PHoleM53": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m53.ui_p_hole_m53"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM54": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m54"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM54.Gen_PHoleM54": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m54.gen_p_hole_m54"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM54.PHoleM54": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m54.p_hole_m54"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM54.Ui_PHoleM54": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m54.ui_p_hole_m54"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM57": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m57"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM57.Gen_PHoleM57": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m57.gen_p_hole_m57"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM57.PHoleM57": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m57.p_hole_m57"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM57.Ui_PHoleM57": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m57.ui_p_hole_m57"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM58": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m58"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM58.Gen_PHoleM58": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m58.gen_p_hole_m58"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM58.PHoleM58": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m58.p_hole_m58"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM58.Ui_PHoleM58": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m58.ui_p_hole_m58"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM60": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m60"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM60.Gen_PHoleM60": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m60.gen_p_hole_m60"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM60.PHoleM60": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m60.p_hole_m60"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM60.Ui_PHoleM60": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m60.ui_p_hole_m60"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM61": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m61"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM61.Gen_PHoleM61": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m61.gen_p_hole_m61"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM61.PHoleM61": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m61.p_hole_m61"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM61.Ui_PHoleM61": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m61.ui_p_hole_m61"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM62": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m62"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM62.Gen_PHoleM62": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m62.gen_p_hole_m62"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM62.PHoleM62": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m62.p_hole_m62"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM62.Ui_PHoleM62": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m62.ui_p_hole_m62"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM63": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m63"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM63.Gen_PHoleM63": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m63.gen_p_hole_m63"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM63.PHoleM63": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m63.p_hole_m63"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleM63.Ui_PHoleM63": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m63.ui_p_hole_m63"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleMUD": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_ud"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleMUD.PHoleMUD": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_ud.p_hole_ud"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.PHoleMUD.Ui_PHoleMUD": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_ud.ui_p_hole_ud"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.SMHoleMag": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.Ui_SMHoleMag": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.ui_sm_hole_mag"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.WHoleMag": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.WHoleMag.Ui_WHoleMag": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.ui_w_hole_mag"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMHoleMag.WHoleMag.WHoleMag": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.w_hole_mag"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot10": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot10.Gen_PMSlot10": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.gen_pm_slot10"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot10.PMSlot10": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot10.Ui_PMSlot10": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.ui_pm_slot10"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot11": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot11.Gen_PMSlot11": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.gen_pm_slot11"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot11.PMSlot11": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot11.Ui_PMSlot11": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.ui_pm_slot11"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot12": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot12"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot12.Gen_PMSlot12": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot12.gen_pm_slot12"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot12.PMSlot12": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot12.pm_slot12"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot12.Ui_PMSlot12": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot12.ui_pm_slot12"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot13": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot13"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot13.Gen_PMSlot13": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot13.gen_pm_slot13"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot13.PMSlot13": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot13.pm_slot13"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot13.Ui_PMSlot13": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot13.ui_pm_slot13"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot14": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot14"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot14.Gen_PMSlot14": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot14.gen_pm_slot14"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot14.PMSlot14": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot14.pm_slot14"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot14.Ui_PMSlot14": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot14.ui_pm_slot14"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot15": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot15"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot15.Gen_PMSlot15": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot15.gen_pm_slot15"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot15.PMSlot15": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot15.pm_slot15"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot15.Ui_PMSlot15": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot15.ui_pm_slot15"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot16": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot16"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot16.Gen_PMSlot16": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot16.gen_pm_slot16"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot16.PMSlot16": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot16.pm_slot16"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot16.Ui_PMSlot16": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot16.ui_pm_slot16"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot17": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot17.Gen_PMSlot17": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.gen_pm_slot17"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot17.PMSlot17": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot17.Ui_PMSlot17": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.ui_pm_slot17"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot18": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot18.Gen_PMSlot18": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.gen_pm_slot18"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot18.PMSlot18": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.pm_slot18"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot18.Ui_PMSlot18": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.ui_pm_slot18"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot19": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot19.Gen_PMSlot19": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.gen_pm_slot19"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot19.PMSlot19": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.PMSlot19.Ui_PMSlot19": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.ui_pm_slot19"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.SMSlot": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.sm_slot"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.Ui_SMSlot": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.ui_sm_slot"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.WSlotCirc": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.WSlotCirc.Gen_WSlotCirc": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.gen_w_slot_circ"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.WSlotCirc.Ui_WSlotCirc": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.ui_w_slot_circ"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.WSlotCirc.WSlotCirc": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.WSlotMag": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.WSlotMag.Ui_WSlotMag": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag.ui_w_slot_mag"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.WSlotMag.WSlotMag": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag.w_slot_mag"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMSlot.WWSlotMag.WWSlotMag": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sm_slot.ww_slot_mag.ww_slot_mag"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMachineDimension": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_machine_dimension"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMachineDimension.SMachineDimension": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMachineDimension.Ui_SMachineDimension": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.ui_s_machine_dimension"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMachineType": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_machine_type"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMachineType.Gen_SMachineType": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_machine_type.gen_s_machine_type"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMachineType.SMachineType": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SMachineType.Ui_SMachineType": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_machine_type.ui_s_machine_type"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SPreview": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_preview"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SPreview.SPreview": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SPreview.Ui_SPreview": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_preview.ui_s_preview"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SPreview.WMachineTable": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_preview.w_machine_table"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SPreview.WMachineTable.Ui_WMachineTable": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_preview.w_machine_table.ui_w_machine_table"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SPreview.WMachineTable.WMachineTable": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_preview.w_machine_table.w_machine_table"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SSimu": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_simu"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SSimu.Gen_SSimu": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_simu.gen_s_simu"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SSimu.SSimu": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SSimu.Ui_SSimu": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_simu.ui_s_simu"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SSkew": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_skew"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SSkew.SSkew": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SSkew.Ui_SSkew": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_skew.ui_s_skew"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot60": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot60.Gen_PWSlot60": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.gen_pw_slot60"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot60.PWSlot60": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot60.Ui_PWSlot60": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.ui_pw_slot60"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot61": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot61.Gen_PWSlot61": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.gen_pw_slot61"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot61.PWSlot61": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.pw_slot61"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot61.Ui_PWSlot61": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.ui_pw_slot61"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot62": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot62.Gen_PWSlot62": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62.gen_pw_slot62"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot62.PWSlot62": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62.pw_slot62"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot62.Ui_PWSlot62": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62.ui_pw_slot62"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot63": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot63"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot63.Gen_PWSlot63": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot63.gen_pw_slot63"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot63.PWSlot63": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot63.pw_slot63"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.PWSlot63.Ui_PWSlot63": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot63.ui_pw_slot63"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.SWPole": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.sw_pole"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWPole.Ui_SWPole": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_pole.ui_sw_pole"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.Gen_SWSlot": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.gen_sw_slot"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot10": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot10.Gen_PWSlot10": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.gen_pw_slot10"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot10.PWSlot10": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.pw_slot10"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot10.Ui_PWSlot10": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.ui_pw_slot10"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot11": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot11"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot11.Gen_PWSlot11": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot11.gen_pw_slot11"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot11.PWSlot11": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot11.pw_slot11"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot11.Ui_PWSlot11": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot11.ui_pw_slot11"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot12": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot12"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot12.Gen_PWSlot12": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot12.gen_pw_slot12"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot12.PWSlot12": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot12.pw_slot12"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot12.Ui_PWSlot12": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot12.ui_pw_slot12"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot13": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot13"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot13.Gen_PWSlot13": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot13.gen_pw_slot13"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot13.PWSlot13": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot13.pw_slot13"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot13.Ui_PWSlot13": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot13.ui_pw_slot13"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot14": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot14"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot14.Gen_PWSlot14": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot14.gen_pw_slot14"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot14.PWSlot14": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot14.pw_slot14"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot14.Ui_PWSlot14": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot14.ui_pw_slot14"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot15": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot15"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot15.Gen_PWSlot15": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot15.gen_pw_slot15"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot15.PWSlot15": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot15.pw_slot15"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot15.Ui_PWSlot15": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot15.ui_pw_slot15"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot16": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot16"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot16.Gen_PWSlot16": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot16.gen_pw_slot16"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot16.PWSlot16": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot16.pw_slot16"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot16.Ui_PWSlot16": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot16.ui_pw_slot16"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot21": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot21"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot21.Gen_PWSlot21": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot21.gen_pw_slot21"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot21.PWSlot21": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot21.pw_slot21"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot21.Ui_PWSlot21": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot21.ui_pw_slot21"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot22": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot22"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot22.Gen_PWSlot22": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot22.gen_pw_slot22"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot22.PWSlot22": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot22.pw_slot22"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot22.Ui_PWSlot22": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot22.ui_pw_slot22"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot23": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot23"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot23.Gen_PWSlot23": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot23.gen_pw_slot23"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot23.PWSlot23": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot23.pw_slot23"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot23.Ui_PWSlot23": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot23.ui_pw_slot23"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot24": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot24"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot24.Gen_PWSlot24": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot24.gen_pw_slot24"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot24.PWSlot24": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot24.pw_slot24"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot24.Ui_PWSlot24": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot24.ui_pw_slot24"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot25": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot25"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot25.Gen_PWSlot25": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot25.gen_pw_slot25"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot25.PWSlot25": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot25.pw_slot25"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot25.Ui_PWSlot25": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot25.ui_pw_slot25"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot26": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot26"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot26.Gen_PWSlot26": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot26.gen_pw_slot26"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot26.PWSlot26": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot26.pw_slot26"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot26.Ui_PWSlot26": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot26.ui_pw_slot26"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot27": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot27"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot27.Gen_PWSlot27": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot27.gen_pw_slot27"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot27.PWSlot27": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot27.pw_slot27"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot27.Ui_PWSlot27": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot27.ui_pw_slot27"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot28": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot28"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot28.Gen_PWSlot28": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot28.gen_pw_slot28"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot28.PWSlot28": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot28.pw_slot28"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot28.Ui_PWSlot28": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot28.ui_pw_slot28"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot29": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot29.Gen_PWSlot29": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29.gen_pw_slot29"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot29.PWSlot29": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29.pw_slot29"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot29.Ui_PWSlot29": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29.ui_pw_slot29"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot30": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot30"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot30.Gen_PWSlot30": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot30.gen_pw_slot30"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot30.PWSlot30": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot30.pw_slot30"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot30.Ui_PWSlot30": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot30.ui_pw_slot30"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlotUD": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlotUD.PWSlotUD": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.pw_slot_ud"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlotUD.Ui_PWSlotUD": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.ui_pw_slot_ud"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.SWSlot": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.Ui_SWSlot": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.ui_sw_slot"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.WWSlotOut": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.ww_slot_out"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWSlot.WWSlotOut.WWSlotOut": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.sw_slot.ww_slot_out.ww_slot_out"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWindCond": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType11": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType11.Gen_PCondType11": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.gen_p_cond_type11"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType11.PCondType11": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType11.Ui_PCondType11": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.ui_p_cond_type11"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType12": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType12.Gen_PCondType12": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.gen_p_cond_type12"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType12.PCondType12": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.p_cond_type12"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType12.Ui_PCondType12": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.ui_p_cond_type12"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWindCond.SWindCond": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWindCond.Ui_SWindCond": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.ui_s_wind_cond"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWindCond.WCondOut": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.w_cond_out"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWindCond.WCondOut.WCondOut": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.w_cond_out.w_cond_out"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWinding": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_winding"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWinding.Gen_SWinding": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_winding.gen_s_winding"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWinding.SWinding": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.SWinding.Ui_SWinding": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_winding.ui_s_winding"
+},
+"pyleecan.GUI.Dialog.DMachineSetup.Ui_DMachineSetup": {
+"*": "module pyleecan.gui.dialog.d_machine_setup.ui_d_machine_setup"
+},
+"pyleecan.GUI.Dialog.DMatLib": {
+"*": "module pyleecan.gui.dialog.d_mat_lib"
+},
+"pyleecan.GUI.Dialog.DMatLib.DMatLib": {
+"*": "module pyleecan.gui.dialog.d_mat_lib.d_mat_lib"
+},
+"pyleecan.GUI.Dialog.DMatLib.DMatSetup": {
+"*": "module pyleecan.gui.dialog.d_mat_lib.d_mat_setup"
+},
+"pyleecan.GUI.Dialog.DMatLib.DMatSetup.DMatSetup": {
+"*": "module pyleecan.gui.dialog.d_mat_lib.d_mat_setup.d_mat_setup"
+},
+"pyleecan.GUI.Dialog.DMatLib.DMatSetup.Gen_DMatSetup": {
+"*": "module pyleecan.gui.dialog.d_mat_lib.d_mat_setup.gen_d_mat_setup"
+},
+"pyleecan.GUI.Dialog.DMatLib.DMatSetup.Ui_DMatSetup": {
+"*": "module pyleecan.gui.dialog.d_mat_lib.d_mat_setup.ui_d_mat_setup"
+},
+"pyleecan.GUI.Dialog.DMatLib.Ui_DMatLib": {
+"*": "module pyleecan.gui.dialog.d_mat_lib.ui_d_mat_lib"
+},
+"pyleecan.GUI.Dialog.DMatLib.WMatSelect": {
+"*": "module pyleecan.gui.dialog.d_mat_lib.w_mat_select"
+},
+"pyleecan.GUI.Dialog.DMatLib.WMatSelect.Ui_WMatSelect": {
+"*": "module pyleecan.gui.dialog.d_mat_lib.w_mat_select.ui_w_mat_select"
+},
+"pyleecan.GUI.Dialog.DMatLib.WMatSelect.WMatSelect": {
+"*": "module pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select"
+},
+"pyleecan.GUI.Dialog.DMatLib.WMatSelect.WMatSelectV": {
+"*": "module pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select_v"
+},
+"pyleecan.GUI.Dxf": {
+"*": "module pyleecan.gui.dxf"
+},
+"pyleecan.GUI.Dxf.DXF_Hole": {
+"*": "module pyleecan.gui.dxf.dxf_hole"
+},
+"pyleecan.GUI.Dxf.DXF_Slot": {
+"*": "module pyleecan.gui.dxf.dxf_slot"
+},
+"pyleecan.GUI.Dxf.DXF_Surf": {
+"*": "module pyleecan.gui.dxf.dxf_surf"
+},
+"pyleecan.GUI.Dxf.Ui_DXF_Hole": {
+"*": "module pyleecan.gui.dxf.ui_dxf_hole"
+},
+"pyleecan.GUI.Dxf.Ui_DXF_Slot": {
+"*": "module pyleecan.gui.dxf.ui_dxf_slot"
+},
+"pyleecan.GUI.Dxf.Ui_DXF_Surf": {
+"*": "module pyleecan.gui.dxf.ui_dxf_surf"
+},
+"pyleecan.GUI.Dxf.dxf_to_pyleecan": {
+"*": "module pyleecan.gui.dxf.dxf_to_pyleecan"
+},
+"pyleecan.GUI.Resources": {
+"*": "module pyleecan.gui.resources"
+},
+"pyleecan.GUI.Resources.pyleecan_rc": {
+"*": "module pyleecan.gui.resources.pyleecan_rc"
+},
+"pyleecan.GUI.Tools": {
+"*": "module pyleecan.gui.tools"
+},
+"pyleecan.GUI.Tools.CheckableComboBox": {
+"*": "module pyleecan.gui.tools.checkable_combo_box"
+},
+"pyleecan.GUI.Tools.ClassTreeWidget": {
+"*": "module pyleecan.gui.tools.class_tree_widget"
+},
+"pyleecan.GUI.Tools.FloatEdit": {
+"*": "module pyleecan.gui.tools.float_edit"
+},
+"pyleecan.GUI.Tools.GuiOption.Ui_GuiOption": {
+"*": "module pyleecan.gui.tools.gui_option.ui_gui_option"
+},
+"pyleecan.GUI.Tools.GuiOption.WGuiOption": {
+"*": "module pyleecan.gui.tools.gui_option.w_gui_option"
+},
+"pyleecan.GUI.Tools.HelpButton": {
+"*": "module pyleecan.gui.tools.help_button"
+},
+"pyleecan.GUI.Tools.MPLCanvas": {
+"*": "module pyleecan.gui.tools.mpl_canvas"
+},
+"pyleecan.GUI.Tools.MPLWidget": {
+"*": "module pyleecan.gui.tools.mpl_widget"
+},
+"pyleecan.GUI.Tools.MachinePlotWidget": {
+"*": "module pyleecan.gui.tools.machine_plot_widget"
+},
+"pyleecan.GUI.Tools.SidebarWindow": {
+"*": "module pyleecan.gui.tools.sidebar_window"
+},
+"pyleecan.GUI.Tools.SpinBox": {
+"*": "module pyleecan.gui.tools.spin_box"
+},
+"pyleecan.GUI.Tools.WImport": {
+"*": "module pyleecan.gui.tools.w_import"
+},
+"pyleecan.GUI.Tools.WImport.Ui_WImport": {
+"*": "module pyleecan.gui.tools.w_import.ui_w_import"
+},
+"pyleecan.GUI.Tools.WImport.WImport": {
+"*": "module pyleecan.gui.tools.w_import.w_import"
+},
+"pyleecan.GUI.Tools.WImport.WImportExcel": {
+"*": "module pyleecan.gui.tools.w_import.w_import_excel"
+},
+"pyleecan.GUI.Tools.WImport.WImportExcel.Gen_WImportExcel": {
+"*": "module pyleecan.gui.tools.w_import.w_import_excel.gen_w_import_excel"
+},
+"pyleecan.GUI.Tools.WImport.WImportExcel.Ui_WImportExcel": {
+"*": "module pyleecan.gui.tools.w_import.w_import_excel.ui_w_import_excel"
+},
+"pyleecan.GUI.Tools.WImport.WImportExcel.WImportExcel": {
+"*": "module pyleecan.gui.tools.w_import.w_import_excel.w_import_excel"
+},
+"pyleecan.GUI.Tools.WImport.WImportLinspace": {
+"*": "module pyleecan.gui.tools.w_import.w_import_linspace"
+},
+"pyleecan.GUI.Tools.WImport.WImportLinspace.Ui_WImportLinspace": {
+"*": "module pyleecan.gui.tools.w_import.w_import_linspace.ui_w_import_linspace"
+},
+"pyleecan.GUI.Tools.WImport.WImportLinspace.WImportLinspace": {
+"*": "module pyleecan.gui.tools.w_import.w_import_linspace.w_import_linspace"
+},
+"pyleecan.GUI.Tools.WImport.WImportMatrixTable": {
+"*": "module pyleecan.gui.tools.w_import.w_import_matrix_table"
+},
+"pyleecan.GUI.Tools.WImport.WImportMatrixTable.Ui_WImportMatrixTable": {
+"*": "module pyleecan.gui.tools.w_import.w_import_matrix_table.ui_w_import_matrix_table"
+},
+"pyleecan.GUI.Tools.WImport.WImportMatrixTable.WImportMatrixTable": {
+"*": "module pyleecan.gui.tools.w_import.w_import_matrix_table.w_import_matrix_table"
+},
+"pyleecan.GUI.Tools.WMeshSolution": {
+"*": "module pyleecan.gui.tools.w_mesh_solution"
+},
+"pyleecan.GUI.Tools.WMeshSolution.WMeshSolution": {
+"*": "module pyleecan.gui.tools.w_mesh_solution.w_mesh_solution"
+},
+"pyleecan.GUI.Tools.WPathSelector": {
+"*": "module pyleecan.gui.tools.w_path_selector"
+},
+"pyleecan.GUI.Tools.WPathSelector.Ui_WPathSelector": {
+"*": "module pyleecan.gui.tools.w_path_selector.ui_w_path_selector"
+},
+"pyleecan.GUI.Tools.WPathSelector.WPathSelector": {
+"*": "module pyleecan.gui.tools.w_path_selector.w_path_selector"
+},
+"pyleecan.GUI.Tools.WPathSelector.WPathSelectorV": {
+"*": "module pyleecan.gui.tools.w_path_selector.w_path_selector_v"
+},
+"pyleecan.GUI.Tools.WTableData": {
+"*": "module pyleecan.gui.tools.w_table_data"
+},
+"pyleecan.GUI.Tools.WTableData.DTableData": {
+"*": "module pyleecan.gui.tools.w_table_data.d_table_data"
+},
+"pyleecan.GUI.Tools.WTableData.Ui_DTableData": {
+"*": "module pyleecan.gui.tools.w_table_data.ui_d_table_data"
+},
+"pyleecan.GUI.Tools.WTableData.WTableData": {
+"*": "module pyleecan.gui.tools.w_table_data.w_table_data"
+},
+"pyleecan.GUI.Tools.WTableParameterEdit": {
+"*": "module pyleecan.gui.tools.w_table_parameter_edit"
+},
+"pyleecan.GUI.Tools.WTableParameterEdit.WTableParameterEdit": {
+"*": "module pyleecan.gui.tools.w_table_parameter_edit.w_table_parameter_edit"
+},
+"pyleecan.GUI.Tools.WTableParameterEdit.WTableParameterModel": {
+"*": "module pyleecan.gui.tools.w_table_parameter_edit.w_table_parameter_model"
+},
+"pyleecan.GUI.Tools.WTreeEdit": {
+"*": "module pyleecan.gui.tools.w_tree_edit"
+},
+"pyleecan.GUI.Tools.WTreeEdit.TreeEditContextMenu": {
+"*": "module pyleecan.gui.tools.w_tree_edit.tree_edit_context_menu"
+},
+"pyleecan.GUI.Tools.WTreeEdit.TreeEditModel": {
+"*": "module pyleecan.gui.tools.w_tree_edit.tree_edit_model"
+},
+"pyleecan.GUI.Tools.WTreeEdit.TreeEditModelItems": {
+"*": "module pyleecan.gui.tools.w_tree_edit.tree_edit_model_items"
+},
+"pyleecan.GUI.Tools.WTreeEdit.WTreeEdit": {
+"*": "module pyleecan.gui.tools.w_tree_edit.w_tree_edit"
+},
+"pyleecan.Methods": {
+"NotImplementedYetError": "from pyleecan.errors import NotImplementedYetError",
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Converter.Convert.convert_to_P": {
+"ConvertionError": "from pyleecan.errors import ConvertionError"
+},
+"pyleecan.Methods.Converter.Convert.convert_to_other": {
+"ConvertionError": "from pyleecan.errors import ConvertionError"
+},
+"pyleecan.Methods.Elmer.ElmerResults": {
+"ElmerResultsError": "removed, never raised in v1"
+},
+"pyleecan.Methods.Elmer.ElmerResultsVTU": {
+"ElmerResultsVTUError": "from pyleecan.errors import ElmerResultsVTUError"
+},
+"pyleecan.Methods.Elmer.ElmerResultsVTU.build_meshsolution": {
+"ElmerResultsVTUError": "from pyleecan.errors import ElmerResultsVTUError"
+},
+"pyleecan.Methods.Elmer.Section": {
+"ElmerSectionError": "from pyleecan.errors import ElmerSectionError"
+},
+"pyleecan.Methods.Elmer.Section.pop": {
+"ElmerSectionError": "from pyleecan.errors import ElmerSectionError"
+},
+"pyleecan.Methods.Elmer.Section.write": {
+"WHITESPACE": "class constant Section.WHITESPACE",
+"INDENT": "class constant Section.INDENT",
+"COMMENT": "class constant Section.COMMENT",
+"NEWLINE": "class constant Section.NEWLINE",
+"END": "class constant Section.END"
+},
+"pyleecan.Methods.Elmer.SolverInputFile": {
+"SolverInputFileError": "removed, never raised in v1"
+},
+"pyleecan.Methods.Elmer.SolverInputFile.write": {
+"WHITESPACE": "class constant SolverInputFile.WHITESPACE",
+"INDENT": "class constant SolverInputFile.INDENT",
+"COMMENT": "class constant SolverInputFile.COMMENT",
+"NEWLINE": "class constant SolverInputFile.NEWLINE",
+"END": "class constant SolverInputFile.END",
+"MESH_FILE": "class constant SolverInputFile.MESH_FILE"
+},
+"pyleecan.Methods.Geometry.Arc.comp_maxseg": {
+"MAXSEG_default": "removed, constant of the v1 methods (value: 5)"
+},
+"pyleecan.Methods.Geometry.Arc.split_line": {
+"DELTA": "removed, constant of the v1 methods (value: 1e-07)"
+},
+"pyleecan.Methods.Geometry.Arc1": {
+"PointArc1Error": "from pyleecan.errors import PointArc1Error",
+"RadiusArc1Error": "from pyleecan.errors import RadiusArc1Error",
+"NbPointArc1DError": "from pyleecan.errors import NbPointArc1DError",
+"AngleRotationArc1Error": "from pyleecan.errors import AngleRotationArc1Error",
+"PointTranslateArc1Error": "from pyleecan.errors import PointTranslateArc1Error"
+},
+"pyleecan.Methods.Geometry.Arc1.discretize": {
+"NbPointArc1DError": "from pyleecan.errors import NbPointArc1DError"
+},
+"pyleecan.Methods.Geometry.Arc1.rotate": {
+"AngleRotationArc1Error": "from pyleecan.errors import AngleRotationArc1Error"
+},
+"pyleecan.Methods.Geometry.Arc1.split_point": {
+"DELTA": "removed, constant of the v1 methods (value: 1e-09)"
+},
+"pyleecan.Methods.Geometry.Arc1.translate": {
+"PointTranslateArc1Error": "from pyleecan.errors import PointTranslateArc1Error"
+},
+"pyleecan.Methods.Geometry.Arc2": {
+"PointArc2Error": "from pyleecan.errors import PointArc2Error",
+"AngleArc2Error": "from pyleecan.errors import AngleArc2Error",
+"NbPointArc2DError": "from pyleecan.errors import NbPointArc2DError",
+"AngleRotationArc2Error": "from pyleecan.errors import AngleRotationArc2Error",
+"PointTranslateArc2Error": "from pyleecan.errors import PointTranslateArc2Error"
+},
+"pyleecan.Methods.Geometry.Arc2.discretize": {
+"NbPointArc2DError": "from pyleecan.errors import NbPointArc2DError"
+},
+"pyleecan.Methods.Geometry.Arc2.rotate": {
+"AngleRotationArc2Error": "from pyleecan.errors import AngleRotationArc2Error"
+},
+"pyleecan.Methods.Geometry.Arc2.split_point": {
+"DELTA": "removed, constant of the v1 methods (value: 1e-09)"
+},
+"pyleecan.Methods.Geometry.Arc2.translate": {
+"PointTranslateArc2Error": "from pyleecan.errors import PointTranslateArc2Error"
+},
+"pyleecan.Methods.Geometry.Arc3": {
+"PointArc3Error": "from pyleecan.errors import PointArc3Error",
+"NbPointArc3DError": "from pyleecan.errors import NbPointArc3DError",
+"AngleRotationArc3Error": "from pyleecan.errors import AngleRotationArc3Error",
+"PointTranslateArc3Error": "from pyleecan.errors import PointTranslateArc3Error"
+},
+"pyleecan.Methods.Geometry.Arc3.discretize": {
+"NbPointArc3DError": "from pyleecan.errors import NbPointArc3DError"
+},
+"pyleecan.Methods.Geometry.Arc3.rotate": {
+"AngleRotationArc3Error": "from pyleecan.errors import AngleRotationArc3Error"
+},
+"pyleecan.Methods.Geometry.Arc3.split_point": {
+"DELTA": "removed, constant of the v1 methods (value: 1e-09)"
+},
+"pyleecan.Methods.Geometry.Arc3.translate": {
+"PointTranslateArc3Error": "from pyleecan.errors import PointTranslateArc3Error"
+},
+"pyleecan.Methods.Geometry.Circle": {
+"RadiusCircleError": "from pyleecan.errors import RadiusCircleError",
+"AngleRotationCircleError": "from pyleecan.errors import AngleRotationCircleError",
+"PointTranslateCircleError": "from pyleecan.errors import PointTranslateCircleError"
+},
+"pyleecan.Methods.Geometry.Circle.get_patches": {
+"PATCH_EDGE": "class constant Circle.PATCH_EDGE",
+"PATCH_COLOR": "class constant Circle.PATCH_COLOR",
+"PATCH_COLOR_ALPHA": "class constant Circle.PATCH_COLOR_ALPHA",
+"PATCH_EDGE_ALPHA": "class constant Circle.PATCH_EDGE_ALPHA"
+},
+"pyleecan.Methods.Geometry.Circle.rotate": {
+"AngleRotationCircleError": "from pyleecan.errors import AngleRotationCircleError"
+},
+"pyleecan.Methods.Geometry.Circle.translate": {
+"PointTranslateCircleError": "from pyleecan.errors import PointTranslateCircleError"
+},
+"pyleecan.Methods.Geometry.PolarArc": {
+"AnglePolarArcError": "from pyleecan.errors import AnglePolarArcError"
+},
+"pyleecan.Methods.Geometry.PolarArc.discretize": {
+"NbPointPolarArcError": "from pyleecan.errors import NbPointPolarArcError"
+},
+"pyleecan.Methods.Geometry.PolarArc.get_patches": {
+"PATCH_EDGE": "class constant PolarArc.PATCH_EDGE",
+"PATCH_COLOR": "class constant PolarArc.PATCH_COLOR",
+"PATCH_COLOR_ALPHA": "class constant PolarArc.PATCH_COLOR_ALPHA",
+"PATCH_EDGE_ALPHA": "class constant PolarArc.PATCH_EDGE_ALPHA"
+},
+"pyleecan.Methods.Geometry.Segment": {
+"PointSegmentError": "from pyleecan.errors import PointSegmentError",
+"AngleRotationSegmentError": "from pyleecan.errors import AngleRotationSegmentError",
+"PointTranslateSegmentError": "from pyleecan.errors import PointTranslateSegmentError",
+"NbPointSegmentDError": "from pyleecan.errors import NbPointSegmentDError"
+},
+"pyleecan.Methods.Geometry.Segment.discretize": {
+"NbPointSegmentDError": "from pyleecan.errors import NbPointSegmentDError"
+},
+"pyleecan.Methods.Geometry.Segment.rotate": {
+"AngleRotationSegmentError": "from pyleecan.errors import AngleRotationSegmentError"
+},
+"pyleecan.Methods.Geometry.Segment.split_line": {
+"DELTA": "removed, constant of the v1 methods (value: 1e-09)"
+},
+"pyleecan.Methods.Geometry.Segment.split_point": {
+"DELTA": "removed, constant of the v1 methods (value: 1e-09)"
+},
+"pyleecan.Methods.Geometry.Segment.translate": {
+"PointTranslateSegmentError": "from pyleecan.errors import PointTranslateSegmentError"
+},
+"pyleecan.Methods.Geometry.SurfLine.get_patches": {
+"PATCH_COLOR": "class constant SurfLine.PATCH_COLOR",
+"PATCH_EDGE": "class constant SurfLine.PATCH_EDGE",
+"PATCH_COLOR_ALPHA": "class constant SurfLine.PATCH_COLOR_ALPHA",
+"PATCH_EDGE_ALPHA": "class constant SurfLine.PATCH_EDGE_ALPHA"
+},
+"pyleecan.Methods.Geometry.SurfRing.get_patches": {
+"PATCH_EDGE": "class constant SurfRing.PATCH_EDGE",
+"PATCH_COLOR": "class constant SurfRing.PATCH_COLOR",
+"PATCH_COLOR_ALPHA": "class constant SurfRing.PATCH_COLOR_ALPHA",
+"PATCH_EDGE_ALPHA": "class constant SurfRing.PATCH_EDGE_ALPHA"
+},
+"pyleecan.Methods.Geometry.Surface.plot": {
+"PATCH_EDGE": "class constant Surface.PATCH_EDGE",
+"PATCH_COLOR": "class constant Surface.PATCH_COLOR"
+},
+"pyleecan.Methods.Geometry.Trapeze": {
+"TrapezeError": "from pyleecan.errors import TrapezeError"
+},
+"pyleecan.Methods.Geometry.Trapeze.get_patches": {
+"PATCH_EDGE": "class constant Trapeze.PATCH_EDGE",
+"PATCH_COLOR": "class constant Trapeze.PATCH_COLOR",
+"PATCH_COLOR_ALPHA": "class constant Trapeze.PATCH_COLOR_ALPHA",
+"PATCH_EDGE_ALPHA": "class constant Trapeze.PATCH_EDGE_ALPHA"
+},
+"pyleecan.Methods.Import": {
+"ImportError": "from pyleecan.errors import PyleecanImportError"
+},
+"pyleecan.Methods.Import.ImportGenMatrixSin": {
+"GenSinEmptyError": "from pyleecan.errors import GenSinEmptyError",
+"GenSinDimError": "from pyleecan.errors import GenSinDimError",
+"GenSinTransposeError": "from pyleecan.errors import GenSinTransposeError",
+"InitSinMatDimError": "from pyleecan.errors import InitSinMatDimError"
+},
+"pyleecan.Methods.Import.ImportGenMatrixSin.get_data": {
+"GenSinEmptyError": "from pyleecan.errors import GenSinEmptyError",
+"GenSinDimError": "from pyleecan.errors import GenSinDimError",
+"GenSinTransposeError": "from pyleecan.errors import GenSinTransposeError"
+},
+"pyleecan.Methods.Import.ImportGenMatrixSin.init_vector": {
+"InitSinMatDimError": "from pyleecan.errors import InitSinMatDimError"
+},
+"pyleecan.Methods.Import.ImportMatlab": {
+"MatFileError": "from pyleecan.errors import MatFileError"
+},
+"pyleecan.Methods.Import.ImportMatlab.get_data": {
+"MatFileError": "from pyleecan.errors import MatFileError"
+},
+"pyleecan.Methods.Import.ImportMatrixXls": {
+"XlsFileError": "from pyleecan.errors import XlsFileError"
+},
+"pyleecan.Methods.Import.ImportMatrixXls.get_data": {
+"XlsFileError": "from pyleecan.errors import XlsFileError"
+},
+"pyleecan.Methods.Loss.Loss": {
+"LossError": "removed, never raised in v1"
+},
+"pyleecan.Methods.Loss.Loss.run": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Loss.LossFEA": {
+"LossError": "removed, never raised in v1"
+},
+"pyleecan.Methods.Loss.LossFEA.run": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Loss.LossModelBertotti": {
+"LossModelBertottiError": "removed, never raised in v1"
+},
+"pyleecan.Methods.Loss.LossModelMagnet": {
+"LossMagnetError": "removed, never raised in v1"
+},
+"pyleecan.Methods.Loss.LossModelProximity": {
+"LossProximityError": "removed, never raised in v1"
+},
+"pyleecan.Methods.Loss.LossModelSteinmetz": {
+"LossSteinmetzError": "removed, never raised in v1"
+},
+"pyleecan.Methods.Machine": {
+"ARC_NPOINT_D": "removed, constant of the v1 methods (value: 99)",
+"LINE_NPOINT_D": "removed, constant of the v1 methods (value: 1)",
+"MachineCheckError": "from pyleecan.errors import MachineCheckError"
+},
+"pyleecan.Methods.Machine.Bore.is_yoke": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Machine.Bore.plot": {
+"ROTOR_COLOR": "class constant Bore.ROTOR_COLOR",
+"STATOR_COLOR": "class constant Bore.STATOR_COLOR"
+},
+"pyleecan.Methods.Machine.BoreFlower.get_bore_line": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Machine.BoreFlower.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant BoreFlower.MAGNET_COLOR"
+},
+"pyleecan.Methods.Machine.BoreLSRPM.get_bore_line": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Machine.BoreSinePole.get_bore_line": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"NN": "removed, constant of the v1 methods (value: 30)"
+},
+"pyleecan.Methods.Machine.BoreSinePole.get_pole_shape": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Machine.BoreSinePole.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant BoreSinePole.MAGNET_COLOR"
+},
+"pyleecan.Methods.Machine.BoreUD.get_bore_line": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Machine.CondType11.plot": {
+"COND_COLOR": "class constant CondType11.COND_COLOR",
+"INS_COLOR": "class constant CondType11.INS_COLOR"
+},
+"pyleecan.Methods.Machine.CondType12": {
+"CondCheckError": "from pyleecan.errors import CondCheckError",
+"Cond12CheckError": "from pyleecan.errors import Cond12CheckError",
+"C12_WireDontFit": "from pyleecan.errors import C12_WireDontFit"
+},
+"pyleecan.Methods.Machine.CondType12.plot": {
+"COND_COLOR": "class constant CondType12.COND_COLOR",
+"INS_COLOR": "class constant CondType12.INS_COLOR",
+"COND_INS_COLOR": "class constant CondType12.COND_INS_COLOR",
+"NotPlotableError": "from pyleecan.errors import NotPlotableError"
+},
+"pyleecan.Methods.Machine.CondType13.plot": {
+"COND_COLOR": "class constant CondType13.COND_COLOR",
+"INS_COLOR": "class constant CondType13.INS_COLOR"
+},
+"pyleecan.Methods.Machine.Conductor": {
+"Lam_WindCheckError": "from pyleecan.errors import Lam_WindCheckError",
+"CondCheckError": "from pyleecan.errors import CondCheckError"
+},
+"pyleecan.Methods.Machine.Frame.plot": {
+"FRAME_COLOR": "class constant Frame.FRAME_COLOR"
+},
+"pyleecan.Methods.Machine.LamSlot": {
+"LaminationCheckError": "from pyleecan.errors import LaminationCheckError",
+"Lam_SlotCheckError": "from pyleecan.errors import Lam_SlotCheckError",
+"LSC_OutSlotInLam": "removed, never raised in v1",
+"LSC_InSlotOutLam": "removed, never raised in v1",
+"LSC_SlotTooLong": "from pyleecan.errors import LSC_SlotTooLong",
+"LSC_OverlappingSlot": "removed, never raised in v1"
+},
+"pyleecan.Methods.Machine.LamSlotM": {
+"LaminationCheckError": "from pyleecan.errors import LaminationCheckError",
+"LMC_SlotTooLong": "from pyleecan.errors import LMC_SlotTooLong"
+},
+"pyleecan.Methods.Machine.LamSlotMag": {
+"LaminationCheckError": "from pyleecan.errors import LaminationCheckError",
+"LMC_SlotTooLong": "from pyleecan.errors import LMC_SlotTooLong"
+},
+"pyleecan.Methods.Machine.LamSlotMagNS": {
+"LaminationCheckError": "from pyleecan.errors import LaminationCheckError",
+"LMC_SlotTooLong": "from pyleecan.errors import LMC_SlotTooLong"
+},
+"pyleecan.Methods.Machine.LamSlotMulti": {
+"LaminationCheckError": "from pyleecan.errors import LaminationCheckError",
+"LamSlotMultiAlphaError": "from pyleecan.errors import LamSlotMultiAlphaError"
+},
+"pyleecan.Methods.Machine.LamSlotMulti.check": {
+"LamSlotMultiAlphaError": "from pyleecan.errors import LamSlotMultiAlphaError"
+},
+"pyleecan.Methods.Machine.LamSlotMultiWind.build_geometry": {
+"NotImplementedYetError": "from pyleecan.errors import NotImplementedYetError"
+},
+"pyleecan.Methods.Machine.LamSlotMultiWind.plot": {
+"PHASE_COLORS": "class constant LamSlotMultiWind.PHASE_COLORS",
+"PLUS_HATCH": "class constant LamSlotMultiWind.PLUS_HATCH",
+"MINUS_HATCH": "class constant LamSlotMultiWind.MINUS_HATCH"
+},
+"pyleecan.Methods.Machine.LamSlotWind": {
+"LaminationCheckError": "from pyleecan.errors import LaminationCheckError",
+"Lam_WindCheckError": "from pyleecan.errors import Lam_WindCheckError",
+"LWC_OutSlotInLam": "removed, never raised in v1",
+"LWC_InSlotOutLam": "removed, never raised in v1",
+"LWC_SlotTooLong": "from pyleecan.errors import LWC_SlotTooLong",
+"LWC_OverlappingSlot": "removed, never raised in v1"
+},
+"pyleecan.Methods.Machine.LamSlotWind.plot": {
+"PHASE_COLORS": "class constant LamSlotWind.PHASE_COLORS",
+"PLUS_HATCH": "class constant LamSlotWind.PLUS_HATCH",
+"MINUS_HATCH": "class constant LamSlotWind.MINUS_HATCH"
+},
+"pyleecan.Methods.Machine.LamSlotWind.plot_mmf_unit": {
+"PHASE_COLORS": "class constant LamSlotWind.PHASE_COLORS"
+},
+"pyleecan.Methods.Machine.LamSquirrelCage": {
+"Lam_WindCheckError": "from pyleecan.errors import Lam_WindCheckError",
+"SquirrelCageCheckError": "from pyleecan.errors import SquirrelCageCheckError",
+"SCC_NotARotor": "from pyleecan.errors import SCC_NotARotor",
+"SCC_WrongCond": "from pyleecan.errors import SCC_WrongCond"
+},
+"pyleecan.Methods.Machine.LamSquirrelCage.plot": {
+"SCR_COLOR": "class constant LamSquirrelCage.SCR_COLOR"
+},
+"pyleecan.Methods.Machine.LamSquirrelCage.plot_schematics_scr": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant LamSquirrelCage.MAGNET_COLOR"
+},
+"pyleecan.Methods.Machine.LamSquirrelCage.plot_side": {
+"ROTOR_COLOR": "class constant LamSquirrelCage.ROTOR_COLOR",
+"STATOR_COLOR": "class constant LamSquirrelCage.STATOR_COLOR",
+"BAR_COLOR": "class constant LamSquirrelCage.BAR_COLOR",
+"SCR_COLOR": "class constant LamSquirrelCage.SCR_COLOR"
+},
+"pyleecan.Methods.Machine.LamSquirrelCageMag": {
+"Lam_WindCheckError": "from pyleecan.errors import Lam_WindCheckError",
+"SquirrelCageCheckError": "from pyleecan.errors import SquirrelCageCheckError",
+"SCC_NotARotor": "from pyleecan.errors import SCC_NotARotor",
+"SCC_WrongCond": "from pyleecan.errors import SCC_WrongCond"
+},
+"pyleecan.Methods.Machine.Lamination": {
+"MachineCheckError": "from pyleecan.errors import MachineCheckError",
+"LaminationCheckError": "from pyleecan.errors import LaminationCheckError",
+"LC_RadiusError": "from pyleecan.errors import LC_RadiusError",
+"LC_VentYokeOut": "from pyleecan.errors import LC_VentYokeOut",
+"LC_VentYokeIn": "from pyleecan.errors import LC_VentYokeIn"
+},
+"pyleecan.Methods.Machine.Lamination.build_yoke_side_line": {
+"DELTA": "removed, constant of the v1 methods (value: 1e-06)"
+},
+"pyleecan.Methods.Machine.Lamination.get_label": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Machine.Lamination.get_polar_eq": {
+"NotImplementedYetError": "from pyleecan.errors import NotImplementedYetError"
+},
+"pyleecan.Methods.Machine.Lamination.plot_preview_notch": {
+"PATCH_COLOR_ALPHA": "class constant Lamination.PATCH_COLOR_ALPHA",
+"ROTOR_COLOR": "class constant Lamination.ROTOR_COLOR",
+"STATOR_COLOR": "class constant Lamination.STATOR_COLOR"
+},
+"pyleecan.Methods.Machine.Machine": {
+"trad_list": "removed, constant of the v1 methods"
+},
+"pyleecan.Methods.Machine.Machine.check": {
+"MachineCheckError": "from pyleecan.errors import MachineCheckError",
+"MC_AbstractError": "from pyleecan.errors import MC_AbstractError",
+"MC_StatorNotStator": "from pyleecan.errors import MC_StatorNotStator",
+"MC_RotorIsStator": "from pyleecan.errors import MC_RotorIsStator",
+"MC_BothInternal": "from pyleecan.errors import MC_BothInternal",
+"MC_BothExternal": "from pyleecan.errors import MC_BothExternal",
+"MC_RotorDontFit": "from pyleecan.errors import MC_RotorDontFit",
+"MC_StatorDontFit": "from pyleecan.errors import MC_StatorDontFit",
+"MC_ShaftTooBig": "from pyleecan.errors import MC_ShaftTooBig",
+"MC_ShaftTooSmall": "from pyleecan.errors import MC_ShaftTooSmall",
+"MC_MecAirgapError": "from pyleecan.errors import MC_MecAirgapError"
+},
+"pyleecan.Methods.Machine.Machine.get_lam_by_label": {
+"LabelInputError": "from pyleecan.errors import LabelInputError"
+},
+"pyleecan.Methods.Machine.Machine.get_lam_list": {
+"KeyInputError": "from pyleecan.errors import KeyInputError"
+},
+"pyleecan.Methods.Machine.Machine.plot": {
+"REF_EDGE_COLOR": "removed, constant of the v1 methods (value: 'k')",
+"COMP_EDGE_COLOR": "removed, constant of the v1 methods (value: 'r--')",
+"PATCH_COLOR_ALPHA": "class constant Machine.PATCH_COLOR_ALPHA"
+},
+"pyleecan.Methods.Machine.MachineDFIM.check": {
+"MachineCheckError": "from pyleecan.errors import MachineCheckError",
+"M4C_WrongRotor": "from pyleecan.errors import M4C_WrongRotor",
+"M4C_WrongStator": "from pyleecan.errors import M4C_WrongStator",
+"M4C_PError": "from pyleecan.errors import M4C_PError"
+},
+"pyleecan.Methods.Machine.MachineIPMSM.check": {
+"MachineCheckError": "from pyleecan.errors import MachineCheckError",
+"M3C_WrongRotor": "from pyleecan.errors import M3C_WrongRotor",
+"M3C_WrongStator": "from pyleecan.errors import M3C_WrongStator",
+"M3C_PError": "from pyleecan.errors import M3C_PError"
+},
+"pyleecan.Methods.Machine.MachineLSPM.check": {
+"MachineCheckError": "from pyleecan.errors import MachineCheckError"
+},
+"pyleecan.Methods.Machine.MachineSCIM.check": {
+"MachineCheckError": "from pyleecan.errors import MachineCheckError",
+"M1C_WrongRotor": "from pyleecan.errors import M1C_WrongRotor",
+"M1C_WrongStator": "from pyleecan.errors import M1C_WrongStator",
+"M1C_SquirrelCagePError": "from pyleecan.errors import M1C_SquirrelCagePError",
+"M1C_RingTooLarge": "from pyleecan.errors import M1C_RingTooLarge"
+},
+"pyleecan.Methods.Machine.MachineSIPMSM.check": {
+"MachineCheckError": "from pyleecan.errors import MachineCheckError",
+"M2C_WrongRotor": "from pyleecan.errors import M2C_WrongRotor",
+"M2C_WrongStator": "from pyleecan.errors import M2C_WrongStator",
+"M2C_PError": "from pyleecan.errors import M2C_PError",
+"M2C_MagnetTooLarge": "from pyleecan.errors import M2C_MagnetTooLarge"
+},
+"pyleecan.Methods.Machine.MachineSRM.check": {
+"MachineCheckError": "from pyleecan.errors import MachineCheckError",
+"SRM_WrongRotor": "from pyleecan.errors import SRM_WrongRotor",
+"SRM_WrongStator": "from pyleecan.errors import SRM_WrongStator"
+},
+"pyleecan.Methods.Machine.MachineSyRM.check": {
+"MachineCheckError": "from pyleecan.errors import MachineCheckError",
+"MSy_WrongRotor": "from pyleecan.errors import MSy_WrongRotor",
+"MSy_WrongStator": "from pyleecan.errors import MSy_WrongStator",
+"MSy_PError": "from pyleecan.errors import MSy_PError"
+},
+"pyleecan.Methods.Machine.MachineWRSM.check": {
+"MachineCheckError": "from pyleecan.errors import MachineCheckError",
+"M4C_WrongRotor": "from pyleecan.errors import M4C_WrongRotor",
+"M4C_WrongStator": "from pyleecan.errors import M4C_WrongStator",
+"M4C_PError": "from pyleecan.errors import M4C_PError"
+},
+"pyleecan.Methods.Machine.Notch.get_Rbo": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Machine.Notch.get_Ryoke": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Machine.Notch.get_label": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Machine.Notch.is_outwards": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Machine.Shaft.plot": {
+"SHAFT_COLOR": "class constant Shaft.SHAFT_COLOR"
+},
+"pyleecan.Methods.Machine.Skew": {
+"TYPE_SKEW_LIST": "from pyleecan.machine.skew import TYPE_SKEW_LIST"
+},
+"pyleecan.Methods.Machine.Winding": {
+"WindingError": "from pyleecan.errors import WindingError"
+},
+"pyleecan.Methods.Machine.Winding.comp_Ncps": {
+"WindingError": "from pyleecan.errors import WindingError"
+},
+"pyleecan.Methods.Machine.Winding.comp_Ncspc": {
+"WindingError": "from pyleecan.errors import WindingError"
+},
+"pyleecan.Methods.Machine.Winding.comp_Ntsp": {
+"WindingError": "from pyleecan.errors import WindingError"
+},
+"pyleecan.Methods.Machine.Winding.comp_connection_mat": {
+"WindingError": "from pyleecan.errors import WindingError"
+},
+"pyleecan.Methods.Machine.Winding.comp_phasor_angle": {
+"WindingError": "from pyleecan.errors import WindingError"
+},
+"pyleecan.Methods.Machine.Winding.comp_winding_factor": {
+"WindingError": "from pyleecan.errors import WindingError"
+},
+"pyleecan.Methods.Machine.Winding.export_to_csv": {
+"ZS_NAME": "removed, constant of the v1 methods (value: 'Slot Id')",
+"COIL_NAME": "removed, constant of the v1 methods (value: 'Ntcoil')",
+"RAD_NAME": "removed, constant of the v1 methods (value: 'Rad Layer Id')",
+"TAN_NAME": "removed, constant of the v1 methods (value: 'Tan Layer Id')",
+"SEP": "removed, constant of the v1 methods (value: ',')"
+},
+"pyleecan.Methods.Machine.Winding.plot_linear": {
+"PHASE_COLORS": "class constant Winding.PHASE_COLORS",
+"ROTOR_COLOR": "class constant Winding.ROTOR_COLOR",
+"STATOR_COLOR": "class constant Winding.STATOR_COLOR"
+},
+"pyleecan.Methods.Machine.WindingSC.comp_connection_mat": {
+"WindingError": "from pyleecan.errors import WindingError",
+"WindingT10DefQsError": "from pyleecan.errors import WindingT10DefQsError"
+},
+"pyleecan.Methods.Machine.WindingSC.get_dim_wind": {
+"NotImplementedYetError": "from pyleecan.errors import NotImplementedYetError"
+},
+"pyleecan.Methods.Machine.WindingUD.import_from_csv": {
+"ZS_COL": "removed, constant of the v1 methods (value: 0)",
+"COIL_COL": "removed, constant of the v1 methods (value: 1)",
+"RAD_COL": "removed, constant of the v1 methods (value: 2)",
+"TAN_COL": "removed, constant of the v1 methods (value: 3)"
+},
+"pyleecan.Methods.Machine.WindingUD.init_as_CW1L": {
+"WindingError": "from pyleecan.errors import WindingError",
+"WindingT2DefNtError": "from pyleecan.errors import WindingT2DefNtError"
+},
+"pyleecan.Methods.Machine.WindingUD.init_as_CW2LR": {
+"WindingError": "from pyleecan.errors import WindingError",
+"WindingT5DefMsError": "from pyleecan.errors import WindingT5DefMsError"
+},
+"pyleecan.Methods.Machine.WindingUD.init_as_CW2LT": {
+"WindingError": "from pyleecan.errors import WindingError",
+"WindingT1DefMsError": "from pyleecan.errors import WindingT1DefMsError"
+},
+"pyleecan.Methods.Machine.WindingUD.init_as_DWL": {
+"WindingError": "from pyleecan.errors import WindingError",
+"WindingDefMsError": "from pyleecan.errors import WindingDefMsError"
+},
+"pyleecan.Methods.Material.MatMagnetics.get_BH": {
+"BHShapeError": "from pyleecan.errors import BHShapeError",
+"BHDataMissing": "removed, never raised in v1"
+},
+"pyleecan.Methods.Mesh.MeshSolution.get_field": {
+"DimError": "from pyleecan.errors import DimError"
+},
+"pyleecan.Methods.Mesh.MeshSolution.plot_contour": {
+"COLOR_MAP": "class constant MeshSolution.COLOR_MAP",
+"FONT_FAMILY_PYVISTA": "class constant MeshSolution.FONT_FAMILY_PYVISTA"
+},
+"pyleecan.Methods.Mesh.MeshSolution.plot_deflection": {
+"COLOR_MAP": "class constant MeshSolution.COLOR_MAP",
+"FONT_FAMILY_PYVISTA": "class constant MeshSolution.FONT_FAMILY_PYVISTA"
+},
+"pyleecan.Methods.Mesh.MeshSolution.plot_glyph": {
+"FONT_FAMILY_PYVISTA": "class constant MeshSolution.FONT_FAMILY_PYVISTA"
+},
+"pyleecan.Methods.Optimization.OptiBayesAlgSmoot.check_optimization_input": {
+"OptimizationAttributeError": "from pyleecan.errors import OptimizationAttributeError"
+},
+"pyleecan.Methods.Optimization.OptiGenAlgNsga2Deap.check_optimization_input": {
+"OptimizationAttributeError": "from pyleecan.errors import OptimizationAttributeError"
+},
+"pyleecan.Methods.Output.Output.getter": {
+"GetOutError": "from pyleecan.errors import GetOutError"
+},
+"pyleecan.Methods.Output.Output.getter.get_BH_rotor": {
+"GetOutError": "from pyleecan.errors import GetOutError",
+"BHShapeError": "from pyleecan.errors import BHShapeError"
+},
+"pyleecan.Methods.Output.Output.getter.get_BH_stator": {
+"GetOutError": "from pyleecan.errors import GetOutError",
+"BHShapeError": "from pyleecan.errors import BHShapeError"
+},
+"pyleecan.Methods.Output.Output.plot.Magnetic.plot_B_mesh": {
+"COLOR_MAP": "class constant Output.COLOR_MAP",
+"FONT_FAMILY_PYVISTA": "class constant Output.FONT_FAMILY_PYVISTA"
+},
+"pyleecan.Methods.Output.XOutput": {
+"XOutputError": "from pyleecan.errors import XOutputError"
+},
+"pyleecan.Methods.Output.XOutput.get_paramexplorer": {
+"XOutputError": "from pyleecan.errors import XOutputError"
+},
+"pyleecan.Methods.Output.XOutput.plot_multi": {
+"COLORS": "class constant XOutput.COLORS",
+"COLORMAP": "class constant XOutput.COLORMAP",
+"FONT_NAME": "class constant XOutput.FONT_NAME",
+"FONT_SIZE_TITLE": "class constant XOutput.FONT_SIZE_TITLE",
+"FONT_SIZE_LABEL": "class constant XOutput.FONT_SIZE_LABEL",
+"FONT_SIZE_LEGEND": "class constant XOutput.FONT_SIZE_LEGEND",
+"PlotError": "from pyleecan.errors import PlotError"
+},
+"pyleecan.Methods.SciDataTool.Data1D.check_filter": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.SciDataTool.Data1D.get_axis_periodic": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.SciDataTool.Data1D.get_filter": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.SciDataTool.Data1D.get_length": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.SciDataTool.Data1D.get_values": {
+"AxisError": "from pyleecan.errors import AxisError",
+"NormError": "from pyleecan.errors import NormError"
+},
+"pyleecan.Methods.SciDataTool.DataFreq.freq_to_time": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.SciDataTool.DataLinspace.get_axis_periodic": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.SciDataTool.DataLinspace.get_length": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.SciDataTool.DataLinspace.get_values": {
+"AxisError": "from pyleecan.errors import AxisError",
+"NormError": "from pyleecan.errors import NormError"
+},
+"pyleecan.Methods.SciDataTool.DataND._convert": {
+"NormError": "from pyleecan.errors import NormError",
+"UnitError": "from pyleecan.errors import UnitError"
+},
+"pyleecan.Methods.SciDataTool.DataND._get_freqs": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.SciDataTool.DataND.export_along": {
+"CHAR_LIST": "removed, constant of the v1 methods"
+},
+"pyleecan.Methods.SciDataTool.DataND.get_magnitude_along": {
+"AxisError": "from pyleecan.errors import AxisError",
+"NormError": "from pyleecan.errors import NormError",
+"UnitError": "from pyleecan.errors import UnitError"
+},
+"pyleecan.Methods.SciDataTool.DataND.get_phase_along": {
+"NormError": "from pyleecan.errors import NormError"
+},
+"pyleecan.Methods.SciDataTool.DataPattern.get_values": {
+"NormError": "from pyleecan.errors import NormError"
+},
+"pyleecan.Methods.SciDataTool.DataTime.time_to_freq": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.SciDataTool.Norm_vector.normalize": {
+"NormError": "from pyleecan.errors import NormError"
+},
+"pyleecan.Methods.SciDataTool.RequestedAxis.get_axis": {
+"AxisError": "from pyleecan.errors import AxisError",
+"operation_list": "removed, constant of the v1 methods"
+},
+"pyleecan.Methods.SciDataTool.VectorField.get_harm_rphiz_along": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.SciDataTool.VectorField.get_harm_xyz_along": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.SciDataTool.VectorField.get_mag_rphiz_along": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.SciDataTool.VectorField.get_mag_xyz_along": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.SciDataTool.VectorField.get_rphiz_along": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.SciDataTool.VectorField.get_xyz_along": {
+"AxisError": "from pyleecan.errors import AxisError"
+},
+"pyleecan.Methods.Simulation.DataKeeper._set_keeper": {
+"CheckTypeError": "from pyleecan.errors import CheckTypeError"
+},
+"pyleecan.Methods.Simulation.EEC": {
+"AbstractClassError": "from pyleecan.errors import AbstractClassError"
+},
+"pyleecan.Methods.Simulation.EEC.comp_joule_losses": {
+"AbstractClassError": "from pyleecan.errors import AbstractClassError"
+},
+"pyleecan.Methods.Simulation.EEC.comp_parameters": {
+"AbstractClassError": "from pyleecan.errors import AbstractClassError"
+},
+"pyleecan.Methods.Simulation.EEC.solve": {
+"AbstractClassError": "from pyleecan.errors import AbstractClassError"
+},
+"pyleecan.Methods.Simulation.EEC.solve_PWM": {
+"AbstractClassError": "from pyleecan.errors import AbstractClassError"
+},
+"pyleecan.Methods.Simulation.EEC.update_from_ref": {
+"AbstractClassError": "from pyleecan.errors import AbstractClassError"
+},
+"pyleecan.Methods.Simulation.ElecLUTdq.run": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.Electrical.run": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.Force.run": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.ForceMT.comp_force_nodal": {
+"NotImplementedYetError": "from pyleecan.errors import NotImplementedYetError"
+},
+"pyleecan.Methods.Simulation.Input": {
+"ROT_DIR_REF": "from pyleecan.simulation.input import ROT_DIR_REF",
+"CURRENT_DIR_REF": "from pyleecan.simulation.input import CURRENT_DIR_REF",
+"PHASE_DIR_REF": "from pyleecan.simulation.input import PHASE_DIR_REF",
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.InputCurrent": {
+"ImportError": "from pyleecan.errors import PyleecanImportError"
+},
+"pyleecan.Methods.Simulation.InputCurrent.gen_input": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.InputFlux.gen_input": {
+"VERBOSE_KEY": "removed, constant of the v1 methods"
+},
+"pyleecan.Methods.Simulation.InputForce.gen_input": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.InputVoltage": {
+"ImportError": "from pyleecan.errors import PyleecanImportError"
+},
+"pyleecan.Methods.Simulation.InputVoltage.gen_input": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.MagElmer": {
+"MagElmer_BP_dict": "removed, use MagElmer._get_BP_dict()"
+},
+"pyleecan.Methods.Simulation.MagElmer.solve_FEA": {
+"NotImplementedYetError": "from pyleecan.errors import NotImplementedYetError"
+},
+"pyleecan.Methods.Simulation.Magnetics.run": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.OPMatrix": {
+"OPMatrixException": "from pyleecan.errors import OPMatrixException"
+},
+"pyleecan.Methods.Simulation.OPdq.get_N0": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.OPdq.get_felec": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.OPslip.get_N0": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.OPslip.get_felec": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.ParamExplorer._set_getter": {
+"CheckTypeError": "from pyleecan.errors import CheckTypeError"
+},
+"pyleecan.Methods.Simulation.ParamExplorer._set_setter": {
+"CheckTypeError": "from pyleecan.errors import CheckTypeError"
+},
+"pyleecan.Methods.Simulation.Simu1.run_single": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.SliceModel.get_distribution": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.StructElmer": {
+"ElmerProcessError": "removed, RuntimeError",
+"StructElmer_BP_dict": "removed, use StructElmer._get_BP_dict()",
+"StructElmer_BP_list": "removed, constant of the v1 methods"
+},
+"pyleecan.Methods.Simulation.StructElmer.gen_case": {
+"ID_LAM": "removed, constant of the v1 methods (value: 1)",
+"ID_MAG": "removed, constant of the v1 methods (value: 2)"
+},
+"pyleecan.Methods.Simulation.StructElmer.run": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.Structural.comp_axes": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.Structural.run": {
+"InputError": "from pyleecan.errors import InputError"
+},
+"pyleecan.Methods.Simulation.VarLoad.get_ref_simu_index": {
+"VarSimuError": "from pyleecan.errors import VarSimuError"
+},
+"pyleecan.Methods.Simulation.VarOpti.check": {
+"VarOptiError": "from pyleecan.errors import VarOptiError",
+"VarOptiObjectiveError": "from pyleecan.errors import VarOptiObjectiveError",
+"VarOptiConstraintError": "from pyleecan.errors import VarOptiConstraintError",
+"VarOptiDesignVarError": "from pyleecan.errors import VarOptiDesignVarError",
+"VarOptiSolverError": "from pyleecan.errors import VarOptiSolverError",
+"VarOptiDataKeeperError": "from pyleecan.errors import VarOptiDataKeeperError"
+},
+"pyleecan.Methods.Simulation.VarParamSweep.check_param": {
+"ParamExplorerError": "from pyleecan.errors import ParamExplorerError",
+"VarParamSweepError": "removed, never raised in v1",
+"DataKeeperError": "from pyleecan.errors import DataKeeperError"
+},
+"pyleecan.Methods.Simulation.VarSimu.check_param": {
+"VarSimuError": "from pyleecan.errors import VarSimuError"
+},
+"pyleecan.Methods.Simulation.VarSimu.generate_simulation_list": {
+"VarSimuError": "from pyleecan.errors import VarSimuError"
+},
+"pyleecan.Methods.Simulation.VarSimu.get_ref_simu_index": {
+"VarSimuError": "from pyleecan.errors import VarSimuError"
+},
+"pyleecan.Methods.Slot.Hole": {
+"MagnetIndexError": "from pyleecan.errors import MagnetIndexError"
+},
+"pyleecan.Methods.Slot.Hole.get_Rbo": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Slot.Hole.get_Rext": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Slot.Hole.get_is_stator": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Slot.Hole.get_magnet_by_id": {
+"MagnetIndexError": "from pyleecan.errors import MagnetIndexError"
+},
+"pyleecan.Methods.Slot.Hole.plot": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant Hole.MAGNET_COLOR",
+"ARROW_COLOR": "class constant Hole.ARROW_COLOR"
+},
+"pyleecan.Methods.Slot.Hole.set_magnet_by_id": {
+"MagnetIndexError": "from pyleecan.errors import MagnetIndexError"
+},
+"pyleecan.Methods.Slot.HoleM50": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S50_NoneError": "from pyleecan.errors import S50_NoneError",
+"S50_W01CheckError": "from pyleecan.errors import S50_W01CheckError",
+"S50_H23CheckError": "from pyleecan.errors import S50_H23CheckError",
+"S50_H01CheckError": "from pyleecan.errors import S50_H01CheckError",
+"S50_W5CheckError": "from pyleecan.errors import S50_W5CheckError",
+"S50_W3CheckError": "from pyleecan.errors import S50_W3CheckError",
+"S50_SpCheckError": "from pyleecan.errors import S50_SpCheckError"
+},
+"pyleecan.Methods.Slot.HoleM50.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.HoleM50.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleM50.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleM51": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S51_NoneError": "from pyleecan.errors import S51_NoneError",
+"S51_WCheckError": "from pyleecan.errors import S51_WCheckError",
+"S51_RHCheckError": "from pyleecan.errors import S51_RHCheckError",
+"S51_AlphaCheckError": "from pyleecan.errors import S51_AlphaCheckError"
+},
+"pyleecan.Methods.Slot.HoleM51.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleM51.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleM52": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S52_NoneError": "from pyleecan.errors import S52_NoneError",
+"S52_H12CheckError": "from pyleecan.errors import S52_H12CheckError",
+"S52_alphaCheckError": "from pyleecan.errors import S52_alphaCheckError",
+"S52_W1CheckError": "from pyleecan.errors import S52_W1CheckError"
+},
+"pyleecan.Methods.Slot.HoleM52.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.HoleM52.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleM52.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleM52R": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S52R_NoneError": "from pyleecan.errors import S52R_NoneError",
+"S52R_H12CheckError": "from pyleecan.errors import S52R_H12CheckError",
+"S52R_widthCheckError": "from pyleecan.errors import S52R_widthCheckError",
+"S52R_R0CheckError": "from pyleecan.errors import S52R_R0CheckError"
+},
+"pyleecan.Methods.Slot.HoleM52R.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.HoleM52R.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleM52R.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleM53": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"Slot53InterError": "from pyleecan.errors import Slot53InterError",
+"S53_NoneError": "from pyleecan.errors import S53_NoneError",
+"S53_Rext0CheckError": "from pyleecan.errors import S53_Rext0CheckError",
+"S53_Rext1CheckError": "from pyleecan.errors import S53_Rext1CheckError",
+"S53_W4CheckError": "from pyleecan.errors import S53_W4CheckError",
+"S53_W5CheckError": "from pyleecan.errors import S53_W5CheckError"
+},
+"pyleecan.Methods.Slot.HoleM53._comp_point_coordinate": {
+"Slot53InterError": "from pyleecan.errors import Slot53InterError"
+},
+"pyleecan.Methods.Slot.HoleM53.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.HoleM53.comp_W5": {
+"Slot53InterError": "from pyleecan.errors import Slot53InterError"
+},
+"pyleecan.Methods.Slot.HoleM53.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleM53.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleM54": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S54_NoneError": "from pyleecan.errors import S54_NoneError",
+"H54_W0CheckError": "from pyleecan.errors import H54_W0CheckError",
+"H54_R1CheckError": "from pyleecan.errors import H54_R1CheckError"
+},
+"pyleecan.Methods.Slot.HoleM54.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.HoleM54.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleM54.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleM57": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S57_NoneError": "from pyleecan.errors import S57_NoneError"
+},
+"pyleecan.Methods.Slot.HoleM57.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleM57.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleM58": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S58_NoneError": "from pyleecan.errors import S58_NoneError",
+"S58_WCheckError": "from pyleecan.errors import S58_WCheckError"
+},
+"pyleecan.Methods.Slot.HoleM58.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.HoleM58.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleM58.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleM60": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S60_NoneError": "from pyleecan.errors import S60_NoneError",
+"S60_WCheckError": "from pyleecan.errors import S60_WCheckError"
+},
+"pyleecan.Methods.Slot.HoleM60.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.HoleM60.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleM60.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleM61": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S61_NoneError": "from pyleecan.errors import S61_NoneError",
+"S61_WCheckError": "from pyleecan.errors import S61_WCheckError"
+},
+"pyleecan.Methods.Slot.HoleM61.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.HoleM61.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleM61.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleM62": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S62_NoneError": "from pyleecan.errors import S62_NoneError",
+"S62_WCheckError": "removed, never raised in v1"
+},
+"pyleecan.Methods.Slot.HoleM62.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.HoleM62.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleM62.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleM62.plot_schematics_radial": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleM62.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleM63": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S63_NoneError": "from pyleecan.errors import S63_NoneError",
+"S63_WCheckError": "removed, never raised in v1"
+},
+"pyleecan.Methods.Slot.HoleM63.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.HoleM63.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleM63.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleM63.plot_schematics_top_flat": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleM63.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleMLSRPM.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"SLSRPM_NoneError": "from pyleecan.errors import SLSRPM_NoneError",
+"SLSRPM_H12CheckError": "removed, never raised in v1",
+"SLSRPM_alphaCheckError": "removed, never raised in v1",
+"SLSRPM_W1CheckError": "removed, never raised in v1"
+},
+"pyleecan.Methods.Slot.HoleMLSRPM.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant HoleMLSRPM.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.HoleUD.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.Slot": {
+"LaminationCheckError": "from pyleecan.errors import LaminationCheckError",
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.Slot.get_Rbo": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Slot.Slot.get_is_stator": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Slot.Slot.get_name_lam": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Slot.Slot.get_surface_tooth": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Slot.Slot.is_outwards": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Slot.Slot.plot": {
+"ROTOR_COLOR": "class constant Slot.ROTOR_COLOR",
+"STATOR_COLOR": "class constant Slot.STATOR_COLOR"
+},
+"pyleecan.Methods.Slot.Slot.plot_active": {
+"PHASE_COLORS": "class constant Slot.PHASE_COLORS",
+"WEDGE_COLOR": "class constant Slot.WEDGE_COLOR"
+},
+"pyleecan.Methods.Slot.Slot19": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S19_H2CheckError": "removed, never raised in v1",
+"S19_W1CheckError": "from pyleecan.errors import S19_W1CheckError"
+},
+"pyleecan.Methods.Slot.Slot19.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotCirc": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"SC_WHCheckError": "removed, never raised in v1"
+},
+"pyleecan.Methods.Slot.SlotCirc.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotCirc.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotCirc.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotDC": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotDC.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotM10.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotM10.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotM10.MAGNET_COLOR",
+"KEY_COLOR": "class constant SlotM10.KEY_COLOR"
+},
+"pyleecan.Methods.Slot.SlotM11.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotM11.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotM11.MAGNET_COLOR",
+"KEY_COLOR": "class constant SlotM11.KEY_COLOR"
+},
+"pyleecan.Methods.Slot.SlotM12.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotM12.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotM12.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotM13.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotM13.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotM13.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotM14.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotM14.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotM14.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotM15.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotM15.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotM15.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotM16": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S16_W01CheckError": "from pyleecan.errors import S16_W01CheckError"
+},
+"pyleecan.Methods.Slot.SlotM16.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotM16.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotM16.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotM17.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotM17.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotM17.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotM18.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotM18.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotM18.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotM18_2.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotM18_2.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotM18_2.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotM19.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotM19.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotM19.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotUD.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotUD2.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW10": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S10_W01CheckError": "from pyleecan.errors import S10_W01CheckError",
+"S10_W02CheckError": "from pyleecan.errors import S10_W02CheckError",
+"S10_H1rCheckError": "from pyleecan.errors import S10_H1rCheckError"
+},
+"pyleecan.Methods.Slot.SlotW10.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW10.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW10.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW11": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S11_W01CheckError": "from pyleecan.errors import S11_W01CheckError",
+"S11_RWCheckError": "from pyleecan.errors import S11_RWCheckError",
+"S11_RHCheckError": "from pyleecan.errors import S11_RHCheckError",
+"S11_H1rCheckError": "from pyleecan.errors import S11_H1rCheckError",
+"S11_R1CheckError": "from pyleecan.errors import S11_R1CheckError"
+},
+"pyleecan.Methods.Slot.SlotW11.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW11.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW11.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW11.plot_schematics_constant_tooth": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW11.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW11_2": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S11_2_W01CheckError": "from pyleecan.errors import S11_2_W01CheckError",
+"S11_2_RWCheckError": "from pyleecan.errors import S11_2_RWCheckError",
+"S11_2_RHCheckError": "from pyleecan.errors import S11_2_RHCheckError",
+"S11_2_H1rCheckError": "from pyleecan.errors import S11_2_H1rCheckError",
+"S11_2_R1CheckError": "from pyleecan.errors import S11_2_R1CheckError"
+},
+"pyleecan.Methods.Slot.SlotW11_2.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW11_2.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW11_2.plot_schematics_constant_tooth": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW11_2.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW12": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S12_R20CheckError": "from pyleecan.errors import S12_R20CheckError",
+"S12_RboCheckError": "from pyleecan.errors import S12_RboCheckError"
+},
+"pyleecan.Methods.Slot.SlotW12.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW12.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW12.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW13": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S13_W01CheckError": "from pyleecan.errors import S13_W01CheckError",
+"S13_W12CheckError": "from pyleecan.errors import S13_W12CheckError",
+"S13_H1rCheckError": "from pyleecan.errors import S13_H1rCheckError"
+},
+"pyleecan.Methods.Slot.SlotW13.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW13.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW13.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW14": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S14_Rbo0CheckError": "from pyleecan.errors import S14_Rbo0CheckError",
+"S14_Rbo1CheckError": "from pyleecan.errors import S14_Rbo1CheckError"
+},
+"pyleecan.Methods.Slot.SlotW14.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW14.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW14.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW15": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S15InnerError": "from pyleecan.errors import S15InnerError"
+},
+"pyleecan.Methods.Slot.SlotW15._comp_point_coordinate": {
+"S15InnerError": "from pyleecan.errors import S15InnerError"
+},
+"pyleecan.Methods.Slot.SlotW15.check": {
+"S15InnerError": "from pyleecan.errors import S15InnerError"
+},
+"pyleecan.Methods.Slot.SlotW15.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW15.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW16": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S16OutterError": "from pyleecan.errors import S16OutterError",
+"S16AlphaT": "from pyleecan.errors import S16AlphaT"
+},
+"pyleecan.Methods.Slot.SlotW16._comp_point_coordinate": {
+"S16OutterError": "from pyleecan.errors import S16OutterError"
+},
+"pyleecan.Methods.Slot.SlotW16.check": {
+"S16OutterError": "from pyleecan.errors import S16OutterError"
+},
+"pyleecan.Methods.Slot.SlotW16.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW16.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW21": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S21_W01CheckError": "from pyleecan.errors import S21_W01CheckError",
+"S21_H1rCheckError": "from pyleecan.errors import S21_H1rCheckError"
+},
+"pyleecan.Methods.Slot.SlotW21.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW21.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW21.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW22": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S22_A02CheckError": "from pyleecan.errors import S22_A02CheckError",
+"S22_SpCheckError": "from pyleecan.errors import S22_SpCheckError"
+},
+"pyleecan.Methods.Slot.SlotW22.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW22.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW22.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW23": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S23_W01CheckError": "from pyleecan.errors import S23_W01CheckError",
+"S23_H1rCheckError": "from pyleecan.errors import S23_H1rCheckError"
+},
+"pyleecan.Methods.Slot.SlotW23.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW23.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW23.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW23.plot_schematics_constant_tooth": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW23.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW24": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S24_W3CheckError": "from pyleecan.errors import S24_W3CheckError",
+"S24_HWCheckError": "from pyleecan.errors import S24_HWCheckError"
+},
+"pyleecan.Methods.Slot.SlotW24.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW24.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW24.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW25": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S25_W4CheckError": "from pyleecan.errors import S25_W4CheckError",
+"S25_HWCheckError": "from pyleecan.errors import S25_HWCheckError"
+},
+"pyleecan.Methods.Slot.SlotW25.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW25.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW25.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW26": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S26_WCheckError": "from pyleecan.errors import S26_WCheckError"
+},
+"pyleecan.Methods.Slot.SlotW26._comp_line_dict": {
+"Slot26_H1": "from pyleecan.errors import Slot26_H1"
+},
+"pyleecan.Methods.Slot.SlotW26.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW26.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW26.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW27": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S27_W01CheckError": "from pyleecan.errors import S27_W01CheckError",
+"S27_W12CheckError": "from pyleecan.errors import S27_W12CheckError",
+"S27_W03CheckError": "from pyleecan.errors import S27_W03CheckError"
+},
+"pyleecan.Methods.Slot.SlotW27.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW27.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW27.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW28": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S28_WCheckError": "removed, never raised in v1",
+"S28_RboW0CheckError": "from pyleecan.errors import S28_RboW0CheckError",
+"S28_R1W3CheckError": "from pyleecan.errors import S28_R1W3CheckError",
+"S28_R1R1CheckError": "from pyleecan.errors import S28_R1R1CheckError",
+"S28_ZsCheckError": "from pyleecan.errors import S28_ZsCheckError"
+},
+"pyleecan.Methods.Slot.SlotW28.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW28.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW28.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW29": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S29_W01CheckError": "from pyleecan.errors import S29_W01CheckError",
+"S29_W12CheckError": "removed, never raised in v1",
+"S29_H2CheckError": "from pyleecan.errors import S29_H2CheckError"
+},
+"pyleecan.Methods.Slot.SlotW29.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW29.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW29.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW30": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S30_W0Error": "from pyleecan.errors import S30_W0Error",
+"S30_W3Error": "from pyleecan.errors import S30_W3Error",
+"S30_R2Error": "from pyleecan.errors import S30_R2Error",
+"S30_R1Error": "from pyleecan.errors import S30_R1Error"
+},
+"pyleecan.Methods.Slot.SlotW30.check": {
+"S30_W0Error": "from pyleecan.errors import S30_W0Error",
+"S30_W3Error": "from pyleecan.errors import S30_W3Error",
+"S30_R1Error": "from pyleecan.errors import S30_R1Error",
+"S30_R2Error": "from pyleecan.errors import S30_R2Error"
+},
+"pyleecan.Methods.Slot.SlotW30.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW30.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW60": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S60_InnerCheckError": "from pyleecan.errors import S60_InnerCheckError",
+"S60_W21CheckError": "from pyleecan.errors import S60_W21CheckError",
+"S60_RCheckError": "from pyleecan.errors import S60_RCheckError",
+"S60_WindHError": "from pyleecan.errors import S60_WindHError",
+"S60_WindWError": "from pyleecan.errors import S60_WindWError",
+"S60_WindError": "from pyleecan.errors import S60_WindError"
+},
+"pyleecan.Methods.Slot.SlotW60.build_geometry_active": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S60_WindError": "from pyleecan.errors import S60_WindError"
+},
+"pyleecan.Methods.Slot.SlotW60.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW60.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW60.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW61": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S61_InnerCheckError": "from pyleecan.errors import S61_InnerCheckError",
+"S61_W21CheckError": "from pyleecan.errors import S61_W21CheckError",
+"S61_RCheckError": "removed, never raised in v1",
+"S61_WindHError": "from pyleecan.errors import S61_WindHError",
+"S61_WindWError": "from pyleecan.errors import S61_WindWError",
+"S61_WindError": "from pyleecan.errors import S61_WindError"
+},
+"pyleecan.Methods.Slot.SlotW61.build_geometry_active": {
+"S61_WindError": "from pyleecan.errors import S61_WindError"
+},
+"pyleecan.Methods.Slot.SlotW61.check": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError"
+},
+"pyleecan.Methods.Slot.SlotW61.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW61.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW62": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S62_InnerCheckError": "from pyleecan.errors import S62_InnerCheckError",
+"S62_W21CheckError": "removed, never raised in v1",
+"S62_RCheckError": "removed, never raised in v1",
+"S62_WindHError": "from pyleecan.errors import S62_WindHError",
+"S62_WindWError": "removed, never raised in v1",
+"S62_W0Error": "from pyleecan.errors import S62_W0Error",
+"S62_W1Error": "from pyleecan.errors import S62_W1Error",
+"S62_H1Error": "from pyleecan.errors import S62_H1Error",
+"S62_W2Error": "from pyleecan.errors import S62_W2Error",
+"S62_H2Error": "from pyleecan.errors import S62_H2Error",
+"S62_WindError": "from pyleecan.errors import S62_WindError"
+},
+"pyleecan.Methods.Slot.SlotW62.build_geometry_active": {
+"S62_WindError": "from pyleecan.errors import S62_WindError"
+},
+"pyleecan.Methods.Slot.SlotW62.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW62.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotW63": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"S63_InnerCheckError": "from pyleecan.errors import S63_InnerCheckError",
+"S63_W21CheckError": "removed, never raised in v1",
+"S63_H0CheckError": "from pyleecan.errors import S63_H0CheckError",
+"S63_W0CheckError": "from pyleecan.errors import S63_W0CheckError",
+"S63_RCheckError": "removed, never raised in v1",
+"S63_WindHError": "removed, never raised in v1",
+"S63_WindWError": "removed, never raised in v1",
+"S63_WindError": "from pyleecan.errors import S63_WindError"
+},
+"pyleecan.Methods.Slot.SlotW63.build_geometry_active": {
+"S63_WindError": "from pyleecan.errors import S63_WindError"
+},
+"pyleecan.Methods.Slot.SlotW63.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotW63.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.SlotWLSRPM": {
+"SlotCheckError": "from pyleecan.errors import SlotCheckError",
+"SLSRPMOutterError": "from pyleecan.errors import SLSRPMOutterError"
+},
+"pyleecan.Methods.Slot.SlotWLSRPM.check": {
+"SLSRPMOutterError": "from pyleecan.errors import SLSRPMOutterError"
+},
+"pyleecan.Methods.Slot.SlotWLSRPM.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError",
+"MAGNET_COLOR": "class constant SlotWLSRPM.MAGNET_COLOR"
+},
+"pyleecan.Methods.Slot.VentilationCirc": {
+"VentilationCircInstanceError": "from pyleecan.errors import VentilationCircInstanceError",
+"CircleBuildGeometryError": "from pyleecan.errors import CircleBuildGeometryError",
+"SymmetryError": "removed, never raised in v1"
+},
+"pyleecan.Methods.Slot.VentilationCirc.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Slot.VentilationPolar": {
+"VentilationPolarInstanceError": "from pyleecan.errors import VentilationPolarInstanceError",
+"PolarArcBuildGeometryError": "from pyleecan.errors import PolarArcBuildGeometryError"
+},
+"pyleecan.Methods.Slot.VentilationPolar.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.Methods.Slot.VentilationTrap": {
+"VentilationTrapInstanceError": "from pyleecan.errors import VentilationTrapInstanceError",
+"TrapezeBuildGeometryError": "from pyleecan.errors import TrapezeBuildGeometryError"
+},
+"pyleecan.Methods.Slot.VentilationTrap.plot_schematics": {
+"ParentMissingError": "from pyleecan.errors import ParentMissingError"
+},
+"pyleecan.run_GUI": {
+"*": "module pyleecan.run_gui"
+}
+}

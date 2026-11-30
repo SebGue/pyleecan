@@ -5,8 +5,6 @@
 first argument is the rule).
 """
 
-from importlib import import_module
-
 from pyleecan.converter.utils.motorcad import (
     add_notch_slotm19,
     arc_duct_polar,
@@ -58,10 +56,6 @@ RULE_FUNCTIONS = {
 }
 """{rule name (RuleComplex.fct_name): module of its functions}"""
 
-DEPRECATED_RULE_FUNCTIONS = {}
-"""{rule name: module name} of the deprecated rule modules (loaded on
-request, they warn)"""
-
 
 def rule_function_module(fct_name):
     """Module of the functions of a complex rule
@@ -78,8 +72,4 @@ def rule_function_module(fct_name):
     """
     if fct_name in RULE_FUNCTIONS:
         return RULE_FUNCTIONS[fct_name]
-    if fct_name in DEPRECATED_RULE_FUNCTIONS:
-        return import_module(
-            f".motorcad.{DEPRECATED_RULE_FUNCTIONS[fct_name]}", __package__
-        )
     raise KeyError(f"Unknown complex rule functions: {fct_name!r}")

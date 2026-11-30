@@ -25,7 +25,7 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 | 1. Dataclass backend deleted | done |
 | 2. Absolute imports | done |
 | 3. Names | done |
-| 4. Switch to the final layout | in progress (layout switched) |
+| 4. Switch to the final layout | done |
 | 5. Legacy compatibility layer removed | to do |
 | 6. Carried over from Phase 1 (type hints, GUI validation) | to do |
 | 7. Tests and configuration | to do |
@@ -85,7 +85,7 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
       renames (`Tests` -> `tests`) need a complete move in one commit on
       Windows.
 
-### Step 4: switch to the final layout
+### Step 4: switch to the final layout — done
 
 - [x] Git history procedure: octopus merge, tested locally and on GitHub
       (2026-11-29, backlog).
@@ -99,9 +99,9 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 - [x] Migration map (old -> new) extracted from the generator tables
       (2026-11-29): `tools/migration/pyleecan_migration/migration_map.json`, rebuilt and checked
       against the code by `build_migration_map.py` until the switch.
-- [ ] Load and save: one class each, in `_core/` (Step 8, files).
-- [ ] No alias of the old imports: the deprecated functions, modules and
-      aliases are deleted; an old import raises an error naming the new one.
+- [x] No alias of the old imports (2026-11-30): the deprecated functions, modules
+      and aliases are deleted; an old import raises an error naming the new one
+      (`_core/v1_imports.py`). Load and save as one class each: Step 8.
 
 ### Step 5: legacy compatibility layer removed
 
@@ -181,6 +181,8 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
         pydantic JSON export loses them today), with its test;
   - [ ] small arrays as lists, large arrays in base64 (`dtype`, `shape`,
         `data`; limit to set, about 1000 values);
+  - [ ] one class to load (retrocompatibility included) and one to save, in
+        `_core/io` (from Step 4);
   - [ ] folder mode (`is_folder`) kept;
   - [ ] v1 `.json` and `.json.gz` files load (converters kept in the package,
         the GUI users need them; tested on the v1 files); `.json.gz` no longer
@@ -205,7 +207,7 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
   - [x] guide for AI agents and people (`GUIDE.md` of the tool,
         `pyleecan-migrate --guide`, 2026-11-29); [ ] shipped in the package and
         in `docs/` (at the switch);
-  - [ ] clear error on an old import, read from the map;
+  - [x] clear error on an old import, read from the map (2026-11-30);
   - [x] tested on the legacy tests and tutorials (2026-11-29): 426 files
         converted; the converted tests run on the pydantic classes, 2457 of 2544
         pass without editing (97 %).

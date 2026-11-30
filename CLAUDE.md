@@ -58,7 +58,9 @@ uv run pytest tests/gui
 
 `tools/migration/pyleecan_migration` (`pyleecan-migrate`): conversion of the user code
 (`convert.py`) and of the user classes (CSV files, `classes.py`), `GUIDE.md`.
-`migration_map.json` and `v1_classes.json` were written before the switch: fixed data.
+`migration_map.json` and `v1_classes.json` were written before the switch: edited by
+hand when a target changes, then `python tools/migration/build_v1_imports.py` (errors of
+the v1 imports, `_core/v1_imports.py`; `tests/repository/test_v1_imports.py`).
 
 ## Conventions
 

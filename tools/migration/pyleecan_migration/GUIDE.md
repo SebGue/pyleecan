@@ -21,6 +21,7 @@ Rules for an AI agent:
 
 - Do not edit by hand what the tool converts; do not add aliases or wrappers
   restoring the v1 names.
+- An error at a v1 import names the v2 import to use.
 - Look a name up instead of guessing: `pyleecan-migrate --lookup
   pyleecan.Functions.load` (module, name or class; it also gives the methods whose
   arguments changed).

@@ -2687,6 +2687,18 @@ do not block the other Phase 2 increments.
             (`test_opti_varopti`);
       - [ ] Bayes tests: `Option random_state has not been declared` (vendored smoot and
             installed smt version).
+- [x] (2026-11-30) Errors of the v1 imports: `_core/v1_imports.py`, last finder of
+      `sys.meta_path` (asked only when a pyleecan import fails); the v1 packages are
+      empty modules, so `import pyleecan.Classes` alone passes, anything imported
+      from it raises `V1ImportError` (a `ModuleNotFoundError`). Table
+      `v1_imports.json` written from the migration map (`build_v1_imports.py`).
+      `SciDataTool` imports are not checked (the library can be installed); v1
+      methods removed from a class give the usual `AttributeError`.
+      Found with it: ten names of `Functions.load` were converted to `from pyleecan
+      import ...` (only `load` is there), now `pyleecan._core.io.load`; every target
+      of the map is checked by `tests/repository/test_v1_imports.py`.
+      Deleted: `LUTdq.comp_MTPA`, `EquivalentError`, `DEPRECATED_RULE_FUNCTIONS`.
+  - [ ] Step 8 (executables): `v1_imports.json` in the data of the PyInstaller spec.
 - [ ] Migration from v1 without fallback (decided 2026-11-29; phase2_release.md
       Step 9). Sources of the map: the class locations (`class_module_paths`),
       `MOVED_FUNCTIONS`, `MERGED_MODULES`, `MOVED_MODULES`,

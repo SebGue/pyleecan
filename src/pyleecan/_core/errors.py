@@ -80,9 +80,6 @@ class ElmerSectionError(Exception):
     pass
 
 
-class EquivalentError(Exception): ...
-
-
 class FEMMError(Exception):
     """Raised when FEMM is not possible to run"""
 

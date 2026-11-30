@@ -2145,14 +2145,12 @@
   },
   "pyleecan.Functions.Converter.Utils.EquivalentError": {
    "EquivalentError": {
-    "to": "pyleecan.errors:EquivalentError"
+    "removed": "no pyleecan code raises it"
    }
   },
   "pyleecan.Functions.Electrical.comp_MTPA": {
    "comp_MTPA": {
-    "method": "LUTdq.comp_MTPA",
-    "static": false,
-    "self": 1
+    "removed": "it was written for an older EEC API and did not run"
    }
   },
   "pyleecan.Functions.Electrical.comp_loss_joule": {
@@ -3741,37 +3739,37 @@
   },
   "pyleecan.Functions.load": {
    "LIB_KEY": {
-    "to": "pyleecan:LIB_KEY"
+    "to": "pyleecan._core.io.load:LIB_KEY"
    },
    "MACH_KEY": {
-    "to": "pyleecan:MACH_KEY"
+    "to": "pyleecan._core.io.load:MACH_KEY"
    },
    "PATH_KEY": {
-    "to": "pyleecan:PATH_KEY"
+    "to": "pyleecan._core.io.load:PATH_KEY"
    },
    "load": {
     "to": "pyleecan:load"
    },
    "load_init_dict": {
-    "to": "pyleecan:load_init_dict"
+    "to": "pyleecan._core.io.load:load_init_dict"
    },
    "init_data": {
-    "to": "pyleecan:init_data"
+    "to": "pyleecan._core.io.load:init_data"
    },
    "load_list": {
-    "to": "pyleecan:load_list"
+    "to": "pyleecan._core.io.load:load_list"
    },
    "load_dict": {
-    "to": "pyleecan:load_dict"
+    "to": "pyleecan._core.io.load:load_dict"
    },
    "load_matlib_folder": {
-    "to": "pyleecan:load_matlib_folder"
+    "to": "pyleecan._core.io.load:load_matlib_folder"
    },
    "load_machine_materials": {
-    "to": "pyleecan:load_machine_materials"
+    "to": "pyleecan._core.io.load:load_machine_materials"
    },
    "load_matlib": {
-    "to": "pyleecan:load_matlib"
+    "to": "pyleecan._core.io.load:load_matlib"
    },
    "LoadMissingFolderError": {
     "to": "pyleecan.errors:LoadMissingFolderError"

@@ -1,6 +1,7 @@
 import os
 import platform
 
+from pyleecan._core.v1_imports import install
 from pyleecan.loggers import init_default_log
 
 PACKAGE_NAME = "pyleecan"
@@ -14,6 +15,7 @@ else:
 __version__ = "1.5.2"
 
 init_default_log()
+install()  # Errors of the v1 imports
 
 
 def __getattr__(name):

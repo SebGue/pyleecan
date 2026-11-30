@@ -76,10 +76,11 @@ def convert(source):
             "a = get_area(sol.mesh, label)\n",
             "x = 1\na = sol.mesh.get_area(label)\n",
         ),
-        (
-            "from pyleecan.Functions.Electrical.comp_MTPA import comp_MTPA\n"
-            "r = comp_MTPA(machine, lut, 3)\n",
-            "r = lut.comp_MTPA(machine, 3)\n",
+        (  # The object is not the first argument
+            "from pyleecan.Functions.FEMM.draw_FEMM_lamination import "
+            "draw_FEMM_lamination\n"
+            "draw_FEMM_lamination(a, b, c, femm)\n",
+            "femm.draw_FEMM_lamination(a, b, c)\n",
         ),
         (
             "from pyleecan.Functions.Electrical.dqh_transformation import n2dqh_DataTime\n"
