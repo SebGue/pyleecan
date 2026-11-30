@@ -79,7 +79,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   replaced on an object.
 - Unused code: `comp_MTPA` (it did not run), `comp_loss_joule`, `create_surface`,
   `comp_FEMM_Jcus`, `create_FEMM_bar`, `get_arrows_plt`, `plot_2D_Data`, `plot_3D_Data`,
-  `getattr_recursive`, `short_filepath`...
+  `getattr_recursive`, `short_filepath`, widgets `WImport`, `WImportLinspace` and
+  `WImportMatrixTable` of the GUI...
 - `get_machine_from_parent` (`OP`, `EEC`), container methods of `Notch`.
 
 ### Code quality

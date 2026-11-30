@@ -2675,11 +2675,8 @@
 "pyleecan.GUI.Tools.WImport": {
 "*": "module pyleecan.gui.tools.w_import"
 },
-"pyleecan.GUI.Tools.WImport.Ui_WImport": {
-"*": "module pyleecan.gui.tools.w_import.ui_w_import"
-},
 "pyleecan.GUI.Tools.WImport.WImport": {
-"*": "module pyleecan.gui.tools.w_import.w_import"
+"WImport": "removed, it is not used by pyleecan"
 },
 "pyleecan.GUI.Tools.WImport.WImportExcel": {
 "*": "module pyleecan.gui.tools.w_import.w_import_excel"
@@ -2693,23 +2690,11 @@
 "pyleecan.GUI.Tools.WImport.WImportExcel.WImportExcel": {
 "*": "module pyleecan.gui.tools.w_import.w_import_excel.w_import_excel"
 },
-"pyleecan.GUI.Tools.WImport.WImportLinspace": {
-"*": "module pyleecan.gui.tools.w_import.w_import_linspace"
-},
-"pyleecan.GUI.Tools.WImport.WImportLinspace.Ui_WImportLinspace": {
-"*": "module pyleecan.gui.tools.w_import.w_import_linspace.ui_w_import_linspace"
-},
 "pyleecan.GUI.Tools.WImport.WImportLinspace.WImportLinspace": {
-"*": "module pyleecan.gui.tools.w_import.w_import_linspace.w_import_linspace"
-},
-"pyleecan.GUI.Tools.WImport.WImportMatrixTable": {
-"*": "module pyleecan.gui.tools.w_import.w_import_matrix_table"
-},
-"pyleecan.GUI.Tools.WImport.WImportMatrixTable.Ui_WImportMatrixTable": {
-"*": "module pyleecan.gui.tools.w_import.w_import_matrix_table.ui_w_import_matrix_table"
+"WImportLinspace": "removed, it is not used by pyleecan"
 },
 "pyleecan.GUI.Tools.WImport.WImportMatrixTable.WImportMatrixTable": {
-"*": "module pyleecan.gui.tools.w_import.w_import_matrix_table.w_import_matrix_table"
+"WImportMatrixTable": "removed, it is not used by pyleecan"
 },
 "pyleecan.GUI.Tools.WMeshSolution": {
 "*": "module pyleecan.gui.tools.w_mesh_solution"

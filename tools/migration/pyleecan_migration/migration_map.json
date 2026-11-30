@@ -6878,6 +6878,21 @@
    "ParentMissingError": {
     "to": "pyleecan.errors:ParentMissingError"
    }
+  },
+  "pyleecan.GUI.Tools.WImport.WImport": {
+   "WImport": {
+    "removed": "it is not used by pyleecan"
+   }
+  },
+  "pyleecan.GUI.Tools.WImport.WImportLinspace.WImportLinspace": {
+   "WImportLinspace": {
+    "removed": "it is not used by pyleecan"
+   }
+  },
+  "pyleecan.GUI.Tools.WImport.WImportMatrixTable.WImportMatrixTable": {
+   "WImportMatrixTable": {
+    "removed": "it is not used by pyleecan"
+   }
   }
  },
  "modules": {
@@ -7221,18 +7236,10 @@
   "pyleecan.GUI.Tools.MachinePlotWidget": "pyleecan.gui.tools.machine_plot_widget",
   "pyleecan.GUI.Tools.SidebarWindow": "pyleecan.gui.tools.sidebar_window",
   "pyleecan.GUI.Tools.SpinBox": "pyleecan.gui.tools.spin_box",
-  "pyleecan.GUI.Tools.WImport.Ui_WImport": "pyleecan.gui.tools.w_import.ui_w_import",
-  "pyleecan.GUI.Tools.WImport.WImport": "pyleecan.gui.tools.w_import.w_import",
   "pyleecan.GUI.Tools.WImport.WImportExcel.Gen_WImportExcel": "pyleecan.gui.tools.w_import.w_import_excel.w_import_excel",
   "pyleecan.GUI.Tools.WImport.WImportExcel.Ui_WImportExcel": "pyleecan.gui.tools.w_import.w_import_excel.ui_w_import_excel",
   "pyleecan.GUI.Tools.WImport.WImportExcel.WImportExcel": "pyleecan.gui.tools.w_import.w_import_excel.w_import_excel",
   "pyleecan.GUI.Tools.WImport.WImportExcel": "pyleecan.gui.tools.w_import.w_import_excel",
-  "pyleecan.GUI.Tools.WImport.WImportLinspace.Ui_WImportLinspace": "pyleecan.gui.tools.w_import.w_import_linspace.ui_w_import_linspace",
-  "pyleecan.GUI.Tools.WImport.WImportLinspace.WImportLinspace": "pyleecan.gui.tools.w_import.w_import_linspace.w_import_linspace",
-  "pyleecan.GUI.Tools.WImport.WImportLinspace": "pyleecan.gui.tools.w_import.w_import_linspace",
-  "pyleecan.GUI.Tools.WImport.WImportMatrixTable.Ui_WImportMatrixTable": "pyleecan.gui.tools.w_import.w_import_matrix_table.ui_w_import_matrix_table",
-  "pyleecan.GUI.Tools.WImport.WImportMatrixTable.WImportMatrixTable": "pyleecan.gui.tools.w_import.w_import_matrix_table.w_import_matrix_table",
-  "pyleecan.GUI.Tools.WImport.WImportMatrixTable": "pyleecan.gui.tools.w_import.w_import_matrix_table",
   "pyleecan.GUI.Tools.WImport": "pyleecan.gui.tools.w_import",
   "pyleecan.GUI.Tools.WMeshSolution.WMeshSolution": "pyleecan.gui.tools.w_mesh_solution.w_mesh_solution",
   "pyleecan.GUI.Tools.WMeshSolution": "pyleecan.gui.tools.w_mesh_solution",

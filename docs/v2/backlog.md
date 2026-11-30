@@ -2797,7 +2797,8 @@ do not block the other Phase 2 increments.
               empty field only comes from `set_empty` (drafts, machines to fill: `empty_all`) or
               from a file; `incomplete_allowed` (context manager) for `from_object` and the tests.
               The fixture of `tests/gui` which accepted None everywhere is removed.
-        - [ ] `gui/tools/w_import`: only `WImportExcel` is used, the rest to delete.
+        - [x] (2026-11-30) `gui/tools/w_import`: only `WImportExcel` kept, the rest (not used)
+              deleted.
         - [ ] `PWSlotUD`, `PHoleMUD` (from a file, no field) still edit the object itself.
         - [ ] The GUI without `allow_incomplete`, which is still called by `DMachineSetup`.
       - [ ] Step 8: what loading an incomplete file gives (today None kept, no message).
