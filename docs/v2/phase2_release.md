@@ -138,7 +138,7 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
       edits a draft, given to the machine when it is valid; errors per field; an
       unfinished machine can be saved. [x] Field layer, trial page `SlotW10` (backlog),
       accepted; missing fields shown after a first Next. [x] Slots, magnets, notches, poles,
-      holes. [ ] Windings and conductors, the rest; then `allow_incomplete` and `_set_None`
+      holes, conductors, bars. [ ] The rest; then `allow_incomplete` and `_set_None`
       removed.
 - [ ] The machines built with the GUI give the same dump as with the legacy
       GUI: checked for one edited machine (Step 18), to extend before the legacy

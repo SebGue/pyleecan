@@ -1,10 +1,14 @@
-from PySide6.QtCore import Signal
-from PySide6.QtWidgets import QListView, QWidget
+from PySide6.QtWidgets import QListView
 
+from pyleecan._core.incomplete import set_empty
+from pyleecan.gui.dialog.d_machine_setup.s_bar.ui_s_bar import Ui_SBar
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.cond_page import empty_cond
+from pyleecan.gui.tools.draft import Draft, missing_fields, missing_message
+from pyleecan.gui.tools.draft_page import DraftPage
 from pyleecan.gui.tools.log_error import log_error
 from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui import gui_option
-from pyleecan.gui.dialog.d_machine_setup.s_bar.gen_s_bar import Gen_SBar
+from pyleecan.gui.tools.spin_info import set_help
+from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.p_cond_type21 import PCondType21
 from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.p_cond_type22 import PCondType22
 
@@ -14,13 +18,13 @@ INIT_INDEX = [wid.cond_type for wid in WIDGET_LIST]
 COND_NAME = [wid.cond_name for wid in WIDGET_LIST]
 
 
-class SBar(Gen_SBar, QWidget):
+class SBar(Ui_SBar, DraftPage):
     """Step to setup the Rotor Bar for SCIM machine"""
 
-    # Signal to DMachineSetup to know that the save popup is needed
-    saveNeeded = Signal()
     # Information for the DMachineSetup nav
     step_name = "Bar"
+    fields = ("Hscr", "Lscr")
+    direct_fields = ("ring_mat",)
 
     def __init__(self, machine, material_dict, is_stator=False):
         """Initialize the widget according to machine
@@ -36,53 +40,44 @@ class SBar(Gen_SBar, QWidget):
         is_stator : bool
             To adapt the GUI to set either the stator or the rotor
         """
-
-        # Build the interface according to the .ui file
-        QWidget.__init__(self)
-        self.setupUi(self)
-
         # Saving arguments
         self.machine = machine
         self.material_dict = material_dict
         self.is_stator = is_stator
 
-        # Set FloatEdit unit
-        self.lf_Hscr.unit = "m"
-        self.lf_Lscr.unit = "m"
-        self.lf_Lewout.unit = "m"
-        # Set unit name (m ou mm)
-        wid_list = [self.unit_Hscr, self.unit_Lscr, self.unit_Lewout]
-        for wid in wid_list:
-            wid.setText("[" + gui_option.unit.get_m_name() + "]")
-
-        # Update winding qs
-        if (
-            self.machine.rotor.slot.Zs is not None
-            and self.machine.rotor.winding.qs is None
-        ):
-            self.machine.rotor.winding.qs = self.machine.rotor.slot.Zs
-
         # Update winding
-        if (
-            self.machine.rotor.slot.Zs is not None
-            and self.machine.rotor.winding.qs is None
-        ):
-            self.machine.rotor.winding.qs = self.machine.rotor.slot.Zs
-        if self.machine.rotor.winding.Npcp is None:
-            self.machine.rotor.winding.Npcp = 1
-        if self.machine.rotor.winding.Ntcoil is None:
-            self.machine.rotor.winding.Ntcoil = 1
+        winding = machine.rotor.winding
+        if winding.qs is None and machine.rotor.slot.Zs is not None:
+            winding.qs = machine.rotor.slot.Zs
+        if winding.Npcp is None:
+            winding.Npcp = 1
+        if winding.Ntcoil is None:
+            winding.Ntcoil = 1
 
+        self.start(machine.rotor)
+
+    def init_draft(self):
+        self.winding_draft = Draft(self.machine.rotor.winding, ("Lewout",))
+        self.drafts.append(self.winding_draft)
+
+    def init_page(self):
+        self.add_field(
+            self.winding_draft,
+            "Lewout",
+            label=self.in_Lewout,
+            unit_label=self.unit_Lewout,
+        )
         # Set materials
         self.w_mat_scr.def_mat = "Copper1"
         self.w_mat_scr.setText("Ring material")
-        # self.w_mat_scr.is_hide_button = True
-        self.w_mat_scr.update(self.machine.rotor, "ring_mat", self.material_dict, machine=self.machine)
-
-        # Initialize the GUI with the current machine value
-        self.lf_Hscr.setValue(machine.rotor.Hscr)
-        self.lf_Lscr.setValue(machine.rotor.Lscr)
-        self.lf_Lewout.setValue(machine.rotor.winding.Lewout)
+        set_help(LamSquirrelCage, "ring_mat", self.w_mat_scr)
+        self.w_mat_scr.update(
+            self.machine.rotor,
+            "ring_mat",
+            self.material_dict,
+            machine=self.machine,
+        )
+        self.w_mat_scr.saveNeeded.connect(self.draft_changed)
 
         # Fill the combobox
         listView = QListView(self.c_bar_type)
@@ -91,67 +86,59 @@ class SBar(Gen_SBar, QWidget):
         for cond in COND_NAME:
             self.c_bar_type.addItem(cond)
         # Initialize the needed conductor page
-        conductor = machine.rotor.winding.conductor
+        conductor = self.machine.rotor.winding.conductor
+        index = 0  # Default conductor
         if type(conductor) in INIT_INDEX:
             index = INIT_INDEX.index(type(conductor))
-            self.g_bar.layout().removeWidget(self.w_bar)
-            self.w_bar.hide()  # Deleted by Qt (no garbage collection crash)
-            self.w_bar.deleteLater()
-            self.w_bar = WIDGET_LIST[index](self.machine, self.material_dict)
-            self.g_bar.layout().addWidget(self.w_bar)
             self.c_bar_type.setCurrentIndex(index)
-        else:  # Set default conductor
-            self.s_set_bar_type(0)
-            self.c_bar_type.setCurrentIndex(0)
-        self.w_bar.saveNeeded.connect(self.emit_save)
+        self.show_bar(index)
 
         # Connect the signal/slot
-        self.lf_Hscr.editingFinished.connect(self.set_Hscr)
-        self.lf_Lscr.editingFinished.connect(self.set_Lscr)
-        self.lf_Lewout.editingFinished.connect(self.set_Lewout)
         self.c_bar_type.currentIndexChanged.connect(self.s_set_bar_type)
         self.b_plot.clicked.connect(self.s_plot)
-        self.w_mat_scr.saveNeeded.connect(self.emit_save)
 
-    def emit_save(self):
-        """Emit the saveNeeded signal"""
-        self.saveNeeded.emit()
+    def get_out_widget(self):
+        return self.g_bar
 
-    def set_Hscr(self):
-        """Signal to update the value of Hscr according to the line edit
+    def get_object(self):
+        return self.machine.rotor
 
-        Parameters
-        ----------
-        self : SBar
-            A SBar object
-        """
-        self.machine.rotor.Hscr = self.lf_Hscr.value()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
+    def set_object(self, obj):
+        """Values of the rotor set by the page"""
+        rotor = self.machine.rotor
+        for target, source, name in (
+            (rotor, obj, "Hscr"),
+            (rotor, obj, "Lscr"),
+            (rotor.winding, self.winding_draft.obj, "Lewout"),
+        ):
+            value = getattr(source, name)
+            if value is None:
+                set_empty(target, name)
+            else:
+                setattr(target, name, value)
 
-    def set_Lscr(self):
-        """Signal to update the value of Lscr according to the line edit
+    def check_draft(self):
+        if self.machine.rotor.ring_mat is None:
+            return "You must set the ring material !"
+        return None
 
-        Parameters
-        ----------
-        self : SBar
-            A SBar object
-        """
-        self.machine.rotor.Lscr = self.lf_Lscr.value()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
+    def problem(self):
+        problem = super().problem()
+        bar_problem = self.w_bar.problem()  # Always: to show its errors
+        return problem or bar_problem
 
-    def set_Lewout(self):
-        """Signal to update the value of Lewout according to the line edit
+    def apply_draft(self):
+        super().apply_draft()
+        self.w_bar.apply_draft()
 
-        Parameters
-        ----------
-        self : SBar
-            A SBar object
-        """
-        self.machine.rotor.winding.Lewout = self.lf_Lewout.value()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
+    def show_bar(self, index):
+        """Show the page of a conductor"""
+        self.g_bar.layout().removeWidget(self.w_bar)
+        self.w_bar.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_bar.deleteLater()
+        self.w_bar = WIDGET_LIST[index](self.machine, self.material_dict)
+        self.w_bar.saveNeeded.connect(self.saveNeeded)
+        self.g_bar.layout().addWidget(self.w_bar)
 
     def s_set_bar_type(self, index):
         """Setup the Gui for the selected conductor type
@@ -164,19 +151,9 @@ class SBar(Gen_SBar, QWidget):
             Index of the selected conductor type
         """
         try:
-            # Remove the old widget
-            self.g_bar.layout().removeWidget(self.w_bar)
-            self.w_bar.hide()  # Deleted by Qt (no garbage collection crash)
-            self.w_bar.deleteLater()
-
             # Initialize the new widget and conductor
-            self.machine.rotor.winding.conductor = INIT_INDEX[index]()
-            self.machine.rotor.winding.conductor._set_None()
-
-            self.w_bar = WIDGET_LIST[index](self.machine, self.material_dict)
-            self.w_bar.saveNeeded.connect(self.emit_save)
-            # Refresh the GUi
-            self.g_bar.layout().addWidget(self.w_bar)
+            self.machine.rotor.winding.conductor = empty_cond(WIDGET_LIST[index])
+            self.show_bar(index)
             # Notify the machine GUI that the machine has changed
             self.saveNeeded.emit()
         except Exception as e:
@@ -193,8 +170,8 @@ class SBar(Gen_SBar, QWidget):
         self.machine.plot()
         set_plot_gui_icon()
 
-    @staticmethod
-    def check(lamination):
+    @classmethod
+    def check(cls, lamination):
         """Check that the current machine have all the needed field set
 
         Parameters
@@ -209,22 +186,15 @@ class SBar(Gen_SBar, QWidget):
         """
 
         try:
-            # Check that everything is set
-            if lamination.Hscr is None:
-                return "You must set Hscr !"
-            elif lamination.Lscr is None:
-                return "You must set Lscr !"
-            elif lamination.winding.Lewout is None:
-                return "You must set Lewout !"
-            elif lamination.ring_mat.name is None:
+            missing = missing_fields(lamination, cls.fields)
+            missing += missing_fields(lamination.winding, ["Lewout"])
+            if missing:
+                return missing_message(missing)
+            if lamination.ring_mat is None or lamination.ring_mat.name is None:
                 return "You must set the ring material !"
-            elif lamination.winding.conductor.cond_mat is None:
-                return "You must set the bar material !"
-
-            if type(lamination.winding.conductor) is INIT_INDEX[0]:
-                if lamination.winding.conductor.Hbar is None:
-                    return "You must set Hbar !"
-                elif lamination.winding.conductor.Wbar is None:
-                    return "You must set Wbar !"
+            conductor = lamination.winding.conductor
+            if type(conductor) not in INIT_INDEX:
+                return "You must set the bar !"
+            return WIDGET_LIST[INIT_INDEX.index(type(conductor))].check_cond(conductor)
         except Exception as e:
             return str(e)

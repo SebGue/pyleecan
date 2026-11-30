@@ -1,0 +1,74 @@
+"""Base of the pages to set a bar, on a draft."""
+
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.cond_page import empty_cond
+from pyleecan.gui.tools.draft import missing_fields, missing_message
+from pyleecan.gui.tools.draft_page import DraftPage
+
+
+class BarPage(DraftPage):
+    """Page to set the bar of a squirrel cage"""
+
+    # Information for SBar combobox
+    cond_type = None
+    cond_name = None
+    direct_fields = ("cond_mat",)
+
+    def __init__(self, machine=None, material_dict=None):
+        """Initialize the page according to the machine
+
+        Parameters
+        ----------
+        self : BarPage
+            A BarPage widget
+        machine : Machine
+            current machine to edit
+        material_dict: dict
+            Materials dictionary (library + machine)
+        """
+        self.machine = machine
+        self.material_dict = material_dict
+        winding = machine.rotor.winding
+        if not isinstance(winding.conductor, self.cond_type):
+            winding.conductor = empty_cond(type(self))
+        winding.conductor.ins_mat = None  # No insulation for Bar
+        self.start(winding.conductor)
+
+    @property
+    def lam(self):
+        """Rotor with the bar being edited (the output is computed on it)"""
+        rotor = self.machine.rotor
+        winding = rotor.winding.model_copy(update={"conductor": self.draft.obj})
+        return rotor.model_copy(update={"winding": winding})
+
+    def init_page(self):
+        self.mat_widgets = (self.w_mat,)
+        self.w_mat.def_mat = "Copper1"
+        self.w_mat.is_hide_button = True
+        self.w_mat.setText("Bar material")
+        self.w_mat.update(
+            self.get_object(), "cond_mat", self.material_dict, machine=self.machine
+        )
+        self.w_mat.saveNeeded.connect(self.draft_changed)
+
+    def get_out_widget(self):
+        return self.w_out
+
+    def comp_output(self):
+        self.w_out.comp_output()
+
+    def check_draft(self):
+        return self.check_cond(self.draft.obj)
+
+    def get_object(self):
+        return self.machine.rotor.winding.conductor
+
+    def set_object(self, obj):
+        self.machine.rotor.winding.conductor = obj
+
+    @classmethod
+    def check_cond(cls, cond):
+        """Message of what is wrong in a bar (None if it is valid)"""
+        missing = missing_message(missing_fields(cond, cls.fields))
+        if missing is None and cond.cond_mat is None:
+            return "You must set the bar material !"
+        return missing

@@ -167,6 +167,7 @@ class TestSWindCond(object):
         QTest.keyClicks(self.widget2.w_cond.lf_Wwire, str(value))
         self.widget2.w_cond.lf_Wwire.editingFinished.emit()  # To trigger the slot
 
+        self.widget2.apply_draft()  # Not valid: larger than the overall diameter
         assert self.test_obj.rotor.winding.conductor.Wwire == value
 
     def test_set_Lewout(self):
@@ -191,7 +192,7 @@ class TestSWindCond(object):
         """Check that the Widget allow to update Wins_cond"""
         # Clear the field before writing the new value
         self.widget2.w_cond.lf_Wins_cond.clear()
-        value = uniform(5, 100)
+        value = uniform(0.1, 100)
         QTest.keyClicks(self.widget2.w_cond.lf_Wins_cond, str(value))
         # To trigger the slot
         self.widget2.w_cond.lf_Wins_cond.editingFinished.emit()
@@ -217,7 +218,7 @@ class TestSWindCond(object):
             Nwppc=4, Wwire=None, Wins_wire=21e-3, Wins_cond=31e-3
         )
 
-        assert self.widget2.check(rotor) == "Strand diameter must be set"
+        assert self.widget2.check(rotor) == "You must set Strand diameter !"
 
     def test_init_PCondType12(self):
         """Check that the init is setting a conductor if None"""
@@ -237,29 +238,24 @@ class TestSWindCond(object):
         lam = LamSlotWind(is_stator=False)
         lam.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         lam.winding = Winding(Npcp=20, Ntcoil=21, Lewout=0.15)
-        lam.winding.conductor = None
-        widget = PCondType12(lamination=lam, material_dict=self.material_dict)
-        widget.cond.Wwire = 0.5
-        widget.cond.Wins_wire = 0.01
-        widget.cond.Wins_cond = 0.1
-        assert (
-            widget.check(lam) == "Overall diameter must be larger than strand diameter"
-        )
-
-        widget.cond.Wins_cond = 0.6
-        widget.lam.winding.Lewout = None
-        assert widget.check(lam) == "End winding length must be set"
-        widget.cond.Nwppc = 2
-        widget.cond.Wins_cond = None
-        assert widget.check(lam) == "Overall diameter must be set"
-        widget.cond.Wins_wire = (
-            None  # Not mandatory parameter + change how check is handled
-        )
-        assert widget.check(lam) == "End winding length must be set"
-        widget.cond.Wwire = None
-        assert widget.check(lam) == "Strand diameter must be set"
-        widget.cond.Nwppc = None
-        assert widget.check(lam) == "Strands per hand must be set"
+        cond = CondType12(Nwppc=1, Wwire=0.5, Wins_wire=0.01, Wins_cond=0.1)
+        lam.winding.conductor = cond
+        check = PCondType12.check
+        assert check(lam) == "Overall diameter must be larger than strand diameter"
+        cond.Wins_cond = 0.6
+        assert check(lam) is None
+        lam.winding.Lewout = None
+        assert check(lam) == "You must set End winding length !"
+        cond.Nwppc = 2
+        cond.Wins_cond = None
+        assert check(lam) == "You must set Overall diameter, End winding length !"
+        cond.Wins_wire = None  # No insulation
+        assert check(lam) == "You must set End winding length !"
+        lam.winding.Lewout = 0.1
+        cond.Wwire = None
+        assert check(lam) == "You must set Strand diameter !"
+        cond.Nwppc = None
+        assert check(lam) == "You must set Strands per hand, Conductor diameter !"
 
     def test_insulation_group(self):
         # CondType11
@@ -269,7 +265,7 @@ class TestSWindCond(object):
         assert not self.widget.w_cond.lf_Wins_wire.isEnabled()
         assert not self.widget.w_cond.unit_Wins_wire.isEnabled()
         assert not self.widget.w_cond.w_mat_1.isEnabled()
-        assert self.test_obj.stator.winding.conductor.Wins_wire is None
+        assert self.test_obj.stator.winding.conductor.Wins_wire == 0
         # Activate insulation
         self.widget.w_cond.g_ins.setChecked(True)
         assert self.widget.w_cond.in_Wins_wire.isEnabled()

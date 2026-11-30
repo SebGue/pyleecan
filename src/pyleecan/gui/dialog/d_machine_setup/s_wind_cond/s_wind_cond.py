@@ -1,8 +1,7 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
-from pyleecan.machine.cond_type11 import CondType11
-from pyleecan.machine.cond_type12 import CondType12
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.cond_page import empty_cond
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11 import PCondType11
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.p_cond_type12 import PCondType12
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.ui_s_wind_cond import Ui_SWindCond
@@ -63,8 +62,7 @@ class SWindCond(Ui_SWindCond, QWidget):
             or type(self.obj.winding.conductor) not in type_list
         ):
             # CondType11 is the default
-            self.obj.winding.conductor = CondType11()
-            self.obj.winding.conductor._set_None()
+            self.obj.winding.conductor = empty_cond(PCondType11)
 
         # Initialize the needed conductor widget
         index = type_list.index(type(self.obj.winding.conductor))
@@ -73,6 +71,14 @@ class SWindCond(Ui_SWindCond, QWidget):
 
         # Connect the widget
         self.c_cond_type.currentIndexChanged.connect(self.s_set_cond_type)
+
+    def problem(self):
+        """Message of what is wrong in the conductor being edited (None if it is valid)"""
+        return self.w_cond.problem()
+
+    def apply_draft(self):
+        """Put the conductor being edited in the machine, even if it is not finished"""
+        self.w_cond.apply_draft()
 
     def emit_save(self):
         """Send a saveNeeded signal to the DMachineSetup"""
@@ -93,11 +99,7 @@ class SWindCond(Ui_SWindCond, QWidget):
         cond_mat = self.obj.winding.conductor.cond_mat
         ins_mat = self.obj.winding.conductor.ins_mat
 
-        self.obj.winding.conductor = type_list[index]()
-        self.obj.winding.conductor._set_None()
-
-        self.obj.winding.conductor.cond_mat = cond_mat
-        self.obj.winding.conductor.ins_mat = ins_mat
+        self.obj.winding.conductor = empty_cond(wid_list[index], cond_mat, ins_mat)
         # Update the GUI
         self.s_update(index)
 

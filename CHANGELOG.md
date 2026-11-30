@@ -40,8 +40,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   multi-simulations, input and output power, efficiency and torque in `OutLoss`.
 - **GUI pages with errors per field**: a page edits a draft, given to the machine when it is valid.
   The message of the class is shown on the field and above the outputs, the missing fields
-  after a first Next; an unfinished machine can be saved. Slots, magnets, notches, poles and
-  holes; the other pages are being converted.
+  after a first Next; an unfinished machine can be saved. Slots, magnets, notches, poles,
+  holes, conductors and bars; the other pages are being converted.
 - `Class.from_object(other)`: object of another class with the shared fields.
 - `PYLEECAN_USER_DIR`: folder of the user files.
 - Installation extras `gmsh`, `optimization`, `omp`, `all`.
@@ -232,6 +232,7 @@ GUI:
 - Magnets and holes: the page shown first did not ask to save.
 - Holes: two equal holes edited together; removing a hole shifted the others; magnet shared by the
   holes added.
+- Conductor 11 without insulation: fill factor and height could not be computed.
 - Hole 51: error when a magnet is added again, no magnet in a LSPM.
 - Hole 58: widths of the magnets set on the page, not on the hole.
 - Hole 62: outputs not updated with W0; hole 63: area of the magnet.

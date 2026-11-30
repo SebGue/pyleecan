@@ -10,14 +10,15 @@ from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.gui.tools.log_error import log_error
 from pyleecan.utils.init_fig import init_fig
 from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.dialog.d_machine_setup.s_winding.gen_s_winding import Gen_SWinding
+from pyleecan.gui.dialog.d_machine_setup.s_winding.ui_s_winding import Ui_SWinding
+from pyleecan.gui.tools.spin_info import set_help, set_spin_info
 
 IDX_SINGLE_LAYER = 0
 IDX_DOUBLE_LAYER_RAD = 1
 IDX_DOUBLE_LAYER_TAN = 2
 
 
-class SWinding(Gen_SWinding, QWidget):
+class SWinding(Ui_SWinding, QWidget):
     """Step to define the winding pattern & circuit"""
 
     # Signal to DMachineSetup to know that the save popup is needed
@@ -43,6 +44,16 @@ class SWinding(Gen_SWinding, QWidget):
         # Build the interface according to the .ui file
         QWidget.__init__(self)
         self.setupUi(self)
+        for widget, name in (
+            ("qs", "qs"),
+            ("Nslot", "Nslot_shift_wind"),
+            ("coil_pitch", "coil_pitch"),
+            ("Ntcoil", "Ntcoil"),
+            ("Npcp", "Npcp"),
+        ):
+            spin, label = getattr(self, "si_" + widget), getattr(self, "in_" + widget)
+            set_spin_info(spin, Winding, name, label)
+        set_help(Winding, "is_reverse_wind", self.is_reverse)
 
         # Set Help URL
         # self.b_help.url = "https://pyleecan.org/winding.convention.html"

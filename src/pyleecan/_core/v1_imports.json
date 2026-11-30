@@ -1797,13 +1797,13 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_bar"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SBar.Gen_SBar": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.gen_s_bar"
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SBar.PCondType21": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SBar.PCondType21.Gen_PCondType21": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.gen_p_cond_type21"
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.p_cond_type21"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SBar.PCondType21.PCondType21": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.p_cond_type21"
@@ -1815,7 +1815,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SBar.PCondType22.Gen_PCondType22": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.gen_p_cond_type22"
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.p_cond_type22"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SBar.PCondType22.PCondType22": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.p_cond_type22"
@@ -2526,7 +2526,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType11.Gen_PCondType11": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.gen_p_cond_type11"
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType11.PCondType11": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11"
@@ -2538,7 +2538,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType12.Gen_PCondType12": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.gen_p_cond_type12"
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.p_cond_type12"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SWindCond.PCondType12.PCondType12": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.p_cond_type12"
@@ -2562,7 +2562,7 @@
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_winding"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SWinding.Gen_SWinding": {
-"*": "module pyleecan.gui.dialog.d_machine_setup.s_winding.gen_s_winding"
+"*": "module pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding"
 },
 "pyleecan.GUI.Dialog.DMachineSetup.SWinding.SWinding": {
 "*": "module pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding"

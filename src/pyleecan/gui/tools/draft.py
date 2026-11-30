@@ -37,6 +37,8 @@ class Draft:
         """Fields to fill, optional or not (the page updates them)"""
         self.errors = {}
         """Message of each field whose last value was refused"""
+        self.labels = {}
+        """Name of the fields for the user, when it is not the one of the class"""
         self.is_edited = False
         others = required_fields(type(obj)).difference(self.needed)
         for name in missing_fields(obj, others):
@@ -63,7 +65,7 @@ class Draft:
         """Empty a field whose text is not a value of the field"""
         self.is_edited = True
         set_empty(self.obj, name)
-        self.errors[name] = message
+        self.errors[name] = message.replace(name, self.labels.get(name, name))
 
     @property
     def missing(self):

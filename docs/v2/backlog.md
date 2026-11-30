@@ -2783,7 +2783,11 @@ do not block the other Phase 2 increments.
               hole 51 of a LSPM without magnets, output of the hole 62 not updated, unit of
               `HoleM63.W0`, NaN accepted (holes and slots), first hole of a new SyRM with
               magnets, no "save?" question for the hole shown first.
-        - [ ] Windings, conductors, ventilations, bores, dimensions, materials, DXF.
+        - [x] (2026-11-30) Conductors (`CondPage`), bars (`BarPage`, `SBar`); winding: limits and
+              help of the spinboxes from the class (`gui/tools/spin_info.py`), its values are
+              always valid. `Conductor.ins_mat` is optional (bars). `test_cond_pages.py`.
+              Bug found: conductor 11 without insulation (thickness None, not computable).
+        - [ ] Ventilations, bores, dimensions, materials, DXF.
         - [ ] `PWSlotUD`, `PHoleMUD` (from a file, no field) still edit the object itself.
         - [ ] The GUI without `allow_incomplete`, which is still called by `DMachineSetup`.
       - [ ] Step 8: what loading an incomplete file gives (today None kept, no message).

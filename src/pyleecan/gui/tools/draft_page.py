@@ -31,6 +31,7 @@ class DraftPage(QWidget):
     unit_combos = {}
     """Units of the fields having a combobox to choose it (widget c_X_unit); the field
     X_is_rad is set as well, if the class has it"""
+    image_widget = "img_slot"
     direct_fields = ()
     """Fields set in the object of the machine, which the draft follows: the materials
     (the library dialog replaces them in the machine)"""
@@ -107,6 +108,10 @@ class DraftPage(QWidget):
         """Fields to fill, which can depend on the value of others"""
         return cls.all_fields()
 
+    def page_needed(self):
+        """Fields to fill, according to the widgets too"""
+        return self.needed_fields(self.draft.obj)
+
     def get_image(self):
         """Name of the schematics to show"""
         return self.image
@@ -181,13 +186,13 @@ class DraftPage(QWidget):
     def update_page(self):
         """Show the state of the draft (fields, schematics, output)"""
         self.sync_direct()
-        self.draft.needed = self.needed_fields(self.draft.obj)
+        self.draft.needed = self.page_needed()
         for field in self.float_fields.values():
             field.is_missing_shown = self.is_missing_shown
             field.show_state()
         image = self.get_image()
         if image is not None:
-            self.img_slot.setPixmap(QPixmap(pixmap_dict[image]))
+            getattr(self, self.image_widget).setPixmap(QPixmap(pixmap_dict[image]))
         self.comp_output()
         problem = self.find_problem()
         if not self.is_missing_shown and any(draft.missing for draft in self.drafts):
@@ -206,7 +211,11 @@ class DraftPage(QWidget):
         self.sync_direct()
         problem = self.error_message()
         if problem is None:
-            names = [name for draft in self.drafts for name in draft.missing]
+            names = [
+                draft.labels.get(name, name)
+                for draft in self.drafts
+                for name in draft.missing
+            ]
             problem = missing_message(names)
         return problem or self.check_draft()
 

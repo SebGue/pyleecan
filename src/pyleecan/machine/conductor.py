@@ -32,7 +32,7 @@ class Conductor(PyleecanModel):
 
     cond_mat: Material = Field(default_factory=lambda: Material())
     """Material of the conductor"""
-    ins_mat: Material = Field(default_factory=lambda: Material())
+    ins_mat: Material | None = Field(default_factory=lambda: Material())
     """Material of the insulation"""
 
     if TYPE_CHECKING:
