@@ -55,6 +55,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         self.is_save_needed = False
         self.material_dict = material_dict
         self.last_index = 0  # Index of the last step available
+        self.step_index = 0  # Index of the current step
 
         # Saving arguments
         self.machine = machine
@@ -142,6 +143,9 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
             return False
         # Avoid bug due to user closing the popup witout selecting a file
         if save_file_path != "":
+            # An unfinished machine can be saved, with its empty fields
+            if self.get_draft_step() is not None:
+                self.w_step.apply_draft()
             # Set the machine name to match the file name
             self.machine.name = str(basename(str(save_file_path)))[:-5]
             # Save the machine file
@@ -353,6 +357,23 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         index : int
             Current index of nav_step
         """
+        # The draft of the current step goes in the machine (not the one of a machine
+        # replaced by s_load)
+        step = self.get_draft_step()
+        if step is not None:
+            problem = step.problem()
+            if problem is not None and index > self.step_index:
+                # The later steps need this one
+                self.nav_step.blockSignals(True)
+                self.nav_step.setCurrentRow(self.step_index)
+                self.nav_step.blockSignals(False)
+                QMessageBox().critical(self, self.tr("Error"), problem)
+                return
+            step.apply_draft()
+            if problem is not None:
+                self.update_enable_nav()
+        self.step_index = index
+
         # Get the step list of the current machine
         mach_dict = mach_list[self.get_machine_index()]
         step_list = list()
@@ -389,6 +410,15 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         # Refresh the GUI
         self.main_layout.insertWidget(1, self.w_step)
 
+    def get_draft_step(self):
+        """Current step, if it edits a draft of the current machine (else None)"""
+        if (
+            hasattr(self.w_step, "apply_draft")
+            and getattr(self.w_step, "machine", None) is self.machine
+        ):
+            return self.w_step
+        return None
+
     def s_next(self):
         """Signal to set the next step as accessible (and selected)
 
@@ -400,7 +430,11 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         next_index = self.nav_step.currentRow() + 1
         mach_dict = mach_list[self.get_machine_index()]
 
-        if next_index - 1 < len(mach_dict["start_step"]):
+        draft_step = self.get_draft_step()
+        problem = draft_step.problem() if draft_step is not None else None
+        if problem is not None:
+            error = problem
+        elif next_index - 1 < len(mach_dict["start_step"]):
             error = self.w_step.check(self.machine)
         elif next_index - 1 < len(mach_dict["start_step"]) + len(
             mach_dict["stator_step"]

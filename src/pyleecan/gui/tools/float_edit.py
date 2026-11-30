@@ -1,5 +1,6 @@
 from re import compile, search
 
+from numpy import pi
 from PySide6 import QtGui
 from PySide6.QtGui import QDoubleValidator
 from PySide6.QtWidgets import QLineEdit
@@ -60,6 +61,8 @@ class FloatEdit(QLineEdit):
         else:
             if self.unit == "m":
                 self.setText(format(self.u.get_m(value), ".8g"))
+            elif self.unit == "deg":  # Value in rad
+                self.setText(format(value / pi * 180, ".8g"))
             else:
                 self.setText(format(value, ".8g"))
 
@@ -83,6 +86,8 @@ class FloatEdit(QLineEdit):
                 value = float(self.text())
             if self.unit == "m":
                 return self.u.set_m(value)
+            elif self.unit == "deg":
+                return value / 180 * pi
             else:
                 return value
         except Exception:

@@ -1,0 +1,100 @@
+"""Link between a FloatEdit and a field of a draft."""
+
+from pyleecan.gui import gui_option
+
+ERROR_STYLE = "QLineEdit { border: 2px solid #d03030; }"
+MISSING_STYLE = "QLineEdit { border: 2px solid #e0a030; }"
+
+
+class FloatField:
+    """FloatEdit editing a field of a draft.
+
+    Unit, help text and limits come from the class. The errors are shown on the widget.
+    """
+
+    def __init__(self, draft, name, edit, label=None, unit_label=None, unit=None):
+        """Fill the widgets with the field
+
+        Parameters
+        ----------
+        draft : Draft
+            Draft to edit
+        name : str
+            Name of the field
+        edit : FloatEdit
+            Widget to edit it
+        label : QLabel
+            Label of the name
+        unit_label : QLabel
+            Label of the unit
+        unit : str
+            Unit of the widget ("m", "rad", "deg"), when the class has several ones
+            (default: the one of the class)
+        """
+        self.draft = draft
+        self.name = name
+        self.edit = edit
+        info = type(draft.obj).model_fields[name]
+        self.edit.unit = unit or (info.json_schema_extra or {}).get("unit", "")
+        if unit_label is not None and self.edit.unit == "m":
+            unit_label.setText(f"[{gui_option.unit.get_m_name()}]")
+        limits = self._limits(info)
+        # tr of the page, whose translation files have the help texts
+        text = edit.parentWidget().tr((info.description or "").strip())
+        self.help = "\n".join(line for line in (text, limits) if line)
+        for widget in (edit, label):
+            if widget is not None:
+                widget.setWhatsThis(self.help)
+                widget.setToolTip(self.help)
+        self.show_value()
+
+    def _limits(self, info):
+        """Text of the limits, in the unit of the widget"""
+        texts = []
+        for item in info.metadata:
+            for key, sign in (("ge", ">="), ("gt", ">"), ("le", "<="), ("lt", "<")):
+                value = getattr(item, key, None)
+                if value is not None:
+                    if self.edit.unit == "m":
+                        value = gui_option.unit.get_m(value)
+                    texts.append(f"{self.name} {sign} {value:g}")
+        return ", ".join(texts)
+
+    def show_value(self):
+        """Put the value of the draft in the widget"""
+        self.edit.setValue(getattr(self.draft.obj, self.name))
+        self._shown = self.edit.text()
+        self.show_state()
+
+    def read(self, force=False):
+        """Put the value of the widget in the draft, if the user changed it (a value not
+        edited is not rounded to the digits of the widget)
+
+        Returns
+        -------
+        bool
+            True if the draft changed
+        """
+        if self.edit.text() == self._shown and not force:
+            return False
+        value = self.edit.value()  # Corrects the text too ("," for ".")
+        self._shown = self.edit.text()
+        if value is None and self._shown != "":
+            message = f'{self.name}: "{self._shown}" is not a number'
+            self.draft.set_error(self.name, message)
+        else:
+            self.draft.set(self.name, value)
+        self.show_state()
+        return True
+
+    def show_state(self):
+        """Show on the widget that the field is missing or wrong"""
+        error = self.draft.errors.get(self.name)
+        if error:
+            style = ERROR_STYLE
+        elif self.name in self.draft.missing:
+            style = MISSING_STYLE
+        else:
+            style = ""
+        self.edit.setStyleSheet(style)
+        self.edit.setToolTip(f"{error}\n{self.help}" if error else self.help)

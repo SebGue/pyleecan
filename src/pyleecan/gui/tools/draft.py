@@ -1,0 +1,83 @@
+"""Draft of an object edited by a page: the only object of the GUI with empty fields."""
+
+from pyleecan._core.errors import CheckError, CheckMaxError, CheckMinError
+from pyleecan._core.incomplete import required_fields, set_empty
+
+
+def missing_fields(obj, names):
+    """Names of the empty fields of an object, among the required ones."""
+    required = required_fields(type(obj))
+    return [name for name in names if name in required and getattr(obj, name) is None]
+
+
+def missing_message(names):
+    """Message for empty fields (None if there is none)."""
+    return f"You must set {', '.join(names)} !" if names else None
+
+
+class Draft:
+    """Copy of an object, whose fields can be empty until the user fills them.
+
+    The copy is shallow: the objects in its fields (materials) are the ones of the
+    original.
+    """
+
+    def __init__(self, obj, fields):
+        """Copy the object
+
+        Parameters
+        ----------
+        obj : PyleecanModel
+            Object to edit, which can be incomplete (unfinished machine)
+        fields : iterable of str
+            Fields the user fills; the other ones take their default value if they are
+            empty
+        """
+        self.obj = obj.model_copy()
+        self.fields = tuple(fields)
+        self.errors = {}
+        """Message of each field whose last value was refused"""
+        self.is_edited = False
+        others = [name for name in type(obj).model_fields if name not in self.fields]
+        for name in missing_fields(obj, others):
+            default = type(obj).model_fields[name].get_default(call_default_factory=True)
+            setattr(self.obj, name, default)
+
+    def set(self, name, value):
+        """Set a field: None empties it, a value refused by the class too (``errors``)"""
+        self.is_edited = True
+        self.errors.pop(name, None)
+        if value is None and name in required_fields(type(self.obj)):
+            set_empty(self.obj, name)
+            return
+        try:
+            setattr(self.obj, name, value)
+        except CheckError as error:
+            message = str(error)
+            if isinstance(error, (CheckMinError, CheckMaxError)):
+                # "W0 must be >= 0, -0.001 given": the user typed -1, in mm
+                message = message.rpartition(", ")[0]
+            self.set_error(name, message)
+
+    def set_error(self, name, message):
+        """Empty a field whose text is not a value of the field"""
+        self.is_edited = True
+        set_empty(self.obj, name)
+        self.errors[name] = message
+
+    @property
+    def missing(self):
+        """Fields to fill, without the ones having an error"""
+        names = missing_fields(self.obj, self.fields)
+        return [name for name in names if name not in self.errors]
+
+    @property
+    def problem(self):
+        """Message of the errors, else of the missing fields (None: every field is set)"""
+        if self.errors:
+            return "\n".join(self.errors.values())
+        return missing_message(self.missing)
+
+    def result(self):
+        """Object to put in the machine"""
+        return self.obj.model_copy()

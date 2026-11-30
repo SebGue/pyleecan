@@ -2748,6 +2748,19 @@ do not block the other Phase 2 increments.
       - `ty`: 2476 diagnostics before, about 2880 after, outside the GUI (an optional field
         read without check); they go with Step 6.
       - [ ] Step 6: GUI on a working copy, `allow_incomplete` and `_set_None` removed.
+        - [x] (2026-11-30) Layer: `gui/tools/draft.py` (copy of the object, empty fields and
+              refused values, no Qt, no global switch), `gui/tools/float_field.py` (widget
+              and field: unit, help, limits of the class; red or orange border),
+              `sw_slot/slot_page.py` (base of the slot pages).
+        - [x] (2026-11-30) Trial page `PWSlot10` (about 300 lines less, with its `gen_*`). Changes
+              for the user: a value under the minimum is refused with the message of the
+              class (it was replaced by the minimum); a value not edited is not rounded to the
+              digits of the widget; H1 >= 90 degrees refused in radians only (in m too
+              before); choosing a wedge material asks to save; a page which is not valid
+              can't be left forward by the list of steps either; a new slot keeps
+              the defaults of the fields not shown (`is_bore` was None).
+        - [ ] Decision of the maintainer after the trial, then the other pages.
+        - [ ] The GUI without `allow_incomplete`, which is still called by `DMachineSetup`.
       - [ ] Step 8: what loading an incomplete file gives (today None kept, no message).
       - [ ] migration tool: `field=-1` in a constructor removed (same default), `field=None`
             in a required field reported.

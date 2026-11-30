@@ -128,14 +128,15 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 
 - [ ] Type hints left by Steps 14 and 15: `ty` at 287 diagnostics on
       `Methods_new` and 126 on `Functions_new` (2026-11-28, vendored code
-      included); review lists in the backlog; checker made stricter step by
-      step.
+      included); review lists in the backlog; package by package (`_core`,
+      `geometry`, `slot`, `machine`, the rest), each one checked by the CI at zero.
 - [ ] Type hints of the GUI: widgets, dialogs and their slots, checked with
       `ty`; the generated Qt Designer modules (`Ui_*`) excluded or typed by
       their generator.
-- [ ] GUI input validation on the target model (Step 17): edit a working copy,
-      validate it with the model, report the errors per field; no type or limit
-      check left in the widgets (design: open decision).
+- [ ] GUI input validation on the target model (Step 17): decided (2026-11-30): a page
+      edits a draft, given to the machine when it is valid; errors per field; an
+      unfinished machine can be saved. [x] Field layer, trial page `SlotW10` (backlog).
+      [ ] Other pages, after the trial: decision of the maintainer.
 - [ ] The machines built with the GUI give the same dump as with the legacy
       GUI: checked for one edited machine (Step 18), to extend before the legacy
       GUI is deleted.

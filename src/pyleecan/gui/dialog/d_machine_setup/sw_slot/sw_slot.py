@@ -13,6 +13,7 @@ from pyleecan.slot.slot_ud2 import SlotUD2
 from pyleecan.slot.slot_w11 import SlotW11
 from pyleecan.slot.slot_w11_2 import SlotW11_2
 from pyleecan._core.class_lookup import import_class
+from pyleecan._core.incomplete import set_empty
 from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.gen_sw_slot import Gen_SWSlot
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.pw_slot10 import PWSlot10
@@ -33,6 +34,7 @@ from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot28.pw_slot28 import PWSl
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29.pw_slot29 import PWSlot29
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot30.pw_slot30 import PWSlot30
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.pw_slot_ud import PWSlotUD
+from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage
 from pyleecan.loggers import GUI_LOG_NAME
 
 # List to convert index of combobox to slot type
@@ -141,6 +143,17 @@ class SWSlot(Gen_SWSlot, QWidget):
         self.si_Zs.valueChanged.connect(self.set_Zs)
         self.b_plot.clicked.connect(self.s_plot)
 
+    def problem(self):
+        """Message of what is wrong in the slot being edited (None if it is valid)"""
+        if isinstance(self.w_slot, SlotPage):
+            return self.w_slot.problem()
+        return None
+
+    def apply_draft(self):
+        """Put the slot being edited in the lamination, even if it is not finished"""
+        if isinstance(self.w_slot, SlotPage):
+            self.w_slot.apply_draft()
+
     def emit_save(self):
         """Send a saveNeeded signal to the DMachineSetup"""
         self.saveNeeded.emit()
@@ -157,6 +170,7 @@ class SWSlot(Gen_SWSlot, QWidget):
         """
 
         # Save the slot
+        self.apply_draft()
         self.previous_slot[type(self.obj.slot)] = self.obj.slot
 
         # Call the corresponding constructor
@@ -165,8 +179,13 @@ class SWSlot(Gen_SWSlot, QWidget):
         if self.previous_slot[INIT_INDEX[index]] is None:
             # No previous slot of this type
             self.obj.slot = INIT_INDEX[index]()
-            self.obj.slot._set_None()  # No default value
-            self.obj.slot.Zs = Zs
+            if issubclass(WIDGET_LIST[index], SlotPage):
+                for name in WIDGET_LIST[index].all_fields():  # No default value
+                    set_empty(self.obj.slot, name)
+            else:
+                self.obj.slot._set_None()  # No default value
+            if Zs is not None:
+                self.obj.slot.Zs = Zs
             self.obj.slot.wedge_mat = wedge_mat
         else:  # Load the previous slot of this type
             self.obj.slot = self.previous_slot[INIT_INDEX[index]]
@@ -199,7 +218,11 @@ class SWSlot(Gen_SWSlot, QWidget):
             self.obj.winding.qs = value
 
         self.set_slot_pitch(value)
-        self.w_slot.w_out.comp_output()
+        if isinstance(self.w_slot, SlotPage):
+            self.w_slot.draft.set("Zs", value)
+            self.w_slot.draft_changed()
+        else:
+            self.w_slot.w_out.comp_output()
         if isinstance(self.w_slot, PWSlotUD):
             self.w_slot.update_graph()
 
@@ -284,7 +307,7 @@ class SWSlot(Gen_SWSlot, QWidget):
             A SWSlot object
         """
         # We have to make sure the slot is right before trying to plot it
-        error = self.check(self.obj)
+        error = self.problem() or self.check(self.obj)
         if self.obj.is_stator:
             name = "Stator"
         else:

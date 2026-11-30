@@ -7093,7 +7093,7 @@
   "pyleecan.GUI.Dialog.DMachineSetup.SWPole.Ui_SWPole": "pyleecan.gui.dialog.d_machine_setup.sw_pole.ui_sw_pole",
   "pyleecan.GUI.Dialog.DMachineSetup.SWPole": "pyleecan.gui.dialog.d_machine_setup.sw_pole",
   "pyleecan.GUI.Dialog.DMachineSetup.SWSlot.Gen_SWSlot": "pyleecan.gui.dialog.d_machine_setup.sw_slot.gen_sw_slot",
-  "pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot10.Gen_PWSlot10": "pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.gen_pw_slot10",
+  "pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot10.Gen_PWSlot10": "pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.pw_slot10",
   "pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot10.PWSlot10": "pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.pw_slot10",
   "pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot10.Ui_PWSlot10": "pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.ui_pw_slot10",
   "pyleecan.GUI.Dialog.DMachineSetup.SWSlot.PWSlot10": "pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10",
