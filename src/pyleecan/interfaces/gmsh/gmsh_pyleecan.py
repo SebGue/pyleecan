@@ -6,18 +6,14 @@ from __future__ import annotations
 
 import cmath
 import os
-import sys
 from math import ceil, sqrt
 from typing import TYPE_CHECKING
 
 import numpy as np
 
-import gmsh
 from pyleecan._core.errors import GMSHInputError as InputError
-from pyleecan._core.logger_context import get_logger
 from pyleecan.geometry.arc import Arc
 from pyleecan.geometry.arc1 import Arc1
-from pyleecan.geometry.arc2 import Arc2
 from pyleecan.geometry.circle import Circle
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
@@ -59,6 +55,7 @@ from pyleecan.utils.labels import (
     decode_label,
     short_label,
 )
+from pyleecan.utils.optional_module import OptionalModule
 
 if TYPE_CHECKING:
     from typing import Any
@@ -69,6 +66,8 @@ if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
     from pyleecan.output.output import Output
 
+
+gmsh = OptionalModule("gmsh", "gmsh")
 
 tol = 1e-6
 

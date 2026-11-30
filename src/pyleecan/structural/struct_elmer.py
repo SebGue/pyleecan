@@ -4,7 +4,6 @@ import os
 import subprocess
 from typing import TYPE_CHECKING, Any
 
-import gmsh
 import numpy as np
 from pydantic import Field
 
@@ -46,6 +45,9 @@ from pyleecan.utils.labels import (
     YSR_LAB,
     decode_label,
 )
+from pyleecan.utils.optional_module import OptionalModule
+
+gmsh = OptionalModule("gmsh", "gmsh")
 
 if TYPE_CHECKING:
     from pyleecan.material.material import Material

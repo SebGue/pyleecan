@@ -2,8 +2,10 @@ from math import floor
 
 import numpy as np
 from scipy.fft import idct
-from sklearn.linear_model import orthogonal_mp
 
+from pyleecan.utils.optional_module import OptionalModule
+
+linear_model = OptionalModule("sklearn.linear_model", "omp")
 from pyleecan.scidatatool.data_1d import Data1D
 
 
@@ -155,7 +157,7 @@ def omp(
     # This implementation can only be used on real-valued signals, it uses a Cholesky factorization
 
     if return_path:
-        sparse_decomposition, n_iters = orthogonal_mp(
+        sparse_decomposition, n_iters = linear_model.orthogonal_mp(
             X=dictionary_decomp,
             y=Y,
             n_nonzero_coefs=n_coefs,
@@ -163,7 +165,7 @@ def omp(
             return_path=return_path,
         )
     else:
-        sparse_decomposition = orthogonal_mp(
+        sparse_decomposition = linear_model.orthogonal_mp(
             X=dictionary_decomp, y=Y, n_nonzero_coefs=n_coefs, precompute=precompute
         )
 

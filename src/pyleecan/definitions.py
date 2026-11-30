@@ -11,7 +11,7 @@ MAIN_DIR = dirname(realpath(__file__)).replace("\\", "/")
 ROOT_DIR = normpath(abspath(join(MAIN_DIR, "..", ".."))).replace("\\", "/")
 
 DATA_DIR = join(MAIN_DIR, "data").replace("\\", "/")
-RESULT_DIR = join(MAIN_DIR, "Results").replace("\\", "/")
+RESULT_DIR = join(USER_DIR, "results").replace("\\", "/")  # Default result folder
 
 GUI_DIR = join(MAIN_DIR, "gui").replace("\\", "/")
 RES_PATH = join(GUI_DIR, "resources").replace("\\", "/")  # Default Resouces folder name

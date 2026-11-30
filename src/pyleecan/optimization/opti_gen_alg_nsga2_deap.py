@@ -5,15 +5,13 @@ import traceback
 from collections.abc import Iterable
 from copy import deepcopy
 from datetime import datetime
+from importlib import import_module
 from io import StringIO
 from random import choice, sample
 from typing import TYPE_CHECKING, Any
 
 import matplotlib.pyplot as plt
 import numpy as np
-from deap import base, creator, tools
-from deap.base import Toolbox
-from deap.tools import cxOnePoint, mutPolynomialBounded, selNSGA2
 
 from pyleecan._core.errors import OptimizationAttributeError
 from pyleecan._core.logger_context import get_logger
@@ -28,6 +26,11 @@ from pyleecan.output.xoutput import XOutput
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 from pyleecan.simulation.var_simu import VarSimu
+from pyleecan.utils.optional_module import OptionalModule
+
+base = OptionalModule("deap.base", "optimization")
+creator = OptionalModule("deap.creator", "optimization")
+tools = OptionalModule("deap.tools", "optimization")
 
 if TYPE_CHECKING:
     from typing import Any
@@ -45,7 +48,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         Default: None
     """
 
-    toolbox: Toolbox | None = None
+    toolbox: Any = None
     """DEAP toolbox"""
 
     # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.check_optimization_input
@@ -279,10 +282,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         if random.random() < self.p_cross:
             if self.crossover == None:
-                if cxOnePoint == None:
-                    raise ImportError("deap module is needed.")
-                else:
-                    cxOnePoint(indiv1, indiv2)
+                tools.cxOnePoint(indiv1, indiv2)
             else:
                 self.crossover(indiv1, indiv2)
 
@@ -302,8 +302,9 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         self.toolbox = None
 
         # Delete creator classes
-        del creator.FitnessMin
-        del creator.Individual
+        module = import_module("deap.creator")
+        del module.FitnessMin
+        del module.Individual
 
     # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.mutate
     def mutate(self, indiv) -> bool:
@@ -336,12 +337,12 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                     ):  # Interval variable
                         # Using polynomial bounded mutation as in Deb and al., "A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II"
                         if isinstance(indiv[k], Iterable):
-                            indiv[k] = mutPolynomialBounded(
+                            indiv[k] = tools.mutPolynomialBounded(
                                 indiv[k], 20, *design_var.space, 1
                             )[0]
                         else:
                             # Function takes list in argument and returns list
-                            indiv[k] = mutPolynomialBounded(
+                            indiv[k] = tools.mutPolynomialBounded(
                                 [indiv[k]], 20, *design_var.space, 1
                             )[0][0]
                     else:  # Uniform mutation
@@ -660,7 +661,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                 xoutput.xoutput_dict["ngen"].result.append(0)
 
             if self.selector == None:
-                pop = selNSGA2(pop, self.size_pop)
+                pop = tools.selNSGA2(pop, self.size_pop)
             else:
                 parents = self.selector(pop, self.size_pop)
 
@@ -746,7 +747,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
                 # Sorting the population according to NSGA2
                 if self.selector == None:
-                    pop = selNSGA2(pop + children, self.size_pop)
+                    pop = tools.selNSGA2(pop + children, self.size_pop)
                 else:
                     pop = self.selector(pop, self.size_pop)
 

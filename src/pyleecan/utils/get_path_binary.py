@@ -1,5 +1,5 @@
 import os
-from distutils.spawn import find_executable
+from shutil import which
 
 
 def get_path_binary(binary_name, is_include_file: bool = True):
@@ -22,7 +22,7 @@ def get_path_binary(binary_name, is_include_file: bool = True):
 
     """
 
-    path_file = find_executable(binary_name)
+    path_file = which(binary_name)
 
     if not is_include_file and path_file:
         path_file, _ = os.path.split(path_file)

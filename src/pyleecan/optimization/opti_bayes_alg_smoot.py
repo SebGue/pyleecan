@@ -9,7 +9,6 @@ from pydantic import Field
 
 from pyleecan._core.errors import OptimizationAttributeError
 from pyleecan._core.logger_context import get_logger
-from pyleecan._vendor.smoot.smoot import MOO
 from pyleecan.optimization.opti_bayes_alg import OptiBayesAlg
 from pyleecan.optimization.opti_design_var_interval import (
     OptiDesignVarInterval,
@@ -375,6 +374,9 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             ]
 
             time = datetime.now()
+
+            # Lazy import: needs the extra "optimization" (pymoo, smt)
+            from pyleecan._vendor.smoot.smoot import MOO
 
             moo = MOO(
                 n_iter=self.nb_iter,

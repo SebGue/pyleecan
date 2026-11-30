@@ -10,6 +10,8 @@ PACKAGE_NAME = "pyleecan"
 
 
 def _user_dir():
+    if os.environ.get("PYLEECAN_USER_DIR"):
+        return Path(os.environ["PYLEECAN_USER_DIR"]).as_posix()
     home = Path.home()
     if platform.system() == "Windows":
         appdata = os.environ.get("APPDATA")
