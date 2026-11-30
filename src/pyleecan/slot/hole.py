@@ -1,19 +1,19 @@
-# -*- coding: utf-8 -*-
+    # -*- coding: utf-8 -*-
 
 
-def has_magnet(self):
-    """Return if the Hole has magnets
+    def has_magnet(self):
+        """Return if the Hole has magnets
 
-    Parameters
-    ----------
-    self : Hole
-        A Hole object
+        Parameters
+        ----------
+        self : Hole
+            A Hole object
 
-    Returns
-    -------
-    has_magnet : bool
-        False
+        Returns
+        -------
+        has_magnet : bool
+            False
 
-    """
+        """
 
-    return False
+        return False
