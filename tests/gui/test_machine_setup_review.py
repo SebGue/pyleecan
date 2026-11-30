@@ -42,7 +42,7 @@ def test_unknown_machine():
 
 
 def test_simulation_error(machine, tmp_path):
-    """The error of the simulation is kept (then out did not exist)"""
+    """The error of the simulation is shown (then out did not exist)"""
     config = {"MAIN": {"RESULT_DIR": str(tmp_path)}}
     widget = SSimu(
         machine=machine, material_dict={}, is_stator=False, test_config_dict=config
@@ -55,7 +55,7 @@ def test_simulation_error(machine, tmp_path):
     ):
         widget.run()
     assert not warning.called
-    assert not critical.called
+    assert critical.call_args.args[-1] == widget.test_err_msg  # Popup
     assert widget.test_err_msg == "Error while running simulation:\nIt failed"
     assert widget.last_out is None
 

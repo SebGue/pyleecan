@@ -290,7 +290,7 @@ class SSimu(Ui_SSimu, QWidget):
                 self,
                 self.test_err_msg,
                 get_logger(self.simu),
-                is_popup=False,
+                is_popup=True,
                 is_warning=False,
             )
             return  # No result

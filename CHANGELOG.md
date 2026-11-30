@@ -101,8 +101,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **No parent link**: the inputs of a method are its arguments, seen and checked by the tools.
 - **Type hints**: 75 % of the parameters without the GUI (1 % in v1); checked with `ty`
   by the CI, without any error in the whole package (but the vendored code and the modules
-  compiled from the
-  `.ui` files).
+  compiled from the `.ui` files).
 - **Names**: packages and modules in snake_case, absolute imports, checked by `ruff` and
   tests; editors can navigate, complete and rename.
 - **Normal imports**: the generated classes of v1 imported each method in a `try`, and classes by
@@ -214,7 +213,8 @@ Machine, slots and windings:
 - `Machine.plot_anim_rotor`: error with a lamination with holes.
 - `ImportMatrixXls(is_allsheets=True)`: read `file.xlsx` whatever the path, and failed.
 - GUI: "draw in GMSH" always failed; a machine of a type the GUI does not know was a `ValueError`
-  instead of the message; a simulation which fails raised a second error hiding the first one.
+  instead of the message; a simulation which fails raised a second error hiding the first one
+  (now shown in a popup).
 - GUI, DXF: the button to save the figure was an error; nothing to open without a file (error).
 - GUI, materials: the table of the losses was always seen as modified, as it was compared with its
   transposition.

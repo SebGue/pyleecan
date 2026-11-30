@@ -2969,7 +2969,8 @@ do not block the other Phase 2 increments.
         (`ValueError` when it opens, as in v1).
   - [x] (2026-11-30) GUI, last part (105): machine setup, notches, poles, lamination, preview,
         simulation, skew. `ty` checks all of `src/pyleecan` without error, but `_vendor` and the `ui_*`
-        modules. To see: a simulation which fails in the GUI is only logged (no popup, as in v1).
+        modules. A popup shows the error of a
+        simulation which fails (only logged in v1; agreed).
 - [x] (2026-11-30) Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.
