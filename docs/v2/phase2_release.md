@@ -31,6 +31,7 @@ Proposed order; Steps 6 to 8 can run in parallel with the others.
 | 7. Tests and configuration | in progress (skipped tests, warnings left) |
 | 8. Data, packaging, executables | done, except the executables |
 | 9. Documentation, migration tool, release | to do |
+| 10. Performance (before the release) | to do |
 
 ### Step 0: pydantic backend accepted — done
 
@@ -214,6 +215,37 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
       cleaned up.
 - [ ] Pull request to upstream from [roadmap.md](roadmap.md): merge commit, no
       squash.
+
+### Step 10: performance
+
+Asked by the maintainer (2026-11-30). Baseline measured the same day against `legacy` (table of
+the CHANGELOG; Windows 11, Python 3.14). Objectives proposed, to be agreed:
+
+| | v1 | v2 today | objective |
+|---|---:|---:|---:|
+| import of one slot class | 0.55 s | 0.87 s | 0.4 s |
+| import and load of a machine | 1.04 s | 1.22 s | 0.6 s |
+| import of the simulation classes | 2.3 s | 2.2 s | 1.0 s |
+| load 37 machine files | 38 ms | 57 ms | 38 ms |
+| `build_geometry` (Toyota Prius) | 6.0 ms | 9.3 ms | 6.0 ms |
+| `Segment()` | 1.4 us | 2.2 us | 1.5 us |
+| `==` of two machines | 30 us | 150 us | 30 us |
+| simulations without FEMM | | to measure | not slower than v1 |
+| start of the GUI, change of page | to measure | to measure | not slower than v1 |
+| FEMM simulations | FEMM 4.2 | FEMM 4.2 | set after a trial of FEMM 5.0 |
+
+- [ ] Benchmark script kept in the repository (`tools/benchmark`), run on v1 and v2.
+- [ ] Imports: libraries loaded when they are needed: `matplotlib.pyplot` (0.3 s),
+      `scipy.optimize` (0.28 s), `scipy.stats` / `io` / `interpolate` (0.15 s each), `vtk` (0.3 s),
+      `pyvista` (0.17 s), `openpyxl` (0.13 s, SWAT-EM report); pandas to check. Test: the modules which
+      must not be in `sys.modules` (same result on every computer, unlike a time).
+- [ ] Geometry and loading: objects built by the methods without checking them again
+      (`model_construct`), cheaper validators of `Segment`, `Arc`...; user input always checked.
+- [ ] `==`: comparison of the field values first (`__dict__`), item by item when needed.
+- [ ] FEMM 5.0: parallel runs (processes instead of threads), Linux without wine; mesh and
+      solution read in memory. See Challenges.
+- [ ] Post-processing (mesh solutions, forces, losses): profile of a full simulation.
+- [ ] Memory of a full simulation, and of a full test run.
 
 ## Decisions
 

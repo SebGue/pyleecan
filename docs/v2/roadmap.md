@@ -64,7 +64,7 @@ classes, with their own setters, type checks, serialization and parent links:
 | `_core/`, `interfaces/`, `utils/` | class machinery, external tools and shared functions separated |
 | Data inside the package, read-only | available after `pip install`; the files of the users are never overwritten |
 | Absolute imports | readable, stable when a file moves |
-| Legacy bugs fixed, not kept for parity | each one is listed under "Fixed" in the CHANGELOG |
+| Legacy bugs fixed, not kept for parity | each one is listed under "Bug fixes" in the CHANGELOG |
 | Octopus merge at the switch | keeps the git history although many files become one |
 
 ## Phase 1: comparison of the two backends (done)
