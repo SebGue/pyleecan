@@ -54,3 +54,51 @@
         tooth_angle = 2 * arcsin(self.W1 / (2 * self.get_Rbo()))
 
         return slot_pitch - tooth_angle
+    # -*- coding: utf-8 -*-
+
+
+    def comp_height(self):
+        """Compute the height of the Slot.
+        Caution, the bottom of the Slot is an Arc
+
+        Parameters
+        ----------
+        self : SlotW63
+            A SlotW63 object
+
+        Returns
+        -------
+        Htot: float
+            Height of the slot [m]
+
+        """
+
+        Rbo = self.get_Rbo()
+        point_dict = self._comp_point_coordinate()
+        Z5 = point_dict["Z5"]
+        Z4 = point_dict["Z4"]
+
+        return Rbo - abs((Z5 + Z4) / 2)
+    # -*- coding: utf-8 -*-
+
+
+    def comp_height_active(self):
+        """Compute the height of the winding area
+
+        Parameters
+        ----------
+        self : SlotW63
+            A SlotW63 object
+
+        Returns
+        -------
+        Hwind: float
+            Height of the winding area [m]
+
+        """
+
+        point_dict = self._comp_point_coordinate()
+        Zw1 = point_dict["Zw1"]
+        Zw2 = point_dict["Zw2"]
+
+        return abs(Zw1 - Zw2)
