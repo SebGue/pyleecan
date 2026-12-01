@@ -10,7 +10,7 @@ from pyleecan.interfaces.elmer.section import Section
 from pyleecan.import_data.import_data import ImportData
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
-from pyleecan.interfaces.elmer.find_binary import find_binary
+from pyleecan.interfaces.elmer.utils.find_binary import find_binary
 from pyleecan.interfaces.femm import femm_handler
 from pyleecan.material.mat_electrical import MatElectrical
 from pyleecan.structural.mode import Mode
@@ -85,7 +85,7 @@ def test_find_binary_elmer():
 
 def test_plot_winding_many_phases():
     """The colors of the configuration are repeated, and not changed"""
-    lam = load_machine("SCIM_001").stator
+    lam = load_machine("Railway_Traction").stator
     n_colors = len(lam.PHASE_COLORS)
     n_rad, n_tan = lam.winding.get_dim_wind(lam=lam)
     n_phases = n_colors + 2

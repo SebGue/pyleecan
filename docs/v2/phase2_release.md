@@ -171,8 +171,8 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 - [x] Skipped tests: 24 left, each one with its reason (FEMM, LUT, decisions; 2026-12-01, backlog).
 - [x] Isolation: folder of the user, results and configuration in `tests/Results`, no window,
       same random values in every run (2026-11-30).
-- [x] Warnings as errors (2026-12-01). [ ] `tmp_path` instead of `tests/results`, machines from shared fixtures;
-      memory of a full run.
+- [x] Warnings as errors, `tmp_path` instead of `tests/results` (2026-12-01). [ ] machines from shared
+      fixtures; memory of a full run.
 - [x] `pyproject.toml` as the single configuration file: pytest, coverage, ruff, `ty` and tox;
       `ruff check` passes (syntax, undefined names, module names, imports).
 - [x] **Python 3.11 to 3.14** (2026-11-29): code, dependencies and tox; same
@@ -323,13 +323,11 @@ src/pyleecan/
     interfaces/       femm, gmsh, pyvista, elmer, motorcad (the last two hold classes)
     gui/
     library/          machines and materials
-    plot/             colors, fonts and figures of the plots
-    utils/            functions shared by the packages
     _vendor/          smoot, swat_em
 ```
 
-- `pyleecan/utils` never imports a class package (checked by a test): it stays
-  free of import cycles.
+- No `pyleecan/utils` nor `pyleecan/plot` (2026-12-01): a shared function is in `_core` or in
+  the `utils` of the lowest package which uses it.
 - No `classes/` nor `functions/` package, and no alias of the old ones.
 
 | Today | Target | Note |
@@ -339,7 +337,7 @@ src/pyleecan/
 | `classes_common`, the class bases, `load` / `save`, `classes_common.retrocompatibility` | `src/pyleecan/_core/` | one class to load the pyleecan objects (retrocompatibility included) and one class to save them (decided 2026-11-21) |
 | `femm_pyleecan`, `gmsh_pyleecan`, `pv_plotter_pyleecan` | `src/pyleecan/interfaces/` | each used by several packages; isolates FEMM 5.0 |
 | functions of one package | `src/pyleecan/<sub-package>/utils/` | e.g. the Motor-CAD rules in `interfaces/motorcad/utils/` |
-| functions shared by the packages | `src/pyleecan/utils/` | split listed in the backlog |
+| functions shared by the packages | `utils/` of the lowest package using them, `_core/` | no `pyleecan/utils` (2026-12-01) |
 | CamelCase sub-packages and modules (`Functions/FEMM`, `GUI/Dialog/DMachineSetup/SWinding/SWinding.py`, `Methods_new/slot/SlotW10/`) | snake_case names (`gui/dialog/d_machine_setup/s_winding/s_winding.py`) | PEP 8, the rule of the class modules (`lam_slot_wind.py`); class names stay CamelCase; the Qt Designer `.ui` files and the generated `Ui_*` modules follow |
 | `Methods_new` | inlined in the class modules | history kept by the octopus merge (Challenges) |
 | `src/pyleecan/Generator` | `tools/migration/`: contributors' migration tool, out of the package | pyleecan is no longer generated: the classes become the source; details in the backlog |

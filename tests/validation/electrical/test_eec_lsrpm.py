@@ -13,7 +13,7 @@ from pyleecan.output.output import Output
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
-from pyleecan.plot.style import dict_2D
+from pyleecan.definitions import dict_2D
 
 
 @pytest.mark.slow

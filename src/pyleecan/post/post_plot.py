@@ -10,7 +10,7 @@ from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan.post.post_method import PostMethod
 from pyleecan.scidatatool.data_nd import DataND
-from pyleecan.plot.style import dict_2D, dict_3D
+from pyleecan.definitions import dict_2D, dict_3D
 
 if TYPE_CHECKING:
     from pyleecan.output.output import Output

@@ -16,7 +16,7 @@ from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.magnetics.mag_femm import MagFEMM
 
 from pyleecan._core.io.load import load
-from pyleecan.plot.style import dict_2D
+from pyleecan.definitions import dict_2D
 
 from pyleecan.definitions import DATA_DIR
 

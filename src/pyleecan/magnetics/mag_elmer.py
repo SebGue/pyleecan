@@ -25,7 +25,7 @@ from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.norm_ref import NormRef
 from pyleecan.scidatatool.vector_field import VectorField
 from pyleecan.machine.dxf_import import DXFImport
-from pyleecan.interfaces.elmer.find_binary import find_binary
+from pyleecan.interfaces.elmer.utils.find_binary import find_binary
 from pyleecan.machine.utils.labels import (
     AIRBOX_R_LAB,
     AIRBOX_SL_LAB,

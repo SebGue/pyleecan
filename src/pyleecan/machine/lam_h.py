@@ -9,8 +9,8 @@ from matplotlib.patches import Patch
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
 from pyleecan.slot.hole import Hole
-from pyleecan.plot.figure import init_fig
-from pyleecan.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import remove_legend
 
 if TYPE_CHECKING:
     from pyleecan.slot.hole_mag import HoleMag

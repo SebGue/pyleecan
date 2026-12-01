@@ -35,7 +35,7 @@ from pyleecan.machine.utils.schematics import (
     TEXT_BOX,
     plot_quote,
 )
-from pyleecan.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

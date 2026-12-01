@@ -31,7 +31,7 @@ from pyleecan.gui import gui_option
 from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.gui.dxf.ui_dxf_hole import Ui_DXF_Hole
 from pyleecan.machine.utils.labels import HOLEM_LAB, HOLEV_LAB
-from pyleecan.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig
 
 # Column index for table
 

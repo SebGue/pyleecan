@@ -11,7 +11,7 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
-from pyleecan.plot.style import dict_2D
+from pyleecan.definitions import dict_2D
 
 # Gather results in the same folder
 

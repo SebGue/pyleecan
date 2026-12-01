@@ -10,7 +10,7 @@ from pyleecan._core.errors import MagnetIndexError, ParentMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.material.material import Material
-from pyleecan.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BOUNDARY_PROP_LAB,
     HOLEM_LAB,

@@ -15,7 +15,7 @@ from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.geometry.surf_ring import SurfRing
 from pyleecan.material.material import Material
-from pyleecan.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

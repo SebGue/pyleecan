@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 from os.path import join
-from pyleecan.plot.style import dict_2D
+from pyleecan.definitions import dict_2D
 
 
 def plot_save(output):

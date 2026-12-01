@@ -6,7 +6,7 @@ from matplotlib.patches import Patch, Rectangle
 from pydantic import Field
 
 from pyleecan.machine.conductor import Conductor
-from pyleecan.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

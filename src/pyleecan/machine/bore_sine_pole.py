@@ -23,7 +23,7 @@ from pyleecan.machine.utils.schematics import (
     MAIN_LINE_WIDTH,
     SC_FONT_SIZE,
 )
-from pyleecan.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend
 
 if TYPE_CHECKING:
     from typing import Any

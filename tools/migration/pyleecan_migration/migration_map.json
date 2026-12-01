@@ -226,13 +226,13 @@
   },
   "SciDataTool.Functions.Plot.init_fig": {
    "init_fig": {
-    "to": "pyleecan.plot.figure:init_fig"
+    "to": "pyleecan.scidatatool.plot.figure:init_fig"
    },
    "init_subplot": {
     "removed": "not used, it did not work with matplotlib 3.7 or more"
    },
    "copy_fig": {
-    "to": "pyleecan.plot.figure:copy_fig"
+    "to": "pyleecan.scidatatool.plot.figure:copy_fig"
    }
   },
   "SciDataTool.Functions.Plot.plot_2D": {
@@ -2757,10 +2757,10 @@
   },
   "pyleecan.Functions.Plot": {
    "dict_2D": {
-    "to": "pyleecan.plot.style:dict_2D"
+    "to": "pyleecan.definitions:dict_2D"
    },
    "dict_3D": {
-    "to": "pyleecan.plot.style:dict_3D"
+    "to": "pyleecan.definitions:dict_3D"
    },
    "unit_dict": {
     "removed": "not used, see pyleecan.scidatatool.plot"
@@ -3095,13 +3095,13 @@
   },
   "pyleecan.Functions.SciDataTool.Plot.init_fig": {
    "init_fig": {
-    "to": "pyleecan.plot.figure:init_fig"
+    "to": "pyleecan.scidatatool.plot.figure:init_fig"
    },
    "init_subplot": {
     "removed": "not used, it did not work with matplotlib 3.7 or more"
    },
    "copy_fig": {
-    "to": "pyleecan.plot.figure:copy_fig"
+    "to": "pyleecan.scidatatool.plot.figure:copy_fig"
    }
   },
   "pyleecan.Functions.SciDataTool.Plot.plot_2D": {
@@ -3503,13 +3503,13 @@
   },
   "pyleecan.Functions.init_fig": {
    "init_fig": {
-    "to": "pyleecan.plot.figure:init_fig"
+    "to": "pyleecan.scidatatool.plot.figure:init_fig"
    },
    "init_subplot": {
     "removed": "not used, it did not work with matplotlib 3.7 or more"
    },
    "copy_fig": {
-    "to": "pyleecan.plot.figure:copy_fig"
+    "to": "pyleecan.scidatatool.plot.figure:copy_fig"
    }
   },
   "pyleecan.Functions.labels": {

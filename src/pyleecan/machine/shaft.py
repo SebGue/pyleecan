@@ -14,7 +14,7 @@ from pyleecan.geometry.circle import Circle
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.material.material import Material
-from pyleecan.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BOUNDARY_PROP_LAB,
     NO_LAM_LAB,

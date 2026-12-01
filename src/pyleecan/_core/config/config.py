@@ -1,7 +1,7 @@
 """Values of the configuration: default ones, replaced by those of the user.
 
-- The package is read only: library (``DATA_DIR``), colors (``plot``), style of the GUI
-  (``RES_PATH``).
+- The package is read only: library (``DATA_DIR``), colors (``COLOR_PATH``), style of the
+  GUI (``RES_PATH``).
 - The file of the user (``CONF_PATH``) holds the values which differ from the default ones. An
   import writes nothing: ``save_config_dict`` does.
 """
@@ -44,6 +44,9 @@ DEFAULT_CONFIG: dict[str, dict] = {
     },
 }
 """Default values"""
+
+COLOR_PATH = join(dirname(__file__), "pyleecan_color.json")
+"""Colors of the library"""
 
 V1_CONF_NAME = "main_config_dict.json"
 """Configuration file of v1: read when there is none of v2, never written"""
@@ -169,9 +172,7 @@ def get_config_dict() -> dict:
         config_dict["GUI"]["CSS_PATH"] = default["GUI"]["CSS_PATH"]
 
     # Colors of the library, then of the user
-    with open(
-        join(paths.MAIN_DIR, "plot", "pyleecan_color.json"), "r", encoding="utf-8"
-    ) as color_file:
+    with open(COLOR_PATH, "r", encoding="utf-8") as color_file:
         config_dict["PLOT"]["COLOR_DICT"] = load(color_file)
     color_path = _find_file(("Plot", "plot"), config_dict["PLOT"]["COLOR_DICT_NAME"])
     if color_path:

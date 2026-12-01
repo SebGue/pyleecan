@@ -7,7 +7,7 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
-from pyleecan.plot.style import dict_2D
+from pyleecan.definitions import dict_2D
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.input_current import InputCurrent

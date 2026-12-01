@@ -403,7 +403,7 @@ data,src/pyleecan/Data/Material/Magnet_N52.json,src/pyleecan/Data/Material/Magne
 data,src/pyleecan/Data/Material/Magnet_N54.json,src/pyleecan/Data/Material/Magnet_N54.json,src/pyleecan/library/material/Magnet_N54.json,rename
 data,src/pyleecan/Data/Material/N42UH.json,src/pyleecan/Data/Material/N42UH.json,src/pyleecan/library/material/N42UH.json,rename
 data,src/pyleecan/Data/Material/Steel1.json,src/pyleecan/Data/Material/Steel1.json,src/pyleecan/library/material/Steel1.json,rename
-data,src/pyleecan/Data/Plot/pyleecan_color.json,src/pyleecan/Data/Plot/pyleecan_color.json,src/pyleecan/plot/pyleecan_color.json,rename
+data,src/pyleecan/Data/Plot/pyleecan_color.json,src/pyleecan/Data/Plot/pyleecan_color.json,src/pyleecan/_core/config/pyleecan_color.json,rename
 docs,,docs/v2/backlog.md,docs/v2/backlog.md,keep
 docs,,docs/v2/names.md,docs/v2/names.md,keep
 docs,,docs/v2/phase1_benchmark.md,docs/v2/phase1_benchmark.md,keep
@@ -605,7 +605,7 @@ functions,src/pyleecan/Functions/Save/save_hdf5.py,src/pyleecan/Functions_pydant
 functions,src/pyleecan/Functions/Save/save_json.py,src/pyleecan/Functions_pydantic/Save/save_json.py,src/pyleecan/_core/io/save_json.py,rename
 functions,src/pyleecan/Functions/Save/save_pkl.py,src/pyleecan/Functions_pydantic/Save/save_pkl.py,src/pyleecan/_core/io/save_pkl.py,rename
 functions,src/pyleecan/Functions/SciDataTool/Plot/__init__.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/__init__.py,src/pyleecan/scidatatool/plot/__init__.py,rename
-functions,src/pyleecan/Functions/SciDataTool/Plot/init_fig.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/init_fig.py,src/pyleecan/plot/figure.py,rename
+functions,src/pyleecan/Functions/SciDataTool/Plot/init_fig.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/init_fig.py,src/pyleecan/scidatatool/plot/figure.py,rename
 functions,src/pyleecan/Functions/SciDataTool/Plot/plot_2D.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/plot_2d.py,src/pyleecan/scidatatool/plot/plot_2d.py,rename
 functions,src/pyleecan/Functions/SciDataTool/Plot/plot_3D.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/plot_3d.py,src/pyleecan/scidatatool/plot/plot_3d.py,rename
 functions,src/pyleecan/Functions/SciDataTool/Plot/plot_4D.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/plot_4d.py,src/pyleecan/scidatatool/plot/plot_4d.py,rename
@@ -636,7 +636,7 @@ functions,src/pyleecan/Functions/get_logger.py,,,delete
 functions,src/pyleecan/Functions/get_path_binary.py,src/pyleecan/Functions_pydantic/utils/get_path_binary.py,src/pyleecan/utils/get_path_binary.py,rename
 functions,src/pyleecan/Functions/getattr_recursive.py,,,delete
 functions,src/pyleecan/Functions/init_environment.py,src/pyleecan/Functions_pydantic/utils/init_environment.py,src/pyleecan/_core/config/config.py,rename
-functions,src/pyleecan/Functions/init_fig.py,src/pyleecan/Functions_pydantic/utils/init_fig.py,src/pyleecan/plot/figure.py,rename
+functions,src/pyleecan/Functions/init_fig.py,src/pyleecan/Functions_pydantic/utils/init_fig.py,src/pyleecan/scidatatool/plot/figure.py,rename
 functions,src/pyleecan/Functions/labels.py,src/pyleecan/Functions_pydantic/utils/labels.py,src/pyleecan/machine/utils/labels.py,rename
 functions,src/pyleecan/Functions/load.py,src/pyleecan/Functions_pydantic/load.py,src/pyleecan/_core/io/load.py,rename
 functions,src/pyleecan/Functions/load_switch.py,,,delete

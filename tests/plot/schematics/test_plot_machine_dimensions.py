@@ -7,7 +7,7 @@ from pyleecan.geometry.segment import Segment
 from os.path import join
 from numpy import exp, pi
 import matplotlib.pyplot as plt
-from pyleecan.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.schematics import ARROW_WIDTH, SC_FONT_SIZE
 
 ARROW_COLOR = "r"

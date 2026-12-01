@@ -3,7 +3,7 @@ from pyleecan._core.io.load import load
 
 from pyleecan.definitions import DATA_DIR
 from os.path import join
-from pyleecan.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig
 
 
 MACH_PATH = join(DATA_DIR, "machine")

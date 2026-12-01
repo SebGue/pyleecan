@@ -1,4 +1,4 @@
-"""Figures of matplotlib."""
+"""Figures of matplotlib (all the plots of pyleecan)."""
 
 from __future__ import annotations
 

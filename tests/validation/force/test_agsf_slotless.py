@@ -6,7 +6,7 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.force.force_mt import ForceMT
-from pyleecan.plot.style import dict_2D
+from pyleecan.definitions import dict_2D
 
 from os.path import join
 

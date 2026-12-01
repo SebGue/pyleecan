@@ -76,7 +76,7 @@ def v1_dir(user_dir):
 def test_import_writes_nothing(tmp_path):
     env = dict(os.environ, APPDATA=str(tmp_path), HOME=str(tmp_path))
     del env["PYLEECAN_USER_DIR"]
-    code = "import pyleecan.definitions, pyleecan.machine, pyleecan.plot.style"
+    code = "import pyleecan.definitions, pyleecan.machine"
     subprocess.run([sys.executable, "-c", code], env=env, check=True)
     names = {path.name for path in tmp_path.rglob("*")}
     assert not {"config.json", "Pyleecan.log", "machines", "Machine"} & names

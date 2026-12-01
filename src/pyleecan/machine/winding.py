@@ -18,7 +18,7 @@ from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.end_winding import EndWinding
 from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.geometry.utils.plane_geometry import inter_line_line
-from pyleecan.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import decode_label
 
 if TYPE_CHECKING:

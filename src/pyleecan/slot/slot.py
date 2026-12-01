@@ -13,7 +13,7 @@ from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.material.material import Material
 from pyleecan.scidatatool.utils.gen_name import gen_name
-from pyleecan.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BORE_LAB,
     BOUNDARY_PROP_LAB,
@@ -26,7 +26,7 @@ from pyleecan.machine.utils.labels import (
     YSL_LAB,
     YSR_LAB,
 )
-from pyleecan.plot.style import dict_2D
+from pyleecan.definitions import dict_2D
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

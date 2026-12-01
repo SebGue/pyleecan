@@ -17,7 +17,7 @@ from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.material.material import Material
 from pyleecan.slot.slot_w22 import SlotW22
-from pyleecan.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import BAR_LAB, WIND_LAB
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
@@ -28,7 +28,7 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
     plot_quote,
 )
-from pyleecan.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

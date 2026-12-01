@@ -16,7 +16,7 @@ from pyleecan.geometry.utils.plane_geometry import (
     inter_line_circle,
     inter_line_line,
 )
-from pyleecan.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.schematics import TEXT_BOX
 
 if TYPE_CHECKING:

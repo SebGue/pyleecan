@@ -12,7 +12,7 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 import pytest
 
 from pyleecan._core.io.load import load
-from pyleecan.plot.style import dict_2D
+from pyleecan.definitions import dict_2D
 from pyleecan.definitions import DATA_DIR
 
 IPMSM_xxx = load(join(DATA_DIR, "machine", "IPMSM_xxx.json"))

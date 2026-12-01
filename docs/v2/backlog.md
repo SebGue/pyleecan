@@ -2980,8 +2980,16 @@ do not block the other Phase 2 increments.
       `filterwarnings` (`pyproject.toml`);
     - two FEMM parameter studies without any check: delete, or keep as examples;
     - `EEC_LSRPM`: finish or delete (`test_eec_lsrpm.py`).
-  - [ ] Step 7: `tmp_path` instead of `tests/results`, machines from shared fixtures
-        (`load_machine`), memory of a full run.
+  - [x] (2026-12-01) `tmp_path` instead of `tests/results` (126 files), temporary folder of the user: two
+        runs at the same time are possible. The `__main__` blocks calling tests which need `tmp_path` are
+        removed. Found: 2 tests hidden by another one of the same name (`HoleM52R`, `SlotW63`).
+  - [x] (2026-12-01) `utils` and `plot` removed (asked by the maintainer): `_core/optional_module.py`,
+        `scidatatool/utils/gen_name.py`, `scidatatool/plot/figure.py`, `_core/config/style.py` and
+        `pyleecan_color.json`, `interfaces/elmer/utils/find_binary.py` (clear error without Elmer).
+        `dict_2D` and `dict_3D`: `pyleecan.definitions`. Removed: `path_tools` (`rel_file_path` never worked;
+        `resolve_wildcard_path` does the same as `abs_file_path`), `make_ndarray_equal` (not used),
+        `gen_color` (it added random colors to the configuration).
+  - [ ] Step 7: machines from shared fixtures (`load_machine`), memory of a full run.
   - [ ] `StructElmer` (3 skipped tests): labels of the boundaries in `process_mesh`, magnets of zero
         height (`SlotM11(H0=0)`).
   - [ ] Colors read when the classes are imported (`ClassVar`): read them when plotting, so that a

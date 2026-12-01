@@ -204,20 +204,19 @@ def test_save_load_folder_path(tmp_path):
     assert len(listdir(back_path)) == 10
 
 
-def test_save_load_just_name():
+def test_save_load_just_name(tmp_path, monkeypatch):
     """Save in a file and load"""
+    monkeypatch.chdir(tmp_path)
 
     test_obj = SlotW10(Zs=10)
 
-    file_path = join(getcwd(), "test_slot.json")
-    assert isfile(file_path) == False
+    file_path = join(tmp_path, "test_slot.json")
     test_obj.save("test_slot")
     assert isfile(file_path)
 
     result = load("test_slot.json")
     assert type(result) is SlotW10
     assert result.Zs == 10
-    # remove(file_path)
 
 
 def test_save_load_DXF_flat(tmp_path):

@@ -31,7 +31,7 @@ Names decided on 2026-11-29, applied by the switch on 2026-11-30 (Step 4 of
 | `FEMM`, `GMSH`, `Plot/Pyvista` | `pyleecan/interfaces/` | `interfaces/femm/femm_pyleecan.py` |
 | `Converter/MotorCAD` | `pyleecan/converter/utils/motorcad/` | `slotw11_h1.py` |
 | `SciDataTool` functions | `pyleecan/scidatatool/utils/` | `conversions.py`, `plot/plot_2d.py` |
-| shared functions | `pyleecan/utils/` | `labels.py`, `geometry.py`, `plot.py` |
+| shared functions | `utils/` of the lowest package using them, `_core/` | `machine/utils/labels.py` |
 | `GUI_pydantic` | `pyleecan/gui/` | `gui/dialog/d_machine_setup/sw_slot/pw_slot10/pw_slot10.py` |
 | `Data` | `pyleecan/data/` | `data/machine/Toyota_Prius.json` |
 | `Tests/New/Methods/Slot` | `tests/slot/` | `tests/slot/test_slot_w11_meth.py` |

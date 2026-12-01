@@ -10,6 +10,7 @@ from pyleecan._core.config.paths import (
     RESULT_DIR,
     USER_DIR,
 )
+from pyleecan._core.config.style import options_2d, options_3d
 
 __all__ = [
     "CONF_PATH",
@@ -21,7 +22,13 @@ __all__ = [
     "RES_PATH",
     "USER_DIR",
     "config_dict",
+    "dict_2D",
+    "dict_3D",
 ]
 
 config_dict = get_config_dict()
 """Default values, and those of the user (if any)"""
+dict_2D = options_2d(config_dict)
+"""Options of the 2D plots of the data (``plot_2D_Data(..., **dict_2D)``)"""
+dict_3D = options_3d(config_dict)
+"""Options of the 3D plots of the data"""

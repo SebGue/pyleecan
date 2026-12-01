@@ -15,7 +15,7 @@ from pyleecan.machine.machine import Machine
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_sc import WindingSC
 from pyleecan.scidatatool.utils.gen_name import gen_name
-from pyleecan.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import BAR_LAB, WIND_LAB, decode_label
 
 if TYPE_CHECKING:

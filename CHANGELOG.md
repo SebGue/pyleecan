@@ -50,7 +50,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 ### Changed
 
 - **Layout**: class packages at the root (`pyleecan.slot`, `pyleecan.machine`...), functions of a
-  package in `<package>/utils`, `interfaces` (FEMM, GMSH, PyVista, Elmer, Motor-CAD), `gui`, `plot`, `library`. Old
+  package in `<package>/utils`, `interfaces` (FEMM, GMSH, PyVista, Elmer, Motor-CAD), `gui`, `library`. Old
   and new paths: `tools/migration/name_map.csv`.
 - A method which can't do without an optional object or value says so (`LamSlot needs a slot`, `You
   must set Lmag`: `ValueError`) in place of an `AttributeError` on None.
@@ -199,6 +199,8 @@ Machine, slots and windings:
 
 - `HoleMLSRPM`: masses of a machine (`AttributeError`, no `comp_surface_magnet_id`).
 - `LamSlotMag.get_all_mag_obj` with `Brm20_matrix` only.
+- `LamSlotWind.plot_winding` with more phases than colors: random colors were added to the configuration.
+- Elmer not found: clear error (`TypeError` in v1).
 - `LamSlotMultiWind.plot_mmf_unit`, `SlotUD2.build_geometry_active`: arguments their base method
   does not take.
 - `LamSquirrelCage.plot_schematics_scr`, `HoleM52R.plot_schematics`: the figure was not returned.

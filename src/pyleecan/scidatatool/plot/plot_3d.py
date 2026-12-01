@@ -10,7 +10,7 @@ from matplotlib.image import NonUniformImage
 from mpl_toolkits.mplot3d import Axes3D, art3d
 
 from pyleecan.scidatatool.plot import COLORS
-from pyleecan.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

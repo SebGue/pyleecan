@@ -23,13 +23,11 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 
 | Folder | Role |
 |---|---|
-| `electrical/`, `force/`, `geometry/`, `import_data/`, `loss/`, `machine/`, `magnetics/`, `material/`, `mesh/`, `optimization/`, `output/`, `post/`, `scidatatool/`, `simulation/`, `slot/`, `structural/` | Classes, one module per class (`slot/slot_w11.py`); functions of the package in `<package>/utils/` |
-| `_core/` | Base class (`PyleecanModel`), class lookup, `ClassInfo`, errors, checks, equality; `_core/config/`: paths, configuration and files of the user, loggers (public names: `definitions.py`); `_core/io/`: load, save, retrocompatibility |
+| `electrical/`, `force/`, `geometry/`, `import_data/`, `loss/`, `machine/`, `magnetics/`, `material/`, `mesh/`, `optimization/`, `output/`, `post/`, `scidatatool/`, `simulation/`, `slot/`, `structural/` | Classes, one module per class (`slot/slot_w11.py`); functions of the package in `<package>/utils/` (no `utils/` for all: the lowest package which needs the function, or `_core`). Labels: `machine/utils/labels.py`; schematics: `machine/utils/schematics.py`; figures: `scidatatool/plot/figure.py` |
+| `_core/` | Base class (`PyleecanModel`), class lookup, `ClassInfo`, errors, checks, equality; `_core/config/`: paths, configuration and files of the user, loggers, colors and fonts of the plots (public names: `definitions.py`: `DATA_DIR`, `config_dict`, `dict_2D`...); `_core/io/`: load, save, retrocompatibility |
 | `interfaces/` | `femm/`, `gmsh/`, `pyvista/`; `elmer/`, `motorcad/` (classes too, `CLASS_PACKAGES` of `_core/class_lookup.py`) |
 | `gui/` | PySide6 GUI; `ui_*` compiled from the `.ui` files (`tools/gui/compile_ui.py`), limits and help texts from the classes. Widgets in `gui/widgets`, functions in `gui/utils`. Pages on drafts (`widgets/draft_page.py`, `utils/draft.py`, `utils/float_field.py`): slots, magnets, notches, poles, holes (`sw_slot/slot_page.py`, `sm_slot/mag_page.py`, `sw_pole/pole_page.py`, `sm_hole_mag/hole_page.py`), conductors, bars, ventilations, bores, dimensions, lamination; simulation and materials checked before the run or save (`DirectDraft`) |
-| `utils/` | Functions without classes (never imports the class packages); labels of the surfaces and lines: `machine/utils/labels.py` |
 | `library/` | Machines and materials, read only (`DATA_DIR`; `load_machine("Toyota_Prius")`, `load_material("Copper1")`) |
-| `plot/` | Base of the plots: colors and fonts (`style.py`, `pyleecan_color.json`), figures (`figure.py`); schematics: `machine/utils/schematics.py` |
 | `_vendor/` | Vendored smoot and swat_em (see `VENDORED.md`), edited as little as possible |
 
 - Public imports (users, tutorials): `from pyleecan.slot import SlotW11`,
@@ -58,8 +56,8 @@ uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fas
 
 - Markers: `slow` (5 s), `very_slow` (1 min), `femm`, `gmsh`, `elmer` (skipped without the tool),
   `gui`. The `very_slow` and `femm` tests are not the usual scope.
-- No window, and the folder of the user is `tests/results/User` (`tests/conftest.py`). Never two runs
-  in the same tree: `tests/results` is emptied at the start.
+- No window, and the folder of the user is a temporary one (`tests/conftest.py`). The tests write
+  in `tmp_path` (kept for the last 3 runs in the temporary folder), never in the repository.
 - Every class: `tests/core/test_every_class.py`; layout, wheel, containers, v1 imports:
   `tests/repository`. Data in `tests/data`, paths in `tests/_test_paths.py`.
 - Lint: `ruff check` (no warning), `ruff format` (not the GUI); types: `uv run ty check`

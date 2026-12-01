@@ -1219,8 +1219,8 @@
 "update": "method OptiGenAlgNsga2Deap.update"
 },
 "pyleecan.Functions.Plot": {
-"dict_2D": "from pyleecan.plot.style import dict_2D",
-"dict_3D": "from pyleecan.plot.style import dict_3D",
+"dict_2D": "from pyleecan.definitions import dict_2D",
+"dict_3D": "from pyleecan.definitions import dict_3D",
 "unit_dict": "removed, not used, see pyleecan.scidatatool.plot",
 "norm_dict": "removed, not used, see pyleecan.scidatatool.plot",
 "axes_dict": "removed, not used, see pyleecan.scidatatool.plot",
@@ -1351,9 +1351,9 @@
 "PARAM_2D": "from pyleecan.scidatatool.plot import PARAM_2D"
 },
 "pyleecan.Functions.SciDataTool.Plot.init_fig": {
-"init_fig": "from pyleecan.plot.figure import init_fig",
+"init_fig": "from pyleecan.scidatatool.plot.figure import init_fig",
 "init_subplot": "removed, not used, it did not work with matplotlib 3.7 or more",
-"copy_fig": "from pyleecan.plot.figure import copy_fig"
+"copy_fig": "from pyleecan.scidatatool.plot.figure import copy_fig"
 },
 "pyleecan.Functions.SciDataTool.Plot.plot_2D": {
 "plot_2D": "from pyleecan.scidatatool.plot.plot_2d import plot_2D"
@@ -1528,9 +1528,9 @@
 "update_dict": "from pyleecan._core.config.config import update_dict"
 },
 "pyleecan.Functions.init_fig": {
-"init_fig": "from pyleecan.plot.figure import init_fig",
+"init_fig": "from pyleecan.scidatatool.plot.figure import init_fig",
 "init_subplot": "removed, not used, it did not work with matplotlib 3.7 or more",
-"copy_fig": "from pyleecan.plot.figure import copy_fig"
+"copy_fig": "from pyleecan.scidatatool.plot.figure import copy_fig"
 },
 "pyleecan.Functions.labels": {
 "STATOR_LAB": "from pyleecan.machine.utils.labels import STATOR_LAB",

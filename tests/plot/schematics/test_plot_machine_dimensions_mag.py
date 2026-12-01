@@ -9,7 +9,7 @@ from pyleecan.geometry.arc1 import Arc1
 from os.path import join
 from numpy import exp, pi
 import matplotlib.pyplot as plt
-from pyleecan.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
