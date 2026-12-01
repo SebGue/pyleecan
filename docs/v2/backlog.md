@@ -2976,8 +2976,8 @@ do not block the other Phase 2 increments.
   - [ ] To decide first (details in the list of the previous session, Step 7, below):
     - sign of the nodal forces of `ForceTensor`, then `test_force_tensor.py` (FEMM);
     - `antiderivate` of an anti-periodic signal;
-    - `DataND._get_freqs` with speed and order axes (`speed * 60 / order`), then remove its filter from
-      `filterwarnings` (`pyproject.toml`);
+    - [x] (2026-12-01) `DataND._get_freqs` with speed and order axes: `speed / 60 * order`, its filter
+      removed; time axis: `ValueError` fixed;
     - two FEMM parameter studies without any check: delete, or keep as examples;
     - `EEC_LSRPM`: finish or delete (`test_eec_lsrpm.py`).
   - [x] (2026-12-01) `tmp_path` instead of `tests/results` (126 files), temporary folder of the user: two
@@ -3004,8 +3004,8 @@ do not block the other Phase 2 increments.
         of PyVista and of the DXF GUI.
   - [x] (2026-12-01) Tutorials: `load_machine`, `load_material`, no import of the tests, filter of the
         escape sequence removed. The migration tool converts `join(DATA_DIR, "Machine", ...)`.
-  - [ ] To decide: the files of the library hold the paths of their authors (`Material.path`:
-        `C:/Users/<name>/...`; 12 machines, 3 materials): empty them?
+  - [x] (2026-12-01) Library: the paths of the authors (`Material.path`: `C:/Users/<name>/...`, 41 files)
+        are emptied (decided by the maintainer; the files of the users from v1 are still recognized).
   - [ ] `tools/exe/pyleecan.spec`: paths of v1 (`run_GUI.py`, `Data`); with the executables (Step 8).
   - [ ] Then Steps 10 (performance), 11 (FEMM 5.0), 12 (look-up tables).
 - [ ] **Previous session (agreed 2026-11-30)**, done but `tmp_path` and the decisions:
@@ -3054,8 +3054,7 @@ do not block the other Phase 2 increments.
           and of the tests, not those of the other libraries. 105 warnings fixed or filtered (no window,
           NaN of impossible dimensions). Figures closed after each test. Found: Excel file left
           open by the GUI, methods removed soon from pyvista, default `0` of complex fields.
-    - [ ] To decide: `DataND._get_freqs` with speed and order axes: `speed * 60 / order` (should be
-          `speed / 60 * order`), infinite for the order 0.
+    - [x] (2026-12-01) `DataND._get_freqs` with speed and order axes: `speed / 60 * order`.
     - [ ] `tmp_path` instead of `tests/results`, shared machines.
 - [x] (2026-12-01) **Audits before the release** (asked and decided the same day):
   - root of `src/pyleecan`: `__init__`, `__main__`, `definitions`, `errors`, `model`, `py.typed` (public).

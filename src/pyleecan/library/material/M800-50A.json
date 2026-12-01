@@ -182,7 +182,7 @@
     "mur_lin": 2500.0
   },
   "name": "M800-50A",
-  "path": "C:/Users/LAP10/Documents/Loss/pyleecan/pyleecan/Data/Material/M800-50A.json",
+  "path": "",
   "struct": {
     "Ex": 215000000000.0,
     "Ey": 215000000000.0,

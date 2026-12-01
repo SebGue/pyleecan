@@ -950,7 +950,7 @@
                     "is_isotropic": true,
                     "mag": null,
                     "name": "Copper1",
-                    "path": "C:/Users/SebastianGuenther/AppData/Roaming/pyleecan/Material/Copper1.json",
+                    "path": "",
                     "struct": {
                         "Ex": 115000000000.0,
                         "Ey": 115000000000.0,
@@ -990,7 +990,7 @@
                     "is_isotropic": true,
                     "mag": null,
                     "name": "Insulator1",
-                    "path": "C:/Users/SebastianGuenther/AppData/Roaming/pyleecan/Material/Insulator1.json",
+                    "path": "",
                     "struct": {
                         "Ex": null,
                         "Ey": null,

@@ -15,6 +15,8 @@ from pyleecan._core.io.load import LIB_KEY, load_matlib
 from pyleecan.material import Material
 from pyleecan._core.config.config import get_config_dict, save_config_dict
 from pyleecan._core.config.user_files import (
+    _digest,
+    _v1_library,
     copy_user_files,
     init_user_dir,
     is_library_file,
@@ -39,25 +41,14 @@ def content(folder):
     }
 
 
-CHANGED = (
-    "BMW_i3.json",
-    "LSPM_001.json",
-    "SPMSM_002.json",
-    "Stellantis_IPMSM_test.json",
-    "Stellantis_IPMSM_test_doubleV.json",
-    "TESLA_S.json",
-)
-"""Files of the library which are not the ones of v1 any more"""
-
-
 @pytest.fixture
 def v1_dir(user_dir):
     """Folder of a user of v1: copies of the library, own and modified files."""
     for name, v1_name in (("machine", "Machine"), ("material", "Material")):
         (user_dir / v1_name).mkdir(parents=True)
         for path in (LIBRARY / name).glob("*.json"):
-            if path.name in CHANGED:
-                continue
+            if _digest(path) not in _v1_library().get(path.name, ()):
+                continue  # Changed since v1
             copyfile(path, user_dir / v1_name / path.name)
     (user_dir / "Machine" / "my_machine.json").write_text("{}")
     (user_dir / "Machine" / "project").mkdir()

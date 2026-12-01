@@ -529,7 +529,7 @@
         "mur_lin": 2500.0
       },
       "name": "M400-50A",
-      "path": "C:/Users/LAP10/Documents/Loss/pyleecan/pyleecan/Data/Material/M400-50A.json",
+      "path": "",
       "struct": {
         "Ex": 215000000000.0,
         "Ey": 215000000000.0,
@@ -591,7 +591,7 @@
         "mur_lin": 1
       },
       "name": "Copper2",
-      "path": "C:/Users/LAP10/Documents/Loss/pyleecan/pyleecan/Data/Material/Copper2.json",
+      "path": "",
       "struct": {
         "Ex": 115000000000.0,
         "Ey": 115000000000.0,
@@ -678,7 +678,7 @@
             "mur_lin": 1
           },
           "name": "Copper2",
-          "path": "C:/Users/LAP10/Documents/Loss/pyleecan/pyleecan/Data/Material/Copper2.json",
+          "path": "",
           "struct": {
             "Ex": 115000000000.0,
             "Ey": 115000000000.0,
@@ -2249,7 +2249,7 @@
         "mur_lin": 2500.0
       },
       "name": "M400-50A",
-      "path": "C:/Users/LAP10/Documents/Loss/pyleecan/pyleecan/Data/Material/M400-50A.json",
+      "path": "",
       "struct": {
         "Ex": 215000000000.0,
         "Ey": 215000000000.0,
@@ -2786,7 +2786,7 @@
         "mur_lin": 2500.0
       },
       "name": "M400-50A",
-      "path": "C:/Users/LAP10/Documents/Loss/pyleecan/pyleecan/Data/Material/M400-50A.json",
+      "path": "",
       "struct": {
         "Ex": 215000000000.0,
         "Ey": 215000000000.0,
@@ -2855,7 +2855,7 @@
           "is_isotropic": true,
           "mag": null,
           "name": "Copper1",
-          "path": "C:/Users/LAP10/Documents/Loss/pyleecan/pyleecan/Data/Material/Copper1.json",
+          "path": "",
           "struct": {
             "Ex": 115000000000.0,
             "Ey": 115000000000.0,
@@ -2895,7 +2895,7 @@
           "is_isotropic": true,
           "mag": null,
           "name": "Insulator1",
-          "path": "C:/Users/LAP10/Documents/Loss/pyleecan/pyleecan/Data/Material/Insulator1.json",
+          "path": "",
           "struct": {
             "Ex": null,
             "Ey": null,

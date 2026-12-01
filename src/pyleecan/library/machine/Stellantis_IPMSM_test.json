@@ -84,7 +84,7 @@
               "mur_lin": 1.05
             },
             "name": "Magnet1_old",
-            "path": "C:/Users/LAP24/Documents/TRAINING/Manatee_WS/Material/Magnet1.json",
+            "path": "",
             "struct": {
               "Ex": null,
               "Ey": null,
@@ -157,7 +157,7 @@
               "mur_lin": 1.05
             },
             "name": "Magnet1_old",
-            "path": "C:/Users/LAP24/Documents/TRAINING/Manatee_WS/Material/Magnet1.json",
+            "path": "",
             "struct": {
               "Ex": null,
               "Ey": null,
@@ -221,7 +221,7 @@
             "mur_lin": 1
           },
           "name": "Air_old",
-          "path": "C:/Users/LAP24/Documents/TRAINING/Manatee_WS/Material/Air.json",
+          "path": "",
           "struct": {
             "Ex": 215000000000.0,
             "Ey": 215000000000.0,
@@ -464,7 +464,7 @@
         "mur_lin": 2500.0
       },
       "name": "M400-50A",
-      "path": "C:/Users/LAP24/Documents/TRAINING/Manatee_WS/Material/M400-50A.json",
+      "path": "",
       "struct": {
         "Ex": 215000000000.0,
         "Ey": 215000000000.0,
@@ -533,7 +533,7 @@
         "mur_lin": 1
       },
       "name": "Aluminum",
-      "path": "C:/Users/LAP24/Documents/TRAINING/Manatee_WS/Material/Aluminum.json",
+      "path": "",
       "struct": {
         "Ex": 115000000000.0,
         "Ey": 115000000000.0,
@@ -786,7 +786,7 @@
         "mur_lin": 2500.0
       },
       "name": "M400-50A",
-      "path": "C:/Users/LAP24/Documents/TRAINING/Manatee_WS/Material/M400-50A.json",
+      "path": "",
       "struct": {
         "Ex": 215000000000.0,
         "Ey": 215000000000.0,
@@ -885,7 +885,7 @@
             "mur_lin": 1
           },
           "name": "Copper1_old",
-          "path": "C:/Users/LAP24/Documents/TRAINING/Manatee_WS/Material/Copper1.json",
+          "path": "",
           "struct": {
             "Ex": 115000000000.0,
             "Ey": 115000000000.0,
@@ -952,7 +952,7 @@
             "mur_lin": 1
           },
           "name": "Insulator1_old",
-          "path": "C:/Users/LAP24/Documents/TRAINING/Manatee_WS/Material/Insulator1.json",
+          "path": "",
           "struct": {
             "Ex": null,
             "Ey": null,

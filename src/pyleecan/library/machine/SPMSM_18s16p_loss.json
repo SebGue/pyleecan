@@ -65,7 +65,7 @@
           "mur_lin": 1.0277
         },
         "name": "N42UH_old",
-        "path": "C:/Users/LAP10/AppData/Roaming/pyleecan/Material/N42UH.json",
+        "path": "",
         "struct": {
           "Ex": null,
           "Ey": null,
@@ -752,7 +752,7 @@
         "mur_lin": 2500.0
       },
       "name": "M19",
-      "path": "C:/Users/LAP10/Documents/Loss/pyleecan/pyleecan/Data/Material/M19.json",
+      "path": "",
       "struct": {
         "Ex": 215000000000.0,
         "Ey": 215000000000.0,
@@ -830,7 +830,7 @@
         "mur_lin": 1
       },
       "name": "Air_old",
-      "path": "C:/Users/emile/AppData/Roaming/pyleecan/Material/Air.json",
+      "path": "",
       "struct": {
         "Ex": 215000000000.0,
         "Ey": 215000000000.0,
@@ -1529,7 +1529,7 @@
         "mur_lin": 2500.0
       },
       "name": "M19",
-      "path": "C:/Users/LAP10/Documents/Loss/pyleecan/pyleecan/Data/Material/M19.json",
+      "path": "",
       "struct": {
         "Ex": 215000000000.0,
         "Ey": 215000000000.0,
@@ -1637,7 +1637,7 @@
           "is_isotropic": true,
           "mag": null,
           "name": "Copper1_old",
-          "path": "C:/Users/LAP10/AppData/Roaming/pyleecan/Material/Copper1.json",
+          "path": "",
           "struct": {
             "Ex": 115000000000.0,
             "Ey": 115000000000.0,
@@ -1677,7 +1677,7 @@
           "is_isotropic": true,
           "mag": null,
           "name": "Insulator1_old",
-          "path": "C:/Users/LAP10/AppData/Roaming/pyleecan/Material/Insulator1.json",
+          "path": "",
           "struct": {
             "Ex": null,
             "Ey": null,

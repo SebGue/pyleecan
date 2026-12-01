@@ -1,5 +1,6 @@
 """Machines and materials of the library of pyleecan."""
 
+import re
 from pathlib import Path
 
 import pytest
@@ -29,3 +30,10 @@ def test_unknown():
         load_material("../machine/Benchmark")
     with pytest.raises(AttributeError, match="load_nothing"):
         pyleecan.load_nothing
+
+
+def test_no_path_of_an_author():
+    """The files of the library do not hold folders of a computer"""
+    for path in Path(DATA_DIR).rglob("*.json"):
+        text = path.read_text(encoding="utf-8")
+        assert re.search(r'"(?:[A-Za-z]:[/\\]|/home/|/Users/)', text) is None, path.name

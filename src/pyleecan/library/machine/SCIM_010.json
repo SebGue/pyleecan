@@ -172,7 +172,7 @@
                 "mur_lin": 2500.0
             },
             "name": "M400-50A",
-            "path": "C:/Users/Mesure_04/AppData/Roaming/pyleecan/Material/M400-50A.json",
+            "path": "",
             "struct": {
                 "Ex": 215000000000.0,
                 "Ey": 215000000000.0,
@@ -461,7 +461,7 @@
                 "mur_lin": 2500.0
             },
             "name": "M400-50A",
-            "path": "C:/Users/Mesure_04/AppData/Roaming/pyleecan/Material/M400-50A.json",
+            "path": "",
             "struct": {
                 "Ex": 215000000000.0,
                 "Ey": 215000000000.0,
@@ -565,7 +565,7 @@
                     "is_isotropic": true,
                     "mag": null,
                     "name": "Insulator1",
-                    "path": "C:/Users/Mesure_04/AppData/Roaming/pyleecan/Material/Insulator1.json",
+                    "path": "",
                     "struct": {
                         "Ex": null,
                         "Ey": null,

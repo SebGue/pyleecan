@@ -78,7 +78,7 @@
                 "mur_lin": 1.05
               },
               "name": "Magnet_N30EH",
-              "path": "C:/Users/emile/AppData/Roaming/pyleecan/Material\\Magnet_N30EH.json",
+              "path": "",
               "struct": {
                 "Ex": null,
                 "Ey": null,
@@ -151,7 +151,7 @@
                 "mur_lin": 1.05
               },
               "name": "Magnet_N30EH",
-              "path": "C:/Users/emile/AppData/Roaming/pyleecan/Material\\Magnet_N30EH.json",
+              "path": "",
               "struct": {
                 "Ex": null,
                 "Ey": null,
@@ -219,7 +219,7 @@
             "mur_lin": 1
           },
           "name": "Air",
-          "path": "C:/Users/emile/AppData/Roaming/pyleecan/Material/Air.json",
+          "path": "",
           "struct": {
             "Ex": 215000000000.0,
             "Ey": 215000000000.0,
@@ -1749,7 +1749,7 @@
         "mur_lin": 2500.0
       },
       "name": "M19_29Ga",
-      "path": "C:/Users/LAP10/Documents/Loss/pyleecan/pyleecan/Data/Material/M19_29Ga.json",
+      "path": "",
       "struct": {
         "Ex": 215000000000.0,
         "Ey": 215000000000.0,
@@ -1818,7 +1818,7 @@
         "mur_lin": 1
       },
       "name": "Air",
-      "path": "C:/Users/emile/AppData/Roaming/pyleecan/Material/Air.json",
+      "path": "",
       "struct": {
         "Ex": 215000000000.0,
         "Ey": 215000000000.0,
@@ -3152,7 +3152,7 @@
         "mur_lin": 2500.0
       },
       "name": "M19_29Ga",
-      "path": "C:/Users/LAP10/Documents/Loss/pyleecan/pyleecan/Data/Material/M19_29Ga.json",
+      "path": "",
       "struct": {
         "Ex": 215000000000.0,
         "Ey": 215000000000.0,

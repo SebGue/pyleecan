@@ -78,7 +78,7 @@
                 "mur_lin": 1.05
               },
               "name": "MagnetPrius",
-              "path": "D:/MWS5/Material/MagnetPrius.json",
+              "path": "",
               "struct": {
                 "Ex": 15500000000,
                 "Ey": null,
@@ -151,7 +151,7 @@
                 "mur_lin": 1.05
               },
               "name": "MagnetPrius",
-              "path": "D:/MWS5/Material/MagnetPrius.json",
+              "path": "",
               "struct": {
                 "Ex": 15500000000,
                 "Ey": null,
@@ -220,7 +220,7 @@
             "mur_lin": 1
           },
           "name": "Air",
-          "path": "D:/MWS5/Material/Air.json",
+          "path": "",
           "struct": {
             "Ex": 215000000000.0,
             "Ey": 215000000000.0,

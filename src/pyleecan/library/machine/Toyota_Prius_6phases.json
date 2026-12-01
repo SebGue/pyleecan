@@ -739,7 +739,7 @@
         "mur_lin": 2500.0
       },
       "name": "M400-50A",
-      "path": "C:/Users/LAP10/AppData/Roaming/pyleecan/Material/M400-50A.json",
+      "path": "",
       "struct": {
         "Ex": 215000000000.0,
         "Ey": 215000000000.0,
@@ -1523,7 +1523,7 @@
         "mur_lin": 2500.0
       },
       "name": "M400-50A",
-      "path": "C:/Users/LAP10/AppData/Roaming/pyleecan/Material/M400-50A.json",
+      "path": "",
       "struct": {
         "Ex": 215000000000.0,
         "Ey": 215000000000.0,

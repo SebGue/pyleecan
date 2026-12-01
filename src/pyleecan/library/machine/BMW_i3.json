@@ -71,7 +71,7 @@
                                 "mur_lin": 1.05
                             },
                             "name": "MagnetPrius",
-                            "path": "C:/Users/Pierre/AppData/Roaming/pyleecan/Material/MagnetPrius.json",
+                            "path": "",
                             "struct": {
                                 "Ex": null,
                                 "Ey": null,
@@ -138,7 +138,7 @@
                                 "mur_lin": 1.05
                             },
                             "name": "MagnetPrius",
-                            "path": "C:/Users/Pierre/AppData/Roaming/pyleecan/Material/MagnetPrius.json",
+                            "path": "",
                             "struct": {
                                 "Ex": null,
                                 "Ey": null,
@@ -207,7 +207,7 @@
                         "mur_lin": 1
                     },
                     "name": "Air",
-                    "path": "C:/Users/Pierre/AppData/Roaming/pyleecan/Material/Air.json",
+                    "path": "",
                     "struct": {
                         "Ex": 215000000000.0,
                         "Ey": 215000000000.0,

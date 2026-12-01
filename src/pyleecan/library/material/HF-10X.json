@@ -496,7 +496,7 @@
     "mur_lin": 2500.0
   },
   "name": "HF-10X",
-  "path": "C:/Users/LAP10/Documents/Loss/pyleecan/pyleecan/Data/Material\\HF-10X.json",
+  "path": "",
   "struct": {
     "Ex": 215000000000.0,
     "Ey": 215000000000.0,

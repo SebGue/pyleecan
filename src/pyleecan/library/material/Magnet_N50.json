@@ -53,7 +53,7 @@
     "mur_lin": 1.05
   },
   "name": "Magnet_N50",
-  "path": "C:/Users/rapha/AppData/Roaming/pyleecan\\Material\\Magnet_N50.json",
+  "path": "",
   "struct": {
     "Ex": null,
     "Ey": null,
