@@ -53,7 +53,6 @@ class VentilationCirc(Hole):
     H0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
     """Radius of the hole centers"""
 
-    # Inlined from Methods.Slot.VentilationCirc._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Hole.
 
@@ -82,7 +81,6 @@ class VentilationCirc(Hole):
         point_dict["Zc"] = Zc
         return point_dict
 
-    # Inlined from Methods.Slot.VentilationCirc.build_geometry
     def build_geometry(
         self,
         alpha: float = 0,
@@ -147,7 +145,6 @@ class VentilationCirc(Hole):
 
         return surf_list
 
-    # Inlined from Methods.Slot.VentilationCirc.check
     def check(self, *, lam: Lamination) -> None:
         """Make sure that the ventilation parameters are correctly set
 
@@ -180,7 +177,6 @@ class VentilationCirc(Hole):
         if not isinstance(self.Alpha0, (float, int)):
             raise VentilationCircInstanceError("Alpha0 must be a float ot int")
 
-    # Inlined from Methods.Slot.VentilationCirc.comp_radius
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the two circle that contains all the ventilation
         ducts
@@ -206,7 +202,6 @@ class VentilationCirc(Hole):
 
         return (Rmin, Rmax)
 
-    # Inlined from Methods.Slot.VentilationCirc.comp_surface
     def comp_surface(self, *, lam: Lamination):
         """Compute the surface of all the axial ventilation ducts
 
@@ -228,7 +223,6 @@ class VentilationCirc(Hole):
 
         return np.pi * ((self.D0 / 2.0) ** 2)
 
-    # Inlined from Methods.Slot.VentilationCirc.get_center
     def get_center(self) -> list:
         """Return a list of the center of the ventilations
 
@@ -256,7 +250,6 @@ class VentilationCirc(Hole):
 
         return Zc_list
 
-    # Inlined from Methods.Slot.VentilationCirc.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

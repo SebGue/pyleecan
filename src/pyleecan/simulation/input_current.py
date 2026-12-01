@@ -45,7 +45,6 @@ class InputCurrent(InputVoltage):
     Is_harm: ImportData | None = Field(default=None, json_schema_extra={"unit": "A"})
     """Stator harmonic currents"""
 
-    # Inlined from Methods.Simulation.InputCurrent.gen_input
     def gen_input(self, *, simu: Simulation, output: Output) -> None:
         """Generate the input for the magnetic module (electrical output)
 
@@ -273,7 +272,6 @@ class InputCurrent(InputVoltage):
             outelec.needed_OP().Ud_ref = None
             outelec.needed_OP().Uq_ref = None
 
-    # Inlined from Methods.Simulation.InputCurrent.set_Id_Iq
     def set_Id_Iq(self, I0: float, Phi0: float) -> None:
         """Set Id_ref and Iq_ref according to I0, Phi0
 

@@ -52,7 +52,6 @@ class Bore(PyleecanModel):
             self, *args: Any, **kwargs: Any
         ) -> tuple[int, bool]: ...
 
-    # Inlined from Methods.Machine.Bore.comp_Rmax
     def comp_Rmax(self, *, lam: Lamination) -> float:
         """Compute the maximum radius of the Bore shape
 
@@ -77,7 +76,6 @@ class Bore(PyleecanModel):
 
         return np.max(np.abs(np.array(point_list)))
 
-    # Inlined from Methods.Machine.Bore.comp_Rmin
     def comp_Rmin(self, *, lam: Lamination) -> float:
         """Compute the minimum radius of the Bore shape
 
@@ -102,7 +100,6 @@ class Bore(PyleecanModel):
 
         return np.min(np.abs(np.array(point_list)))
 
-    # Inlined from Methods.Machine.Bore.comp_surface
     def comp_surface(self, *, lam: Lamination) -> float:
         """Returns the area of the shape
 
@@ -121,7 +118,6 @@ class Bore(PyleecanModel):
 
         return self.get_surface(lam=lam).comp_surface()
 
-    # Inlined from Methods.Machine.Bore.get_surface
     def get_surface(self, *, lam: Lamination) -> Surface:
         """Returns the bore shape as a Surface object
 
@@ -142,7 +138,6 @@ class Bore(PyleecanModel):
 
         return SurfLine(line_list=line_list, point_ref=0, label="Bore")
 
-    # Inlined from Methods.Machine.Bore.is_yoke
     def is_yoke(self, *, lam: Lamination) -> bool:
         """Return if the Shape is for the Bore or Yoke radius
 
@@ -161,7 +156,6 @@ class Bore(PyleecanModel):
 
         return self is lam.yoke
 
-    # Inlined from Methods.Machine.Bore.merge_slot
     def merge_slot(
         self,
         radius_desc_list: list,
@@ -203,7 +197,6 @@ class Bore(PyleecanModel):
         else:
             raise Exception("Not implemented yet")
 
-    # Inlined from Methods.Machine.Bore.merge_slot_connect
     def merge_slot_connect(
         self,
         radius_desc_list: list,
@@ -310,7 +303,6 @@ class Bore(PyleecanModel):
                     )
         return line_list
 
-    # Inlined from Methods.Machine.Bore.merge_slot_intersect
     def merge_slot_intersect(
         self,
         radius_desc_list: list,
@@ -474,7 +466,6 @@ class Bore(PyleecanModel):
                 line_list.extend(desc_dict["lines"])
         return line_list
 
-    # Inlined from Methods.Machine.Bore.merge_slot_translate
     def merge_slot_translate(
         self, radius_desc_list: list, prop_dict: dict | None, sym: int
     ) -> list:
@@ -499,7 +490,6 @@ class Bore(PyleecanModel):
 
         raise Exception("Not Implemented Yet")
 
-    # Inlined from Methods.Machine.Bore.plot
     def plot(
         self, fig: Figure | None = None, ax: Axes | None = None, *, lam: Lamination
     ) -> tuple[Figure, Axes]:

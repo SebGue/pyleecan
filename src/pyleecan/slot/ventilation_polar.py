@@ -58,7 +58,6 @@ class VentilationPolar(Hole):
     W1: float = Field(default=1, ge=0, le=6.29, json_schema_extra={"unit": "rad"})
     """Hole angular width"""
 
-    # Inlined from Methods.Slot.VentilationPolar._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Hole.
 
@@ -90,7 +89,6 @@ class VentilationPolar(Hole):
         point_dict["Zc"] = Zc
         return point_dict
 
-    # Inlined from Methods.Slot.VentilationPolar.build_geometry
     def build_geometry(
         self,
         alpha: float = 0,
@@ -159,7 +157,6 @@ class VentilationPolar(Hole):
 
         return surf_list
 
-    # Inlined from Methods.Slot.VentilationPolar.check
     def check(self, *, lam: Lamination) -> None:
         """Make sure that the ventilation parameters are correctly set
 
@@ -192,7 +189,6 @@ class VentilationPolar(Hole):
         if not isinstance(self.Alpha0, float) and not isinstance(self.Alpha0, int):
             raise VentilationPolarInstanceError("Alpha0 must be a float or int")
 
-    # Inlined from Methods.Slot.VentilationPolar.comp_radius
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the two circle that contains all the ventilation
         ducts
@@ -218,7 +214,6 @@ class VentilationPolar(Hole):
 
         return (Rmin, Rmax)
 
-    # Inlined from Methods.Slot.VentilationPolar.comp_surface
     def comp_surface(self, *, lam: Lamination) -> float:
         """Compute the surface of all the axial ventilation ducts
 
@@ -240,7 +235,6 @@ class VentilationPolar(Hole):
 
         return np.pi * ((self.H0 + self.D0) ** 2 - self.H0**2) / (2 * np.pi / self.W1)
 
-    # Inlined from Methods.Slot.VentilationPolar.get_center
     def get_center(self) -> list:
         """Return a list of the center of the ventilations
 
@@ -266,7 +260,6 @@ class VentilationPolar(Hole):
 
         return Zc_list
 
-    # Inlined from Methods.Slot.VentilationPolar.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

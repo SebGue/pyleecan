@@ -51,7 +51,6 @@ class LamSlotMultiWind(LamSlotMulti):
             raise ValueError(f"{type(self).__name__} needs a winding")
         return self.winding
 
-    # Inlined from Methods.Machine.LamSlotMultiWind.build_geometry
     def build_geometry(
         self,
         sym=1,
@@ -134,7 +133,6 @@ class LamSlotMultiWind(LamSlotMulti):
 
         return surf_list
 
-    # Inlined from Methods.Machine.LamSlotMultiWind.comp_angle_d_axis
     def comp_angle_d_axis(self, is_plot: bool = False, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
@@ -163,7 +161,6 @@ class LamSlotMultiWind(LamSlotMulti):
 
         return d_angle
 
-    # Inlined from Methods.Machine.LamSlotMultiWind.comp_mmf_dir
     def comp_mmf_dir(
         self,
         current_dir: int | None = None,
@@ -204,7 +201,6 @@ class LamSlotMultiWind(LamSlotMulti):
 
         return rot_dir
 
-    # Inlined from Methods.Machine.LamSlotMultiWind.comp_mmf_unit
     def comp_mmf_unit(
         self,
         Na: int,
@@ -258,7 +254,6 @@ class LamSlotMultiWind(LamSlotMulti):
 
         return MMF_U, WF
 
-    # Inlined from Methods.Machine.LamSlotMultiWind.comp_wind_function
     def comp_wind_function(
         self,
         angle: np.ndarray | None = None,
@@ -345,7 +340,6 @@ class LamSlotMultiWind(LamSlotMulti):
 
         return wf
 
-    # Inlined from Methods.Machine.LamSlotMultiWind.get_pole_pair_number
     def get_pole_pair_number(self) -> int | None:
         """Return the number of pair of pole of the Lamination
 
@@ -366,7 +360,6 @@ class LamSlotMultiWind(LamSlotMulti):
         else:
             return None
 
-    # Inlined from Methods.Machine.LamSlotMultiWind.plot
     def plot(  # ty: ignore[invalid-method-override]
         self,
         fig: Figure | None = None,
@@ -576,7 +569,6 @@ class LamSlotMultiWind(LamSlotMulti):
         else:
             return patches
 
-    # Inlined from Methods.Machine.LamSlotMultiWind.plot_mmf_unit
     def plot_mmf_unit(
         self,
         r_max=100,

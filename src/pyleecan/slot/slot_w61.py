@@ -97,7 +97,6 @@ class SlotW61(Slot):
     W3: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
     """Edge Distance Ploe-coil """
 
-    # Inlined from Methods.Slot.SlotW61._comp_line_dict
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
         If a line has begin==end, it is replaced by "None" (dict has always the same number of keys)
@@ -174,7 +173,6 @@ class SlotW61(Slot):
         line_dict["w4s-8"] = Segment(begin=Zw4s, end=Z8)
         return line_dict
 
-    # Inlined from Methods.Slot.SlotW61._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinate needed to plot the Slot.
 
@@ -258,7 +256,6 @@ class SlotW61(Slot):
 
         return point_dict
 
-    # Inlined from Methods.Slot.SlotW61.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -294,7 +291,6 @@ class SlotW61(Slot):
         ]
         return [line for line in curve_list if line is not None]
 
-    # Inlined from Methods.Slot.SlotW61.build_geometry_active
     def build_geometry_active(
         self,
         Nrad: int,
@@ -388,7 +384,6 @@ class SlotW61(Slot):
 
         return surf_list
 
-    # Inlined from Methods.Slot.SlotW61.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the SlotW61 object is correct
 
@@ -426,7 +421,6 @@ class SlotW61(Slot):
         if self.W3 >= (self.W1 - self.W2) / 2:
             raise S61_WindWError("You must have W3 < (W1-W2)/2")
 
-    # Inlined from Methods.Slot.SlotW61.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
@@ -449,7 +443,6 @@ class SlotW61(Slot):
 
         return slot_pitch - tooth_angle
 
-    # Inlined from Methods.Slot.SlotW61.comp_height
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
@@ -476,7 +469,6 @@ class SlotW61(Slot):
 
         return Rbo - abs(Z5)
 
-    # Inlined from Methods.Slot.SlotW61.comp_height_active
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the winding area
 
@@ -509,7 +501,6 @@ class SlotW61(Slot):
 
         return abs(Zw4t) - abs(Zw2t)
 
-    # Inlined from Methods.Slot.SlotW61.comp_surface
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -549,7 +540,6 @@ class SlotW61(Slot):
 
         return Sring - (St + Sarc_top - Sarc_bot)
 
-    # Inlined from Methods.Slot.SlotW61.comp_surface_active
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner surface for winding
 
@@ -571,7 +561,6 @@ class SlotW61(Slot):
 
         return 2 * (self.H2 - self.H3 - self.H4) * ((self.W1 - self.W2) / 2 - self.W3)
 
-    # Inlined from Methods.Slot.SlotW61.get_surface_active
     def get_surface_active(
         self,
         alpha: float = 0,
@@ -604,7 +593,6 @@ class SlotW61(Slot):
 
         raise Exception("get_surface_active not available for SlotW61")
 
-    # Inlined from Methods.Slot.SlotW61.get_surface_opening
     def get_surface_opening(
         self,
         alpha: float = 0,
@@ -691,7 +679,6 @@ class SlotW61(Slot):
 
         return [surface]
 
-    # Inlined from Methods.Slot.SlotW61.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

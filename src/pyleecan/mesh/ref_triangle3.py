@@ -14,7 +14,6 @@ class RefTriangle3(RefElement):
     ----------
     """
 
-    # Inlined from Methods.Mesh.RefTriangle3.get_element_area
     def get_element_area(self, element_coordinate: np.ndarray) -> np.ndarray:
         """Return the area of the elements.
         https://en.wikipedia.org/wiki/Shoelace_formula
@@ -49,7 +48,6 @@ class RefTriangle3(RefElement):
 
         return area
 
-    # Inlined from Methods.Mesh.RefTriangle3.get_normal
     def get_normal(self, element_coordinate: np.ndarray) -> np.ndarray:
         """Return the array of the normals coordinates.
 
@@ -75,7 +73,6 @@ class RefTriangle3(RefElement):
         # n = n / np.linalg.norm(n)
         raise NotImplementedError("RefTriangle3.get_normal is not implemented.")
 
-    # Inlined from Methods.Mesh.RefTriangle3.get_real_point
     def get_real_point(
         self, element_coordinate: np.ndarray, ref_pt: np.ndarray, nb_ref_pt: int = 1
     ) -> np.ndarray:
@@ -113,7 +110,6 @@ class RefTriangle3(RefElement):
 
         return real_points
 
-    # Inlined from Methods.Mesh.RefTriangle3.get_ref_point
     def get_ref_point(
         self, element_coordinate: np.ndarray, point: np.ndarray
     ) -> np.ndarray:
@@ -140,7 +136,6 @@ class RefTriangle3(RefElement):
 
         return point_ref
 
-    # Inlined from Methods.Mesh.RefTriangle3.grad_shape_function
     def grad_shape_function(self, point: np.ndarray) -> np.ndarray:
         """Return the gradient of linear shape functions in reference triangle for a given point
 
@@ -157,7 +152,6 @@ class RefTriangle3(RefElement):
 
         return np.array([[-1, 1, 0], [-1, 0, 1]], dtype=np.float64)
 
-    # Inlined from Methods.Mesh.RefTriangle3.is_inside
     def is_inside(
         self, node: np.ndarray, point: np.ndarray, normal_t: Optional[np.ndarray] = None
     ) -> Tuple[bool, float, float]:
@@ -196,7 +190,6 @@ class RefTriangle3(RefElement):
 
         return is_inside, a, b
 
-    # Inlined from Methods.Mesh.RefTriangle3.jacobian
     def jacobian(
         self, point: np.ndarray, element_coordinate: np.ndarray
     ) -> Tuple[np.ndarray, float]:
@@ -220,7 +213,6 @@ class RefTriangle3(RefElement):
 
         return jacob, det_jacob
 
-    # Inlined from Methods.Mesh.RefTriangle3.shape_function
     def shape_function(self, points: np.ndarray) -> Tuple[np.ndarray, int]:
         """Return the values of linear shape functions in reference triangle for a given point"""
         if points.ndim == 1:

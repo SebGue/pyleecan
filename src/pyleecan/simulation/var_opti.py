@@ -50,7 +50,6 @@ class VarOpti(VarParam):
     solver: OptiSolver | None = None
     """Object that solve an OptiProblem"""
 
-    # Inlined from Methods.Simulation.VarOpti.check
     def check(self, *, simu: Simulation) -> None:
         """Check VarOpti parameters validity
 
@@ -171,7 +170,6 @@ class VarOpti(VarParam):
         solver = self.get_full_solver(simu=simu)
         solver.check_optimization_input()
 
-    # Inlined from Methods.Simulation.VarOpti.get_full_solver
     def get_full_solver(self, *, simu: Simulation):
         """Method to return a fully setted solver
 
@@ -204,7 +202,6 @@ class VarOpti(VarParam):
 
         return solver
 
-    # Inlined from Methods.Simulation.VarOpti.run
     def run(self, *, simu: Simulation, xoutput: XOutput):
         """Run method for VarOpti to solve the problem
 

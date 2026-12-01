@@ -50,7 +50,6 @@ class LamSlotMulti(Lamination):
         """Angular position of the slots, which must be set"""
         return needed(self.alpha, "alpha")
 
-    # Inlined from Methods.Machine.LamSlotMulti.check
     def check(self) -> None:
         """Check that the Lamination object is correct
 
@@ -91,7 +90,6 @@ class LamSlotMulti(Lamination):
                 "Alpha should be an ordered array with values between 0 and 2*pi"
             )
 
-    # Inlined from Methods.Machine.LamSlotMulti.comp_height_yoke
     def comp_height_yoke(self) -> float:
         """Compute the yoke height
 
@@ -111,7 +109,6 @@ class LamSlotMulti(Lamination):
             H = max(H, slot.comp_height(lam=self))
         return self.Rext - self.Rint - H
 
-    # Inlined from Methods.Machine.LamSlotMulti.comp_periodicity_spatial
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination
 
@@ -141,7 +138,6 @@ class LamSlotMulti(Lamination):
             get_logger(self).debug("Symmetry not available yet for LamSlotMulti")
             return 1, is_aper
 
-    # Inlined from Methods.Machine.LamSlotMulti.comp_surfaces
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces (Lamination, Ventilation, Slot).
 
@@ -166,7 +162,6 @@ class LamSlotMulti(Lamination):
         S_dict["Slam"] -= Sslot
         return S_dict
 
-    # Inlined from Methods.Machine.LamSlotMulti.get_pole_pair_number
     def get_pole_pair_number(self) -> int | None:
         """Return the number of pair of pole of the Lamination
 
@@ -184,7 +179,6 @@ class LamSlotMulti(Lamination):
 
         return self.get_Zs() // 2
 
-    # Inlined from Methods.Machine.LamSlotMulti.get_slot_desc_list
     def get_slot_desc_list(self, sym: int = 1, is_bore: bool = True) -> list:
         """Returns an ordered description of the slot
 
@@ -227,7 +221,6 @@ class LamSlotMulti(Lamination):
 
         return slot_list
 
-    # Inlined from Methods.Machine.LamSlotMulti.get_Zs
     def get_Zs(self) -> int:
         """Return the number of Slot of the Lamination
 
@@ -245,7 +238,6 @@ class LamSlotMulti(Lamination):
 
         return len(self.slot_list)
 
-    # Inlined from Methods.Machine.LamSlotMulti.has_slot
     def has_slot(self, is_bore: bool = True) -> bool:
         """Return if the lamination has slot on the requested radius
         (notches not taken into account, cf has_notch)
@@ -272,7 +264,6 @@ class LamSlotMulti(Lamination):
         else:
             return any([slot.is_bore == False for slot in self.slot_list])
 
-    # Inlined from Methods.Machine.LamSlotMulti.plot
     def plot(  # ty: ignore[invalid-method-override]
         self,
         fig: Figure | None = None,

@@ -22,7 +22,6 @@ class LossModelWindagePyrhonen(LossModel):
     ----------
     """
 
-    # Inlined from Methods.Loss.LossModelWindagePyrhonen.comp_loss
     def comp_loss(
         self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, np.ndarray]:
@@ -90,7 +89,6 @@ class LossModelWindagePyrhonen(LossModel):
 
         return P_density, freqs
 
-    # Inlined from Methods.Loss.LossModelWindagePyrhonen.comp_loss_freq
     def comp_loss_freq(
         self, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
@@ -157,7 +155,6 @@ class LossModelWindagePyrhonen(LossModel):
 
         return Pwindage_density, Pwindage_dict, freqs
 
-    # Inlined from Methods.Loss.LossModelWindagePyrhonen.comp_loss_time
     def comp_loss_time(
         self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
@@ -230,7 +227,6 @@ class LossModelWindagePyrhonen(LossModel):
 
         return Pwindage_density, Pwindage_dict
 
-    # Inlined from Methods.Loss.LossModelWindagePyrhonen.comp_loss_value
     def comp_loss_value(self, *, loss: Loss, output: Output) -> float:
         """Calculate Windage losses
         Equation from "Design of Rotating Electrical Machines", Second Edition, Pyrhönen, Jokinen, Hrabovcovà p528

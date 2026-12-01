@@ -36,7 +36,6 @@ class LamHoleNS(LamH):
     hole_south: list[Hole] = Field(default_factory=list)
     """lamination Holes for South pole"""
 
-    # Inlined from Methods.Machine.LamHoleNS._plot_arrow_mag
     def _plot_arrow_mag(
         self,
         ax: Axes | None = None,
@@ -153,7 +152,6 @@ class LamHoleNS(LamH):
                             arrowprops=dict(arrowstyle="->", linewidth=1, color="b"),
                         )
 
-    # Inlined from Methods.Machine.LamHoleNS.build_geometry
     def build_geometry(
         self,
         sym: int = 1,
@@ -239,7 +237,6 @@ class LamHoleNS(LamH):
 
         return surf_list
 
-    # Inlined from Methods.Machine.LamHoleNS.comp_masses
     def comp_masses(self) -> dict:
         """Compute the Lamination masses
 
@@ -263,7 +260,6 @@ class LamHoleNS(LamH):
 
         return M_dict
 
-    # Inlined from Methods.Machine.LamHoleNS.comp_periodicity_geo
     def comp_periodicity_geo(self) -> tuple[int | None, bool]:
         """Compute the geometric periodicity factor of the lamination
 
@@ -282,7 +278,6 @@ class LamHoleNS(LamH):
 
         return self.comp_periodicity_spatial()
 
-    # Inlined from Methods.Machine.LamHoleNS.comp_periodicity_spatial
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination
 
@@ -327,7 +322,6 @@ class LamHoleNS(LamH):
 
         return per_a, is_antiper_a
 
-    # Inlined from Methods.Machine.LamHoleNS.comp_surfaces
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces
 
@@ -353,7 +347,6 @@ class LamHoleNS(LamH):
 
         return S_dict
 
-    # Inlined from Methods.Machine.LamHoleNS.comp_volumes
     def comp_volumes(self) -> dict:
         """Compute the Lamination volumes
 
@@ -377,7 +370,6 @@ class LamHoleNS(LamH):
 
         return V_dict
 
-    # Inlined from Methods.Machine.LamHoleNS.get_hole_list
     def get_hole_list(self) -> list[Hole]:
         """Return the list of all the holes (North and South)
 
@@ -397,7 +389,6 @@ class LamHoleNS(LamH):
 
         return hole_list
 
-    # Inlined from Methods.Machine.LamHoleNS.get_magnet_number
     def get_magnet_number(self, sym: int = 1) -> int:
         """Return the number of magnet on the Lamination
 

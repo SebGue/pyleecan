@@ -57,7 +57,6 @@ class Loss(PyleecanModel):
     is_clean_magmesh: bool = False
     """True to clean meshsolution from OutMag after loss calculation"""
 
-    # Inlined from Methods.Loss.Loss.comp_all_losses
     def comp_all_losses(
         self,
         axes_dict: dict | None = None,
@@ -130,7 +129,6 @@ class Loss(PyleecanModel):
             )
             out_loss.loss_dict[key] = out_loss_model
 
-    # Inlined from Methods.Loss.Loss.comp_axes
     def comp_axes(
         self, output: Output, meshsol: MeshSolution | None = None
     ) -> dict[str, Data]:
@@ -182,7 +180,6 @@ class Loss(PyleecanModel):
 
         return axes_dict
 
-    # Inlined from Methods.Loss.Loss.run
     def run(self, *, output: Output) -> None:
         """Run the Loss module
 

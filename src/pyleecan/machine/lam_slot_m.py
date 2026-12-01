@@ -43,7 +43,6 @@ class LamSlotM(LamSlot):
         names = ("magnet", "magnet_north", "magnet_south")
         return [getattr(self, name) for name in names if hasattr(self, name)]
 
-    # Inlined from Methods.Machine.LamSlotM.comp_angle_d_axis
     def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
@@ -70,7 +69,6 @@ class LamSlotM(LamSlot):
 
         return angle
 
-    # Inlined from Methods.Machine.LamSlotM.get_dim_active
     def get_dim_active(self):
         """Return the dimension of the active part of the lamination (Nrad, Ntan)
 
@@ -108,7 +106,6 @@ class LamSlotM(LamSlot):
 
         return mat.shape[0:2]
 
-    # Inlined from Methods.Machine.LamSlotM.get_magnet_number
     def get_magnet_number(self, sym: int = 1) -> int:
         """Return the number of magnet on the Lamination
 
@@ -128,7 +125,6 @@ class LamSlotM(LamSlot):
         p = self.needed_pole_pair_number()
         return int(2 * p / sym)
 
-    # Inlined from Methods.Machine.LamSlotM.plot
     def plot(  # ty: ignore[invalid-method-override]
         self,
         fig: Figure | None = None,

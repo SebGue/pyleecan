@@ -42,7 +42,6 @@ class Arc2(Arc):
     )
     """opening angle of the arc"""
 
-    # Inlined from Methods.Geometry.Arc2.check
     def check(self) -> None:
         """assert that the arc is correct (begin != center)
 
@@ -74,7 +73,6 @@ class Arc2(Arc):
         if self.angle == 2 * np.pi:
             raise AngleArc2Error("You can't draw a circle with an Arc2")
 
-    # Inlined from Methods.Geometry.Arc2.comp_length
     def comp_length(self) -> float:
         """Compute the length of the arc
 
@@ -96,7 +94,6 @@ class Arc2(Arc):
         # The arc is an alpha / 2pi portion of the cercle
         return float(2 * np.pi * R * (abs(angle) / (2 * np.pi)))
 
-    # Inlined from Methods.Geometry.Arc2.comp_radius
     def comp_radius(self) -> float:
         """Compute the radius of the arc
 
@@ -117,7 +114,6 @@ class Arc2(Arc):
         zc = self.center
         return float(np.abs(z1 - zc))  # Radius of the arc
 
-    # Inlined from Methods.Geometry.Arc2.discretize
     def discretize(self, nb_point: int = Arc.ARC_NPOINT_D) -> list:
         """Return the discretize version of the Arc.
         Begin and end are always returned
@@ -162,7 +158,6 @@ class Arc2(Arc):
 
         return list_point
 
-    # Inlined from Methods.Geometry.Arc2.get_angle
     def get_angle(self, is_deg: bool = False) -> float:
         """Return the angle of the arc
 
@@ -184,7 +179,6 @@ class Arc2(Arc):
         else:
             return self.angle
 
-    # Inlined from Methods.Geometry.Arc2.get_begin
     def get_begin(self) -> complex:
         """Return the begin point of the arc
 
@@ -201,7 +195,6 @@ class Arc2(Arc):
 
         return self.begin
 
-    # Inlined from Methods.Geometry.Arc2.get_center
     def get_center(self) -> complex:
         """Return the center point of the arc
 
@@ -218,7 +211,6 @@ class Arc2(Arc):
 
         return self.center
 
-    # Inlined from Methods.Geometry.Arc2.get_end
     def get_end(self) -> complex:
         """Return the end of the arc
 
@@ -250,7 +242,6 @@ class Arc2(Arc):
             z2 = 0
         return z2
 
-    # Inlined from Methods.Geometry.Arc2.get_middle
     def get_middle(self) -> complex:
         """Return the point at the middle of the arc
 
@@ -286,7 +277,6 @@ class Arc2(Arc):
 
         return Zmid
 
-    # Inlined from Methods.Geometry.Arc2.reverse
     def reverse(self) -> None:
         """Reverse the begin and end point of the Line
 
@@ -302,7 +292,6 @@ class Arc2(Arc):
         self.begin = self.get_end()
         self.angle = -self.angle
 
-    # Inlined from Methods.Geometry.Arc2.rotate
     def rotate(self, angle: float) -> None:
         """Rotation of the Arc2 of angle
 
@@ -328,7 +317,6 @@ class Arc2(Arc):
         self.begin = self.begin * np.exp(1j * angle)
         self.center = self.center * np.exp(1j * angle)
 
-    # Inlined from Methods.Geometry.Arc2.scale
     def scale(self, scale_factor: float) -> None:
         """Scale the coordinates of the begin/end
 
@@ -347,7 +335,6 @@ class Arc2(Arc):
         self.begin = self.begin * scale_factor
         self.center = self.center * scale_factor
 
-    # Inlined from Methods.Geometry.Arc2.split_half
     def split_half(self, is_begin: bool = True) -> None:
         """Cut the line in half (modify the object)
 
@@ -366,7 +353,6 @@ class Arc2(Arc):
             self.begin = self.get_middle()
         self.angle = self.angle / 2
 
-    # Inlined from Methods.Geometry.Arc2.split_point
     def split_point(self, Z1: complex, is_begin: bool = True) -> None:
         """Cut the Arc according to a point on the arc
 
@@ -395,7 +381,6 @@ class Arc2(Arc):
             self.angle = np.angle((self.get_end() - Zc) * np.exp(-1j * np.angle(Z1)))
             self.begin = Z1
 
-    # Inlined from Methods.Geometry.Arc2.translate
     def translate(self, Zt: complex) -> None:
         """Translate the Arc2 object with
 

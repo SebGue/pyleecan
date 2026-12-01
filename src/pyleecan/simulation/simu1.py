@@ -47,7 +47,6 @@ class Simu1(Simulation):
     loss: Loss | None = None
     """Loss moduale"""
 
-    # Inlined from Methods.Simulation.Simu1.run_single
     def run_single(self, *, output: Output) -> None:
         """Run the simulation
 

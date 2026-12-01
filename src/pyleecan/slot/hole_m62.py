@@ -70,7 +70,6 @@ class HoleM62(HoleMag):
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
     """First Magnet"""
 
-    # Inlined from Methods.Slot.HoleM62._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -115,7 +114,6 @@ class HoleM62(HoleMag):
 
         return point_dict
 
-    # Inlined from Methods.Slot.HoleM62.build_geometry
     def build_geometry(
         self,
         alpha: float = 0,
@@ -208,7 +206,6 @@ class HoleM62(HoleMag):
 
         return surf_list
 
-    # Inlined from Methods.Slot.HoleM62.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the HoleM62 object is correct
 
@@ -236,7 +233,6 @@ class HoleM62(HoleMag):
         elif self.H1 is None:
             raise S62_NoneError("You must set H1 !")
 
-    # Inlined from Methods.Slot.HoleM62.comp_magnetization_dict
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
         Mangetization angle with Hole centered on Ox axis
@@ -279,7 +275,6 @@ class HoleM62(HoleMag):
 
         return mag_dict
 
-    # Inlined from Methods.Slot.HoleM62.comp_radius
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the min and max circle that contains the slot
 
@@ -308,7 +303,6 @@ class HoleM62(HoleMag):
 
         return (Rmin, Rmax)
 
-    # Inlined from Methods.Slot.HoleM62.comp_surface
     def comp_surface(self, *, lam: Lamination) -> float:
         """Compute the surface of the Hole
 
@@ -347,7 +341,6 @@ class HoleM62(HoleMag):
 
             return self.H0 * self.W0 + Stop - Sbot
 
-    # Inlined from Methods.Slot.HoleM62.comp_surface_magnet_id
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
         """Compute the surface of the hole magnet of the corresponding index
 
@@ -372,7 +365,6 @@ class HoleM62(HoleMag):
             return self.comp_surface(lam=lam)  # Full magnet, no air
         return 0
 
-    # Inlined from Methods.Slot.HoleM62.has_magnet
     def has_magnet(self) -> bool:
         """Return if the Hole has magnets
 
@@ -389,7 +381,6 @@ class HoleM62(HoleMag):
 
         return self.magnet_0 is not None
 
-    # Inlined from Methods.Slot.HoleM62.plot_schematics
     def plot_schematics(
         self,
         is_return_default: bool = False,
@@ -645,7 +636,6 @@ class HoleM62(HoleMag):
                 fig.show()
             return fig, ax
 
-    # Inlined from Methods.Slot.HoleM62.plot_schematics_radial
     def plot_schematics_radial(
         self,
         is_return_default: bool = False,
@@ -907,7 +897,6 @@ class HoleM62(HoleMag):
                 fig.show()
             return fig, ax
 
-    # Inlined from Methods.Slot.HoleM62.remove_magnet
     def remove_magnet(self) -> None:
         """Remove the magnet (set to None) of the Hole
 

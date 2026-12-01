@@ -60,7 +60,6 @@ class EEC_PMSM(EEC):
     Phiq_mag: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
     """Stator winding flux along q-axis in open-circuit (rotor flux linkage)"""
 
-    # Inlined from Methods.Simulation.EEC_PMSM.clear_parameters
     def clear_parameters(self) -> None:
         """Clear all the parameters of an EEC_PMSM
 
@@ -80,7 +79,6 @@ class EEC_PMSM(EEC):
         self.Xkr_skinS, self.Xke_skinS = 1, 1
         self.Xkr_skinR, self.Xke_skinR = 1, 1
 
-    # Inlined from Methods.Simulation.EEC_PMSM.comp_BEMF_harmonics
     @staticmethod
     def comp_BEMF_harmonics(Phi_A, Phi_B, Phi_C, delta, time, is_test=False):
         """
@@ -237,7 +235,6 @@ class EEC_PMSM(EEC):
 
         return E_d, E_q, E_h, freqs_d, freqs_q, freqs_h
 
-    # Inlined from Methods.Simulation.EEC_PMSM.comp_joule_losses
     def comp_joule_losses(self, out_dict: dict, machine: Machine) -> dict:
         """Compute the electrical Joule losses
 
@@ -267,7 +264,6 @@ class EEC_PMSM(EEC):
 
         return out_dict
 
-    # Inlined from Methods.Simulation.EEC_PMSM.comp_Ld
     def comp_Ld(self, *, machine: Machine) -> None:
         """Compute and set the stator winding inductance along d-axis for the EEC
 
@@ -291,7 +287,6 @@ class EEC_PMSM(EEC):
         else:
             self.Ld = None
 
-    # Inlined from Methods.Simulation.EEC_PMSM.comp_Lq
     def comp_Lq(self, *, machine: Machine) -> None:
         """Compute and set the stator winding inductance along q-axis for the EEC
 
@@ -315,7 +310,6 @@ class EEC_PMSM(EEC):
         else:
             self.Lq = None
 
-    # Inlined from Methods.Simulation.EEC_PMSM.comp_parameters
     def comp_parameters(self, *, machine: Machine) -> None:
         """Compute and set the parameter attributes of the EEC that are not set:
         resistance, skin effect factors, inductance, fluxlinkage and back emf
@@ -357,7 +351,6 @@ class EEC_PMSM(EEC):
         if self.Lq is None:
             self.comp_Lq(machine=machine)
 
-    # Inlined from Methods.Simulation.EEC_PMSM.comp_Phidq
     def comp_Phidq(self, *, machine: Machine) -> None:
         """Compute and set the stator winding flux for the equivalent electrical circuit
 
@@ -394,7 +387,6 @@ class EEC_PMSM(EEC):
         self.Phid = Phid
         self.Phiq = Phiq
 
-    # Inlined from Methods.Simulation.EEC_PMSM.comp_Phidq_mag
     def comp_Phidq_mag(self, *, machine: Machine) -> None:
         """Compute and set the stator winding flux in open-circuit for the EEC
 
@@ -415,7 +407,6 @@ class EEC_PMSM(EEC):
         self.Phid_mag = float(Phi_dqh_mag_mean[0])
         self.Phiq_mag = float(Phi_dqh_mag_mean[1])
 
-    # Inlined from Methods.Simulation.EEC_PMSM.comp_torque_sync_rel
     def comp_torque_sync_rel(
         self, *, machine: Machine
     ) -> tuple[float | np.ndarray, float | np.ndarray]:
@@ -461,7 +452,6 @@ class EEC_PMSM(EEC):
 
         return Tem_sync, Tem_rel
 
-    # Inlined from Methods.Simulation.EEC_PMSM.solve
     def solve(self) -> dict:
         """Compute the parameters dict for the equivalent electrical circuit
         cf "Advanced Electrical Drives, analysis, modeling, control"
@@ -539,7 +529,6 @@ class EEC_PMSM(EEC):
 
         return out_dict
 
-    # Inlined from Methods.Simulation.EEC_PMSM.solve_PWM
     def solve_PWM(
         self,
         output: Output,
@@ -724,7 +713,6 @@ class EEC_PMSM(EEC):
 
         return Is_PWM_n
 
-    # Inlined from Methods.Simulation.EEC_PMSM.update_from_ref
     def update_from_ref(self, LUT_ref: LUTdq, *, machine: Machine) -> None:
         """Compute and set the parameter attributes of the EEC from a reference LUT:
         resistance, skin effect factors, inductance, fluxlinkage and back emf

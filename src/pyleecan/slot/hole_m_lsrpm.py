@@ -84,7 +84,6 @@ class HoleMLSRPM(HoleMag):
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
     """Magnet of the hole"""
 
-    # Inlined from Methods.Slot.HoleMLSRPM._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -168,7 +167,6 @@ class HoleMLSRPM(HoleMag):
         point_dict["Zw2"] = Zw2
         return point_dict
 
-    # Inlined from Methods.Slot.HoleMLSRPM.build_geometry
     def build_geometry(
         self,
         alpha: float = 0,
@@ -342,7 +340,6 @@ class HoleMLSRPM(HoleMag):
 
         return surf_list
 
-    # Inlined from Methods.Slot.HoleMLSRPM.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the HoleMLSRPM object is correct
 
@@ -380,7 +377,6 @@ class HoleMLSRPM(HoleMag):
         elif self.magnet_0 is None:
             raise SLSRPM_NoneError("You must set magnet_0 !")
 
-    # Inlined from Methods.Slot.HoleMLSRPM.comp_magnetization_dict
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
         Mangetization angle with Hole centered on Ox axis
@@ -425,7 +421,6 @@ class HoleMLSRPM(HoleMag):
 
         return mag_dict
 
-    # Inlined from Methods.Slot.HoleMLSRPM.comp_mass_magnet
     def comp_mass_magnet(self, *, lam: Lamination) -> float:
         """Compute the mass of the magnet (if any)
 
@@ -445,7 +440,6 @@ class HoleMLSRPM(HoleMag):
 
         return self.comp_mass_magnets(lam=lam)
 
-    # Inlined from Methods.Slot.HoleMLSRPM.comp_surface_magnet
     def comp_surface_magnet(self, *, lam: Lamination) -> float:
         """Compute the surface of the Hole
 
@@ -488,7 +482,6 @@ class HoleMLSRPM(HoleMag):
 
         return S_magnet
 
-    # Inlined from Methods.Slot.HoleMLSRPM.comp_volume_magnet
     def comp_volume_magnet(self, *, lam: Lamination) -> float:
         """Compute the volume of the magnet (if any)
 
@@ -513,7 +506,6 @@ class HoleMLSRPM(HoleMag):
         else:
             return 0
 
-    # Inlined from Methods.Slot.HoleMLSRPM.has_magnet
     def has_magnet(self) -> bool:
         """Return if the Hole has magnets
 
@@ -530,7 +522,6 @@ class HoleMLSRPM(HoleMag):
 
         return self.magnet_0 is not None
 
-    # Inlined from Methods.Slot.HoleMLSRPM.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,
@@ -900,7 +891,6 @@ class HoleMLSRPM(HoleMag):
                 fig.show()
             return fig, ax
 
-    # Inlined from Methods.Slot.HoleMLSRPM.remove_magnet
     def remove_magnet(self) -> None:
         """Remove the magnet (set to None) of the Hole
 
@@ -912,7 +902,6 @@ class HoleMLSRPM(HoleMag):
 
         self.magnet_0 = None
 
-    # Inlined from Methods.Slot.HoleMLSRPM.comp_surface_magnet_id
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
         """Compute the surface of the hole magnet of the corresponding index
 

@@ -24,7 +24,6 @@ class MachineUD(Machine):
     is_sync: bool = True
     """True if the machine should be handled as a Synchronous machine"""
 
-    # Inlined from Methods.Machine.MachineUD.build_geometry
     def build_geometry(
         self, sym: int = 1, alpha: float = 0, delta: complex = 0
     ) -> list:
@@ -68,7 +67,6 @@ class MachineUD(Machine):
 
         return surf_list
 
-    # Inlined from Methods.Machine.MachineUD.is_synchronous
     def is_synchronous(self) -> bool:
         """Return if a machine is synchronous or not
 

@@ -10,7 +10,6 @@ class PostMethod(Post):
     ----------
     """
 
-    # Inlined from Methods.Post.PostMethod.run
     def run(self, output):
         """Method to raise an NotImplementedError"""
         raise NotImplementedError

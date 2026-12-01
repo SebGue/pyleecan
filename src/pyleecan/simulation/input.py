@@ -96,7 +96,6 @@ class Input(PyleecanModel):
         """Operating point, which must be set"""
         return needed(self.OP, "OP")
 
-    # Inlined from Methods.Simulation.Input.comp_axes
     def comp_axes(
         self,
         axes_list: list,
@@ -286,7 +285,6 @@ class Input(PyleecanModel):
 
         return axes_dict
 
-    # Inlined from Methods.Simulation.Input.comp_axis_angle
     def comp_axis_angle(
         self,
         p: int,
@@ -370,7 +368,6 @@ class Input(PyleecanModel):
 
         return Angle
 
-    # Inlined from Methods.Simulation.Input.comp_axis_phase
     def comp_axis_phase(
         self,
         lamination: Lamination,
@@ -453,7 +450,6 @@ class Input(PyleecanModel):
 
         return Phase
 
-    # Inlined from Methods.Simulation.Input.comp_axis_time
     def comp_axis_time(
         self,
         p: int,

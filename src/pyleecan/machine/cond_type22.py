@@ -25,7 +25,6 @@ class CondType22(Conductor):
     Sbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
     """Surface of the Slot"""
 
-    # Inlined from Methods.Machine.CondType22.comp_height_wire
     def comp_height_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
@@ -55,7 +54,6 @@ class CondType22(Conductor):
 
         return Hbar
 
-    # Inlined from Methods.Machine.CondType22.comp_nb_circumferential_wire
     def comp_nb_circumferential_wire(self) -> int:
         """Return number of adjacent wires in circumferential direction
 
@@ -73,7 +71,6 @@ class CondType22(Conductor):
 
         return 1
 
-    # Inlined from Methods.Machine.CondType22.comp_nb_radial_wire
     def comp_nb_radial_wire(self) -> int:
         """Return number of adjacent wires in radial direction
 
@@ -91,7 +88,6 @@ class CondType22(Conductor):
 
         return 1
 
-    # Inlined from Methods.Machine.CondType22.comp_surface
     def comp_surface(self) -> float:
         """Compute the surface of the conductor
 
@@ -109,7 +105,6 @@ class CondType22(Conductor):
 
         return self.Sbar
 
-    # Inlined from Methods.Machine.CondType22.comp_surface_active
     def comp_surface_active(self) -> float:
         """Compute the active surface of the conductor
 
@@ -127,7 +122,6 @@ class CondType22(Conductor):
 
         return self.Sbar
 
-    # Inlined from Methods.Machine.CondType22.comp_width_wire
     def comp_width_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
@@ -157,7 +151,6 @@ class CondType22(Conductor):
 
         return Wbar
 
-    # Inlined from Methods.Machine.CondType22.is_round_wire
     def is_round_wire(self) -> bool:
         """Return if wire is round
 

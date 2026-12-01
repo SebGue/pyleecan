@@ -18,7 +18,6 @@ class FPGNSeg(GaussPoint):
     nb_gauss_point: int = 4
     """Nb of gauss point to be used"""
 
-    # Inlined from Methods.Mesh.FPGNSeg.get_gauss_points
     def get_gauss_points(self):
         """Return the gauss points and weights for Segments"""
 

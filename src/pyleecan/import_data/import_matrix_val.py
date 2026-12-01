@@ -24,7 +24,6 @@ class ImportMatrixVal(ImportMatrix):
     value: NDArray | None = None
     """The matrix to return"""
 
-    # Inlined from Methods.Import.ImportMatrixVal.get_data
     def get_data(self) -> np.ndarray:
         """Return the object's matrix
 

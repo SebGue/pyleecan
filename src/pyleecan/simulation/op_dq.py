@@ -35,7 +35,6 @@ class OPdq(OP):
     Uq_ref: float | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
     """q-axis voltage rms value"""
 
-    # Inlined from Methods.Simulation.OPdq.get_felec
     def get_felec(self, p: int | None = None) -> float:
         """Returns the electrical frequency
 
@@ -66,7 +65,6 @@ class OPdq(OP):
 
         return self.felec
 
-    # Inlined from Methods.Simulation.OPdq.get_I0_Phi0
     def get_I0_Phi0(self) -> dict:
         """Return I0 and Phi0
 
@@ -86,7 +84,6 @@ class OPdq(OP):
             Z = self.Id_ref + 1j * self.Iq_ref
             return {"I0": abs(Z), "Phi0": np.angle(Z) % (2 * np.pi)}
 
-    # Inlined from Methods.Simulation.OPdq.get_Id_Iq
     def get_Id_Iq(self) -> dict:
         """Return Id and Iq
 
@@ -103,7 +100,6 @@ class OPdq(OP):
 
         return {"Id": self.Id_ref, "Iq": self.Iq_ref}
 
-    # Inlined from Methods.Simulation.OPdq.get_N0
     def get_N0(self, p: int | None = None) -> float:
         """Returns the Rotor speed
 
@@ -134,7 +130,6 @@ class OPdq(OP):
 
         return self.N0
 
-    # Inlined from Methods.Simulation.OPdq.get_slip
     def get_slip(self) -> float:
         """Returns the Rotor mechanical slip
 
@@ -151,7 +146,6 @@ class OPdq(OP):
 
         return 0
 
-    # Inlined from Methods.Simulation.OPdq.get_U0_UPhi0
     def get_U0_UPhi0(self) -> dict:
         """Return U0 and UPhi0
         Parameters
@@ -171,7 +165,6 @@ class OPdq(OP):
             Z = self.Ud_ref + 1j * self.Uq_ref
             return {"U0": abs(Z), "UPhi0": np.angle(Z) % (2 * np.pi)}
 
-    # Inlined from Methods.Simulation.OPdq.get_Ud_Uq
     def get_Ud_Uq(self) -> dict:
         """Return Ud and Uq
 
@@ -188,7 +181,6 @@ class OPdq(OP):
 
         return {"Ud": self.Ud_ref, "Uq": self.Uq_ref}
 
-    # Inlined from Methods.Simulation.OPdq.set_I0_Phi0
     def set_I0_Phi0(self, I0: float, Phi0: float) -> None:
         """Set the value for I0 and IPhi0
 
@@ -210,7 +202,6 @@ class OPdq(OP):
             self.Id_ref = Z.real
             self.Iq_ref = Z.imag
 
-    # Inlined from Methods.Simulation.OPdq.set_Id_Iq
     def set_Id_Iq(self, Id: float, Iq: float) -> None:
         """Set the value for Id and Iq
 
@@ -227,7 +218,6 @@ class OPdq(OP):
         self.Id_ref = Id
         self.Iq_ref = Iq
 
-    # Inlined from Methods.Simulation.OPdq.set_U0_UPhi0
     def set_U0_UPhi0(self, U0: float, UPhi0: float) -> None:
         """Set the value for U0 and UPhi0
         Parameters
@@ -248,7 +238,6 @@ class OPdq(OP):
             self.Ud_ref = Z.real
             self.Uq_ref = Z.imag
 
-    # Inlined from Methods.Simulation.OPdq.set_Ud_Uq
     def set_Ud_Uq(self, Ud: float, Uq: float) -> None:
         """Set the value for Ud and Uq
 

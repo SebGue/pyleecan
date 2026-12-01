@@ -108,7 +108,6 @@ class HoleM61(HoleMag):
     magnet_3: Magnet | None = Field(default_factory=lambda: Magnet())
     """Fourth Magnet"""
 
-    # Inlined from Methods.Slot.HoleM61._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -218,7 +217,6 @@ class HoleM61(HoleMag):
 
         return point_dict
 
-    # Inlined from Methods.Slot.HoleM61.build_geometry
     def build_geometry(
         self,
         alpha: float = 0,
@@ -596,7 +594,6 @@ class HoleM61(HoleMag):
 
         return surf_list
 
-    # Inlined from Methods.Slot.HoleM61.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the HoleM61 object is correct
 
@@ -637,7 +634,6 @@ class HoleM61(HoleMag):
         if self.H2 > self.H0:
             raise S61_WCheckError("You must have H2 < H0")
 
-    # Inlined from Methods.Slot.HoleM61.comp_magnetization_dict
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
         Mangetization angle with Hole centered on Ox axis
@@ -682,7 +678,6 @@ class HoleM61(HoleMag):
 
         return mag_dict
 
-    # Inlined from Methods.Slot.HoleM61.comp_radius
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the min and max circle that contains the slot
 
@@ -712,7 +707,6 @@ class HoleM61(HoleMag):
             raise S61_NoneError("You must set W1 and W2 (hole with magnets) !")
         return self.W1, self.W2
 
-    # Inlined from Methods.Slot.HoleM61.comp_surface_magnet_id
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
         """Compute the surface of the hole magnet of the corresponding index
 
@@ -741,7 +735,6 @@ class HoleM61(HoleMag):
             raise Exception("Error index isn't equal at 0, 1, 2 or 3")
         return 0
 
-    # Inlined from Methods.Slot.HoleM61.has_magnet
     def has_magnet(self) -> bool:
         """Return if the Hole has magnets
 
@@ -763,7 +756,6 @@ class HoleM61(HoleMag):
             or self.magnet_3 is not None
         )
 
-    # Inlined from Methods.Slot.HoleM61.plot_schematics
     def plot_schematics(
         self,
         is_return_default: bool = False,
@@ -1327,7 +1319,6 @@ class HoleM61(HoleMag):
             fig.show()
         return fig, ax
 
-    # Inlined from Methods.Slot.HoleM61.remove_magnet
     def remove_magnet(self) -> None:
         """Remove the magnet (set to None) of the Hole
 

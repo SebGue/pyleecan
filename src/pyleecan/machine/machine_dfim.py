@@ -25,7 +25,6 @@ class MachineDFIM(MachineAsync):
     stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
     """Machine's Stator"""
 
-    # Inlined from Methods.Machine.MachineDFIM.check
     def check(self) -> None:
         """Check that the Machine object is correct
 
@@ -59,7 +58,6 @@ class MachineDFIM(MachineAsync):
                 "The stator and the rotor winding must have the same value for p"
             )
 
-    # Inlined from Methods.Machine.MachineDFIM.get_machine_type
     def get_machine_type(self) -> str:
         """Return a string with the may information about the machine architecture
 

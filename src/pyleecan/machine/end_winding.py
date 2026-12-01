@@ -25,7 +25,6 @@ class EndWinding(PyleecanModel):
     Lew_enforced: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "H"})
     """Enforced end-winding lekage inductance"""
 
-    # Inlined from Methods.Machine.EndWinding.comp_inductance
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:
         """Return the enforced end winding inductance
 
@@ -46,7 +45,6 @@ class EndWinding(PyleecanModel):
 
         return needed(self.Lew_enforced, "Lew_enforced")
 
-    # Inlined from Methods.Machine.EndWinding.comp_length
     def comp_length(self, *, winding: Winding, lam: Lamination) -> float:
         """Compute the end winding conductor length on one side for a half-turn
         excluding the straight conductor length outside of the lamination (winding.Lewout).

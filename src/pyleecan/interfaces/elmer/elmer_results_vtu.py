@@ -46,7 +46,6 @@ class ElmerResultsVTU(Elmer):
     store_dict: dict[str, Any] = Field(default_factory=dict)
     """Dict containing the data names to store"""
 
-    # Inlined from Methods.Elmer.ElmerResultsVTU.build_meshsolution
     def build_meshsolution(self) -> MeshSolution:
         """Get the mesh and solution data from an Elmer VTU results file
 

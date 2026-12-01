@@ -71,7 +71,6 @@ class Electrical(PyleecanModel):
     is_skin_effect_inductance: bool = True
     """True to include skin effect on inductance if type_skin_effect != False"""
 
-    # Inlined from Methods.Simulation.Electrical.comp_power
     def comp_power(self, out_dict: dict, machine):
         """Compute the electrical average power
 
@@ -94,7 +93,6 @@ class Electrical(PyleecanModel):
 
         return out_dict
 
-    # Inlined from Methods.Simulation.Electrical.comp_torque
     def comp_torque(self, out_dict: dict, N0):
         """Compute the electrical average torque
 
@@ -116,7 +114,6 @@ class Electrical(PyleecanModel):
 
         return out_dict
 
-    # Inlined from Methods.Simulation.Electrical.gen_drive
     def gen_drive(self, output: Output) -> None:
         """Generate the drive for the equivalent electrical circuit (only PWM drive for now)
 
@@ -209,7 +206,6 @@ class Electrical(PyleecanModel):
         # Store Time_PWM axis in axes_dict
         output.elec.axes_dict["time"] = Time_PWM
 
-    # Inlined from Methods.Simulation.Electrical.run
     def run(self, *, output: Output) -> None:
         """Run the Electrical module
 

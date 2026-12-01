@@ -60,7 +60,6 @@ class SlotCirc(Slot):
     is_H0_bore: bool = True
     """True to define H0 from top of arc to bore radius, False top arc to middle of W0 segment"""
 
-    # Inlined from Methods.Slot.SlotCirc._comp_line_dict
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
         If a line has begin==end, it is replaced by "None" (dict has always the same number of keys)
@@ -118,7 +117,6 @@ class SlotCirc(Slot):
 
         return line_dict
 
-    # Inlined from Methods.Slot.SlotCirc._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -168,7 +166,6 @@ class SlotCirc(Slot):
             point_dict["R0"] = R0
         return point_dict
 
-    # Inlined from Methods.Slot.SlotCirc._comp_R0
     def _comp_R0(self, *, lam: Lamination) -> float:
         """Compute the radius of the circle
 
@@ -197,7 +194,6 @@ class SlotCirc(Slot):
 
             return ((self.W0 / 2) ** 2 + self.H0**2) / (2 * self.H0)
 
-    # Inlined from Methods.Slot.SlotCirc.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -224,7 +220,6 @@ class SlotCirc(Slot):
         ]
         return [line for line in curve_list if line is not None]
 
-    # Inlined from Methods.Slot.SlotCirc.check
     def check(self, *, lam: Lamination):
         """Check that the SlotCirc object is correct
 
@@ -241,7 +236,6 @@ class SlotCirc(Slot):
         """
         pass
 
-    # Inlined from Methods.Slot.SlotCirc.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
@@ -262,7 +256,6 @@ class SlotCirc(Slot):
 
         return float(2 * np.arcsin(self.W0 / (2 * Rbo)))
 
-    # Inlined from Methods.Slot.SlotCirc.comp_height
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the top of the Slot is an Arc
@@ -284,7 +277,6 @@ class SlotCirc(Slot):
 
         return self.comp_height_active(lam=lam)
 
-    # Inlined from Methods.Slot.SlotCirc.comp_height_active
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the winding area
 
@@ -314,7 +306,6 @@ class SlotCirc(Slot):
             Rbo = self.get_Rbo(lam=lam)
             return abs(Rbo - abs(ZM))
 
-    # Inlined from Methods.Slot.SlotCirc.comp_surface
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -337,7 +328,6 @@ class SlotCirc(Slot):
 
         return self.comp_surface_active(lam=lam)
 
-    # Inlined from Methods.Slot.SlotCirc.comp_surface_active
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner surface for winding (by analytical computation)
 
@@ -378,7 +368,6 @@ class SlotCirc(Slot):
             else:
                 return S1 - S2 + S3
 
-    # Inlined from Methods.Slot.SlotCirc.comp_surface_opening
     def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -401,7 +390,6 @@ class SlotCirc(Slot):
 
         return 0
 
-    # Inlined from Methods.Slot.SlotCirc.convert_to_H0_bore
     def convert_to_H0_bore(self, *, lam: Lamination) -> None:
         """Convert the slot to the other definition of H0
 
@@ -422,7 +410,6 @@ class SlotCirc(Slot):
         self.H0 = self.comp_height(lam=lam)
         self.is_H0_bore = True
 
-    # Inlined from Methods.Slot.SlotCirc.get_surface_active
     def get_surface_active(
         self,
         alpha: float = 0,
@@ -482,7 +469,6 @@ class SlotCirc(Slot):
 
         return surface
 
-    # Inlined from Methods.Slot.SlotCirc.get_surface_opening
     def get_surface_opening(
         self,
         alpha: float = 0,
@@ -516,7 +502,6 @@ class SlotCirc(Slot):
         # No opening surface in SlotCirc
         return []
 
-    # Inlined from Methods.Slot.SlotCirc.plot_schematics
     def plot_schematics(
         self,
         is_default=False,

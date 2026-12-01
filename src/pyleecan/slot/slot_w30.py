@@ -84,7 +84,6 @@ class SlotW30(Slot):
     R2: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
     """Bottom radius"""
 
-    # Inlined from Methods.Slot.SlotW30._comp_line_dict
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
         If a line has begin==end, it is replaced by "None" (dict has always the same number of keys)
@@ -239,7 +238,6 @@ class SlotW30(Slot):
 
         return line_dict
 
-    # Inlined from Methods.Slot.SlotW30._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -460,7 +458,6 @@ class SlotW30(Slot):
 
         return point_dict
 
-    # Inlined from Methods.Slot.SlotW30.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -536,7 +533,6 @@ class SlotW30(Slot):
 
         return [line for line in curve_list if line is not None]
 
-    # Inlined from Methods.Slot.SlotW30.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the SlotW30 object is correct
 
@@ -609,7 +605,6 @@ class SlotW30(Slot):
             else:
                 raise S30_W3Error("W3 is too high")
 
-    # Inlined from Methods.Slot.SlotW30.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
@@ -631,7 +626,6 @@ class SlotW30(Slot):
 
         return float(2 * np.arcsin(self.W0 / (2 * Rbo)))
 
-    # Inlined from Methods.Slot.SlotW30.comp_height
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
@@ -671,7 +665,6 @@ class SlotW30(Slot):
         else:
             return abs((Z7 + Z6) / 2 - Rbo)
 
-    # Inlined from Methods.Slot.SlotW30.comp_height_active
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the winding area
 
@@ -692,7 +685,6 @@ class SlotW30(Slot):
         """
         return self.H1
 
-    # Inlined from Methods.Slot.SlotW30.comp_surface
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -716,7 +708,6 @@ class SlotW30(Slot):
         # comp_surface_opening is an analytical computation
         return self.comp_surface_active(lam=lam) + self.comp_surface_opening(lam=lam)
 
-    # Inlined from Methods.Slot.SlotW30.comp_surface_opening
     def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -751,7 +742,6 @@ class SlotW30(Slot):
         else:
             return S1 + Sarc
 
-    # Inlined from Methods.Slot.SlotW30.get_surface_active
     def get_surface_active(
         self,
         alpha: float = 0,
@@ -856,7 +846,6 @@ class SlotW30(Slot):
 
         return surface
 
-    # Inlined from Methods.Slot.SlotW30.get_surface_opening
     def get_surface_opening(
         self,
         alpha: float = 0,
@@ -923,7 +912,6 @@ class SlotW30(Slot):
 
         return [surface]
 
-    # Inlined from Methods.Slot.SlotW30.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

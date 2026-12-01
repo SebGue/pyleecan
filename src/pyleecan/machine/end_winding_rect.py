@@ -37,7 +37,6 @@ class EndWindingRect(EndWinding):
     lambda_width: float = Field(default=0, ge=0)
     """permeance factor related to end winding width"""
 
-    # Inlined from Methods.Machine.EndWindingRect.comp_inductance
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:
         """Compute the end winding inductance based on permeance coefficient stored in EndWindingRect object
         from "Design of Rotating Electrical Machines", J. Pyrhonen, second edition
@@ -81,7 +80,6 @@ class EndWindingRect(EndWinding):
 
         return Lw
 
-    # Inlined from Methods.Machine.EndWindingRect.comp_length
     def comp_length(self, *, winding: Winding, lam: Lamination) -> float:
         """Compute the end winding conductor length on one side for a half-turn
         excluding the straight conductor length outside of the lamination (winding.Lewout).

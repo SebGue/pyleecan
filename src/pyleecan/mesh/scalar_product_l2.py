@@ -12,7 +12,6 @@ class ScalarProductL2(ScalarProduct):
     ----------
     """
 
-    # Inlined from Methods.Mesh.ScalarProductL2.scalar_product
     def scalar_product(
         self,
         funca: np.ndarray,

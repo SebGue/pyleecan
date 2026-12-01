@@ -66,7 +66,6 @@ class MeshMat(Mesh):
     def _is_renum(self, value):
         self.is_renum = value
 
-    # Inlined from Methods.Mesh.MeshMat.add_element
     def add_element(
         self, node_indices: np.typing.ArrayLike, element_type: str
     ) -> Union[int, None]:
@@ -99,7 +98,6 @@ class MeshMat(Mesh):
         else:
             return None
 
-    # Inlined from Methods.Mesh.MeshMat.clear_element
     def clear_element(self):
         """Remove non-used elements based on node indices.
 
@@ -116,7 +114,6 @@ class MeshMat(Mesh):
         # TODO
         raise NotImplementedError("The clear_element method is not yet implemented")
 
-    # Inlined from Methods.Mesh.MeshMat.clear_node
     def clear_node(self) -> None:
         """Remove non-used nodes based on elements connectivity.
 
@@ -152,7 +149,6 @@ class MeshMat(Mesh):
             indice=node_indice,
         )
 
-    # Inlined from Methods.Mesh.MeshMat.convert
     def convert(
         self,
         meshtype: Literal["MeshVTK", "MeshMat"] = "MeshMat",
@@ -235,7 +231,6 @@ class MeshMat(Mesh):
 
         return mesh_vtk
 
-    # Inlined from Methods.Mesh.MeshMat.find_element
     def find_element(self, points: np.ndarray, normal_t=None) -> tuple[list, list]:
         """Return the elements containing the target point(s)
 
@@ -343,7 +338,6 @@ class MeshMat(Mesh):
 
         return element_prop_list, element_list
 
-    # Inlined from Methods.Mesh.MeshMat.get_element
     def get_element(
         self,
         element_indices: Optional[Union[int, List[int]]] = None,
@@ -450,7 +444,6 @@ class MeshMat(Mesh):
                 )
         return element_name
 
-    # Inlined from Methods.Mesh.MeshMat.get_element_area
     def get_element_area(
         self,
         element_indices: Optional[List[int]] = None,
@@ -504,7 +497,6 @@ class MeshMat(Mesh):
 
         return np.array(area)
 
-    # Inlined from Methods.Mesh.MeshMat.get_element_coordinate
     def get_element_coordinate(
         self,
         element_indices: Optional[List[int]] = None,
@@ -546,7 +538,6 @@ class MeshMat(Mesh):
 
         return node_coordinates
 
-    # Inlined from Methods.Mesh.MeshMat.get_element_nb
     def get_element_nb(self) -> int:
         """Return the total number of element of all kind
 
@@ -565,7 +556,6 @@ class MeshMat(Mesh):
 
         return nb_element
 
-    # Inlined from Methods.Mesh.MeshMat.get_mesh_pv
     def get_mesh_pv(
         self, path: str = f"{RESULT_DIR}/temp.vtk", indices: Optional[List[int]] = None
     ) -> Any:
@@ -613,7 +603,6 @@ class MeshMat(Mesh):
 
         return mesh
 
-    # Inlined from Methods.Mesh.MeshMat.get_node2element
     def get_node2element(self, node_indice: int) -> np.ndarray:
         """Return all element indices of elements containing a node.
 
@@ -639,7 +628,6 @@ class MeshMat(Mesh):
 
         return element_indices
 
-    # Inlined from Methods.Mesh.MeshMat.get_node_coordinate
     def get_node_coordinate(
         self, indices: Optional[np.typing.ArrayLike] = None
     ) -> np.ndarray:
@@ -661,7 +649,6 @@ class MeshMat(Mesh):
         else:
             return self.node.get_coord(indices)
 
-    # Inlined from Methods.Mesh.MeshMat.get_node_indice
     def get_node_indice(
         self, coordinates: Optional[np.typing.ArrayLike] = None
     ) -> np.typing.ArrayLike:
@@ -686,7 +673,6 @@ class MeshMat(Mesh):
         else:
             raise NotImplementedError("Providing coordinates is not supported yet.")
 
-    # Inlined from Methods.Mesh.MeshMat.interface
     def interface(self, other_mesh: "MeshMat") -> "MeshMat":
         """Define a MeshMat object corresponding to the exact intersection between two meshes (nodes must be in both meshes).
 
@@ -767,7 +753,6 @@ class MeshMat(Mesh):
 
         return new_mesh
 
-    # Inlined from Methods.Mesh.MeshMat.renum
     def renum(self) -> None:
         """Restart point indices from 0, and update connectivity. Indices of elements stay the same.
 
@@ -814,7 +799,6 @@ class MeshMat(Mesh):
 
             self._is_renum = False
 
-    # Inlined from Methods.Mesh.MeshMat.save_vtk
     def save_vtk(self, save_path: str) -> None:
         """Save mesh to a .vtk file
 

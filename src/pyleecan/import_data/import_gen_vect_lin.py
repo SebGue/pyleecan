@@ -34,7 +34,6 @@ class ImportGenVectLin(ImportMatrix):
     endpoint: bool = True
     """If True, stop is the last sample. Otherwise, it is not included"""
 
-    # Inlined from Methods.Import.ImportGenVectLin.check
     def check(self) -> None:
         """Check that the object is correctly set"""
         if self.start is None:
@@ -48,7 +47,6 @@ class ImportGenVectLin(ImportMatrix):
         if self.endpoint is None:
             self.endpoint = True
 
-    # Inlined from Methods.Import.ImportGenVectLin.comp_step
     def comp_step(self):
         """Compute the Step between two points of the linspace"""
 
@@ -56,7 +54,6 @@ class ImportGenVectLin(ImportMatrix):
         data = self.get_data()
         return data[1] - data[0]
 
-    # Inlined from Methods.Import.ImportGenVectLin.get_data
     def get_data(self) -> np.ndarray:
         """Generate the linspace vector
 

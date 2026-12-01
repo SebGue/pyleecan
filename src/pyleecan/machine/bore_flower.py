@@ -50,7 +50,6 @@ class BoreFlower(Bore):
     Rarc: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
     """Radius of the flower arc"""
 
-    # Inlined from Methods.Machine.BoreFlower.comp_periodicity_spatial
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore
 
@@ -69,7 +68,6 @@ class BoreFlower(Bore):
 
         return self.N, False
 
-    # Inlined from Methods.Machine.BoreFlower.get_bore_line
     def get_bore_line(self, prop_dict: dict | None = None, *, lam: Lamination) -> list:
         """Return the bore line description
 
@@ -106,7 +104,6 @@ class BoreFlower(Bore):
             bore_list.append(arc)
         return bore_list
 
-    # Inlined from Methods.Machine.BoreFlower.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

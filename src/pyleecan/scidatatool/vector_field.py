@@ -53,7 +53,6 @@ class VectorField(PyleecanModel):
     components: dict[str, DataND] = Field(default_factory=dict)
     """Dict of the components"""
 
-    # Inlined from Methods.SciDataTool.VectorField.change_periodicity
     def change_periodicity(
         self,
         per_a_new: int,
@@ -206,7 +205,6 @@ class VectorField(PyleecanModel):
 
         return vf_new
 
-    # Inlined from Methods.SciDataTool.VectorField.change_referential
     def change_referential(
         self,
         rotation_speed: float,
@@ -299,7 +297,6 @@ class VectorField(PyleecanModel):
 
         return vf_new
 
-    # Inlined from Methods.SciDataTool.VectorField.filter_spectral_leakage
     def filter_spectral_leakage(self, freqs_th: np.ndarray) -> VectorField:
         """Filter spectral leakage from a SciDataTool VectorField object
 
@@ -341,7 +338,6 @@ class VectorField(PyleecanModel):
 
         return vf_filt
 
-    # Inlined from Methods.SciDataTool.VectorField.freq_to_time
     def freq_to_time(self):
         """Performs the Fourier Transform and stores the resulting field in a VectorField of DataTime objects.
         Parameters
@@ -359,7 +355,6 @@ class VectorField(PyleecanModel):
 
         return type(self)(name=self.name, symbol=self.symbol, components=comp_dict)
 
-    # Inlined from Methods.SciDataTool.VectorField.get_axes
     def get_axes(self, *args):
         """Returns the list of axes.
         Parameters
@@ -386,7 +381,6 @@ class VectorField(PyleecanModel):
 
         return axes_list
 
-    # Inlined from Methods.SciDataTool.VectorField.get_harm_rphiz_along
     def get_harm_rphiz_along(
         self,
         N_harm,
@@ -561,7 +555,6 @@ class VectorField(PyleecanModel):
 
         return return_dict
 
-    # Inlined from Methods.SciDataTool.VectorField.get_harm_xyz_along
     def get_harm_xyz_along(
         self,
         N_harm,
@@ -808,7 +801,6 @@ class VectorField(PyleecanModel):
 
         return return_dict
 
-    # Inlined from Methods.SciDataTool.VectorField.get_mag_rphiz_along
     def get_mag_rphiz_along(
         self,
         *args,
@@ -1005,7 +997,6 @@ class VectorField(PyleecanModel):
 
         return return_dict
 
-    # Inlined from Methods.SciDataTool.VectorField.get_mag_xyz_along
     def get_mag_xyz_along(
         self,
         *args,
@@ -1206,7 +1197,6 @@ class VectorField(PyleecanModel):
 
         return return_dict
 
-    # Inlined from Methods.SciDataTool.VectorField.get_rphiz_along
     def get_rphiz_along(
         self,
         *args,
@@ -1455,7 +1445,6 @@ class VectorField(PyleecanModel):
 
         return return_dict
 
-    # Inlined from Methods.SciDataTool.VectorField.get_vectorfield_along
     def get_vectorfield_along(
         self, *args, unit="SI", is_norm: bool = False, axis_data: dict | None = {}
     ):
@@ -1478,7 +1467,6 @@ class VectorField(PyleecanModel):
 
         return type(self)(name=self.name, symbol=self.symbol, components=comp_dict)
 
-    # Inlined from Methods.SciDataTool.VectorField.get_xyz_along
     def get_xyz_along(
         self,
         *args,
@@ -1735,7 +1723,6 @@ class VectorField(PyleecanModel):
 
         return return_dict
 
-    # Inlined from Methods.SciDataTool.VectorField.plot_2D_Data
     def plot_2D_Data(
         self,
         *arg_list,
@@ -2082,7 +2069,6 @@ class VectorField(PyleecanModel):
                     is_frame_legend=is_frame_legend,
                 )
 
-    # Inlined from Methods.SciDataTool.VectorField.plot_2D_Data_Animated
     def plot_2D_Data_Animated(
         self,
         animated_axis: str,
@@ -2384,7 +2370,6 @@ class VectorField(PyleecanModel):
                     font_size_legend=font_size_legend,
                 )
 
-    # Inlined from Methods.SciDataTool.VectorField.plot_3D_Data
     def plot_3D_Data(
         self,
         *arg_list,
@@ -2520,7 +2505,6 @@ class VectorField(PyleecanModel):
                 font_size_legend=font_size_legend,
             )
 
-    # Inlined from Methods.SciDataTool.VectorField.time_to_freq
     def time_to_freq(self):
         """Performs the Fourier Transform and stores the resulting field in a VectorField of DataFreq objects.
         Parameters
@@ -2538,7 +2522,6 @@ class VectorField(PyleecanModel):
 
         return type(self)(name=self.name, symbol=self.symbol, components=comp_dict)
 
-    # Inlined from Methods.SciDataTool.VectorField.to_rphiz
     def to_rphiz(self):
         """Performs the corrdinate change and stores the resulting field in a VectorField object.
         Parameters
@@ -2593,7 +2576,6 @@ class VectorField(PyleecanModel):
 
             return type(self)(name=self.name, symbol=self.symbol, components=comp_dict)
 
-    # Inlined from Methods.SciDataTool.VectorField.to_xyz
     def to_xyz(self):
         """Performs the corrdinate change and stores the resulting field in a VectorField object.
         Parameters

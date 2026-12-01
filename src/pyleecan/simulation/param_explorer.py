@@ -60,7 +60,6 @@ class ParamExplorer(PyleecanModel):
         @get_value.setter
         def get_value(self, value: Any) -> None: ...
 
-    # Inlined from Methods.Simulation.ParamExplorer._set_getter
     def _set_getter(self, value) -> None:
         """setter of getter
 
@@ -78,7 +77,6 @@ class ParamExplorer(PyleecanModel):
         """
         self.getter = legacy_function_source(value, "getter")
 
-    # Inlined from Methods.Simulation.ParamExplorer._set_setter
     def _set_setter(self, value) -> None:
         """setter of setter
 
@@ -96,7 +94,6 @@ class ParamExplorer(PyleecanModel):
         """
         self.setter = legacy_function_source(value, "setter")
 
-    # Inlined from Methods.Simulation.ParamExplorer.get_desc
     def get_desc(self, simu: Simulation | None = None, is_print: bool = False) -> str:
         """Generate a string description of the ParamExplorer
 

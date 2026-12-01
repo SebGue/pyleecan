@@ -102,7 +102,6 @@ class VarSimu(PyleecanModel):
 
         NAME: ClassVar[str]
 
-    # Inlined from Methods.Simulation.VarSimu.check_param
     def check_param(self, *, simu: Simulation) -> None:
         """Check VarParamSweep parameters validity
 
@@ -125,7 +124,6 @@ class VarSimu(PyleecanModel):
         if simu is None or not isinstance(simu, Simulation):
             raise VarSimuError("VarSimu object must be inside a Simulation object")
 
-    # Inlined from Methods.Simulation.VarSimu.gen_datakeeper_list
     def gen_datakeeper_list(self, ref_simu) -> None:
         """Generate default DataKeepers according the reference simulation type"""
         # Local import: avoids circular imports
@@ -170,7 +168,6 @@ class VarSimu(PyleecanModel):
 
         self.datakeeper_list.extend(datakeeper_list)
 
-    # Inlined from Methods.Simulation.VarSimu.generate_simulation_list
     def generate_simulation_list(self, ref_simu: Simulation) -> dict:
         """Generate all the simulation for the multi-simulation
 
@@ -190,7 +187,6 @@ class VarSimu(PyleecanModel):
             "VarSimu is an abstract class, please create one of its daughters."
         )
 
-    # Inlined from Methods.Simulation.VarSimu.get_elec_datakeeper
     def get_elec_datakeeper(
         self, symbol_list: list, is_multi: bool = False, *, simu: Simulation
     ) -> list:
@@ -223,7 +219,6 @@ class VarSimu(PyleecanModel):
 
         return dk_list
 
-    # Inlined from Methods.Simulation.VarSimu.get_force_datakeeper
     def get_force_datakeeper(self, symbol_list: list, is_multi: bool = False) -> list:
         """
         Generate DataKeepers to store by default results from force module
@@ -246,7 +241,6 @@ class VarSimu(PyleecanModel):
 
         return dk_list
 
-    # Inlined from Methods.Simulation.VarSimu.get_loss_datakeeper
     def get_loss_datakeeper(self, symbol_list: list, is_multi: bool = False) -> list:
         """Generate DataKeepers to store by default results from loss module
 
@@ -327,7 +321,6 @@ class VarSimu(PyleecanModel):
 
         return dk_list
 
-    # Inlined from Methods.Simulation.VarSimu.get_mag_datakeeper
     def get_mag_datakeeper(self, symbol_list: list, is_multi: bool = False) -> list:
         """
         Generate DataKeepers to store by default results from magnetic module
@@ -435,7 +428,6 @@ class VarSimu(PyleecanModel):
                 )
         return dk_list
 
-    # Inlined from Methods.Simulation.VarSimu.get_ref_simu_index
     def get_ref_simu_index(self, ref_simu: Simulation, simu_dict: dict) -> int | None:
         """Get the index of the reference simulation (None if must be computed)
 
@@ -465,7 +457,6 @@ class VarSimu(PyleecanModel):
 
         return ref_simu_index
 
-    # Inlined from Methods.Simulation.VarSimu.run
     def run(self, *, simu: Simulation, xoutput: XOutput) -> None:
         """Run the multi-simulation
         The VarSimu object must be in a Simulation object (and not a VarSimu one)
@@ -697,7 +688,6 @@ class VarSimu(PyleecanModel):
             + "] {:3d}%".format(((100 * index) // (Nsimu)))
         )
 
-    # Inlined from Methods.Simulation.VarSimu.set_reused_data
     def set_reused_data(
         self,
         simu: Simulation,
@@ -755,7 +745,6 @@ class VarSimu(PyleecanModel):
                 )
             simu.elec.LUT_enforced = output.simu.elec.LUT_enforced
 
-    # Inlined from Methods.Simulation.VarSimu.run_multisim_step
     @staticmethod
     def run_multisim_step(
         simulation: Simulation,
@@ -847,7 +836,6 @@ class VarSimu(PyleecanModel):
                     postproc.run(result)
         return result
 
-    # Inlined from Methods.Simulation.VarSimu.get_elec_datakeeper_dict
     @staticmethod
     def get_elec_datakeeper_dict() -> dict:
         """Generate DataKeepers to store by default results from input/electric module
@@ -944,7 +932,6 @@ class VarSimu(PyleecanModel):
 
         return dk_dict
 
-    # Inlined from Methods.Simulation.VarSimu.log_datakeeper_step_result
     @staticmethod
     def log_datakeeper_step_result(
         simulation: Simulation,

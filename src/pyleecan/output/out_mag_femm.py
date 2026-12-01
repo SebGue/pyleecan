@@ -25,7 +25,6 @@ class OutMagFEMM(OutInternal):
     handler_list: list[Any] = Field(default_factory=list)
     """List of FEMM Handler (more than 1 if nb_worker >1)"""
 
-    # Inlined from Methods.Output.OutMagFEMM.clean
     def clean(self, clean_level: int = 1) -> None:
         """Clean MagFEMM outputs depending on cleaning level
 

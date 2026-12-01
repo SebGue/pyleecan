@@ -72,7 +72,6 @@ class XOutput(Output):
     xoutput_ref_index: int | None = None
     """Index of the Xoutput (or Output) of the reference simulation in the output_list (only if is_keep_all_output is True)"""
 
-    # Inlined from Methods.Output.XOutput.__delitem__
     def __delitem__(self, key):
         """Called to implement deletion of self[key]."""
         return self.xoutput_dict.__delitem__(key)
@@ -99,7 +98,6 @@ class XOutput(Output):
             label += " [{}]".format(data.unit)
         return (values, label)
 
-    # Inlined from Methods.Output.XOutput.__getitem__
     def __getitem__(self, idx):
         """Method to behave like a list or a dict and iterate in the object"""
         if isinstance(idx, int) or isinstance(idx, slice):
@@ -107,12 +105,10 @@ class XOutput(Output):
         else:
             return self.xoutput_dict.__getitem__(idx)
 
-    # Inlined from Methods.Output.XOutput.__iter__
     def __iter__(self):
         """Method to behave like a list and iterate in the object"""
         return iter(self.output_list)
 
-    # Inlined from Methods.Output.XOutput.__len__
     def __len__(self) -> int:
         """Method to behave like a list and iterate in the object"""
         if self.nb_simu != None:
@@ -120,12 +116,10 @@ class XOutput(Output):
         else:
             return len(self.output_list)
 
-    # Inlined from Methods.Output.XOutput.__reversed__
     def __reversed__(self):
         """Built-in to implement reverse iteration"""
         return reversed(self.output_list)
 
-    # Inlined from Methods.Output.XOutput.__setitem__
     def __setitem__(self, key, value):
         """Called to implement assignment to self[key]."""
         if isinstance(key, int) or isinstance(key, slice):
@@ -133,12 +127,10 @@ class XOutput(Output):
         else:
             return self.xoutput_dict.__setitem__(key, value)
 
-    # Inlined from Methods.Output.XOutput.append
     def append(self, elem):
         """Method to behave like a list and access quickly to output_list"""
         return self.output_list.append(elem)
 
-    # Inlined from Methods.Output.XOutput.count
     def count(self, x):
         """
         Return the number of times x appears in the list.
@@ -146,7 +138,6 @@ class XOutput(Output):
 
         return self.output_list.count(x)
 
-    # Inlined from Methods.Output.XOutput.get_param_simu
     def get_param_simu(self, idx):
         """
         Return the list of parameter values for a specific simulation
@@ -158,7 +149,6 @@ class XOutput(Output):
 
         return param_value
 
-    # Inlined from Methods.Output.XOutput.get_paramexplorer
     def get_paramexplorer(self, symbol: str):
         """Get the ParamExplorer with symbol
         Parameters
@@ -172,7 +162,6 @@ class XOutput(Output):
 
         raise XOutputError("Unknown symbol {}".format(symbol))
 
-    # Inlined from Methods.Output.XOutput.get_pareto_index
     def get_pareto_index(self) -> list:
         """Return index of individuals in the pareto
 
@@ -215,7 +204,6 @@ class XOutput(Output):
 
         return idx_non_dom
 
-    # Inlined from Methods.Output.XOutput.get_simu
     def get_simu(self, index: int) -> Simulation:
         """
         Generate a simulation according to index
@@ -245,7 +233,6 @@ class XOutput(Output):
 
         return simu
 
-    # Inlined from Methods.Output.XOutput.get_symbol_list
     def get_symbol_list(self):
         """
         Return the list of the symobl of the DataKeeper and ParamExplorer
@@ -255,7 +242,6 @@ class XOutput(Output):
 
         return symbol_list
 
-    # Inlined from Methods.Output.XOutput.get_xoutput_ref
     def get_xoutput_ref(self) -> Output | None:
         """Return the reference XOutput (or Output) either from xoutput_ref or output_list
 
@@ -274,7 +260,6 @@ class XOutput(Output):
         else:
             return self.xoutput_ref
 
-    # Inlined from Methods.Output.XOutput.insert
     def insert(self, i, x):
         """
         Insert an item at a given position.
@@ -283,13 +268,11 @@ class XOutput(Output):
         """
         return self.output_list.insert(i, x)
 
-    # Inlined from Methods.Output.XOutput.items
     def items(self):
         """Returns self.xoutput_dict.items to behave like a dict"""
 
         return self.xoutput_dict.items()
 
-    # Inlined from Methods.Output.XOutput.keys
     def keys(self):
         """Return xoutput_dict keys to behave like a dict"""
         if self.xoutput_dict is None:
@@ -297,7 +280,6 @@ class XOutput(Output):
         else:
             return self.xoutput_dict.keys()
 
-    # Inlined from Methods.Output.XOutput.plot_generation
     def plot_generation(self, x_symbol, y_symbol, ax: Axes | None = None):
         """Plot every fitness values according to the two fitness
 
@@ -372,7 +354,6 @@ class XOutput(Output):
 
             return ax
 
-    # Inlined from Methods.Output.XOutput.plot_multi
     def plot_multi(
         self,
         x_symbol: str,
@@ -482,7 +463,6 @@ class XOutput(Output):
         )
         return fig, ax
 
-    # Inlined from Methods.Output.XOutput.plot_pareto
     def plot_pareto(
         self,
         x_symbol: str,
@@ -529,7 +509,6 @@ class XOutput(Output):
             save_path,
         )
 
-    # Inlined from Methods.Output.XOutput.pop
     def pop(self, i):
         """
         Remove the item at the given position in the list, and return it.
@@ -537,7 +516,6 @@ class XOutput(Output):
         """
         return self.output_list.pop(i)
 
-    # Inlined from Methods.Output.XOutput.print_memory
     def print_memory(
         self, tab_level: int = 0, detail_level: int = 1, is_print: bool = True
     ) -> str | None:
@@ -614,7 +592,6 @@ class XOutput(Output):
         else:
             return mem_str
 
-    # Inlined from Methods.Output.XOutput.remove
     def remove(self, x):
         """
         Remove the first item from the list whose value is equal to x.

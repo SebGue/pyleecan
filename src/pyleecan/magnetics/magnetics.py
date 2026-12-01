@@ -139,7 +139,6 @@ class Magnetics(PyleecanModel):
 
         def build_MS_sliced(self, *args: Any, **kwargs: Any) -> Any: ...
 
-    # Inlined from Methods.Simulation.Magnetics.comp_axes
     def comp_axes(self, output: Output) -> dict[str, Data]:
         """Compute the axes required in any Magnetics module
 
@@ -267,7 +266,6 @@ class Magnetics(PyleecanModel):
 
         return axes_dict
 
-    # Inlined from Methods.Simulation.Magnetics.comp_I_mag
     def comp_I_mag(
         self, output: Output, Time: Data
     ) -> tuple[np.ndarray | None, np.ndarray | None]:
@@ -371,7 +369,6 @@ class Magnetics(PyleecanModel):
 
         return Is_val, Ir_val
 
-    # Inlined from Methods.Simulation.Magnetics.get_slice_model
     def get_slice_model(self, *, simu: Simulation) -> SliceModel:
         """Compute the slice axis required in any Magnetics module
 
@@ -464,7 +461,6 @@ class Magnetics(PyleecanModel):
 
         return self.Slice_enforced
 
-    # Inlined from Methods.Simulation.Magnetics.run
     def run(self, *, output: Output) -> None:
         """Run the Magnetics module
 

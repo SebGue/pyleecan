@@ -83,7 +83,6 @@ class Data(PyleecanModel):
 
         def get_axes(self, *args: Any, **kwargs: Any) -> Any: ...
 
-    # Inlined from Methods.SciDataTool.Data._set_normalizations
     def _set_normalizations(self, value) -> None:
         """setter of normalizations (None: no normalization)"""
         if value is None:
@@ -110,7 +109,6 @@ class Data(PyleecanModel):
         check_var("normalizations", value, "{Normalization}")
         self.normalizations = value
 
-    # Inlined from Methods.SciDataTool.Data.animate_as_gif
     @staticmethod
     def animate_as_gif(
         func: Callable,

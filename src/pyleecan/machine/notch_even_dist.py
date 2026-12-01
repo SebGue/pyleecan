@@ -32,7 +32,6 @@ class NotchEvenDist(Notch):
     notch_shape: Slot = Field(default_factory=lambda: Slot())
     """Shape of the Notch"""
 
-    # Inlined from Methods.Machine.NotchEvenDist.build_geometry_key
     def build_geometry_key(
         self,
         index: int = 0,
@@ -108,7 +107,6 @@ class NotchEvenDist(Notch):
 
         return surf_list
 
-    # Inlined from Methods.Machine.NotchEvenDist.comp_periodicity_spatial
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the notch
 
@@ -127,7 +125,6 @@ class NotchEvenDist(Notch):
 
         return self.notch_shape.Zs, False
 
-    # Inlined from Methods.Machine.NotchEvenDist.comp_surface
     def comp_surface(self, *, lam: Lamination) -> float:
         """Compute the surface of ALL THE NOTCHES
 
@@ -149,7 +146,6 @@ class NotchEvenDist(Notch):
         # forward to that lamination
         return self.notch_shape.Zs * self.notch_shape.comp_surface(lam=lam)
 
-    # Inlined from Methods.Machine.NotchEvenDist.get_key_Ox_radius
     def get_key_Ox_radius(self, *, lam: Lamination) -> float | None:
         """Return the Key max/min radius on Ox to close the sliding band in FEMM
 
@@ -187,7 +183,6 @@ class NotchEvenDist(Notch):
         else:
             return max(Rright)
 
-    # Inlined from Methods.Machine.NotchEvenDist.get_notch_desc_list
     def get_notch_desc_list(self, sym: int = 1, *, lam: Lamination) -> list:
         """Returns an ordered description of the notches
 

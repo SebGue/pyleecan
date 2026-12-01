@@ -34,7 +34,6 @@ class BoreUD(Bore):
     name: str = ""
     """Name of the bore (for save)"""
 
-    # Inlined from Methods.Machine.BoreUD.comp_periodicity_spatial
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore
 
@@ -53,7 +52,6 @@ class BoreUD(Bore):
 
         return self.sym, False
 
-    # Inlined from Methods.Machine.BoreUD.get_bore_line
     def get_bore_line(self, label=None, *, lam: Lamination) -> list:
         """Return the bore line description
 

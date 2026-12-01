@@ -28,7 +28,6 @@ class LossModelJoule(LossModel):
     type_skin_effect: int = 1
     """0 to ignore skin effect, 1 to consider it"""
 
-    # Inlined from Methods.Loss.LossModelJoule.comp_coeff
     def comp_coeff(
         self, T_op: float = 20, T_ref: float = 20, *, output: Output
     ) -> float:
@@ -108,7 +107,6 @@ class LossModelJoule(LossModel):
 
         return k
 
-    # Inlined from Methods.Loss.LossModelJoule.comp_loss
     def comp_loss(
         self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, np.ndarray]:
@@ -193,7 +191,6 @@ class LossModelJoule(LossModel):
 
         return Pjoule_density, freqs
 
-    # Inlined from Methods.Loss.LossModelJoule.comp_loss_freq
     def comp_loss_freq(
         self, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
@@ -285,7 +282,6 @@ class LossModelJoule(LossModel):
 
         return Pjoule_density, Pjoule_dict, freqs
 
-    # Inlined from Methods.Loss.LossModelJoule.comp_loss_time
     def comp_loss_time(
         self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:

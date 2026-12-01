@@ -36,7 +36,6 @@ class FrameBar(Frame):
     wbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
     """Width of bars"""
 
-    # Inlined from Methods.Machine.FrameBar.build_geometry
     def build_geometry(
         self,
         sym: int = 1,
@@ -75,7 +74,6 @@ class FrameBar(Frame):
         surf_list = surf_list_frame + surf_list_bar
         return surf_list
 
-    # Inlined from Methods.Machine.FrameBar.build_geometry_bar
     def build_geometry_bar(
         self,
         sym: int = 1,
@@ -158,7 +156,6 @@ class FrameBar(Frame):
 
         return surf_list
 
-    # Inlined from Methods.Machine.FrameBar.comp_height_gap
     def comp_height_gap(self, *, machine: Machine) -> float:
         """Computation of the Height of the gap between the Frame and Outer Lamination
 
@@ -179,7 +176,6 @@ class FrameBar(Frame):
 
         return self.Rint - lam_outer.Rext
 
-    # Inlined from Methods.Machine.FrameBar.comp_surface
     def comp_surface(self, *, machine: Machine) -> float:
         """Compute the surface of the Frame including the structural bars
 
@@ -207,7 +203,6 @@ class FrameBar(Frame):
 
         return S_outer + S_bar
 
-    # Inlined from Methods.Machine.FrameBar.comp_surface_bar
     def comp_surface_bar(self, *, machine: Machine) -> float:
         """Compute the surface of the structural Bars
 
@@ -239,7 +234,6 @@ class FrameBar(Frame):
 
         return Sbar
 
-    # Inlined from Methods.Machine.FrameBar.comp_surface_gap
     def comp_surface_gap(self, *, machine: Machine) -> float:
         """Compute the surface of the Gap between the Frame and outer Lamination
 

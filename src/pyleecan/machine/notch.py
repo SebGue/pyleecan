@@ -48,7 +48,6 @@ class Notch(PyleecanModel):
 
         def comp_surface(self, *args: Any, **kwargs: Any) -> float: ...
 
-    # Inlined from Methods.Machine.Notch.has_key
     def has_key(self) -> bool:
         """Check if a there is key in the notch
 

@@ -103,7 +103,6 @@ class HoleM53(HoleMag):
     magnet_1: Magnet | None = Field(default_factory=lambda: Magnet())
     """Second Magnet"""
 
-    # Inlined from Methods.Slot.HoleM53._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -177,7 +176,6 @@ class HoleM53(HoleMag):
         point_dict["Z11s"] = Z11.conjugate()
         return point_dict
 
-    # Inlined from Methods.Slot.HoleM53.build_geometry
     def build_geometry(
         self,
         alpha: float = 0,
@@ -505,7 +503,6 @@ class HoleM53(HoleMag):
 
         return surf_list
 
-    # Inlined from Methods.Slot.HoleM53.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the HoleM53 object is correct
 
@@ -567,7 +564,6 @@ class HoleM53(HoleMag):
         if self.H2 < self.H3:
             raise S53_W5CheckError("You must have H3 < H2")
 
-    # Inlined from Methods.Slot.HoleM53.comp_alpha
     def comp_alpha(self, *, lam: Lamination) -> float:
         """Compute the magnets angle of the slot type 53
 
@@ -585,7 +581,6 @@ class HoleM53(HoleMag):
         """
         return np.pi / 2 - self.W4
 
-    # Inlined from Methods.Slot.HoleM53.comp_magnetization_dict
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
         Mangetization angle with Hole centered on Ox axis
@@ -624,7 +619,6 @@ class HoleM53(HoleMag):
 
         return mag_dict
 
-    # Inlined from Methods.Slot.HoleM53.comp_radius
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the min and max circle that contains the hole
 
@@ -652,7 +646,6 @@ class HoleM53(HoleMag):
         Rmin = min(abs(Z7), abs(Z4))
         return (Rmin, Rmax)
 
-    # Inlined from Methods.Slot.HoleM53.comp_surface_magnet_id
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
         """Compute the surface of the hole magnet of the corresponding index
 
@@ -677,7 +670,6 @@ class HoleM53(HoleMag):
             return self.H2 * self.W3
         return 0
 
-    # Inlined from Methods.Slot.HoleM53.comp_W5
     def comp_W5(self, *, lam: Lamination) -> float:
         """Compute the W5 width of the hole (cf schematics)
 
@@ -716,7 +708,6 @@ class HoleM53(HoleMag):
 
         return abs(Z11 - Z8) - self.W2 - self.W3
 
-    # Inlined from Methods.Slot.HoleM53.has_magnet
     def has_magnet(self) -> bool:
         """Return if the Hole has magnets
 
@@ -733,7 +724,6 @@ class HoleM53(HoleMag):
 
         return self.magnet_0 is not None or self.magnet_1 is not None
 
-    # Inlined from Methods.Slot.HoleM53.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,
@@ -1102,7 +1092,6 @@ class HoleM53(HoleMag):
                 fig.show()
             return fig, ax
 
-    # Inlined from Methods.Slot.HoleM53.remove_magnet
     def remove_magnet(self) -> None:
         """Remove the magnet (set to None) of the Hole
 

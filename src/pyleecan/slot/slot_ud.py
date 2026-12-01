@@ -50,7 +50,6 @@ class SlotUD(Slot):
     name: str = ""
     """Name of the slot (for save)"""
 
-    # Inlined from Methods.Slot.SlotUD.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
         The ending point of a curve is the starting point of the next curve
@@ -72,7 +71,6 @@ class SlotUD(Slot):
 
         return [line.model_copy(deep=True) for line in self.line_list]
 
-    # Inlined from Methods.Slot.SlotUD.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the SlotUD is correctly defined
 
@@ -117,7 +115,6 @@ class SlotUD(Slot):
                     "SlotUD wind_begin_index is greater than wind_end_index"
                 )
 
-    # Inlined from Methods.Slot.SlotUD.get_surface_active
     def get_surface_active(
         self,
         alpha: float = 0,
@@ -185,7 +182,6 @@ class SlotUD(Slot):
 
         return surface
 
-    # Inlined from Methods.Slot.SlotUD.get_surface_opening
     def get_surface_opening(
         self,
         alpha: float = 0,
@@ -252,7 +248,6 @@ class SlotUD(Slot):
 
         return [surface]
 
-    # Inlined from Methods.Slot.SlotUD.set_from_point_list
     def set_from_point_list(
         self, point_list: list[complex], is_sym: bool = False
     ) -> None:

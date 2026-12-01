@@ -60,7 +60,6 @@ class OutLossModel(PyleecanModel):
     loss_data: DataND | None = None
     """DataTime containing losses values over time and for each source of losses : core (hysteresis/eddy/excess) / Joule / proximity / Magnet / Windage"""
 
-    # Inlined from Methods.Output.OutLossModel.__add__
     def __add__(self, other: OutLossModel | dict | int) -> OutLossModel:
         """Add two loss models output (called for: self + other)
 
@@ -111,7 +110,6 @@ class OutLossModel(PyleecanModel):
             group=new_group,
         )
 
-    # Inlined from Methods.Output.OutLossModel.__radd__
     def __radd__(self, other: OutLossModel | dict | int) -> OutLossModel:
         """Add two loss models output (called for: other + self)
 
@@ -161,7 +159,6 @@ class OutLossModel(PyleecanModel):
             group=new_group,
         )
 
-    # Inlined from Methods.Output.OutLossModel.__rsub__
     def __rsub__(self, other: OutLossModel | dict | int) -> OutLossModel:
         """Substract two loss models output (called for: other - self)
 
@@ -212,7 +209,6 @@ class OutLossModel(PyleecanModel):
             group=new_group,
         )
 
-    # Inlined from Methods.Output.OutLossModel.__sub__
     def __sub__(self, other: OutLossModel | dict | int) -> OutLossModel:
         """Substract two loss models output (called for: self - other)
 
@@ -262,7 +258,6 @@ class OutLossModel(PyleecanModel):
             group=new_group,
         )
 
-    # Inlined from Methods.Output.OutLossModel.get_loss_scalar
     def get_loss_scalar(
         self,
         felec: float | None = None,
@@ -299,7 +294,6 @@ class OutLossModel(PyleecanModel):
             self.scalar_value = Ploss
         return self.scalar_value
 
-    # Inlined from Methods.Output.OutLossModel.get_mesh_solution
     def get_mesh_solution(self, *, out_loss: OutLoss, output: Output) -> MeshSolution:
         """Returns the MeshSolution object corresponding to the losses
 
@@ -413,7 +407,6 @@ class OutLossModel(PyleecanModel):
 
         return ms_loss
 
-    # Inlined from Methods.Output.OutLossModel.plot_mesh
     def plot_mesh(
         self,
         group_names: list | None = None,

@@ -148,7 +148,6 @@ class Winding(PyleecanModel):
             raise ValueError(f"{type(self).__name__} needs a conductor")
         return self.conductor
 
-    # Inlined from Methods.Machine.Winding.clean
     def clean(self) -> None:
         """Clean the internal properties (wind_mat and periodicity)
 
@@ -161,7 +160,6 @@ class Winding(PyleecanModel):
         self.per_a = None
         self.is_aper_a = None
 
-    # Inlined from Methods.Machine.Winding.comp_connection_mat
     def comp_connection_mat(
         self, Zs: int | None = None, p: int | None = None, lam: Lamination | None = None
     ) -> np.ndarray:
@@ -318,7 +316,6 @@ class Winding(PyleecanModel):
 
         return wind_mat
 
-    # Inlined from Methods.Machine.Winding.comp_length_endwinding
     def comp_length_endwinding(self, lam: Lamination | None = None) -> float:
         """Compute the Winding overhang length on one side for a half-turn[m]
 
@@ -341,7 +338,6 @@ class Winding(PyleecanModel):
             lam = needed(lam, "lam")
             return self.Lewout + self.end_winding.comp_length(winding=self, lam=lam)
 
-    # Inlined from Methods.Machine.Winding.comp_Ncps
     def comp_Ncps(self, lam: Lamination | None = None) -> float:
         """Compute the number of conductors per slot
 
@@ -371,7 +367,6 @@ class Winding(PyleecanModel):
 
         return Ncps
 
-    # Inlined from Methods.Machine.Winding.comp_Ncspc
     def comp_Ncspc(self, Zs: int | None = None, lam: Lamination | None = None) -> float:
         """Compute the number of coils in series per parallel circuit
 
@@ -408,7 +403,6 @@ class Winding(PyleecanModel):
 
         return Ncspc
 
-    # Inlined from Methods.Machine.Winding.comp_Ntsp
     def comp_Ntsp(self, Zs: int | None = None, lam: Lamination | None = None) -> float:
         """Compute the number of turns in series per phase
 
@@ -457,7 +451,6 @@ class Winding(PyleecanModel):
 
         return Ntspc_eff
 
-    # Inlined from Methods.Machine.Winding.comp_periodicity
     def comp_periodicity(
         self, wind_mat: np.ndarray | None = None, lam: Lamination | None = None
     ) -> tuple[int, bool]:
@@ -539,7 +532,6 @@ class Winding(PyleecanModel):
 
         return int(Nperw), bool(is_aper)
 
-    # Inlined from Methods.Machine.Winding.comp_phasor_angle
     def comp_phasor_angle(
         self, Zs: int | None = None, lam: Lamination | None = None
     ) -> np.ndarray:
@@ -597,7 +589,6 @@ class Winding(PyleecanModel):
 
         return angle_vec
 
-    # Inlined from Methods.Machine.Winding.comp_winding_factor
     def comp_winding_factor(
         self, Harmonics: list[float] = [1], *, lam: Lamination
     ) -> np.ndarray:
@@ -653,7 +644,6 @@ class Winding(PyleecanModel):
 
         return xi
 
-    # Inlined from Methods.Machine.Winding.export_to_csv
     def export_to_csv(
         self,
         file_path: str,
@@ -737,7 +727,6 @@ class Winding(PyleecanModel):
         with open(file_path, "w") as csv_file:
             csv_file.write(csv_txt)
 
-    # Inlined from Methods.Machine.Winding.get_connection_mat
     def get_connection_mat(
         self, Zs: int | None = None, p: int | None = None, lam: Lamination | None = None
     ) -> np.ndarray:
@@ -783,7 +772,6 @@ class Winding(PyleecanModel):
             wind_mat = self.permute_B_C(wind_mat)
         return wind_mat
 
-    # Inlined from Methods.Machine.Winding.get_dim_wind
     def get_dim_wind(self, lam: Lamination | None = None):
         """Get the two first dimension of the winding matrix
 
@@ -805,7 +793,6 @@ class Winding(PyleecanModel):
 
         return wind_mat.shape[0:2]
 
-    # Inlined from Methods.Machine.Winding.get_periodicity
     def get_periodicity(self, lam: Lamination | None = None) -> tuple[int, bool]:
         """Computes the winding matrix (anti-)periodicity
 
@@ -830,7 +817,6 @@ class Winding(PyleecanModel):
 
         return self.per_a, self.is_aper_a
 
-    # Inlined from Methods.Machine.Winding.plot_linear
     def plot_linear(
         self,
         fig: Figure | None = None,
@@ -1236,7 +1222,6 @@ class Winding(PyleecanModel):
 
         return fig, ax
 
-    # Inlined from Methods.Machine.Winding.plot_radial
     def plot_radial(self, is_show_fig: bool = True, *, lam: Lamination) -> None:
         """Plots the winding radial pattern
 
@@ -1293,7 +1278,6 @@ class Winding(PyleecanModel):
         plt = plots._polar_layout_plot(None, None, wdg)
         plt.plot(show=is_show_fig, optimize_overhang=False)
 
-    # Inlined from Methods.Machine.Winding.reverse_wind_mat
     @staticmethod
     def reverse_wind_mat(wind_mat: np.ndarray) -> np.ndarray:
         """reverse a Winding Matrix along the slot
@@ -1318,7 +1302,6 @@ class Winding(PyleecanModel):
 
         return wind_mat
 
-    # Inlined from Methods.Machine.Winding.reverse_layer
     @staticmethod
     def reverse_layer(wind_mat: np.ndarray) -> np.ndarray:
         """reverse the Winding Matrix along the layer
@@ -1342,7 +1325,6 @@ class Winding(PyleecanModel):
 
         return wind_mat
 
-    # Inlined from Methods.Machine.Winding.change_layer
     @staticmethod
     def change_layer(wind_mat: np.ndarray) -> np.ndarray:
         """Change the Winding Matrix along the layer
@@ -1377,7 +1359,6 @@ class Winding(PyleecanModel):
         else:
             return wind_mat
 
-    # Inlined from Methods.Machine.Winding.permute_B_C
     @staticmethod
     def permute_B_C(wind_mat: np.ndarray) -> np.ndarray:
         """Permute B & C phases
@@ -1403,7 +1384,6 @@ class Winding(PyleecanModel):
         wind_mat2[:, :, :, 2] = wind_mat[:, :, :, 1]
         return wind_mat2
 
-    # Inlined from Methods.Machine.Winding.shift_wind_mat
     @staticmethod
     def shift_wind_mat(wind_mat: np.ndarray, Nshift: int) -> np.ndarray:
         """Shift the Winding Matrix of Nshift number of Slot
@@ -1427,7 +1407,6 @@ class Winding(PyleecanModel):
 
         return np.roll(wind_mat, shift=Nshift, axis=2)
 
-    # Inlined from Methods.Machine.Winding._find_wind_phase_color
     @staticmethod
     def _find_wind_phase_color(
         label: str, wind_mat: np.ndarray | None
@@ -1474,7 +1453,6 @@ class Winding(PyleecanModel):
 
         return color, sign
 
-    # Inlined from Methods.Machine.Winding.find_wind_phase_color
     def find_wind_phase_color(
         self,
         label: str,
@@ -1506,7 +1484,6 @@ class Winding(PyleecanModel):
             wind_mat = self.get_connection_mat(lam=lam)
         return self._find_wind_phase_color(label, wind_mat)
 
-    # Inlined from Methods.Machine.Winding._get_phase_id
     @staticmethod
     def _get_phase_id(
         wind_mat: np.ndarray, Nrad: int, Ntan: int, Zs: int
@@ -1536,7 +1513,6 @@ class Winding(PyleecanModel):
                 return zz
         return None  # If all the phase are at 0 : the zone is empty
 
-    # Inlined from Methods.Machine.Winding.get_phase_id
     def get_phase_id(
         self,
         Nrad: int,

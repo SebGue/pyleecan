@@ -71,7 +71,6 @@ class InputVoltage(Input):
     is_generator: bool = False
     """True if machine is used as a generator"""
 
-    # Inlined from Methods.Simulation.InputVoltage.gen_input
     def gen_input(self, *, simu: Simulation, output: Output) -> None:
         """Generate the input for the electrical module (electrical output filled with voltage)
 
@@ -220,7 +219,6 @@ class InputVoltage(Input):
             # Set PWM duration as 2*p times the electrical period (to increase frequency resolution)
             outelec.PWM.duration = 2 * simu.machine.get_pole_pair_number() / felec
 
-    # Inlined from Methods.Simulation.InputVoltage.set_Ud_Uq
     def set_Ud_Uq(self, U0: float, Phi0: float) -> None:
         """Set Ud_ref and Uq_ref according to U0, Phi0
 

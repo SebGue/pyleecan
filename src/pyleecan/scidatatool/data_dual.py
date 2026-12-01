@@ -40,7 +40,6 @@ class DataDual(DataND):
     values_df: NDArray | None = None
     """Values of the field in fourier domain"""
 
-    # Inlined from Methods.SciDataTool.DataDual.get_along
     def get_along(
         self,
         *args,
@@ -112,7 +111,6 @@ class DataDual(DataND):
                 break
         return is_freq
 
-    # Inlined from Methods.SciDataTool.DataDual.get_axes
     def get_axes(self, *args):
         """Returns the list of axes.
         Parameters
@@ -142,7 +140,6 @@ class DataDual(DataND):
 
         return axes_list
 
-    # Inlined from Methods.SciDataTool.DataDual.n2dqh
     def n2dqh(self, is_dqh_rms: bool = True, phase_dir: int | None = None) -> DataTime:
         """n phases to dqh equivalent coordinate transformation of the time data
 
@@ -172,7 +169,6 @@ class DataDual(DataND):
         )
         return data_time.n2dqh(is_dqh_rms=is_dqh_rms, phase_dir=phase_dir)
 
-    # Inlined from Methods.SciDataTool.DataDual.dqh2n
     def dqh2n(
         self, n: int, is_n_rms: bool = False, phase_dir: int | None = None
     ) -> DataTime:

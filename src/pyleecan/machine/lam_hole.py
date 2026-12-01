@@ -31,7 +31,6 @@ class LamHole(LamH):
     hole: list[Hole] = Field(default_factory=list)
     """lamination Hole"""
 
-    # Inlined from Methods.Machine.LamHole._plot_arrow_mag
     def _plot_arrow_mag(
         self,
         ax: Axes | None = None,
@@ -103,7 +102,6 @@ class LamHole(LamH):
                             arrowprops=dict(arrowstyle="->", linewidth=1, color="b"),
                         )
 
-    # Inlined from Methods.Machine.LamHole.build_geometry
     def build_geometry(
         self,
         sym: int = 1,
@@ -168,7 +166,6 @@ class LamHole(LamH):
 
         return surf_list
 
-    # Inlined from Methods.Machine.LamHole.get_hole_list
     def get_hole_list(self) -> list[Hole]:
         """Return the list of all the holes
 
@@ -186,7 +183,6 @@ class LamHole(LamH):
             self.hole = []
         return self.hole
 
-    # Inlined from Methods.Machine.LamHole.get_magnet_number
     def get_magnet_number(self, sym: int = 1) -> int:
         """Return the number of magnet on the Lamination
 

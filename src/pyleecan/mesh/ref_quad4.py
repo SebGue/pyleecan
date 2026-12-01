@@ -15,7 +15,6 @@ class RefQuad4(RefElement):
     ----------
     """
 
-    # Inlined from Methods.Mesh.RefQuad4.get_real_point
     def get_real_point(
         self, element_coordinate: np.ndarray, ref_pt: np.ndarray, nb_ref_pt: int = 1
     ) -> np.ndarray | None:
@@ -41,7 +40,6 @@ class RefQuad4(RefElement):
         # TODO
         return None
 
-    # Inlined from Methods.Mesh.RefQuad4.get_ref_point
     def get_ref_point(
         self, element_coordinate: np.ndarray, point: np.ndarray
     ) -> np.ndarray | None:
@@ -64,13 +62,11 @@ class RefQuad4(RefElement):
         # TODO
         return None
 
-    # Inlined from Methods.Mesh.RefQuad4.grad_shape_function
     def grad_shape_function(self, point):
         """Return the gradient of linear shape functions in reference triangle for a given point"""
         # TODO
         return None
 
-    # Inlined from Methods.Mesh.RefQuad4.is_inside
     def is_inside(
         self,
         element_coordinate: np.ndarray,
@@ -99,7 +95,6 @@ class RefQuad4(RefElement):
         # TODO
         return None
 
-    # Inlined from Methods.Mesh.RefQuad4.jacobian
     def jacobian(self, point, nodes):
         """Compute jacobian, jacobian determinant and jacobian derivatives for linear triangle.
 
@@ -114,7 +109,6 @@ class RefQuad4(RefElement):
         # TODO
         return None, None
 
-    # Inlined from Methods.Mesh.RefQuad4.shape_function
     def shape_function(self, points):
         """Return the values of linear shape functions in reference triangle for a given point"""
         # TODO

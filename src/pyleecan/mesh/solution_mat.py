@@ -38,7 +38,6 @@ class SolutionMat(Solution):
     axis_size: list[Any] | None = None
     """List of axis sizes"""
 
-    # Inlined from Methods.Mesh.SolutionMat.get_axes_list
     def get_axes_list(self, *args) -> tuple[list | None, list | None]:
         """Get the value of variables stored in Solution.
 
@@ -66,7 +65,6 @@ class SolutionMat(Solution):
 
         return axis_name, axis_size
 
-    # Inlined from Methods.Mesh.SolutionMat.get_field
     def get_field(
         self, *args, is_squeeze: bool = False, node=None, is_rthetaz: bool = False
     ) -> np.ndarray:
@@ -136,7 +134,6 @@ class SolutionMat(Solution):
 
         return field_new
 
-    # Inlined from Methods.Mesh.SolutionMat.get_solution
     def get_solution(self, indice=None) -> SolutionMat:
         """Return a copy of the solution with the option to only include specified indices.
 

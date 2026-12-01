@@ -103,7 +103,6 @@ class EEC_SCIM(EEC):
     Im: Complex | None = Field(default=None, json_schema_extra={"unit": "Arms"})
     """Magnetizing current (after solve)"""
 
-    # Inlined from Methods.Simulation.EEC_SCIM._comp_flux_mean
     def _comp_flux_mean(self, out: Output) -> tuple[float, float]:
         """Calculate magnetizing flux (not used)
 
@@ -195,7 +194,6 @@ class EEC_SCIM(EEC):
 
         return Phi_s, Phi_r
 
-    # Inlined from Methods.Simulation.EEC_SCIM._comp_Lm_FEA
     def _comp_Lm_FEA(
         self, machine: Machine, K21Z: float, Xke_skinS: float
     ) -> tuple[float, float]:
@@ -222,7 +220,6 @@ class EEC_SCIM(EEC):
 
         raise NotImplementedError("EEC_SCIM._comp_Lm_FEA is not finished (as in v1)")
 
-    # Inlined from Methods.Simulation.EEC_SCIM.clear_parameters
     def clear_parameters(self) -> None:
         """Clear all the parameters of an EEC_SCIM
 
@@ -243,7 +240,6 @@ class EEC_SCIM(EEC):
         self.Xkr_skinS, self.Xke_skinS = 1, 1
         self.Xkr_skinR, self.Xke_skinR = 1, 1
 
-    # Inlined from Methods.Simulation.EEC_SCIM.comp_joule_losses
     def comp_joule_losses(self, out_dict: dict, machine: Machine) -> dict:
         """Compute the electrical Joule losses
 
@@ -273,7 +269,6 @@ class EEC_SCIM(EEC):
 
         return out_dict
 
-    # Inlined from Methods.Simulation.EEC_SCIM.comp_K21
     def comp_K21(self, *, machine: Machine) -> None:
         """Compute and set winding transformation ratios
 
@@ -301,7 +296,6 @@ class EEC_SCIM(EEC):
         # transformation ratio from secondary (2, rotor) to primary (1, stator) for current  in SCIM case
         self.K21I = (qs / Zr) * K21
 
-    # Inlined from Methods.Simulation.EEC_SCIM.comp_L1
     def comp_L1(self, L1_ref: float | None = None) -> None:
         """Compute and set the Stator phase inductance for the equivalent electrical circuit
 
@@ -327,7 +321,6 @@ class EEC_SCIM(EEC):
 
         self.L1 = L1_ref * self.Xke_skinS
 
-    # Inlined from Methods.Simulation.EEC_SCIM.comp_L2
     def comp_L2(self, L2_ref: float | None = None) -> None:
         """Compute and set the Rotor phase inductance for the equivalent electrical circuit
 
@@ -353,7 +346,6 @@ class EEC_SCIM(EEC):
 
         self.L2 = L2_ref * self.Xke_skinR
 
-    # Inlined from Methods.Simulation.EEC_SCIM.comp_parameters
     def comp_parameters(self, *, machine: Machine) -> None:
         """Compute and set the parameter attributes of the equivalent electrical circuit:
         resistance, skin effect factors and inductance according to OP/T
@@ -404,7 +396,6 @@ class EEC_SCIM(EEC):
         if self.Lm_table is None or self.Im_table is None:
             raise Exception("Lm_table and Im_table must be enforced for EEC_SCIM")
 
-    # Inlined from Methods.Simulation.EEC_SCIM.comp_R2
     def comp_R2(
         self,
         R2_ref: float | None = None,
@@ -447,7 +438,6 @@ class EEC_SCIM(EEC):
         # Stator resistance
         self.R2 = R2_ref * self.Xkr_skinR
 
-    # Inlined from Methods.Simulation.EEC_SCIM.comp_skin_effect
     def comp_skin_effect(self, *, machine: Machine) -> None:
         """Compute and set the skin effect factors (update value in object)
 
@@ -505,7 +495,6 @@ class EEC_SCIM(EEC):
         else:
             self.Xkr_skinR, self.Xke_skinR = 1, 1
 
-    # Inlined from Methods.Simulation.EEC_SCIM.solve
     def solve(self) -> dict:
         """Solve the equivalent electrical circuit of SCIM
 
@@ -562,7 +551,6 @@ class EEC_SCIM(EEC):
 
         return out_dict
 
-    # Inlined from Methods.Simulation.EEC_SCIM.solve_elementary
     def solve_elementary(self) -> float:
         """Solve the EEC, set the resulting currents and voltages and update the
         magnetizing inductance.
@@ -655,7 +643,6 @@ class EEC_SCIM(EEC):
 
         return delta_Lm
 
-    # Inlined from Methods.Simulation.EEC_SCIM.update_from_ref
     def update_from_ref(self, LUT_ref: LUTslip, *, machine: Machine) -> None:
         """Update the equivalent circuit according to the LUT
 

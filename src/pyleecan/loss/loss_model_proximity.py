@@ -30,7 +30,6 @@ class LossModelProximity(LossModel):
     k_p: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
     """Proximity loss coefficient"""
 
-    # Inlined from Methods.Loss.LossModelProximity.comp_coeff
     def comp_coeff(self, *, loss: Loss, simu: Simulation) -> None:
         """Compute the Proximity loss coefficient [W/kg]
 
@@ -52,7 +51,6 @@ class LossModelProximity(LossModel):
         # Proximity loss coefficient [W/kg]
         self.k_p = kf * np.pi**2 / 8 * sigma * d**2
 
-    # Inlined from Methods.Loss.LossModelProximity.comp_loss
     def comp_loss(
         self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, np.ndarray]:
@@ -167,7 +165,6 @@ class LossModelProximity(LossModel):
 
         return Pcore_density, freqs
 
-    # Inlined from Methods.Loss.LossModelProximity.comp_loss_freq
     def comp_loss_freq(
         self, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
@@ -256,7 +253,6 @@ class LossModelProximity(LossModel):
 
         return Pprox_density, Pprox_dict, freqs
 
-    # Inlined from Methods.Loss.LossModelProximity.comp_loss_time
     def comp_loss_time(
         self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:

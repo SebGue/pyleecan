@@ -44,7 +44,6 @@ class Slot19(Slot):
     Wx_is_rad: bool = False
     """Wx unit, False for m, True for rad"""
 
-    # Inlined from Methods.Slot.Slot19._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> list:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -82,7 +81,6 @@ class Slot19(Slot):
 
         return [Z3, Z2, Z1, Z0]
 
-    # Inlined from Methods.Slot.Slot19.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
         The ending point of a curve is the starting point of the next curve in
@@ -113,7 +111,6 @@ class Slot19(Slot):
 
         return curve_list
 
-    # Inlined from Methods.Slot.Slot19.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the Slot19 object is correct
 
@@ -139,7 +136,6 @@ class Slot19(Slot):
         if self.W1 < 0:
             raise S19_W1CheckError("W1 must be larger than zero")
 
-    # Inlined from Methods.Slot.Slot19.comp_angle_bottom
     def comp_angle_bottom(self, *, lam: Lamination) -> float:
         """Compute the slot bottom angle of the Slot
 
@@ -169,7 +165,6 @@ class Slot19(Slot):
 
         return alpha
 
-    # Inlined from Methods.Slot.Slot19.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the slot opening angle of the Slot
 
@@ -194,7 +189,6 @@ class Slot19(Slot):
         else:
             return float(2 * np.arcsin(self.W0 / (2 * Rbo)))
 
-    # Inlined from Methods.Slot.Slot19.comp_height
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
@@ -217,7 +211,6 @@ class Slot19(Slot):
 
         return self.H0
 
-    # Inlined from Methods.Slot.Slot19.comp_surface
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc

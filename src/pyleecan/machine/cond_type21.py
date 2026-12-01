@@ -39,7 +39,6 @@ class CondType21(Conductor):
     Wins: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
     """Width of insulation"""
 
-    # Inlined from Methods.Machine.CondType21.comp_height
     def comp_height(self) -> float:
         """Compute the height of the conductor
 
@@ -57,7 +56,6 @@ class CondType21(Conductor):
 
         return self.Hbar + 2 * self.Wins
 
-    # Inlined from Methods.Machine.CondType21.comp_height_wire
     def comp_height_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
@@ -81,7 +79,6 @@ class CondType21(Conductor):
 
         return self.Hbar
 
-    # Inlined from Methods.Machine.CondType21.comp_nb_circumferential_wire
     def comp_nb_circumferential_wire(self) -> int:
         """Return number of adjacent wires in circumferential direction
 
@@ -99,7 +96,6 @@ class CondType21(Conductor):
 
         return 1
 
-    # Inlined from Methods.Machine.CondType21.comp_nb_radial_wire
     def comp_nb_radial_wire(self) -> int:
         """Return number of adjacent wires in radial direction
 
@@ -117,7 +113,6 @@ class CondType21(Conductor):
 
         return 1
 
-    # Inlined from Methods.Machine.CondType21.comp_surface
     def comp_surface(self) -> float:
         """Compute the surface of the conductor
 
@@ -137,7 +132,6 @@ class CondType21(Conductor):
 
         return S
 
-    # Inlined from Methods.Machine.CondType21.comp_surface_active
     def comp_surface_active(self) -> float:
         """Compute the active surface of the conductor
 
@@ -157,7 +151,6 @@ class CondType21(Conductor):
 
         return Sact
 
-    # Inlined from Methods.Machine.CondType21.comp_width
     def comp_width(self) -> float:
         """Compute the width of the conductor
 
@@ -175,7 +168,6 @@ class CondType21(Conductor):
 
         return self.Wbar + 2 * self.Wins
 
-    # Inlined from Methods.Machine.CondType21.comp_width_wire
     def comp_width_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
@@ -199,7 +191,6 @@ class CondType21(Conductor):
 
         return self.Wbar
 
-    # Inlined from Methods.Machine.CondType21.is_round_wire
     def is_round_wire(self) -> bool:
         """Return if wire is round
 
@@ -217,7 +208,6 @@ class CondType21(Conductor):
 
         return False
 
-    # Inlined from Methods.Machine.CondType21.plot
     def plot(
         self, fig: Figure | None = None, ax: Axes | None = None
     ) -> tuple[Figure, Axes]:

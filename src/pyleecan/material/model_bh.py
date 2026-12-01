@@ -37,7 +37,6 @@ class ModelBH(PyleecanModel):
 
         def BH_func(self, *args: Any, **kwargs: Any) -> Any: ...
 
-    # Inlined from Methods.Material.ModelBH.fit_model
     def fit_model(self, BH: np.ndarray) -> np.ndarray:
         """
         Fit the BH model parameters based on input B(H) curve of the material, and perform extrapolation.
@@ -116,7 +115,6 @@ class ModelBH(PyleecanModel):
 
         return new_BH
 
-    # Inlined from Methods.Material.ModelBH.get_BH
     def get_BH(self) -> np.ndarray | None:
         """
         Return the B(H) curve of the material (by default do nothing).

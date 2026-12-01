@@ -39,7 +39,6 @@ class LamSlot(Lamination):
             raise ValueError(f"{type(self).__name__} needs a slot")
         return self.slot
 
-    # Inlined from Methods.Machine.LamSlot.check
     def check(self) -> None:
         """Check that the Lamination object is correct
 
@@ -76,7 +75,6 @@ class LamSlot(Lamination):
             raise LSC_OverlappingSlot("The Lamination has overlapping slot")
         """
 
-    # Inlined from Methods.Machine.LamSlot.comp_angle_d_axis
     def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
@@ -97,7 +95,6 @@ class LamSlot(Lamination):
 
         return 0
 
-    # Inlined from Methods.Machine.LamSlot.comp_height_yoke
     def comp_height_yoke(self) -> float:
         """Compute the yoke height
 
@@ -117,7 +114,6 @@ class LamSlot(Lamination):
         else:
             return self.Rext - self.Rint
 
-    # Inlined from Methods.Machine.LamSlot.comp_radius_mec
     def comp_radius_mec(self) -> float:
         """Compute the mechanical radius of the Lamination [m]
 
@@ -154,7 +150,6 @@ class LamSlot(Lamination):
                         Rmec = min(Rmec, Rmin)
         return Rmec
 
-    # Inlined from Methods.Machine.LamSlot.comp_surfaces
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces (Lamination, Ventilation, Slot).
 
@@ -192,7 +187,6 @@ class LamSlot(Lamination):
         S_dict["Steeth"] = S_dict["Slam"] - S_dict["Syoke"]
         return S_dict
 
-    # Inlined from Methods.Machine.LamSlot.get_pole_pair_number
     def get_pole_pair_number(self) -> int | None:
         """Return the number of pair of pole of the Lamination
 
@@ -210,7 +204,6 @@ class LamSlot(Lamination):
 
         return self.needed_slot().Zs // 2
 
-    # Inlined from Methods.Machine.LamSlot.get_slot_desc_list
     def get_slot_desc_list(self, sym: int = 1, is_bore: bool = True) -> list:
         """Returns an ordered description of the slot
 
@@ -255,7 +248,6 @@ class LamSlot(Lamination):
 
         return slot_list
 
-    # Inlined from Methods.Machine.LamSlot.get_surfaces_closing
     def get_surfaces_closing(
         self, sym: int = 1, machine: Machine | None = None
     ) -> list:
@@ -300,7 +292,6 @@ class LamSlot(Lamination):
 
             return close_list
 
-    # Inlined from Methods.Machine.LamSlot.get_Zs
     def get_Zs(self) -> int:
         """Return the number of Slot of the Lamination
 
@@ -320,7 +311,6 @@ class LamSlot(Lamination):
         else:
             return self.slot.Zs
 
-    # Inlined from Methods.Machine.LamSlot.has_magnet
     def has_magnet(self) -> bool:
         """Return if LamSlot has magnets
 
@@ -341,7 +331,6 @@ class LamSlot(Lamination):
             or hasattr(self, "magnet_south")
         )
 
-    # Inlined from Methods.Machine.LamSlot.has_slot
     def has_slot(self, is_bore: bool = True) -> bool:
         """Return if the lamination has slot on the requested radius
         (notches not taken into account, cf has_notch)
@@ -365,7 +354,6 @@ class LamSlot(Lamination):
             self.slot.is_bore = True  # Default value
         return self.slot.Zs != 0 and self.slot.is_bore == is_bore
 
-    # Inlined from Methods.Machine.LamSlot.plot
     def plot(  # ty: ignore[invalid-method-override]
         self,
         fig: Figure | None = None,
@@ -476,7 +464,6 @@ class LamSlot(Lamination):
         else:
             return patches
 
-    # Inlined from Methods.Machine.LamSlot.set_pole_pair_number
     def set_pole_pair_number(self, p: int) -> None:
         """Set the number of pair of pole of the Lamination
 

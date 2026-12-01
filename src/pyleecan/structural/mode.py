@@ -34,7 +34,6 @@ class Mode(SolutionMat):
     order_long: int | None = Field(default=None, ge=0)
     """Longitudinal order"""
 
-    # Inlined from Methods.Simulation.Mode.get_shape_pol
     def get_shape_pol(self, meshsol: MeshSolution | None = None) -> np.ndarray:
         """Return the mode shape in cartesian coordinates.
 
@@ -54,7 +53,6 @@ class Mode(SolutionMat):
             "Mode.get_shape_pol is not written for the mesh of v2"
         )
 
-    # Inlined from Methods.Simulation.Mode.get_shape_xyz
     def get_shape_xyz(self, meshsol: MeshSolution | None = None) -> np.ndarray:
         """Return the mode shape in cartesian coordinates.
 
@@ -74,7 +72,6 @@ class Mode(SolutionMat):
             "Mode.get_shape_xyz is not written for the mesh of v2"
         )
 
-    # Inlined from Methods.Simulation.Mode.plot
     def plot(self, i: int, *, meshsol: MeshSolution) -> None:
         """Return the pyvista mesh object.
 
@@ -94,7 +91,6 @@ class Mode(SolutionMat):
         """
         raise NotImplementedError("Mode.plot is not written for the mesh of v2")
 
-    # Inlined from Methods.Simulation.Mode.plot_animated
     def plot_animated(self, i: int, *, meshsol: MeshSolution) -> None:
         """Return the pyvista mesh object.
 

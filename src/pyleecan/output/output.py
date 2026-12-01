@@ -94,7 +94,6 @@ class Output(PyleecanModel):
     loss: OutLoss = Field(default_factory=lambda: OutLoss())
     """Loss module output"""
 
-    # Inlined from Methods.Output.Output.getter.comp_angle_rotor
     def comp_angle_rotor(self, Time: Data) -> np.ndarray:
         """Computes the angular position of the rotor as a function of time and set it as normalization
         (should not happen since angle_rotor is already added in Time normalizations in Input.comp_axis_time)
@@ -154,7 +153,6 @@ class Output(PyleecanModel):
 
         return angle_rotor
 
-    # Inlined from Methods.Output.Output.getter.export_to_mat
     def export_to_mat(self, file_path: str) -> None:
         """Export the main outputs to a .mat file
 
@@ -218,7 +216,6 @@ class Output(PyleecanModel):
         # Save result
         scipy_io.savemat(file_path, data_dict)
 
-    # Inlined from Methods.Output.Output.getter.get_angle_rotor
     def get_angle_rotor(self, Time: Data | None = None) -> np.ndarray:
         """Return the angular position of the rotor as a function of time from Time normalizations
         and or calculate angle_rotor and add it to Time normalization
@@ -258,7 +255,6 @@ class Output(PyleecanModel):
 
         return angle_rotor
 
-    # Inlined from Methods.Output.Output.getter.get_angle_rotor_initial
     def get_angle_rotor_initial(self) -> float:
         """Return the difference between the d axis angle of the stator and the rotor
 
@@ -281,7 +277,6 @@ class Output(PyleecanModel):
             self.geo.angle_rotor_initial = self.simu.machine.comp_angle_rotor_initial()
             return self.geo.angle_rotor_initial
 
-    # Inlined from Methods.Output.Output.getter.get_BH_rotor
     def get_BH_rotor(self) -> np.ndarray | None:
         """Return the B(H) curve of the rotor material
 
@@ -327,7 +322,6 @@ class Output(PyleecanModel):
 
         return BH
 
-    # Inlined from Methods.Output.Output.getter.get_BH_stator
     def get_BH_stator(self) -> np.ndarray | None:
         """Return the B(H) curve of the stator material
 
@@ -373,7 +367,6 @@ class Output(PyleecanModel):
 
         return BH
 
-    # Inlined from Methods.Output.Output.getter.get_data_from_str
     def get_data_from_str(self, data_str: str) -> Data:
         """Return the data object corresponding to the data str
 
@@ -413,7 +406,6 @@ class Output(PyleecanModel):
 
         return data2
 
-    # Inlined from Methods.Output.Output.getter.get_fund_harm
     def get_fund_harm(self, data: DataND) -> dict | None:
         """Return the fundamental harmonic of the physical quantity in the data object
 
@@ -486,7 +478,6 @@ class Output(PyleecanModel):
 
         return fund_harm
 
-    # Inlined from Methods.Output.Output.getter.get_machine_periodicity
     def get_machine_periodicity(
         self, is_rotor_ref: bool = False
     ) -> tuple[int, bool, int, bool]:
@@ -549,7 +540,6 @@ class Output(PyleecanModel):
                 needed(self.geo.is_antiper_t_S, "is_antiper_t_S"),
             )
 
-    # Inlined from Methods.Output.Output.getter.get_path_result
     def get_path_result(self) -> str:
         """Return the path to the result folder. If there is a name for the simulation, the path leads to a sub-folder of
         'Results' folder which has the same name. If this sub-folder does not exist, it creates it.
@@ -577,7 +567,6 @@ class Output(PyleecanModel):
                 os.makedirs(self.path_result)  # Make sure that the folder exist
         return self.path_result
 
-    # Inlined from Methods.Output.Output.plot.Magnetic.plot_B_mesh
     def plot_B_mesh(
         self,
         *args,
@@ -808,7 +797,6 @@ class Output(PyleecanModel):
                 pv_plotter.reset_camera()
                 pv_plotter.show(interactive=False, screenshot=save_path)
 
-    # Inlined from Methods.Output.Output.print_memory
     def print_memory(
         self, tab_level: int = 0, detail_level: int = 1, is_print: bool = True
     ) -> str | None:
@@ -900,7 +888,6 @@ class Output(PyleecanModel):
                 mem_str += f"{tab}{prop_name}.{name}: {size} o\n"
         return mem_str
 
-    # Inlined from Methods.Output.Output.get_frame_meshsolution
     def get_frame_meshsolution(
         self, group: str, loss_name: str = "losses"
     ) -> tuple[MeshSolution, str]:

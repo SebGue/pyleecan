@@ -46,7 +46,6 @@ class Segment(Line):
     end: Complex = 0j
     """end point of the line"""
 
-    # Inlined from Methods.Geometry.Segment.check
     def check(self) -> None:
         """assert that the line is correct (begin != end)
 
@@ -72,7 +71,6 @@ class Segment(Line):
                 "a Segment can't be the same"
             )
 
-    # Inlined from Methods.Geometry.Segment.comp_distance
     def comp_distance(self, Z: complex) -> float:
         """Compute the distance of a point to the Segment
 
@@ -118,7 +116,6 @@ class Segment(Line):
         u, v = A - B, A - P
         return abs(u[0] * v[1] - u[1] * v[0]) / np.linalg.norm(B - A)
 
-    # Inlined from Methods.Geometry.Segment.comp_length
     def comp_length(self) -> float:
         """Compute the length of the line
 
@@ -146,7 +143,6 @@ class Segment(Line):
 
         return float(abs(z2 - z1))
 
-    # Inlined from Methods.Geometry.Segment.discretize
     def discretize(self, nb_point: int = Line.LINE_NPOINT_D) -> np.ndarray:
         """Return the discretize version of the Segment.
         Begin and end are always returned
@@ -186,7 +182,6 @@ class Segment(Line):
         # Generate the points with the parametric representation of the line
         return z1 - (z1 - z2) * t
 
-    # Inlined from Methods.Geometry.Segment.draw_FEMM
     def draw_FEMM(
         self,
         femm: femm_pyleecan,
@@ -258,7 +253,6 @@ class Segment(Line):
         femm.handler.mi_setsegmentprop(propname, element_size, automesh, hide, group)
         femm.handler.mi_clearselected()
 
-    # Inlined from Methods.Geometry.Segment.get_begin
     def get_begin(self) -> complex:
         """Return the begin point of the segment
 
@@ -275,7 +269,6 @@ class Segment(Line):
 
         return self.begin
 
-    # Inlined from Methods.Geometry.Segment.get_end
     def get_end(self) -> complex:
         """Return the end point of the segment
 
@@ -292,7 +285,6 @@ class Segment(Line):
 
         return self.end
 
-    # Inlined from Methods.Geometry.Segment.get_middle
     def get_middle(self) -> complex:
         """Return the point at the middle of the Segment
 
@@ -316,7 +308,6 @@ class Segment(Line):
             Zmid = 0
         return Zmid
 
-    # Inlined from Methods.Geometry.Segment.intersect_line
     def intersect_line(self, Z1, Z2) -> list:
         """Return a list (0, 1 or 2 complex) of coordinates of the
         intersection of the segment with a line defined by two complex
@@ -355,7 +346,6 @@ class Segment(Line):
             # The segment is on the line (inter_line_line returns 2 points)
             return [Z3, Z4]
 
-    # Inlined from Methods.Geometry.Segment.intersect_obj
     def intersect_obj(self, other: Line, is_on_line: bool = True) -> list:
         """Find the intersection points between this line
         and another line object
@@ -397,7 +387,6 @@ class Segment(Line):
 
         return Z_list
 
-    # Inlined from Methods.Geometry.Segment.is_arc
     def is_arc(self) -> bool:
         """Check if the line is an Arc
 
@@ -414,7 +403,6 @@ class Segment(Line):
 
         return False
 
-    # Inlined from Methods.Geometry.Segment.is_on_line
     def is_on_line(self, Z: complex) -> bool:
         """Check is a point defined by its complex coordinate is on the segment
 
@@ -444,7 +432,6 @@ class Segment(Line):
                 return True
         return False
 
-    # Inlined from Methods.Geometry.Segment.plot
     def plot(
         self,
         fig: Figure | None = None,
@@ -525,7 +512,6 @@ class Segment(Line):
 
         return fig, ax
 
-    # Inlined from Methods.Geometry.Segment.reverse
     def reverse(self) -> None:
         """Reverse the begin and end point of the Line
 
@@ -542,7 +528,6 @@ class Segment(Line):
         self.end = self.begin
         self.begin = end
 
-    # Inlined from Methods.Geometry.Segment.rotate
     def rotate(self, angle: float) -> None:
         """Rotation of the Segment of angle
 
@@ -569,7 +554,6 @@ class Segment(Line):
         self.begin = self.begin * np.exp(1j * angle)
         self.end = self.end * np.exp(1j * angle)
 
-    # Inlined from Methods.Geometry.Segment.scale
     def scale(self, scale_factor: float) -> None:
         """Scale the coordinates of the begin/end
 
@@ -588,7 +572,6 @@ class Segment(Line):
         self.begin = self.begin * scale_factor
         self.end = self.end * scale_factor
 
-    # Inlined from Methods.Geometry.Segment.split_half
     def split_half(self, is_begin: bool = True) -> None:
         """Cut the line in half (modify the object)
 
@@ -608,7 +591,6 @@ class Segment(Line):
         else:
             self.begin = self.get_middle()
 
-    # Inlined from Methods.Geometry.Segment.split_line
     def split_line(
         self,
         Z1: complex,
@@ -687,7 +669,6 @@ class Segment(Line):
             # The segment is on the line => Copy the line twice
             return [self.model_copy(deep=True)], [self.model_copy(deep=True)]
 
-    # Inlined from Methods.Geometry.Segment.split_point
     def split_point(self, Z1: complex, is_begin: bool = True) -> None:
         """Cut the Segment according to a point on the segment
 
@@ -712,7 +693,6 @@ class Segment(Line):
         else:
             self.begin = Z1
 
-    # Inlined from Methods.Geometry.Segment.translate
     def translate(self, Zt: complex) -> None:
         """Translate the Segment object
 

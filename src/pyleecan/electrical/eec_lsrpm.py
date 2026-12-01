@@ -15,7 +15,6 @@ class EEC_LSRPM(EEC):
     ----------
     """
 
-    # Inlined from Methods.Simulation.EEC_LSRPM.comp_joule_losses
     def comp_joule_losses(  # ty: ignore[invalid-method-override]
         self, output: Output
     ) -> None:
@@ -31,7 +30,6 @@ class EEC_LSRPM(EEC):
 
         raise NotImplementedError("EEC_LSRPM is not finished (as in v1)")
 
-    # Inlined from Methods.Simulation.EEC_LSRPM.comp_parameters
     def comp_parameters(  # ty: ignore[invalid-method-override]
         self, output: Output, Tsta=None, Trot=None
     ) -> None:
@@ -47,7 +45,6 @@ class EEC_LSRPM(EEC):
 
         raise NotImplementedError("EEC_LSRPM is not finished (as in v1)")
 
-    # Inlined from Methods.Simulation.EEC_LSRPM.solve
     def solve(  # ty: ignore[invalid-method-override]
         self, output: Output
     ) -> None:

@@ -131,7 +131,6 @@ class OutElec(PyleecanModel):
         """Operating point, which must be set"""
         return needed(self.OP, "OP")
 
-    # Inlined from Methods.Output.OutElec.get_electrical
     def get_electrical(
         self,
         data_dict: dict,
@@ -330,7 +329,6 @@ class OutElec(PyleecanModel):
 
         return obj
 
-    # Inlined from Methods.Output.OutElec.get_Is
     def get_Is(
         self,
         Time: Data | None = None,
@@ -390,7 +388,6 @@ class OutElec(PyleecanModel):
 
         return Is
 
-    # Inlined from Methods.Output.OutElec.get_Jrms
     def get_Jrms(self, output: Output | None = None) -> float:
         """Return the stator current density rms value
 
@@ -421,7 +418,6 @@ class OutElec(PyleecanModel):
 
         return self.Jrms
 
-    # Inlined from Methods.Output.OutElec.get_Nr
     def get_Nr(self, Time: Data | None = None) -> np.ndarray:
         """Create speed in function of time vector Nr
 
@@ -454,7 +450,6 @@ class OutElec(PyleecanModel):
 
         return Nr
 
-    # Inlined from Methods.Output.OutElec.get_Us
     def get_Us(
         self,
         Time: Data | None = None,
@@ -514,7 +509,6 @@ class OutElec(PyleecanModel):
 
         return Us
 
-    # Inlined from Methods.Output.OutElec.store
     def store(self, out_dict: dict, *, output: Output) -> None:
         """Store the standard outputs of Electrical that are temporarily in out_dict as arrays into OutElec as Data object
 

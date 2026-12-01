@@ -59,7 +59,6 @@ class DataKeeper(PyleecanModel):
     _custom_setters: ClassVar[tuple[str, ...]] = ("keeper",)
     """Fields set by a legacy custom setter (_set_<field>)"""
 
-    # Inlined from Methods.Simulation.DataKeeper._set_keeper
     def _set_keeper(self, value) -> None:
         """setter of keeper
 

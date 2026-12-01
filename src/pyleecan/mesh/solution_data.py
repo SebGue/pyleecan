@@ -29,7 +29,6 @@ class SolutionData(Solution):
     field: DataND | None = None
     """Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values [\'x\',\'y\'] for example."""
 
-    # Inlined from Methods.Mesh.SolutionData.get_axes_list
     def get_axes_list(self, *args) -> tuple[list, list]:
         """Get the axis of variables stored in Solution.
 
@@ -96,7 +95,6 @@ class SolutionData(Solution):
 
         return ax_name, ax_size
 
-    # Inlined from Methods.Mesh.SolutionData.get_field
     def get_field(
         self, *args, is_squeeze: bool = False, node=None, is_rthetaz: bool = False
     ) -> np.ndarray:
@@ -131,7 +129,6 @@ class SolutionData(Solution):
 
         return field
 
-    # Inlined from Methods.Mesh.SolutionData.get_solution
     def get_solution(self, indice: list | None = None) -> SolutionData:
         """Return a copy of the solution with the option to only include specified indice.
 
@@ -196,7 +193,6 @@ class SolutionData(Solution):
 
         return solution
 
-    # Inlined from Methods.Mesh.SolutionData.build_solution_data
     @staticmethod
     def build_solution_data(
         field: np.ndarray,

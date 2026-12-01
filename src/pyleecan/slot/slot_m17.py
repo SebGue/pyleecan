@@ -39,7 +39,6 @@ class SlotM17(Slot):
 
     IS_SYMMETRICAL: ClassVar = 1
 
-    # Inlined from Methods.Slot.SlotM17.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -61,7 +60,6 @@ class SlotM17(Slot):
 
         return []
 
-    # Inlined from Methods.Slot.SlotM17.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the SlotM17 object is correct
 
@@ -81,7 +79,6 @@ class SlotM17(Slot):
         if not lam.is_internal:
             raise SlotCheckError("SlotM17 must be inside an internal lamination")
 
-    # Inlined from Methods.Slot.SlotM17.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
@@ -101,7 +98,6 @@ class SlotM17(Slot):
 
         return np.pi
 
-    # Inlined from Methods.Slot.SlotM17.comp_height
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
@@ -124,7 +120,6 @@ class SlotM17(Slot):
 
         return lam.Rext - lam.Rint
 
-    # Inlined from Methods.Slot.SlotM17.comp_height_active
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the active area
 
@@ -146,7 +141,6 @@ class SlotM17(Slot):
 
         return lam.Rext - lam.Rint
 
-    # Inlined from Methods.Slot.SlotM17.comp_surface
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -169,7 +163,6 @@ class SlotM17(Slot):
 
         return np.pi / 2 * (lam.Rext**2 - lam.Rint**2)
 
-    # Inlined from Methods.Slot.SlotM17.comp_surface_active
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner active surface (by analytical computation)
 
@@ -191,7 +184,6 @@ class SlotM17(Slot):
 
         return np.pi / 2 * (lam.Rext**2 - lam.Rint**2)
 
-    # Inlined from Methods.Slot.SlotM17.get_surface_active
     def get_surface_active(
         self,
         alpha: float = 0,
@@ -261,7 +253,6 @@ class SlotM17(Slot):
 
         return surface
 
-    # Inlined from Methods.Slot.SlotM17.is_airgap_active
     def is_airgap_active(self, *, lam: Lamination) -> bool:
         """Return True if a part or the full active surface is in the airgap
 
@@ -280,7 +271,6 @@ class SlotM17(Slot):
 
         return True
 
-    # Inlined from Methods.Slot.SlotM17.is_full_pitch_active
     def is_full_pitch_active(self) -> bool:
         """Returns True if the active surface angular width
         matches the slot pitch (like SlotM17 or SlotM18)
@@ -299,7 +289,6 @@ class SlotM17(Slot):
 
         return True
 
-    # Inlined from Methods.Slot.SlotM17.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

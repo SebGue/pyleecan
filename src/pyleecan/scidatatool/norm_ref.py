@@ -21,7 +21,6 @@ class NormRef(Normalization):
     ref: float = 1
     """reference value"""
 
-    # Inlined from Methods.SciDataTool.Norm_ref.normalize
     def normalize(
         self,
         values: np.ndarray,

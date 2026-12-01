@@ -44,7 +44,6 @@ class ImportGenToothSaw(ImportMatrix):
     Dt: float = Field(default=0, json_schema_extra={"unit": "s"})
     """Time offset"""
 
-    # Inlined from Methods.Import.ImportGenToothSaw.get_data
     def get_data(self) -> np.ndarray:
         """Generate the toothsaw vector
 

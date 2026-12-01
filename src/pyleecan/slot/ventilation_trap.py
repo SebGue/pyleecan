@@ -63,7 +63,6 @@ class VentilationTrap(Hole):
     W2: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
     """Hole large basis"""
 
-    # Inlined from Methods.Slot.VentilationTrap._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Hole.
 
@@ -99,7 +98,6 @@ class VentilationTrap(Hole):
         point_dict["ZM2"] = ZM2
         return point_dict
 
-    # Inlined from Methods.Slot.VentilationTrap.build_geometry
     def build_geometry(
         self,
         alpha: float = 0,
@@ -161,7 +159,6 @@ class VentilationTrap(Hole):
         )
         return surf_list
 
-    # Inlined from Methods.Slot.VentilationTrap.check
     def check(self, *, lam: Lamination) -> None:
         """Make sure that the ventialtion parameters are correctly set
 
@@ -182,7 +179,6 @@ class VentilationTrap(Hole):
         if not isinstance(self.Alpha0, float) and not isinstance(self.Alpha0, int):
             raise VentilationTrapInstanceError("Alpha0 must be a float or int")
 
-    # Inlined from Methods.Slot.VentilationTrap.comp_radius
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the two circle that contains all the ventilation
         ducts
@@ -208,7 +204,6 @@ class VentilationTrap(Hole):
 
         return (Rmin, Rmax)
 
-    # Inlined from Methods.Slot.VentilationTrap.comp_surface
     def comp_surface(self, *, lam: Lamination) -> float:
         """Compute the surface of all the axial ventilation ducts
 
@@ -230,7 +225,6 @@ class VentilationTrap(Hole):
 
         return (self.W1 + self.W2) * 0.5 * self.D0
 
-    # Inlined from Methods.Slot.VentilationTrap.get_center
     def get_center(self) -> list:
         """Return a list of center of the ventilations
         Parameters
@@ -257,7 +251,6 @@ class VentilationTrap(Hole):
 
         return Zc_list
 
-    # Inlined from Methods.Slot.VentilationTrap.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

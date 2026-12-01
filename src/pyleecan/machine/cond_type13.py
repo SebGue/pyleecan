@@ -52,7 +52,6 @@ class CondType13(Conductor):
     Kwoh: float = Field(default=0.5, ge=0)
     """winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)"""
 
-    # Inlined from Methods.Machine.CondType13.comp_height
     def comp_height(self) -> float:
         """Compute the height of the conductor
 
@@ -70,7 +69,6 @@ class CondType13(Conductor):
 
         return (2 * self.Wins_wire + self.Wwire) * self.Nwppc_rad
 
-    # Inlined from Methods.Machine.CondType13.comp_height_wire
     def comp_height_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
@@ -94,7 +92,6 @@ class CondType13(Conductor):
 
         return self.Wwire
 
-    # Inlined from Methods.Machine.CondType13.comp_nb_circumferential_wire
     def comp_nb_circumferential_wire(self) -> int:
         """Return number of adjacent wires in circumferential direction
 
@@ -112,7 +109,6 @@ class CondType13(Conductor):
 
         return self.Nwppc_tan
 
-    # Inlined from Methods.Machine.CondType13.comp_nb_radial_wire
     def comp_nb_radial_wire(self) -> int:
         """Return number of adjacent wires in radial direction
 
@@ -130,7 +126,6 @@ class CondType13(Conductor):
 
         return self.Nwppc_rad
 
-    # Inlined from Methods.Machine.CondType13.comp_surface
     def comp_surface(self) -> float:
         """Compute the surface of the conductor
 
@@ -150,7 +145,6 @@ class CondType13(Conductor):
 
         return S
 
-    # Inlined from Methods.Machine.CondType13.comp_surface_active
     def comp_surface_active(self) -> float:
         """Compute the active surface of the conductor
 
@@ -170,7 +164,6 @@ class CondType13(Conductor):
 
         return Sact
 
-    # Inlined from Methods.Machine.CondType13.comp_width
     def comp_width(self) -> float:
         """Compute the width of the conductor
 
@@ -188,7 +181,6 @@ class CondType13(Conductor):
 
         return (2 * self.Wins_wire + self.Wwire) * self.Nwppc_tan
 
-    # Inlined from Methods.Machine.CondType13.comp_width_wire
     def comp_width_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
@@ -212,7 +204,6 @@ class CondType13(Conductor):
 
         return self.Wwire
 
-    # Inlined from Methods.Machine.CondType13.is_round_wire
     def is_round_wire(self) -> bool:
         """Return if wire is round
 
@@ -230,7 +221,6 @@ class CondType13(Conductor):
 
         return True
 
-    # Inlined from Methods.Machine.CondType13.plot
     def plot(
         self,
         is_show_fig: bool = True,
@@ -259,7 +249,6 @@ class CondType13(Conductor):
 
         pass
 
-    # Inlined from Methods.Machine.CondType13.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

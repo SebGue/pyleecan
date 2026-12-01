@@ -68,7 +68,6 @@ class BoreSinePole(Bore):
     W0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
     """Width of the pole"""
 
-    # Inlined from Methods.Machine.BoreSinePole.comp_periodicity_spatial
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore
 
@@ -87,7 +86,6 @@ class BoreSinePole(Bore):
 
         return self.N, False
 
-    # Inlined from Methods.Machine.BoreSinePole.get_bore_line
     def get_bore_line(
         self, prop_dict: dict | None = None, *, lam: Lamination, NN=30
     ) -> list:
@@ -235,7 +233,6 @@ class BoreSinePole(Bore):
 
         return w_max
 
-    # Inlined from Methods.Machine.BoreSinePole.get_pole_shape
     def get_pole_shape(self, phi: float, *, lam: Lamination) -> complex:
         """Return the complex coordinates of the point at phi
 
@@ -269,7 +266,6 @@ class BoreSinePole(Bore):
 
         return x + 1j * y
 
-    # Inlined from Methods.Machine.BoreSinePole.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

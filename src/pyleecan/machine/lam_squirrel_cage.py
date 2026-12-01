@@ -62,7 +62,6 @@ class LamSquirrelCage(LamSlotWind):
     ring_mat: Material = Field(default_factory=lambda: Material())
     """Material of the Rotor short circuit ring"""
 
-    # Inlined from Methods.Machine.LamSquirrelCage.build_geometry
     def build_geometry(
         self,
         sym: int = 1,
@@ -110,7 +109,6 @@ class LamSquirrelCage(LamSlotWind):
 
         return surf_list
 
-    # Inlined from Methods.Machine.LamSquirrelCage.check
     def check(self) -> None:
         """Check that the Lamination object is correct
 
@@ -141,7 +139,6 @@ class LamSquirrelCage(LamSlotWind):
                 "A LamSquirrelCage's conductor must be a type 2_1 or 2_2"
             )
 
-    # Inlined from Methods.Machine.LamSquirrelCage.comp_angle_d_axis
     def comp_angle_d_axis(self, is_plot: bool = False, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
@@ -161,7 +158,6 @@ class LamSquirrelCage(LamSlotWind):
 
         return 0
 
-    # Inlined from Methods.Machine.LamSquirrelCage.comp_length_ring
     def comp_length_ring(self) -> float:
         """Computation of the squirrel cage end-ring average perimeter (circumferential length)
 
@@ -182,7 +178,6 @@ class LamSquirrelCage(LamSlotWind):
 
         return 2 * np.pi * Rmw
 
-    # Inlined from Methods.Machine.LamSquirrelCage.comp_masses
     def comp_masses(self) -> dict:
         """Compute the Lamination masses
 
@@ -246,7 +241,6 @@ class LamSquirrelCage(LamSlotWind):
 
         return M_dict
 
-    # Inlined from Methods.Machine.LamSquirrelCage.comp_number_phase_eq
     def comp_number_phase_eq(self) -> float:
         """Compute the equivalent number of phase
 
@@ -263,7 +257,6 @@ class LamSquirrelCage(LamSlotWind):
 
         return self.needed_slot().Zs / float(self.needed_winding().p)
 
-    # Inlined from Methods.Machine.LamSquirrelCage.comp_periodicity_spatial
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination
 
@@ -287,7 +280,6 @@ class LamSquirrelCage(LamSlotWind):
 
         return per_a, is_antiper_a
 
-    # Inlined from Methods.Machine.LamSquirrelCage.comp_resistance_wind
     def comp_resistance_wind(self, T: float = 20) -> float:
         """Computation of the equivalent rotor resistance per phase of a cage winding with 'qs' number of phases
 
@@ -332,7 +324,6 @@ class LamSquirrelCage(LamSlotWind):
 
         return Rtot
 
-    # Inlined from Methods.Machine.LamSquirrelCage.comp_surface_ring
     def comp_surface_ring(self) -> float:
         """Computation of the ring cross-section surface area
 
@@ -352,7 +343,6 @@ class LamSquirrelCage(LamSlotWind):
 
         return Lscr * Hscr
 
-    # Inlined from Methods.Machine.LamSquirrelCage.get_name_phase
     def get_name_phase(self) -> list:
         """Return the name of the winding phases
 
@@ -376,7 +366,6 @@ class LamSquirrelCage(LamSlotWind):
 
         return ["Bar " + str(ii + 1) for ii in range(qs)]
 
-    # Inlined from Methods.Machine.LamSquirrelCage.plot
     def plot(  # ty: ignore[invalid-method-override]
         self,
         fig: Figure | None = None,
@@ -494,7 +483,6 @@ class LamSquirrelCage(LamSlotWind):
             fig.show()
         return fig, ax
 
-    # Inlined from Methods.Machine.LamSquirrelCage.plot_schematics_scr
     def plot_schematics_scr(
         self,
         is_default: bool = False,
@@ -675,7 +663,6 @@ class LamSquirrelCage(LamSlotWind):
                 fig.show()
             return fig, ax
 
-    # Inlined from Methods.Machine.LamSquirrelCage.plot_side
     def plot_side(
         self,
         fig: Figure | None = None,

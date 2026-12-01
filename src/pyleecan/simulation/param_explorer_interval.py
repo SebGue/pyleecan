@@ -39,7 +39,6 @@ class ParamExplorerInterval(ParamExplorer):
     type_value: int = Field(default=0, ge=0, le=1)
     """Type of the value: 0:float, 1:int"""
 
-    # Inlined from Methods.Simulation.ParamExplorerInterval.get_max
     def get_max(self) -> float:
         """Return the maximum value of the ParamExplorer
 
@@ -59,7 +58,6 @@ class ParamExplorerInterval(ParamExplorer):
         else:
             return int(self.max_value)
 
-    # Inlined from Methods.Simulation.ParamExplorerInterval.get_min
     def get_min(self) -> float:
         """Return the minimum value of the ParamExplorer
 
@@ -79,7 +77,6 @@ class ParamExplorerInterval(ParamExplorer):
         else:
             return int(self.min_value)
 
-    # Inlined from Methods.Simulation.ParamExplorerInterval.get_N
     def get_N(self) -> int:
         """Return the number of value of the ParamExplorer
 
@@ -96,7 +93,6 @@ class ParamExplorerInterval(ParamExplorer):
 
         return self.N
 
-    # Inlined from Methods.Simulation.ParamExplorerInterval.get_value
     def get_value(self):
         """Return parameters values"""
         assert self.min_value < self.max_value

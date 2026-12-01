@@ -47,7 +47,6 @@ class SlotUD2(Slot):
     _custom_setters: ClassVar[tuple[str, ...]] = ("split_active_surf_dict",)
     """Fields set by a legacy custom setter (_set_<field>)"""
 
-    # Inlined from Methods.Slot.SlotUD2._set_split_active_surf_dict
     def _set_split_active_surf_dict(self, value) -> None:
         """setter of split_active_surf_dict"""
         if type(value) is dict:
@@ -62,7 +61,6 @@ class SlotUD2(Slot):
         check_var("split_active_surf_dict", value, "dict")
         self.split_active_surf_dict = value
 
-    # Inlined from Methods.Slot.SlotUD2.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
         The ending point of a curve is the starting point of the next curve
@@ -84,7 +82,6 @@ class SlotUD2(Slot):
 
         return [line.model_copy(deep=True) for line in self.line_list]
 
-    # Inlined from Methods.Slot.SlotUD2.build_geometry_active
     def build_geometry_active(
         self,
         Nrad: int,
@@ -150,7 +147,6 @@ class SlotUD2(Slot):
                 lam_label=lam_label,
             )
 
-    # Inlined from Methods.Slot.SlotUD2.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the SlotUD2 is correctly defined
 
@@ -179,7 +175,6 @@ class SlotUD2(Slot):
                     + " doesn't match"
                 )
 
-    # Inlined from Methods.Slot.SlotUD2.get_surface_active
     def get_surface_active(
         self,
         alpha: float = 0,

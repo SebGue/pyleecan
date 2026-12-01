@@ -36,7 +36,6 @@ class BoreLSRPM(Bore):
     W1: float = Field(default=0.0035, json_schema_extra={"unit": "m"})
     """Width of segement"""
 
-    # Inlined from Methods.Machine.BoreLSRPM.comp_periodicity_spatial
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore
 
@@ -55,7 +54,6 @@ class BoreLSRPM(Bore):
 
         return self.N, False
 
-    # Inlined from Methods.Machine.BoreLSRPM.get_bore_line
     def get_bore_line(self, prop_dict: dict | None = None, *, lam: Lamination) -> list:
         """Return the bore line description
 

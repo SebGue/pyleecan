@@ -21,7 +21,6 @@ class WindingSC(Winding):
 
     NAME: ClassVar = "short-circuit"
 
-    # Inlined from Methods.Machine.WindingSC.comp_connection_mat
     # TODO: update docstring -> there should not be elementary circuits since
     #       every bar could have its own unique current
     def comp_connection_mat(
@@ -103,7 +102,6 @@ class WindingSC(Winding):
 
         return wind_mat
 
-    # Inlined from Methods.Machine.WindingSC.comp_periodicity
     def comp_periodicity(  # ty: ignore[invalid-method-override]
         self, lam: Lamination | None = None
     ) -> tuple[int | None, bool]:
@@ -141,7 +139,6 @@ class WindingSC(Winding):
         else:
             return None, False
 
-    # Inlined from Methods.Machine.WindingSC.get_dim_wind
     def get_dim_wind(self, lam: Lamination | None = None):
         """Get the two first dimension of the winding matrix
 

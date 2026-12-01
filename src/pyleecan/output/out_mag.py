@@ -131,7 +131,6 @@ class OutMag(PyleecanModel):
     Tem_norm: float | None = Field(default=0.001, json_schema_extra={"unit": "N.m"})
     """Torque normalization"""
 
-    # Inlined from Methods.Output.OutMag.clean
     def clean(self, clean_level: int = 1) -> None:
         """Clean Magnetics standard outputs depending on cleaning level
 
@@ -184,7 +183,6 @@ class OutMag(PyleecanModel):
             # clean internal depending on log_level
             getattr(needed(self.internal, "internal"), "clean")(clean_level)
 
-    # Inlined from Methods.Output.OutMag.comp_emf
     def comp_emf(self, *, output: Output) -> None:
         """Compute the Electromotive force [V]
 
@@ -210,7 +208,6 @@ class OutMag(PyleecanModel):
 
         self.emf = EMF
 
-    # Inlined from Methods.Output.OutMag.comp_power
     def comp_power(self, output: Output | None = None) -> None:
         """Compute the Ouput power
 
@@ -234,7 +231,6 @@ class OutMag(PyleecanModel):
         else:
             self.Pem_av = None
 
-    # Inlined from Methods.Output.OutMag.comp_torque_MT
     def comp_torque_MT(self, *, output: Output) -> np.ndarray | None:
         """Compute the rotor electromagnetic torque from Maxwell Stress Tensor.
 
@@ -301,7 +297,6 @@ class OutMag(PyleecanModel):
 
         return Tem_slice
 
-    # Inlined from Methods.Output.OutMag.get_demag
     def get_demag(self, Hmax: float, group_name: str | None = None):
         """Get the surface area of the magnets that exceed a given field strenght H
 
@@ -340,7 +335,6 @@ class OutMag(PyleecanModel):
 
         return area, area_ref, inds
 
-    # Inlined from Methods.Output.OutMag.get_meshsolution
     def get_meshsolution(self, Time: Data | None = None) -> MeshSolution | None:
         """Get magnetic meshsolution with solutions of stator and rotor frames merged on the same Time axis.
 
@@ -512,7 +506,6 @@ class OutMag(PyleecanModel):
             group=self.meshsolution.group,
         )
 
-    # Inlined from Methods.Output.OutMag.store
     def store(
         self, out_dict: dict, axes_dict: dict[str, Data], *, output: Output
     ) -> None:

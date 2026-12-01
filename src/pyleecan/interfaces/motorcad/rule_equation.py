@@ -34,7 +34,6 @@ class RuleEquation(Rule):
     file_name: str | None = None
     """use just to debug, give name of file"""
 
-    # Inlined from Methods.Converter.RuleEquation.convert_to_other
     def convert_to_other(
         self, other_dict: dict, machine: Machine, other_unit_dict: dict
     ):
@@ -66,7 +65,6 @@ class RuleEquation(Rule):
 
         return other_dict
 
-    # Inlined from Methods.Converter.RuleEquation.convert_to_P
     def convert_to_P(self, other_dict: dict, machine: Machine, other_unit_dict: dict):
         """Selects value in other_dict and implements it in machine
 
@@ -93,7 +91,6 @@ class RuleEquation(Rule):
 
         return machine
 
-    # Inlined from Methods.Converter.RuleEquation.solve_equation
     def solve_equation(self, other_dict, machine, other_unit_dict, is_P_to_other):
         if is_P_to_other:
             name_var = "x"

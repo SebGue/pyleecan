@@ -80,7 +80,6 @@ class Slot(PyleecanModel):
 
         def get_surface_wedge(self, *args: Any, **kwargs: Any) -> list[Surface]: ...
 
-    # Inlined from Methods.Slot.Slot.build_geometry_active
     def build_geometry_active(
         self,
         Nrad: int,
@@ -209,7 +208,6 @@ class Slot(PyleecanModel):
 
         return surf_list
 
-    # Inlined from Methods.Slot.Slot.build_geometry_half_tooth
     def build_geometry_half_tooth(
         self,
         is_top: bool = False,
@@ -310,7 +308,6 @@ class Slot(PyleecanModel):
 
         return tooth_list
 
-    # Inlined from Methods.Slot.Slot.check
     def check(self, *, lam: Lamination):
         """Check that the Slot object is correct
 
@@ -327,7 +324,6 @@ class Slot(PyleecanModel):
         """
         pass
 
-    # Inlined from Methods.Slot.Slot.comp_angle_active_eq
     def comp_angle_active_eq(self, *, lam: Lamination) -> float:
         """Compute the equivalent angle of the active part of the slot
         (Ideal polar shape with the same surface and height)
@@ -354,7 +350,6 @@ class Slot(PyleecanModel):
 
         return Swind * 2 * np.pi / (np.pi * Rext**2 - np.pi * Rint**2)
 
-    # Inlined from Methods.Slot.Slot.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
@@ -378,7 +373,6 @@ class Slot(PyleecanModel):
 
         return np.angle(Z2) - np.angle(Z1)
 
-    # Inlined from Methods.Slot.Slot.comp_height
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
@@ -410,7 +404,6 @@ class Slot(PyleecanModel):
         else:
             return Rbo - min(abs(point_list))
 
-    # Inlined from Methods.Slot.Slot.comp_height_active
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the active area
 
@@ -439,7 +432,6 @@ class Slot(PyleecanModel):
 
         return max(point_list) - min(point_list)
 
-    # Inlined from Methods.Slot.Slot.comp_height_opening
     def comp_height_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the opening area (Hslot - Hactive)
 
@@ -463,7 +455,6 @@ class Slot(PyleecanModel):
             Ndisc=Ndisc, lam=lam
         )
 
-    # Inlined from Methods.Slot.Slot.comp_radius
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the min and max circle that contains the slot
 
@@ -497,7 +488,6 @@ class Slot(PyleecanModel):
             else:
                 return (Rbo - H, Rbo)
 
-    # Inlined from Methods.Slot.Slot.comp_radius_mid_active
     def comp_radius_mid_active(self, *, lam: Lamination) -> float:
         """Compute the radius at the middle of the active part of the slot
 
@@ -523,7 +513,6 @@ class Slot(PyleecanModel):
         else:
             return Rbo - Hslot + Hwind / 2
 
-    # Inlined from Methods.Slot.Slot.comp_surface
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by numerical computation).
         Caution, the bottom of the Slot is an Arc
@@ -546,7 +535,6 @@ class Slot(PyleecanModel):
         surf = self.get_surface(lam=lam)
         return surf.comp_surface(Ndisc=Ndisc)
 
-    # Inlined from Methods.Slot.Slot.comp_surface_active
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot active surface (by numerical computation).
         Caution, the bottom of the Slot is an Arc
@@ -573,7 +561,6 @@ class Slot(PyleecanModel):
 
         return surf.comp_surface(Ndisc=Ndisc)
 
-    # Inlined from Methods.Slot.Slot.comp_surface_opening
     def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by numerical computation).
         Caution, the bottom of the Slot is an Arc
@@ -603,7 +590,6 @@ class Slot(PyleecanModel):
             S += surf.comp_surface(Ndisc=Ndisc)
         return S
 
-    # Inlined from Methods.Slot.Slot.comp_surface_wedges
     def comp_surface_wedges(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot wedges surface (by numerical computation).
         Caution, the bottom of the Slot is an Arc
@@ -633,7 +619,6 @@ class Slot(PyleecanModel):
             S += surf.comp_surface(Ndisc=Ndisc)
         return S
 
-    # Inlined from Methods.Slot.Slot.comp_width
     def comp_width(self, *, lam: Lamination) -> float:
         """Compute the average width of the Slot by dividing its surface by its height
 
@@ -656,7 +641,6 @@ class Slot(PyleecanModel):
 
         return S / H
 
-    # Inlined from Methods.Slot.Slot.comp_width_opening
     def comp_width_opening(self, is_curved: bool = False, *, lam: Lamination) -> float:
         """Compute the average opening width of the Slot
 
@@ -686,7 +670,6 @@ class Slot(PyleecanModel):
             Z2 = line_list[-1].get_end()
             return abs(Z2 - Z1)
 
-    # Inlined from Methods.Slot.Slot.convert_to_SlotUD2
     def convert_to_SlotUD2(
         self, lam_label: str | None = None, *, lam: Lamination
     ) -> SlotUD2:
@@ -718,7 +701,6 @@ class Slot(PyleecanModel):
 
         return new_slot
 
-    # Inlined from Methods.Slot.Slot.get_is_stator
     def get_is_stator(self, *, lam: Lamination) -> bool:
         """Return True if the parent lamination is stator and False if is a rotor
 
@@ -738,7 +720,6 @@ class Slot(PyleecanModel):
 
         return lam.is_stator
 
-    # Inlined from Methods.Slot.Slot.get_name_lam
     def get_name_lam(self, lam_label: str | None = None, *, lam: Lamination) -> str:
         """Return the name of the parent lamination
 
@@ -766,7 +747,6 @@ class Slot(PyleecanModel):
         else:
             return "NoLam"
 
-    # Inlined from Methods.Slot.Slot.get_Rbo
     def get_Rbo(self, *, lam: Lamination) -> float:
         """Return the parent lamination bore radius
 
@@ -789,7 +769,6 @@ class Slot(PyleecanModel):
         else:
             return lam.get_Ryoke()
 
-    # Inlined from Methods.Slot.Slot.get_surface
     def get_surface(self, *, lam: Lamination) -> SurfLine:
         """Returns the surface delimiting the slot
 
@@ -826,7 +805,6 @@ class Slot(PyleecanModel):
         surf.comp_point_ref(is_set=True)
         return surf
 
-    # Inlined from Methods.Slot.Slot.get_surface_tooth
     def get_surface_tooth(
         self, lam_label: str | None = None, *, lam: Lamination
     ) -> SurfLine:
@@ -894,7 +872,6 @@ class Slot(PyleecanModel):
         label = lam_label + "_" + TOOTH_LAB
         return SurfLine(line_list=curve_list, label=label)
 
-    # Inlined from Methods.Slot.Slot.get_surface_wedges
     def get_surface_wedges(
         self,
         alpha: float = 0,
@@ -957,7 +934,6 @@ class Slot(PyleecanModel):
 
         return surf_list
 
-    # Inlined from Methods.Slot.Slot.is_airgap_active
     def is_airgap_active(self, *, lam: Lamination) -> bool:
         """Return True if a part or the full active surface is in the airgap
 
@@ -976,7 +952,6 @@ class Slot(PyleecanModel):
 
         return False
 
-    # Inlined from Methods.Slot.Slot.is_full_pitch_active
     def is_full_pitch_active(self) -> bool:
         """Returns True if the active surface angular width
         matches the slot pitch (like SlotM17 or SlotM18)
@@ -995,7 +970,6 @@ class Slot(PyleecanModel):
 
         return False
 
-    # Inlined from Methods.Slot.Slot.is_outwards
     def is_outwards(self, *, lam: Lamination) -> bool:
         """Return if the slot is outwards (on an external lamination) or inwards
         (on an internal lamination)
@@ -1017,7 +991,6 @@ class Slot(PyleecanModel):
         else:
             return not lam.is_outwards()
 
-    # Inlined from Methods.Slot.Slot.plot
     def plot(
         self,
         fig: Figure | None = None,
@@ -1067,7 +1040,6 @@ class Slot(PyleecanModel):
             fig.show()
         return fig, ax
 
-    # Inlined from Methods.Slot.Slot.plot_active
     def plot_active(
         self,
         wind_mat: np.ndarray | None = None,
@@ -1257,7 +1229,6 @@ class Slot(PyleecanModel):
                 return Slot.PHASE_COLORS[zz]
         return "w"  # If all the phase are at 0 : the zone is empty => white
 
-    # Inlined from Methods.Slot.Slot.set_label
     def set_label(
         self, surf_list: list[Surface], Nrad: int, Ntan: int, lam_label: str
     ) -> None:

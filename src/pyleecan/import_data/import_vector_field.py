@@ -35,7 +35,6 @@ class ImportVectorField(PyleecanModel):
     symbol: str = ""
     """Symbol of the vector field"""
 
-    # Inlined from Methods.Import.ImportVectorField.get_data
     def get_data(self) -> VectorField:
         """Generate VectorField object
 

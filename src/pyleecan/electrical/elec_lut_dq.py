@@ -98,7 +98,6 @@ class ElecLUTdq(Electrical):
     load_rate: float = Field(default=1, ge=0, le=1)
     """Load rate between 0 (no-load) and 1 (full-load) for MTPA calculation"""
 
-    # Inlined from Methods.Simulation.ElecLUTdq.comp_LUTdq
     def comp_LUTdq(self, *, simu: Simulation) -> LUTdq:
         """Compute Look up table function of Id / Iq
 
@@ -163,7 +162,6 @@ class ElecLUTdq(Electrical):
 
         return LUT
 
-    # Inlined from Methods.Simulation.ElecLUTdq.run
     def run(self, *, output: Output) -> None:
         """Run the ElecLUTdq module
 
@@ -326,7 +324,6 @@ class ElecLUTdq(Electrical):
             output.mag.Tem_rip_pp = out_dict["Tem_rip_pp"]
             output.mag.Tem_rip_norm = out_dict["Tem_rip_norm"]
 
-    # Inlined from Methods.Simulation.ElecLUTdq.solve_MTPA
     def solve_MTPA(
         self, LUT: LUTdq, Rs: float, simu: Simulation | None = None, *, output: Output
     ) -> dict:
@@ -549,7 +546,6 @@ class ElecLUTdq(Electrical):
 
         return out_dict
 
-    # Inlined from Methods.Simulation.ElecLUTdq.solve_power
     def solve_power(
         self, LUT: LUTdq, Rs: float, simu: Simulation | None = None, *, output: Output
     ) -> dict:

@@ -28,7 +28,6 @@ class PolarArc(Surface):
     height: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
     """The Heigth of the PolarAngle"""
 
-    # Inlined from Methods.Geometry.PolarArc.check
     def check(self) -> None:
         """check if the PolarArc object is correct
 
@@ -50,7 +49,6 @@ class PolarArc(Surface):
         if self.angle == 0:
             raise AnglePolarArcError("The angle of a polar arc must be different to 0")
 
-    # Inlined from Methods.Geometry.PolarArc.comp_length
     def comp_length(self) -> float:
         """Returns the length of the PolarArc
 
@@ -74,7 +72,6 @@ class PolarArc(Surface):
             length += line.comp_length()
         return length
 
-    # Inlined from Methods.Geometry.PolarArc.comp_point_ref
     def comp_point_ref(self, is_set: bool = False) -> complex:
         """Compute the point ref of the Surface
 
@@ -93,7 +90,6 @@ class PolarArc(Surface):
 
         return self.needed_point_ref()
 
-    # Inlined from Methods.Geometry.PolarArc.comp_surface
     def comp_surface(self) -> float:
         """Compute the PolarArc surface
 
@@ -114,7 +110,6 @@ class PolarArc(Surface):
 
         return (np.pi * Rext**2 - np.pi * Rint**2) * (self.angle / (2 * np.pi))
 
-    # Inlined from Methods.Geometry.PolarArc.discretize
     def discretize(self, nb_point: int | None = None) -> list:
         """Returns the discretize version of the PolarArc
 
@@ -147,7 +142,6 @@ class PolarArc(Surface):
             point_list.pop()
         return point_list
 
-    # Inlined from Methods.Geometry.PolarArc.get_lines
     def get_lines(self) -> list:
         """return the list of lines that delimits the PolarArc
 
@@ -182,7 +176,6 @@ class PolarArc(Surface):
 
         return [line1, line2, line3, line4]
 
-    # Inlined from Methods.Geometry.PolarArc.get_patches
     def get_patches(
         self,
         color=Surface.PATCH_COLOR,
@@ -243,7 +236,6 @@ class PolarArc(Surface):
             )
         ]
 
-    # Inlined from Methods.Geometry.PolarArc.rotate
     def rotate(self, angle: float) -> None:
         """Do the rotation of the PolarArc
 
@@ -264,7 +256,6 @@ class PolarArc(Surface):
         self.check()
         self.point_ref = self.needed_point_ref() * np.exp(1j * angle)
 
-    # Inlined from Methods.Geometry.PolarArc.translate
     def translate(self, Zt: complex) -> None:
         """Do the translation of the PolarArc
 

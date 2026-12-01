@@ -71,7 +71,6 @@ class SliceModel(PyleecanModel):
     is_skew: bool | None = None
     """True if slices account for skew"""
 
-    # Inlined from Methods.Simulation.SliceModel.get_data
     def get_data(self) -> DataPattern:
         """Return the slice data object
 
@@ -121,7 +120,6 @@ class SliceModel(PyleecanModel):
 
         return Slice
 
-    # Inlined from Methods.Simulation.SliceModel.get_distribution
     def get_distribution(self) -> list:
         """Returns the slice distribution
 
@@ -190,7 +188,6 @@ class SliceModel(PyleecanModel):
 
         return z_list
 
-    # Inlined from Methods.Simulation.SliceModel.plot
     def plot(
         self,
         skew_axis=None,

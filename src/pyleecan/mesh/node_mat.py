@@ -36,7 +36,6 @@ class NodeMat(PyleecanModel):
     indice: NDArray | None = None
     """Nodes unique indices"""
 
-    # Inlined from Methods.Mesh.NodeMat.add_node
     def add_node(self, coordinate: np.typing.ArrayLike) -> Union[None, int]:
         """Add a new node defined by its coordinates to the NodeMat
         (if a node of this coordinate already exist, do nothing)
@@ -74,7 +73,6 @@ class NodeMat(PyleecanModel):
 
         return new_index
 
-    # Inlined from Methods.Mesh.NodeMat.get_coord
     def get_coord(self, node_indices: np.typing.ArrayLike) -> np.ndarray:
         """Return the coordinates of node(s).
 
@@ -97,7 +95,6 @@ class NodeMat(PyleecanModel):
 
         return needed(self.coordinate, "coordinate")[coord_indices]
 
-    # Inlined from Methods.Mesh.NodeMat.get_indice
     def get_indice(
         self, coordinate: Optional[np.ndarray] = None
     ) -> Union[np.ndarray, int]:
@@ -130,7 +127,6 @@ class NodeMat(PyleecanModel):
                 f"The node with coordinate {coordinate} has not been retrieved with tolerance {self.delta}, increasing the tolerance value may solve the issue."
             )
 
-    # Inlined from Methods.Mesh.NodeMat.is_exist
     def is_exist(self, coordinate: np.ndarray) -> bool:
         """Check the existence of a node defined by its coordinates
 

@@ -94,7 +94,6 @@ class HoleM58(HoleMag):
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
     """Magnet"""
 
-    # Inlined from Methods.Slot.HoleM58._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -233,7 +232,6 @@ class HoleM58(HoleMag):
 
         return point_dict
 
-    # Inlined from Methods.Slot.HoleM58.build_geometry
     def build_geometry(
         self,
         alpha: float = 0,
@@ -368,7 +366,6 @@ class HoleM58(HoleMag):
 
         return surf_list
 
-    # Inlined from Methods.Slot.HoleM58.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the HoleM58 object is correct
 
@@ -411,7 +408,6 @@ class HoleM58(HoleMag):
         if self.W0 < self.W1 + self.W2:
             raise S58_WCheckError("You must have W1+W2 <= W0")
 
-    # Inlined from Methods.Slot.HoleM58.comp_magnetization_dict
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
         Mangetization angle with Hole centered on Ox axis
@@ -447,7 +443,6 @@ class HoleM58(HoleMag):
 
         return mag_dict
 
-    # Inlined from Methods.Slot.HoleM58.comp_radius
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the min and max circle that contains the hole
 
@@ -470,7 +465,6 @@ class HoleM58(HoleMag):
 
         return (Rmin, Rmax)
 
-    # Inlined from Methods.Slot.HoleM58.comp_surface_magnet_id
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
         """Compute the surface of the hole magnet of the corresponding index
 
@@ -493,7 +487,6 @@ class HoleM58(HoleMag):
             return self.H2 * self.W1
         return 0
 
-    # Inlined from Methods.Slot.HoleM58.has_magnet
     def has_magnet(self) -> bool:
         """Return if the Hole has magnets
 
@@ -510,7 +503,6 @@ class HoleM58(HoleMag):
 
         return self.magnet_0 is not None
 
-    # Inlined from Methods.Slot.HoleM58.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,
@@ -893,7 +885,6 @@ class HoleM58(HoleMag):
                 fig.show()
             return fig, ax
 
-    # Inlined from Methods.Slot.HoleM58.remove_magnet
     def remove_magnet(self) -> None:
         """Remove the magnet (set to None) of the Hole
 

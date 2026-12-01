@@ -22,7 +22,6 @@ class NormFunc(Normalization):
     function: Callable[..., Any] | None = None
     """function to apply"""
 
-    # Inlined from Methods.SciDataTool.Norm_func.normalize
     def normalize(
         self,
         values: np.ndarray,

@@ -28,7 +28,6 @@ class MachineIPMSM(MachineSync):
     stator: Lamination = Field(default_factory=lambda: Lamination())
     """Machine's Stator"""
 
-    # Inlined from Methods.Machine.MachineIPMSM.check
     def check(self) -> None:
         """Check that the Machine object is correct
 
@@ -65,7 +64,6 @@ class MachineIPMSM(MachineSync):
         if self.rotor.get_pole_pair_number() != self.stator.get_pole_pair_number():
             raise M3C_PError("The stator and the rotor must have the same value for p")
 
-    # Inlined from Methods.Machine.MachineIPMSM.get_machine_type
     def get_machine_type(self) -> str:
         """Return a string with the may information about the machine architecture
 

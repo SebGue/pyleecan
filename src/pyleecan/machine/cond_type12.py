@@ -72,7 +72,6 @@ class CondType12(Conductor):
         """Conductor diameter"""
         return needed(self.Wins_cond, "Wins_cond")
 
-    # Inlined from Methods.Machine.CondType12.check
     def check(self) -> None:
         """Check that the Conductor object is correct
 
@@ -107,7 +106,6 @@ class CondType12(Conductor):
             else:
                 raise C12_WireDontFit("The wires are too big to fit in the conductor")
 
-    # Inlined from Methods.Machine.CondType12.comp_height
     def comp_height(self) -> float:
         """Compute the height of the conductor
 
@@ -125,7 +123,6 @@ class CondType12(Conductor):
 
         return self.comp_width()
 
-    # Inlined from Methods.Machine.CondType12.comp_height_wire
     def comp_height_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
@@ -149,7 +146,6 @@ class CondType12(Conductor):
 
         return self.Wwire
 
-    # Inlined from Methods.Machine.CondType12.comp_nb_circumferential_wire
     def comp_nb_circumferential_wire(self) -> int:
         """Return number of adjacent wires in circumferential direction
 
@@ -167,7 +163,6 @@ class CondType12(Conductor):
 
         return int(np.sqrt(self.Nwppc))
 
-    # Inlined from Methods.Machine.CondType12.comp_nb_radial_wire
     def comp_nb_radial_wire(self) -> int:
         """Return number of adjacent wires in radial direction
 
@@ -185,7 +180,6 @@ class CondType12(Conductor):
 
         return int(np.sqrt(self.Nwppc))
 
-    # Inlined from Methods.Machine.CondType12.comp_surface
     def comp_surface(self) -> float:
         """Compute the surface of the conductor
 
@@ -203,7 +197,6 @@ class CondType12(Conductor):
 
         return np.pi * ((self.comp_width() / 2.0) ** 2)
 
-    # Inlined from Methods.Machine.CondType12.comp_surface_active
     def comp_surface_active(self) -> float:
         """Compute the active surface of the conductor
 
@@ -223,7 +216,6 @@ class CondType12(Conductor):
 
         return Sact
 
-    # Inlined from Methods.Machine.CondType12.comp_width
     def comp_width(self) -> float:
         """Compute the width of the conductor
 
@@ -250,7 +242,6 @@ class CondType12(Conductor):
 
         return width
 
-    # Inlined from Methods.Machine.CondType12.comp_width_wire
     def comp_width_wire(
         self, winding: Winding | None = None, lam: Lamination | None = None
     ) -> float:
@@ -274,7 +265,6 @@ class CondType12(Conductor):
 
         return self.Wwire
 
-    # Inlined from Methods.Machine.CondType12.is_round_wire
     def is_round_wire(self) -> bool:
         """Return if wire is round
 
@@ -292,7 +282,6 @@ class CondType12(Conductor):
 
         return True
 
-    # Inlined from Methods.Machine.CondType12.plot
     def plot(
         self,
         is_show_fig: bool = True,
@@ -402,7 +391,6 @@ class CondType12(Conductor):
             fig.show()
         return fig, ax
 
-    # Inlined from Methods.Machine.CondType12.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

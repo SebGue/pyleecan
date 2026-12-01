@@ -34,7 +34,6 @@ class RuleComplex(Rule):
     param_dict: dict[str, Any] = Field(default_factory=dict)
     """dict to pass param """
 
-    # Inlined from Methods.Converter.RuleComplex._set_fct_name
     def _set_fct_name(self, value: str) -> None:
         """find the path of a function
 
@@ -55,7 +54,6 @@ class RuleComplex(Rule):
         # other_to_P / P_to_other attributes are not set
         self._fct_name = value
 
-    # Inlined from Methods.Converter.RuleComplex.convert_to_other
     def convert_to_other(
         self, other_dict: dict, machine: Machine, other_unit_dict: dict
     ):
@@ -83,7 +81,6 @@ class RuleComplex(Rule):
 
         return other_dict
 
-    # Inlined from Methods.Converter.RuleComplex.convert_to_P
     def convert_to_P(self, other_dict: dict, machine: Machine, other_unit_dict: dict):
         """Selects value in other_dict and implements it in machine
 

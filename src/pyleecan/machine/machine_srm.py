@@ -26,7 +26,6 @@ class MachineSRM(MachineSync):
     stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
     """Machine's Stator"""
 
-    # Inlined from Methods.Machine.MachineSRM.check
     def check(self) -> None:
         """Check that the Machine object is correct
 
@@ -56,7 +55,6 @@ class MachineSRM(MachineSync):
         if not isinstance(self.stator, LamSlotWind):
             raise SRM_WrongStator("The Stator of a MachineSRM must be a LamSlotWind")
 
-    # Inlined from Methods.Machine.MachineSRM.get_machine_type
     def get_machine_type(self) -> str:
         """Return a string with the main information about the machine architecture
 
@@ -99,7 +97,6 @@ class MachineSRM(MachineSync):
 
         return type_str
 
-    # Inlined from Methods.Machine.MachineSRM.get_pole_pair_number
     def get_pole_pair_number(self) -> int:
         """Returns the number of pole pairs of the machine
 
@@ -116,7 +113,6 @@ class MachineSRM(MachineSync):
 
         return self.rotor.get_Zs()
 
-    # Inlined from Methods.Machine.MachineSRM.set_pole_pair_number
     def set_pole_pair_number(self, p: int) -> None:
         """Set the number of pole pairs of the machine
 

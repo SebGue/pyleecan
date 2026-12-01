@@ -45,7 +45,6 @@ class LamSlotMag(LamSlotM):
         """Magnet of the lamination, which must have one"""
         return needed(self.magnet, "magnet")
 
-    # Inlined from Methods.Machine.LamSlotMag.build_geometry
     def build_geometry(
         self,
         sym: int = 1,
@@ -189,7 +188,6 @@ class LamSlotMag(LamSlotM):
 
         return surf_list
 
-    # Inlined from Methods.Machine.LamSlotMag.check
     def check(self) -> None:
         """Check that the Lamination object is correct
 
@@ -214,7 +212,6 @@ class LamSlotMag(LamSlotM):
         if self.comp_height_yoke() < 0:
             raise LMC_SlotTooLong("The Slot is too long for the lamination (HYoke <0)")
 
-    # Inlined from Methods.Machine.LamSlotMag.comp_masses
     def comp_masses(self) -> dict:
         """Compute the Lamination masses (Mlam, Mmag)
 
@@ -250,7 +247,6 @@ class LamSlotMag(LamSlotM):
 
         return M_dict
 
-    # Inlined from Methods.Machine.LamSlotMag.comp_surfaces
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces (Slam, Svent, Sslot, Smag)
 
@@ -273,7 +269,6 @@ class LamSlotMag(LamSlotM):
 
         return S_dict
 
-    # Inlined from Methods.Machine.LamSlotMag.comp_volumes
     def comp_volumes(self) -> dict:
         """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vmag)
 
@@ -298,7 +293,6 @@ class LamSlotMag(LamSlotM):
 
         return V_dict
 
-    # Inlined from Methods.Machine.LamSlotMag.get_all_mag_obj
     def get_all_mag_obj(self) -> list[Magnet]:
         """Return all the magnet object for all the layers
 
@@ -339,7 +333,6 @@ class LamSlotMag(LamSlotM):
 
         return mag_list
 
-    # Inlined from Methods.Machine.LamSlotMag.get_magnet_by_label
     def get_magnet_by_label(
         self, label: str | None = None, label_dict: dict | None = None
     ) -> Magnet:
@@ -385,7 +378,6 @@ class LamSlotMag(LamSlotM):
             Brm20_list = [mag.mat_type.needed_mag().Brm20 for mag in mag_list]
             return mag_list[Brm20_list.index(Brm20)]
 
-    # Inlined from Methods.Machine.LamSlotMag.set_Lmag
     def set_Lmag(self, value: float) -> None:
         """Set the Length of the magnet
 

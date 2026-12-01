@@ -20,7 +20,6 @@ class LUT(XOutput):
     ----------
     """
 
-    # Inlined from Methods.Output.LUT.get_eec
     def get_eec(self) -> EEC | None:
         """Get the Electrical Equivalent Circuit
 
@@ -41,7 +40,6 @@ class LUT(XOutput):
             return None
         return self.simu.elec.eec
 
-    # Inlined from Methods.Output.LUT.get_OP_array
     def get_OP_array(self, *arg_list) -> np.ndarray:
         """Get the Operating Point array
 
@@ -59,7 +57,6 @@ class LUT(XOutput):
         OPM = self.get_OP_matrix_obj()
         return needed(OPM, "the operating points").get_OP_array(*arg_list)
 
-    # Inlined from Methods.Output.LUT.get_OP_matrix_obj
     def get_OP_matrix_obj(self) -> OPMatrix | None:
         """Get the Operating Point Matrix
 
@@ -81,7 +78,6 @@ class LUT(XOutput):
             return None
         return var_load.OP_matrix
 
-    # Inlined from Methods.Output.LUT.get_phase_dir
     def get_phase_dir(self) -> int | None:
         """Return the Rotation direction of the stator phases
 
@@ -98,7 +94,6 @@ class LUT(XOutput):
 
         return needed(self.output_list[0], "output_list").elec.phase_dir
 
-    # Inlined from Methods.Output.LUT.set_default_simulation
     def set_default_simulation(
         self,
         machine: Machine,

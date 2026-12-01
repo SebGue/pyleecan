@@ -26,7 +26,6 @@ class NormAffine(Normalization):
     offset: float = 0
     """offset of the axis function"""
 
-    # Inlined from Methods.SciDataTool.Norm_affine.normalize
     def normalize(
         self,
         values: np.ndarray,

@@ -133,7 +133,6 @@ class MagElmer(Magnetics):
     nb_worker: int = 1
     """To run Elmer in parallel (the parallelization is on the time loop)"""
 
-    # Inlined from Methods.Simulation.MagElmer.comp_flux_airgap
     def comp_flux_airgap(
         self, output: Output, axes_dict: dict[str, Data], Is_val=None, Ir_val=None
     ):
@@ -280,7 +279,6 @@ class MagElmer(Magnetics):
             AIRBOX_R_LAB: "VP0_BOUNDARY",
         }
 
-    # Inlined from Methods.Simulation.MagElmer.gen_elmer_mesh
     def gen_elmer_mesh(self, output: Output) -> bool:
         """Call ElmerGrid process to convert mesh from Gmsh format to Elmer's compatible
 
@@ -327,7 +325,6 @@ class MagElmer(Magnetics):
 
         return True
 
-    # Inlined from Methods.Simulation.MagElmer.get_meshsolution
     def get_meshsolution(self, output: Output) -> bool:
         """Build the MeshSolution objects from the FEA outputs.
 
@@ -477,7 +474,6 @@ class MagElmer(Magnetics):
 
         return True
 
-    # Inlined from Methods.Simulation.MagElmer.get_path_save
     def get_path_save(self, output: Output) -> str:
         """Return the path to save the Elmer simulation
 
@@ -502,7 +498,6 @@ class MagElmer(Magnetics):
 
         return save_dir
 
-    # Inlined from Methods.Simulation.MagElmer.get_path_save_fea
     def get_path_save_fea(self, output: Output) -> str:
         """Return the path to save the Elmer simulation
 
@@ -536,7 +531,6 @@ class MagElmer(Magnetics):
 
         return os.path.join(save_dir, file_name)
 
-    # Inlined from Methods.Simulation.MagElmer.solve_FEA
     def solve_FEA(
         self,
         output: Output,

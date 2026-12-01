@@ -107,7 +107,6 @@ class MeshVTK(Mesh):
     node_normals: NDArray | None = None
     """Array of normals to nodes (element vertices)"""
 
-    # Inlined from Methods.Mesh.MeshVTK.convert
     def convert(
         self,
         meshtype: Literal["MeshVTK", "MeshMat"] = "MeshMat",
@@ -201,7 +200,6 @@ class MeshVTK(Mesh):
 
         return new_mesh
 
-    # Inlined from Methods.Mesh.MeshVTK.get_element
     def get_element(self, indices: list | None = None):
         """Return the elements (connectivities).
 
@@ -252,7 +250,6 @@ class MeshVTK(Mesh):
 
         return elements, mesh.n_cells, {}
 
-    # Inlined from Methods.Mesh.MeshVTK.get_element_area
     def get_element_area(self, indices: list | None = None) -> np.ndarray:
         """Return the area of the elements on the outer surface.
 
@@ -273,7 +270,6 @@ class MeshVTK(Mesh):
 
         return surf.compute_element_sizes(area=True)["Area"]
 
-    # Inlined from Methods.Mesh.MeshVTK.get_mesh_pv
     def get_mesh_pv(self, indices: np.typing.ArrayLike | None = None):
         """Return the pyvista mesh object (or submesh).
 
@@ -334,7 +330,6 @@ class MeshVTK(Mesh):
 
             return mesh
 
-    # Inlined from Methods.Mesh.MeshVTK.get_node_coordinate
     def get_node_coordinate(
         self, indices: np.typing.ArrayLike | None = None
     ) -> np.ndarray:
@@ -356,7 +351,6 @@ class MeshVTK(Mesh):
 
         return mesh.points
 
-    # Inlined from Methods.Mesh.MeshVTK.get_normals
     def get_normals(
         self, indices: list | None = None, loc: str = "center"
     ) -> np.ndarray:
@@ -400,7 +394,6 @@ class MeshVTK(Mesh):
         else:
             return normals[indices, :]
 
-    # Inlined from Methods.Mesh.MeshVTK.get_path
     def get_path(self, name: str | None = None, file_format: str = "vtk") -> str:
         """return the path to the file to save the mesh
 
@@ -429,7 +422,6 @@ class MeshVTK(Mesh):
 
         return os.path.join(self.path, filename).replace("\\", "/")
 
-    # Inlined from Methods.Mesh.MeshVTK.get_surf
     def get_surf(self, indices: list | None = None):
         """Return the surf object if it was already extracted, or extracts it from the mesh.
 
@@ -469,7 +461,6 @@ class MeshVTK(Mesh):
 
             return surf
 
-    # Inlined from Methods.Mesh.MeshVTK.perm_coord
     def perm_coord(
         self,
         perm_coord_list: list = [0, 1, 2],
@@ -531,7 +522,6 @@ class MeshVTK(Mesh):
 
         return self
 
-    # Inlined from Methods.Mesh.MeshVTK.save_vtk
     def save_vtk(self, save_path: str) -> None:
         """Copy file vtk use for object meshVTK into path give by save_path
 

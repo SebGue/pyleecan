@@ -34,7 +34,6 @@ class DataTime(DataND):
     ----------
     """
 
-    # Inlined from Methods.SciDataTool.DataTime.time_to_freq
     def time_to_freq(self):
         """Performs the Fourier Transform and stores the resulting field in a DataFreq object.
         Parameters
@@ -111,7 +110,6 @@ class DataTime(DataND):
                 normalizations=self.normalizations.copy(),
             )
 
-    # Inlined from Methods.SciDataTool.DataTime.to_datadual
     def to_datadual(self, datafreq: DataFreq | None = None):
         """Creates a DataDual object.
         Parameters
@@ -146,7 +144,6 @@ class DataTime(DataND):
 
         return datadual
 
-    # Inlined from Methods.SciDataTool.DataTime.n2dqh
     def n2dqh(self, is_dqh_rms: bool = True, phase_dir: int | None = None) -> DataTime:
         """n phases to dqh equivalent coordinate transformation of DataTime object
 
@@ -217,7 +214,6 @@ class DataTime(DataND):
 
         return data_dqh
 
-    # Inlined from Methods.SciDataTool.DataTime.dqh2n
     def dqh2n(
         self, n: int, is_n_rms: bool = False, phase_dir: int | None = None
     ) -> DataTime:

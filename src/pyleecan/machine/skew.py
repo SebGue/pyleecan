@@ -73,7 +73,6 @@ class Skew(PyleecanModel):
     )
     """Overall skewing angle"""
 
-    # Inlined from Methods.Machine.Skew.comp_angle
     def comp_angle(self, *, lam: Lamination, machine: Machine) -> None:
         """Compute skew angles and positions
         Parameters
@@ -221,7 +220,6 @@ class Skew(PyleecanModel):
         self.angle_list = angle_list
         self.z_list = z_list
 
-    # Inlined from Methods.Machine.Skew.comp_pattern
     def comp_pattern(
         self,
         is_reverse_z: bool = False,
@@ -289,7 +287,6 @@ class Skew(PyleecanModel):
 
         return angle_list_new, z_list_new
 
-    # Inlined from Methods.Machine.Skew.plot
     def plot(
         self,
         fig: Figure | None = None,

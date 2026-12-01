@@ -39,7 +39,6 @@ class ForceTensor(Force):
     tensor: dict[str, Any] | None = None
     """Force model(s) to be used"""
 
-    # Inlined from Methods.Simulation.ForceTensor.comp_force
     def comp_force(self, output: Output, axes_dict: dict[str, Data]) -> dict:
         """Compute the air-gap surface force based on Maxwell Tensor (MT).
 
@@ -71,7 +70,6 @@ class ForceTensor(Force):
 
         return out_dict
 
-    # Inlined from Methods.Simulation.ForceTensor.comp_force_nodal
     def comp_force_nodal(self, output: Output, axes_dict):
         """Run the nodal forces calculation based on a tensor.
 
@@ -202,7 +200,6 @@ class ForceTensor(Force):
 
         return out_dict
 
-    # Inlined from Methods.Simulation.ForceTensor.comp_magnetostrictive_tensor
     def comp_magnetostrictive_tensor(
         self,
         M: np.ndarray,
@@ -265,7 +262,6 @@ class ForceTensor(Force):
 
         return magnetostric_tensor
 
-    # Inlined from Methods.Simulation.ForceTensor.element_loop
     def element_loop(
         self,
         mesh: MeshMat,

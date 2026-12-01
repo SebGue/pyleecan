@@ -27,7 +27,6 @@ class InputForce(Input):
     )
     """Magnetic air-gap surface force"""
 
-    # Inlined from Methods.Simulation.InputForce.gen_input
     def gen_input(self, *, simu: Simulation, output: Output) -> None:
         """Generate the input for the structural module (skip force computation)
 

@@ -32,7 +32,6 @@ class LamH(Lamination):
 
         def _plot_arrow_mag(self, *args: Any, **kwargs: Any) -> None: ...
 
-    # Inlined from Methods.Machine.LamH.comp_angle_d_axis
     def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
@@ -57,7 +56,6 @@ class LamH(Lamination):
         else:
             return 0
 
-    # Inlined from Methods.Machine.LamH.comp_height_yoke
     def comp_height_yoke(self) -> float:
         """Compute the yoke height
 
@@ -95,7 +93,6 @@ class LamH(Lamination):
         """The ducts can be air cavities between the holes"""
         return self.Rint, self.Rext
 
-    # Inlined from Methods.Machine.LamH.comp_masses
     def comp_masses(self) -> dict:
         """Compute the Lamination masses
 
@@ -123,7 +120,6 @@ class LamH(Lamination):
 
         return M_dict
 
-    # Inlined from Methods.Machine.LamH.comp_radius_mid_yoke
     def comp_radius_mid_yoke(self) -> float:
         """Compute the Lamination middle of the yoke radius
 
@@ -151,7 +147,6 @@ class LamH(Lamination):
         else:
             return (self.Rext + Rmax) / 2
 
-    # Inlined from Methods.Machine.LamH.comp_surfaces
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces
 
@@ -195,7 +190,6 @@ class LamH(Lamination):
 
         return S_dict
 
-    # Inlined from Methods.Machine.LamH.comp_volumes
     def comp_volumes(self) -> dict:
         """Compute the Lamination volumes
 
@@ -226,7 +220,6 @@ class LamH(Lamination):
 
         return V_dict
 
-    # Inlined from Methods.Machine.LamH.get_pole_pair_number
     def get_pole_pair_number(self) -> int | None:
         """Return the number of pair of pole of the Lamination
 
@@ -248,7 +241,6 @@ class LamH(Lamination):
         else:
             return None
 
-    # Inlined from Methods.Machine.LamH.get_Zs
     def get_Zs(self) -> int:
         """Return the number of holes in the lamination
 
@@ -266,7 +258,6 @@ class LamH(Lamination):
 
         return self.needed_pole_pair_number() * 2
 
-    # Inlined from Methods.Machine.LamH.has_magnet
     def has_magnet(self) -> bool:
         """Return if any of the Holes have magnets
 
@@ -284,7 +275,6 @@ class LamH(Lamination):
         has_mag = [hole.has_magnet() for hole in self.get_hole_list()]
         return any(has_mag)
 
-    # Inlined from Methods.Machine.LamH.plot
     def plot(  # ty: ignore[invalid-method-override]
         self,
         fig: Figure | None = None,
@@ -424,7 +414,6 @@ class LamH(Lamination):
             plt.close(fig=fig)
         return fig, ax
 
-    # Inlined from Methods.Machine.LamH.set_Lmag
     def set_Lmag(self, value: float) -> None:
         """Set the Length of the magnet
 
@@ -442,7 +431,6 @@ class LamH(Lamination):
                 if mag is not None:
                     mag.Lmag = value
 
-    # Inlined from Methods.Machine.LamH.set_pole_pair_number
     def set_pole_pair_number(self, p: int) -> None:
         """Set the number of pair of pole of the Lamination
 

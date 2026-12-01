@@ -32,7 +32,6 @@ class Trapeze(Surface):
     W1: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
     """the small base of the Trapeze"""
 
-    # Inlined from Methods.Geometry.Trapeze.check
     def check(self) -> None:
         """Check if the Trapeze object is correct
 
@@ -60,7 +59,6 @@ class Trapeze(Surface):
         if self.W2 <= 0:
             raise TrapezeError("the W2 base of Trapeze must be greater than 0")
 
-    # Inlined from Methods.Geometry.Trapeze.comp_length
     def comp_length(self) -> float:
         """Returns the length of the Trapeze
 
@@ -84,7 +82,6 @@ class Trapeze(Surface):
             length += line.comp_length()
         return length
 
-    # Inlined from Methods.Geometry.Trapeze.comp_point_ref
     def comp_point_ref(self, is_set: bool = False) -> complex:
         """Compute the point ref of the Surface
 
@@ -103,7 +100,6 @@ class Trapeze(Surface):
 
         return self.needed_point_ref()
 
-    # Inlined from Methods.Geometry.Trapeze.comp_surface
     def comp_surface(self) -> float:
         """Compute the Trapeze surface
 
@@ -121,7 +117,6 @@ class Trapeze(Surface):
 
         return self.height * (self.W2 + self.W1) / 2
 
-    # Inlined from Methods.Geometry.Trapeze.discretize
     def discretize(self, Npoint: int = -1) -> list:
         """It returns the discretize version of the Trapeze
 
@@ -149,7 +144,6 @@ class Trapeze(Surface):
             point_list.pop()
         return point_list
 
-    # Inlined from Methods.Geometry.Trapeze.get_lines
     def get_lines(self) -> list:
         """Returns the Lines that delimit the Trapeze
 
@@ -186,7 +180,6 @@ class Trapeze(Surface):
 
         return [line1, line2, line3, line4]
 
-    # Inlined from Methods.Geometry.Trapeze.get_patches
     def get_patches(
         self,
         color=Surface.PATCH_COLOR,
@@ -254,7 +247,6 @@ class Trapeze(Surface):
             )
         ]
 
-    # Inlined from Methods.Geometry.Trapeze.rotate
     def rotate(self, angle: float) -> None:
         """Rotate the surface
 
@@ -277,7 +269,6 @@ class Trapeze(Surface):
         self.check()
         self.point_ref = self.needed_point_ref() * np.exp(1j * angle)
 
-    # Inlined from Methods.Geometry.Trapeze.translate
     def translate(self, Zt: complex) -> None:
         """Translate the Trapeze
 

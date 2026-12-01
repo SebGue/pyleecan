@@ -35,7 +35,6 @@ class PostLUT(PostMethod):
     file_name: str = "LUT"
     """File name of the file created if is_save_LUT is True"""
 
-    # Inlined from Methods.Post.PostLUT.run
     def run(self, LUT: LUT) -> None:  # ty: ignore[invalid-method-override]
         """PostProcessing to clean a LUT from un-necessary output
         after the corresponding simulation

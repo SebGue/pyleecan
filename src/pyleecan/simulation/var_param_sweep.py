@@ -22,7 +22,6 @@ class VarParamSweep(VarParam):
 
     NAME: ClassVar = "Parameter Sweep"
 
-    # Inlined from Methods.Simulation.VarParamSweep.check_param
     def check_param(self, *, simu: Simulation) -> None:
         """Check VarParamSweep parameters validity
 
@@ -72,7 +71,6 @@ class VarParamSweep(VarParam):
             elif datakeeper.keeper is None:
                 raise DataKeeperError("DataKeeper.keeper must be defined")
 
-    # Inlined from Methods.Simulation.VarParamSweep.generate_simulation_list
     def generate_simulation_list(self, ref_simu: Simulation) -> dict:
         """Generate all the simulation for the multi-simulation
 
@@ -145,7 +143,6 @@ class VarParamSweep(VarParam):
 
         return multisim_dict
 
-    # Inlined from Methods.Simulation.VarParamSweep.get_simu_number
     def get_simu_number(self) -> int:
         """Return the number of simulation defined by the Param Explorer
 

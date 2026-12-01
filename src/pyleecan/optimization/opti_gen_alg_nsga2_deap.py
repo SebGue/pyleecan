@@ -53,7 +53,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
     toolbox: Any = None
     """DEAP toolbox"""
 
-    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.check_optimization_input
     def check_optimization_input(self) -> None:
         """Check optimization parameters before solving the problem
 
@@ -167,7 +166,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                     )
                     raise OptimizationAttributeError(mess)
 
-    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.create_toolbox
     def create_toolbox(self) -> None:
         """OptiGenAlgNsga2Deap method to create DEAP toolbox
         Parameters
@@ -262,7 +260,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         return ind
 
-    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.cross
     def cross(self, indiv1, indiv2) -> bool:
         """Perform the crossover (One crossover by default)
 
@@ -292,7 +289,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         else:
             return False
 
-    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.delete_toolbox
     def delete_toolbox(self) -> None:
         """OptiGenAlgNsga2Deap method to delete DEAP toolbox
         Parameters
@@ -308,7 +304,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         delattr(module, "FitnessMin")
         delattr(module, "Individual")
 
-    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.mutate
     def mutate(self, indiv) -> bool:
         """Mutate the individual design variables with different strategies according to the variables types :
             - interval : Polynomial Bounded mutation or user defined
@@ -359,7 +354,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                         indiv[k] = design_var.function(design_var.space)
         return is_mutation
 
-    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.plot_pareto
     def plot_pareto(
         self,
         x_symbol: str,
@@ -546,7 +540,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         else:
             fig.show()
 
-    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.solve
     def solve(self, xoutput=None):
         """Method to perform NSGA-II using DEAP tools
 
@@ -845,7 +838,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             )
         print(msg[:-2] + "\n")
 
-    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.evaluate
     def evaluate(self, indiv: Any) -> bool:
         """Evaluate the individual according to the solver method
 
@@ -1001,7 +993,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         return evaluation_failure
 
-    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.check_cstr
     def check_cstr(self, indiv: Any) -> bool:
         """Check the number of constraints violations of the individual
 
@@ -1051,7 +1042,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         return indiv.cstr_viol == 0
 
-    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.tournamentDCD
     @staticmethod
     def tournamentDCD(pop: list, size: int) -> list:
         """Select individuals from the population with a tournament based on the domination and the crowding distance
@@ -1139,7 +1129,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             else:
                 return choice([indiv_1, indiv_2])
 
-    # Inlined from Methods.Optimization.OptiGenAlgNsga2Deap.update
     @staticmethod
     def update(indiv: Any) -> None:
         """Update the individual output after the mutation

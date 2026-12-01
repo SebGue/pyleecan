@@ -56,7 +56,6 @@ class Conductor(PyleecanModel):
 
         def comp_nb_radial_wire(self, *args: Any, **kwargs: Any) -> int: ...
 
-    # Inlined from Methods.Machine.Conductor.check
     def check(self):
         """Check that the Conductor object is correct
 
@@ -71,7 +70,6 @@ class Conductor(PyleecanModel):
         """
         pass
 
-    # Inlined from Methods.Machine.Conductor.comp_skin_effect_inductance
     def comp_skin_effect_inductance(
         self,
         freq: float | np.ndarray,
@@ -166,7 +164,6 @@ class Conductor(PyleecanModel):
 
         return kl_skin
 
-    # Inlined from Methods.Machine.Conductor.comp_skin_effect_resistance
     def comp_skin_effect_resistance(
         self,
         freq: float | np.ndarray,
@@ -268,7 +265,6 @@ class Conductor(PyleecanModel):
 
         return kr_skin
 
-    # Inlined from Methods.Machine.Conductor.comp_temperature_effect
     def comp_temperature_effect(self, T_op: float, T_ref: float = 20) -> float:
         """Compute the temperature effect factor for the conductor
 
@@ -292,7 +288,6 @@ class Conductor(PyleecanModel):
 
         return Tfact
 
-    # Inlined from Methods.Machine.Conductor.comp_cond_function
     @staticmethod
     def comp_cond_function(
         alpha_cond: float | np.ndarray,

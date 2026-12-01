@@ -72,7 +72,6 @@ class Hole(PyleecanModel):
 
         def comp_surface_magnet_id(self, *args: Any, **kwargs: Any) -> float: ...
 
-    # Inlined from Methods.Slot.Hole.comp_height
     def comp_height(self, *, lam: Lamination) -> float:
         """Compute the height of the Hole (Rmax-Rmin)
 
@@ -93,7 +92,6 @@ class Hole(PyleecanModel):
         (Rmin, Rmax) = self.comp_radius(lam=lam)
         return Rmax - Rmin
 
-    # Inlined from Methods.Slot.Hole.comp_magnetization_dict
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
         Mangetization angle with Hole centered on Ox axis
@@ -122,7 +120,6 @@ class Hole(PyleecanModel):
         else:
             return {}
 
-    # Inlined from Methods.Slot.Hole.comp_radius
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the min and max circle that contains the hole
 
@@ -153,7 +150,6 @@ class Hole(PyleecanModel):
         Rmin = min(abs_list)
         return (Rmin, Rmax)
 
-    # Inlined from Methods.Slot.Hole.comp_surface
     def comp_surface(self, *, lam: Lamination) -> float:
         """Compute the Hole total surface (by numerical computation).
 
@@ -180,7 +176,6 @@ class Hole(PyleecanModel):
 
         return S
 
-    # Inlined from Methods.Slot.Hole.convert_to_UD
     def convert_to_UD(self, lam_label: str | None = None, *, lam: Lamination):
         """Convert the hole to HoleUD
 
@@ -207,7 +202,6 @@ class Hole(PyleecanModel):
             magnetization_dict_offset=magnetization_dict,
         )
 
-    # Inlined from Methods.Slot.Hole.get_is_stator
     def get_is_stator(self, *, lam: Lamination) -> bool:
         """Return True if the parent lamination is stator and False if is a rotor
 
@@ -226,7 +220,6 @@ class Hole(PyleecanModel):
 
         return lam.is_stator
 
-    # Inlined from Methods.Slot.Hole.get_magnet_by_id
     def get_magnet_by_id(self, index: int) -> Magnet:
         """Return the magnet at the corresponding index
         returns None is the magnet is None
@@ -255,7 +248,6 @@ class Hole(PyleecanModel):
                 "Hole of type " + str(type(self)) + " has no magnet " + label
             )
 
-    # Inlined from Methods.Slot.Hole.get_magnet_dict
     def get_magnet_dict(self) -> dict[str, Magnet | None]:
         """Return a dictionary with all the magnets of the Hole
 
@@ -280,7 +272,6 @@ class Hole(PyleecanModel):
                 ii += 1
             return magnet_dict
 
-    # Inlined from Methods.Slot.Hole.get_R_id
     def get_R_id(self, lam: Lamination | None = None) -> tuple[int, str]:
         """Return the "Radial" index for label (index in lam.hole or lam.axial_vent)
 
@@ -308,7 +299,6 @@ class Hole(PyleecanModel):
         else:
             raise Exception("Error, impossible to get Hole R-id")
 
-    # Inlined from Methods.Slot.Hole.get_Rbo
     def get_Rbo(self, *, lam: Lamination) -> float:
         """Return the parent lamination bore radius
 
@@ -328,7 +318,6 @@ class Hole(PyleecanModel):
 
         return lam.get_Rbo()
 
-    # Inlined from Methods.Slot.Hole.get_Rext
     def get_Rext(self, *, lam: Lamination) -> float:
         """Return the parent lamination exterior radius
 
@@ -348,7 +337,6 @@ class Hole(PyleecanModel):
 
         return lam.Rext
 
-    # Inlined from Methods.Slot.Hole.has_magnet
     def has_magnet(self) -> bool:
         """Return if the Hole has magnets
 
@@ -366,7 +354,6 @@ class Hole(PyleecanModel):
 
         return False
 
-    # Inlined from Methods.Slot.Hole.plot
     def plot(
         self,
         fig: Figure | None = None,
@@ -503,7 +490,6 @@ class Hole(PyleecanModel):
             fig.show()
         return fig, ax
 
-    # Inlined from Methods.Slot.Hole.set_magnet_by_id
     def set_magnet_by_id(self, index: int, magnet: Magnet) -> None:
         """Set the magnet at the corresponding index
         Raise error if the hole doesn't have a magnet for the corresponding index
@@ -530,7 +516,6 @@ class Hole(PyleecanModel):
                 "Hole of type " + str(type(self)) + " has no magnet " + label
             )
 
-    # Inlined from Methods.Slot.Hole.transform_hole_surf
     @staticmethod
     def transform_hole_surf(
         hole_surf_list,

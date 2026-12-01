@@ -43,7 +43,6 @@ class ElmerResults(Elmer):
     is_scalars: bool = False
     """Determin if data are 'SaveScalars' data, else 'SaveLine' data are assumed"""
 
-    # Inlined from Methods.Elmer.ElmerResults.get_data
     def get_data(self) -> None:
         """Method to return the Elmer simulation results
 
@@ -62,7 +61,6 @@ class ElmerResults(Elmer):
         if not self.data:
             self.load_data()
 
-    # Inlined from Methods.Elmer.ElmerResults.load_columns
     def load_columns(self):
         """Method to load the names of the columns data of the Elmer simulation results
 
@@ -74,7 +72,6 @@ class ElmerResults(Elmer):
         """
         pass
 
-    # Inlined from Methods.Elmer.ElmerResults.load_data
     def load_data(self) -> bool:
         """Method to load the Elmer simulation results (as an alternative for direct input)
 

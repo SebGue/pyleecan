@@ -59,7 +59,6 @@ class ImportData(PyleecanModel):
     symmetries: dict[str, Any] = Field(default_factory=dict)
     """Dict of symmetries"""
 
-    # Inlined from Methods.Import.ImportData.get_data
     def get_data(self) -> DataND:
         """Generate Data objects
 

@@ -40,7 +40,6 @@ class DataFreq(DataND):
     ----------
     """
 
-    # Inlined from Methods.SciDataTool.DataFreq.conv
     def conv(
         self,
         other: DataFreq,
@@ -140,7 +139,6 @@ class DataFreq(DataND):
 
         return result
 
-    # Inlined from Methods.SciDataTool.DataFreq.freq_to_time
     def freq_to_time(self):
         """Performs the inverse Fourier Transform and stores the resulting field in a DataTime object.
         Parameters
@@ -210,7 +208,6 @@ class DataFreq(DataND):
                 normalizations=self.normalizations.copy(),
             )
 
-    # Inlined from Methods.SciDataTool.DataFreq.sum
     def sum(
         self,
         other: DataFreq,
@@ -300,7 +297,6 @@ class DataFreq(DataND):
 
         return result
 
-    # Inlined from Methods.SciDataTool.DataFreq.to_datadual
     def to_datadual(self, datatime: DataTime | None = None):
         """Creates a DataDual object.
         Parameters
@@ -335,7 +331,6 @@ class DataFreq(DataND):
 
         return datadual
 
-    # Inlined from Methods.SciDataTool.DataFreq.n2dqh
     def n2dqh(
         self,
         current_dir: int,
@@ -420,7 +415,6 @@ class DataFreq(DataND):
 
         return data_dqh
 
-    # Inlined from Methods.SciDataTool.DataFreq.dqh2n
     def dqh2n(
         self,
         n: int,

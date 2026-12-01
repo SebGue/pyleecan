@@ -29,7 +29,6 @@ class SurfLine(Surface):
     line_list: list[Line] = Field(default_factory=list)
     """List of Lines """
 
-    # Inlined from Methods.Geometry.SurfLine.check
     def check(self) -> None:
         """assert the Surface is correct
 
@@ -46,7 +45,6 @@ class SurfLine(Surface):
             for line in self.line_list:
                 line.check()
 
-    # Inlined from Methods.Geometry.SurfLine.comp_length
     def comp_length(self) -> float:
         """Compute the length of the SurfLine object
 
@@ -70,7 +68,6 @@ class SurfLine(Surface):
 
         return length
 
-    # Inlined from Methods.Geometry.SurfLine.comp_point_ref
     def comp_point_ref(self, is_set: bool = False) -> complex:
         """Compute the point ref of the Surface
 
@@ -104,7 +101,6 @@ class SurfLine(Surface):
             self.point_ref = point_ref
         return point_ref
 
-    # Inlined from Methods.Geometry.SurfLine.comp_surface
     def comp_surface(self, Ndisc: int = 200) -> float:
         """Compute the SurfLine surface
 
@@ -127,7 +123,6 @@ class SurfLine(Surface):
 
         return comp_surface_num(point_list)
 
-    # Inlined from Methods.Geometry.SurfLine.discretize
     def discretize(self, Npoint: int = -1) -> list:
         """Returns the discretize version of the SurfLine
 
@@ -165,7 +160,6 @@ class SurfLine(Surface):
                     point_list.pop()
         return point_list
 
-    # Inlined from Methods.Geometry.SurfLine.get_lines
     def get_lines(self) -> list:
         """The list returned contains all the Line of the SurfLine
 
@@ -185,7 +179,6 @@ class SurfLine(Surface):
         self.check()
         return self.line_list
 
-    # Inlined from Methods.Geometry.SurfLine.get_patches
     def get_patches(
         self,
         color=Surface.PATCH_COLOR,
@@ -258,7 +251,6 @@ class SurfLine(Surface):
             )
         ]
 
-    # Inlined from Methods.Geometry.SurfLine.plot_lines
     def plot_lines(
         self,
         fig: Figure | None = None,
@@ -301,7 +293,6 @@ class SurfLine(Surface):
             fig.show()
         return fig, ax
 
-    # Inlined from Methods.Geometry.SurfLine.rotate
     def rotate(self, angle: float) -> None:
         """Rotate the surface
 
@@ -327,7 +318,6 @@ class SurfLine(Surface):
         if self.point_ref is not None:
             self.point_ref = self.point_ref * np.exp(1j * angle)
 
-    # Inlined from Methods.Geometry.SurfLine.scale
     def scale(self, scale_factor: float) -> None:
         """Scale the coordinates of the lines
 
@@ -348,7 +338,6 @@ class SurfLine(Surface):
         if self.point_ref is not None:
             self.point_ref = self.point_ref * scale_factor
 
-    # Inlined from Methods.Geometry.SurfLine.translate
     def translate(self, Zt: complex) -> None:
         """Translate the surface
 

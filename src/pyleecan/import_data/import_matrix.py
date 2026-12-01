@@ -26,7 +26,6 @@ class ImportMatrix(Import):
 
         def get_data(self, *args: Any, **kwargs: Any) -> np.ndarray: ...
 
-    # Inlined from Methods.Import.ImportMatrix.edit_matrix
     def edit_matrix(self, matrix: np.ndarray) -> np.ndarray:
         """To apply transformation on the matrix
 

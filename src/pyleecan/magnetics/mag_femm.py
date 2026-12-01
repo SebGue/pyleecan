@@ -143,7 +143,6 @@ class MagFEMM(Magnetics):
     is_calc_torque_energy: bool = True
     """True to calculate torque from integration of energy derivate over rotor elements"""
 
-    # Inlined from Methods.Simulation.MagFEMM.build_meshsolution
     def build_meshsolution(
         self,
         out_dict: dict,
@@ -410,7 +409,6 @@ class MagFEMM(Magnetics):
         # Store meshsolution dict in out_dict
         out_dict["meshsolution"] = meshsolution
 
-    # Inlined from Methods.Simulation.MagFEMM.build_MS_sliced
     def build_MS_sliced(
         self, MS_sliced, MS, axes_dict: dict[str, Data], Nslices, ii
     ) -> MeshSolution:
@@ -524,7 +522,6 @@ class MagFEMM(Magnetics):
 
         return MS_sliced_new
 
-    # Inlined from Methods.Simulation.MagFEMM.comp_flux_airgap
     def comp_flux_airgap(
         self, output: Output, axes_dict: dict[str, Data], Is_val=None, Ir_val=None
     ) -> dict:
@@ -753,7 +750,6 @@ class MagFEMM(Magnetics):
 
         return out_dict
 
-    # Inlined from Methods.Simulation.MagFEMM.get_FEMM_mesh_results
     def get_FEMM_mesh_results(
         self,
         femm: femm_pyleecan,
@@ -919,7 +915,6 @@ class MagFEMM(Magnetics):
 
         return mesh, B, H, mu, A, groups, A_elem
 
-    # Inlined from Methods.Simulation.MagFEMM.get_path_save
     def get_path_save(self, output: Output) -> str:
         """Return the path to save the FEMM simulation
 
@@ -944,7 +939,6 @@ class MagFEMM(Magnetics):
 
         return save_dir
 
-    # Inlined from Methods.Simulation.MagFEMM.get_path_save_fem
     def get_path_save_fem(self, output: Output) -> str:
         """Return the path to save the FEMM simulation
 
@@ -1023,7 +1017,6 @@ class MagFEMM(Magnetics):
             os.remove(path)
         return values[:, 0], values[:, 1]
 
-    # Inlined from Methods.Simulation.MagFEMM.solve_FEMM
     def solve_FEMM(
         self,
         femm,
@@ -1350,7 +1343,6 @@ class MagFEMM(Magnetics):
 
         return B_elem, H_elem, mu_elem, A_node, meshFEMM, groups, A_elem
 
-    # Inlined from Methods.Simulation.MagFEMM.solve_FEMM_parallel
     def solve_FEMM_parallel(
         self,
         femm: femm_pyleecan,

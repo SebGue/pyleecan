@@ -26,7 +26,6 @@ class MachineLSPM(MachineSync):
     stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
     """Machine's Stator"""
 
-    # Inlined from Methods.Machine.MachineLSPM.check
     def check(self) -> None:
         """Check that the Machine object is correct
 
@@ -58,7 +57,6 @@ class MachineLSPM(MachineSync):
                 "The stator and the rotor must have the same value for p"
             )
 
-    # Inlined from Methods.Machine.MachineLSPM.get_machine_type
     def get_machine_type(self) -> str:
         """Return a string with the may information about the machine architecture
 

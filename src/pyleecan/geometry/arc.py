@@ -38,7 +38,6 @@ class Arc(Line):
 
         def get_angle(self, *args: Any, **kwargs: Any) -> float: ...
 
-    # Inlined from Methods.Geometry.Arc.comp_distance
     def comp_distance(self, Z: complex) -> float:
         """Compute the distance of a point to the Arc
 
@@ -71,7 +70,6 @@ class Arc(Line):
             D4 = abs(Z - self.get_middle())
             return min([D2, D3, D4])
 
-    # Inlined from Methods.Geometry.Arc.comp_maxseg
     def comp_maxseg(
         self, elementsize: float, maxseg_amp: float, *, MAXSEG_default=5
     ) -> float:
@@ -118,7 +116,6 @@ class Arc(Line):
 
         return maxseg
 
-    # Inlined from Methods.Geometry.Arc.draw_FEMM
     def draw_FEMM(
         self,
         femm: femm_pyleecan,
@@ -220,7 +217,6 @@ class Arc(Line):
         femm.handler.mi_setarcsegmentprop(maxseg, propname, hide, group)
         femm.handler.mi_clearselected()
 
-    # Inlined from Methods.Geometry.Arc.intersect_line
     def intersect_line(self, Z1, Z2) -> list:
         """Return a list (0, 1 or 2 complex) of coordinates of the
         intersection of the arc with a line defined by two complex
@@ -269,7 +265,6 @@ class Arc(Line):
                 return Zlist[::-1]
         return Zlist
 
-    # Inlined from Methods.Geometry.Arc.intersect_obj
     def intersect_obj(self, other: Line, is_on_line: bool = True) -> list:
         """Find the intersection points between this line
         and another line object
@@ -321,7 +316,6 @@ class Arc(Line):
 
         return Z_list
 
-    # Inlined from Methods.Geometry.Arc.is_arc
     def is_arc(self) -> bool:
         """Check if the line is an Arc
 
@@ -338,7 +332,6 @@ class Arc(Line):
 
         return True
 
-    # Inlined from Methods.Geometry.Arc.is_on_line
     def is_on_line(self, Z: complex) -> bool:
         """Check is a point defined by its complex coordinate is on the arc
 
@@ -386,7 +379,6 @@ class Arc(Line):
             return True
         return False
 
-    # Inlined from Methods.Geometry.Arc.plot
     def plot(
         self,
         fig: Figure | None = None,
@@ -455,7 +447,6 @@ class Arc(Line):
 
         return fig, ax
 
-    # Inlined from Methods.Geometry.Arc.split_line
     def split_line(
         self,
         Z1: complex,

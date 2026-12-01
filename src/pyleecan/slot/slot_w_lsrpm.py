@@ -69,7 +69,6 @@ class SlotWLSRPM(Slot):
     H3: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
     """damper winding height"""
 
-    # Inlined from Methods.Slot.SlotWLSRPM._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -171,7 +170,6 @@ class SlotWLSRPM(Slot):
 
         return point_dict
 
-    # Inlined from Methods.Slot.SlotWLSRPM.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -221,7 +219,6 @@ class SlotWLSRPM(Slot):
 
         return curve_list
 
-    # Inlined from Methods.Slot.SlotWLSRPM.build_geometry_active
     def build_geometry_active(
         self,
         Nrad: int,
@@ -408,7 +405,6 @@ class SlotWLSRPM(Slot):
             surf.translate(delta)
         return surf_list
 
-    # Inlined from Methods.Slot.SlotWLSRPM.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the SlotW16 object is correct
 
@@ -431,7 +427,6 @@ class SlotWLSRPM(Slot):
         if not self.is_outwards(lam=lam):
             raise SLSRPMOutterError("Slot Type LSRPM can’t be used on inner lamination")
 
-    # Inlined from Methods.Slot.SlotWLSRPM.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
@@ -451,7 +446,6 @@ class SlotWLSRPM(Slot):
         Rbo = self.get_Rbo(lam=lam)
         return 2 * (np.pi / self.Zs - np.arcsin(self.W3 / 2 / Rbo))
 
-    # Inlined from Methods.Slot.SlotWLSRPM.comp_height
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
@@ -474,7 +468,6 @@ class SlotWLSRPM(Slot):
 
         return self.H2
 
-    # Inlined from Methods.Slot.SlotWLSRPM.comp_height_damper
     def comp_height_damper(self) -> float:
         """Compute the height of the damper winding area
 
@@ -492,7 +485,6 @@ class SlotWLSRPM(Slot):
 
         return self.H3
 
-    # Inlined from Methods.Slot.SlotWLSRPM.comp_height_wind
     def comp_height_wind(self) -> float:
         """Compute the height of the winding area
 
@@ -510,7 +502,6 @@ class SlotWLSRPM(Slot):
 
         return self.H2 - self.H3
 
-    # Inlined from Methods.Slot.SlotWLSRPM.get_surface_active
     def get_surface_active(
         self,
         alpha: float = 0,
@@ -570,7 +561,6 @@ class SlotWLSRPM(Slot):
 
         return surface
 
-    # Inlined from Methods.Slot.SlotWLSRPM.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

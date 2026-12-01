@@ -26,7 +26,6 @@ class MachineSyRM(MachineSync):
     stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
     """Machine's Stator"""
 
-    # Inlined from Methods.Machine.MachineSyRM.check
     def check(self) -> None:
         """Check that the Machine object is correct
 
@@ -61,7 +60,6 @@ class MachineSyRM(MachineSync):
         if self.rotor.get_pole_pair_number() != self.stator.get_pole_pair_number():
             raise MSy_PError("The stator and the rotor must have the same value for p")
 
-    # Inlined from Methods.Machine.MachineSyRM.get_machine_type
     def get_machine_type(self) -> str:
         """Return a string with the may information about the machine architecture
 

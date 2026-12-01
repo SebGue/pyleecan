@@ -29,7 +29,6 @@ class WindingUD(Winding):
 
     NAME: ClassVar = "User defined"
 
-    # Inlined from Methods.Machine.WindingUD.import_from_csv
     def import_from_csv(
         self,
         file_path: str,
@@ -114,7 +113,6 @@ class WindingUD(Winding):
         self.qs = wind_shape[3]
         self.Ntcoil = np.amax(self.wind_mat)
 
-    # Inlined from Methods.Machine.WindingUD.init_as_CW1L
     def init_as_CW1L(
         self, Zs: int | None = None, lam: Lamination | None = None
     ) -> None:
@@ -203,7 +201,6 @@ class WindingUD(Winding):
         self.per_a = None
         self.is_aper_a = None
 
-    # Inlined from Methods.Machine.WindingUD.init_as_CW2LR
     def init_as_CW2LR(
         self, Zs: int | None = None, lam: Lamination | None = None
     ) -> None:
@@ -304,7 +301,6 @@ class WindingUD(Winding):
         self.per_a = None
         self.is_aper_a = None
 
-    # Inlined from Methods.Machine.WindingUD.init_as_CW2LT
     def init_as_CW2LT(
         self, Zs: int | None = None, lam: Lamination | None = None
     ) -> None:
@@ -404,7 +400,6 @@ class WindingUD(Winding):
         self.per_a = None
         self.is_aper_a = None
 
-    # Inlined from Methods.Machine.WindingUD.init_as_DWL
     def init_as_DWL(
         self, Zs: int | None = None, nlay: int = 1, lam: Lamination | None = None
     ) -> None:

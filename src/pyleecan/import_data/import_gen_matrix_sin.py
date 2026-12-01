@@ -26,7 +26,6 @@ class ImportGenMatrixSin(ImportMatrix):
     sin_list: list[ImportGenVectSin] = Field(default_factory=list)
     """List of sinus vector to generate the matrix lines"""
 
-    # Inlined from Methods.Import.ImportGenMatrixSin.get_data
     def get_data(self) -> np.ndarray:
         """Generate the sinus matrix
 
@@ -75,7 +74,6 @@ class ImportGenMatrixSin(ImportMatrix):
             matrix = np.vstack([sin_obj.get_data() for sin_obj in self.sin_list])
         return self.edit_matrix(matrix)
 
-    # Inlined from Methods.Import.ImportGenMatrixSin.init_vector
     def init_vector(self, f: list, A: list, Phi: list, N: int, Tf: float) -> None:
         """Create the sin_list according to the input list
 

@@ -42,7 +42,6 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
     nb_gen: int = Field(default=100, ge=1)
     """Number of generations for the genetic part"""
 
-    # Inlined from Methods.Optimization.OptiBayesAlgSmoot.check_optimization_input
     def check_optimization_input(self) -> None:
         """Check optimization parameters before solving the problem
 
@@ -147,7 +146,6 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                     )
                     raise OptimizationAttributeError(mess)
 
-    # Inlined from Methods.Optimization.OptiBayesAlgSmoot.eval_const
     def eval_const(self, constraint, input_x):
         """
         Evaluate the constraint at given points x
@@ -168,7 +166,6 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
 
         return constraint_values
 
-    # Inlined from Methods.Optimization.OptiBayesAlgSmoot.evaluate
     def evaluate(solver, input_x):
         # Clean previous obj value
         for obj in solver.problem.obj_func:
@@ -195,7 +192,6 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
 
         return result.T
 
-    # Inlined from Methods.Optimization.OptiBayesAlgSmoot.plot_pareto
     def plot_pareto(
         self,
         x_symbol: str,
@@ -299,7 +295,6 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
         else:
             fig.show()
 
-    # Inlined from Methods.Optimization.OptiBayesAlgSmoot.solve
     def solve(self):
         """Method to perform Bayesian optimization using Smoot tools
 

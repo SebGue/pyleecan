@@ -30,7 +30,6 @@ class MatElectrical(PyleecanModel):
     alpha: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "1/K"})
     """Thermal resistivity coefficient"""
 
-    # Inlined from Methods.Material.MatElectrical.get_conductivity
     def get_conductivity(self, T_op: float | None = None, T_ref: float = 20) -> float:
         """Get conductivity for given temperature T_op
 
@@ -64,7 +63,6 @@ class MatElectrical(PyleecanModel):
 
         return sigma
 
-    # Inlined from Methods.Material.MatElectrical.get_resistivity
     def get_resistivity(self, T_op: float | None = None, T_ref: float = 20) -> float:
         """Get resistivity for given temperature T_op
 

@@ -28,7 +28,6 @@ class LossModelWinding(LossModel):
     type_skin_effect: int = 1
     """0 to ignore skin effect, 1 to consider it"""
 
-    # Inlined from Methods.Loss.LossModelWinding.comp_coeff
     def comp_coeff(
         self, T_op: float = 20, T_ref: float = 20, *, simu: Simulation
     ) -> float:
@@ -107,7 +106,6 @@ class LossModelWinding(LossModel):
 
         return k
 
-    # Inlined from Methods.Loss.LossModelWinding.comp_loss
     def comp_loss(
         self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, np.ndarray]:

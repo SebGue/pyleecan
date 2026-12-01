@@ -63,7 +63,6 @@ class SlotM16(Slot):
     H1: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
     """Slot Height"""
 
-    # Inlined from Methods.Slot.SlotM16._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -115,7 +114,6 @@ class SlotM16(Slot):
 
         return point_dict
 
-    # Inlined from Methods.Slot.SlotM16.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -153,7 +151,6 @@ class SlotM16(Slot):
 
         return curve_list
 
-    # Inlined from Methods.Slot.SlotM16.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the SlotM16 object is correct
 
@@ -177,7 +174,6 @@ class SlotM16(Slot):
         if self.W1 <= self.W0:
             raise S16_W01CheckError("You must have W0 < W1")
 
-    # Inlined from Methods.Slot.SlotM16.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
@@ -198,7 +194,6 @@ class SlotM16(Slot):
 
         return float(2 * np.arcsin(self.W0 / (2 * Rbo)))
 
-    # Inlined from Methods.Slot.SlotM16.comp_height
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
@@ -229,7 +224,6 @@ class SlotM16(Slot):
         else:
             return Rbo - abs((Z4 + Z5) / 2)
 
-    # Inlined from Methods.Slot.SlotM16.comp_height_active
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the winding area
 
@@ -263,7 +257,6 @@ class SlotM16(Slot):
             R2 = abs(Z3)
         return R2 - R1
 
-    # Inlined from Methods.Slot.SlotM16.comp_surface
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -298,7 +291,6 @@ class SlotM16(Slot):
         else:
             return S0 + S1 + Sarc
 
-    # Inlined from Methods.Slot.SlotM16.comp_surface_active
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner surface for winding (by analytical computation)
 
@@ -320,7 +312,6 @@ class SlotM16(Slot):
 
         return self.W1 * self.H1
 
-    # Inlined from Methods.Slot.SlotM16.get_surface_active
     def get_surface_active(
         self,
         alpha: float = 0,
@@ -375,7 +366,6 @@ class SlotM16(Slot):
 
         return surface
 
-    # Inlined from Methods.Slot.SlotM16.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

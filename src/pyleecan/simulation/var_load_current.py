@@ -20,7 +20,6 @@ class VarLoadCurrent(VarLoad):
     ----------
     """
 
-    # Inlined from Methods.Simulation.VarLoadCurrent.generate_simulation_list
     def generate_simulation_list(self, ref_simu: Simulation) -> dict:
         """Generate all the simulation for the multi-simulation
 
@@ -73,7 +72,6 @@ class VarLoadCurrent(VarLoad):
 
         return multisim_dict
 
-    # Inlined from Methods.Simulation.VarLoadCurrent.get_elec_datakeeper
     def get_elec_datakeeper(
         self, symbol_list: list, is_multi: bool = False, *, simu: Simulation
     ) -> list:
@@ -116,7 +114,6 @@ class VarLoadCurrent(VarLoad):
 
         return dk_list
 
-    # Inlined from Methods.Simulation.VarLoadCurrent.get_input_list
     def get_input_list(self, *, simu: Simulation):
         """Return a list of InputCurrent to set the Operating point
 

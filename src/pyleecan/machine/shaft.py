@@ -54,7 +54,6 @@ class Shaft(PyleecanModel):
     Drsh: float = Field(default=0.045, ge=0, json_schema_extra={"unit": "m"})
     """diameter of the rotor shaft [m], used to estimate bearing diameter for friction losses"""
 
-    # Inlined from Methods.Machine.Shaft.build_geometry
     def build_geometry(
         self, sym: int = 1, alpha: float = 0, delta: complex = 0
     ) -> list:
@@ -116,7 +115,6 @@ class Shaft(PyleecanModel):
             surf.translate(delta)
         return surf_list
 
-    # Inlined from Methods.Machine.Shaft.comp_mass
     def comp_mass(self) -> float:
         """Computation of the Shaft mass
 
@@ -140,7 +138,6 @@ class Shaft(PyleecanModel):
                 * needed(self.mat_type.struct.rho, "rho")
             )
 
-    # Inlined from Methods.Machine.Shaft.plot
     def plot(
         self,
         fig: Figure | None = None,

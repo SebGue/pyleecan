@@ -66,7 +66,6 @@ class SlotDC(Slot):
     R3: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
     """Radius lower section lower rod"""
 
-    # Inlined from Methods.Slot.SlotDC._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> list:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -131,7 +130,6 @@ class SlotDC(Slot):
 
         return [Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, Z9, Z10, Z11, Z12, Zc1, Zc2, Zc3]
 
-    # Inlined from Methods.Slot.SlotDC.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -207,7 +205,6 @@ class SlotDC(Slot):
 
         return curve_list
 
-    # Inlined from Methods.Slot.SlotDC.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the SlotDC object is correct
 
@@ -231,7 +228,6 @@ class SlotDC(Slot):
         if self.H2 <= (self.D1 / 2 + self.D2 / 2):
             raise SlotCheckError("Slot 17 must have D1/2 + D2/2 < H2")
 
-    # Inlined from Methods.Slot.SlotDC.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
@@ -253,7 +249,6 @@ class SlotDC(Slot):
 
         return float(2 * np.arcsin(self.W1 / (2 * Rbo)))
 
-    # Inlined from Methods.Slot.SlotDC.comp_height
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the top of the Slot is an Arc
@@ -286,7 +281,6 @@ class SlotDC(Slot):
         else:
             return H + Harc
 
-    # Inlined from Methods.Slot.SlotDC.comp_height_active
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the winding area
 
@@ -313,7 +307,6 @@ class SlotDC(Slot):
             + np.sqrt((self.D1 / 2) ** 2 - (self.W1 / 2) ** 2)
         )
 
-    # Inlined from Methods.Slot.SlotDC.comp_surface
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the top of the Slot is an Arc
@@ -366,7 +359,6 @@ class SlotDC(Slot):
         else:
             return Swind + S6 + Sarc
 
-    # Inlined from Methods.Slot.SlotDC.comp_surface_active
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner surface for winding (by analytical computation)
 
@@ -426,7 +418,6 @@ class SlotDC(Slot):
 
         return S1 + S2 + S3 - Sarc1 + S4 + S5 - Sarc2 - Sarc3
 
-    # Inlined from Methods.Slot.SlotDC.get_surface_active
     def get_surface_active(
         self,
         alpha: float = 0,

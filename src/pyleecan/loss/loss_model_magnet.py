@@ -32,7 +32,6 @@ class LossModelMagnet(LossModel):
     ----------
     """
 
-    # Inlined from Methods.Loss.LossModelMagnet.comp_kseg
     def comp_kseg(self, machine: Machine) -> float:
         """Calculate segmentation coefficient from:
         "Effect of Eddy-Current Loss Reduction by Magnet Segmentation in Synchronous Motors With Concentrated Windings
@@ -103,7 +102,6 @@ class LossModelMagnet(LossModel):
 
         return kseg
 
-    # Inlined from Methods.Loss.LossModelMagnet.comp_loss
     def comp_loss(
         self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, np.ndarray]:
@@ -356,7 +354,6 @@ class LossModelMagnet(LossModel):
 
         return Pmagnet_density, freqs
 
-    # Inlined from Methods.Loss.LossModelMagnet.comp_loss_freq
     def comp_loss_freq(
         self, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
@@ -476,7 +473,6 @@ class LossModelMagnet(LossModel):
 
         return Pmagnet_density, Pmagnet_dict, freqs
 
-    # Inlined from Methods.Loss.LossModelMagnet.comp_loss_time
     def comp_loss_time(
         self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:

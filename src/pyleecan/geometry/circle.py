@@ -39,7 +39,6 @@ class Circle(Surface):
     prop_dict: dict[str, Any] = Field(default_factory=dict)
     """Property dict to apply on the lines"""
 
-    # Inlined from Methods.Geometry.Circle.check
     def check(self) -> None:
         """assert the Circle is correct (the radius > 0)
 
@@ -61,7 +60,6 @@ class Circle(Surface):
         if self.radius < 0:
             raise RadiusCircleError("The radius of a circle must be >= 0")
 
-    # Inlined from Methods.Geometry.Circle.comp_length
     def comp_length(self) -> float:
         """Compute the length of the circle
 
@@ -83,7 +81,6 @@ class Circle(Surface):
 
         return length
 
-    # Inlined from Methods.Geometry.Circle.comp_point_ref
     def comp_point_ref(self, is_set: bool = False) -> complex:
         """Compute the point ref of the Surface
 
@@ -105,7 +102,6 @@ class Circle(Surface):
             self.point_ref = point_ref
         return point_ref
 
-    # Inlined from Methods.Geometry.Circle.comp_surface
     def comp_surface(self) -> float:
         """Compute the circle surface
 
@@ -123,7 +119,6 @@ class Circle(Surface):
 
         return np.pi * self.radius**2
 
-    # Inlined from Methods.Geometry.Circle.discretize
     def discretize(self, Npoint: int = -1) -> list:
         """Return the discretize version of the Circle.
 
@@ -154,7 +149,6 @@ class Circle(Surface):
             point_list.pop()
         return point_list
 
-    # Inlined from Methods.Geometry.Circle.get_lines
     def get_lines(self) -> list:
         """Get the lines needed to draw the surface (2 Arc3)
 
@@ -183,7 +177,6 @@ class Circle(Surface):
         )
         return [line1, line2]
 
-    # Inlined from Methods.Geometry.Circle.get_patches
     def get_patches(
         self,
         color=Surface.PATCH_COLOR,
@@ -237,7 +230,6 @@ class Circle(Surface):
             )
         ]
 
-    # Inlined from Methods.Geometry.Circle.rotate
     def rotate(self, angle: float) -> None:
         """Rotation of the Circle of angle
 
@@ -271,7 +263,6 @@ class Circle(Surface):
         if self.point_ref is not None:
             self.point_ref = self.point_ref * np.exp(1j * angle)
 
-    # Inlined from Methods.Geometry.Circle.translate
     def translate(self, Zt: complex) -> None:
         """Translate the Circle object
 

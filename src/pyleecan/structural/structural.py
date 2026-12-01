@@ -32,7 +32,6 @@ class Structural(PyleecanModel):
 
         def init_mechanical_model(self, *args: Any, **kwargs: Any) -> None: ...
 
-    # Inlined from Methods.Simulation.Structural.comp_axes
     def comp_axes(self, output: Output) -> None:
         """Compute axes used for the Structural module
 
@@ -57,7 +56,6 @@ class Structural(PyleecanModel):
         for key, val in output.geo.axes_dict.items():
             output.struct.axes_dict[key] = val
 
-    # Inlined from Methods.Simulation.Structural.run
     def run(self, *, output: Output) -> None:
         """Run the Structural module
 

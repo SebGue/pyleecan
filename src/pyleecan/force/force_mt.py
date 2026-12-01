@@ -19,7 +19,6 @@ class ForceMT(Force):
     ----------
     """
 
-    # Inlined from Methods.Simulation.ForceMT.comp_force
     def comp_force(self, output: Output, axes_dict: dict[str, Data]) -> dict:
         """Compute the air-gap surface force based on Maxwell Tensor (MT).
 
@@ -113,7 +112,6 @@ class ForceMT(Force):
 
         return out_dict
 
-    # Inlined from Methods.Simulation.ForceMT.comp_force_nodal
     def comp_force_nodal(self, output: Output):
         """Compute the nodal air-gap surface force based on Maxwell Tensor (MT).
 

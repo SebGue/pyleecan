@@ -39,7 +39,6 @@ class ImportGenVectSin(ImportMatrix):
     Tf: float = Field(default=1, ge=0, json_schema_extra={"unit": "s"})
     """End time of the sinus generation"""
 
-    # Inlined from Methods.Import.ImportGenVectSin.get_data
     def get_data(self) -> np.ndarray:
         """Generate the sinus vector
 

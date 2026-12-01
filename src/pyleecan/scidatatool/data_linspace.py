@@ -62,7 +62,6 @@ class DataLinspace(Data):
     is_overlay: bool = False
     """True if axis must be used to overlay curves in plots"""
 
-    # Inlined from Methods.SciDataTool.DataLinspace.get_axis_periodic
     def get_axis_periodic(self, Nper: int, is_aper: bool = False) -> DataLinspace:
         """Returns the vector 'axis' taking symmetries into account.
 
@@ -125,7 +124,6 @@ class DataLinspace(Data):
 
         return New_axis
 
-    # Inlined from Methods.SciDataTool.DataLinspace.get_length
     def get_length(
         self,
         is_oneperiod: bool = False,
@@ -178,7 +176,6 @@ class DataLinspace(Data):
             else:
                 return N
 
-    # Inlined from Methods.SciDataTool.DataLinspace.get_periodicity
     def get_periodicity(self):
         """Gives periodicity of the axis.
         Parameters
@@ -203,7 +200,6 @@ class DataLinspace(Data):
 
         return (per, is_antiper)
 
-    # Inlined from Methods.SciDataTool.DataLinspace.get_values
     def get_values(
         self,
         unit: str = "SI",
@@ -336,7 +332,6 @@ class DataLinspace(Data):
 
         return values
 
-    # Inlined from Methods.SciDataTool.DataLinspace.has_period
     def has_period(self):
         """Indicates if an axis has symmetries.
         Parameters

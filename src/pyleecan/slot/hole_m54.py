@@ -68,7 +68,6 @@ class HoleM54(Hole):
     R1: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
     """Hole radius"""
 
-    # Inlined from Methods.Slot.HoleM54._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -105,7 +104,6 @@ class HoleM54(Hole):
 
         return point_dict
 
-    # Inlined from Methods.Slot.HoleM54.build_geometry
     def build_geometry(
         self,
         alpha: float = 0,
@@ -177,7 +175,6 @@ class HoleM54(Hole):
 
         return surf_list
 
-    # Inlined from Methods.Slot.HoleM54.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the HoleM54 object is correct
 
@@ -216,7 +213,6 @@ class HoleM54(Hole):
         if self.R1 <= self.H0:
             raise H54_R1CheckError("You must have H0 < R1")
 
-    # Inlined from Methods.Slot.HoleM54.comp_magnetization_dict
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
         Mangetization angle with Hole centered on Ox axis
@@ -240,7 +236,6 @@ class HoleM54(Hole):
 
         return mag_dict
 
-    # Inlined from Methods.Slot.HoleM54.comp_radius
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the min and max circle that contains the hole
 
@@ -271,7 +266,6 @@ class HoleM54(Hole):
         Rmin = Rext - self.H0 - self.H1
         return (Rmin, Rmax)
 
-    # Inlined from Methods.Slot.HoleM54.comp_surface
     def comp_surface(self, *, lam: Lamination) -> float:
         """Compute the complete surface of the Hole
 
@@ -295,7 +289,6 @@ class HoleM54(Hole):
 
         return Sarc + np.pi * (self.H1 / 2) ** 2
 
-    # Inlined from Methods.Slot.HoleM54.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

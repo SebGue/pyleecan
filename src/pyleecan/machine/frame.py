@@ -55,7 +55,6 @@ class Frame(PyleecanModel):
     mat_type: Material = Field(default_factory=lambda: Material())
     """Frame material"""
 
-    # Inlined from Methods.Machine.Frame.build_geometry
     def build_geometry(
         self,
         sym: int = 1,
@@ -132,7 +131,6 @@ class Frame(PyleecanModel):
 
         return surf_list
 
-    # Inlined from Methods.Machine.Frame.comp_height_eq
     def comp_height_eq(self) -> float:
         """Computation of the Frame equivalent Height for the mechanical model
 
@@ -150,7 +148,6 @@ class Frame(PyleecanModel):
 
         return self.Rext - self.Rint
 
-    # Inlined from Methods.Machine.Frame.comp_mass
     def comp_mass(self, *, machine: Machine) -> float:
         """Compute the mass of the Frame
 
@@ -176,7 +173,6 @@ class Frame(PyleecanModel):
         else:
             return Vfra * needed(self.mat_type.struct.rho, "rho")
 
-    # Inlined from Methods.Machine.Frame.comp_surface
     def comp_surface(self, *, machine: Machine) -> float:
         """Compute the surface of the Frame
 
@@ -201,7 +197,6 @@ class Frame(PyleecanModel):
 
         return S_ext - S_int
 
-    # Inlined from Methods.Machine.Frame.comp_volume
     def comp_volume(self, *, machine: Machine) -> float:
         """Compute the volume of the Frame
 
@@ -225,7 +220,6 @@ class Frame(PyleecanModel):
         else:
             return Sfra * self.Lfra
 
-    # Inlined from Methods.Machine.Frame.get_length
     def get_length(self) -> float:
         """Return the length of the Frame
 
@@ -246,7 +240,6 @@ class Frame(PyleecanModel):
         else:
             return 0
 
-    # Inlined from Methods.Machine.Frame.plot
     def plot(
         self,
         fig: Figure | None = None,

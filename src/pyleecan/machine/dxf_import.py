@@ -31,7 +31,6 @@ class DXFImport(PyleecanModel):
     BC_list: list[Any] = Field(default_factory=list)
     """List of tuple to apply boundary conditions (complex reference point coordinate, is_arc, label of the BC to apply)"""
 
-    # Inlined from Methods.Simulation.DXFImport.get_surfaces
     def get_surfaces(self):
         """Convert surf_dict to a list of surfaces without lines"""
 

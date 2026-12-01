@@ -67,7 +67,6 @@ class Data1D(Data):
         """Values of the axis, which must be set"""
         return needed(self.values, "values")
 
-    # Inlined from Methods.SciDataTool.Data1D.check_filter
     def check_filter(self) -> list:
         """Check if filter is correctly defined
         Parameters
@@ -96,7 +95,6 @@ class Data1D(Data):
 
         return keys
 
-    # Inlined from Methods.SciDataTool.Data1D.get_axis_periodic
     def get_axis_periodic(self, Nper: int, is_aper: bool = False) -> Data1D:
         """Returns the vector 'axis' taking symmetries into account.
 
@@ -156,7 +154,6 @@ class Data1D(Data):
 
         return New_axis
 
-    # Inlined from Methods.SciDataTool.Data1D.get_filter
     def get_filter(self, filter_dict: dict) -> list:
         """Get filtering indices
         Parameters
@@ -193,7 +190,6 @@ class Data1D(Data):
 
         return indices
 
-    # Inlined from Methods.SciDataTool.Data1D.get_length
     def get_length(
         self,
         is_oneperiod: bool = False,
@@ -237,7 +233,6 @@ class Data1D(Data):
             else:
                 return N
 
-    # Inlined from Methods.SciDataTool.Data1D.get_periodicity
     def get_periodicity(self):
         """Gives periodicity of the axis.
         Parameters
@@ -262,7 +257,6 @@ class Data1D(Data):
 
         return (per, is_antiper)
 
-    # Inlined from Methods.SciDataTool.Data1D.get_values
     def get_values(
         self,
         unit: str = "SI",
@@ -382,7 +376,6 @@ class Data1D(Data):
 
         return values
 
-    # Inlined from Methods.SciDataTool.Data1D.has_period
     def has_period(self):
         """Indicates if an axis has symmetries.
         Parameters
@@ -404,7 +397,6 @@ class Data1D(Data):
 
         return answer
 
-    # Inlined from Methods.SciDataTool.Data1D.to_linspace
     def to_linspace(self):
         """Tests if values are a linspace and returns a DataLinspace (or Data1D if not possible)
         Parameters

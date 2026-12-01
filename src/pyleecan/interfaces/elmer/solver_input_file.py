@@ -24,7 +24,6 @@ class SolverInputFile(Elmer):
     sections: list[Any] = Field(default_factory=list)
     """List of SIF sections"""
 
-    # Inlined from Methods.Elmer.SolverInputFile.write
     def write(self, stream=None):
         """Write the Elmer Solver Input File. If no stream is given, the method
         will return a StringIO.

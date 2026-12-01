@@ -69,7 +69,6 @@ class InputFlux(InputCurrent):
     B_enforced: VectorField | None = None
     """Airgap flux density as VectorField object"""
 
-    # Inlined from Methods.Simulation.InputFlux.gen_input
     def gen_input(
         self,
         *,

@@ -61,40 +61,33 @@ class Section(Elmer):
     def _comments(self, value):
         self.comments = value
 
-    # Inlined from Methods.Elmer.Section.__delitem__
     def __delitem__(self, key) -> None:
         """Called to implement deletion of self[key]."""
         self._statements.__delitem__(key)
         self._comments.__delitem__(key)
 
-    # Inlined from Methods.Elmer.Section.__getitem__
     def __getitem__(self, idx):
         """Method to behave like a dict and get the value (and comment as a tuple)"""
         value = self._statements.__getitem__(idx)
         comment = self._comments.__getitem__(idx)
         return (value, comment)
 
-    # Inlined from Methods.Elmer.Section.__iter__
     def __iter__(self):
         """Method to behave like a dict and iterate the keys"""
         return self._statements.__iter__()
 
-    # Inlined from Methods.Elmer.Section.__len__
     def __len__(self) -> int:
         """Method to behave like a dict and the number of keys"""
         return self._statements.__len__()
 
-    # Inlined from Methods.Elmer.Section.__missing__
     def __missing__(self, key):
         """method to implement self[key] for dict subclasses when key is not in the dict."""
         return self._statements.__missing__(key)
 
-    # Inlined from Methods.Elmer.Section.__reversed__
     def __reversed__(self):
         """Built-in to implement reverse iteration"""
         return self._statements.__reversed__()
 
-    # Inlined from Methods.Elmer.Section.__setitem__
     def __setitem__(self, key, value) -> None:
         """Called to implement assignment to self[key]."""
         if isinstance(value, tuple):
@@ -107,12 +100,10 @@ class Section(Elmer):
             self._statements.__setitem__(key, value)
             self._comments.__setitem__(key, None)
 
-    # Inlined from Methods.Elmer.Section.keys
     def keys(self):
         """Return keys to behave like a dict"""
         return self._statements.keys()
 
-    # Inlined from Methods.Elmer.Section.pop
     def pop(self, key):
         """
         Remove the item with the given key and return it.
@@ -125,7 +116,6 @@ class Section(Elmer):
 
         return (value, comment)
 
-    # Inlined from Methods.Elmer.Section.write
     def write(self, stream=None):
         """Write the Elmer SIF section to a stream. If no stream is given, the method
         will return a StringIO.

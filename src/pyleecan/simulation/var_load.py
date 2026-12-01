@@ -34,7 +34,6 @@ class VarLoad(VarSimu):
     _custom_setters: ClassVar[tuple[str, ...]] = ("OP_matrix",)
     """Fields set by a legacy custom setter (_set_<field>)"""
 
-    # Inlined from Methods.Simulation.VarLoad._set_OP_matrix
     def _set_OP_matrix(self, value) -> None:
         """setter of OP_matrix"""
         if isinstance(value, list):
@@ -69,7 +68,6 @@ class VarLoad(VarSimu):
         # Validated and stored by the field
         self.OP_matrix = value
 
-    # Inlined from Methods.Simulation.VarLoad.get_OP_array
     def get_OP_array(self, *arg_list) -> np.ndarray:
         """Return the OP matrix
 
@@ -86,7 +84,6 @@ class VarLoad(VarSimu):
 
         return needed(self.OP_matrix, "OP_matrix").get_OP_array(*arg_list)
 
-    # Inlined from Methods.Simulation.VarLoad.get_ref_simu_index
     def get_ref_simu_index(self, ref_simu: Simulation, simu_dict: dict) -> int | None:
         """Get the index of the reference simulation (None if must be computed)
 
@@ -121,7 +118,6 @@ class VarLoad(VarSimu):
 
         return ref_simu_index
 
-    # Inlined from Methods.Simulation.VarLoad.set_OP_array
     def set_OP_array(
         self,
         OP_matrix: np.ndarray,

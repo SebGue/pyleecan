@@ -84,7 +84,6 @@ class SlotW29(Slot):
     W2: float = Field(default=0.2, ge=0, json_schema_extra={"unit": "m"})
     """Slot bottom width."""
 
-    # Inlined from Methods.Slot.SlotW29._comp_line_dict
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
         If a line has begin==end, it is replaced by "None" (dict has always the same number of keys)
@@ -172,7 +171,6 @@ class SlotW29(Slot):
 
         return line_dict
 
-    # Inlined from Methods.Slot.SlotW29._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -226,7 +224,6 @@ class SlotW29(Slot):
         point_dict["Z12"] = Z1.conjugate()
         return point_dict
 
-    # Inlined from Methods.Slot.SlotW29.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -263,7 +260,6 @@ class SlotW29(Slot):
         ]
         return [line for line in curve_list if line is not None]
 
-    # Inlined from Methods.Slot.SlotW29.build_geometry_active
     def build_geometry_active(
         self,
         Nrad: int,
@@ -404,7 +400,6 @@ class SlotW29(Slot):
             surf.translate(delta)
         return surf_list
 
-    # Inlined from Methods.Slot.SlotW29.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the SlotW29 object is correct
 
@@ -437,7 +432,6 @@ class SlotW29(Slot):
         elif self.H2 == 0:
             raise S29_H2CheckError("You must have H2 > 0")
 
-    # Inlined from Methods.Slot.SlotW29.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
@@ -458,7 +452,6 @@ class SlotW29(Slot):
 
         return float(2 * np.arcsin(self.W0 / (2 * Rbo)))
 
-    # Inlined from Methods.Slot.SlotW29.comp_height
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
@@ -491,7 +484,6 @@ class SlotW29(Slot):
         else:
             return self.H0 + self.H1 + self.H2 + Harc
 
-    # Inlined from Methods.Slot.SlotW29.comp_height_active
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the winding area
 
@@ -513,7 +505,6 @@ class SlotW29(Slot):
 
         return self.H2
 
-    # Inlined from Methods.Slot.SlotW29.comp_surface
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -543,7 +534,6 @@ class SlotW29(Slot):
 
         return self.comp_surface_active(lam=lam) + self.comp_surface_opening(lam=lam)
 
-    # Inlined from Methods.Slot.SlotW29.comp_surface_active
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner surface for winding (by analytical computation)
 
@@ -565,7 +555,6 @@ class SlotW29(Slot):
 
         return self.W2 * self.H2
 
-    # Inlined from Methods.Slot.SlotW29.comp_surface_opening
     def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -613,7 +602,6 @@ class SlotW29(Slot):
             f"SlotW29.wedge_type must be 0 or 1, got {self.wedge_type!r}"
         )
 
-    # Inlined from Methods.Slot.SlotW29.comp_surface_wedge
     def comp_surface_wedge(self, *, lam: Lamination) -> float:
         """Compute the Slot wedge surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -642,7 +630,6 @@ class SlotW29(Slot):
             f"SlotW29.wedge_type must be 0 or 1, got {self.wedge_type!r}"
         )
 
-    # Inlined from Methods.Slot.SlotW29.get_surface_active
     def get_surface_active(
         self,
         alpha: float = 0,
@@ -707,7 +694,6 @@ class SlotW29(Slot):
 
         return surface
 
-    # Inlined from Methods.Slot.SlotW29.get_surface_opening
     def get_surface_opening(
         self,
         alpha: float = 0,
@@ -798,7 +784,6 @@ class SlotW29(Slot):
 
         return [surface]
 
-    # Inlined from Methods.Slot.SlotW29.get_surface_wedge
     def get_surface_wedge(
         self,
         alpha: float = 0,
@@ -862,7 +847,6 @@ class SlotW29(Slot):
 
         return [surface]
 
-    # Inlined from Methods.Slot.SlotW29.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

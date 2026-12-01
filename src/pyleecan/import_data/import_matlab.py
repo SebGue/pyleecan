@@ -27,7 +27,6 @@ class ImportMatlab(ImportMatrix):
     var_name: str = ""
     """Name of the variable to load"""
 
-    # Inlined from Methods.Import.ImportMatlab.get_data
     def get_data(self):
         """Return the value from the .mat file
 

@@ -50,7 +50,6 @@ class ImportMatrixXls(ImportMatrix):
     is_allsheets: bool = False
     """To read all sheets in a 3D matrix"""
 
-    # Inlined from Methods.Import.ImportMatrixXls.get_data
     def get_data(  # ty: ignore[invalid-method-override]
         self,
     ) -> np.ndarray | tuple[np.ndarray, dict]:

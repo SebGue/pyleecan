@@ -99,7 +99,6 @@ class StructElmer(Structural):
     include_magnets: bool = True
     """Switch to include magents in the structural simulation"""
 
-    # Inlined from Methods.Simulation.StructElmer.gen_case
     def gen_case(
         self, output, mesh_names, *, simu: Simulation, ID_LAM=1, ID_MAG=2
     ) -> None:
@@ -462,7 +461,6 @@ class StructElmer(Structural):
             SBR_T_LAB: "SB_STATOR_BOUNDARY",
         }
 
-    # Inlined from Methods.Simulation.StructElmer.gen_mesh
     def gen_mesh(self, output: Output):
         """Initialize the FEA simulation model
 
@@ -568,7 +566,6 @@ class StructElmer(Structural):
 
         return True
 
-    # Inlined from Methods.Simulation.StructElmer.get_meshsolution
     def get_meshsolution(self, output) -> bool:
         """Get and set the mesh data and solution data.
 
@@ -621,7 +618,6 @@ class StructElmer(Structural):
 
         return True
 
-    # Inlined from Methods.Simulation.StructElmer.get_path_save_fea
     def get_path_save_fea(self, output: Output) -> str:
         """Return the path to save the FEA simulation
 
@@ -646,7 +642,6 @@ class StructElmer(Structural):
 
         return save_dir
 
-    # Inlined from Methods.Simulation.StructElmer.process_mesh
     def process_mesh(
         self,
         file_in,
@@ -996,7 +991,6 @@ class StructElmer(Structural):
         # synchronize to apply changes to model
         gmsh.model.geo.synchronize()
 
-    # Inlined from Methods.Simulation.StructElmer.run
     def run(self, *, output: Output) -> None:
         """Run the Structural module
 
@@ -1020,7 +1014,6 @@ class StructElmer(Structural):
         # Post processing
         self.get_meshsolution(output)
 
-    # Inlined from Methods.Simulation.StructElmer.solve_FEA
     def solve_FEA(self, output) -> None:
         """Solve the FEA simulation
 

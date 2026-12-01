@@ -77,7 +77,6 @@ class LamSlotWind(LamSlot):
             raise ValueError(f"{type(self).__name__} needs a winding")
         return self.winding
 
-    # Inlined from Methods.Machine.LamSlotWind.build_geometry
     def build_geometry(
         self,
         sym: int = 1,
@@ -221,7 +220,6 @@ class LamSlotWind(LamSlot):
 
         return surf_list
 
-    # Inlined from Methods.Machine.LamSlotWind.check
     def check(self) -> None:
         """Check that the Lamination object is correct
 
@@ -261,7 +259,6 @@ class LamSlotWind(LamSlot):
             raise LWC_OverlappingSlot("The Lamination has overlapping slot")
         """
 
-    # Inlined from Methods.Machine.LamSlotWind.comp_angle_d_axis
     def comp_angle_d_axis(self, is_plot: bool = False, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
@@ -329,7 +326,6 @@ class LamSlotWind(LamSlot):
 
         return d_angle
 
-    # Inlined from Methods.Machine.LamSlotWind.comp_fill_factor
     def comp_fill_factor(self) -> float:
         """Compute the fill factor of the winding
 
@@ -360,7 +356,6 @@ class LamSlotWind(LamSlot):
 
             return S_wind_act / S_slot_wind
 
-    # Inlined from Methods.Machine.LamSlotWind.comp_lengths_winding
     def comp_lengths_winding(self) -> dict:
         """Compute the lengths of the Lamination's Winding.
         - Lwtot : total length of lamination winding incl. end-windings and
@@ -418,7 +413,6 @@ class LamSlotWind(LamSlot):
             "MLT": Lwht * 2,
         }
 
-    # Inlined from Methods.Machine.LamSlotWind.comp_masses
     def comp_masses(self) -> dict:
         """Compute the Lamination masses
 
@@ -475,7 +469,6 @@ class LamSlotWind(LamSlot):
 
         return M_dict
 
-    # Inlined from Methods.Machine.LamSlotWind.comp_mmf_dir
     def comp_mmf_dir(
         self,
         current_dir: int | None = None,
@@ -538,7 +531,6 @@ class LamSlotWind(LamSlot):
 
         return mmf_dir
 
-    # Inlined from Methods.Machine.LamSlotWind.comp_mmf_unit
     def comp_mmf_unit(
         self,
         Na: int | None = None,
@@ -708,7 +700,6 @@ class LamSlotWind(LamSlot):
 
         return MMF_U, WF
 
-    # Inlined from Methods.Machine.LamSlotWind.comp_number_phase_eq
     def comp_number_phase_eq(self) -> float:
         """Compute the equivalent number of phase
 
@@ -725,7 +716,6 @@ class LamSlotWind(LamSlot):
 
         return float(self.needed_winding().qs)
 
-    # Inlined from Methods.Machine.LamSlotWind.comp_output_geo
     def comp_output_geo(self) -> OutGeoLam:
         """Compute the main geometry output
 
@@ -753,7 +743,6 @@ class LamSlotWind(LamSlot):
 
         return output
 
-    # Inlined from Methods.Machine.LamSlotWind.comp_periodicity_spatial
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination
 
@@ -783,7 +772,6 @@ class LamSlotWind(LamSlot):
 
         return int(per_a), bool(is_antiper_a)
 
-    # Inlined from Methods.Machine.LamSlotWind.comp_resistance_wind
     def comp_resistance_wind(self, T: float = 20) -> float:
         """Compute the DC winding resistance per phase without skin effect at average temperature T degC
 
@@ -828,7 +816,6 @@ class LamSlotWind(LamSlot):
 
         return R
 
-    # Inlined from Methods.Machine.LamSlotWind.comp_surfaces
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces (Slam, Svent, Sslot, Swind)
 
@@ -855,7 +842,6 @@ class LamSlotWind(LamSlot):
 
         return S_dict
 
-    # Inlined from Methods.Machine.LamSlotWind.comp_volumes
     def comp_volumes(self) -> dict:
         """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vwind)
 
@@ -885,7 +871,6 @@ class LamSlotWind(LamSlot):
             )
         return V_dict
 
-    # Inlined from Methods.Machine.LamSlotWind.comp_wind_function
     def comp_wind_function(
         self,
         angle: np.ndarray | None = None,
@@ -968,7 +953,6 @@ class LamSlotWind(LamSlot):
 
         return wf
 
-    # Inlined from Methods.Machine.LamSlotWind.get_polar_eq
     def get_polar_eq(self) -> LamSlotWind:
         """Returns a polar equivalent of the lamination
 
@@ -1001,7 +985,6 @@ class LamSlotWind(LamSlot):
 
         return polar_eq
 
-    # Inlined from Methods.Machine.LamSlotWind.get_pole_pair_number
     def get_pole_pair_number(self) -> int | None:
         """Return the number of pair of pole of the Lamination
 
@@ -1022,7 +1005,6 @@ class LamSlotWind(LamSlot):
         else:
             return None
 
-    # Inlined from Methods.Machine.LamSlotWind.plot
     def plot(  # ty: ignore[invalid-method-override]
         self,
         fig: Figure | None = None,
@@ -1460,7 +1442,6 @@ class LamSlotWind(LamSlot):
         else:
             return patches
 
-    # Inlined from Methods.Machine.LamSlotWind.plot_mmf_unit
     def plot_mmf_unit(
         self,
         save_path: str | None = None,
@@ -1538,7 +1519,6 @@ class LamSlotWind(LamSlot):
 
         return fig
 
-    # Inlined from Methods.Machine.LamSlotWind.plot_winding
     def plot_winding(
         self,
         wind_mat: np.ndarray | None = None,
@@ -1713,7 +1693,6 @@ class LamSlotWind(LamSlot):
             plt.close(fig=fig)
         return fig, ax
 
-    # Inlined from Methods.Machine.LamSlotWind.set_pole_pair_number
     def set_pole_pair_number(self, p: int) -> None:
         """Set the number of pair of pole of the Lamination
 

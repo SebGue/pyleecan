@@ -122,7 +122,6 @@ class HoleM51(HoleMag):
     magnet_2: Magnet | None = Field(default_factory=lambda: Magnet())
     """Third Magnet"""
 
-    # Inlined from Methods.Slot.HoleM51._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -221,7 +220,6 @@ class HoleM51(HoleMag):
 
         return point_dict
 
-    # Inlined from Methods.Slot.HoleM51.build_geometry
     def build_geometry(
         self,
         alpha: float = 0,
@@ -496,7 +494,6 @@ class HoleM51(HoleMag):
 
         return surf_list
 
-    # Inlined from Methods.Slot.HoleM51.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the HoleM51 object is correct
 
@@ -548,7 +545,6 @@ class HoleM51(HoleMag):
         if alpha > np.pi / 2:
             raise S51_AlphaCheckError("You must have alpha < pi/2")
 
-    # Inlined from Methods.Slot.HoleM51.comp_alpha
     def comp_alpha(self, *, lam: Lamination) -> float:
         """Compute the angle of the Hole (cf schematics)
 
@@ -584,7 +580,6 @@ class HoleM51(HoleMag):
 
         return alpha
 
-    # Inlined from Methods.Slot.HoleM51.comp_magnetization_dict
     def comp_magnetization_dict(self, is_north=True, *, lam: Lamination) -> dict:
         """Compute the dictionary of the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
         Mangetization angle with Hole centered on Ox axis
@@ -626,7 +621,6 @@ class HoleM51(HoleMag):
 
         return mag_dict
 
-    # Inlined from Methods.Slot.HoleM51.comp_radius
     def comp_radius(self, *, lam: Lamination):
         """Compute the radius of the min and max circle that contains the hole
 
@@ -651,7 +645,6 @@ class HoleM51(HoleMag):
 
         return (Rmin, Rmax)
 
-    # Inlined from Methods.Slot.HoleM51.comp_surface_magnet_id
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
         """Compute the surface of the hole magnet of the corresponding index
 
@@ -678,7 +671,6 @@ class HoleM51(HoleMag):
             return self.W5 * self.H2
         return 0
 
-    # Inlined from Methods.Slot.HoleM51.comp_width
     def comp_width(self, *, lam: Lamination) -> float:
         """Compute the width of the Hole (cf schematics)
 
@@ -699,7 +691,6 @@ class HoleM51(HoleMag):
         Rext = self.get_Rext(lam=lam)
         return 2 * np.sin(self.W1 / 2) * (Rext - self.H1)
 
-    # Inlined from Methods.Slot.HoleM51.has_magnet
     def has_magnet(self) -> bool:
         """Return if the Hole has magnets
 
@@ -720,7 +711,6 @@ class HoleM51(HoleMag):
             or self.magnet_2 is not None
         )
 
-    # Inlined from Methods.Slot.HoleM51.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,
@@ -1193,7 +1183,6 @@ class HoleM51(HoleMag):
                 fig.show()
             return fig, ax
 
-    # Inlined from Methods.Slot.HoleM51.remove_magnet
     def remove_magnet(self) -> None:
         """Remove the magnet (set to None) of the Hole
 

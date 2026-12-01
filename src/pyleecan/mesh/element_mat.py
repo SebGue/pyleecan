@@ -56,7 +56,6 @@ class ElementMat(PyleecanModel):
     scalar_product: ScalarProductL2 = Field(default_factory=lambda: ScalarProductL2())
     """Scalar product used for the projections"""
 
-    # Inlined from Methods.Mesh.ElementMat.add_element
     def add_element(
         self, node_indices: Union[np.typing.ArrayLike, int], new_index: int
     ) -> bool:
@@ -106,7 +105,6 @@ class ElementMat(PyleecanModel):
 
         return True
 
-    # Inlined from Methods.Mesh.ElementMat.get_connectivity
     def get_connectivity(
         self, element_index: Optional[int] = None
     ) -> Union[np.ndarray, None]:
@@ -142,7 +140,6 @@ class ElementMat(PyleecanModel):
         else:
             return np.array([[]])
 
-    # Inlined from Methods.Mesh.ElementMat.get_node2element
     def get_node2element(self, node_indice: int) -> np.ndarray:
         """Return all indices of elements containing a node.
 
@@ -175,7 +172,6 @@ class ElementMat(PyleecanModel):
 
         return node_to_element
 
-    # Inlined from Methods.Mesh.ElementMat.interpolate
     def interpolate(
         self, point: np.ndarray, node_coord: np.ndarray, field: np.ndarray
     ) -> np.ndarray:
@@ -202,7 +198,6 @@ class ElementMat(PyleecanModel):
             point=point, node_coord=node_coord, field=field
         )
 
-    # Inlined from Methods.Mesh.ElementMat.is_exist
     def is_exist(self, connectivity: np.ndarray) -> bool:
         """Check the existence of a element defined by a connectivity (vector of points indices).
         The order of points indices does not matter.

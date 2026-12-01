@@ -106,7 +106,6 @@ class ImportGenPWM(ImportMatrix):
     Phi0: float | None = 0
     """reference voltage phase (rad)"""
 
-    # Inlined from Methods.Import.ImportGenPWM.comp_carrier
     def comp_carrier(self, time: np.ndarray) -> np.ndarray:
         """Function to compute the carrier
 
@@ -163,7 +162,6 @@ class ImportGenPWM(ImportMatrix):
 
         return Y
 
-    # Inlined from Methods.Import.ImportGenPWM.comp_voltage
     def comp_voltage(
         self, Tpwmu: np.ndarray, PF_angle: float = 0, is_sin: bool = True, is_norm=True
     ) -> tuple[np.ndarray, np.ndarray, float, np.ndarray]:
@@ -442,7 +440,6 @@ class ImportGenPWM(ImportMatrix):
 
         return v_pwm, Vas, M_I, carrier
 
-    # Inlined from Methods.Import.ImportGenPWM.get_data
     def get_data(  # ty: ignore[invalid-method-override]
         self, is_norm: bool = True, is_plot: bool = False, Time=None
     ) -> tuple[np.ndarray, np.ndarray, float, np.ndarray, np.ndarray]:
@@ -518,7 +515,6 @@ class ImportGenPWM(ImportMatrix):
 
         return Vpwm, Vas, MI, carrier, Tpwmu
 
-    # Inlined from Methods.Import.ImportGenPWM.get_modulation_index
     def get_modulation_index(self) -> float:
         """Function to compute the carrier
 

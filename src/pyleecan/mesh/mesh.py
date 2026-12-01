@@ -59,7 +59,6 @@ class Mesh(PyleecanModel):
 
         def convert(self, *args: Any, **kwargs: Any) -> Any: ...
 
-    # Inlined from Methods.Mesh.Mesh.get_node_coordinate
     def get_node_coordinate(
         self, indices: Optional[np.typing.ArrayLike] = None
     ) -> np.ndarray:

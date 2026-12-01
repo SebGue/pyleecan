@@ -98,7 +98,6 @@ class LossFEA(Loss):
     is_dynamic: bool = False
     """False to calculate average losses in frequency domain, True to calculate dynamic losses over time (not validated yet)"""
 
-    # Inlined from Methods.Loss.LossFEA.comp_axes
     def comp_axes(  # ty: ignore[invalid-method-override]
         self, output: Output
     ) -> tuple[dict[str, Data], bool]:
@@ -186,7 +185,6 @@ class LossFEA(Loss):
 
         return axes_dict, is_mirror
 
-    # Inlined from Methods.Loss.LossFEA.run
     def run(self, *, output: Output) -> None:
         """Run the LossFEA module
 

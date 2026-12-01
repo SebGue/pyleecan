@@ -26,7 +26,6 @@ class NormVector(Normalization):
     vector: NDArray | None = None
     """vector to replace axis values"""
 
-    # Inlined from Methods.SciDataTool.Norm_vector.normalize
     def normalize(
         self,
         values: np.ndarray,

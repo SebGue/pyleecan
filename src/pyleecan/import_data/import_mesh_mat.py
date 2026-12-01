@@ -26,7 +26,6 @@ class ImportMeshMat(Import):
     file_path: str = ""
     """Path of the file to load"""
 
-    # Inlined from Methods.Import.ImportMeshMat.get_data
     def get_data(self) -> MeshMat:
         """Import mesh and generate MeshMat object
 

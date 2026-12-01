@@ -37,7 +37,6 @@ class RuleSimple(Rule):
     file_name: str | None = None
     """use just to debug, give name of file"""
 
-    # Inlined from Methods.Converter.RuleSimple.convert_to_other
     def convert_to_other(
         self, other_dict: dict, machine: Machine, other_unit_dict: dict
     ):
@@ -72,7 +71,6 @@ class RuleSimple(Rule):
 
         return other_dict
 
-    # Inlined from Methods.Converter.RuleSimple.convert_to_P
     def convert_to_P(self, other_dict: dict, machine: Machine, other_unit_dict: dict):
         """Selects value in other_dict and implements it in machine
 

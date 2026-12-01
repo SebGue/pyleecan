@@ -94,7 +94,6 @@ class OP(PyleecanModel):
 
         def get_slip(self, *args: Any, **kwargs: Any) -> float: ...
 
-    # Inlined from Methods.Simulation.OP.get_OP_array
     def get_OP_array(self, *arg_list) -> np.ndarray:
         """get the OP_matrix by identifying the columns
         Ex: get_OP_array("N0", "Iq", "Iq", "Tem")

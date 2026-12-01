@@ -35,7 +35,6 @@ class ModelBH_linear_sat(ModelBH):
     param2: float = 240
     """Init value for mu_a for fitting algorithm"""
 
-    # Inlined from Methods.Material.ModelBH_linear_sat.BH_func
     def BH_func(
         self, H: float | np.ndarray, Bs: float, mu_a: float
     ) -> float | np.ndarray:
@@ -62,7 +61,6 @@ class ModelBH_linear_sat(ModelBH):
 
         return B
 
-    # Inlined from Methods.Material.ModelBH_linear_sat.get_BH
     def get_BH(self) -> np.ndarray | None:
         """
         Return the B(H) curve of the material according to Langevin model.

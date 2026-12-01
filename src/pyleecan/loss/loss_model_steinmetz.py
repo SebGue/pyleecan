@@ -51,7 +51,6 @@ class LossModelSteinmetz(LossModel):
     is_stacking_factor: bool = False
     """True to consider lamination stacking factor when calculating core losses"""
 
-    # Inlined from Methods.Loss.LossModelSteinmetz.comp_coeff
     def comp_coeff(self, material: Material) -> None:
         """Enables to compute the coefficients of the loss model with a curve fitting
         on loss data stored in the material (Store result in self.k_hy, self.k_ed, self.alpha_f, self.alpha_B)
@@ -149,7 +148,6 @@ class LossModelSteinmetz(LossModel):
 
         return k_hy * f**alpha_f * B**alpha_B + k_ed * (f * B) ** 2
 
-    # Inlined from Methods.Loss.LossModelSteinmetz.comp_loss
     def comp_loss(
         self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, np.ndarray]:
@@ -284,7 +282,6 @@ class LossModelSteinmetz(LossModel):
 
         return Pcore_density, freqs
 
-    # Inlined from Methods.Loss.LossModelSteinmetz.comp_loss_freq
     def comp_loss_freq(
         self, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
@@ -396,7 +393,6 @@ class LossModelSteinmetz(LossModel):
 
         return Pcore_density, Pcore_dict, freqs
 
-    # Inlined from Methods.Loss.LossModelSteinmetz.comp_loss_time
     def comp_loss_time(
         self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
@@ -547,7 +543,6 @@ class LossModelSteinmetz(LossModel):
 
         return Pcore_density, Pcore_dict
 
-    # Inlined from Methods.Loss.LossModelSteinmetz.plot_fitting
     def plot_fitting(self, material: Material, is_show_fig: bool = True) -> None:
         """Plot the fitted loss curves (from fitted coefficients k_hy, k_ed, k_ex, beta) and the loss data stored in the material
 

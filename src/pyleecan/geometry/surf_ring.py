@@ -32,7 +32,6 @@ class SurfRing(Surface):
     in_surf: Surface = Field(default_factory=lambda: Surface())
     """Inner surface"""
 
-    # Inlined from Methods.Geometry.SurfRing.check
     def check(self) -> None:
         """assert the Surface is correct
 
@@ -48,7 +47,6 @@ class SurfRing(Surface):
         self.out_surf.check()
         self.in_surf.check()
 
-    # Inlined from Methods.Geometry.SurfRing.comp_length
     def comp_length(self) -> float:
         """Compute the length of the SurfRing object (length of both surfaces)
 
@@ -66,7 +64,6 @@ class SurfRing(Surface):
         """
         return self.out_surf.comp_length() + self.in_surf.comp_length()
 
-    # Inlined from Methods.Geometry.SurfRing.comp_point_ref
     def comp_point_ref(self, is_set: bool = False) -> complex:
         """Compute the point ref of the Surface
 
@@ -97,7 +94,6 @@ class SurfRing(Surface):
             self.point_ref = point_ref
         return point_ref
 
-    # Inlined from Methods.Geometry.SurfRing.comp_surface
     def comp_surface(self) -> float:
         """Compute the SurfRing surface
 
@@ -120,7 +116,6 @@ class SurfRing(Surface):
 
         return Sout - Sin
 
-    # Inlined from Methods.Geometry.SurfRing.discretize
     def discretize(self, Npoint: int = -1) -> list:
         """Returns the discretize version of the SurfRing
 
@@ -143,7 +138,6 @@ class SurfRing(Surface):
         point_list.extend(self.in_surf.discretize(*args))
         return point_list
 
-    # Inlined from Methods.Geometry.SurfRing.get_lines
     def get_lines(self) -> list:
         """The list returned contains all the Line of the SurRing
 
@@ -164,7 +158,6 @@ class SurfRing(Surface):
         line_list.extend(self.in_surf.get_lines())
         return line_list
 
-    # Inlined from Methods.Geometry.SurfRing.get_patches
     def get_patches(
         self,
         color=Surface.PATCH_COLOR,
@@ -207,7 +200,6 @@ class SurfRing(Surface):
         )
         return patch_list
 
-    # Inlined from Methods.Geometry.SurfRing.plot_lines
     def plot_lines(
         self, fig: Figure | None = None, ax: Axes | None = None
     ) -> tuple[Figure, Axes]:
@@ -261,7 +253,6 @@ class SurfRing(Surface):
         fig.show()
         return fig, ax
 
-    # Inlined from Methods.Geometry.SurfRing.rotate
     def rotate(self, angle: float) -> None:
         """Rotate the surface
 
@@ -287,7 +278,6 @@ class SurfRing(Surface):
         if self.point_ref is not None:
             self.point_ref = self.point_ref * np.exp(1j * angle)
 
-    # Inlined from Methods.Geometry.SurfRing.translate
     def translate(self, Zt: complex) -> None:
         """Translate the surface
 

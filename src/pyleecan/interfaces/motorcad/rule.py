@@ -35,7 +35,6 @@ class Rule(PyleecanModel):
         @file_name.setter
         def file_name(self, value: Any) -> None: ...
 
-    # Inlined from Methods.Converter.Rule.get_name
     def get_name(self):
         """Return the name of file or function
 
@@ -49,7 +48,6 @@ class Rule(PyleecanModel):
         else:
             return self.file_name
 
-    # Inlined from Methods.Converter.Rule.get_other
     def get_other(self, other_dict: dict, other_path_list: list, other_unit_dict: dict):
         """Select value in other_dict and change the value to be in SI
 
@@ -84,7 +82,6 @@ class Rule(PyleecanModel):
 
         return other_value  # return in SI
 
-    # Inlined from Methods.Converter.Rule.get_P
     def get_P(self, path_machine: str, machine: Machine):
         """Select value in machine
 
@@ -120,7 +117,6 @@ class Rule(PyleecanModel):
 
         return P_value
 
-    # Inlined from Methods.Converter.Rule.set_other
     def set_other(
         self, other_dict: dict, P_value, other_unit_dict: dict, path_list: list
     ):
@@ -161,7 +157,6 @@ class Rule(PyleecanModel):
 
         return other_dict
 
-    # Inlined from Methods.Converter.Rule.set_P
     def set_P(self, machine: Machine, other_value, path: str):
         """Set value in machine
 

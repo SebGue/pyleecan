@@ -100,7 +100,6 @@ class SlotW23(Slot):
     _custom_setters: ClassVar[tuple[str, ...]] = ("W3",)
     """Fields set by a legacy custom setter (_set_<field>)"""
 
-    # Inlined from Methods.Slot.SlotW23._comp_line_dict
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
         If a line has begin==end, it is replaced by "None" (dict has always the same number of keys)
@@ -156,7 +155,6 @@ class SlotW23(Slot):
 
         return line_dict
 
-    # Inlined from Methods.Slot.SlotW23._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -239,7 +237,6 @@ class SlotW23(Slot):
             raise SlotCheckError("In constant tooth mode, you must set W3 !")
         return self.W3
 
-    # Inlined from Methods.Slot.SlotW23._comp_W
     def _comp_W(self, *, lam: Lamination) -> None:
         """Compute W1 and W2 method (cste tooth compatibility)
 
@@ -284,7 +281,6 @@ class SlotW23(Slot):
         alpha_S2 = slot_pitch - 2 * alpha_T2
         self.W2 = 2 * np.sin(alpha_S2 / 2) * R2
 
-    # Inlined from Methods.Slot.SlotW23._set_W3
     def _set_W3(self, value, lam: Lamination | None = None) -> None:
         """setter of W3
 
@@ -310,7 +306,6 @@ class SlotW23(Slot):
             self.W1 = None
             self.W2 = None
 
-    # Inlined from Methods.Slot.SlotW23.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.
         The ending point of a curve is the starting point of the next curve in
@@ -343,7 +338,6 @@ class SlotW23(Slot):
         ]
         return [line for line in curve_list if line is not None]
 
-    # Inlined from Methods.Slot.SlotW23.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the SlotW23 object is correct
 
@@ -373,7 +367,6 @@ class SlotW23(Slot):
         if self.W1 is not None and self.W1 < self.W0:
             raise S23_W01CheckError("You must have W0 <= W1")
 
-    # Inlined from Methods.Slot.SlotW23.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
@@ -395,7 +388,6 @@ class SlotW23(Slot):
 
         return float(2 * np.arcsin(self.W0 / (2 * Rbo)))
 
-    # Inlined from Methods.Slot.SlotW23.comp_height
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
@@ -425,7 +417,6 @@ class SlotW23(Slot):
         else:
             return Rbo - abs(Z4)
 
-    # Inlined from Methods.Slot.SlotW23.comp_height_active
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the winding area
 
@@ -455,7 +446,6 @@ class SlotW23(Slot):
         else:
             return abs(Z3) - abs(Z4)
 
-    # Inlined from Methods.Slot.SlotW23.comp_surface
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -478,7 +468,6 @@ class SlotW23(Slot):
 
         return self.comp_surface_active(lam=lam) + self.comp_surface_opening(lam=lam)
 
-    # Inlined from Methods.Slot.SlotW23.comp_surface_active
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner surface for winding (by analytical computation)
 
@@ -517,7 +506,6 @@ class SlotW23(Slot):
             S3 = (Rslot**2.0) / 2.0 * (alpha - np.sin(alpha))
             return S2 - S3
 
-    # Inlined from Methods.Slot.SlotW23.comp_surface_opening
     def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -564,7 +552,6 @@ class SlotW23(Slot):
 
         return S1 + S2
 
-    # Inlined from Methods.Slot.SlotW23.get_H1
     def get_H1(self, *, lam: Lamination) -> float:
         """Return H1 in [m]
 
@@ -612,7 +599,6 @@ class SlotW23(Slot):
             W1, _ = self._get_W1_W2(lam=lam)
             return (W1 - self.W0) * np.tan(self.H1) / 2.0  # convertion to m
 
-    # Inlined from Methods.Slot.SlotW23.get_surface_active
     def get_surface_active(
         self,
         alpha: float = 0,
@@ -687,7 +673,6 @@ class SlotW23(Slot):
 
         return surface
 
-    # Inlined from Methods.Slot.SlotW23.get_surface_opening
     def get_surface_opening(
         self,
         alpha: float = 0,
@@ -756,7 +741,6 @@ class SlotW23(Slot):
 
         return [surface]
 
-    # Inlined from Methods.Slot.SlotW23.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,
@@ -1070,7 +1054,6 @@ class SlotW23(Slot):
                 fig.show()
             return fig, ax
 
-    # Inlined from Methods.Slot.SlotW23.plot_schematics_constant_tooth
     def plot_schematics_constant_tooth(
         self,
         is_default: bool = False,

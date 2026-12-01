@@ -32,7 +32,6 @@ class MachineSIPMSM(MachineSync):
     stator: Lamination = Field(default_factory=lambda: Lamination())
     """Machine's Stator"""
 
-    # Inlined from Methods.Machine.MachineSIPMSM.check
     def check(self) -> None:
         """Check that the Machine object is correct
 
@@ -75,7 +74,6 @@ class MachineSIPMSM(MachineSync):
         ):
             raise M2C_MagnetTooLarge("The airgap is too small for the magnet")
 
-    # Inlined from Methods.Machine.MachineSIPMSM.get_machine_type
     def get_machine_type(self):
         """Return a string with the may information about the machine architecture
 

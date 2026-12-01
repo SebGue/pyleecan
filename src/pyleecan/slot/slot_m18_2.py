@@ -60,7 +60,6 @@ class SlotM18_2(Slot):
     H0_gap: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
     """Height of the magnet near the airgap"""
 
-    # Inlined from Methods.Slot.SlotM18_2._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -103,7 +102,6 @@ class SlotM18_2(Slot):
 
         return point_dict
 
-    # Inlined from Methods.Slot.SlotM18_2.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -133,7 +131,6 @@ class SlotM18_2(Slot):
 
         return curve_list
 
-    # Inlined from Methods.Slot.SlotM18_2.build_geometry_active
     def build_geometry_active(
         self,
         Nrad: int,
@@ -317,7 +314,6 @@ class SlotM18_2(Slot):
             surf.translate(delta)
         return surf_list
 
-    # Inlined from Methods.Slot.SlotM18_2.check
     def check(self, *, lam: Lamination):
         """Check that the SlotM18_2 object is correct
 
@@ -334,7 +330,6 @@ class SlotM18_2(Slot):
         """
         pass
 
-    # Inlined from Methods.Slot.SlotM18_2.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
@@ -354,7 +349,6 @@ class SlotM18_2(Slot):
 
         return 2 * np.pi / self.Zs
 
-    # Inlined from Methods.Slot.SlotM18_2.comp_height
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
@@ -377,7 +371,6 @@ class SlotM18_2(Slot):
 
         return 0
 
-    # Inlined from Methods.Slot.SlotM18_2.comp_height_active
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the active area
 
@@ -398,7 +391,6 @@ class SlotM18_2(Slot):
 
         return self.H0_bore + self.H0_gap
 
-    # Inlined from Methods.Slot.SlotM18_2.comp_surface
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -421,7 +413,6 @@ class SlotM18_2(Slot):
 
         return 0
 
-    # Inlined from Methods.Slot.SlotM18_2.comp_surface_active
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner active surface (by analytical computation)
 
@@ -453,7 +444,6 @@ class SlotM18_2(Slot):
 
         return abs(S1 - S2)
 
-    # Inlined from Methods.Slot.SlotM18_2.get_surface_active
     def get_surface_active(
         self,
         alpha: float = 0,
@@ -543,7 +533,6 @@ class SlotM18_2(Slot):
 
         return surface
 
-    # Inlined from Methods.Slot.SlotM18_2.is_airgap_active
     def is_airgap_active(self, *, lam: Lamination) -> bool:
         """Return True if a part or the full active surface is in the airgap
 
@@ -562,7 +551,6 @@ class SlotM18_2(Slot):
 
         return True
 
-    # Inlined from Methods.Slot.SlotM18_2.is_full_pitch_active
     def is_full_pitch_active(self) -> bool:
         """Returns True if the active surface angular width
         matches the slot pitch (like SlotM17 or SlotM18)
@@ -581,7 +569,6 @@ class SlotM18_2(Slot):
 
         return True
 
-    # Inlined from Methods.Slot.SlotM18_2.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

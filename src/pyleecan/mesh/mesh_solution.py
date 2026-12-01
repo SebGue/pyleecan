@@ -73,7 +73,6 @@ class MeshSolution(PyleecanModel):
         """Mesh of the solutions, which must be set"""
         return needed(self.mesh, "mesh")
 
-    # Inlined from Methods.Mesh.MeshSolution.__getitem__
     def __getitem__(self, label: str) -> Solution:
         """Mimic dict behaviour
 
@@ -100,12 +99,10 @@ class MeshSolution(PyleecanModel):
                     f'Wrong solution label "{label}", the MeshSolution is empty.'
                 )
 
-    # Inlined from Methods.Mesh.MeshSolution.__iter__
     def __iter__(self) -> Iterator[str]:  # ty: ignore[invalid-method-override]
         """Mimic dict behaviour"""
         return iter(self.solution_dict)
 
-    # Inlined from Methods.Mesh.MeshSolution.__setitem__
     def __setitem__(self, label: str, solution: Solution) -> None:
         """Mimic dict behaviour self[__key] = __value"""
         if label in self.solution_dict:
@@ -113,7 +110,6 @@ class MeshSolution(PyleecanModel):
         else:
             self.add_solution(solution, label)
 
-    # Inlined from Methods.Mesh.MeshSolution.add_solution
     def add_solution(self, solution: Solution, label: Optional[str] = "") -> None:
         """Add a solution to its solution_dict
 
@@ -139,7 +135,6 @@ class MeshSolution(PyleecanModel):
 
         self.solution_dict[label] = solution
 
-    # Inlined from Methods.Mesh.MeshSolution.export_to_mat
     def export_to_mat(self, save_path: str) -> None:
         """Save mesh and all solutions to a .mat file
 
@@ -217,7 +212,6 @@ class MeshSolution(PyleecanModel):
 
         return mesh_dict
 
-    # Inlined from Methods.Mesh.MeshSolution.get_deflection
     def get_deflection(
         self, *args, label: str | None, indices: list | None, field_name: str | None
     ):
@@ -290,7 +284,6 @@ class MeshSolution(PyleecanModel):
 
         return vect_field, field_normal_amp, field_name, mesh_pv
 
-    # Inlined from Methods.Mesh.MeshSolution.get_field
     def get_field(
         self,
         *args_list,
@@ -660,7 +653,6 @@ class MeshSolution(PyleecanModel):
 
             return result
 
-    # Inlined from Methods.Mesh.MeshSolution.get_glyph
     def get_glyph(
         self, *args, label: str | None, indices: list | None, field_name: str | None
     ):
@@ -719,7 +711,6 @@ class MeshSolution(PyleecanModel):
 
         return vect_field, field_name, mesh_pv, is_2D
 
-    # Inlined from Methods.Mesh.MeshSolution.get_group
     def get_group(self, group_names) -> MeshSolution:
         """Return all attributes of a MeshSolution object with only the elements, nodes
         and corresponding solutions of the group.
@@ -840,7 +831,6 @@ class MeshSolution(PyleecanModel):
 
         return meshsol_grp
 
-    # Inlined from Methods.Mesh.MeshSolution.get_mesh_field_pv
     def get_mesh_field_pv(
         self,
         *args,
@@ -919,7 +909,6 @@ class MeshSolution(PyleecanModel):
 
         return mesh_pv, field, field_name
 
-    # Inlined from Methods.Mesh.MeshSolution.get_solution
     def get_solution(self, label: Optional[str] = None) -> Solution:
         """Return the solution corresponding to label or the first solution by default.
 
@@ -949,7 +938,6 @@ class MeshSolution(PyleecanModel):
                 f'Wrong solution label "{label}", please use one of the following values: {list(self.keys())}.'
             )
 
-    # Inlined from Methods.Mesh.MeshSolution.items
     def items(self) -> ItemsView:
         """Return the keys and values of the solution_dict
 
@@ -960,7 +948,6 @@ class MeshSolution(PyleecanModel):
         """
         return self.solution_dict.items()
 
-    # Inlined from Methods.Mesh.MeshSolution.keys
     def keys(self) -> KeysView:
         """Return the keys of the solution_dict
 
@@ -971,7 +958,6 @@ class MeshSolution(PyleecanModel):
         """
         return self.solution_dict.keys()
 
-    # Inlined from Methods.Mesh.MeshSolution.perm_coord
     def perm_coord(
         self,
         perm_coord_list: list = [0, 1, 2],
@@ -1002,7 +988,6 @@ class MeshSolution(PyleecanModel):
         # swap mesh VTK
         self.mesh = self.needed_mesh().perm_coord(perm_coord_list=perm_coord_list)
 
-    # Inlined from Methods.Mesh.MeshSolution.plot_contour
     def plot_contour(
         self,
         *args,
@@ -1189,7 +1174,6 @@ class MeshSolution(PyleecanModel):
             elif save_path is not None:
                 pv_plotter.show(interactive=False, screenshot=save_path)
 
-    # Inlined from Methods.Mesh.MeshSolution.plot_deflection
     def plot_deflection(
         self,
         *args,
@@ -1373,7 +1357,6 @@ class MeshSolution(PyleecanModel):
         else:
             return pv_plotter
 
-    # Inlined from Methods.Mesh.MeshSolution.plot_glyph
     def plot_glyph(
         self,
         *args,
@@ -1533,7 +1516,6 @@ class MeshSolution(PyleecanModel):
         else:
             return pv_plotter
 
-    # Inlined from Methods.Mesh.MeshSolution.plot_mesh
     def plot_mesh(
         self,
         pv_plotter=None,
@@ -1629,7 +1611,6 @@ class MeshSolution(PyleecanModel):
 
         return pv_plotter
 
-    # Inlined from Methods.Mesh.MeshSolution.pop_solution
     def pop_solution(self, label: str) -> Solution:
         """Pop a solution from its solution_dict
 
@@ -1648,7 +1629,6 @@ class MeshSolution(PyleecanModel):
 
         return self.solution_dict.pop(label)
 
-    # Inlined from Methods.Mesh.MeshSolution.replace_solution
     def replace_solution(self, solution: Solution, label: Optional[str] = "") -> None:
         """Replace the solution in the solution_didct
 
@@ -1664,7 +1644,6 @@ class MeshSolution(PyleecanModel):
 
         self.solution_dict[label] = solution
 
-    # Inlined from Methods.Mesh.MeshSolution.values
     def values(self) -> ValuesView:
         """Return the solutions of the solution_dict
 
@@ -1675,7 +1654,6 @@ class MeshSolution(PyleecanModel):
         """
         return self.solution_dict.values()
 
-    # Inlined from Methods.Mesh.MeshSolution.get_area
     def get_area(
         self, group_names: list[str] | str | None = None, indices: list | None = None
     ) -> float:
@@ -1704,7 +1682,6 @@ class MeshSolution(PyleecanModel):
 
         return msh.get_element_area(indices=indices).sum()
 
-    # Inlined from Methods.Mesh.MeshSolution.get_indices_limited
     def get_indices_limited(
         self,
         label: str | None = None,

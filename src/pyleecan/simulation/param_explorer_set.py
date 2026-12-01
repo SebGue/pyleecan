@@ -20,7 +20,6 @@ class ParamExplorerSet(ParamExplorer):
     value: list[Any] = Field(default_factory=list)
     """List containing the different parameter values to explore"""
 
-    # Inlined from Methods.Simulation.ParamExplorerSet.get_max
     def get_max(self) -> float | None:
         """Return the maximum value of the ParamExplorer
 
@@ -40,7 +39,6 @@ class ParamExplorerSet(ParamExplorer):
         else:
             return None
 
-    # Inlined from Methods.Simulation.ParamExplorerSet.get_min
     def get_min(self) -> float | None:
         """Return the minimum value of the ParamExplorer
 
@@ -60,7 +58,6 @@ class ParamExplorerSet(ParamExplorer):
         else:
             return None
 
-    # Inlined from Methods.Simulation.ParamExplorerSet.get_N
     def get_N(self) -> int:
         """Return the number of value of the ParamExplorer
 
@@ -77,7 +74,6 @@ class ParamExplorerSet(ParamExplorer):
 
         return len(self.value)
 
-    # Inlined from Methods.Simulation.ParamExplorerSet.get_value
     def get_value(self):
         """Return parameters values"""
         return self.value

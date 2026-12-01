@@ -30,7 +30,6 @@ class SolutionVector(Solution):
     field: VectorField | None = None
     """Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values [\'x\',\'y\'] for example."""
 
-    # Inlined from Methods.Mesh.SolutionVector.get_axes_list
     def get_axes_list(self, *args) -> tuple[list, list]:
         """Get the axis of variables stored in Solution.
 
@@ -72,7 +71,6 @@ class SolutionVector(Solution):
 
         return ax_name, ax_size
 
-    # Inlined from Methods.Mesh.SolutionVector.get_field
     def get_field(
         self, *args, is_squeeze: bool = False, node=None, is_rthetaz: bool = False
     ) -> np.ndarray:
@@ -140,7 +138,6 @@ class SolutionVector(Solution):
 
         return field
 
-    # Inlined from Methods.Mesh.SolutionVector.get_solution
     def get_solution(self, indice=None) -> SolutionVector:
         """Return a copy of the solution with the option to only include specified indices.
 
@@ -206,7 +203,6 @@ class SolutionVector(Solution):
 
         return solution
 
-    # Inlined from Methods.Mesh.SolutionVector.build_solution_vector
     @staticmethod
     def build_solution_vector(
         field: np.ndarray,

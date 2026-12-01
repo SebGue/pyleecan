@@ -104,7 +104,6 @@ class RequestedAxis(PyleecanModel):
     is_components: bool = False
     """To indicate if the values are strings"""
 
-    # Inlined from Methods.SciDataTool.RequestedAxis.get_axis
     def get_axis(
         self,
         axis,

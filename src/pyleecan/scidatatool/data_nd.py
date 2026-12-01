@@ -131,7 +131,6 @@ class DataND(Data):
         """Values of the field, which must be set"""
         return needed(self.values, "values")
 
-    # Inlined from Methods.SciDataTool.DataND._apply_operations
     def _apply_operations(
         self, values: np.ndarray, axes_list, is_magnitude, unit, corr_unit
     ) -> np.ndarray:
@@ -237,7 +236,6 @@ class DataND(Data):
 
         return values
 
-    # Inlined from Methods.SciDataTool.DataND._comp_axes
     def _comp_axes(self, axes_list: list):
         """Completes the RequestedAxis objects in axes_list.
         Parameters
@@ -314,7 +312,6 @@ class DataND(Data):
             )
         return axes_list, transforms
 
-    # Inlined from Methods.SciDataTool.DataND._convert
     def _convert(
         self, values: np.ndarray, unit: str, is_norm: bool, is_squeeze, axes_list
     ) -> np.ndarray:
@@ -400,7 +397,6 @@ class DataND(Data):
 
         return values
 
-    # Inlined from Methods.SciDataTool.DataND._extract_slices
     def _extract_slices(
         self, values: np.ndarray, axes_list: list
     ) -> tuple[np.ndarray, dict]:
@@ -437,7 +433,6 @@ class DataND(Data):
                 values = np.take(values, [0], axis=index)
         return values, axes_dict_other
 
-    # Inlined from Methods.SciDataTool.DataND._extract_slices_fft
     def _extract_slices_fft(self, values: np.ndarray, axes_list: list) -> np.ndarray:
         """Returns the values of the field (with symmetries and transformations).
         Parameters
@@ -469,7 +464,6 @@ class DataND(Data):
                 values = np.take(values, [0], axis=index)
         return values
 
-    # Inlined from Methods.SciDataTool.DataND._get_field
     def _get_field(self, axes_list: list) -> np.ndarray:
         """Returns the values of the field (with symmetries and sums).
         Parameters
@@ -531,7 +525,6 @@ class DataND(Data):
 
         return values
 
-    # Inlined from Methods.SciDataTool.DataND._get_freqs
     def _get_freqs(self):
         """Returns the frequency vector or array, if available.
         Parameters
@@ -589,7 +582,6 @@ class DataND(Data):
 
         return freqs
 
-    # Inlined from Methods.SciDataTool.DataND._interpolate
     def _interpolate(self, values: np.ndarray, axes_list: list) -> np.ndarray:
         """Returns the values of the field interpolated over the axes values.
         Parameters
@@ -627,7 +619,6 @@ class DataND(Data):
                 axis_requested.values = axis_requested.input_data
         return values
 
-    # Inlined from Methods.SciDataTool.DataND._rebuild_symmetries
     def _rebuild_symmetries(
         self,
         values: np.ndarray,
@@ -716,7 +707,6 @@ class DataND(Data):
                     values = rebuild_symmetries_fct(values, axis.index, axis_symmetries)
         return values
 
-    # Inlined from Methods.SciDataTool.DataND._set_values
     def _set_values(self, value) -> None:
         """setter of values"""
         if type(value) is list:
@@ -732,7 +722,6 @@ class DataND(Data):
         value = check_dimensions(value, self.axes)
         self.values = value
 
-    # Inlined from Methods.SciDataTool.DataND.change_referential
     def change_referential(
         self,
         rotation_speed: float,
@@ -986,7 +975,6 @@ class DataND(Data):
             ta_out,
         )
 
-    # Inlined from Methods.SciDataTool.DataND.compare_along
     def compare_along(
         self, *args, data_list: list = [], unit: str = "SI", is_norm: bool = False
     ):
@@ -1058,7 +1046,6 @@ class DataND(Data):
                 return_dict[data.symbol + "_" + str(i)] = data_values[i]
             return return_dict
 
-    # Inlined from Methods.SciDataTool.DataND.compare_magnitude_along
     def compare_magnitude_along(
         self, *args, unit: str = "SI", data_list: list = [], is_norm: bool = False
     ):
@@ -1130,7 +1117,6 @@ class DataND(Data):
                 return_dict[data.symbol + "_" + str(i)] = data_values[i]
             return return_dict
 
-    # Inlined from Methods.SciDataTool.DataND.compare_phase_along
     def compare_phase_along(
         self, *args, unit: str = "SI", data_list: list = [], is_norm: bool = False
     ):
@@ -1202,7 +1188,6 @@ class DataND(Data):
                 return_dict[data.symbol + "_" + str(i)] = data_values[i]
             return return_dict
 
-    # Inlined from Methods.SciDataTool.DataND.export_along
     def export_along(
         self,
         *args,
@@ -1450,7 +1435,6 @@ class DataND(Data):
             a = np.char.replace(a, char, "")
         return a
 
-    # Inlined from Methods.SciDataTool.DataND.filter_spectral_leakage
     def filter_spectral_leakage(
         self,
         freqs_th: np.ndarray,
@@ -1636,7 +1620,6 @@ class DataND(Data):
         else:
             return data_filt
 
-    # Inlined from Methods.SciDataTool.DataND.get_along
     def get_along(
         self,
         *args,
@@ -1740,7 +1723,6 @@ class DataND(Data):
         return_dict["axes_dict_other"] = axes_dict_other
         return return_dict
 
-    # Inlined from Methods.SciDataTool.DataND.get_axes
     def get_axes(self, *args):
         """Returns the list of axes.
         Parameters
@@ -1767,7 +1749,6 @@ class DataND(Data):
 
         return axes_list
 
-    # Inlined from Methods.SciDataTool.DataND.get_data_along
     def get_data_along(
         self,
         *args,
@@ -1890,7 +1871,6 @@ class DataND(Data):
             is_real=self.is_real,
         )
 
-    # Inlined from Methods.SciDataTool.DataND.get_harmonics
     def get_harmonics(
         self,
         N_harm: int,
@@ -1969,7 +1949,6 @@ class DataND(Data):
 
         return return_dict
 
-    # Inlined from Methods.SciDataTool.DataND.get_magnitude_along
     def get_magnitude_along(
         self,
         *args,
@@ -2250,7 +2229,6 @@ class DataND(Data):
             return_dict[self.symbol] = values
             return return_dict
 
-    # Inlined from Methods.SciDataTool.DataND.get_phase_along
     def get_phase_along(
         self,
         *args,
@@ -2297,7 +2275,6 @@ class DataND(Data):
         return_dict[self.symbol] = values
         return return_dict
 
-    # Inlined from Methods.SciDataTool.DataND.has_period
     def has_period(self):
         """Indicates if a field has symmetries.
         Parameters
@@ -2316,7 +2293,6 @@ class DataND(Data):
 
         return answer
 
-    # Inlined from Methods.SciDataTool.DataND.orthogonal_mp
     def orthogonal_mp(
         self,
         Time: Data1D,
@@ -2390,7 +2366,6 @@ class DataND(Data):
 
         return recovered_dataND
 
-    # Inlined from Methods.SciDataTool.DataND.plot_2D_Data
     def plot_2D_Data(
         self,
         *arg_list,
@@ -3238,7 +3213,6 @@ class DataND(Data):
                 annotations=annot,
             )
 
-    # Inlined from Methods.SciDataTool.DataND.plot_2D_Data_Animated
     def plot_2D_Data_Animated(
         self,
         animated_axis: str,
@@ -3347,7 +3321,6 @@ class DataND(Data):
 
         save_gif(save_path, images, fps)
 
-    # Inlined from Methods.SciDataTool.DataND.plot_3D_Data
     def plot_3D_Data(
         self,
         *arg_list,
@@ -4081,7 +4054,6 @@ class DataND(Data):
                     is_shading_flat=is_shading_flat,
                 )
 
-    # Inlined from Methods.SciDataTool.DataND.plot_3D_Data_Animated
     def plot_3D_Data_Animated(
         self,
         animated_axis: str,

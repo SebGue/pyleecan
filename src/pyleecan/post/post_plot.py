@@ -54,7 +54,6 @@ class PostPlot(PostMethod):
     quantity: str | None = None
     """Full path to the quantity to which apply the plot_method except Output (e.g. mag.B, elec.get_Is, mag.get_meshsolution)"""
 
-    # Inlined from Methods.Post.PostPlot.run
     def run(self, output: Output) -> None:
         """Execute the plot contained in the PostPlot object and save it to save_path
 

@@ -122,7 +122,6 @@ class Simulation(PyleecanModel):
 
         def run_single(self, *args: Any, **kwargs: Any) -> None: ...
 
-    # Inlined from Methods.Simulation.Simulation.get_OP_array
     def get_OP_array(self, *arg_list) -> np.ndarray:
         """Return the OP matrix of the simulation
         Single speed simulation return a single line matrix
@@ -146,7 +145,6 @@ class Simulation(PyleecanModel):
         else:
             return var_load.get_OP_array(arg_list)
 
-    # Inlined from Methods.Simulation.Simulation.get_var_load
     def get_var_load(self):
         """Return the VarLoad object from var_simu or var_simu.var_simu
 
@@ -164,7 +162,6 @@ class Simulation(PyleecanModel):
             return self.var_simu.var_simu
         return None
 
-    # Inlined from Methods.Simulation.Simulation.init_logger
     def init_logger(self, output: Output) -> None:
         """Create all the logger for the simulation
 
@@ -218,7 +215,6 @@ class Simulation(PyleecanModel):
             get_logger(self).debug("###################################")
             get_logger(self).info(msg)
 
-    # Inlined from Methods.Simulation.Simulation.run
     def run(self, output: Output | XOutput | None = None) -> Output:
         """Run the simulation and optionnaly its multisimulation
 

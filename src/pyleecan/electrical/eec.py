@@ -107,7 +107,6 @@ class EEC(PyleecanModel):
 
         def clear_parameters(self, *args: Any, **kwargs: Any) -> None: ...
 
-    # Inlined from Methods.Simulation.EEC.comp_fluxlinkage
     def comp_fluxlinkage(
         self, machine: Machine, OP: _OP | None = None, Nt_tot=None
     ) -> tuple[np.ndarray, DataND]:
@@ -176,7 +175,6 @@ class EEC(PyleecanModel):
 
         return Phi_dqh_mean, Phi_wind
 
-    # Inlined from Methods.Simulation.EEC.comp_joule_losses
     def comp_joule_losses(self, out_dict: dict, machine: Machine) -> dict:
         """Compute the electrical Joule losses
 
@@ -199,7 +197,6 @@ class EEC(PyleecanModel):
             "EEC is an abstract class, please create one of its daughters."
         )
 
-    # Inlined from Methods.Simulation.EEC.comp_parameters
     def comp_parameters(self, *, machine: Machine):
         """Compute and set the parameter attributes of the EEC that are not set.
 
@@ -216,7 +213,6 @@ class EEC(PyleecanModel):
             "EEC is an abstract class, please create one of its daughters."
         )
 
-    # Inlined from Methods.Simulation.EEC.comp_R1
     def comp_R1(
         self,
         R1_ref: float | None = None,
@@ -255,7 +251,6 @@ class EEC(PyleecanModel):
         # Stator resistance
         self.R1 = R1_ref * self.Xkr_skinS
 
-    # Inlined from Methods.Simulation.EEC.comp_skin_effect
     def comp_skin_effect(self, *, machine: Machine) -> None:
         """Compute the skin effect factors (update value in object)
 
@@ -291,7 +286,6 @@ class EEC(PyleecanModel):
             lam=machine.stator,
         )
 
-    # Inlined from Methods.Simulation.EEC.solve
     def solve(self) -> dict:
         """Compute the parameters dict for the equivalent electrical circuit
 
@@ -310,7 +304,6 @@ class EEC(PyleecanModel):
             "EEC is an abstract class, please create one of its daughters."
         )
 
-    # Inlined from Methods.Simulation.EEC.solve_PWM
     def solve_PWM(
         self,
         output: Output,
@@ -339,7 +332,6 @@ class EEC(PyleecanModel):
             "EEC is an abstract class, please create one of its daughters."
         )
 
-    # Inlined from Methods.Simulation.EEC.update_from_ref
     def update_from_ref(self, LUT_ref: Any, *, machine: Machine) -> None:
         """Compute and set the parameter attributes of the EEC from a reference LUT
 

@@ -40,7 +40,6 @@ class HoleUD(HoleMag):
     name: str = ""
     """Name of the hole (for save)"""
 
-    # Inlined from Methods.Slot.HoleUD.build_geometry
     def build_geometry(
         self,
         alpha: float = 0,
@@ -113,7 +112,6 @@ class HoleUD(HoleMag):
 
         return surf_list
 
-    # Inlined from Methods.Slot.HoleUD.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the HoleUD is correctly defined
 
@@ -135,7 +133,6 @@ class HoleUD(HoleMag):
                     + key
                 )
 
-    # Inlined from Methods.Slot.HoleUD.comp_surface_magnet_id
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
         """Compute the surface of the hole magnet of the corresponding index
 
@@ -174,7 +171,6 @@ class HoleUD(HoleMag):
             f"HoleUD has no magnet of index {index} (no {label!r} in magnet_dict)"
         )
 
-    # Inlined from Methods.Slot.HoleUD.has_magnet
     def has_magnet(self) -> bool:
         """Return if the Hole has magnets
 
@@ -198,7 +194,6 @@ class HoleUD(HoleMag):
                 has_mag = True
         return has_mag
 
-    # Inlined from Methods.Slot.HoleUD.remove_magnet
     def remove_magnet(self) -> None:
         """Remove the magnet (set to None) of the Hole
 

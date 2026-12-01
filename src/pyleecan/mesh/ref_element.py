@@ -32,7 +32,6 @@ class RefElement(PyleecanModel):
 
         def get_element_area(self, *args: Any, **kwargs: Any) -> Any: ...
 
-    # Inlined from Methods.Mesh.RefElement.get_element_area
     def get_element_area(self, element_coordinate: np.ndarray) -> np.ndarray:
         """Return the area of the elements.
 
@@ -52,7 +51,6 @@ class RefElement(PyleecanModel):
             f"{type(self).__name__}.get_element_area is not implemented."
         )
 
-    # Inlined from Methods.Mesh.RefElement.interpolation
     def interpolation(
         self, point: np.ndarray, node_coord: np.ndarray, field: np.ndarray
     ) -> np.ndarray:

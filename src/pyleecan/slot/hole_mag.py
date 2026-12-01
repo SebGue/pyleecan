@@ -23,7 +23,6 @@ class HoleMag(Hole):
 
         def remove_magnet(self, *args: Any, **kwargs: Any) -> None: ...
 
-    # Inlined from Methods.Slot.HoleMag.comp_mass_magnet_id
     def comp_mass_magnet_id(self, index: int, *, lam: Lamination) -> float:
         """Compute the mass of the hole magnet of the corresponding index
 
@@ -52,7 +51,6 @@ class HoleMag(Hole):
                 Lmag = mag_list[index].Lmag
             return self.comp_surface_magnet_id(index, lam=lam) * Lmag
 
-    # Inlined from Methods.Slot.HoleMag.comp_mass_magnets
     def comp_mass_magnets(self, *, lam: Lamination) -> float:
         """Compute the mass of the hole magnets (some of them may be missing)
 
@@ -89,7 +87,6 @@ class HoleMag(Hole):
 
         return M
 
-    # Inlined from Methods.Slot.HoleMag.comp_surface_magnets
     def comp_surface_magnets(self, *, lam: Lamination) -> float:
         """Compute the surface of all the magnet(s)
 
@@ -112,7 +109,6 @@ class HoleMag(Hole):
             Smag += self.comp_surface_magnet_id(ii, lam=lam)
         return Smag
 
-    # Inlined from Methods.Slot.HoleMag.comp_volume_magnets
     def comp_volume_magnets(self, *, lam: Lamination) -> float:
         """Compute the volume of the hole magnets (some of them may be missing)
 
@@ -163,7 +159,6 @@ class HoleMag(Hole):
         hole.remove_magnet()
         return hole, lam
 
-    # Inlined from Methods.Slot.HoleMag.get_magnet_list
     def get_magnet_list(self) -> list:
         """Return the list of magnet (including None)
 
@@ -189,7 +184,6 @@ class HoleMag(Hole):
                 mag_id += 1
         return magnet_list
 
-    # Inlined from Methods.Slot.HoleMag.has_magnet
     def has_magnet(self) -> bool:
         """Return if the Hole has magnet
 

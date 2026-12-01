@@ -60,7 +60,6 @@ class Force(PyleecanModel):
 
         def comp_force(self, *args: Any, **kwargs: Any) -> dict: ...
 
-    # Inlined from Methods.Simulation.Force.comp_AGSF_transfer
     def comp_AGSF_transfer(self, output: Output, rnoise=None) -> None:
         """Method to compute Air-Gap Surface Force transfer from middle air-gap
         radius to stator bore radius.
@@ -164,7 +163,6 @@ class Force(PyleecanModel):
         output.force.AGSF = AGSF_TR
         output.force.Rag = Rsbo
 
-    # Inlined from Methods.Simulation.Force.comp_axes
     def comp_axes(self, output: Output) -> dict[str, Data]:
         """Compute the axes required in any Force module
 
@@ -245,7 +243,6 @@ class Force(PyleecanModel):
 
         return axes_dict
 
-    # Inlined from Methods.Simulation.Force.run
     def run(self, *, output: Output) -> None:
         """Run the Force module
 

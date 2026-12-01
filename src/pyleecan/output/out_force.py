@@ -47,7 +47,6 @@ class OutForce(PyleecanModel):
     meshsolution: MeshSolution | None = None
     """Force computed on a mesh"""
 
-    # Inlined from Methods.Output.OutForce.store
     def store(self, out_dict: dict, axes_dict: dict[str, Data]) -> None:
         """Store the standard outputs of Force that are temporarily in out_dict as arrays into OutForce as Data object
 

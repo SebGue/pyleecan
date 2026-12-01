@@ -39,7 +39,6 @@ class LUTdq(LUT):
     )
     """RMS stator winding flux linkage spectrum in dqh frame including harmonics (only magnets)"""
 
-    # Inlined from Methods.Output.LUTdq.get_index_open_circuit
     def get_index_open_circuit(self) -> int | None:
         """Get index of open circuit point in output list
 
@@ -64,7 +63,6 @@ class LUTdq(LUT):
 
         return index
 
-    # Inlined from Methods.Output.LUTdq.get_L_dqh
     def get_L_dqh(
         self,
         Id: float,
@@ -101,7 +99,6 @@ class LUTdq(LUT):
         else:
             return Lmdqh + L_endwinding
 
-    # Inlined from Methods.Output.LUTdq.get_Lm_dqh
     def get_Lm_dqh(
         self,
         Id: float | np.ndarray,
@@ -151,7 +148,6 @@ class LUTdq(LUT):
 
         return Lmdqh
 
-    # Inlined from Methods.Output.LUTdq.get_Phi_dqh_mag
     def get_Phi_dqh_mag(self) -> DataND | None:
         """Get magnet flux linkage over time in DQH frame
 
@@ -194,7 +190,6 @@ class LUTdq(LUT):
 
         return self.Phi_dqh_mag
 
-    # Inlined from Methods.Output.LUTdq.get_Phi_dqh_mag_mean
     def get_Phi_dqh_mag_mean(self) -> np.ndarray | None:
         """Get the mean magnets flux linkage in DQH frame
 
@@ -236,7 +231,6 @@ class LUTdq(LUT):
 
         return Phi_dqh_mag_mean
 
-    # Inlined from Methods.Output.LUTdq.get_Phi_dqh_mean
     def get_Phi_dqh_mean(self) -> np.ndarray:
         """Get the mean value of stator flux along dqh axes
 
@@ -300,7 +294,6 @@ class LUTdq(LUT):
 
         return self.Phi_dqh_mean
 
-    # Inlined from Methods.Output.LUTdq.interp_Phi_dqh
     def interp_Phi_dqh(
         self, Id: float | np.ndarray, Iq: float | np.ndarray
     ) -> float | np.ndarray:
@@ -403,7 +396,6 @@ class LUTdq(LUT):
 
         return Phi_dqh
 
-    # Inlined from Methods.Output.LUTdq.interp_Ploss_dqh
     def interp_Ploss_dqh(
         self,
         Id: float | np.ndarray,
@@ -545,7 +537,6 @@ class LUTdq(LUT):
 
         return Ploss_dqh
 
-    # Inlined from Methods.Output.LUTdq.interp_Tem_rip_dqh
     def interp_Tem_rip_dqh(
         self, Id: float | np.ndarray, Iq: float | np.ndarray
     ) -> float | np.ndarray | None:

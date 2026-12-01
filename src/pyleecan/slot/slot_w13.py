@@ -90,7 +90,6 @@ class SlotW13(Slot):
     H1_is_rad: bool = False
     """H1 unit, False for m, True for rad"""
 
-    # Inlined from Methods.Slot.SlotW13._comp_line_dict
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
         If a line has begin==end, it is replaced by "None" (dict has always the same number of keys)
@@ -171,7 +170,6 @@ class SlotW13(Slot):
         line_dict["7-4"] = Segment(begin=Z7, end=Z4)
         return line_dict
 
-    # Inlined from Methods.Slot.SlotW13._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -223,7 +221,6 @@ class SlotW13(Slot):
         point_dict["Z10"] = Z1.conjugate()
         return point_dict
 
-    # Inlined from Methods.Slot.SlotW13.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -258,7 +255,6 @@ class SlotW13(Slot):
         ]
         return [line for line in curve_list if line is not None]
 
-    # Inlined from Methods.Slot.SlotW13.build_geometry_active
     def build_geometry_active(
         self,
         Nrad: int,
@@ -370,7 +366,6 @@ class SlotW13(Slot):
 
         return surf_list
 
-    # Inlined from Methods.Slot.SlotW13.check
     def check(self, *, lam: Lamination) -> None:
         """Check that the SlotW13 object is correct
 
@@ -403,7 +398,6 @@ class SlotW13(Slot):
         if self.H1_is_rad and self.H1 >= np.pi / 2:
             raise S13_H1rCheckError("With H1 in radian, you must have H1 < pi/2")
 
-    # Inlined from Methods.Slot.SlotW13.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
@@ -425,7 +419,6 @@ class SlotW13(Slot):
 
         return float(2 * np.arcsin(self.W0 / (2 * Rbo)))
 
-    # Inlined from Methods.Slot.SlotW13.comp_height
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
@@ -458,7 +451,6 @@ class SlotW13(Slot):
         else:
             return self.H0 + H1 + self.H2 + Harc
 
-    # Inlined from Methods.Slot.SlotW13.comp_height_active
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the winding area
 
@@ -480,7 +472,6 @@ class SlotW13(Slot):
 
         return self.H2
 
-    # Inlined from Methods.Slot.SlotW13.comp_surface
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -502,7 +493,6 @@ class SlotW13(Slot):
         """
         return self.comp_surface_active(lam=lam) + self.comp_surface_opening(lam=lam)
 
-    # Inlined from Methods.Slot.SlotW13.comp_surface_active
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot inner surface for winding (by analytical computation)
 
@@ -524,7 +514,6 @@ class SlotW13(Slot):
 
         return 0.5 * (self.W2 + self.W3) * self.H2
 
-    # Inlined from Methods.Slot.SlotW13.comp_surface_opening
     def comp_surface_opening(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot opening surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -561,7 +550,6 @@ class SlotW13(Slot):
         else:
             return S1 + S2 + Sarc
 
-    # Inlined from Methods.Slot.SlotW13.get_H1
     def get_H1(self, *, lam: Lamination) -> float:
         """Return H1 in [m]
 
@@ -584,7 +572,6 @@ class SlotW13(Slot):
         else:  # H1 in m
             return self.H1
 
-    # Inlined from Methods.Slot.SlotW13.get_surface_active
     def get_surface_active(
         self,
         alpha: float = 0,
@@ -648,7 +635,6 @@ class SlotW13(Slot):
 
         return surface
 
-    # Inlined from Methods.Slot.SlotW13.get_surface_opening
     def get_surface_opening(
         self,
         alpha: float = 0,
@@ -720,7 +706,6 @@ class SlotW13(Slot):
 
         return [surface]
 
-    # Inlined from Methods.Slot.SlotW13.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

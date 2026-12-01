@@ -217,7 +217,6 @@ class Convert(PyleecanModel):
         """Machine to convert, which must be set"""
         return needed(self.machine, "machine")
 
-    # Inlined from Methods.Converter.Convert.convert_to_other
     def convert_to_other(self, machine: Machine) -> dict:
         """conversion obj machine in dict
 
@@ -263,7 +262,6 @@ class Convert(PyleecanModel):
 
         return self.other_dict
 
-    # Inlined from Methods.Converter.Convert.convert_to_P
     def convert_to_P(self, file_path: str) -> Machine:
         """Convert a "other" file to a Pyleecan machine
 
@@ -321,7 +319,6 @@ class Convert(PyleecanModel):
 
         return self.needed_machine()
 
-    # Inlined from Methods.Converter.Convert.machine_type.select_IPMSM_rules
     def select_IPMSM_rules(self) -> None:
         """select step to have rules for motor IPMSM
 
@@ -340,7 +337,6 @@ class Convert(PyleecanModel):
         self.select_lamination_rules(is_stator)
         self.select_skew_rules(is_stator)
 
-    # Inlined from Methods.Converter.Convert.machine_type.select_SCIM_rules
     def select_SCIM_rules(self) -> None:
         """select step to have rules for motor SCIM
 
@@ -360,7 +356,6 @@ class Convert(PyleecanModel):
         self.select_lamination_rules(is_stator)
         self.select_skew_rules(is_stator)
 
-    # Inlined from Methods.Converter.Convert.machine_type.select_SIPMSM_rules
     def select_SIPMSM_rules(self) -> None:
         """select step to have rules for motor SIPMSM
 
@@ -379,7 +374,6 @@ class Convert(PyleecanModel):
         self.select_lamination_rules(is_stator)
         self.select_skew_rules(is_stator)
 
-    # Inlined from Methods.Converter.Convert.machine_type.select_WRSM_rules
     def select_WRSM_rules(self) -> None:
         """select step to have rules for motor WRSM
 
@@ -400,7 +394,6 @@ class Convert(PyleecanModel):
         self.select_conductor_rules(is_stator)
         self.select_skew_rules(is_stator)
 
-    # Inlined from Methods.Converter.Convert.select_LamSlotWind_rules
     def select_LamSlotWind_rules(self, is_stator: bool) -> None:
         """select all steps related to lamination
 
@@ -418,7 +411,6 @@ class Convert(PyleecanModel):
         self.select_winding_rules(is_stator)
         self.select_conductor_rules(is_stator)
 
-    # Inlined from Methods.Converter.Convert.select_machine_rules
     def select_machine_rules(self) -> None:
         """select the correct machine to add rules
         Parameters
@@ -458,7 +450,6 @@ class Convert(PyleecanModel):
         self.select_material_rules("machine.shaft.mat_type")
         self.select_material_rules("machine.frame.mat_type")
 
-    # Inlined from Methods.Converter.Convert.Step.select_bar_rules
     def select_bar_rules(self, is_stator: bool) -> None:
         """selects step to add bar rules
 
@@ -479,7 +470,6 @@ class Convert(PyleecanModel):
 
         self.select_material_rules("machine.rotor.ring_mat")
 
-    # Inlined from Methods.Converter.Convert.Step.select_conductor_rules
     def select_conductor_rules(self, is_stator: bool) -> None:
         """selects step to add rules for conductor
 
@@ -523,7 +513,6 @@ class Convert(PyleecanModel):
             # self.select_material_rules("machine.rotor.winding.conductor.ins_mat")
             get_logger(self).info("Insulator material, Not Implemented")
 
-    # Inlined from Methods.Converter.Convert.Step.select_duct_rules
     def select_duct_rules(self, is_stator: bool) -> None:
         """selects step to add rules for duct
 
@@ -570,7 +559,6 @@ class Convert(PyleecanModel):
 
             duct_id += 1
 
-    # Inlined from Methods.Converter.Convert.Step.select_hole_rules
     def select_hole_rules(self, is_stator: bool) -> None:
         """selects step to add rules for hole and adds hole into obj machine
 
@@ -653,7 +641,6 @@ class Convert(PyleecanModel):
 
             hole_id += 1
 
-    # Inlined from Methods.Converter.Convert.Step.select_lamination_rules
     def select_lamination_rules(self, is_stator: bool) -> None:
         """selects step to add rules for lamination
 
@@ -675,7 +662,6 @@ class Convert(PyleecanModel):
         else:
             self.select_material_rules("machine.rotor.mat_type")
 
-    # Inlined from Methods.Converter.Convert.Step.select_magnet_rules
     def select_magnet_rules(self, is_stator: bool) -> None:
         """select step to add rules for magnet and convert the magnet
 
@@ -724,7 +710,6 @@ class Convert(PyleecanModel):
 
         self.select_material_rules("machine.rotor.magnet.mat_type")
 
-    # Inlined from Methods.Converter.Convert.Step.select_material_rules
     def select_material_rules(self, path_P) -> None:
         """selects rules for material
 
@@ -746,7 +731,6 @@ class Convert(PyleecanModel):
             self.add_rule_material(path_P, type_material)
             self.add_rule_material_magnetics(path_P, type_material)
 
-    # Inlined from Methods.Converter.Convert.Step.select_notch_rules
     def select_notch_rules(self, is_stator: bool) -> None:
         """selects step to add rules for notch
 
@@ -782,7 +766,6 @@ class Convert(PyleecanModel):
             else:
                 get_logger(self).error("Only rules for slotM19 are defined")
 
-    # Inlined from Methods.Converter.Convert.Step.select_pole_rules
     def select_pole_rules(self, is_stator: bool) -> None:
         """selects step to add rules for pole
 
@@ -817,7 +800,6 @@ class Convert(PyleecanModel):
 
         self.select_material_rules("machine.rotor.slot.wedge_mat")
 
-    # Inlined from Methods.Converter.Convert.Step.select_skew_rules
     def select_skew_rules(self, is_stator: bool) -> None:
         """selects step to add rules for skew
 
@@ -838,7 +820,6 @@ class Convert(PyleecanModel):
         if isinstance(self.needed_machine().rotor.skew, Skew):
             self.add_rule_skew()
 
-    # Inlined from Methods.Converter.Convert.Step.select_slot_rotor_rules
     def select_slot_rotor_rules(self, is_stator: bool) -> None:
         """selects step to add rules for slot in rotor and converts slot
 
@@ -876,7 +857,6 @@ class Convert(PyleecanModel):
 
         self.select_material_rules("machine.rotor.slot.wedge_mat")
 
-    # Inlined from Methods.Converter.Convert.Step.select_slot_rules
     def select_slot_rules(self, is_stator: bool) -> None:
         """selects step to add rules for slot and converts slot
 
@@ -918,7 +898,6 @@ class Convert(PyleecanModel):
         if isinstance(self.needed_machine().stator.slot.wedge_mat, Material):
             self.select_material_rules("machine.stator.slot.wedge_mat")
 
-    # Inlined from Methods.Converter.Convert.Step.select_winding_rules
     def select_winding_rules(self, is_stator: bool) -> None:
         """select step to add rules for winding
 

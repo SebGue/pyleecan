@@ -65,17 +65,14 @@ class OutLoss(PyleecanModel):
     Tmech_av: float | None = Field(default=None, json_schema_extra={"unit": "Nm"})
     """Average mechanical torque"""
 
-    # Inlined from Methods.Output.OutLoss.__getitem__
     def __getitem__(self, idx):
         """Method to behave like a dict and iterate in the object"""
         return self.loss_dict.__getitem__(idx)
 
-    # Inlined from Methods.Output.OutLoss.__len__
     def __len__(self) -> int:
         """Method to behave like a dict and iterate in the object"""
         return len(self.loss_dict)
 
-    # Inlined from Methods.Output.OutLoss.get_loss_density_ag
     def get_loss_density_ag(self, *, output: Output) -> float:
         """Get loss density in the airgap
 
@@ -104,7 +101,6 @@ class OutLoss(PyleecanModel):
 
         return loss_density_ag
 
-    # Inlined from Methods.Output.OutLoss.get_loss_overall
     def get_loss_overall(self) -> float:
         """Get overall loss by summing all losses in OutLoss
 
@@ -128,7 +124,6 @@ class OutLoss(PyleecanModel):
 
         return overall_loss
 
-    # Inlined from Methods.Output.OutLoss.get_meshsolution
     def get_meshsolution(self, output: Output | None = None) -> MeshSolution:
         """Get loss density meshsolution
 
@@ -199,7 +194,6 @@ class OutLoss(PyleecanModel):
 
         return self.meshsolution
 
-    # Inlined from Methods.Output.OutLoss.get_power_dict
     def get_power_dict(self, *, output: Output) -> dict[str, float | None]:
         """Return a dictionnary with all the scalar losses
 
@@ -232,7 +226,6 @@ class OutLoss(PyleecanModel):
 
         return power_dict
 
-    # Inlined from Methods.Output.OutLoss.plot_losses
     def plot_losses(
         self,
         N0_array: np.ndarray | None = None,

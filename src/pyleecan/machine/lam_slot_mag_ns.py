@@ -56,7 +56,6 @@ class LamSlotMagNS(LamSlotM):
     slot_south: Slot = Field(default_factory=lambda: Slot())
     """South slot of the lamination"""
 
-    # Inlined from Methods.Machine.LamSlotMagNS.build_geometry
     def build_geometry(
         self,
         sym: int = 1,
@@ -241,7 +240,6 @@ class LamSlotMagNS(LamSlotM):
 
         return surf_list
 
-    # Inlined from Methods.Machine.LamSlotMagNS.check
     def check(self) -> None:
         """Check that the Lamination object is correct
 
@@ -267,7 +265,6 @@ class LamSlotMagNS(LamSlotM):
         if self.comp_height_yoke() < 0:
             raise LMC_SlotTooLong("The Slot is too long for the lamination (HYoke <0)")
 
-    # Inlined from Methods.Machine.LamSlotMagNS.comp_masses
     def comp_masses(self) -> dict:
         """Compute the Lamination masses (Mlam, Mmag)
 
@@ -306,7 +303,6 @@ class LamSlotMagNS(LamSlotM):
 
         return M_dict
 
-    # Inlined from Methods.Machine.LamSlotMagNS.comp_periodicity_geo
     def comp_periodicity_geo(self) -> tuple[int | None, bool]:
         """Compute the geometric periodicity factor of the lamination
 
@@ -325,7 +321,6 @@ class LamSlotMagNS(LamSlotM):
 
         return self.comp_periodicity_spatial()
 
-    # Inlined from Methods.Machine.LamSlotMagNS.comp_periodicity_spatial
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination
 
@@ -370,7 +365,6 @@ class LamSlotMagNS(LamSlotM):
 
         return per_a, is_antiper_a
 
-    # Inlined from Methods.Machine.LamSlotMagNS.comp_surfaces
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces (Slam, Svent, Sslot, Smag)
 
@@ -397,7 +391,6 @@ class LamSlotMagNS(LamSlotM):
 
         return S_dict
 
-    # Inlined from Methods.Machine.LamSlotMagNS.comp_volumes
     def comp_volumes(self) -> dict:
         """Compute the Lamination volumes (Vlam, Vvent, Vslot, Vmag)
 
@@ -428,7 +421,6 @@ class LamSlotMagNS(LamSlotM):
 
         return V_dict
 
-    # Inlined from Methods.Machine.LamSlotMagNS.get_all_mag_obj
     def get_all_mag_obj(self) -> list[Magnet]:
         """Return all the magnet object for all the layers
 
@@ -456,7 +448,6 @@ class LamSlotMagNS(LamSlotM):
                 "Error, Magnet matrix is not available yet for uneven North/South machines"
             )
 
-    # Inlined from Methods.Machine.LamSlotMagNS.get_magnet_by_label
     def get_magnet_by_label(
         self, label: str | None = None, label_dict: dict | None = None
     ) -> Magnet:
@@ -488,7 +479,6 @@ class LamSlotMagNS(LamSlotM):
         else:
             return needed(self.magnet_south, "magnet_south")
 
-    # Inlined from Methods.Machine.LamSlotMagNS.get_slot_desc_list
     def get_slot_desc_list(self, sym: int = 1, is_bore: bool = True) -> list:
         """Returns an ordered description of the slot
 
@@ -545,7 +535,6 @@ class LamSlotMagNS(LamSlotM):
                 slot_list.append(slot_dict)
         return slot_list
 
-    # Inlined from Methods.Machine.LamSlotMagNS.set_Lmag
     def set_Lmag(self, value: float) -> None:
         """Set the Length of the magnet
 

@@ -66,7 +66,6 @@ class MatMagnetics(PyleecanModel):
     is_BH_extrapolate: bool = False
     """True to use ModelBH to fit input data and extrapolate BH curve"""
 
-    # Inlined from Methods.Material.MatMagnetics.get_BH
     def get_BH(self) -> np.ndarray | None:
         """Return the B(H) curve of the material according to the Import object.
         If there is no B(H) curve linear data are computed from mur_lin.
@@ -108,7 +107,6 @@ class MatMagnetics(PyleecanModel):
 
         return BH
 
-    # Inlined from Methods.Material.MatMagnetics.get_Brm
     def get_Brm(self, T_op: float | None = None, T_ref: float = 20) -> float:
         """Get magnetic remanent flux density
 
@@ -142,7 +140,6 @@ class MatMagnetics(PyleecanModel):
 
         return Brm
 
-    # Inlined from Methods.Material.MatMagnetics.get_Hc
     def get_Hc(self, T_op: float | None = None, T_ref: float = 20) -> float:
         """Get magnetic excitation coercitivity
 
@@ -177,7 +174,6 @@ class MatMagnetics(PyleecanModel):
 
         return Hc
 
-    # Inlined from Methods.Material.MatMagnetics.plot_BH
     def plot_BH(
         self,
         fig: Figure | None = None,

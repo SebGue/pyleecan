@@ -59,7 +59,6 @@ class SlotM19(Slot):
     H0: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
     """Magnet Height"""
 
-    # Inlined from Methods.Slot.SlotM19._comp_point_coordinate
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.
 
@@ -101,7 +100,6 @@ class SlotM19(Slot):
 
         return point_dict
 
-    # Inlined from Methods.Slot.SlotM19.build_geometry
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in
@@ -136,7 +134,6 @@ class SlotM19(Slot):
 
         return curve_list
 
-    # Inlined from Methods.Slot.SlotM19.check
     def check(self, *, lam: Lamination):
         """
         Check that the SlotM19 object is correct
@@ -154,7 +151,6 @@ class SlotM19(Slot):
         """
         pass
 
-    # Inlined from Methods.Slot.SlotM19.comp_angle_opening
     def comp_angle_opening(self, *, lam: Lamination) -> float:
         """Compute the average opening angle of the Slot
 
@@ -176,7 +172,6 @@ class SlotM19(Slot):
 
         return float(2 * np.arcsin(self.W1 / (2 * Rbo)))
 
-    # Inlined from Methods.Slot.SlotM19.comp_height
     def comp_height(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the Slot.
         Caution, the bottom of the Slot is an Arc
@@ -212,7 +207,6 @@ class SlotM19(Slot):
         else:
             return self.H0
 
-    # Inlined from Methods.Slot.SlotM19.comp_height_active
     def comp_height_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the height of the active area
 
@@ -233,7 +227,6 @@ class SlotM19(Slot):
         """
         return self.comp_height(lam=lam)
 
-    # Inlined from Methods.Slot.SlotM19.comp_surface
     def comp_surface(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot total surface (by analytical computation).
         Caution, the bottom of the Slot is an Arc
@@ -270,7 +263,6 @@ class SlotM19(Slot):
         else:
             return S1 + Sarc
 
-    # Inlined from Methods.Slot.SlotM19.comp_surface_active
     def comp_surface_active(self, Ndisc: int = 200, *, lam: Lamination) -> float:
         """Compute the Slot active inner surface (by analytical computation)
 
@@ -291,7 +283,6 @@ class SlotM19(Slot):
         """
         return self.comp_surface(lam=lam)  # Magnet perfectly match the slot
 
-    # Inlined from Methods.Slot.SlotM19.get_surface_active
     def get_surface_active(
         self,
         alpha: float = 0,
@@ -360,7 +351,6 @@ class SlotM19(Slot):
 
         return surface
 
-    # Inlined from Methods.Slot.SlotM19.plot_schematics
     def plot_schematics(
         self,
         is_default: bool = False,

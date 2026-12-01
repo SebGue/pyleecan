@@ -89,7 +89,6 @@ class Surface(PyleecanModel):
             raise ValueError(f"{type(self).__name__} needs point_ref")
         return self.point_ref
 
-    # Inlined from Methods.Geometry.Surface.comp_mesh_dict
     def comp_mesh_dict(self, element_size: float, prefix: str = "") -> dict:
         """Returns the number of mesh elements on each line of the surface
         to match the element_size.
@@ -121,7 +120,6 @@ class Surface(PyleecanModel):
 
         return mesh_dict
 
-    # Inlined from Methods.Geometry.Surface.draw_FEMM
     def draw_FEMM(
         self,
         femm: femm_pyleecan,
@@ -239,7 +237,6 @@ class Surface(PyleecanModel):
                     is_draw=is_draw,
                 )
 
-    # Inlined from Methods.Geometry.Surface.intersect_line
     def intersect_line(self, Z1: complex, Z2: complex) -> list[complex]:
         """Return all the intersection of a line with the surfaces
 
@@ -265,7 +262,6 @@ class Surface(PyleecanModel):
 
         return Z_list
 
-    # Inlined from Methods.Geometry.Surface.is_inside
     def is_inside(self, Z: complex, if_online: bool = False):
         """Determine if a given point is inside the surface.
            If the point is on the line defining the surface, by default it will be considered as outside
@@ -337,7 +333,6 @@ class Surface(PyleecanModel):
 
         return is_top and is_left and is_right and is_bot
 
-    # Inlined from Methods.Geometry.Surface.plot
     def plot(
         self,
         fig: Figure | None = None,
@@ -410,7 +405,6 @@ class Surface(PyleecanModel):
             fig.show()
         return fig, ax
 
-    # Inlined from Methods.Geometry.Surface.split_line
     def split_line(
         self,
         Z1: complex,

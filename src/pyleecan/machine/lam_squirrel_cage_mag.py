@@ -34,7 +34,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
     hole: list[Hole] = Field(default_factory=list)
     """lamination Hole"""
 
-    # Inlined from Methods.Machine.LamSquirrelCageMag.build_geometry
     def build_geometry(
         self,
         sym: int = 1,
@@ -116,7 +115,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
         surf_list.extend(hole_surf_list)
         return surf_list
 
-    # Inlined from Methods.Machine.LamSquirrelCageMag.check
     def check(self) -> None:
         """Check that the Lamination object is correct
 
@@ -149,7 +147,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
                     "The holes and the winding must have the same value for p"
                 )
 
-    # Inlined from Methods.Machine.LamSquirrelCageMag.comp_surfaces
     def comp_surfaces(self) -> dict:
         """Compute the Lamination surfaces
 
@@ -193,7 +190,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
         return S_dict
 
-    # Inlined from Methods.Machine.LamSquirrelCageMag.get_hole_list
     def get_hole_list(self) -> list[Hole]:
         """Return the list of all the holes
 
@@ -211,7 +207,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
             self.hole = []
         return self.hole
 
-    # Inlined from Methods.Machine.LamSquirrelCageMag.get_pole_pair_number
     def get_pole_pair_number(self) -> int:
         """Return the number of pair of pole of the Lamination
 
@@ -234,7 +229,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
         return p
 
-    # Inlined from Methods.Machine.LamSquirrelCageMag.plot
     def plot(
         self,
         fig: Figure | None = None,
@@ -322,7 +316,6 @@ class LamSquirrelCageMag(LamSquirrelCage):
             fig.show()
         return fig, ax
 
-    # Inlined from Methods.Machine.LamSquirrelCageMag.set_pole_pair_number
     def set_pole_pair_number(self, p: int) -> None:
         """Set the number of pair of pole of the Lamination
 

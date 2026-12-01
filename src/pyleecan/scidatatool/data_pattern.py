@@ -61,7 +61,6 @@ class DataPattern(Data):
     is_overlay: bool = False
     """True if axis must be used to overlay curves in plots"""
 
-    # Inlined from Methods.SciDataTool.DataPattern.get_length
     def get_length(self, is_pattern: bool = False, is_smallestperiod: bool = False):
         """Returns the length of the axis taking symmetries into account.
         Parameters
@@ -81,7 +80,6 @@ class DataPattern(Data):
         else:
             return len(needed(self.rebuild_indices, "rebuild_indices"))
 
-    # Inlined from Methods.SciDataTool.DataPattern.get_values
     def get_values(
         self,
         unit: str = "SI",
@@ -162,7 +160,6 @@ class DataPattern(Data):
 
         return values
 
-    # Inlined from Methods.SciDataTool.DataPattern.has_period
     def has_period(self):
         """Indicates if an axis has symmetries.
         Parameters

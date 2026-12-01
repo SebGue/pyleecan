@@ -79,7 +79,6 @@ class OPMatrix(PyleecanModel):
     col_names: list[Any] | None = None
     """Name of the columns from set_OP_matrix"""
 
-    # Inlined from Methods.Simulation.OPMatrix.get_N_OP
     def get_N_OP(self) -> int:
         """return the number of Operating point in the matrix
 
@@ -105,7 +104,6 @@ class OPMatrix(PyleecanModel):
                 "Unable to get the size of the Operating Matrix (call set_OP_matrix first)"
             )
 
-    # Inlined from Methods.Simulation.OPMatrix.get_OP
     def get_OP(self, index: int) -> OP:
         """Return the OP at the corresponding index
 
@@ -149,7 +147,6 @@ class OPMatrix(PyleecanModel):
 
         return OP
 
-    # Inlined from Methods.Simulation.OPMatrix.get_OP_array
     def get_OP_array(self, *arg_list) -> np.ndarray:
         """get the OP_matrix by identifying the columns
         Ex: get_OP_array("N0", "Iq", "Iq", "Tem")
@@ -271,7 +268,6 @@ class OPMatrix(PyleecanModel):
             OP_matrix[:, UPhi0_index] = np.angle(Z)
         return OP_matrix
 
-    # Inlined from Methods.Simulation.OPMatrix.get_OP_list
     def get_OP_list(self) -> list[OP]:
         """Return the list of Operating Point defined by the matrix
 
@@ -294,7 +290,6 @@ class OPMatrix(PyleecanModel):
 
         return OP_list
 
-    # Inlined from Methods.Simulation.OPMatrix.has_Pem
     def has_Pem(self) -> bool:
         """Check if the Power column is set
 
@@ -311,7 +306,6 @@ class OPMatrix(PyleecanModel):
 
         return self.Pem_av_ref is not None
 
-    # Inlined from Methods.Simulation.OPMatrix.has_slip
     def has_slip(self) -> bool:
         """Check if the slip column is set
 
@@ -328,7 +322,6 @@ class OPMatrix(PyleecanModel):
 
         return self.slip_ref is not None
 
-    # Inlined from Methods.Simulation.OPMatrix.has_Tem
     def has_Tem(self) -> bool:
         """Check if the Torque column is set
 
@@ -345,7 +338,6 @@ class OPMatrix(PyleecanModel):
 
         return self.Tem_av_ref is not None
 
-    # Inlined from Methods.Simulation.OPMatrix.set_OP_array
     def set_OP_array(self, OP_matrix: np.ndarray, *arg_list) -> None:
         """Set the OP_matrix by identifying the columns
         Ex: set_OP_array(OP_matrix, "N0", "Iq", "Iq", "Tem")
