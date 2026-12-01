@@ -111,8 +111,6 @@ filterwarnings = [
     # Impossible dimensions: the result is NaN, refused by the checks
     "ignore:invalid value encountered:RuntimeWarning:pyleecan.(slot|machine|geometry)",
     "ignore:The iteration is not making good progress:RuntimeWarning:pyleecan.slot",
-    # Speed and order axes, null frequency (docs/v2/backlog.md)
-    "ignore:(divide by zero|invalid value) encountered:RuntimeWarning:pyleecan.scidatatool",
 ]
 markers = [
     "slow: more than 5 seconds",

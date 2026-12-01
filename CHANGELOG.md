@@ -235,6 +235,8 @@ Machine, slots and windings:
 - GUI tools: the plot of a table without column names or which is not a curve, and the import of an
   Excel file with two columns without names, were errors; single selection of the
   `CheckableComboBox`; the viewer of a `MeshSolution` (`WMeshSolution`) was not up to date with it.
+- SciDataTool, dBA with speed and order axes: frequencies `speed * 60 / order` instead of
+  `speed / 60 * order`; frequencies of a time axis (`ValueError`).
 - SciDataTool: gif animations, an error with matplotlib 3.10 or above (`tostring_rgb`), and the one
   of a `VectorField` by component, which took its first axis for the title; `None` as
   `normalizations` is stored as `{}`; a `DataPattern` without `rebuild_indices` had values in two

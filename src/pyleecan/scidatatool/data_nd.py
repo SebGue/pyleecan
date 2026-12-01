@@ -556,7 +556,7 @@ class DataND(Data):
         elif "frequency" in axis_names:
             index = axis_names.index("frequency")
         elif "time" in axis_names:
-            index = axis_names.index("frequency")
+            index = axis_names.index("time")
             operation = "time_to_freqs"
         elif "speed" in axis_names and "order" in axis_names:
             index_speed = axis_names.index("speed")
@@ -574,7 +574,7 @@ class DataND(Data):
 
         if index is not None:
             freqs = self.get_axes()[index].get_values(operation=operation)
-        else:  # f = speed * 60 / order
+        else:  # f = speed [rpm] / 60 * order
             if is_norm:
                 normalization = "speed"
             else:
@@ -585,7 +585,7 @@ class DataND(Data):
                 [int(s.split(";")[0].replace("H", "")) for s in order_strings]
             )
             os, so = np.meshgrid(orders, speed)
-            freqs = so * 60 / os
+            freqs = so / 60 * os
 
         return freqs
 

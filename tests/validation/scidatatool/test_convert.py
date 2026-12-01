@@ -246,6 +246,14 @@ def test_dba():
     assert_array_almost_equal(result_Hz["X"], result_elec_order["X"])
 
 
+def test_get_freqs_time():
+    Time = DataLinspace(
+        name="time", unit="s", initial=0, final=1, number=10, include_endpoint=False
+    )
+    Field = DataTime(name="field", symbol="X", axes=[Time], values=np.ones(10))
+    assert_array_almost_equal(Field._get_freqs(), np.arange(6))
+
+
 def test_dba_speed_order():
     Speed = DataLinspace(
         name="speed",
@@ -279,6 +287,11 @@ def test_dba_speed_order():
     )
     result = Field.get_magnitude_along("speed", "order", unit="dBA")
     assert result["X"].shape == (11, 20)
+    # 1000 Hz: 6000 rpm, order 10 (the A weighting is null), 0 Hz: order 0
+    assert Field._get_freqs()[6, 10] == 1000
+    assert_array_almost_equal(Field._get_freqs()[:, 0], np.zeros(11))
+    result_dB = Field.get_magnitude_along("speed", "order", unit="dB")
+    assert abs(result["X"][6, 10] - result_dB["X"][6, 10]) < 0.1
     result = Field.get_magnitude_along("speed", "order", "loadcases", unit="dBA")
     assert result["X"].shape == (11, 20, 6)
 
