@@ -1,9 +1,7 @@
 from os.path import join
-from os import makedirs
 from numpy import pi
 import pytest
 from tests._test_paths import TEST_DATA_DIR
-from tests._test_paths import save_validation_path as save_path
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.definitions import DATA_DIR
 
@@ -19,7 +17,6 @@ from pyleecan._core.io.load import load
 
 # get the machine
 machine_1 = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
-save_path = join(save_path, "StructElmer")
 # mesh settings, original line label names have to be used (not the translated)
 n1 = 3
 n2 = 20
@@ -50,8 +47,8 @@ mesh_dict_1 = {
 class Test_StructElmer(object):
     """Test some basic workflow of StructElmer simulations"""
 
-    @pytest.mark.skip(reason="To be corrected")
-    def test_StructElmer_HoleM50(self):
+    @pytest.mark.skip(reason="StructElmer: boundary labels broken in v1 (docs/v2/backlog.md)")
+    def test_StructElmer_HoleM50(self, tmp_path):
         """Test StructElmer simulation with 2 magnets on HoleM50 rotor"""
 
         # copy the machine
@@ -63,8 +60,7 @@ class Test_StructElmer(object):
         # setup the simulation
         simu = Simu1(name="test_StructElmer_HoleM50", machine=machine)
         output = Output(simu=simu)
-        output.path_result = join(save_path, "Hole50")
-        makedirs(output.path_result)
+        output.path_result = tmp_path.as_posix()
 
         simu.struct = StructElmer()
         simu.struct.FEA_dict_enforced = mesh_dict_1
@@ -76,8 +72,8 @@ class Test_StructElmer(object):
 
         return output
 
-    @pytest.mark.skip(reason="To be corrected")
-    def test_StructElmer_HoleM50_no_magnets(self):
+    @pytest.mark.skip(reason="StructElmer: boundary labels broken in v1 (docs/v2/backlog.md)")
+    def test_StructElmer_HoleM50_no_magnets(self, tmp_path):
         """Test StructElmer simulation without magnets on HoleM50 rotor"""
 
         # get the machine
@@ -91,8 +87,7 @@ class Test_StructElmer(object):
         # setup the simulation
         simu = Simu1(name="test_StructElmer_HoleM50_no_magnets", machine=machine)
         output = Output(simu=simu)
-        output.path_result = join(save_path, "Hole50_no_mag")
-        makedirs(output.path_result)
+        output.path_result = tmp_path.as_posix()
 
         simu.struct = StructElmer()
         simu.struct.FEA_dict_enforced = mesh_dict_1
@@ -105,8 +100,8 @@ class Test_StructElmer(object):
 
         return output
 
-    @pytest.mark.skip(reason="To be corrected")
-    def test_StructElmer_disk(self):
+    @pytest.mark.skip(reason="StructElmer: boundary labels broken in v1 (docs/v2/backlog.md)")
+    def test_StructElmer_disk(self, tmp_path):
         """Test StructElmer simulation with disc geometry (i.e. slotless rotor)"""
         # TODO compare to analytical values
 
@@ -126,8 +121,7 @@ class Test_StructElmer(object):
         # setup the simulation
         simu = Simu1(name="test_StructElmer_disk", machine=machine)
         output = Output(simu=simu)
-        output.path_result = join(save_path, "disk")
-        makedirs(output.path_result)
+        output.path_result = tmp_path.as_posix()
 
         simu.struct = StructElmer()
         # simu.struct.FEA_dict_enforced = mesh_dict_1
@@ -139,21 +133,3 @@ class Test_StructElmer(object):
         simu.run(output=output)
 
         return output
-
-
-# To run it without pytest
-if __name__ == "__main__":
-    # create test object
-    obj = Test_StructElmer()
-    # test Toyota_Prius (HoleM50-Rotor) with minor modification
-    out = obj.test_StructElmer_HoleM50()
-    out = obj.test_StructElmer_HoleM50_no_magnets()
-
-    # test centrifugal force on a disc
-    out = obj.test_StructElmer_disk()
-
-    # # plot some results
-    # out.struct.meshsolution.plot_deflection(label="disp", factor=20)
-    # out.struct.meshsolution.plot_contour(label="disp")
-    # out.struct.meshsolution.plot_mesh()
-    print("Done")

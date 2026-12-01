@@ -350,48 +350,6 @@ class TestSMachineType(object):
         assert self.widget.machine.stator.winding.type_connection == None
         assert self.widget.machine.stator.winding.Lewout == None
 
-    @pytest.mark.skip(reason="Need to have DMachineSetup as parent")
-    def test_set_type_ipmsm(self):
-        """Check that you can define an IPMSM machine"""
-        self.widget.c_type.setCurrentText("IPMSM")
-        # Clear the field before writing the new value
-        self.widget.si_p.clear()
-        value = int(uniform(3, 100))
-        if value == self.widget.si_p.value():  # valueChanged on change only
-            value += 1
-        self.widget.si_p.setValue(value)
-
-        assert self.widget.machine.stator.winding.p == value
-        assert type(self.widget.machine) is MachineIPMSM
-        assert self.widget.machine.rotor.hole == list()
-
-    @pytest.mark.skip(reason="Test was commented")
-    def test_set_c_type(self):
-        """Check that the Widget allow to update c_type when changing value in the combobox"""
-        # SIPMSM
-        self.test_obj = MachineSIPMSM(name="test_machine_sipmsm", type_machine=7)
-        self.test_obj.stator = LamSlotWind(
-            is_stator=True, is_internal=False, Rint=0.21, Rext=0.22
-        )
-        self.test_obj.stator.winding.p = 9
-        self.test_obj.rotor = LamSlotMag(
-            is_stator=False, is_internal=True, Rint=0.11, Rext=0.12
-        )
-        self.widget = SMachineType(
-            machine=self.test_obj, material_dict=dict(), is_stator=False
-        )
-
-        assert self.widget.le_name.text() == "test_machine_sipmsm"
-        assert self.widget.si_p.value() == 9
-        assert self.widget.c_type.currentIndex() == 4
-        assert self.widget.c_type.currentText() == "SIPMSM"
-        assert self.widget.is_inner_rotor.checkState() == Qt.Checked
-
-        QTest.keyClicks(self.widget.c_type, "WRSM")
-
-        assert self.widget.c_type.currentIndex() == 3
-        assert self.widget.c_type.currentText() == "WRSM"  # TODO
-
     def test_check(self):
         self.test_obj = MachineSyRM(name="test_machine_ipmsm", type_machine=5)
         self.test_obj.stator = LamSlotWind(

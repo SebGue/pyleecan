@@ -7,6 +7,7 @@ from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.scidatatool.data_pattern import DataPattern
 from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.norm_ref import NormRef as Norm_ref
+from pyleecan.scidatatool.utils.derivation_integration import integrate_local
 
 
 def test_get_data_along():
@@ -439,7 +440,6 @@ def test_get_data_along_to_linspace():
     assert_array_almost_equal(Time.get_values(), Time_lin.get_values())
 
 
-@pytest.mark.skip(reason="still under development")
 def test_get_data_along_integrate_local():
 
     # Test integrate / sum / mean / rms with and without anti-periodicity
@@ -472,19 +472,28 @@ def test_get_data_along_integrate_local():
         values=field.T,
     )
 
-    # Time derivation
-    Field_anti_t = Field.get_data_along("time=antiderivate", "angle")
-    field_anti_t_check = Field_anti_t.values
-    field_anti_t_ref = ta.T * A
-    assert_array_almost_equal(field_anti_t_check, field_anti_t_ref, decimal=5)
+    # Integral of each point: half of the two segments around it
+    Dt = 1 / f / 10
+    expected = np.full((10, 20), A * Dt)
+    expected[[0, -1], :] /= 2
+    result = Field.get_along("time=integrate_local", "angle")["X"]
+    assert_array_almost_equal(result, expected, decimal=12)
+    result = Field.get_along("time=integrate_local", "angle[0]")["X"]
+    assert_array_almost_equal(np.sum(result), A * 9 * Dt, decimal=12)
+    Field_int = Field.get_data_along("time=integrate_local", "angle")
+    assert_array_almost_equal(Field_int.values, expected, decimal=12)
 
-    Field_int_loc = Field.get_along("time=integrate_local", "angle")["X"]
-    assert_equal(Field_int_loc.shape, (10, 20))
 
-    DtA = A / (10 * f)
-    Field_int_loc = Field.get_along("time=integrate_local", "angle[0]")["X"]
-    assert_array_almost_equal(np.sum(Field_int_loc.values), 0, decimal=16)
-    assert Field_int_loc.unit == "ms"
+@pytest.mark.parametrize("is_aper", [False, True])
+def test_integrate_local_trapezoid(is_aper):
+    """Same as the trapezoidal rule, on the axis given"""
+    x = np.linspace(0, 1, 50, endpoint=False)
+    values = np.vstack((np.cos(np.pi * x), np.sin(2 * np.pi * x)))
+    result = integrate_local(values, x, 1, 1, is_aper, True, False)
+    assert result.shape == values.shape
+    assert_array_almost_equal(
+        result.sum(axis=1), np.trapezoid(values, x, axis=1), decimal=12
+    )
 
 
 def test_get_data_along_integrate_local_pattern():

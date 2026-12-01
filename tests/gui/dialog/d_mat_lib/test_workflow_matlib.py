@@ -581,67 +581,6 @@ class TestDMatlibWF(object):
         # Close the dialog
         dialog.close()
 
-    @pytest.mark.skip(reason="No longer available")
-    def test_edit_machine_to_library(self):
-        """Edit a material from the machine to the library"""
-        # Check initial state
-        assert (
-            self.widget.machine.rotor.hole[0].magnet_0.mat_type.name
-            == "MagnetPrius_old"
-        )
-        assert self.widget.machine.rotor.hole[0].magnet_0.mat_type.struct.rho == 7500
-        assert not isfile(join(WS_path, "MagnetPrius_old.json"))
-        assert not isfile(join(WS_path, "MagnetPriusV1.json"))
-        # Open DMatlib
-        self.widget.nav_step.setCurrentRow(6)  # Hole material
-        assert isinstance(self.widget.w_step, SMHoleMag)
-        w_mat = self.widget.w_step.tab_hole.widget(0).w_hole.w_mat_1
-        assert w_mat.current_dialog is None
-        w_mat.b_matlib.clicked.emit()
-        assert isinstance(w_mat.current_dialog, DMatLib)
-        dialog = w_mat.current_dialog
-        assert dialog.is_lib_mat is False
-        assert dialog.nav_mat.count() == 4
-        assert dialog.nav_mat_mach.count() == 2
-        assert dialog.nav_mat_mach.currentRow() == 1
-        assert dialog.out_name.text() == "name: MagnetPrius_old"
-        assert dialog.out_rho_meca.text() == "rho = 7500 [kg/m^3]"
-        # Edit M400-50A material
-        dialog.b_edit.clicked.emit()
-        dialog.current_dialog.le_name.setText("MagnetPriusV1")
-        dialog.current_dialog.le_name.editingFinished.emit()
-        dialog.current_dialog.lf_rho_meca.setValue(1234)
-        dialog.current_dialog.lf_rho_meca.editingFinished.emit()
-        dialog.current_dialog.b_add_matlib.clicked.emit()
-        # Check modifications
-        assert (
-            self.widget.machine.rotor.hole[0].magnet_0.mat_type.name == "MagnetPriusV1"
-        )
-        assert self.widget.machine.rotor.hole[0].magnet_0.mat_type.struct.rho == 1234
-        assert dialog.is_lib_mat is True
-        assert dialog.nav_mat.count() == 5
-        assert dialog.nav_mat_mach.count() == 1
-        assert dialog.nav_mat.currentRow() == 4
-        assert dialog.out_name.text() == "name: MagnetPriusV1"
-        assert dialog.out_rho_meca.text() == "rho = 1234 [kg/m^3]"
-
-        assert isfile(join(WS_path, "MagnetPriusV1.json"))
-        Mag = load(join(WS_path, "MagnetPriusV1.json"))
-        assert Mag.struct.rho == 1234
-        combo = self.widget.w_step.tab_hole.widget(0).w_hole.w_mat_1.c_mat_type
-        assert combo.currentText() == "MagnetPriusV1"
-        exp_items = [
-            "Copper1",
-            "Insulator1",
-            "M400-50A",
-            "MagnetPrius",
-            "MagnetPriusV1",
-            "Air",
-        ]
-        assert [combo.itemText(i) for i in range(combo.count())] == exp_items
-        # Close the dialog
-        dialog.close()
-
 
 if __name__ == "__main__":
     a = TestDMatlibWF()
@@ -654,7 +593,6 @@ if __name__ == "__main__":
     # a.test_new_machine_material()
     # a.test_copy_machine_material()
     # a.test_new_matlib()
-    # a.test_edit_machine_to_library()
     a.test_edit_matlib_to_machine()
     # a.test_edit_machine_material_several()
     # a.test_edit_machine_material()

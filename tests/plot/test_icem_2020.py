@@ -176,7 +176,6 @@ def test_gmsh_mesh_dict():
     # opened in Gmsh
 
 
-@pytest.mark.skip(reason="skipped in v1 without a reason: to investigate")
 @pytest.mark.gmsh
 def test_SlotMulti_sym():
     """Figure 11: Genera
@@ -618,8 +617,9 @@ def test_ecc_FEMM():
     )
 
 
-@pytest.mark.skip(reason="skipped in v1 without a reason: to investigate")
-@pytest.mark.slow
+@pytest.mark.skip(reason="6 hours of FEMM simulations")
+@pytest.mark.very_slow
+@pytest.mark.femm
 def test_Optimization_problem():
     """
     Figure19: Machine topology before optimization

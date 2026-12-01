@@ -15,6 +15,7 @@ RESULTS = Path(__file__).resolve().parent / "results"
 # (configuration, log, machines, results) is one of the tests
 os.environ.setdefault("MPLBACKEND", "Agg")
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+os.environ.setdefault("PYVISTA_OFF_SCREEN", "true")
 os.environ["PYLEECAN_USER_DIR"] = (RESULTS / "User").as_posix()
 
 

@@ -28,7 +28,7 @@ is_show_fig = True
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-@pytest.mark.skip(reason="Work in progress")
+@pytest.mark.skip(reason="LUT: to run again with LUTdqGrid (docs/v2, Step 12)")
 def test_efficiency_map():
     """Validation of the efficiency map of the Toyota Prius motor, based on the one presented in
     "Electromagnetic Analysis and Design Methodology for Permanent Magnet Motors Using MotorAnalysis-PM Software",

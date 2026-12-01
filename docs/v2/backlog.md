@@ -2997,8 +2997,24 @@ do not block the other Phase 2 increments.
   - [x] (2026-12-01) `src/pyleecan/Results`: deleted by the owner (old local results; the results are in the folder
         of the user, kept so). Remove it from `.gitignore`, `pyproject.toml`
         (`source-exclude`) and `OTHER_FOLDERS` of `tests/_test_paths.py`.
-  - [ ] Then Step 7: skipped tests (a reason for each, then fix or delete; the 8 of the LUT wait for
-        Step 12), `tmp_path`, warnings as errors.
+  - [ ] Then Step 7:
+    - [x] (2026-12-01) skipped tests, 38 -> 24, each one with its reason. Run again: mesh conversion,
+          permutation, glyph and deflection plots, `ForceTensor` on one element, `integrate_local`,
+          3D mesh of `LamSlotMulti`, `MagElmer` (2, Elmer 26.1: `FEA_dict` refused the integer keys,
+          regression of the migration). Deleted: 2 of the machine type (covered by
+          `test_set_save_machine_type`), material edited to the library (feature removed).
+          Left: FEMM (Step 11), LUT (Step 12), and the items below. No PyVista window in the
+          tests (`PYVISTA_OFF_SCREEN`; an animated plot waited when its file was run alone).
+    - [ ] To decide: sign of the nodal forces of `ForceTensor` (the code gives the opposite of the
+          analytical values of its v1 test); then `test_force_tensor.py` (FEMM).
+    - [ ] To decide: `antiderivate` of an anti-periodic signal (its first value is the integral of
+          the whole half period).
+    - [ ] To decide: two parameter studies without any check (`test_agsf_rag_variation.py`,
+          `test_compare_rag_var.py`): delete, or keep as examples.
+    - [ ] `StructElmer` (3 tests): `process_mesh` needs a `surf_type` in the names of the boundaries,
+          which do not have one since the label change of v1; magnets of zero height refused
+          (`SlotM11(H0=0)`).
+    - [ ] `tmp_path`, warnings as errors.
 - [x] (2026-11-30) Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.

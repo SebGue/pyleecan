@@ -168,7 +168,7 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
       (`tests/core/test_every_class.py`, 2026-11-30).
 - [x] Markers reduced to what selects tests: `slow`, `very_slow`, `femm`, `gmsh`, `elmer`, `gui`
       (45 before); `--strict-markers`; a test whose tool is missing is skipped.
-- [ ] Skipped tests (39): each one has a reason; to fix or delete (backlog).
+- [x] Skipped tests: 24 left, each one with its reason (FEMM, LUT, decisions; 2026-12-01, backlog).
 - [x] Isolation: folder of the user, results and configuration in `tests/Results`, no window,
       same random values in every run (2026-11-30).
 - [ ] `tmp_path` instead of `tests/Results`, machines from shared fixtures; warnings as errors;

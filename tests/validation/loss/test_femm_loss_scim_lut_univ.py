@@ -24,7 +24,7 @@ is_show_fig = True
 
 @pytest.mark.slow
 @pytest.mark.femm
-@pytest.mark.skip(reason="Work in progress")
+@pytest.mark.skip(reason="LUT: to run again with LUTdqGrid (docs/v2, Step 12)")
 def test_FEMM_loss_SCIM():
     """Test to calculate losses in Toyota_Prius using Loss model based on motoranalysis validation"""
 
@@ -144,7 +144,7 @@ def test_FEMM_loss_SCIM():
 
 @pytest.mark.slow
 @pytest.mark.femm
-@pytest.mark.skip(reason="Work in progress")
+@pytest.mark.skip(reason="LUT: to run again with LUTdqGrid (docs/v2, Step 12)")
 def test_FEMM_loss_SCIM_with_param():
     """Test to calculate losses in Toyota_Prius using Loss model based on motoranalysis validation"""
 

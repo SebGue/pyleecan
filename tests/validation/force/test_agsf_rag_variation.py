@@ -21,7 +21,7 @@ DELTA = 1e-6
 @pytest.mark.femm
 @pytest.mark.slow
 @pytest.mark.very_slow
-@pytest.mark.skip(reason="Research only")
+@pytest.mark.skip(reason="Parameter study with FEMM, without any check")
 def test_Benchmark_AGSF_Rag():
     """Comparison of AGSF at different radius for the 12s10p benchmark
     machine from publication:

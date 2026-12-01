@@ -19,7 +19,7 @@ from tests._test_paths import save_validation_path as save_path
 @pytest.mark.femm
 @pytest.mark.slow
 @pytest.mark.very_slow
-@pytest.mark.skip(reason="Research only")
+@pytest.mark.skip(reason="Parameter study with FEMM, without any check")
 def test_compare_Rag_variation():
     """Validation of the AGSF transfer algorithm for SIPMSM benchmark machine"""
 

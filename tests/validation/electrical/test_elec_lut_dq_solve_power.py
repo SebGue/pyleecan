@@ -18,7 +18,7 @@ from pyleecan._core.io.load import load
 from pyleecan.scidatatool.utils.plot.plot_3d import plot_3D
 
 
-@pytest.mark.skip(reason="Work in progress")
+@pytest.mark.skip(reason="LUT: to run again with LUTdqGrid (docs/v2, Step 12)")
 def test_ElecLUTdq_solve_power():
     """Test to calculate Id/Iq in Toyota_Prius using solve_power
     to get requested power while minimizing losses"""

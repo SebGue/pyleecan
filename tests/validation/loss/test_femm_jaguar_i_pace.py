@@ -86,7 +86,7 @@ def find_best_phi0_jaguar():
 
 @pytest.mark.slow
 @pytest.mark.femm
-@pytest.mark.skip(reason="Work in progress")
+@pytest.mark.skip(reason="FEMM: unfinished in v1, to run with FEMM 5.0 (docs/v2, Step 11)")
 def test_FEMM_Loss_Jaguar():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 
@@ -196,7 +196,7 @@ def test_FEMM_Loss_Jaguar():
 
 @pytest.mark.slow
 @pytest.mark.femm
-@pytest.mark.skip(reason="Work in progress")
+@pytest.mark.skip(reason="FEMM: unfinished in v1, to run with FEMM 5.0 (docs/v2, Step 11)")
 def test_FEMM_Loss_Jaguar_no_skew():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 

@@ -26,7 +26,7 @@ is_show_fig = False
 
 @pytest.mark.slow
 @pytest.mark.femm
-@pytest.mark.skip(reason="Work in progress")
+@pytest.mark.skip(reason="FEMM: unfinished in v1, to run with FEMM 5.0 (docs/v2, Step 11)")
 def test_FEMM_Loss_Prius():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 
@@ -132,7 +132,7 @@ def test_FEMM_Loss_Prius():
 
 @pytest.mark.slow
 @pytest.mark.femm
-@pytest.mark.skip(reason="Work in progress")
+@pytest.mark.skip(reason="FEMM: unfinished in v1, to run with FEMM 5.0 (docs/v2, Step 11)")
 def test_FEMM_Loss_diff():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 
@@ -435,7 +435,7 @@ def test_LossFEMM_Prius():
 
 @pytest.mark.slow
 @pytest.mark.femm
-@pytest.mark.skip(reason="Work in progress")
+@pytest.mark.skip(reason="FEMM: unfinished in v1, to run with FEMM 5.0 (docs/v2, Step 11)")
 def test_FEMM_Id_Iq():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 

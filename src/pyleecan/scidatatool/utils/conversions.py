@@ -514,17 +514,16 @@ def xyz_to_rphiz_field(values: np.ndarray, phi: np.ndarray):
     Parameters
     ----------
     values: array
-        Values of the field to convert (Nx3)
+        Values of the field to convert (Nx2 without axial component, or Nx3)
     phi: array
         Values of the angle axis (N)
     Returns
     -------
-    ndarray of the field (Nx3)
+    ndarray of the field (Nx2 without axial component, or Nx3)
     """
 
     field_x = values[:, 0]
     field_y = values[:, 1]
-    field_z = values[:, 2]
 
     cos_phi = np.cos(phi)
     sin_phi = np.sin(phi)
@@ -532,7 +531,7 @@ def xyz_to_rphiz_field(values: np.ndarray, phi: np.ndarray):
     field_r = cos_phi * field_x + sin_phi * field_y
     field_phi = -sin_phi * field_x + cos_phi * field_y
 
-    return np.column_stack((field_r, field_phi, field_z))
+    return np.column_stack((field_r, field_phi, values[:, 2:]))
 
 
 def rphiz_to_xyz_field(values: np.ndarray, phi: np.ndarray):
@@ -541,17 +540,16 @@ def rphiz_to_xyz_field(values: np.ndarray, phi: np.ndarray):
     Parameters
     ----------
     values: array
-        Values of the field to convert (Nx3)
+        Values of the field to convert (Nx2 without axial component, or Nx3)
     phi: array
         Values of the angle axis (N)
     Returns
     -------
-    ndarray of the field (Nx3)
+    ndarray of the field (Nx2 without axial component, or Nx3)
     """
 
     field_r = values[:, 0]
     field_phi = values[:, 1]
-    field_z = values[:, 2]
 
     cos_phi = np.cos(phi)
     sin_phi = np.sin(phi)
@@ -559,7 +557,7 @@ def rphiz_to_xyz_field(values: np.ndarray, phi: np.ndarray):
     field_x = cos_phi * field_r - sin_phi * field_phi
     field_y = sin_phi * field_r + cos_phi * field_phi
 
-    return np.column_stack((field_x, field_y, field_z))
+    return np.column_stack((field_x, field_y, values[:, 2:]))
 
 
 def time_to_freqs(values, is_real):

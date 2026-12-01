@@ -34,5 +34,5 @@ class OutStruct(PyleecanModel):
     """Name of the logger to use"""
     meshsolution: MeshSolution | None = Field(default_factory=lambda: MeshSolution())
     """FEA software mesh and solution"""
-    FEA_dict: dict[str, Any] | None = None
+    FEA_dict: dict[int | str, Any] | None = None
     """dictionary containing the main FEA parameter"""

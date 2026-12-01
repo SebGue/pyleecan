@@ -15,7 +15,7 @@ class OutMagElmer(OutInternal):
         Default: None
     """
 
-    FEA_dict: dict[str, Any] | None = None
+    FEA_dict: dict[int | str, Any] | None = None
     """dictionary containing the main FEA parameters"""
 
     # Inlined from Methods.Output.OutMagElmer.clean

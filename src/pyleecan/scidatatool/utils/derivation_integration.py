@@ -128,18 +128,14 @@ def integrate_local(
         raise AxisError("Integration only available for time/angle/z")
 
     if ax_val.size > 1:
-        # Compute primitive
-        values = antiderivate(values, ax_val, index, Nper, is_aper, is_phys, is_freqs)
         values = np.swapaxes(values, index, 0)
-        values_integ = np.zeros(values.shape, dtype=values.dtype)
+        values_integ = np.zeros(values.shape, dtype=np.result_type(values, float))
 
-        # Evaluate the difference between two consecutive primitive values = integral on each segment
-        values_diff = values[1:, ...] - values[0:-1, ...]
-
-        # Distribute the integral of each segment on correspond points
-        for ival, val in enumerate(values_diff):
-            values_integ[ival] += val / 2
-            values_integ[ival + 1] += val / 2
+        # Distribute the integral of each segment (trapezoid) on the two points
+        for ii in range(ax_val.size - 1):
+            val = (values[ii] + values[ii + 1]) / 2 * (ax_val[ii + 1] - ax_val[ii])
+            values_integ[ii] += val / 2
+            values_integ[ii + 1] += val / 2
 
         values_integ = np.swapaxes(values_integ, index, 0)
 

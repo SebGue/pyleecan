@@ -1,5 +1,4 @@
 import numpy as np
-import pytest
 
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
@@ -9,7 +8,6 @@ from pyleecan.mesh.node_mat import NodeMat
 from pyleecan.mesh.solution_mat import SolutionMat
 
 
-@pytest.mark.skip(reason="failed in v1: to investigate")
 def test_perm_coord():
     # Generate mesh
     mesh = MeshMat(dimension=3)

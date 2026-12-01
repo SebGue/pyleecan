@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 from os.path import join
 
-import pytest
 from numpy.testing import assert_array_almost_equal
 
 from pyleecan.import_data.import_mesh_mat import ImportMeshMat
@@ -26,7 +25,6 @@ def test_convert_MeshVTK():
     assert_array_almost_equal(elements_pv["quad9"], elements["quad9"], decimal=1)
 
 
-@pytest.mark.skip(reason="failed in v1: to investigate")
 def test_convert_MeshMat():
     meshmat = ImportMeshMat(
         file_path=join(TEST_DATA_DIR, "mesh/mesh_test_mixte.unv"),

@@ -574,6 +574,10 @@ class MeshSolution(PyleecanModel):
             if indices is not None:
                 field = field.take(indices, axis=ind_indices)
 
+            # Cylindrical components: the normals and the conversions are cartesian
+            if is_pol2cart:
+                field = pol2cart(field, points)
+
             if is_center:
                 # Add field to mesh
                 if field.dtype == float:
@@ -601,7 +605,8 @@ class MeshSolution(PyleecanModel):
 
             # Project on normals if necessary
             if is_normal:
-                field = np.einsum("ij,ij->i", normals, field)
+                # Without axial component: 0
+                field = np.einsum("ij,ij->i", normals[:, : field.shape[1]], field)
             # rms computation
             if is_rms:
                 field = np.sqrt(
@@ -612,8 +617,6 @@ class MeshSolution(PyleecanModel):
                 field = cart2pol(field, points)
             if is_radial:
                 field = field[:, 0]
-            if is_pol2cart and not is_radial:
-                field = pol2cart(field, points)
 
             field = np.reshape(field, shape_result)
 

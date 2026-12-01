@@ -274,6 +274,10 @@ Material, converter and data:
 - MotorCAD converter: unsupported slots, Wound_Space wedges (undefined names).
 - `VectorField.get_harm_xyz_along` (missing import), `DataND.compare_along` and the two others
   (missing axis), `animate_as_gif` of a vector field (undefined name).
+- `integrate_local`: wrong for a signal whose mean is not zero.
+- Vector solutions with cylindrical components: error without axial component; axial and tangential
+  components swapped; radial and normal fields computed from the cylindrical components as if
+  they were cartesian.
 - Plots of the data: figure without axes or axes without figure, logarithmic scales, stem plots
   (removed from matplotlib 3.9), 3D plots of axes which are not 3D.
 

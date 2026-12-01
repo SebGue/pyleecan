@@ -69,7 +69,7 @@ def _gen_mesh_solution():
     )
     components = {}
     components["radial"] = field_rad
-    components["circ"] = field_circ
+    components["tangential"] = field_circ
     vectorfield = VectorField(
         name="Field",
         symbol="F",
@@ -87,7 +87,38 @@ def gen_mesh_solution():
     return _gen_mesh_solution()
 
 
-@pytest.mark.skip(reason="failed in v1: to investigate")
+@pytest.mark.parametrize("is_3D", [False, True])
+def test_cylindrical_components(gen_mesh_solution, is_3D):
+    """Radial and normal fields of radial and circumferential components"""
+    mesh, solution = gen_mesh_solution
+    components = solution.field.components
+    radial = components["radial"].values
+    components["tangential"].values = 3 * radial
+    if is_3D:
+        components["axial"] = components["radial"].model_copy(deep=True)
+        components["axial"].values = 5 * radial
+        solution.dimension = 3
+    MSol = MeshSolution(
+        mesh=mesh, solution_dict={solution.label: solution}, dimension=3
+    )
+    args = ["indice", "components"]
+    np.testing.assert_allclose(
+        MSol.get_field(*args, label="Field", is_radial=True).ravel(), radial
+    )
+    # Vertical cylinder: the normals are radial, inwards or outwards
+    normal = MSol.get_field(*args, label="Field", is_normal=True).ravel()
+    np.testing.assert_allclose(np.abs(normal), np.abs(radial), rtol=1e-3)
+    # Cartesian
+    phi = np.tile(np.arange(8) * np.pi / 4, 2)
+    field = MSol.get_field(*args, label="Field")
+    np.testing.assert_allclose(
+        field[:, 0], radial * (np.cos(phi) - 3 * np.sin(phi)), atol=1e-12
+    )
+    assert field.shape == (16, 3 if is_3D else 2)
+    if is_3D:
+        np.testing.assert_allclose(field[:, 2], 5 * radial)
+
+
 def test_plot_glyph(gen_mesh_solution):
     mesh, solution = gen_mesh_solution
     MSol = MeshSolution(
@@ -102,7 +133,6 @@ def test_plot_glyph(gen_mesh_solution):
     )
 
 
-@pytest.mark.skip(reason="skipped in v1 without a reason: to investigate")
 def test_plot_glyph_animated(gen_mesh_solution):
     mesh, solution = gen_mesh_solution
     MSol = MeshSolution(
@@ -117,7 +147,6 @@ def test_plot_glyph_animated(gen_mesh_solution):
     )
 
 
-@pytest.mark.skip(reason="failed in v1: to investigate")
 def test_plot_deflection(gen_mesh_solution):
     mesh, solution = gen_mesh_solution
     MSol = MeshSolution(
@@ -130,7 +159,6 @@ def test_plot_deflection(gen_mesh_solution):
     )
 
 
-@pytest.mark.skip(reason="skipped in v1 without a reason: to investigate")
 def test_plot_deflection_animated(gen_mesh_solution):
     mesh, solution = gen_mesh_solution
     MSol = MeshSolution(

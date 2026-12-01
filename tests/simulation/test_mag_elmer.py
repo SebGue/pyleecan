@@ -2,7 +2,7 @@ from os import makedirs
 from os.path import isdir, join
 
 import pytest
-from numpy import array, cos, linspace, ones, pi, sqrt, zeros
+from numpy import array, cos, isfinite, linspace, ones, pi, sqrt, zeros
 
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_elmer import MagElmer
@@ -44,7 +44,6 @@ mesh_dict = {
 
 @pytest.mark.elmer
 @pytest.mark.slow
-@pytest.mark.skip(reason="failed in v1: to investigate")
 def test_ipm_Elmer():
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     Toyota_Prius.stator.slot.H1 = 1e-3
@@ -103,6 +102,8 @@ def test_ipm_Elmer():
     # Run simulation
     outp = Output(simu=simu)
     simu.run(output=outp)
+    assert outp.mag.Tem is not None
+    assert isfinite(outp.mag.Tem.values).all()
     # outp.mag.Tem.plot_2D_Data("time", **dict_2D)
     # outp.elec.get_Is().plot_2D_Data("time", "phase", **dict_2D)
     # outp.mag.Tem.plot_2D_Data("time[smallestperiod]", **dict_2D)
@@ -113,7 +114,6 @@ def test_ipm_Elmer():
 
 @pytest.mark.elmer
 @pytest.mark.slow
-@pytest.mark.skip(reason="failed in v1: to investigate")
 def test_spm_Elmer():
     # Import the machine from a script
     PMSM_A = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
@@ -163,6 +163,8 @@ def test_spm_Elmer():
     # Run simulation
     outp = Output(simu=simu)
     simu.run(output=outp)
+    assert outp.mag.Tem is not None
+    assert isfinite(outp.mag.Tem.values).all()
     outp.mag.Tem.plot_2D_Data("time", **dict_2D)
     # outp.elec.get_Is().plot_2D_Data("time", "phase", **dict_2D)
     # outp.mag.Tem.plot_2D_Data("time[smallestperiod]", **dict_2D)

@@ -19,7 +19,7 @@ from tests._test_paths import save_validation_path as save_path
 
 @pytest.mark.slow
 @pytest.mark.femm
-@pytest.mark.skip(reason="Work in progress")
+@pytest.mark.skip(reason="EEC_LSRPM is unfinished: to finish or delete (docs/v2/backlog.md)")
 def test_EEC_LSRPM(nb_worker=int(0.5 * cpu_count())):
     """Validation of LSRPM EEC from Sijie's PhD thesis"""
 

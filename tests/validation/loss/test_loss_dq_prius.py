@@ -18,7 +18,7 @@ is_show_fig = False
 
 @pytest.mark.slow
 @pytest.mark.femm
-@pytest.mark.skip(reason="Work in progress")
+@pytest.mark.skip(reason="FEMM: unfinished in v1, to run with FEMM 5.0 (docs/v2, Step 11)")
 def test_FEMM_Loss_Prius():
     """Test to calculate losses in Toyota_Prius for different values of input current"""
 

@@ -15,7 +15,9 @@ from pyleecan._core.io.load import load
 is_show_fig = False
 
 
-@pytest.mark.skip(reason="Work in progress")
+@pytest.mark.slow
+@pytest.mark.femm
+@pytest.mark.skip(reason="FEMM: unfinished in v1, to run with FEMM 5.0 (docs/v2, Step 11)")
 def test_LSRPM_simulation():
     # Create the Simulation
     LSRPM = load(join(DATA_DIR, "machine", "LSRPM_001.json"))

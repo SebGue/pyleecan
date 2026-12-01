@@ -15,13 +15,15 @@ from pyleecan.mesh.solution_vector import SolutionVector
 from pyleecan.scidatatool.vector_field import VectorField
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
+from tests._test_paths import TEST_DATA_DIR
 from tests._test_paths import save_plot_path as save_path
 
 DELTA = 1e-6
 
 
-@pytest.mark.skip(reason="skipped in v1 without a reason: to investigate")
+@pytest.mark.skip(reason="FEMM: sign of the forces to decide first (docs/v2/backlog.md)")
 @pytest.mark.slow
+@pytest.mark.femm
 def test_Benchmark_Tensor():
     """Validation of the AGSF spectrum calculation for IPMSM machine"""
 
@@ -61,7 +63,7 @@ def test_Benchmark_Tensor():
     out = simu.run()
 
     # CSV import
-    path = save_path.replace("Results/Plot", "Data/Benchmark_model_stator_ms.csv")
+    path = join(TEST_DATA_DIR, "Benchmark_model_stator_ms.csv")
     with open(path, "r") as file:
         reader = csv.reader(file, skipinitialspace=True)
         l1 = next(reader)

@@ -129,14 +129,11 @@ class SolutionVector(Solution):
             if "radial" in results:
                 field_list.append(results["radial"])
 
-            if "axial" in results and self.dimension == 3:
-                field_list.append(results["axial"])
-
-            # if "circ" in results:
-            #     field_dict["1"] = results["circ"]
-
             if "tangential" in results:
                 field_list.append(results["tangential"])
+
+            if "axial" in results and self.dimension == 3:  # (r, phi, z)
+                field_list.append(results["axial"])
 
         field = np.array(field_list)
         field = np.moveaxis(field, 0, ind_0)
