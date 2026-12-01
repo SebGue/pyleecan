@@ -9,9 +9,9 @@ from pydantic import Field
 
 from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
-from pyleecan.elmer.elmer_results_vtu import ElmerResultsVTU
-from pyleecan.elmer.section import MATC, File, Section, Variable
-from pyleecan.elmer.solver_input_file import SolverInputFile
+from pyleecan.interfaces.elmer.elmer_results_vtu import ElmerResultsVTU
+from pyleecan.interfaces.elmer.section import MATC, File, Section, Variable
+from pyleecan.interfaces.elmer.solver_input_file import SolverInputFile
 from pyleecan.structural.structural import Structural
 from pyleecan.utils.get_path_binary import get_path_binary
 from pyleecan.utils.labels import (

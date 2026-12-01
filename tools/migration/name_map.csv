@@ -1,7 +1,7 @@
 category,legacy,current,final,action
 classes,,src/pyleecan/Classes_pydantic/converter/__init__.py,src/pyleecan/converter/__init__.py,rename
 classes,,src/pyleecan/Classes_pydantic/electrical/__init__.py,src/pyleecan/electrical/__init__.py,rename
-classes,,src/pyleecan/Classes_pydantic/elmer/__init__.py,src/pyleecan/elmer/__init__.py,rename
+classes,,src/pyleecan/Classes_pydantic/elmer/__init__.py,src/pyleecan/interfaces/elmer/__init__.py,rename
 classes,,src/pyleecan/Classes_pydantic/force/__init__.py,src/pyleecan/force/__init__.py,rename
 classes,,src/pyleecan/Classes_pydantic/geometry/__init__.py,src/pyleecan/geometry/__init__.py,rename
 classes,,src/pyleecan/Classes_pydantic/gui_option/__init__.py,src/pyleecan/gui_option/__init__.py,rename
@@ -29,11 +29,11 @@ classes,src/pyleecan/Generator/ClassesRef/Converter/Rule.csv + src/pyleecan/Clas
 classes,src/pyleecan/Generator/ClassesRef/Converter/RuleComplex.csv + src/pyleecan/Classes/RuleComplex.py,src/pyleecan/Classes_pydantic/converter/rule_complex.py,src/pyleecan/converter/rule_complex.py,replace
 classes,src/pyleecan/Generator/ClassesRef/Converter/RuleEquation.csv + src/pyleecan/Classes/RuleEquation.py,src/pyleecan/Classes_pydantic/converter/rule_equation.py,src/pyleecan/converter/rule_equation.py,replace
 classes,src/pyleecan/Generator/ClassesRef/Converter/RuleSimple.csv + src/pyleecan/Classes/RuleSimple.py,src/pyleecan/Classes_pydantic/converter/rule_simple.py,src/pyleecan/converter/rule_simple.py,replace
-classes,src/pyleecan/Generator/ClassesRef/Elmer/Elmer.csv + src/pyleecan/Classes/Elmer.py,src/pyleecan/Classes_pydantic/elmer/elmer.py,src/pyleecan/elmer/elmer.py,replace
-classes,src/pyleecan/Generator/ClassesRef/Elmer/ElmerResults.csv + src/pyleecan/Classes/ElmerResults.py,src/pyleecan/Classes_pydantic/elmer/elmer_results.py,src/pyleecan/elmer/elmer_results.py,replace
-classes,src/pyleecan/Generator/ClassesRef/Elmer/ElmerResultsVTU.csv + src/pyleecan/Classes/ElmerResultsVTU.py,src/pyleecan/Classes_pydantic/elmer/elmer_results_vtu.py,src/pyleecan/elmer/elmer_results_vtu.py,replace
-classes,src/pyleecan/Generator/ClassesRef/Elmer/Section.csv + src/pyleecan/Classes/Section.py,src/pyleecan/Classes_pydantic/elmer/section.py,src/pyleecan/elmer/section.py,replace
-classes,src/pyleecan/Generator/ClassesRef/Elmer/SolverInputFile.csv + src/pyleecan/Classes/SolverInputFile.py,src/pyleecan/Classes_pydantic/elmer/solver_input_file.py,src/pyleecan/elmer/solver_input_file.py,replace
+classes,src/pyleecan/Generator/ClassesRef/Elmer/Elmer.csv + src/pyleecan/Classes/Elmer.py,src/pyleecan/Classes_pydantic/elmer/elmer.py,src/pyleecan/interfaces/elmer/elmer.py,replace
+classes,src/pyleecan/Generator/ClassesRef/Elmer/ElmerResults.csv + src/pyleecan/Classes/ElmerResults.py,src/pyleecan/Classes_pydantic/elmer/elmer_results.py,src/pyleecan/interfaces/elmer/elmer_results.py,replace
+classes,src/pyleecan/Generator/ClassesRef/Elmer/ElmerResultsVTU.csv + src/pyleecan/Classes/ElmerResultsVTU.py,src/pyleecan/Classes_pydantic/elmer/elmer_results_vtu.py,src/pyleecan/interfaces/elmer/elmer_results_vtu.py,replace
+classes,src/pyleecan/Generator/ClassesRef/Elmer/Section.csv + src/pyleecan/Classes/Section.py,src/pyleecan/Classes_pydantic/elmer/section.py,src/pyleecan/interfaces/elmer/section.py,replace
+classes,src/pyleecan/Generator/ClassesRef/Elmer/SolverInputFile.csv + src/pyleecan/Classes/SolverInputFile.py,src/pyleecan/Classes_pydantic/elmer/solver_input_file.py,src/pyleecan/interfaces/elmer/solver_input_file.py,replace
 classes,src/pyleecan/Generator/ClassesRef/GUI_Option/GUIOption.csv + src/pyleecan/Classes/GUIOption.py,src/pyleecan/Classes_pydantic/gui_option/gui_option.py,src/pyleecan/gui_option/gui_option.py,replace
 classes,src/pyleecan/Generator/ClassesRef/GUI_Option/Unit.csv + src/pyleecan/Classes/Unit.py,src/pyleecan/Classes_pydantic/gui_option/unit.py,src/pyleecan/gui_option/unit.py,replace
 classes,src/pyleecan/Generator/ClassesRef/Geometry/Arc.csv + src/pyleecan/Classes/Arc.py,src/pyleecan/Classes_pydantic/geometry/arc.py,src/pyleecan/geometry/arc.py,replace
@@ -1790,24 +1790,24 @@ methods,src/pyleecan/Methods/Converter/RuleSimple/convert_to_P.py,src/pyleecan/M
 methods,src/pyleecan/Methods/Converter/RuleSimple/convert_to_other.py,src/pyleecan/Methods_new/converter/RuleSimple/convert_to_other.py,src/pyleecan/converter/rule_simple.py,inline
 methods,src/pyleecan/Methods/Converter/__init__.py,,,delete
 methods,src/pyleecan/Methods/Elmer/ElmerResults/__init__.py,,,delete
-methods,src/pyleecan/Methods/Elmer/ElmerResults/get_data.py,src/pyleecan/Methods_new/elmer/ElmerResults/get_data.py,src/pyleecan/elmer/elmer_results.py,inline
-methods,src/pyleecan/Methods/Elmer/ElmerResults/load_columns.py,src/pyleecan/Methods_new/elmer/ElmerResults/load_columns.py,src/pyleecan/elmer/elmer_results.py,inline
-methods,src/pyleecan/Methods/Elmer/ElmerResults/load_data.py,src/pyleecan/Methods_new/elmer/ElmerResults/load_data.py,src/pyleecan/elmer/elmer_results.py,inline
+methods,src/pyleecan/Methods/Elmer/ElmerResults/get_data.py,src/pyleecan/Methods_new/elmer/ElmerResults/get_data.py,src/pyleecan/interfaces/elmer/elmer_results.py,inline
+methods,src/pyleecan/Methods/Elmer/ElmerResults/load_columns.py,src/pyleecan/Methods_new/elmer/ElmerResults/load_columns.py,src/pyleecan/interfaces/elmer/elmer_results.py,inline
+methods,src/pyleecan/Methods/Elmer/ElmerResults/load_data.py,src/pyleecan/Methods_new/elmer/ElmerResults/load_data.py,src/pyleecan/interfaces/elmer/elmer_results.py,inline
 methods,src/pyleecan/Methods/Elmer/ElmerResultsVTU/__init__.py,,,delete
-methods,src/pyleecan/Methods/Elmer/ElmerResultsVTU/build_meshsolution.py,src/pyleecan/Methods_new/elmer/ElmerResultsVTU/build_meshsolution.py,src/pyleecan/elmer/elmer_results_vtu.py,inline
-methods,src/pyleecan/Methods/Elmer/Section/__delitem__.py,src/pyleecan/Methods_new/elmer/Section/__delitem__.py,src/pyleecan/elmer/section.py,inline
-methods,src/pyleecan/Methods/Elmer/Section/__getitem__.py,src/pyleecan/Methods_new/elmer/Section/__getitem__.py,src/pyleecan/elmer/section.py,inline
+methods,src/pyleecan/Methods/Elmer/ElmerResultsVTU/build_meshsolution.py,src/pyleecan/Methods_new/elmer/ElmerResultsVTU/build_meshsolution.py,src/pyleecan/interfaces/elmer/elmer_results_vtu.py,inline
+methods,src/pyleecan/Methods/Elmer/Section/__delitem__.py,src/pyleecan/Methods_new/elmer/Section/__delitem__.py,src/pyleecan/interfaces/elmer/section.py,inline
+methods,src/pyleecan/Methods/Elmer/Section/__getitem__.py,src/pyleecan/Methods_new/elmer/Section/__getitem__.py,src/pyleecan/interfaces/elmer/section.py,inline
 methods,src/pyleecan/Methods/Elmer/Section/__init__.py,,,delete
-methods,src/pyleecan/Methods/Elmer/Section/__iter__.py,src/pyleecan/Methods_new/elmer/Section/__iter__.py,src/pyleecan/elmer/section.py,inline
-methods,src/pyleecan/Methods/Elmer/Section/__len__.py,src/pyleecan/Methods_new/elmer/Section/__len__.py,src/pyleecan/elmer/section.py,inline
-methods,src/pyleecan/Methods/Elmer/Section/__missing__.py,src/pyleecan/Methods_new/elmer/Section/__missing__.py,src/pyleecan/elmer/section.py,inline
-methods,src/pyleecan/Methods/Elmer/Section/__reversed__.py,src/pyleecan/Methods_new/elmer/Section/__reversed__.py,src/pyleecan/elmer/section.py,inline
-methods,src/pyleecan/Methods/Elmer/Section/__setitem__.py,src/pyleecan/Methods_new/elmer/Section/__setitem__.py,src/pyleecan/elmer/section.py,inline
-methods,src/pyleecan/Methods/Elmer/Section/keys.py,src/pyleecan/Methods_new/elmer/Section/keys.py,src/pyleecan/elmer/section.py,inline
-methods,src/pyleecan/Methods/Elmer/Section/pop.py,src/pyleecan/Methods_new/elmer/Section/pop.py,src/pyleecan/elmer/section.py,inline
-methods,src/pyleecan/Methods/Elmer/Section/write.py,src/pyleecan/Methods_new/elmer/Section/write.py,src/pyleecan/elmer/section.py,inline
+methods,src/pyleecan/Methods/Elmer/Section/__iter__.py,src/pyleecan/Methods_new/elmer/Section/__iter__.py,src/pyleecan/interfaces/elmer/section.py,inline
+methods,src/pyleecan/Methods/Elmer/Section/__len__.py,src/pyleecan/Methods_new/elmer/Section/__len__.py,src/pyleecan/interfaces/elmer/section.py,inline
+methods,src/pyleecan/Methods/Elmer/Section/__missing__.py,src/pyleecan/Methods_new/elmer/Section/__missing__.py,src/pyleecan/interfaces/elmer/section.py,inline
+methods,src/pyleecan/Methods/Elmer/Section/__reversed__.py,src/pyleecan/Methods_new/elmer/Section/__reversed__.py,src/pyleecan/interfaces/elmer/section.py,inline
+methods,src/pyleecan/Methods/Elmer/Section/__setitem__.py,src/pyleecan/Methods_new/elmer/Section/__setitem__.py,src/pyleecan/interfaces/elmer/section.py,inline
+methods,src/pyleecan/Methods/Elmer/Section/keys.py,src/pyleecan/Methods_new/elmer/Section/keys.py,src/pyleecan/interfaces/elmer/section.py,inline
+methods,src/pyleecan/Methods/Elmer/Section/pop.py,src/pyleecan/Methods_new/elmer/Section/pop.py,src/pyleecan/interfaces/elmer/section.py,inline
+methods,src/pyleecan/Methods/Elmer/Section/write.py,src/pyleecan/Methods_new/elmer/Section/write.py,src/pyleecan/interfaces/elmer/section.py,inline
 methods,src/pyleecan/Methods/Elmer/SolverInputFile/__init__.py,,,delete
-methods,src/pyleecan/Methods/Elmer/SolverInputFile/write.py,src/pyleecan/Methods_new/elmer/SolverInputFile/write.py,src/pyleecan/elmer/solver_input_file.py,inline
+methods,src/pyleecan/Methods/Elmer/SolverInputFile/write.py,src/pyleecan/Methods_new/elmer/SolverInputFile/write.py,src/pyleecan/interfaces/elmer/solver_input_file.py,inline
 methods,src/pyleecan/Methods/GUI_Option/Unit/__init__.py,,,delete
 methods,src/pyleecan/Methods/GUI_Option/Unit/get_m.py,src/pyleecan/Methods_new/gui_option/Unit/get_m.py,src/pyleecan/gui_option/unit.py,inline
 methods,src/pyleecan/Methods/GUI_Option/Unit/get_m2.py,src/pyleecan/Methods_new/gui_option/Unit/get_m2.py,src/pyleecan/gui_option/unit.py,inline
@@ -4103,7 +4103,7 @@ tests,Tests/Methods/Mesh/test_plot_contour.py,Tests/New/Methods/Mesh/test_plot_c
 tests,Tests/Methods/Mesh/test_plot_mesh.py,Tests/New/Methods/Mesh/test_plot_mesh.py,tests/mesh/test_plot_mesh.py,rename
 tests,Tests/Methods/Mesh/test_plot_meshsol.py,Tests/New/Methods/Mesh/test_plot_meshsol.py,tests/mesh/test_plot_meshsol.py,rename
 tests,Tests/Methods/Simulation/__init__.py,,,delete
-tests,Tests/Methods/Simulation/test_ElmerResult_load_data.py,Tests/New/Methods/Simulation/test_ElmerResult_load_data.py,tests/simulation/test_elmer_result_load_data.py,rename
+tests,Tests/Methods/Simulation/test_ElmerResult_load_data.py,Tests/New/Methods/Simulation/test_ElmerResult_load_data.py,tests/interfaces/test_elmer_result_load_data.py,rename
 tests,Tests/Methods/Simulation/test_FEMM_clean.py,Tests/New/Methods/Simulation/test_FEMM_clean.py,tests/simulation/test_femm_clean.py,rename
 tests,Tests/Methods/Simulation/test_ForceTensor_compforce.py,Tests/New/Methods/Simulation/test_ForceTensor_compforce.py,tests/simulation/test_force_tensor_compforce.py,rename
 tests,Tests/Methods/Simulation/test_InCurrent_meth.py,Tests/New/Methods/Simulation/test_InCurrent_meth.py,tests/simulation/test_in_current_meth.py,rename

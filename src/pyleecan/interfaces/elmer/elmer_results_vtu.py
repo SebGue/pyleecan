@@ -9,7 +9,7 @@ from pydantic import Field
 
 from pyleecan._core.errors import ElmerResultsVTUError
 from pyleecan._core.logger_context import get_logger
-from pyleecan.elmer.elmer import Elmer
+from pyleecan.interfaces.elmer.elmer import Elmer
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.mesh_vtk import MeshVTK
 from pyleecan.mesh.solution_data import SolutionData

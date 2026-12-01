@@ -6,7 +6,7 @@ from typing import Any
 from pydantic import Field
 
 from pyleecan._core.errors import ElmerSectionError
-from pyleecan.elmer.elmer import Elmer
+from pyleecan.interfaces.elmer.elmer import Elmer
 
 
 class Section(Elmer):

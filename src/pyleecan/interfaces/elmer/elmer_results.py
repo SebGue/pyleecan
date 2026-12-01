@@ -7,7 +7,7 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.logger_context import get_logger
-from pyleecan.elmer.elmer import Elmer
+from pyleecan.interfaces.elmer.elmer import Elmer
 
 
 class ElmerResults(Elmer):

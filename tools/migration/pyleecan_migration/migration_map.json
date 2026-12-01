@@ -671,17 +671,17 @@
   },
   "pyleecan.Classes.Elmer": {
    "Elmer": {
-    "to": "pyleecan.elmer:Elmer"
+    "to": "pyleecan.interfaces.elmer:Elmer"
    }
   },
   "pyleecan.Classes.ElmerResults": {
    "ElmerResults": {
-    "to": "pyleecan.elmer:ElmerResults"
+    "to": "pyleecan.interfaces.elmer:ElmerResults"
    }
   },
   "pyleecan.Classes.ElmerResultsVTU": {
    "ElmerResultsVTU": {
-    "to": "pyleecan.elmer:ElmerResultsVTU"
+    "to": "pyleecan.interfaces.elmer:ElmerResultsVTU"
    }
   },
   "pyleecan.Classes.EndWinding": {
@@ -1521,7 +1521,7 @@
   },
   "pyleecan.Classes.Section": {
    "Section": {
-    "to": "pyleecan.elmer:Section"
+    "to": "pyleecan.interfaces.elmer:Section"
    }
   },
   "pyleecan.Classes.Segment": {
@@ -1776,7 +1776,7 @@
   },
   "pyleecan.Classes.SolverInputFile": {
    "SolverInputFile": {
-    "to": "pyleecan.elmer:SolverInputFile"
+    "to": "pyleecan.interfaces.elmer:SolverInputFile"
    }
   },
   "pyleecan.Classes.StructElmer": {
@@ -7974,8 +7974,8 @@
   },
   "Elmer": {
    "class": "Elmer",
-   "module": "pyleecan.elmer.elmer",
-   "package": "pyleecan.elmer",
+   "module": "pyleecan.interfaces.elmer.elmer",
+   "package": "pyleecan.interfaces.elmer",
    "mothers": [],
    "parameters": [
     "logger_name"
@@ -7985,8 +7985,8 @@
   },
   "ElmerResults": {
    "class": "ElmerResults",
-   "module": "pyleecan.elmer.elmer_results",
-   "package": "pyleecan.elmer",
+   "module": "pyleecan.interfaces.elmer.elmer_results",
+   "package": "pyleecan.interfaces.elmer",
    "mothers": [
     "Elmer"
    ],
@@ -8003,8 +8003,8 @@
   },
   "ElmerResultsVTU": {
    "class": "ElmerResultsVTU",
-   "module": "pyleecan.elmer.elmer_results_vtu",
-   "package": "pyleecan.elmer",
+   "module": "pyleecan.interfaces.elmer.elmer_results_vtu",
+   "package": "pyleecan.interfaces.elmer",
    "mothers": [
     "Elmer"
    ],
@@ -11277,8 +11277,8 @@
   },
   "Section": {
    "class": "Section",
-   "module": "pyleecan.elmer.section",
-   "package": "pyleecan.elmer",
+   "module": "pyleecan.interfaces.elmer.section",
+   "package": "pyleecan.interfaces.elmer",
    "mothers": [
     "Elmer"
    ],
@@ -12289,8 +12289,8 @@
   },
   "SolverInputFile": {
    "class": "SolverInputFile",
-   "module": "pyleecan.elmer.solver_input_file",
-   "package": "pyleecan.elmer",
+   "module": "pyleecan.interfaces.elmer.solver_input_file",
+   "package": "pyleecan.interfaces.elmer",
    "mothers": [
     "Elmer"
    ],

@@ -49,11 +49,11 @@ NORMALIZATION_CLASS_NAMES = {
 CLASS_PACKAGES = (
     "converter",
     "electrical",
-    "elmer",
     "force",
     "geometry",
     "gui_option",
     "import_data",
+    "interfaces.elmer",
     "loss",
     "machine",
     "magnetics",
@@ -67,7 +67,7 @@ CLASS_PACKAGES = (
     "slot",
     "structural",
 )
-"""Sub-packages holding the classes"""
+"""Sub-packages holding the classes ("folder.sub_folder" for a nested one)"""
 
 SUPPORT_CLASSES = {
     # The FEMM handlers kept in OutMagFEMM.handler_list are saved with the
@@ -137,7 +137,7 @@ def find_module_paths(package_dir, subpackages=None):
     """
     paths = {}
     for name in sorted(CLASS_PACKAGES if subpackages is None else subpackages):
-        subpackage = Path(package_dir) / name
+        subpackage = Path(package_dir, *name.split("."))
         if not (subpackage / "__init__.py").is_file():
             continue
         for module_file in sorted(subpackage.glob("*.py")):
@@ -147,9 +147,9 @@ def find_module_paths(package_dir, subpackages=None):
             if module in paths:
                 raise ImportError(
                     f"Class module {module!r} is defined in both "
-                    f"{paths[module]!r} and {subpackage.name}.{module!r}"
+                    f"{paths[module]!r} and '{name}.{module}'"
                 )
-            paths[module] = f"{subpackage.name}.{module}"
+            paths[module] = f"{name}.{module}"
     return paths
 
 

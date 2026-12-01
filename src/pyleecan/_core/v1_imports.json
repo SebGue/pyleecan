@@ -111,13 +111,13 @@
 "ElementMat": "from pyleecan.mesh import ElementMat"
 },
 "pyleecan.Classes.Elmer": {
-"Elmer": "from pyleecan.elmer import Elmer"
+"Elmer": "from pyleecan.interfaces.elmer import Elmer"
 },
 "pyleecan.Classes.ElmerResults": {
-"ElmerResults": "from pyleecan.elmer import ElmerResults"
+"ElmerResults": "from pyleecan.interfaces.elmer import ElmerResults"
 },
 "pyleecan.Classes.ElmerResultsVTU": {
-"ElmerResultsVTU": "from pyleecan.elmer import ElmerResultsVTU"
+"ElmerResultsVTU": "from pyleecan.interfaces.elmer import ElmerResultsVTU"
 },
 "pyleecan.Classes.EndWinding": {
 "EndWinding": "from pyleecan.machine import EndWinding"
@@ -621,7 +621,7 @@
 "ScalarProductL2": "from pyleecan.mesh import ScalarProductL2"
 },
 "pyleecan.Classes.Section": {
-"Section": "from pyleecan.elmer import Section"
+"Section": "from pyleecan.interfaces.elmer import Section"
 },
 "pyleecan.Classes.Segment": {
 "Segment": "from pyleecan.geometry import Segment"
@@ -774,7 +774,7 @@
 "SolutionVector": "from pyleecan.mesh import SolutionVector"
 },
 "pyleecan.Classes.SolverInputFile": {
-"SolverInputFile": "from pyleecan.elmer import SolverInputFile"
+"SolverInputFile": "from pyleecan.interfaces.elmer import SolverInputFile"
 },
 "pyleecan.Classes.StructElmer": {
 "StructElmer": "from pyleecan.structural import StructElmer"

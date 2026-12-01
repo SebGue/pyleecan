@@ -6,7 +6,7 @@ from typing import Any, ClassVar
 from pydantic import Field
 
 from pyleecan import __version__
-from pyleecan.elmer.elmer import Elmer
+from pyleecan.interfaces.elmer.elmer import Elmer
 
 
 class SolverInputFile(Elmer):

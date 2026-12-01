@@ -84,6 +84,15 @@ def test_lookup_rejects_duplicate_module(tmp_path):
         find_module_paths(tmp_path, ("a", "b"))
 
 
+def test_lookup_nested_package():
+    """A package of classes can be in a folder (interfaces)"""
+    assert find_module_paths(CLASS_DIR)["solver_input_file"] == (
+        "interfaces.elmer.solver_input_file"
+    )
+    cls = _import.import_class("SolverInputFile")
+    assert cls.__module__ == "pyleecan.interfaces.elmer.solver_input_file"
+
+
 def test_class_info_bound_to_package():
     class_dict = ClassInfo().get_dict()
     assert len(class_dict) == len(find_module_paths(CLASS_DIR))

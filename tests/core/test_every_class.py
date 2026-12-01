@@ -103,7 +103,7 @@ def test_unknown_names(cls):
 
 def test_field_name_of_the_files():
     """A field whose name in the files starts with "_": both names are accepted."""
-    from pyleecan.elmer.section import Section
+    from pyleecan.interfaces.elmer.section import Section
 
     section = Section(section="Body")
     section["a"] = 1  # methods use self._statements
