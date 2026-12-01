@@ -171,7 +171,7 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 - [x] Skipped tests: 24 left, each one with its reason (FEMM, LUT, decisions; 2026-12-01, backlog).
 - [x] Isolation: folder of the user, results and configuration in `tests/Results`, no window,
       same random values in every run (2026-11-30).
-- [ ] `tmp_path` instead of `tests/Results`, machines from shared fixtures; warnings as errors;
+- [x] Warnings as errors (2026-12-01). [ ] `tmp_path` instead of `tests/results`, machines from shared fixtures;
       memory of a full run.
 - [x] `pyproject.toml` as the single configuration file: pytest, coverage, ruff, `ty` and tox;
       `ruff check` passes (syntax, undefined names, module names, imports).

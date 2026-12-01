@@ -41,9 +41,9 @@ class Segment(Line):
         Default: 0
     """
 
-    begin: Complex = 0
+    begin: Complex = 0j
     """begin point of the line"""
-    end: Complex = 0
+    end: Complex = 0j
     """end point of the line"""
 
     # Inlined from Methods.Geometry.Segment.check

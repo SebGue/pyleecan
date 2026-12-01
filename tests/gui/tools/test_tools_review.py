@@ -4,6 +4,7 @@ from os.path import join
 
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas
 import pytest
 from PySide6 import QtWidgets
 from PySide6.QtCore import QModelIndex, Qt
@@ -13,6 +14,7 @@ from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.tools.checkable_combo_box import CheckableComboBox
 from pyleecan.gui.tools.class_tree_widget import ClassTreeWidget
 from pyleecan.gui.tools.machine_plot_widget import MachinePlotWidget
+from pyleecan.gui.tools.w_import.w_import_excel import w_import_excel
 from pyleecan.gui.tools.w_import.w_import_excel.w_import_excel import WImportExcel
 from pyleecan.gui.tools.w_mesh_solution.w_mesh_solution import WMeshSolution
 from pyleecan.gui.tools.w_table_data.d_table_data import DTableData
@@ -22,6 +24,7 @@ from pyleecan.gui.tools.w_table_parameter_edit.w_table_parameter_edit import (
 )
 from pyleecan.gui.tools.w_tree_edit.w_tree_edit import WTreeEdit
 from pyleecan.mesh import ElementMat, MeshMat, MeshSolution, NodeMat, SolutionMat
+from tests._test_paths import TEST_DATA_DIR
 
 pytestmark = pytest.mark.gui
 
@@ -163,3 +166,24 @@ def test_mesh_solution():
     assert widget.groupSelection.currentData() == ["half"]
     widget.resetRange()
     assert widget._vmax == 1
+
+
+@pytest.mark.parametrize("extension", ["xls", "xlsx"])
+def test_excel_file_closed(tmp_path, monkeypatch, extension):
+    """The file of the user is not locked (Windows)"""
+    files = []
+
+    class File(pandas.ExcelFile):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            files.append(self)
+
+        def close(self):
+            super().close()
+            files.remove(self)
+
+    monkeypatch.setattr(w_import_excel, "ExcelFile", File)
+    path = join(TEST_DATA_DIR, "test_BH_Import." + extension)
+    widget = WImportExcel(load_path=path)
+    assert widget.c_sheet.count() > 0
+    assert files == []

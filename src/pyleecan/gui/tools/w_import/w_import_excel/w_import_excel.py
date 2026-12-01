@@ -97,25 +97,26 @@ class WImportExcel(Ui_WImportExcel, QDialog):
         """Complete the combobox with the sheet name from the Excel file"""
         if is_excel_file(self.load_path):
             # Get Sheet names
-            xls_file = ExcelFile(self.load_path)
+            with ExcelFile(self.load_path) as xls_file:  # Closed: not locked on Windows
+                sheet_names = xls_file.sheet_names
             # Disable combobox if only one sheet
-            if len(xls_file.sheet_names) > 1:
+            if len(sheet_names) > 1:
                 self.c_sheet.setEnabled(True)
             else:
                 self.c_sheet.setEnabled(False)
             self.c_sheet.blockSignals(True)
             # Fill combobox
             self.c_sheet.clear()
-            for name in xls_file.sheet_names:
+            for name in sheet_names:
                 self.c_sheet.addItem(name)
             # Select current index
             if (
                 self.data.sheet not in ["", None]
-                and self.data.sheet in xls_file.sheet_names
+                and self.data.sheet in sheet_names
             ):
                 self.c_sheet.setCurrentText(self.data.sheet)
             else:
-                self.data.sheet = xls_file.sheet_names[0]
+                self.data.sheet = sheet_names[0]
                 self.c_sheet.setCurrentIndex(0)
             self.c_sheet.blockSignals(False)
         else:

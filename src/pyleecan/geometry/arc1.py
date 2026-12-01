@@ -32,9 +32,9 @@ class Arc1(Arc):
         Default: True
     """
 
-    begin: Complex = 0
+    begin: Complex = 0j
     """begin point of the arc"""
-    end: Complex = 0
+    end: Complex = 0j
     """end point of the arc"""
     radius: float = 0
     """Radius of the arc (can be + or -)"""

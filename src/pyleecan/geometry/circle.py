@@ -34,7 +34,7 @@ class Circle(Surface):
 
     radius: float = Field(default=1, ge=0)
     """Radius of the circle"""
-    center: Complex = 0
+    center: Complex = 0j
     """center of the Circle"""
     prop_dict: dict[str, Any] = Field(default_factory=dict)
     """Property dict to apply on the lines"""

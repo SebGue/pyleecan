@@ -116,7 +116,9 @@ class pv_plotter_pyleecan:
             else:
                 # Convert point_data to cell data
                 mesh_cell = mesh_pv.point_data_to_cell_data()
-                surf = mesh_cell.extract_geometry()
+                surf = mesh_cell.extract_surface(
+                    algorithm="geometry", pass_pointid=False, pass_cellid=False
+                )
                 centers2 = surf.cell_centers()
                 centers2.vectors = surf["field_to_plot"]
                 arrows_plt = centers2.arrows

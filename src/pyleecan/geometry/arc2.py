@@ -30,9 +30,9 @@ class Arc2(Arc):
         Unit: rad; Default: 1.57079633; Minimum: -6.283185308; Maximum: 6.283185308
     """
 
-    begin: Complex = 0
+    begin: Complex = 0j
     """begin point of the arc"""
-    center: Complex = 0
+    center: Complex = 0j
     """center of the arc"""
     angle: float = Field(
         default=1.57079633,

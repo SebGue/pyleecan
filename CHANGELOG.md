@@ -221,6 +221,7 @@ Machine, slots and windings:
 - GUI: "draw in GMSH" always failed; a machine of a type the GUI does not know was a `ValueError`
   instead of the message; a simulation which fails raised a second error hiding the first one
   (now shown in a popup).
+- GUI: an Excel file to import was left open (locked on Windows).
 - GUI, DXF: the button to save the figure was an error; nothing to open without a file (error).
 - GUI, materials: the table of the losses was always seen as modified, as it was compared with its
   transposition.

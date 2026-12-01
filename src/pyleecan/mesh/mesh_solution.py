@@ -592,7 +592,9 @@ class MeshSolution(PyleecanModel):
                     mesh_cell = mesh_pv
             if is_surf:
                 # Extract surface
-                surf = mesh_cell.extract_geometry()
+                surf = mesh_cell.extract_surface(
+                    algorithm="geometry", pass_pointid=False, pass_cellid=False
+                )
                 if field.dtype == float:
                     field = surf["real"]
                 else:

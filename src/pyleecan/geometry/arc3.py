@@ -30,9 +30,9 @@ class Arc3(Arc):
         Default: True
     """
 
-    begin: Complex = 0
+    begin: Complex = 0j
     """begin point of the arc"""
-    end: Complex = 0
+    end: Complex = 0j
     """end of the arc"""
     is_trigo_direction: bool = True
     """Rotation direction of the arc"""

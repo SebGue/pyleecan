@@ -3014,7 +3014,13 @@ do not block the other Phase 2 increments.
     - [ ] `StructElmer` (3 tests): `process_mesh` needs a `surf_type` in the names of the boundaries,
           which do not have one since the label change of v1; magnets of zero height refused
           (`SlotM11(H0=0)`).
-    - [ ] `tmp_path`, warnings as errors.
+    - [x] (2026-12-01) Warnings as errors (`filterwarnings` of `pyproject.toml`): those of `pyleecan`
+          and of the tests, not those of the other libraries. 105 warnings fixed or filtered (no window,
+          NaN of impossible dimensions). Figures closed after each test. Found: Excel file left
+          open by the GUI, methods removed soon from pyvista, default `0` of complex fields.
+    - [ ] To decide: `DataND._get_freqs` with speed and order axes: `speed * 60 / order` (should be
+          `speed / 60 * order`), infinite for the order 0.
+    - [ ] `tmp_path` instead of `tests/results`, shared machines.
 - [x] (2026-11-30) Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.

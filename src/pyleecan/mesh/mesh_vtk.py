@@ -222,7 +222,7 @@ class MeshVTK(Mesh):
 
         # Get the connectivity of each element
         for cell_type, start_offset, end_offset in zip(
-            mesh.celltypes, mesh.offset[:-1], mesh.offset[1:]
+            mesh.celltypes, mesh.cell_offsets[:-1], mesh.cell_offsets[1:]
         ):
             nodes_indice = mesh.cell_connectivity[start_offset:end_offset]
             elements[pv_to_str[cell_type]].append(nodes_indice)
@@ -437,7 +437,9 @@ class MeshVTK(Mesh):
         # Extract the outer surface of the mesh
         else:
             mesh = self.get_mesh_pv(indices=indices)
-            surf = mesh.extract_geometry()
+            surf = mesh.extract_surface(
+                algorithm="geometry", pass_pointid=False, pass_cellid=False
+            )
 
             if self.is_vtk_surf:
                 surf.save(self.surf_path + "/" + self.surf_name + ".vtk")

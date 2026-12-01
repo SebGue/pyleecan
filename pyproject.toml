@@ -102,6 +102,19 @@ testpaths = ["tests"]
 pythonpath = ["."]
 addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config"]
 timeout = 3600  # A test waiting for a window
+filterwarnings = [
+    "error:::pyleecan",  # Not the warnings of the other libraries
+    "error:::tests",
+    "ignore:FigureCanvasAgg is non-interactive",  # No window in the tests
+    "ignore:Tight layout not applied",
+    "ignore:Creating legend with loc",  # Depends on the speed of the computer
+    # Impossible dimensions: the result is NaN, refused by the checks
+    "ignore:invalid value encountered:RuntimeWarning:pyleecan.(slot|machine|geometry)",
+    "ignore:The iteration is not making good progress:RuntimeWarning:pyleecan.slot",
+    # Speed and order axes, null frequency (docs/v2/backlog.md)
+    "ignore:(divide by zero|invalid value) encountered:RuntimeWarning:pyleecan.scidatatool",
+    "ignore:.*invalid escape sequence:SyntaxWarning",  # Tutorials (docs/v2, Step 9)
+]
 markers = [
     "slow: more than 5 seconds",
     "very_slow: more than 1 minute",

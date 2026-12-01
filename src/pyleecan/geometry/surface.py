@@ -46,7 +46,7 @@ class Surface(PyleecanModel):
     PATCH_EDGE: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE"]
     PATCH_EDGE_ALPHA: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE_ALPHA"]
 
-    point_ref: Complex | None = 0
+    point_ref: Complex | None = 0j
     """Center of symmetry"""
     label: str = ""
     """Label of the surface"""

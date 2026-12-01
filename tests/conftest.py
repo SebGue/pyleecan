@@ -77,6 +77,14 @@ def same_random_values():
 
 
 @pytest.fixture(autouse=True)
+def close_figures():
+    """The figures of a test are not kept in memory."""
+    yield
+    if "matplotlib.pyplot" in sys.modules:
+        sys.modules["matplotlib.pyplot"].close("all")
+
+
+@pytest.fixture(autouse=True)
 def femm_marked(request, monkeypatch):
     """A test which is not marked "femm" does not start FEMM."""
     if request.node.get_closest_marker("femm"):

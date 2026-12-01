@@ -178,7 +178,7 @@ class WMeshSolution(QWidget):
             "vmax": self._vmax,
             # "shading": "gouraud"  # doesn't work with facecolors
         }
-        cont1 = ax.tripcolor(x, y, tri, facecolors=field, **kwargs)
+        cont1 = ax.tripcolor(x, y, triangles=tri, facecolors=field, **kwargs)
 
         # generate a colorbar
         cbar = fig.colorbar(cont1, ax=ax)
