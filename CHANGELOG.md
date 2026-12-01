@@ -217,7 +217,7 @@ Machine, slots and windings:
   holes, `CondType12` without conductor diameter. `SPMSM_002`: diameter with the insulation.
   `BMW_i3`, `TESLA_S`, `Stellantis_IPMSM_test`, `Stellantis_IPMSM_test_doubleV`: `Wins_cond` was
   the diameter of one wire; smallest circle holding the wires with their insulation (computed,
-  not measured).
+  not measured). `LSPM_001`: 2 pole pairs for the cage, as the stator.
 - GUI: "draw in GMSH" always failed; a machine of a type the GUI does not know was a `ValueError`
   instead of the message; a simulation which fails raised a second error hiding the first one
   (now shown in a popup).

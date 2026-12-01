@@ -102,7 +102,7 @@ def test_plot_LSPM():
         Ntcoil=1,
         Npcp=1,
         type_connection=0,
-        p=3,
+        p=2,
         Lewout=17 * mm,
     )
 

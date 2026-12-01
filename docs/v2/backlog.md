@@ -2826,13 +2826,11 @@ do not block the other Phase 2 increments.
             replaced by the mechanical radius, but `Machine.check` never ran, see below;
       - [x] (2026-11-30) `Machine.check`: infinite recursion for most machines, `shaft.Drsh` without
             shaft (`super(type(self), self)`, also in v1);
-      - [ ] 14 of the 37 machines of the library were refused by `Machine.check`. [x] (2026-11-30) five
+      - [x] 14 of the 37 machines of the library were refused by `Machine.check`. [x] (2026-11-30) five
             checks fixed (both Jaguar, SCIM_010, LSRPM_001, slotless_M18 accepted), SPMSM_002
             corrected. Refused on purpose (agreed): SCIM_006, SCIM_L2EP (ring larger than the
-            bore, real values unknown), SPMSM_LamSlotMultiWind (magnets which touch). To decide:
-            `Wins_cond` of BMW_i3, TESLA_S, both Stellantis (diameter of one wire; not emptied: the
-            GUI needs it, the machines would stop at the conductor step); `p` of the cage of LSPM_001
-            (3, with 4 poles and p=2 in the stator; hidden by the assertion fixed);
+            bore, real values unknown), SPMSM_LamSlotMultiWind (magnets which touch). (2026-12-01)
+            `Wins_cond` of four machines and `p` of the cage of LSPM_001 corrected;
       - [ ] `EEC_LSRPM.comp_parameters`: unfinished in v1 (`self.N0`, `comp_fluxlinkage`
             of the magnetic model): finish or delete;
       - [ ] `EEC.comp_fluxlinkage`: its simulation took the result path of the simulation
@@ -2980,7 +2978,7 @@ do not block the other Phase 2 increments.
         (with their insulation); computed, not measured: 4.522, 6.307 and 2.012 mm (optimal packings of 15, 26,
         9 circles, rounded up to 1 um). Remove them from `REFUSED` in
         `tests/machine/test_machine_check.py`, add them to `CHANGED` in `tests/utils/test_user_dir.py`.
-  - [ ] `LSPM_001`: `p = 2` for the cage (library and `tests/data/load_gui`), same two lists; run
+  - [x] (2026-12-01) `LSPM_001`: `p = 2` for the cage (library and `tests/data/load_gui`), same two lists; run
         `tests/plot/test_lspm.py`.
   - [ ] Moves, a group of commits for each (renames alone, listed in `.git-blame-ignore-revs`, then the
         imports): `elmer` -> `interfaces/elmer`; `converter` -> `interfaces/motorcad` (both still found

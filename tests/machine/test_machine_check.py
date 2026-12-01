@@ -24,8 +24,6 @@ REFUSED = {
     # Ring larger than the bore of the stator
     "SCIM_006": M1C_RingTooLarge,
     "SCIM_L2EP_48s_2p": M1C_RingTooLarge,
-    # Cage with p=3, 4 poles (p=2 in the stator)
-    "LSPM_001": SquirrelCageCheckError,
     # Magnets which touch
     "SPMSM_LamSlotMultiWind": SlotCheckError,
 }
@@ -98,7 +96,6 @@ def test_lam_squirrel_cage_mag():
     """One hole is enough (was an assertion)"""
     rotor = load_machine("LSPM_001").rotor
     assert len(rotor.hole) == 1
-    rotor.winding.p = 2
     rotor.check()
     rotor.hole[0].Zh += 2
     with pytest.raises(SquirrelCageCheckError, match="same value for p"):

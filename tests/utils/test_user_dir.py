@@ -41,6 +41,7 @@ def content(folder):
 
 CHANGED = (
     "BMW_i3.json",
+    "LSPM_001.json",
     "SPMSM_002.json",
     "Stellantis_IPMSM_test.json",
     "Stellantis_IPMSM_test_doubleV.json",
