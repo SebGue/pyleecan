@@ -6,7 +6,7 @@ from unittest.mock import patch  # for unittest of input
 
 import pytest
 from numpy import array, ones, pi
-from pyleecan.gui.tools.draft import empty_all
+from pyleecan.gui.utils.draft import empty_all
 from pyleecan._core.equality import differences
 from pyleecan._core.errors import InitUnKnowClassError
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin

@@ -19,10 +19,10 @@ from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot_ud import SlotUD
 from pyleecan.geometry.segment import Segment
 from pyleecan.definitions import config_dict
-from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
 from pyleecan.gui.resources import pixmap_dict
-from pyleecan.gui.tools.mpl_canvas import MPLCanvas
+from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
 from pyleecan.loggers import GUI_LOG_NAME
 from pyleecan.gui.dxf.ui_dxf_slot import Ui_DXF_Slot
 from pyleecan.utils.init_fig import init_fig

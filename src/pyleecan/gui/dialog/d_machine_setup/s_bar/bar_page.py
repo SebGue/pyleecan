@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.cond_page import empty_cond
-from pyleecan.gui.tools.draft import missing_fields, missing_message
-from pyleecan.gui.tools.draft_page import DraftPage
+from pyleecan.gui.utils.draft import missing_fields, missing_message
+from pyleecan.gui.widgets.draft_page import DraftPage
 
 
 class BarPage(DraftPage):

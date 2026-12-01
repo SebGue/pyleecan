@@ -150,7 +150,7 @@
 "FrameBar": "from pyleecan.machine import FrameBar"
 },
 "pyleecan.Classes.GUIOption": {
-"GUIOption": "from pyleecan.gui.tools.units import GUIOption"
+"GUIOption": "from pyleecan.gui.utils.units import GUIOption"
 },
 "pyleecan.Classes.GaussPoint": {
 "GaussPoint": "from pyleecan.mesh import GaussPoint"
@@ -795,7 +795,7 @@
 "Trapeze": "from pyleecan.geometry import Trapeze"
 },
 "pyleecan.Classes.Unit": {
-"Unit": "from pyleecan.gui.tools.units import Unit"
+"Unit": "from pyleecan.gui.utils.units import Unit"
 },
 "pyleecan.Classes.VarLoad": {
 "VarLoad": "from pyleecan.simulation import VarLoad"
@@ -1097,7 +1097,7 @@
 "get_sliding_band": "method gmsh_pyleecan.get_sliding_band (from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan)"
 },
 "pyleecan.Functions.GUI.log_error": {
-"log_error": "from pyleecan.gui.tools.log_error import log_error"
+"log_error": "from pyleecan.gui.utils.log_error import log_error"
 },
 "pyleecan.Functions.Geometry.circle_from_3_points": {
 "circle_from_3_points": "from pyleecan.geometry.utils.plane_geometry import circle_from_3_points"
@@ -1292,7 +1292,7 @@
 "plot_3D_Data": "removed, use the plot_3D_Data method of the Data object"
 },
 "pyleecan.Functions.Plot.set_plot_gui_icon": {
-"set_plot_gui_icon": "from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon"
+"set_plot_gui_icon": "from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon"
 },
 "pyleecan.Functions.Save.save_array": {
 "save_array": "from pyleecan._core.io.save_array import save_array"
@@ -2637,58 +2637,58 @@
 "*": "module pyleecan.gui.resources.pyleecan_rc"
 },
 "pyleecan.GUI.Tools": {
-"*": "module pyleecan.gui.tools"
+"*": "module pyleecan.gui.widgets"
 },
 "pyleecan.GUI.Tools.CheckableComboBox": {
-"*": "module pyleecan.gui.tools.checkable_combo_box"
+"*": "module pyleecan.gui.widgets.checkable_combo_box"
 },
 "pyleecan.GUI.Tools.ClassTreeWidget": {
-"*": "module pyleecan.gui.tools.class_tree_widget"
+"*": "module pyleecan.gui.widgets.class_tree_widget"
 },
 "pyleecan.GUI.Tools.FloatEdit": {
-"*": "module pyleecan.gui.tools.float_edit"
+"*": "module pyleecan.gui.widgets.float_edit"
 },
 "pyleecan.GUI.Tools.GuiOption.Ui_GuiOption": {
-"*": "module pyleecan.gui.tools.gui_option.ui_gui_option"
+"*": "module pyleecan.gui.widgets.gui_option.ui_gui_option"
 },
 "pyleecan.GUI.Tools.GuiOption.WGuiOption": {
-"*": "module pyleecan.gui.tools.gui_option.w_gui_option"
+"*": "module pyleecan.gui.widgets.gui_option.w_gui_option"
 },
 "pyleecan.GUI.Tools.HelpButton": {
-"*": "module pyleecan.gui.tools.help_button"
+"*": "module pyleecan.gui.widgets.help_button"
 },
 "pyleecan.GUI.Tools.MPLCanvas": {
-"*": "module pyleecan.gui.tools.mpl_canvas"
+"*": "module pyleecan.gui.widgets.mpl_canvas"
 },
 "pyleecan.GUI.Tools.MPLWidget": {
-"*": "module pyleecan.gui.tools.mpl_widget"
+"*": "module pyleecan.gui.widgets.mpl_widget"
 },
 "pyleecan.GUI.Tools.MachinePlotWidget": {
-"*": "module pyleecan.gui.tools.machine_plot_widget"
+"*": "module pyleecan.gui.widgets.machine_plot_widget"
 },
 "pyleecan.GUI.Tools.SidebarWindow": {
-"*": "module pyleecan.gui.tools.sidebar_window"
+"*": "module pyleecan.gui.widgets.sidebar_window"
 },
 "pyleecan.GUI.Tools.SpinBox": {
-"*": "module pyleecan.gui.tools.spin_box"
+"*": "module pyleecan.gui.widgets.spin_box"
 },
 "pyleecan.GUI.Tools.WImport": {
-"*": "module pyleecan.gui.tools.w_import"
+"*": "module pyleecan.gui.widgets.w_import"
 },
 "pyleecan.GUI.Tools.WImport.WImport": {
 "WImport": "removed, it is not used by pyleecan"
 },
 "pyleecan.GUI.Tools.WImport.WImportExcel": {
-"*": "module pyleecan.gui.tools.w_import.w_import_excel"
+"*": "module pyleecan.gui.widgets.w_import.w_import_excel"
 },
 "pyleecan.GUI.Tools.WImport.WImportExcel.Gen_WImportExcel": {
-"*": "module pyleecan.gui.tools.w_import.w_import_excel.w_import_excel"
+"*": "module pyleecan.gui.widgets.w_import.w_import_excel.w_import_excel"
 },
 "pyleecan.GUI.Tools.WImport.WImportExcel.Ui_WImportExcel": {
-"*": "module pyleecan.gui.tools.w_import.w_import_excel.ui_w_import_excel"
+"*": "module pyleecan.gui.widgets.w_import.w_import_excel.ui_w_import_excel"
 },
 "pyleecan.GUI.Tools.WImport.WImportExcel.WImportExcel": {
-"*": "module pyleecan.gui.tools.w_import.w_import_excel.w_import_excel"
+"*": "module pyleecan.gui.widgets.w_import.w_import_excel.w_import_excel"
 },
 "pyleecan.GUI.Tools.WImport.WImportLinspace.WImportLinspace": {
 "WImportLinspace": "removed, it is not used by pyleecan"
@@ -2697,58 +2697,58 @@
 "WImportMatrixTable": "removed, it is not used by pyleecan"
 },
 "pyleecan.GUI.Tools.WMeshSolution": {
-"*": "module pyleecan.gui.tools.w_mesh_solution"
+"*": "module pyleecan.gui.widgets.w_mesh_solution"
 },
 "pyleecan.GUI.Tools.WMeshSolution.WMeshSolution": {
-"*": "module pyleecan.gui.tools.w_mesh_solution.w_mesh_solution"
+"*": "module pyleecan.gui.widgets.w_mesh_solution.w_mesh_solution"
 },
 "pyleecan.GUI.Tools.WPathSelector": {
-"*": "module pyleecan.gui.tools.w_path_selector"
+"*": "module pyleecan.gui.widgets.w_path_selector"
 },
 "pyleecan.GUI.Tools.WPathSelector.Ui_WPathSelector": {
-"*": "module pyleecan.gui.tools.w_path_selector.ui_w_path_selector"
+"*": "module pyleecan.gui.widgets.w_path_selector.ui_w_path_selector"
 },
 "pyleecan.GUI.Tools.WPathSelector.WPathSelector": {
-"*": "module pyleecan.gui.tools.w_path_selector.w_path_selector"
+"*": "module pyleecan.gui.widgets.w_path_selector.w_path_selector"
 },
 "pyleecan.GUI.Tools.WPathSelector.WPathSelectorV": {
-"*": "module pyleecan.gui.tools.w_path_selector.w_path_selector_v"
+"*": "module pyleecan.gui.widgets.w_path_selector.w_path_selector_v"
 },
 "pyleecan.GUI.Tools.WTableData": {
-"*": "module pyleecan.gui.tools.w_table_data"
+"*": "module pyleecan.gui.widgets.w_table_data"
 },
 "pyleecan.GUI.Tools.WTableData.DTableData": {
-"*": "module pyleecan.gui.tools.w_table_data.d_table_data"
+"*": "module pyleecan.gui.widgets.w_table_data.d_table_data"
 },
 "pyleecan.GUI.Tools.WTableData.Ui_DTableData": {
-"*": "module pyleecan.gui.tools.w_table_data.ui_d_table_data"
+"*": "module pyleecan.gui.widgets.w_table_data.ui_d_table_data"
 },
 "pyleecan.GUI.Tools.WTableData.WTableData": {
-"*": "module pyleecan.gui.tools.w_table_data.w_table_data"
+"*": "module pyleecan.gui.widgets.w_table_data.w_table_data"
 },
 "pyleecan.GUI.Tools.WTableParameterEdit": {
-"*": "module pyleecan.gui.tools.w_table_parameter_edit"
+"*": "module pyleecan.gui.widgets.w_table_parameter_edit"
 },
 "pyleecan.GUI.Tools.WTableParameterEdit.WTableParameterEdit": {
-"*": "module pyleecan.gui.tools.w_table_parameter_edit.w_table_parameter_edit"
+"*": "module pyleecan.gui.widgets.w_table_parameter_edit.w_table_parameter_edit"
 },
 "pyleecan.GUI.Tools.WTableParameterEdit.WTableParameterModel": {
-"*": "module pyleecan.gui.tools.w_table_parameter_edit.w_table_parameter_model"
+"*": "module pyleecan.gui.widgets.w_table_parameter_edit.w_table_parameter_model"
 },
 "pyleecan.GUI.Tools.WTreeEdit": {
-"*": "module pyleecan.gui.tools.w_tree_edit"
+"*": "module pyleecan.gui.widgets.w_tree_edit"
 },
 "pyleecan.GUI.Tools.WTreeEdit.TreeEditContextMenu": {
-"*": "module pyleecan.gui.tools.w_tree_edit.tree_edit_context_menu"
+"*": "module pyleecan.gui.widgets.w_tree_edit.tree_edit_context_menu"
 },
 "pyleecan.GUI.Tools.WTreeEdit.TreeEditModel": {
-"*": "module pyleecan.gui.tools.w_tree_edit.tree_edit_model"
+"*": "module pyleecan.gui.widgets.w_tree_edit.tree_edit_model"
 },
 "pyleecan.GUI.Tools.WTreeEdit.TreeEditModelItems": {
-"*": "module pyleecan.gui.tools.w_tree_edit.tree_edit_model_items"
+"*": "module pyleecan.gui.widgets.w_tree_edit.tree_edit_model_items"
 },
 "pyleecan.GUI.Tools.WTreeEdit.WTreeEdit": {
-"*": "module pyleecan.gui.tools.w_tree_edit.w_tree_edit"
+"*": "module pyleecan.gui.widgets.w_tree_edit.w_tree_edit"
 },
 "pyleecan.Methods": {
 "NotImplementedYetError": "from pyleecan.errors import NotImplementedYetError",

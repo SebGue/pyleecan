@@ -46,7 +46,7 @@ from PySide6.QtWidgets import (
 )
 
 from pyleecan.gui.dialog.d_machine_setup.s_preview.w_machine_table.w_machine_table import WMachineTable
-from pyleecan.gui.tools.mpl_canvas import MPLCanvas
+from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
 from pyleecan.gui.resources import pyleecan_rc
 
 

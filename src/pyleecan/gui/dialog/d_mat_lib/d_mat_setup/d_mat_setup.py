@@ -8,19 +8,19 @@ from numpy import array, array_equal, pi, transpose
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QDialog, QLayout, QMessageBox
 
-from pyleecan.gui.tools.log_error import log_error
+from pyleecan.gui.utils.log_error import log_error
 
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
 from pyleecan.material.material import Material
 from pyleecan.utils.path_tools import rel_file_path
-from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_mat_lib.d_mat_setup.ui_d_mat_setup import Ui_DMatSetup
-from pyleecan.gui.tools.draft import DirectDraft
-from pyleecan.gui.tools.float_field import FloatField
-from pyleecan.gui.tools.spin_info import set_help
+from pyleecan.gui.utils.draft import DirectDraft
+from pyleecan.gui.utils.float_field import FloatField
+from pyleecan.gui.utils.spin_info import set_help
 from pyleecan.loggers import GUI_LOG_NAME
 
 

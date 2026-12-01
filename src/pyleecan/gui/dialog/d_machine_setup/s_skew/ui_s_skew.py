@@ -54,8 +54,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from pyleecan.gui.tools.float_edit import FloatEdit
-from pyleecan.gui.tools.mpl_canvas import MPLCanvas
+from pyleecan.gui.widgets.float_edit import FloatEdit
+from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
 from pyleecan.gui.resources import pyleecan_rc
 
 

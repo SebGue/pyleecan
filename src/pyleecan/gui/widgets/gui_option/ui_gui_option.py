@@ -46,7 +46,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from pyleecan.gui.tools.w_path_selector.w_path_selector import WPathSelector
+from pyleecan.gui.widgets.w_path_selector.w_path_selector import WPathSelector
 from pyleecan.gui.resources import pyleecan_rc
 
 

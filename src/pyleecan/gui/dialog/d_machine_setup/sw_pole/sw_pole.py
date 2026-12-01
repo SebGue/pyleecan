@@ -13,7 +13,7 @@ from pyleecan.slot.slot_w60 import SlotW60
 from pyleecan.slot.slot_w61 import SlotW61
 from pyleecan.slot.slot_w62 import SlotW62
 from pyleecan.slot.slot_w63 import SlotW63
-from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSlot60
 from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot61.pw_slot61 import PWSlot61
 from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot62.pw_slot62 import PWSlot62

@@ -3,15 +3,15 @@ from pyleecan._core.check import needed
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.machine_wrsm import MachineWRSM
-from pyleecan.gui.tools.log_error import log_error
+from pyleecan.gui.utils.log_error import log_error
 from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
 from pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore import DBore
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.d_notch_tab import DNotchTab
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.ui_s_lam_shape import Ui_SLamShape
-from pyleecan.gui.tools.draft import missing_fields, missing_message
-from pyleecan.gui.tools.draft_page import DraftPage
-from pyleecan.gui.tools.spin_info import set_help, set_spin_info
+from pyleecan.gui.utils.draft import missing_fields, missing_message
+from pyleecan.gui.widgets.draft_page import DraftPage
+from pyleecan.gui.utils.spin_info import set_help, set_spin_info
 from pyleecan._core.incomplete import set_empty
 from pyleecan.machine.lamination import Lamination
 

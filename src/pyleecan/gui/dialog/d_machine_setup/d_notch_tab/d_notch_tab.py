@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QDialog, QMessageBox
 from pyleecan._core.check import needed
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan._core.errors import NotchError
-from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.ui_d_notch_tab import Ui_DNotchTab
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch.w_notch import WNotch
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10

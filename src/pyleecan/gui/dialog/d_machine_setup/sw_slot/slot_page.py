@@ -8,8 +8,8 @@ from math import isfinite
 
 from pyleecan._core.errors import SlotCheckError
 from pyleecan._core.incomplete import incomplete_object, set_empty
-from pyleecan.gui.tools.draft import missing_fields, missing_message
-from pyleecan.gui.tools.draft_page import DraftPage
+from pyleecan.gui.utils.draft import missing_fields, missing_message
+from pyleecan.gui.widgets.draft_page import DraftPage
 
 H1_UNITS = ("m", "rad", "deg")
 """Units of a wedge height"""

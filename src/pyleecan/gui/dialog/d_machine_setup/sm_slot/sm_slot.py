@@ -10,8 +10,8 @@ from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.lam_slot_mag_ns import LamSlotMagNS
 from pyleecan.slot.slot import Slot
 from pyleecan.slot.slot_m10 import SlotM10
-from pyleecan.gui.tools.log_error import log_error
-from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.utils.log_error import log_error
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot12.pm_slot12 import PMSlot12

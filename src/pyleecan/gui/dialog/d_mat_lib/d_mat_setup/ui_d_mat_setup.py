@@ -54,8 +54,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from pyleecan.gui.tools.float_edit import FloatEdit
-from pyleecan.gui.tools.w_table_data.d_table_data import DTableData
+from pyleecan.gui.widgets.float_edit import FloatEdit
+from pyleecan.gui.widgets.w_table_data.d_table_data import DTableData
 from pyleecan.gui.resources import pyleecan_rc
 
 

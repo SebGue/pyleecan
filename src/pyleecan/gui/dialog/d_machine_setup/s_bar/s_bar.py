@@ -8,11 +8,11 @@ from pyleecan._core.check import needed
 from pyleecan._core.incomplete import set_empty
 from pyleecan.gui.dialog.d_machine_setup.s_bar.ui_s_bar import Ui_SBar
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.cond_page import empty_cond
-from pyleecan.gui.tools.draft import Draft, missing_fields, missing_message
-from pyleecan.gui.tools.draft_page import DraftPage
-from pyleecan.gui.tools.log_error import log_error
-from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
-from pyleecan.gui.tools.spin_info import set_help
+from pyleecan.gui.utils.draft import Draft, missing_fields, missing_message
+from pyleecan.gui.widgets.draft_page import DraftPage
+from pyleecan.gui.utils.log_error import log_error
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.utils.spin_info import set_help
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.p_cond_type21 import PCondType21
 from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.p_cond_type22 import PCondType22

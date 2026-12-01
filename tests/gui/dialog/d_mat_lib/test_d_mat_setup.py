@@ -12,7 +12,7 @@ from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QMessageBox
 from pyleecan._core.incomplete import set_empty
-from pyleecan.gui.tools.draft import empty_all
+from pyleecan.gui.utils.draft import empty_all
 from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.material.material import Material
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal

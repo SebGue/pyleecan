@@ -49,8 +49,8 @@ from PySide6.QtWidgets import (
 
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.ww_slot_out.ww_slot_out import WWSlotOut
 from pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select_v import WMatSelectV
-from pyleecan.gui.tools.mpl_canvas import MPLCanvas
-from pyleecan.gui.tools.w_path_selector.w_path_selector_v import WPathSelectorV
+from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
+from pyleecan.gui.widgets.w_path_selector.w_path_selector_v import WPathSelectorV
 from pyleecan.gui.resources import pyleecan_rc
 
 

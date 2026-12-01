@@ -4,7 +4,7 @@ import pytest
 
 from pyleecan._core.errors import CheckTypeError
 from pyleecan._core.incomplete import set_empty
-from pyleecan.gui.tools.draft import Draft, missing_message
+from pyleecan.gui.utils.draft import Draft, missing_message
 from pyleecan.material.material import Material
 from pyleecan.slot.slot_w10 import SlotW10
 

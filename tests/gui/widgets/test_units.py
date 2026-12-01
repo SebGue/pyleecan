@@ -6,7 +6,7 @@ import sys
 import pytest
 
 from pyleecan._core.class_lookup import LOOKUP
-from pyleecan.gui.tools.units import GUIOption, Unit
+from pyleecan.gui.utils.units import GUIOption, Unit
 
 
 @pytest.mark.parametrize(

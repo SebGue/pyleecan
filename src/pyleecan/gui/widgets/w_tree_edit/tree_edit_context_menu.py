@@ -3,7 +3,7 @@ from PySide6.QtWidgets import QFileDialog, QMessageBox, QMenu, QInputDialog
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.io.load import load
 
-from pyleecan.gui.tools.class_tree_widget import ClassTreeWidget
+from pyleecan.gui.widgets.class_tree_widget import ClassTreeWidget
 
 FILE_TYPES = "Json (*.json)"
 

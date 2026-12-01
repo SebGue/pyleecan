@@ -49,7 +49,7 @@ from PySide6.QtWidgets import (
 )
 
 from pyleecan.gui.dialog.d_machine_setup.d_bore.w_bore_out.w_bore_out import WBoreOut
-from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.widgets.float_edit import FloatEdit
 from pyleecan.gui.resources import pyleecan_rc
 
 

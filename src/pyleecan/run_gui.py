@@ -16,10 +16,10 @@ from pyleecan.definitions import PACKAGE_NAME, ROOT_DIR, config_dict
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib
 from pyleecan.gui.resources import pixmap_dict
-from pyleecan.gui.tools.gui_option.w_gui_option import WGuiOption
-from pyleecan.gui.tools.machine_plot_widget import MachinePlotWidget
-from pyleecan.gui.tools.sidebar_window import SidebarWindow
-from pyleecan.gui.tools.w_tree_edit.w_tree_edit import WTreeEdit
+from pyleecan.gui.widgets.gui_option.w_gui_option import WGuiOption
+from pyleecan.gui.widgets.machine_plot_widget import MachinePlotWidget
+from pyleecan.gui.widgets.sidebar_window import SidebarWindow
+from pyleecan.gui.widgets.w_tree_edit.w_tree_edit import WTreeEdit
 from pyleecan.utils.init_environment import init_user_dir
 
 EXT_GUI = True

@@ -98,7 +98,7 @@
   <customwidget>
    <class>WPathSelector</class>
    <extends>QWidget</extends>
-   <header>pyleecan.gui.tools.w_path_selector.w_path_selector</header>
+   <header>pyleecan.gui.widgets.w_path_selector.w_path_selector</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

@@ -11,18 +11,18 @@ from PySide6.QtCore import QModelIndex, Qt
 
 from pyleecan import load
 from pyleecan.definitions import DATA_DIR
-from pyleecan.gui.tools.checkable_combo_box import CheckableComboBox
-from pyleecan.gui.tools.class_tree_widget import ClassTreeWidget
-from pyleecan.gui.tools.machine_plot_widget import MachinePlotWidget
-from pyleecan.gui.tools.w_import.w_import_excel import w_import_excel
-from pyleecan.gui.tools.w_import.w_import_excel.w_import_excel import WImportExcel
-from pyleecan.gui.tools.w_mesh_solution.w_mesh_solution import WMeshSolution
-from pyleecan.gui.tools.w_table_data.d_table_data import DTableData
-from pyleecan.gui.tools.w_table_data.w_table_data import WTableData
-from pyleecan.gui.tools.w_table_parameter_edit.w_table_parameter_edit import (
+from pyleecan.gui.widgets.checkable_combo_box import CheckableComboBox
+from pyleecan.gui.widgets.class_tree_widget import ClassTreeWidget
+from pyleecan.gui.widgets.machine_plot_widget import MachinePlotWidget
+from pyleecan.gui.widgets.w_import.w_import_excel import w_import_excel
+from pyleecan.gui.widgets.w_import.w_import_excel.w_import_excel import WImportExcel
+from pyleecan.gui.widgets.w_mesh_solution.w_mesh_solution import WMeshSolution
+from pyleecan.gui.widgets.w_table_data.d_table_data import DTableData
+from pyleecan.gui.widgets.w_table_data.w_table_data import WTableData
+from pyleecan.gui.widgets.w_table_parameter_edit.w_table_parameter_edit import (
     WTableParameterEdit,
 )
-from pyleecan.gui.tools.w_tree_edit.w_tree_edit import WTreeEdit
+from pyleecan.gui.widgets.w_tree_edit.w_tree_edit import WTreeEdit
 from pyleecan.mesh import ElementMat, MeshMat, MeshSolution, NodeMat, SolutionMat
 from tests._test_paths import TEST_DATA_DIR
 

@@ -2,7 +2,7 @@ from typing import Any
 
 from pyleecan._core.class_info import ClassInfo
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.gui.tools.w_tree_edit.tree_edit_model_items import ObjectItem, UnknownItem
+from pyleecan.gui.widgets.w_tree_edit.tree_edit_model_items import ObjectItem, UnknownItem
 
 from PySide6.QtCore import Qt, QAbstractItemModel, QModelIndex, Signal
 from PySide6.QtGui import QColor, QBrush, QFont

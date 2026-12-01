@@ -7,7 +7,7 @@ from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from os import remove
 from os.path import isfile, join
-from pyleecan.gui.tools.w_table_data.d_table_data import DTableData
+from pyleecan.gui.widgets.w_table_data.d_table_data import DTableData
 from tests._test_paths import save_gui_path as save_path
 
 import pytest

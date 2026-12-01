@@ -11,8 +11,8 @@ from PySide6.QtWidgets import QLabel, QListView, QWidget
 
 from pyleecan.gui import gui_option
 from pyleecan.gui.resources import pixmap_dict
-from pyleecan.gui.tools.draft import Draft, missing_message
-from pyleecan.gui.tools.float_field import FloatField
+from pyleecan.gui.utils.draft import Draft, missing_message
+from pyleecan.gui.utils.float_field import FloatField
 
 
 class DraftPage(QWidget):

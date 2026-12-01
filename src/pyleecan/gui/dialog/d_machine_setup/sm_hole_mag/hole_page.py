@@ -13,8 +13,8 @@ from pyleecan._core.errors import SlotCheckError
 from pyleecan._core.incomplete import incomplete_object, set_empty
 from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag import DEFAULT_MAG_MAT
-from pyleecan.gui.tools.draft import missing_fields, missing_message
-from pyleecan.gui.tools.draft_page import DraftPage
+from pyleecan.gui.utils.draft import missing_fields, missing_message
+from pyleecan.gui.widgets.draft_page import DraftPage
 from pyleecan.machine.machine_syrm import MachineSyRM
 from pyleecan.machine.magnet import Magnet
 

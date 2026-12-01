@@ -17,9 +17,9 @@ from pyleecan.slot.slot_ud2 import SlotUD2
 from pyleecan.slot.slot_w11 import SlotW11
 from pyleecan.slot.slot_w11_2 import SlotW11_2
 from pyleecan._core.class_lookup import import_class
-from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.ui_sw_slot import Ui_SWSlot
-from pyleecan.gui.tools.spin_info import set_spin_info
+from pyleecan.gui.utils.spin_info import set_spin_info
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot10.pw_slot10 import PWSlot10
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot11.pw_slot11 import PWSlot11
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot12.pw_slot12 import PWSlot12

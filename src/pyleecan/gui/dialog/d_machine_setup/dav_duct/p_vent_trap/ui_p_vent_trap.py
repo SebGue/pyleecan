@@ -48,8 +48,8 @@ from PySide6.QtWidgets import (
 )
 
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent_out.w_vent_out import WVentOut
-from pyleecan.gui.tools.float_edit import FloatEdit
-from pyleecan.gui.tools.spin_box import SpinBox
+from pyleecan.gui.widgets.float_edit import FloatEdit
+from pyleecan.gui.widgets.spin_box import SpinBox
 from pyleecan.gui.resources import pyleecan_rc
 
 

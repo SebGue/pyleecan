@@ -20,13 +20,13 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.op_dqf import OPdqf
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import config_dict
-from pyleecan.gui.tools.log_error import log_error
+from pyleecan.gui.utils.log_error import log_error
 from pyleecan.utils.init_environment import save_config_dict
 from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_machine_setup.s_simu.ui_s_simu import Ui_SSimu
-from pyleecan.gui.tools.draft import DirectDraft, missing_message
-from pyleecan.gui.tools.float_field import FloatField
-from pyleecan.gui.tools.spin_info import set_help, set_spin_info
+from pyleecan.gui.utils.draft import DirectDraft, missing_message
+from pyleecan.gui.utils.float_field import FloatField
+from pyleecan.gui.utils.spin_info import set_help, set_spin_info
 from pyleecan.loggers import GUI_LOG_NAME
 
 

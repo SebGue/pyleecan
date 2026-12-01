@@ -736,7 +736,7 @@
   },
   "pyleecan.Classes.GUIOption": {
    "GUIOption": {
-    "to": "pyleecan.gui.tools.units:GUIOption"
+    "to": "pyleecan.gui.utils.units:GUIOption"
    }
   },
   "pyleecan.Classes.GaussPoint": {
@@ -1811,7 +1811,7 @@
   },
   "pyleecan.Classes.Unit": {
    "Unit": {
-    "to": "pyleecan.gui.tools.units:Unit"
+    "to": "pyleecan.gui.utils.units:Unit"
    }
   },
   "pyleecan.Classes.VarLoad": {
@@ -2480,7 +2480,7 @@
   },
   "pyleecan.Functions.GUI.log_error": {
    "log_error": {
-    "to": "pyleecan.gui.tools.log_error:log_error"
+    "to": "pyleecan.gui.utils.log_error:log_error"
    }
   },
   "pyleecan.Functions.Geometry.circle_from_3_points": {
@@ -2946,7 +2946,7 @@
   },
   "pyleecan.Functions.Plot.set_plot_gui_icon": {
    "set_plot_gui_icon": {
-    "to": "pyleecan.gui.tools.set_plot_gui_icon:set_plot_gui_icon"
+    "to": "pyleecan.gui.utils.set_plot_gui_icon:set_plot_gui_icon"
    }
   },
   "pyleecan.Functions.Save.save_array": {
@@ -7225,41 +7225,41 @@
   "pyleecan.GUI.Dxf.dxf_to_pyleecan": "pyleecan.gui.dxf.dxf_to_pyleecan",
   "pyleecan.GUI.Resources": "pyleecan.gui.resources",
   "pyleecan.GUI.Resources.pyleecan_rc": "pyleecan.gui.resources.pyleecan_rc",
-  "pyleecan.GUI.Tools.CheckableComboBox": "pyleecan.gui.tools.checkable_combo_box",
-  "pyleecan.GUI.Tools.ClassTreeWidget": "pyleecan.gui.tools.class_tree_widget",
-  "pyleecan.GUI.Tools.FloatEdit": "pyleecan.gui.tools.float_edit",
-  "pyleecan.GUI.Tools.GuiOption.Ui_GuiOption": "pyleecan.gui.tools.gui_option.ui_gui_option",
-  "pyleecan.GUI.Tools.GuiOption.WGuiOption": "pyleecan.gui.tools.gui_option.w_gui_option",
-  "pyleecan.GUI.Tools.HelpButton": "pyleecan.gui.tools.help_button",
-  "pyleecan.GUI.Tools.MPLCanvas": "pyleecan.gui.tools.mpl_canvas",
-  "pyleecan.GUI.Tools.MPLWidget": "pyleecan.gui.tools.mpl_widget",
-  "pyleecan.GUI.Tools.MachinePlotWidget": "pyleecan.gui.tools.machine_plot_widget",
-  "pyleecan.GUI.Tools.SidebarWindow": "pyleecan.gui.tools.sidebar_window",
-  "pyleecan.GUI.Tools.SpinBox": "pyleecan.gui.tools.spin_box",
-  "pyleecan.GUI.Tools.WImport.WImportExcel.Gen_WImportExcel": "pyleecan.gui.tools.w_import.w_import_excel.w_import_excel",
-  "pyleecan.GUI.Tools.WImport.WImportExcel.Ui_WImportExcel": "pyleecan.gui.tools.w_import.w_import_excel.ui_w_import_excel",
-  "pyleecan.GUI.Tools.WImport.WImportExcel.WImportExcel": "pyleecan.gui.tools.w_import.w_import_excel.w_import_excel",
-  "pyleecan.GUI.Tools.WImport.WImportExcel": "pyleecan.gui.tools.w_import.w_import_excel",
-  "pyleecan.GUI.Tools.WImport": "pyleecan.gui.tools.w_import",
-  "pyleecan.GUI.Tools.WMeshSolution.WMeshSolution": "pyleecan.gui.tools.w_mesh_solution.w_mesh_solution",
-  "pyleecan.GUI.Tools.WMeshSolution": "pyleecan.gui.tools.w_mesh_solution",
-  "pyleecan.GUI.Tools.WPathSelector.Ui_WPathSelector": "pyleecan.gui.tools.w_path_selector.ui_w_path_selector",
-  "pyleecan.GUI.Tools.WPathSelector.WPathSelector": "pyleecan.gui.tools.w_path_selector.w_path_selector",
-  "pyleecan.GUI.Tools.WPathSelector.WPathSelectorV": "pyleecan.gui.tools.w_path_selector.w_path_selector_v",
-  "pyleecan.GUI.Tools.WPathSelector": "pyleecan.gui.tools.w_path_selector",
-  "pyleecan.GUI.Tools.WTableData.DTableData": "pyleecan.gui.tools.w_table_data.d_table_data",
-  "pyleecan.GUI.Tools.WTableData.Ui_DTableData": "pyleecan.gui.tools.w_table_data.ui_d_table_data",
-  "pyleecan.GUI.Tools.WTableData.WTableData": "pyleecan.gui.tools.w_table_data.w_table_data",
-  "pyleecan.GUI.Tools.WTableData": "pyleecan.gui.tools.w_table_data",
-  "pyleecan.GUI.Tools.WTableParameterEdit.WTableParameterEdit": "pyleecan.gui.tools.w_table_parameter_edit.w_table_parameter_edit",
-  "pyleecan.GUI.Tools.WTableParameterEdit.WTableParameterModel": "pyleecan.gui.tools.w_table_parameter_edit.w_table_parameter_model",
-  "pyleecan.GUI.Tools.WTableParameterEdit": "pyleecan.gui.tools.w_table_parameter_edit",
-  "pyleecan.GUI.Tools.WTreeEdit.TreeEditContextMenu": "pyleecan.gui.tools.w_tree_edit.tree_edit_context_menu",
-  "pyleecan.GUI.Tools.WTreeEdit.TreeEditModel": "pyleecan.gui.tools.w_tree_edit.tree_edit_model",
-  "pyleecan.GUI.Tools.WTreeEdit.TreeEditModelItems": "pyleecan.gui.tools.w_tree_edit.tree_edit_model_items",
-  "pyleecan.GUI.Tools.WTreeEdit.WTreeEdit": "pyleecan.gui.tools.w_tree_edit.w_tree_edit",
-  "pyleecan.GUI.Tools.WTreeEdit": "pyleecan.gui.tools.w_tree_edit",
-  "pyleecan.GUI.Tools": "pyleecan.gui.tools",
+  "pyleecan.GUI.Tools.CheckableComboBox": "pyleecan.gui.widgets.checkable_combo_box",
+  "pyleecan.GUI.Tools.ClassTreeWidget": "pyleecan.gui.widgets.class_tree_widget",
+  "pyleecan.GUI.Tools.FloatEdit": "pyleecan.gui.widgets.float_edit",
+  "pyleecan.GUI.Tools.GuiOption.Ui_GuiOption": "pyleecan.gui.widgets.gui_option.ui_gui_option",
+  "pyleecan.GUI.Tools.GuiOption.WGuiOption": "pyleecan.gui.widgets.gui_option.w_gui_option",
+  "pyleecan.GUI.Tools.HelpButton": "pyleecan.gui.widgets.help_button",
+  "pyleecan.GUI.Tools.MPLCanvas": "pyleecan.gui.widgets.mpl_canvas",
+  "pyleecan.GUI.Tools.MPLWidget": "pyleecan.gui.widgets.mpl_widget",
+  "pyleecan.GUI.Tools.MachinePlotWidget": "pyleecan.gui.widgets.machine_plot_widget",
+  "pyleecan.GUI.Tools.SidebarWindow": "pyleecan.gui.widgets.sidebar_window",
+  "pyleecan.GUI.Tools.SpinBox": "pyleecan.gui.widgets.spin_box",
+  "pyleecan.GUI.Tools.WImport.WImportExcel.Gen_WImportExcel": "pyleecan.gui.widgets.w_import.w_import_excel.w_import_excel",
+  "pyleecan.GUI.Tools.WImport.WImportExcel.Ui_WImportExcel": "pyleecan.gui.widgets.w_import.w_import_excel.ui_w_import_excel",
+  "pyleecan.GUI.Tools.WImport.WImportExcel.WImportExcel": "pyleecan.gui.widgets.w_import.w_import_excel.w_import_excel",
+  "pyleecan.GUI.Tools.WImport.WImportExcel": "pyleecan.gui.widgets.w_import.w_import_excel",
+  "pyleecan.GUI.Tools.WImport": "pyleecan.gui.widgets.w_import",
+  "pyleecan.GUI.Tools.WMeshSolution.WMeshSolution": "pyleecan.gui.widgets.w_mesh_solution.w_mesh_solution",
+  "pyleecan.GUI.Tools.WMeshSolution": "pyleecan.gui.widgets.w_mesh_solution",
+  "pyleecan.GUI.Tools.WPathSelector.Ui_WPathSelector": "pyleecan.gui.widgets.w_path_selector.ui_w_path_selector",
+  "pyleecan.GUI.Tools.WPathSelector.WPathSelector": "pyleecan.gui.widgets.w_path_selector.w_path_selector",
+  "pyleecan.GUI.Tools.WPathSelector.WPathSelectorV": "pyleecan.gui.widgets.w_path_selector.w_path_selector_v",
+  "pyleecan.GUI.Tools.WPathSelector": "pyleecan.gui.widgets.w_path_selector",
+  "pyleecan.GUI.Tools.WTableData.DTableData": "pyleecan.gui.widgets.w_table_data.d_table_data",
+  "pyleecan.GUI.Tools.WTableData.Ui_DTableData": "pyleecan.gui.widgets.w_table_data.ui_d_table_data",
+  "pyleecan.GUI.Tools.WTableData.WTableData": "pyleecan.gui.widgets.w_table_data.w_table_data",
+  "pyleecan.GUI.Tools.WTableData": "pyleecan.gui.widgets.w_table_data",
+  "pyleecan.GUI.Tools.WTableParameterEdit.WTableParameterEdit": "pyleecan.gui.widgets.w_table_parameter_edit.w_table_parameter_edit",
+  "pyleecan.GUI.Tools.WTableParameterEdit.WTableParameterModel": "pyleecan.gui.widgets.w_table_parameter_edit.w_table_parameter_model",
+  "pyleecan.GUI.Tools.WTableParameterEdit": "pyleecan.gui.widgets.w_table_parameter_edit",
+  "pyleecan.GUI.Tools.WTreeEdit.TreeEditContextMenu": "pyleecan.gui.widgets.w_tree_edit.tree_edit_context_menu",
+  "pyleecan.GUI.Tools.WTreeEdit.TreeEditModel": "pyleecan.gui.widgets.w_tree_edit.tree_edit_model",
+  "pyleecan.GUI.Tools.WTreeEdit.TreeEditModelItems": "pyleecan.gui.widgets.w_tree_edit.tree_edit_model_items",
+  "pyleecan.GUI.Tools.WTreeEdit.WTreeEdit": "pyleecan.gui.widgets.w_tree_edit.w_tree_edit",
+  "pyleecan.GUI.Tools.WTreeEdit": "pyleecan.gui.widgets.w_tree_edit",
+  "pyleecan.GUI.Tools": "pyleecan.gui.widgets",
   "pyleecan.GUI": "pyleecan.gui",
   "pyleecan.run_GUI": "pyleecan.run_gui"
  },
@@ -8172,8 +8172,8 @@
   },
   "GUIOption": {
    "class": "GUIOption",
-   "module": "pyleecan.gui.tools.units",
-   "package": "pyleecan.gui.tools.units",
+   "module": "pyleecan.gui.utils.units",
+   "package": "pyleecan.gui.utils.units",
    "mothers": [],
    "parameters": [
     "unit"
@@ -12394,8 +12394,8 @@
   },
   "Unit": {
    "class": "Unit",
-   "module": "pyleecan.gui.tools.units",
-   "package": "pyleecan.gui.tools.units",
+   "module": "pyleecan.gui.utils.units",
+   "package": "pyleecan.gui.utils.units",
    "mothers": [],
    "parameters": [
     "unit_m",

@@ -3,8 +3,8 @@ from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.ui_s_machine_dimension import (
     Ui_SMachineDimension,
 )
-from pyleecan.gui.tools.draft import Draft, missing_message
-from pyleecan.gui.tools.draft_page import DraftPage
+from pyleecan.gui.utils.draft import Draft, missing_message
+from pyleecan.gui.widgets.draft_page import DraftPage
 from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.shaft import Shaft

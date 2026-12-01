@@ -195,7 +195,7 @@
   <customwidget>
    <class>FloatEdit</class>
    <extends>QLineEdit</extends>
-   <header>pyleecan.gui.tools.float_edit</header>
+   <header>pyleecan.gui.widgets.float_edit</header>
   </customwidget>
   <customwidget>
    <class>WVentOut</class>
@@ -206,7 +206,7 @@
   <customwidget>
    <class>SpinBox</class>
    <extends>QSpinBox</extends>
-   <header>pyleecan.gui.tools.spin_box</header>
+   <header>pyleecan.gui.widgets.spin_box</header>
   </customwidget>
  </customwidgets>
  <tabstops>

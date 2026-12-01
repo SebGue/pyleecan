@@ -49,9 +49,9 @@ from PySide6.QtWidgets import (
 )
 
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.w_vent_out.w_vent_out import WVentOut
-from pyleecan.gui.tools.mpl_canvas import MPLCanvas
-from pyleecan.gui.tools.spin_box import SpinBox
-from pyleecan.gui.tools.w_path_selector.w_path_selector_v import WPathSelectorV
+from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
+from pyleecan.gui.widgets.spin_box import SpinBox
+from pyleecan.gui.widgets.w_path_selector.w_path_selector_v import WPathSelectorV
 from pyleecan.gui.resources import pyleecan_rc
 
 

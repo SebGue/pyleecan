@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QDialog, QMessageBox, QWidget
 
 from pyleecan._core.check import needed
 from pyleecan.slot.hole_ud import HoleUD
-from pyleecan.gui.tools.log_error import log_error
+from pyleecan.gui.utils.log_error import log_error
 from pyleecan._core.io.load import load
 from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_ud.ui_p_hole_ud import Ui_PHoleMUD

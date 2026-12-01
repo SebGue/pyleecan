@@ -268,12 +268,12 @@
   <customwidget>
    <class>FloatEdit</class>
    <extends>QLineEdit</extends>
-   <header>pyleecan.gui.tools.float_edit</header>
+   <header>pyleecan.gui.widgets.float_edit</header>
   </customwidget>
   <customwidget>
    <class>MPLCanvas</class>
    <extends>QWidget</extends>
-   <header>pyleecan.gui.tools.mpl_canvas</header>
+   <header>pyleecan.gui.widgets.mpl_canvas</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

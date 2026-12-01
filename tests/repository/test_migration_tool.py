@@ -54,7 +54,7 @@ def convert(source):
         ),
         (
             "from pyleecan.GUI.Tools.FloatEdit import FloatEdit\n",
-            "from pyleecan.gui.tools.float_edit import FloatEdit\n",
+            "from pyleecan.gui.widgets.float_edit import FloatEdit\n",
         ),
         # Constructors
         (

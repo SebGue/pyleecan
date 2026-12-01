@@ -7,9 +7,9 @@ from numpy import sqrt
 from PySide6.QtWidgets import QAbstractSpinBox, QSpinBox, QWidget, QLabel
 from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
 
-from pyleecan.gui.tools.mpl_widget import MPLWidget
-from pyleecan.gui.tools.checkable_combo_box import CheckableComboBox
-from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.widgets.mpl_widget import MPLWidget
+from pyleecan.gui.widgets.checkable_combo_box import CheckableComboBox
+from pyleecan.gui.widgets.float_edit import FloatEdit
 
 
 ALL_GROUPS = "all"

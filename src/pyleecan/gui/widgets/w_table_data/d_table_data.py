@@ -4,13 +4,13 @@ from pyleecan._core.check import needed
 from numpy import hstack, ndarray, vstack, zeros, savetxt
 from PySide6.QtWidgets import QDialog, QFileDialog
 from pandas import read_csv
-from pyleecan.gui.tools.float_edit import FloatEdit
-from pyleecan.gui.tools.w_table_data.ui_d_table_data import Ui_DTableData
+from pyleecan.gui.widgets.float_edit import FloatEdit
+from pyleecan.gui.widgets.w_table_data.ui_d_table_data import Ui_DTableData
 from os.path import isfile
 from PySide6.QtWidgets import QMessageBox
-from pyleecan.gui.tools.w_import.w_import_excel.w_import_excel import WImportExcel
+from pyleecan.gui.widgets.w_import.w_import_excel.w_import_excel import WImportExcel
 import matplotlib.pyplot as plt
-from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from PySide6.QtCore import Signal
 
 

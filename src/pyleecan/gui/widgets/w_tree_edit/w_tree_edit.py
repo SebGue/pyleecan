@@ -12,11 +12,11 @@ from pyleecan._core.class_info import ClassInfo
 # from ...Dialog.DMatLib.DMatLib import DMatLib
 # from ...Dialog.DMatLib.MatLib import MatLib
 
-from pyleecan.gui.tools.w_table_parameter_edit.w_table_parameter_edit import WTableParameterEdit
-from pyleecan.gui.tools.w_table_data.w_table_data import WTableData
-from pyleecan.gui.tools.w_tree_edit.tree_edit_context_menu import TreeEditContextMenu
-from pyleecan.gui.tools.w_tree_edit.tree_edit_model import TreeEditModel
-from pyleecan.gui.tools.w_mesh_solution.w_mesh_solution import WMeshSolution
+from pyleecan.gui.widgets.w_table_parameter_edit.w_table_parameter_edit import WTableParameterEdit
+from pyleecan.gui.widgets.w_table_data.w_table_data import WTableData
+from pyleecan.gui.widgets.w_tree_edit.tree_edit_context_menu import TreeEditContextMenu
+from pyleecan.gui.widgets.w_tree_edit.tree_edit_model import TreeEditModel
+from pyleecan.gui.widgets.w_mesh_solution.w_mesh_solution import WMeshSolution
 
 # from ....Functions.Save.save_json import JSON_SETTINGS
 

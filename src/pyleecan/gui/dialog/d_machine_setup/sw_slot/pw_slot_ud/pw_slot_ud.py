@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QDialog, QMessageBox, QWidget
 from pyleecan._core.check import needed
 from pyleecan.slot.slot_ud import SlotUD
 from pyleecan.slot.slot_ud2 import SlotUD2
-from pyleecan.gui.tools.log_error import log_error
+from pyleecan.gui.utils.log_error import log_error
 from pyleecan._core.io.load import load
 from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.ui_pw_slot_ud import Ui_PWSlotUD

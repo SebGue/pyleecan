@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 from pyleecan._core.check import needed
 from pyleecan.machine.skew import TYPE_SKEW_LIST, Skew
 from pyleecan.gui.dialog.d_machine_setup.s_skew.ui_s_skew import Ui_SSkew
-from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.widgets.float_edit import FloatEdit
 
 
 class SSkew(Ui_SSkew, QWidget):

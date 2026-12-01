@@ -1527,7 +1527,7 @@ class LamSlotWind(LamSlot):
             **dict_2D_0,
         )
         # Local import (circular: the GUI imports the classes)
-        from pyleecan.gui.tools.set_plot_gui_icon import set_plot_gui_icon
+        from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 
         set_plot_gui_icon()
 

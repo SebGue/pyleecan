@@ -5,7 +5,7 @@ from re import match
 from PySide6.QtWidgets import QDialog, QFileDialog, QMessageBox
 
 from pyleecan._core.io.load import load_matlib
-from pyleecan.gui.tools.gui_option.ui_gui_option import Ui_GUIOption
+from pyleecan.gui.widgets.gui_option.ui_gui_option import Ui_GUIOption
 from pyleecan.gui.dialog.d_mat_lib.d_mat_setup.d_mat_setup import DMatSetup
 from pyleecan.gui import gui_option
 from pyleecan.utils.path_tools import abs_file_path

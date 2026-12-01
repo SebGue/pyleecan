@@ -25,8 +25,8 @@ from pyleecan.machine.magnet import Magnet
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.gui.dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
 from pyleecan.gui.resources import pixmap_dict
-from pyleecan.gui.tools.mpl_canvas import MPLCanvas
-from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
+from pyleecan.gui.widgets.float_edit import FloatEdit
 from pyleecan.gui import gui_option
 from pyleecan.loggers import GUI_LOG_NAME
 from pyleecan.gui.dxf.ui_dxf_hole import Ui_DXF_Hole

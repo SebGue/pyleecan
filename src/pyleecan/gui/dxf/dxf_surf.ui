@@ -335,12 +335,12 @@ p, li { white-space: pre-wrap; }
   <customwidget>
    <class>FloatEdit</class>
    <extends>QLineEdit</extends>
-   <header>pyleecan.gui.tools.float_edit</header>
+   <header>pyleecan.gui.widgets.float_edit</header>
   </customwidget>
   <customwidget>
    <class>WPathSelector</class>
    <extends>QWidget</extends>
-   <header>pyleecan.gui.tools.w_path_selector.w_path_selector</header>
+   <header>pyleecan.gui.widgets.w_path_selector.w_path_selector</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

@@ -18,7 +18,7 @@ from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_sc import WindingSC
-from pyleecan.gui.tools.draft import empty_all
+from pyleecan.gui.utils.draft import empty_all
 from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import SMachineDimension

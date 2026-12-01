@@ -12,7 +12,7 @@ from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 from pyleecan.interfaces.motorcad.convert_mc import ConvertMC
 from pyleecan.machine.machine import Machine
 from pyleecan.definitions import DATA_DIR, config_dict
-from pyleecan.gui.tools.log_error import log_error
+from pyleecan.gui.utils.log_error import log_error
 from pyleecan._core.io.load import load, load_machine_materials
 from pyleecan.gui.dialog.d_machine_setup import mach_index, mach_list
 from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview

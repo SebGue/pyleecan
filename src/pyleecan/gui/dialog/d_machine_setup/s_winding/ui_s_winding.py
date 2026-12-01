@@ -51,8 +51,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from pyleecan.gui.tools.mpl_canvas import MPLCanvas
-from pyleecan.gui.tools.spin_box import SpinBox
+from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
+from pyleecan.gui.widgets.spin_box import SpinBox
 from pyleecan.gui.resources import pyleecan_rc
 
 

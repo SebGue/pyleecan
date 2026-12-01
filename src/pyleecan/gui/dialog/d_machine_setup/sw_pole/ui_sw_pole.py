@@ -47,7 +47,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from pyleecan.gui.tools.help_button import HelpButton
+from pyleecan.gui.widgets.help_button import HelpButton
 from pyleecan.gui.resources import pyleecan_rc
 
 

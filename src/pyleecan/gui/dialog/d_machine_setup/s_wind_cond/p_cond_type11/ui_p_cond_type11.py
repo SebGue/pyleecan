@@ -51,7 +51,7 @@ from PySide6.QtWidgets import (
 
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.w_cond_out.w_cond_out import WCondOut
 from pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select_v import WMatSelectV
-from pyleecan.gui.tools.float_edit import FloatEdit
+from pyleecan.gui.widgets.float_edit import FloatEdit
 from pyleecan.gui.resources import pyleecan_rc
 
 
