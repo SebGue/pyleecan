@@ -18,7 +18,7 @@ from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.param_explorer import ParamExplorer
 from pyleecan.simulation.simulation import Simulation
-from pyleecan.utils.init_fig import init_fig
+from pyleecan.plot.figure import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

@@ -9,7 +9,7 @@ from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc2 import Arc2
 from pyleecan.geometry.arc3 import Arc3
 from pyleecan.geometry.segment import Segment
-from pyleecan.utils.init_fig import init_fig
+from pyleecan.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BORE_LAB,
     BOUNDARY_PROP_LAB,

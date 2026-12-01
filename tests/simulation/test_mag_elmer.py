@@ -12,7 +12,7 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
-from pyleecan.utils.plot import dict_2D
+from pyleecan.plot.style import dict_2D
 from tests._test_paths import save_plot_path
 
 # Gather results in the same folder

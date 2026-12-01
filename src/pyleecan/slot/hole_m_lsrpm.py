@@ -15,7 +15,7 @@ from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.magnet import Magnet
 from pyleecan.slot.hole_mag import HoleMag
 from pyleecan.machine.utils.labels import HOLEM_LAB, update_RTS_index
-from pyleecan.utils.plot import (
+from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
     MAIN_LINE_COLOR,
@@ -24,8 +24,8 @@ from pyleecan.utils.plot import (
     P_FONT_SIZE,
     SC_FONT_SIZE,
     TEXT_BOX,
-    remove_legend,
 )
+from pyleecan.plot.figure import remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

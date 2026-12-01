@@ -16,7 +16,7 @@ from pyleecan.geometry.polar_arc import PolarArc
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.slot.hole import Hole
-from pyleecan.utils.plot import (
+from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
     MAIN_LINE_COLOR,
@@ -25,8 +25,8 @@ from pyleecan.utils.plot import (
     P_FONT_SIZE,
     SC_FONT_SIZE,
     TEXT_BOX,
-    remove_legend,
 )
+from pyleecan.plot.figure import remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

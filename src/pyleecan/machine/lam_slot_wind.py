@@ -32,7 +32,7 @@ from pyleecan.simulation.input import (
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.slot.slot_w22 import SlotW22
 from pyleecan.utils.gen_phase_list import gen_color, gen_name
-from pyleecan.utils.init_fig import init_fig
+from pyleecan.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BAR_LAB,
     BOUNDARY_PROP_LAB,
@@ -43,7 +43,8 @@ from pyleecan.machine.utils.labels import (
     decode_label,
     update_RTS_index,
 )
-from pyleecan.utils.plot import dict_2D, remove_legend
+from pyleecan.plot.figure import remove_legend
+from pyleecan.plot.style import dict_2D
 
 if TYPE_CHECKING:
     from typing import Any

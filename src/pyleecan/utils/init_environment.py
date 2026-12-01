@@ -1,6 +1,6 @@
 """Configuration and folder of the user.
 
-- The library (machines, materials, colors: ``DATA_DIR``; style of the GUI: ``RES_PATH``) is
+- The library (machines, materials: ``DATA_DIR``; colors: ``plot``; style of the GUI: ``RES_PATH``) is
   read in the package and never written.
 - ``USER_DIR`` only holds the files of the user: ``machines``, ``materials``, the
   configuration (``config.json``, the values differing from the default ones) and the log.
@@ -173,7 +173,7 @@ def get_config_dict() -> dict:
 
     # Colors of the library, then of the user
     with open(
-        join(module.DATA_DIR, "plot", "pyleecan_color.json"), "r", encoding="utf-8"
+        join(module.MAIN_DIR, "plot", "pyleecan_color.json"), "r", encoding="utf-8"
     ) as color_file:
         config_dict["PLOT"]["COLOR_DICT"] = load(color_file)
     color_path = _find_file(("Plot", "plot"), config_dict["PLOT"]["COLOR_DICT_NAME"])

@@ -11,15 +11,15 @@ from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
-from pyleecan.utils.plot import (
+from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
     MAIN_LINE_COLOR,
     MAIN_LINE_STYLE,
     MAIN_LINE_WIDTH,
     SC_FONT_SIZE,
-    remove_legend,
 )
+from pyleecan.plot.figure import remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

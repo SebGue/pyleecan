@@ -1,3 +1,5 @@
+"""Figures of matplotlib."""
+
 from __future__ import annotations
 
 import io
@@ -81,52 +83,6 @@ def init_fig(
     return (fig, axes, patch_leg, label_leg)
 
 
-def init_subplot(
-    fig: Figure | None = None, subplot_index: int | None = None, is_3d: bool = False
-):
-    """Initialize subplot (given position or automatic stacking)
-
-    Parameters
-    ----------
-    fig : Matplotlib.figure.Figure
-        The figure to get the handle from (can be None)
-    subplot_index : int
-        Index of the subplot, or None
-    is_3d : bool
-        3D or 2D figure
-
-    Returns
-    -------
-    (fig,ax): Matplotlib.figure.Figure, matplotlib.axes._subplots.AxesSubplot
-        Figure handle, Axes Handle
-
-    """
-    is_newfig = False
-    if fig is None:
-        is_newfig = True
-
-    is_autostack = False
-    if subplot_index is None:
-        is_autostack = True
-
-    (fig, axes, patch_leg, label_leg) = init_fig(fig, shape="rectangle", is_3d=is_3d)
-
-    if not is_newfig and is_autostack:
-        n = len(fig.axes)
-        for i in range(n):
-            fig.axes[i].change_geometry(n, 1, i)
-        if is_3d:
-            ax = fig.add_subplot(n, 1, n, projection="3d")
-        else:
-            ax = fig.add_subplot(n, 1, n)
-    else:
-        if subplot_index is None:
-            subplot_index = 0
-        ax = fig.axes[subplot_index]
-
-    return fig, ax
-
-
 def copy_fig(fig: Figure):
     """Copy the figure to avoid reference passing
 
@@ -142,3 +98,10 @@ def copy_fig(fig: Figure):
     # Loading the figure in a new figure
     fig_dock = pickle.load(buf)
     return fig_dock
+
+
+def remove_legend(ax: Axes) -> None:
+    """Remove the legend of an axis, if there is one"""
+    legend = ax.get_legend()
+    if legend is not None:
+        legend.remove()

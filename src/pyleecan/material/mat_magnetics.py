@@ -10,7 +10,7 @@ from pyleecan._core.errors import BHShapeError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan.material.model_bh import ModelBH as _field_type_ModelBH
-from pyleecan.utils.init_fig import init_fig
+from pyleecan.plot.figure import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.figure import Figure

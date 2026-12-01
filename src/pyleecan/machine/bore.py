@@ -10,7 +10,7 @@ from pyleecan.definitions import config_dict
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.geometry.utils.plane_geometry import cut_lines_between_angles
-from pyleecan.utils.init_fig import init_fig
+from pyleecan.plot.figure import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

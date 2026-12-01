@@ -13,8 +13,15 @@ from os.path import join, isdir, isfile
 from os import makedirs, remove
 from numpy import exp, pi
 import matplotlib.pyplot as plt
-from pyleecan.utils.init_fig import init_fig
-from pyleecan.utils.plot import ARROW_COLOR, ARROW_WIDTH, SC_FONT_SIZE, MAIN_LINE_COLOR, MAIN_LINE_STYLE, MAIN_LINE_WIDTH
+from pyleecan.plot.figure import init_fig
+from pyleecan.machine.utils.schematics import (
+    ARROW_COLOR,
+    ARROW_WIDTH,
+    MAIN_LINE_COLOR,
+    MAIN_LINE_STYLE,
+    MAIN_LINE_WIDTH,
+    SC_FONT_SIZE,
+)
 
 SCHEMATICS_PATH = join(save_path, "Schematics")
 

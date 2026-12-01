@@ -13,7 +13,7 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.output.output import Output
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan._core.io.load import load
-from pyleecan.utils.plot import dict_2D
+from pyleecan.plot.style import dict_2D
 from pyleecan.definitions import DATA_DIR
 from pyleecan.definitions import config_dict
 

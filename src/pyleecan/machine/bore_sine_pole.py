@@ -15,15 +15,15 @@ from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.bore import Bore
 from pyleecan.machine.lamination import Lamination
-from pyleecan.utils.plot import (
+from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
     MAIN_LINE_COLOR,
     MAIN_LINE_STYLE,
     MAIN_LINE_WIDTH,
     SC_FONT_SIZE,
-    remove_legend,
 )
+from pyleecan.plot.figure import remove_legend
 
 if TYPE_CHECKING:
     from typing import Any

@@ -10,9 +10,9 @@ from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.machine import Machine
-from pyleecan.utils.init_fig import init_fig
+from pyleecan.plot.figure import init_fig
 from pyleecan.machine.utils.labels import MAG_LAB, decode_label
-from pyleecan.utils.plot import remove_legend
+from pyleecan.plot.figure import remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

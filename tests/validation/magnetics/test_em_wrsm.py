@@ -14,7 +14,7 @@ from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan._core.io.load import load
-from pyleecan.utils.plot import dict_2D
+from pyleecan.plot.style import dict_2D
 from pyleecan.definitions import DATA_DIR
 from tests._test_paths import TEST_DATA_DIR
 

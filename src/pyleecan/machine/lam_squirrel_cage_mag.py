@@ -9,7 +9,7 @@ from pyleecan._core.errors import SquirrelCageCheckError
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.slot.hole import Hole
-from pyleecan.utils.init_fig import init_fig
+from pyleecan.plot.figure import init_fig
 from pyleecan.machine.utils.labels import update_RTS_index
 
 if TYPE_CHECKING:

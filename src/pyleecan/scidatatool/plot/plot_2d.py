@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from pyleecan.scidatatool.plot import COLORS, LINESTYLES
-from pyleecan.scidatatool.plot.init_fig import init_fig
+from pyleecan.plot.figure import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

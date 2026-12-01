@@ -25,7 +25,7 @@ from pyleecan.gui.resources import pixmap_dict
 from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
 from pyleecan.loggers import GUI_LOG_NAME
 from pyleecan.gui.dxf.ui_dxf_slot import Ui_DXF_Slot
-from pyleecan.utils.init_fig import init_fig
+from pyleecan.plot.figure import init_fig
 
 # Column index for table
 TYPE_COL = 0

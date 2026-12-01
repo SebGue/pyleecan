@@ -17,7 +17,7 @@ from pyleecan.simulation.op_slip import OPslip
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
-from pyleecan.utils.plot import dict_2D
+from pyleecan.plot.style import dict_2D
 
 is_show_fig = True
 

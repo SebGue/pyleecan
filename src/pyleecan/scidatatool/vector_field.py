@@ -20,7 +20,7 @@ from pyleecan.scidatatool.utils.conversions import (
     xyz_to_rphiz,
 )
 from pyleecan.scidatatool.plot import REV_COMP_DICT
-from pyleecan.scidatatool.plot.init_fig import copy_fig, init_fig
+from pyleecan.plot.figure import copy_fig, init_fig
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 if TYPE_CHECKING:

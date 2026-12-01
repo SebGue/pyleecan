@@ -17,7 +17,7 @@ from pyleecan.force.force_mt import ForceMT
 from pyleecan.post.post_plot import PostPlot
 
 from pyleecan._core.io.load import load
-from pyleecan.utils.plot import dict_2D
+from pyleecan.plot.style import dict_2D
 from pyleecan.definitions import DATA_DIR
 
 

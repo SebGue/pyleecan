@@ -8,8 +8,8 @@ from pydantic import Field
 
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.conductor import Conductor
-from pyleecan.utils.init_fig import init_fig
-from pyleecan.utils.plot import (
+from pyleecan.plot.figure import init_fig
+from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
     MAIN_LINE_COLOR,
@@ -17,8 +17,8 @@ from pyleecan.utils.plot import (
     MAIN_LINE_WIDTH,
     SC_FONT_SIZE,
     TEXT_BOX,
-    remove_legend,
 )
+from pyleecan.plot.figure import remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

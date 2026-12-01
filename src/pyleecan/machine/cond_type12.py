@@ -13,14 +13,14 @@ from pyleecan._core.errors import C12_WireDontFit, NotPlotableError
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.conductor import Conductor
-from pyleecan.utils.init_fig import init_fig
-from pyleecan.utils.plot import (
+from pyleecan.plot.figure import init_fig
+from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
     SC_FONT_SIZE,
     TEXT_BOX,
-    remove_legend,
 )
+from pyleecan.plot.figure import remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

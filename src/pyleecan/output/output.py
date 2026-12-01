@@ -24,7 +24,7 @@ from pyleecan.output.out_struct import OutStruct
 from pyleecan.scidatatool.norm_affine import NormAffine
 from pyleecan.scidatatool.norm_vector import NormVector
 from pyleecan.simulation.simulation import Simulation
-from pyleecan.utils.plot import fft_dict
+from pyleecan.scidatatool.plot import fft_dict
 
 if TYPE_CHECKING:
     from pyleecan.mesh.mesh_solution import MeshSolution

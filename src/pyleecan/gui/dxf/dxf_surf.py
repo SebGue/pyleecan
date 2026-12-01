@@ -31,7 +31,7 @@ from pyleecan.gui import gui_option
 from pyleecan.loggers import GUI_LOG_NAME
 from pyleecan.gui.dxf.ui_dxf_surf import Ui_DXF_Surf
 from pyleecan.machine.utils.labels import HOLEM_LAB, HOLEV_LAB
-from pyleecan.utils.init_fig import init_fig
+from pyleecan.plot.figure import init_fig
 
 # Column index for table
 

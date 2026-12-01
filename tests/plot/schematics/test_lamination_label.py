@@ -10,7 +10,7 @@ from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.slot.slot_w22 import SlotW22
 from pyleecan.machine.winding import Winding
 
-from pyleecan.utils.plot import P_FONT_SIZE, TEXT_BOX
+from pyleecan.machine.utils.schematics import P_FONT_SIZE, TEXT_BOX
 from tests._test_paths import SCHEMATICS_PATH
 
 

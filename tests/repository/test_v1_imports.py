@@ -43,7 +43,7 @@ MAP = json.loads(
         ),
         (
             "from pyleecan.Functions.Plot import dict_2D",
-            "from pyleecan.utils.plot import dict_2D",
+            "from pyleecan.plot.style import dict_2D",
         ),
         (
             "from pyleecan.Functions.FEMM.assign_FEMM_surface import assign_FEMM_surface",

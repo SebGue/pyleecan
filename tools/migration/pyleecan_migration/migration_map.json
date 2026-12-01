@@ -182,37 +182,37 @@
     "to": "pyleecan.scidatatool.plot:LINESTYLES"
    },
    "P_FONT_SIZE": {
-    "to": "pyleecan.scidatatool.plot:P_FONT_SIZE"
+    "to": "pyleecan.machine.utils.schematics:P_FONT_SIZE"
    },
    "SC_FONT_SIZE": {
-    "to": "pyleecan.scidatatool.plot:SC_FONT_SIZE"
+    "to": "pyleecan.machine.utils.schematics:SC_FONT_SIZE"
    },
    "TEXT_BOX": {
-    "to": "pyleecan.scidatatool.plot:TEXT_BOX"
+    "to": "pyleecan.machine.utils.schematics:TEXT_BOX"
    },
    "ARROW_WIDTH": {
-    "to": "pyleecan.scidatatool.plot:ARROW_WIDTH"
+    "to": "pyleecan.machine.utils.schematics:ARROW_WIDTH"
    },
    "ARROW_COLOR": {
-    "to": "pyleecan.scidatatool.plot:ARROW_COLOR"
+    "to": "pyleecan.machine.utils.schematics:ARROW_COLOR"
    },
    "SC_LINE_COLOR": {
-    "to": "pyleecan.scidatatool.plot:SC_LINE_COLOR"
+    "to": "pyleecan.machine.utils.schematics:SC_LINE_COLOR"
    },
    "SC_LINE_STYLE": {
-    "to": "pyleecan.scidatatool.plot:SC_LINE_STYLE"
+    "to": "pyleecan.machine.utils.schematics:SC_LINE_STYLE"
    },
    "SC_LINE_WIDTH": {
-    "to": "pyleecan.scidatatool.plot:SC_LINE_WIDTH"
+    "to": "pyleecan.machine.utils.schematics:SC_LINE_WIDTH"
    },
    "MAIN_LINE_COLOR": {
-    "to": "pyleecan.scidatatool.plot:MAIN_LINE_COLOR"
+    "to": "pyleecan.machine.utils.schematics:MAIN_LINE_COLOR"
    },
    "MAIN_LINE_STYLE": {
-    "to": "pyleecan.scidatatool.plot:MAIN_LINE_STYLE"
+    "to": "pyleecan.machine.utils.schematics:MAIN_LINE_STYLE"
    },
    "MAIN_LINE_WIDTH": {
-    "to": "pyleecan.scidatatool.plot:MAIN_LINE_WIDTH"
+    "to": "pyleecan.machine.utils.schematics:MAIN_LINE_WIDTH"
    },
    "REV_COMP_DICT": {
     "to": "pyleecan.scidatatool.plot:REV_COMP_DICT"
@@ -226,13 +226,13 @@
   },
   "SciDataTool.Functions.Plot.init_fig": {
    "init_fig": {
-    "to": "pyleecan.scidatatool.plot.init_fig:init_fig"
+    "to": "pyleecan.plot.figure:init_fig"
    },
    "init_subplot": {
-    "to": "pyleecan.scidatatool.plot.init_fig:init_subplot"
+    "removed": "not used, it did not work with matplotlib 3.7 or more"
    },
    "copy_fig": {
-    "to": "pyleecan.scidatatool.plot.init_fig:copy_fig"
+    "to": "pyleecan.plot.figure:copy_fig"
    }
   },
   "SciDataTool.Functions.Plot.plot_2D": {
@@ -2757,61 +2757,61 @@
   },
   "pyleecan.Functions.Plot": {
    "dict_2D": {
-    "to": "pyleecan.utils.plot:dict_2D"
+    "to": "pyleecan.plot.style:dict_2D"
    },
    "dict_3D": {
-    "to": "pyleecan.utils.plot:dict_3D"
+    "to": "pyleecan.plot.style:dict_3D"
    },
    "unit_dict": {
-    "to": "pyleecan.utils.plot:unit_dict"
+    "removed": "not used, see pyleecan.scidatatool.plot"
    },
    "norm_dict": {
-    "to": "pyleecan.utils.plot:norm_dict"
+    "removed": "not used, see pyleecan.scidatatool.plot"
    },
    "axes_dict": {
-    "to": "pyleecan.utils.plot:axes_dict"
+    "removed": "not used, see pyleecan.scidatatool.plot"
    },
    "fft_dict": {
-    "to": "pyleecan.utils.plot:fft_dict"
+    "to": "pyleecan.scidatatool.plot:fft_dict"
    },
    "ifft_dict": {
-    "to": "pyleecan.utils.plot:ifft_dict"
+    "to": "pyleecan.scidatatool.plot:ifft_dict"
    },
    "P_FONT_SIZE": {
-    "to": "pyleecan.utils.plot:P_FONT_SIZE"
+    "to": "pyleecan.machine.utils.schematics:P_FONT_SIZE"
    },
    "SC_FONT_SIZE": {
-    "to": "pyleecan.utils.plot:SC_FONT_SIZE"
+    "to": "pyleecan.machine.utils.schematics:SC_FONT_SIZE"
    },
    "TEXT_BOX": {
-    "to": "pyleecan.utils.plot:TEXT_BOX"
+    "to": "pyleecan.machine.utils.schematics:TEXT_BOX"
    },
    "ARROW_WIDTH": {
-    "to": "pyleecan.utils.plot:ARROW_WIDTH"
+    "to": "pyleecan.machine.utils.schematics:ARROW_WIDTH"
    },
    "ARROW_COLOR": {
-    "to": "pyleecan.utils.plot:ARROW_COLOR"
+    "to": "pyleecan.machine.utils.schematics:ARROW_COLOR"
    },
    "SC_LINE_COLOR": {
-    "to": "pyleecan.utils.plot:SC_LINE_COLOR"
+    "to": "pyleecan.machine.utils.schematics:SC_LINE_COLOR"
    },
    "SC_LINE_STYLE": {
-    "to": "pyleecan.utils.plot:SC_LINE_STYLE"
+    "to": "pyleecan.machine.utils.schematics:SC_LINE_STYLE"
    },
    "SC_LINE_WIDTH": {
-    "to": "pyleecan.utils.plot:SC_LINE_WIDTH"
+    "to": "pyleecan.machine.utils.schematics:SC_LINE_WIDTH"
    },
    "MAIN_LINE_COLOR": {
-    "to": "pyleecan.utils.plot:MAIN_LINE_COLOR"
+    "to": "pyleecan.machine.utils.schematics:MAIN_LINE_COLOR"
    },
    "MAIN_LINE_STYLE": {
-    "to": "pyleecan.utils.plot:MAIN_LINE_STYLE"
+    "to": "pyleecan.machine.utils.schematics:MAIN_LINE_STYLE"
    },
    "MAIN_LINE_WIDTH": {
-    "to": "pyleecan.utils.plot:MAIN_LINE_WIDTH"
+    "to": "pyleecan.machine.utils.schematics:MAIN_LINE_WIDTH"
    },
    "plot_quote": {
-    "to": "pyleecan.utils.plot:plot_quote"
+    "to": "pyleecan.machine.utils.schematics:plot_quote"
    }
   },
   "pyleecan.Functions.Plot.Pyvista.configure_plot": {
@@ -3051,37 +3051,37 @@
     "to": "pyleecan.scidatatool.plot:LINESTYLES"
    },
    "P_FONT_SIZE": {
-    "to": "pyleecan.scidatatool.plot:P_FONT_SIZE"
+    "to": "pyleecan.machine.utils.schematics:P_FONT_SIZE"
    },
    "SC_FONT_SIZE": {
-    "to": "pyleecan.scidatatool.plot:SC_FONT_SIZE"
+    "to": "pyleecan.machine.utils.schematics:SC_FONT_SIZE"
    },
    "TEXT_BOX": {
-    "to": "pyleecan.scidatatool.plot:TEXT_BOX"
+    "to": "pyleecan.machine.utils.schematics:TEXT_BOX"
    },
    "ARROW_WIDTH": {
-    "to": "pyleecan.scidatatool.plot:ARROW_WIDTH"
+    "to": "pyleecan.machine.utils.schematics:ARROW_WIDTH"
    },
    "ARROW_COLOR": {
-    "to": "pyleecan.scidatatool.plot:ARROW_COLOR"
+    "to": "pyleecan.machine.utils.schematics:ARROW_COLOR"
    },
    "SC_LINE_COLOR": {
-    "to": "pyleecan.scidatatool.plot:SC_LINE_COLOR"
+    "to": "pyleecan.machine.utils.schematics:SC_LINE_COLOR"
    },
    "SC_LINE_STYLE": {
-    "to": "pyleecan.scidatatool.plot:SC_LINE_STYLE"
+    "to": "pyleecan.machine.utils.schematics:SC_LINE_STYLE"
    },
    "SC_LINE_WIDTH": {
-    "to": "pyleecan.scidatatool.plot:SC_LINE_WIDTH"
+    "to": "pyleecan.machine.utils.schematics:SC_LINE_WIDTH"
    },
    "MAIN_LINE_COLOR": {
-    "to": "pyleecan.scidatatool.plot:MAIN_LINE_COLOR"
+    "to": "pyleecan.machine.utils.schematics:MAIN_LINE_COLOR"
    },
    "MAIN_LINE_STYLE": {
-    "to": "pyleecan.scidatatool.plot:MAIN_LINE_STYLE"
+    "to": "pyleecan.machine.utils.schematics:MAIN_LINE_STYLE"
    },
    "MAIN_LINE_WIDTH": {
-    "to": "pyleecan.scidatatool.plot:MAIN_LINE_WIDTH"
+    "to": "pyleecan.machine.utils.schematics:MAIN_LINE_WIDTH"
    },
    "REV_COMP_DICT": {
     "to": "pyleecan.scidatatool.plot:REV_COMP_DICT"
@@ -3095,13 +3095,13 @@
   },
   "pyleecan.Functions.SciDataTool.Plot.init_fig": {
    "init_fig": {
-    "to": "pyleecan.scidatatool.plot.init_fig:init_fig"
+    "to": "pyleecan.plot.figure:init_fig"
    },
    "init_subplot": {
-    "to": "pyleecan.scidatatool.plot.init_fig:init_subplot"
+    "removed": "not used, it did not work with matplotlib 3.7 or more"
    },
    "copy_fig": {
-    "to": "pyleecan.scidatatool.plot.init_fig:copy_fig"
+    "to": "pyleecan.plot.figure:copy_fig"
    }
   },
   "pyleecan.Functions.SciDataTool.Plot.plot_2D": {
@@ -3503,13 +3503,13 @@
   },
   "pyleecan.Functions.init_fig": {
    "init_fig": {
-    "to": "pyleecan.utils.init_fig:init_fig"
+    "to": "pyleecan.plot.figure:init_fig"
    },
    "init_subplot": {
-    "to": "pyleecan.utils.init_fig:init_subplot"
+    "removed": "not used, it did not work with matplotlib 3.7 or more"
    },
    "copy_fig": {
-    "to": "pyleecan.utils.init_fig:copy_fig"
+    "to": "pyleecan.plot.figure:copy_fig"
    }
   },
   "pyleecan.Functions.labels": {

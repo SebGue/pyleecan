@@ -6,7 +6,7 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan.geometry.surface import Surface
-from pyleecan.utils.init_fig import init_fig
+from pyleecan.plot.figure import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

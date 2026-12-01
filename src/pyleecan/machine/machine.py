@@ -30,7 +30,7 @@ from pyleecan.machine.frame import Frame
 from pyleecan.machine.shaft import Shaft
 from pyleecan.material.material import Material
 from pyleecan.output.out_geo import OutGeo
-from pyleecan.utils.init_fig import init_fig
+from pyleecan.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BAR_LAB,
     HOLEM_LAB,
@@ -46,7 +46,7 @@ from pyleecan.machine.utils.labels import (
     WEDGE_LAB,
     decode_label,
 )
-from pyleecan.utils.plot import remove_legend
+from pyleecan.plot.figure import remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

@@ -12,7 +12,7 @@ from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.scidatatool.data_pattern import DataPattern
 from pyleecan.scidatatool.norm_ref import NormRef
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
-from pyleecan.utils.plot import dict_2D
+from pyleecan.plot.style import dict_2D
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

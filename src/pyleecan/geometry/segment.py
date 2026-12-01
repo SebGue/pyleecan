@@ -16,8 +16,8 @@ from pyleecan.geometry.utils.plane_geometry import (
     inter_line_circle,
     inter_line_line,
 )
-from pyleecan.utils.init_fig import init_fig
-from pyleecan.utils.plot import TEXT_BOX
+from pyleecan.plot.figure import init_fig
+from pyleecan.machine.utils.schematics import TEXT_BOX
 
 if TYPE_CHECKING:
     from pyleecan.geometry.arc import Arc

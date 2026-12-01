@@ -19,7 +19,7 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.input_current import InputCurrent
 
 from pyleecan._core.io.load import load
-from pyleecan.utils.plot import dict_2D
+from pyleecan.plot.style import dict_2D
 from pyleecan.definitions import DATA_DIR
 from tests._test_paths import save_validation_path as save_path
 
