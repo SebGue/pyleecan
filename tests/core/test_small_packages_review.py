@@ -94,3 +94,24 @@ def test_plot_winding_many_phases():
         wind_mat[0, 0, phase, phase] = 1
     lam.plot_winding(wind_mat=wind_mat, all_slot=True, is_show_fig=False)
     assert len(lam.PHASE_COLORS) == n_colors
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("", []),
+        ("[ 1.5 -2 ]", [1.5, -2]),
+        ("[ 3 ]", 3),
+        ("[ 1e-3 ]", 1e-3),
+        ("[ 1+I*2 3 ]", [1 + 2j, 3]),
+        ("[]", []),
+    ],
+)
+def test_read_result_femm(text, expected):
+    result = femm_handler._read_result(text)
+    assert result == expected and type(result) is type(expected)
+
+
+def test_read_error_femm():
+    with pytest.raises(Exception, match="error: no document 1"):
+        femm_handler._read_result("error: no document 1")

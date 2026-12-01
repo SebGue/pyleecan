@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import inspect
 import os
+import sys
 from multiprocessing import cpu_count
 from multiprocessing.dummy import Pool
 from shutil import copyfile
@@ -976,6 +977,52 @@ class MagFEMM(Magnetics):
 
         return os.path.join(save_dir, file_name)
 
+    @staticmethod
+    def get_FEMM_airgap_flux(
+        femm, angle: np.ndarray, save_path: str, id_worker: int
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Read the flux density in the middle of the air gap (sliding band)
+
+        A Lua script reads all the points: one call to FEMM instead of one for each point.
+
+        Parameters
+        ----------
+        femm: femm_pyleecan
+            Object to handle FEMM, with a solution
+        angle: ndarray
+            Angles of the points [rad]
+        save_path: str
+            Folder of the temporary files
+        id_worker : int
+            Worker index, for the names of the files
+
+        Returns
+        -------
+        Br, Bt: ndarray, ndarray
+            Radial and circumferential flux density [T]
+        """
+        degrees = angle * 180 / np.pi
+        if sys.platform != "win32":  # wine: other paths in the Lua scripts
+            values = [femm.handler.mo_getgapb("bc_ag2", value) for value in degrees]
+            return np.array(values)[:, 0], np.array(values)[:, 1]
+
+        # The Lua script is next to the FEMM interface
+        folder = os.path.dirname(inspect.getfile(type(femm)))
+        with open(os.path.join(folder, "get_airgap_flux_femm.lua")) as file:
+            script = file.read()
+        base = os.path.join(save_path, "airgap" + str(id_worker)).replace("\\", "/")
+        path_angle, path_flux = base + "_angle.txt", base + "_flux.txt"
+        path_lua = base + ".lua"
+        np.savetxt(path_angle, degrees, fmt="%.17g")
+        with open(path_lua, "w") as file:
+            script = script.replace("my_path", base)
+            file.write(script.replace("my_number", str(degrees.size)))
+        femm.handler.callfemm(f'dofile("{path_lua}")')
+        values = np.loadtxt(path_flux, ndmin=2)
+        for path in (path_angle, path_flux, path_lua):
+            os.remove(path)
+        return values[:, 0], values[:, 1]
+
     # Inlined from Methods.Simulation.MagFEMM.solve_FEMM
     def solve_FEMM(
         self,
@@ -1198,11 +1245,9 @@ class MagFEMM(Magnetics):
 
             # Get the flux result
             if is_sliding_band:
-                for jj in range(Na):
-                    (
-                        out_dict["B_{rad}"][ii, jj],
-                        out_dict["B_{circ}"][ii, jj],
-                    ) = femm.handler.mo_getgapb("bc_ag2", angle[jj] * 180 / np.pi)
+                out_dict["B_{rad}"][ii, :], out_dict["B_{circ}"][ii, :] = (
+                    self.get_FEMM_airgap_flux(femm, angle, save_path, start_t)
+                )
             else:
                 for jj in range(Na):
                     B = femm.handler.mo_getb(

@@ -43,8 +43,10 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 - None only in the fields typed `X | None`; a method which needs the value:
   `lam.needed_slot()`, `needed(value, name)` (`_core/check.py`); incomplete objects (loaded from a file, drafts
   of the GUI, converters) in `_core/incomplete.py`: `set_empty`, `incomplete_object`, no global switch.
-- A module loaded lazily or inside a function says why in a comment (circular import,
-  heavy optional dependency).
+- Heavy libraries: `from pyleecan._core.lazy_modules import plt` (`pv`, `pd`, `scipy_optimize`...), loaded when
+  they are used (`tests/repository/test_imports.py`). Another import inside a function says why in a comment.
+- Checks of the values: `_core/fast_fields.py` without pydantic for the usual ones, same result
+  (`tests/core/test_fast_fields.py`). Speed: `tools/benchmark`.
 
 ## Tests
 

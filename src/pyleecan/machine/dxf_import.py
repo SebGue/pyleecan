@@ -26,7 +26,7 @@ class DXFImport(PyleecanModel):
 
     file_path: str = ""
     """Path to the DXF file to import"""
-    surf_dict: dict[str, Any] = Field(default_factory=dict)
+    surf_dict: dict[Any, Any] = Field(default_factory=dict)
     """dictionary to assign the surfaces: key=complex reference point coordinate, value=label of the surface"""
     BC_list: list[Any] = Field(default_factory=list)
     """List of tuple to apply boundary conditions (complex reference point coordinate, is_arc, label of the BC to apply)"""

@@ -120,29 +120,34 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 
 ### Performance
 
-Measured on 2026-11-30 (Windows 11, Python 3.14, same scripts); ratio v2 / v1: below 1, v2 is
-faster.
+Measured on 2026-12-01 (Windows 11, Python 3.14, `tools/benchmark/benchmark.py`); ratio v2 / v1: below 1,
+v2 is faster.
 
 | | v1 | v2 | ratio |
 |---|---:|---:|---:|
-| `LamSlotWind()` | 170 us | 60 us | 0.35 |
-| save 37 machine files | 73 ms | 29 ms | 0.4 |
-| deep copy of a machine | 0.33 ms | 0.22 ms | 0.65 |
-| import of the simulation classes (new process) | 2.3 s | 2.2 s | 0.95 |
-| import and load of a machine (new process) | 1.04 s | 1.22 s | 1.2 |
-| load 37 machine files | 38 ms | 57 ms | 1.5 |
-| `build_geometry` (Toyota Prius) | 6.0 ms | 9.3 ms | 1.5 |
-| `Segment()` | 1.4 us | 2.2 us | 1.6 |
-| import of one slot class (new process) | 0.55 s | 0.87 s | 1.6 |
-| `==` of two machines | 30 us | 150 us | 5 |
+| save and load of an output | 87 ms | 9.4 ms | 0.1 |
+| `LamSlotWind()` | 168 us | 22 us | 0.1 |
+| plot of a machine | 185 ms | 34 ms | 0.2 |
+| import of the simulation classes (new process) | 2.9 s | 0.65 s | 0.2 |
+| import and load of a machine (new process) | 2.2 s | 0.47 s | 0.2 |
+| deep copy of a machine | 0.34 ms | 0.10 ms | 0.3 |
+| save a machine | 2.1 ms | 0.74 ms | 0.35 |
+| `Segment()` | 1.25 us | 0.54 us | 0.4 |
+| start of the GUI (window of a machine) | 4.3 s | 2.1 s | 0.5 |
+| every page of the GUI | 480 ms | 235 ms | 0.5 |
+| import of one slot class (new process) | 0.55 s | 0.32 s | 0.6 |
+| `build_geometry` (Toyota Prius) | 6.3 ms | 4.5 ms | 0.7 |
+| simulations without FEMM | | | 0.9 to 1.0 |
+| load 37 machine files | 38 ms | 38 ms | 1.0 |
+| `==` of two machines | 32 us | 33 us | 1.05 |
 
-- Faster: creation of the composite objects, copy, save. No parent link to set on each
-  assignment, no reference cycle: an object is freed when it is no longer used.
-- Slower: the small objects (each value is checked), so the geometry and the loading; `==`;
-  import of a single class. Imports: pydantic costs 0.04 s, the rest are libraries loaded before
-  they are needed (`matplotlib.pyplot`, `scipy.optimize`, `vtk`, `openpyxl`...).
-- Objectives for the release (imports, geometry, `==`, loading, FEMM 5.0): Step 10 of
-  [phase2_release.md](docs/v2/phase2_release.md).
+- The values are checked, yet the objects are built faster: the usual values do not need pydantic, the others
+  go through it. No parent link to set on each assignment, no reference cycle: an object is freed when it is no
+  longer used.
+- Imports: the libraries (`matplotlib`, `scipy`, `vtk`, `pandas`...) are loaded when they are used.
+- FEMM: the air gap flux density is read by one call for each time step (simulation with losses: 31 s -> 21 s).
+- Memory of a simulation: 451 MB (1045 MB in v1).
+- FEMM 5.0: Step 11 of [phase2_release.md](docs/v2/phase2_release.md).
 
 ### Robustness
 
@@ -201,6 +206,8 @@ Machine, slots and windings:
 - `LamSlotMag.get_all_mag_obj` with `Brm20_matrix` only.
 - `LamSlotWind.plot_winding` with more phases than colors: random colors were added to the configuration.
 - A change of the colors in `config_dict` is seen by the next plot (read at the import in v1).
+- `==`: an object with a NaN was not equal to its copy.
+- DXF import: `TypeError` (keys of `surf_dict`).
 - Elmer not found: clear error (`TypeError` in v1).
 - `LamSlotMultiWind.plot_mmf_unit`, `SlotUD2.build_geometry_active`: arguments their base method
   does not take.

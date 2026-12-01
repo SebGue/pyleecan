@@ -228,30 +228,40 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 Asked by the maintainer (2026-11-30). Baseline measured the same day against `legacy` (table of
 the CHANGELOG; Windows 11, Python 3.14). Objectives agreed (2026-11-30):
 
-| | v1 | v2 today | objective |
-|---|---:|---:|---:|
-| import of one slot class | 0.55 s | 0.87 s | 0.4 s |
-| import and load of a machine | 1.04 s | 1.22 s | 0.6 s |
-| import of the simulation classes | 2.3 s | 2.2 s | 1.0 s |
-| load 37 machine files | 38 ms | 57 ms | 38 ms |
-| `build_geometry` (Toyota Prius) | 6.0 ms | 9.3 ms | 6.0 ms |
-| `Segment()` | 1.4 us | 2.2 us | 1.5 us |
-| `==` of two machines | 30 us | 150 us | 30 us |
-| simulations without FEMM | | to measure | not slower than v1 |
-| start of the GUI, change of page | to measure | to measure | not slower than v1 |
-| FEMM simulations | FEMM 4.2 | FEMM 4.2 | set after a trial of FEMM 5.0 |
+Objectives met (2026-12-01, `tools/benchmark/benchmark.py`, median of 5 runs, one version after the other):
 
-- [ ] Benchmark script kept in the repository (`tools/benchmark`), run on v1 and v2.
-- [ ] Imports: libraries loaded when they are needed: `matplotlib.pyplot` (0.3 s),
-      `scipy.optimize` (0.28 s), `scipy.stats` / `io` / `interpolate` (0.15 s each), `vtk` (0.3 s),
-      `pyvista` (0.17 s), `openpyxl` (0.13 s, SWAT-EM report); pandas to check. Test: the modules which
-      must not be in `sys.modules` (same result on every computer, unlike a time).
-- [ ] Geometry and loading: objects built by the methods without checking them again
-      (`model_construct`), cheaper validators of `Segment`, `Arc`...; user input always checked.
-- [ ] `==`: comparison of the field values first (`__dict__`), item by item when needed.
-- FEMM simulations: Step 11.
-- [ ] Post-processing (mesh solutions, forces, losses): profile of a full simulation.
-- [ ] Memory of a full simulation, and of a full test run.
+| | v1 | v2 before | v2 | objective |
+|---|---:|---:|---:|---:|
+| import of one slot class | 0.55 s | 0.80 s | 0.32 s | 0.4 s |
+| import and load of a machine | 2.2 s (1) | 1.17 s | 0.47 s | 0.6 s |
+| import of the simulation classes | 2.9 s (1) | 2.2 s | 0.65 s | 1.0 s |
+| load 37 machine files | 38 ms | 62 ms | 38 ms | 38 ms |
+| `build_geometry` (Toyota Prius) | 6.3 ms | 10.5 ms | 4.5 ms | 6.0 ms |
+| `Segment()` | 1.25 us | 1.5 us | 0.54 us | 1.5 us |
+| `==` of two machines | 32 us | 173 us | 33 us | 30 us |
+| simulations without FEMM | 1 | 1.0 | 0.9 to 1.0 | not slower than v1 |
+| plot of a machine | 185 ms | 200 ms | 34 ms | |
+| start of the GUI (window of a machine) | 4.3 s | 4.0 s | 2.1 s | not slower than v1 |
+| every page of the GUI | 480 ms | 543 ms | 235 ms | not slower than v1 |
+| save and load of an output | 87 ms | 10.7 ms | 9.4 ms | |
+| FEMM simulation with losses (test) | | 31 s | 21 s | set after a trial of FEMM 5.0 |
+
+(1) New environment; 1.04 s and 2.3 s on 2026-11-30 in another one (other versions of the libraries).
+
+- [x] Benchmark script (`tools/benchmark`), run on v1 and v2.
+- [x] Imports: libraries loaded when they are used (`_core/lazy_modules.py`: `plt`, `pv`, `scipy_optimize`...).
+      Test: `tests/repository/test_imports.py`.
+- [x] Geometry: the usual values are checked without pydantic (`_core/fast_fields.py`), with the same result:
+      nothing is skipped (no `model_construct` of unchecked values). Test: each field of each class, compared
+      with pydantic (`tests/core/test_fast_fields.py`). A user class with its own validators only uses pydantic.
+- [x] `==`: numbers and texts of an object compared together. NaN are equal, as those of the arrays were.
+- [x] Loading: class lookup and names of the fields computed once.
+- [x] Plots: limits of the polygons from their vertices (`add_patch`).
+- [x] FEMM (4.2): air gap read by one Lua script for each time step instead of one call for each point; results
+      read without `eval`. The rest of a simulation is FEMM itself (80 %): Step 11.
+- [x] Memory: 451 MB for a simulation (imports included; 1045 MB in v1), 2.4 GB for a full test run.
+- [ ] Left, not needed for the objectives: `NodeMat.get_coord` (1.5 s of the FEMM simulation with losses),
+      `mo_getb` without sliding band (one call for each point), retrocompatibility of the old files.
 
 ### Step 11: FEMM 5.0
 
