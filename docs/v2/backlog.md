@@ -3023,6 +3023,8 @@ do not block the other Phase 2 increments.
     - [x] `femm_pyleecan.create_FEMM_boundary_conditions`: `R_id` not set for the yoke side of magnets without symmetry;
     - [x] `Convert.select_material_rules` calls `ConvertMC.convert_material_to_other(path_P)`, which takes
           `(is_stator, name)` (pyleecan -> Motor-CAD): the materials are skipped, logged (conversion to write);
+    - [ ] pyleecan -> Motor-CAD conversion, left for later (maintainer, 2026-12-01): error without frame or shaft,
+          empty dimensions (`SPMSM_020`, `SPMSM_skew`), materials not converted;
     - [x] `rect_window` (not used): `np.where` with its values swapped; `omp`: the second dictionary given is ignored;
     - [ ] not implemented (None): `jacobian`, `get_ref_point` of `RefLine3`, `RefQuad4`, `RefQuad9`, `RefTriangle6`.
   - [ ] `README.md` to update before the release (noted 2026-12-01, with Step 9): maintenance notice, installation

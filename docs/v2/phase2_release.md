@@ -270,6 +270,17 @@ everywhere. Background: [Challenges](#challenges).
 
 - [ ] Trial on one machine: API used (`femm_pyleecan.handler`, the only place which knows FEMM), installation,
       Windows and Linux (without wine), results against FEMM 4.2. Sets the objective of Step 10.
+  - [x] (2026-12-01) Read in the sources of FEMM 5.0 (`github.com/dcm3c/femm-qt`), nothing run yet:
+    - Side by side with FEMM 4.2: `c:emm-qt` and `c:emm42`; TCP and `FEMM_DIR` for 5.0, COM
+      (`femm.ActiveFEMM`) for 4.2. Two collisions: both installers use the key `FEMM_is1` of the uninstall
+      entries (5.0 installed for all users may replace the entry of 4.2: install it for the user only,
+      `/CURRENTUSER`), both Python packages define the module `femm` (pyleecan has its own handler: not installed).
+    - All the commands used by pyleecan are in the Python binding. Not on PyPI yet.
+    - Commands run as Python, not Lua: the lua scripts called with `dofile` to replace by `mo_getallnodes`,
+      `mo_getallelements`, `mo_getallb`, `mo_getalla` (H and mu to compute or read another way; check the
+      node values of A).
+    - One process (`femm_headlessw --port`) for each session: the handler has to choose a free port (the binding
+      connects to the program already on the port) and to stop its process.
 - [ ] Handler: `interfaces/femm/femm_handler.py` (COM, `win32com`, today) for FEMM 5.0. FEMM 4.2
       is replaced entirely if FEMM 5.0 works without problem on Windows, Linux and macOS, with
       Python 3.11 to 3.14 (decided 2026-11-30; expected): to check in the trial, before the handler.
