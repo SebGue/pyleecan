@@ -27,7 +27,7 @@ from pyleecan.mesh.solution_vector import SolutionVector
 from pyleecan.output.out_mag_femm import OutMagFEMM
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.machine.dxf_import import DXFImport
-from pyleecan.utils.labels import STATOR_LAB
+from pyleecan.machine.utils.labels import STATOR_LAB
 
 if TYPE_CHECKING:
     from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan

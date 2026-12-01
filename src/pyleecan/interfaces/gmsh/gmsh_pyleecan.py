@@ -21,7 +21,7 @@ from pyleecan.geometry.surf_ring import SurfRing
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.machine_wrsm import MachineWRSM
-from pyleecan.utils.labels import (
+from pyleecan.machine.utils.labels import (
     AIRBOX_LAB,
     AIRBOX_R_LAB,
     AIRBOX_SL_LAB,

@@ -10,7 +10,7 @@ from pyleecan.geometry.line import Line
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.slot.slot import Slot
-from pyleecan.utils.labels import SOP_LAB, WIND_LAB
+from pyleecan.machine.utils.labels import SOP_LAB, WIND_LAB
 
 if TYPE_CHECKING:
     from pyleecan.geometry.surface import Surface

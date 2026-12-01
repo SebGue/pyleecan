@@ -10,7 +10,7 @@ from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.magnet import Magnet
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan._core.io.load import load
-from pyleecan.utils.labels import HOLEM_LAB, decode_label
+from pyleecan.machine.utils.labels import HOLEM_LAB, decode_label
 from pyleecan.slot.hole_m51 import HoleM51
 from pyleecan.definitions import DATA_DIR
 from tests._test_paths import save_plot_path as save_path

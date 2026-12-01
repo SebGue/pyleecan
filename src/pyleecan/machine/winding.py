@@ -19,7 +19,7 @@ from pyleecan.machine.end_winding import EndWinding
 from pyleecan.utils.gen_phase_list import gen_name
 from pyleecan.geometry.utils.plane_geometry import inter_line_line
 from pyleecan.utils.init_fig import init_fig
-from pyleecan.utils.labels import decode_label
+from pyleecan.machine.utils.labels import decode_label
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

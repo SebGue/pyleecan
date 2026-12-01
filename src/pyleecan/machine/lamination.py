@@ -33,7 +33,7 @@ from pyleecan.output.out_geo_lam import OutGeoLam
 from pyleecan.slot.hole import Hole
 from pyleecan.utils.gen_phase_list import gen_name
 from pyleecan.utils.init_fig import init_fig
-from pyleecan.utils.labels import (
+from pyleecan.machine.utils.labels import (
     BORE_LAB,
     BOUNDARY_PROP_LAB,
     LAM_LAB,

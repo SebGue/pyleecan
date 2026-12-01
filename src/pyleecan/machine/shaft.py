@@ -15,7 +15,7 @@ from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.material.material import Material
 from pyleecan.utils.init_fig import init_fig
-from pyleecan.utils.labels import (
+from pyleecan.machine.utils.labels import (
     BOUNDARY_PROP_LAB,
     NO_LAM_LAB,
     SHAFT_LAB,

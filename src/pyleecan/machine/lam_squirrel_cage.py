@@ -18,7 +18,7 @@ from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.material.material import Material
 from pyleecan.slot.slot_w22 import SlotW22
 from pyleecan.utils.init_fig import init_fig
-from pyleecan.utils.labels import BAR_LAB, WIND_LAB
+from pyleecan.machine.utils.labels import BAR_LAB, WIND_LAB
 from pyleecan.utils.plot import (
     ARROW_COLOR,
     ARROW_WIDTH,

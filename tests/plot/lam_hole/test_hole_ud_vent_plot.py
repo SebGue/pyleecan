@@ -10,7 +10,7 @@ from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.hole_ud import HoleUD
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-from pyleecan.utils.labels import HOLEV_LAB
+from pyleecan.machine.utils.labels import HOLEV_LAB
 from tests._test_paths import save_plot_path as save_path
 
 

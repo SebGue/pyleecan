@@ -22,7 +22,7 @@ from pyleecan.geometry.utils.plane_geometry import (
     inter_line_circle,
     inter_line_line,
 )
-from pyleecan.utils.labels import DRAW_PROP_LAB, SOP_LAB, WIND_LAB
+from pyleecan.machine.utils.labels import DRAW_PROP_LAB, SOP_LAB, WIND_LAB
 from pyleecan.utils.plot import (
     ARROW_COLOR,
     ARROW_WIDTH,

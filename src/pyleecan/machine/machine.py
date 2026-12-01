@@ -31,7 +31,7 @@ from pyleecan.machine.shaft import Shaft
 from pyleecan.material.material import Material
 from pyleecan.output.out_geo import OutGeo
 from pyleecan.utils.init_fig import init_fig
-from pyleecan.utils.labels import (
+from pyleecan.machine.utils.labels import (
     BAR_LAB,
     HOLEM_LAB,
     HOLEV_LAB,

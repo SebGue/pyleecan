@@ -12,7 +12,7 @@ from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_m import LamSlotM
 from pyleecan.machine.magnet import Magnet
 from pyleecan.slot.slot import Slot
-from pyleecan.utils.labels import (
+from pyleecan.machine.utils.labels import (
     BOUNDARY_PROP_LAB,
     COND_BOUNDARY_PROP_LAB,
     LAM_LAB,

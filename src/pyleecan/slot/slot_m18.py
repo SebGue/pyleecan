@@ -12,7 +12,7 @@ from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
-from pyleecan.utils.labels import (
+from pyleecan.machine.utils.labels import (
     COND_BOUNDARY_PROP_LAB,
     YOKE_LAB,
     YSML_LAB,

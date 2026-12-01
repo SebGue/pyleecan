@@ -8,7 +8,7 @@ from pydantic import Field
 from pyleecan.machine.notch import Notch
 from pyleecan.slot.hole import Hole
 from pyleecan.slot.slot import Slot
-from pyleecan.utils.labels import KEY_LAB, YSNL_LAB, YSNR_LAB
+from pyleecan.machine.utils.labels import KEY_LAB, YSNL_LAB, YSNR_LAB
 
 if TYPE_CHECKING:
     from pyleecan.machine.lamination import Lamination

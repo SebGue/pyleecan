@@ -18,7 +18,7 @@ from pyleecan.scidatatool.norm_ref import NormRef
 from pyleecan.scidatatool.utils.derivation_integration import integrate
 from pyleecan.scidatatool.vector_field import VectorField
 from pyleecan.simulation.slice_model import SliceModel
-from pyleecan.utils.labels import STATOR_LAB
+from pyleecan.machine.utils.labels import STATOR_LAB
 
 if TYPE_CHECKING:
     from pyleecan.mesh.solution import Solution

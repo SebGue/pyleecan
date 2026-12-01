@@ -14,7 +14,7 @@ from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.magnet import Magnet
 from pyleecan.slot.hole_mag import HoleMag
-from pyleecan.utils.labels import HOLEM_LAB, update_RTS_index
+from pyleecan.machine.utils.labels import HOLEM_LAB, update_RTS_index
 from pyleecan.utils.plot import (
     ARROW_COLOR,
     ARROW_WIDTH,

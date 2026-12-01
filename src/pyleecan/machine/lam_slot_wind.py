@@ -33,7 +33,7 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.slot.slot_w22 import SlotW22
 from pyleecan.utils.gen_phase_list import gen_color, gen_name
 from pyleecan.utils.init_fig import init_fig
-from pyleecan.utils.labels import (
+from pyleecan.machine.utils.labels import (
     BAR_LAB,
     BOUNDARY_PROP_LAB,
     COND_BOUNDARY_PROP_LAB,

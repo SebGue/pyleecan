@@ -11,7 +11,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.material.material import Material
 from pyleecan.utils.init_fig import init_fig
-from pyleecan.utils.labels import (
+from pyleecan.machine.utils.labels import (
     BOUNDARY_PROP_LAB,
     HOLEM_LAB,
     HOLEV_LAB,

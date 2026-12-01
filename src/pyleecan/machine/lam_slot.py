@@ -11,7 +11,7 @@ from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
 from pyleecan.slot.slot import Slot
 from pyleecan.utils.init_fig import init_fig
-from pyleecan.utils.labels import update_RTS_index
+from pyleecan.machine.utils.labels import update_RTS_index
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

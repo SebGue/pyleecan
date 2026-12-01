@@ -9,7 +9,7 @@ from pydantic import Field
 from pyleecan.machine.lam_h import LamH
 from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.hole import Hole
-from pyleecan.utils.labels import HOLEM_LAB, decode_label
+from pyleecan.machine.utils.labels import HOLEM_LAB, decode_label
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

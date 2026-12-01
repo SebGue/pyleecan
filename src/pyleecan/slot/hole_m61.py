@@ -22,7 +22,7 @@ from pyleecan.geometry.utils.plane_geometry import (
     inter_line_circle,
     inter_line_line,
 )
-from pyleecan.utils.labels import HOLEM_LAB, decode_label
+from pyleecan.machine.utils.labels import HOLEM_LAB, decode_label
 from pyleecan.utils.plot import (
     ARROW_COLOR,
     ARROW_WIDTH,

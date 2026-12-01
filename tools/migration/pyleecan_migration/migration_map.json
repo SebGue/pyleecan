@@ -3514,229 +3514,229 @@
   },
   "pyleecan.Functions.labels": {
    "STATOR_LAB": {
-    "to": "pyleecan.utils.labels:STATOR_LAB"
+    "to": "pyleecan.machine.utils.labels:STATOR_LAB"
    },
    "ROTOR_LAB": {
-    "to": "pyleecan.utils.labels:ROTOR_LAB"
+    "to": "pyleecan.machine.utils.labels:ROTOR_LAB"
    },
    "NO_LAM_LAB": {
-    "to": "pyleecan.utils.labels:NO_LAM_LAB"
+    "to": "pyleecan.machine.utils.labels:NO_LAM_LAB"
    },
    "STATOR_LAB_S": {
-    "to": "pyleecan.utils.labels:STATOR_LAB_S"
+    "to": "pyleecan.machine.utils.labels:STATOR_LAB_S"
    },
    "ROTOR_LAB_S": {
-    "to": "pyleecan.utils.labels:ROTOR_LAB_S"
+    "to": "pyleecan.machine.utils.labels:ROTOR_LAB_S"
    },
    "LAM_LAB": {
-    "to": "pyleecan.utils.labels:LAM_LAB"
+    "to": "pyleecan.machine.utils.labels:LAM_LAB"
    },
    "SHAFT_LAB": {
-    "to": "pyleecan.utils.labels:SHAFT_LAB"
+    "to": "pyleecan.machine.utils.labels:SHAFT_LAB"
    },
    "BORE_LAB": {
-    "to": "pyleecan.utils.labels:BORE_LAB"
+    "to": "pyleecan.machine.utils.labels:BORE_LAB"
    },
    "YOKE_LAB": {
-    "to": "pyleecan.utils.labels:YOKE_LAB"
+    "to": "pyleecan.machine.utils.labels:YOKE_LAB"
    },
    "SLID_LAB": {
-    "to": "pyleecan.utils.labels:SLID_LAB"
+    "to": "pyleecan.machine.utils.labels:SLID_LAB"
    },
    "WIND_LAB": {
-    "to": "pyleecan.utils.labels:WIND_LAB"
+    "to": "pyleecan.machine.utils.labels:WIND_LAB"
    },
    "SOP_LAB": {
-    "to": "pyleecan.utils.labels:SOP_LAB"
+    "to": "pyleecan.machine.utils.labels:SOP_LAB"
    },
    "WEDGE_LAB": {
-    "to": "pyleecan.utils.labels:WEDGE_LAB"
+    "to": "pyleecan.machine.utils.labels:WEDGE_LAB"
    },
    "BAR_LAB": {
-    "to": "pyleecan.utils.labels:BAR_LAB"
+    "to": "pyleecan.machine.utils.labels:BAR_LAB"
    },
    "HOLEV_LAB": {
-    "to": "pyleecan.utils.labels:HOLEV_LAB"
+    "to": "pyleecan.machine.utils.labels:HOLEV_LAB"
    },
    "HOLEM_LAB": {
-    "to": "pyleecan.utils.labels:HOLEM_LAB"
+    "to": "pyleecan.machine.utils.labels:HOLEM_LAB"
    },
    "MAG_LAB": {
-    "to": "pyleecan.utils.labels:MAG_LAB"
+    "to": "pyleecan.machine.utils.labels:MAG_LAB"
    },
    "AIRGAP_LAB": {
-    "to": "pyleecan.utils.labels:AIRGAP_LAB"
+    "to": "pyleecan.machine.utils.labels:AIRGAP_LAB"
    },
    "NO_MESH_LAB": {
-    "to": "pyleecan.utils.labels:NO_MESH_LAB"
+    "to": "pyleecan.machine.utils.labels:NO_MESH_LAB"
    },
    "VENT_LAB": {
-    "to": "pyleecan.utils.labels:VENT_LAB"
+    "to": "pyleecan.machine.utils.labels:VENT_LAB"
    },
    "TOOTH_LAB": {
-    "to": "pyleecan.utils.labels:TOOTH_LAB"
+    "to": "pyleecan.machine.utils.labels:TOOTH_LAB"
    },
    "AIRBOX_LAB": {
-    "to": "pyleecan.utils.labels:AIRBOX_LAB"
+    "to": "pyleecan.machine.utils.labels:AIRBOX_LAB"
    },
    "NOTCH_LAB": {
-    "to": "pyleecan.utils.labels:NOTCH_LAB"
+    "to": "pyleecan.machine.utils.labels:NOTCH_LAB"
    },
    "KEY_LAB": {
-    "to": "pyleecan.utils.labels:KEY_LAB"
+    "to": "pyleecan.machine.utils.labels:KEY_LAB"
    },
    "LAM_LAB_S": {
-    "to": "pyleecan.utils.labels:LAM_LAB_S"
+    "to": "pyleecan.machine.utils.labels:LAM_LAB_S"
    },
    "HOLEV_LAB_S": {
-    "to": "pyleecan.utils.labels:HOLEV_LAB_S"
+    "to": "pyleecan.machine.utils.labels:HOLEV_LAB_S"
    },
    "WIND_LAB_S": {
-    "to": "pyleecan.utils.labels:WIND_LAB_S"
+    "to": "pyleecan.machine.utils.labels:WIND_LAB_S"
    },
    "HOLEM_LAB_S": {
-    "to": "pyleecan.utils.labels:HOLEM_LAB_S"
+    "to": "pyleecan.machine.utils.labels:HOLEM_LAB_S"
    },
    "VENT_LAB_S": {
-    "to": "pyleecan.utils.labels:VENT_LAB_S"
+    "to": "pyleecan.machine.utils.labels:VENT_LAB_S"
    },
    "DRAW_PROP_LAB": {
-    "to": "pyleecan.utils.labels:DRAW_PROP_LAB"
+    "to": "pyleecan.machine.utils.labels:DRAW_PROP_LAB"
    },
    "BOUNDARY_PROP_LAB": {
-    "to": "pyleecan.utils.labels:BOUNDARY_PROP_LAB"
+    "to": "pyleecan.machine.utils.labels:BOUNDARY_PROP_LAB"
    },
    "COND_BOUNDARY_PROP_LAB": {
-    "to": "pyleecan.utils.labels:COND_BOUNDARY_PROP_LAB"
+    "to": "pyleecan.machine.utils.labels:COND_BOUNDARY_PROP_LAB"
    },
    "RIGHT_LAB": {
-    "to": "pyleecan.utils.labels:RIGHT_LAB"
+    "to": "pyleecan.machine.utils.labels:RIGHT_LAB"
    },
    "LEFT_LAB": {
-    "to": "pyleecan.utils.labels:LEFT_LAB"
+    "to": "pyleecan.machine.utils.labels:LEFT_LAB"
    },
    "BOT_LAB": {
-    "to": "pyleecan.utils.labels:BOT_LAB"
+    "to": "pyleecan.machine.utils.labels:BOT_LAB"
    },
    "TOP_LAB": {
-    "to": "pyleecan.utils.labels:TOP_LAB"
+    "to": "pyleecan.machine.utils.labels:TOP_LAB"
    },
    "YS_LAB": {
-    "to": "pyleecan.utils.labels:YS_LAB"
+    "to": "pyleecan.machine.utils.labels:YS_LAB"
    },
    "YSN_LAB": {
-    "to": "pyleecan.utils.labels:YSN_LAB"
+    "to": "pyleecan.machine.utils.labels:YSN_LAB"
    },
    "YSM_LAB": {
-    "to": "pyleecan.utils.labels:YSM_LAB"
+    "to": "pyleecan.machine.utils.labels:YSM_LAB"
    },
    "YSK_LAB": {
-    "to": "pyleecan.utils.labels:YSK_LAB"
+    "to": "pyleecan.machine.utils.labels:YSK_LAB"
    },
    "YSR_LAB": {
-    "to": "pyleecan.utils.labels:YSR_LAB"
+    "to": "pyleecan.machine.utils.labels:YSR_LAB"
    },
    "YSL_LAB": {
-    "to": "pyleecan.utils.labels:YSL_LAB"
+    "to": "pyleecan.machine.utils.labels:YSL_LAB"
    },
    "YSNR_LAB": {
-    "to": "pyleecan.utils.labels:YSNR_LAB"
+    "to": "pyleecan.machine.utils.labels:YSNR_LAB"
    },
    "YSNL_LAB": {
-    "to": "pyleecan.utils.labels:YSNL_LAB"
+    "to": "pyleecan.machine.utils.labels:YSNL_LAB"
    },
    "YSMR_LAB": {
-    "to": "pyleecan.utils.labels:YSMR_LAB"
+    "to": "pyleecan.machine.utils.labels:YSMR_LAB"
    },
    "YSML_LAB": {
-    "to": "pyleecan.utils.labels:YSML_LAB"
+    "to": "pyleecan.machine.utils.labels:YSML_LAB"
    },
    "YSKR_LAB": {
-    "to": "pyleecan.utils.labels:YSKR_LAB"
+    "to": "pyleecan.machine.utils.labels:YSKR_LAB"
    },
    "YSKL_LAB": {
-    "to": "pyleecan.utils.labels:YSKL_LAB"
+    "to": "pyleecan.machine.utils.labels:YSKL_LAB"
    },
    "SHAFTS_LAB": {
-    "to": "pyleecan.utils.labels:SHAFTS_LAB"
+    "to": "pyleecan.machine.utils.labels:SHAFTS_LAB"
    },
    "SHAFTSR_LAB": {
-    "to": "pyleecan.utils.labels:SHAFTSR_LAB"
+    "to": "pyleecan.machine.utils.labels:SHAFTSR_LAB"
    },
    "SHAFTSL_LAB": {
-    "to": "pyleecan.utils.labels:SHAFTSL_LAB"
+    "to": "pyleecan.machine.utils.labels:SHAFTSL_LAB"
    },
    "SHAFTR_LAB": {
-    "to": "pyleecan.utils.labels:SHAFTR_LAB"
+    "to": "pyleecan.machine.utils.labels:SHAFTR_LAB"
    },
    "AIRBOX_S_LAB": {
-    "to": "pyleecan.utils.labels:AIRBOX_S_LAB"
+    "to": "pyleecan.machine.utils.labels:AIRBOX_S_LAB"
    },
    "AIRBOX_SR_LAB": {
-    "to": "pyleecan.utils.labels:AIRBOX_SR_LAB"
+    "to": "pyleecan.machine.utils.labels:AIRBOX_SR_LAB"
    },
    "AIRBOX_SL_LAB": {
-    "to": "pyleecan.utils.labels:AIRBOX_SL_LAB"
+    "to": "pyleecan.machine.utils.labels:AIRBOX_SL_LAB"
    },
    "AIRBOX_R_LAB": {
-    "to": "pyleecan.utils.labels:AIRBOX_R_LAB"
+    "to": "pyleecan.machine.utils.labels:AIRBOX_R_LAB"
    },
    "SBS_TR_LAB": {
-    "to": "pyleecan.utils.labels:SBS_TR_LAB"
+    "to": "pyleecan.machine.utils.labels:SBS_TR_LAB"
    },
    "SBS_TL_LAB": {
-    "to": "pyleecan.utils.labels:SBS_TL_LAB"
+    "to": "pyleecan.machine.utils.labels:SBS_TL_LAB"
    },
    "SBS_BR_LAB": {
-    "to": "pyleecan.utils.labels:SBS_BR_LAB"
+    "to": "pyleecan.machine.utils.labels:SBS_BR_LAB"
    },
    "SBS_BL_LAB": {
-    "to": "pyleecan.utils.labels:SBS_BL_LAB"
+    "to": "pyleecan.machine.utils.labels:SBS_BL_LAB"
    },
    "SBR_B_LAB": {
-    "to": "pyleecan.utils.labels:SBR_B_LAB"
+    "to": "pyleecan.machine.utils.labels:SBR_B_LAB"
    },
    "SBR_T_LAB": {
-    "to": "pyleecan.utils.labels:SBR_T_LAB"
+    "to": "pyleecan.machine.utils.labels:SBR_T_LAB"
    },
    "AS_TR_LAB": {
-    "to": "pyleecan.utils.labels:AS_TR_LAB"
+    "to": "pyleecan.machine.utils.labels:AS_TR_LAB"
    },
    "AS_TL_LAB": {
-    "to": "pyleecan.utils.labels:AS_TL_LAB"
+    "to": "pyleecan.machine.utils.labels:AS_TL_LAB"
    },
    "AS_BR_LAB": {
-    "to": "pyleecan.utils.labels:AS_BR_LAB"
+    "to": "pyleecan.machine.utils.labels:AS_BR_LAB"
    },
    "AS_BL_LAB": {
-    "to": "pyleecan.utils.labels:AS_BL_LAB"
+    "to": "pyleecan.machine.utils.labels:AS_BL_LAB"
    },
    "AR_B_LAB": {
-    "to": "pyleecan.utils.labels:AR_B_LAB"
+    "to": "pyleecan.machine.utils.labels:AR_B_LAB"
    },
    "AR_T_LAB": {
-    "to": "pyleecan.utils.labels:AR_T_LAB"
+    "to": "pyleecan.machine.utils.labels:AR_T_LAB"
    },
    "RADIUS_PROP_LAB": {
-    "to": "pyleecan.utils.labels:RADIUS_PROP_LAB"
+    "to": "pyleecan.machine.utils.labels:RADIUS_PROP_LAB"
    },
    "MAGNET_PROP_LAB": {
-    "to": "pyleecan.utils.labels:MAGNET_PROP_LAB"
+    "to": "pyleecan.machine.utils.labels:MAGNET_PROP_LAB"
    },
    "MESH_PROP_LAB": {
-    "to": "pyleecan.utils.labels:MESH_PROP_LAB"
+    "to": "pyleecan.machine.utils.labels:MESH_PROP_LAB"
    },
    "decode_label": {
-    "to": "pyleecan.utils.labels:decode_label"
+    "to": "pyleecan.machine.utils.labels:decode_label"
    },
    "update_RTS_index": {
-    "to": "pyleecan.utils.labels:update_RTS_index"
+    "to": "pyleecan.machine.utils.labels:update_RTS_index"
    },
    "get_obj_from_label": {
-    "to": "pyleecan.utils.labels:get_obj_from_label"
+    "to": "pyleecan.machine.utils.labels:get_obj_from_label"
    },
    "short_label": {
-    "to": "pyleecan.utils.labels:short_label"
+    "to": "pyleecan.machine.utils.labels:short_label"
    }
   },
   "pyleecan.Functions.load": {

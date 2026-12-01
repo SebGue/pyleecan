@@ -637,7 +637,7 @@ functions,src/pyleecan/Functions/get_path_binary.py,src/pyleecan/Functions_pydan
 functions,src/pyleecan/Functions/getattr_recursive.py,,,delete
 functions,src/pyleecan/Functions/init_environment.py,src/pyleecan/Functions_pydantic/utils/init_environment.py,src/pyleecan/utils/init_environment.py,rename
 functions,src/pyleecan/Functions/init_fig.py,src/pyleecan/Functions_pydantic/utils/init_fig.py,src/pyleecan/utils/init_fig.py,rename
-functions,src/pyleecan/Functions/labels.py,src/pyleecan/Functions_pydantic/utils/labels.py,src/pyleecan/utils/labels.py,rename
+functions,src/pyleecan/Functions/labels.py,src/pyleecan/Functions_pydantic/utils/labels.py,src/pyleecan/machine/utils/labels.py,rename
 functions,src/pyleecan/Functions/load.py,src/pyleecan/Functions_pydantic/load.py,src/pyleecan/_core/io/load.py,rename
 functions,src/pyleecan/Functions/load_switch.py,,,delete
 functions,src/pyleecan/Functions/make_ndarray_equal.py,src/pyleecan/Functions_pydantic/utils/make_ndarray_equal.py,src/pyleecan/utils/make_ndarray_equal.py,rename

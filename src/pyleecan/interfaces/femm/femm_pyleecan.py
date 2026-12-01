@@ -35,7 +35,7 @@ from pyleecan.machine.lam_hole_ns import LamHoleNS
 from pyleecan.machine.lam_slot_m import LamSlotM
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-from pyleecan.utils.labels import (
+from pyleecan.machine.utils.labels import (
     AIRGAP_LAB,
     AS_BL_LAB,
     AS_BR_LAB,

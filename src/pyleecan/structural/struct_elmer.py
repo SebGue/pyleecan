@@ -14,7 +14,7 @@ from pyleecan.interfaces.elmer.section import MATC, File, Section, Variable
 from pyleecan.interfaces.elmer.solver_input_file import SolverInputFile
 from pyleecan.structural.structural import Structural
 from pyleecan.utils.get_path_binary import get_path_binary
-from pyleecan.utils.labels import (
+from pyleecan.machine.utils.labels import (
     AIRBOX_R_LAB,
     AIRBOX_SL_LAB,
     AIRBOX_SR_LAB,

@@ -14,7 +14,7 @@ from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.material.material import Material
 from pyleecan.utils.gen_phase_list import gen_name
 from pyleecan.utils.init_fig import init_fig
-from pyleecan.utils.labels import (
+from pyleecan.machine.utils.labels import (
     BORE_LAB,
     BOUNDARY_PROP_LAB,
     DRAW_PROP_LAB,

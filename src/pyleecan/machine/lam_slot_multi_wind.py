@@ -16,7 +16,7 @@ from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_sc import WindingSC
 from pyleecan.utils.gen_phase_list import gen_name
 from pyleecan.utils.init_fig import init_fig
-from pyleecan.utils.labels import BAR_LAB, WIND_LAB, decode_label
+from pyleecan.machine.utils.labels import BAR_LAB, WIND_LAB, decode_label
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
