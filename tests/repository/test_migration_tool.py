@@ -56,6 +56,15 @@ def convert(source):
             "from pyleecan.GUI.Tools.FloatEdit import FloatEdit\n",
             "from pyleecan.gui.widgets.float_edit import FloatEdit\n",
         ),
+        # Library
+        (
+            "import os\nfrom pyleecan.definitions import DATA_DIR\n"
+            "a = os.path.join(DATA_DIR, 'Machine', 'A.json')\n"
+            'b = join(DATA_DIR, "Material")\nc = join(x, "Machine")\n',
+            "import os\nfrom pyleecan.definitions import DATA_DIR\n"
+            "a = os.path.join(DATA_DIR, 'machine', 'A.json')\n"
+            'b = join(DATA_DIR, "material")\nc = join(x, "Machine")\n',
+        ),
         # Constructors
         (
             "from pyleecan.Classes.Segment import Segment\ns = Segment(0, 1j)  # line\n",

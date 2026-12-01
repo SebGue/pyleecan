@@ -113,7 +113,6 @@ filterwarnings = [
     "ignore:The iteration is not making good progress:RuntimeWarning:pyleecan.slot",
     # Speed and order axes, null frequency (docs/v2/backlog.md)
     "ignore:(divide by zero|invalid value) encountered:RuntimeWarning:pyleecan.scidatatool",
-    "ignore:.*invalid escape sequence:SyntaxWarning",  # Tutorials (docs/v2, Step 9)
 ]
 markers = [
     "slow: more than 5 seconds",

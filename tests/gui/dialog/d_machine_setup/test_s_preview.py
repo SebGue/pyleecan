@@ -8,11 +8,11 @@ from PySide6 import QtWidgets
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
 from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
-from pyleecan.definitions import DATA_DIR as data_test, MAIN_DIR
+from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load_matlib
 
-matlib_path = join(data_test, "material")
-machine_path = join(MAIN_DIR, "data", "machine")
+matlib_path = join(DATA_DIR, "material")
+machine_path = join(DATA_DIR, "machine")
 
 SCIM_dict = {
     "file_path": join(machine_path, "Railway_Traction.json").replace("\\", "/"),

@@ -13,7 +13,8 @@ Converted:
 - positional arguments of the constructors (keyword-only in v2), ``init_dict=``;
 - container arguments whose value is in the call: ``machine.stator.slot.comp_surface()``
   -> ``machine.stator.slot.comp_surface(lam=machine.stator)``;
-- module names in strings (``mock.patch("pyleecan.Classes...")``).
+- module names in strings (``mock.patch("pyleecan.Classes...")``);
+- folders of the library: ``join(DATA_DIR, "Machine", ...)``.
 """
 
 import ast
@@ -355,7 +356,23 @@ class _Converter:
         parent = self.parents.get(node)
         return isinstance(parent, ast.Call) and parent.func is node
 
+    def convert_library_path(self, node):
+        """join(DATA_DIR, "Machine", ...): folders of the library in lowercase."""
+        if len(node.args) < 2:
+            return
+        root, folder = node.args[:2]
+        if (
+            isinstance(root, ast.Name)
+            and root.id == "DATA_DIR"
+            and isinstance(folder, ast.Constant)
+            and folder.value in ("Machine", "Material")
+        ):
+            text = self.text(folder)
+            self.edit(self.start(folder), self.end(folder), text.lower())
+
     def convert_call(self, node):
+        if getattr(node.func, "id", getattr(node.func, "attr", None)) == "join":
+            self.convert_library_path(node)
         if isinstance(node.func, ast.Name):
             name = node.func.id
             if name in self.methods:
