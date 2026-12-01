@@ -99,8 +99,8 @@ class HoleM58(HoleMag):
 
         Parameters
         ----------
-        self : HoleM53
-            A HoleM53 object
+        self : HoleM58
+            a HoleM58 object
         lam : Lamination
             Lamination holding the hole
 
@@ -552,7 +552,6 @@ class HoleM58(HoleMag):
             Figure containing the schematics
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
-        -------
         lam : LamHole / LamSlot
             Default lamination used for the schematics
         """

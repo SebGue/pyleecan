@@ -350,6 +350,8 @@ class CondType11(Conductor):
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
+        is_single : bool
+            True to draw a single wire
 
         Returns
         -------

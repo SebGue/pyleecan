@@ -1,3 +1,5 @@
+"""Motor-CAD conversion rule: HoleM57 (interior V web)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

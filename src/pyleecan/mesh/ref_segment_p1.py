@@ -43,8 +43,8 @@ class RefSegmentP1(RefElement):
 
         Parameters
         ----------
-        self : RefElement
-             an RefElement object
+        self : RefSegmentP1
+             a RefSegmentP1 object
         element_coordinate : ndarray
             coordinates of the element
         ref_pt : ndarray
@@ -148,7 +148,7 @@ class RefSegmentP1(RefElement):
             coordinates of the element
         point : ndarray
             coordinates of a point
-        normal : ndarray
+        normal_t : ndarray
             normal of another element. Additional facultative criterion.
 
             Returns

@@ -37,8 +37,8 @@ class SolutionVector(Solution):
         ----------
         self : SolutionVector
             an SolutionVector object
-        field_name : str
-            name of the field to return
+        *args : list
+            Axes requested by the user, their units and values (optional)
 
         Returns
         -------
@@ -82,7 +82,9 @@ class SolutionVector(Solution):
             an SolutionVector object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
-        nodes : array of float
+        is_squeeze : bool
+            True to remove the dimensions of length 1 of the values
+        node : array of float
             Node of the mesh (optional)
         is_rthetaz : bool
             cylindrical coordinates
@@ -145,7 +147,7 @@ class SolutionVector(Solution):
         ----------
         self : SolutionVector
             a SolutionVector object
-        indices : list
+        indice : list
             list of indices, if list is empty or None all indices are included
 
         Returns
@@ -221,6 +223,16 @@ class SolutionVector(Solution):
             a vector vield
         axis_list : list
             a list of SciDataTool axis
+        name : str
+            Name of the field
+        symbol : str
+            Symbol of the field
+        unit : str
+            Unit of the field
+        is_real : bool
+            True if the signal is real (positive frequencies only)
+        type_element : str
+            Type of the elements of the mesh ("triangle", "quad"...)
 
         Returns
         -------

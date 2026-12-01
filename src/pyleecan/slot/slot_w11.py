@@ -107,7 +107,7 @@ class SlotW11(Slot):
     """Slot bottom radius"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("W3",)
-    """Fields set by a legacy custom setter (_set_<field>)"""
+    """Fields set by a custom setter (_set_<field>)"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
@@ -870,6 +870,8 @@ class SlotW11(Slot):
         type_add_active : int
             0: No active surface, 1: active surface as winding, 2: active surface as magnet, 3: active surface as winding + wedges    save_path : str
             full path including folder, name and extension of the file to save if save_path is not None
+        save_path : str, optional
+            Path of the file to save (None: not saved)
         is_show_fig : bool
             To call show at the end of the method
         fig : Matplotlib.figure.Figure
@@ -885,7 +887,6 @@ class SlotW11(Slot):
             Figure containing the schematics
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
-        -------
         lam : LamSlot
             Default lamination used for the schematics
         """
@@ -1201,6 +1202,8 @@ class SlotW11(Slot):
         type_add_active : int
             0: No active surface, 1: active surface as winding, 2: active surface as magnet, 3: active surface as winding + wedges    save_path : str
             full path including folder, name and extension of the file to save if save_path is not None
+        save_path : str, optional
+            Path of the file to save (None: not saved)
         is_show_fig : bool
             To call show at the end of the method
         fig : Matplotlib.figure.Figure
@@ -1216,7 +1219,6 @@ class SlotW11(Slot):
             Figure containing the schematics
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
-        -------
         lam : LamSlot
             Default lamination used for the schematics
         """

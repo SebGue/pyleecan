@@ -1,3 +1,5 @@
+"""2D plots of arrays."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -67,6 +69,8 @@ def plot_2D(
         list of legends
     color_list : list
         list of colors to use for each curve
+    linestyle_list : list of str, optional
+        Styles of the lines
     linewidth_list : list
         list of line width to use for each curve
     title : str
@@ -101,6 +105,8 @@ def plot_2D(
         maximum value for the y-axis
     xticks : list
         list of ticks to use for the x-axis
+    xticklabels : list of str, optional
+        Labels of the ticks of the x axis
     save_path : str
         full path including folder, name and extension of the file to save if save_path is not None
     barwidth : float
@@ -113,12 +119,28 @@ def plot_2D(
         True to display legend in a frame
     win_title : str
         Title of the plot window
+    font_name : str
+        Name of the font
+    font_size_title : int
+        Size of the font of the title
+    font_size_label : int
+        Size of the font of the labels
+    font_size_legend : int
+        Size of the font of the legend
+    is_show_legend : bool
+        True to show the legend
     scale_units : str
         arrow lenght scale factor reference {'width', 'height', 'dots', 'pouces', 'x', 'y', 'xy'}
     scale : float
         arrow lenght factor
     width : float
         arrow width factor
+    symbol : str
+        Marker of the points
+    is_indlabels : bool
+        True to write the index of each label instead of the label
+    annotations : list of str, optional
+        Texts of the points (hidden, shown by the interactive plots)
     """
 
     # Set is_show_fig if is None
@@ -382,6 +404,7 @@ def plot_2D(
         data = np.asarray(Ydatas[0:-1])
 
         def get_cumulated_array(data, **kwargs):
+            """Bottom of each bar of a stacked plot (clipped values)"""
             cum = data.clip(**kwargs)
             cum = np.cumsum(cum, axis=0)
             d = np.zeros(np.shape(data))

@@ -192,6 +192,7 @@ class PyleecanModel(BaseModel, PyleecanBase):
             _DEFERRED_SETTERS.reset(token)
 
     def model_post_init(self, context):
+        """Run the custom setters on the values which are not given"""
         deferred = _DEFERRED_SETTERS.get()
         for name in self._custom_setters:
             if name not in deferred:  # Called by __init__ with the given value

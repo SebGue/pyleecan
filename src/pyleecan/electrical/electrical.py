@@ -80,6 +80,13 @@ class Electrical(PyleecanModel):
             an Electrical object
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
+        machine : Machine
+            Machine of the simulation
+
+        Returns
+        -------
+        out_dict : dict
+            Dict of the outputs, with the power
         """
 
         qs = machine.stator.winding.qs
@@ -102,6 +109,13 @@ class Electrical(PyleecanModel):
             an Electrical object
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in comp_parameters of EEC
+        N0 : float
+            Rotation speed [rpm]
+
+        Returns
+        -------
+        out_dict : dict
+            Dict of the outputs, with the torque
         """
 
         omega = 2 * np.pi * N0 / 60

@@ -68,8 +68,8 @@ class VentilationTrap(Hole):
 
         Parameters
         ----------
-        self : VentilationPolar
-            A VentilationPolar object
+        self : VentilationTrap
+            a VentilationTrap object
         lam : Lamination
             Lamination holding the hole
 
@@ -300,7 +300,6 @@ class VentilationTrap(Hole):
             Figure containing the plot
         ax : Matplotlib.axes.Axes object
             Axis containing the plot
-        -------
         lam : LamSlot
             Default lamination used for the schematics
         """

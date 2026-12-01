@@ -54,13 +54,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
     """DEAP toolbox"""
 
     def check_optimization_input(self) -> None:
-        """Check optimization parameters before solving the problem
-
-        Parameters
-        ----------
-        solver : Solver
-            solver to perform the genetic algorithm with DEAP
-        """
+        """Check optimization parameters before solving the problem"""
 
         logger = get_logger(self)
 
@@ -216,9 +210,9 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         Parameters
         ----------
-        creator : function
+        create : function
             function to create the individual
-        output : ....Classes.Output
+        output : Output
             output of the individual
         design_var_list : list
             Design variables
@@ -265,7 +259,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         Parameters
         ----------
-        self : OptiGenNsga2Deap
+        self : OptiGenAlgNsga2Deap
             Optimization solver
 
         indiv1 : individual
@@ -312,8 +306,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         Parameters
         ----------
-        solver : Solver
-            solver to perform the genetic algorithm with DEAP
         indiv : individual (e.g. OptiGenAlgIndivDeap)
             individual to mutate
 
@@ -379,10 +371,21 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             optional symbol to set the plot colors
         cmap: colormap
             optional colormap
+        ax : Axes, optional
+            Axes on which to plot (None for the ones of the figure)
+        title : str, optional
+            Title of the plot
+        grid : bool
+            True to show the grid
         is_show_fig : bool
             True to show figure after plot
         save_path : str
             full path of the png file where the figure is saved if save_path is not None
+
+        Returns
+        -------
+        ax : Axes
+            Axes of the plot
         """
         # Pyleecan colors
         pyleecan_color = (230 / 255, 175 / 255, 0)
@@ -547,6 +550,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         ----------
         self : OptiGenAlgNsga2Deap
             Solver to perform NSGA-II
+        xoutput : XOutput, optional
+            Object to fill with the results (None: new one)
 
         Returns
         -------
@@ -806,6 +811,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
     @staticmethod
     def print_gen_simu(time, gen_id, simu_id, size_pop, nb_error, to_eval) -> None:
+        """Print the progress of a generation and the design variables of a simulation"""
         print(
             "\r{}  gen {:>5}: simu {}/{} ({:>5.2f}%), {:>4} errors.".format(
                 time,
@@ -828,6 +834,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
     @staticmethod
     def print_obj(obj_func, indiv) -> None:
+        """Print the objectives of an individual"""
         msg = "Objectives: "
         for ii in range(len(obj_func)):
             msg += (
@@ -843,7 +850,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         Parameters
         ----------
-        self : Solver
+        self : OptiGenAlgNsga2Deap
             optimization solver
         indiv : individual
             individual to evaluate
@@ -998,7 +1005,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         Parameters
         ----------
-        self : Solver
+        self : OptiGenAlgNsga2Deap
             Global optimization problem solver
         indiv : individual
             Individual of the population
@@ -1095,7 +1102,9 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         Parameters
         ----------
         indiv_1 : individual
+            First individual
         indiv_2 : individual
+            Second individual
 
         Returns
         -------
@@ -1136,6 +1145,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         Parameters
         ----------
             indiv : Individual
+                Individual to update
 
         """
 

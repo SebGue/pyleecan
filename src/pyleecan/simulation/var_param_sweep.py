@@ -76,8 +76,8 @@ class VarParamSweep(VarParam):
 
         Parameters
         ----------
-        self : VarSimu
-            A VarSimu object
+        self : VarParamSweep
+            a VarParamSweep object
         ref_simu : Simulation
             Reference simulation to copy / update
 

@@ -754,8 +754,8 @@ class SlotW30(Slot):
 
         Parameters
         ----------
-        self : SlotW15
-            A SlotW15 object
+        self : SlotW30
+            a SlotW30 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -858,8 +858,8 @@ class SlotW30(Slot):
 
         Parameters
         ----------
-        self : SlotW15
-            A SlotW15 object
+        self : SlotW30
+            a SlotW30 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -961,7 +961,6 @@ class SlotW30(Slot):
             Figure containing the schematics
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
-        -------
         lam : LamSlot
             Default lamination used for the schematics
         """

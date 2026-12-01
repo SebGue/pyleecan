@@ -1,3 +1,5 @@
+"""3D plots of arrays."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -66,6 +68,8 @@ def plot_3D(
         array of z-axis values
     colormap : colormap object
         colormap prescribed by user
+    color_list : list, optional
+        Colors of the components (None: default ones)
     x_min : float
         minimum value for the x-axis (no automated scaling in 3D)
     x_max : float
@@ -88,6 +92,12 @@ def plot_3D(
         label for the z-axis
     xticks : list
         list of ticks to use for the x-axis
+    yticks : list, optional
+        Ticks of the y axis
+    xticklabels : list of str, optional
+        Labels of the ticks of the x axis
+    yticklabels : list of str, optional
+        Labels of the ticks of the y axis
     fig : Matplotlib.figure.Figure
         existing figure to use if None create a new one
     ax : Matplotlib.axes.Axes object
@@ -112,6 +122,16 @@ def plot_3D(
         True to show figure after plot
     is_switch_axes : bool
         to switch x and y axes
+    win_title : str, optional
+        Title of the window
+    font_name : str
+        Name of the font
+    font_size_title : int
+        Size of the font of the title
+    font_size_label : int
+        Size of the font of the labels
+    font_size_legend : int
+        Size of the font of the legend
     levels : list of float or int
         the levels for the contour to be drawn if is_contour is True and type_plot is "pcolormesh"
         if None, the levels will be determined automatically

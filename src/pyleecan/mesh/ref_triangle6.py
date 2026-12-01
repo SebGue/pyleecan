@@ -22,8 +22,8 @@ class RefTriangle6(RefElement):
 
         Parameters
         ----------
-        self : RefTriangle3
-             an RefElement object
+        self : RefTriangle6
+             a RefTriangle6 object
         element_coordinate : ndarray
             coordinate of the element
         ref_pt : ndarray
@@ -47,8 +47,8 @@ class RefTriangle6(RefElement):
 
         Parameters
         ----------
-        self : RefTriangle3
-            a RefTriangle3 object
+        self : RefTriangle6
+            a RefTriangle6 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
@@ -77,8 +77,8 @@ class RefTriangle6(RefElement):
 
         Parameters
         ----------
-        self : RefTriangle3
-            an RefTriangle3 object
+        self : RefTriangle6
+            a RefTriangle6 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
@@ -100,11 +100,15 @@ class RefTriangle6(RefElement):
 
         Parameters
         ----------
-        :param self : a RefElement object
+        point : ndarray
+            Coordinates of the point in the reference element
+        nodes : ndarray
+            Coordinates of the nodes of the element
 
         Returns
         -------
-
+        jacob, det_jacob : None, None
+            Not implemented
         """
         # TODO
         return None, None

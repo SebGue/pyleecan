@@ -32,8 +32,8 @@ class WindingSC(Winding):
 
         Parameters
         ----------
-        self : Winding
-            A: Winding object
+        self : WindingSC
+            a WindingSC object
         Zs : int
             Number of Slot (Integer >0)
         p : int
@@ -144,8 +144,8 @@ class WindingSC(Winding):
 
         Parameters
         ----------
-        self : Winding
-            A Winding object
+        self : WindingSC
+            a WindingSC object
         lam : Lamination, optional
             Lamination holding the winding
 

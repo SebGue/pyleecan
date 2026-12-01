@@ -217,6 +217,7 @@ def _find_file(folders, name, library=""):
 
 
 def update_dict(source, update):
+    """Update a dict with the values of another one, level by level"""
     for key, value in update.items():
         if isinstance(value, dict):
             source[key] = update_dict(source.get(key, {}), value)

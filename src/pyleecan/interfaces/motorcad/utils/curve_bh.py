@@ -1,3 +1,5 @@
+"""Motor-CAD conversion rule: B(H) curve of a material."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

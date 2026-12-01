@@ -81,9 +81,12 @@ class _V1Package(Loader):
     the package first, the error is raised for the module."""
 
     def create_module(self, spec):
+        """Default module"""
         return None
 
     def exec_module(self, module):
+        """Module whose names raise the error of the v1 import"""
+
         def missing(name):
             # Asked by the import system and by inspection tools, not by the user
             if name.startswith("__") and name != "__all__":  # import *
@@ -99,6 +102,7 @@ class V1Finder(MetaPathFinder):
     """Raises the errors of the v1 imports"""
 
     def find_spec(self, fullname, path=None, target=None):
+        """Package of v1 (its names raise an error), error for a module of v1"""
         if not is_v1(fullname):
             return None
         if fullname in v1_packages():

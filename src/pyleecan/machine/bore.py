@@ -499,9 +499,11 @@ class Bore(PyleecanModel):
         ----------
         self : Bore
             A Bore object
-        fig :
+        fig : Figure, optional
             if None, open a new fig and plot, else add to the current
             one (Default value = None)
+        ax : Axes, optional
+            Axes on which to plot (None for the ones of the figure)
         lam : Lamination
             Lamination holding the bore
 

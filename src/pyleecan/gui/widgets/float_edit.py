@@ -15,16 +15,17 @@ _float_re = compile(r"(([+-]?\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?)")
 
 
 def valid_float_string(string):
-    """
+    """Check if a text is a float
 
     Parameters
     ----------
-    string :
-
+    string : str
+        Text to check
 
     Returns
     -------
-
+    is_valid : bool
+        True if the text is a float
     """
     match = _float_re.search(string)
     return match.groups()[0] == string if match else False
@@ -57,12 +58,8 @@ class FloatEdit(QLineEdit):
         ----------
         self :
             A FloatEdit object
-        value :
+        value : float, optional
             A float value to set the Text
-
-        Returns
-        -------
-
         """
         if value in [None, ""]:
             self.clear()
@@ -88,7 +85,8 @@ class FloatEdit(QLineEdit):
 
         Returns
         -------
-
+        value : float or None
+            Value in SI unit, None without value
         """
         try:
             self.setText(self.validator().fixup_txt(self.text(), self.u, self.unit))
@@ -114,18 +112,19 @@ class FloatValidator(QDoubleValidator):
     """DoubleValidator with fixup method to correct the input"""
 
     def validate(self, string, position):
-        """
+        """Check a text being typed (Qt validator)
 
         Parameters
         ----------
-        string :
-
-        position :
-
+        string : str
+            Text being typed
+        position : int
+            Position of the cursor
 
         Returns
         -------
-
+        state, string, position : tuple
+            State of the text (valid, incomplete or wrong), text with "." and position
         """
         string = string.replace(",", ".")
 
@@ -148,16 +147,17 @@ class FloatValidator(QDoubleValidator):
         ----------
         self :
             A FloatValidator object
-        text :
+        text : str
             The text to correct
-        gui_unit :
+        gui_unit : str
             Current gui unit system
-        val_unit :
+        val_unit : float
             Unit used by the FloatEdit
 
         Returns
         -------
-
+        text : str
+            Corrected text
         """
         if text != "":  # We can't correct an empty text
             # 12,10 can't be converted to float 12.10 can

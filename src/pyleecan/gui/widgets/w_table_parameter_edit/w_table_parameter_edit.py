@@ -14,6 +14,8 @@ from pyleecan.gui.widgets.w_table_parameter_edit.w_table_parameter_model import 
 
 
 class WTableParameterEdit(QWidget):
+    """Table to edit the fields of an object"""
+
     dataChanged = Signal()
 
     def __init__(self, obj):
@@ -52,6 +54,7 @@ class WTableParameterEdit(QWidget):
             self._view.setRowHidden(rowId, not isEditableRow and hidden)
 
     def setupUi(self):
+        """Setup of the widgets"""
         header = QLabel(f"{type(self._obj).__name__}")
         font = header.font()
         font.setBold(True)

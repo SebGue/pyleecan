@@ -1,3 +1,5 @@
+"""Icon of the windows of the plots."""
+
 import matplotlib.pyplot as plt
 from PySide6.QtCore import QSize
 from PySide6.QtGui import QIcon

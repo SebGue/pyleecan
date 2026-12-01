@@ -187,8 +187,14 @@ class MatMagnetics(PyleecanModel):
         ----------
         self : MatMagnetics
             a MatMagnetics object
-        fig :
+        fig : Figure, optional
             if None, open a new fig and plot, else add to the gcf (Default value = None)
+        grid : bool
+            True to show the grid
+        color : str
+            Color of the curve
+        is_show_fig : bool
+            True to call show at the end of the method
 
         Returns
         -------

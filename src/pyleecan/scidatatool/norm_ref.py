@@ -28,8 +28,8 @@ class NormRef(Normalization):
         """Normalizes axis values
         Parameters
         ----------
-        self: Norm_ref
-            a Norm_ref object
+        self: NormRef
+            a NormRef object
         values: ndarray
             axis values
         Returns

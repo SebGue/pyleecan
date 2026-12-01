@@ -24,8 +24,8 @@ class WPathSelectorV(QGroupBox):
 
         Parameters
         ----------
-        self : WPathSelector
-            A WPathSelector object
+        self : WPathSelectorV
+            a WPathSelectorV object
         parent : QWidget
             A reference to the widgets parent
         """
@@ -70,12 +70,8 @@ class WPathSelectorV(QGroupBox):
 
         Parameters
         ----------
-        self : WPathSelector
-            A WPathSelector object
-
-        Returns
-        -------
-
+        self : WPathSelectorV
+            a WPathSelectorV object
         """
         # Set the correct text for the label
         if self.verbose_name in ["", None]:

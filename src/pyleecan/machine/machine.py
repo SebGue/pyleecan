@@ -928,6 +928,9 @@ class Machine(PyleecanModel):
         Parameters
         ----------
         obj : Pyleecan object
+            Object to scan
+        path : str
+            Path of the object, in the keys of the result
 
         Returns
         -------
@@ -1048,8 +1051,10 @@ class Machine(PyleecanModel):
             Complex value for translation
         is_edge_only: bool
             To plot transparent Patches
-        edgecolor:
+        edgecolor : str, optional
             Color of the edges if is_edge_only=True
+        is_add_arrow : bool
+            True to add the direction of the magnetization
         comp_machine : Machine
             A machine to plot in transparency on top of the self machine
         comp_legend : str
@@ -1068,6 +1073,8 @@ class Machine(PyleecanModel):
             True to remove title, legend, axis (only machine on plot with white background)
         is_winding_connection : bool
             True to display winding connections
+        COMP_EDGE_COLOR : str
+            Style of the edges of the compared machine
 
         Returns
         -------

@@ -186,6 +186,11 @@ class Hole(PyleecanModel):
         lam_label : str, optional
             Label of the lamination (default: lam.get_label(), which reads
             the machine holding the lamination)
+
+        Returns
+        -------
+        hole : HoleUD
+            Converted hole
         """
         # Local import: avoids circular imports
         from pyleecan.slot.hole_ud import HoleUD
@@ -374,9 +379,11 @@ class Hole(PyleecanModel):
         ----------
         self : Hole
             A Hole object
-        fig :
+        fig : Figure, optional
             if None, open a new fig and plot, else add to the current
             one (Default value = None)
+        ax : Axes, optional
+            Axes on which to plot (None for the ones of the figure)
         title: str
             Figure title
         display_magnet : bool
@@ -385,6 +392,8 @@ class Hole(PyleecanModel):
             To add an arrow for the magnetization
         is_add_ref : bool
             True to add the reference points of the surfaces
+        is_show_fig : bool
+            True to call show at the end of the method
         is_all_hole : bool
             True to plot the Zh holes
         lam : Lamination
@@ -532,16 +541,16 @@ class Hole(PyleecanModel):
 
         Parameters
         ----------
-        surf_list : list
+        hole_surf_list : list
             List of the surface to edit (single hole)
+        Zh : int
+            Number of holes around the lamination
         sym : int
             Symetry to apply 2 = half the machine (Default value = 1 => full machine)
         alpha : float
             Angle for rotation (Default value = 0) [rad]
         delta : complex
             Complex for translation (Default value = 0)
-        is_stator : bool
-            True if ventilation is on the stator and 0 on the rotor (Default value = True)
         is_split : bool
             When sym>1, call surf.split_line to cut the surfaces
         BC_prop_right : str

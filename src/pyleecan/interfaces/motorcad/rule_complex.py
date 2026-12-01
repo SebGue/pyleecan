@@ -61,14 +61,19 @@ class RuleComplex(Rule):
 
         Parameters
         ----------
-        self : RulesComplex
-            A RuleComplex object
+        self : RuleComplex
+            a RuleComplex object
         other_dict : dict
             dict created from the file to be converted
         machine : Machine
             A pyleecan machine
         other_unit_dict : dict
             dict with unit to make conversion (key: unit family, value: factor)
+
+        Returns
+        -------
+        other_dict : dict
+            Updated dict
         """
         # Local import (circular: the registry imports the rule modules)
         from pyleecan.interfaces.motorcad.utils.rule_functions import (
@@ -86,14 +91,19 @@ class RuleComplex(Rule):
 
         Parameters
         ----------
-        self : RulesComplex
-            A RuleComplex object
+        self : RuleComplex
+            a RuleComplex object
         other_dict : dict
             dict created from the file to be converted
         machine : Machine
             A pyleecan machine
         other_unit_dict : dict
             dict with unit to make conversion (key: unit family, value: factor)
+
+        Returns
+        -------
+        machine : Machine
+            Updated machine
         """
         # Local import (circular: the registry imports the rule modules)
         from pyleecan.interfaces.motorcad.utils.rule_functions import (

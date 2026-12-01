@@ -194,9 +194,9 @@ class Trapeze(Surface):
         self : Trapeze
             a Trapeze object
 
-        color :
+        color : str or tuple
             the color of the patch (Default value = PATCH_COLOR)
-        edgecolor :
+        edgecolor : str, optional
             the color of the patch's edges (Default value = PATCH_EDGE)
         is_edge_only: bool
             To set the transparancy of the face color to 0 and 1 for the edge color

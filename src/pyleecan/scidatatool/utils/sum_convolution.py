@@ -1,3 +1,5 @@
+"""Sum and convolution of spectra."""
+
 import numpy as np
 
 from pyleecan.scidatatool.utils.set_routines import unique_tol

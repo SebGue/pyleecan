@@ -212,8 +212,8 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
         Parameters
         ----------
-        self : LamSlot
-            A LamSlot object
+        self : LamSquirrelCageMag
+            a LamSquirrelCageMag object
 
         Returns
         -------
@@ -248,8 +248,8 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
         Parameters
         ----------
-        self : LamSquirrelCage
-            A LamSquirrelCage object
+        self : LamSquirrelCageMag
+            a LamSquirrelCageMag object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -264,8 +264,10 @@ class LamSquirrelCageMag(LamSquirrelCage):
             Complex value for translation
         is_edge_only: bool
             To plot transparent Patches
-        edgecolor:
+        edgecolor : str, optional
             Color of the edges if is_edge_only=True
+        is_add_arrow : bool
+            Not used here (same arguments for all the laminations)
         is_show_fig : bool
             To call show at the end of the method
         is_winding_connection : bool

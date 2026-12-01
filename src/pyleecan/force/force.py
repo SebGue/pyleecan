@@ -76,6 +76,8 @@ class Force(PyleecanModel):
             a Force object
         output : Output
             an Output object
+        rnoise : int, optional
+            Wavenumber above which the transfer is not applied (None: applied to all)
 
         """
 

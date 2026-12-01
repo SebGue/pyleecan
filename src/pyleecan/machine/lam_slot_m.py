@@ -163,8 +163,10 @@ class LamSlotM(LamSlot):
             Complex value for translation
         is_edge_only: bool
             To plot transparent Patches
-        edgecolor:
+        edgecolor : str, optional
             Color of the edges if is_edge_only=True
+        is_add_arrow : bool
+            True to add the direction of the magnetization (radial or parallel magnets)
         is_show_fig : bool
             To call show at the end of the method
         win_title : str

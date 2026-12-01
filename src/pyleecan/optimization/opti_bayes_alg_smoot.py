@@ -43,13 +43,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
     """Number of generations for the genetic part"""
 
     def check_optimization_input(self) -> None:
-        """Check optimization parameters before solving the problem
-
-        Parameters
-        ----------
-        solver : Solver
-            solver to perform the bayesian algorithm with SMT
-        """
+        """Check optimization parameters before solving the problem"""
 
         logger = get_logger(self)
 
@@ -167,6 +161,7 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
         return constraint_values
 
     def evaluate(solver, input_x):
+        """Run the simulation of each point and return the values of the objectives"""
         # Clean previous obj value
         for obj in solver.problem.obj_func:
             obj.result.clear()
@@ -217,10 +212,21 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             optional symbol to set the plot colors
         cmap: colormap
             optional colormap
+        ax : Axes, optional
+            Axes on which to plot (None for the ones of the figure)
+        title : str, optional
+            Title of the plot
+        grid : bool
+            True to show the grid
         is_show_fig : bool
             True to show figure after plot
         save_path : str
             full path of the png file where the figure is saved if save_path is not None
+
+        Returns
+        -------
+        ax : Axes
+            Axes of the plot
         """
 
         # Pyleecan colors

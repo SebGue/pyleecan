@@ -123,7 +123,7 @@ class Arc1(Arc):
         ----------
         self : Arc1
             The Arc1 object to discretize
-        nb_point :
+        nb_point : int
             Number of points to add to discretize the arc (Default value = ARC_NPOINT_D)
 
         Returns
@@ -319,9 +319,6 @@ class Arc1(Arc):
         ----------
         self : Arc1
             An Arc1 object
-
-        Returns
-        -------
         """
 
         end = self.end
@@ -383,9 +380,6 @@ class Arc1(Arc):
             An Arc1 object
         is_begin : bool
             True to keep the part begin=>middle, False for the part middle=>end
-
-        Returns
-        -------
         """
 
         # Check that the center is the same
@@ -411,9 +405,6 @@ class Arc1(Arc):
             Cutting point on the line
         is_begin : bool
             True to keep the part begin=>Z1, False for the part Z1=>end
-
-        Returns
-        -------
         """
 
         # Check if the point is on the circle

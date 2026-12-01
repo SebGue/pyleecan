@@ -395,13 +395,10 @@ class SlotCirc(Slot):
 
         Parameters
         ----------
+        self : SlotCirc
+            A SlotCirc object with is_H0_bore==False
         lam : Lamination
             Lamination holding the slot
-
-        Parameters:
-        -----------
-        self : SlotCirc
-            A SlotCirc objec with is_H0_bore==False
         """
 
         if self.is_H0_bore:
@@ -554,7 +551,6 @@ class SlotCirc(Slot):
             Figure containing the schematics
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
-        -------
         lam : LamSlot
             Default lamination used for the schematics
         """

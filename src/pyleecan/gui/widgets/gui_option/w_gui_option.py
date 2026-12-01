@@ -15,6 +15,8 @@ from pyleecan.material.material import Material
 
 
 class WGuiOption(Ui_GUIOption, QDialog):
+    """Dialog of the options of the GUI"""
+
     def __init__(self, machine_setup=None, matlib=None):
         """
         WGuiOption enable to modify some option in the GUI such as:

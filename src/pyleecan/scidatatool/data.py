@@ -46,7 +46,7 @@ class Data(PyleecanModel):
     """Normalizations available for the field and its axes"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("normalizations",)
-    """Fields set by a legacy custom setter (_set_<field>)"""
+    """Fields set by a custom setter (_set_<field>)"""
     _none_is_default: ClassVar[tuple[str, ...]] = ("normalizations",)
 
     if TYPE_CHECKING:

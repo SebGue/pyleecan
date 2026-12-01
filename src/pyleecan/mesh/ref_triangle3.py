@@ -204,7 +204,10 @@ class RefTriangle3(RefElement):
 
         Returns
         -------
-
+        jacob : ndarray
+            Jacobian matrix
+        det_jacob : float
+            Determinant of the jacobian
         """
 
         grad_func = self.grad_shape_function(point)

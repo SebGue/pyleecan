@@ -55,6 +55,7 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         self.b_ok.clicked.connect(self.valid_vent)
 
     def keyPressEvent(self, event):
+        """Enter: the dialog is validated, and not closed by Qt"""
         if event.text() == "\r":
             self.valid_vent()
         event.accept()
@@ -76,6 +77,8 @@ class DAVDuct(Ui_DAVDuct, QDialog):
             A DAVDuct widget
         vent : Ventilation
             The ventilation to init the GUI with
+        idx_vent : int
+            Index of the ventilation in the lamination (None with a new one)
         """
         # Create a new hole if needed
         if type(vent) is bool:
@@ -94,6 +97,8 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         ----------
         self : DAVDuct
             a DAVDuct object
+        index : int
+            Index of the tab to remove
         """
         # The tabs are built again
         for ii in range(self.tab_vent.count()):
@@ -147,6 +152,11 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         ----------
         self : DAVDuct
             a DAVDuct object
+
+        Returns
+        -------
+        error : str or None
+            Message of the error, None without error
         """
         for ii in range(self.tab_vent.count()):
             error = self.get_tab(ii).check()

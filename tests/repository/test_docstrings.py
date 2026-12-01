@@ -1,0 +1,202 @@
+"""Docstrings: one for each class, function and method, which matches the signature.
+
+A one-line docstring is enough when it says everything. A section, when there is one, is
+complete: every parameter, and no other one.
+"""
+
+import ast
+import re
+from pathlib import Path
+
+import pytest
+
+from pyleecan.definitions import MAIN_DIR
+from tests._test_paths import package_modules
+
+NO_CHECK = {
+    "interfaces/femm/femm_handler.py",  # Wrappers of pyfemm: manual of FEMM
+}
+SECTION = re.compile(
+    r"^\s*(Parameters|Other Parameters|Returns?|Yields|Raises|Attributes|Notes?"
+    r"|Examples?|References|See Also|Warnings?)\s*:?\s*$"
+)
+CONTAINERS = (ast.Module, ast.ClassDef)
+
+
+def modules():
+    for path in [*Path(MAIN_DIR).glob("*.py"), *package_modules()]:
+        name = path.relative_to(MAIN_DIR).as_posix()
+        if name not in NO_CHECK and not path.name.startswith("ui_"):
+            if "resources" not in path.parts:
+                yield name, path
+
+
+def sections(doc):
+    """{name: lines} of the sections of a docstring."""
+    found, name = {"": []}, ""
+    for line in doc.split("\n"):
+        match = SECTION.match(line)
+        if match:
+            name = match[1]
+            found[name] = []
+        elif not re.fullmatch(r"\s*[-=]+\s*", line):
+            found[name].append(line)
+    return found
+
+
+def unknown_sections(doc):
+    """Underlined titles which are not sections."""
+    lines = doc.split("\n")
+    for title, line in zip(lines, lines[1:]):
+        if re.fullmatch(r"\s*-{3,}\s*", line) and not SECTION.match(title):
+            yield title.strip()
+
+
+def entries(lines):
+    """[(names, text of the line, has a description)] of a section of parameters."""
+    lines = [line for line in lines if line.strip()]
+    if not lines:
+        return []
+    size = min(len(line) - len(line.lstrip()) for line in lines)
+    found = []
+    for line in lines:
+        if len(line) - len(line.lstrip()) == size:
+            names = [x.strip().strip("*`") for x in line.split(":")[0].split(",")]
+            found.append([names, line, False])
+        else:
+            found[-1][2] = True
+    return found
+
+
+def functions(tree):
+    """(qualified name, function, class) of the functions which are not local."""
+    for node in ast.walk(tree):
+        if isinstance(node, CONTAINERS):
+            owner = node.name if isinstance(node, ast.ClassDef) else None
+            for item in node.body:
+                if isinstance(item, ast.FunctionDef):
+                    yield f"{owner}.{item.name}" if owner else item.name, item, owner
+
+
+def is_stub(function):
+    """``def name(...): ...`` (type checker)"""
+    return all(
+        isinstance(item, ast.Expr) and isinstance(item.value, ast.Constant)
+        for item in function.body
+    )
+
+
+def problems(qualified, function, owner):
+    """Problems of the docstring of a function."""
+    if any(ast.unparse(x).endswith(".setter") for x in function.decorator_list):
+        return
+    doc = (ast.get_docstring(function) or "").strip()
+    if not doc:
+        if not function.name.startswith("_") and not is_stub(function):
+            yield "no docstring"
+        return
+    for title in unknown_sections(doc):
+        yield f"unknown section {title!r}"
+    parts = sections(doc)
+    if not "".join(parts[""]).strip():
+        yield "no summary"
+    if "Returns" in parts and not "".join(parts["Returns"]).strip():
+        yield "empty section Returns"
+    if "Parameters" not in parts or function.name.startswith("_"):
+        return
+    arguments = function.args
+    names = [x.arg for x in (*arguments.posonlyargs, *arguments.args)]
+    names += [x.arg for x in arguments.kwonlyargs]
+    names += [x.arg for x in (arguments.vararg, arguments.kwarg) if x is not None]
+    documented = []
+    for items, line, has_text in entries(parts["Parameters"]):
+        documented += items
+        if items == ["self"]:
+            kind = re.match(r"\s*self\s*:\s*(?:an?\s+)?([A-Za-z_]\w*)", line)
+            if kind and kind[1] not in (owner, "Self"):
+                yield f"self is a {owner}, not a {kind[1]}"
+            continue
+        if not line.partition(":")[2].strip():
+            yield f"{items[0]}: no type"
+        if not has_text:
+            yield f"{items[0]}: no description"
+    for name in names:
+        if name not in (*documented, "self", "cls"):
+            yield f"{name} is not documented"
+    for name in documented:
+        if name not in (*names, "self", "cls"):
+            yield f"{name} is not a parameter"
+        elif documented.count(name) > 1:
+            yield f"{name} is documented twice"
+
+
+@pytest.mark.parametrize(
+    "name, path", [pytest.param(*item, id=item[0]) for item in modules()]
+)
+def test_docstrings(name, path):
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    found = []
+    classes = [node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)]
+    if not (classes or ast.get_docstring(tree)) and path.name != "__init__.py":
+        found.append("module: no docstring")
+    for node in classes:
+        if not (ast.get_docstring(node) or "").strip():
+            found.append(f"{node.name}: no docstring")
+    for qualified, function, owner in functions(tree):
+        for problem in problems(qualified, function, owner):
+            found.append(f"{qualified} (line {function.lineno}): {problem}")
+    assert found == []
+
+
+def test_problems():
+    """The check finds what is wrong"""
+    code = '''
+class A:
+    def method(self, a, b, *, c=1):
+        """Summary
+
+        Parameters
+        ----------
+        self : B
+            A B object
+        a, x : int
+            Values
+        b
+        b : int
+
+        Returns
+        -------
+        """
+        return a
+
+    def other(self):
+        return 1
+
+    def stub(self): ...
+
+    def unknown(self):
+        """Summary
+
+        Paramaters
+        ----------
+        """
+'''
+    tree = ast.parse(code)
+    found = {
+        name: list(problems(name, function, owner))
+        for name, function, owner in functions(tree)
+    }
+    assert found["A.other"] == ["no docstring"]
+    assert found["A.stub"] == []
+    assert found["A.unknown"] == ["unknown section 'Paramaters'"]
+    assert found["A.method"] == [
+        "empty section Returns",
+        "self is a A, not a B",
+        "b: no type",
+        "b: no description",
+        "b: no description",
+        "c is not documented",
+        "x is not a parameter",
+        "b is documented twice",
+        "b is documented twice",
+    ]

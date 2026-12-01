@@ -1,4 +1,4 @@
-"""Functions merged from SciDataTool.conversions, Structural.conversions (PLAN.md Step 8)."""
+"""Conversions of units, axes and coordinates."""
 
 from __future__ import annotations
 
@@ -76,6 +76,7 @@ unit_prefixes = {
 
 
 def get_dim_prefix(unit_str):
+    """Dimensions and prefix (with the factor to SI) of a unit"""
     if unit_str == "":
         unit_str = "dimless"
     p = 1  # power of the unit
@@ -97,6 +98,7 @@ def get_dim_prefix(unit_str):
 
 
 def get_unit_derivate(unit_str, axis_unit):
+    """Unit of the derivative of a quantity along an axis"""
     unit_str = unit_str.replace("*", "").replace(" ", "").replace("^", "")
     if axis_unit == "Hz":
         axis_unit = "s"
@@ -143,6 +145,7 @@ def get_unit_derivate(unit_str, axis_unit):
 
 
 def get_unit_integrate(unit_str, axis_unit):
+    """Unit of the integral of a quantity along an axis"""
     unit_str = unit_str.replace("*", "").replace(" ", "").replace("^", "")
     if axis_unit == "Hz":
         axis_unit = "s"
@@ -314,6 +317,9 @@ def dB_to_dBA(values: np.ndarray, freqs: np.ndarray, noct=None):
         Values of the field to convert (must be 1D)
     freqs: array
         Frequency vector
+    noct : int, optional
+        Not None for the weighting of the 1/3 octave bands (None: formula)
+
     Returns
     -------
     ndarray of the converted field
@@ -561,26 +567,31 @@ def rphiz_to_xyz_field(values: np.ndarray, phi: np.ndarray):
 
 
 def time_to_freqs(values, is_real):
+    """Frequencies of the FFT of a signal, from its time vector"""
     is_time = True
     return comp_fft_freqs(values, is_time, is_real)
 
 
 def freqs_to_time(values, is_real):
+    """Time vector of a signal, from the frequencies of its FFT"""
     is_angle = False
     return comp_fft_time(values, is_angle, is_real)
 
 
 def angle_to_wavenumber(values, is_real):
+    """Wavenumbers of the FFT of a signal, from its angle vector"""
     is_time = False
     return comp_fft_freqs(values, is_time, is_real)
 
 
 def wavenumber_to_angle(values, is_real):
+    """Angle vector of a signal, from the wavenumbers of its FFT"""
     is_angle = True
     return comp_fft_time(values, is_angle, is_real)
 
 
 def xy_to_rphi(x, y):
+    """Polar coordinates (angle between 0 and 2*pi) of cartesian ones"""
     affixe = x + 1j * y
     r = np.abs(affixe)
     phi = (np.angle(affixe) + 2 * np.pi) % (2 * np.pi)
@@ -589,6 +600,7 @@ def xy_to_rphi(x, y):
 
 
 def rphi_to_xy(r, phi):
+    """Cartesian coordinates of polar ones"""
     affixe = r * np.exp(1j * phi)
     x = np.real(affixe)
     y = np.imag(affixe)
@@ -597,6 +609,7 @@ def rphi_to_xy(r, phi):
 
 
 def cart2pol(field_x, field_y, phi):
+    """Radial and tangential components of a field, from the cartesian ones"""
     cos_phi = np.cos(phi)
     sin_phi = np.sin(phi)
 
@@ -615,6 +628,7 @@ def cart2pol(field_x, field_y, phi):
 
 
 def pol2cart(field_r, field_phi, phi):
+    """Cartesian components of a field, from the radial and tangential ones"""
     cos_phi = np.cos(phi)
     sin_phi = np.sin(phi)
 
@@ -666,8 +680,9 @@ def cart2pol_points(values: np.ndarray, points):
     ----------
     values: array
         Values of the field to convert (Nx3)
-    phi: array
-        Values of the angle axis (N)
+    points: array
+        Coordinates of the points (Nx3)
+
     Returns
     -------
     ndarray of the field (Nx3)
@@ -684,8 +699,9 @@ def pol2cart_points(values: np.ndarray, points):
     ----------
     values: array
         Values of the field to convert (Nx3)
-    phi: array
-        Values of the angle axis (N)
+    points: array
+        Coordinates of the points (Nx3)
+
     Returns
     -------
     ndarray of the field (Nx3)

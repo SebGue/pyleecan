@@ -193,8 +193,8 @@ class VarSimu(PyleecanModel):
         """Generate DataKeepers to store by default results from electric module
         Parameters
         ----------
-        self: VarLoad
-            A VarLoad object
+        self: VarSimu
+            a VarSimu object
         symbol_list : list
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
@@ -225,8 +225,8 @@ class VarSimu(PyleecanModel):
 
         Parameters
         ----------
-        self: VarLoad
-            A VarLoad object
+        self: VarSimu
+            a VarSimu object
         symbol_list : list
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
@@ -246,8 +246,8 @@ class VarSimu(PyleecanModel):
 
         Parameters
         ----------
-        self: VarLoad
-            A VarLoad object
+        self: VarSimu
+            a VarSimu object
         symbol_list : list
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
@@ -327,8 +327,8 @@ class VarSimu(PyleecanModel):
 
         Parameters
         ----------
-        self: VarLoad
-            A VarLoad object
+        self: VarSimu
+            a VarSimu object
         symbol_list : list
             List of the existing datakeeper (to avoid duplicate)
         is_multi : bool
@@ -623,6 +623,8 @@ class VarSimu(PyleecanModel):
             List of ParamExplorer to get the modification of the simu
         logger : Logger
             Logger to use (info)
+        layer : int
+            Layer of the multi-simulation (2: simulation of a multi-simulation)
         """
 
         # Local import: avoids circular imports
@@ -674,6 +676,8 @@ class VarSimu(PyleecanModel):
             Total number of simulation
         index : int
             Index of the simulation about to run
+        layer : int
+            Layer of the multi-simulation (2: simulation of a multi-simulation)
         """
         if layer == 2:
             msg = "               "
@@ -759,7 +763,7 @@ class VarSimu(PyleecanModel):
         ----------
         simulation: Simulation
             Simulation to run
-        datakeeper_list
+        datakeeper_list : list
             List of datakeeper to run and update results
         stop_if_error: bool
             True: Raises an error if the simulation fails
@@ -767,6 +771,11 @@ class VarSimu(PyleecanModel):
             list of postprocessing to run after the datakeeper
         simu_type : str
             To adapt the text ex: "Variable Load Results"
+
+        Returns
+        -------
+        result : Output or None
+            Output of the step, if it is kept
         """
         # Change console logger level from a specific layer (if requested)
 

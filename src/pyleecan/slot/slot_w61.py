@@ -605,8 +605,8 @@ class SlotW61(Slot):
 
         Parameters
         ----------
-        self : SlotW60
-            A SlotW60 object
+        self : SlotW61
+            a SlotW61 object
         alpha : float
             float number for rotation (Default value = 0) [rad]
         delta : complex
@@ -728,7 +728,6 @@ class SlotW61(Slot):
             Figure containing the schematics
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
-        -------
         lam : LamSlot
             Default lamination used for the schematics
         """

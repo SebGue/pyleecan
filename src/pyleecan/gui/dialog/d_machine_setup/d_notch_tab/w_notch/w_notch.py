@@ -183,8 +183,6 @@ class WNotch(Ui_WNotch, QWidget):
             A WNotch object
         c_index : int
             Index of the selected notch type in the combobox
-        material_dict: dict
-            Materials dictionary (library + machine)
         """
 
         # Save the notch
@@ -236,6 +234,7 @@ class WNotch(Ui_WNotch, QWidget):
             self.w_notch.apply_draft()
 
     def set_Zs_UD(self):
+        """Update the number of slots from the user-defined slot"""
         self.si_Zn.blockSignals(True)
         self.si_Zn.setValue(self.w_notch.slot.Zs)
         self.obj.notch[self.index].notch_shape = self.w_notch.slot  # Update pointer
@@ -246,7 +245,7 @@ class WNotch(Ui_WNotch, QWidget):
 
         Parameters
         ----------
-        self : WnotchMag
+        self : WNotch
             A WnotchMag widget
 
         Returns

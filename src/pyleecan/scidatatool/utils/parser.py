@@ -1,3 +1,5 @@
+"""Requested axes from the arguments given by the user."""
+
 from numpy import inf, pi  # import pi for eval  # noqa: F401
 
 from pyleecan._core.check import needed

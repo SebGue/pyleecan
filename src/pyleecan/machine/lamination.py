@@ -214,6 +214,8 @@ class Lamination(PyleecanModel):
             Complex value for translation
         is_circular_radius : bool
             True to add surfaces to "close" the Lamination radii
+        machine : Machine, optional
+            Machine holding the lamination
 
         Returns
         surf_list : list
@@ -678,7 +680,7 @@ class Lamination(PyleecanModel):
             a Lamination object
         sym : int
             Symmetry factor (1= full machine, 2= half of the machine...)
-        vent_surf_list :
+        vent_surf_list : list
             List of the ventilation surfaces
         ZBR : Complex
             Yoke Side Limit point Bottom Right
@@ -690,6 +692,8 @@ class Lamination(PyleecanModel):
             Yoke Side Limit point Top Left
         machine : Machine, optional
             Machine holding the lamination
+        DELTA : float
+            Absolute tolerance on the angle of the middle of the lines [rad]
 
         Returns
         -------
@@ -1007,8 +1011,8 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : lamination
-            A lamination object
+        self : Lamination
+            a Lamination object
 
         Returns
         -------
@@ -1060,8 +1064,8 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : lamination
-            A lamination object
+        self : Lamination
+            a Lamination object
 
         Returns
         -------
@@ -1572,8 +1576,8 @@ class Lamination(PyleecanModel):
 
         Parameters
         ----------
-        self : Slot
-            A Slot object
+        self : Lamination
+            a Lamination object
 
         Returns
         -------
@@ -1618,8 +1622,10 @@ class Lamination(PyleecanModel):
             Complex value for translation
         is_edge_only: bool
             To plot transparent Patches
-        edgecolor:
+        edgecolor : str, optional
             Color of the edges if is_edge_only=True
+        is_add_arrow : bool
+            Not used here (same arguments for all the laminations)
         is_show_fig : bool
             To call show at the end of the method
         save_path : str

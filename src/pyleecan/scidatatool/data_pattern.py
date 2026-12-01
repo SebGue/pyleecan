@@ -69,6 +69,9 @@ class DataPattern(Data):
             a DataPattern object
         is_pattern: bool
             return length of pattern
+        is_smallestperiod : bool
+            True to consider only the smallest period (anti-period included)
+
         Returns
         -------
         Length of axis
@@ -112,6 +115,13 @@ class DataPattern(Data):
             name of normalization to use
         operation: str
             name of the operation (e.g. "freqs_to_time")
+        is_real : bool
+            True if the signal is real (positive frequencies only)
+        corr_unit : str, optional
+            Unit of the values given to the method, if it is not the one of the object
+        is_full : bool
+            Not used (same arguments for all the axes)
+
         Returns
         -------
         Vector of axis values

@@ -144,8 +144,8 @@ class Magnetics(PyleecanModel):
 
         Parameters
         ----------
-        self : Magnetic
-            a Magnetic object
+        self : Magnetics
+            a Magnetics object
         output : Output
             an Output object (to update)
 
@@ -374,8 +374,8 @@ class Magnetics(PyleecanModel):
 
         Parameters
         ----------
-        self : SliceModel
-            a SliceModel object
+        self : Magnetics
+            a Magnetics object
         simu : Simulation
             Simulation holding the model
 

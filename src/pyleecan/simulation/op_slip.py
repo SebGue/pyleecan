@@ -179,8 +179,8 @@ class OPslip(OP):
 
         Parameters
         ----------
-        self : OPdq
-            An OPdq object
+        self : OPslip
+            an OPslip object
 
         Returns
         -------
@@ -234,8 +234,8 @@ class OPslip(OP):
 
         Parameters
         ----------
-        self : OPdq
-            An OPdq object
+        self : OPslip
+            an OPslip object
         Id : float
             Id value to set [Arms]
         Iq : float
@@ -271,8 +271,8 @@ class OPslip(OP):
 
         Parameters
         ----------
-        self : OPdq
-            An OPdq object
+        self : OPslip
+            an OPslip object
         Ud : float
             Ud value to set [Arms]
         Uq : float

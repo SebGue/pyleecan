@@ -451,6 +451,10 @@ class ImportGenPWM(ImportMatrix):
             An ImportGenPWM object
         is_norm : bool
             True to normalize signal
+        is_plot : bool
+            True to plot the signals
+        Time : Data, optional
+            Time axis of the signal (None: created)
 
         Returns
         -------

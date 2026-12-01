@@ -32,7 +32,7 @@ class VarLoad(VarSimu):
     """Operating point matrix object"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("OP_matrix",)
-    """Fields set by a legacy custom setter (_set_<field>)"""
+    """Fields set by a custom setter (_set_<field>)"""
 
     def _set_OP_matrix(self, value) -> None:
         """setter of OP_matrix"""
@@ -73,8 +73,10 @@ class VarLoad(VarSimu):
 
         Parameters
         ----------
-        self : VarLoadCurrent
-            A VarLoadCurrent object
+        self : VarLoad
+            a VarLoad object
+        *arg_list : list
+            Names of the columns ("N0", "Id", "Iq"...)
 
         Returns
         -------
@@ -89,8 +91,8 @@ class VarLoad(VarSimu):
 
         Parameters
         ----------
-        self : VarLoadCurrent
-            A VarLoadCurrent object
+        self : VarLoad
+            a VarLoad object
         ref_simu : Simulation
             A Simulation object (reference simulation)
         simu_dict : dict

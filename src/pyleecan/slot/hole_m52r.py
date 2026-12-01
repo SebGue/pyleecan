@@ -153,8 +153,8 @@ class HoleM52R(HoleMag):
 
         Parameters
         ----------
-        self : HoleM52
-            A HoleM52 object
+        self : HoleM52R
+            a HoleM52R object
         alpha : float
             Angle to rotate the slot (Default value = 0) [rad]
         delta : complex
@@ -339,8 +339,8 @@ class HoleM52R(HoleMag):
 
         Parameters
         ----------
-        self : HoleM52
-            A HoleM52 object
+        self : HoleM52R
+            a HoleM52R object
         lam : Lamination
             Lamination holding the hole
 
@@ -396,8 +396,8 @@ class HoleM52R(HoleMag):
 
         Parameters
         ----------
-        self : HoleM52
-            A HoleM52R object
+        self : HoleM52R
+            a HoleM52R object
         lam : Lamination
             Lamination holding the hole
 
@@ -513,8 +513,8 @@ class HoleM52R(HoleMag):
 
         Parameters
         ----------
-        self : HoleM51
-            A HoleM51 object
+        self : HoleM52R
+            a HoleM52R object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -540,7 +540,6 @@ class HoleM52R(HoleMag):
             Figure containing the schematics
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
-        -------
         lam : LamHole / LamSlot
             Default lamination used for the schematics
         """

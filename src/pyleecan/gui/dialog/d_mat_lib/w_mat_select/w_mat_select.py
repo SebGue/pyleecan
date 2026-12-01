@@ -29,10 +29,6 @@ class WMatSelect(Ui_WMatSelect, QWidget):
             A WMatSelect object
         parent :
             A reference to the widgets parent
-
-        Returns
-        -------
-
         """
 
         # Build the interface according to the .ui file
@@ -70,10 +66,6 @@ class WMatSelect(Ui_WMatSelect, QWidget):
         machine : Machine
             Machine holding obj, whose materials the library dialog edits
             (None: no machine material)
-
-        Returns
-        -------
-
         """
         self.c_mat_type.blockSignals(True)
 
@@ -125,12 +117,8 @@ class WMatSelect(Ui_WMatSelect, QWidget):
         ----------
         self :
             A WMatSelect object
-        txt :
+        txt : str
             A text string
-
-        Returns
-        -------
-
         """
         self.in_mat_type.setText(txt)
 
@@ -143,12 +131,8 @@ class WMatSelect(Ui_WMatSelect, QWidget):
         ----------
         self :
             A WMatSelect object
-        index :
+        index : int
             Current index of the combobox
-
-        Returns
-        -------
-
         """
         if index is None:
             index = self.c_mat_type.currentIndex()
@@ -170,10 +154,6 @@ class WMatSelect(Ui_WMatSelect, QWidget):
         ----------
         self :
             A WMatSelect object
-
-        Returns
-        -------
-
         """
         if self.c_mat_type.currentIndex() >= len(self.material_dict[LIB_KEY]):
             index = self.c_mat_type.currentIndex() - len(self.material_dict[LIB_KEY])
@@ -207,10 +187,6 @@ class WMatSelect(Ui_WMatSelect, QWidget):
         ----------
         self :
             A WMatSelect object
-
-        Returns
-        -------
-
         """
         # Empty and fill the list to keep the same object (to change it everywhere)
         # del self.matlib[:]

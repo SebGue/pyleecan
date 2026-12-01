@@ -53,6 +53,7 @@ def required_fields(cls):
 
 
 def is_incomplete_allowed():
+    """True in an ``incomplete_allowed`` block"""
     return _ALLOWED.get()
 
 

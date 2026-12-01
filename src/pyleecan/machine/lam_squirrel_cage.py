@@ -147,6 +147,8 @@ class LamSquirrelCage(LamSlotWind):
         ----------
         self : LamSquirrelCage
             A LamSquirrelCage object
+        is_plot : bool
+            Not used (same arguments for all the laminations)
         machine : Machine
             Machine holding the lamination
 
@@ -401,8 +403,10 @@ class LamSquirrelCage(LamSlotWind):
             Complex value for translation
         is_edge_only: bool
             To plot transparent Patches
-        edgecolor:
+        edgecolor : str, optional
             Color of the edges if is_edge_only=True
+        is_add_arrow : bool
+            Not used here (same arguments for all the laminations)
         is_show_fig : bool
             To call show at the end of the method
         is_winding_connection : bool

@@ -45,10 +45,6 @@ class WPathSelector(Ui_WPathSelector, QWidget):
         ----------
         self : WPathSelector
             A WPathSelector object
-
-        Returns
-        -------
-
         """
         # Set the correct text for the label
         if self.verbose_name in ["", None]:

@@ -58,8 +58,8 @@ class RefElement(PyleecanModel):
 
         Parameters
         ----------
-        self : Interpolation
-             an Interpolation object
+        self : RefElement
+             a RefElement object
         point : ndarray
             evaluation point
         node_coord : ndarray

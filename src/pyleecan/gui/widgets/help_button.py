@@ -23,11 +23,7 @@ class HelpButton(QLabel):
         ----------
         self :
             A HelpButton object
-        event :
+        event : QMouseEvent
              (Default value = None)
-
-        Returns
-        -------
-
         """
         QDesktopServices.openUrl(QUrl(self.url))

@@ -1,4 +1,6 @@
 ## Lamination Label
+"""Labels of the surfaces and of the lines."""
+
 STATOR_LAB = "Stator"
 ROTOR_LAB = "Rotor"
 NO_LAM_LAB = "None"  # To replace "Stator-X" when no lamination
@@ -138,6 +140,11 @@ def update_RTS_index(
         Slot index to use
     surf_type_label : str
         To overwritte the surf_type part of the label
+
+    Returns
+    -------
+    label : str
+        Updated label
     """
     if label_dict is None:
         label_dict = decode_label(label)

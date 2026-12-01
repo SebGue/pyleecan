@@ -103,6 +103,8 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         notch : Notch
             Notch to initialize in the new page
             if None create a new Notch
+        idx_notch : int
+            Index of the notch in the lamination (None with a new notch)
         """
         # Create a new notch if needed
         if not notch:
@@ -122,6 +124,8 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         ----------
         self : DNotchTab
             A DNotchTab widget
+        index : int
+            Index of the tab to remove
         """
         # The tabs are built again
         for ii in range(self.tab_notch.count()):

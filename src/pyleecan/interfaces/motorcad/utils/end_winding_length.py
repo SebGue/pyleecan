@@ -1,3 +1,5 @@
+"""Motor-CAD conversion rule: length of the end windings."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

@@ -1,3 +1,5 @@
+"""Fourier transforms with non uniform axes."""
+
 from logging import getLogger
 from typing import Dict, List
 
@@ -15,14 +17,17 @@ def nudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray:
     """
     Compute the non uniform discrete Fourier Transform
 
-    Parameter
-    ---------
-
-    a: Input data
-    axes_dict: Axes to perform dft with corresponding space and freqsampling
+    Parameters
+    ----------
+    a : ndarray
+        Input data
+    axes_dict : dict
+        {index of an axis: [sampling in space, sampling in frequency]}
 
     Returns
-    res: DFT result
+    -------
+    res : ndarray
+        DFT result
     """
     # Copy data
     res = a.copy()
@@ -76,14 +81,17 @@ def inudftn(a: np.ndarray, axes_dict: Dict[int, List[np.ndarray]]) -> np.ndarray
     """
     Compute the non uniform discrete Fourier Transform
 
-    Parameter
-    ---------
-
-    a: Input data
-    axes_dict: Axes to perform dft with corresponding space and freqsampling
+    Parameters
+    ----------
+    a : ndarray
+        Input data
+    axes_dict : dict
+        {index of an axis: [sampling in space, sampling in frequency]}
 
     Returns
-    res: DFT result
+    -------
+    res : ndarray
+        DFT result
     """
 
     res = a.copy()

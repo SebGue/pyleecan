@@ -11,6 +11,7 @@ class PCondType22(Ui_PCondType22, BarPage):
     cond_type = CondType22
 
     def init_draft(self):
+        """Values of the draft to set before the page shows them"""
         # The bar fills the slot
         rotor = self.machine.rotor
         Sbar = rotor.slot.comp_surface(lam=rotor)

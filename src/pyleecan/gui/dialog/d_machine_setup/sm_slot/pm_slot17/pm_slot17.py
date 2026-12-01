@@ -13,6 +13,7 @@ class PMSlot17(Ui_PMSlot17, MagPage):
     is_yoke = False
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         super().init_page()
         magnet = self.edited_lamination.magnet
         if magnet.Lmag is None:
@@ -24,10 +25,12 @@ class PMSlot17(Ui_PMSlot17, MagPage):
         )
 
     def set_object(self, obj):
+        """Put the object in the machine"""
         self.edited_lamination.magnet.Lmag = self.magnet_draft.obj.Lmag
         super().set_object(obj)
 
     @classmethod
     def check(cls, lam):
+        """Message of what is wrong in the magnet (None: valid)"""
         missing = missing_message(missing_fields(lam.magnet, ("Lmag",)))
         return missing or super().check(lam)

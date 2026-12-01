@@ -165,6 +165,8 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
         ----------
         self : SMHoleMag
             a SMHoleMag object
+        index : int
+            Index of the tab to remove
         """
         if len(self.obj.hole) > 1:
             self.tab_hole.removeTab(index)

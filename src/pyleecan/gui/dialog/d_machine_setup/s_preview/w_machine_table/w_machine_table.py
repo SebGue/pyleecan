@@ -39,7 +39,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
 
         Parameters
         ----------
-        self : SWindCond
+        self : WMachineTable
             A SWindCond widget
         """
 
@@ -74,6 +74,8 @@ class WMachineTable(Ui_WMachineTable, QWidget):
         ----------
         self : WMachineTable
             A WMachineTable object
+        machine : Machine
+            Machine to show
         """
 
         self.machine = machine
@@ -206,6 +208,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
         femm.handler.closefemm()
 
     def draw_GMSH(self):
+        """Signal to save the machine as a GMSH file"""
         # Local import: circular import with the class module
         from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
 
@@ -240,6 +243,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             log_error(self, err_msg)
 
     def draw_GMSH_3D(self):
+        """Signal to save the 3D lamination of the stator as a GMSH file"""
         # Local import: circular import with the class module
         from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
 
@@ -265,6 +269,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             log_error(self, err_msg)
 
     def get_save_path(self, ext=".fem", file_type="FEMM (*.fem)"):
+        """Path chosen by the user to save a file"""
         machine_path = config_dict["MAIN"]["MACHINE_DIR"]
         # Ask the user to select a .fem file to save
         if self.machine.name in ["", None]:

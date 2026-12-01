@@ -15,8 +15,8 @@ class MachineAsync(Machine):
 
         Parameters
         ----------
-        self : Machine
-            A Machine object
+        self : MachineAsync
+            a MachineAsync object
 
         Returns
         -------

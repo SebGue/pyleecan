@@ -1,3 +1,5 @@
+"""Filter of the spectral leakage of a FFT."""
+
 import numpy as np
 
 from pyleecan._core.check import needed
@@ -23,6 +25,8 @@ def filter_spectral_leakage(
     ----------
     spectrum : ndarray
         Frequency spectrum to filter (1D, 2D or 3D). In case of 2D/3D, angle axis can be wavenumber axis
+    freqs : ndarray
+        Frequencies of the spectrum [Hz]
     freqs_th : ndarray
         theoretical frequencies
     Nt : int
@@ -35,6 +39,8 @@ def filter_spectral_leakage(
         Filtering matrix
     If: ndarray
         Index of FFT harmonics components used to calculate Wmatf
+    is_plot : bool
+        True to plot the spectrum before and after
 
     Returns
     -------

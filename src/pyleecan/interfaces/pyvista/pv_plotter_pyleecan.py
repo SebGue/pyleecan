@@ -35,8 +35,15 @@ class pv_plotter_pyleecan:
             a pyvista plotter
         win_title : str
             title of the window
-        save_path : str
-            path where to save the plot
+        is_show_axes : bool
+            True to show the axes
+
+        Returns
+        -------
+        pv_plotter : pyvista.Plotter
+            Plotter to use
+        sargs : dict
+            Options of the scalar bar
         """
 
         if pv_plotter is None:
@@ -90,9 +97,6 @@ class pv_plotter_pyleecan:
             amplitude factor for vector field
         phase : complex
             coefficient to change the phase of the plot
-
-        Returns
-        -------
         """
 
         field = np.real(vect_field * factor * phase)
@@ -140,6 +144,7 @@ class pv_plotter_pyleecan:
         phase: complex = 1,
         colormap: str = COLOR_MAP,
     ) -> None:
+        """Add a mesh colored by a field to a plotter"""
         mesh_field = needed(mesh_pv, "mesh_pv")
         mesh_field[field_name] = np.real(needed(field, "field") * phase)
 
@@ -186,9 +191,6 @@ class pv_plotter_pyleecan:
             amplitude factor for vector field
         phase : complex
             coefficient to change the phase of the plot
-
-        Returns
-        -------
         """
 
         # Compute colorbar boundaries

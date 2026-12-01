@@ -1,3 +1,5 @@
+"""Motor-CAD conversion rule: HoleM62 (embedded parallel)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

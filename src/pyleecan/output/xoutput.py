@@ -155,6 +155,11 @@ class XOutput(Output):
         ----------
         symbol: str
             ParamExplorer symbol
+
+        Returns
+        -------
+        paramexplorer : ParamExplorer
+            ParamExplorer of the symbol
         """
         for paramexplorer in self.paramexplorer_list:
             if paramexplorer.symbol == symbol:
@@ -286,10 +291,17 @@ class XOutput(Output):
         Parameters
         ----------
         self : XOutput
-        obj1 : str
+        x_symbol : str
             symbol of the ParamExplorer, the OptiObjective or the DataKeeper
-        obj2 : str
+        y_symbol : str
             symbol of the ParamExplorer, the OptiObjective or the DataKeeper
+        ax : Axes, optional
+            Axes on which to plot (None for the ones of the figure)
+
+        Returns
+        -------
+        ax : Axes
+            Axes of the plot
         """
 
         # TODO define the colormap according to Pyleecan graphical chart
@@ -489,12 +501,23 @@ class XOutput(Output):
             optional symbol to set the plot colors
         cmap: colormap
             optional colormap
+        ax : Axes, optional
+            Axes on which to plot (None for the ones of the figure)
+        title : str, optional
+            Title of the plot
+        grid : bool
+            True to show the grid
         is_show_fig : bool
             True to show figure after plot
         save_path : str
             full path of the png file where the figure is saved if save_path is not None
         solver : OptiSolver, optional
             Solver holding the XOutput
+
+        Returns
+        -------
+        ax : Axes
+            Axes of the plot
         """
 
         return getattr(needed(solver, "solver"), "plot_pareto")(

@@ -190,13 +190,10 @@ class LossFEA(Loss):
 
         Parameters
         ----------
-        output : Output
-            Output of the simulation
-
-        Paramaters
-        ----------
         self : LossFEA
             A LossFEA object
+        output : Output
+            Output of the simulation
         """
 
         get_logger(self).info("Starting Loss module")

@@ -232,6 +232,7 @@ class SWinding(Ui_SWinding, QWidget):
             self.b_plot_radial.setEnabled(True)
 
     def show_layer_widget(self):
+        """Show the widgets of the layers and of the coil pitch"""
         # Coil pitch (or coil span)
         if self.obj.winding.coil_pitch in [0, None]:
             if self.obj.winding.p is None:  # SRM
@@ -266,9 +267,11 @@ class SWinding(Ui_SWinding, QWidget):
                 self.obj.winding.is_change_layer = False
 
     def refresh_needed(self):
+        """The winding has changed: it can be generated again"""
         self.b_generate.setEnabled(True)
 
     def s_generate(self):
+        """Signal to generate the winding from the widgets"""
         # Update winding object
         self.obj.winding.qs = self.si_qs.value()
         self.obj.winding.Nlayer = (
@@ -419,7 +422,7 @@ class SWinding(Ui_SWinding, QWidget):
         ----------
         self : SWinding
             A SWinding object
-        value :
+        value : int
             New value of is_reverse_wind
         """
 
@@ -438,7 +441,7 @@ class SWinding(Ui_SWinding, QWidget):
         ----------
         self : SWinding
             A SWinding object
-        value :
+        value : int
             New value of is_reverse_layer
         """
 
@@ -456,7 +459,7 @@ class SWinding(Ui_SWinding, QWidget):
         ----------
         self : SWinding
             A SWinding object
-        value :
+        value : int
             New value of is_permute_B_C
         """
 
@@ -472,8 +475,8 @@ class SWinding(Ui_SWinding, QWidget):
 
         Parameters
         ----------
-        self : SWindParam
-            A SWindParam object
+        self : SWinding
+            a SWinding object
         """
         self.obj.winding.Npcp = self.si_Npcp.value()
         self.comp_output()

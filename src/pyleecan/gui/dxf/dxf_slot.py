@@ -363,6 +363,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         return True
 
     def remove_selection(self):
+        """Remove the selection"""
         # Remove selection
         self.selected_list = [False for line in self.line_list]
         self.update_graph()

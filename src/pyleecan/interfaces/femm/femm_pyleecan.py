@@ -1,6 +1,4 @@
-"""Interface of pyleecan with FEMM (femm_pyleecan), written by the functions
-generator from the modules of Functions/FEMM (PLAN.md Step 8).
-"""
+"""Interface with FEMM."""
 
 from __future__ import annotations
 
@@ -544,8 +542,15 @@ class femm_pyleecan:
         ----------
         self : femm_pyleecan
             client to send command to a FEMM instance
-        FEMM_dict : dict
-            dict containig FEMM parameters
+        rotor_groups : list
+            Groups of the rotor surfaces in FEMM
+        sym : int
+            Symmetry factor of the model
+
+        Returns
+        -------
+        Tem : float
+            Electromagnetic torque [N.m]
         """
 
         # Select rotor groups
@@ -565,10 +570,10 @@ class femm_pyleecan:
         ----------
         self : femm_pyleecan
             client to send command to a FEMM instance
-        sym : int
-            Symmetry factor of the machine
-        is_antiper : bool
-            True if an anti-periodicity is considered
+        line_label : str
+            Label of the line
+        BC_dict : dict
+            Boundary conditions already created, by label; holds "sym" and "is_antiper" (updated)
 
         Returns
         -------
@@ -700,20 +705,18 @@ class femm_pyleecan:
             list the name of all circuits
         label_dict : dict
             Decoded label of the surface
-        sym : bool
-            integer for symmetry
-        is_eddies :
+        is_eddies : bool
             1 to calculate eddy currents
         lam : LamSlotWind
             Lamination to set the winding
         I : DataND
             Lamination currents waveforms
-        is_mmf :
+        is_mmf : bool
             1 to compute the lamination magnetomotive
             force / lamination magnetic field
-        j_t0 :
+        j_t0 : int
             time step for winding current calculation@type integer
-        materials :
+        materials : list
             list of materials already created in FEMM
 
         Returns
@@ -784,7 +787,7 @@ class femm_pyleecan:
         ----------
         self : femm_pyleecan
             client to send command to a FEMM instance
-        is_mmfr : bool
+        is_mmf : bool
             1 to compute the lamination magnetomotive force / magnetic field
         is_eddies : bool
             1 to calculate eddy currents
@@ -870,7 +873,7 @@ class femm_pyleecan:
             2 Infinite permeability, 1 to use linear B(H) curve according to mur_lin, 0 to use the B(H) curve
         is_eddies : bool
             1 to calculate eddy currents
-        jt_0 : int
+        j_t0 : int
             Current time step for winding calculation
 
         Returns
@@ -1644,10 +1647,12 @@ class femm_pyleecan:
 
         Parameters
         ----------
-        lam_int:
+        lam_int : Lamination
             Internal lamination
-        lam_ext:
+        lam_ext : Lamination
             External lamination
+        sym : int
+            Symmetry factor (1: full machine, 2: half of the machine...)
 
         Returns
         -------
@@ -1859,10 +1864,10 @@ class femm_pyleecan:
         ----------
         sym: int
             Symmetry factor (1= full machine, 2= half of the machine...)
-        Rgap_mec_int: float
-            Internal lamination mechanic radius
-        Rgap_mec_ext: float
-            External lamination mechanic radius
+        lam_int: Lamination
+            Internal lamination
+        lam_ext: Lamination
+            External lamination
         machine: Machine, optional
             Machine holding the laminations (for their labels; default: their
             parent)
@@ -2050,8 +2055,6 @@ class femm_pyleecan:
             list the name of all circuits
         Clabel: str
             the label of the circuit surface
-        q_id : int
-            Index of the phase
         I : ndarray
             Lamination currents for given time step and for all phases [qs,1]
 

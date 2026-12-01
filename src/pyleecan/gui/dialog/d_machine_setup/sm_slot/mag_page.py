@@ -23,6 +23,7 @@ class MagPage(SlotPage):
     """Schematics of the notch, without _int_rotor or _ext_stator"""
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         if self.is_notch:
             self.w_mag.hide()
         else:
@@ -32,6 +33,7 @@ class MagPage(SlotPage):
         self.w_mag.saveNeeded.connect(self.saveNeeded)
 
     def get_image(self):
+        """Name of the schematics to show"""
         if self.is_notch:
             return self.side_image(self.notch_image)
         return super().get_image()
@@ -55,10 +57,12 @@ class KeyPage(MagPage):
     """Schematics of the notch with a key, without _int_rotor or _ext_stator"""
 
     def init_draft(self):
+        """Values of the draft to set before the page shows them"""
         if self.is_notch and self.notch_obj.key_mat is None:
             self.clear_key()
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         super().init_page()
         self.g_key.setVisible(self.is_notch)
         if not self.is_notch:
@@ -104,6 +108,7 @@ class KeyPage(MagPage):
         self.draft_changed()
 
     def get_image(self):
+        """Name of the schematics to show"""
         if self.is_notch and self.g_key.isChecked():
             return self.side_image(self.key_image)
         return super().get_image()

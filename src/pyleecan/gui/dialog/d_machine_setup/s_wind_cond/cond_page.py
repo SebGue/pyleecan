@@ -75,10 +75,12 @@ class CondPage(DraftPage):
         return self.edited_lam.model_copy(update={"winding": winding})
 
     def init_draft(self):
+        """Values of the draft to set before the page shows them"""
         self.winding_draft = Draft(self.edited_lam.winding, ("Lewout",))
         self.drafts.append(self.winding_draft)
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         self.add_field(
             self.winding_draft,
             "Lewout",
@@ -113,6 +115,7 @@ class CondPage(DraftPage):
             widget.saveNeeded.connect(self.draft_changed)
 
     def is_single(self):
+        """True if the conductor has a single wire"""
         return is_single(type(self), self.cond)
 
     def set_strands(self):
@@ -142,6 +145,7 @@ class CondPage(DraftPage):
         return self.cond_type.model_fields["Wins_wire"].annotation is float
 
     def page_needed(self):
+        """Fields to fill, according to the widgets too"""
         needed = [name for name in self.fields if name not in self.insulation]
         if self.g_ins.isChecked():
             needed += self.needed_insulation(self.cond)
@@ -153,6 +157,7 @@ class CondPage(DraftPage):
         return list(cls.insulation)
 
     def update_page(self):
+        """Show the state of the draft"""
         labels = get_labels(type(self), self.cond)
         self.draft.labels = self.winding_draft.labels = labels
         for name in self.strand_labels:
@@ -162,21 +167,27 @@ class CondPage(DraftPage):
         super().update_page()
 
     def get_image(self):
+        """Name of the schematics to show"""
         return self.single_image if self.is_single() else self.image
 
     def get_out_widget(self):
+        """Widget of the output, below the message"""
         return self.w_out
 
     def comp_output(self):
+        """Update the output with the computed values"""
         self.w_out.comp_output()
 
     def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
         return self.check(self.lam)
 
     def get_object(self):
+        """Object of the machine"""
         return self.edited_lam.winding.conductor
 
     def set_object(self, obj):
+        """Put the object in the machine"""
         winding = self.edited_lam.winding
         winding.conductor = obj
         Lewout = self.winding_draft.obj.Lewout
@@ -230,6 +241,11 @@ def empty_cond(page, cond_mat=None, ins_mat=None):
         Page of the conductor
     cond_mat, ins_mat : Material
         Materials (None: default one, set by the page)
+
+    Returns
+    -------
+    cond : Conductor
+        New conductor
     """
     cond = page.cond_type()
     for name in page.fields:

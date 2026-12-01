@@ -105,10 +105,6 @@ class MeshMat(Mesh):
         ----------
         self : MeshMat
             an Mesh object
-
-        Returns
-        -------
-
         """
 
         # TODO
@@ -121,10 +117,6 @@ class MeshMat(Mesh):
         ----------
         self : MeshMat
             an Mesh object
-
-        Returns
-        -------
-
         """
 
         coord_init = self.get_node_coordinate()
@@ -240,7 +232,8 @@ class MeshMat(Mesh):
             an MeshMat object
         points : ndarray
             2D array containing the coordinates of the target point(s)
-        normal_t normal direction to the target element
+        normal_t : ndarray, optional
+            Normal of another element: an element contains the point if the normals are collinear too
 
         Returns
         -------
@@ -565,6 +558,8 @@ class MeshMat(Mesh):
         ----------
         self : MeshMat
             a MeshMat object
+        path : str
+            Path of the temporary .vtk file
         indices : list
             list of the nodes to extract (optional)
 
@@ -656,8 +651,8 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : Mesh
-            an Mesh object
+        self : MeshMat
+            a MeshMat object
         coordinates: ndarray
             nodes coordinates
 
@@ -683,8 +678,10 @@ class MeshMat(Mesh):
         other_mesh : Mesh
             an other Mesh object
 
-            Returns
+        Returns
         -------
+        new_mesh : MeshMat
+            Mesh of the interface
         """
 
         # Dynamic import
@@ -804,8 +801,8 @@ class MeshMat(Mesh):
 
         Parameters
         ----------
-        self : Mesh
-            an Mesh object
+        self : MeshMat
+            a MeshMat object
         save_path : str
             full path including folder, name and extension of the file to save if save_path is not None
 

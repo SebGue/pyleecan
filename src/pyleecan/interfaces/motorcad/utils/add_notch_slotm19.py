@@ -1,3 +1,5 @@
+"""Motor-CAD conversion rule: notch SlotM19."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

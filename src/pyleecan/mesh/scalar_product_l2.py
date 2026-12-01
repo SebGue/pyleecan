@@ -28,12 +28,8 @@ class ScalarProductL2(ScalarProduct):
             a ScalarProductL2 object
         funca : ndarray
             coordinates of the element
-        nba : ndarray
-            coordinates of a point
         funcb : ndarray
             coordinates of the element
-        nbb : ndarray
-            coordinates of a point
         detJ : ndarray
             jacobian determinant evaluated for each gauss point
         weights : ndarray

@@ -190,9 +190,9 @@ class Circle(Surface):
         ----------
         self : Circle
             a Circle object
-        color :
+        color : str or tuple
             the color of the Patch (Default value = PATCH_COLOR)
-        edgecolor :
+        edgecolor : str, optional
             edgecolor of the Patch (Default value = PATCH_EDGE)
         is_edge_only: bool
             To set the transparancy of the face color to 0 and 1 for the edge color

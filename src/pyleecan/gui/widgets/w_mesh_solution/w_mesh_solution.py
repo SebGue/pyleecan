@@ -48,6 +48,7 @@ class WMeshSolution(QWidget):
         self.onSelectionChanged()  # trigger initial plot
 
     def setupUi(self):
+        """Setup of the widgets"""
         self.mainLayout = QVBoxLayout()
         self.subLayout = QHBoxLayout()
 
@@ -97,15 +98,18 @@ class WMeshSolution(QWidget):
         self.setMinimumWidth(700)
 
     def onIndexChanged(self):
+        """Plot again when an index changes"""
         self.plot()
 
     def onRangeChanged(self):
+        """Plot again with the new limits of the colors"""
         vmin, vmax = self.minValueEdit.value(), self.maxValueEdit.value()
         self._vmin = vmin or self._vmin
         self._vmax = vmax or self._vmax
         self.plot()
 
     def onSelectionChanged(self):
+        """Plot again with the new solution and groups"""
         labels = self.labelSelection.currentData()
         groups = self.groupSelection.currentData()
 
@@ -150,11 +154,6 @@ class WMeshSolution(QWidget):
         ----------
         levels : int
             numbers of colors in the plot
-
-        Outputs
-        -------
-        none :
-
         """
         # get figure
         fig = self.plotWidget.get_figure()
@@ -197,11 +196,13 @@ class WMeshSolution(QWidget):
         self.plotWidget.draw()
 
     def clear(self):
+        """Clear the plot"""
         fig = self.plotWidget.get_figure()
         fig.clear()
         self.plotWidget.draw()
 
     def resetRange(self):
+        """Limits of the colors from the field"""
         self._vmin, self._vmax = self._field.min(), self._field.max()
         self._vmin = 0 if self._vmin > 0 else self._vmin
         self.minValueEdit.setValue(self._vmin)

@@ -47,10 +47,6 @@ class ModelBH(PyleecanModel):
             a ModelBH object
         BH: numpy.ndarray
             B(H) input values
-        Bmax: float
-            Maximum B value required
-        Hmax: float
-            Maximum H value required
 
         Returns
         -------

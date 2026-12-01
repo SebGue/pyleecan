@@ -513,8 +513,8 @@ class HoleM52(HoleMag):
 
         Parameters
         ----------
-        self : HoleM51
-            A HoleM51 object
+        self : HoleM52
+            a HoleM52 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -544,7 +544,6 @@ class HoleM52(HoleMag):
             Figure containing the schematics
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
-        -------
         lam : LamHole / LamSlot
             Default lamination used for the schematic
         """

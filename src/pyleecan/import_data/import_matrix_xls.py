@@ -57,8 +57,8 @@ class ImportMatrixXls(ImportMatrix):
 
         Parameters
         ----------
-        self : ImportMatrixVal
-            An ImportMatrixVal object
+        self : ImportMatrixXls
+            an ImportMatrixXls object
 
         Returns
         -------

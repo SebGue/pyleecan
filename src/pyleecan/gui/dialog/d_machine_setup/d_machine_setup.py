@@ -96,7 +96,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         ----------
         self : DMachineSetup
             A DMachineSetup object
-        event :
+        event : QCloseEvent
             The closing event
         """
 
@@ -116,7 +116,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
                 self.s_save()
 
     def reject(self):
-        """ """
+        """Close the window (Escape)"""
         self.rejected.emit()
         self.close()
 
@@ -127,6 +127,11 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         ----------
         self : DMachineSetup
             A DMachineSetup object
+
+        Returns
+        -------
+        is_saved : bool
+            False if the user cancels or if the save fails
         """
         # Ask the user to select a .m file to save
         if self.machine.name in ["", None]:
@@ -196,6 +201,11 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         ----------
         self : DMachineSetup
             A DMachineSetup object
+
+        Returns
+        -------
+        path : str
+            Path of the folder
         """
         if self.load_dir:
             return self.load_dir
@@ -305,6 +315,7 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
             self.nav_step.setCurrentRow(next_step)
 
     def update_enable_nav(self):
+        """Enable the steps which can be reached, according to the machine"""
         # Load for readibility
         nav = self.nav_step
         machine = self.machine

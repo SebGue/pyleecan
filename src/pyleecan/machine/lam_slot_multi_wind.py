@@ -65,6 +65,8 @@ class LamSlotMultiWind(LamSlotMulti):
         ----------
         self : LamSlotMultiWind
             A LamSlotMultiWind object
+        sym : int
+            Symmetry factor (1: full machine, 2: half of the machine...)
         alpha : float
             Angle for rotation [rad]
         delta : complex
@@ -139,8 +141,8 @@ class LamSlotMultiWind(LamSlotMulti):
 
         Parameters
         ----------
-        self : LamSlotWind
-            A LamSlotWind object
+        self : LamSlotMultiWind
+            a LamSlotMultiWind object
         is_plot : bool
             True to plot d axis position regarding unit mmf
         machine : Machine
@@ -175,8 +177,6 @@ class LamSlotMultiWind(LamSlotMulti):
         ----------
         self : LamSlotMultiWind
             A LamSlotMultiWind object
-        felec : float
-            Stator current frequency to consider
         current_dir: int
             Stator current rotation direction +/-1
         phase_dir: int
@@ -383,8 +383,8 @@ class LamSlotMultiWind(LamSlotMulti):
 
         Parameters
         ----------
-        self : LamSlotMulti
-            A LamSlotMulti object
+        self : LamSlotMultiWind
+            a LamSlotMultiWind object
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -399,12 +399,20 @@ class LamSlotMultiWind(LamSlotMulti):
             Complex value for translation
         is_edge_only: bool
             To plot transparent Patches
-        edgecolor:
+        edgecolor : str, optional
             Color of the edges if is_edge_only=True
+        is_add_arrow : bool
+            Not used here (same arguments for all the laminations)
         is_display : bool
             False to return the patches
+        is_add_sign : bool
+            True to add the sign of the winding
         is_show_fig : bool
             To call show at the end of the method
+        save_path : str, optional
+            Path of the file to save (None: not saved)
+        win_title : str, optional
+            Title of the window
         is_winding_connection : bool
             True to display winding connections (not used)
         machine : Machine, optional
@@ -584,10 +592,12 @@ class LamSlotMultiWind(LamSlotMulti):
 
         self : LamSlotMultiWind
             an LamSlotMultiWind object
-        Na : int
-            Space discretization
+        r_max : int
+            Not used (same arguments for all the laminations)
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
+        save_path : str, optional
+            Path of the file to save (None: not saved)
         is_show_fig : bool
             To call show at the end of the method
         machine : Machine

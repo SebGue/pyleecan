@@ -494,7 +494,6 @@ class SlotM14(Slot):
             Figure containing the schematics
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
-        -------
         lam : LamSlot
             Default lamination used for the schematics
 

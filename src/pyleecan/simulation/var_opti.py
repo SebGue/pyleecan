@@ -179,6 +179,11 @@ class VarOpti(VarParam):
             A VarOpti object
         simu : Simulation
             Simulation holding the object
+
+        Returns
+        -------
+        solver : OptiSolver
+            Solver with its problem
         """
 
         # Create reference simulation
@@ -213,6 +218,11 @@ class VarOpti(VarParam):
             Simulation holding the object
         xoutput : XOutput
             Output of the multi-simulation
+
+        Returns
+        -------
+        xoutput : XOutput
+            Results of the optimization
         """
 
         solver = self.get_full_solver(simu=simu)

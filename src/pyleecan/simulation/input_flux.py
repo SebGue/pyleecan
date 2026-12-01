@@ -86,6 +86,8 @@ class InputFlux(InputCurrent):
             Simulation holding the input
         output : Output
             Output of the simulation
+        VERBOSE_KEY : dict
+            Names of the components, for the log
         """
 
         # Call InputCurrent.gen_input()

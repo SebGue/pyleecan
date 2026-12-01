@@ -24,8 +24,8 @@ class ImportMeshUnv(Import):
 
         Parameters
         ----------
-        self : ImportData
-            An ImportData object
+        self : ImportMeshUnv
+            an ImportMeshUnv object
 
         Returns
         -------

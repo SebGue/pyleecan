@@ -45,7 +45,7 @@ class SlotUD2(Slot):
     """Name of the slot (for save)"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("split_active_surf_dict",)
-    """Fields set by a legacy custom setter (_set_<field>)"""
+    """Fields set by a custom setter (_set_<field>)"""
 
     def _set_split_active_surf_dict(self, value) -> None:
         """setter of split_active_surf_dict"""

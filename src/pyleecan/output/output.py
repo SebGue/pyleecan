@@ -104,8 +104,6 @@ class Output(PyleecanModel):
             an Output object
         Time : Data
             a time axis (SciDataTool Data object)
-        rot_dir: int
-            Rotor rotating direction (by default -1: clockwise)
 
         Returns
         -------
@@ -487,6 +485,8 @@ class Output(PyleecanModel):
         ----------
         self : Output
             An Output object
+        is_rotor_ref : bool
+            True for the periodicities in the rotor referential
 
         Returns
         -------
@@ -590,14 +590,10 @@ class Output(PyleecanModel):
 
         Parameters
         ----------
-        self : MeshSolution
-            a MeshSolution object
+        self : Output
+            an Output object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
-        label : str
-            a label
-        index : int
-            an index
         indices : list
             list of the points to extract (optional)
         is_surf : bool
@@ -616,13 +612,18 @@ class Output(PyleecanModel):
             path to save the figure
         is_show_fig : bool
             To call show at the end of the method
+        win_title : str, optional
+            Title of the window
         is_animated : True to animate magnetic flux density
+            True for an animation over one period
+        title : str
+            Title of the plot
+        pv_plotter : pyvista.Plotter, optional
+            Existing plotter to use
+        is_contour : bool
+            True for a contour plot, False for a glyph plot
         is_2D : bool
             True plot in 2 dimensions (view on XY)
-
-        Returns
-        -------
-
         """
         # Local import: circular import with the class module
         from pyleecan.interfaces.pyvista.pv_plotter_pyleecan import (

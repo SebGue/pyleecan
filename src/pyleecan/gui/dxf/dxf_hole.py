@@ -270,6 +270,11 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
             x coordinate
         Y: float
             y coordinate
+
+        Returns
+        -------
+        closest_id : int
+            Index of the line
         """
 
         point2line = needed(self.point2line, "point2line")
@@ -311,10 +316,10 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         pt_curr: int
             current point id
 
-        Results
-        ----------
-        is_closed: bool
-            True if the connected lines results in a closed surface
+        Returns
+        -------
+        is_closed : bool
+            True if the lines make a closed loop
         """
 
         line2point = needed(self.line2point, "line2point")
@@ -701,6 +706,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
                 self.w_surface_list.cellWidget(ii, OFF_COL).setEnabled(True)
 
     def remove_selection(self):
+        """Remove the selection"""
         # Remove selection
         self.selected_line = np.zeros(len(self.line_list), dtype=int)
         # Redraw all the lines (in black)

@@ -357,6 +357,11 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         ----------
         self : DXF_Surf
             a DXF_Surf object
+
+        Returns
+        -------
+        surf : Surface
+            Surface of the selection
         """
 
         # Get all the selected lines
@@ -384,6 +389,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         return surf
 
     def remove_selection(self):
+        """Remove the selection"""
         # Remove selection
         self.selected_list = [0 for line in self.line_list]
         # Redraw all the lines (in black)

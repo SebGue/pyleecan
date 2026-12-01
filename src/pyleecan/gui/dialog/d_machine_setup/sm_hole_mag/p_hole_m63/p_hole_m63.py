@@ -25,6 +25,7 @@ class PHoleM63(Ui_PHoleM63, HolePage):
     empty_image = "HoleM63_empty_int_rotor"
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         super().init_page()
         self.ck_is_top_flat.setChecked(self.hole.top_flat)
         self.ck_is_top_flat.toggled.connect(self.set_ck_is_top_flat)
@@ -35,6 +36,7 @@ class PHoleM63(Ui_PHoleM63, HolePage):
         self.draft_changed()
 
     def get_image(self):
+        """Name of the schematics to show"""
         if self.has_magnet() and self.hole.top_flat:
             return "HoleM63_mag_int_rotor_top_flat"
         return super().get_image()

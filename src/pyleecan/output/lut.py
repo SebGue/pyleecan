@@ -47,6 +47,8 @@ class LUT(XOutput):
         ----------
         self : LUT
             a LUT object
+        *arg_list : list
+            Names of the columns ("N0", "Id", "Iq"...)
 
         Returns
         ----------

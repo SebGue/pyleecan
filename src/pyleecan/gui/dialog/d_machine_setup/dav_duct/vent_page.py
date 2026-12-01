@@ -58,6 +58,7 @@ class VentPage(DraftPage):
         return self.edited_lam.model_copy(update={"axial_vent": vents})
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         set_spin_info(self.si_Zh, self.hole_type, "Zh", self.in_Zh)
         self.si_Zh.setValue(self.vent.Zh)
         self.si_Zh.valueChanged.connect(self.set_Zh)
@@ -68,12 +69,15 @@ class VentPage(DraftPage):
         self.draft_changed()
 
     def get_out_widget(self):
+        """Widget of the output, below the message"""
         return self.w_out
 
     def comp_output(self):
+        """Update the output with the computed values"""
         self.w_out.comp_output()
 
     def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
         return missing_message(missing_fields(self.vent, self.fields))
 
     def check(self):
@@ -82,6 +86,7 @@ class VentPage(DraftPage):
         return self.problem()
 
     def get_object(self):
+        """Object of the machine"""
         return self.edited_vent
 
     def set_object(self, obj):

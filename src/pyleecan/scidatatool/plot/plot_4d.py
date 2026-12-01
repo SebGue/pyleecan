@@ -1,3 +1,5 @@
+"""4D plots of arrays (scatter with a size)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -116,7 +118,7 @@ def plot_4D(
         boolean indicating if the z-axis must be set in logarithmic scale
     is_disp_title : bool
         boolean indicating if the title must be displayed
-    type : str
+    type_plot : str
         type of 3D graph : "stem", "surf", "pcolor" or "scatter"
     save_path : str
         full path including folder, name and extension of the file to save if save_path is not None
@@ -124,12 +126,26 @@ def plot_4D(
         True to show figure after plot
     is_switch_axes : bool
         to switch x and y axes
+    win_title : str, optional
+        Title of the window
+    font_name : str
+        Name of the font
+    font_size_title : int
+        Size of the font of the title
+    font_size_label : int
+        Size of the font of the labels
+    font_size_legend : int
+        Size of the font of the legend
     is_grid : bool
         to plot grid
     grid_xlw : float
         grid linewidth along x
     grid_ylw : float
         grid linewidth along y
+    marker_color : str
+        Color of the markers of a scatter plot
+    is_hide_annotation : bool
+        True to hide the annotations of a scatter plot
     """
 
     # Set figure/subplot

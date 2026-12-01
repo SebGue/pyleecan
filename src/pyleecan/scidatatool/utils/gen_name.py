@@ -1,3 +1,5 @@
+"""Names of the phases."""
+
 import string
 
 

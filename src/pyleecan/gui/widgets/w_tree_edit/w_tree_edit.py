@@ -112,6 +112,7 @@ class WTreeEdit(QWidget):
             self.setSaveNeeded(True)
 
     def setSaveNeeded(self, state=True):
+        """Show whether the object has to be saved"""
         self.is_save_needed = state
         self.saveLabel.setVisible(state)
 
@@ -211,11 +212,13 @@ class WTreeEdit(QWidget):
         pass
 
     def isListType(self, typ):
+        """True for a type list of pyleecan objects"""
         if not typ:
             return False
         return typ[0] == "[" and typ[-1] == "]" and typ[1:-1] in self.class_dict
 
     def isDictType(self, typ):
+        """True for a type dict of pyleecan objects"""
         if not typ:
             return False
         return typ[0] == "{" and typ[-1] == "}" and typ[1:-1] in self.class_dict

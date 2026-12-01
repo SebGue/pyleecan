@@ -49,7 +49,7 @@ class ClassTreeWidget(QDialog):
             self.accept()
 
     def onSelectionChanged(self, itSelection):
-        """ """
+        """Show the description of the selected class"""
         index = itSelection.indexes()[0]
         desc = self.model.itemFromIndex(index).data()
         self.text.setText(desc)

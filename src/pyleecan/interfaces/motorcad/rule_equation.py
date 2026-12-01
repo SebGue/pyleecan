@@ -49,6 +49,11 @@ class RuleEquation(Rule):
             A pyleecan machine
         other_unit_dict : dict
             dict with unit to make conversion (key: unit family, value: factor)
+
+        Returns
+        -------
+        other_dict : dict
+            Updated dict
         """
 
         value = self.solve_equation(
@@ -70,8 +75,8 @@ class RuleEquation(Rule):
 
         Parameters
         ----------
-        self : RulesEquation
-            A RuleEquation object
+        self : RuleEquation
+            a RuleEquation object
         other_dict : dict
             dict created from the file to be converted
         machine : Machine
@@ -79,6 +84,10 @@ class RuleEquation(Rule):
         other_unit_dict : dict
             dict with unit to make conversion (key: unit family, value: factor)
 
+        Returns
+        -------
+        machine : Machine
+            Updated machine
         """
 
         value = self.solve_equation(
@@ -92,6 +101,7 @@ class RuleEquation(Rule):
         return machine
 
     def solve_equation(self, other_dict, machine, other_unit_dict, is_P_to_other):
+        """Value of the unknown of the equation (x: pyleecan, y: other software)"""
         if is_P_to_other:
             name_var = "x"
         else:

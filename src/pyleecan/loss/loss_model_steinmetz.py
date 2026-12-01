@@ -406,8 +406,8 @@ class LossModelSteinmetz(LossModel):
 
         Parameters
         ----------
-        self: LossModelBertotti
-            a LossModelBertotti object
+        self: LossModelSteinmetz
+            a LossModelSteinmetz object
         axes_dict: {Data}
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool

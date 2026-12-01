@@ -280,6 +280,7 @@ class SWSlot(Ui_SWSlot, QWidget):
             self.w_slot.ZsChanged.connect(self.set_Zs_UD)
 
     def set_Zs_UD(self):
+        """Update the number of slots from the user-defined slot"""
         self.si_Zs.blockSignals(True)
         self.obj.slot = self.w_slot.slot  # Update pointer
         self.si_Zs.setValue(self.obj.slot.Zs)

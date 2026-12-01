@@ -54,6 +54,7 @@ class BorePage(DraftPage):
         return self.edited_lamination.model_copy(update={"bore": self.bore})
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         set_spin_info(self.si_N, self.bore_type, "N", self.in_N)
         self.si_N.setValue(self.bore.N)
         self.si_N.editingFinished.connect(self.set_N)
@@ -64,18 +65,23 @@ class BorePage(DraftPage):
         self.draft_changed()
 
     def get_out_widget(self):
+        """Widget of the output, below the message"""
         return self.w_out
 
     def comp_output(self):
+        """Update the output with the computed values"""
         self.w_out.comp_output()
 
     def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
         return self.check(self.lamination)
 
     def get_object(self):
+        """Object of the machine"""
         return self.edited_lamination.bore
 
     def set_object(self, obj):
+        """Put the object in the machine"""
         self.edited_lamination.bore = obj
 
     @classmethod

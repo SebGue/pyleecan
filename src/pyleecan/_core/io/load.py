@@ -27,6 +27,11 @@ def load(source: str | dict):
     source: str or dict
         Path of a .json file (of a folder, for an object saved in folder mode), or the data
         of an object (content of a file)
+
+    Returns
+    -------
+    obj : object
+        Loaded object
     """
     return Loader.load(source)
 
@@ -51,6 +56,11 @@ def load_machine(name: str) -> Machine:
     ----------
     name : str
         Name of the machine ("Toyota_Prius"); another machine: ``load(path)``
+
+    Returns
+    -------
+    machine : Machine
+        Loaded machine
     """
     return _load_from_library("machine", name)
 
@@ -62,6 +72,11 @@ def load_material(name: str) -> Material:
     ----------
     name : str
         Name of the material ("Copper1"); another material: ``load(path)``
+
+    Returns
+    -------
+    material : Material
+        Loaded material
     """
     return _load_from_library("material", name)
 

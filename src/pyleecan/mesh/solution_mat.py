@@ -45,6 +45,8 @@ class SolutionMat(Solution):
         ----------
         self : SolutionMat
             an SolutionMat object
+        *args : list
+            Axes requested by the user, their units and values (optional)
 
         Returns
         -------
@@ -72,12 +74,16 @@ class SolutionMat(Solution):
 
         Parameters
         ----------
-        self : Solution
-            an Solution object
+        self : SolutionMat
+            a SolutionMat object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         is_squeeze : boolean
             To numpy.squeeze the output ndarray
+        node : ndarray, optional
+            Not used (same arguments for all the solutions)
+        is_rthetaz : bool
+            Not used (same arguments for all the solutions)
 
         Returns
         -------
@@ -141,7 +147,7 @@ class SolutionMat(Solution):
         ----------
         self : SolutionMat
             a SolutionMat object
-        indices : list
+        indice : list
             list of indices, if list is empty or None all indices are included
 
         Returns

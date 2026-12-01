@@ -251,6 +251,7 @@ class DraftPage(QWidget):
             self.put_draft()
 
     def put_draft(self):
+        """Put the draft in the machine"""
         self.sync_direct()
         self.set_object(self.draft.result())
         for widget in self.mat_widgets:

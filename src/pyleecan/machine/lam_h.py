@@ -313,7 +313,7 @@ class LamH(Lamination):
             complex for translation (Default value = 0)
         is_edge_only: bool
             To plot transparent Patches
-        edgecolor:
+        edgecolor : str, optional
             Color of the edges if is_edge_only=True
         is_add_arrow : bool
             To add an arrow for the magnetization

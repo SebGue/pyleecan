@@ -1,6 +1,4 @@
-"""Interface of pyleecan with FEMM (gmsh_pyleecan), written by the functions
-generator from the modules of Functions/GMSH (PLAN.md Step 8).
-"""
+"""Interface with GMSH."""
 
 from __future__ import annotations
 
@@ -76,7 +74,7 @@ class gmsh_pyleecan:
     """Interface of pyleecan with gmsh: the gmsh functions of pyleecan
 
     Static methods for now (the gmsh API is a module): the object gathers the
-    functions, to be improved later (PLAN.md Step 8).
+    functions.
     """
 
     @staticmethod
@@ -88,8 +86,10 @@ class gmsh_pyleecan:
 
         Parameters
         ----------
-        self : Surface
-            a Surface object
+        self : gmsh_pyleecan
+            a gmsh_pyleecan object
+        surface : Surface
+            Surface to mesh
 
         element_size : float
             The default size of each element on the mesh [m]
@@ -170,7 +170,7 @@ class gmsh_pyleecan:
             True uses sliding band, else airgap
         is_airbox : bool
             True to add the airbox
-        is_set_label : bool
+        is_set_labels : bool
             True to set all line labels as physical groups
         is_run : bool
             True to launch Gmsh GUI at the end
@@ -1590,8 +1590,10 @@ class gmsh_pyleecan:
 
         Parameters
         ----------
-        line :
+        line : Line
             a line with a label
+        boundary_prop : dict
+            Boundary conditions, by label of line
 
         Returns
         -------

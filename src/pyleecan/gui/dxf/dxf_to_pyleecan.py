@@ -1,3 +1,5 @@
+"""Lines of a DXF file."""
+
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc2 import Arc2
@@ -65,6 +67,11 @@ def convert_dxf_with_FEMM(self, file_path, tol):
         Path to the file to convert
     tol : float
         Tolerance to merge point [local unit]
+
+    Returns
+    -------
+    path : str
+        Path of the converted file (the one given if FEMM can not convert it)
     """
     # Local import: circular import with the class module
     from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan

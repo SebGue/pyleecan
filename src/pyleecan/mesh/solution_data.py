@@ -106,6 +106,12 @@ class SolutionData(Solution):
             an SolutionData object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
+        is_squeeze : bool
+            True to remove the dimensions of length 1 of the values
+        node : ndarray, optional
+            Not used (same arguments for all the solutions)
+        is_rthetaz : bool
+            Not used (same arguments for all the solutions)
 
         Returns
         -------
@@ -211,6 +217,16 @@ class SolutionData(Solution):
             a data field
         axis_list : list
             a list of SciDataTool axis
+        name : str
+            Name of the field
+        symbol : str
+            Symbol of the field
+        unit : str
+            Unit of the field
+        is_real : bool
+            True if the signal is real (positive frequencies only)
+        type_element : str
+            Type of the elements of the mesh ("triangle", "quad"...)
 
         Returns
         -------

@@ -44,8 +44,8 @@ class ForceTensor(Force):
 
         Parameters
         ----------
-        self : ForceMT
-            A ForceMT object
+        self : ForceTensor
+            a ForceTensor object
         output : Output
             an Output object (to update)
         axes_dict: {Data}
@@ -83,7 +83,13 @@ class ForceTensor(Force):
 
         output : Output
             an Output object (to update)
+        axes_dict : dict
+            Axes of the force, by name
 
+        Returns
+        -------
+        out_dict : dict
+            Dict of the outputs, with the nodal forces
         """
 
         dim = 2
@@ -283,6 +289,18 @@ class ForceTensor(Force):
             A ForceTensor object
         mesh : MeshMat
             A Mesh object
+        B : ndarray
+            Flux density of the elements (Nelem, dim, Nt_tot) [T]
+        H : ndarray
+            Magnetic field of the elements (Nelem, dim, Nt_tot) [A/m]
+        mu : ndarray
+            Permeability of the elements (Nelem, Nt_tot)
+        indice : list
+            Indices of the elements
+        dim : int
+            Dimension of the space
+        Nt_tot : int
+            Number of time steps
         polynomial_coeffs : List
             alpha(i,j) coeffs for polynomal expression of alpha1 and alpha2. Shape of (s2*3)
 

@@ -189,6 +189,10 @@ class MeshSolution(PyleecanModel):
         mesh_dict : dict
             dict Mesh Solution
 
+        Returns
+        -------
+        mesh_dict : dict
+            Dict without the None
         """
         for key, value in mesh_dict.items():
             if isinstance(value, dict):
@@ -312,6 +316,8 @@ class MeshSolution(PyleecanModel):
             list of indices to extract from mesh and field
         is_rthetaz : bool
             cylindrical coordinates
+        is_pol2cart : bool
+            True to convert the cylindrical components to cartesian ones
         is_radial : bool
             radial component only
         is_normal : bool
@@ -537,6 +543,10 @@ class MeshSolution(PyleecanModel):
         ----------
         field : ndarray
             a vector field
+        ind_otherdim : list
+            Indices of the axes which are not the points nor the components
+        shape_otherdim : list
+            Lengths of these axes
         is_center : bool
             field at element centers
         indices : list
@@ -552,6 +562,22 @@ class MeshSolution(PyleecanModel):
 
         is_surf : bool
             field over outer surface
+        is_pol2cart : bool
+            True to convert the cylindrical components to cartesian ones
+        mesh_pv : pyvista.UnstructuredGrid
+            Mesh of the field
+        normals : ndarray, optional
+            Normals of the surface
+        points : ndarray
+            Coordinates of the points of the field
+        cell_area : ndarray, optional
+            Areas of the cells
+        shape_result : list
+            Shape of the result
+        dtype : type
+            Type of the values of the result
+        ind_indices : int
+            Index of the axis of the points
 
         Returns
         -------
@@ -719,7 +745,7 @@ class MeshSolution(PyleecanModel):
         ----------
         self : MeshSolution
             an MeshSolution object
-        group_name : [str]
+        group_names : [str]
             list of the name of the group(s) (e.g. ["stator"])
 
         Returns
@@ -855,10 +881,14 @@ class MeshSolution(PyleecanModel):
             label of the solution
         indices : list
             list of indices
+        is_surf : bool
+            True for the field on the outer surface
         is_radial : bool
             radial component only
         is_center : bool
             field at element centers
+        is_normal : bool
+            True for the normal component only
         field_name : str
             label of the field to return
         itimefreq : int
@@ -1042,10 +1072,6 @@ class MeshSolution(PyleecanModel):
             Pyvista plotter
         colormap : str
             Name of the colormap to use (default is from config_dict)
-
-        Returns
-        -------
-
         """
 
         # Init figure
@@ -1199,6 +1225,8 @@ class MeshSolution(PyleecanModel):
         ----------
         self : MeshSolution
             a MeshSolution object
+        *args : list
+            Axes requested by the user (get_mesh_field_pv)
         label : str
             solution label
         indices : list
@@ -1209,14 +1237,31 @@ class MeshSolution(PyleecanModel):
             factor to multiply vector field
         field_name : str
             title of the field to display on plot
+        save_path : str, optional
+            Path of the file to save (None: not saved)
+        title : str
+            Title of the plot
+        win_title : str
+            Title of the window
+        is_surf : bool
+            True to plot the outer surface only
         is_show_fig : bool
             To call show at the end of the method
-        pv_plotter=None,
-        meshsol_list=[],
-        plot_list=[],
+        pv_plotter : pyvista.Plotter, optional
+            Existing plotter to use
+        sargs : dict, optional
+            Options of the scalar bar
+        is_animated : bool
+            True for an animation over one period
+        phase : complex
+            Phase by which the field is multiplied
+        is_return_plot_args : bool
+            True to return the arguments of the plot instead of showing it
 
         Returns
         -------
+        pv_plotter : pyvista.Plotter
+            Plotter (arguments of the plot with is_return_plot_args)
         """
         # Init figure
         # Local import: circular import with the class module
@@ -1386,8 +1431,6 @@ class MeshSolution(PyleecanModel):
             label of the solution to plot
         indices : list
             list of the points to extract (optional)
-        clim : list
-            a list of 2 elements for the limits of the colorbar
         factor : float
             factor to multiply vector field
         field_name : str
@@ -1396,14 +1439,25 @@ class MeshSolution(PyleecanModel):
             path to save the plot into an image
         is_point_arrow : bool
             to plot a nodal field (point-wise solution required)
+        is_show_fig : bool
+            True to call show at the end of the method
         pv_plotter : pyvista
             a pyvista object
-        enforced_mesh : Mesh
-            enforced Mesh object
-
+        win_title : str
+            Title of the window
+        title : str
+            Title of the plot
+        is_animated : bool
+            True for an animation over one period
+        phase : complex
+            Phase by which the field is multiplied
+        is_return_plot_args : bool
+            True to return the arguments of the plot instead of showing it
 
         Returns
         -------
+        pv_plotter : pyvista.Plotter
+            Plotter (arguments of the plot with is_return_plot_args)
         """
         # Init figure
         # Local import: circular import with the class module
@@ -1549,6 +1603,8 @@ class MeshSolution(PyleecanModel):
 
         Returns
         -------
+        pv_plotter : pyvista.Plotter
+            Plotter of the mesh
         """
 
         # Local import: circular import with the class module
@@ -1616,10 +1672,13 @@ class MeshSolution(PyleecanModel):
 
         Parameters
         ----------
+        label : str
+            Label of the solution
+
+        Returns
+        -------
         solution : Solution
-            solution to add
-        label : Optional[str], optional
-            label of the solution, by default ""
+            Solution taken out of the dict
 
         Raises
         ------

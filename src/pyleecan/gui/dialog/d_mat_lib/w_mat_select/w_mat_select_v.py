@@ -35,13 +35,9 @@ class WMatSelectV(QGroupBox):
         Parameters
         ----------
         self :
-            A WMatSelect object
+            A WMatSelectV object
         parent :
             A reference to the widgets parent
-
-        Returns
-        -------
-
         """
 
         # Build the interface according to the .ui file
@@ -92,8 +88,8 @@ class WMatSelectV(QGroupBox):
 
         Parameters
         ----------
-        self : WMatSelect
-            A WMatSelect object
+        self : WMatSelectV
+            a WMatSelectV object
         obj : FrozenObject
             A pyleecan object that has a material attribute
         mat_attr_name : str
@@ -103,10 +99,6 @@ class WMatSelectV(QGroupBox):
         machine : Machine
             Machine holding obj, whose materials the library dialog edits
             (None: no machine material)
-
-        Returns
-        -------
-
         """
         self.c_mat_type.blockSignals(True)
         # Set material combobox according to matlib names
@@ -154,13 +146,9 @@ class WMatSelectV(QGroupBox):
         Parameters
         ----------
         self :
-            A WMatSelect object
-        txt :
+            A WMatSelectV object
+        txt : str
             A text string
-
-        Returns
-        -------
-
         """
         self.setTitle(txt)
 
@@ -172,13 +160,9 @@ class WMatSelectV(QGroupBox):
         Parameters
         ----------
         self :
-            A WMatSelect object
-        index :
+            A WMatSelectV object
+        index : int
             Current index of the combobox
-
-        Returns
-        -------
-
         """
         if index >= len(self.material_dict[LIB_KEY]):
             index -= len(self.material_dict[LIB_KEY])
@@ -197,11 +181,7 @@ class WMatSelectV(QGroupBox):
         Parameters
         ----------
         self :
-            A WMatSelect object
-
-        Returns
-        -------
-
+            A WMatSelectV object
         """
         # Making sure that we do not try to edit a material when is index is -1 => not a actual material
         if self.c_mat_type.currentIndex() == -1:
@@ -240,11 +220,7 @@ class WMatSelectV(QGroupBox):
         Parameters
         ----------
         self :
-            A WMatSelect object
-
-        Returns
-        -------
-
+            A WMatSelectV object
         """
         # Empty and fill the list to keep the same object (to change it everywhere)
         # del self.matlib[:]

@@ -270,8 +270,8 @@ class CondType12(Conductor):
 
         Parameters
         ----------
-        self : CondType11
-            A CondType11 object
+        self : CondType12
+            a CondType12 object
 
         Returns
         -------
@@ -422,6 +422,8 @@ class CondType12(Conductor):
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
+        is_single : bool
+            True to draw a single wire
 
         Returns
         -------

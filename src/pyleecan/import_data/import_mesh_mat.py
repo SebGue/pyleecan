@@ -31,8 +31,8 @@ class ImportMeshMat(Import):
 
         Parameters
         ----------
-        self : ImportData
-            An ImportData object
+        self : ImportMeshMat
+            an ImportMeshMat object
 
         Returns
         -------

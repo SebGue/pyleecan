@@ -100,6 +100,11 @@ class Loader:
             Content of a file
         folder : str
             Folder of the file, for the files that it names
+
+        Returns
+        -------
+        obj : object
+            Object, list or dict of objects
         """
         if isinstance(data, list):
             return [Loader.build(item, folder) for item in data]

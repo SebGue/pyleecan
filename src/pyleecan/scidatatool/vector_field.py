@@ -359,8 +359,8 @@ class VectorField(PyleecanModel):
         """Returns the list of axes.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: VectorField
+            a VectorField object
         args : list
             list of axes names
         Returns
@@ -392,8 +392,10 @@ class VectorField(PyleecanModel):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: VectorField
+            a VectorField object
+        N_harm : int
+            Number of largest harmonics to extract
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -566,8 +568,10 @@ class VectorField(PyleecanModel):
         """Returns the list of the cartesian (x,y,z) components of the field, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: VectorField
+            a VectorField object
+        N_harm : int
+            Number of largest harmonics to extract
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -811,8 +815,8 @@ class VectorField(PyleecanModel):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: VectorField
+            a VectorField object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1007,8 +1011,8 @@ class VectorField(PyleecanModel):
         """Returns the list of the cartesian (comp_x,comp_y,comp_z) components of the field, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: VectorField
+            a VectorField object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1208,8 +1212,8 @@ class VectorField(PyleecanModel):
         """Returns the list of the cylindrical (r,phi,z) components of the field, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: VectorField
+            a VectorField object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1218,6 +1222,9 @@ class VectorField(PyleecanModel):
             Boolean indicating if the field must be normalized (False by default)
         axis_data: dict
             user-input axis values, by axis name
+        is_squeeze : bool
+            True to remove the dimensions of length 1 of the values
+
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -1453,6 +1460,15 @@ class VectorField(PyleecanModel):
         ----------
         self : VectorField
             a VectorField object
+        *args : list
+            Axes requested by the user, their units and values (optional)
+        unit : str
+            Unit of the field
+        is_norm : bool
+            True to normalize the field
+        axis_data : dict, optional
+            Values of the axes given by the user, by axis name
+
         Returns
         -------
         a VectorField object
@@ -1478,8 +1494,8 @@ class VectorField(PyleecanModel):
         """Returns the list of the cartesian (comp_x,comp_y,comp_z) components of the field, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: VectorField
+            a VectorField object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1488,6 +1504,9 @@ class VectorField(PyleecanModel):
             Boolean indicating if the field must be normalized (False by default)
         axis_data: dict
             user-input axis values, by axis name
+        is_squeeze : bool
+            True to remove the dimensions of length 1 of the values
+
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -1771,12 +1790,12 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self : Output
-            an Output object
-        Data_str : str
-            name of the Data Object to plot (e.g. "mag.Br")
+        self : VectorField
+            a VectorField object
         *arg_list : list of str
             arguments to specify which axes to plot
+        axis_data : dict, optional
+            Values of the axes given by the user, by axis name
         radius : float
             radius used for quiver plot
         is_norm : bool
@@ -1791,6 +1810,10 @@ class VectorField(PyleecanModel):
             list of legends to use for each Data object (including reference one) instead of data.name
         color_list : list
             list of colors to use for each Data object
+        linestyles : list of str, optional
+            Styles of the lines
+        linewidth_list : list of float
+            Widths of the lines
         save_path : str
             full path of the png file where the figure is saved if save_path is not None
         x_min : float
@@ -1825,14 +1848,28 @@ class VectorField(PyleecanModel):
             Dict containing axis name as key and frequency/order/wavenumber of fundamental harmonic as value to display fundamental harmonic in red in the fft
         is_show_fig : bool
             True to show figure after plot
+        win_title : str, optional
+            Title of the window
         thresh : float
             threshold for automatic fft ticks
+        font_name : str
+            Name of the font
+        font_size_title : int
+            Size of the font of the title
+        font_size_label : int
+            Size of the font of the labels
+        font_size_legend : int
+            Size of the font of the legend
         scale_units : str
             arrow lenght scale factor reference {'width', 'height', 'dots', 'pouces', 'x', 'y', 'xy'}
         scale : float
             arrow length factor
         width : float
             arrow width factor
+        phase : float
+            Phase of the field [rad]
+        is_show_legend : bool
+            True to show the legend
         is_outside_legend : bool
             True to display legend outside the graph
         is_frame_legend : bool
@@ -2123,8 +2160,6 @@ class VectorField(PyleecanModel):
         ----------
         self : VectorField
             an VectorField object
-        Data_str : str
-            name of the Data Object to plot (e.g. "mag.Br")
         animated_axis : str
             The field will be animated along this axis
         *arg_list : list of str
@@ -2133,6 +2168,8 @@ class VectorField(PyleecanModel):
             number of frames used to build the gif
         fps: int
             frames displayed per second
+        axis_data : dict, optional
+            Values of the axes given by the user, by axis name
         radius : float
             radius used for quiver plot
         is_norm : bool
@@ -2147,6 +2184,10 @@ class VectorField(PyleecanModel):
             list of legends to use for each Data object (including reference one) instead of data.name
         color_list : list
             list of colors to use for each Data object
+        linestyles : list of str, optional
+            Styles of the lines
+        linewidth_list : list of float
+            Widths of the lines
         save_path : str
             full path of the png file where the figure is saved if save_path is not None
         x_min : float
@@ -2181,12 +2222,32 @@ class VectorField(PyleecanModel):
             Dict containing axis name as key and frequency/order/wavenumber of fundamental harmonic as value to display fundamental harmonic in red in the fft
         is_show_fig : bool
             True to show figure after plot
+        win_title : str, optional
+            Title of the window
         thresh : float
             threshold for automatic fft ticks
+        font_name : str
+            Name of the font
+        font_size_title : int
+            Size of the font of the title
+        font_size_label : int
+            Size of the font of the labels
+        font_size_legend : int
+            Size of the font of the legend
+        scale_units : str
+            Units of the length of the arrows (matplotlib quiver)
         scale : float
             arrow length factor in quiver. Be careful, if scale = None then there will be a normalization on the arrows on each frame
         width : float
             arrow width factor in quiver
+        phase : float
+            Phase of the field [rad]
+        is_show_legend : bool
+            True to show the legend
+        is_outside_legend : bool
+            True to put the legend outside of the plot
+        is_frame_legend : bool
+            True to draw the frame of the legend
         is_plot_only : bool
             True to remove axes, title and legend
         """
@@ -2409,16 +2470,18 @@ class VectorField(PyleecanModel):
 
         Parameters
         ----------
-        self : Output
-            an Output object
-        Data_str : str
-            name of the Data Object to plot (e.g. "mag.Br")
+        self : VectorField
+            a VectorField object
         *arg_list : list of str
             arguments to specify which axes to plot
+        axis_data : dict, optional
+            Values of the axes given by the user, by axis name
         is_norm : bool
             boolean indicating if the field must be normalized
         unit : str
             unit in which to plot the field
+        component_list : list, optional
+            Components to plot (None: all)
         save_path : str
             full path including folder, name and extension of the file to save if save_path is not None
         x_min : float
@@ -2433,6 +2496,8 @@ class VectorField(PyleecanModel):
             minimum value for the z-axis
         z_max : float
             maximum value for the z-axis
+        z_range : float, optional
+            Not used
         is_auto_ticks : bool
             in fft, adjust ticks to freqs (deactivate if too close)
         is_auto_range : bool
@@ -2459,6 +2524,18 @@ class VectorField(PyleecanModel):
             threshold for automatic fft ticks
         is_switch_axes : bool
             to switch x and y axes
+        colormap : str
+            Name of the colormap
+        win_title : str, optional
+            Title of the window
+        font_name : str
+            Name of the font
+        font_size_title : int
+            Size of the font of the title
+        font_size_label : int
+            Size of the font of the labels
+        font_size_legend : int
+            Size of the font of the legend
         """
 
         # Call the plot on each component

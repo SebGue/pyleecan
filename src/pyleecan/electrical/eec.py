@@ -120,7 +120,7 @@ class EEC(PyleecanModel):
             a Machine object
         OP: OP
             an OP object
-        Nt_tot:
+        Nt_tot : int
             Number of time steps for magnetic calculation
 
         Returns

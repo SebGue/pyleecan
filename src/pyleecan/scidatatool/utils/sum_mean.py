@@ -1,3 +1,5 @@
+"""Sum, mean, rms along an axis."""
+
 import numpy as np
 
 from pyleecan.scidatatool.utils.derivation_integration import integrate
@@ -24,6 +26,12 @@ def my_sum(
         number of periods to replicate
     is_aper: bool
         True if values is anti-periodic along axis
+    unit : str
+        Unit of the values (energetic sum in dB)
+    is_fft : bool
+        True for a spectrum: no rebuilding of the periods
+    corr_unit : str
+        Not used
 
     Returns
     -------
@@ -84,6 +92,8 @@ def my_mean(
         True if values is anti-periodic along axis
     is_phys: bool
         True if physical quantity (time/angle/z)
+    is_fft : bool
+        True for a spectrum: no rebuilding of the periods
 
     Returns
     -------
@@ -140,6 +150,8 @@ def root_mean_square(
         True if values is anti-periodic along axis
     is_phys: bool
         True if physical quantity (time/angle/z)
+    is_fft : bool
+        True for a spectrum: no rebuilding of the periods
 
     Returns
     -------
@@ -181,6 +193,12 @@ def root_sum_square(
         True if values is anti-periodic along axis
     is_phys: bool
         True if physical quantity (time/angle/z)
+    unit : str
+        Unit of the values (energetic sum in dB)
+    is_fft : bool
+        True for a spectrum: no rebuilding of the periods
+    corr_unit : str
+        Not used
 
     Returns
     -------

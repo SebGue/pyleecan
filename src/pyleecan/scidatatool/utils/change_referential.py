@@ -1,3 +1,5 @@
+"""Change of referential of a field (rotating, fixed)."""
+
 import numpy as np
 
 from pyleecan._core.lazy_modules import scipy_interpolate
@@ -155,8 +157,6 @@ def change_referential_waveform(
         angle vector [rad]
     rotation_speed : float
         rotation speed [rpm]
-    per_a: int
-        angle periodicity number (one period)
     is_aper_a: bool
         True if there is a spatial anti-periodicity
     is_aper_t: bool

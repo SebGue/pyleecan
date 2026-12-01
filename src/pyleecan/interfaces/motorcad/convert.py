@@ -222,8 +222,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         machine : Machine
             A pyleecan machine
 
@@ -324,8 +324,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
 
         """
         # step for stator
@@ -342,8 +342,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
 
         """
         # step for stator
@@ -361,8 +361,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         """
 
         # step for stator
@@ -379,8 +379,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
 
         """
         # step for stator
@@ -399,8 +399,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
 
         is_stator : bool
             True lam is stator, False lam is rotor
@@ -415,8 +415,8 @@ class Convert(PyleecanModel):
         """select the correct machine to add rules
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         """
         # selection machine type, with implementation in obj machine or in dict
         if self.is_P_to_other:
@@ -455,8 +455,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -475,8 +475,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -518,8 +518,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
         """
@@ -564,8 +564,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -646,8 +646,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -667,8 +667,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -715,10 +715,10 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
-        is_stator : bool
-            True slot is in stator, False slot is in rotor
+        self : Convert
+            a Convert object
+        path_P : str
+            Path of the material in the machine ("machine.stator.mat_type")
 
         """
 
@@ -736,8 +736,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
         """
@@ -771,8 +771,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -805,8 +805,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -825,8 +825,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -862,8 +862,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
 
@@ -903,8 +903,8 @@ class Convert(PyleecanModel):
 
         Parameters
         ----------
-        self : ConvertMC
-            A ConvertMC object
+        self : Convert
+            a Convert object
         is_stator : bool
             True slot is in stator, False slot is in rotor
         """

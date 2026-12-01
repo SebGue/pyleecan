@@ -1,10 +1,9 @@
-"""Functions given by their source (legacy function properties).
+"""Functions given by their source.
 
-A legacy function property accepts a callable, or a string: the source of a
+A function field accepts a callable, or a string: the source of a
 lambda (``"lambda out: out.elec.OP.N0"``) or the path to a python file
 defining a function named like the file. The string is kept to save the
-function (``as_dict``). Used by the legacy layers of both class
-implementations.
+function.
 """
 
 import random

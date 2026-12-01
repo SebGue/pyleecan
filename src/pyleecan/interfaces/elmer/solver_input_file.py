@@ -41,6 +41,7 @@ class SolverInputFile(Elmer):
 
     @staticmethod
     def _write_header(f) -> None:
+        """Write the header of the file"""
         f.write(SolverInputFile.COMMENT + f"-" * 80 + SolverInputFile.NEWLINE)
         f.write(
             SolverInputFile.COMMENT

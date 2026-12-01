@@ -98,7 +98,7 @@ class SlotW23(Slot):
     """Tooth width"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("W3",)
-    """Fields set by a legacy custom setter (_set_<field>)"""
+    """Fields set by a custom setter (_set_<field>)"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
@@ -790,7 +790,6 @@ class SlotW23(Slot):
             Figure containing the schematics
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
-        -------
         lam : LamSlot
             Default lamination used for the schematics
         """
@@ -1103,7 +1102,6 @@ class SlotW23(Slot):
             Figure containing the schematics
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
-        -------
         lam : LamSlot
             Default lamination used for the schematics
         """

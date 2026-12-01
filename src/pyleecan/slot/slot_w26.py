@@ -588,8 +588,8 @@ class SlotW26(Slot):
 
         Parameters
         ----------
-        self : SlotW21
-            A SlotW21 object
+        self : SlotW26
+            a SlotW26 object
         is_default : bool
             True: plot default schematics, else use current slot values
         is_return_default : bool
@@ -619,7 +619,6 @@ class SlotW26(Slot):
             Figure containing the schematics
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
-        -------
         lam : LamSlot
             Default lamination used for the schematics
         """

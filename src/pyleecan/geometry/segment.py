@@ -199,24 +199,24 @@ class Segment(Line):
         ----------
         femm : FEMMHandler
             client to send command to a FEMM instance
-        nodeprop :
+        nodeprop : str, optional
             Nodal property
             (Default value = None)
-        propname :
+        propname : str, optional
             Boundary property ’propname’
             (Default value = None)
-        element_size :
+        element_size : float, optional
             Local element size along segment no greater than element_size
             (Default value = None)
-        automesh :
+        automesh : bool, optional
             0 = mesher defers to the element constraint defined by
             element_size, 1 = mesher automatically chooses mesh size along
             the selected segments
             (Default value = None)
-        hide :
+        hide : bool
             0 = not hidden in post-processor, 1 == hidden in post processorc
             (Default value = False)
-        group :
+        group : int, optional
             group the segment belongs
             (Default value = None)
         is_draw : bool
@@ -316,6 +316,10 @@ class Segment(Line):
         ----------
         self : Segment
             A Segment object
+        Z1 : complex
+            First point of the line
+        Z2 : complex
+            Second point of the line
 
         Returns
         -------
@@ -519,9 +523,6 @@ class Segment(Line):
         ----------
         self : Segment
             An Segment object
-
-        Returns
-        -------
         """
 
         end = self.end
@@ -581,9 +582,6 @@ class Segment(Line):
             An Segment object
         is_begin : bool
             True to keep the part begin=>middle, False for the part middle=>end
-
-        Returns
-        -------
         """
 
         if is_begin:
@@ -615,6 +613,8 @@ class Segment(Line):
             True to join the split_list with Segment if there is more that one remaining parts
         prop_dict_join : dict
             Property dict to set on the join line
+        DELTA : float
+            Absolute tolerance on the coordinates [m]
 
         Returns
         -------
@@ -680,9 +680,6 @@ class Segment(Line):
             Cutting point on the line
         is_begin : bool
             True to keep the part begin=>Z1, False for the part Z1=>end
-
-        Returns
-        -------
         """
 
         if not self.is_on_line(Z1):

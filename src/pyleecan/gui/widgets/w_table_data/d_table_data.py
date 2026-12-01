@@ -15,6 +15,8 @@ from PySide6.QtCore import Signal
 
 
 class DTableData(Ui_DTableData, QDialog):
+    """Dialog to show and edit a table"""
+
     saveNeeded = Signal()
 
     def __init__(
@@ -129,6 +131,7 @@ class DTableData(Ui_DTableData, QDialog):
         self.update_tab()
 
     def clear(self):
+        """Remove the rows of the table"""
         self.w_tab.clear()
         self.si_row.setValue(0)
 
@@ -214,6 +217,7 @@ class DTableData(Ui_DTableData, QDialog):
         return data
 
     def setEnabled_widgets(self, isEnabled):
+        """Enable or disable the widgets"""
         self.isEnabled_widget = isEnabled
         self.b_import.setEnabled(isEnabled)
         self.b_export.setEnabled(isEnabled)

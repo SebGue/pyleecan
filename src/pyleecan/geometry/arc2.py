@@ -284,9 +284,6 @@ class Arc2(Arc):
         ----------
         self : Arc2
             An Arc2 object
-
-        Returns
-        -------
         """
 
         self.begin = self.get_end()
@@ -344,9 +341,6 @@ class Arc2(Arc):
             An Arc2 object
         is_begin : bool
             True to keep the part begin=>middle, False for the part middle=>end
-
-        Returns
-        -------
         """
 
         if not is_begin:
@@ -364,9 +358,6 @@ class Arc2(Arc):
             Cutting point on the line
         is_begin : bool
             True to keep the part begin=>Z1, False for the part Z1=>end
-
-        Returns
-        -------
         """
 
         # Check if the point is on the circle

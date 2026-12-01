@@ -128,6 +128,7 @@ class DirectDraft(Draft):
         self.is_edited = False
 
     def set(self, name, value):
+        """Set a value of the draft and of its linked fields"""
         super().set(name, value)
         for link in self.links:
             setattr(self.obj, link, getattr(self.obj, name))

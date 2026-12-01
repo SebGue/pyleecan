@@ -1,3 +1,5 @@
+"""Error message of the GUI, logged."""
+
 import traceback
 from logging import getLogger
 

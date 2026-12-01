@@ -137,15 +137,15 @@ class Surface(PyleecanModel):
         ----------
         femm : FEMMHandler
             client to send command to a FEMM instance
-        nodeprop :
+        nodeprop : str, optional
             Nodal property
             (Default value = None)
-        maxseg :
+        maxseg : float, optional
             Meshed with elements that span at most maxsegdeg degrees per element
             (Default value = None)
         FEMM_dict : dict
             dictionary containing the main parameters of FEMM
-        hide :
+        hide : bool
             0 = not hidden in post-processor, 1 == hidden in post processor
             (Default value = False)
         BC_dict : dict
@@ -351,12 +351,14 @@ class Surface(PyleecanModel):
         ----------
         self : Surface
             A Surface object
-        fig :
+        fig : Figure, optional
             if None, open a new fig and plot, else add to the
             current one (Default value = None)
-        color :
+        ax : Axes, optional
+            Axes on which to plot (None for the ones of the figure)
+        color : str or tuple
             the color of the patch (Default value = PATCH_COLOR)
-        edgecolor :
+        edgecolor : str, optional
             the edge color of the patch (Default value = PATCH_EDGE)
         is_edge_only: bool
             To set the transparancy of the face color to 0 and 1 for the edge color

@@ -299,7 +299,6 @@ class VentilationCirc(Hole):
             Figure containing the plot
         ax : Matplotlib.axes.Axes object
             Axis containing the plot
-        -------
         lam : LamSlot
             Default lamination used for the schematics
 

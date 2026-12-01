@@ -152,6 +152,11 @@ class Simulation(PyleecanModel):
         ----------
         self : Simulation
             A Simulation object
+
+        Returns
+        -------
+        var_load : VarLoad or None
+            Object found, None without it
         """
 
         if self.var_simu is None:

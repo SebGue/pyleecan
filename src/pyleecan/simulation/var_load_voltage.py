@@ -125,6 +125,11 @@ class VarLoadVoltage(VarLoad):
             A VarLoadVoltage object
         simu : Simulation
             Simulation holding the object
+
+        Returns
+        -------
+        input_list : list
+            List of InputVoltage
         """
 
         # Check that the object has the correct type

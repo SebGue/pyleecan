@@ -1,3 +1,5 @@
+"""Motor-CAD conversion rule: bars of the rotor."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

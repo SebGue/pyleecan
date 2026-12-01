@@ -29,8 +29,8 @@ class NormFunc(Normalization):
         """Normalizes axis values
         Parameters
         ----------
-        self: Norm_func
-            a Norm_func object
+        self: NormFunc
+            a NormFunc object
         values: ndarray
             axis values
         Returns

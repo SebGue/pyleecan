@@ -53,8 +53,8 @@ class DataDual(DataND):
         """Returns the ndarray of the field, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataDual
+            a DataDual object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -63,6 +63,13 @@ class DataDual(DataND):
             Boolean indicating if the field must be normalized (False by default)
         axis_data: dict
             user-input axis values, by axis name
+        is_squeeze : bool
+            True to remove the dimensions of length 1 of the values
+        is_magnitude : bool
+            True to compute the magnitude
+        corr_unit : str, optional
+            Unit of the values given to the method, if it is not the one of the object
+
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values

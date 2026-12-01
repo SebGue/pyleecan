@@ -721,8 +721,8 @@ class LamSlotWind(LamSlot):
 
         Parameters
         ----------
-        self : Lamination
-            A Lamination object
+        self : LamSlotWind
+            a LamSlotWind object
 
         Returns
         -------
@@ -1047,8 +1047,10 @@ class LamSlotWind(LamSlot):
             Complex value for translation
         is_edge_only: bool
             To plot transparent Patches
-        edgecolor:
+        edgecolor : str, optional
             Color of the edges if is_edge_only=True
+        is_add_arrow : bool
+            Not used here (same arguments for all the laminations)
         is_display : bool
             False to return the patches
         is_add_sign : bool
@@ -1065,7 +1067,7 @@ class LamSlotWind(LamSlot):
             True to remove title, legend, axis (only machine on plot with white background)
         is_winding_connection : bool
             True to display winding connections (plot based on plot_polar_layout method of swat-em)
-        is_winding_connection : bool
+        is_winding_connection_phase_A : bool
             True to display winding connections on phase A only
         machine : Machine, optional
             Machine holding the lamination

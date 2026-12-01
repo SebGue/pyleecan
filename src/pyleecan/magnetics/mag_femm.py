@@ -176,7 +176,7 @@ class MagFEMM(Magnetics):
             Magnetic relative permeability for each element (Nelem,1) []
         A_node : ndarray
             Magnetic Vector Potential for each node (Nnode,1) []
-        mesh: MeshMat
+        meshFEMM: MeshMat
             Object containing magnetic mesh
         groups: dict
             Dict whose values are group label and values are array of indices of related elements
@@ -418,12 +418,16 @@ class MagFEMM(Magnetics):
         ----------
         self : MagFEMM
             a MagFEMM object
-        output : Output
-            an Output object
+        MS_sliced : MeshSolution
+            Mesh solution of the previous slices
+        MS : MeshSolution
+            Mesh solution of the slice to add
         axes_dict: {Data}
             Dict of axes used for magnetic calculation
-        delta_xy: ndarray
-            Rotor center position function of time
+        Nslices : int
+            Number of slices
+        ii : int
+            Index of the slice
 
         Returns
         -------
@@ -535,6 +539,10 @@ class MagFEMM(Magnetics):
             an Output object
         axes_dict: {Data}
             Dict of axes used for magnetic calculation
+        Is_val : ndarray, optional
+            Stator currents (qs, Nt) [A]
+        Ir_val : ndarray, optional
+            Rotor currents (qs, Nt) [A]
 
         Returns
         -------
@@ -775,6 +783,8 @@ class MagFEMM(Magnetics):
             a MagFEMM object
         femm : FEMMHandler
             client to send command to a FEMM instance
+        FEMM_dict : dict
+            Parameters of the FEMM model
         save_path: str
             Full path to folder in which to save results
         j_t0 : int
@@ -1079,6 +1089,8 @@ class MagFEMM(Magnetics):
             Index of first time step (0 by default, used for parallelization)
         end_t: int
             Index of last time step (Nt by default, used for parallelization)
+        Nmess : int
+            Number of messages of progress in the log
 
         Returns
         -------

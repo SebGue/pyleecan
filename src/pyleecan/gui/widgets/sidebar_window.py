@@ -18,6 +18,8 @@ def _setColor(widget):
 
 
 class SidebarWindow(QtWidgets.QMainWindow):
+    """Main window, with a sidebar to choose the widget shown"""
+
     DesignWidget: DMachineSetup
     """Machine setup (set by run_GUI)"""
 
@@ -62,9 +64,11 @@ class SidebarWindow(QtWidgets.QMainWindow):
         self.centerOnScreen()
 
     def close_application(self):
+        """Close the application"""
         sys.exit()
 
     def switch_stack(self, btn):
+        """Show the widget of a button and run its function"""
         # print('Button Nbr. %2d pressed' % btn)
         self.io_stack.setCurrentIndex(btn)  # set stack
         if self.btn_grp_fct[btn] is not None:  # execute user function

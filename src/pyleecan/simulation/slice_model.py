@@ -202,8 +202,22 @@ class SliceModel(PyleecanModel):
 
         Parameters
         ----------
-        self : Skew
-            a Skew object
+        self : SliceModel
+            a SliceModel object
+        skew_axis : Axes, optional
+            Not used
+        fig : Figure, optional
+            Existing figure to use (None to create a new one)
+        ax : Axes, optional
+            Axes on which to plot (None for the ones of the figure)
+        lam_name : str
+            Name of the lamination, in the title
+        is_show_fig : bool
+            True to call show at the end of the method
+        save_path : str, optional
+            Path of the file to save (None: not saved)
+        win_title : str, optional
+            Title of the window
 
         """
 

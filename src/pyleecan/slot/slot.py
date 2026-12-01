@@ -220,8 +220,8 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        self : LamSlot
-            a LamSlot object
+        self : Slot
+            a Slot object
         is_top : bool
             To select the part of the tooth (X>0 or X <0)
         alpha : float
@@ -1005,9 +1005,13 @@ class Slot(PyleecanModel):
         ----------
         self : Slot
             A Slot object
-        fig :
+        fig : Figure, optional
             if None, open a new fig and plot, else add to the current
             one (Default value = None)
+        ax : Axes, optional
+            Axes on which to plot (None for the ones of the figure)
+        is_show_fig : bool
+            True to call show at the end of the method
         lam : Lamination
             Lamination holding the slot
 
@@ -1063,9 +1067,11 @@ class Slot(PyleecanModel):
             A Slot object
         wind_mat : numpy.ndarray
             A matrix [Nrad,Ntan,Zs,qs] representing the active (Default value = None)
-        fig :
+        fig : Figure, optional
             if None, open a new fig and plot, else add to the current
             one (Default value = None)
+        ax : Axes, optional
+            Axes on which to plot (None for the ones of the figure)
         is_bar : bool
             To adapt the legend text for squirrel cage bar (Default value = False)
         is_show_fig : bool
@@ -1208,13 +1214,13 @@ class Slot(PyleecanModel):
 
         Parameters
         ----------
-        wind_mat :
+        wind_mat : ndarray, optional
             A matrix [Nrad,Ntan,Zs,qs] representing the winding
-        Nrad :
+        Nrad : int, optional
             Zone radial coordinate
-        Ntan :
+        Ntan : int, optional
             Zone tagential coordinate
-        Zs :
+        Zs : int, optional
             Zone slot number coordinate
 
         Returns

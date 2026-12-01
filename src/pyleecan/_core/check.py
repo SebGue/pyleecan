@@ -1,3 +1,5 @@
+"""Checks of the values."""
+
 from typing import TypeVar
 from importlib import import_module
 
@@ -42,9 +44,9 @@ def check_var(var_name, value, expect_type, Vmin=None, Vmax=None):
     ----------
     var_name : str
         The name of the property to set
-    value : ?
+    value : any
         The value to check
-    expected_type : str
+    expect_type : str
         The name of the expected type for value
     Vmin : float
         Value must be >Vmin (None if the property has no Vmin) (Default value = None)
@@ -83,23 +85,17 @@ def check_type(var_name, value, expect_type, type_value):
     ----------
     var_name : str
         The name of the property to set
-    value : ?
+    value : any
         The value to check
-    expected_type : str
-        The name of the expected type for value (str)
-    type_value :
+    type_value : str
         The name of the actual type of the variable
-    expect_type :
-
-
-    Returns
-    -------
+    expect_type : str
+        Name of the expected type
 
     Raises
     ------
     CheckTypeError
-        Value has a wrong type for var_nam
-
+        Value has a wrong type for var_name
     """
 
     if expect_type in [None, ""]:
@@ -411,6 +407,11 @@ def needed(value: _T | None, name: str) -> _T:
         Value of the field
     name : str
         Name of the field, for the error
+
+    Returns
+    -------
+    value : any
+        Value, which is not None
 
     Raises
     ------

@@ -5,17 +5,14 @@ serialized object. When the class name is known when writing the code, use a
 regular import instead (in a function to avoid an import cycle), that linters
 and type checkers can follow::
 
-    from ..geometry.arc1 import Arc1  # in a class module of another sub-package
+    from pyleecan.geometry.arc1 import Arc1
 
 The module of a class is derived from its name by ``class_module_name``
 (``LamSlotWind`` -> ``lam_slot_wind``): a class must be defined in the module
-named accordingly, in one of the sub-packages of its implementation package
+named accordingly, in one of the class packages
 (``machine/lam_slot_wind.py``). The sub-package of a module is
 found by walking the class sub-packages (CLASS_PACKAGES), no generated table is
 needed.
-
-Each implementation package binds a ``ClassLookup`` to itself in its
-``_import`` module.
 """
 
 import re
@@ -153,7 +150,7 @@ def find_module_paths(package_dir, subpackages=None):
 
 
 class ClassLookup:
-    """Lookup of the classes of one implementation package by name.
+    """Lookup of the classes of a package by name.
 
     Parameters
     ----------

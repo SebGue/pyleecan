@@ -1,3 +1,5 @@
+"""Loading of an array of any dimension from a csv file."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

@@ -66,10 +66,12 @@ class SBar(Ui_SBar, DraftPage):
         self.start(machine.rotor)
 
     def init_draft(self):
+        """Values of the draft to set before the page shows them"""
         self.winding_draft = Draft(self.machine.rotor.winding, ("Lewout",))
         self.drafts.append(self.winding_draft)
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         self.add_field(
             self.winding_draft,
             "Lewout",
@@ -107,9 +109,11 @@ class SBar(Ui_SBar, DraftPage):
         self.b_plot.clicked.connect(self.s_plot)
 
     def get_out_widget(self):
+        """Widget of the output, below the message"""
         return self.g_bar
 
     def get_object(self):
+        """Object of the machine"""
         return self.machine.rotor
 
     def set_object(self, obj):
@@ -127,16 +131,19 @@ class SBar(Ui_SBar, DraftPage):
                 setattr(target, name, value)
 
     def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
         if self.machine.rotor.ring_mat is None:
             return "You must set the ring material !"
         return None
 
     def problem(self):
+        """Message of what is wrong in the page or in the bar (None: valid)"""
         problem = super().problem()
         bar_problem = self.w_bar.problem()  # Always: to show its errors
         return problem or bar_problem
 
     def apply_draft(self):
+        """Put the drafts of the page and of the bar in the machine"""
         super().apply_draft()
         self.w_bar.apply_draft()
 

@@ -57,7 +57,7 @@ class DataKeeper(PyleecanModel):
     """Physic of the tracked quantity"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("keeper",)
-    """Fields set by a legacy custom setter (_set_<field>)"""
+    """Fields set by a custom setter (_set_<field>)"""
 
     def _set_keeper(self, value) -> None:
         """setter of keeper

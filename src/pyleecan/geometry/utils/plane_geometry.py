@@ -1,4 +1,4 @@
-"""Functions merged from Geometry.inter_line_circle, Geometry.inter_line_line, Geometry.inter_circle_circle, Geometry.circle_from_3_points, Geometry.comp_flower_arc, Geometry.cut_lines_between_angle, Geometry.comp_surface_num (PLAN.md Step 8)."""
+"""Intersections, arcs and surfaces of points in the plane."""
 
 from __future__ import annotations
 

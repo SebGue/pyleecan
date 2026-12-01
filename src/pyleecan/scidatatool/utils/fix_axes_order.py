@@ -1,3 +1,5 @@
+"""Order of the requested axes."""
+
 import numpy as np
 
 from pyleecan.scidatatool.plot import fft_dict, ifft_dict

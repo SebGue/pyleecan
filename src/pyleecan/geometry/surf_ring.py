@@ -169,11 +169,11 @@ class SurfRing(Surface):
 
         Parameters
         ----------
-        self : SurfLine
-            a SurfLine object
-        color :
+        self : SurfRing
+            a SurfRing object
+        color : str or tuple
             the color of the patch (Default value = PATCH_COLOR)
-        edgecolor :
+        edgecolor : str, optional
             the edge color of the patch (Default value = PATCH_EDGE)
         is_edge_only: bool
             To set the transparancy of the face color to 0 and 1 for the edge color

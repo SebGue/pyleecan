@@ -42,6 +42,11 @@ class Rule(PyleecanModel):
         ----------
         self : Rule
             A Rule object
+
+        Returns
+        -------
+        name : str
+            Name of the function or of the file
         """
         if self.__class__.__name__ == "RuleComplex":
             return self.fct_name
@@ -128,7 +133,7 @@ class Rule(PyleecanModel):
             A Rule object
         other_dict : dict
             dict created from the file to be converted
-        P_value :
+        P_value : float
             value to set in other_dict
         other_unit_dict : dict
             dict with unit to make conversion (key: unit family, value: factor)
@@ -166,7 +171,7 @@ class Rule(PyleecanModel):
             A Rule object
         machine : Machine
             A pyleecan machine
-        other_value :
+        other_value : float
             value to set in other_dict
         path : str
             path to set the value

@@ -50,6 +50,7 @@ class BarPage(DraftPage):
         return rotor.model_copy(update={"winding": winding})
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         self.mat_widgets = (self.w_mat,)
         self.w_mat.def_mat = "Copper1"
         self.w_mat.is_hide_button = True
@@ -60,18 +61,23 @@ class BarPage(DraftPage):
         self.w_mat.saveNeeded.connect(self.draft_changed)
 
     def get_out_widget(self):
+        """Widget of the output, below the message"""
         return self.w_out
 
     def comp_output(self):
+        """Update the output with the computed values"""
         self.w_out.comp_output()
 
     def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
         return self.check_cond(self.draft.obj)
 
     def get_object(self):
+        """Object of the machine"""
         return self.machine.rotor.winding.conductor
 
     def set_object(self, obj):
+        """Put the object in the machine"""
         self.machine.rotor.winding.conductor = obj
 
     @classmethod

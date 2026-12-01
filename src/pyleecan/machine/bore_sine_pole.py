@@ -102,6 +102,8 @@ class BoreSinePole(Bore):
             Property dictionary to apply on the lines
         lam : Lamination
             Lamination holding the bore
+        NN : int
+            Number of points of half a pole
 
         Returns
         -------

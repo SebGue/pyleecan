@@ -22,6 +22,7 @@ from pyleecan.gui.widgets.w_tree_edit.w_tree_edit import WTreeEdit
 
 
 def run_GUI(argv):
+    """Start the GUI with its main window"""
     a = QApplication(argv)
 
     # Set CSS

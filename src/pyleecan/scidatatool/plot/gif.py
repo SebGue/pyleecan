@@ -1,3 +1,5 @@
+"""Animations of matplotlib figures."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any

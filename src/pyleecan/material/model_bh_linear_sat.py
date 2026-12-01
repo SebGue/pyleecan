@@ -45,6 +45,12 @@ class ModelBH_linear_sat(ModelBH):
         ----------
         self : ModelBH_linear_sat
             a ModelBH_linear_sat object
+        H : float or ndarray
+            Magnetic field [A/m]
+        Bs : float
+            Saturation flux density [T]
+        mu_a : float
+            Permeability of the linear part [H/m]
 
         Returns
         -------
@@ -67,8 +73,8 @@ class ModelBH_linear_sat(ModelBH):
 
         Parameters
         ----------
-        self : ModelBH
-            a ModelBH object
+        self : ModelBH_linear_sat
+            a ModelBH_linear_sat object
 
         Returns
         -------

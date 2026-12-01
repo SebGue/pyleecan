@@ -122,7 +122,7 @@ class Input(PyleecanModel):
             a Machine object
         axes_list: list
             List of axes name to return in axes dict
-        axes_dict: {Data}
+        axes_dict_in: {Data}
             dict of axes containing time and angle axes (with or without (anti-)periodicity)
         is_periodicity_a: bool
             True if spatial periodicity is requested
@@ -385,6 +385,8 @@ class Input(PyleecanModel):
             a Lamination object
         per_a : int
             time periodicity
+        is_apera : bool, optional
+            True if the angle axis is anti-periodic
         Phase_in: Data
             Input phase axis
 

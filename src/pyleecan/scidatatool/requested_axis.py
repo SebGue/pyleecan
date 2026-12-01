@@ -129,6 +129,10 @@ class RequestedAxis(PyleecanModel):
             a RequestedAxis object
         axis: Axis
             an Axis object
+        is_real : bool
+            True if the signal is real (positive frequencies only)
+        operation_list : list of str
+            Operations which can be asked on an axis
         """
 
         if self.operation is not None:

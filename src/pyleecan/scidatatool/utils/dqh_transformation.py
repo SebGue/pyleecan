@@ -1,4 +1,4 @@
-"""Functions merged from Electrical.dqh_transformation, Electrical.dqh_transformation_freq (PLAN.md Step 8)."""
+"""Transformations between the abc, alpha-beta-h and dqh frames."""
 
 from __future__ import annotations
 

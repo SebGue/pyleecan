@@ -1,3 +1,5 @@
+"""Orthogonal matching pursuit: recovery of an undersampled signal."""
+
 from math import floor
 
 import numpy as np
@@ -41,13 +43,19 @@ def comp_undersampling(
 
     Parameters
     ----------
-    K: 0 <= K <= 1
-    Time: Data1D object which is undersample
-    seed: integer used to initialize the numpy's random generator
+    K : float
+        Part of the samples to keep (between 0 and 1)
+    Time : Data1D
+        Time axis to sample
+    seed : int
+        Seed of the random numbers
 
-    Returns:
-    M: ndarray containing the indices of the observed samples of Time
-    Time_under: The undersampled version of the Time Data1D object
+    Returns
+    -------
+    M : ndarray
+        Indices of the observed samples of Time
+    Time_under : Data1D
+        Undersampled time axis
     """
 
     assert K <= 1 and K >= 0, f"K = {K} is not a percentage"
@@ -79,11 +87,15 @@ def comp_dictionary(n: int, M: np.ndarray) -> np.ndarray:
 
     Parameters
     ----------
-    n: length of the time vector
-    M: index of the grid corresponding to the observations of the undersampled signal
+    n : int
+        Length of the time vector
+    M : ndarray
+        Indices of the observations of the undersampled signal
 
     Returns
-    dictionary: concatenation of the DST and DCT's matrix
+    -------
+    dictionary : ndarray
+        Concatenation of the matrices of the DCT and of the DST
     """
 
     DCT = scipy_fft.idct(np.identity(n), type=2, norm="ortho", axis=0)
@@ -133,18 +145,29 @@ def omp(
     Given Y of shape (len(M),n_targets), recover n_targets signals (of length len(M)) with joint sparsity.
     Each signal - column of Y - is the signal's observation on the support M
 
-    Parameter
-    ---------
-    Y: ndarray (len(M),n_targets) matrix of the n_targets joint sparse signals.
-    M: index of the grid corresponding to the observations of the signals.
-    n: length of the grid on which the signal is undersampled.
-    n_coefs: passed to n_nonzero_coefs, a parameter of orthogonal_mp. It's the number of atoms
-    of the dictionary used to decomposed the signals. If None set to 10% of n.
-    precompute: whether to precompute. Improves performance for large Y.
+    Parameters
+    ----------
+    Y : ndarray
+        Matrix (len(M), n_targets) of the joint sparse signals
+    M : ndarray
+        Indices of the observations of the signals
+    n : int
+        Length of the grid on which the signal is undersampled
+    n_coefs : int, optional
+        Number of atoms of the dictionary used to decompose the signals (None: 10 % of n)
+    precompute : bool
+        True to compute the Gram matrix before (faster for large Y)
+    dictionary : tuple of ndarray, optional
+        Dictionary of the samples and dictionary of the signal (None: cosines and sines)
+    return_path : bool
+        True to return the solution of each step
 
-    Returns:
-    Y_full: ndarray (n,n_targets) matrix of the recovered signals
-
+    Returns
+    -------
+    Y_full : ndarray
+        Matrix (n, n_targets) of the recovered signals
+    n_iters : int
+        Number of steps (return_path only)
     """
 
     if dictionary is None:

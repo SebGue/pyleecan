@@ -571,7 +571,6 @@ class HoleMLSRPM(HoleMag):
             Figure containing the plot
         ax : Matplotlib.axes.Axes object
             Axis containing the plot
-        -------
         lam : LamHole / LamSlot
             Default lamination used for the schematics
         """

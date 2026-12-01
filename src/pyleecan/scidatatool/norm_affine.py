@@ -33,8 +33,8 @@ class NormAffine(Normalization):
         """Normalizes axis values
         Parameters
         ----------
-        self: Norm_affine
-            a Norm_affine object
+        self: NormAffine
+            a NormAffine object
         values: ndarray
             axis values
         Returns

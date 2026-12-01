@@ -1,15 +1,9 @@
-"""Runtime information on the generated Pyleecan classes.
-
-Shared by the class implementations: each implementation package binds
-``ClassInfo`` to its own classes.
+"""Runtime information on the Pyleecan classes.
 
 The class information (name, description, inheritance, properties, methods...)
-is rebuilt from the classes themselves (stdlib dataclasses or pydantic models):
-field annotations, defaults, ``field(metadata=...)`` or pydantic ``Field``
-(unit, min, max...) written by the class generator and
-the attribute docstrings written below each field (read from the module source,
+is read from the pydantic models: field annotations, defaults, ``Field``
+(unit, min, max...) and the attribute docstrings written below each field (read from the module source,
 as linters do, or from the class docstring when the source is not available).
-Neither the legacy CSV files nor ``_class_dict.json`` are required.
 """
 
 import ast
@@ -60,7 +54,7 @@ COMPILER_METHODS = frozenset(("__annotate__", "__annotate_func__"))
 
 
 class ClassInfo:
-    """Information on all the generated Pyleecan classes of a package.
+    """Information on all the Pyleecan classes of a package.
 
     ``class_dict`` maps each class name to a dict with the keys:
 
@@ -101,6 +95,7 @@ class ClassInfo:
         return _build_class_dict(self.package)
 
     def get_dict(self):
+        """Information on every class: {class name: dict}"""
         return self.class_dict
 
     def get_prop_types(self):

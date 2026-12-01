@@ -1,3 +1,5 @@
+"""Union and intersection of axes, with a tolerance."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any

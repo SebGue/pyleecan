@@ -14,6 +14,7 @@ class WSlotCirc(Ui_WSlotCirc, SlotPage):
     fields = ("W0", "H0")
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         self.c_H0_bore.setCurrentIndex(0 if self.slot.is_H0_bore else 1)
         self.c_H0_bore.currentIndexChanged.connect(self.set_H0_bore)
 
@@ -31,6 +32,7 @@ class WSlotCirc(Ui_WSlotCirc, SlotPage):
         self.draft_changed()
 
     def get_image(self):
+        """Name of the schematics to show"""
         names = ("int_rotor", "int_rot_old")
         if not self.edited_lamination.is_internal:
             names = ("ext_stator", "ext_sta_old")
@@ -38,6 +40,7 @@ class WSlotCirc(Ui_WSlotCirc, SlotPage):
 
     @classmethod
     def check_design(cls, lam):
+        """Check of the object of the page, raises its errors"""
         for name in cls.fields:
             if getattr(lam.slot, name) <= 0:
                 raise SlotCheckError(f"{name} must be higher than 0")

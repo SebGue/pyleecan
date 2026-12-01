@@ -1,3 +1,5 @@
+"""Derivation and integration along an axis."""
+
 import numpy as np
 
 from pyleecan._core.lazy_modules import scipy_integrate
@@ -158,14 +160,6 @@ def integrate_local_pattern(
         axis values
     index: int
         index of axis along which to derivate
-    Nper: int
-        number of periods to replicate
-    is_aper: bool
-        True if values is anti-periodic along axis
-    is_phys: bool
-        True if physical quantity (time/angle/z)
-    is_freqs: bool
-        True if frequency axis
 
     Returns
     -------

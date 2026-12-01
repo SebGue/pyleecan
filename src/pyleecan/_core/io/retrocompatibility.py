@@ -232,6 +232,7 @@ def is_OP_matrix_dict(obj_dict):
 
 
 def convert_OP_matrix(obj_dict):
+    """VarLoad data with an OPMatrix, from type_OP_matrix and OP_matrix"""
     OPMatrix = _import_class("OPMatrix")
 
     OP_mat_obj = OPMatrix()
@@ -282,6 +283,7 @@ def is_OP_dict(obj_dict):
 
 
 def convert_OP(obj_dict):
+    """Input data with an OPdq, from N0, Id_ref, Iq_ref and Tem_av_ref"""
     OPdq = _import_class("OPdq")
 
     obj_dict_new = obj_dict.copy()

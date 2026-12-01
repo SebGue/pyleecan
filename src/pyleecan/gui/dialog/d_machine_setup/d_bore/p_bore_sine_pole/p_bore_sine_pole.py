@@ -12,5 +12,6 @@ class PBoreSinePole(Ui_PBoreSinePole, BorePage):
     fields = ("W0", "k", "delta_d", "delta_q")
 
     def init_draft(self):
+        """Values of the draft to set before the page shows them"""
         if self.bore.k in (None, 0):
             self.draft.set("k", 1)

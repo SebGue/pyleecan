@@ -86,6 +86,7 @@ class HolePage(DraftPage):
         return getattr(self.hole, "magnet_0", None) is not None
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         for widget, name in self.mats.items():
             w_mat = getattr(self, widget)
             w_mat.setText(name)
@@ -111,12 +112,15 @@ class HolePage(DraftPage):
         w_mat.update_widget(obj, attribute, self.material_dict, machine=self.machine)
 
     def get_image(self):
+        """Name of the schematics to show"""
         return self.image if self.has_magnet() else self.empty_image
 
     def get_out_widget(self):
+        """Widget of the output, below the message"""
         return self.g_output
 
     def comp_output(self):
+        """Update the output with the computed values"""
         unit = gui_option.unit
         is_valid = self.find_problem() is None
         lam = self.lamination
@@ -136,6 +140,7 @@ class HolePage(DraftPage):
             getattr(self, widget).setText(f"{label}: {text}")
 
     def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
         return self.check_hole(self.hole, self.lamination)
 
     def check(self):
@@ -149,6 +154,7 @@ class HolePage(DraftPage):
         return self.lam.model_copy(update={"hole": holes})
 
     def get_object(self):
+        """Object of the machine"""
         return self.edited_hole
 
     def set_object(self, obj):
@@ -209,6 +215,11 @@ def empty_hole(page, Zh=None, magnet=None):
         Number of holes
     magnet : Magnet
         First magnet, copied (None: no magnet in the hole)
+
+    Returns
+    -------
+    hole : Hole
+        New hole
     """
     hole = incomplete_object(page.hole_type)
     for name in getattr(page, "fields", ()):
@@ -243,15 +254,18 @@ class MagnetsPage(HolePage):
     """Fields not used without magnet (SyRM)"""
 
     def has_magnet(self):
+        """True if the holes of the machine can have magnets"""
         return not isinstance(self.machine, MachineSyRM)
 
     def init_draft(self):
+        """Values of the draft to set before the page shows them"""
         if not self.has_magnet():
             for name in self.magnet_fields:
                 if getattr(self.hole, name) != 0:
                     self.draft.set(name, 0)
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         super().init_page()
         if not self.has_magnet():
             for name in self.magnet_fields:

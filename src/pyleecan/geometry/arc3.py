@@ -278,9 +278,6 @@ class Arc3(Arc):
         ----------
         self : Arc3
             An Arc3 object
-
-        Returns
-        -------
         """
 
         end = self.end
@@ -341,9 +338,6 @@ class Arc3(Arc):
             An Arc3 object
         is_begin : bool
             True to keep the part begin=>middle, False for the part middle=>end
-
-        Returns
-        -------
         """
 
         if self.is_trigo_direction:
@@ -376,9 +370,6 @@ class Arc3(Arc):
             Cutting point on the line
         is_begin : bool
             True to keep the part begin=>Z1, False for the part Z1=>end
-
-        Returns
-        -------
         """
 
         # Check if the point is on the circle

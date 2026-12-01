@@ -1,3 +1,5 @@
+"""Motor-CAD conversion rule: SlotM12 (inset breadloaf)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

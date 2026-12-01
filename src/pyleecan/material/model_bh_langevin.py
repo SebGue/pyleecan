@@ -45,6 +45,12 @@ class ModelBH_Langevin(ModelBH):
         ----------
         self : ModelBH_Langevin
             a ModelBH_Langevin object
+        H : float or ndarray
+            Magnetic field [A/m]
+        Bs : float
+            Saturation flux density [T]
+        a : float
+            Shape parameter [A/m]
 
         Returns
         -------
@@ -71,8 +77,8 @@ class ModelBH_Langevin(ModelBH):
 
         Parameters
         ----------
-        self : ModelBH
-            a ModelBH object
+        self : ModelBH_Langevin
+            a ModelBH_Langevin object
 
         Returns
         -------

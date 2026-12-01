@@ -430,6 +430,10 @@ class OutLossModel(PyleecanModel):
         output : Output
             Output of the simulation
 
+        Returns
+        -------
+        pv_plotter : pyvista.Plotter
+            Plotter of the losses
         """
         return (
             self.get_mesh_solution(out_loss=out_loss, output=output)

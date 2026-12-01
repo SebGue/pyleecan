@@ -56,9 +56,11 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
 
     @classmethod
     def all_fields(cls):
+        """Fields set by the user"""
         return RADII
 
     def init_draft(self):
+        """Values of the draft to set before the page shows them"""
         machine = self.machine
         self.rotor_draft = Draft(machine.rotor, RADII)
         self.shaft_draft = Draft(machine.shaft or Shaft(Lshaft=None), ())
@@ -76,6 +78,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
         self.frame_draft.labels = {"Rext": "Wfra"}
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         for draft, name, widget in (
             (self.draft, "Rint", "SRint"),
             (self.draft, "Rext", "SRext"),
@@ -161,6 +164,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
         self.draft_changed()
 
     def update_page(self):
+        """Show the state of the draft"""
         is_bore = self.has_rotor_bore(self.g_shaft.isChecked())
         self.rotor_draft.needed = RADII if is_bore else ("Rext",)
         self.frame_draft.needed = ("Rext",) if self.g_frame.isChecked() else ()
@@ -168,6 +172,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
         super().update_page()
 
     def get_image(self):
+        """Name of the schematics to show"""
         mag = "_mag" if isinstance(self.machine.rotor, LamSlotMag) else ""
         if not self.machine.rotor.is_internal:
             return "Dim_Ext_Rotor" + mag
@@ -175,6 +180,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
         return f"Dim_In_Rotor_{shaft}{mag}"
 
     def get_out_widget(self):
+        """Widget of the output, below the message"""
         return self.out_airgap
 
     def comp_output(self):
@@ -193,6 +199,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
             self.out_Drsh.setText(f"{self.tr('Drsh = ')}{Drsh} [{unit}]")
 
     def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
         update = {
             name: lam.model_copy(update={key: getattr(draft.obj, key) for key in RADII})
             for name, lam, draft in (
@@ -205,6 +212,7 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
         return self.check(self.machine.model_copy(update=update))
 
     def get_object(self):
+        """Object of the machine"""
         return self.machine.stator
 
     def set_object(self, obj):

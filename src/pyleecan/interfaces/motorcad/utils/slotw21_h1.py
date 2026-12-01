@@ -1,3 +1,5 @@
+"""Motor-CAD conversion rule: H1 of SlotW21."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

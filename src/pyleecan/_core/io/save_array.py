@@ -1,3 +1,5 @@
+"""Saving of an array of any dimension in a csv file."""
+
 import numpy as np
 
 
@@ -18,6 +20,8 @@ def save_array(
 
     file: str
         the save filename
+    data : ndarray
+        Array to save
 
     header: str
         some file header string
@@ -30,6 +34,8 @@ def save_array(
 
     fmt: str
         string to define the output number format that is passed to numpy.savetext
+    slice : str
+        Text written before the indices of each slice
 
     Returns
     -------

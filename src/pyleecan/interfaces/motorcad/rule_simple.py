@@ -52,6 +52,11 @@ class RuleSimple(Rule):
             A pyleecan machine
         other_unit_dict : dict
             dict with unit to make conversion (key: unit family, value: factor)
+
+        Returns
+        -------
+        other_dict : dict
+            Updated dict
         """
 
         P_value = self.get_P(needed(self.P_obj_path, "P_obj_path"), machine)
@@ -84,6 +89,11 @@ class RuleSimple(Rule):
             A pyleecan machine
         other_unit_dict : dict
             dict with unit to make conversion (key: unit family, value: factor)
+
+        Returns
+        -------
+        machine : Machine
+            Updated machine
         """
 
         # select correct value

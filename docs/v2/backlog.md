@@ -3017,6 +3017,18 @@ do not block the other Phase 2 increments.
         2 tutorials (the input did not get the first operating point, a warning only).
         `print_memory`: pydantic internals listed, sizes without the fields (`__sizeof__` of v1 not carried
         over): `_core/memory.py`.
+  - [x] (2026-12-01) Docstrings (asked by the maintainer): all the classes, modules of functions and public methods
+        have one, GUI included; it matches the signature (`tests/repository/test_docstrings.py`). FEMM wrappers
+        (`femm_handler.py`) left out. Found while reading the code, to look at:
+    - [ ] `femm_pyleecan.create_FEMM_boundary_conditions`: `R_id` not set for the yoke side of magnets without symmetry;
+    - [ ] `Convert.select_material_rules` calls `ConvertMC.convert_material_to_other(path_P)`, which takes
+          `(is_stator, name)` (pyleecan -> Motor-CAD);
+    - [ ] `rect_window` (not used): `np.where` with its values swapped; `omp`: the second dictionary given is ignored;
+    - [ ] not implemented (None): `jacobian`, `get_ref_point` of `RefLine3`, `RefQuad4`, `RefQuad9`, `RefTriangle6`.
+  - [ ] `README.md` to update before the release (noted 2026-12-01, with Step 9): maintenance notice, installation
+        (Python 3.11 to 3.14, PySide6, extras; the warning on Python 3.11 and PySide2 is wrong), new documentation in place
+        of the pyleecan.org links, FEMM (5.0, Linux), ruff badge instead of black, migration from v1 (`GUIDE.md`),
+        tutorials, roadmap.
   - [ ] Then Steps 11 (FEMM 5.0), 12 (look-up tables).
 - [ ] **Previous session (agreed 2026-11-30)**, done but `tmp_path` and the decisions:
   - [x] (2026-12-01) Full fast suite on `b50f371dc`: 6474 passed, 16 skipped.

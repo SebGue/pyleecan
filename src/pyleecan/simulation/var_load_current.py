@@ -123,6 +123,11 @@ class VarLoadCurrent(VarLoad):
             A VarLoadCurrent object
         simu : Simulation
             Simulation holding the object
+
+        Returns
+        -------
+        input_list : list
+            List of InputCurrent
         """
 
         # Check that the object has the correct type

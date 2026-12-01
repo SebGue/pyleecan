@@ -55,6 +55,8 @@ FIELDS = (
 
 
 class DMatSetup(Ui_DMatSetup, QDialog):
+    """Dialog to show and edit a material"""
+
     # Signal to DMatLib to update material treeview
     saveNeededChanged = Signal()  # Modified / Saved / Canceled (add/remove *)
     materialToDelete = Signal()  # Material will be deleted in DMatLib
@@ -444,8 +446,6 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         ----------
         self :
             A DMatSetup object
-        is_checked :
-            State of the checkbox
 
         Returns
         -------

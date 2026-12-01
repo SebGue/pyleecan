@@ -270,7 +270,7 @@ class Frame(PyleecanModel):
             Complex value for translation
         is_edge_only: bool
             To plot transparent Patches
-        edgecolor:
+        edgecolor : str, optional
             Color of the edges if is_edge_only=True
         is_show_fig : bool
             To call show at the end of the method

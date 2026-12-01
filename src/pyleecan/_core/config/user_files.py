@@ -36,6 +36,11 @@ def is_library_file(path) -> bool:
     ----------
     path : str
         Path of a file or of a folder
+
+    Returns
+    -------
+    is_library : bool
+        True for a file of the library
     """
     return bool(path) and is_in(path, paths.DATA_DIR)
 

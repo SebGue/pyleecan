@@ -1,3 +1,5 @@
+"""Interpolation of the values along an axis."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -128,6 +130,9 @@ def get_interpolation_step(
         values of the original axis
     new_axis_values: list
         values of the new axis
+    index : int
+        Index of the axis
+
     Returns
     -------
     ndarray of the interpolated field

@@ -950,7 +950,6 @@ class HoleM50(HoleMag):
             Figure containing the schematics
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
-        -------
         lam : LamHole
             Default lamination used for the schematics
         """

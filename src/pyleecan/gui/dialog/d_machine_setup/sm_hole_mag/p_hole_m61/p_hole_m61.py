@@ -31,5 +31,6 @@ class PHoleM61(Ui_PHoleM61, HolePage):
 
     @classmethod
     def needed_fields(cls, obj):
+        """Fields to fill, which can depend on the value of others"""
         unused = ("W1", "W2") if obj.magnet_0 is None else ()  # Size of the magnets
         return tuple(name for name in cls.fields if name not in unused)

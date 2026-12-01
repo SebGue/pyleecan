@@ -181,7 +181,7 @@ class ElementMat(PyleecanModel):
         ----------
         self : ElementMat
              an ElementMat object
-        points : ndarray
+        point : ndarray
             evaluation points
         node_coord : ndarray
             coordinates of the element nodes

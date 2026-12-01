@@ -51,6 +51,14 @@ class WindingUD(Winding):
             Path to the file to load
         lam : Lamination, optional
             Lamination holding the winding
+        ZS_COL : int
+            Index of the column of the slots
+        COIL_COL : int
+            Index of the column of the numbers of turns
+        RAD_COL : int
+            Index of the column of the radial layers
+        TAN_COL : int
+            Index of the column of the tangential layers
         """
 
         # parse file_path

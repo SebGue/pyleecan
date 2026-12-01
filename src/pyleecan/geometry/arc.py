@@ -85,6 +85,8 @@ class Arc(Line):
             max element size parameter
         maxseg_amp : float
             amplifying factor
+        MAXSEG_default : float
+            Number of segments without element size, and maximum value
 
         Returns
         -------
@@ -133,19 +135,21 @@ class Arc(Line):
         ----------
         femm : FEMMHandler
             client to send command to a FEMM instance
-        nodeprop :
+        nodeprop : str, optional
             Nodal property
              (Default value = None)
-        maxseg :
+        maxseg : float, optional
             Meshed with elements that span at most maxsegdeg degrees per element
              (Default value = None)
-        propname :
+        element_size : float, optional
+            Length of the elements on the arc (None: chosen by the mesher)
+        propname : str, optional
             Boundary property ’propname’
              (Default value = None)
-        hide :
+        hide : bool
             0 = not hidden in post-processor, 1 == hidden in post processor
              (Default value = False)
-        group :
+        group : int, optional
             the group the Arc1 object belongs
              (Default value = None)
         is_draw : bool
@@ -225,6 +229,10 @@ class Arc(Line):
         ----------
         self : Arc
             An Arc object
+        Z1 : complex
+            First point of the line
+        Z2 : complex
+            Second point of the line
 
         Returns
         -------
@@ -461,8 +469,8 @@ class Arc(Line):
 
         Parameters
         ----------
-        self : Segment
-            An Segment object
+        self : Arc
+            an Arc object
         Z1 : complex
             First point of the cutting Line
         Z2 : complex
@@ -471,6 +479,8 @@ class Arc(Line):
             True to join the split_list with Segment if there is more that one remaining parts
         prop_dict_join : dict
             Property dict to set on the join line
+        DELTA : float
+            Absolute tolerance on the coordinates [m]
 
         Returns
         -------

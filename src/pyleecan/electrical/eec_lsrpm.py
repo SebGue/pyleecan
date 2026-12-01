@@ -22,8 +22,8 @@ class EEC_LSRPM(EEC):
 
         Parameters
         ----------
-        self : Electrical
-            an Electrical object
+        self : EEC_LSRPM
+            an EEC_LSRPM object
         output : Output
             an Output object
         """
@@ -41,6 +41,10 @@ class EEC_LSRPM(EEC):
             an EEC_LSRPM object
         output : Output
             an Output object
+        Tsta : float, optional
+            Temperature of the stator winding [deg Celsius]
+        Trot : float, optional
+            Temperature of the rotor winding [deg Celsius]
         """
 
         raise NotImplementedError("EEC_LSRPM is not finished (as in v1)")

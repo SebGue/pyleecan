@@ -43,7 +43,7 @@ class ParamExplorer(PyleecanModel):
     """Function to return the reference value (simulation as argument)"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("getter", "setter")
-    """Fields set by a legacy custom setter (_set_<field>)"""
+    """Fields set by a custom setter (_set_<field>)"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

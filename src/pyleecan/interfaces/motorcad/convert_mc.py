@@ -68,6 +68,8 @@ class ConvertMC(Convert):
         ----------
         self : ConvertMC
             A ConvertMC object
+        is_stator : bool
+            True for the stator, False for the rotor
         """
         # selection if conductor is in stator or rotor
         if is_stator:
@@ -316,6 +318,10 @@ class ConvertMC(Convert):
         ----------
         self : ConvertMC
             A ConvertMC object
+        is_stator : bool
+            Not used
+        name : str
+            Not used
         """
 
         return
@@ -363,8 +369,6 @@ class ConvertMC(Convert):
         ----------
         self : ConvertMC
             A ConvertMC object
-        Returns
-        ---------
         """
         # conversion to motor-cad
         pole_type = self.needed_machine().rotor.slot
@@ -400,8 +404,6 @@ class ConvertMC(Convert):
         ----------
         self : ConvertMC
             A ConvertMC object
-        Returns
-        ---------
         """
 
         if isinstance(self.needed_machine().rotor.skew, Skew):
@@ -519,6 +521,8 @@ class ConvertMC(Convert):
         ----------
         self : ConvertMC
             A ConvertMC object
+        is_stator : bool
+            True for the stator, False for the rotor
         """
         if is_stator:
             winding = self.needed_machine().stator.winding
@@ -848,6 +852,8 @@ class ConvertMC(Convert):
         ----------
         self : ConvertMC
             A ConvertMC object
+        path_P : str
+            Path of the material in the machine ("machine.stator.mat_type")
 
         Returns
         ---------
@@ -1039,6 +1045,7 @@ class ConvertMC(Convert):
 
     @staticmethod
     def isfloat(value):
+        """True if the text is a number"""
         try:
             float(value)
             return True
@@ -1047,6 +1054,7 @@ class ConvertMC(Convert):
 
     @staticmethod
     def isint(value):
+        """True if the text is an integer"""
         try:
             int(value)
             return True
@@ -1598,6 +1606,10 @@ class ConvertMC(Convert):
         ----------
         self : ConvertMC
             A ConvertMC object
+        path_P : str
+            Path of the material in the machine ("machine.stator.mat_type")
+        material : str
+            Name of the material in Motor-CAD
         """
 
         # elec
@@ -1794,6 +1806,10 @@ class ConvertMC(Convert):
         ----------
         self : ConvertMC
             A ConvertMC object
+        path_P : str
+            Path of the material in the machine ("machine.stator.mat_type")
+        material : str
+            Name of the material in Motor-CAD
         """
 
         if "MagneturValue" in self.other_dict[f"[{material}]"]:
@@ -3118,8 +3134,6 @@ class ConvertMC(Convert):
         ----------
         self : ConvertMC
             A ConvertMC object
-        is_stator : Bool
-            A booleen to know, position in lamination
         """
 
         self.rules_list.append(
@@ -3180,8 +3194,6 @@ class ConvertMC(Convert):
         ----------
         self : ConvertMC
             A ConvertMC object
-        is_stator : Bool
-            A booleen to know, position in lamination
         """
 
         self.rules_list.append(
@@ -3216,8 +3228,6 @@ class ConvertMC(Convert):
         ----------
         self : ConvertMC
             A ConvertMC object
-        is_stator : Bool
-            A booleen to know, position in lamination
         """
 
         self.rules_list.append(
@@ -3252,8 +3262,6 @@ class ConvertMC(Convert):
         ----------
         self : ConvertMC
             A ConvertMC object
-        is_stator : Bool
-            A booleen to know, position in lamination
         """
         self.rules_list.append(
             RuleSimple(
@@ -3306,8 +3314,6 @@ class ConvertMC(Convert):
         ----------
         self : ConvertMC
             A ConvertMC object
-        is_stator : Bool
-            A booleen to know, position in lamination
         """
 
         self.rules_list.append(
@@ -3367,8 +3373,6 @@ class ConvertMC(Convert):
         ----------
         self : ConvertMC
             A ConvertMC object
-        is_stator : Bool
-            A booleen to know, position in lamination
         """
 
         self.rules_list.append(

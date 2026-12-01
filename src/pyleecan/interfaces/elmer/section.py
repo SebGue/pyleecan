@@ -191,15 +191,19 @@ class Section(Elmer):
 
 
 class File(str):
-    pass
+    """Name of a file or of a procedure, written `File "name"`"""
 
 
 class Variable:
+    """Value depending on a variable, written `Variable name`"""
+
     def __init__(self, name=None, value=None) -> None:
         self.name = name
         self.value = value
 
 
 class MATC:
+    """MATC expression"""
+
     def __init__(self, expr=None) -> None:
         self.expr = expr

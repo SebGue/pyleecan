@@ -1,3 +1,5 @@
+"""Fast Fourier transforms, with their axes."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -23,6 +25,9 @@ def comp_fft_freqs(time: np.ndarray, is_time: bool, is_real):
         Time or space vector
     is_time: bool
         Boolean indicating if we input time or space
+    is_real : bool
+        True if the signal is real (positive frequencies only)
+
     Returns
     -------
     Frequency/wavenumber vector
@@ -54,6 +59,9 @@ def comp_fft_time(freqs: np.ndarray, is_angle: bool, is_real):
         Frequency or wavenumber vector
     is_angle: bool
         Boolean indicating if we output angle or time
+    is_real : bool
+        True if the signal is real (positive frequencies only)
+
     Returns
     -------
     Time/space vector
@@ -191,6 +199,11 @@ def comp_fftn(values: np.ndarray, axes_list, is_real: bool = True):
     ----------
     values: ndarray
         ndarray of the field
+    axes_list : list
+        Axes of the values
+    is_real : bool
+        True if the signal is real (positive frequencies only)
+
     Returns
     -------
     Complex Fourier Transform
@@ -333,6 +346,13 @@ def comp_ifftn(values: np.ndarray, axes_requ_list, is_real: bool = True, axes_li
     ----------
     values: ndarray
         ndarray of the FT
+    axes_requ_list : list
+        Requested axes
+    is_real : bool
+        True if the signal is real (positive frequencies only)
+    axes_list : list
+        Axes of the values
+
     Returns
     -------
     IFT
@@ -554,6 +574,7 @@ def comp_ifftn(values: np.ndarray, axes_requ_list, is_real: bool = True, axes_li
 
 
 def rect_window(f, M, dt):
+    """Spectrum of a rectangular window (1 where the frequency is not null)"""
     W = np.where(
         np.isclose(f, 0),
         (1 - np.exp(-1j * 2 * np.pi * dt * f * (M)))

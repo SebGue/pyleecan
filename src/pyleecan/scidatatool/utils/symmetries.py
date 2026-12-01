@@ -1,3 +1,5 @@
+"""Symmetries of the axes: rebuilding and reduction of the values."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -85,6 +87,7 @@ def rebuild_symmetries_axis(values: np.ndarray, symmetries: dict):
 
 
 def mytile(values, n, axis_index):
+    """Repeat an array n times along an axis"""
     values_shape = values.shape
     reps = np.ones(len(values_shape), dtype=int)
     reps[axis_index] = n

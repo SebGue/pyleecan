@@ -25,6 +25,7 @@ class PCondType12(Ui_PCondType12, CondPage):
     }
 
     def update_page(self):
+        """Show the state of the draft"""
         is_single = self.is_single()
         for name in ("in_Wins_cond", "lf_Wins_cond", "unit_Wins_cond"):
             getattr(self, name).setHidden(is_single)
@@ -32,10 +33,12 @@ class PCondType12(Ui_PCondType12, CondPage):
 
     @classmethod
     def needed_insulation(cls, cond):
+        """Insulation fields to fill (the conductor has no insulation with a single wire)"""
         return ["Wins_wire"] if is_single(cls, cond) else ["Wins_wire", "Wins_cond"]
 
     @classmethod
     def check(cls, lam):
+        """Message of what is wrong in the conductor (None: valid)"""
         error = super().check(lam)
         cond = lam.winding.conductor
         if error is None and cond.Wins_cond is not None and cond.Wins_cond < cond.Wwire:

@@ -86,12 +86,25 @@ class EEC_PMSM(EEC):
 
         Parameters
         ----------
-        Phi_A: Magnetic flux of phase A
-        Phi_B: Magnetic flux of phase B
-        Phi_C: Magnetic flux of phase C
-        delta: Rotor angular position
-        time: time vector
+        Phi_A : ndarray
+            Flux linkage of the phase A [Wb]
+        Phi_B : ndarray
+            Flux linkage of the phase B [Wb]
+        Phi_C : ndarray
+            Flux linkage of the phase C [Wb]
+        delta : ndarray
+            Electrical angle of the rotor [rad]
+        time : ndarray
+            Time vector [s]
+        is_test : bool
+            True to replace the signals by an example, plotted
 
+        Returns
+        -------
+        E_d, E_q, E_h : ndarray
+            Back emf harmonics of the d, q and h axes [V]
+        freqs_d, freqs_q, freqs_h : ndarray
+            Frequencies of these harmonics [Hz]
         """
 
         # Park transformation (keep the amplitude factor=2/3)
@@ -416,10 +429,6 @@ class EEC_PMSM(EEC):
         ----------
         self : EEC_PMSM
             an EEC_PMSM object
-        qs: int
-            Number of stator winding phase
-        p: int
-            Number of pole pairs
 
         machine : Machine
             Machine of the equivalent circuit

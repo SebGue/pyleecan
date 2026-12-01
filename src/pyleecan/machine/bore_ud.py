@@ -59,6 +59,8 @@ class BoreUD(Bore):
         ----------
         self : BoreUD
             A BoreUD object
+        label : str, optional
+            Label to set on the lines
         lam : Lamination
             Lamination holding the bore
 

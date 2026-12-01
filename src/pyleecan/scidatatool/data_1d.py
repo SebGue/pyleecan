@@ -205,6 +205,9 @@ class Data1D(Data):
             return values on a single period
         is_antiperiod: bool
             return values on a semi period (only for antiperiodic signals)
+        is_smallestperiod : bool
+            True to consider only the smallest period (anti-period included)
+
         Returns
         -------
         Length of axis
@@ -286,6 +289,12 @@ class Data1D(Data):
             name of normalization to use
         operation: str
             name of the operation (e.g. "freqs_to_time")
+        is_real : bool
+            True if the signal is real (positive frequencies only)
+        corr_unit : str, optional
+            Unit of the values given to the method, if it is not the one of the object
+        is_full : bool
+            True for a full axis: frequencies and wavenumbers multiplied by the number of periods
 
         Returns
         -------

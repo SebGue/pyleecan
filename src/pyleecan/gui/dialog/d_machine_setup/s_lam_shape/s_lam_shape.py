@@ -64,9 +64,11 @@ class SLamShape(Ui_SLamShape, DraftPage):
 
     @classmethod
     def all_fields(cls):
+        """Fields set by the user"""
         return ("L1", "Kf1")  # Wrvd: with radial ventilations
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         # Material setup
         self.w_mat.setText("Lamination Material")
         self.w_mat.def_mat = "M400-50A"
@@ -121,16 +123,20 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self.w_mat.saveNeeded.connect(self.draft_changed)
 
     def page_needed(self):
+        """Fields to fill, according to the widgets too"""
         needed = self.all_fields()
         return (*needed, "Wrvd") if self.g_radial.isChecked() else needed
 
     def get_out_widget(self):
+        """Widget of the output, below the message"""
         return self.g_radial
 
     def comp_output(self):
+        """Update the output with the computed values"""
         self.update_lenght()
 
     def get_object(self):
+        """Object of the machine"""
         return self.obj
 
     def set_object(self, obj):
@@ -146,6 +152,7 @@ class SLamShape(Ui_SLamShape, DraftPage):
             self.obj.set_Lmag(obj.L1)
 
     def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
         return self.check(self.draft.obj)
 
     def enable_rad_vent(self, is_checked):

@@ -146,6 +146,15 @@ class MagElmer(Magnetics):
             an Output object
         axes_dict: {Data}
             Dict of axes used for magnetic calculation
+        Is_val : ndarray, optional
+            Stator currents (qs, Nt) [A]
+        Ir_val : ndarray, optional
+            Rotor currents (qs, Nt) [A]
+
+        Returns
+        -------
+        out_dict : dict
+            Dict of the magnetic quantities
         """
 
         # Init output dict
@@ -284,8 +293,8 @@ class MagElmer(Magnetics):
 
         Parameters
         ----------
-        self : Magnetic
-            a Magnetic object
+        self : MagElmer
+            a MagElmer object
         output : Output
             an Output object (to update)
 
@@ -563,6 +572,11 @@ class MagElmer(Magnetics):
             Stator current matrix (qs,Nt) [A]
         angle_rotor: ndarray
             Rotor angular position vector (Nt,)
+
+        Returns
+        -------
+        Br, Bt, Bz, Tem, Phi_wind_stator : tuple
+            Flux density components, torque and winding flux (False if Elmer fails)
         """
 
         project_name = self.get_path_save_fea(output)

@@ -113,7 +113,7 @@ class DataND(Data):
     """To indicate if the signal is real (use only positive frequencies)"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("values",)
-    """Fields set by a legacy custom setter (_set_<field>)"""
+    """Fields set by a custom setter (_set_<field>)"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -137,8 +137,8 @@ class DataND(Data):
         """Returns the values of the field transformed or converted
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         values: ndarray
             array of the field
         Returns
@@ -240,8 +240,8 @@ class DataND(Data):
         """Completes the RequestedAxis objects in axes_list.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         axes_list: list
             a list of RequestedAxis objects
         Returns
@@ -318,8 +318,8 @@ class DataND(Data):
         """Returns the values of the field transformed or converted.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         values: ndarray
             array of the field
         unit: str
@@ -403,8 +403,8 @@ class DataND(Data):
         """Returns the values of the field (with symmetries and transformations).
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         values: ndarray
             array of the field
         axes_list: list
@@ -437,8 +437,8 @@ class DataND(Data):
         """Returns the values of the field (with symmetries and transformations).
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         values: ndarray
             array of the field
         axes_list: list
@@ -468,8 +468,8 @@ class DataND(Data):
         """Returns the values of the field (with symmetries and sums).
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         axes_list: list
             a list of RequestedAxis objects
         Returns
@@ -529,8 +529,8 @@ class DataND(Data):
         """Returns the frequency vector or array, if available.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         Returns
         -------
         freqs : frequency vector or array
@@ -586,8 +586,8 @@ class DataND(Data):
         """Returns the values of the field interpolated over the axes values.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         values: ndarray
             array of the field
         axes_list: list
@@ -627,8 +627,8 @@ class DataND(Data):
         """Reconstructs the field of a Data object taking symmetries into account
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         values: ndarray
             ndarray of a field
         axes_list: list
@@ -761,6 +761,8 @@ class DataND(Data):
             Array of component indices in new spectrum
         Irf_un: ndarray
             Array of indices of unique frequency/wavenumber couples
+        sym_t_new : dict
+            Symmetries of the time axis in the new referential
         ta_in: tuple
             Tuple of input time/angle meshgrids
         ta_out: tuple
@@ -981,8 +983,8 @@ class DataND(Data):
         """Returns the ndarrays of both fields interpolated in the same axes, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         data_list: list
@@ -1052,8 +1054,8 @@ class DataND(Data):
         """Returns the ndarrays of both fields interpolated in the same axes, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         data_list: list
@@ -1123,8 +1125,8 @@ class DataND(Data):
         """Returns the ndarrays of both fields interpolated in the same axes, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         data_list: list
@@ -1203,18 +1205,27 @@ class DataND(Data):
         """Exports the sliced or interpolated version of the data, using conversions and symmetries if needed, in a file.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
+        is_2D : bool
+            True to export a 2D table
         unit: str
             Unit requested by the user ("SI" by default)
-        is_norm: bool
-            Boolean indicating if the field must be normalized (False by default)
-        axis_data: dict
-            user-input axis values, by axis name
+        save_path : str, optional
+            Folder of the file
+        file_name : str, optional
+            Name of the file (None: symbol of the field)
         file_format: str
             export format ("csv", ...)
+        is_multiple_files : bool
+            True to write one file for each value of the third axis
+        plot_options : dict
+            Options of plot_2D_Data (the data of the plot are exported)
+        CHAR_LIST : list of str
+            Characters removed from the headers
+
         Returns
         -------
         a DataND object
@@ -1431,6 +1442,7 @@ class DataND(Data):
 
     @staticmethod
     def format_matrix(a, char_list):
+        """Remove characters from the texts of an array"""
         for char in char_list:
             a = np.char.replace(a, char, "")
         return a
@@ -1460,7 +1472,7 @@ class DataND(Data):
             Filtering matrix
         If: ndarray
             Index of FFT harmonics components used to calculate Wmatf
-        is_return_all_args: bool
+        is_return_calc_data: bool
             True to return all data that can be used to speed calculation for further use
 
         Returns
@@ -1633,8 +1645,8 @@ class DataND(Data):
         """Returns the ndarray of the field, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1643,6 +1655,13 @@ class DataND(Data):
             Boolean indicating if the field must be normalized (False by default)
         axis_data: dict
             user-input axis values, by axis name
+        is_squeeze : bool
+            True to remove the dimensions of length 1 of the values
+        is_magnitude : bool
+            True to compute the magnitude
+        corr_unit : str, optional
+            Unit of the values given to the method, if it is not the one of the object
+
         Returns
         -------
         list of 1Darray of axes values, ndarray of field values
@@ -1727,8 +1746,8 @@ class DataND(Data):
         """Returns the list of axes.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         args : list
             list of axes names
         Returns
@@ -1759,8 +1778,8 @@ class DataND(Data):
         """Returns the sliced or interpolated version of the data, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1883,8 +1902,8 @@ class DataND(Data):
         """Returns the complex Fourier Transform of the field, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         N_harm: int
             Number of largest harmonics to be extracted
         args: list
@@ -1893,6 +1912,8 @@ class DataND(Data):
             Unit demanded by the user ("SI" by default)
         is_norm: bool
             Boolean indicating if the field must be normalized (False by default)
+        axis_data : dict, optional
+            Values of the axes given by the user, by axis name
         is_flat: bool
             Boolean if the output data remains flattened (for 2D cases)
         Returns
@@ -1962,8 +1983,8 @@ class DataND(Data):
         """Returns the ndarray of the magnitude of the FT, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -1972,6 +1993,13 @@ class DataND(Data):
             Boolean indicating if the field must be normalized (False by default)
         axis_data: dict
             user-input axis values, by axis name
+        is_squeeze : bool
+            True to remove the dimensions of length 1 of the values
+        is_sum : bool
+            True to convert to dB after the sum of the axes
+        corr_unit : str, optional
+            Unit of the values given to the method, if it is not the one of the object
+
         Returns
         -------
         list of 1Darray of axes values, ndarray of magnitude values
@@ -2239,8 +2267,8 @@ class DataND(Data):
         """Returns the ndarray of the magnitude of the FT, using conversions and symmetries if needed.
         Parameters
         ----------
-        self: Data
-            a Data object
+        self: DataND
+            a DataND object
         *args: list of strings
             List of axes requested by the user, their units and values (optional)
         unit: str
@@ -2306,14 +2334,21 @@ class DataND(Data):
 
         Parameters
         ----------
-        Time: The time axe on which the signals are recovered
-        M: The undersampling indices, Time.values[M] is the time axe of self
-        n_coefs: The number of atoms of the dictionary used to recover the signal,
-        if None set to 10 % of len(M)
-        dictionary: A special dictionary which is pass to the backend
+        self : DataND
+            Undersampled field
+        Time : Data1D
+            Time axis on which the signals are recovered
+        n_coefs : int, optional
+            Number of atoms of the dictionary used to recover the signal (None: 10 % of the samples)
+        precompute : bool
+            True to compute the Gram matrix before (faster for large fields)
+        dictionary : tuple of ndarray, optional
+            Dictionary of the samples and dictionary of the signal (None: cosines and sines)
 
         Returns
-        recovered_dataND: A new dataND object composed of the recovered components
+        -------
+        recovered_dataND : DataND
+            Field with the recovered components
         """
 
         # This method should only be used for 1D or 2D field, where the
@@ -2416,20 +2451,28 @@ class DataND(Data):
 
         Parameters
         ----------
-        data : Data
-            a Data object
         *arg_list : list of str
             arguments to specify which axes to plot
+        axis_data : dict, optional
+            Values of the axes given by the user, by axis name
         is_norm : bool
             boolean indicating if the field must be normalized
         unit : str
             unit in which to plot the field
+        overall_axes : list of str
+            Axes on which to add the overall value (sum)
+        contribution_axis : str, optional
+            Axis whose contributions are stacked, with the indices of its values ("axis[0,1]")
         data_list : list
             list of Data objects to compare
         legend_list : list
             list of legends to use for each Data object (including reference one) instead of data.name
         color_list : list
             list of colors to use for each Data object
+        linestyles : list of str, optional
+            Styles of the lines
+        linewidth_list : list of float
+            Widths of the lines
         save_path : str
             full path including folder, name and extension of the file to save if save_path is not None
         x_min : float
@@ -2452,6 +2495,12 @@ class DataND(Data):
             in fft, adjust ticks to freqs (deactivate if too close)
         is_auto_range : bool
             in fft, display up to 1% of max
+        xlabel : str, optional
+            Label of the x axis (None: from the axes)
+        ylabel : str, optional
+            Label of the y axis (None: from the axes)
+        title : str, optional
+            Title of the plot
         fig : Matplotlib.figure.Figure
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
@@ -2468,10 +2517,31 @@ class DataND(Data):
             Title of the plot window
         thresh : float
             threshold for automatic fft ticks
+        font_name : str
+            Name of the font
+        font_size_title : int
+            Size of the font of the title
+        font_size_label : int
+            Size of the font of the labels
+        font_size_legend : int
+            Size of the font of the legend
+        is_show_legend : bool
+            True to show the legend
         is_outside_legend : bool
             True to display legend outside the graph
         is_frame_legend : bool
             True to display legend in a frame
+        is_indlabels : bool
+            True to write the index of each label instead of the label
+        annotations : list of str, optional
+            Texts of the points (hidden, shown by the interactive plots)
+        is_export : bool
+            True to return the data of the plot instead of showing it
+
+        Returns
+        -------
+        data : tuple
+            Values, title, labels and legends of the plot (is_export only)
         """
 
         # Local import: avoids circular imports
@@ -3228,10 +3298,16 @@ class DataND(Data):
         ----------
         animated_axis : str
             The field will be animated along this axis
+        suptitle_ref : str
+            Title of the figure (empty: none)
+        *param_list : list
+            Arguments of the plot (axes)
         nb_frames : int
             number of frames used to build the gif
         fps: int
             frames displayed per second
+        **param_dict : dict
+            Keyword arguments of the plot
         """
         # Local import: avoids circular imports
         from pyleecan.scidatatool.data_pattern import DataPattern
@@ -3372,10 +3448,10 @@ class DataND(Data):
 
         Parameters
         ----------
-        data : Data
-            a Data object
         *arg_list : list of str
             arguments to specify which axes to plot
+        axis_data : dict, optional
+            Values of the axes given by the user, by axis name
         is_norm : bool
             boolean indicating if the field must be normalized
         unit : str
@@ -3424,8 +3500,42 @@ class DataND(Data):
             threshold for automatic fft ticks
         is_switch_axes : bool
             to switch x and y axes
+        colormap : str
+            Name of the colormap
+        win_title : str, optional
+            Title of the window
+        font_name : str
+            Name of the font
+        font_size_title : int
+            Size of the font of the title
+        font_size_label : int
+            Size of the font of the labels
+        font_size_legend : int
+            Size of the font of the legend
+        xlabel : str, optional
+            Label of the x axis (None: from the axes)
+        ylabel : str, optional
+            Label of the y axis (None: from the axes)
+        zlabel : str, optional
+            Label of the z axis (None: from the field)
+        title : str, optional
+            Title of the plot
+        is_disp_title : bool
+            True to show the title
+        type_plot : str, optional
+            Type of plot: "stem", "surf", "pcolor", "pcolormesh" or "scatter"
+        annotation_delim : str, optional
+            Delimiter of the part of the labels put in the annotations
+        marker_color : str
+            Color of the markers of a scatter plot
         is_shading_flat : bool
             True to use flat shading instead of Gouraud for pcolormesh or bilinear for pcolor
+        is_hide_annotation : bool
+            True to hide the annotations of a scatter plot
+        is_filter_x : bool
+            True to keep the ticks of the main harmonics on the x axis
+        is_filter_y : bool
+            True to keep the ticks of the main harmonics on the y axis
         """
 
         # Local import: avoids circular imports
@@ -4069,10 +4179,16 @@ class DataND(Data):
         ----------
         animated_axis : str
             The field will be animated along this axis
+        suptitle_ref : str
+            Title of the figure (empty: none)
+        *param_list : list
+            Arguments of the plot (axes)
         nb_frames : int
             number of frames used to build the gif
         fps: int
             frames displayed per second
+        **param_dict : dict
+            Keyword arguments of the plot
         """
 
         # Local import: avoids circular imports

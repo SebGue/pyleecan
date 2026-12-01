@@ -106,8 +106,16 @@ class StructElmer(Structural):
 
         Parameters
         ----------
+        output : Output
+            Output of the simulation
+        mesh_names : dict
+            Names of the groups of the meshes
         simu : Simulation
             Simulation holding the model
+        ID_LAM : int
+            Identifier of the material of the lamination
+        ID_MAG : int
+            Identifier of the material of the magnets
         """
 
         # get the save path
@@ -471,10 +479,10 @@ class StructElmer(Structural):
         output : Output
             Output object that contains the StructElmer simulation
 
-        Return
-        ------
-
-
+        Returns
+        -------
+        names : dict
+            Names of the groups of the meshes (lamination, magnets)
         """
         # readability
         # Local import: circular import with the class module
@@ -573,8 +581,8 @@ class StructElmer(Structural):
         ----------
         self : StructElmer
             a StructElmer object
-        save_path: str
-            Full path to folder in which the results are saved
+        output : Output
+            Output of the simulation
 
         Returns
         -------
@@ -623,8 +631,8 @@ class StructElmer(Structural):
 
         Parameters
         ----------
-        self : MagFEMM
-            a MagFEMM object
+        self : StructElmer
+            a StructElmer object
         output : Output
             an Output object
 
@@ -916,6 +924,7 @@ class StructElmer(Structural):
 
     @staticmethod
     def _get_names_physical(gmsh, dimtag):
+        """Names of the physical groups of an entity"""
         grp_tags = gmsh.model.getPhysicalGroupsForEntity(*dimtag)
         names = [gmsh.model.getPhysicalName(1, tag) for tag in grp_tags]
 
@@ -1019,12 +1028,8 @@ class StructElmer(Structural):
 
         Parameters
         ----------
-
-
-        Return
-        ------
-
-
+        output : Output
+            Output of the simulation
         """
         cwd = self.get_path_save_fea(output)  # current working dir
 

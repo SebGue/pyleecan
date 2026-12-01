@@ -58,6 +58,7 @@ class WWSlotMag(QGroupBox):
         )
 
     def update_widget(self, lamination, material_dict, machine=None):
+        """Show the magnet of a lamination"""
         self.lamination = lamination
         self.material_dict = material_dict
         self.machine = machine
@@ -74,6 +75,7 @@ class WWSlotMag(QGroupBox):
         self.saveNeeded.emit()
 
     def set_type_magnetization(self, index):
+        """Signal to update the type of magnetization"""
         self.lamination.magnet.type_magnetization = index
 
         # Notify the machine GUI that the machine has changed

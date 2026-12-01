@@ -672,6 +672,16 @@ class Winding(PyleecanModel):
             True to remove the lines with Ntcoil=0
         lam : Lamination, optional
             Lamination holding the winding
+        ZS_NAME : str
+            Header of the column of the slots
+        COIL_NAME : str
+            Header of the column of the numbers of turns
+        RAD_NAME : str
+            Header of the column of the radial layers
+        TAN_NAME : str
+            Header of the column of the tangential layers
+        SEP : str
+            Separator of the columns
         """
 
         # parse file_path
@@ -840,8 +850,6 @@ class Winding(PyleecanModel):
             existing figure to use if None create a new one
         ax : Matplotlib.axes.Axes object
             Axis on which to plot the data
-        sym : int
-            Symmetry factor (1= full machine, 2= half of the machine...)
         is_max_sym : bool
             To only plot the linear pattern on the maximum symetry of the machine
         is_show_fig : bool
@@ -856,6 +864,13 @@ class Winding(PyleecanModel):
             Lamination holding the winding
         machine : Machine, optional
             Machine of the lamination, for the window title
+
+        Returns
+        -------
+        fig : Figure
+            Figure of the plot
+        ax : Axes
+            Axes of the plot
         """
         # Local import: heavy (openpyxl), for this method only
         from pyleecan._vendor.swat_em import datamodel

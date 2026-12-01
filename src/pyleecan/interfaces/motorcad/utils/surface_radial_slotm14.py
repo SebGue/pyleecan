@@ -1,3 +1,5 @@
+"""Motor-CAD conversion rule: SlotM14 (surface radial)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

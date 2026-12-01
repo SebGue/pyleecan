@@ -144,10 +144,6 @@ class SlotM19(Slot):
             A SlotM19 object
         lam : Lamination, optional
             Lamination holding the slot
-
-        Returns
-        -------
-
         """
         pass
 
@@ -400,7 +396,6 @@ class SlotM19(Slot):
             Figure containing the schematics
         ax : Matplotlib.axes.Axes object
             Axis containing the schematics
-        -------
         lam : LamSlot
             Default lamination used for the schematics
         """

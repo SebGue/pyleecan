@@ -157,8 +157,6 @@ class SMachineType(Ui_SMachineType, QWidget):
         ----------
         self : SMachineType
             A SMachineType object
-        is_checked : bool
-            State of is_internal
         """
         self.machine.stator.is_internal = (
             not self.c_topology.currentText() == "Internal Rotor"

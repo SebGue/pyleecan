@@ -59,6 +59,7 @@ class SlotPage(DraftPage):
         self.start(self.edited_lamination.slot)
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         if self.wedge_image is not None:
             self.init_wedge()
 
@@ -91,6 +92,7 @@ class SlotPage(DraftPage):
         self.draft_changed()
 
     def get_image(self):
+        """Name of the schematics to show"""
         if self.wedge_image is not None and self.g_wedge.isChecked():
             return self.wedge_image
         return self.image
@@ -111,18 +113,23 @@ class SlotPage(DraftPage):
         return self.edited_lamination.model_copy(update={"slot": self.draft.obj})
 
     def get_out_widget(self):
+        """Widget of the output, below the message"""
         return self.w_out
 
     def comp_output(self):
+        """Update the output with the computed values"""
         self.w_out.comp_output()
 
     def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
         return self.check(self.lamination)
 
     def get_object(self):
+        """Object of the machine"""
         return self.edited_lamination.slot
 
     def set_object(self, obj):
+        """Put the object in the machine"""
         self.edited_lamination.slot = obj
 
     @classmethod
@@ -201,6 +208,7 @@ class ToothPage(SlotPage):
     cst_tooth_wedge_image = None
 
     def init_draft(self):
+        """Values of the draft to set before the page shows them"""
         slot = self.slot
         # Mode of the fields set (they can disagree in a file)
         if slot.W3 is not None and slot.W1 is None and slot.W2 is None:
@@ -210,6 +218,7 @@ class ToothPage(SlotPage):
         self.clear_widths()
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         super().init_page()
         self.is_cst_tooth.setChecked(self.slot.is_cstt_tooth)
         self.enable_widths()
@@ -222,6 +231,7 @@ class ToothPage(SlotPage):
             self.slot.W2 = None
 
     def enable_widths(self):
+        """Enable the widths which are not computed (constant tooth or slot)"""
         is_cst_tooth = self.slot.is_cstt_tooth
         self.lf_W1.setEnabled(not is_cst_tooth)
         self.lf_W2.setEnabled(not is_cst_tooth)
@@ -252,10 +262,12 @@ class ToothPage(SlotPage):
         self.draft_changed()
 
     def draft_changed(self):
+        """Update the page and the machine after an edit, the computed widths emptied"""
         self.clear_widths()
         super().draft_changed()
 
     def get_image(self):
+        """Name of the schematics to show"""
         if not self.is_cst_tooth.isChecked():
             return super().get_image()
         if self.g_wedge.isChecked():
@@ -264,11 +276,13 @@ class ToothPage(SlotPage):
 
     @classmethod
     def needed_fields(cls, obj):
+        """Fields to fill, which can depend on the value of others"""
         unused = ("W1", "W2") if obj.is_cstt_tooth else ("W3",)
         return tuple(name for name in cls.all_fields() if name not in unused)
 
     @classmethod
     def check_design(cls, lam):
+        """Check of the object of the page, raises its errors"""
         if lam.slot.is_cstt_tooth:
             lam.slot._comp_W(lam=lam)
         super().check_design(lam)
@@ -285,6 +299,7 @@ class WedgeTypePage(SlotPage):
     """Schematics with the wedge of type 1"""
 
     def init_page(self):
+        """Setup of the other widgets of the page"""
         super().init_page()
         self.c_wedge_type.clear()
         self.c_wedge_type.addItems(["Full opening", "Standard"])
@@ -292,6 +307,7 @@ class WedgeTypePage(SlotPage):
         self.c_wedge_type.currentIndexChanged.connect(self.set_type_wedge)
 
     def set_wedge(self):
+        """Signal to add or remove the wedge"""
         if not self.g_wedge.isChecked():
             self.c_wedge_type.setCurrentIndex(0)
         super().set_wedge()
@@ -310,6 +326,7 @@ class WedgeTypePage(SlotPage):
         self.draft_changed()
 
     def get_image(self):
+        """Name of the schematics to show"""
         if self.g_wedge.isChecked() and self.slot.wedge_type == 1:
             return self.wedge_type_image
         return super().get_image()

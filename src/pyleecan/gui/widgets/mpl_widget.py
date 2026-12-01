@@ -14,11 +14,14 @@ class NavigationToolbar(NavigationToolbar2QT):
 
 
 class MPLWidget(QWidget):
+    """Matplotlib figure with its toolbar"""
+
     def __init__(self, *args, is_toolbar=True, is_horizontal=True, **kwargs):
         QWidget.__init__(self, *args, **kwargs)
         self.setupUi(is_toolbar=is_toolbar, is_horizontal=is_horizontal)
 
     def setupUi(self, is_toolbar=True, is_horizontal=False):
+        """Setup of the canvas and of its toolbar"""
         # toolbar; only use 'vertical' with coordinates 'False' due to size issue
         coords = False
         orient = Qt.Orientation.Vertical
@@ -45,8 +48,10 @@ class MPLWidget(QWidget):
         self.setLayout(self.mainLayout)
 
     def get_figure(self):
+        """Figure of the canvas"""
         fig = self.canvas.fig
         return fig
 
     def draw(self):
+        """Draw the canvas"""
         self.canvas.draw()

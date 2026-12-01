@@ -431,6 +431,7 @@ class SSkew(Ui_SSkew, QWidget):
         self.w_viewer.draw()
 
     def emit_save(self):
+        """Notify that the machine has changed"""
         self.saveNeeded.emit()
 
     @staticmethod

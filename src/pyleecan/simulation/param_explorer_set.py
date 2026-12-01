@@ -25,8 +25,8 @@ class ParamExplorerSet(ParamExplorer):
 
         Parameters
         ----------
-        self : ParamExplorerInterval
-            A ParamExplorerInterval object
+        self : ParamExplorerSet
+            a ParamExplorerSet object
 
         Returns
         -------
@@ -44,8 +44,8 @@ class ParamExplorerSet(ParamExplorer):
 
         Parameters
         ----------
-        self : ParamExplorerInterval
-            A ParamExplorerInterval object
+        self : ParamExplorerSet
+            a ParamExplorerSet object
 
         Returns
         -------
@@ -63,8 +63,8 @@ class ParamExplorerSet(ParamExplorer):
 
         Parameters
         ----------
-        self : ParamExplorerInterval
-            A ParamExplorerInterval object
+        self : ParamExplorerSet
+            a ParamExplorerSet object
 
         Returns
         -------

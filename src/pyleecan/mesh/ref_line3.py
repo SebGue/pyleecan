@@ -22,8 +22,8 @@ class RefLine3(RefElement):
 
         Parameters
         ----------
-        self : RefTriangle3
-             an RefElement object
+        self : RefLine3
+             a RefLine3 object
         element_coordinate : ndarray
             coordinates of the element
         ref_pt : ndarray
@@ -45,9 +45,9 @@ class RefLine3(RefElement):
 
         Parameters
         ----------
-        self : RefTriangle3
-            a RefTriangle3 object
-        element_coordinatee : ndarray
+        self : RefLine3
+            a RefLine3 object
+        element_coordinate : ndarray
             coordinates of the element
         point : ndarray
             coordinates of a point
@@ -75,8 +75,8 @@ class RefLine3(RefElement):
 
         Parameters
         ----------
-        self : RefTriangle3
-            an RefTriangle3 object
+        self : RefLine3
+            a RefLine3 object
         element_coordinate : ndarray
             coordinates of the element
         point : ndarray
@@ -98,11 +98,15 @@ class RefLine3(RefElement):
 
         Parameters
         ----------
-        :param self : a RefElement object
+        point : ndarray
+            Coordinates of the point in the reference element
+        nodes : ndarray
+            Coordinates of the nodes of the element
 
         Returns
         -------
-
+        jacob, det_jacob : None, None
+            Not implemented
         """
         # TODO
         return None, None

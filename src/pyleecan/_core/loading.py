@@ -30,6 +30,7 @@ def loading(folder=None):
 
 
 def is_loading():
+    """True while an object is loaded"""
     return _FOLDER.get() is not None
 
 

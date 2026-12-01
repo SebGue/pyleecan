@@ -23,6 +23,7 @@ class PolePage(SlotPage):
         out_yoke_height: Any
 
     def get_out_widget(self):
+        """Widget of the output, below the message"""
         return self.g_output
 
     def comp_output(self):

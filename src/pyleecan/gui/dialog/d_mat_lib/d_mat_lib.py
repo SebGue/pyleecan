@@ -179,6 +179,11 @@ class DMatLib(Ui_DMatLib, QDialog):
             A DMatLib object
         is_reference : bool
             False (default): return from edited matlib else from reference
+
+        Returns
+        -------
+        mat, key, index : Material, str, int
+            Material, key of its list and index in it (None without selection)
         """
         if is_reference:
             mat_dict = self.material_dict_ref
@@ -206,7 +211,7 @@ class DMatLib(Ui_DMatLib, QDialog):
     def select_current_material(self, index=None, is_lib_mat=True):
         """Change the current selected material
 
-        Paramaters
+        Parameters
         ----------
         self : DMatLib
             A DMatLib object
@@ -587,18 +592,14 @@ def update_text(label, name, value, unit):
 
     Parameters
     ----------
-    label :
+    label : QLabel
         Qlabel to update
-    name :
+    name : str, optional
         Name of the variable
-    value :
+    value : float, optional
         Current value of the variable (can be None)
-    unit :
+    unit : str, optional
         Variable unit (can be None)
-
-    Returns
-    -------
-
     """
     if value is None:
         val = "?"

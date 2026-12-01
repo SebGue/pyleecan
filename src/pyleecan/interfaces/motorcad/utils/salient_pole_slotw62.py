@@ -1,3 +1,5 @@
+"""Motor-CAD conversion rule: SlotW62 (salient pole)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

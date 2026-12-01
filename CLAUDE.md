@@ -78,6 +78,8 @@ the v1 imports, `_core/v1_imports.py`; `tests/repository/test_v1_imports.py`).
 - Absolute imports (`ruff` TID252, `tests/repository/test_absolute_imports.py`),
   relative ones only in `_vendor`.
 - Packages and modules in lowercase snake_case, without `_` before a number.
+- Docstrings (numpy style): one line is enough; a section, if any, is complete and matches the signature
+  (`tests/repository/test_docstrings.py`).
 - A test for each fix or feature; CHANGELOG and `docs/v2` up to date.
 - White space or renames of whole files: commit apart, listed in
   `.git-blame-ignore-revs` (`git config blame.ignoreRevsFile .git-blame-ignore-revs`).
