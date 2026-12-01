@@ -1,7 +1,7 @@
 import pytest
 
 from numpy import pi
-from numpy.testing import assert_almost_equal
+from numpy.testing import assert_allclose, assert_almost_equal
 
 
 from multiprocessing import cpu_count
@@ -120,7 +120,8 @@ def test_mmf_dir(param_dict, nb_worker=int(cpu_count() / 2)):
         out = simu.run()
 
         # Check torque value
-        assert_almost_equal(out.mag.Tem_av, param_dict["Tem_av"], decimal=2)
+        # 1 %: the meshes of FEMM 4.2 and 5.0 differ
+        assert_allclose(out.mag.Tem_av, param_dict["Tem_av"], rtol=0.01)
 
         if is_show_fig:
             out.mag.Tem.plot_2D_Data("time")

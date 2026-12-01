@@ -147,7 +147,8 @@ v2 is faster.
 - Imports: the libraries (`matplotlib`, `scipy`, `vtk`, `pandas`...) are loaded when they are used.
 - FEMM: the air gap flux density is read by one call for each time step (simulation with losses: 31 s -> 21 s).
 - Memory of a simulation: 451 MB (1045 MB in v1).
-- FEMM 5.0: Step 11 of [phase2_release.md](docs/v2/phase2_release.md).
+- FEMM 5.0 (Windows, without window): 3 to 4.6 times faster than FEMM 4.2, which still works. Version: environment
+  variable `PYLEECAN_FEMM` or `config_dict["MAIN"]["FEMM_VERSION"]` (`"4.2"`, `"5.0"`), else the installed one (4.2 when both are).
 
 ### Robustness
 
@@ -260,6 +261,8 @@ Machine, slots and windings:
 - `MeshSolution.replace_solution`: infinite recursion; `MeshVTK.convert` to `MeshVTK`;
   `SliceModel.plot`.
 - FEMM handler: `callfemm_noeval` (`TypeError`).
+- `MagFEMM` with several workers: air gap field shifted several times (`angle_stator_shift`), wrong files without sliding
+  band, FEMM left open after an error. Without sliding band, the file of `import_file` is not replaced.
 - Elmer `Section`: value with a comment; `make_ndarray_equal`.
 - `LamH.set_Lmag`: hole with a missing magnet; `CondType12` without insulation thickness.
 - `SlotW11.check`, `SlotW11_2.check`: a missing dimension was returned as a text, not read by the

@@ -3031,6 +3031,9 @@ do not block the other Phase 2 increments.
         (Python 3.11 to 3.14, PySide6, extras; the warning on Python 3.11 and PySide2 is wrong), new documentation in place
         of the pyleecan.org links, FEMM (5.0, Linux), ruff badge instead of black, migration from v1 (`GUIDE.md`),
         tutorials, roadmap.
+  - [ ] `slow` optimization tests which fail (found 2026-12-01, without FEMM): `test_binh_and_korn`, `test_zdt3`
+        (`plot_pareto`: "You must set solver"), `test_binh_and_korn_bayes`, `test_zdt3_bayes` (vendored smoot: option
+        `random_state` not declared).
   - [ ] Then Steps 11 (FEMM 5.0), 12 (look-up tables).
 - [ ] **Previous session (agreed 2026-11-30)**, done but `tmp_path` and the decisions:
   - [x] (2026-12-01) Full fast suite on `b50f371dc`: 6474 passed, 16 skipped.

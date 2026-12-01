@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import os
+from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import cpu_count
-from multiprocessing.dummy import Pool
 from shutil import copyfile
 from typing import TYPE_CHECKING, Any
 
@@ -702,6 +702,12 @@ class MagFEMM(Magnetics):
                 filename=self.import_file,
             )
 
+        # Shift to take into account stator position
+        if self.angle_stator_shift != 0:
+            roll_id = int(self.angle_stator_shift * Na / (2 * np.pi))
+            for name in ("B_{rad}", "B_{circ}"):
+                out_dict[name] = np.roll(out_dict[name], roll_id, axis=1)
+
         # Store FEMM_dict in to avoid drawing the machine several times
         output.mag.internal.FEMM_dict = FEMM_dict
 
@@ -1050,9 +1056,6 @@ class MagFEMM(Magnetics):
 
         """
 
-        # Local import: circular import with the class module
-        from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
-
         logger = get_logger(self)
         is_sliding_band = self.is_sliding_band
         if output.mag.internal is None:
@@ -1061,16 +1064,8 @@ class MagFEMM(Magnetics):
             )
 
         if filename is not None:
-            # Open FEMM instance if filename is not None (parallel case)
-            try:
-                # Try to open FEMM instance if handler already exists (first parallelized handler)
-                femm.handler.openfemm(1)
-            except Exception:
-                # Create a new FEMM handler in case of parallelization on another FEMM instance
-                femm = femm_pyleecan()
-                output.mag.internal.handler_list.append(femm)
-                # Open a new FEMM instance associated to new handler
-                femm.handler.openfemm(1)
+            # Parallel run, or file given by the user
+            femm.handler.openfemm(1)
             # Open FEMM file
             femm.handler.opendocument(filename)
         else:
@@ -1089,10 +1084,11 @@ class MagFEMM(Magnetics):
                 os.remove(ans_file)
 
         if not is_sliding_band:
-            fileinit_fem = self.get_path_save_fem(output)
-            fileinit_ans = fileinit_fem[:-4] + ".ans"
-            filetemp_fem = fileinit_fem[:-4] + "_temp.fem"
-            filetemp_ans = fileinit_fem[:-4] + "_temp.ans"
+            fileinit_fem = filename
+            # The file given by the user is not changed
+            is_import = filename == self.import_file
+            file_fem = self.get_path_save_fem(output) if is_import else filename
+            filetemp_fem = file_fem[:-4] + "_temp.fem"
 
         # Take last time step at Nt by default
         if end_t is None:
@@ -1262,28 +1258,16 @@ class MagFEMM(Magnetics):
                 needed(A_elem, "A_elem")[ii0, :] = Aei
 
             if not is_sliding_band:
+                femm.handler.mo_close()
                 femm.handler.mi_close()
-                femm.handler.mo_close
 
         if Nloop > Nmess and Nt > 1 and k2 <= Nmess:
             logger.info("Solving time step: 100%")
 
-        # Shift to take into account stator position
-        if self.angle_stator_shift != 0:
-            roll_id = int(self.angle_stator_shift * Na / (2 * np.pi))
-            out_dict["B_{rad}"] = np.roll(out_dict["B_{rad}"], roll_id, axis=1)
-            out_dict["B_{circ}"] = np.roll(out_dict["B_{circ}"], roll_id, axis=1)
-
         if not is_sliding_band:
-            # Remove initial .fem
-            if os.path.isfile(fileinit_fem):
-                os.remove(fileinit_fem)
-            # Remove initial .fem
-            if os.path.isfile(fileinit_ans):
-                os.remove(fileinit_ans)
-            # Rename .fem and .ans files to initial names
-            os.rename(filetemp_fem, fileinit_fem)
-            os.rename(filetemp_ans, fileinit_ans)
+            # The last step replaces the initial files
+            for extension in (".fem", ".ans"):
+                os.replace(filetemp_fem[:-4] + extension, file_fem[:-4] + extension)
 
         # Close FEMM handler
         if is_close_femm:
@@ -1360,160 +1344,75 @@ class MagFEMM(Magnetics):
             Dict whose values are group label and values are array of indices of related elements
         """
 
-        # The following function must be in solve_FEMM_parallel to access
-        # to its variable without passing them in arguments
         # Local import: circular import with the class module
         from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
 
-        def solve_FEMM_single(femm_handler, filename, start_t, end_t):
-            """
-            Call FEMM to compute airgap flux density from start_t to end_t timesteps
-
-            This function is called in threads, the shared memory enable to modify global variable
-            defined in solve_FEMM_parallel such as Br and Bt
-
-            Parameters
-            ----------
-
-            femm_handler : _FEMMHandler
-                FEMM handler
-            filename : str
-                .fem file path
-            start_t : int
-                first timestep to compute
-            end_t: int
-                last timestep to compute
-
-            Returns
-            -------
-            B: ndarray
-                3D Magnetic flux density for time steps of the current FEMM instance and each element (Nt0, Nelem, 3) [T]
-            H : ndarray
-                3D Magnetic field for time steps of the current FEMM instance and each element (Nt0, Nelem, 3) [A/m]
-            mu : ndarray
-                Magnetic relative permeability for time steps of the current FEMM instance and each element (Nt0, Nelem) []
-            mesh: MeshMat
-                Object containing magnetic mesh at first time step of the current FEMM instance
-            groups: dict
-                Dict whose values are group label and values are array of indices of related elements
-
-            """
-
-            B_elem, H_elem, mu_elem, A_node, meshFEMM, groups, A_elem = self.solve_FEMM(
-                femm_handler,
-                output,
-                out_dict,
-                FEMM_dict,
-                sym=sym,
-                Nt=Nt,
-                angle=angle,
-                Is=Is,
-                Ir=Ir,
-                angle_rotor=angle_rotor,
-                is_close_femm=True,
-                filename=filename,
-                start_t=start_t,
-                end_t=end_t,
-            )
-
-            return B_elem, H_elem, mu_elem, A_node, meshFEMM, groups, A_elem
-
-        # Init mesh solution as None since array allocation can only be done once
-        # number of elements is known, i.e. after first time step resolution
-        B_elem, H_elem, mu_elem, meshFEMM, groups, A_node, A_elem = (
-            None,
-            None,
-            None,
-            None,
-            None,
-            None,
-            None,
-        )
-
-        # Loading parameters for readibility
-        if filename is not None:
-            fem_file = filename
-        else:
-            fem_file = self.get_path_save_fem(output)
-        nb_worker = self.nb_worker
         logger = get_logger(self)
-
-        # Check method parameters
+        nb_worker = self.nb_worker
         if nb_worker > cpu_count():
             logger.warning(
                 f"Parallelization is set on {nb_worker} threads while "
-                + f"your computer only has {cpu_count()}."
+                f"your computer only has {cpu_count()}."
             )
         if nb_worker > Nt:
             logger.debug(
                 f"{nb_worker} workers requested for {Nt} time steps. "
-                + f"Using {Nt} workers instead"
+                f"Using {Nt} workers instead"
             )
             nb_worker = Nt
 
-        # Copy femm file and create lists to split the tasks
-        nb_task_worker = []  # nb of task for each worker
-        nb_task_to_split = Nt  # number of task remaining to split
-        for w in range(nb_worker, 0, -1):
-            # Copy the file
-            copyfile(fem_file, fem_file[:-4] + "_" + str(w) + ".fem")
-            # Compute the number of task for this worker
-            nb_task_worker.append(nb_task_to_split // w + ((nb_task_to_split % w) > 0))
-            # Remove the number of task of this worker from the number of remaining tasks
-            nb_task_to_split -= nb_task_worker[-1]
+        # One file for each worker, in the folder of the results
+        path_fem = self.get_path_save_fem(output)
+        fem_file = path_fem if filename is None else filename
+        files = [f"{path_fem[:-4]}_{ii + 1}.fem" for ii in range(nb_worker)]
 
-        # Define the argument lists:
-        #   - femm_handler
-        #   - femm_file
-        #   - start_time : index of the first time step to compute
-        #   - end_time : index of the last time step to compute
-        femm_handler = [femm_pyleecan() for i in range(nb_worker)]
-        femm_files = [
-            fem_file[:-4] + "_" + str(i) + ".fem" for i in range(1, nb_worker + 1)
-        ]
-        start_time_list = [sum(nb_task_worker[:i]) for i in range(nb_worker)]
-        end_time_list = [sum(nb_task_worker[: i + 1]) for i in range(nb_worker)]
-
-        # Gathering the different arguments for each instance
-        args = [
-            [i, j, k, l]
-            for i, j, k, l in zip(
-                femm_handler, femm_files, start_time_list, end_time_list
-            )
-        ]
-
-        # append femm_handler to handler_list
-        if output.mag.internal is None:
-            raise FieldMissingError(
-                "OutMag.internal is None: the FEMM handlers are stored in OutMagFEMM"
-            )
-        output.mag.internal.handler_list.extend(femm_handler)
-        # Creating threads pool
-        with Pool(nb_worker) as p:
-            results = p.starmap(solve_FEMM_single, args)
-
-        # Building mesh solution
-        if self.is_get_meshsolution:
-            B_elem = np.concatenate([res[0] for res in results], axis=0)
-            H_elem = np.concatenate([res[1] for res in results], axis=0)
-            mu_elem = np.concatenate([res[2] for res in results], axis=0)
-            A_node = np.concatenate([res[3] for res in results], axis=0)
-            meshFEMM = results[0][4]
-            groups = results[0][5]
-            A_elem = np.concatenate([res[6] for res in results], axis=0)
-
-        # Remove temporary .fem and .ans files
-        for w in range(nb_worker, 0, -1):
+        def solve(file, steps):
+            """Solve some time steps: the arrays of out_dict are shared by the threads"""
+            # Created in the thread (needed by the COM interface of FEMM 4.2)
+            femm_worker = femm_pyleecan()
             try:
-                os.remove(fem_file[:-4] + "_" + str(w) + ".fem")
-            except Exception:
-                filename = fem_file[:-4] + "_" + str(w) + ".fem"
-                get_logger(self).warning("Could not remove file: " + filename)
+                return self.solve_FEMM(
+                    femm_worker,
+                    output,
+                    out_dict,
+                    FEMM_dict,
+                    sym=sym,
+                    Nt=Nt,
+                    angle=angle,
+                    Is=Is,
+                    Ir=Ir,
+                    angle_rotor=angle_rotor,
+                    is_close_femm=False,
+                    filename=file,
+                    start_t=int(steps[0]),
+                    end_t=int(steps[-1]) + 1,
+                )
+            finally:
+                femm_worker.handler.closefemm()
 
-            try:
-                os.remove(fem_file[:-4] + "_" + str(w) + ".ans")
-            except Exception:
-                filename = fem_file[:-4] + "_" + str(w) + ".ans"
-                get_logger(self).warning("Could not remove file: " + filename)
+        # Threads and not processes: FEMM has its own process for each worker, Python waits for it
+        try:
+            for file in files:
+                copyfile(fem_file, file)
+            with ThreadPoolExecutor(nb_worker) as pool:
+                steps = np.array_split(np.arange(Nt), nb_worker)
+                results = list(pool.map(solve, files, steps))
+        finally:
+            for file in files:
+                for path in (file, file[:-4] + ".ans"):
+                    try:
+                        os.remove(path)
+                    except FileNotFoundError:
+                        pass
+                    except OSError:
+                        logger.warning("Could not remove file: " + path)
 
-        return B_elem, H_elem, mu_elem, A_node, meshFEMM, groups, A_elem
+        if not self.is_get_meshsolution:
+            return None, None, None, None, None, None, None
+
+        # Mesh and groups of the first worker
+        def join(index):
+            return np.concatenate([res[index] for res in results], axis=0)
+
+        _, _, _, _, meshFEMM, groups, _ = results[0]
+        return join(0), join(1), join(2), join(3), meshFEMM, groups, join(6)

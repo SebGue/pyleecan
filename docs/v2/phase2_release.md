@@ -34,7 +34,7 @@ wider tests) come before the release itself, the last items of Step 9 (added by 
 | 8. Data, packaging, executables | done, except the executables |
 | 9. Documentation, migration tool, release | to do |
 | 10. Performance (before the release) | to do |
-| 11. FEMM 5.0 (before the release) | to do |
+| 11. FEMM 5.0 (before the release) | in progress |
 | 12. Look-up tables: `LUTdqGrid` (before the release) | to do |
 
 ### Step 0: pydantic backend accepted — done
@@ -244,7 +244,7 @@ Objectives met (2026-12-01, `tools/benchmark/benchmark.py`, median of 5 runs, on
 | start of the GUI (window of a machine) | 4.3 s | 4.0 s | 2.1 s | not slower than v1 |
 | every page of the GUI | 480 ms | 543 ms | 235 ms | not slower than v1 |
 | save and load of an output | 87 ms | 10.7 ms | 9.4 ms | |
-| FEMM simulation with losses (test) | | 31 s | 21 s | set after a trial of FEMM 5.0 |
+| FEMM simulation with losses (test) | | 31 s | 21 s (FEMM 4.2) | FEMM 5.0: see Step 11 |
 
 (1) New environment; 1.04 s and 2.3 s on 2026-11-30 in another one (other versions of the libraries).
 
@@ -270,8 +270,8 @@ everywhere. Background: [Challenges](#challenges).
 
 - [ ] Trial on one machine: API used (`femm_pyleecan.handler`, the only place which knows FEMM), installation,
       Windows and Linux (without wine), results against FEMM 4.2. Sets the objective of Step 10.
-  - [x] (2026-12-01) Read in the sources of FEMM 5.0 (`github.com/dcm3c/femm-qt`), nothing run yet:
-    - Side by side with FEMM 4.2: `c:emm-qt` and `c:emm42`; TCP and `FEMM_DIR` for 5.0, COM
+  - [x] (2026-12-01) Read in the sources of FEMM 5.0 (`github.com/dcm3c/femm-qt`):
+    - Side by side with FEMM 4.2: `c:/femm-qt` and `c:/femm42`; TCP and `FEMM_DIR` for 5.0, COM
       (`femm.ActiveFEMM`) for 4.2. Two collisions: both installers use the key `FEMM_is1` of the uninstall
       entries (5.0 installed for all users may replace the entry of 4.2: install it for the user only,
       `/CURRENTUSER`), both Python packages define the module `femm` (pyleecan has its own handler: not installed).
@@ -281,14 +281,31 @@ everywhere. Background: [Challenges](#challenges).
       node values of A).
     - One process (`femm_headlessw --port`) for each session: the handler has to choose a free port (the binding
       connects to the program already on the port) and to stop its process.
-- [ ] Handler: `interfaces/femm/femm_handler.py` (COM, `win32com`, today) for FEMM 5.0. FEMM 4.2
+  - [x] (2026-12-01) Trial on Windows, Python 3.14 (`femm-5.0.20261112-1157`):
+    - 3 to 4.6 times faster than FEMM 4.2 (5 machines; Prius, 48 steps: 18.4 s -> 5.0 s; 5 to 6 times with a fine mesh);
+    - results: other meshes, so torque up to 1.7 % and winding flux up to 0.5 % apart; with a fine mesh (`Kmesh_fineness=6`)
+      the torque is within 0.2 % (Zoe 0.05 %, Prius 0.11 %, SynRM 0.17 %);
+      losses of the Prius: up to 2.7 % apart with the default mesh, 0.5 % with `Kmesh_fineness=4`;
+    - all the short FEMM tests pass with both, the slow ones too (tolerance of `test_mmf_dir` widened to 1 %) but the
+      optimization tests, which also fail with 4.2 (backlog). The `very_slow` ones are not run, but the losses of the Prius:
+  - [ ] `test_LossFEMM_Prius` fails with 5.0 (tolerance of 1 % on values of 4.2): tolerance or values to decide.
+  - [ ] Trial on Linux and macOS, with Python 3.11 to 3.13.
+- [x] (2026-12-01) Handler of FEMM 5.0: `interfaces/femm/femm5_handler.py`, without window (`femm_headless`). FEMM 4.2
+      is kept for now (maintainer: benchmark): version chosen by `PYLEECAN_FEMM` or
+      `config_dict["MAIN"]["FEMM_VERSION"]`, else the installed one (4.2 when both are).
+  - [ ] Default when both are installed: 5.0 after the trial on Linux and macOS. FEMM 4.2
       is replaced entirely if FEMM 5.0 works without problem on Windows, Linux and macOS, with
       Python 3.11 to 3.14 (decided 2026-11-30; expected): to check in the trial, before the handler.
-- [ ] Mesh and solution read in memory, instead of the lua scripts and files.
-- [ ] Parallel runs: processes instead of threads (`MagFEMM.solve_FEMM_parallel`), one per slice or time
-      step; on Linux too.
+- [x] (2026-12-01) Mesh and solution read in memory, instead of the lua scripts and files (FEMM 5.0).
+- [x] (2026-12-01) Parallel runs (`MagFEMM.solve_FEMM_parallel`): threads kept, not processes. FEMM already has one
+      process for each worker; Python uses 2 % of the time of the solve (10 % with the mesh). Prius, 96 steps with the
+      mesh, 12 cores: 11.9 s, 4.6 s with 4 workers, 3.6 s with 8 (4.2: 39.7 s, 15.3 s, 15.4 s); independent Python processes:
+      4.3 s and 3.4 s, without the 1.1 s of their imports, and they need `if __name__ == "__main__":` in the scripts.
+      Fixed: field shifted once for each worker (`angle_stator_shift`), one common temporary file without sliding band,
+      handlers left open after an error, file given by the user replaced (no sliding band).
+  - [ ] Slices solved one after the other: faster together when there are fewer time steps than workers.
 - [ ] Tests: the FEMM tests on Windows and Linux, the short ones in the CI (none runs there today), the
-      long ones on demand (Step 7); tests of the parallel runs.
+      long ones on demand (Step 7). Done: tests of the parallel runs (`tests/simulation/test_femm_parallel.py`).
 - [ ] Guide of the users: installation of FEMM 5.0, files of FEMM 4.2.
 
 ### Step 12: look-up tables
