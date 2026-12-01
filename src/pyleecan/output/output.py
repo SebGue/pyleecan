@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 import os
-from sys import getsizeof
 from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import scipy_io
+from pyleecan._core.memory import size_of
 from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import GetOutError
@@ -837,42 +837,42 @@ class Output(PyleecanModel):
             tab += "    "
 
         if type(self) is Output:
-            mem_str = tab + "Total Output size: " + str(getsizeof(self)) + " o\n"
+            mem_str = tab + "Total Output size: " + str(size_of(self)) + " o\n"
         else:  # XOutput (print only the Output part of the size)
             mem_str = (
-                tab + "Total Output size: " + str(Output.__sizeof__(self)) + " o\n"
+                tab + "Total Output size: " + str(sum(size_of(getattr(self, name)) for name in Output.model_fields)) + " o\n"
             )
         if detail_level == 0:
             print(mem_str)
             return
-        mem_str += tab + "path_result: " + str(getsizeof(self.path_result)) + " o\n"
-        mem_str += tab + "logger_name: " + str(getsizeof(self.logger_name)) + " o\n"
+        mem_str += tab + "path_result: " + str(size_of(self.path_result)) + " o\n"
+        mem_str += tab + "logger_name: " + str(size_of(self.logger_name)) + " o\n"
 
-        mem_str += tab + "simu: " + str(getsizeof(self.simu)) + " o\n"
+        mem_str += tab + "simu: " + str(size_of(self.simu)) + " o\n"
         if detail_level > 1:
             mem_str += self.detail_prop(self, "simu", tab_level=tab_level + 1)
 
-        mem_str += tab + "geo: " + str(getsizeof(self.geo)) + " o\n"
+        mem_str += tab + "geo: " + str(size_of(self.geo)) + " o\n"
         if detail_level > 1:
             mem_str += self.detail_prop(self, "geo", tab_level=tab_level + 1)
 
-        mem_str += tab + "elec: " + str(getsizeof(self.elec)) + " o\n"
+        mem_str += tab + "elec: " + str(size_of(self.elec)) + " o\n"
         if detail_level > 1:
             mem_str += self.detail_prop(self, "elec", tab_level=tab_level + 1)
 
-        mem_str += tab + "mag: " + str(getsizeof(self.mag)) + " o\n"
+        mem_str += tab + "mag: " + str(size_of(self.mag)) + " o\n"
         if detail_level > 1:
             mem_str += self.detail_prop(self, "mag", tab_level=tab_level + 1)
 
-        mem_str += tab + "force: " + str(getsizeof(self.force)) + " o\n"
+        mem_str += tab + "force: " + str(size_of(self.force)) + " o\n"
         if detail_level > 1:
             mem_str += self.detail_prop(self, "force", tab_level=tab_level + 1)
 
-        mem_str += tab + "struct: " + str(getsizeof(self.struct)) + " o\n"
+        mem_str += tab + "struct: " + str(size_of(self.struct)) + " o\n"
         if detail_level > 1:
             mem_str += self.detail_prop(self, "struct", tab_level=tab_level + 1)
 
-        mem_str += tab + "post: " + str(getsizeof(self.post)) + " o\n"
+        mem_str += tab + "post: " + str(size_of(self.post)) + " o\n"
 
         if is_print:
             print(mem_str)
@@ -889,24 +889,12 @@ class Output(PyleecanModel):
 
         mem_str = ""
         prop = getattr(self, prop_name)
-        for attr in dir(prop):
-            if (
-                # Not method
-                not callable(getattr(prop, attr))
-                # Not private properties
-                and not attr.startswith("_")
-                # Not following properties
-                and attr not in ["VERSION", "logger_name", "parent"]
-            ):
-                mem_str += (
-                    tab
-                    + prop_name
-                    + "."
-                    + attr
-                    + ": "
-                    + str(getsizeof(getattr(prop, attr)))
-                    + " o\n"
-                )
+        if prop is None:
+            return mem_str
+        for name in type(prop).model_fields:
+            if name != "logger_name":
+                size = size_of(getattr(prop, name))
+                mem_str += f"{tab}{prop_name}.{name}: {size} o\n"
         return mem_str
 
     # Inlined from Methods.Output.Output.get_frame_meshsolution

@@ -52,6 +52,7 @@ from pyleecan._core.incomplete import (
     required_fields,
     set_empty,
 )
+from pyleecan._core.memory import size_of
 from pyleecan._core.loading import (
     is_loading,
     known_values,
@@ -278,6 +279,10 @@ class PyleecanModel(BaseModel, PyleecanBase):
         return True
 
     __hash__ = None
+
+    def __sizeof__(self):
+        """Size of the object with its fields"""
+        return object.__sizeof__(self) + sum(map(size_of, self.__dict__.values()))
 
     def __deepcopy__(self, memo=None):
         cls = type(self)

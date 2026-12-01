@@ -661,7 +661,9 @@ class MagElmer(Magnetics):
 
         elmer_sim_file = os.path.join(project_name, "pyleecan_elmer.sif")
         pp = machine.stator.winding.p
-        wind_mat = machine.stator.winding.get_connection_mat(machine.stator.slot.Zs)
+        wind_mat = machine.stator.winding.get_connection_mat(
+            machine.stator.slot.Zs, lam=machine.stator
+        )
         surf_wind = machine.stator.slot.comp_surface_active(lam=machine.stator)
         ror = machine.rotor.comp_radius_mec()
         sir = machine.stator.comp_radius_mec()
@@ -772,7 +774,9 @@ class MagElmer(Magnetics):
                         pm_index = pm_index + 1
                 elif WIND_LAB_S in label_dict["surf_type"]:
                     lam_obj = get_obj_from_label(machine, label_dict=label_dict)
-                    wind_mat = lam_obj.winding.get_connection_mat(lam_obj.get_Zs())
+                    wind_mat = lam_obj.winding.get_connection_mat(
+                        lam_obj.get_Zs(), lam=lam_obj
+                    )
                     Nrad_id = label_dict["R_id"]  # zone radial coordinate
                     Ntan_id = label_dict["T_id"]  # zone tangential coordinate
                     Zs_id = label_dict["S_id"]  # Zone slot number coordinate

@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-from sys import getsizeof
 from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import mpl_colors, plt
+from pyleecan._core.memory import size_of
 from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import PlotError, XOutputError
@@ -564,7 +564,7 @@ class XOutput(Output):
         for _ in range(tab_level):
             tab += "    "
 
-        mem_str = tab + "Total XOutput size: " + str(getsizeof(self)) + " o\n"
+        mem_str = tab + "Total XOutput size: " + str(size_of(self)) + " o\n"
         if detail_level == 0:
             print(mem_str)
             return
@@ -581,14 +581,14 @@ class XOutput(Output):
         S1 = 0
         if self.paramexplorer_list is not None:
             for obj in self.paramexplorer_list:
-                S1 += getsizeof(obj)
+                S1 += size_of(obj)
         mem_str += tab + "    paramexplorer_list: " + str(S1) + " o\n"
         # output_list
         S2 = 0
         out_list_str = ""
         if self.output_list is not None:
             for ii, obj in enumerate(self.output_list):
-                S = getsizeof(obj)
+                S = size_of(obj)
                 S2 += S
                 out_list_str += (
                     tab + "        output_list[" + str(ii) + "]: " + str(S) + " o\n"
@@ -605,9 +605,9 @@ class XOutput(Output):
         S3 = 0
         if self.xoutput_dict is not None:
             for key, value in self.xoutput_dict.items():
-                S3 += getsizeof(key) + getsizeof(value)
+                S3 += size_of(key) + size_of(value)
         mem_str += tab + "    xoutput_dict: " + str(S3) + " o\n"
-        mem_str += tab + "    nb_simu: " + str(getsizeof(self.nb_simu)) + " o\n"
+        mem_str += tab + "    nb_simu: " + str(size_of(self.nb_simu)) + " o\n"
 
         if is_print:
             print(mem_str)

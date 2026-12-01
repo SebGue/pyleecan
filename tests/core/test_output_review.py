@@ -1,9 +1,12 @@
 """Step 6 review of output: bugs found by ty."""
 
+from sys import getsizeof
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 
+from pyleecan._core.memory import size_of
 from pyleecan.output.out_loss_model import OutLossModel
 from pyleecan.output.output import Output
 from pyleecan.output.xoutput import XOutput
@@ -51,6 +54,21 @@ def test_print_memory(xoutput, capsys):
 
     LUTdq(simu=Simu1()).print_memory()
     assert "Total XOutput size" in capsys.readouterr().out
+    xoutput.print_memory(detail_level=4)
+    text = capsys.readouterr().out
+    assert "elec.N0" not in text and "elec.OP: " in text
+    assert "model_" not in text and "__" not in text
+
+
+def test_size():
+    """With the fields and their items"""
+    empty = OutLossModel(coeff_dict={})
+    full = OutLossModel(loss_density=np.ones((100, 1000)), coeff_dict={})
+    assert getsizeof(full) - getsizeof(empty) > 100 * 1000 * 8 - 200
+    view = np.ones((100, 1000))[:, :500]
+    assert size_of(view) >= view.nbytes
+    out = Output(simu=Simu1())
+    assert getsizeof(out) > getsizeof(out.simu) > 1000
 
 
 def test_loss_scalar():

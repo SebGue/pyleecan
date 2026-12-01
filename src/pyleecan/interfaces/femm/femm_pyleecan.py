@@ -168,7 +168,9 @@ class femm_pyleecan:
             ):
                 # If the surface is a winding or a bar => Set circuit
                 lam_obj = get_obj_from_label(machine, label_dict=label_dict)
-                wind_mat = lam_obj.winding.get_connection_mat(lam_obj.get_Zs())
+                wind_mat = lam_obj.winding.get_connection_mat(
+                    lam_obj.get_Zs(), lam=lam_obj
+                )
                 Nrad_id = label_dict["R_id"]  # zone radial coordinate
                 Ntan_id = label_dict["T_id"]  # zone tangential coordinate
                 Zs_id = label_dict["S_id"]  # Zone slot number coordinate
@@ -726,7 +728,7 @@ class femm_pyleecan:
             lam.needed_winding().needed_conductor().cond_mat.elec.get_resistivity()
         )  # Resistivity at 20°C
         winding = lam.needed_winding()
-        wind_mat = winding.get_connection_mat(lam.get_Zs())
+        wind_mat = winding.get_connection_mat(lam.get_Zs(), lam=lam)
         Swire = winding.needed_conductor().comp_surface_active()
 
         # Decode the label

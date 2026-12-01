@@ -128,7 +128,7 @@ def test_efficiency_map():
     OP_matrix = np.zeros((Nspeed, 3))
     OP_matrix[:, 0] = np.linspace(500, 6000, Nspeed)
     simu.var_simu = VarLoadCurrent(datakeeper_list=datakeeper_list)
-    simu.var_simu.set_OP_array(OP_matrix, "N0", "Id", "Iq")
+    simu.var_simu.set_OP_array(OP_matrix, "N0", "Id", "Iq", simu=simu)
 
     simu.elec = ElecLUTdq(
         Urms_max=153,

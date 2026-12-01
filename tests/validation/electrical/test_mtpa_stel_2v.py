@@ -49,7 +49,7 @@ def test_ElecLUTdq_solve_MTPA():
     OP_matrix = np.zeros((Nspeed, 3))
     OP_matrix[:, 0] = np.linspace(50, 18000, Nspeed)
     simu.var_simu = VarLoadCurrent(is_keep_all_output=True)
-    simu.var_simu.set_OP_array(OP_matrix, "N0", "Id", "Iq")
+    simu.var_simu.set_OP_array(OP_matrix, "N0", "Id", "Iq", simu=simu)
 
     simu.elec = ElecLUTdq(
         Urms_max=2 * 225 / (3 * np.sqrt(2)),

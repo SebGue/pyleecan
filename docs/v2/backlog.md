@@ -3008,8 +3008,15 @@ do not block the other Phase 2 increments.
         are emptied (decided by the maintainer; the files of the users from v1 are still recognized).
   - [ ] `tools/exe/pyleecan.spec`: paths of v1 (`run_GUI.py`, `Data`); with the executables (Step 8).
   - [x] (2026-12-01) Step 10 (performance): objectives met (phase2_release.md). Found with the FEMM tests:
-        `test_FEMM_import_dxf` (keys of `DXFImport.surf_dict`, fixed), `InputFlux` fails (4 tests of
-        `test_femm_compare.py`, "Cannot calculate axes if simu.machine is None", before Step 10 too).
+        `test_FEMM_import_dxf` (keys of `DXFImport.surf_dict`, fixed), `InputFlux` failed (4 tests of
+        `test_femm_compare.py`; below).
+  - [x] (2026-12-01) `InputFlux`: simulation not given to `comp_axes` (migration); slices and Excel files, which
+        never worked in v1 (`B_comp.append`, `get_data(logger=)`). Fast tests (`test_input_flux.py`). Audit of
+        the calls leaving out an optional container which the caller has: `get_connection_mat` without `lam` (FEMM,
+        Elmer: error for a winding whose matrix is not computed yet); `set_OP_array` without `simu` in 8 tests and
+        2 tutorials (the input did not get the first operating point, a warning only).
+        `print_memory`: pydantic internals listed, sizes without the fields (`__sizeof__` of v1 not carried
+        over): `_core/memory.py`.
   - [ ] Then Steps 11 (FEMM 5.0), 12 (look-up tables).
 - [ ] **Previous session (agreed 2026-11-30)**, done but `tmp_path` and the decisions:
   - [x] (2026-12-01) Full fast suite on `b50f371dc`: 6474 passed, 16 skipped.

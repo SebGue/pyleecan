@@ -99,7 +99,7 @@ def test_FEMM_torque(tmp_path):
     OP_matrix[:, 2] = Phi0
     OP_matrix[:, 3] = Tem
     simu.var_simu.set_OP_array(
-        OP_matrix, "N0", "I0", "Phi0", "Tem", input_index=0, is_update_input=True
+        OP_matrix, "N0", "I0", "Phi0", "Tem", input_index=0, is_update_input=True, simu=simu
     )
 
     # Definition of the magnetic simulation (1/2 symmetry)

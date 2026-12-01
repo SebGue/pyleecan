@@ -109,13 +109,13 @@ class InputFlux(InputCurrent):
             out_dict = {}
             for key, comp in needed(self.B_dict, "B_dict").items():
                 if isinstance(comp, list):
-                    for i, B_import in enumerate(comp):
-                        if i == 0:
-                            values, axes_values = B_import.get_data()
-                            B_comp = values[..., None]
-                        else:
-                            values, _ = B_import.get_data()
-                            B_comp.append(B_comp, values[..., None], axis=-1)
+                    # One import for each slice
+                    data_list = [B_import.get_data() for B_import in comp]
+                    axes_values = {}
+                    if isinstance(data_list[0], tuple):  # With its axes
+                        axes_values = data_list[0][1]
+                        data_list = [data[0] for data in data_list]
+                    B_comp = np.stack(data_list, axis=-1)
                     if self.slice is not None:
                         axes_values["slice"] = self.slice
                     else:
@@ -128,7 +128,9 @@ class InputFlux(InputCurrent):
                         + " flux from "
                         + comp.file_path
                     )
-                    B_comp, axes_values = comp.get_data(logger=logger)
+                    data = comp.get_data()
+                    # The axes are given by axes_colrows
+                    B_comp, axes_values = data if isinstance(data, tuple) else (data, {})
 
                 else:
                     B_comp = comp.get_data()
@@ -154,17 +156,21 @@ class InputFlux(InputCurrent):
                 is_antiper_a=is_antiper_a,
                 per_t=per_t,
                 is_antiper_t=is_antiper_t,
+                simu=simu,
+                output=output,
             )
 
             # Compute slices and angles
             if "slice" in axes_values and len(axes_values["slice"]) > 1:
+                z = np.asarray(axes_values.get("z", axes_values["slice"]), dtype=float)
+                indices = list(range(z.size))
                 Slice = DataPattern(
                     name="z",
                     unit="m",
-                    values=axes_values["z"],
-                    rebuild_indices=axes_values["slice"],
-                    unique_indices=axes_values["slice"],
-                    values_whole=axes_values["z"],
+                    values=z,
+                    rebuild_indices=indices,
+                    unique_indices=indices,
+                    values_whole=z,
                 )
             else:
                 # Single slice

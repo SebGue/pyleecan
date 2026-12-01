@@ -207,6 +207,7 @@ Machine, slots and windings:
 - `LamSlotWind.plot_winding` with more phases than colors: random colors were added to the configuration.
 - A change of the colors in `config_dict` is seen by the next plot (read at the import in v1).
 - `==`: an object with a NaN was not equal to its copy.
+- `InputFlux`: one import for each slice, Excel files (`TypeError`).
 - DXF import: `TypeError` (keys of `surf_dict`).
 - Elmer not found: clear error (`TypeError` in v1).
 - `LamSlotMultiWind.plot_mmf_unit`, `SlotUD2.build_geometry_active`: arguments their base method
