@@ -138,9 +138,10 @@ def decode(value):
             decode(item) if isinstance(item, (dict, list)) else item for item in value
         ]
     if isinstance(value, dict):
-        for marker, decoder in _DECODERS.items():
-            if marker in value:
-                return decoder(value)
+        if not _DECODERS.keys().isdisjoint(value):
+            for marker, decoder in _DECODERS.items():
+                if marker in value:
+                    return decoder(value)
         return {
             key: decode(item) if isinstance(item, (dict, list)) else item
             for key, item in value.items()

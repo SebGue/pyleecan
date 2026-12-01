@@ -22,6 +22,7 @@
 
 from contextvars import ContextVar
 from copy import deepcopy
+from operator import itemgetter
 from typing import Annotated, Any, ClassVar
 
 import numpy as np
@@ -43,7 +44,7 @@ from pyleecan._core.class_lookup import LOOKUP, import_class
 from pyleecan._core.custom_setters import call_custom_setter, in_custom_setter
 from pyleecan._core.equality import values_equal
 from pyleecan._core.fast_fields import MISS, SCALARS, FastFields, fast_fields
-from pyleecan._core.field_values import convert_value
+from pyleecan._core.field_values import convert_value, is_scalar
 from pyleecan._core.incomplete import (
     incomplete_allowed,
     is_incomplete_allowed,
@@ -104,6 +105,19 @@ def _fast(cls):
         if cls.__pydantic_complete__:
             _FAST[cls] = fast
     return fast
+
+
+_EQUALITY: dict[type, tuple[Any, list[str]]] = {}
+"""Values of the fields holding a number or a text, names of the others, of each class"""
+
+
+def _equality(cls):
+    fields = cls.__pydantic_fields__
+    numbers = [name for name, info in fields.items() if is_scalar(info.annotation)]
+    getter = itemgetter(*numbers) if numbers else lambda values: None
+    others = [name for name in fields if name not in numbers]
+    _EQUALITY[cls] = getter, others
+    return _EQUALITY[cls]
 
 
 _DEFERRED_SETTERS = ContextVar("_DEFERRED_SETTERS", default=frozenset())
@@ -253,13 +267,13 @@ class PyleecanModel(BaseModel, PyleecanBase):
         # BaseModel.__eq__ fails on ndarray fields
         if type(other) is not type(self):
             return False
-        others = other.__dict__
-        for name, value in self.__dict__.items():
-            value_2 = others[name]
-            if type(value) is type(value_2) and type(value) in SCALARS:
-                if value != value_2:
-                    return False
-            elif not values_equal(value, value_2):
+        values, others = self.__dict__, other.__dict__
+        cls = type(self)
+        numbers, names = _EQUALITY.get(cls) or _equality(cls)
+        if numbers(values) != numbers(others):
+            names = values  # NaN, or different
+        for name in names:
+            if not values_equal(values[name], others[name]):
                 return False
         return True
 

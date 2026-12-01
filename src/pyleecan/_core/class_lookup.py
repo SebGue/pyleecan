@@ -165,6 +165,7 @@ class ClassLookup:
     def __init__(self, package):
         self.package = package
         self._module_paths = None
+        self._classes = {}
         self.user_classes = {}
 
     def register(self, cls):
@@ -200,6 +201,14 @@ class ClassLookup:
 
     def find_class(self, class_name):
         """Return the class defined in the module named after it, or None."""
+        cls = self._classes.get(class_name) if type(class_name) is str else None
+        if cls is None:
+            cls = self._find_class(class_name)
+            if cls is not None:
+                self._classes[class_name] = cls
+        return cls
+
+    def _find_class(self, class_name):
         if (
             not isinstance(class_name, str)
             or not class_name.isidentifier()

@@ -57,6 +57,13 @@ def is_complex_annotation(annotation):
     return _options(annotation) == [complex]
 
 
+def is_scalar(annotation):
+    """True for a bool, a number or a text (or None)."""
+    return all(
+        option in (bool, int, float, complex, str) for option in _options(annotation)
+    )
+
+
 def _options(annotation):
     """Types accepted by an annotation, without None."""
     origin = get_origin(annotation)

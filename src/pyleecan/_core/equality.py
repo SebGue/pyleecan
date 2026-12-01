@@ -10,7 +10,7 @@ def values_equal(left, right):
 
     Lists, tuples and dicts are compared item by item, so that the numpy arrays
     they hold do not raise; Pyleecan objects use their own ``__eq__``; NaN
-    values of arrays are equal.
+    values are equal (an object equals its copy).
 
     Parameters
     ----------
@@ -24,7 +24,11 @@ def values_equal(left, right):
     """
     if left is None or right is None:
         return left is right
+    if isinstance(left, PyleecanBase):
+        return left == right
     if isinstance(left, np.ndarray) or isinstance(right, np.ndarray):
+        if _same_bytes(left, right):
+            return True
         try:
             return bool(np.array_equal(left, right, equal_nan=True))
         except TypeError:  # equal_nan on non numeric arrays
@@ -38,9 +42,21 @@ def values_equal(left, right):
             values_equal(left[key], right[key]) for key in left
         )
     try:
-        return bool(left == right)
+        return bool(left == right) or bool(left != left and right != right)
     except (TypeError, ValueError):
         return False
+
+
+def _same_bytes(left, right):
+    """True for small arrays of numbers with the same bytes (faster than array_equal)."""
+    return (
+        type(left) is type(right)
+        and left.dtype == right.dtype
+        and left.shape == right.shape
+        and left.size < 1000
+        and not left.dtype.hasobject
+        and left.tobytes() == right.tobytes()
+    )
 
 
 def differences(left, right, name="self", ignore=(), is_add_value=False):

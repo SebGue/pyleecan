@@ -166,6 +166,18 @@ def test_defaults_not_shared():
     assert first.notch is not second.notch
 
 
+def test_equal_nan():
+    """As the NaN of the arrays: an object equals its copy"""
+    nan = float("nan")
+    first, second = Segment(begin=complex(nan, 1)), Segment(begin=complex(nan, 1))
+    assert first == second == first.model_copy(deep=True)
+    assert first != Segment(begin=1j)
+    first.prop_dict, second.prop_dict = {"a": nan}, {"a": float("nan")}
+    assert first == second
+    second.prop_dict = {"a": 1.0}
+    assert first != second
+
+
 def test_copy_is_deep():
     shaft = Shaft()
     copy = shaft.model_copy(deep=True)

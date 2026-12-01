@@ -175,10 +175,12 @@ def _search_and_update(obj_dict, parent, parent_index, update_dict):
             _search_and_update(value, parent, index, update_dict)
         elif isinstance(value, list):
             for index, item in enumerate(value):
-                visit(item, value, index)
+                if isinstance(item, (dict, list)):  # Not called for each number
+                    visit(item, value, index)
 
     for key, value in obj_dict.items():
-        visit(value, obj_dict, key)
+        if isinstance(value, (dict, list)):
+            visit(value, obj_dict, key)
 
 
 ############################################

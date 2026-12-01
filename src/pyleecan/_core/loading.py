@@ -33,31 +33,43 @@ def is_loading():
     return _FOLDER.get() is not None
 
 
+_NAMES: dict[type, tuple[frozenset[str], dict[str, bool]]] = {}
+"""Names of the fields of each class, and of those holding objects, computed once"""
+
+
+def _names(cls):
+    """Names accepted by a class, and {field holding objects: accepts an object}."""
+    names = _NAMES.get(cls)
+    if names is None:
+        fields = cls.model_fields
+        known = {*fields, *(info.alias for info in fields.values() if info.alias)}
+        objects = {
+            name: bool(annotation_classes(info.annotation))
+            for name, info in fields.items()
+            if holds_pyleecan_objects(info.annotation)
+        }
+        names = _NAMES[cls] = frozenset(known), objects
+    return names
+
+
 def known_values(cls, data):
     """Data without the keys which are not fields."""
-    keys = set(cls.model_fields)
-    keys.update(info.alias for info in cls.model_fields.values() if info.alias)
-    return {key: value for key, value in data.items() if key in keys}
+    known = _names(cls)[0]
+    return {key: value for key, value in data.items() if key in known}
 
 
 def read_files(cls, data):
     """Data with the content of the files named for the objects."""
-    values = {}
-    for key, value in data.items():
-        info = cls.model_fields.get(key)
-        if info is not None and isinstance(value, str):
-            if annotation_classes(info.annotation):
-                value = _file_content(value)
-        elif (
-            info is not None
-            and isinstance(value, list)
-            and any(isinstance(item, str) for item in value)
-            and holds_pyleecan_objects(info.annotation)
-        ):
-            value = [
+    values = dict(data)
+    for key, is_object in _names(cls)[1].items():
+        value = data.get(key)
+        if isinstance(value, str):
+            if is_object:
+                values[key] = _file_content(value)
+        elif isinstance(value, list) and any(isinstance(item, str) for item in value):
+            values[key] = [
                 _file_content(item) if isinstance(item, str) else item for item in value
             ]
-        values[key] = value
     return values
 
 
@@ -70,11 +82,10 @@ def pop_empty_items(cls, data):
         Data without them (a copy if there are some), {field: positions of the None}
     """
     positions = {}
-    for key, value in data.items():
+    for key in _names(cls)[1]:
+        value = data.get(key)
         if isinstance(value, list) and any(item is None for item in value):
-            info = cls.model_fields.get(key)
-            if info is not None and holds_pyleecan_objects(info.annotation):
-                positions[key] = [n for n, item in enumerate(value) if item is None]
+            positions[key] = [n for n, item in enumerate(value) if item is None]
     if positions:
         data = dict(data)
         for key in positions:

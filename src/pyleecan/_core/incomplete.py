@@ -23,6 +23,10 @@ _REQUIRED: dict[type, frozenset[str]] = {}
 """Fields of each class which are not optional, computed once"""
 
 
+_WITHOUT_DEFAULT: dict[type, list[str]] = {}
+"""Fields of each class without default value, computed once"""
+
+
 def is_optional(annotation):
     """True if the annotation accepts None."""
     if annotation in (Any, object, None, NoneType):
@@ -95,7 +99,11 @@ def pop_empty(cls, data):
 
 def _without_default(cls):
     """Names of the fields which must be given to the constructor (dimensions)."""
-    return [name for name, info in cls.model_fields.items() if info.is_required()]
+    names = _WITHOUT_DEFAULT.get(cls)
+    if names is None:
+        names = [name for name, info in cls.model_fields.items() if info.is_required()]
+        _WITHOUT_DEFAULT[cls] = names
+    return names
 
 
 def incomplete_object(cls, **kwargs):
