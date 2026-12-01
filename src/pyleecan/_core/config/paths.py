@@ -1,7 +1,7 @@
 """Folders of the package and of the user."""
 
 import os
-import platform
+import sys
 from os.path import dirname, join, realpath
 from pathlib import Path
 
@@ -12,12 +12,12 @@ def _user_dir():
     if os.environ.get("PYLEECAN_USER_DIR"):
         return Path(os.environ["PYLEECAN_USER_DIR"]).as_posix()
     home = Path.home()
-    if platform.system() == "Windows":
+    if sys.platform == "win32":
         appdata = os.environ.get("APPDATA")
         folder = Path(appdata) if appdata else home / "AppData" / "Roaming"
     else:
         folder = home / ".local" / "share"
-        if platform.system() == "Darwin" and not (folder / PACKAGE_NAME).is_dir():
+        if sys.platform == "darwin" and not (folder / PACKAGE_NAME).is_dir():
             folder = home / "Library" / "Application Support"  # v1: ~/.local/share
     return (folder / PACKAGE_NAME).as_posix()
 

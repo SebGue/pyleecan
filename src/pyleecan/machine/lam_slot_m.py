@@ -2,10 +2,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Patch
 
+from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.machine.lam_slot import LamSlot
@@ -217,7 +216,7 @@ class LamSlotM(LamSlot):
                 )
             if not is_edge_only and legend is not None and legend not in label_leg:
                 label_leg.append(legend)
-                patch_leg.append(Patch(color=color))
+                patch_leg.append(mpl_patches.Patch(color=color))
 
             # Add the magnetization direction as arrow on top of the lamination
             if (

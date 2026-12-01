@@ -4,9 +4,9 @@ import os
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
-from meshio import read
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import meshio
 from pyleecan._core.errors import ElmerResultsVTUError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.interfaces.elmer.elmer import Elmer
@@ -77,7 +77,7 @@ class ElmerResultsVTU(Elmer):
         meshsol.mesh = meshvtk
 
         # get the solution data on the mesh
-        meshsolvtu = read(self.file_path)
+        meshsolvtu = meshio.read(self.file_path)
         pt_data = meshsolvtu.point_data  # point_data is of type dict
 
         # setup axes

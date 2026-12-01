@@ -2,11 +2,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar, cast
 
-import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Patch
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.lam_slot import LamSlot
@@ -491,7 +490,7 @@ class LamSlotMultiWind(LamSlotMulti):
                     )
                 if not is_edge_only and legend is not None and legend not in label_leg:
                     label_leg.append(legend)
-                    patch_leg.append(Patch(color=color))
+                    patch_leg.append(mpl_patches.Patch(color=color))
 
         # Display the result
         if is_display:
@@ -542,13 +541,13 @@ class LamSlotMultiWind(LamSlotMulti):
                             if not phase_name[ii] in label_leg and not is_add_sign:
                                 # Avoid adding twice the same label
                                 index = ii % len(self.PHASE_COLORS)
-                                patch_leg.append(Patch(color=self.PHASE_COLORS[index]))
+                                patch_leg.append(mpl_patches.Patch(color=self.PHASE_COLORS[index]))
                                 label_leg.append(phase_name[ii])
                             if not "Phase +" in label_leg and is_add_sign:
                                 # Avoid adding twice the same label
                                 index = ii % len(self.PHASE_COLORS)
                                 patch_leg.append(
-                                    Patch(
+                                    mpl_patches.Patch(
                                         color=self.PHASE_COLORS[index],
                                         hatch=self.PLUS_HATCH,
                                     )
@@ -558,7 +557,7 @@ class LamSlotMultiWind(LamSlotMulti):
                                 # Avoid adding twice the same label
                                 index = ii % len(self.PHASE_COLORS)
                                 patch_leg.append(
-                                    Patch(
+                                    mpl_patches.Patch(
                                         color=self.PHASE_COLORS[index],
                                         hatch=self.MINUS_HATCH,
                                     )

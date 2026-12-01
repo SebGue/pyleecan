@@ -3,9 +3,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
-from matplotlib.patches import Patch, Polygon
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import dict_2D
@@ -1143,13 +1143,13 @@ class Slot(PyleecanModel):
                 if wind_mat is None or len(surf_list) != Ntan * Nrad:
                     x, y = point_list.real, point_list.imag
                     patches.append(
-                        Polygon(list(zip(x, y)), color=enforced_default_color)
+                        mpl_patches.Polygon(list(zip(x, y)), color=enforced_default_color)
                     )
                 else:
                     # print "Nrad, Ntan, Zs : "+str((ii%Nrad,ii/Nrad,jj))
                     color = self.get_color(wind_mat, ii % Nrad, ii // Nrad, jj)
                     x, y = point_list.real, point_list.imag
-                    patches.append(Polygon(list(zip(x, y)), color=color))
+                    patches.append(mpl_patches.Polygon(list(zip(x, y)), color=color))
                 point_list = point_list * np.exp(1j * (2 * np.pi) / self.Zs)
 
         # Display the result
@@ -1194,18 +1194,18 @@ class Slot(PyleecanModel):
             # No winding matrix => Only one zone
             if not is_bar and not ("Winding" in label_leg):
                 # Avoid adding twice the same label
-                patch_leg.append(Patch(color=self.PHASE_COLORS[0]))
+                patch_leg.append(mpl_patches.Patch(color=self.PHASE_COLORS[0]))
                 label_leg.append("Winding")
             elif is_bar and not ("Rotor bar" in label_leg):
                 # Avoid adding twice the same label
-                patch_leg.append(Patch(color=self.PHASE_COLORS[0]))
+                patch_leg.append(mpl_patches.Patch(color=self.PHASE_COLORS[0]))
                 label_leg.append("Rotor bar")
         else:  # Add every phase to the legend
             for ii in range(qs):
                 if not ("Phase " + qs_name[ii] in label_leg):
                     # Avoid adding twice the same label
                     index = ii % len(self.PHASE_COLORS)
-                    patch_leg.append(Patch(color=self.PHASE_COLORS[index]))
+                    patch_leg.append(mpl_patches.Patch(color=self.PHASE_COLORS[index]))
                     label_leg.append("Phase " + qs_name[ii])
 
         ax.legend(

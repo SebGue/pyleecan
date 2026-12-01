@@ -3,9 +3,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import numpy as np
-from matplotlib.patches import Patch
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.errors import LSC_SlotTooLong
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
@@ -445,7 +445,7 @@ class LamSlot(Lamination):
                 )
             if not is_edge_only and legend is not None and legend not in label_leg:
                 label_leg.append(legend)
-                patch_leg.append(Patch(color=color))
+                patch_leg.append(mpl_patches.Patch(color=color))
 
         # Display the result
         if is_display:

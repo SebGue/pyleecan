@@ -6,7 +6,8 @@ import io
 import pickle
 from typing import TYPE_CHECKING
 
-from matplotlib.pyplot import subplots
+from pyleecan._core.lazy_modules import plt
+
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -43,29 +44,29 @@ def init_fig(
         # Create a new figure with empty legend
         if shape == "rectangle":
             if is_3d:
-                fig, axes = subplots(
+                fig, axes = plt.subplots(
                     tight_layout=True,
                     figsize=(8, 4),
                     subplot_kw=dict(projection="3d"),
                 )
             else:
-                fig, axes = subplots(tight_layout=True, figsize=(8, 4))
+                fig, axes = plt.subplots(tight_layout=True, figsize=(8, 4))
         elif shape == "square":
             if is_3d:
-                fig, axes = subplots(
+                fig, axes = plt.subplots(
                     tight_layout=True,
                     figsize=(8, 8),
                     subplot_kw=dict(projection="3d"),
                 )
             else:
-                fig, axes = subplots(tight_layout=True, figsize=(8, 8))
+                fig, axes = plt.subplots(tight_layout=True, figsize=(8, 8))
         else:
             if is_3d:
-                fig, axes = subplots(
+                fig, axes = plt.subplots(
                     tight_layout=True, subplot_kw=dict(projection="3d")
                 )
             else:
-                fig, axes = subplots(tight_layout=True)
+                fig, axes = plt.subplots(tight_layout=True)
         patch_leg, label_leg = [], []
     else:
         if ax is None:

@@ -1,8 +1,13 @@
-from typing import Any
+from __future__ import annotations
 
-import imageio
+from typing import TYPE_CHECKING, Any
+
 import numpy as np
-from matplotlib.figure import Figure
+
+from pyleecan._core.lazy_modules import imageio
+
+if TYPE_CHECKING:
+    from matplotlib.figure import Figure
 
 
 def figure_to_rgb(fig: Figure) -> np.ndarray:

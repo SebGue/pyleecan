@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
 
-import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import plt
 from pyleecan._core.errors import (
     ParentMissingError,
     S13_H1rCheckError,

@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, Any, ClassVar, Hashable, Iterator, Optional, c
 
 import numpy as np
 from pydantic import Field
-from scipy.io import savemat
 
+from pyleecan._core.lazy_modules import scipy_io
 from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import DimError
@@ -183,7 +183,7 @@ class MeshSolution(PyleecanModel):
         # To save meshsolution in file .mat, dict mesh_dict must not have value = None and value = {} (empty dict)
         mesh_dict["solution"] = self.del_value_None(mesh_dict["solution"])
         # Save result
-        savemat(save_path, mesh_dict)
+        scipy_io.savemat(save_path, mesh_dict)
 
     @staticmethod
     def del_value_None(mesh_dict: dict):

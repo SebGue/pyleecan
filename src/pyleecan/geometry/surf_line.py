@@ -3,9 +3,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import numpy as np
-from matplotlib.patches import Polygon
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan.geometry.line import Line
 from pyleecan.geometry.surface import Surface
 from pyleecan.geometry.utils.plane_geometry import comp_surface_num
@@ -193,7 +193,7 @@ class SurfLine(Surface):
         is_edge_only: bool = False,
         linestyle: str | None = None,
         hatch: str | None = None,
-    ) -> list[Polygon]:
+    ) -> list[mpl_patches.Polygon]:
         """Returns the PolarArc Patch to be display in matplotlib
 
         Parameters
@@ -249,7 +249,7 @@ class SurfLine(Surface):
             Zi_list.append(Z_list[ii].imag)
         point_list = list(zip(Zr_list, Zi_list))
         return [
-            Polygon(
+            mpl_patches.Polygon(
                 point_list,
                 facecolor=color,
                 edgecolor=edgecolor,

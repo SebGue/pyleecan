@@ -3,10 +3,10 @@ from __future__ import annotations
 from copy import copy
 from typing import TYPE_CHECKING
 
-import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import plt
 from pyleecan.scidatatool.plot.gif import figure_to_rgb, save_gif
 from pyleecan._core.check import needed
 from pyleecan._core.errors import AxisError

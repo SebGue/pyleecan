@@ -2,12 +2,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
 
-import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Circle as Circle_patches
-from matplotlib.patches import Patch
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import C12_WireDontFit, NotPlotableError
@@ -331,7 +329,7 @@ class CondType12(Conductor):
 
         # Conductor insultation
         patches_list.append(
-            Circle_patches((0, 0), self._Wins_cond() / 2, color=self.COND_INS_COLOR)
+            mpl_patches.Circle((0, 0), self._Wins_cond() / 2, color=self.COND_INS_COLOR)
         )
 
         # Computation of the center of the wire
@@ -367,13 +365,13 @@ class CondType12(Conductor):
         for center in center_list:
             # Wire insulation
             patches_list.append(
-                Circle_patches(
+                mpl_patches.Circle(
                     center, self.Wwire / 2 + self._Wins_wire(), color=self.INS_COLOR
                 )
             )
             # Wire conductor
             patches_list.append(
-                Circle_patches(center, self.Wwire / 2, color=self.COND_COLOR)
+                mpl_patches.Circle(center, self.Wwire / 2, color=self.COND_COLOR)
             )
 
         # Display
@@ -392,11 +390,11 @@ class CondType12(Conductor):
         # Legend
         patch_leg = []  # Symbol
         label_leg = []  # Text
-        patch_leg.append(Patch(color=self.COND_INS_COLOR))
+        patch_leg.append(mpl_patches.Patch(color=self.COND_INS_COLOR))
         label_leg.append("Coil insulation")
-        patch_leg.append(Patch(color=self.INS_COLOR))
+        patch_leg.append(mpl_patches.Patch(color=self.INS_COLOR))
         label_leg.append("Wire insulation")
-        patch_leg.append(Patch(color=self.COND_COLOR))
+        patch_leg.append(mpl_patches.Patch(color=self.COND_COLOR))
         label_leg.append("Active wire section")
 
         ax.legend(patch_leg, label_leg)

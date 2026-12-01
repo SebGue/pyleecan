@@ -2,10 +2,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import matplotlib.pyplot as plt
-from matplotlib.patches import Patch, Rectangle
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.conductor import Conductor
 from pyleecan.scidatatool.plot.figure import init_fig
@@ -287,7 +286,7 @@ class CondType11(Conductor):
         # Conductor insulation
         Wcond = self.comp_width()
         Hcond = self.comp_height()
-        patches_list.append(Rectangle((0, 0), Wcond, Hcond, color=self.INS_COLOR))
+        patches_list.append(mpl_patches.Rectangle((0, 0), Wcond, Hcond, color=self.INS_COLOR))
 
         # Wire conductor
         for ii in range(self.Nwppc_tan):
@@ -296,7 +295,7 @@ class CondType11(Conductor):
                 x = self.Wins_wire + ii * (self.Wwire + 2 * self.Wins_wire)
                 y = self.Wins_wire + jj * (self.Hwire + 2 * self.Wins_wire)
                 patches_list.append(
-                    Rectangle((x, y), self.Wwire, self.Hwire, color=self.COND_COLOR)
+                    mpl_patches.Rectangle((x, y), self.Wwire, self.Hwire, color=self.COND_COLOR)
                 )
 
         # Display
@@ -315,10 +314,10 @@ class CondType11(Conductor):
         patch_leg = []  # Symbol
         label_leg = []  # Text
         if self.Wins_wire > 0:
-            patch_leg.append(Patch(color=self.INS_COLOR))
+            patch_leg.append(mpl_patches.Patch(color=self.INS_COLOR))
             label_leg.append("Wire insulation")
 
-        patch_leg.append(Patch(color=self.COND_COLOR))
+        patch_leg.append(mpl_patches.Patch(color=self.COND_COLOR))
         label_leg.append("Active wire section")
 
         ax.legend(patch_leg, label_leg)

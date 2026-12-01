@@ -4,10 +4,10 @@ import csv
 import os
 from typing import TYPE_CHECKING, Any, ClassVar
 
-import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import plt
 from pyleecan.scidatatool.plot.gif import figure_to_rgb, save_gif
 from pyleecan._core.check import needed
 from pyleecan._core.check import check_dimensions, check_var

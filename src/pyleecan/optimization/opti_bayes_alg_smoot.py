@@ -3,10 +3,10 @@ from __future__ import annotations
 from datetime import datetime
 from typing import TYPE_CHECKING, cast
 
-import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import plt
 from pyleecan._core.check import needed
 from pyleecan._core.errors import OptimizationAttributeError
 from pyleecan._core.logger_context import get_logger

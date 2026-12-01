@@ -2,10 +2,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast
 
-import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Patch
 
+from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
 from pyleecan.slot.hole import Hole
@@ -377,7 +376,7 @@ class LamH(Lamination):
                 )
             if not is_edge_only and legend is not None and legend not in label_leg:
                 label_leg.append(legend)
-                patch_leg.append(Patch(color=color))
+                patch_leg.append(mpl_patches.Patch(color=color))
 
         ax.set_xlabel("(m)")
         ax.set_ylabel("(m)")

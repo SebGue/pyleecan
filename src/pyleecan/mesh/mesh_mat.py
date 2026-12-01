@@ -5,12 +5,10 @@ import os
 from itertools import repeat
 from typing import Dict, List, Literal, Optional, Tuple, Union, Any
 
-import meshio
 import numpy as np
-import pyvista as pv
-import pyvista.core  # noqa: F401 (loaded on demand)
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import meshio, pv
 from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan.definitions import RESULT_DIR

@@ -3,9 +3,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
-from matplotlib.patches import Patch
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import MagnetIndexError, ParentMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
@@ -496,7 +496,7 @@ class Hole(PyleecanModel):
             pass
 
         if display_magnet and HOLEM_LAB in [surf.label for surf in surf_hole]:
-            patch_leg.append(Patch(color=self.MAGNET_COLOR))
+            patch_leg.append(mpl_patches.Patch(color=self.MAGNET_COLOR))
             label_leg.append("Magnet")
             ax.legend(patch_leg, label_leg)
         if is_show_fig:

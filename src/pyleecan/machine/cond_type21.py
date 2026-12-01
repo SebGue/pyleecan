@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from matplotlib.patches import Patch, Rectangle
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan.machine.conductor import Conductor
 from pyleecan.scidatatool.plot.figure import init_fig
 
@@ -245,11 +245,11 @@ class CondType21(Conductor):
         # Conductor insulation
         Wcond = self.comp_width()
         Hcond = self.comp_height()
-        patches_list.append(Rectangle((0, 0), Wcond, Hcond, color="g"))
+        patches_list.append(mpl_patches.Rectangle((0, 0), Wcond, Hcond, color="g"))
 
         # Conductor
         patches_list.append(
-            Rectangle((self.Wins, self.Wins), self.Wbar, self.Hbar, color="r")
+            mpl_patches.Rectangle((self.Wins, self.Wins), self.Wbar, self.Hbar, color="r")
         )
 
         # Display
@@ -268,9 +268,9 @@ class CondType21(Conductor):
         patch_leg = []  # Symbol
         label_leg = []  # Text
         if self.Wins > 0:
-            patch_leg.append(Patch(color="g"))
+            patch_leg.append(mpl_patches.Patch(color="g"))
             label_leg.append("Conductor insulation")
-        patch_leg.append(Patch(color="r"))
+        patch_leg.append(mpl_patches.Patch(color="r"))
         label_leg.append("Active bar section")
 
         ax.legend(patch_leg, label_leg)

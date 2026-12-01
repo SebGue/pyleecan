@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import numpy as np
-from matplotlib.patches import Polygon
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.errors import AnglePolarArcError, NbPointPolarArcError
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
@@ -189,7 +189,7 @@ class PolarArc(Surface):
         edgecolor: str | None = None,
         is_edge_only: bool = False,
         linestyle: str | None = None,
-    ) -> list[Polygon]:
+    ) -> list[mpl_patches.Polygon]:
         """Returns the PolarArc Patch to be display in matplotlib
         Parameters
         ----------
@@ -238,7 +238,7 @@ class PolarArc(Surface):
             Zi_list.append(Z_list[ii].imag)
         point_list = list(zip(Zr_list, Zi_list))
         return [
-            Polygon(
+            mpl_patches.Polygon(
                 point_list, facecolor=color, edgecolor=edgecolor, linestyle=linestyle
             )
         ]

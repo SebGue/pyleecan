@@ -2,17 +2,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.lines import Line2D
-from matplotlib.patches import FancyArrowPatch, Patch
-from matplotlib.pyplot import plot, subplots
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_lines, mpl_patches, plt
 from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import LWC_SlotTooLong
-from pyleecan._vendor.swat_em import datamodel
 from pyleecan.definitions import config_dict, dict_2D
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.lam_slot import LamSlot
@@ -1128,6 +1124,9 @@ class LamSlotWind(LamSlot):
                     # Calling swat-em method for the winding if we want to plot the radial pattern
                     if is_winding_connection:
                         # generate a datamodel for the winding
+                        # Local import: heavy (openpyxl), for this method only
+                        from pyleecan._vendor.swat_em import datamodel
+
                         wdg = datamodel()
                         # generate winding from inputs
                         wdg.genwdg(
@@ -1187,7 +1186,7 @@ class LamSlotWind(LamSlot):
                     )
                 if not is_edge_only and legend is not None and legend not in label_leg:
                     label_leg.append(legend)
-                    patch_leg.append(Patch(color=color))
+                    patch_leg.append(mpl_patches.Patch(color=color))
 
         # Adding arrows between slots for winding radial pattern
         if head is not None:
@@ -1318,7 +1317,7 @@ class LamSlotWind(LamSlot):
                     angle = winding_direction * (arrow_size * self.Rext) / dist_AB
 
                     # Adding the arrow as a Patch
-                    line = FancyArrowPatch(
+                    line = mpl_patches.FancyArrowPatch(
                         start_point,
                         end_point,
                         connectionstyle="arc3,rad=" + str(angle),
@@ -1401,13 +1400,13 @@ class LamSlotWind(LamSlot):
                     if is_add_sign:
                         if "Phase +" not in label_leg:
                             # Adding + and - in the legend as separate patch
-                            patch_leg.append(Patch(color="w", hatch=self.PLUS_HATCH))
+                            patch_leg.append(mpl_patches.Patch(color="w", hatch=self.PLUS_HATCH))
                             patch_leg[-1].set_edgecolor("k")
                             label_leg.append("Phase +")
 
                         if "Phase -" not in label_leg:
                             # Adding + and - legend
-                            patch_leg.append(Patch(color="w", hatch=self.MINUS_HATCH))
+                            patch_leg.append(mpl_patches.Patch(color="w", hatch=self.MINUS_HATCH))
                             patch_leg[-1].set_edgecolor("k")
                             label_leg.append("Phase -")
 
@@ -1416,7 +1415,7 @@ class LamSlotWind(LamSlot):
                         if not phase_name[ii] in label_leg:
                             # Avoid adding twice the same label
                             index = ii % len(self.PHASE_COLORS)
-                            patch_leg.append(Patch(color=self.PHASE_COLORS[index]))
+                            patch_leg.append(mpl_patches.Patch(color=self.PHASE_COLORS[index]))
                             label_leg.append(phase_name[ii])
 
                 if is_legend:
@@ -1611,8 +1610,8 @@ class LamSlotWind(LamSlot):
             y.extend(Slot_rad)
 
         # Plot the Schematics Slots
-        fig, ax = subplots()
-        plot(x, y, "r-")
+        fig, ax = plt.subplots()
+        plt.plot(x, y, "r-")
 
         # First Winding Grid (Coordinate of the winding mark)
         range_x = np.linspace(-W0 / 2, W0 / 2, Ntan + 1, endpoint=False)
@@ -1628,7 +1627,7 @@ class LamSlotWind(LamSlot):
                         if wind_mat[r, theta, Zs, q] != 0:
                             # Add the correct mark at the correct coordinates
                             if wind_mat[r, theta, Zs, q] > 0:
-                                plot(
+                                plt.plot(
                                     Grid_x[r][theta] + Zs * (Wt + W0),
                                     Grid_y[r][theta],
                                     color=qs_color[q],
@@ -1638,7 +1637,7 @@ class LamSlotWind(LamSlot):
                                     markersize=20,
                                 )
                             else:
-                                plot(
+                                plt.plot(
                                     Grid_x[r][theta] + Zs * (Wt + W0),
                                     Grid_y[r][theta],
                                     color=qs_color[q],
@@ -1673,7 +1672,7 @@ class LamSlotWind(LamSlot):
         label_leg = []  # Text
         for q in range(0, qs):  # Positive mark
             sym_leg.append(
-                Line2D(
+                mpl_lines.Line2D(
                     [],
                     [],
                     color=qs_color[q],
@@ -1686,7 +1685,7 @@ class LamSlotWind(LamSlot):
             label_leg.append(qs_name[q] + "+")
         for q in range(0, qs):  # Negative mark
             sym_leg.append(
-                Line2D(
+                mpl_lines.Line2D(
                     [],
                     [],
                     color=qs_color[q],

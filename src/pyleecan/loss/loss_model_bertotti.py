@@ -2,11 +2,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
-from scipy.optimize import curve_fit
 
+from pyleecan._core.lazy_modules import plt, scipy_optimize
 from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
@@ -106,7 +105,7 @@ class LossModelBertotti(LossModel):
         ydata = np.array(loss)
 
         if free_indices:
-            popt, _ = curve_fit(
+            popt, _ = scipy_optimize.curve_fit(
                 comp_loss,
                 xdata,
                 ydata,

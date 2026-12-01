@@ -3,9 +3,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
-from matplotlib.patches import Patch
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.pyleecan_model import PyleecanModel
@@ -324,7 +324,7 @@ class Frame(PyleecanModel):
             ax.set_ylim(-Lim, Lim, auto=True)
 
             if not is_edge_only:
-                patch_leg.append(Patch(color=self.FRAME_COLOR))
+                patch_leg.append(mpl_patches.Patch(color=self.FRAME_COLOR))
                 label_leg.append("Frame")
                 ax.legend(patch_leg, label_leg)
             if is_show_fig:

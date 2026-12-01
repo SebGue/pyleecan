@@ -5,9 +5,9 @@ import subprocess
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
-from meshio import read
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import meshio
 from pyleecan._core.check import needed
 from pyleecan import __version__
 from pyleecan._core.errors import FieldMissingError, NotImplementedYetError
@@ -354,7 +354,7 @@ class MagElmer(Magnetics):
         meshsol.mesh = meshvtk
 
         result_filename = os.path.join(elmermesh_folder, "step_t0002.vtu")
-        meshsolvtu = read(result_filename)
+        meshsolvtu = meshio.read(result_filename)
         # pt_data = meshsolvtu.point_data
         cell_data = meshsolvtu.cell_data
 

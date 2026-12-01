@@ -3,8 +3,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
-from scipy.optimize import curve_fit
 
+from pyleecan._core.lazy_modules import scipy_optimize
 from pyleecan._core.pyleecan_model import PyleecanModel
 
 
@@ -66,7 +66,7 @@ class ModelBH(PyleecanModel):
         B = BH[:, 1]
 
         # Find the optimum parameter for curve fitting
-        popt, _ = curve_fit(self.BH_func, H, B, p0=np.array([self.param1, self.param2]))
+        popt, _ = scipy_optimize.curve_fit(self.BH_func, H, B, p0=np.array([self.param1, self.param2]))
 
         param1 = popt[0]
         param2 = popt[1]

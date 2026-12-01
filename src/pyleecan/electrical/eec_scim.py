@@ -3,9 +3,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 import numpy as np
-import scipy.interpolate as scp_int
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import scipy_interpolate
 from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
@@ -629,7 +629,7 @@ class EEC_SCIM(EEC):
 
         # recalculating magnetizing inductance
         # linear interpolation with linear extrapolation if Im is outside Im_table
-        Lm1 = scp_int.interp1d(
+        Lm1 = scipy_interpolate.interp1d(
             self.Im_table, self.Lm_table, kind="linear", fill_value="extrapolate"
         )(abs(Im))
         # linear interpolation with nearest extrapolation if Im is outside Im_table

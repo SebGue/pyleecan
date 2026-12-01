@@ -2,11 +2,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
 
-import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Patch, Rectangle, Wedge
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import SCC_NotARotor, SCC_WrongCond
@@ -456,7 +455,7 @@ class LamSquirrelCage(LamSlotWind):
             try:
                 Rmw = self.needed_slot().comp_radius_mid_active(lam=self)
                 patches.append(
-                    Wedge(
+                    mpl_patches.Wedge(
                         (0, 0),
                         Rmw + self.Hscr / 2.0,
                         0,
@@ -487,7 +486,7 @@ class LamSquirrelCage(LamSlotWind):
             for patch in patches:
                 ax.add_patch(patch)
             if "Short Circuit Ring" not in label_leg:
-                patch_leg.append(Patch(color=self.SCR_COLOR))
+                patch_leg.append(mpl_patches.Patch(color=self.SCR_COLOR))
                 label_leg.append("Short Circuit Ring")
 
             ax.legend(patch_leg, label_leg)
@@ -743,7 +742,7 @@ class LamSquirrelCage(LamSlotWind):
         # Draw Lamination rectangle(s)
         if self.Rint == 0:
             patches.append(
-                Rectangle(
+                mpl_patches.Rectangle(
                     xy=(ZLamExt.real, ZLamExt.imag),
                     width=Lt,
                     height=2 * self.Rext,
@@ -752,7 +751,7 @@ class LamSquirrelCage(LamSlotWind):
             )
         else:
             patches.append(  # Left
-                Rectangle(
+                mpl_patches.Rectangle(
                     xy=(ZLamExt.real, ZLamExt.imag),
                     width=Lt,
                     height=self.Rext - self.Rint,
@@ -760,7 +759,7 @@ class LamSquirrelCage(LamSlotWind):
                 )
             )
             patches.append(  # Right
-                Rectangle(
+                mpl_patches.Rectangle(
                     xy=(ZLamInt.real, ZLamInt.imag),
                     width=Lt,
                     height=self.Rext - self.Rint,
@@ -770,7 +769,7 @@ class LamSquirrelCage(LamSlotWind):
 
         # Add Lewout rectangles
         patches.append(  # Top Right
-            Rectangle(
+            mpl_patches.Rectangle(
                 xy=(ZBarTopR.real, ZBarTopR.imag),
                 width=Le,
                 height=Ha,
@@ -778,7 +777,7 @@ class LamSquirrelCage(LamSlotWind):
             )
         )
         patches.append(  # Bot Right
-            Rectangle(
+            mpl_patches.Rectangle(
                 xy=(ZBarBotR.real, ZBarBotR.imag),
                 width=Le,
                 height=Ha,
@@ -786,7 +785,7 @@ class LamSquirrelCage(LamSlotWind):
             )
         )
         patches.append(  # Top Left
-            Rectangle(
+            mpl_patches.Rectangle(
                 xy=(ZBarTopL.real, ZBarTopL.imag),
                 width=Le,
                 height=Ha,
@@ -794,7 +793,7 @@ class LamSquirrelCage(LamSlotWind):
             )
         )
         patches.append(  # Bot Left
-            Rectangle(
+            mpl_patches.Rectangle(
                 xy=(ZBarBotL.real, ZBarBotL.imag),
                 width=Le,
                 height=Ha,
@@ -803,7 +802,7 @@ class LamSquirrelCage(LamSlotWind):
         )
         # Add short circuit ring rectangles
         patches.append(
-            Rectangle(
+            mpl_patches.Rectangle(
                 xy=(ZscrRight.real, ZscrRight.imag),
                 width=Lscr,
                 height=abs(2 * ZscrRight.imag),
@@ -811,7 +810,7 @@ class LamSquirrelCage(LamSlotWind):
             )
         )
         patches.append(
-            Rectangle(
+            mpl_patches.Rectangle(
                 xy=(ZscrLeft.real, ZscrLeft.imag),
                 width=Lscr,
                 height=abs(2 * ZscrLeft.imag),
@@ -830,14 +829,14 @@ class LamSquirrelCage(LamSlotWind):
         ax.set_title("Squirrel Cage Rotor side view")
         # Set legend
         if self.is_stator:
-            patch_leg.append(Patch(color=self.STATOR_COLOR))
+            patch_leg.append(mpl_patches.Patch(color=self.STATOR_COLOR))
             label_leg.append("Stator")
         elif not self.is_stator and "Rotor" not in label_leg:
-            patch_leg.append(Patch(color=self.ROTOR_COLOR))
+            patch_leg.append(mpl_patches.Patch(color=self.ROTOR_COLOR))
             label_leg.append("Rotor")
-        patch_leg.append(Patch(color=self.BAR_COLOR))
+        patch_leg.append(mpl_patches.Patch(color=self.BAR_COLOR))
         label_leg.append("Bar")
-        patch_leg.append(Patch(color=self.SCR_COLOR))
+        patch_leg.append(mpl_patches.Patch(color=self.SCR_COLOR))
         label_leg.append("Short Circuit Ring")
         ax.legend(patch_leg, label_leg)
         if is_show_fig:

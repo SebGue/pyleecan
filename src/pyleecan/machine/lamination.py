@@ -3,11 +3,10 @@ from __future__ import annotations
 from math import gcd
 from typing import TYPE_CHECKING, Any, ClassVar
 
-import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Patch
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import (
@@ -1690,7 +1689,7 @@ class Lamination(PyleecanModel):
                 )
             if not is_edge_only and legend is not None and legend not in label_leg:
                 label_leg.append(legend)
-                patch_leg.append(Patch(color=color))
+                patch_leg.append(mpl_patches.Patch(color=color))
 
         # Display the result
         ax.set_xlabel("(m)")
@@ -1794,8 +1793,8 @@ class Lamination(PyleecanModel):
             name = "Rotor"
             color = self.ROTOR_COLOR
         patch_leg = [
-            Patch(facecolor=color, edgecolor="k"),
-            Patch(facecolor=self.PATCH_COLOR_ALPHA, edgecolor="r", linestyle="--"),
+            mpl_patches.Patch(facecolor=color, edgecolor="k"),
+            mpl_patches.Patch(facecolor=self.PATCH_COLOR_ALPHA, edgecolor="r", linestyle="--"),
         ]
         label_leg = ["Current " + name, "Notches"]
         ax.set_axis_off()

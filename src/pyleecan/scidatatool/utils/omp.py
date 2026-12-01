@@ -1,8 +1,8 @@
 from math import floor
 
 import numpy as np
-from scipy.fft import idct
 
+from pyleecan._core.lazy_modules import scipy_fft
 from pyleecan._core.optional_module import OptionalModule
 
 linear_model = OptionalModule("sklearn.linear_model", "omp")
@@ -86,7 +86,7 @@ def comp_dictionary(n: int, M: np.ndarray) -> np.ndarray:
     dictionary: concatenation of the DST and DCT's matrix
     """
 
-    DCT = idct(np.identity(n), type=2, norm="ortho", axis=0)
+    DCT = scipy_fft.idct(np.identity(n), type=2, norm="ortho", axis=0)
     DCT = DCT[M]
 
     # DST with normed columns

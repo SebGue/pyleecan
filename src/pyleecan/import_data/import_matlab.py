@@ -3,8 +3,8 @@ from __future__ import annotations
 import os
 
 import numpy as np
-from scipy.io import loadmat
 
+from pyleecan._core.lazy_modules import scipy_io
 from pyleecan._core.errors import MatFileError
 from pyleecan.import_data.import_matrix import ImportMatrix
 
@@ -47,7 +47,7 @@ class ImportMatlab(ImportMatrix):
         if not os.path.isfile(self.file_path):
             raise MatFileError("ERROR: The mat file doesn't exist " + self.file_path)
 
-        data_dict = loadmat(self.file_path)
+        data_dict = scipy_io.loadmat(self.file_path)
         if self.var_name not in data_dict:
             raise MatFileError(
                 "ERROR: The variable "

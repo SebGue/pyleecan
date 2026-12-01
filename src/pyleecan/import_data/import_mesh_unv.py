@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import numpy as np
-import pyuff
 
+from pyleecan._core.lazy_modules import pyuff
 from pyleecan.import_data.import_ import Import
 
 

@@ -1,6 +1,6 @@
 import numpy as np
-import scipy.interpolate as scp_int
 
+from pyleecan._core.lazy_modules import scipy_interpolate
 from pyleecan.scidatatool.utils.set_routines import unique_tol
 
 
@@ -219,7 +219,7 @@ def change_referential_waveform(
         valk[-1, -1] = val0[0, 0, k]
 
         # Perform 2D interpolation
-        val_new[:, :, k] = scp_int.RegularGridInterpolator(
+        val_new[:, :, k] = scipy_interpolate.RegularGridInterpolator(
             ta_in, valk, method="linear"
         )(ta_out).reshape((Nt, Na))
 

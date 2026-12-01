@@ -2,13 +2,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-import matplotlib
-import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib import colors
-from matplotlib.image import NonUniformImage
-from mpl_toolkits.mplot3d import Axes3D, art3d
 
+from pyleecan._core.lazy_modules import mpl_art3d, mpl_colors, mpl_image, mplot3d, plt
 from pyleecan.scidatatool.plot import COLORS
 from pyleecan.scidatatool.plot.figure import init_fig
 
@@ -180,11 +176,11 @@ def plot_3D(
 
     # Plot
     if type_plot == "stem":
-        if not isinstance(ax, Axes3D):
+        if not isinstance(ax, mplot3d.Axes3D):
             raise TypeError("3D plots need 3D axes (projection=3d)")
-        cmap = matplotlib.colormaps.get_cmap(colormap)
+        cmap = plt.get_cmap(colormap)
         for xi, yi, zi in zip(Xdata, Ydata, Zdata):
-            line = art3d.Line3D(
+            line = mpl_art3d.Line3D(
                 *zip((xi, yi, 0), (xi, yi, zi)),
                 linewidth=2.0,
                 marker="o",
@@ -220,7 +216,7 @@ def plot_3D(
         ax3d.yaxis.pane.set_edgecolor("w")
         ax3d.zaxis.pane.set_edgecolor("w")
     elif type_plot == "surf":
-        if not isinstance(ax, Axes3D):
+        if not isinstance(ax, mplot3d.Axes3D):
             raise TypeError("3D plots need 3D axes (projection=3d)")
         ax.plot_surface(Xdata, Ydata, Zdata, cmap=colormap)
         ax.set_xlim3d(x_max, x_min)
@@ -261,7 +257,7 @@ def plot_3D(
         if Xdata[-1] < Xdata[0]:
             Xdata = Xdata[::-1]
             Zdata = Zdata[::-1, :]
-        im = NonUniformImage(
+        im = mpl_image.NonUniformImage(
             ax,
             interpolation=interpolation,
             extent=(x_min, x_max, y_max, y_min),
@@ -324,7 +320,7 @@ def plot_3D(
                 shading=shading,
                 antialiased=True,
                 picker=True,
-                norm=colors.PowerNorm(vmin=z_min, vmax=z_max, gamma=gamma),
+                norm=mpl_colors.PowerNorm(vmin=z_min, vmax=z_max, gamma=gamma),
             )
             # Number of ticks on the colorbar
             N = n_ticks
@@ -403,7 +399,7 @@ def plot_3D(
         ax.set_title(title)
 
     if is_3d:
-        if not isinstance(ax, Axes3D):
+        if not isinstance(ax, mplot3d.Axes3D):
             raise TypeError("3D plots need 3D axes (projection=3d)")
         for item in (
             [ax.xaxis.label, ax.yaxis.label, ax.zaxis.label]

@@ -226,7 +226,7 @@ def simulation(is_force, n_time=256, n_angle=2048):
         }
 
     MagFEMM.comp_flux_airgap = comp_flux_airgap
-    simu = get("Simu1", "simulation")(name="benchmark", machine=machine())
+    simu = get("Simu1", "simulation")(name="simu", machine=machine())
     simu.input = get("InputCurrent", "simulation")(
         OP=get("OPdq", "simulation")(N0=2000, Id_ref=-100, Iq_ref=200),
         Nt_tot=n_time,

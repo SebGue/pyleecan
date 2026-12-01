@@ -2,15 +2,13 @@ from __future__ import annotations
 
 import os
 import shutil
-from typing import TYPE_CHECKING, Literal, Optional, Any
+from typing import TYPE_CHECKING, Annotated, Any, Literal
 
 import numpy as np
-import pyvista as pv
-import pyvista.core  # noqa: F401 (loaded on demand)
-from meshio import read
-from pydantic import Field
-from vtk import vtkPointSet
+from pydantic import BeforeValidator, Field
+from pydantic_core import PydanticCustomError
 
+from pyleecan._core.lazy_modules import meshio, pv, vtk_data_model
 from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray
@@ -26,6 +24,29 @@ from pyleecan.mesh.ref_quad9 import RefQuad9
 from pyleecan.mesh.ref_segment_p1 import RefSegmentP1
 from pyleecan.mesh.ref_triangle3 import RefTriangle3
 from pyleecan.mesh.scalar_product_l2 import ScalarProductL2
+
+
+def _instance_of(get_class):
+    """Validator: None or object of a class of PyVista or VTK, loaded when it is checked."""
+
+    def check(value):
+        if value is not None and not isinstance(value, get_class()):
+            raise PydanticCustomError(
+                "is_instance_of",
+                "Input should be an instance of {class_name}",
+                {"class_name": get_class().__name__},
+            )
+        return value
+
+    return BeforeValidator(check)
+
+
+if TYPE_CHECKING:
+    from pyvista import PolyData
+    from vtkmodules.vtkCommonDataModel import vtkPointSet
+else:
+    PolyData = Annotated[Any, _instance_of(lambda: pv.PolyData)]
+    vtkPointSet = Annotated[Any, _instance_of(lambda: vtk_data_model.vtkPointSet)]
 
 
 class MeshVTK(Mesh):
@@ -75,7 +96,7 @@ class MeshVTK(Mesh):
     """Path where the mesh is stored"""
     name: str = "mesh"
     """Name of the mesh file"""
-    surf: pv.core.pointset.PolyData | None = Field(
+    surf: PolyData | None = Field(
         default=None, json_schema_extra={"as_dict": "1"}
     )
     """Pyvista object of the outer surface"""
@@ -290,7 +311,7 @@ class MeshVTK(Mesh):
             if self.format != "vtk" and self.format != "vtu":
                 # Write vtk files with meshio
                 # in case replace whitespace in point data keys since vtk doesn't like it
-                mesh = read(self.get_path(name=self.name, file_format=self.format))
+                mesh = meshio.read(self.get_path(name=self.name, file_format=self.format))
                 mesh.point_data = {
                     k.replace(" ", "_"): v for k, v in mesh.point_data.items()
                 }

@@ -3,9 +3,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import numpy as np
-import scipy.interpolate as scp_int
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import scipy_interpolate
 from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
@@ -363,22 +363,22 @@ class LUTdq(LUT):
 
         if nd == 1:
             # 1D interpolation along q axis
-            Phi_dqh_interp = scp_int.interp1d(
+            Phi_dqh_interp = scipy_interpolate.interp1d(
                 XIq, Phi_dqh_mean_reg, kind="linear", axis=1
             )
         elif nq == 1:
             # 1D interpolation along d axis
-            Phi_dqh_interp = scp_int.interp1d(
+            Phi_dqh_interp = scipy_interpolate.interp1d(
                 XId, Phi_dqh_mean_reg, kind="linear", axis=0
             )
         elif is_rect_interp:
             # 2D regular grid interpolation
-            Phi_dqh_interp = scp_int.RegularGridInterpolator(
+            Phi_dqh_interp = scipy_interpolate.RegularGridInterpolator(
                 (XId, XIq), Phi_dqh_mean_reg, method="linear"
             )
         else:
             # 2D scattered interpolation
-            Phi_dqh_interp = scp_int.LinearNDInterpolator(
+            Phi_dqh_interp = scipy_interpolate.LinearNDInterpolator(
                 (OP_matrix[:, 1], OP_matrix[:, 2]), Phi_dqh_mean[:, 0:2]
             )
 
@@ -512,23 +512,23 @@ class LUTdq(LUT):
 
         if nd == 1:
             # 1D interpolation along q axis
-            Ploss_dqh_interp = scp_int.interp1d(
+            Ploss_dqh_interp = scipy_interpolate.interp1d(
                 XIq, Ploss_dqh_mat, kind="linear", axis=1
             )
         elif nq == 1:
             # 1D interpolation along d axis
-            Ploss_dqh_interp = scp_int.interp1d(
+            Ploss_dqh_interp = scipy_interpolate.interp1d(
                 XId, Ploss_dqh_mat, kind="linear", axis=0
             )
         elif is_rect_interp:
             # regular grid interpolation
-            Ploss_dqh_interp = scp_int.RegularGridInterpolator(
+            Ploss_dqh_interp = scipy_interpolate.RegularGridInterpolator(
                 (XId, XIq), Ploss_dqh_mat, method="linear"
             )
         else:
             # scattered interpolation
             # not working since LinearNDInterpolator is not of same class as RegularGridInterpolator
-            Ploss_dqh_interp = scp_int.LinearNDInterpolator(
+            Ploss_dqh_interp = scipy_interpolate.LinearNDInterpolator(
                 (OP_matrix[:, 1], OP_matrix[:, 2]), Ploss_dqh
             )
 
@@ -591,23 +591,23 @@ class LUTdq(LUT):
 
         if nd == 1:
             # 1D interpolation along q axis
-            Tem_rip_interp = scp_int.interp1d(
+            Tem_rip_interp = scipy_interpolate.interp1d(
                 XIq, Tem_rip_pp_dqh_reg, kind="linear", axis=1
             )
         elif nq == 1:
             # 1D interpolation along d axis
-            Tem_rip_interp = scp_int.interp1d(
+            Tem_rip_interp = scipy_interpolate.interp1d(
                 XId, Tem_rip_pp_dqh_reg, kind="linear", axis=0
             )
         elif is_rect_interp:
             # 2D regular grid interpolation
-            Tem_rip_interp = scp_int.RegularGridInterpolator(
+            Tem_rip_interp = scipy_interpolate.RegularGridInterpolator(
                 (XId, XIq), Tem_rip_pp_dqh_reg, method="linear"
             )
         else:
             # 2D scattered interpolation
             # not working since LinearNDInterpolator is not of same class as RegularGridInterpolator
-            Tem_rip_interp = scp_int.LinearNDInterpolator(
+            Tem_rip_interp = scipy_interpolate.LinearNDInterpolator(
                 (OP_matrix[:, 1], OP_matrix[:, 2]), Tem_rip_pp_dqh
             )
 

@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import plt
 from pyleecan.machine.lam_h import LamH
 from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.hole import Hole

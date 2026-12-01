@@ -3,7 +3,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import numpy as np
-from scipy.interpolate import interp1d
+
+from pyleecan._core.lazy_modules import scipy_interpolate
 
 if TYPE_CHECKING:
     pass
@@ -109,7 +110,7 @@ def get_interpolation(
         )
 
     else:
-        f = interp1d(axis_values, values, axis=index, fill_value="extrapolate")
+        f = scipy_interpolate.interp1d(axis_values, values, axis=index, fill_value="extrapolate")
         return f(new_axis_values)
 
 

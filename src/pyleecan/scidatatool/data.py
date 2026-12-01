@@ -4,11 +4,10 @@ import os
 from glob import glob
 from typing import TYPE_CHECKING, Any, ClassVar
 
-import imageio
 import numpy as np
-from matplotlib.pyplot import subplots
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import imageio, plt
 from pyleecan._core.check import check_var
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.pyleecan_model import PyleecanModel
@@ -160,7 +159,7 @@ class Data(PyleecanModel):
                         if component_list is None:  # default: extract all components
                             component_list = list(data.components)
                         ncomp = len(component_list)
-                        fig, axs = subplots(
+                        fig, axs = plt.subplots(
                             2, ncomp, tight_layout=True, figsize=(20, 10)
                         )
                         for j in range(0, index_max, index_step):
@@ -190,7 +189,7 @@ class Data(PyleecanModel):
                         component_list = list(data_list.components)
                     ncomp = len(component_list)
                     for j in range(0, index_max, index_step):
-                        fig, axs = subplots(
+                        fig, axs = plt.subplots(
                             1, ncomp, tight_layout=True, figsize=(20, 10)
                         )
                         save_path_temp = save_path + "\\temp_" + str(j) + ".png"

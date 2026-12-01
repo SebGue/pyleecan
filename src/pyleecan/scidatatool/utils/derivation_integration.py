@@ -1,6 +1,6 @@
 import numpy as np
-import scipy.integrate as scp_int
 
+from pyleecan._core.lazy_modules import scipy_integrate
 from pyleecan._core.errors import AxisError
 
 
@@ -72,7 +72,7 @@ def antiderivate(
                 values_full[-1, ...] = (-1) ** int(is_aper) * values[0, ...]
             # Anti-derivate along axis
             values = np.roll(
-                scp_int.cumulative_trapezoid(values_full, x=ax_full, axis=0),
+                scipy_integrate.cumulative_trapezoid(values_full, x=ax_full, axis=0),
                 shift=1,
                 axis=0,
             )
@@ -185,7 +185,7 @@ def integrate_local_pattern(
 
         # Trapezoidal integration on each segment and calculate position of each segment middle
         for ii in range(shape[0]):
-            values_int[ii, ...] = scp_int.trapezoid(
+            values_int[ii, ...] = scipy_integrate.trapezoid(
                 values[ii : ii + 2, ...], x=ax_val[ii : ii + 2], axis=0
             )
             ax_int[ii] = np.mean(ax_val[ii : ii + 2])

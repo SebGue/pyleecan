@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
-from scipy import integrate, signal
 
+from pyleecan._core.lazy_modules import plt, scipy_integrate, scipy_signal
 from pyleecan._core.check import needed
 from pyleecan.import_data.import_matrix import ImportMatrix
 
@@ -160,7 +159,7 @@ class ImportGenPWM(ImportMatrix):
             )
         else:
             wswiT = 2 * np.pi * time * fswi
-            Y = signal.sawtooth(wswiT, 0.5)
+            Y = scipy_signal.sawtooth(wswiT, 0.5)
 
         return Y
 
@@ -243,7 +242,7 @@ class ImportGenPWM(ImportMatrix):
                 np.pi * (fswi_max - fswi) / Tpwmu[-1] * Tpwmu**2
                 + 2 * np.pi * fswi * Tpwmu
             )
-            carrier = Vdc1 / 2 * signal.sawtooth(wswiT, 0.5)
+            carrier = Vdc1 / 2 * scipy_signal.sawtooth(wswiT, 0.5)
 
         elif fswimode == 2 or fswimode == 3:  # Random fswi & Symmetrical random fswi
             t1 = round(Tpwmu[-1] * 5000000)  # Number of points
@@ -281,10 +280,10 @@ class ImportGenPWM(ImportMatrix):
 
             Tpwmu_10 = np.linspace(0, (t1 - 1) / 5000000, t1, endpoint=True)
             np.linspace(0, (t1 - 1) / 5000000, t1, endpoint=True)
-            carrier = integrate.cumulative_trapezoid(fswi, Tpwmu_10, initial=0)
+            carrier = scipy_integrate.cumulative_trapezoid(fswi, Tpwmu_10, initial=0)
             Aml_tri = max(carrier)
             carrier = carrier / Aml_tri * Vdc1 - Vdc1 / 2 * np.ones(np.size(Tpwmu_10))
-            carrier = signal.resample(carrier, len(Tpwmu))
+            carrier = scipy_signal.resample(carrier, len(Tpwmu))
 
         elif fswimode == 4:  # Random amplitude carrier wave
             carrier = Vdc1 / 2 * (self.comp_carrier(Tpwmu))

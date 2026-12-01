@@ -3,9 +3,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
-from matplotlib.patches import Patch
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.pyleecan_model import PyleecanModel
@@ -209,7 +209,7 @@ class Shaft(PyleecanModel):
 
         # Add legend
         if not is_edge_only:
-            patch_leg.append(Patch(color=self.SHAFT_COLOR))
+            patch_leg.append(mpl_patches.Patch(color=self.SHAFT_COLOR))
             label_leg.append("Shaft")
 
             ax.legend(patch_leg, label_leg)

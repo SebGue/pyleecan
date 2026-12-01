@@ -2,13 +2,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-import matplotlib.animation as animation
-import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Patch, Polygon
-from matplotlib.pyplot import subplots
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_animation, mpl_patches, plt
 from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import (
@@ -1188,8 +1185,8 @@ class Machine(PyleecanModel):
                 machine=comp_machine,
             )
             patch_leg = [
-                Patch(facecolor=self.PATCH_COLOR_ALPHA, edgecolor="k"),
-                Patch(facecolor=self.PATCH_COLOR_ALPHA, edgecolor="r", linestyle="--"),
+                mpl_patches.Patch(facecolor=self.PATCH_COLOR_ALPHA, edgecolor="k"),
+                mpl_patches.Patch(facecolor=self.PATCH_COLOR_ALPHA, edgecolor="r", linestyle="--"),
             ]
             if comp_legend is None:
                 comp_legend = "Compared machine"
@@ -1264,7 +1261,7 @@ class Machine(PyleecanModel):
         """
 
         # Display
-        fig, axes = subplots()
+        fig, axes = plt.subplots()
         axes.set_xlabel("(m)")
         axes.set_ylabel("(m)")
         axes.set_title("Machine")
@@ -1300,12 +1297,12 @@ class Machine(PyleecanModel):
             for surf, patches in zip(Rsurf, rotor_patches):
                 surf.rotate(Dalpha)
                 for patch, rotor_patch in zip(surf.get_patches(), patches):
-                    if isinstance(patch, Polygon):
+                    if isinstance(patch, mpl_patches.Polygon):
                         rotor_patch.set_xy(patch.get_xy())
             return all_patches
 
         # Animation definition
-        anim = animation.FuncAnimation(
+        anim = mpl_animation.FuncAnimation(
             fig,
             update_rotor,
             init_func=init,

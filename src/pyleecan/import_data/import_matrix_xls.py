@@ -4,9 +4,9 @@ import os
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
-from pandas import ExcelFile, read_excel
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import pd
 from pyleecan._core.errors import XlsFileError
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan._core.functions import resolve_wildcard_path
@@ -74,12 +74,12 @@ class ImportMatrixXls(ImportMatrix):
             self.usecols = None
 
         if self.is_allsheets:
-            with ExcelFile(file_path) as xl:
+            with pd.ExcelFile(file_path) as xl:
                 Nsheets = len(xl.sheet_names)
             values_list = []
             axes_dict = {}
             for i in range(Nsheets):
-                df = read_excel(
+                df = pd.read_excel(
                     file_path,
                     i,
                     header=None,
@@ -127,7 +127,7 @@ class ImportMatrixXls(ImportMatrix):
                 return values_3d
 
         else:
-            df = read_excel(
+            df = pd.read_excel(
                 file_path,
                 self.sheet,
                 header=None,

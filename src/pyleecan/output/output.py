@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 from pydantic import Field
-from scipy.io import savemat
 
+from pyleecan._core.lazy_modules import scipy_io
 from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import GetOutError
@@ -216,7 +216,7 @@ class Output(PyleecanModel):
             # if self.mag.emf is not None:
             #     data_dict["emf"] = self.mag.emf.get_along("time")
         # Save result
-        savemat(file_path, data_dict)
+        scipy_io.savemat(file_path, data_dict)
 
     # Inlined from Methods.Output.Output.getter.get_angle_rotor
     def get_angle_rotor(self, Time: Data | None = None) -> np.ndarray:

@@ -2,11 +2,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
-from pylab import False_
 
+from pyleecan._core.lazy_modules import plt
 from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
@@ -83,7 +82,7 @@ class EEC_PMSM(EEC):
 
     # Inlined from Methods.Simulation.EEC_PMSM.comp_BEMF_harmonics
     @staticmethod
-    def comp_BEMF_harmonics(Phi_A, Phi_B, Phi_C, delta, time, is_test=False_):
+    def comp_BEMF_harmonics(Phi_A, Phi_B, Phi_C, delta, time, is_test=False):
         """
         Compute the back electromotive force harmonics from magnet fluxes (PMSM)
 

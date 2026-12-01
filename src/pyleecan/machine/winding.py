@@ -2,18 +2,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, ClassVar
 
-import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import FancyArrowPatch, Patch, Rectangle
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import WindingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
-from pyleecan._vendor.swat_em import datamodel
-from pyleecan._vendor.swat_em.config import config
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.utils.plane_geometry import inter_line_line
 from pyleecan.machine.conductor import Conductor
@@ -192,6 +189,8 @@ class Winding(PyleecanModel):
             Zs/qs/2 must be an integer
 
         """
+        # Local import: heavy (openpyxl), for this method only
+        from pyleecan._vendor.swat_em import datamodel
 
         if Zs is None:
             if not hasattr(lam, "slot") and not hasattr(lam, "slot_list"):
@@ -872,6 +871,9 @@ class Winding(PyleecanModel):
         machine : Machine, optional
             Machine of the lamination, for the window title
         """
+        # Local import: heavy (openpyxl), for this method only
+        from pyleecan._vendor.swat_em import datamodel
+        from pyleecan._vendor.swat_em.config import config
 
         # Recovering the colors of the phases
         if (
@@ -950,7 +952,7 @@ class Winding(PyleecanModel):
         for idx_slot in range(Zs_per + 1):
             point = xy[idx_slot]
             width_patch = width[idx_slot]
-            patch = Rectangle(
+            patch = mpl_patches.Rectangle(
                 xy=point,
                 width=width_patch,
                 height=height,
@@ -1110,14 +1112,14 @@ class Winding(PyleecanModel):
                             start_point_1 = point_list_updated[0]
                             start_point_2 = point_list_updated[3]
 
-                    arrow_1 = FancyArrowPatch(
+                    arrow_1 = mpl_patches.FancyArrowPatch(
                         (start_point_1.real, start_point_1.imag),
                         (start_point_1.real, 0),
                         facecolor=self.PHASE_COLORS[idx_phase],
                         linewidth=0,
                         arrowstyle="Simple, tail_width=0, head_width=8, head_length=12",
                     )
-                    arrow_2 = FancyArrowPatch(
+                    arrow_2 = mpl_patches.FancyArrowPatch(
                         (start_point_2.real, start_point_2.imag),
                         (start_point_2.real, 0),
                         facecolor=self.PHASE_COLORS[idx_phase],
@@ -1202,10 +1204,10 @@ class Winding(PyleecanModel):
         # Step 3-7: Setting the legend of the figure
         # Adding lamination name in the lamination
         if lam.is_stator and "Stator" not in label_leg:
-            patch_leg.append(Patch(color=self.STATOR_COLOR))
+            patch_leg.append(mpl_patches.Patch(color=self.STATOR_COLOR))
             label_leg.append("Stator")
         elif not lam.is_stator and "Rotor" not in label_leg:
-            patch_leg.append(Patch(color=self.ROTOR_COLOR))
+            patch_leg.append(mpl_patches.Patch(color=self.ROTOR_COLOR))
             label_leg.append("Rotor")
 
         # Adding each Phase name in the lamination
@@ -1214,7 +1216,7 @@ class Winding(PyleecanModel):
             # Avoid adding twice the same label
             if not phase_name[idx_phase_nb] in label_leg:
                 index = idx_phase_nb % len(self.PHASE_COLORS)
-                patch_leg.append(Patch(color=self.PHASE_COLORS[index]))
+                patch_leg.append(mpl_patches.Patch(color=self.PHASE_COLORS[index]))
                 label_leg.append(phase_name[idx_phase_nb])
 
         # Adding the legend if necessary
@@ -1248,6 +1250,10 @@ class Winding(PyleecanModel):
             Lamination holding the winding
 
         """
+        # Local import: heavy (openpyxl), for this method only
+        from pyleecan._vendor.swat_em import datamodel
+        from pyleecan._vendor.swat_em.config import config
+
         Zs = lam.get_Zs()
 
         p = lam.needed_pole_pair_number()

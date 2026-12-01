@@ -3,11 +3,10 @@ from __future__ import annotations
 from sys import getsizeof
 from typing import TYPE_CHECKING, ClassVar
 
-import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.colors import LinearSegmentedColormap
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_colors, plt
 from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import PlotError, XOutputError
@@ -313,7 +312,7 @@ class XOutput(Output):
 
         # TODO define the colormap according to Pyleecan graphical chart
         # Colormap definition
-        cm = LinearSegmentedColormap.from_list(
+        cm = mpl_colors.LinearSegmentedColormap.from_list(
             "colormap",
             [(35 / 255, 89 / 255, 133 / 255), (250 / 255, 202 / 255, 56 / 255)],
             N=max(self["ngen"].result) + 1,

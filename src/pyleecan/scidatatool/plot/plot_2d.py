@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import matplotlib.pyplot as plt
 import numpy as np
 
+from pyleecan._core.lazy_modules import plt
 from pyleecan.scidatatool.plot import COLORS, LINESTYLES
 from pyleecan.scidatatool.plot.figure import init_fig
 

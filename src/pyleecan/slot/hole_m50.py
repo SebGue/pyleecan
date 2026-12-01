@@ -2,11 +2,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
-from scipy.optimize import fsolve
 
+from pyleecan._core.lazy_modules import plt, scipy_optimize
 from pyleecan._core.errors import (
     ParentMissingError,
     S50_H01CheckError,
@@ -177,7 +176,7 @@ class HoleM50(HoleMag):
             Z6 * np.exp(1j * hssp),
         )
         # numerical resolution to find the last point Z2
-        x = fsolve(
+        x = scipy_optimize.fsolve(
             lambda x: np.imag((Z3r - (Z1r - x)) / (Z6r - Z3r)), self.H3 - self.H2
         )
         Z2 = (Z1r - x[0]) * np.exp(-1j * hssp)

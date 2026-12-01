@@ -10,9 +10,9 @@ from io import StringIO
 from random import choice, sample
 from typing import TYPE_CHECKING, Any, cast
 
-import matplotlib.pyplot as plt
 import numpy as np
 
+from pyleecan._core.lazy_modules import plt
 from pyleecan._core.check import needed
 from pyleecan._core.errors import OptimizationAttributeError
 from pyleecan._core.logger_context import get_logger

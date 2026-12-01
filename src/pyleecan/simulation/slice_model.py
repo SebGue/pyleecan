@@ -4,8 +4,8 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from pydantic import Field
-from scipy.stats import norm
 
+from pyleecan._core.lazy_modules import scipy_stats
 from pyleecan._core.check import needed
 from pyleecan._core.errors import InputError
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
@@ -162,7 +162,7 @@ class SliceModel(PyleecanModel):
                 Npoints = self.Nslices
                 if Npoints % 2 == 0:
                     x = np.linspace(-1, 0, int(Npoints))
-                    dist = norm.pdf(x, 0, 1)
+                    dist = scipy_stats.norm.pdf(x, 0, 1)
                     # Rescale so that max = 0.5
                     dist = dist / (1 / np.sqrt(2 * np.pi) - dist[0]) * 0.5
                     dist_list = (dist - dist[-1]).tolist()
@@ -170,7 +170,7 @@ class SliceModel(PyleecanModel):
                     z_list = z_list + [-z for z in reversed(z_list)]
                 else:
                     x = np.linspace(-1, 0, int((Npoints + 1) / 2))
-                    dist = norm.pdf(x, 0, 1)
+                    dist = scipy_stats.norm.pdf(x, 0, 1)
                     # Rescale so that max = 0.5
                     dist = dist / (1 / np.sqrt(2 * np.pi) - dist[0]) * 0.5
                     z_list = (dist - dist[-1]).tolist()

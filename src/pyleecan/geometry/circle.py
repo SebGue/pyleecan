@@ -3,9 +3,9 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
-from matplotlib.patches import Circle as Circle_patches
 from pydantic import Field
 
+from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan._core.errors import (
     AngleRotationCircleError,
     PointTranslateCircleError,
@@ -190,7 +190,7 @@ class Circle(Surface):
         edgecolor: str | None = None,
         is_edge_only: bool = False,
         linestyle: str | None = None,
-    ) -> list[Circle_patches]:
+    ) -> list[mpl_patches.Circle]:
         """Returns the Circle Patch to be display in matplotlib
 
         Parameters
@@ -228,7 +228,7 @@ class Circle(Surface):
         Zi = self.center.imag
 
         return [
-            Circle_patches(
+            mpl_patches.Circle(
                 xy=(Zr, Zi),
                 radius=self.radius,
                 facecolor=color,

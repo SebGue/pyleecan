@@ -2,11 +2,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
-from scipy.optimize import fmin
 
+from pyleecan._core.lazy_modules import plt, scipy_optimize
 from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import ParentMissingError
@@ -200,7 +199,7 @@ class BoreSinePole(Bore):
             angle of the pole width [rad]
         """
         phi_max = BoreSinePole._get_phi_max(obj, lam=lam)
-        phi = fmin(
+        phi = scipy_optimize.fmin(
             lambda x: (
                 abs(obj.get_pole_shape(x, lam=lam).imag - w / 2) + max(x - phi_max, 0)
             ),
@@ -212,7 +211,7 @@ class BoreSinePole(Bore):
     @staticmethod
     def _get_phi_max(obj, *, lam):
         """ "Internal method to get max. pole angle."""
-        phi_max = fmin(lambda x: -obj.get_pole_shape(x, lam=lam).imag, 0, disp=False)[0]
+        phi_max = scipy_optimize.fmin(lambda x: -obj.get_pole_shape(x, lam=lam).imag, 0, disp=False)[0]
         return min(np.pi / 2, phi_max)
 
     @staticmethod
