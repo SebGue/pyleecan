@@ -48,10 +48,10 @@
 "Conductor": "from pyleecan.machine import Conductor"
 },
 "pyleecan.Classes.Convert": {
-"Convert": "from pyleecan.converter import Convert"
+"Convert": "from pyleecan.interfaces.motorcad import Convert"
 },
 "pyleecan.Classes.ConvertMC": {
-"ConvertMC": "from pyleecan.converter import ConvertMC"
+"ConvertMC": "from pyleecan.interfaces.motorcad import ConvertMC"
 },
 "pyleecan.Classes.DXFImport": {
 "DXFImport": "from pyleecan.simulation import DXFImport"
@@ -603,16 +603,16 @@
 "RequestedAxis": "from pyleecan.scidatatool import RequestedAxis"
 },
 "pyleecan.Classes.Rule": {
-"Rule": "from pyleecan.converter import Rule"
+"Rule": "from pyleecan.interfaces.motorcad import Rule"
 },
 "pyleecan.Classes.RuleComplex": {
-"RuleComplex": "from pyleecan.converter import RuleComplex"
+"RuleComplex": "from pyleecan.interfaces.motorcad import RuleComplex"
 },
 "pyleecan.Classes.RuleEquation": {
-"RuleEquation": "from pyleecan.converter import RuleEquation"
+"RuleEquation": "from pyleecan.interfaces.motorcad import RuleEquation"
 },
 "pyleecan.Classes.RuleSimple": {
-"RuleSimple": "from pyleecan.converter import RuleSimple"
+"RuleSimple": "from pyleecan.interfaces.motorcad import RuleSimple"
 },
 "pyleecan.Classes.ScalarProduct": {
 "ScalarProduct": "from pyleecan.mesh import ScalarProduct"
@@ -870,96 +870,96 @@
 "*": "removed, import each class from its package"
 },
 "pyleecan.Functions.Converter.MotorCAD.add_notch_slotM19": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.add_notch_slotm19 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.add_notch_slotm19 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.add_notch_slotm19 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.add_notch_slotm19 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.arc_duct_polar": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.arc_duct_polar import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.arc_duct_polar import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.arc_duct_polar import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.arc_duct_polar import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.curve_B(H)": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.curve_bh import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.curve_bh import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.curve_bh import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.curve_bh import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.embedded_breadloaf_holeM63": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.embedded_breadloaf_holem63 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.embedded_breadloaf_holem63 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.embedded_breadloaf_holem63 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.embedded_breadloaf_holem63 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.embedded_parallel_holeM62": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.embedded_parallel_holem62 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.embedded_parallel_holem62 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.embedded_parallel_holem62 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.embedded_parallel_holem62 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.end_winding_lenght": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.end_winding_length import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.end_winding_length import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.end_winding_length import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.end_winding_length import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.inset_breadloaf_slotM12": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.inset_breadloaf_slotm12 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.inset_breadloaf_slotm12 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.inset_breadloaf_slotm12 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.inset_breadloaf_slotm12 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.inset_parallel_slotM15": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.inset_parallel_slotm15 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.inset_parallel_slotm15 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.inset_parallel_slotm15 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.inset_parallel_slotm15 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.interior_U_shape_holeM61": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.interior_u_shape_holem61 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.interior_u_shape_holem61 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.interior_u_shape_holem61 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.interior_u_shape_holem61 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.interior_V_web_holeM57": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.interior_v_web_holem57 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.interior_v_web_holem57 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.interior_v_web_holem57 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.interior_v_web_holem57 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.rotor_bar": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.rotor_bar import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.rotor_bar import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.rotor_bar import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.rotor_bar import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.rotor_slotW11_H1": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.rotor_slotw11_h1 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.rotor_slotw11_h1 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.rotor_slotw11_h1 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.rotor_slotw11_h1 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.salient_pole_slotW62": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.salient_pole_slotw62 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.salient_pole_slotw62 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.salient_pole_slotw62 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.salient_pole_slotw62 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.set_pole_pair_number": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.set_pole_pair_number import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.set_pole_pair_number import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.set_pole_pair_number import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.set_pole_pair_number import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.skew": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.skew import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.skew import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.skew import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.skew import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.slotW11_H1": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.slotw11_h1 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.slotw11_h1 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.slotw11_h1 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.slotw11_h1 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.slotW14_H1": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.slotw14_h1 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.slotw14_h1 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.slotw14_h1 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.slotw14_h1 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.slotW21_H1": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.slotw21_h1 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.slotw21_h1 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.slotw21_h1 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.slotw21_h1 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.slotW23_H1": {
 "other_to_P": "removed, it is not used by the MotorCAD conversion rules",
 "P_to_other": "removed, it is not used by the MotorCAD conversion rules"
 },
 "pyleecan.Functions.Converter.MotorCAD.surface_breadloaf_slotM13": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.surface_breadloaf_slotm13 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.surface_breadloaf_slotm13 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.surface_breadloaf_slotm13 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.surface_breadloaf_slotm13 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.surface_parallel_slotM15": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.surface_parallel_slotm15 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.surface_parallel_slotm15 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.surface_parallel_slotm15 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.surface_parallel_slotm15 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.surface_radial_slotM14": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.surface_radial_slotm14 import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.surface_radial_slotm14 import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.surface_radial_slotm14 import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.surface_radial_slotm14 import P_to_other"
 },
 "pyleecan.Functions.Converter.MotorCAD.winding_layer": {
-"other_to_P": "from pyleecan.converter.utils.motorcad.winding_layer import other_to_P",
-"P_to_other": "from pyleecan.converter.utils.motorcad.winding_layer import P_to_other"
+"other_to_P": "from pyleecan.interfaces.motorcad.utils.winding_layer import other_to_P",
+"P_to_other": "from pyleecan.interfaces.motorcad.utils.winding_layer import P_to_other"
 },
 "pyleecan.Functions.Converter.Utils.ConvertionError": {
 "ConvertionError": "from pyleecan.errors import ConvertionError"

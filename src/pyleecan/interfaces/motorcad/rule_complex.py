@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 from pydantic import Field
 
 from pyleecan._core.check import check_var
-from pyleecan.converter.rule import Rule
+from pyleecan.interfaces.motorcad.rule import Rule
 
 if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
@@ -73,7 +73,7 @@ class RuleComplex(Rule):
             dict with unit to make conversion (key: unit family, value: factor)
         """
         # Local import (circular: the registry imports the rule modules)
-        from pyleecan.converter.utils.rule_functions import (
+        from pyleecan.interfaces.motorcad.utils.rule_functions import (
             rule_function_module,
         )
 
@@ -99,7 +99,7 @@ class RuleComplex(Rule):
             dict with unit to make conversion (key: unit family, value: factor)
         """
         # Local import (circular: the registry imports the rule modules)
-        from pyleecan.converter.utils.rule_functions import (
+        from pyleecan.interfaces.motorcad.utils.rule_functions import (
             rule_function_module,
         )
 

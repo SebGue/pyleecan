@@ -1,7 +1,7 @@
 from pyleecan._core.incomplete import incomplete_object
 import pytest
 from numpy import pi
-from pyleecan.converter.rule_simple import RuleSimple
+from pyleecan.interfaces.motorcad.rule_simple import RuleSimple
 
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.lam_slot_wind import LamSlotWind

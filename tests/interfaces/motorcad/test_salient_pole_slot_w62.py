@@ -5,7 +5,7 @@ from pyleecan.machine.lam_slot_mag import LamSlotMag
 
 from pyleecan.slot.slot_w62 import SlotW62
 
-from pyleecan.converter.rule_complex import RuleComplex
+from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 
 

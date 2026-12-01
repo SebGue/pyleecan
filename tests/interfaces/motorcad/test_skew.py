@@ -1,6 +1,6 @@
 import pytest
 
-from pyleecan.converter.rule_complex import RuleComplex
+from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.skew import Skew
 from numpy import pi

@@ -7,7 +7,7 @@ import numpy as np
 from pyleecan._core.errors import ConvertionError
 
 if TYPE_CHECKING:
-    from pyleecan.converter.rule_complex import RuleComplex
+    from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
     from pyleecan.machine.machine import Machine
 
 

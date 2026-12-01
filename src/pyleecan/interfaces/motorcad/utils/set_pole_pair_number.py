@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from pyleecan.converter.rule_complex import RuleComplex
+    from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
     from pyleecan.machine.machine import Machine
 
 

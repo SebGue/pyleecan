@@ -566,12 +566,12 @@
   },
   "pyleecan.Classes.Convert": {
    "Convert": {
-    "to": "pyleecan.converter:Convert"
+    "to": "pyleecan.interfaces.motorcad:Convert"
    }
   },
   "pyleecan.Classes.ConvertMC": {
    "ConvertMC": {
-    "to": "pyleecan.converter:ConvertMC"
+    "to": "pyleecan.interfaces.motorcad:ConvertMC"
    }
   },
   "pyleecan.Classes.DXFImport": {
@@ -1491,22 +1491,22 @@
   },
   "pyleecan.Classes.Rule": {
    "Rule": {
-    "to": "pyleecan.converter:Rule"
+    "to": "pyleecan.interfaces.motorcad:Rule"
    }
   },
   "pyleecan.Classes.RuleComplex": {
    "RuleComplex": {
-    "to": "pyleecan.converter:RuleComplex"
+    "to": "pyleecan.interfaces.motorcad:RuleComplex"
    }
   },
   "pyleecan.Classes.RuleEquation": {
    "RuleEquation": {
-    "to": "pyleecan.converter:RuleEquation"
+    "to": "pyleecan.interfaces.motorcad:RuleEquation"
    }
   },
   "pyleecan.Classes.RuleSimple": {
    "RuleSimple": {
-    "to": "pyleecan.converter:RuleSimple"
+    "to": "pyleecan.interfaces.motorcad:RuleSimple"
    }
   },
   "pyleecan.Classes.ScalarProduct": {
@@ -1956,146 +1956,146 @@
   },
   "pyleecan.Functions.Converter.MotorCAD.add_notch_slotM19": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.add_notch_slotm19:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.add_notch_slotm19:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.add_notch_slotm19:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.add_notch_slotm19:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.arc_duct_polar": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.arc_duct_polar:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.arc_duct_polar:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.arc_duct_polar:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.arc_duct_polar:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.curve_B(H)": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.curve_bh:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.curve_bh:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.curve_bh:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.curve_bh:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.embedded_breadloaf_holeM63": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.embedded_breadloaf_holem63:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.embedded_breadloaf_holem63:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.embedded_breadloaf_holem63:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.embedded_breadloaf_holem63:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.embedded_parallel_holeM62": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.embedded_parallel_holem62:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.embedded_parallel_holem62:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.embedded_parallel_holem62:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.embedded_parallel_holem62:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.end_winding_lenght": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.end_winding_length:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.end_winding_length:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.end_winding_length:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.end_winding_length:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.inset_breadloaf_slotM12": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.inset_breadloaf_slotm12:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.inset_breadloaf_slotm12:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.inset_breadloaf_slotm12:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.inset_breadloaf_slotm12:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.inset_parallel_slotM15": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.inset_parallel_slotm15:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.inset_parallel_slotm15:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.inset_parallel_slotm15:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.inset_parallel_slotm15:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.interior_U_shape_holeM61": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.interior_u_shape_holem61:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.interior_u_shape_holem61:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.interior_u_shape_holem61:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.interior_u_shape_holem61:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.interior_V_web_holeM57": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.interior_v_web_holem57:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.interior_v_web_holem57:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.interior_v_web_holem57:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.interior_v_web_holem57:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.rotor_bar": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.rotor_bar:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.rotor_bar:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.rotor_bar:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.rotor_bar:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.rotor_slotW11_H1": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.rotor_slotw11_h1:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.rotor_slotw11_h1:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.rotor_slotw11_h1:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.rotor_slotw11_h1:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.salient_pole_slotW62": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.salient_pole_slotw62:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.salient_pole_slotw62:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.salient_pole_slotw62:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.salient_pole_slotw62:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.set_pole_pair_number": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.set_pole_pair_number:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.set_pole_pair_number:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.set_pole_pair_number:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.set_pole_pair_number:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.skew": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.skew:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.skew:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.skew:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.skew:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.slotW11_H1": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.slotw11_h1:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.slotw11_h1:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.slotw11_h1:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.slotw11_h1:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.slotW14_H1": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.slotw14_h1:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.slotw14_h1:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.slotw14_h1:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.slotw14_h1:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.slotW21_H1": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.slotw21_h1:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.slotw21_h1:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.slotw21_h1:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.slotw21_h1:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.slotW23_H1": {
@@ -2108,34 +2108,34 @@
   },
   "pyleecan.Functions.Converter.MotorCAD.surface_breadloaf_slotM13": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.surface_breadloaf_slotm13:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.surface_breadloaf_slotm13:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.surface_breadloaf_slotm13:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.surface_breadloaf_slotm13:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.surface_parallel_slotM15": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.surface_parallel_slotm15:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.surface_parallel_slotm15:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.surface_parallel_slotm15:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.surface_parallel_slotm15:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.surface_radial_slotM14": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.surface_radial_slotm14:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.surface_radial_slotm14:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.surface_radial_slotm14:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.surface_radial_slotm14:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.MotorCAD.winding_layer": {
    "other_to_P": {
-    "to": "pyleecan.converter.utils.motorcad.winding_layer:other_to_P"
+    "to": "pyleecan.interfaces.motorcad.utils.winding_layer:other_to_P"
    },
    "P_to_other": {
-    "to": "pyleecan.converter.utils.motorcad.winding_layer:P_to_other"
+    "to": "pyleecan.interfaces.motorcad.utils.winding_layer:P_to_other"
    }
   },
   "pyleecan.Functions.Converter.Utils.ConvertionError": {
@@ -7534,8 +7534,8 @@
   },
   "Convert": {
    "class": "Convert",
-   "module": "pyleecan.converter.convert",
-   "package": "pyleecan.converter",
+   "module": "pyleecan.interfaces.motorcad.convert",
+   "package": "pyleecan.interfaces.motorcad",
    "mothers": [],
    "parameters": [
     "other_unit_dict",
@@ -7549,8 +7549,8 @@
   },
   "ConvertMC": {
    "class": "ConvertMC",
-   "module": "pyleecan.converter.convert_mc",
-   "package": "pyleecan.converter",
+   "module": "pyleecan.interfaces.motorcad.convert_mc",
+   "package": "pyleecan.interfaces.motorcad",
    "mothers": [
     "Convert"
    ],
@@ -11197,8 +11197,8 @@
   },
   "Rule": {
    "class": "Rule",
-   "module": "pyleecan.converter.rule",
-   "package": "pyleecan.converter",
+   "module": "pyleecan.interfaces.motorcad.rule",
+   "package": "pyleecan.interfaces.motorcad",
    "mothers": [],
    "parameters": [
     "unit_type"
@@ -11208,8 +11208,8 @@
   },
   "RuleComplex": {
    "class": "RuleComplex",
-   "module": "pyleecan.converter.rule_complex",
-   "package": "pyleecan.converter",
+   "module": "pyleecan.interfaces.motorcad.rule_complex",
+   "package": "pyleecan.interfaces.motorcad",
    "mothers": [
     "Rule"
    ],
@@ -11224,8 +11224,8 @@
   },
   "RuleEquation": {
    "class": "RuleEquation",
-   "module": "pyleecan.converter.rule_equation",
-   "package": "pyleecan.converter",
+   "module": "pyleecan.interfaces.motorcad.rule_equation",
+   "package": "pyleecan.interfaces.motorcad",
    "mothers": [
     "Rule"
    ],
@@ -11240,8 +11240,8 @@
   },
   "RuleSimple": {
    "class": "RuleSimple",
-   "module": "pyleecan.converter.rule_simple",
-   "package": "pyleecan.converter",
+   "module": "pyleecan.interfaces.motorcad.rule_simple",
+   "package": "pyleecan.interfaces.motorcad",
    "mothers": [
     "Rule"
    ],

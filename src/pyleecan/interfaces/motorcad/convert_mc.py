@@ -7,10 +7,10 @@ import numpy as np
 
 from pyleecan._core.incomplete import incomplete_object
 from pyleecan._core.logger_context import get_logger
-from pyleecan.converter.convert import Convert
-from pyleecan.converter.rule_complex import RuleComplex
-from pyleecan.converter.rule_equation import RuleEquation
-from pyleecan.converter.rule_simple import RuleSimple
+from pyleecan.interfaces.motorcad.convert import Convert
+from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
+from pyleecan.interfaces.motorcad.rule_equation import RuleEquation
+from pyleecan.interfaces.motorcad.rule_simple import RuleSimple
 from pyleecan.machine.cond_type11 import CondType11
 from pyleecan.machine.cond_type12 import CondType12
 from pyleecan.machine.cond_type13 import CondType13

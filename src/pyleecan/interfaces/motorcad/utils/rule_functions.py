@@ -5,7 +5,7 @@
 first argument is the rule).
 """
 
-from pyleecan.converter.utils.motorcad import (
+from pyleecan.interfaces.motorcad.utils import (
     add_notch_slotm19,
     arc_duct_polar,
     curve_bh,

@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 from pyleecan._core.check import needed
 
 if TYPE_CHECKING:
-    from pyleecan.converter.rule_complex import RuleComplex
+    from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
     from pyleecan.machine.machine import Machine
 
 

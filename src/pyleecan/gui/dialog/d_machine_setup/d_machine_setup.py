@@ -9,7 +9,7 @@ from os.path import basename, dirname, isdir, join
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 
-from pyleecan.converter.convert_mc import ConvertMC
+from pyleecan.interfaces.motorcad.convert_mc import ConvertMC
 from pyleecan.machine.machine import Machine
 from pyleecan.definitions import DATA_DIR, config_dict
 from pyleecan.gui.tools.log_error import log_error

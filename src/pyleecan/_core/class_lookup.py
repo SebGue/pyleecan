@@ -47,13 +47,13 @@ NORMALIZATION_CLASS_NAMES = {
 
 
 CLASS_PACKAGES = (
-    "converter",
     "electrical",
     "force",
     "geometry",
     "gui_option",
     "import_data",
     "interfaces.elmer",
+    "interfaces.motorcad",
     "loss",
     "machine",
     "magnetics",

@@ -2,7 +2,7 @@ from pyleecan._core.incomplete import incomplete_object
 import pytest
 from numpy import pi
 
-from pyleecan.converter.rule_complex import RuleComplex
+from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.slot.slot_w11 import SlotW11

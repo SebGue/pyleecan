@@ -6,9 +6,9 @@ import pytest
 
 from pyleecan._core.incomplete import incomplete_object
 from pyleecan._core.io.load import load
-from pyleecan.converter.convert_mc import ConvertMC
-from pyleecan.converter.rule_complex import RuleComplex
-from pyleecan.converter.rule_simple import RuleSimple
+from pyleecan.interfaces.motorcad.convert_mc import ConvertMC
+from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
+from pyleecan.interfaces.motorcad.rule_simple import RuleSimple
 from pyleecan.definitions import DATA_DIR
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.slot.hole_m62 import HoleM62
