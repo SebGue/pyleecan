@@ -9,7 +9,7 @@ from pydantic import Field
 from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger, logger_context
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.loggers import DEFAULT_LOG_NAME, gen_logger_config_dict
+from pyleecan._core.config.loggers import DEFAULT_LOG_NAME, gen_logger_config_dict
 from pyleecan.machine.machine import Machine
 from pyleecan.post.post import Post
 from pyleecan.simulation.input import Input

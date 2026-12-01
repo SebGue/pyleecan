@@ -20,7 +20,7 @@
             "name": "Python: Run GUI",
             "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceFolder}/src/pyleecan/run_gui.py",
+            "program": "${workspaceFolder}/src/pyleecan/gui/run_gui.py",
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}",
             "env": {

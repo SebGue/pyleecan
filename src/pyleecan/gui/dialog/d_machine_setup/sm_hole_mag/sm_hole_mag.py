@@ -15,7 +15,7 @@ from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.hole_page import (
     first_magnet,
 )
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import PHoleM50
-from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan._core.errors import SlotCheckError
 
 

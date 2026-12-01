@@ -18,8 +18,8 @@ from pyleecan.gui.dialog.d_machine_setup import mach_index, mach_list
 from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
 from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
 from pyleecan.gui.dialog.d_machine_setup.ui_d_machine_setup import Ui_DMachineSetup
-from pyleecan.loggers import GUI_LOG_NAME
-from pyleecan.utils.init_environment import is_library_file
+from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan._core.config.user_files import is_library_file
 
 # Flag for set the enable property of w_nav (List_Widget)
 DISABLE_ITEM = Qt.ItemFlag.NoItemFlags

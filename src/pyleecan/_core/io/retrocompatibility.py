@@ -12,7 +12,7 @@ import numpy as np
 
 from pyleecan._core.errors import RetroCompatibilityError
 from pyleecan._core.io.encoding import object_data
-from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.machine.utils.labels import HOLEM_LAB, HOLEV_LAB
 
 _IMPORT_CLASS: ContextVar[Callable[[str], type] | None] = ContextVar(

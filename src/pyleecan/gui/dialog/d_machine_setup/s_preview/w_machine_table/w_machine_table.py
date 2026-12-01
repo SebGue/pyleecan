@@ -16,7 +16,7 @@ from pyleecan.definitions import config_dict
 from pyleecan.gui.utils.log_error import log_error
 from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.s_preview.w_machine_table.ui_w_machine_table import Ui_WMachineTable
-from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.magnetics.mag_elmer import MagElmer
 
 try:

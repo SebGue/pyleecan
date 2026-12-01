@@ -1,7 +1,11 @@
-from logging import CRITICAL, DEBUG, ERROR, INFO, WARNING, FileHandler, Filter
+"""Default loggers: console, and log file of the user."""
+
+from logging import CRITICAL, DEBUG, INFO, FileHandler
 from logging.config import dictConfig
 from os import makedirs
 from os.path import dirname
+
+from pyleecan._core.config.paths import USER_DIR
 
 # Default level in every loggers
 DEFAULT_LOG_NAME = "Pyleecan"
@@ -35,14 +39,6 @@ class UserFileHandler(FileHandler):
 
 
 def gen_logger_config_dict(logger_name):
-    module = __import__(
-        "pyleecan",
-        globals=globals(),
-        locals=locals(),
-        fromlist=["USER_DIR"],
-        level=0,
-    )
-    USER_DIR = module.USER_DIR
     log_config_dict = {
         "version": 1,
         # Define loggers
@@ -67,7 +63,7 @@ def gen_logger_config_dict(logger_name):
             "file_handler": {  # <------- FileHandler
                 "level": FILE_LEVEL,
                 "formatter": "file_formatter",
-                "class": "pyleecan.loggers.UserFileHandler",
+                "class": "pyleecan._core.config.loggers.UserFileHandler",
                 "filename": USER_DIR + "/Pyleecan.log",  # log file
                 "mode": "a",
                 "delay": True,  # Opened by the first message

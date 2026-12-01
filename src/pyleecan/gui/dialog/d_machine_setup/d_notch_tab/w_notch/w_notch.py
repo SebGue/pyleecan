@@ -17,7 +17,7 @@ from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSl
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import WSlotCirc
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot_ud.pw_slot_ud import PWSlotUD
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import SlotPage, empty_slot
-from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 
 
 class WNotch(Ui_WNotch, QWidget):

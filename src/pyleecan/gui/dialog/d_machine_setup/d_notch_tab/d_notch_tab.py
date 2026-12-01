@@ -13,7 +13,7 @@ from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.ui_d_notch_tab import Ui_DN
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch.w_notch import WNotch
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import empty_slot
-from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan._core.errors import SlotCheckError
 
 

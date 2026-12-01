@@ -166,7 +166,7 @@ class _Converter:
         module = node.module or ""
         if node.level or module.split(".")[0] not in ("pyleecan", "SciDataTool"):
             return
-        if module in ("pyleecan.definitions", "pyleecan", "pyleecan.loggers"):
+        if module in ("pyleecan.definitions", "pyleecan"):
             return
         names = self.map.imports.get(module, {})
         lines = {}  # new module -> [name as asname]
@@ -290,7 +290,7 @@ class _Converter:
             name = alias.name
             if name.split(".")[0] not in ("pyleecan", "SciDataTool") or "." not in name:
                 continue
-            if name in ("pyleecan.definitions", "pyleecan.loggers"):
+            if name == "pyleecan.definitions":
                 continue
             self.todo(
                 node, "import", f"import {name}: write it as 'from ... import ...'"

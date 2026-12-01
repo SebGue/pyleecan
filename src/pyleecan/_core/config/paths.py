@@ -1,0 +1,37 @@
+"""Folders of the package and of the user."""
+
+import os
+import platform
+from os.path import dirname, join, realpath
+from pathlib import Path
+
+PACKAGE_NAME = "pyleecan"
+
+
+def _user_dir():
+    if os.environ.get("PYLEECAN_USER_DIR"):
+        return Path(os.environ["PYLEECAN_USER_DIR"]).as_posix()
+    home = Path.home()
+    if platform.system() == "Windows":
+        appdata = os.environ.get("APPDATA")
+        folder = Path(appdata) if appdata else home / "AppData" / "Roaming"
+    else:
+        folder = home / ".local" / "share"
+        if platform.system() == "Darwin" and not (folder / PACKAGE_NAME).is_dir():
+            folder = home / "Library" / "Application Support"  # v1: ~/.local/share
+    return (folder / PACKAGE_NAME).as_posix()
+
+
+USER_DIR = _user_dir()
+"""Folder of the user (machines, materials, configuration, log)"""
+CONF_PATH = join(USER_DIR, "config.json")
+"""Configuration of the user"""
+RESULT_DIR = join(USER_DIR, "results").replace("\\", "/")
+"""Default result folder"""
+
+MAIN_DIR = dirname(dirname(dirname(realpath(__file__)))).replace("\\", "/")
+"""Folder of the package"""
+DATA_DIR = join(MAIN_DIR, "data").replace("\\", "/")
+"""Library of pyleecan (machines, materials), read only"""
+RES_PATH = join(MAIN_DIR, "gui", "resources").replace("\\", "/")
+"""Resources of the GUI"""

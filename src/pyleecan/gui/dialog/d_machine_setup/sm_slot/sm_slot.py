@@ -25,7 +25,7 @@ from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSl
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.ui_sm_slot import Ui_SMSlot
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.slot_page import empty_slot
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag.w_slot_mag import WSlotMag
-from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan._core.errors import SlotCheckError
 
 # List to convert index of combobox to slot type

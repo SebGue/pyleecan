@@ -1,4 +1,4 @@
-"""Saving of the user config file (init_environment.save_config_dict).
+"""Saving of the user config file (save_config_dict).
 
 The file is written only when its content changes, and atomically.
 """
@@ -10,14 +10,14 @@ from os.path import getmtime
 
 import pytest
 
-import pyleecan.definitions
-from pyleecan.utils.init_environment import save_config_dict
+from pyleecan._core.config import paths
+from pyleecan._core.config.config import save_config_dict
 
 
 @pytest.fixture
 def conf_path(tmp_path, monkeypatch):
     path = tmp_path / "config.json"
-    monkeypatch.setattr(pyleecan.definitions, "CONF_PATH", str(path))
+    monkeypatch.setattr(paths, "CONF_PATH", str(path))
     return path
 
 

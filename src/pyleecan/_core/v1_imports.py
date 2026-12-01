@@ -15,7 +15,8 @@ from importlib.abc import Loader, MetaPathFinder
 from importlib.machinery import ModuleSpec
 from importlib.resources import files
 
-ROOTS = ("Classes", "Functions", "GUI", "Generator", "Methods", "run_GUI")
+MODULES = ("default_config_dict", "loggers", "run_GUI")
+ROOTS = ("Classes", "Functions", "GUI", "Generator", "Methods", *MODULES)
 """v1 modules and packages of pyleecan which do not exist in v2"""
 
 HELP = (
@@ -40,7 +41,7 @@ def v1_names():
 @cache
 def v1_packages():
     """v1 packages holding the modules of ``v1_names``."""
-    packages = {f"pyleecan.{root}" for root in ROOTS if root != "run_GUI"}
+    packages = {f"pyleecan.{root}" for root in ROOTS if root not in MODULES}
     for module in v1_names():
         while module.count(".") > 2:
             module = module.rpartition(".")[0]

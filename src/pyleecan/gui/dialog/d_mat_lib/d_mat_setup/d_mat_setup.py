@@ -21,7 +21,7 @@ from pyleecan.gui.dialog.d_mat_lib.d_mat_setup.ui_d_mat_setup import Ui_DMatSetu
 from pyleecan.gui.utils.draft import DirectDraft
 from pyleecan.gui.utils.float_field import FloatField
 from pyleecan.gui.utils.spin_info import set_help
-from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 
 
 FIELDS = (

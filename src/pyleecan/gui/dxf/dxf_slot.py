@@ -23,7 +23,7 @@ from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
 from pyleecan.gui.resources import pixmap_dict
 from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
-from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.gui.dxf.ui_dxf_slot import Ui_DXF_Slot
 from pyleecan.plot.figure import init_fig
 

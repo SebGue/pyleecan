@@ -3,7 +3,7 @@ from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc2 import Arc2
 from math import cos, sin, pi
 from logging import getLogger
-from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
 from PySide6.QtWidgets import QMessageBox
 

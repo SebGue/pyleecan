@@ -13,8 +13,8 @@ from pyleecan.material.material import Material
 from pyleecan._core.io.load import LIB_KEY, MACH_KEY, PATH_KEY, load_machine_materials
 from pyleecan.gui.dialog.d_mat_lib.ui_d_mat_lib import Ui_DMatLib
 from pyleecan.definitions import config_dict
-from pyleecan.loggers import GUI_LOG_NAME
-from pyleecan.utils.init_environment import is_library_file
+from pyleecan._core.config.loggers import GUI_LOG_NAME
+from pyleecan._core.config.user_files import is_library_file
 
 
 class DMatLib(Ui_DMatLib, QDialog):

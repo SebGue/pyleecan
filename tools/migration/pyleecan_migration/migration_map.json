@@ -3477,16 +3477,16 @@
   },
   "pyleecan.Functions.init_environment": {
    "save_config_dict": {
-    "to": "pyleecan.utils.init_environment:save_config_dict"
+    "to": "pyleecan._core.config.config:save_config_dict"
    },
    "REPLACE_ATTEMPTS": {
-    "to": "pyleecan.utils.init_environment:REPLACE_ATTEMPTS"
+    "to": "pyleecan._core.config.config:REPLACE_ATTEMPTS"
    },
    "REPLACE_DELAY": {
-    "to": "pyleecan.utils.init_environment:REPLACE_DELAY"
+    "to": "pyleecan._core.config.config:REPLACE_DELAY"
    },
    "init_user_dir": {
-    "to": "pyleecan.utils.init_environment:init_user_dir"
+    "to": "pyleecan._core.config.user_files:init_user_dir"
    },
    "update_user_dir": {
     "removed": "the files of the user are not replaced by the library any more"
@@ -3495,10 +3495,10 @@
     "removed": "the files of the user are not replaced by the library any more"
    },
    "get_config_dict": {
-    "to": "pyleecan.utils.init_environment:get_config_dict"
+    "to": "pyleecan._core.config.config:get_config_dict"
    },
    "update_dict": {
-    "to": "pyleecan.utils.init_environment:update_dict"
+    "to": "pyleecan._core.config.config:update_dict"
    }
   },
   "pyleecan.Functions.init_fig": {
@@ -6893,6 +6893,46 @@
    "WImportMatrixTable": {
     "removed": "it is not used by pyleecan"
    }
+  },
+  "pyleecan.loggers": {
+   "DEFAULT_LOG_NAME": {
+    "to": "pyleecan._core.config.loggers:DEFAULT_LOG_NAME"
+   },
+   "GUI_LOG_NAME": {
+    "to": "pyleecan._core.config.loggers:GUI_LOG_NAME"
+   },
+   "SUB_LOG_LIST": {
+    "to": "pyleecan._core.config.loggers:SUB_LOG_LIST"
+   },
+   "CONSOLE_LEVEL": {
+    "to": "pyleecan._core.config.loggers:CONSOLE_LEVEL"
+   },
+   "CONSOLE_FORMAT": {
+    "to": "pyleecan._core.config.loggers:CONSOLE_FORMAT"
+   },
+   "CONSOLE_DATE_FORMAT": {
+    "to": "pyleecan._core.config.loggers:CONSOLE_DATE_FORMAT"
+   },
+   "FILE_LEVEL": {
+    "to": "pyleecan._core.config.loggers:FILE_LEVEL"
+   },
+   "FILE_FORMAT": {
+    "to": "pyleecan._core.config.loggers:FILE_FORMAT"
+   },
+   "FILE_DATE_FORMAT": {
+    "to": "pyleecan._core.config.loggers:FILE_DATE_FORMAT"
+   },
+   "gen_logger_config_dict": {
+    "to": "pyleecan._core.config.loggers:gen_logger_config_dict"
+   },
+   "init_default_log": {
+    "to": "pyleecan._core.config.loggers:init_default_log"
+   }
+  },
+  "pyleecan.default_config_dict": {
+   "default_config_dict": {
+    "to": "pyleecan._core.config.config:DEFAULT_CONFIG"
+   }
   }
  },
  "modules": {
@@ -7261,7 +7301,7 @@
   "pyleecan.GUI.Tools.WTreeEdit": "pyleecan.gui.widgets.w_tree_edit",
   "pyleecan.GUI.Tools": "pyleecan.gui.widgets",
   "pyleecan.GUI": "pyleecan.gui",
-  "pyleecan.run_GUI": "pyleecan.run_gui"
+  "pyleecan.run_GUI": "pyleecan.gui.run_gui"
  },
  "classes": {
   "Arc": {

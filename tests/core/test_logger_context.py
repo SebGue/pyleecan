@@ -2,7 +2,7 @@
 
 
 from pyleecan._core.logger_context import get_logger, logger_context
-from pyleecan.loggers import DEFAULT_LOG_NAME
+from pyleecan._core.config.loggers import DEFAULT_LOG_NAME
 
 
 class Obj:

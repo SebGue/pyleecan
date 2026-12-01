@@ -10,14 +10,14 @@ from shutil import copyfile
 import pytest
 
 import pyleecan.definitions as definitions
+from pyleecan._core.config import paths
 from pyleecan._core.io.load import LIB_KEY, load_matlib
 from pyleecan.material import Material
-from pyleecan.utils.init_environment import (
+from pyleecan._core.config.config import get_config_dict, save_config_dict
+from pyleecan._core.config.user_files import (
     copy_user_files,
-    get_config_dict,
     init_user_dir,
     is_library_file,
-    save_config_dict,
 )
 
 LIBRARY = Path(definitions.DATA_DIR)
@@ -26,8 +26,8 @@ LIBRARY = Path(definitions.DATA_DIR)
 @pytest.fixture
 def user_dir(tmp_path, monkeypatch):
     folder = tmp_path / "pyleecan"
-    monkeypatch.setattr(definitions, "USER_DIR", folder.as_posix())
-    monkeypatch.setattr(definitions, "CONF_PATH", (folder / "config.json").as_posix())
+    monkeypatch.setattr(paths, "USER_DIR", folder.as_posix())
+    monkeypatch.setattr(paths, "CONF_PATH", (folder / "config.json").as_posix())
     return folder
 
 
@@ -80,6 +80,26 @@ def test_import_writes_nothing(tmp_path):
     subprocess.run([sys.executable, "-c", code], env=env, check=True)
     names = {path.name for path in tmp_path.rglob("*")}
     assert not {"config.json", "Pyleecan.log", "machines", "Machine"} & names
+
+
+def test_import_without_matplotlib():
+    """The folders and the configuration do not need it"""
+    code = "import sys, pyleecan.definitions; assert 'matplotlib' not in sys.modules"
+    subprocess.run([sys.executable, "-c", code], check=True)
+
+
+def test_colormap_of_the_user(user_dir):
+    import numpy as np
+    from matplotlib import colormaps
+
+    (user_dir / "plot").mkdir(parents=True)
+    np.save(user_dir / "plot" / "my_map.npy", np.linspace(0, 1, 12).reshape(3, 4))
+    path = user_dir / "plot" / "pyleecan_color.json"
+    for name, expected in (("my_map", "my_map"), ("jet", "jet"), ("none", "RdBu_r")):
+        path.write_text(json.dumps({"COLOR_MAP": name}))
+        assert get_config_dict()["PLOT"]["COLOR_DICT"]["COLOR_MAP"] == expected
+    assert colormaps["my_map"].N == 3
+    colormaps.unregister("my_map")
 
 
 def test_fresh_start(user_dir):

@@ -28,7 +28,7 @@ from pyleecan.gui.resources import pixmap_dict
 from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
 from pyleecan.gui.widgets.float_edit import FloatEdit
 from pyleecan.gui import gui_option
-from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.gui.dxf.ui_dxf_hole import Ui_DXF_Hole
 from pyleecan.machine.utils.labels import HOLEM_LAB, HOLEV_LAB
 from pyleecan.plot.figure import init_fig

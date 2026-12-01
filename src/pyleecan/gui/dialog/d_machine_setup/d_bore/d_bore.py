@@ -17,7 +17,7 @@ from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower import PBoreFlower
 from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole import PBoreSinePole
 from pyleecan.gui.dialog.d_machine_setup.d_bore.ui_d_bore import Ui_DBore
-from pyleecan.loggers import GUI_LOG_NAME
+from pyleecan._core.config.loggers import GUI_LOG_NAME
 
 # List to convert index of combobox to bore type
 WIDGET_LIST = [

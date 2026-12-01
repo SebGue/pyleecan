@@ -57,7 +57,7 @@ MAP = json.loads(
             "from pyleecan.GUI.Dialog.DMatLib.DMatLib import DMatLib",
             "module pyleecan.gui.dialog.d_mat_lib.d_mat_lib",
         ),
-        ("from pyleecan.run_GUI import run_GUI", "module pyleecan.run_gui"),
+        ("from pyleecan.run_GUI import run_GUI", "module pyleecan.gui.run_gui"),
         ("from pyleecan.Classes.MySlot import MySlot", "if it is yours"),
         ("from pyleecan.Classes import *", "pyleecan.Classes"),
     ],

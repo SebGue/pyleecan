@@ -1518,14 +1518,14 @@
 "getattr_recursive": "removed, it is not used by pyleecan"
 },
 "pyleecan.Functions.init_environment": {
-"save_config_dict": "from pyleecan.utils.init_environment import save_config_dict",
-"REPLACE_ATTEMPTS": "from pyleecan.utils.init_environment import REPLACE_ATTEMPTS",
-"REPLACE_DELAY": "from pyleecan.utils.init_environment import REPLACE_DELAY",
-"init_user_dir": "from pyleecan.utils.init_environment import init_user_dir",
+"save_config_dict": "from pyleecan._core.config.config import save_config_dict",
+"REPLACE_ATTEMPTS": "from pyleecan._core.config.config import REPLACE_ATTEMPTS",
+"REPLACE_DELAY": "from pyleecan._core.config.config import REPLACE_DELAY",
+"init_user_dir": "from pyleecan._core.config.user_files import init_user_dir",
 "update_user_dir": "removed, the files of the user are not replaced by the library any more",
 "init_config_dict": "removed, the files of the user are not replaced by the library any more",
-"get_config_dict": "from pyleecan.utils.init_environment import get_config_dict",
-"update_dict": "from pyleecan.utils.init_environment import update_dict"
+"get_config_dict": "from pyleecan._core.config.config import get_config_dict",
+"update_dict": "from pyleecan._core.config.config import update_dict"
 },
 "pyleecan.Functions.init_fig": {
 "init_fig": "from pyleecan.plot.figure import init_fig",
@@ -4269,7 +4269,23 @@
 "pyleecan.Methods.Slot.VentilationTrap.plot_schematics": {
 "ParentMissingError": "from pyleecan.errors import ParentMissingError"
 },
+"pyleecan.default_config_dict": {
+"default_config_dict": "from pyleecan._core.config.config import DEFAULT_CONFIG"
+},
+"pyleecan.loggers": {
+"DEFAULT_LOG_NAME": "from pyleecan._core.config.loggers import DEFAULT_LOG_NAME",
+"GUI_LOG_NAME": "from pyleecan._core.config.loggers import GUI_LOG_NAME",
+"SUB_LOG_LIST": "from pyleecan._core.config.loggers import SUB_LOG_LIST",
+"CONSOLE_LEVEL": "from pyleecan._core.config.loggers import CONSOLE_LEVEL",
+"CONSOLE_FORMAT": "from pyleecan._core.config.loggers import CONSOLE_FORMAT",
+"CONSOLE_DATE_FORMAT": "from pyleecan._core.config.loggers import CONSOLE_DATE_FORMAT",
+"FILE_LEVEL": "from pyleecan._core.config.loggers import FILE_LEVEL",
+"FILE_FORMAT": "from pyleecan._core.config.loggers import FILE_FORMAT",
+"FILE_DATE_FORMAT": "from pyleecan._core.config.loggers import FILE_DATE_FORMAT",
+"gen_logger_config_dict": "from pyleecan._core.config.loggers import gen_logger_config_dict",
+"init_default_log": "from pyleecan._core.config.loggers import init_default_log"
+},
 "pyleecan.run_GUI": {
-"*": "module pyleecan.run_gui"
+"*": "module pyleecan.gui.run_gui"
 }
 }
