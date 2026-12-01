@@ -2972,7 +2972,26 @@ do not block the other Phase 2 increments.
         simulation, skew. `ty` checks all of `src/pyleecan` without error, but `_vendor` and the `ui_*`
         modules. A popup shows the error of a
         simulation which fails (only logged in v1; agreed).
-- [ ] **Next session (agreed 2026-11-30), in this order**:
+- [ ] **Next session (noted 2026-12-01)**:
+  - [ ] To decide first (details in the list of the previous session, Step 7, below):
+    - sign of the nodal forces of `ForceTensor`, then `test_force_tensor.py` (FEMM);
+    - `antiderivate` of an anti-periodic signal;
+    - `DataND._get_freqs` with speed and order axes (`speed * 60 / order`), then remove its filter from
+      `filterwarnings` (`pyproject.toml`);
+    - two FEMM parameter studies without any check: delete, or keep as examples;
+    - `EEC_LSRPM`: finish or delete (`test_eec_lsrpm.py`).
+  - [ ] Step 7: `tmp_path` instead of `tests/results`, machines from shared fixtures
+        (`load_machine`), memory of a full run.
+  - [ ] `StructElmer` (3 skipped tests): labels of the boundaries in `process_mesh`, magnets of zero
+        height (`SlotM11(H0=0)`).
+  - [ ] Colors read when the classes are imported (`ClassVar`): read them when plotting, so that a
+        change of the configuration does not need a new start. To do with the imports of Step 10?
+  - [ ] Tutorials (Step 9): `load_machine` in place of `join(DATA_DIR, "Machine", ...)` (wrong on Linux),
+        invalid escape sequence of `tuto_magnetostrictive_forces`, then remove its filter from
+        `filterwarnings`. The migration tool could convert `"Machine"` and `"Material"` too.
+  - [ ] `tools/exe/pyleecan.spec`: paths of v1 (`run_GUI.py`, `Data`); with the executables (Step 8).
+  - [ ] Then Steps 10 (performance), 11 (FEMM 5.0), 12 (look-up tables).
+- [ ] **Previous session (agreed 2026-11-30)**, done but `tmp_path` and the decisions:
   - [x] (2026-12-01) Full fast suite on `b50f371dc`: 6474 passed, 16 skipped.
   - [x] (2026-12-01) `Wins_cond` of BMW_i3, TESLA_S and both Stellantis: smallest diameter containing the wires
         (with their insulation); computed, not measured: 4.522, 6.307 and 2.012 mm (optimal packings of 15, 26,
