@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING
 import matplotlib.pyplot as plt
 import numpy as np
 
-from pyleecan.scidatatool.utils.plot import COLORS, LINESTYLES
-from pyleecan.scidatatool.utils.plot.init_fig import init_fig
+from pyleecan.scidatatool.plot import COLORS, LINESTYLES
+from pyleecan.scidatatool.plot.init_fig import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

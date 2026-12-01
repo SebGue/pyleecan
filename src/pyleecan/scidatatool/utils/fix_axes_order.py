@@ -1,6 +1,6 @@
 import numpy as np
 
-from pyleecan.scidatatool.utils.plot import fft_dict, ifft_dict
+from pyleecan.scidatatool.plot import fft_dict, ifft_dict
 
 
 def fix_axes_order(axes_list, args):

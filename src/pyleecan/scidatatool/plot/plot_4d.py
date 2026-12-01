@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 import matplotlib.pyplot as plt
 import numpy as np
 
-from pyleecan.scidatatool.utils.plot.init_fig import init_fig
+from pyleecan.scidatatool.plot.init_fig import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

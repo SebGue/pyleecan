@@ -10,7 +10,7 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
-from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 is_show_fig = False
 

@@ -1326,43 +1326,43 @@
 "rev_axes_dict": "from pyleecan.scidatatool.utils import rev_axes_dict"
 },
 "pyleecan.Functions.SciDataTool.Plot": {
-"unit_dict": "from pyleecan.scidatatool.utils.plot import unit_dict",
-"axis_norm_dict": "from pyleecan.scidatatool.utils.plot import axis_norm_dict",
-"norm_name_dict": "from pyleecan.scidatatool.utils.plot import norm_name_dict",
-"norm_dict": "from pyleecan.scidatatool.utils.plot import norm_dict",
-"axes_dict": "from pyleecan.scidatatool.utils.plot import axes_dict",
-"fft_dict": "from pyleecan.scidatatool.utils.plot import fft_dict",
-"ifft_dict": "from pyleecan.scidatatool.utils.plot import ifft_dict",
-"COLORS": "from pyleecan.scidatatool.utils.plot import COLORS",
-"LINESTYLES": "from pyleecan.scidatatool.utils.plot import LINESTYLES",
-"P_FONT_SIZE": "from pyleecan.scidatatool.utils.plot import P_FONT_SIZE",
-"SC_FONT_SIZE": "from pyleecan.scidatatool.utils.plot import SC_FONT_SIZE",
-"TEXT_BOX": "from pyleecan.scidatatool.utils.plot import TEXT_BOX",
-"ARROW_WIDTH": "from pyleecan.scidatatool.utils.plot import ARROW_WIDTH",
-"ARROW_COLOR": "from pyleecan.scidatatool.utils.plot import ARROW_COLOR",
-"SC_LINE_COLOR": "from pyleecan.scidatatool.utils.plot import SC_LINE_COLOR",
-"SC_LINE_STYLE": "from pyleecan.scidatatool.utils.plot import SC_LINE_STYLE",
-"SC_LINE_WIDTH": "from pyleecan.scidatatool.utils.plot import SC_LINE_WIDTH",
-"MAIN_LINE_COLOR": "from pyleecan.scidatatool.utils.plot import MAIN_LINE_COLOR",
-"MAIN_LINE_STYLE": "from pyleecan.scidatatool.utils.plot import MAIN_LINE_STYLE",
-"MAIN_LINE_WIDTH": "from pyleecan.scidatatool.utils.plot import MAIN_LINE_WIDTH",
-"REV_COMP_DICT": "from pyleecan.scidatatool.utils.plot import REV_COMP_DICT",
-"PARAM_3D": "from pyleecan.scidatatool.utils.plot import PARAM_3D",
-"PARAM_2D": "from pyleecan.scidatatool.utils.plot import PARAM_2D"
+"unit_dict": "from pyleecan.scidatatool.plot import unit_dict",
+"axis_norm_dict": "from pyleecan.scidatatool.plot import axis_norm_dict",
+"norm_name_dict": "from pyleecan.scidatatool.plot import norm_name_dict",
+"norm_dict": "from pyleecan.scidatatool.plot import norm_dict",
+"axes_dict": "from pyleecan.scidatatool.plot import axes_dict",
+"fft_dict": "from pyleecan.scidatatool.plot import fft_dict",
+"ifft_dict": "from pyleecan.scidatatool.plot import ifft_dict",
+"COLORS": "from pyleecan.scidatatool.plot import COLORS",
+"LINESTYLES": "from pyleecan.scidatatool.plot import LINESTYLES",
+"P_FONT_SIZE": "from pyleecan.scidatatool.plot import P_FONT_SIZE",
+"SC_FONT_SIZE": "from pyleecan.scidatatool.plot import SC_FONT_SIZE",
+"TEXT_BOX": "from pyleecan.scidatatool.plot import TEXT_BOX",
+"ARROW_WIDTH": "from pyleecan.scidatatool.plot import ARROW_WIDTH",
+"ARROW_COLOR": "from pyleecan.scidatatool.plot import ARROW_COLOR",
+"SC_LINE_COLOR": "from pyleecan.scidatatool.plot import SC_LINE_COLOR",
+"SC_LINE_STYLE": "from pyleecan.scidatatool.plot import SC_LINE_STYLE",
+"SC_LINE_WIDTH": "from pyleecan.scidatatool.plot import SC_LINE_WIDTH",
+"MAIN_LINE_COLOR": "from pyleecan.scidatatool.plot import MAIN_LINE_COLOR",
+"MAIN_LINE_STYLE": "from pyleecan.scidatatool.plot import MAIN_LINE_STYLE",
+"MAIN_LINE_WIDTH": "from pyleecan.scidatatool.plot import MAIN_LINE_WIDTH",
+"REV_COMP_DICT": "from pyleecan.scidatatool.plot import REV_COMP_DICT",
+"PARAM_3D": "from pyleecan.scidatatool.plot import PARAM_3D",
+"PARAM_2D": "from pyleecan.scidatatool.plot import PARAM_2D"
 },
 "pyleecan.Functions.SciDataTool.Plot.init_fig": {
-"init_fig": "from pyleecan.scidatatool.utils.plot.init_fig import init_fig",
-"init_subplot": "from pyleecan.scidatatool.utils.plot.init_fig import init_subplot",
-"copy_fig": "from pyleecan.scidatatool.utils.plot.init_fig import copy_fig"
+"init_fig": "from pyleecan.scidatatool.plot.init_fig import init_fig",
+"init_subplot": "from pyleecan.scidatatool.plot.init_fig import init_subplot",
+"copy_fig": "from pyleecan.scidatatool.plot.init_fig import copy_fig"
 },
 "pyleecan.Functions.SciDataTool.Plot.plot_2D": {
-"plot_2D": "from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D"
+"plot_2D": "from pyleecan.scidatatool.plot.plot_2d import plot_2D"
 },
 "pyleecan.Functions.SciDataTool.Plot.plot_3D": {
-"plot_3D": "from pyleecan.scidatatool.utils.plot.plot_3d import plot_3D"
+"plot_3D": "from pyleecan.scidatatool.plot.plot_3d import plot_3D"
 },
 "pyleecan.Functions.SciDataTool.Plot.plot_4D": {
-"plot_4D": "from pyleecan.scidatatool.utils.plot.plot_4d import plot_4D"
+"plot_4D": "from pyleecan.scidatatool.plot.plot_4d import plot_4D"
 },
 "pyleecan.Functions.SciDataTool.change_referential": {
 "change_referential_spectrum": "from pyleecan.scidatatool.utils.change_referential import change_referential_spectrum",

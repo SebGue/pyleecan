@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pyleecan.scidatatool.utils.plot import fft_dict, ifft_dict
+from pyleecan.scidatatool.plot import fft_dict, ifft_dict
 
 if TYPE_CHECKING:
     from pyleecan.scidatatool.data import Data

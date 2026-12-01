@@ -14,7 +14,7 @@ from pyleecan._core.logger_context import get_logger
 from pyleecan.definitions import config_dict
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.output.output import Output
-from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.param_explorer import ParamExplorer
 from pyleecan.simulation.simulation import Simulation

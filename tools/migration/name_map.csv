@@ -604,11 +604,11 @@ functions,src/pyleecan/Functions/Save/save_array.py,src/pyleecan/Functions_pydan
 functions,src/pyleecan/Functions/Save/save_hdf5.py,src/pyleecan/Functions_pydantic/Save/save_hdf5.py,src/pyleecan/_core/io/save_hdf5.py,rename
 functions,src/pyleecan/Functions/Save/save_json.py,src/pyleecan/Functions_pydantic/Save/save_json.py,src/pyleecan/_core/io/save_json.py,rename
 functions,src/pyleecan/Functions/Save/save_pkl.py,src/pyleecan/Functions_pydantic/Save/save_pkl.py,src/pyleecan/_core/io/save_pkl.py,rename
-functions,src/pyleecan/Functions/SciDataTool/Plot/__init__.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/__init__.py,src/pyleecan/scidatatool/utils/plot/__init__.py,rename
-functions,src/pyleecan/Functions/SciDataTool/Plot/init_fig.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/init_fig.py,src/pyleecan/scidatatool/utils/plot/init_fig.py,rename
-functions,src/pyleecan/Functions/SciDataTool/Plot/plot_2D.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/plot_2d.py,src/pyleecan/scidatatool/utils/plot/plot_2d.py,rename
-functions,src/pyleecan/Functions/SciDataTool/Plot/plot_3D.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/plot_3d.py,src/pyleecan/scidatatool/utils/plot/plot_3d.py,rename
-functions,src/pyleecan/Functions/SciDataTool/Plot/plot_4D.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/plot_4d.py,src/pyleecan/scidatatool/utils/plot/plot_4d.py,rename
+functions,src/pyleecan/Functions/SciDataTool/Plot/__init__.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/__init__.py,src/pyleecan/scidatatool/plot/__init__.py,rename
+functions,src/pyleecan/Functions/SciDataTool/Plot/init_fig.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/init_fig.py,src/pyleecan/scidatatool/plot/init_fig.py,rename
+functions,src/pyleecan/Functions/SciDataTool/Plot/plot_2D.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/plot_2d.py,src/pyleecan/scidatatool/plot/plot_2d.py,rename
+functions,src/pyleecan/Functions/SciDataTool/Plot/plot_3D.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/plot_3d.py,src/pyleecan/scidatatool/plot/plot_3d.py,rename
+functions,src/pyleecan/Functions/SciDataTool/Plot/plot_4D.py,src/pyleecan/Functions_pydantic/SciDataTool/Plot/plot_4d.py,src/pyleecan/scidatatool/plot/plot_4d.py,rename
 functions,src/pyleecan/Functions/SciDataTool/__init__.py,src/pyleecan/Functions_pydantic/SciDataTool/__init__.py,src/pyleecan/scidatatool/utils/__init__.py,rename
 functions,src/pyleecan/Functions/SciDataTool/change_referential.py,src/pyleecan/Functions_pydantic/SciDataTool/change_referential.py,src/pyleecan/scidatatool/utils/change_referential.py,rename
 functions,src/pyleecan/Functions/SciDataTool/conversions.py + src/pyleecan/Functions/Structural/conversions.py,src/pyleecan/Functions_pydantic/SciDataTool/conversions.py,src/pyleecan/scidatatool/utils/conversions.py,merge

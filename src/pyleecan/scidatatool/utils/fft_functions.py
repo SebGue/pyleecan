@@ -9,7 +9,7 @@ from pyleecan.scidatatool.utils.nudft_functions import (
     is_uniform,
     nudftn,
 )
-from pyleecan.scidatatool.utils.plot import fft_dict
+from pyleecan.scidatatool.plot import fft_dict
 
 if TYPE_CHECKING:
     pass

@@ -9,8 +9,8 @@ from matplotlib import colors
 from matplotlib.image import NonUniformImage
 from mpl_toolkits.mplot3d import Axes3D, art3d
 
-from pyleecan.scidatatool.utils.plot import COLORS
-from pyleecan.scidatatool.utils.plot.init_fig import init_fig
+from pyleecan.scidatatool.plot import COLORS
+from pyleecan.scidatatool.plot.init_fig import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes

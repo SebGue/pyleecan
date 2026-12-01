@@ -19,8 +19,8 @@ from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR, RESULT_DIR
 from pyleecan._core.io.load import load
 from pyleecan._core.errors import LoadMissingFileError
-from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
-from pyleecan.scidatatool.utils.plot.plot_3d import plot_3D
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
+from pyleecan.scidatatool.plot.plot_3d import plot_3D
 
 is_show_fig = True
 

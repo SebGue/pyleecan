@@ -11,7 +11,7 @@ from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
 from pyleecan.output.out_loss_model import OutLossModel
 from pyleecan.scidatatool.data import Data
-from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 if TYPE_CHECKING:
     from pyleecan.output.output import Output

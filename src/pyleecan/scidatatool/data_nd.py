@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
-from pyleecan.scidatatool.utils.plot.gif import figure_to_rgb, save_gif
+from pyleecan.scidatatool.plot.gif import figure_to_rgb, save_gif
 from pyleecan._core.check import needed
 from pyleecan._core.check import check_dimensions, check_var
 from pyleecan._core.class_lookup import import_class
@@ -53,7 +53,7 @@ from pyleecan.scidatatool.utils.interpolations import (
 )
 from pyleecan.scidatatool.utils.omp import comp_undersampled_axe, omp
 from pyleecan.scidatatool.utils.parser import read_input_strings
-from pyleecan.scidatatool.utils.plot import (
+from pyleecan.scidatatool.plot import (
     COLORS,
     PARAM_2D,
     PARAM_3D,
@@ -63,9 +63,9 @@ from pyleecan.scidatatool.utils.plot import (
     norm_dict,
     unit_dict,
 )
-from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
-from pyleecan.scidatatool.utils.plot.plot_3d import plot_3D
-from pyleecan.scidatatool.utils.plot.plot_4d import plot_4D
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
+from pyleecan.scidatatool.plot.plot_3d import plot_3D
+from pyleecan.scidatatool.plot.plot_4d import plot_4D
 from pyleecan.scidatatool.utils.sum_mean import (
     my_mean,
     my_sum,

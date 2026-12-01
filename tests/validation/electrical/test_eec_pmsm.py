@@ -15,7 +15,7 @@ from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
 from pyleecan.utils.plot import dict_2D
-from pyleecan.scidatatool.utils.plot.plot_2d import plot_2D
+from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 is_show_fig = False
 

@@ -155,99 +155,99 @@
   },
   "SciDataTool.Functions.Plot": {
    "unit_dict": {
-    "to": "pyleecan.scidatatool.utils.plot:unit_dict"
+    "to": "pyleecan.scidatatool.plot:unit_dict"
    },
    "axis_norm_dict": {
-    "to": "pyleecan.scidatatool.utils.plot:axis_norm_dict"
+    "to": "pyleecan.scidatatool.plot:axis_norm_dict"
    },
    "norm_name_dict": {
-    "to": "pyleecan.scidatatool.utils.plot:norm_name_dict"
+    "to": "pyleecan.scidatatool.plot:norm_name_dict"
    },
    "norm_dict": {
-    "to": "pyleecan.scidatatool.utils.plot:norm_dict"
+    "to": "pyleecan.scidatatool.plot:norm_dict"
    },
    "axes_dict": {
-    "to": "pyleecan.scidatatool.utils.plot:axes_dict"
+    "to": "pyleecan.scidatatool.plot:axes_dict"
    },
    "fft_dict": {
-    "to": "pyleecan.scidatatool.utils.plot:fft_dict"
+    "to": "pyleecan.scidatatool.plot:fft_dict"
    },
    "ifft_dict": {
-    "to": "pyleecan.scidatatool.utils.plot:ifft_dict"
+    "to": "pyleecan.scidatatool.plot:ifft_dict"
    },
    "COLORS": {
-    "to": "pyleecan.scidatatool.utils.plot:COLORS"
+    "to": "pyleecan.scidatatool.plot:COLORS"
    },
    "LINESTYLES": {
-    "to": "pyleecan.scidatatool.utils.plot:LINESTYLES"
+    "to": "pyleecan.scidatatool.plot:LINESTYLES"
    },
    "P_FONT_SIZE": {
-    "to": "pyleecan.scidatatool.utils.plot:P_FONT_SIZE"
+    "to": "pyleecan.scidatatool.plot:P_FONT_SIZE"
    },
    "SC_FONT_SIZE": {
-    "to": "pyleecan.scidatatool.utils.plot:SC_FONT_SIZE"
+    "to": "pyleecan.scidatatool.plot:SC_FONT_SIZE"
    },
    "TEXT_BOX": {
-    "to": "pyleecan.scidatatool.utils.plot:TEXT_BOX"
+    "to": "pyleecan.scidatatool.plot:TEXT_BOX"
    },
    "ARROW_WIDTH": {
-    "to": "pyleecan.scidatatool.utils.plot:ARROW_WIDTH"
+    "to": "pyleecan.scidatatool.plot:ARROW_WIDTH"
    },
    "ARROW_COLOR": {
-    "to": "pyleecan.scidatatool.utils.plot:ARROW_COLOR"
+    "to": "pyleecan.scidatatool.plot:ARROW_COLOR"
    },
    "SC_LINE_COLOR": {
-    "to": "pyleecan.scidatatool.utils.plot:SC_LINE_COLOR"
+    "to": "pyleecan.scidatatool.plot:SC_LINE_COLOR"
    },
    "SC_LINE_STYLE": {
-    "to": "pyleecan.scidatatool.utils.plot:SC_LINE_STYLE"
+    "to": "pyleecan.scidatatool.plot:SC_LINE_STYLE"
    },
    "SC_LINE_WIDTH": {
-    "to": "pyleecan.scidatatool.utils.plot:SC_LINE_WIDTH"
+    "to": "pyleecan.scidatatool.plot:SC_LINE_WIDTH"
    },
    "MAIN_LINE_COLOR": {
-    "to": "pyleecan.scidatatool.utils.plot:MAIN_LINE_COLOR"
+    "to": "pyleecan.scidatatool.plot:MAIN_LINE_COLOR"
    },
    "MAIN_LINE_STYLE": {
-    "to": "pyleecan.scidatatool.utils.plot:MAIN_LINE_STYLE"
+    "to": "pyleecan.scidatatool.plot:MAIN_LINE_STYLE"
    },
    "MAIN_LINE_WIDTH": {
-    "to": "pyleecan.scidatatool.utils.plot:MAIN_LINE_WIDTH"
+    "to": "pyleecan.scidatatool.plot:MAIN_LINE_WIDTH"
    },
    "REV_COMP_DICT": {
-    "to": "pyleecan.scidatatool.utils.plot:REV_COMP_DICT"
+    "to": "pyleecan.scidatatool.plot:REV_COMP_DICT"
    },
    "PARAM_3D": {
-    "to": "pyleecan.scidatatool.utils.plot:PARAM_3D"
+    "to": "pyleecan.scidatatool.plot:PARAM_3D"
    },
    "PARAM_2D": {
-    "to": "pyleecan.scidatatool.utils.plot:PARAM_2D"
+    "to": "pyleecan.scidatatool.plot:PARAM_2D"
    }
   },
   "SciDataTool.Functions.Plot.init_fig": {
    "init_fig": {
-    "to": "pyleecan.scidatatool.utils.plot.init_fig:init_fig"
+    "to": "pyleecan.scidatatool.plot.init_fig:init_fig"
    },
    "init_subplot": {
-    "to": "pyleecan.scidatatool.utils.plot.init_fig:init_subplot"
+    "to": "pyleecan.scidatatool.plot.init_fig:init_subplot"
    },
    "copy_fig": {
-    "to": "pyleecan.scidatatool.utils.plot.init_fig:copy_fig"
+    "to": "pyleecan.scidatatool.plot.init_fig:copy_fig"
    }
   },
   "SciDataTool.Functions.Plot.plot_2D": {
    "plot_2D": {
-    "to": "pyleecan.scidatatool.utils.plot.plot_2d:plot_2D"
+    "to": "pyleecan.scidatatool.plot.plot_2d:plot_2D"
    }
   },
   "SciDataTool.Functions.Plot.plot_3D": {
    "plot_3D": {
-    "to": "pyleecan.scidatatool.utils.plot.plot_3d:plot_3D"
+    "to": "pyleecan.scidatatool.plot.plot_3d:plot_3D"
    }
   },
   "SciDataTool.Functions.Plot.plot_4D": {
    "plot_4D": {
-    "to": "pyleecan.scidatatool.utils.plot.plot_4d:plot_4D"
+    "to": "pyleecan.scidatatool.plot.plot_4d:plot_4D"
    }
   },
   "SciDataTool.Functions.change_referential": {
@@ -3024,99 +3024,99 @@
   },
   "pyleecan.Functions.SciDataTool.Plot": {
    "unit_dict": {
-    "to": "pyleecan.scidatatool.utils.plot:unit_dict"
+    "to": "pyleecan.scidatatool.plot:unit_dict"
    },
    "axis_norm_dict": {
-    "to": "pyleecan.scidatatool.utils.plot:axis_norm_dict"
+    "to": "pyleecan.scidatatool.plot:axis_norm_dict"
    },
    "norm_name_dict": {
-    "to": "pyleecan.scidatatool.utils.plot:norm_name_dict"
+    "to": "pyleecan.scidatatool.plot:norm_name_dict"
    },
    "norm_dict": {
-    "to": "pyleecan.scidatatool.utils.plot:norm_dict"
+    "to": "pyleecan.scidatatool.plot:norm_dict"
    },
    "axes_dict": {
-    "to": "pyleecan.scidatatool.utils.plot:axes_dict"
+    "to": "pyleecan.scidatatool.plot:axes_dict"
    },
    "fft_dict": {
-    "to": "pyleecan.scidatatool.utils.plot:fft_dict"
+    "to": "pyleecan.scidatatool.plot:fft_dict"
    },
    "ifft_dict": {
-    "to": "pyleecan.scidatatool.utils.plot:ifft_dict"
+    "to": "pyleecan.scidatatool.plot:ifft_dict"
    },
    "COLORS": {
-    "to": "pyleecan.scidatatool.utils.plot:COLORS"
+    "to": "pyleecan.scidatatool.plot:COLORS"
    },
    "LINESTYLES": {
-    "to": "pyleecan.scidatatool.utils.plot:LINESTYLES"
+    "to": "pyleecan.scidatatool.plot:LINESTYLES"
    },
    "P_FONT_SIZE": {
-    "to": "pyleecan.scidatatool.utils.plot:P_FONT_SIZE"
+    "to": "pyleecan.scidatatool.plot:P_FONT_SIZE"
    },
    "SC_FONT_SIZE": {
-    "to": "pyleecan.scidatatool.utils.plot:SC_FONT_SIZE"
+    "to": "pyleecan.scidatatool.plot:SC_FONT_SIZE"
    },
    "TEXT_BOX": {
-    "to": "pyleecan.scidatatool.utils.plot:TEXT_BOX"
+    "to": "pyleecan.scidatatool.plot:TEXT_BOX"
    },
    "ARROW_WIDTH": {
-    "to": "pyleecan.scidatatool.utils.plot:ARROW_WIDTH"
+    "to": "pyleecan.scidatatool.plot:ARROW_WIDTH"
    },
    "ARROW_COLOR": {
-    "to": "pyleecan.scidatatool.utils.plot:ARROW_COLOR"
+    "to": "pyleecan.scidatatool.plot:ARROW_COLOR"
    },
    "SC_LINE_COLOR": {
-    "to": "pyleecan.scidatatool.utils.plot:SC_LINE_COLOR"
+    "to": "pyleecan.scidatatool.plot:SC_LINE_COLOR"
    },
    "SC_LINE_STYLE": {
-    "to": "pyleecan.scidatatool.utils.plot:SC_LINE_STYLE"
+    "to": "pyleecan.scidatatool.plot:SC_LINE_STYLE"
    },
    "SC_LINE_WIDTH": {
-    "to": "pyleecan.scidatatool.utils.plot:SC_LINE_WIDTH"
+    "to": "pyleecan.scidatatool.plot:SC_LINE_WIDTH"
    },
    "MAIN_LINE_COLOR": {
-    "to": "pyleecan.scidatatool.utils.plot:MAIN_LINE_COLOR"
+    "to": "pyleecan.scidatatool.plot:MAIN_LINE_COLOR"
    },
    "MAIN_LINE_STYLE": {
-    "to": "pyleecan.scidatatool.utils.plot:MAIN_LINE_STYLE"
+    "to": "pyleecan.scidatatool.plot:MAIN_LINE_STYLE"
    },
    "MAIN_LINE_WIDTH": {
-    "to": "pyleecan.scidatatool.utils.plot:MAIN_LINE_WIDTH"
+    "to": "pyleecan.scidatatool.plot:MAIN_LINE_WIDTH"
    },
    "REV_COMP_DICT": {
-    "to": "pyleecan.scidatatool.utils.plot:REV_COMP_DICT"
+    "to": "pyleecan.scidatatool.plot:REV_COMP_DICT"
    },
    "PARAM_3D": {
-    "to": "pyleecan.scidatatool.utils.plot:PARAM_3D"
+    "to": "pyleecan.scidatatool.plot:PARAM_3D"
    },
    "PARAM_2D": {
-    "to": "pyleecan.scidatatool.utils.plot:PARAM_2D"
+    "to": "pyleecan.scidatatool.plot:PARAM_2D"
    }
   },
   "pyleecan.Functions.SciDataTool.Plot.init_fig": {
    "init_fig": {
-    "to": "pyleecan.scidatatool.utils.plot.init_fig:init_fig"
+    "to": "pyleecan.scidatatool.plot.init_fig:init_fig"
    },
    "init_subplot": {
-    "to": "pyleecan.scidatatool.utils.plot.init_fig:init_subplot"
+    "to": "pyleecan.scidatatool.plot.init_fig:init_subplot"
    },
    "copy_fig": {
-    "to": "pyleecan.scidatatool.utils.plot.init_fig:copy_fig"
+    "to": "pyleecan.scidatatool.plot.init_fig:copy_fig"
    }
   },
   "pyleecan.Functions.SciDataTool.Plot.plot_2D": {
    "plot_2D": {
-    "to": "pyleecan.scidatatool.utils.plot.plot_2d:plot_2D"
+    "to": "pyleecan.scidatatool.plot.plot_2d:plot_2D"
    }
   },
   "pyleecan.Functions.SciDataTool.Plot.plot_3D": {
    "plot_3D": {
-    "to": "pyleecan.scidatatool.utils.plot.plot_3d:plot_3D"
+    "to": "pyleecan.scidatatool.plot.plot_3d:plot_3D"
    }
   },
   "pyleecan.Functions.SciDataTool.Plot.plot_4D": {
    "plot_4D": {
-    "to": "pyleecan.scidatatool.utils.plot.plot_4d:plot_4D"
+    "to": "pyleecan.scidatatool.plot.plot_4d:plot_4D"
    }
   },
   "pyleecan.Functions.SciDataTool.change_referential": {
