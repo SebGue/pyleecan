@@ -576,7 +576,7 @@
   },
   "pyleecan.Classes.DXFImport": {
    "DXFImport": {
-    "to": "pyleecan.simulation:DXFImport"
+    "to": "pyleecan.machine:DXFImport"
    }
   },
   "pyleecan.Classes.Data": {
@@ -7566,8 +7566,8 @@
   },
   "DXFImport": {
    "class": "DXFImport",
-   "module": "pyleecan.simulation.dxf_import",
-   "package": "pyleecan.simulation",
+   "module": "pyleecan.machine.dxf_import",
+   "package": "pyleecan.machine",
    "mothers": [],
    "parameters": [
     "file_path",

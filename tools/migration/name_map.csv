@@ -203,7 +203,7 @@ classes,src/pyleecan/Generator/ClassesRef/SciDataTool/Norm_vector.csv + src/pyle
 classes,src/pyleecan/Generator/ClassesRef/SciDataTool/Normalization.csv + src/pyleecan/Classes/Normalization.py,src/pyleecan/Classes_pydantic/scidatatool/normalization.py,src/pyleecan/scidatatool/normalization.py,replace
 classes,src/pyleecan/Generator/ClassesRef/SciDataTool/RequestedAxis.csv + src/pyleecan/Classes/RequestedAxis.py,src/pyleecan/Classes_pydantic/scidatatool/requested_axis.py,src/pyleecan/scidatatool/requested_axis.py,replace
 classes,src/pyleecan/Generator/ClassesRef/SciDataTool/VectorField.csv + src/pyleecan/Classes/VectorField.py,src/pyleecan/Classes_pydantic/scidatatool/vector_field.py,src/pyleecan/scidatatool/vector_field.py,replace
-classes,src/pyleecan/Generator/ClassesRef/Simulation/DXFImport.csv + src/pyleecan/Classes/DXFImport.py,src/pyleecan/Classes_pydantic/simulation/dxf_import.py,src/pyleecan/simulation/dxf_import.py,replace
+classes,src/pyleecan/Generator/ClassesRef/Simulation/DXFImport.csv + src/pyleecan/Classes/DXFImport.py,src/pyleecan/Classes_pydantic/simulation/dxf_import.py,src/pyleecan/machine/dxf_import.py,replace
 classes,src/pyleecan/Generator/ClassesRef/Simulation/DataKeeper.csv + src/pyleecan/Classes/DataKeeper.py,src/pyleecan/Classes_pydantic/simulation/data_keeper.py,src/pyleecan/simulation/data_keeper.py,replace
 classes,src/pyleecan/Generator/ClassesRef/Simulation/Drive.csv + src/pyleecan/Classes/Drive.py,src/pyleecan/Classes_pydantic/electrical/drive.py,src/pyleecan/electrical/drive.py,replace
 classes,src/pyleecan/Generator/ClassesRef/Simulation/DriveWave.csv + src/pyleecan/Classes/DriveWave.py,src/pyleecan/Classes_pydantic/electrical/drive_wave.py,src/pyleecan/electrical/drive_wave.py,replace
@@ -2762,7 +2762,7 @@ methods,src/pyleecan/Methods/SciDataTool/VectorField/to_rphiz.py,src/pyleecan/Me
 methods,src/pyleecan/Methods/SciDataTool/VectorField/to_xyz.py,src/pyleecan/Methods_new/scidatatool/VectorField/to_xyz.py,src/pyleecan/scidatatool/vector_field.py,inline
 methods,src/pyleecan/Methods/SciDataTool/__init__.py,,,delete
 methods,src/pyleecan/Methods/Simulation/DXFImport/__init__.py,,,delete
-methods,src/pyleecan/Methods/Simulation/DXFImport/get_surfaces.py,src/pyleecan/Methods_new/simulation/DXFImport/get_surfaces.py,src/pyleecan/simulation/dxf_import.py,inline
+methods,src/pyleecan/Methods/Simulation/DXFImport/get_surfaces.py,src/pyleecan/Methods_new/simulation/DXFImport/get_surfaces.py,src/pyleecan/machine/dxf_import.py,inline
 methods,src/pyleecan/Methods/Simulation/DataKeeper/__init__.py,,,delete
 methods,src/pyleecan/Methods/Simulation/DataKeeper/_set_keeper.py,src/pyleecan/Methods_new/simulation/DataKeeper/_set_keeper.py,src/pyleecan/simulation/data_keeper.py,inline
 methods,src/pyleecan/Methods/Simulation/DriveWave/__init__.py,,,delete

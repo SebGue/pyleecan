@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from pyleecan.machine.cond_type21 import CondType21
     from pyleecan.machine.cond_type22 import CondType22
     from pyleecan.machine.conductor import Conductor
+    from pyleecan.machine.dxf_import import DXFImport
     from pyleecan.machine.end_winding import EndWinding
     from pyleecan.machine.end_winding_circ import EndWindingCirc
     from pyleecan.machine.end_winding_rect import EndWindingRect
@@ -71,6 +72,7 @@ __all__ = [
     "CondType21",
     "CondType22",
     "Conductor",
+    "DXFImport",
     "EndWinding",
     "EndWindingCirc",
     "EndWindingRect",
@@ -125,6 +127,7 @@ __getattr__, __dir__ = lazy_classes(
         "CondType21": "cond_type21",
         "CondType22": "cond_type22",
         "Conductor": "conductor",
+        "DXFImport": "dxf_import",
         "EndWinding": "end_winding",
         "EndWindingCirc": "end_winding_circ",
         "EndWindingRect": "end_winding_rect",

@@ -86,7 +86,7 @@ if TYPE_CHECKING:
     from pyleecan.machine.magnet import Magnet
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.data_nd import DataND
-    from pyleecan.simulation.dxf_import import DXFImport
+    from pyleecan.machine.dxf_import import DXFImport
 
 
 class femm_pyleecan:

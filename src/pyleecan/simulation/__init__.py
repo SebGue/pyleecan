@@ -1,7 +1,7 @@
 """Generated classes of the simulation sub-package.
 
 The classes are imported from their module on first access, to avoid import
-cycles: ``from pyleecan.simulation import DXFImport``.
+cycles: ``from pyleecan.simulation import Simu1``.
 """
 
 from typing import TYPE_CHECKING
@@ -10,7 +10,6 @@ from pyleecan._core.lazy_classes import lazy_classes
 
 if TYPE_CHECKING:
     from pyleecan.simulation.data_keeper import DataKeeper
-    from pyleecan.simulation.dxf_import import DXFImport
     from pyleecan.simulation.input import Input
     from pyleecan.simulation.input_current import InputCurrent
     from pyleecan.simulation.input_flux import InputFlux
@@ -36,7 +35,6 @@ if TYPE_CHECKING:
     from pyleecan.simulation.var_simu import VarSimu
 
 __all__ = [
-    "DXFImport",
     "DataKeeper",
     "Input",
     "InputCurrent",
@@ -67,7 +65,6 @@ __getattr__, __dir__ = lazy_classes(
     __name__,
     {
         "DataKeeper": "data_keeper",
-        "DXFImport": "dxf_import",
         "Input": "input",
         "InputCurrent": "input_current",
         "InputFlux": "input_flux",

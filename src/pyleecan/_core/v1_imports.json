@@ -54,7 +54,7 @@
 "ConvertMC": "from pyleecan.interfaces.motorcad import ConvertMC"
 },
 "pyleecan.Classes.DXFImport": {
-"DXFImport": "from pyleecan.simulation import DXFImport"
+"DXFImport": "from pyleecan.machine import DXFImport"
 },
 "pyleecan.Classes.Data": {
 "Data": "from pyleecan.scidatatool import Data"

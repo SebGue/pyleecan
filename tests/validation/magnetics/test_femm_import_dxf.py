@@ -5,7 +5,7 @@ from tests._test_paths import TEST_DATA_DIR
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 
-from pyleecan.simulation.dxf_import import DXFImport
+from pyleecan.machine.dxf_import import DXFImport
 from pyleecan.simulation.input_current import InputCurrent
 
 from pyleecan.magnetics.mag_femm import MagFEMM

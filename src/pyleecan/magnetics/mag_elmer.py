@@ -24,7 +24,7 @@ from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.norm_ref import NormRef
 from pyleecan.scidatatool.vector_field import VectorField
-from pyleecan.simulation.dxf_import import DXFImport
+from pyleecan.machine.dxf_import import DXFImport
 from pyleecan.utils.get_path_binary import get_path_binary
 from pyleecan.utils.labels import (
     AIRBOX_R_LAB,
