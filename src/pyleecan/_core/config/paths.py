@@ -31,7 +31,7 @@ RESULT_DIR = join(USER_DIR, "results").replace("\\", "/")
 
 MAIN_DIR = dirname(dirname(dirname(realpath(__file__)))).replace("\\", "/")
 """Folder of the package"""
-DATA_DIR = join(MAIN_DIR, "data").replace("\\", "/")
-"""Library of pyleecan (machines, materials), read only"""
+DATA_DIR = join(MAIN_DIR, "library").replace("\\", "/")
+"""Library of pyleecan (folders machine, material), read only; name of v1, used in files"""
 RES_PATH = join(MAIN_DIR, "gui", "resources").replace("\\", "/")
 """Resources of the GUI"""

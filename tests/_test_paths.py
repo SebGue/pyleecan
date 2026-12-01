@@ -18,7 +18,7 @@ save_gui_path = (Path(save_path) / "GUI").as_posix()
 SCHEMATICS_PATH = (Path(save_plot_path) / "Schematics").as_posix()
 SCHEMATICS_POINT_PATH = (Path(SCHEMATICS_PATH) / "Point").as_posix()
 
-OTHER_FOLDERS = {"_vendor", "data"}
+OTHER_FOLDERS = {"_vendor", "library"}
 """Folders of the package without code to check"""
 
 

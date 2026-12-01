@@ -200,7 +200,8 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 
 ### Step 9: documentation, migration tool, release
 
-- [ ] User documentation, tutorials and release note with the v2 imports.
+- [ ] User documentation, tutorials (`load_machine`: today `join(DATA_DIR, "Machine", ...)`, wrong on
+      Linux) and release note with the v2 imports.
 - [ ] Migration from v1 (no import fallback in the code, decided 2026-11-29):
   - [x] map old -> new of every class, function and method (data file): new
         location, new arguments, renamed or removed (2026-11-29);
@@ -318,10 +319,11 @@ tools/exe/                 from Exe_gen
 src/pyleecan/
     slot/ machine/ magnetics/ ...   class sub-packages, at the root of the package
         utils/                      functions of that package only
-    _core/            class bases, class lookup, ClassInfo, errors, load / save
+    _core/            class bases, class lookup, ClassInfo, errors, load / save, config
     interfaces/       femm, gmsh, pyvista, elmer, motorcad (the last two hold classes)
     gui/
-    data/             machine and material library, plot defaults
+    library/          machines and materials
+    plot/             colors, fonts and figures of the plots
     utils/            functions shared by the packages
     _vendor/          smoot, swat_em
 ```
@@ -344,7 +346,7 @@ src/pyleecan/
 | `Classes/_smoot`, `Classes/_swat_em`, their `Functions` parts and copies | `src/pyleecan/_vendor/smoot/`, `src/pyleecan/_vendor/swat_em/` | unmodified, with `LICENSE` (BSD-3, MIT) and a `VENDORED.md` (source fork, commit, local patches); imported, not generated |
 | SciDataTool classes, methods and functions | `src/pyleecan/scidatatool/` | a pyleecan subpackage sharing the class system |
 | `src/pyleecan/Results` (104 MB), `src/pyleecan/tmp` | outside the package (user folder; `tmp_path` in tests) | could be done earlier: cheap and independent |
-| `src/pyleecan/Data` | `src/pyleecan/data/` (`machine/`, `material/`, `plot/`), read with `importlib.resources` | package data (decided 2026-11-29); library and user files separated, see below |
+| `src/pyleecan/Data` | `src/pyleecan/library/` (`machine/`, `material/`), read with `importlib.resources` | package data (decided 2026-11-29); library and user files separated, see below |
 | `Doc`, `Tutorials` | `docs/`, `tutorials/` | sub-folders in lowercase; the v2 plan is already in `docs/v2/` |
 | `pytest.ini`, `.pylintrc`, `tox.toml` | `pyproject.toml`, single configuration file (pytest, coverage, tox, ruff, `ty`) | ruff replaces pylint and black (also in `.pre-commit-config.yaml`); see Step 7 |
 | `MANIFEST.in` | deleted | setuptools file, not read by `uv_build`; replaced by `[tool.uv.build-backend]` |

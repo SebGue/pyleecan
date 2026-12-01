@@ -39,12 +39,12 @@ def test_names_unique_without_case():
 
 def test_names_of_the_data_files():
     """Same capitals as the files (Windows does not mind, Linux does)."""
-    data = [path for path in tracked_files() if "/data/" in path]
+    data = [path for path in tracked_files() if "/data/" in path or "/library/" in path]
     names = {path.rpartition("/")[2].lower(): path.rpartition("/")[2] for path in data}
     # Machines named without extension
     for path in data:
         stem, _, extension = path.rpartition("/")[2].rpartition(".")
-        if "data/machine/" in path and extension == "json":
+        if ("data/machine/" in path or "library/machine/" in path) and extension == "json":
             names.setdefault(stem.lower(), stem)
     wrong = []
     for path in tracked_files():

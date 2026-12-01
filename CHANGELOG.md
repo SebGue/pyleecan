@@ -42,6 +42,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   The message of the class is shown on the field and above the outputs, the missing fields
   after a first Next; an unfinished machine can be saved. Simulation and materials: a refused
   or missing value is shown, and stops the run or the save.
+- `load_machine("Toyota_Prius")`, `load_material("Copper1")`: library of pyleecan, without its path.
 - `Class.from_object(other)`: object of another class with the shared fields.
 - `PYLEECAN_USER_DIR`: folder of the user files.
 - Installation extras `gmsh`, `optimization`, `omp`, `all`.
@@ -49,8 +50,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 ### Changed
 
 - **Layout**: class packages at the root (`pyleecan.slot`, `pyleecan.machine`...), functions of a
-  package in `<package>/utils`, `interfaces` (FEMM, GMSH, PyVista, Elmer, Motor-CAD), `gui`, `data`. Old and
-  new paths: `tools/migration/name_map.csv`.
+  package in `<package>/utils`, `interfaces` (FEMM, GMSH, PyVista, Elmer, Motor-CAD), `gui`, `plot`, `library`. Old
+  and new paths: `tools/migration/name_map.csv`.
 - A method which can't do without an optional object or value says so (`LamSlot needs a slot`, `You
   must set Lmag`: `ValueError`) in place of an `AttributeError` on None.
 - `LamSlotMag.build_geometry`: `is_magnet` is the last argument, as in the other laminations.
@@ -77,6 +78,9 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - GUI: a value out of the limits is refused with a message (it was replaced by the limit); a
   wrong page can't be left forward, from the list of steps either; a value which is not edited
   is not rounded to the digits shown.
+- `DATA_DIR` is the folder `library` of the package; `ROOT_DIR`, `TEST_DIR` and `GUI_DIR` of
+  `pyleecan.definitions` are removed (wrong in an installed package, or not used).
+- Configuration: one package (`_core/config`); default font `sans-serif` (the one of matplotlib).
 - Python 3.11 or more, numpy 2, pydantic 2.12 or more.
 
 ### Removed

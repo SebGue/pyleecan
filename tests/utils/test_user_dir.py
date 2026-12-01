@@ -187,7 +187,7 @@ def test_css(user_dir):
     config = get_config_dict()
     assert config["GUI"]["CSS_PATH"] == library and Path(library).is_file()
     # Saved when the file was in data/gui
-    old = Path(definitions.DATA_DIR, "gui", "pyleecan.css").as_posix()
+    old = Path(definitions.MAIN_DIR, "data", "gui", "pyleecan.css").as_posix()
     user_dir.mkdir()
     saved = {"GUI": {"CSS_PATH": old, "UNIT_M": 0}}
     (user_dir / "config.json").write_text(json.dumps(saved))

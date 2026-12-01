@@ -1,4 +1,4 @@
-"""Loading functions (``from pyleecan import load``)."""
+"""Loading functions (``from pyleecan import load, load_machine, load_material``)."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from pyleecan._core.io.loader import Loader
 
 if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
+    from pyleecan.material.material import Material
 
 # Matlib Keys
 LIB_KEY = "RefMatLib"
@@ -28,6 +29,41 @@ def load(source: str | dict):
         of an object (content of a file)
     """
     return Loader.load(source)
+
+
+def _load_from_library(folder: str, name: str):
+    """Load an object of the library of pyleecan"""
+    from pyleecan.definitions import DATA_DIR
+
+    path = os.path.join(DATA_DIR, folder)
+    names = sorted(file[:-5] for file in os.listdir(path) if file.endswith(".json"))
+    if name not in names:
+        raise ValueError(
+            f"No {folder} {name!r} in the library of pyleecan: {', '.join(names)}"
+        )
+    return load(os.path.join(path, name + ".json").replace("\\", "/"))
+
+
+def load_machine(name: str) -> Machine:
+    """Load a machine of the library of pyleecan
+
+    Parameters
+    ----------
+    name : str
+        Name of the machine ("Toyota_Prius"); another machine: ``load(path)``
+    """
+    return _load_from_library("machine", name)
+
+
+def load_material(name: str) -> Material:
+    """Load a material of the library of pyleecan
+
+    Parameters
+    ----------
+    name : str
+        Name of the material ("Copper1"); another material: ``load(path)``
+    """
+    return _load_from_library("material", name)
 
 
 def load_list(file_path: str) -> list:

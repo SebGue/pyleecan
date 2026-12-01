@@ -11,10 +11,10 @@ install()  # Errors of the v1 imports
 
 def __getattr__(name):
     """Public names given on first access: ``from pyleecan import load``."""
-    if name == "load":
-        from pyleecan._core.io.load import load
+    if name in ("load", "load_machine", "load_material"):
+        from pyleecan._core.io import load as module
 
-        return load
+        return getattr(module, name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 

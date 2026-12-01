@@ -3021,27 +3021,17 @@ do not block the other Phase 2 increments.
     - [ ] To decide: `DataND._get_freqs` with speed and order axes: `speed * 60 / order` (should be
           `speed / 60 * order`), infinite for the order 0.
     - [ ] `tmp_path` instead of `tests/results`, shared machines.
-- [ ] **To discuss before the release (asked 2026-12-01; audits done, nothing changed)**:
-  - [ ] Root of `src/pyleecan` and configuration. Keep `__main__.py` (`python -m pyleecan`), `py.typed`,
-        `errors.py` and `model.py` (public names of the private `_core`; `model.py` is named in no
-        guide). Proposed: `run_gui.py` -> `gui`, `loggers.py` -> `_core`, configuration in one package
-        `_core/config` (paths, values, user files and v1, log), `definitions.py` kept as its public
-        module (139 files of the tests, 24 tutorials). Today `definitions` and
-        `init_environment` import each other, and `import pyleecan.definitions` loads matplotlib (Step 10).
-        Not used: `RES_NAME`, `PYTHON_DEFAULT_ENCODING`, `LINE_STYLE`, `importName`, translation and
-        `EXT_GUI` of `run_gui`. `ROOT_DIR` and `TEST_DIR` are wrong in an installed package.
-  - [ ] Plots. The two `init_fig.py` are identical (`init_subplot` is not used); 10 schematics constants
-        of `scidatatool/utils/plot` and `unit_dict`, `norm_dict`, `axes_dict` of `utils/plot.py` are not
-        used (`unit_dict` gives `rad`, the one of scidatatool `°`). Proposed: `plot` package (style,
-        figures), schematics in `machine/utils`, no folder for the GUI (one module uses the font).
-        Colors: used (83 places), but fixed at the import in the `ClassVar` of the classes; `MODE_COLORS`
-        and `VENT_EDGE` are not used, `CURVE_COLORS` by the tests or tutorials only.
-  - [ ] Library: `machine/library` and `material/library` (asked), or one `library` folder with
-        `load_machine("Toyota_Prius")`, `load_material("Copper1")` (proposed). `DATA_DIR` in 128 files of
-        the tests and tutorials.
-  - [ ] `gui/tools` -> `gui/utils` (asked), or `gui/widgets` with the few functions in `gui/utils`
-        (proposed): 212 files, 75 `.ui`.
-  - [ ] `scidatatool/utils/plot` -> `scidatatool/plot`: proposed as asked (34 files).
+- [x] (2026-12-01) **Audits before the release** (asked and decided the same day):
+  - root of `src/pyleecan`: `__init__`, `__main__`, `definitions`, `errors`, `model`, `py.typed` (public).
+    Configuration in `_core/config` (`paths`, `config`, `user_files`, `loggers`), no import loop;
+    `definitions` does not load matplotlib any more (0.26 -> 0.15 s); `run_gui` in `gui` (tested);
+  - plots: `plot` (`style`, `figure`, colors), schematics in `machine/utils/schematics.py`; duplicates of
+    scidatatool and constants which were not used removed (`init_subplot`, `MODE_COLORS`...);
+  - library: `library/machine`, `library/material`, `load_machine`, `load_material`. `DATA_DIR` keeps its
+    name (v1 code, `<DATA_DIR>` in files);
+  - `gui/tools` -> `gui/widgets`, `gui/utils`; `scidatatool/utils/plot` -> `scidatatool/plot`;
+  - [ ] left: the colors are read when the classes are imported (`ClassVar`), a change of the
+        configuration needs a new start.
 - [x] (2026-11-30) Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.

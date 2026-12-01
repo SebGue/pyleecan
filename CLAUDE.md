@@ -28,11 +28,12 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 | `interfaces/` | `femm/`, `gmsh/`, `pyvista/`; `elmer/`, `motorcad/` (classes too, `CLASS_PACKAGES` of `_core/class_lookup.py`) |
 | `gui/` | PySide6 GUI; `ui_*` compiled from the `.ui` files (`tools/gui/compile_ui.py`), limits and help texts from the classes. Widgets in `gui/widgets`, functions in `gui/utils`. Pages on drafts (`widgets/draft_page.py`, `utils/draft.py`, `utils/float_field.py`): slots, magnets, notches, poles, holes (`sw_slot/slot_page.py`, `sm_slot/mag_page.py`, `sw_pole/pole_page.py`, `sm_hole_mag/hole_page.py`), conductors, bars, ventilations, bores, dimensions, lamination; simulation and materials checked before the run or save (`DirectDraft`) |
 | `utils/` | Functions without classes (never imports the class packages); labels of the surfaces and lines: `machine/utils/labels.py` |
-| `data/` | Library: machines, materials, colors; read only |
+| `library/` | Machines and materials, read only (`DATA_DIR`; `load_machine("Toyota_Prius")`, `load_material("Copper1")`) |
+| `plot/` | Base of the plots: colors and fonts (`style.py`, `pyleecan_color.json`), figures (`figure.py`); schematics: `machine/utils/schematics.py` |
 | `_vendor/` | Vendored smoot and swat_em (see `VENDORED.md`), edited as little as possible |
 
 - Public imports (users, tutorials): `from pyleecan.slot import SlotW11`,
-  `from pyleecan import load`, `from pyleecan.errors import SlotCheckError`.
+  `from pyleecan import load, load_machine`, `from pyleecan.errors import SlotCheckError`.
   The package itself imports from the module of the class.
 - No parent links: the methods get their containers as arguments
   (`slot.comp_height(lam=lam)`, `eec.comp_parameters(machine=machine)`): keyword-only
