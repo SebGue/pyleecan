@@ -12,7 +12,11 @@ from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.slot.hole_m62 import HoleM62
 from pyleecan.slot.slot_m19 import SlotM19
 from pyleecan.slot.ventilation_circ import VentilationCirc
+from pyleecan._core.incomplete import set_empty
+from pyleecan.slot.slot_w21 import SlotW21
 from pyleecan.slot.ventilation_polar import VentilationPolar
+from pyleecan.machine.frame import Frame
+from pyleecan.machine.shaft import Shaft
 
 
 @pytest.fixture
@@ -66,3 +70,39 @@ def test_winding_layer():
 def test_rule_without_path():
     with pytest.raises(ValueError, match="You must set P_obj_path"):
         RuleSimple().convert_to_other({}, None, {})
+
+
+@pytest.mark.parametrize("name", ["SPMSM_015", "SCIM_5kw_Zaheer"])
+def test_machine_to_other(name):
+    """Whole conversion; the materials are not converted"""
+    machine = load_machine(name)
+    machine.stator.slot = SlotW21(
+        Zs=machine.stator.slot.Zs,
+        W0=2e-3,
+        W1=3e-3,
+        W2=3e-3,
+        H0=1e-3,
+        H1=0.3,
+        H1_is_rad=True,
+        H2=20e-3,
+    )
+    machine.frame, machine.shaft = Frame(), Shaft()
+    set_empty(machine.rotor, "notch")  # Older files
+    other_dict = ConvertMC().convert_to_other(machine)
+    assert other_dict["[Calc_Options]"]["Slot_Type"] == "Parallel_Slot"
+    assert other_dict["[Dimensions]"]["Slot_Number"] == machine.stator.slot.Zs
+
+
+def test_notch_to_P():
+    """Notch in a machine without notch"""
+    machine = load_machine("SPMSM_015")
+    set_empty(machine.rotor, "notch")  # Older files
+    converter = ConvertMC(machine=machine, is_P_to_other=False)
+    converter.other_dict = {"[Dimensions]": {"PoleNotchDepth": 1}}
+    converter.convert_notch_to_P(is_stator=False)
+    assert [type(x.notch_shape).__name__ for x in machine.rotor.notch] == ["SlotM19"]
+
+
+def test_material_path():
+    with pytest.raises(ValueError, match="Problem in material path"):
+        ConvertMC().convert_material_to_P("machine.stator.notch[0].mat")

@@ -172,9 +172,9 @@ def omp(
 
     if dictionary is None:
         dictionary_decomp = comp_dictionary(n, M)
+        dictionary_synth = comp_dictionary(n, np.arange(n))
     else:
-        dictionary_decomp = dictionary[0]
-        dictionary_synth = dictionary[1]
+        dictionary_decomp, dictionary_synth = dictionary
 
     # Compute the sparse decomposition of the signals with the scikit-learn
     # This implementation can only be used on real-valued signals, it uses a Cholesky factorization
@@ -191,8 +191,6 @@ def omp(
         sparse_decomposition = linear_model.orthogonal_mp(
             X=dictionary_decomp, y=Y, n_nonzero_coefs=n_coefs, precompute=precompute
         )
-
-    dictionary_synth = comp_dictionary(n, np.arange(n))
 
     Y_full = dictionary_synth @ sparse_decomposition
 

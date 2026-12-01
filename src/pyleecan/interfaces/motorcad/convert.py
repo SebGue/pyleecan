@@ -755,9 +755,9 @@ class Convert(PyleecanModel):
             self.convert_notch_to_P(is_stator)
 
         if is_stator:
-            notch = self.needed_machine().stator.notch
+            notch = self.needed_machine().stator.notch or []
         else:
-            notch = self.needed_machine().rotor.notch
+            notch = self.needed_machine().rotor.notch or []
 
         # add rules based on the number of notch in the machine
         for nb_notch, notch in enumerate(notch):

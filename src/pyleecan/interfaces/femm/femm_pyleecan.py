@@ -624,6 +624,7 @@ class femm_pyleecan:
         elif YSM_LAB in line_label:
             # Create BC name (bc_ys_r0_M0 for instance - yoke side rotor 0 Magnet R0)
             label_dict = decode_label(line_label)
+            R_id = line_label.split("-")[-1]
             if sym != 1:
                 bc_name = "bc_ys_"
                 if STATOR_LAB in label_dict["lam_type"]:
@@ -631,7 +632,6 @@ class femm_pyleecan:
                 else:
                     bc_name += "r"
                 bc_name += str(label_dict["lam_id"])
-                R_id = line_label.split("-")[-1]
                 bc_name += "_M" + R_id
                 # Create BC
                 if bc_name not in BC_dict.values():

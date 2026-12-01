@@ -7,6 +7,8 @@ from PIL import Image
 
 from pyleecan import load
 from pyleecan._core.incomplete import incomplete_object
+from pyleecan.scidatatool.utils.fft_functions import rect_window
+from pyleecan.scidatatool.utils.omp import omp
 from pyleecan.scidatatool import (
     Data1D,
     DataLinspace,
@@ -155,3 +157,23 @@ def test_animation_quiver(tmp_path):
     )
     check_gif(tmp_path / "gif.gif", 2)
     plt.close("all")
+
+
+def test_rect_window():
+    """Spectrum of M ones, sampled with dt"""
+    freqs, n_samples, dt = np.array([-30.0, 0.0, 12.5, 1 / 0.001]), 20, 0.001
+    times = dt * np.arange(n_samples)
+    expected = np.exp(-2j * np.pi * np.outer(freqs, times)).mean(axis=1)
+    np.testing.assert_allclose(rect_window(freqs, n_samples, dt), expected)
+
+
+def test_omp_dictionary():
+    """The dictionaries given are used"""
+    pytest.importorskip("sklearn")
+    time = np.linspace(0, 1, 50, endpoint=False)
+    kept = np.arange(0, 50, 2)
+    atoms = np.stack([np.ones(50), time, time**2], axis=1)
+    atoms /= np.linalg.norm(atoms[kept], axis=0)
+    signal = atoms @ np.array([[0.0], [2.0], [0.0]])
+    result = omp(signal[kept], kept, 50, n_coefs=1, dictionary=(atoms[kept], atoms))
+    np.testing.assert_allclose(result.ravel(), signal.ravel(), atol=1e-12)

@@ -3019,11 +3019,11 @@ do not block the other Phase 2 increments.
         over): `_core/memory.py`.
   - [x] (2026-12-01) Docstrings (asked by the maintainer): all the classes, modules of functions and public methods
         have one, GUI included; it matches the signature (`tests/repository/test_docstrings.py`). FEMM wrappers
-        (`femm_handler.py`) left out. Found while reading the code, to look at:
-    - [ ] `femm_pyleecan.create_FEMM_boundary_conditions`: `R_id` not set for the yoke side of magnets without symmetry;
-    - [ ] `Convert.select_material_rules` calls `ConvertMC.convert_material_to_other(path_P)`, which takes
-          `(is_stator, name)` (pyleecan -> Motor-CAD);
-    - [ ] `rect_window` (not used): `np.where` with its values swapped; `omp`: the second dictionary given is ignored;
+        (`femm_handler.py`) left out. Found while reading the code:
+    - [x] `femm_pyleecan.create_FEMM_boundary_conditions`: `R_id` not set for the yoke side of magnets without symmetry;
+    - [x] `Convert.select_material_rules` calls `ConvertMC.convert_material_to_other(path_P)`, which takes
+          `(is_stator, name)` (pyleecan -> Motor-CAD): the materials are skipped, logged (conversion to write);
+    - [x] `rect_window` (not used): `np.where` with its values swapped; `omp`: the second dictionary given is ignored;
     - [ ] not implemented (None): `jacobian`, `get_ref_point` of `RefLine3`, `RefQuad4`, `RefQuad9`, `RefTriangle6`.
   - [ ] `README.md` to update before the release (noted 2026-12-01, with Step 9): maintenance notice, installation
         (Python 3.11 to 3.14, PySide6, extras; the warning on Python 3.11 and PySide2 is wrong), new documentation in place

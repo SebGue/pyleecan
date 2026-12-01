@@ -12,6 +12,8 @@ from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
 from pyleecan.interfaces.elmer.utils.find_binary import find_binary
 from pyleecan.interfaces.femm import femm_handler
+from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
+from pyleecan.machine.utils.labels import YSML_LAB, YSMR_LAB
 from pyleecan.material.mat_electrical import MatElectrical
 from pyleecan.structural.mode import Mode
 
@@ -115,3 +117,15 @@ def test_read_result_femm(text, expected):
 def test_read_error_femm():
     with pytest.raises(Exception, match="error: no document 1"):
         femm_handler._read_result("error: no document 1")
+
+
+@pytest.mark.parametrize("sym", [1, 2])
+def test_femm_boundary_magnet(sym):
+    """Yoke side of the magnets: no condition without symmetry"""
+    femm = femm_pyleecan(handler=mock.Mock())
+    BC_dict = {"sym": sym, "is_antiper": True}
+    label = "Rotor-0_" + YSMR_LAB + "-1"
+    femm.create_FEMM_boundary_conditions(label, BC_dict)
+    expected = "None" if sym == 1 else "bc_ys_r0_M1"
+    assert BC_dict[label] == BC_dict["Rotor-0_" + YSML_LAB + "-1"] == expected
+    assert femm.handler.mi_addboundprop.called == (sym != 1)

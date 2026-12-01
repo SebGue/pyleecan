@@ -574,15 +574,26 @@ def comp_ifftn(values: np.ndarray, axes_requ_list, is_real: bool = True, axes_li
 
 
 def rect_window(f, M, dt):
-    """Spectrum of a rectangular window (1 where the frequency is not null)"""
-    W = np.where(
-        np.isclose(f, 0),
-        (1 - np.exp(-1j * 2 * np.pi * dt * f * (M)))
-        / (1 - np.exp(-1j * 2 * np.pi * dt * f))
-        / M,
-        1,
-    )
-    return W
+    """Spectrum of a rectangular window of M samples (1 at the null frequency)
+
+    Parameters
+    ----------
+    f : ndarray
+        Frequencies [Hz]
+    M : int
+        Number of samples
+    dt : float
+        Time step [s]
+
+    Returns
+    -------
+    W : ndarray
+        Spectrum of the window
+    """
+    step = 1 - np.exp(-1j * 2 * np.pi * dt * f)
+    is_null = np.isclose(step, 0)
+    W = 1 - np.exp(-1j * 2 * np.pi * dt * f * M)
+    return np.where(is_null, 1, W / np.where(is_null, 1, step) / M)
 
 
 # M = 200

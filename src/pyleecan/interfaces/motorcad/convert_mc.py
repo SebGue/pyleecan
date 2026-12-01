@@ -311,20 +311,24 @@ class ConvertMC(Convert):
 
         get_logger(self).info(f"Conversion {magnet_type} into {name_slot}")
 
-    def convert_material_to_other(self, is_stator, name) -> None:
-        """Selects correct material and implements it in dict
+    def convert_material_to_other(self, path_P) -> str:
+        """Selects correct material and implements it in dict (not implemented)
 
         Parameters
         ----------
         self : ConvertMC
             A ConvertMC object
-        is_stator : bool
-            Not used
-        name : str
-            Not used
+        path_P : str
+            Path of the material in the machine ("machine.stator.mat_type")
+
+        Returns
+        -------
+        material : str
+            Name of the material in Motor-CAD (empty: not converted)
         """
 
-        return
+        get_logger(self).info(f"Material {path_P}, conversion not implemented")
+        return ""
 
     def convert_notch_to_other(self, is_stator: bool) -> None:
         """selection step to add rules for notch
@@ -338,9 +342,9 @@ class ConvertMC(Convert):
         """
 
         if is_stator:
-            len_nocth = len(self.needed_machine().stator.notch)
+            len_nocth = len(self.needed_machine().stator.notch or [])
         else:
-            len_nocth = len(self.needed_machine().rotor.notch)
+            len_nocth = len(self.needed_machine().rotor.notch or [])
 
         # If there is any notch, then do nothing
         if len_nocth == 0:
@@ -883,7 +887,7 @@ class ConvertMC(Convert):
             if path_P_split[0] == "machine.rotor.hole":
                 material_path = "Material_Magnet"
             else:
-                IndexError("Problem in material path")
+                raise ValueError(f"Problem in material path {path_P}")
 
         # select the correct position of material into dict
         else:
@@ -919,7 +923,8 @@ class ConvertMC(Convert):
 
             if Notch_depth != 0:
                 # MC has one set of notch and just equivalent of slotM19
-                self.needed_machine().rotor.notch.append(NotchEvenDist())
+                rotor = self.needed_machine().rotor
+                rotor.notch = [*(rotor.notch or []), NotchEvenDist()]
                 self.needed_machine().rotor.notch[0].notch_shape = SlotM19()
 
                 get_logger(self).info("Add notch for rotor")
