@@ -2980,13 +2980,13 @@ do not block the other Phase 2 increments.
         `tests/machine/test_machine_check.py`, add them to `CHANGED` in `tests/utils/test_user_dir.py`.
   - [x] (2026-12-01) `LSPM_001`: `p = 2` for the cage (library and `tests/data/load_gui`), same two lists; run
         `tests/plot/test_lspm.py`.
-  - [ ] Moves, a group of commits for each (renames alone, listed in `.git-blame-ignore-revs`, then the
+  - [x] (2026-12-01) Moves, a group of commits for each (renames alone, listed in `.git-blame-ignore-revs`, then the
         imports): `elmer` -> `interfaces/elmer`; `converter` -> `interfaces/motorcad` (both still found
         by the class lookup, `CLASS_PACKAGES` has one level of folders); `gui_option` -> ordinary
         classes in `gui/tools/units.py` (`pyleecan.gui.gui_option` is the variable of the options;
         Qt not imported by the class lookup); `simulation/dxf_import` -> `machine/dxf_import`;
         `utils/geometry.py` (intersections, arcs, surface of points; 22 files use it) ->
-        `geometry/utils/plane_geometry.py` (functions of a package in its `utils`, name to confirm);
+        `geometry/utils/plane_geometry.py` (functions of a package in its `utils`);
         `utils/labels.py` (72 files) -> `machine/utils` (new folder; `geometry`, `slot` and `_core` then
         import from `machine`: no import loop expected, it imports no class). `utils/gen_phase_list.py`
         stays in `utils` (decided: `scidatatool` uses it);
@@ -2994,7 +2994,7 @@ do not block the other Phase 2 increments.
         user keeps working); `tests/Results` -> `tests/results` (`.gitignore`, `_test_paths.py`,
         `conftest.py`, `CLAUDE.md`). For each one: `migration_map.json`, `build_v1_imports.py`,
         tutorials, docs. Files saved by the users not concerned (names of classes only).
-  - [ ] `src/pyleecan/Results`: deleted by the owner (old local results; the results are in the folder
+  - [x] (2026-12-01) `src/pyleecan/Results`: deleted by the owner (old local results; the results are in the folder
         of the user, kept so). Remove it from `.gitignore`, `pyproject.toml`
         (`source-exclude`) and `OTHER_FOLDERS` of `tests/_test_paths.py`.
   - [ ] Then Step 7: skipped tests (a reason for each, then fix or delete; the 8 of the LUT wait for

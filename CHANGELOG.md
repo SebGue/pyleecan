@@ -49,7 +49,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 ### Changed
 
 - **Layout**: class packages at the root (`pyleecan.slot`, `pyleecan.machine`...), functions of a
-  package in `<package>/utils`, `interfaces` (FEMM, GMSH, PyVista), `gui`, `data`. Old and
+  package in `<package>/utils`, `interfaces` (FEMM, GMSH, PyVista, Elmer, Motor-CAD), `gui`, `data`. Old and
   new paths: `tools/migration/name_map.csv`.
 - A method which can't do without an optional object or value says so (`LamSlot needs a slot`, `You
   must set Lmag`: `ValueError`) in place of an `AttributeError` on None.

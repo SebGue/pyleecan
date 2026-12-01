@@ -319,9 +319,9 @@ src/pyleecan/
     slot/ machine/ magnetics/ ...   class sub-packages, at the root of the package
         utils/                      functions of that package only
     _core/            class bases, class lookup, ClassInfo, errors, load / save
-    interfaces/       femm, gmsh, pyvista (used by several packages)
+    interfaces/       femm, gmsh, pyvista, elmer, motorcad (the last two hold classes)
     gui/
-    data/             machine and material library, plot and GUI defaults
+    data/             machine and material library, plot defaults
     utils/            functions shared by the packages
     _vendor/          smoot, swat_em
 ```
@@ -336,7 +336,7 @@ src/pyleecan/
 | `Classes_pydantic/<sub-package>` | `src/pyleecan/<sub-package>` | breaks user imports: migration map, guide and tool; the class lookup gets the explicit list of the class packages |
 | `classes_common`, the class bases, `load` / `save`, `classes_common.retrocompatibility` | `src/pyleecan/_core/` | one class to load the pyleecan objects (retrocompatibility included) and one class to save them (decided 2026-11-21) |
 | `femm_pyleecan`, `gmsh_pyleecan`, `pv_plotter_pyleecan` | `src/pyleecan/interfaces/` | each used by several packages; isolates FEMM 5.0 |
-| functions of one package | `src/pyleecan/<sub-package>/utils/` | e.g. the MotorCAD rules in `converter/utils/` |
+| functions of one package | `src/pyleecan/<sub-package>/utils/` | e.g. the Motor-CAD rules in `interfaces/motorcad/utils/` |
 | functions shared by the packages | `src/pyleecan/utils/` | split listed in the backlog |
 | CamelCase sub-packages and modules (`Functions/FEMM`, `GUI/Dialog/DMachineSetup/SWinding/SWinding.py`, `Methods_new/slot/SlotW10/`) | snake_case names (`gui/dialog/d_machine_setup/s_winding/s_winding.py`) | PEP 8, the rule of the class modules (`lam_slot_wind.py`); class names stay CamelCase; the Qt Designer `.ui` files and the generated `Ui_*` modules follow |
 | `Methods_new` | inlined in the class modules | history kept by the octopus merge (Challenges) |
@@ -344,7 +344,7 @@ src/pyleecan/
 | `Classes/_smoot`, `Classes/_swat_em`, their `Functions` parts and copies | `src/pyleecan/_vendor/smoot/`, `src/pyleecan/_vendor/swat_em/` | unmodified, with `LICENSE` (BSD-3, MIT) and a `VENDORED.md` (source fork, commit, local patches); imported, not generated |
 | SciDataTool classes, methods and functions | `src/pyleecan/scidatatool/` | a pyleecan subpackage sharing the class system |
 | `src/pyleecan/Results` (104 MB), `src/pyleecan/tmp` | outside the package (user folder; `tmp_path` in tests) | could be done earlier: cheap and independent |
-| `src/pyleecan/Data` | `src/pyleecan/data/` (`machine/`, `material/`, `plot/`, `gui/`), read with `importlib.resources` | package data (decided 2026-11-29); library and user files separated, see below |
+| `src/pyleecan/Data` | `src/pyleecan/data/` (`machine/`, `material/`, `plot/`), read with `importlib.resources` | package data (decided 2026-11-29); library and user files separated, see below |
 | `Doc`, `Tutorials` | `docs/`, `tutorials/` | sub-folders in lowercase; the v2 plan is already in `docs/v2/` |
 | `pytest.ini`, `.pylintrc`, `tox.toml` | `pyproject.toml`, single configuration file (pytest, coverage, tox, ruff, `ty`) | ruff replaces pylint and black (also in `.pre-commit-config.yaml`); see Step 7 |
 | `MANIFEST.in` | deleted | setuptools file, not read by `uv_build`; replaced by `[tool.uv.build-backend]` |
