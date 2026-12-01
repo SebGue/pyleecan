@@ -12,7 +12,7 @@ from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.bore import Bore
 from pyleecan.machine.lamination import Lamination
-from pyleecan.utils.geometry import comp_flower_arc
+from pyleecan.geometry.utils.plane_geometry import comp_flower_arc
 from pyleecan.utils.plot import (
     ARROW_COLOR,
     ARROW_WIDTH,

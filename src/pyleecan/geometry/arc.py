@@ -6,7 +6,7 @@ import numpy as np
 
 from pyleecan.geometry.line import Line
 from pyleecan.geometry.segment import Segment
-from pyleecan.utils.geometry import (
+from pyleecan.geometry.utils.plane_geometry import (
     inter_circle_circle,
     inter_line_circle,
 )

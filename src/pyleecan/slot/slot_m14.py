@@ -12,7 +12,7 @@ from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
-from pyleecan.utils.geometry import comp_flower_arc
+from pyleecan.geometry.utils.plane_geometry import comp_flower_arc
 from pyleecan.utils.plot import (
     ARROW_COLOR,
     ARROW_WIDTH,

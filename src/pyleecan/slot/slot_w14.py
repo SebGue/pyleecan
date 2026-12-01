@@ -16,7 +16,7 @@ from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
-from pyleecan.utils.geometry import inter_line_line
+from pyleecan.geometry.utils.plane_geometry import inter_line_line
 from pyleecan.utils.labels import DRAW_PROP_LAB, SOP_LAB, WIND_LAB
 from pyleecan.utils.plot import (
     ARROW_COLOR,

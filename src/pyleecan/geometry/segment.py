@@ -12,7 +12,7 @@ from pyleecan._core.errors import (
 )
 from pyleecan._core.pyleecan_model import Complex
 from pyleecan.geometry.line import Line
-from pyleecan.utils.geometry import (
+from pyleecan.geometry.utils.plane_geometry import (
     inter_line_circle,
     inter_line_line,
 )

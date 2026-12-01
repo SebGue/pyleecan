@@ -18,7 +18,7 @@ from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
-from pyleecan.utils.geometry import (
+from pyleecan.geometry.utils.plane_geometry import (
     inter_line_circle,
     inter_line_line,
 )

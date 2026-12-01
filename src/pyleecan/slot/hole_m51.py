@@ -20,7 +20,7 @@ from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.magnet import Magnet
 from pyleecan.slot.hole_mag import HoleMag
-from pyleecan.utils.geometry import inter_line_circle
+from pyleecan.geometry.utils.plane_geometry import inter_line_circle
 from pyleecan.utils.labels import HOLEM_LAB
 from pyleecan.utils.plot import (
     ARROW_COLOR,

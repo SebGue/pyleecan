@@ -1100,30 +1100,30 @@
 "log_error": "from pyleecan.gui.tools.log_error import log_error"
 },
 "pyleecan.Functions.Geometry.circle_from_3_points": {
-"circle_from_3_points": "from pyleecan.utils.geometry import circle_from_3_points"
+"circle_from_3_points": "from pyleecan.geometry.utils.plane_geometry import circle_from_3_points"
 },
 "pyleecan.Functions.Geometry.comp_flower_arc": {
-"comp_flower_arc": "from pyleecan.utils.geometry import comp_flower_arc"
+"comp_flower_arc": "from pyleecan.geometry.utils.plane_geometry import comp_flower_arc"
 },
 "pyleecan.Functions.Geometry.comp_surface_num": {
-"comp_surface_num": "from pyleecan.utils.geometry import comp_surface_num"
+"comp_surface_num": "from pyleecan.geometry.utils.plane_geometry import comp_surface_num"
 },
 "pyleecan.Functions.Geometry.create_surface": {
 "SurfaceError": "from pyleecan.errors import SurfaceError",
 "create_surface": "removed, it is not used by pyleecan"
 },
 "pyleecan.Functions.Geometry.cut_lines_between_angle": {
-"cut_lines_between_angles": "from pyleecan.utils.geometry import cut_lines_between_angles"
+"cut_lines_between_angles": "from pyleecan.geometry.utils.plane_geometry import cut_lines_between_angles"
 },
 "pyleecan.Functions.Geometry.inter_circle_circle": {
-"inter_circle_circle": "from pyleecan.utils.geometry import inter_circle_circle"
+"inter_circle_circle": "from pyleecan.geometry.utils.plane_geometry import inter_circle_circle"
 },
 "pyleecan.Functions.Geometry.inter_line_circle": {
-"inter_line_circle": "from pyleecan.utils.geometry import inter_line_circle"
+"inter_line_circle": "from pyleecan.geometry.utils.plane_geometry import inter_line_circle"
 },
 "pyleecan.Functions.Geometry.inter_line_line": {
-"inter_line_line": "from pyleecan.utils.geometry import inter_line_line",
-"find_line_eq": "from pyleecan.utils.geometry import find_line_eq"
+"inter_line_line": "from pyleecan.geometry.utils.plane_geometry import inter_line_line",
+"find_line_eq": "from pyleecan.geometry.utils.plane_geometry import find_line_eq"
 },
 "pyleecan.Functions.Geometry.merge_notch_list": {
 "merge_notch_list": "method Lamination.merge_notch_list",

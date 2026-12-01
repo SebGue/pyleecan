@@ -586,7 +586,7 @@ functions,src/pyleecan/Functions/GMSH/comp_gmsh_mesh_dict.py + src/pyleecan/Func
 functions,src/pyleecan/Functions/GUI/__init__.py,,,delete
 functions,src/pyleecan/Functions/Geometry/__init__.py,,,delete
 functions,src/pyleecan/Functions/Geometry/create_surface.py,,,delete
-functions,src/pyleecan/Functions/Geometry/inter_line_circle.py + src/pyleecan/Functions/Geometry/inter_line_line.py + src/pyleecan/Functions/Geometry/inter_circle_circle.py + src/pyleecan/Functions/Geometry/circle_from_3_points.py + src/pyleecan/Functions/Geometry/comp_flower_arc.py + src/pyleecan/Functions/Geometry/comp_surface_num.py + src/pyleecan/Functions/Geometry/cut_lines_between_angle.py,src/pyleecan/Functions_pydantic/utils/geometry.py,src/pyleecan/utils/geometry.py,merge
+functions,src/pyleecan/Functions/Geometry/inter_line_circle.py + src/pyleecan/Functions/Geometry/inter_line_line.py + src/pyleecan/Functions/Geometry/inter_circle_circle.py + src/pyleecan/Functions/Geometry/circle_from_3_points.py + src/pyleecan/Functions/Geometry/comp_flower_arc.py + src/pyleecan/Functions/Geometry/comp_surface_num.py + src/pyleecan/Functions/Geometry/cut_lines_between_angle.py,src/pyleecan/Functions_pydantic/utils/geometry.py,src/pyleecan/geometry/utils/plane_geometry.py,merge
 functions,src/pyleecan/Functions/Load/__init__.py,src/pyleecan/Functions_pydantic/Load/__init__.py,src/pyleecan/_core/io/__init__.py,rename
 functions,src/pyleecan/Functions/Load/import_class.py,,,delete
 functions,src/pyleecan/Functions/Load/load_array.py,src/pyleecan/Functions_pydantic/Load/load_array.py,src/pyleecan/_core/io/load_array.py,rename

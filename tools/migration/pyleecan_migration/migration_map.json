@@ -2485,17 +2485,17 @@
   },
   "pyleecan.Functions.Geometry.circle_from_3_points": {
    "circle_from_3_points": {
-    "to": "pyleecan.utils.geometry:circle_from_3_points"
+    "to": "pyleecan.geometry.utils.plane_geometry:circle_from_3_points"
    }
   },
   "pyleecan.Functions.Geometry.comp_flower_arc": {
    "comp_flower_arc": {
-    "to": "pyleecan.utils.geometry:comp_flower_arc"
+    "to": "pyleecan.geometry.utils.plane_geometry:comp_flower_arc"
    }
   },
   "pyleecan.Functions.Geometry.comp_surface_num": {
    "comp_surface_num": {
-    "to": "pyleecan.utils.geometry:comp_surface_num"
+    "to": "pyleecan.geometry.utils.plane_geometry:comp_surface_num"
    }
   },
   "pyleecan.Functions.Geometry.create_surface": {
@@ -2508,25 +2508,25 @@
   },
   "pyleecan.Functions.Geometry.cut_lines_between_angle": {
    "cut_lines_between_angles": {
-    "to": "pyleecan.utils.geometry:cut_lines_between_angles"
+    "to": "pyleecan.geometry.utils.plane_geometry:cut_lines_between_angles"
    }
   },
   "pyleecan.Functions.Geometry.inter_circle_circle": {
    "inter_circle_circle": {
-    "to": "pyleecan.utils.geometry:inter_circle_circle"
+    "to": "pyleecan.geometry.utils.plane_geometry:inter_circle_circle"
    }
   },
   "pyleecan.Functions.Geometry.inter_line_circle": {
    "inter_line_circle": {
-    "to": "pyleecan.utils.geometry:inter_line_circle"
+    "to": "pyleecan.geometry.utils.plane_geometry:inter_line_circle"
    }
   },
   "pyleecan.Functions.Geometry.inter_line_line": {
    "inter_line_line": {
-    "to": "pyleecan.utils.geometry:inter_line_line"
+    "to": "pyleecan.geometry.utils.plane_geometry:inter_line_line"
    },
    "find_line_eq": {
-    "to": "pyleecan.utils.geometry:find_line_eq"
+    "to": "pyleecan.geometry.utils.plane_geometry:find_line_eq"
    }
   },
   "pyleecan.Functions.Geometry.merge_notch_list": {
