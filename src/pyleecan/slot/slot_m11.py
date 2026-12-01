@@ -6,13 +6,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import ParentMissingError, SlotCheckError
-from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_slot import LamSlot
-from pyleecan.slot.slot import Slot
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
@@ -24,6 +23,7 @@ from pyleecan.machine.utils.schematics import (
     TEXT_BOX,
 )
 from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.slot.slot import Slot
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -54,7 +54,7 @@ class SlotM11(Slot):
     """
 
     IS_SYMMETRICAL: ClassVar = 1
-    KEY_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"].get("KEY_COLOR", "y")
+    KEY_COLOR: ClassVar = PlotValue("COLOR_DICT", "KEY_COLOR", default="y")
 
     W0: float = Field(default=0, ge=0, json_schema_extra={"unit": "rad"})
     """Slot isthmus angular width."""

@@ -6,11 +6,9 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import MagnetIndexError, ParentMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.definitions import config_dict
-from pyleecan.material.material import Material
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BOUNDARY_PROP_LAB,
     HOLEM_LAB,
@@ -21,6 +19,8 @@ from pyleecan.machine.utils.labels import (
     decode_label,
     update_RTS_index,
 )
+from pyleecan.material.material import Material
+from pyleecan.scidatatool.plot.figure import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -50,8 +50,8 @@ class Hole(PyleecanModel):
         Unit: rad; Default: 0; Minimum: 0; Maximum: 6.29
     """
 
-    MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
-    ARROW_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["STATOR_COLOR"]
+    MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
+    ARROW_COLOR: ClassVar = PlotValue("COLOR_DICT", "STATOR_COLOR")
 
     Zh: int = Field(default=36, ge=0)
     """Number of Hole around the circumference"""

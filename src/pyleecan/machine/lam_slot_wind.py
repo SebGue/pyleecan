@@ -10,29 +10,14 @@ from matplotlib.pyplot import plot, subplots
 from pydantic import Field
 
 from pyleecan._core.check import needed
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import LWC_SlotTooLong
 from pyleecan._vendor.swat_em import datamodel
-from pyleecan.definitions import config_dict
+from pyleecan.definitions import config_dict, dict_2D
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
-from pyleecan.machine.winding import Winding
-from pyleecan.machine.winding_sc import WindingSC
-from pyleecan.machine.winding_ud import WindingUD
-from pyleecan.scidatatool.data_1d import Data1D
-from pyleecan.scidatatool.data_freq import DataFreq
-from pyleecan.scidatatool.data_time import DataTime
-from pyleecan.scidatatool.utils.dqh_transformation import dqh2n
-from pyleecan.simulation.input import (
-    CURRENT_DIR_REF,
-    PHASE_DIR_REF,
-    ROT_DIR_REF,
-)
-from pyleecan.simulation.op_dq import OPdq
-from pyleecan.slot.slot_w22 import SlotW22
-from pyleecan.scidatatool.utils.gen_name import gen_name
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BAR_LAB,
     BOUNDARY_PROP_LAB,
@@ -43,8 +28,22 @@ from pyleecan.machine.utils.labels import (
     decode_label,
     update_RTS_index,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
-from pyleecan.definitions import dict_2D
+from pyleecan.machine.winding import Winding
+from pyleecan.machine.winding_sc import WindingSC
+from pyleecan.machine.winding_ud import WindingUD
+from pyleecan.scidatatool.data_1d import Data1D
+from pyleecan.scidatatool.data_freq import DataFreq
+from pyleecan.scidatatool.data_time import DataTime
+from pyleecan.scidatatool.plot.figure import init_fig, remove_legend
+from pyleecan.scidatatool.utils.dqh_transformation import dqh2n
+from pyleecan.scidatatool.utils.gen_name import gen_name
+from pyleecan.simulation.input import (
+    CURRENT_DIR_REF,
+    PHASE_DIR_REF,
+    ROT_DIR_REF,
+)
+from pyleecan.simulation.op_dq import OPdq
+from pyleecan.slot.slot_w22 import SlotW22
 
 if TYPE_CHECKING:
     from typing import Any
@@ -69,7 +68,7 @@ class LamSlotWind(LamSlot):
         Default: Winding()
     """
 
-    PHASE_COLORS: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
+    PHASE_COLORS: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS")
 
     Ksfill: float | None = Field(default=None, ge=0, le=1)
     """Imposed Slot Fill factor (if None, will be computed according to the winding and the slot)"""

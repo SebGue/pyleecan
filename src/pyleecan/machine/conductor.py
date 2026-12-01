@@ -6,8 +6,8 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.check import needed
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.definitions import config_dict
 from pyleecan.material.material import Material
 
 if TYPE_CHECKING:
@@ -28,8 +28,8 @@ class Conductor(PyleecanModel):
         Default: Material()
     """
 
-    COND_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][0].copy()
-    INS_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][1].copy()
+    COND_COLOR: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS", 0)
+    INS_COLOR: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS", 1)
 
     cond_mat: Material = Field(default_factory=lambda: Material())
     """Material of the conductor"""

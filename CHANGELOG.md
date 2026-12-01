@@ -200,6 +200,7 @@ Machine, slots and windings:
 - `HoleMLSRPM`: masses of a machine (`AttributeError`, no `comp_surface_magnet_id`).
 - `LamSlotMag.get_all_mag_obj` with `Brm20_matrix` only.
 - `LamSlotWind.plot_winding` with more phases than colors: random colors were added to the configuration.
+- A change of the colors in `config_dict` is seen by the next plot (read at the import in v1).
 - Elmer not found: clear error (`TypeError` in v1).
 - `LamSlotMultiWind.plot_mmf_unit`, `SlotUD2.build_geometry_active`: arguments their base method
   does not take.

@@ -7,16 +7,16 @@ import numpy as np
 from matplotlib.patches import Patch
 from pydantic import Field
 
-from pyleecan.definitions import config_dict
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_multi import LamSlotMulti
 from pyleecan.machine.machine import Machine
+from pyleecan.machine.utils.labels import BAR_LAB, WIND_LAB, decode_label
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_sc import WindingSC
-from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.scidatatool.plot.figure import init_fig
-from pyleecan.machine.utils.labels import BAR_LAB, WIND_LAB, decode_label
+from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -39,7 +39,7 @@ class LamSlotMultiWind(LamSlotMulti):
         Default: Winding()
     """
 
-    PHASE_COLORS: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
+    PHASE_COLORS: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS")
 
     Ksfill: float | None = Field(default=None, ge=0, le=1)
     """Imposed Slot Fill factor (if None, will be computed according to the winding and the slot)"""

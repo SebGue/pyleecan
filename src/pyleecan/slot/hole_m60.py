@@ -11,7 +11,6 @@ from pyleecan._core.errors import (
     S60_NoneError,
     S60_WCheckError,
 )
-from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc3 import Arc3
 from pyleecan.geometry.segment import Segment
@@ -72,7 +71,6 @@ class HoleM60(HoleMag):
     """
 
     IS_SYMMETRICAL: ClassVar = 1
-    MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
 
     W0: float = Field(ge=0, json_schema_extra={"unit": "rad"})
     """Hole angular width"""

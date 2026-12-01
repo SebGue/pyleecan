@@ -10,6 +10,7 @@ from matplotlib.pyplot import subplots
 from pydantic import Field
 
 from pyleecan._core.check import needed
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import (
     KeyInputError,
     LabelInputError,
@@ -28,9 +29,6 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.machine.frame import Frame
 from pyleecan.machine.shaft import Shaft
-from pyleecan.material.material import Material
-from pyleecan.output.out_geo import OutGeo
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BAR_LAB,
     HOLEM_LAB,
@@ -46,7 +44,9 @@ from pyleecan.machine.utils.labels import (
     WEDGE_LAB,
     decode_label,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.material.material import Material
+from pyleecan.output.out_geo import OutGeo
+from pyleecan.scidatatool.plot.figure import init_fig, remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -81,7 +81,7 @@ class Machine(PyleecanModel):
         Default: "Pyleecan.Machine"
     """
 
-    PATCH_COLOR_ALPHA: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR_ALPHA"]
+    PATCH_COLOR_ALPHA: ClassVar = PlotValue("COLOR_DICT", "PATCH_COLOR_ALPHA")
 
     frame: Frame | None = Field(default_factory=lambda: Frame())
     """Machine's Frame"""

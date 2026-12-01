@@ -6,14 +6,12 @@ import numpy as np
 from matplotlib.patches import Patch, Polygon
 from pydantic import Field
 
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.definitions import config_dict
+from pyleecan.definitions import dict_2D
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-from pyleecan.material.material import Material
-from pyleecan.scidatatool.utils.gen_name import gen_name
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BORE_LAB,
     BOUNDARY_PROP_LAB,
@@ -26,7 +24,9 @@ from pyleecan.machine.utils.labels import (
     YSL_LAB,
     YSR_LAB,
 )
-from pyleecan.definitions import dict_2D
+from pyleecan.material.material import Material
+from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -54,12 +54,12 @@ class Slot(PyleecanModel):
         Default: True
     """
 
-    KEY_COLOR: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["KEY_COLOR"]
-    MAGNET_COLOR: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
-    ROTOR_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["ROTOR_COLOR"]
-    STATOR_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["STATOR_COLOR"]
-    PHASE_COLORS: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
-    WEDGE_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"].get("WEDGE_COLOR", "y")
+    KEY_COLOR: ClassVar = PlotValue("COLOR_DICT", "KEY_COLOR")
+    MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
+    ROTOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "ROTOR_COLOR")
+    STATOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "STATOR_COLOR")
+    PHASE_COLORS: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS")
+    WEDGE_COLOR: ClassVar = PlotValue("COLOR_DICT", "WEDGE_COLOR", default="y")
 
     Zs: int = Field(default=36, ge=0)
     """slot number"""

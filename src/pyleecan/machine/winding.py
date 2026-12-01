@@ -8,18 +8,19 @@ from matplotlib.patches import FancyArrowPatch, Patch, Rectangle
 from pydantic import Field
 
 from pyleecan._core.check import needed
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import WindingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan._vendor.swat_em import datamodel
 from pyleecan._vendor.swat_em.config import config
 from pyleecan.definitions import config_dict
+from pyleecan.geometry.utils.plane_geometry import inter_line_line
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.end_winding import EndWinding
-from pyleecan.scidatatool.utils.gen_name import gen_name
-from pyleecan.geometry.utils.plane_geometry import inter_line_line
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import decode_label
+from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -97,9 +98,9 @@ class Winding(PyleecanModel):
     """
 
     NAME: ClassVar = "Star of slots"
-    PHASE_COLORS: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"]
-    ROTOR_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["ROTOR_COLOR"]
-    STATOR_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["STATOR_COLOR"]
+    PHASE_COLORS: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS")
+    ROTOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "ROTOR_COLOR")
+    STATOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "STATOR_COLOR")
 
     is_reverse_wind: bool = False
     """True to reverse the default winding algorithm along the airgap (c, b, a instead of a, b, c along the trigonometric direction)"""

@@ -3,13 +3,13 @@ from __future__ import annotations
 from math import ceil
 from typing import TYPE_CHECKING, Any, ClassVar
 
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.pyleecan_model import Complex, PyleecanModel
 from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc2 import Arc2
 from pyleecan.geometry.arc3 import Arc3
 from pyleecan.geometry.segment import Segment
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BORE_LAB,
     BOUNDARY_PROP_LAB,
@@ -19,6 +19,7 @@ from pyleecan.machine.utils.labels import (
     YOKE_LAB,
     decode_label,
 )
+from pyleecan.scidatatool.plot.figure import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -42,9 +43,9 @@ class Surface(PyleecanModel):
     """
 
     PATCH_COLOR: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR"]
-    PATCH_COLOR_ALPHA: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR_ALPHA"]
+    PATCH_COLOR_ALPHA: ClassVar = PlotValue("COLOR_DICT", "PATCH_COLOR_ALPHA")
     PATCH_EDGE: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE"]
-    PATCH_EDGE_ALPHA: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE_ALPHA"]
+    PATCH_EDGE_ALPHA: ClassVar = PlotValue("COLOR_DICT", "PATCH_EDGE_ALPHA")
 
     point_ref: Complex | None = 0j
     """Center of symmetry"""

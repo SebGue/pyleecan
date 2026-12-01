@@ -169,10 +169,9 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 - [x] Markers reduced to what selects tests: `slow`, `very_slow`, `femm`, `gmsh`, `elmer`, `gui`
       (45 before); `--strict-markers`; a test whose tool is missing is skipped.
 - [x] Skipped tests: 24 left, each one with its reason (FEMM, LUT, decisions; 2026-12-01, backlog).
-- [x] Isolation: folder of the user, results and configuration in `tests/Results`, no window,
+- [x] Isolation: folder of the user, results and configuration in a temporary folder, no window,
       same random values in every run (2026-11-30).
-- [x] Warnings as errors, `tmp_path` instead of `tests/results` (2026-12-01). [ ] machines from shared
-      fixtures; memory of a full run.
+- [x] Warnings as errors, `tmp_path` instead of `tests/results` (2026-12-01). Memory of a full run: 3.6 -> 2.4 GB.
 - [x] `pyproject.toml` as the single configuration file: pytest, coverage, ruff, `ty` and tox;
       `ruff check` passes (syntax, undefined names, module names, imports).
 - [x] **Python 3.11 to 3.14** (2026-11-29): code, dependencies and tox; same

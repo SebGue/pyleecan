@@ -7,14 +7,12 @@ from matplotlib.patches import Patch
 from pydantic import Field
 
 from pyleecan._core.check import needed
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.circle import Circle
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-from pyleecan.material.material import Material
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BOUNDARY_PROP_LAB,
     NO_LAM_LAB,
@@ -23,6 +21,8 @@ from pyleecan.machine.utils.labels import (
     SHAFTSL_LAB,
     SHAFTSR_LAB,
 )
+from pyleecan.material.material import Material
+from pyleecan.scidatatool.plot.figure import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -45,7 +45,7 @@ class Shaft(PyleecanModel):
         Unit: m; Default: 0.045; Minimum: 0
     """
 
-    SHAFT_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["SHAFT_COLOR"]
+    SHAFT_COLOR: ClassVar = PlotValue("COLOR_DICT", "SHAFT_COLOR")
 
     Lshaft: float | None = Field(default=0.442, ge=0, json_schema_extra={"unit": "m"})
     """length of the rotor shaft [m] (used for weight & cost estimation only)"""

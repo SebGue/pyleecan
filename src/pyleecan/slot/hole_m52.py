@@ -13,7 +13,6 @@ from pyleecan._core.errors import (
     S52_NoneError,
     S52_W1CheckError,
 )
-from pyleecan.definitions import config_dict
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.lam_hole import LamHole
@@ -67,7 +66,6 @@ class HoleM52(HoleMag):
     """
 
     IS_SYMMETRICAL: ClassVar = 1
-    MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
     """Slot depth"""

@@ -1,6 +1,4 @@
-"""Interface of pyleecan with FEMM (pv_plotter_pyleecan), written by the functions
-generator from the modules of Functions/Plot.Pyvista (PLAN.md Step 8).
-"""
+"""Interface of pyleecan with PyVista."""
 
 from typing import Any, Dict, Optional, Tuple
 
@@ -17,17 +15,10 @@ FONT_FAMILY_PYVISTA = config_dict["PLOT"]["FONT_FAMILY_PYVISTA"]
 COLOR_MAP = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
 
 
-COLOR_MAP = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
-
-
-COLOR_MAP = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
-
-
 class pv_plotter_pyleecan:
     """Plots of pyleecan with PyVista: the PyVista functions of pyleecan
 
-    Static methods for now (configure_plot creates the plotter): the object
-    gathers the functions, to be improved later (PLAN.md Step 8).
+    Static methods (configure_plot creates the plotter).
     """
 
     @staticmethod

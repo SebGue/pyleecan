@@ -7,8 +7,8 @@ from matplotlib.patches import Patch
 from pydantic import Field
 
 from pyleecan._core.check import needed
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.circle import Circle
 from pyleecan.geometry.segment import Segment
@@ -44,7 +44,7 @@ class Frame(PyleecanModel):
         Default: Material()
     """
 
-    FRAME_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["FRAME_COLOR"]
+    FRAME_COLOR: ClassVar = PlotValue("COLOR_DICT", "FRAME_COLOR")
 
     Lfra: float | None = Field(default=0.35, ge=0, json_schema_extra={"unit": "m"})
     """frame length [m]"""

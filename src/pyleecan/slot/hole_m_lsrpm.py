@@ -7,7 +7,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import ParentMissingError, SLSRPM_NoneError
-from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
@@ -67,7 +66,6 @@ class HoleMLSRPM(HoleMag):
     """
 
     IS_SYMMETRICAL: ClassVar = 1
-    MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
 
     H1: float = Field(default=0.002373479, ge=0, json_schema_extra={"unit": "m"})
     """Magnet depth"""

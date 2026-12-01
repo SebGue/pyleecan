@@ -7,7 +7,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import ParentMissingError, S57_NoneError
-from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
@@ -71,7 +70,6 @@ class HoleM57(HoleMag):
     """
 
     IS_SYMMETRICAL: ClassVar = 1
-    MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
 
     W0: float = Field(default=0.2, ge=0, le=3.15, json_schema_extra={"unit": "rad"})
     """V angle"""

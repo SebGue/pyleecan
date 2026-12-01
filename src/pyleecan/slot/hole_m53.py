@@ -15,7 +15,6 @@ from pyleecan._core.errors import (
     S53_W5CheckError,
     Slot53InterError,
 )
-from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
@@ -82,7 +81,6 @@ class HoleM53(HoleMag):
     """
 
     IS_SYMMETRICAL: ClassVar = 1
-    MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
     """Slot depth"""

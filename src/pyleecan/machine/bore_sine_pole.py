@@ -8,9 +8,9 @@ from pydantic import Field
 from scipy.optimize import fmin
 
 from pyleecan._core.check import needed
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import ParentMissingError
 from pyleecan._core.logger_context import get_logger
-from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.bore import Bore
@@ -56,7 +56,7 @@ class BoreSinePole(Bore):
         Unit: m; Default: None; Minimum: 0
     """
 
-    MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
+    MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
 
     N: int = Field(default=8, ge=0)
     """Number of Poles"""

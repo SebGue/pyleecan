@@ -9,6 +9,7 @@ from matplotlib.patches import Patch
 from pydantic import Field
 
 from pyleecan._core.check import needed
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import (
     LC_RadiusError,
     LC_VentYokeIn,
@@ -17,7 +18,6 @@ from pyleecan._core.errors import (
     NotImplementedYetError,
 )
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc3 import Arc3
 from pyleecan.geometry.segment import Segment
@@ -28,11 +28,6 @@ from pyleecan.machine.machine import Machine
 from pyleecan.machine.notch import Notch
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.machine.skew import Skew
-from pyleecan.material.material import Material
-from pyleecan.output.out_geo_lam import OutGeoLam
-from pyleecan.slot.hole import Hole
-from pyleecan.scidatatool.utils.gen_name import gen_name
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BORE_LAB,
     BOUNDARY_PROP_LAB,
@@ -48,6 +43,11 @@ from pyleecan.machine.utils.labels import (
     YSNR_LAB,
     YSR_LAB,
 )
+from pyleecan.material.material import Material
+from pyleecan.output.out_geo_lam import OutGeoLam
+from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.utils.gen_name import gen_name
+from pyleecan.slot.hole import Hole
 
 if TYPE_CHECKING:
     from typing import Any
@@ -110,9 +110,9 @@ class Lamination(PyleecanModel):
 
     PLUS_HATCH: ClassVar[str] = "++"
     MINUS_HATCH: ClassVar[str] = ".."
-    ROTOR_COLOR: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["ROTOR_COLOR"]
-    STATOR_COLOR: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["STATOR_COLOR"]
-    PATCH_COLOR_ALPHA: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR_ALPHA"]
+    ROTOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "ROTOR_COLOR")
+    STATOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "STATOR_COLOR")
+    PATCH_COLOR_ALPHA: ClassVar = PlotValue("COLOR_DICT", "PATCH_COLOR_ALPHA")
 
     L1: float = Field(default=0.35, ge=0, json_schema_extra={"unit": "m"})
     """Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets"""

@@ -9,18 +9,17 @@ from matplotlib.patches import Patch
 from pydantic import Field
 
 from pyleecan._core.check import needed
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import C12_WireDontFit, NotPlotableError
-from pyleecan.definitions import config_dict
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.conductor import Conductor
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
     SC_FONT_SIZE,
     TEXT_BOX,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.scidatatool.plot.figure import init_fig, remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -52,9 +51,7 @@ class CondType12(Conductor):
         Default: 0.5; Minimum: 0
     """
 
-    COND_INS_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["PHASE_COLORS"][
-        2
-    ].copy()
+    COND_INS_COLOR: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS", 2)
 
     Wwire: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
     """cf schematics, single strand diameter without insulation"""

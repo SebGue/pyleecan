@@ -7,17 +7,14 @@ import numpy as np
 from matplotlib.patches import Patch, Rectangle, Wedge
 from pydantic import Field
 
-from pyleecan.machine.cond_type22 import CondType22
 from pyleecan._core.check import needed
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import SCC_NotARotor, SCC_WrongCond
-from pyleecan.definitions import config_dict
 from pyleecan.geometry.segment import Segment
 from pyleecan.machine.cond_type21 import CondType21
+from pyleecan.machine.cond_type22 import CondType22
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.material.material import Material
-from pyleecan.slot.slot_w22 import SlotW22
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.machine.utils.labels import BAR_LAB, WIND_LAB
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
@@ -28,7 +25,9 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
     plot_quote,
 )
-from pyleecan.scidatatool.plot.figure import remove_legend
+from pyleecan.material.material import Material
+from pyleecan.scidatatool.plot.figure import init_fig, remove_legend
+from pyleecan.slot.slot_w22 import SlotW22
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -53,9 +52,9 @@ class LamSquirrelCage(LamSlotWind):
         Default: Material()
     """
 
-    SCR_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["SCR_COLOR"]
-    MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
-    BAR_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["BAR_COLOR"]
+    SCR_COLOR: ClassVar = PlotValue("COLOR_DICT", "SCR_COLOR")
+    MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
+    BAR_COLOR: ClassVar = PlotValue("COLOR_DICT", "BAR_COLOR")
 
     Hscr: float = Field(default=0.03, ge=0, json_schema_extra={"unit": "m"})
     """short circuit ring section radial height [m]"""

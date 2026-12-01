@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.definitions import config_dict
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.geometry.utils.plane_geometry import cut_lines_between_angles
@@ -16,8 +16,8 @@ if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from pyleecan.geometry.surface import Surface
     from pyleecan.geometry.line import Line
+    from pyleecan.geometry.surface import Surface
     from pyleecan.machine.lamination import Lamination
 
 
@@ -34,8 +34,8 @@ class Bore(PyleecanModel):
         Unit: rad; Default: 0
     """
 
-    ROTOR_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["ROTOR_COLOR"]
-    STATOR_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["STATOR_COLOR"]
+    ROTOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "ROTOR_COLOR")
+    STATOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "STATOR_COLOR")
 
     type_merge_slot: int = Field(default=1, ge=0, le=2)
     """how to merge slot/notch into the bore radius (0: connect the dot, 1: intersection, 2: translate)"""

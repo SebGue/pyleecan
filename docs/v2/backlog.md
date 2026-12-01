@@ -2989,14 +2989,23 @@ do not block the other Phase 2 increments.
         `dict_2D` and `dict_3D`: `pyleecan.definitions`. Removed: `path_tools` (`rel_file_path` never worked;
         `resolve_wildcard_path` does the same as `abs_file_path`), `make_ndarray_equal` (not used),
         `gen_color` (it added random colors to the configuration).
-  - [ ] Step 7: machines from shared fixtures (`load_machine`), memory of a full run.
-  - [ ] `StructElmer` (3 skipped tests): labels of the boundaries in `process_mesh`, magnets of zero
-        height (`SlotM11(H0=0)`).
-  - [ ] Colors read when the classes are imported (`ClassVar`): read them when plotting, so that a
-        change of the configuration does not need a new start. To do with the imports of Step 10?
-  - [ ] Tutorials (Step 9): `load_machine` in place of `join(DATA_DIR, "Machine", ...)` (wrong on Linux),
-        invalid escape sequence of `tuto_magnetostrictive_forces`, then remove its filter from
-        `filterwarnings`. The migration tool could convert `"Machine"` and `"Material"` too.
+  - [x] (2026-12-01) Step 7: `load_machine` in the tests (no shared fixtures: a load takes 2 to 20 ms, and the
+        tests change their machine). Memory of a full run: 3.6 -> 2.4 GB (the 78 000 widgets of the GUI
+        tests were kept: `tests/gui/conftest.py`). Seen once, with a full run beside:
+        `test_readers_never_see_a_partial_file` warns of a `PermissionError` (file open more than 1 s).
+  - [ ] To decide: `StructElmer` (3 skipped tests; runs up to `process_mesh`). Not only labels: the contacts
+        (`paired_bnds` of `gen_case`) and the mesh sizes of the tests name lines (`Magnet_0_Top`,
+        `Hole_0_Left`, `Tangential_Bridge`...) which the geometry does not have since v1. The contact pairs are
+        to define again (from the lines shared by a magnet and the lamination, per hole type), and there is
+        no reference to check the stresses. Disk test: `SlotM11(H0=0)` is refused, another way to
+        define a rotor without magnets (`slot=None`?).
+  - [x] (2026-12-01) Colors read when they are used (`PlotValue`, `_core/config/plot_value.py`). Left, read at
+        the import: default arguments (`Surface.PATCH_COLOR`, `PATCH_EDGE`), `dict_2D`, `dict_3D`, constants
+        of PyVista and of the DXF GUI.
+  - [x] (2026-12-01) Tutorials: `load_machine`, `load_material`, no import of the tests, filter of the
+        escape sequence removed. The migration tool converts `join(DATA_DIR, "Machine", ...)`.
+  - [ ] To decide: the files of the library hold the paths of their authors (`Material.path`:
+        `C:/Users/<name>/...`; 12 machines, 3 materials): empty them?
   - [ ] `tools/exe/pyleecan.spec`: paths of v1 (`run_GUI.py`, `Data`); with the executables (Step 8).
   - [ ] Then Steps 10 (performance), 11 (FEMM 5.0), 12 (look-up tables).
 - [ ] **Previous session (agreed 2026-11-30)**, done but `tmp_path` and the decisions:
@@ -3057,8 +3066,7 @@ do not block the other Phase 2 increments.
   - library: `library/machine`, `library/material`, `load_machine`, `load_material`. `DATA_DIR` keeps its
     name (v1 code, `<DATA_DIR>` in files);
   - `gui/tools` -> `gui/widgets`, `gui/utils`; `scidatatool/utils/plot` -> `scidatatool/plot`;
-  - [ ] left: the colors are read when the classes are imported (`ClassVar`), a change of the
-        configuration needs a new start.
+  - [x] left: done the same day (`PlotValue`).
 - [x] (2026-11-30) Type hints of the GUI (noted 2026-11-28, phase2_release.md Phase 2): first `ty`
       count on `GUI_new`, the PySide6 stubs, the `Ui_*` modules (excluded
       or typed by their generator), then package by package as Step 14.

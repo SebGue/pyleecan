@@ -61,3 +61,17 @@ def test_readers_never_see_a_partial_file(conf_path):
             errors.append(error)
     writer.join()
     assert not errors
+
+
+def test_colors_read_when_used(monkeypatch):
+    """A change of the configuration is seen without a new start"""
+    from pyleecan.definitions import config_dict
+    from pyleecan.machine import Frame
+    from pyleecan.slot import HoleM50, SlotW11
+
+    monkeypatch.setitem(config_dict["PLOT"]["COLOR_DICT"], "ROTOR_COLOR", "r")
+    monkeypatch.setitem(config_dict["PLOT"]["COLOR_DICT"], "FRAME_COLOR", "b")
+    monkeypatch.setitem(config_dict["PLOT"]["COLOR_DICT"], "MAGNET_COLOR", "g")
+    assert SlotW11.ROTOR_COLOR == "r"
+    assert Frame().FRAME_COLOR == "b"
+    assert HoleM50.MAGNET_COLOR == "g"

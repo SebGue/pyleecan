@@ -9,10 +9,11 @@ from pydantic import Field
 from scipy.io import savemat
 
 from pyleecan._core.check import needed
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import GetOutError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.definitions import RESULT_DIR, config_dict
+from pyleecan.definitions import RESULT_DIR
 from pyleecan.output.out_elec import OutElec
 from pyleecan.output.out_force import OutForce
 from pyleecan.output.out_geo import OutGeo
@@ -23,8 +24,8 @@ from pyleecan.output.out_post import OutPost
 from pyleecan.output.out_struct import OutStruct
 from pyleecan.scidatatool.norm_affine import NormAffine
 from pyleecan.scidatatool.norm_vector import NormVector
-from pyleecan.simulation.simulation import Simulation
 from pyleecan.scidatatool.plot import fft_dict
+from pyleecan.simulation.simulation import Simulation
 
 if TYPE_CHECKING:
     from pyleecan.mesh.mesh_solution import MeshSolution
@@ -69,8 +70,8 @@ class Output(PyleecanModel):
         Default: OutLoss()
     """
 
-    COLOR_MAP: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
-    FONT_FAMILY_PYVISTA: ClassVar = config_dict["PLOT"]["FONT_FAMILY_PYVISTA"]
+    COLOR_MAP: ClassVar = PlotValue("COLOR_DICT", "COLOR_MAP")
+    FONT_FAMILY_PYVISTA: ClassVar = PlotValue("FONT_FAMILY_PYVISTA")
 
     simu: Simulation = Field(default_factory=lambda: Simulation())
     """Simulation object that generated the Output"""

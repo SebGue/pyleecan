@@ -6,13 +6,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import ParentMissingError
-from pyleecan.definitions import config_dict
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
+from pyleecan.geometry.utils.plane_geometry import comp_flower_arc
 from pyleecan.machine.bore import Bore
 from pyleecan.machine.lamination import Lamination
-from pyleecan.geometry.utils.plane_geometry import comp_flower_arc
 from pyleecan.machine.utils.schematics import (
     ARROW_COLOR,
     ARROW_WIDTH,
@@ -43,7 +43,7 @@ class BoreFlower(Bore):
         Unit: m; Default: 0.01; Minimum: 0
     """
 
-    MAGNET_COLOR: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["MAGNET_COLOR"]
+    MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
 
     N: int = Field(default=8, ge=0)
     """Number of flower arc"""

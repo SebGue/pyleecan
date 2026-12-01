@@ -9,10 +9,10 @@ from pydantic import Field
 from scipy.io import savemat
 
 from pyleecan._core.check import needed
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import DimError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.definitions import config_dict
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh import Mesh
 from pyleecan.mesh.mesh_mat import MeshMat
@@ -53,8 +53,8 @@ class MeshSolution(PyleecanModel):
         Default: None
     """
 
-    COLOR_MAP: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
-    FONT_FAMILY_PYVISTA: ClassVar = config_dict["PLOT"]["FONT_FAMILY_PYVISTA"]
+    COLOR_MAP: ClassVar = PlotValue("COLOR_DICT", "COLOR_MAP")
+    FONT_FAMILY_PYVISTA: ClassVar = PlotValue("FONT_FAMILY_PYVISTA")
 
     label: str = ""
     """(Optional) Descriptive name of the mesh"""
@@ -1019,7 +1019,7 @@ class MeshSolution(PyleecanModel):
         is_animated: bool = False,
         title: str = "",
         pv_plotter=None,
-        colormap: str = COLOR_MAP,
+        colormap: str | None = None,
     ) -> None:
         """Plot the contour of a field on a mesh using pyvista plotter.
 
@@ -1119,7 +1119,7 @@ class MeshSolution(PyleecanModel):
             clim=clim,
             mesh_pv=mesh_pv,
             field=field,
-            colormap=colormap,
+            colormap=colormap or self.COLOR_MAP,
         )
 
         if self.dimension:

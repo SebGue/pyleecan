@@ -9,16 +9,16 @@ from matplotlib.colors import LinearSegmentedColormap
 from pydantic import Field
 
 from pyleecan._core.check import needed
+from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import PlotError, XOutputError
 from pyleecan._core.logger_context import get_logger
-from pyleecan.definitions import config_dict
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.output.output import Output
+from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.param_explorer import ParamExplorer
 from pyleecan.simulation.simulation import Simulation
-from pyleecan.scidatatool.plot.figure import init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -53,12 +53,12 @@ class XOutput(Output):
         Default: None
     """
 
-    COLORS: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["COLOR_LIST"]
-    COLORMAP: ClassVar = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
-    FONT_NAME: ClassVar = config_dict["PLOT"]["FONT_NAME"]
-    FONT_SIZE_TITLE: ClassVar = config_dict["PLOT"]["FONT_SIZE_TITLE"]
-    FONT_SIZE_LABEL: ClassVar = config_dict["PLOT"]["FONT_SIZE_LABEL"]
-    FONT_SIZE_LEGEND: ClassVar = config_dict["PLOT"]["FONT_SIZE_LEGEND"]
+    COLORS: ClassVar = PlotValue("COLOR_DICT", "COLOR_LIST")
+    COLORMAP: ClassVar = PlotValue("COLOR_DICT", "COLOR_MAP")
+    FONT_NAME: ClassVar = PlotValue("FONT_NAME")
+    FONT_SIZE_TITLE: ClassVar = PlotValue("FONT_SIZE_TITLE")
+    FONT_SIZE_LABEL: ClassVar = PlotValue("FONT_SIZE_LABEL")
+    FONT_SIZE_LEGEND: ClassVar = PlotValue("FONT_SIZE_LEGEND")
 
     paramexplorer_list: list[ParamExplorer] = Field(default_factory=list)
     """List containing ParamExplorer"""
