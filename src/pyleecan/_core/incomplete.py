@@ -5,7 +5,7 @@ can have empty fields all the same, until they are filled:
 
 - an object loaded from a file having None (files of v1, machine saved by the GUI
   before its end): the None is kept, as in v1;
-- a draft of the GUI (``gui/tools/draft.py``) or an object of a converter, filled step by
+- a draft of the GUI (``gui/utils/draft.py``) or an object of a converter, filled step by
   step: ``set_empty``, ``incomplete_object``.
 
 The fields are not checked again later: the methods of an incomplete object fail where
