@@ -736,7 +736,7 @@
   },
   "pyleecan.Classes.GUIOption": {
    "GUIOption": {
-    "to": "pyleecan.gui_option:GUIOption"
+    "to": "pyleecan.gui.tools.units:GUIOption"
    }
   },
   "pyleecan.Classes.GaussPoint": {
@@ -1811,7 +1811,7 @@
   },
   "pyleecan.Classes.Unit": {
    "Unit": {
-    "to": "pyleecan.gui_option:Unit"
+    "to": "pyleecan.gui.tools.units:Unit"
    }
   },
   "pyleecan.Classes.VarLoad": {
@@ -8172,8 +8172,8 @@
   },
   "GUIOption": {
    "class": "GUIOption",
-   "module": "pyleecan.gui_option.gui_option",
-   "package": "pyleecan.gui_option",
+   "module": "pyleecan.gui.tools.units",
+   "package": "pyleecan.gui.tools.units",
    "mothers": [],
    "parameters": [
     "unit"
@@ -12394,8 +12394,8 @@
   },
   "Unit": {
    "class": "Unit",
-   "module": "pyleecan.gui_option.unit",
-   "package": "pyleecan.gui_option",
+   "module": "pyleecan.gui.tools.units",
+   "package": "pyleecan.gui.tools.units",
    "mothers": [],
    "parameters": [
     "unit_m",

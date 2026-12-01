@@ -50,7 +50,6 @@ CLASS_PACKAGES = (
     "electrical",
     "force",
     "geometry",
-    "gui_option",
     "import_data",
     "interfaces.elmer",
     "interfaces.motorcad",

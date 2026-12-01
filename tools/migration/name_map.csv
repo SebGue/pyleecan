@@ -35,7 +35,7 @@ classes,src/pyleecan/Generator/ClassesRef/Elmer/ElmerResultsVTU.csv + src/pyleec
 classes,src/pyleecan/Generator/ClassesRef/Elmer/Section.csv + src/pyleecan/Classes/Section.py,src/pyleecan/Classes_pydantic/elmer/section.py,src/pyleecan/interfaces/elmer/section.py,replace
 classes,src/pyleecan/Generator/ClassesRef/Elmer/SolverInputFile.csv + src/pyleecan/Classes/SolverInputFile.py,src/pyleecan/Classes_pydantic/elmer/solver_input_file.py,src/pyleecan/interfaces/elmer/solver_input_file.py,replace
 classes,src/pyleecan/Generator/ClassesRef/GUI_Option/GUIOption.csv + src/pyleecan/Classes/GUIOption.py,src/pyleecan/Classes_pydantic/gui_option/gui_option.py,src/pyleecan/gui_option/gui_option.py,replace
-classes,src/pyleecan/Generator/ClassesRef/GUI_Option/Unit.csv + src/pyleecan/Classes/Unit.py,src/pyleecan/Classes_pydantic/gui_option/unit.py,src/pyleecan/gui_option/unit.py,replace
+classes,src/pyleecan/Generator/ClassesRef/GUI_Option/Unit.csv + src/pyleecan/Classes/Unit.py,src/pyleecan/Classes_pydantic/gui_option/unit.py,src/pyleecan/gui/tools/units.py,replace
 classes,src/pyleecan/Generator/ClassesRef/Geometry/Arc.csv + src/pyleecan/Classes/Arc.py,src/pyleecan/Classes_pydantic/geometry/arc.py,src/pyleecan/geometry/arc.py,replace
 classes,src/pyleecan/Generator/ClassesRef/Geometry/Arc1.csv + src/pyleecan/Classes/Arc1.py,src/pyleecan/Classes_pydantic/geometry/arc1.py,src/pyleecan/geometry/arc1.py,replace
 classes,src/pyleecan/Generator/ClassesRef/Geometry/Arc2.csv + src/pyleecan/Classes/Arc2.py,src/pyleecan/Classes_pydantic/geometry/arc2.py,src/pyleecan/geometry/arc2.py,replace
@@ -1809,12 +1809,12 @@ methods,src/pyleecan/Methods/Elmer/Section/write.py,src/pyleecan/Methods_new/elm
 methods,src/pyleecan/Methods/Elmer/SolverInputFile/__init__.py,,,delete
 methods,src/pyleecan/Methods/Elmer/SolverInputFile/write.py,src/pyleecan/Methods_new/elmer/SolverInputFile/write.py,src/pyleecan/interfaces/elmer/solver_input_file.py,inline
 methods,src/pyleecan/Methods/GUI_Option/Unit/__init__.py,,,delete
-methods,src/pyleecan/Methods/GUI_Option/Unit/get_m.py,src/pyleecan/Methods_new/gui_option/Unit/get_m.py,src/pyleecan/gui_option/unit.py,inline
-methods,src/pyleecan/Methods/GUI_Option/Unit/get_m2.py,src/pyleecan/Methods_new/gui_option/Unit/get_m2.py,src/pyleecan/gui_option/unit.py,inline
-methods,src/pyleecan/Methods/GUI_Option/Unit/get_m2_name.py,src/pyleecan/Methods_new/gui_option/Unit/get_m2_name.py,src/pyleecan/gui_option/unit.py,inline
-methods,src/pyleecan/Methods/GUI_Option/Unit/get_m_name.py,src/pyleecan/Methods_new/gui_option/Unit/get_m_name.py,src/pyleecan/gui_option/unit.py,inline
-methods,src/pyleecan/Methods/GUI_Option/Unit/set_m.py,src/pyleecan/Methods_new/gui_option/Unit/set_m.py,src/pyleecan/gui_option/unit.py,inline
-methods,src/pyleecan/Methods/GUI_Option/Unit/set_m2.py,src/pyleecan/Methods_new/gui_option/Unit/set_m2.py,src/pyleecan/gui_option/unit.py,inline
+methods,src/pyleecan/Methods/GUI_Option/Unit/get_m.py,src/pyleecan/Methods_new/gui_option/Unit/get_m.py,src/pyleecan/gui/tools/units.py,inline
+methods,src/pyleecan/Methods/GUI_Option/Unit/get_m2.py,src/pyleecan/Methods_new/gui_option/Unit/get_m2.py,src/pyleecan/gui/tools/units.py,inline
+methods,src/pyleecan/Methods/GUI_Option/Unit/get_m2_name.py,src/pyleecan/Methods_new/gui_option/Unit/get_m2_name.py,src/pyleecan/gui/tools/units.py,inline
+methods,src/pyleecan/Methods/GUI_Option/Unit/get_m_name.py,src/pyleecan/Methods_new/gui_option/Unit/get_m_name.py,src/pyleecan/gui/tools/units.py,inline
+methods,src/pyleecan/Methods/GUI_Option/Unit/set_m.py,src/pyleecan/Methods_new/gui_option/Unit/set_m.py,src/pyleecan/gui/tools/units.py,inline
+methods,src/pyleecan/Methods/GUI_Option/Unit/set_m2.py,src/pyleecan/Methods_new/gui_option/Unit/set_m2.py,src/pyleecan/gui/tools/units.py,inline
 methods,src/pyleecan/Methods/GUI_Option/__init__.py,,,delete
 methods,src/pyleecan/Methods/Geometry/Arc/__init__.py,,,delete
 methods,src/pyleecan/Methods/Geometry/Arc/comp_distance.py,src/pyleecan/Methods_new/geometry/Arc/comp_distance.py,src/pyleecan/geometry/arc.py,inline

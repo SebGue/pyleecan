@@ -4,7 +4,7 @@ from os.path import abspath, dirname, join, normpath
 
 from matplotlib import use
 
-from pyleecan.gui_option.gui_option import GUIOption
+from pyleecan.gui.tools.units import GUIOption
 from pyleecan.definitions import config_dict
 
 # Set Matplotlib backend ONLY if pyplot was not loaded since it cannot be changed savely

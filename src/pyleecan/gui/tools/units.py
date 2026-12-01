@@ -1,41 +1,26 @@
+"""Units of the values shown in the GUI (the objects are in SI units)."""
+
 from __future__ import annotations
 
-from pydantic import Field
-
-from pyleecan._core.pyleecan_model import PyleecanModel
+from dataclasses import dataclass, field
 
 
-class Unit(PyleecanModel):
-    """Unit
+@dataclass
+class Unit:
+    """Units of the lengths and surfaces"""
 
-    Attributes
-    ----------
-    unit_m : int
-        0: use m, 1: use mm
-        Default: 0; Minimum: 0; Maximum: 1
-    unit_rad : int
-        0: use rad, 1: use deg
-        Default: 0; Minimum: 0; Maximum: 1
-    unit_m2 : int
-        0: use m^2, 1: use mm^2
-        Default: 0; Minimum: 0; Maximum: 1
-    """
-
-    unit_m: int = Field(default=0, ge=0, le=1)
+    unit_m: int = 0
     """0: use m, 1: use mm"""
-    unit_rad: int = Field(default=0, ge=0, le=1)
+    unit_rad: int = 0
     """0: use rad, 1: use deg"""
-    unit_m2: int = Field(default=0, ge=0, le=1)
+    unit_m2: int = 0
     """0: use m^2, 1: use mm^2"""
 
-    # Inlined from Methods.GUI_Option.Unit.get_m
     def get_m(self, value: float) -> float | None:
         """Convert the value the correct m unit (to display in GUI)
 
         Parameters
         ----------
-        self : Unit
-            A Unit object
         value : float
             Value to convert
 
@@ -52,14 +37,11 @@ class Unit(PyleecanModel):
         else:
             return value
 
-    # Inlined from Methods.GUI_Option.Unit.get_m2
     def get_m2(self, value: float) -> float | None:
         """Convert the value the correct m² unit (to display in GUI)
 
         Parameters
         ----------
-        self : Unit
-            A Unit object
         value : float
             Value to convert
 
@@ -75,14 +57,8 @@ class Unit(PyleecanModel):
         else:
             return value
 
-    # Inlined from Methods.GUI_Option.Unit.get_m2_name
     def get_m2_name(self) -> str:
         """Return the name of the current area unit
-
-        Parameters
-        ----------
-        self : Unit
-            A Unit object
 
         Returns
         -------
@@ -94,14 +70,8 @@ class Unit(PyleecanModel):
         else:
             return "m²"
 
-    # Inlined from Methods.GUI_Option.Unit.get_m_name
     def get_m_name(self) -> str:
         """Return the name of the length unit ([m] by default)
-
-        Parameters
-        ----------
-        self : Unit
-            A Unit object
 
         Returns
         -------
@@ -113,14 +83,11 @@ class Unit(PyleecanModel):
         else:
             return "m"
 
-    # Inlined from Methods.GUI_Option.Unit.set_m
     def set_m(self, value: float) -> float:
         """Convert the value the correct m unit (to set in the object in m)
 
         Parameters
         ----------
-        self : Unit
-            A Unit object
         value : float
             Value to convert
 
@@ -134,14 +101,11 @@ class Unit(PyleecanModel):
         else:
             return value
 
-    # Inlined from Methods.GUI_Option.Unit.set_m2
     def set_m2(self, value: float) -> float:
         """Convert the value the correct m² unit (to set in the object in m²)
 
         Parameters
         ----------
-        self : Unit
-            A Unit object
         value : float
             Value to convert
 
@@ -154,3 +118,11 @@ class Unit(PyleecanModel):
             return value / 1000000
         else:
             return value
+
+
+@dataclass
+class GUIOption:
+    """Options of the GUI (``pyleecan.gui.gui_option``)"""
+
+    unit: Unit = field(default_factory=Unit)
+    """Unit options"""
