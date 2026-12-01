@@ -13,7 +13,6 @@ from pyleecan.simulation.input_current import InputCurrent
 from pyleecan._core.io.load import load
 from pyleecan.plot.style import dict_2D
 from pyleecan.definitions import DATA_DIR
-from tests._test_paths import save_validation_path as save_path
 
 DELTA = 1e-6
 
@@ -22,7 +21,7 @@ DELTA = 1e-6
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.skip(reason="Parameter study with FEMM, without any check")
-def test_Benchmark_AGSF_Rag():
+def test_Benchmark_AGSF_Rag(tmp_path):
     """Comparison of AGSF at different radius for the 12s10p benchmark
     machine from publication:
 
@@ -91,9 +90,9 @@ def test_Benchmark_AGSF_Rag():
         "time=0",
         data_list=AGSF_list,
         legend_list=legend_list,
-        save_path=join(save_path, "test_Benchmark_AGSF_var_Rag_compare.png"),
+        save_path=join(tmp_path, "test_Benchmark_AGSF_var_Rag_compare.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out_list[0].force.AGSF.plot_2D_Data(
@@ -103,14 +102,10 @@ def test_Benchmark_AGSF_Rag():
         x_max=24,
         data_list=AGSF_list,
         legend_list=legend_list,
-        save_path=join(save_path, "test_Benchmark_AGSF_var_Rag_compare_fft.png"),
+        save_path=join(tmp_path, "test_Benchmark_AGSF_var_Rag_compare_fft.png"),
         is_show_fig=False,
         barwidth=800,
-        **dict_2D
+        **dict_2D,
     )
 
     return out
-
-
-if __name__ == "__main__":
-    out = test_Benchmark_AGSF_Rag()

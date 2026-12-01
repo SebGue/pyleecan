@@ -1,33 +1,23 @@
-import pytest
 from pyleecan.machine.machine_ud import MachineUD
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.machine.shaft import Shaft
 from pyleecan.machine.frame import Frame
 from pyleecan.geometry.segment import Segment
-from tests._test_paths import save_plot_path as save_path
-from os.path import join, isdir, isfile
-from os import makedirs, remove
+from os.path import join
 from numpy import exp, pi
 import matplotlib.pyplot as plt
 from pyleecan.plot.figure import init_fig
 from pyleecan.machine.utils.schematics import ARROW_WIDTH, SC_FONT_SIZE
 
 ARROW_COLOR = "r"
-SCHEMATICS_PATH = join(save_path, "Schematics")
-
-if not isdir(SCHEMATICS_PATH):
-    makedirs(SCHEMATICS_PATH)
 
 
 class Test_plot_dimensions(object):
-    def test_Shaft_Rotor_Stator(self):
+    def test_Shaft_Rotor_Stator(self, tmp_path):
         """Slot Schematics"""
         file_name = "Dimension_Shaft_Rotor_Stator.png"
-        file_path = join(SCHEMATICS_PATH, file_name)
-        # Delete previous plot
-        if isfile(file_path):
-            remove(file_path)
+        file_path = join(tmp_path, file_name)
         # Machine definition
         frame = Frame(Rint=0.8, Rext=1)
         stator = Lamination(
@@ -139,13 +129,10 @@ class Test_plot_dimensions(object):
         fig.savefig(file_path)
         plt.close()
 
-    def test_Rotor_Stator(self):
+    def test_Rotor_Stator(self, tmp_path):
         """Slot Schematics"""
         file_name = "Dimension_Rotor_Stator.png"
-        file_path = join(SCHEMATICS_PATH, file_name)
-        # Delete previous plot
-        if isfile(file_path):
-            remove(file_path)
+        file_path = join(tmp_path, file_name)
         # Machine definition
         frame = Frame(Rint=0.8, Rext=1)
         stator = Lamination(
@@ -234,13 +221,10 @@ class Test_plot_dimensions(object):
         fig.savefig(file_path)
         plt.close()
 
-    def test_Stator_Rotor(self):
+    def test_Stator_Rotor(self, tmp_path):
         """Slot Schematics"""
         file_name = "Dimension_Stator_Rotor.png"
-        file_path = join(SCHEMATICS_PATH, file_name)
-        # Delete previous plot
-        if isfile(file_path):
-            remove(file_path)
+        file_path = join(tmp_path, file_name)
         # Machine definition
         rotor = Lamination(Rint=0.6, Rext=1, is_stator=False, is_internal=False)
         airgap = 0.1
@@ -315,21 +299,12 @@ class Test_plot_dimensions(object):
         fig.savefig(file_path)
         plt.close()
 
-    def test_plot_SCR_schematics(self):
+    def test_plot_SCR_schematics(self, tmp_path):
         """Generate the schematics for Short Circuit Ring"""
         file_name = "ShortCircuitRing_schematics.png"
-        file_path = join(SCHEMATICS_PATH, file_name)
-        # Delete previous plot
-        if isfile(file_path):
-            remove(file_path)
+        file_path = join(tmp_path, file_name)
         # Plot schematics
         test_obj = LamSquirrelCage()
         test_obj.plot_schematics_scr(
             is_default=True, is_show_fig=False, save_path=file_path
         )
-
-
-if __name__ == "__main__":
-    a = Test_plot_dimensions()
-    a.test_plot_SCR_schematics()
-    print("Done")

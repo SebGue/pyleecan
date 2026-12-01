@@ -1,6 +1,5 @@
 from os.path import join
 
-import pytest
 
 from numpy import pi
 from numpy.testing import assert_array_almost_equal, assert_almost_equal
@@ -11,12 +10,11 @@ from pyleecan._core.io.load import load
 
 from pyleecan.definitions import DATA_DIR
 
-from tests._test_paths import save_path
 
 is_show_fig = False
 
 
-def test_skew_pattern():
+def test_skew_pattern(tmp_path):
     """Validation of the structural module for IPMSM machine"""
 
     # Load machines
@@ -32,7 +30,9 @@ def test_skew_pattern():
     # %% 2-Stepped linear skew, half stator slot pitch
     Toyota_Prius.rotor.skew = Skew(type_skew="linear", is_step=True, Nstep=2, rate=0.5)
 
-    angle_step_linear, z_step_linear = Toyota_Prius.rotor.skew.comp_pattern(lam=Toyota_Prius.rotor, machine=Toyota_Prius)
+    angle_step_linear, z_step_linear = Toyota_Prius.rotor.skew.comp_pattern(
+        lam=Toyota_Prius.rotor, machine=Toyota_Prius
+    )
 
     assert_array_almost_equal(
         angle_step_linear,
@@ -51,7 +51,7 @@ def test_skew_pattern():
 
     assert max(angle_step_linear) - min(angle_step_linear) == 0.5 * ssp1
     Toyota_Prius.rotor.skew.plot(
-        save_path=join(save_path, "test_IPMSM_plot_rotor_skew1"),
+        save_path=join(tmp_path, "test_IPMSM_plot_rotor_skew1"),
         is_show_fig=is_show_fig,
         lam=Toyota_Prius.rotor,
     )
@@ -59,7 +59,9 @@ def test_skew_pattern():
     # %% 3-Stepped linear skew, one stator slot pitch
     Toyota_Prius.rotor.skew = Skew(type_skew="linear", is_step=True, Nstep=3, rate=1)
 
-    angle_step_linear, z_step_linear = Toyota_Prius.rotor.skew.comp_pattern(lam=Toyota_Prius.rotor, machine=Toyota_Prius)
+    angle_step_linear, z_step_linear = Toyota_Prius.rotor.skew.comp_pattern(
+        lam=Toyota_Prius.rotor, machine=Toyota_Prius
+    )
 
     assert_array_almost_equal(
         angle_step_linear,
@@ -87,7 +89,7 @@ def test_skew_pattern():
 
     assert max(angle_step_linear) - min(angle_step_linear) == ssp1
     Toyota_Prius.rotor.skew.plot(
-        save_path=join(save_path, "test_IPMSM_plot_rotor_skew2"),
+        save_path=join(tmp_path, "test_IPMSM_plot_rotor_skew2"),
         is_show_fig=is_show_fig,
         lam=Toyota_Prius.rotor,
     )
@@ -95,7 +97,9 @@ def test_skew_pattern():
     # %% 4-Stepped V-shape skew, one stator slot pitch
     Toyota_Prius.rotor.skew = Skew(type_skew="vshape", is_step=True, Nstep=4, rate=1)
 
-    angle_step_vshape, z_step_vshape = Toyota_Prius.rotor.skew.comp_pattern(lam=Toyota_Prius.rotor, machine=Toyota_Prius)
+    angle_step_vshape, z_step_vshape = Toyota_Prius.rotor.skew.comp_pattern(
+        lam=Toyota_Prius.rotor, machine=Toyota_Prius
+    )
 
     assert_array_almost_equal(
         angle_step_vshape,
@@ -118,7 +122,7 @@ def test_skew_pattern():
 
     assert max(angle_step_vshape) - min(angle_step_vshape) == ssp1
     Toyota_Prius.rotor.skew.plot(
-        save_path=join(save_path, "test_IPMSM_plot_rotor_skew3"),
+        save_path=join(tmp_path, "test_IPMSM_plot_rotor_skew3"),
         is_show_fig=is_show_fig,
         lam=Toyota_Prius.rotor,
     )
@@ -126,7 +130,9 @@ def test_skew_pattern():
     # %% 3-Stepped V-shape skew, one stator slot pitch
     Toyota_Prius.rotor.skew = Skew(type_skew="vshape", is_step=True, Nstep=3, rate=1)
 
-    angle_step_vshape, z_step_vshape = Toyota_Prius.rotor.skew.comp_pattern(lam=Toyota_Prius.rotor, machine=Toyota_Prius)
+    angle_step_vshape, z_step_vshape = Toyota_Prius.rotor.skew.comp_pattern(
+        lam=Toyota_Prius.rotor, machine=Toyota_Prius
+    )
 
     assert_array_almost_equal(
         angle_step_vshape,
@@ -154,7 +160,7 @@ def test_skew_pattern():
 
     assert max(angle_step_vshape) - min(angle_step_vshape) == ssp1
     Toyota_Prius.rotor.skew.plot(
-        save_path=join(save_path, "test_IPMSM_plot_rotor_skew4"),
+        save_path=join(tmp_path, "test_IPMSM_plot_rotor_skew4"),
         is_show_fig=is_show_fig,
         lam=Toyota_Prius.rotor,
     )
@@ -162,7 +168,9 @@ def test_skew_pattern():
     # %% 5-Stepped alternate skew, one stator slot pitch
     Toyota_Prius.rotor.skew = Skew(type_skew="zig-zag", is_step=True, Nstep=5, rate=0.8)
 
-    angle_step_alternate, z_step_alternate = Toyota_Prius.rotor.skew.comp_pattern(lam=Toyota_Prius.rotor, machine=Toyota_Prius)
+    angle_step_alternate, z_step_alternate = Toyota_Prius.rotor.skew.comp_pattern(
+        lam=Toyota_Prius.rotor, machine=Toyota_Prius
+    )
 
     assert_array_almost_equal(
         angle_step_alternate,
@@ -200,7 +208,7 @@ def test_skew_pattern():
         max(angle_step_alternate) - min(angle_step_alternate), 0.8 * ssp1, decimal=12
     )
     Toyota_Prius.rotor.skew.plot(
-        save_path=join(save_path, "test_IPMSM_plot_rotor_skew5"),
+        save_path=join(tmp_path, "test_IPMSM_plot_rotor_skew5"),
         is_show_fig=is_show_fig,
         lam=Toyota_Prius.rotor,
     )
@@ -211,7 +219,9 @@ def test_skew_pattern():
         type_skew="user-defined", is_step=True, angle_list=angle_list
     )
 
-    angle_step_ud, z_step_ud = Toyota_Prius.rotor.skew.comp_pattern(lam=Toyota_Prius.rotor, machine=Toyota_Prius)
+    angle_step_ud, z_step_ud = Toyota_Prius.rotor.skew.comp_pattern(
+        lam=Toyota_Prius.rotor, machine=Toyota_Prius
+    )
 
     assert_array_almost_equal(
         angle_step_ud,
@@ -225,7 +235,7 @@ def test_skew_pattern():
 
     assert max(angle_step_ud) - min(angle_step_ud) == max(angle_list) - min(angle_list)
     Toyota_Prius.rotor.skew.plot(
-        save_path=join(save_path, "test_IPMSM_plot_rotor_skew6"),
+        save_path=join(tmp_path, "test_IPMSM_plot_rotor_skew6"),
         is_show_fig=is_show_fig,
         lam=Toyota_Prius.rotor,
     )
@@ -233,7 +243,9 @@ def test_skew_pattern():
     # %% Continuous linear skew, one rotor slot pitch
     Audi_eTron.rotor.skew = Skew(type_skew="linear", is_step=False, rate=1)
 
-    angle_cont_lin, z_cont_lin = Audi_eTron.rotor.skew.comp_pattern(lam=Audi_eTron.rotor, machine=Audi_eTron)
+    angle_cont_lin, z_cont_lin = Audi_eTron.rotor.skew.comp_pattern(
+        lam=Audi_eTron.rotor, machine=Audi_eTron
+    )
 
     assert_array_almost_equal(
         angle_cont_lin,
@@ -247,14 +259,10 @@ def test_skew_pattern():
 
     assert max(angle_cont_lin) - min(angle_cont_lin) == ssp2
     Audi_eTron.rotor.skew.plot(
-        save_path=join(save_path, "test_SCIM_plot_rotor_skew1"),
+        save_path=join(tmp_path, "test_SCIM_plot_rotor_skew1"),
         is_show_fig=is_show_fig,
         lam=Audi_eTron.rotor,
     )
 
-
-if __name__ == "__main__":
-    test_skew_pattern()
-    print("Done")
     # Toyota_Prius.rotor.skew.plot(is_show_fig=True)
     # Audi_eTron.rotor.skew.plot(is_show_fig=True)

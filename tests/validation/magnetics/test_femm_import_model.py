@@ -1,17 +1,14 @@
-from numpy import ones, pi, array, linspace
+from numpy import array
 from os.path import join
 import matplotlib.pyplot as plt
-from tests._test_paths import save_validation_path as save_path
 from numpy.testing import assert_array_almost_equal
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 
 from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.output.output import Output
 import pytest
 
 from pyleecan._core.io.load import load
@@ -22,7 +19,7 @@ IPMSM_xxx = load(join(DATA_DIR, "machine", "IPMSM_xxx.json"))
 
 
 @pytest.mark.femm
-def test_FEMM_import_model():
+def test_FEMM_import_model(tmp_path):
     """Test to compute a simulation with/without reusing femm file"""
     # First simulation creating femm file
     simu = Simu1(name="test_FEMM_import_model", machine=IPMSM_xxx)
@@ -51,7 +48,10 @@ def test_FEMM_import_model():
     out = simu.run()
 
     # Second simulation, importing femm file and FEMM_dict
-    simu2 = Simu1(input=simu.input.model_copy(deep=True), machine=simu.machine.model_copy(deep=True))
+    simu2 = Simu1(
+        input=simu.input.model_copy(deep=True),
+        machine=simu.machine.model_copy(deep=True),
+    )
     simu2.mag = MagFEMM(
         type_BH_stator=2,
         type_BH_rotor=2,
@@ -69,9 +69,9 @@ def test_FEMM_import_model():
         "angle{°}",
         data_list=[out2.mag.B],
         legend_list=["Creating .fem", "Importing .fem"],
-        save_path=join(save_path, "test_FEMM_import_model_B.png"),
+        save_path=join(tmp_path, "test_FEMM_import_model_B.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     assert_array_almost_equal(
@@ -87,7 +87,3 @@ def test_FEMM_import_model():
     assert_array_almost_equal(out.mag.Tem.values, out2.mag.Tem.values, decimal=3)
 
     return out, out2
-
-
-if __name__ == "__main__":
-    out, out2 = test_FEMM_import_model()

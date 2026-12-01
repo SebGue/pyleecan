@@ -1,38 +1,28 @@
 """Shared configuration of the tests."""
 
+import logging
 import os
 import random
 import shutil
 import sys
 from importlib.util import find_spec
-from pathlib import Path
+from tempfile import mkdtemp
 
 import pytest
 
-RESULTS = Path(__file__).resolve().parent / "results"
-
 # Before any import of pyleecan, matplotlib or Qt: no window, and the folder of the user
-# (configuration, log, machines, results) is one of the tests
+# (configuration, log, machines, results) is a temporary one, removed at the end of the run
 os.environ.setdefault("MPLBACKEND", "Agg")
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 os.environ.setdefault("PYVISTA_OFF_SCREEN", "true")
-os.environ["PYLEECAN_USER_DIR"] = (RESULTS / "User").as_posix()
+USER_DIR = mkdtemp(prefix="pyleecan_tests_")
+os.environ["PYLEECAN_USER_DIR"] = USER_DIR.replace("\\", "/")
 
 
-def pytest_sessionstart(session):
-    """Start on empty result folders (GUI, save and load, folder of the user).
-
-    The GUI tests check that their output files do not exist yet
-    (``assert not isfile(...)``, ``makedirs``): the files left by a run
-    stopped midway made the next run fail. Under pytest-xdist, only by the controller.
-    """
-    if os.environ.get("PYTEST_XDIST_WORKER"):
-        return
-    for name in ("GUI", "Save_Load", "User"):
-        path = RESULTS / name
-        if path.is_dir():
-            shutil.rmtree(path)
-        path.mkdir(parents=True, exist_ok=True)
+def pytest_unconfigure(config):
+    """Remove the folder of the user (its log file is closed first)."""
+    logging.shutdown()
+    shutil.rmtree(USER_DIR, ignore_errors=True)
 
 
 def has_femm():

@@ -1,15 +1,8 @@
 # -*- coding: utf-8 -*-
 import pytest
-from os.path import join, isfile
-from os import remove
 from pyleecan.slot.slot_circ import SlotCirc
-from numpy import ndarray, pi, exp
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
-from pyleecan._core.errors import SlotCheckError
-import matplotlib.pyplot as plt
-from pyleecan._core.io.load import load
-from tests._test_paths import save_load_path
 
 # For AlmostEqual
 DELTA = 1e-4

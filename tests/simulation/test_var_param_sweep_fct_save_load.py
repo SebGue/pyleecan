@@ -1,8 +1,6 @@
-import pytest
 from os.path import join, isdir
-from os import makedirs, remove
+from os import makedirs
 
-import numpy as np
 
 from pyleecan._core.equality import differences
 from pyleecan.simulation.op_dq import OPdq
@@ -16,10 +14,10 @@ from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 
 from pyleecan._core.io.load import load
 
-from tests._test_paths import save_validation_path as save_path
 from pyleecan.definitions import DATA_DIR
 
-def test_VarParamSweep_fct_save_load():
+
+def test_VarParamSweep_fct_save_load(tmp_path):
     """Test to check keeper, setter and getter functions defined as path containing
     global variable <PARAM_DIR>"""
 
@@ -28,7 +26,7 @@ def test_VarParamSweep_fct_save_load():
     # First simulation creating femm file
     simu = Simu1(name="test_VarParamSweep_fct_save_load", machine=machine)
 
-    result_folder = join(save_path, simu.name)
+    result_folder = join(tmp_path, simu.name)
     result_folder = result_folder.replace("\\", "/")
     if not isdir(result_folder):
         makedirs(result_folder)
@@ -99,8 +97,3 @@ def test_VarParamSweep_fct_save_load():
     # remove(setter_path)
     # remove(getter_path)
     # remove(out_h5_path)
-
-
-if __name__ == "__main__":
-    test_VarParamSweep_fct_save_load()
-    print("Done")

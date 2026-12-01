@@ -19,9 +19,7 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.input_current import InputCurrent
 
 from pyleecan._core.io.load import load
-from pyleecan.plot.style import dict_2D
 from pyleecan.definitions import DATA_DIR
-from tests._test_paths import save_validation_path as save_path
 
 DELTA = 1e-6
 
@@ -211,7 +209,7 @@ if __name__ == "__main__":
     #     "freqs=160",
     #     data_list=[out2.force.AGSF],
     #     legend_list=["Periodic", "Full"],
-    #     save_path=join(save_path, simu.name + "_space_fft_freq160.png"),
+    #     save_path=join(tmp_path, simu.name + "_space_fft_freq160.png"),
     #     is_show_fig=False,
     #     **dict_2D
     # )

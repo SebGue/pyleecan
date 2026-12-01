@@ -1,11 +1,9 @@
 # -*- coding: utf-8 -*-
 from os.path import join
-import pytest
 
 import matplotlib.pyplot as plt
 from numpy import pi
 
-from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.slot_m10 import SlotM10
@@ -15,17 +13,15 @@ from pyleecan.slot.slot_m13 import SlotM13
 from pyleecan.slot.slot_m14 import SlotM14
 from pyleecan.slot.slot_m15 import SlotM15
 from pyleecan.slot.slot_m16 import SlotM16
-from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_trap import VentilationTrap
 from pyleecan.material.mat_magnetics import MatMagnetics
-from tests._test_paths import save_plot_path as save_path
 
 
 class Test_Lam_Mag_inset_plot(object):
     """pytest for Lamination with inset magnet plot"""
 
-    def test_Lam_Mag_10_inset(self):
+    def test_Lam_Mag_10_inset(self, tmp_path):
         """Test machine plot with SlotM10 inset"""
 
         plt.close("all")
@@ -69,27 +65,27 @@ class Test_Lam_Mag_inset_plot(object):
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 30
-        fig.savefig(join(save_path, "test_Lam_Mag_10i_1-Rotor.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_10i_1-Rotor.png"))
 
         stator.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 22
-        fig.savefig(join(save_path, "test_Lam_Mag_10i_2-Stator.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_10i_2-Stator.png"))
 
         rotor.slot.H1 = rotor.slot.H1 * 1.2
         rotor.slot.W1 = rotor.slot.W1 * 0.5
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 30
-        fig.savefig(join(save_path, "test_Lam_Mag_10i_3-Rotor_missmatch.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_10i_3-Rotor_missmatch.png"))
 
         rotor.magnet = None
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 26
-        fig.savefig(join(save_path, "test_Lam_Mag_10i_4-Rotor_no_mag.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_10i_4-Rotor_no_mag.png"))
 
-    def test_Lam_Mag_11_inset(self):
+    def test_Lam_Mag_11_inset(self, tmp_path):
         """Test machine plot with Magnet 11 inset"""
 
         plt.close("all")
@@ -128,27 +124,27 @@ class Test_Lam_Mag_inset_plot(object):
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 10
-        fig.savefig(join(save_path, "test_Lam_Mag_11i_1-Rotor.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_11i_1-Rotor.png"))
 
         stator.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 6
-        fig.savefig(join(save_path, "test_Lam_Mag_11i_2-Stator.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_11i_2-Stator.png"))
 
         rotor.slot.H1 = rotor.slot.H1 * 1.2
         rotor.slot.W1 = rotor.slot.W1 * 0.5
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 10
-        fig.savefig(join(save_path, "test_Lam_Mag_11i_3-Rotor_missmatch.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_11i_3-Rotor_missmatch.png"))
 
         rotor.magnet = None
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 2
-        fig.savefig(join(save_path, "test_Lam_Mag_11i_4-Rotor_no_mag.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_11i_4-Rotor_no_mag.png"))
 
-    def test_Lam_Mag_12_inset(self):
+    def test_Lam_Mag_12_inset(self, tmp_path):
         """Test machine plot with Magnet 12 inset"""
 
         plt.close("all")
@@ -181,27 +177,27 @@ class Test_Lam_Mag_inset_plot(object):
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 10
-        fig.savefig(join(save_path, "test_Lam_Mag_12i_1-Rotor.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_12i_1-Rotor.png"))
 
         stator.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 6
-        fig.savefig(join(save_path, "test_Lam_Mag_12i_2-Stator.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_12i_2-Stator.png"))
 
         rotor.slot.H1 = rotor.slot.H1 * 1.2
         rotor.slot.W1 = rotor.slot.W1 * 0.5
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 10
-        fig.savefig(join(save_path, "test_Lam_Mag_12i_3-Rotor_missmatch.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_12i_3-Rotor_missmatch.png"))
 
         rotor.magnet = None
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 2
-        fig.savefig(join(save_path, "test_Lam_Mag_12i_4-Rotor_no_mag.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_12i_4-Rotor_no_mag.png"))
 
-    def test_Lam_Mag_13_inset(self):
+    def test_Lam_Mag_13_inset(self, tmp_path):
         """Test machine plot with Magnet 13 inset"""
 
         plt.close("all")
@@ -234,12 +230,12 @@ class Test_Lam_Mag_inset_plot(object):
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 10
-        fig.savefig(join(save_path, "test_Lam_Mag_13i_1-Rotor.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_13i_1-Rotor.png"))
 
         stator.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 6
-        fig.savefig(join(save_path, "test_Lam_Mag_13i_2-Stator.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_13i_2-Stator.png"))
 
         rotor.slot.W1 = rotor.slot.W1 * 0.5
         rotor.slot.H1 = rotor.slot.H1 * 1.4
@@ -247,15 +243,15 @@ class Test_Lam_Mag_inset_plot(object):
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 10
-        fig.savefig(join(save_path, "test_Lam_Mag_13i_3-Rotor_missmatch.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_13i_3-Rotor_missmatch.png"))
 
         rotor.magnet = None
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 2
-        fig.savefig(join(save_path, "test_Lam_Mag_13i_4-Rotor_No_mag.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_13i_4-Rotor_No_mag.png"))
 
-    def test_Lam_Mag_14_inset(self):
+    def test_Lam_Mag_14_inset(self, tmp_path):
         """Test machine plot with Magnet 14 inset"""
 
         plt.close("all")
@@ -286,21 +282,21 @@ class Test_Lam_Mag_inset_plot(object):
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 6
-        fig.savefig(join(save_path, "test_Lam_Mag_14i_1-Rotor.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_14i_1-Rotor.png"))
 
         rotor.slot.W1 = rotor.slot.W1 * 0.5
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 6
-        fig.savefig(join(save_path, "test_Lam_Mag_14i_2-Rotor_missmatch.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_14i_2-Rotor_missmatch.png"))
 
         rotor.magnet = None
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 2
-        fig.savefig(join(save_path, "test_Lam_Mag_14i_3-Rotor_no_mag.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_14i_3-Rotor_no_mag.png"))
 
-    def test_Lam_Mag_15_inset(self):
+    def test_Lam_Mag_15_inset(self, tmp_path):
         """Test machine plot with Magnet 15 inset"""
 
         plt.close("all")
@@ -318,22 +314,22 @@ class Test_Lam_Mag_inset_plot(object):
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 6
-        fig.savefig(join(save_path, "test_Lam_Mag_15i_1-Rotor.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_15i_1-Rotor.png"))
 
         rotor.slot.W1 = rotor.slot.W1 * 0.5
         rotor.slot.Rtopm = rotor.slot.Rtopm * 0.5
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 6
-        fig.savefig(join(save_path, "test_Lam_Mag_15i_2-Rotor_missmatch.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_15i_2-Rotor_missmatch.png"))
 
         rotor.magnet = None
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 2
-        fig.savefig(join(save_path, "test_Lam_Mag_15i_3-Rotor_No_mag.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_15i_3-Rotor_No_mag.png"))
 
-    def test_Lam_Mag_16_inset(self):
+    def test_Lam_Mag_16_inset(self, tmp_path):
         """Test machine plot with SlotM10 inset"""
 
         plt.close("all")
@@ -356,15 +352,15 @@ class Test_Lam_Mag_inset_plot(object):
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 6
-        fig.savefig(join(save_path, "test_Lam_Mag_16i_1-Rotor.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_16i_1-Rotor.png"))
 
         stator.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 10
-        fig.savefig(join(save_path, "test_Lam_Mag_16i_2-Stator.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_16i_2-Stator.png"))
 
         rotor.magnet = None
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 2
-        fig.savefig(join(save_path, "test_Lam_Mag_16i_3-Rotor_no_mag.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Mag_16i_3-Rotor_no_mag.png"))

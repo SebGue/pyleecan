@@ -2,19 +2,18 @@
 # coding: utf-8
 """
 Test Pyleecan optimization module using Binh and Korn Function
- 
-Binh, T. and U. Korn, "MOBES: A multiobjective evolution strategy for constrained optimization problems. 
-In Proceedings of the third international Conference on Genetic Algorithms (Mendel97), ", Brno, Czech Republic, pp. 176-182, 1997 
+
+Binh, T. and U. Korn, "MOBES: A multiobjective evolution strategy for constrained optimization problems.
+In Proceedings of the third international Conference on Genetic Algorithms (Mendel97), ", Brno, Czech Republic, pp. 176-182, 1997
 """
+
 # Imports
 from os.path import join
 import pytest
-from pyleecan.definitions import PACKAGE_NAME
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.op_slip import OPslip
-from pyleecan.output.output import Output
 from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.optimization.opti_constraint import OptiConstraint
@@ -26,8 +25,6 @@ from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
 import matplotlib.pyplot as plt
 import matplotlib.image as img
 import numpy as np
-import random
-from tests._test_paths import save_validation_path as save_path
 
 from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
@@ -36,7 +33,7 @@ from tests._test_paths import TEST_DIR
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_Binh_and_Korn():
+def test_Binh_and_Korn(tmp_path):
     SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
     # Defining reference Output
     # Definition of the enforced output of the electrical module
@@ -162,8 +159,4 @@ def test_Binh_and_Korn():
         print("Pillow is needed to import jpg files")
 
     res.plot_pareto(x_symbol="obj1", y_symbol="obj2", ax=axs[0], is_show_fig=False)
-    fig.savefig(join(save_path, "test_Binh_and_Korn.png"))
-
-
-if __name__ == "__main__":
-    test_Binh_and_Korn()
+    fig.savefig(join(tmp_path, "test_Binh_and_Korn.png"))

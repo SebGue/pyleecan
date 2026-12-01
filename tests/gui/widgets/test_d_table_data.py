@@ -8,7 +8,6 @@ from PySide6.QtTest import QTest
 from os import remove
 from os.path import isfile, join
 from pyleecan.gui.widgets.w_table_data.d_table_data import DTableData
-from tests._test_paths import save_gui_path as save_path
 
 import pytest
 
@@ -47,15 +46,11 @@ class TestDTableData(object):
         assert setup["widget"].w_tab.cellWidget(1, 1).value() == 5
         assert setup["widget"].w_tab.cellWidget(1, 2).value() == 6
 
-    def test_export_import(self, setup):
+    def test_export_import(self, setup, tmp_path):
         """Check that you can export / import data"""
 
-        file_path = join(save_path, "test_DTableData_export.csv")
-        if isfile(file_path):
-            remove(file_path)
-
+        file_path = join(tmp_path, "test_DTableData_export.csv")
         # Check export
-        assert not isfile(file_path)
         return_value = (file_path, "CSV (*.csv)")
         with mock.patch(
             "PySide6.QtWidgets.QFileDialog.getSaveFileName", return_value=return_value
@@ -85,6 +80,3 @@ class TestDTableData(object):
         assert setup["widget"].w_tab.cellWidget(1, 0).value() == 4
         assert setup["widget"].w_tab.cellWidget(1, 1).value() == 5
         assert setup["widget"].w_tab.cellWidget(1, 2).value() == 6
-
-        # Delete Test file
-        remove(file_path)

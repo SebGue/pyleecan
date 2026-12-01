@@ -1,10 +1,9 @@
-from os import makedirs
-from os.path import isdir, join
+from os.path import join
 from shutil import copyfile
 
 import matplotlib.pyplot as plt
 import pytest
-from numpy import array, linspace, ones, pi, zeros
+from numpy import array, linspace, pi, zeros
 
 from pyleecan.machine.bore_flower import BoreFlower
 from pyleecan.machine.frame import Frame
@@ -35,7 +34,6 @@ try:
     from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
 except ImportError as error:
     gmsh_pyleecan = error
-import random
 
 import numpy as np
 
@@ -52,13 +50,9 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_ud2 import SlotUD2
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
-from tests._test_paths import save_plot_path
 from tests.plot.lam_wind import wind_mat
 
 # Gather results in the same folder
-save_path = join(save_plot_path, "ICEM_2020")
-if not isdir(save_path):
-    makedirs(save_path)
 
 
 """This test gather all the images/project for the ICEM 2020 publication:
@@ -70,7 +64,7 @@ on Pyleecan open-source object-oriented software"
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_FEMM_sym():
+def test_FEMM_sym(tmp_path):
     """Figure 9: Check that the FEMM can handle symmetry
     From pyleecan/Tests/Validation/Simulation/test_EM_SCIM_NL_006.py
     """
@@ -108,16 +102,16 @@ def test_FEMM_sym():
     # FEMM files (mesh and results) are available in Results folder
     copyfile(
         join(out.path_result, "Femm", "fig_09_FEMM_sym_model.ans"),
-        join(save_path, "fig_09_FEMM_sym_model.ans"),
+        join(tmp_path, "fig_09_FEMM_sym_model.ans"),
     )
     copyfile(
         join(out.path_result, "Femm", "fig_09_FEMM_sym_model.fem"),
-        join(save_path, "fig_09_FEMM_sym_model.fem"),
+        join(tmp_path, "fig_09_FEMM_sym_model.fem"),
     )
 
 
 @pytest.mark.gmsh
-def test_gmsh_mesh_dict():
+def test_gmsh_mesh_dict(tmp_path):
     """Figure 10: Generate a 3D mesh with Gmsh by setting the
     number of element on each lines
     """
@@ -141,8 +135,8 @@ def test_gmsh_mesh_dict():
     # Plot, check and save
     stator.plot(is_lam_only=True, is_show_fig=False)
     fig = plt.gcf()
-    fig.savefig(join(save_path, "fig_10_ref_lamination.png"))
-    fig.savefig(join(save_path, "fig_10_ref_lamination.svg"), format="svg")
+    fig.savefig(join(tmp_path, "fig_10_ref_lamination.png"))
+    fig.savefig(join(tmp_path, "fig_10_ref_lamination.svg"), format="svg")
     assert len(fig.axes[0].patches) == 2  # Lam only
 
     # Definition of the number of each element on each line
@@ -165,7 +159,7 @@ def test_gmsh_mesh_dict():
     }
     gmsh_pyleecan.gen_3D_mesh(
         lamination=stator,
-        save_path=join(save_path, "fig_10_gmsh_mesh_dict.msh"),
+        save_path=join(tmp_path, "fig_10_gmsh_mesh_dict.msh"),
         mesh_size=7e-3,
         user_mesh_dict=mesh_dict,
         is_rect=True,
@@ -177,7 +171,7 @@ def test_gmsh_mesh_dict():
 
 
 @pytest.mark.gmsh
-def test_SlotMulti_sym():
+def test_SlotMulti_sym(tmp_path):
     """Figure 11: Genera
     te a 3D mesh with GMSH for a lamination
     with several slot types and notches
@@ -216,14 +210,14 @@ def test_SlotMulti_sym():
     # Plot, check and save
     rotor.plot(sym=4, is_show_fig=False)
     fig = plt.gcf()
-    fig.savefig(join(save_path, "fig_11_SlotMulti_sym.png"))
-    fig.savefig(join(save_path, "fig_11_SlotMulti_sym.svg"), format="svg")
+    fig.savefig(join(tmp_path, "fig_11_SlotMulti_sym.png"))
+    fig.savefig(join(tmp_path, "fig_11_SlotMulti_sym.svg"), format="svg")
     assert len(fig.axes[0].patches) == 1
 
     # Generate the gmsh equivalent
     gmsh_pyleecan.gen_3D_mesh(
         lamination=rotor,
-        save_path=join(save_path, "fig_11_gmsh_SlotMulti.msh"),
+        save_path=join(tmp_path, "fig_11_gmsh_SlotMulti.msh"),
         sym=4,
         mesh_size=20e-3,
         Nlayer=20,
@@ -233,7 +227,7 @@ def test_SlotMulti_sym():
     # opened in Gmsh
 
 
-def test_MachineUD():
+def test_MachineUD(tmp_path):
     """Figure 12: Check that you can plot a machine with 4 laminations"""
     machine = MachineUD()
     machine.name = "Machine with 4 laminations"
@@ -284,13 +278,13 @@ def test_MachineUD():
     # Plot, check and save
     machine.plot(is_show_fig=False, is_clean_plot=True)
     fig = plt.gcf()
-    fig.savefig(join(save_path, "fig_12_MachineUD.png"))
-    fig.savefig(join(save_path, "fig_12_MachineUD.svg"), format="svg")
+    fig.savefig(join(tmp_path, "fig_12_MachineUD.png"))
+    fig.savefig(join(tmp_path, "fig_12_MachineUD.svg"), format="svg")
     # 4 stator + 4 rotor + 1 shaft + 12*2 layers + 12*2layers
     assert len(fig.axes[0].patches) == 57
 
 
-def test_SlotMulti_rotor():
+def test_SlotMulti_rotor(tmp_path):
     """Figure 13: Check that you can plot a LamSlotMulti rotor (two slots kind + notches)"""
     plt.close("all")
     # Lamination main dimensions definition
@@ -323,12 +317,12 @@ def test_SlotMulti_rotor():
     # Plot, check and save
     rotor.plot(is_show_fig=False, is_clean_plot=True, edgecolor="k")
     fig = plt.gcf()
-    fig.savefig(join(save_path, "fig_13_LamSlotMulti_rotor.png"))
-    fig.savefig(join(save_path, "fig_13_LamSlotMulti_rotor.svg"), format="svg")
+    fig.savefig(join(tmp_path, "fig_13_LamSlotMulti_rotor.png"))
+    fig.savefig(join(tmp_path, "fig_13_LamSlotMulti_rotor.svg"), format="svg")
     assert len(fig.axes[0].patches) == 2
 
 
-def test_SlotMulti_stator():
+def test_SlotMulti_stator(tmp_path):
     """Figure 13: Check that you can plot a LamSlotMulti stator (two slots kind + notches)"""
     plt.close("all")
     # Lamination main dimensions definition
@@ -361,12 +355,12 @@ def test_SlotMulti_stator():
     # Plot, check and save
     stator.plot(is_show_fig=False, is_clean_plot=True)
     fig = plt.gcf()
-    fig.savefig(join(save_path, "fig_13_LamSlotMulti_stator.png"))
-    fig.savefig(join(save_path, "fig_13_LamSlotMulti_stator.svg"), format="svg")
+    fig.savefig(join(tmp_path, "fig_13_LamSlotMulti_stator.png"))
+    fig.savefig(join(tmp_path, "fig_13_LamSlotMulti_stator.svg"), format="svg")
     assert len(fig.axes[0].patches) == 2
 
 
-def test_SlotUD():
+def test_SlotUD(tmp_path):
     """Figure 14: User Defined slot "snowflake" """
 
     plt.close("all")
@@ -417,11 +411,11 @@ def test_SlotUD():
     fig = plt.gcf()
     # 2*stator + 2*rotor + 1 shaft + 6 vent + 36*2 layers
     assert len(fig.axes[0].patches) == 83
-    fig.savefig(join(save_path, "fig_14_SlotUD.png"))
-    fig.savefig(join(save_path, "fig_14_SlotUD.svg"), format="svg")
+    fig.savefig(join(tmp_path, "fig_14_SlotUD.png"))
+    fig.savefig(join(tmp_path, "fig_14_SlotUD.svg"), format="svg")
 
 
-def test_WindingUD():
+def test_WindingUD(tmp_path):
     """Figure 16: User-defined Winding
     From pyleecan/tests/plot/lam_wind/test_slot_12_plot.py
     """
@@ -461,13 +455,13 @@ def test_WindingUD():
     # Plot, check and save
     machine.plot(is_show_fig=False)
     fig = plt.gcf()
-    fig.savefig(join(save_path, "fig_16_WindingUD.png"))
-    fig.savefig(join(save_path, "fig_16_WindingUD.svg"), format="svg")
+    fig.savefig(join(tmp_path, "fig_16_WindingUD.png"))
+    fig.savefig(join(tmp_path, "fig_16_WindingUD.svg"), format="svg")
     # 2 frame + 2 stator + 2 rotor + 1 shaft + 6*4 layers + 6 vent + 18*2 layers
     assert len(fig.axes[0].patches) == 73
 
 
-def test_WindingUD_layer():
+def test_WindingUD_layer(tmp_path):
     """Figure 17: User-defined Winding with uneven winding layer"""
     plt.close("all")
     # Rotor definition
@@ -493,19 +487,19 @@ def test_WindingUD_layer():
     rotor.mat_type.mag = MatMagnetics(Wlam=0.5e-3)
 
     # For testing the _set_split_active_surf_dict method
-    rotor.save(join(save_path, "Fig17_rotor_wind_layer.json"))
-    rotor = load(join(save_path, "Fig17_rotor_wind_layer.json"))
+    rotor.save(join(tmp_path, "Fig17_rotor_wind_layer.json"))
+    rotor = load(join(tmp_path, "Fig17_rotor_wind_layer.json"))
 
     # Plot, check and save
     rotor.plot(is_show_fig=False, is_clean_plot=True, edgecolor="k")
     fig = plt.gcf()
-    fig.savefig(join(save_path, "fig_17_WindingUD_layer.png"))
-    fig.savefig(join(save_path, "fig_17_WindingUD_layer.svg"), format="svg")
+    fig.savefig(join(tmp_path, "fig_17_WindingUD_layer.png"))
+    fig.savefig(join(tmp_path, "fig_17_WindingUD_layer.svg"), format="svg")
     # 2 rotor + 6 vent + 6*4 layers
     assert len(fig.axes[0].patches) == 32
 
 
-def test_BoreFlower(is_show_fig=False):
+def test_BoreFlower(tmp_path, is_show_fig=False):
     """Figure 18: LamHole with uneven bore shape
     From pyleecan/tests/plot/lam_hole/test_hole_50_plot.py
     """
@@ -539,20 +533,20 @@ def test_BoreFlower(is_show_fig=False):
 
     # Plot, check and save
     fig, _ = rotor.plot(is_show_fig=is_show_fig)
-    fig.savefig(join(save_path, "fig_18_BoreFlower.png"))
-    fig.savefig(join(save_path, "fig_18_BoreFlower.svg"), format="svg")
+    fig.savefig(join(tmp_path, "fig_18_BoreFlower.png"))
+    fig.savefig(join(tmp_path, "fig_18_BoreFlower.svg"), format="svg")
     # 2 for lam + 3*8 for holes + 16 vents
     assert len(fig.axes[0].patches) == 42
     fig, _ = rotor.plot(is_show_fig=is_show_fig, sym=8)
-    fig.savefig(join(save_path, "fig_18_BoreFlower_sym.png"))
-    fig.savefig(join(save_path, "fig_18_BoreFlower_sym.svg"), format="svg")
+    fig.savefig(join(tmp_path, "fig_18_BoreFlower_sym.png"))
+    fig.savefig(join(tmp_path, "fig_18_BoreFlower_sym.svg"), format="svg")
     # 1 for lam + 3*1 for holes + 3 vents
     assert len(fig.axes[0].patches) == 7
 
 
 @pytest.mark.femm
 @pytest.mark.slow
-def test_ecc_FEMM():
+def test_ecc_FEMM(tmp_path):
     """Figure 19: transfrom_list in FEMM for eccentricities"""
     SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
     simu = Simu1(name="test_ICEM_2020_ecc", machine=SPMSM_015)
@@ -605,22 +599,22 @@ def test_ecc_FEMM():
     # FEMM files (mesh and results) are available in Results folder
     copyfile(
         join(out.path_result, "Femm", "fig_19_Transform_list_model.ans"),
-        join(save_path, "fig_19_Transform_list_model.ans"),
+        join(tmp_path, "fig_19_Transform_list_model.ans"),
     )
     copyfile(
         join(out.path_result, "Femm", "fig_19_Transform_list_model.fem"),
-        join(save_path, "fig_19_Transform_list_model.fem"),
+        join(tmp_path, "fig_19_Transform_list_model.fem"),
     )
     # Plot, check, save
     out.mag.get_meshsolution().plot_mesh(
-        save_path=join(save_path, "fig_19_transform_list.png"), is_show_fig=False
+        save_path=join(tmp_path, "fig_19_transform_list.png"), is_show_fig=False
     )
 
 
 @pytest.mark.skip(reason="6 hours of FEMM simulations")
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_Optimization_problem():
+def test_Optimization_problem(tmp_path):
     """
     Figure19: Machine topology before optimization
     Figure20: Individuals in the fitness space
@@ -721,9 +715,9 @@ def test_Optimization_problem():
     # FIG21 Display default machine
     output.simu.machine.plot(is_show_fig=False)
     fig = plt.gcf()
-    fig.savefig(join(save_path, "fig_21_Machine_topology_before_optimization.png"))
+    fig.savefig(join(tmp_path, "fig_21_Machine_topology_before_optimization.png"))
     fig.savefig(
-        join(save_path, "fig_21_Machine_topology_before_optimization.svg"), format="svg"
+        join(tmp_path, "fig_21_Machine_topology_before_optimization.svg"), format="svg"
     )
     plt.close("all")
     # -------------------- #
@@ -791,15 +785,13 @@ def test_Optimization_problem():
 
     res.plot_generation(x_symbol="Tem_av", y_symbol="Tem_rip_pp")
     fig = plt.gcf()
-    fig.savefig(join(save_path, "fig_20_Individuals_in_fitness_space.png"))
-    fig.savefig(
-        join(save_path, "fig_20_Individuals_in_fitness_space.svg"), format="svg"
-    )
+    fig.savefig(join(tmp_path, "fig_20_Individuals_in_fitness_space.png"))
+    fig.savefig(join(tmp_path, "fig_20_Individuals_in_fitness_space.svg"), format="svg")
 
     res.plot_pareto(x_symbol="Tem_av", y_symbol="Tem_rip_pp")
     fig = plt.gcf()
-    fig.savefig(join(save_path, "Pareto_front_in_fitness_space.png"))
-    fig.savefig(join(save_path, "Pareto_front_in_fitness_space.svg"), format="svg")
+    fig.savefig(join(tmp_path, "Pareto_front_in_fitness_space.png"))
+    fig.savefig(join(tmp_path, "Pareto_front_in_fitness_space.svg"), format="svg")
 
     # Extraction of best topologies for every objective
     pareto_index = (
@@ -838,30 +830,17 @@ def test_Optimization_problem():
     simu1.machine.plot(is_show_fig=False)
     fig = plt.gcf()
     fig.savefig(
-        join(save_path, "fig_21_Topology_to_maximize_average_torque.png"), format="png"
+        join(tmp_path, "fig_21_Topology_to_maximize_average_torque.png"), format="png"
     )
     fig.savefig(
-        join(save_path, "fig_21_Topology_to_maximize_average_torque.svg"), format="svg"
+        join(tmp_path, "fig_21_Topology_to_maximize_average_torque.svg"), format="svg"
     )
 
     simu2.machine.plot(is_show_fig=False)
     fig = plt.gcf()
     fig.savefig(
-        join(save_path, "fig_21_Topology_to_minimize_torque_ripple.png"), format="png"
+        join(tmp_path, "fig_21_Topology_to_minimize_torque_ripple.png"), format="png"
     )
     fig.savefig(
-        join(save_path, "fig_21_Topology_to_minimize_torque_ripple.svg"), format="svg"
+        join(tmp_path, "fig_21_Topology_to_minimize_torque_ripple.svg"), format="svg"
     )
-
-
-if __name__ == "__main__":
-    # test_WindingUD_layer()
-    # test_FEMM_sym()
-    # test_SlotMulti_sym()
-    test_gmsh_mesh_dict()
-    test_MachineUD()
-    test_SlotUD()
-    test_WindingUD()
-    # test_ecc_FEMM()
-    test_WindingUD_layer()
-    print("Done")

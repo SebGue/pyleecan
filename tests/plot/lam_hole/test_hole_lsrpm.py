@@ -10,11 +10,8 @@ from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
-from pyleecan.machine.magnet import Magnet
 from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.hole_m_lsrpm import HoleMLSRPM
-from tests._test_paths import save_plot_path as save_path
-from pyleecan.slot.slot_w_lsrpm import SlotWLSRPM
 
 
 """unittest for Lamination with Hole LSRPM plot"""
@@ -54,26 +51,24 @@ def machine():
     return test_obj
 
 
-def test_Lam_Hole_LSRPM(machine):
+def test_Lam_Hole_LSRPM(machine, tmp_path):
     """Test machine plot hole LSRPM with magnet"""
 
     machine.rotor.plot(is_show_fig=False, machine=machine)
     fig = plt.gcf()
-    fig.savefig(join(save_path, "test_Lam_Hole_sLSRPM_2-Rotor.png"))
+    fig.savefig(join(tmp_path, "test_Lam_Hole_sLSRPM_2-Rotor.png"))
 
     assert len(fig.axes[0].patches) == 26
 
 
-def test_Lam_Hole_LSRPM_no_mag(machine):
+def test_Lam_Hole_LSRPM_no_mag(machine, tmp_path):
     """Test machine plot hole LSRPM without magnet"""
     machine.rotor.hole[0].magnet_0 = None
     machine.rotor.plot(is_show_fig=False, machine=machine)
     fig = plt.gcf()
 
     assert len(fig.axes[0].patches) == 10
-    fig.savefig(
-        join(save_path, "test_Lam_Hole_sLSRPM_3-Rotor hole without " "magnet.png")
-    )
+    fig.savefig(join(tmp_path, "test_Lam_Hole_sLSRPM_3-Rotor hole without magnet.png"))
 
 
 def test_Lam_Hole_LSRPM_mag_mass(machine):

@@ -13,12 +13,11 @@ from pyleecan.output.output import Output
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
-from tests._test_paths import save_load_path, save_plot_path
 
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_meshsolution_plots_SPMSM():
+def test_FEMM_meshsolution_plots_SPMSM(tmp_path):
     """Validation of a polar SIPMSM with surface magnet
     Linear lamination material
 
@@ -75,56 +74,56 @@ def test_FEMM_meshsolution_plots_SPMSM():
     simu_sym.run(output=out)
 
     out.mag.get_meshsolution().plot_mesh(
-        save_path=join(save_plot_path, simu.name + "_mesh.png"), is_show_fig=False
+        save_path=join(tmp_path, simu.name + "_mesh.png"), is_show_fig=False
     )
 
     out.mag.get_meshsolution().get_group("stator core").plot_mesh(
-        save_path=join(save_plot_path, simu.name + "_mesh_stator.png"),
+        save_path=join(tmp_path, simu.name + "_mesh_stator.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().get_group(
         ["stator core", "/", "airgap", "stator winding"]
     ).plot_mesh(
-        save_path=join(save_plot_path, simu.name + "_mesh_stator_interface.png"),
+        save_path=join(tmp_path, simu.name + "_mesh_stator_interface.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().plot_contour(
         label="\\mu",
-        save_path=join(save_plot_path, simu.name + "_mu.png"),
+        save_path=join(tmp_path, simu.name + "_mu.png"),
         is_show_fig=False,
     )
     out.mag.get_meshsolution().plot_contour(
         label="B",
-        save_path=join(save_plot_path, simu.name + "_B.png"),
+        save_path=join(tmp_path, simu.name + "_B.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().get_group("stator core").plot_contour(
         label="H",
-        save_path=join(save_plot_path, simu.name + "_H_stator.png"),
+        save_path=join(tmp_path, simu.name + "_H_stator.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().plot_contour(
         "time[2]",
         label="H",
-        save_path=join(save_plot_path, simu.name + "_H_time2.png"),
+        save_path=join(tmp_path, simu.name + "_H_time2.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().plot_contour(
         "time[3]",
         label="H",
-        save_path=join(save_plot_path, simu.name + "_H_time3.png"),
+        save_path=join(tmp_path, simu.name + "_H_time3.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().plot_contour(
         "freqs[1]",
         label="H",
-        save_path=join(save_plot_path, simu.name + "_H_freqs1.png"),
+        save_path=join(tmp_path, simu.name + "_H_freqs1.png"),
         is_show_fig=False,
     )
 
@@ -133,7 +132,7 @@ def test_FEMM_meshsolution_plots_SPMSM():
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_meshsolution_plots_slotless():
+def test_FEMM_meshsolution_plots_slotless(tmp_path):
     """Validation of extracting FEMM data with MeshSolution.
 
     Electrical machine is an academic slotless machine inspired
@@ -163,66 +162,66 @@ def test_FEMM_meshsolution_plots_slotless():
     out = simu.run()
 
     out.mag.get_meshsolution().plot_mesh(
-        save_path=join(save_plot_path, simu.name + "_mesh_save.png"), is_show_fig=False
+        save_path=join(tmp_path, simu.name + "_mesh_save.png"), is_show_fig=False
     )
 
     out.mag.get_meshsolution().get_group(["stator core", "airgap"]).plot_mesh(
-        save_path=join(save_plot_path, simu.name + "_mesh_stator_airgap_save.png"),
+        save_path=join(tmp_path, simu.name + "_mesh_stator_airgap_save.png"),
         is_show_fig=False,
     )
 
     test_meshsol = out.mag.get_meshsolution().get_group(["stator core", "airgap"])
     test_meshsol.get_group("stator core").plot_mesh(
-        save_path=join(save_plot_path, simu.name + "_mesh_stator_bis_save.png"),
+        save_path=join(tmp_path, simu.name + "_mesh_stator_bis_save.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().get_group(["stator core", "/", "airgap"]).plot_mesh(
-        save_path=join(save_plot_path, simu.name + "_mesh_interface_save.png"),
+        save_path=join(tmp_path, simu.name + "_mesh_interface_save.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().plot_contour(
         label="\\mu",
-        save_path=join(save_plot_path, simu.name + "_mu_save.png"),
+        save_path=join(tmp_path, simu.name + "_mu_save.png"),
         is_show_fig=False,
     )
     out.mag.get_meshsolution().plot_contour(
         label="B",
-        save_path=join(save_plot_path, simu.name + "_B_save.png"),
+        save_path=join(tmp_path, simu.name + "_B_save.png"),
         is_show_fig=False,
     )
     out.mag.get_meshsolution().plot_contour(
         label="H",
-        save_path=join(save_plot_path, simu.name + "_H_save.png"),
+        save_path=join(tmp_path, simu.name + "_H_save.png"),
         is_show_fig=False,
     )
     out.mag.get_meshsolution().get_group("stator core").plot_contour(
         label="H",
-        save_path=join(save_plot_path, simu.name + "_stator_save.png"),
+        save_path=join(tmp_path, simu.name + "_stator_save.png"),
         is_show_fig=False,
     )
 
     test_meshsol.get_group("stator core").plot_contour(
         label="H",
-        save_path=join(save_plot_path, simu.name + "_H_stator_bis_save.png"),
+        save_path=join(tmp_path, simu.name + "_H_stator_bis_save.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().get_group(["stator core", "airgap"]).plot_contour(
         label="\\mu",
-        save_path=join(save_plot_path, simu.name + "_mu_stator_airgap_save.png"),
+        save_path=join(tmp_path, simu.name + "_mu_stator_airgap_save.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().get_group(["rotor core", "rotor magnets"]).plot_contour(
         label="\\mu",
-        save_path=join(save_plot_path, simu.name + "_mu_rotor_save.png"),
+        save_path=join(tmp_path, simu.name + "_mu_rotor_save.png"),
         is_show_fig=False,
     )
 
     # Test save with MeshSolution object in out
-    load_path = join(save_load_path, simu.name + ".json")
+    load_path = join(tmp_path, simu.name + ".json")
 
     out.save(save_path=load_path)
 
@@ -233,25 +232,25 @@ def test_FEMM_meshsolution_plots_slotless():
 
     # [Important] To test that fields are still working after saving and loading
     FEMM.mag.get_meshsolution().plot_mesh(
-        save_path=join(save_plot_path, simu.name + "_mesh_load.png"), is_show_fig=False
+        save_path=join(tmp_path, simu.name + "_mesh_load.png"), is_show_fig=False
     )
 
     FEMM.mag.get_meshsolution().plot_contour(
         label="B",
-        save_path=join(save_plot_path, simu.name + "_B_load.png"),
+        save_path=join(tmp_path, simu.name + "_B_load.png"),
         is_show_fig=False,
     )
 
     FEMM.mag.get_meshsolution().get_group(["rotor core", "rotor magnets"]).plot_contour(
         label="\\mu",
-        save_path=join(save_plot_path, simu.name + "_mu_rotor_load.png"),
+        save_path=join(tmp_path, simu.name + "_mu_rotor_load.png"),
         is_show_fig=False,
     )
 
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_meshsolution_plots_Prius():
+def test_FEMM_meshsolution_plots_Prius(tmp_path):
     """Validation of extracting FEMM data with MeshSolution with Toyota Prius electrical machine."""
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(name="test_meshsolution_plots_Toyota_Prius", machine=Toyota_Prius)
@@ -284,66 +283,66 @@ def test_FEMM_meshsolution_plots_Prius():
     out = simu.run()
 
     out.mag.get_meshsolution().plot_mesh(
-        save_path=join(save_plot_path, simu.name + "_mesh_save.png"), is_show_fig=False
+        save_path=join(tmp_path, simu.name + "_mesh_save.png"), is_show_fig=False
     )
 
     out.mag.get_meshsolution().get_group(["stator core", "airgap"]).plot_mesh(
-        save_path=join(save_plot_path, simu.name + "_mesh_stator_airgap_save.png"),
+        save_path=join(tmp_path, simu.name + "_mesh_stator_airgap_save.png"),
         is_show_fig=False,
     )
 
     test_meshsol = out.mag.get_meshsolution().get_group(["stator core", "airgap"])
     test_meshsol.get_group(["stator core"]).plot_mesh(
-        save_path=join(save_plot_path, simu.name + "_mesh_stator_bis_save.png"),
+        save_path=join(tmp_path, simu.name + "_mesh_stator_bis_save.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().get_group(["stator core", "/", "airgap"]).plot_mesh(
-        save_path=join(save_plot_path, simu.name + "_mesh_interface_save.png"),
+        save_path=join(tmp_path, simu.name + "_mesh_interface_save.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().plot_contour(
         label="\\mu",
-        save_path=join(save_plot_path, simu.name + "_mu_save.png"),
+        save_path=join(tmp_path, simu.name + "_mu_save.png"),
         is_show_fig=False,
     )
     out.mag.get_meshsolution().plot_contour(
         label="B",
-        save_path=join(save_plot_path, simu.name + "_B_save.png"),
+        save_path=join(tmp_path, simu.name + "_B_save.png"),
         is_show_fig=False,
     )
     out.mag.get_meshsolution().plot_contour(
         label="H",
-        save_path=join(save_plot_path, simu.name + "_H_save.png"),
+        save_path=join(tmp_path, simu.name + "_H_save.png"),
         is_show_fig=False,
     )
     out.mag.get_meshsolution().get_group("stator core").plot_contour(
         label="H",
-        save_path=join(save_plot_path, simu.name + "_stator_save.png"),
+        save_path=join(tmp_path, simu.name + "_stator_save.png"),
         is_show_fig=False,
     )
 
     test_meshsol.get_group("stator core").plot_contour(
         label="H",
-        save_path=join(save_plot_path, simu.name + "_H_stator_bis_save.png"),
+        save_path=join(tmp_path, simu.name + "_H_stator_bis_save.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().get_group(["stator core", "airgap"]).plot_contour(
         label="\\mu",
-        save_path=join(save_plot_path, simu.name + "_mu_stator_airgap_save.png"),
+        save_path=join(tmp_path, simu.name + "_mu_stator_airgap_save.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().get_group(["rotor core", "rotor magnets"]).plot_contour(
         label="\\mu",
-        save_path=join(save_plot_path, simu.name + "_mu_rotor_save.png"),
+        save_path=join(tmp_path, simu.name + "_mu_rotor_save.png"),
         is_show_fig=False,
     )
 
     # Test save with MeshSolution object in out
-    load_path = join(save_load_path, simu.name + ".json")
+    load_path = join(tmp_path, simu.name + ".json")
 
     out.save(save_path=load_path)
 
@@ -354,25 +353,23 @@ def test_FEMM_meshsolution_plots_Prius():
 
     # [Important] To test that fields are still working after saving and loading
     FEMM.mag.get_meshsolution().plot_mesh(
-        save_path=join(save_plot_path, simu.name + "_mesh_load.png"), is_show_fig=False
+        save_path=join(tmp_path, simu.name + "_mesh_load.png"), is_show_fig=False
     )
 
     FEMM.mag.get_meshsolution().plot_contour(
         label="B",
-        save_path=join(save_plot_path, simu.name + "_B_load.png"),
+        save_path=join(tmp_path, simu.name + "_B_load.png"),
         is_show_fig=False,
     )
 
     FEMM.mag.get_meshsolution().get_group(["rotor core", "rotor magnets"]).plot_contour(
         label="\\mu",
-        save_path=join(save_plot_path, simu.name + "_mu_rotor_load.png"),
+        save_path=join(tmp_path, simu.name + "_mu_rotor_load.png"),
         is_show_fig=False,
     )
 
 
 # To run it without pytest
-if __name__ == "__main__":
-    out = test_FEMM_meshsolution_plots_SPMSM()
-    # out = test_FEMM_meshsolution_plots_slotless()
-    # out = test_FEMM_meshsolution_plots_Prius()
-    # out = test_FEMM_meshsolution_plots_Prius()
+# out = test_FEMM_meshsolution_plots_slotless()
+# out = test_FEMM_meshsolution_plots_Prius()
+# out = test_FEMM_meshsolution_plots_Prius()

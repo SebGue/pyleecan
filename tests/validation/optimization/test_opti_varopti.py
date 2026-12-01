@@ -2,37 +2,29 @@
 # coding: utf-8
 """
 Test Pyleecan optimization module using Binh and Korn Function
- 
-Binh, T. and U. Korn, "MOBES: A multiobjective evolution strategy for constrained optimization problems. 
-In Proceedings of the third international Conference on Genetic Algorithms (Mendel97), ", Brno, Czech Republic, pp. 176-182, 1997 
+
+Binh, T. and U. Korn, "MOBES: A multiobjective evolution strategy for constrained optimization problems.
+In Proceedings of the third international Conference on Genetic Algorithms (Mendel97), ", Brno, Czech Republic, pp. 176-182, 1997
 """
+
 # Imports
 from os.path import join
 import pytest
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.op_dq import OPdq
-from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
 from pyleecan.optimization.opti_design_var_set import OptiDesignVarSet
 from pyleecan.optimization.opti_objective import OptiObjective
 from pyleecan.optimization.opti_constraint import OptiConstraint
 from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
-from pyleecan.import_data.import_matrix_val import ImportMatrixVal
-from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.var_opti import VarOpti
-from pyleecan.output.output import Output
 
 from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 import matplotlib.pyplot as plt
-import matplotlib.image as img
-import numpy as np
-import random
-from tests._test_paths import save_validation_path as save_path
 from pyleecan.definitions import DATA_DIR
-from tests._test_paths import TEST_DIR
 
 
 def harm1(output):
@@ -44,7 +36,7 @@ def harm1(output):
 
 
 @pytest.mark.femm
-def test_opti_varopti():
+def test_opti_varopti(tmp_path):
     # Import the machine from a script
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     Toyota_Prius.plot()
@@ -176,8 +168,4 @@ def test_opti_varopti():
 
     fig.tight_layout()
 
-    fig.savefig(join(save_path, "test_opti_varopti.png"))
-
-
-if __name__ == "__main__":
-    test_opti_varopti()
+    fig.savefig(join(tmp_path, "test_opti_varopti.png"))

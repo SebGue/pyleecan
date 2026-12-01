@@ -15,7 +15,6 @@ from pyleecan.plot.style import dict_2D
 
 from pyleecan.definitions import DATA_DIR
 
-from tests._test_paths import save_validation_path as save_path
 
 is_show_fig = False
 
@@ -23,7 +22,7 @@ is_show_fig = False
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_FEMM_skew():
+def test_FEMM_skew(tmp_path):
     """Validate skew effect on cogging torque inspired from SPMSM 12s/4p from W. Fei and Z. Q. Zhu,
     'Comparison of Cogging Torque Reduction in Permanent Magnet Brushless Machines by Conventional
     and Herringbone Skewing Techniques,' in IEEE Transactions on Energy Conversion, vol. 28, no. 3,
@@ -85,7 +84,7 @@ def test_FEMM_skew():
 
         # Plot skew pattern result
         out_skew.simu.machine.rotor.skew.plot(
-            save_path=join(save_path, "test_FEMM_skew_pattern_Nstep" + str(Nstep))
+            save_path=join(tmp_path, "test_FEMM_skew_pattern_Nstep" + str(Nstep))
         )
 
         out_skew.mag.Tem_slice.plot_2D_Data(
@@ -95,7 +94,7 @@ def test_FEMM_skew():
             x_max=30,
             **dict_2D,
             save_path=join(
-                save_path, "test_FEMM_skew_Tem_slice_Nstep" + str(Nstep) + ".png"
+                tmp_path, "test_FEMM_skew_Tem_slice_Nstep" + str(Nstep) + ".png"
             ),
             is_show_fig=is_show_fig,
         )
@@ -105,7 +104,7 @@ def test_FEMM_skew():
         data_list=data_list,
         legend_list=legend_list,
         linestyles=linestyles,
-        save_path=join(save_path, "test_FEMM_skew_Tem_compare.png"),
+        save_path=join(tmp_path, "test_FEMM_skew_Tem_compare.png"),
         is_show_fig=is_show_fig,
         x_min=0,
         x_max=30,
@@ -116,5 +115,3 @@ def test_FEMM_skew():
 
 
 # To run it without pytest
-if __name__ == "__main__":
-    out_no_skew = test_FEMM_skew()

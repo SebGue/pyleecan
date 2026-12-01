@@ -5,13 +5,9 @@ import matplotlib.pyplot as plt
 from numpy import pi
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.machine.winding_ud import WindingUD
-from pyleecan.machine.winding import Winding
-from pyleecan.machine.winding_sc import WindingSC
 from pyleecan.slot.slot_w21 import SlotW21
 from pyleecan.slot.slot_w22 import SlotW22
-from tests._test_paths import save_plot_path as save_path
 from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
@@ -22,7 +18,7 @@ from pyleecan.definitions import DATA_DIR
 class Test_Winding_plot(object):
     """unittest for Winding connection matrix plot"""
 
-    def test_type_wind_CW2LT(self):
+    def test_type_wind_CW2LT(self, tmp_path):
         """Test Winding matrix plot for type_winding CW2LT"""
 
         plt.close("all")
@@ -34,23 +30,23 @@ class Test_Winding_plot(object):
 
         test_obj.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_CW2LT_lam.png"))
+        fig.savefig(join(tmp_path, "test_Wind_CW2LT_lam.png"))
 
         test_obj.plot_winding(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_CW2LT_wind.png"))
+        fig.savefig(join(tmp_path, "test_Wind_CW2LT_wind.png"))
 
         test_obj.slot = SlotW22(Zs=12, H0=20e-3, H2=0.2, W0=pi / 12, W2=pi / 8)
         test_obj.winding.init_as_CW2LT(lam=test_obj)
         test_obj.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_CW2LT_lam_ms=0,25.png"))
+        fig.savefig(join(tmp_path, "test_Wind_CW2LT_lam_ms=0,25.png"))
 
         test_obj.winding.p = 4
         test_obj.winding.init_as_CW2LT(lam=test_obj)
         test_obj.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_CW2LT_lam_p=4.png"))
+        fig.savefig(join(tmp_path, "test_Wind_CW2LT_lam_p=4.png"))
 
         test_obj = LamSlotWind(Rint=0.5, Rext=0.9, is_internal=False, is_stator=False)
         test_obj.slot = SlotW22(Zs=6, H0=20e-3, H2=0.2, W0=pi / 10, W2=pi / 6)
@@ -58,7 +54,7 @@ class Test_Winding_plot(object):
         test_obj.winding.init_as_CW2LT(lam=test_obj)
         test_obj.plot_winding(all_slot=True, is_show_fig=False)
 
-    def test_type_wind_CW1L(self):
+    def test_type_wind_CW1L(self, tmp_path):
         """Test Winding matrix plot for type_winding CW1L"""
 
         plt.close("all")
@@ -71,11 +67,11 @@ class Test_Winding_plot(object):
         test_obj.winding.init_as_CW1L(lam=test_obj)
 
         test_obj.plot(
-            is_show_fig=False, save_path=join(save_path, "test_Wind_CW1L_lam.png")
+            is_show_fig=False, save_path=join(tmp_path, "test_Wind_CW1L_lam.png")
         )
 
         test_obj.plot_winding(
-            is_show_fig=False, save_path=join(save_path, "test_Wind_CW1L_wind.png")
+            is_show_fig=False, save_path=join(tmp_path, "test_Wind_CW1L_wind.png")
         )
 
         test_obj.slot.Zs = 20
@@ -83,14 +79,14 @@ class Test_Winding_plot(object):
 
         test_obj.winding.init_as_CW1L(lam=test_obj)
         test_obj.plot(
-            is_show_fig=False, save_path=join(save_path, "test_Wind_CW1L_lam2.png")
+            is_show_fig=False, save_path=join(tmp_path, "test_Wind_CW1L_lam2.png")
         )
 
         test_obj.plot_winding(
-            is_show_fig=False, save_path=join(save_path, "test_Wind_CW1L_wind2.png")
+            is_show_fig=False, save_path=join(tmp_path, "test_Wind_CW1L_wind2.png")
         )
 
-    def test_type_wind_DW2L(self):
+    def test_type_wind_DW2L(self, tmp_path):
         """Test Winding matrix plot for type_winding DW2L"""
 
         plt.close("all")
@@ -104,24 +100,24 @@ class Test_Winding_plot(object):
 
         test_obj.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_DW2L_lam.png"))
+        fig.savefig(join(tmp_path, "test_Wind_DW2L_lam.png"))
 
         test_obj.plot_winding(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_DW2L_wind.png"))
+        fig.savefig(join(tmp_path, "test_Wind_DW2L_wind.png"))
 
         test_obj.slot.Zs = 24
         test_obj.winding = WindingUD(p=1, qs=3, coil_pitch=10)
         test_obj.winding.init_as_DWL(nlay=2, lam=test_obj)
         test_obj.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_DW2L_lam2.png"))
+        fig.savefig(join(tmp_path, "test_Wind_DW2L_lam2.png"))
 
         test_obj.plot_winding(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_DW2L_wind2.png"))
+        fig.savefig(join(tmp_path, "test_Wind_DW2L_wind2.png"))
 
-    def test_type_wind_DW1L(self):
+    def test_type_wind_DW1L(self, tmp_path):
         """Test Winding matrix plot for type_winding DW1L"""
 
         plt.close("all")
@@ -135,24 +131,24 @@ class Test_Winding_plot(object):
 
         test_obj.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_DW1L_lam.png"))
+        fig.savefig(join(tmp_path, "test_Wind_DW1L_lam.png"))
 
         test_obj.plot_winding(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_DW1L_wind.png"))
+        fig.savefig(join(tmp_path, "test_Wind_DW1L_wind.png"))
 
         test_obj.slot.Zs = 36
         test_obj.winding = WindingUD(p=2, qs=3)
         test_obj.winding.init_as_DWL(nlay=1, lam=test_obj)
         test_obj.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_DW1L_lam2.png"))
+        fig.savefig(join(tmp_path, "test_Wind_DW1L_lam2.png"))
 
         test_obj.plot_winding(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_DW1L_wind2.png"))
+        fig.savefig(join(tmp_path, "test_Wind_DW1L_wind2.png"))
 
-    def test_type_wind_CW2LR(self):
+    def test_type_wind_CW2LR(self, tmp_path):
         """Test Winding matrix plot for type_winding CW2LR"""
 
         plt.close("all")
@@ -166,30 +162,30 @@ class Test_Winding_plot(object):
 
         test_obj.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_CW2LR_lam.png"))
+        fig.savefig(join(tmp_path, "test_Wind_CW2LR_lam.png"))
 
         test_obj.plot_winding(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_CW2LR_wind.png"))
+        fig.savefig(join(tmp_path, "test_Wind_CW2LR_wind.png"))
 
         test_obj.slot.Zs = 36
         test_obj.winding.init_as_CW2LR(lam=test_obj)
         test_obj.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_CW2LR_lam2.png"))
+        fig.savefig(join(tmp_path, "test_Wind_CW2LR_lam2.png"))
 
         test_obj.plot_winding(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Wind_CW2LR_wind2.png"))
+        fig.savefig(join(tmp_path, "test_Wind_CW2LR_wind2.png"))
 
-    def test_plot_mmf_unit(self):
+    def test_plot_mmf_unit(self, tmp_path):
         """Test plot unit mmf"""
         Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
         Toyota_Prius.stator.plot_mmf_unit(
-            save_path=join(save_path, "test_unit_mmf.png"), machine=Toyota_Prius
+            save_path=join(tmp_path, "test_unit_mmf.png"), machine=Toyota_Prius
         )
 
-    def test_plot_radial(self):
+    def test_plot_radial(self, tmp_path):
         machine_list = [
             "Toyota_Prius",
             "Toyota_Prius_6phases",
@@ -203,12 +199,12 @@ class Test_Winding_plot(object):
             machine = load(join(DATA_DIR, "machine", machine_name + ".json"))
             machine.stator.plot(
                 is_winding_connection=True,
-                save_path=join(save_path, "test_plot_radial_" + machine_name + ".png"),
+                save_path=join(tmp_path, "test_plot_radial_" + machine_name + ".png"),
                 is_show_fig=False,
                 machine=machine,
             )
 
-    def test_plot_radial_transformation(self):
+    def test_plot_radial_transformation(self, tmp_path):
         machine_list = [
             "Toyota_Prius_6phases",
             "Protean_InWheel",
@@ -224,7 +220,7 @@ class Test_Winding_plot(object):
             machine_reverse_wind.stator.plot(
                 is_winding_connection=True,
                 save_path=join(
-                    save_path, "test_plot_radial_" + machine_reverse_wind.name + ".png"
+                    tmp_path, "test_plot_radial_" + machine_reverse_wind.name + ".png"
                 ),
                 is_show_fig=False,
                 machine=machine_reverse_wind,
@@ -237,7 +233,7 @@ class Test_Winding_plot(object):
             machine_Nslot_shift_wind.stator.plot(
                 is_winding_connection=True,
                 save_path=join(
-                    save_path,
+                    tmp_path,
                     "test_plot_radial_" + machine_Nslot_shift_wind.name + ".png",
                 ),
                 is_show_fig=False,
@@ -251,7 +247,7 @@ class Test_Winding_plot(object):
             machine_is_reverse_layer.stator.plot(
                 is_winding_connection=True,
                 save_path=join(
-                    save_path,
+                    tmp_path,
                     "test_plot_radial_" + machine_is_reverse_layer.name + ".png",
                 ),
                 is_show_fig=False,
@@ -265,7 +261,7 @@ class Test_Winding_plot(object):
             machine_is_change_layer.stator.plot(
                 is_winding_connection=True,
                 save_path=join(
-                    save_path,
+                    tmp_path,
                     "test_plot_radial_" + machine_is_change_layer.name + ".png",
                 ),
                 is_show_fig=False,
@@ -279,7 +275,7 @@ class Test_Winding_plot(object):
             machine_is_permute_B_C.stator.plot(
                 is_winding_connection=True,
                 save_path=join(
-                    save_path,
+                    tmp_path,
                     "test_plot_radial_" + machine_is_permute_B_C.name + ".png",
                 ),
                 is_show_fig=False,
@@ -288,7 +284,7 @@ class Test_Winding_plot(object):
 
             print(machine_name + " done")
 
-    def test_plot_linear(self):
+    def test_plot_linear(self, tmp_path):
         machine_list = [
             "Toyota_Prius",
             "Toyota_Prius_6phases",
@@ -303,7 +299,7 @@ class Test_Winding_plot(object):
             machine.stator.winding.plot_linear(
                 is_max_sym=True,
                 save_path=join(
-                    save_path, "test_plot_linear_" + machine_name + "_max_sym_.png"
+                    tmp_path, "test_plot_linear_" + machine_name + "_max_sym_.png"
                 ),
                 is_show_fig=False,
                 lam=machine.stator,
@@ -311,14 +307,14 @@ class Test_Winding_plot(object):
             )
             machine.stator.winding.plot_linear(
                 is_max_sym=False,
-                save_path=join(save_path, "test_plot_linear_" + machine_name + ".png"),
+                save_path=join(tmp_path, "test_plot_linear_" + machine_name + ".png"),
                 is_show_fig=False,
                 lam=machine.stator,
                 machine=machine,
             )
             print(machine_name + " done")
 
-    def test_plot_linear_transformation(self):
+    def test_plot_linear_transformation(self, tmp_path):
         machine_list = [
             "Toyota_Prius_6phases",
             "Protean_InWheel",
@@ -333,7 +329,7 @@ class Test_Winding_plot(object):
             machine_reverse_wind.stator.winding.plot_linear(
                 is_max_sym=True,
                 save_path=join(
-                    save_path, "test_plot_linear_" + machine_reverse_wind.name + ".png"
+                    tmp_path, "test_plot_linear_" + machine_reverse_wind.name + ".png"
                 ),
                 is_show_fig=False,
                 lam=machine_reverse_wind.stator,
@@ -347,7 +343,7 @@ class Test_Winding_plot(object):
             machine_Nslot_shift_wind.stator.winding.plot_linear(
                 is_max_sym=True,
                 save_path=join(
-                    save_path,
+                    tmp_path,
                     "test_plot_linear_" + machine_Nslot_shift_wind.name + ".png",
                 ),
                 is_show_fig=False,
@@ -362,7 +358,7 @@ class Test_Winding_plot(object):
             machine_is_reverse_layer.stator.winding.plot_linear(
                 is_max_sym=True,
                 save_path=join(
-                    save_path,
+                    tmp_path,
                     "test_plot_linear_" + machine_is_reverse_layer.name + ".png",
                 ),
                 is_show_fig=False,
@@ -377,7 +373,7 @@ class Test_Winding_plot(object):
             machine_is_permute_B_C.stator.winding.plot_linear(
                 is_max_sym=True,
                 save_path=join(
-                    save_path,
+                    tmp_path,
                     "test_plot_linear_" + machine_is_permute_B_C.name + ".png",
                 ),
                 is_show_fig=False,
@@ -386,13 +382,3 @@ class Test_Winding_plot(object):
             )
 
             print(machine_name + " done")
-
-
-if __name__ == "__main__":
-    a = Test_Winding_plot()
-    # a.test_plot_mmf_unit()
-    # a.test_plot_radial()
-    # a.test_plot_radial_transformation()
-    a.test_plot_linear()
-    # a.test_plot_linear_transformation()
-    print("Done")

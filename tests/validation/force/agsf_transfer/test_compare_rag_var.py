@@ -13,14 +13,13 @@ from pyleecan.simulation.input_current import InputCurrent
 from pyleecan._core.io.load import load
 from pyleecan.plot.style import dict_2D
 from pyleecan.definitions import DATA_DIR
-from tests._test_paths import save_validation_path as save_path
 
 
 @pytest.mark.femm
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.skip(reason="Parameter study with FEMM, without any check")
-def test_compare_Rag_variation():
+def test_compare_Rag_variation(tmp_path):
     """Validation of the AGSF transfer algorithm for SIPMSM benchmark machine"""
 
     # Load machine
@@ -99,10 +98,10 @@ def test_compare_Rag_variation():
             data_list=[AGSF_list2[ik]],
             legend_list=["Direct", "Transfer"],
             save_path=join(
-                save_path, "test_Benchmark_AGSF_var_Rag_compare_" + str(k) + ".png"
+                tmp_path, "test_Benchmark_AGSF_var_Rag_compare_" + str(k) + ".png"
             ),
             is_show_fig=False,
-            **dict_2D
+            **dict_2D,
         )
 
         out_list[ik].force.AGSF.plot_2D_Data(
@@ -113,17 +112,17 @@ def test_compare_Rag_variation():
             data_list=[AGSF_list2[ik]],
             legend_list=["Direct", "Transfer"],
             save_path=join(
-                save_path, "test_Benchmark_AGSF_var_Rag_compare_fft_" + str(k) + ".png"
+                tmp_path, "test_Benchmark_AGSF_var_Rag_compare_fft_" + str(k) + ".png"
             ),
             is_show_fig=False,
-            **dict_2D
+            **dict_2D,
         )
 
 
 @pytest.mark.femm
 @pytest.mark.slow
 @pytest.mark.very_slow
-def test_compare_Rag_variation_Nmax_sensitivity():
+def test_compare_Rag_variation_Nmax_sensitivity(tmp_path):
     """Validation of the AGSF transfer algorithm for SPMSM benchmark machine: sensitivity to the maximum considered wavenumbers"""
 
     # Load machine
@@ -193,16 +192,8 @@ def test_compare_Rag_variation_Nmax_sensitivity():
         data_list=AGSF_list,
         legend_list=legend_list,
         save_path=join(
-            save_path, "test_compare_Rag_variation_Nmax_sensitivity_" + str(k) + ".png"
+            tmp_path, "test_compare_Rag_variation_Nmax_sensitivity_" + str(k) + ".png"
         ),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
-
-
-if __name__ == "__main__":
-    # test_AC_IPMSM_AGSF_transfer_compare_Rag_variation()
-
-    # test_compare_Rag_variation()
-
-    test_compare_Rag_variation_Nmax_sensitivity()

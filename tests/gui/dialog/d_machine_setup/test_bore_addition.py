@@ -14,10 +14,13 @@ from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load_matlib, load
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore import DBore
-from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole import PBoreSinePole
-from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower import PBoreFlower
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_sine_pole.p_bore_sine_pole import (
+    PBoreSinePole,
+)
+from pyleecan.gui.dialog.d_machine_setup.d_bore.p_bore_flower.p_bore_flower import (
+    PBoreFlower,
+)
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
-from tests._test_paths import save_gui_path as save_path
 
 matlib_path = join(DATA_DIR, "material")
 machine_name = "Toyota_Prius"
@@ -257,13 +260,3 @@ class TestBoreAddition(object):
         # Remove the bore shape
         self.widget.w_step.g_bore.setChecked(False)
         assert self.widget.w_step.obj.bore is None
-
-
-if __name__ == "__main__":
-    a = TestBoreAddition()
-    a.setup_class()
-    a.setup_method()
-    # a.test_boreflower_addition()
-    a.test_boresin_addition()
-    a.teardown_class()
-    print("Done")

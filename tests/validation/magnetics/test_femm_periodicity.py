@@ -3,8 +3,6 @@ from os.path import join, isdir
 from multiprocessing import cpu_count
 
 import pytest
-from tests._test_paths import save_validation_path as save_path
-import matplotlib.pyplot as plt
 from numpy import exp, sqrt, pi, max as np_max, ones
 from numpy.testing import assert_array_almost_equal
 
@@ -34,7 +32,7 @@ from pyleecan.definitions import DATA_DIR
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_FEMM_periodicity_time_no_periodicity_a():
+def test_FEMM_periodicity_time_no_periodicity_a(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
     SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
@@ -85,9 +83,9 @@ def test_FEMM_periodicity_time_no_periodicity_a():
         "angle[0]{°}",
         data_list=[out2.mag.B],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_B_time.png"),
+        save_path=join(tmp_path, simu.name + "_B_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.B.plot_2D_Data(
@@ -95,9 +93,9 @@ def test_FEMM_periodicity_time_no_periodicity_a():
         "time[1]",
         data_list=[out2.mag.B],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_B_space.png"),
+        save_path=join(tmp_path, simu.name + "_B_space.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.force.AGSF.plot_2D_Data(
@@ -105,9 +103,9 @@ def test_FEMM_periodicity_time_no_periodicity_a():
         "time[0]",
         data_list=[out2.force.AGSF],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_P_space_fft.png"),
+        save_path=join(tmp_path, simu.name + "_P_space_fft.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.force.AGSF.plot_2D_Data(
@@ -115,18 +113,18 @@ def test_FEMM_periodicity_time_no_periodicity_a():
         "angle[0]",
         data_list=[out2.force.AGSF],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_P_fft2.png"),
+        save_path=join(tmp_path, simu.name + "_P_fft2.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.Tem.plot_2D_Data(
         "time",
         data_list=[out2.mag.Tem],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_Tem_time.png"),
+        save_path=join(tmp_path, simu.name + "_Tem_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.Phi_wind_stator.plot_2D_Data(
@@ -134,9 +132,9 @@ def test_FEMM_periodicity_time_no_periodicity_a():
         "phase[]",
         data_list=[out2.mag.Phi_wind_stator],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_Phi_wind_stator_time.png"),
+        save_path=join(tmp_path, simu.name + "_Phi_wind_stator_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     Bflux = out.mag.B
@@ -174,7 +172,7 @@ def test_FEMM_periodicity_time_no_periodicity_a():
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_periodicity_time():
+def test_FEMM_periodicity_time(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
     SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
@@ -225,9 +223,9 @@ def test_FEMM_periodicity_time():
         "angle[0]{°}",
         data_list=[out2.mag.B],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_B_time.png"),
+        save_path=join(tmp_path, simu.name + "_B_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.B.plot_2D_Data(
@@ -235,9 +233,9 @@ def test_FEMM_periodicity_time():
         "time[1]",
         data_list=[out2.mag.B],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_B_space.png"),
+        save_path=join(tmp_path, simu.name + "_B_space.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.force.AGSF.plot_2D_Data(
@@ -245,9 +243,9 @@ def test_FEMM_periodicity_time():
         "time[0]",
         data_list=[out2.force.AGSF],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_P_space_fft.png"),
+        save_path=join(tmp_path, simu.name + "_P_space_fft.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.force.AGSF.plot_2D_Data(
@@ -255,9 +253,9 @@ def test_FEMM_periodicity_time():
         "angle[0]",
         data_list=[out2.force.AGSF],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_P_freqs.png"),
+        save_path=join(tmp_path, simu.name + "_P_freqs.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.force.AGSF.plot_2D_Data(
@@ -265,9 +263,9 @@ def test_FEMM_periodicity_time():
         "angle[0]",
         data_list=[out2.force.AGSF],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_P_time.png"),
+        save_path=join(tmp_path, simu.name + "_P_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.force.AGSF.plot_2D_Data(
@@ -275,18 +273,18 @@ def test_FEMM_periodicity_time():
         "time[0]",
         data_list=[out2.force.AGSF],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_P_angle.png"),
+        save_path=join(tmp_path, simu.name + "_P_angle.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.Tem.plot_2D_Data(
         "time",
         data_list=[out2.mag.Tem],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_Tem_time.png"),
+        save_path=join(tmp_path, simu.name + "_Tem_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.Phi_wind_stator.plot_2D_Data(
@@ -294,9 +292,9 @@ def test_FEMM_periodicity_time():
         "phase[]",
         data_list=[out2.mag.Phi_wind_stator],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_Phi_wind_stator_time.png"),
+        save_path=join(tmp_path, simu.name + "_Phi_wind_stator_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     # Compare both simu with B
@@ -334,7 +332,7 @@ def test_FEMM_periodicity_time():
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_FEMM_periodicity_angle():
+def test_FEMM_periodicity_angle(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
     SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
@@ -383,8 +381,8 @@ def test_FEMM_periodicity_angle():
     # SPMSM_015.rotor.notch.append(NotchEvenDist(alpha=0, notch_shape=NYR))
 
     # fig, ax = SPMSM_015.plot(sym=3, is_clean_plot=True)
-    # fig.savefig(join(save_path, "SPMSM_015_2.png"))
-    # fig.savefig(join(save_path, "SPMSM_015_2.svg"), format="svg")
+    # fig.savefig(join(tmp_path, "SPMSM_015_2.png"))
+    # fig.savefig(join(tmp_path, "SPMSM_015_2.svg"), format="svg")
     # plt.show()
 
     assert SPMSM_015.comp_periodicity_spatial() == (9, False)
@@ -438,9 +436,9 @@ def test_FEMM_periodicity_angle():
         "angle[0]{°}",
         data_list=[out2.mag.B],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_B_time.png"),
+        save_path=join(tmp_path, simu.name + "_B_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.B.plot_2D_Data(
@@ -448,9 +446,9 @@ def test_FEMM_periodicity_angle():
         "time[1]",
         data_list=[out2.mag.B],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_B_space.png"),
+        save_path=join(tmp_path, simu.name + "_B_space.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.force.AGSF.plot_2D_Data(
@@ -458,9 +456,9 @@ def test_FEMM_periodicity_angle():
         "time[0]",
         data_list=[out2.force.AGSF],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_P_space_fft.png"),
+        save_path=join(tmp_path, simu.name + "_P_space_fft.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.force.AGSF.plot_2D_Data(
@@ -468,18 +466,18 @@ def test_FEMM_periodicity_angle():
         "angle[0]",
         data_list=[out2.force.AGSF],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_P_fft2.png"),
+        save_path=join(tmp_path, simu.name + "_P_fft2.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.Tem.plot_2D_Data(
         "time",
         data_list=[out2.mag.Tem],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_Tem_time.png"),
+        save_path=join(tmp_path, simu.name + "_Tem_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.Phi_wind_stator.plot_2D_Data(
@@ -487,9 +485,9 @@ def test_FEMM_periodicity_angle():
         "phase[]",
         data_list=[out2.mag.Phi_wind_stator],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_Phi_wind_stator_time.png"),
+        save_path=join(tmp_path, simu.name + "_Phi_wind_stator_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     # Compare both simu
@@ -509,9 +507,9 @@ def test_FEMM_periodicity_angle():
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_Bore_sym():
+def test_Bore_sym(tmp_path):
     """Check that angular periodicity can be applied on Bore shape"""
-    res_path = join(save_path, "test_Bore_sym")
+    res_path = join(tmp_path, "test_Bore_sym")
     if not isdir(res_path):
         makedirs(res_path)
     TP = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
@@ -537,11 +535,11 @@ def test_Bore_sym():
     # Use connect method for merge
     TP.stator.bore = BoreUD(line_list=line_list, sym=8, type_merge_slot=0)
     # fig, ax = TP.stator.plot(is_clean_plot=True, is_show_fig=False)
-    # fig.savefig(join(save_path, "Hexa_Bore.png"))
-    # fig.savefig(join(save_path, "Hexa_Bore.svg"), format="svg")
+    # fig.savefig(join(tmp_path, "Hexa_Bore.png"))
+    # fig.savefig(join(tmp_path, "Hexa_Bore.svg"), format="svg")
     # fig, ax = TP.stator.plot(sym=8, is_clean_plot=True, is_show_fig=False)
-    # fig.savefig(join(save_path, "Hexa_Bore_sym.png"))
-    # fig.savefig(join(save_path, "Hexa_Bore_sym.svg"), format="svg")
+    # fig.savefig(join(tmp_path, "Hexa_Bore_sym.png"))
+    # fig.savefig(join(tmp_path, "Hexa_Bore_sym.svg"), format="svg")
     # Add Notch to merge with the Bore shape (middle of pole)
     Zr = TP.rotor.hole[0].Zh
     W0 = TP.stator.slot.W0
@@ -558,27 +556,27 @@ def test_Bore_sym():
         is_show_fig=False,
         save_path=join(res_path, "1_notch_sym.png"),
     )
-    # fig.savefig(join(save_path, "1_notch_sym.png"))
-    # fig.savefig(join(save_path, "1_notch_sym.svg"), format="svg")
+    # fig.savefig(join(tmp_path, "1_notch_sym.png"))
+    # fig.savefig(join(tmp_path, "1_notch_sym.svg"), format="svg")
     fig, ax = TP.plot(is_show_fig=False, is_clean_plot=True)
-    # fig.savefig(join(save_path, "1_notch_full.png"))
-    # fig.savefig(join(save_path, "1_notch_full.svg"), format="svg")
+    # fig.savefig(join(tmp_path, "1_notch_full.png"))
+    # fig.savefig(join(tmp_path, "1_notch_full.svg"), format="svg")
     assert TP.comp_periodicity_spatial() == (4, True)
 
     # Add notch on sym line
     TP2 = TP.model_copy(deep=True)
     TP2.rotor.notch.append(NotchEvenDist(alpha=0, notch_shape=NR))
     fig, ax = TP2.plot(sym=8, is_show_fig=False, is_clean_plot=True)
-    # fig.savefig(join(save_path, "2_notch_sym.png"))
-    # fig.savefig(join(save_path, "2_notch_sym.svg"), format="svg")
+    # fig.savefig(join(tmp_path, "2_notch_sym.png"))
+    # fig.savefig(join(tmp_path, "2_notch_sym.svg"), format="svg")
     fig, ax = TP2.plot(is_show_fig=False, is_clean_plot=True)
-    # fig.savefig(join(save_path, "2_notch_full.png"))
-    # fig.savefig(join(save_path, "2_notch_full.svg"), format="svg")
+    # fig.savefig(join(tmp_path, "2_notch_full.png"))
+    # fig.savefig(join(tmp_path, "2_notch_full.svg"), format="svg")
     fig, ax = TP2.rotor.plot(
         sym=4, is_show_fig=False, is_clean_plot=True, edgecolor="k", machine=TP2
     )
-    # fig.savefig(join(save_path, "2_notch_full_rotor.png"))
-    # fig.savefig(join(save_path, "2_notch_full_rotor.svg"), format="svg")
+    # fig.savefig(join(tmp_path, "2_notch_full_rotor.png"))
+    # fig.savefig(join(tmp_path, "2_notch_full_rotor.svg"), format="svg")
     assert TP2.comp_periodicity_spatial() == (4, True)
 
     # Create all simulations
@@ -631,7 +629,7 @@ def test_Bore_sym():
         legend_list=["Periodic", "Full"],
         save_path=join(res_path, simu.name + "_B_space.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
     out3.mag.B.plot_2D_Data(
         "angle{°}",
@@ -640,7 +638,7 @@ def test_Bore_sym():
         legend_list=["Periodic", "Full"],
         save_path=join(res_path, simu3.name + "_B_space.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     # Compare simu
@@ -672,7 +670,7 @@ def test_Bore_sym():
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_Ring_Magnet():
+def test_Ring_Magnet(tmp_path):
     """Check that a machine with Ring magnet can be simulated with sym"""
     machine = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
     machine.rotor.slot = SlotM18.from_object(machine.rotor.slot)
@@ -719,9 +717,9 @@ def test_Ring_Magnet():
         "angle[0]{°}",
         data_list=[out2.mag.B],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_B_time.png"),
+        save_path=join(tmp_path, simu.name + "_B_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.B.plot_2D_Data(
@@ -729,18 +727,18 @@ def test_Ring_Magnet():
         "time[1]",
         data_list=[out2.mag.B],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_B_space.png"),
+        save_path=join(tmp_path, simu.name + "_B_space.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.Tem.plot_2D_Data(
         "time",
         data_list=[out2.mag.Tem],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_Tem_time.png"),
+        save_path=join(tmp_path, simu.name + "_Tem_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     Bflux = out.mag.B
@@ -762,7 +760,7 @@ def test_Ring_Magnet():
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_Ring_Magnet_2():
+def test_Ring_Magnet_2(tmp_path):
     """Check that a machine with 2 Ring magnet can be simulated with sym"""
     machine = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
     H0 = machine.rotor.slot.H0
@@ -844,9 +842,9 @@ def test_Ring_Magnet_2():
         "angle[0]{°}",
         data_list=[out2.mag.B],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_B_time.png"),
+        save_path=join(tmp_path, simu.name + "_B_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.B.plot_2D_Data(
@@ -854,18 +852,18 @@ def test_Ring_Magnet_2():
         "time[1]",
         data_list=[out2.mag.B],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_B_space.png"),
+        save_path=join(tmp_path, simu.name + "_B_space.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.Tem.plot_2D_Data(
         "time",
         data_list=[out2.mag.Tem],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_Tem_time.png"),
+        save_path=join(tmp_path, simu.name + "_Tem_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     Bflux = out.mag.B
@@ -886,11 +884,3 @@ def test_Ring_Magnet_2():
 
 
 # To run it without pytest
-if __name__ == "__main__":
-    # test_Bore_sym()
-    # out, out2 = test_FEMM_periodicity_angle()
-    # out3, out4 = test_FEMM_periodicity_time()
-    # out5, out6 = test_FEMM_periodicity_time_no_periodicity_a()
-    test_Ring_Magnet()
-    test_Ring_Magnet_2()
-    print("Done")

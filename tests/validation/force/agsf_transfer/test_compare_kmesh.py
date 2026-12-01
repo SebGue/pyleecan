@@ -12,13 +12,12 @@ from pyleecan.simulation.input_current import InputCurrent
 from pyleecan._core.io.load import load
 from pyleecan.plot.style import dict_2D
 from pyleecan.definitions import DATA_DIR
-from tests._test_paths import save_validation_path as save_path
 
 
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_compare_Kmesh():
+def test_compare_Kmesh(tmp_path):
     """Validation of the AGSF transfer algorithm for SPMSM benchmark machine: sensitivity to the maximum considered wavenumbers"""
 
     # Load machine
@@ -77,7 +76,7 @@ def test_compare_Kmesh():
     #     "time=0",
     #     data_list=AGSF_list,
     #     legend_list=legend_list,
-    #     save_path=join(save_path, "test_compare_Kmesh.png"),
+    #     save_path=join(tmp_path, "test_compare_Kmesh.png"),
     #     is_show_fig=False,
     #     **dict_2D
     # )
@@ -89,14 +88,10 @@ def test_compare_Kmesh():
         x_max=37,
         data_list=AGSF_list,
         legend_list=legend_list,
-        save_path=join(save_path, "test_compare_Kmesh_fft.png"),
+        save_path=join(tmp_path, "test_compare_Kmesh_fft.png"),
         is_show_fig=False,
         barwidth=800,
-        **dict_2D
+        **dict_2D,
     )
 
     return out, out2, out3
-
-
-if __name__ == "__main__":
-    out, out2, out3 = test_compare_Kmesh()

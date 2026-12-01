@@ -7,7 +7,6 @@ from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.norm_affine import NormAffine as Norm_affine
-from tests._test_paths import save_validation_path
 
 
 @pytest.mark.parametrize(
@@ -19,7 +18,7 @@ from tests._test_paths import save_validation_path
         ("wavenumber", r"freqs=1{Hz}", "plot_2D_wavenumber_freq"),
     ],
 )
-def test_plot_2D(axis1, axis2, plot_name):
+def test_plot_2D(axis1, axis2, plot_name, tmp_path):
     """Test plot"""
     Time = DataLinspace(name="time", unit="s", initial=0, final=10, number=1001)
     Angle = DataLinspace(name="angle", unit="rad", initial=0, final=2 * pi, number=2001)
@@ -31,7 +30,7 @@ def test_plot_2D(axis1, axis2, plot_name):
         axis1,
         axis2,
         is_show_fig=False,
-        save_path=join(save_validation_path, f"{plot_name}.png"),
+        save_path=join(tmp_path, f"{plot_name}.png"),
     )
 
 
@@ -53,7 +52,7 @@ def test_plot_2D(axis1, axis2, plot_name):
         ),
     ],
 )
-def test_plot_3D(axis1, axis2, view_2D, plot_name):
+def test_plot_3D(axis1, axis2, view_2D, plot_name, tmp_path):
     """Test plot"""
     Time = DataLinspace(name="time", unit="s", initial=0, final=2, number=1001)
     Angle = DataLinspace(name="angle", unit="rad", initial=0, final=2 * pi, number=2001)
@@ -73,11 +72,11 @@ def test_plot_3D(axis1, axis2, view_2D, plot_name):
         axis2,
         is_2D_view=view_2D,
         is_show_fig=False,
-        save_path=join(save_validation_path, f"{plot_name}.png"),
+        save_path=join(tmp_path, f"{plot_name}.png"),
     )
 
 
-def test_normalization():
+def test_normalization(tmp_path):
     Time = DataLinspace(name="time", unit="s", initial=0, final=10, number=1001)
     time = Time.get_values()
     Time.normalizations = {"rpm": Norm_affine(slope=5, offset=2)}
@@ -89,18 +88,18 @@ def test_normalization():
     Field.plot_2D_Data(
         "time->rpm",
         is_show_fig=False,
-        save_path=join(save_validation_path, "plot_norm.png"),
+        save_path=join(tmp_path, "plot_norm.png"),
     )
     Field.plot_3D_Data(
         "time->rpm",
         "angle{°}",
         is_2D_view=True,
         is_show_fig=False,
-        save_path=join(save_validation_path, "plot_norm_3D.png"),
+        save_path=join(tmp_path, "plot_norm_3D.png"),
     )
 
 
-def test_strings():
+def test_strings(tmp_path):
     Modes = Data1D(
         name="modes",
         unit="",
@@ -115,7 +114,7 @@ def test_strings():
         "modes",
         type_plot="bargraph",
         is_show_fig=False,
-        save_path=join(save_validation_path, "plot_str.png"),
+        save_path=join(tmp_path, "plot_str.png"),
     )
 
     Freqs = DataLinspace(
@@ -137,19 +136,12 @@ def test_strings():
         "freqs",
         "modes",
         is_show_fig=False,
-        save_path=join(save_validation_path, "plot_str_2d.png"),
+        save_path=join(tmp_path, "plot_str_2d.png"),
     )
 
     Field_2d.plot_3D_Data(
         "freqs",
         "modes",
         is_show_fig=False,
-        save_path=join(save_validation_path, "plot_str_3d.png"),
+        save_path=join(tmp_path, "plot_str_3d.png"),
     )
-
-
-if __name__ == "__main__":
-    test_plot_2D("time", "angle=[0,pi/4,pi/2]", "plot_2D")
-    test_plot_3D("time", r"angle{°}", True, "plot_3D_flat")
-    test_normalization()
-    test_strings()

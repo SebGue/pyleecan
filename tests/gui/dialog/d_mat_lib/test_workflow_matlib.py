@@ -7,16 +7,16 @@ from PySide6 import QtWidgets
 from pyleecan._core.io.load import LIB_KEY, MACH_KEY, load, load_matlib
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
-from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import SMachineDimension
+from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import (
+    SMachineDimension,
+)
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
 from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib
 
 from tests._test_paths import TEST_DATA_DIR
-from tests._test_paths import save_gui_path as save_path
 
-WS_path = join(save_path, "DMatlib_Workspace_test")
 Ref_path = join(TEST_DATA_DIR, "material", "workflow")
 
 
@@ -30,12 +30,12 @@ class TestDMatlibWF(object):
     - rotor.hole[0].magnet_1.mat_type matches MagnetPrius from Library
     """
 
-    def setup_method(self):
+    @pytest.fixture(autouse=True)
+    def setup(self, tmp_path):
         """Setup the workspace and the GUI"""
 
         # Setup workspace with machine and material copy
-        if isdir(WS_path):
-            rmtree(WS_path)
+        self.WS_path = WS_path = join(tmp_path, "workspace")
         copytree(Ref_path, WS_path)
 
         # Load Machine
@@ -59,8 +59,6 @@ class TestDMatlibWF(object):
     @classmethod
     def teardown_class(cls):
         """Exit the app after all the test"""
-        if isdir(WS_path):
-            rmtree(WS_path)
         cls.app.quit()
 
     def test_init(self):
@@ -140,7 +138,7 @@ class TestDMatlibWF(object):
         assert self.widget.machine.stator.mat_type.elec.rho == 1
         assert self.widget.machine.rotor.mat_type.elec.rho == 1
         assert self.widget.machine.shaft.mat_type.elec.rho == 1
-        M400 = load(join(WS_path, "M400-50A.json"))
+        M400 = load(join(self.WS_path, "M400-50A.json"))
         assert M400.elec.rho == 1
         # Open DMatlib
         self.widget.nav_step.setCurrentRow(3)  # LamParam Stator
@@ -163,7 +161,7 @@ class TestDMatlibWF(object):
         assert self.widget.machine.stator.mat_type.elec.rho == 2
         assert self.widget.machine.rotor.mat_type.elec.rho == 2
         assert self.widget.machine.shaft.mat_type.elec.rho == 2
-        M400 = load(join(WS_path, "M400-50A.json"))
+        M400 = load(join(self.WS_path, "M400-50A.json"))
         assert M400.elec.rho == 2
         # Close the dialog
         dialog.close()
@@ -202,7 +200,7 @@ class TestDMatlibWF(object):
         machine.stator.mat_type.elec.rho = 12
         machine.rotor.mat_type.elec.rho = 12
         machine.shaft.mat_type.elec.rho = 12
-        material_dict = load_matlib(machine=machine, matlib_path=WS_path)
+        material_dict = load_matlib(machine=machine, matlib_path=self.WS_path)
         self.widget = DMachineSetup(material_dict=material_dict, machine=machine)
         # Check initial state
         assert self.widget.machine.stator.mat_type.name == "M400-50A_old"
@@ -243,9 +241,9 @@ class TestDMatlibWF(object):
         assert self.widget.machine.stator.mat_type.elec.rho == 1
         assert self.widget.machine.rotor.mat_type.elec.rho == 1
         assert self.widget.machine.shaft.mat_type.elec.rho == 1
-        M400 = load(join(WS_path, "M400-50A.json"))
+        M400 = load(join(self.WS_path, "M400-50A.json"))
         assert M400.elec.rho == 1
-        assert not isfile(join(WS_path, "M400-50A_copy.json"))
+        assert not isfile(join(self.WS_path, "M400-50A_copy.json"))
         # Open DMatlib
         self.widget.nav_step.setCurrentRow(3)  # LamParam Stator
         assert isinstance(self.widget.w_step, SLamShape)
@@ -268,7 +266,7 @@ class TestDMatlibWF(object):
         assert dialog.nav_mat.count() == 5
         assert dialog.nav_mat_mach.count() == 2
         assert dialog.nav_mat.currentRow() == 4
-        assert isfile(join(WS_path, "M400-50A_copy.json"))
+        assert isfile(join(self.WS_path, "M400-50A_copy.json"))
 
         combo = self.widget.w_step.w_mat.c_mat_type
         assert combo.currentText() == "M400-50A"
@@ -285,9 +283,9 @@ class TestDMatlibWF(object):
         assert self.widget.machine.stator.mat_type.elec.rho == 1
         assert self.widget.machine.rotor.mat_type.elec.rho == 1
         assert self.widget.machine.shaft.mat_type.elec.rho == 1
-        M400 = load(join(WS_path, "M400-50A.json"))
+        M400 = load(join(self.WS_path, "M400-50A.json"))
         assert M400.elec.rho == 1
-        M400_copy = load(join(WS_path, "M400-50A_copy.json"))
+        M400_copy = load(join(self.WS_path, "M400-50A_copy.json"))
         assert M400_copy.elec.rho == 2
         # Close the dialog
         dialog.close()
@@ -296,7 +294,7 @@ class TestDMatlibWF(object):
         """Create a new material for the machine and check changes in the GUI"""
         # Check initial state
         assert self.widget.machine.rotor.hole[0].magnet_0.mat_type.struct.rho == 7500
-        assert not isfile(join(WS_path, "MagnetPrius_old.json"))
+        assert not isfile(join(self.WS_path, "MagnetPrius_old.json"))
         # Open DMatlib
         self.widget.nav_step.setCurrentRow(6)  # Hole material
         assert isinstance(self.widget.w_step, SMHoleMag)
@@ -320,7 +318,7 @@ class TestDMatlibWF(object):
         assert dialog.nav_mat.count() == 4
         assert dialog.nav_mat_mach.count() == 3
         assert dialog.nav_mat_mach.currentRow() == 2
-        assert not isfile(join(WS_path, "MagnetPrius_old_copy.json"))
+        assert not isfile(join(self.WS_path, "MagnetPrius_old_copy.json"))
         combo = self.widget.w_step.tab_hole.widget(0).w_hole.w_mat_1.c_mat_type
         assert combo.currentText() == "MagnetPrius_old"
         exp_items = [
@@ -343,7 +341,7 @@ class TestDMatlibWF(object):
         """Copy a material for the machine and check changes in the GUI"""
         # Check initial state
         assert self.widget.machine.rotor.hole[0].magnet_0.mat_type.struct.rho == 7500
-        assert not isfile(join(WS_path, "MagnetPrius_old.json"))
+        assert not isfile(join(self.WS_path, "MagnetPrius_old.json"))
         # Open DMatlib
         self.widget.nav_step.setCurrentRow(6)  # Hole material
         assert isinstance(self.widget.w_step, SMHoleMag)
@@ -377,7 +375,7 @@ class TestDMatlibWF(object):
         assert self.widget.machine.stator.mat_type.elec.rho == 1
         assert self.widget.machine.rotor.mat_type.elec.rho == 1
         assert self.widget.machine.shaft.mat_type.elec.rho == 1
-        M400 = load(join(WS_path, "M400-50A.json"))
+        M400 = load(join(self.WS_path, "M400-50A.json"))
         assert M400.elec.rho == 1
         # Open DMatlib
         self.widget.nav_step.setCurrentRow(3)  # LamParam Stator
@@ -411,8 +409,8 @@ class TestDMatlibWF(object):
         assert self.widget.machine.stator.mat_type.elec.rho == 2
         assert self.widget.machine.rotor.mat_type.elec.rho == 2
         assert self.widget.machine.shaft.mat_type.elec.rho == 2
-        assert not isfile(join(WS_path, "M400-50A.json"))
-        M4002 = load(join(WS_path, "M400-50A_V2.json"))
+        assert not isfile(join(self.WS_path, "M400-50A.json"))
+        M4002 = load(join(self.WS_path, "M400-50A_V2.json"))
         assert M4002.elec.rho == 2
         combo = self.widget.w_step.w_mat.c_mat_type
         assert combo.currentText() == "M400-50A_V2"
@@ -433,7 +431,7 @@ class TestDMatlibWF(object):
         # Check initial state
         assert self.widget.machine.rotor.hole[0].mat_void.struct.rho == 1.2044
         assert self.widget.machine.rotor.hole[0].mat_void.name == "Air"
-        assert not isfile(join(WS_path, "Air.json"))
+        assert not isfile(join(self.WS_path, "Air.json"))
         # Open DMatlib
         self.widget.nav_step.setCurrentRow(6)  # Hole material
         assert isinstance(self.widget.w_step, SMHoleMag)
@@ -463,8 +461,8 @@ class TestDMatlibWF(object):
         assert dialog.nav_mat_mach.item(0).text() == "005 - Air-V2"
         assert self.widget.machine.rotor.hole[0].mat_void.struct.rho == 2.468
         assert self.widget.machine.rotor.hole[0].mat_void.name == "Air-V2"
-        assert not isfile(join(WS_path, "Air.json"))
-        assert not isfile(join(WS_path, "Air-V2.json"))
+        assert not isfile(join(self.WS_path, "Air.json"))
+        assert not isfile(join(self.WS_path, "Air-V2.json"))
         combo = self.widget.w_step.tab_hole.widget(0).w_hole.w_mat_0.c_mat_type
         assert combo.currentText() == "Air-V2"
         exp_items = [
@@ -482,7 +480,7 @@ class TestDMatlibWF(object):
     def test_delete_matlib(self):
         """Check that you can delete a material from the material library"""
         # Check initial state
-        assert isfile(join(WS_path, "M400-50A.json"))
+        assert isfile(join(self.WS_path, "M400-50A.json"))
         # Open DMatlib
         self.widget.nav_step.setCurrentRow(3)  # LamParam Stator
         assert isinstance(self.widget.w_step, SLamShape)
@@ -506,7 +504,7 @@ class TestDMatlibWF(object):
         assert dialog.nav_mat_mach.count() == 3  # M400-50A is now a machine mat
         assert dialog.nav_mat.currentRow() == 0
         assert dialog.w_setup.le_name.text() == "Copper1"
-        assert not isfile(join(WS_path, "M400-50A.json"))
+        assert not isfile(join(self.WS_path, "M400-50A.json"))
         combo = self.widget.w_step.w_mat.c_mat_type
         assert combo.currentText() == "M400-50A"
         exp_items = [
@@ -527,7 +525,7 @@ class TestDMatlibWF(object):
         assert self.widget.machine.stator.mat_type.elec.rho == 1
         assert self.widget.machine.rotor.mat_type.elec.rho == 1
         assert self.widget.machine.shaft.mat_type.elec.rho == 1
-        M400 = load(join(WS_path, "M400-50A.json"))
+        M400 = load(join(self.WS_path, "M400-50A.json"))
         assert M400.elec.rho == 1
         # Open DMatlib
         self.widget.nav_step.setCurrentRow(3)  # LamParam Stator
@@ -561,11 +559,11 @@ class TestDMatlibWF(object):
         assert self.widget.machine.stator.mat_type.elec.rho == 2
         assert self.widget.machine.rotor.mat_type.elec.rho == 2
         assert self.widget.machine.shaft.mat_type.elec.rho == 2
-        M400 = load(join(WS_path, "M400-50A.json"))
+        M400 = load(join(self.WS_path, "M400-50A.json"))
         assert M400.elec.rho == 1
         assert self.widget.material_dict[LIB_KEY][2].name == "M400-50A"
         assert self.widget.material_dict[LIB_KEY][2].elec.rho == 1
-        assert not isfile(join(WS_path, "M400-50A_edit.json"))
+        assert not isfile(join(self.WS_path, "M400-50A_edit.json"))
         combo = self.widget.w_step.w_mat.c_mat_type
         assert combo.currentText() == "M400-50A_edit"
         exp_items = [
@@ -580,23 +578,3 @@ class TestDMatlibWF(object):
         assert [combo.itemText(i) for i in range(combo.count())] == exp_items
         # Close the dialog
         dialog.close()
-
-
-if __name__ == "__main__":
-    a = TestDMatlibWF()
-    a.setup_class()
-    a.setup_method()
-
-    # a.test_delete_matlib()
-    # a.test_rename_machine_material()
-    # a.test_rename_matlib()
-    # a.test_new_machine_material()
-    # a.test_copy_machine_material()
-    # a.test_new_matlib()
-    a.test_edit_matlib_to_machine()
-    # a.test_edit_machine_material_several()
-    # a.test_edit_machine_material()
-    # a.test_edit_matlib()
-    # a.test_init()
-
-    print("Done")

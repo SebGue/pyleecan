@@ -2,30 +2,18 @@
 from os.path import join
 
 import matplotlib.pyplot as plt
-from numpy import array, pi, zeros
 
-from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.machine.machine_dfim import MachineDFIM
-from pyleecan.machine.shaft import Shaft
-from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan.slot.ventilation_polar import VentilationPolar
-from pyleecan.slot.ventilation_trap import VentilationTrap
-from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w60 import SlotW60
 
-from tests._test_paths import save_plot_path as save_path
-from tests.plot.lam_wind import wind_mat
-
-import pytest
 
 """pytest for Lamination with winding plot"""
 
 
 class Test_Slot_60_plot(object):
-    def test_Lam_Wind_60(self):
+    def test_Lam_Wind_60(self, tmp_path):
         """Test machine plot with Slot 60"""
         print("\nTest plot Slot 60")
         plt.close("all")
@@ -50,7 +38,7 @@ class Test_Slot_60_plot(object):
 
         test_obj.rotor.plot(is_show_fig=False, machine=test_obj)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s60_1-Rotor.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s60_1-Rotor.png"))
         # 1 for Lam, Zs*2 for wind
         assert len(fig.axes[0].patches) == 25
 
@@ -59,16 +47,11 @@ class Test_Slot_60_plot(object):
         test_obj.rotor.slot.H4 = 0
         test_obj.rotor.plot(is_show_fig=False, machine=test_obj)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s60_2-Rotor Wind.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s60_2-Rotor Wind.png"))
         # 1 for Lam, Zs*2 for wind
         assert len(fig.axes[0].patches) == 25
 
         tooth = test_obj.rotor.slot.get_surface_tooth(lam=test_obj.rotor)
         tooth.plot(color="r", is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s60_Tooth_in.png"))
-
-
-if __name__ == "__main__":
-    a = Test_Slot_60_plot()
-    a.test_Lam_Wind_60()
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s60_Tooth_in.png"))

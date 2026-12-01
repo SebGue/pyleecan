@@ -3,18 +3,14 @@ from os import makedirs
 from multiprocessing import cpu_count
 import matplotlib.pyplot as plt
 import pytest
-from tests._test_paths import save_validation_path as save_path
 
-from numpy import exp, sqrt, pi, max as np_max
 from numpy.testing import assert_array_almost_equal
 
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.machine.lam_hole_ns import LamHoleNS
-from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.force.force_mt import ForceMT
 
 from pyleecan._core.io.load import load
 from pyleecan.plot.style import dict_2D
@@ -26,9 +22,9 @@ from pyleecan.definitions import DATA_DIR
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_FEMM_LamHoleNS():
+def test_FEMM_LamHoleNS(tmp_path):
     """Validation of LamHoleNS in FEMM"""
-    res_path = join(save_path, "LamHoleNS")
+    res_path = join(tmp_path, "LamHoleNS")
     if not isdir(res_path):
         makedirs(res_path)
     TP = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
@@ -63,7 +59,9 @@ def test_FEMM_LamHoleNS():
     fig.savefig(join(res_path, "machine_full.png"))
     fig.savefig(join(res_path, "machine_full.svg"), format="svg")
 
-    fig, ax = TPNS.rotor.plot(is_add_arrow=True, is_clean_plot=True, is_show_fig=False, machine=TPNS)
+    fig, ax = TPNS.rotor.plot(
+        is_add_arrow=True, is_clean_plot=True, is_show_fig=False, machine=TPNS
+    )
     fig.savefig(join(res_path, "rotor.png"))
     fig.savefig(join(res_path, "rotor.svg"), format="svg")
 
@@ -72,7 +70,7 @@ def test_FEMM_LamHoleNS():
 
     # Check machine in FEMM with sym
     simu = Simu1(name="test_FEMM_LamHoleNS", machine=TPNS)
-    simu.path_result = join(save_path, simu.name)
+    simu.path_result = join(tmp_path, simu.name)
     simu.input = InputCurrent(
         OP=OPdq(N0=1000, Id_ref=0, Iq_ref=0),
         Na_tot=2048,
@@ -105,9 +103,9 @@ def test_FEMM_LamHoleNS():
         "time[0]",
         data_list=[out2.mag.B],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_B_space.png"),
+        save_path=join(tmp_path, simu.name + "_B_space.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     # Compare both simu
@@ -128,6 +126,3 @@ def test_FEMM_LamHoleNS():
 
 
 # To run it without pytest
-if __name__ == "__main__":
-    out = test_FEMM_LamHoleNS()
-    print("Done")

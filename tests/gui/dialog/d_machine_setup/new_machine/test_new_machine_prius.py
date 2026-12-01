@@ -13,15 +13,27 @@ from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.shaft import Shaft
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
-from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import SMachineDimension
-from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import SMachineType
+from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import (
+    SMachineDimension,
+)
+from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import (
+    SMachineType,
+)
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.sm_hole_mag import SMHoleMag
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.w_hole_mag import WHoleMag
-from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import PHoleM50
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.w_hole_mag.w_hole_mag import (
+    WHoleMag,
+)
+from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_m50.p_hole_m50 import (
+    PHoleM50,
+)
 from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
-from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11 import PCondType11
-from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.p_cond_type12 import PCondType12
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11 import (
+    PCondType11,
+)
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.p_cond_type12 import (
+    PCondType12,
+)
 from pyleecan.machine.cond_type11 import CondType11
 from pyleecan.machine.cond_type12 import CondType12
 from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
@@ -32,7 +44,6 @@ from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
 from tests.gui import gui_option  # Set unit as [m]
 
 from pyleecan._core.io.load import load_matlib
-from tests._test_paths import save_gui_path as save_path
 
 from pyleecan.definitions import DATA_DIR
 
@@ -42,9 +53,6 @@ mpl_logger = logging.getLogger("matplotlib")
 mpl_logger.setLevel(logging.WARNING)
 
 matlib_path = join(DATA_DIR, "material")
-save_path = join(save_path, "Test_New_Prius")
-if not isdir(save_path):
-    makedirs(save_path)
 
 
 class TestNewMachinePrius(object):
@@ -67,8 +75,10 @@ class TestNewMachinePrius(object):
             material_dict=material_dict, machine_path=join(DATA_DIR, "machine")
         )
 
-    def build_Toyota_Prius(self, res_path):
-        """Create a new machine"""
+    def build_Toyota_Prius(self, tmp_path):
+        """Create a new machine, return the folder of the results"""
+        res_path = (tmp_path / "results").as_posix()
+        makedirs(res_path)
         # Load data for readibility
         self.widget.nav_step.count() == 12
 
@@ -307,13 +317,11 @@ class TestNewMachinePrius(object):
         self.widget.w_step.b_plot_linear.clicked.emit()
         assert isinstance(self.widget.w_step.fig_linear, plt.Figure)
 
-        file_path = join(save_path, "winding_export.csv")
+        file_path = join(tmp_path, "winding_export.csv")
         return_value = (
             file_path,
             "CSV (*.csv)",
         )
-        if isfile(file_path):  # Written by the other test of the class
-            remove(file_path)
         with mock.patch(
             "PySide6.QtWidgets.QFileDialog.getSaveFileName", return_value=return_value
         ):
@@ -499,7 +507,8 @@ class TestNewMachinePrius(object):
 
         assert wid_hole.w_hole.out_slot_surface.text() == "Hole surface: 0.0002968 [m²]"
         assert (
-            wid_hole.w_hole.out_magnet_surface.text() == "Magnet surface: 0.0002457 [m²]"
+            wid_hole.w_hole.out_magnet_surface.text()
+            == "Magnet surface: 0.0002457 [m²]"
         )
         assert wid_hole.w_hole.out_alpha.text() == "alpha: 0.3048 [rad] (17.46°)"
         assert wid_hole.w_hole.out_W5.text() == "Max magnet width: 0.02201 [m]"
@@ -642,16 +651,16 @@ class TestNewMachinePrius(object):
         self.widget.w_step.si_Nt_tot.editingFinished.emit()
         self.widget.w_step.lf_Kmesh.setValue(0.6)
         self.widget.w_step.lf_Kmesh.editingFinished.emit()
+        return res_path
 
     def test_Toyota_Prius(self, tmp_path):
         """Machine set with the GUI, up to the definition of the simulation"""
-        self.build_Toyota_Prius(tmp_path.as_posix())
+        self.build_Toyota_Prius(tmp_path)
 
     @pytest.mark.femm
     def test_Toyota_Prius_femm(self, tmp_path):
         """Simulation run from the GUI"""
-        res_path = tmp_path.as_posix()
-        self.build_Toyota_Prius(res_path)
+        res_path = self.build_Toyota_Prius(tmp_path)
         assert len(listdir(res_path)) == 0
         with mock.patch("PySide6.QtWidgets.QMessageBox.information", return_value=None):
             self.widget.w_step.b_next.clicked.emit()

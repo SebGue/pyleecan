@@ -26,7 +26,6 @@ from pyleecan.plot.style import dict_2D
 from pyleecan.simulation.input import CURRENT_DIR_REF, ROT_DIR_REF
 from pyleecan._core.errors import InputError
 import pytest
-from tests._test_paths import save_plot_path as save_path
 
 Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 InputCurrent_Error_test = list()
@@ -159,7 +158,7 @@ class Test_InCurrent_meth(object):
             assert test_dict["exp"] == str(context.exception)
 
     @pytest.mark.parametrize("test_dict", idq_test)
-    def test_InputCurrent_DQ(self, test_dict):
+    def test_InputCurrent_DQ(self, test_dict, tmp_path):
         """Enforce Id/Iq, check Is then enforce Is, check Id/Iq"""
         test_obj = Simulation(machine=Toyota_Prius)
         output = Output(simu=test_obj)
@@ -183,7 +182,9 @@ class Test_InCurrent_meth(object):
         rot_dir = ROT_DIR_REF
         assert rot_dir == -1
         # mmf_dir is the rotation direction of the fundamental magnetic field
-        mmf_dir = Toyota_Prius.stator.comp_mmf_dir(current_dir=current_dir, machine=Toyota_Prius)
+        mmf_dir = Toyota_Prius.stator.comp_mmf_dir(
+            current_dir=current_dir, machine=Toyota_Prius
+        )
         assert mmf_dir == 1
         Ia = (
             A_rms
@@ -248,7 +249,9 @@ class Test_InCurrent_meth(object):
 
         # Plot 3-phase current function of time
         # out.plot_2D_Data("elec.Is", "time", "phase", is_show_fig=False)
-        out.elec.get_Is(output=out).plot_2D_Data("time", "phase[]", is_show_fig=False, **dict_2D)
+        out.elec.get_Is(output=out).plot_2D_Data(
+            "time", "phase[]", is_show_fig=False, **dict_2D
+        )
 
         # Save picture
         title = "Id=" + str(test_dict["Id"]) + " Iq=" + str(test_dict["Iq"])
@@ -256,7 +259,7 @@ class Test_InCurrent_meth(object):
         plt.title(title)
         fig.savefig(
             join(
-                save_path,
+                tmp_path,
                 "test_InCurrent_Id="
                 + str(test_dict["Id"])
                 + "_Iq="
@@ -268,33 +271,24 @@ class Test_InCurrent_meth(object):
 
 
 # To run it without pytest
-if __name__ == "__main__":
-    obj = Test_InCurrent_meth()
+# out.plot_2D_Data(
+#         "elec.Is",
+#         "time",
+#         "phase",
+#         is_show_fig=False
+#     )
 
-    # test_dict = idq_test[0]
-    for test_dict in idq_test:
-        obj.test_InputCurrent_DQ(test_dict)
-    # for test_dict in InputCurrent_Error_test:
-    #     out = obj.test_InputCurrent_Error_test(test_dict)
-    print("Done")
-    # out.plot_2D_Data(
-    #         "elec.Is",
-    #         "time",
-    #         "phase",
-    #         is_show_fig=False
-    #     )
-
-    # title = "Id=" + str(test_dict["Id"]) + " Iq=" + str(test_dict["Iq"])
-    # fig = plt.gcf()
-    # plt.title(title)
-    # fig.savefig(
-    #     join(
-    #         save_path,
-    #         "test_InCurrent_Id="
-    #         + str(test_dict["Id"])
-    #         + "_Iq="
-    #         + str(test_dict["Iq"])
-    #         + ".png",
-    #     )
-    # )
-    # plt.close("all")
+# title = "Id=" + str(test_dict["Id"]) + " Iq=" + str(test_dict["Iq"])
+# fig = plt.gcf()
+# plt.title(title)
+# fig.savefig(
+#     join(
+#         save_path,
+#         "test_InCurrent_Id="
+#         + str(test_dict["Id"])
+#         + "_Iq="
+#         + str(test_dict["Iq"])
+#         + ".png",
+#     )
+# )
+# plt.close("all")

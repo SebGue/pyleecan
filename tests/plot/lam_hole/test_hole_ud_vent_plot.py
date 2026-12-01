@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 
 from os.path import join
-import pytest
 
 import matplotlib.pyplot as plt
 from numpy import pi
@@ -11,10 +10,9 @@ from pyleecan.slot.hole_ud import HoleUD
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.machine.utils.labels import HOLEV_LAB
-from tests._test_paths import save_plot_path as save_path
 
 
-def test_HoleUD_vent_plot():
+def test_HoleUD_vent_plot(tmp_path):
     plt.close("all")
 
     test_obj = Lamination(is_internal=True, Rint=0.1, Rext=0.2, is_stator=False, L1=0.7)
@@ -32,10 +30,6 @@ def test_HoleUD_vent_plot():
     vent2 = VentilationCirc(Zh=8, H0=0.15, D0=0.02, Alpha0=pi / 8)
 
     test_obj.axial_vent = [vent, vent2]
-    test_obj.plot(is_show_fig=False, save_path=join(save_path, "Vent_nosym.png"))
-    test_obj.plot(is_show_fig=False, sym=2, save_path=join(save_path, "Vent_sym2.png"))
-    test_obj.plot(is_show_fig=False, sym=4, save_path=join(save_path, "Vent_sym4.png"))
-
-
-if __name__ == "__main__":
-    test_HoleUD_vent_plot()
+    test_obj.plot(is_show_fig=False, save_path=join(tmp_path, "Vent_nosym.png"))
+    test_obj.plot(is_show_fig=False, sym=2, save_path=join(tmp_path, "Vent_sym2.png"))
+    test_obj.plot(is_show_fig=False, sym=4, save_path=join(tmp_path, "Vent_sym4.png"))

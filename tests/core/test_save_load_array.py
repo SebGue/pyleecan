@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-from os import remove
 from os.path import isfile, join
 
 import pytest
@@ -8,10 +7,7 @@ from numpy import round as np_round
 from numpy.random import rand
 from pyleecan._core.io.load_array import load_array
 from pyleecan._core.io.save_array import save_array
-from tests._test_paths import save_load_path as save_path
-from tests._test_paths import logger
 
-logger.info(save_path)
 
 """test for save and load functions"""
 
@@ -19,12 +15,10 @@ data_list = [rand(5), rand(1, 5), rand(5, 1), rand(5, 2), rand(5, 2, 3, 4)]
 
 
 @pytest.mark.parametrize("test_data", data_list)
-def test_save_load_array(test_data):
+def test_save_load_array(test_data, tmp_path):
     """Check that you can save and load an array"""
     # SetUp
-    file_path = join(save_path, "test_data.csv")
-    if isfile(file_path):
-        remove(file_path)
+    file_path = join(tmp_path, "test_data.csv")
     assert isfile(file_path) == False
 
     # Save Test

@@ -1,5 +1,4 @@
-from os import remove, getcwd
-from os.path import isfile, join
+from os.path import join
 import pytest
 
 try:
@@ -9,12 +8,11 @@ except:
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_w10 import SlotW10
-from tests._test_paths import save_validation_path as save_path
 
 
 @pytest.mark.gmsh
 @pytest.mark.slow
-def test_slot_10():
+def test_slot_10(tmp_path):
     """Check generation of the 3D mesh of Slot 10 with gmsh"""
     if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import gen_3D_mesh (gmsh package missing)")
@@ -35,7 +33,7 @@ def test_slot_10():
     )
     gmsh_pyleecan.gen_3D_mesh(
         lamination=stator,
-        save_path=join(save_path, "Lamination.msh"),
+        save_path=join(tmp_path, "Lamination.msh"),
         mesh_size=5e-3,
         Nlayer=20,
         display=False,

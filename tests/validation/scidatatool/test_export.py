@@ -1,15 +1,13 @@
 from os.path import isfile, join
 
 import numpy as np
-import pytest
 
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.scidatatool.data_time import DataTime
-from tests._test_paths import save_validation_path
 
 
-def test_export_2D():
+def test_export_2D(tmp_path):
     """Test export"""
     X = DataLinspace(name="time", unit="s", initial=0, final=10, number=11)
     Y = DataLinspace(name="angle", unit="rad", initial=0, final=2 * np.pi, number=21)
@@ -19,18 +17,18 @@ def test_export_2D():
         name="Airgap flux density", symbol="B_r", unit="T", axes=[X, Y], values=field
     )
 
-    Field.export_along("time", "angle{°}", save_path=save_validation_path)
-    assert isfile(join(save_validation_path, "B_r_Data.csv"))
+    Field.export_along("time", "angle{°}", save_path=tmp_path)
+    assert isfile(join(tmp_path, "B_r_Data.csv"))
     Field.export_along(
         "angle{°}",
         "time=1",
-        save_path=save_validation_path,
+        save_path=tmp_path,
         file_name="B_r_Data_sliced",
     )
-    assert isfile(join(save_validation_path, "B_r_Data_sliced.csv"))
+    assert isfile(join(tmp_path, "B_r_Data_sliced.csv"))
 
 
-def test_export_3D():
+def test_export_3D(tmp_path):
     """Test export"""
     X = DataLinspace(name="time", unit="s", initial=0, final=10, number=11)
     Y = DataLinspace(name="angle", unit="rad", initial=0, final=2 * np.pi, number=21)
@@ -51,33 +49,33 @@ def test_export_3D():
     Field.export_along(
         "angle{°}",
         "time=1",
-        save_path=save_validation_path,
+        save_path=tmp_path,
         file_name="B_r_Data3D_sliced",
     )
-    assert isfile(join(save_validation_path, "B_r_Data3D_sliced.csv"))
+    assert isfile(join(tmp_path, "B_r_Data3D_sliced.csv"))
     Field.export_along(
         "time",
         "angle{°}",
         "z",
-        save_path=save_validation_path,
+        save_path=tmp_path,
         is_multiple_files=True,
         is_2D=False,
     )
-    assert isfile(join(save_validation_path, "B_r_Data_z0.0.csv"))
-    assert isfile(join(save_validation_path, "B_r_Data_z1.0.csv"))
-    assert isfile(join(save_validation_path, "B_r_Data_z-1.0.csv"))
+    assert isfile(join(tmp_path, "B_r_Data_z0.0.csv"))
+    assert isfile(join(tmp_path, "B_r_Data_z1.0.csv"))
+    assert isfile(join(tmp_path, "B_r_Data_z-1.0.csv"))
     Field.export_along(
-        save_path=save_validation_path,
+        save_path=tmp_path,
         is_multiple_files=True,
         file_name="B_r_withoutargs",
         is_2D=False,
     )
-    assert isfile(join(save_validation_path, "B_r_withoutargs_z0.0.csv"))
-    assert isfile(join(save_validation_path, "B_r_withoutargs_z1.0.csv"))
-    assert isfile(join(save_validation_path, "B_r_withoutargs_z-1.0.csv"))
+    assert isfile(join(tmp_path, "B_r_withoutargs_z0.0.csv"))
+    assert isfile(join(tmp_path, "B_r_withoutargs_z1.0.csv"))
+    assert isfile(join(tmp_path, "B_r_withoutargs_z-1.0.csv"))
 
 
-def test_export_latex():
+def test_export_latex(tmp_path):
     """Test export"""
     X = DataLinspace(name="time", unit="s", initial=0, final=10, number=11)
     Y = Data1D(
@@ -97,12 +95,6 @@ def test_export_latex():
     Field.export_along(
         "time",
         "order",
-        save_path=save_validation_path,
+        save_path=tmp_path,
         file_name="B_r_Data3D_latex",
     )
-
-
-if __name__ == "__main__":
-    test_export_2D()
-    test_export_3D()
-    test_export_latex()

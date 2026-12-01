@@ -1,20 +1,14 @@
 from os.path import join, isdir
 from os import makedirs
 from multiprocessing import cpu_count
-import matplotlib.pyplot as plt
 import pytest
-from tests._test_paths import save_validation_path as save_path
 
-from numpy import exp, sqrt, pi, max as np_max
-from numpy.testing import assert_array_almost_equal
 
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.machine.lam_slot_mag_ns import LamSlotMagNS
-from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.force.force_mt import ForceMT
 
 from pyleecan._core.io.load import load
 from pyleecan.plot.style import dict_2D
@@ -26,9 +20,9 @@ from pyleecan.definitions import DATA_DIR
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_FEMM_LamSlotMagNS():
+def test_FEMM_LamSlotMagNS(tmp_path):
     """Validation of LamSlotMagNS in FEMM"""
-    res_path = join(save_path, "LamSlotMagNS")
+    res_path = join(tmp_path, "LamSlotMagNS")
     if not isdir(res_path):
         makedirs(res_path)
     B = load(join(DATA_DIR, "machine", "Benchmark.json"))
@@ -55,7 +49,9 @@ def test_FEMM_LamSlotMagNS():
     fig.savefig(join(res_path, "machine.png"))
     fig.savefig(join(res_path, "machine.svg"), format="svg")
 
-    fig, ax = BNS.rotor.plot(is_add_arrow=True, is_clean_plot=True, is_show_fig=False, machine=BNS)
+    fig, ax = BNS.rotor.plot(
+        is_add_arrow=True, is_clean_plot=True, is_show_fig=False, machine=BNS
+    )
     fig.savefig(join(res_path, "rotor_sym.png"))
     fig.savefig(join(res_path, "rotor_sym.svg"), format="svg")
 
@@ -65,7 +61,7 @@ def test_FEMM_LamSlotMagNS():
 
     # Check machine in FEMM
     simu = Simu1(name="test_FEMM_LamSlotMagNS", machine=BNS)
-    simu.path_result = join(save_path, simu.name)
+    simu.path_result = join(tmp_path, simu.name)
     simu.input = InputCurrent(
         OP=OPdq(N0=1000, Id_ref=0, Iq_ref=0),
         Na_tot=2048,
@@ -90,15 +86,12 @@ def test_FEMM_LamSlotMagNS():
     out.mag.B.plot_2D_Data(
         "angle{°}",
         "time[0]",
-        save_path=join(save_path, simu.name + "_B_space.png"),
+        save_path=join(tmp_path, simu.name + "_B_space.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     return out
 
 
 # To run it without pytest
-if __name__ == "__main__":
-    out = test_FEMM_LamSlotMagNS()
-    print("Done")

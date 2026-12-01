@@ -1,16 +1,13 @@
 from os.path import join
-import pytest
 
 import matplotlib.pyplot as plt
-from numpy import pi
 from pyleecan.geometry.circle import Circle
-from tests._test_paths import save_plot_path as save_path
 
 
 class Test_split_line(object):
     """unittest for splitting surface with lines"""
 
-    def test_splitting_circle(self):
+    def test_splitting_circle(self, tmp_path):
         """Test cutting a circle"""
 
         # Ref circle
@@ -36,7 +33,7 @@ class Test_split_line(object):
             linestyle="--",
             is_show_fig=False,
         )
-        fig.savefig(join(save_path, "test_split_circle_1.png"))
+        fig.savefig(join(tmp_path, "test_split_circle_1.png"))
 
         plt.close("all")
         cut.plot(color="r", edgecolor="r", is_show_fig=False)
@@ -51,4 +48,4 @@ class Test_split_line(object):
             linestyle="--",
             is_show_fig=False,
         )
-        fig.savefig(join(save_path, "test_split_circle_2.png"))
+        fig.savefig(join(tmp_path, "test_split_circle_2.png"))

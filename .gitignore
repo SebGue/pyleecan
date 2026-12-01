@@ -25,7 +25,6 @@ node_modules
 /.vscode/settings.json
 /pyleecan.egg-info/
 /.tox/
-/tests/results
 
 # Files written at the root by the tests
 /test_*.json

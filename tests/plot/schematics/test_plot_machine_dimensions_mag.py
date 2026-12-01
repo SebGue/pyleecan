@@ -1,16 +1,12 @@
-import pytest
 from pyleecan.machine.machine_ud import MachineUD
 from pyleecan.slot.slot_m11 import SlotM11
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.lam_slot_mag import LamSlotMag
-from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.machine.shaft import Shaft
 from pyleecan.machine.frame import Frame
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.arc1 import Arc1
-from tests._test_paths import save_plot_path as save_path
-from os.path import join, isdir, isfile
-from os import makedirs, remove
+from os.path import join
 from numpy import exp, pi
 import matplotlib.pyplot as plt
 from pyleecan.plot.figure import init_fig
@@ -23,20 +19,12 @@ from pyleecan.machine.utils.schematics import (
     SC_FONT_SIZE,
 )
 
-SCHEMATICS_PATH = join(save_path, "Schematics")
-
-if not isdir(SCHEMATICS_PATH):
-    makedirs(SCHEMATICS_PATH)
-
 
 class Test_plot_dimensions_mag(object):
-    def test_Shaft_Rotor_Stator_mag(self):
+    def test_Shaft_Rotor_Stator_mag(self, tmp_path):
         """Slot Schematics"""
         file_name = "Dimension_Shaft_Rotor_Stator_mag.png"
-        file_path = join(SCHEMATICS_PATH, file_name)
-        # Delete previous plot
-        if isfile(file_path):
-            remove(file_path)
+        file_path = join(tmp_path, file_name)
         # Machine definition
         frame = Frame(Rint=0.8, Rext=1)
         stator = Lamination(
@@ -177,13 +165,10 @@ class Test_plot_dimensions_mag(object):
         fig.savefig(file_path)
         plt.close()
 
-    def test_Rotor_Stator_mag(self):
+    def test_Rotor_Stator_mag(self, tmp_path):
         """Slot Schematics"""
         file_name = "Dimension_Rotor_Stator_mag.png"
-        file_path = join(SCHEMATICS_PATH, file_name)
-        # Delete previous plot
-        if isfile(file_path):
-            remove(file_path)
+        file_path = join(tmp_path, file_name)
         # Machine definition
         frame = Frame(Rint=0.8, Rext=1)
         stator = Lamination(
@@ -301,13 +286,10 @@ class Test_plot_dimensions_mag(object):
         fig.savefig(file_path)
         plt.close()
 
-    def test_Stator_Rotor_mag(self):
+    def test_Stator_Rotor_mag(self, tmp_path):
         """Slot Schematics"""
         file_name = "Dimension_Stator_Rotor_mag.png"
-        file_path = join(SCHEMATICS_PATH, file_name)
-        # Delete previous plot
-        if isfile(file_path):
-            remove(file_path)
+        file_path = join(tmp_path, file_name)
         # Machine definition
         rotor = LamSlotMag(Rint=0.55, Rext=1, is_stator=False, is_internal=False)
         rotor.slot = SlotM11(Zs=8, W0=pi / 8, W1=pi / 8, H0=0, H1=0.05)
@@ -410,11 +392,3 @@ class Test_plot_dimensions_mag(object):
         # Save Results
         fig.savefig(file_path)
         plt.close()
-
-
-if __name__ == "__main__":
-    a = Test_plot_dimensions_mag()
-    a.test_Shaft_Rotor_Stator_mag()
-    a.test_Rotor_Stator_mag()
-    a.test_Stator_Rotor_mag()
-    print("Done")

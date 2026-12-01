@@ -12,14 +12,20 @@ from pyleecan.machine.machine_sipmsm import MachineSIPMSM
 from pyleecan.machine.shaft import Shaft
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
-from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import SMachineDimension
-from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import SMachineType
+from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import (
+    SMachineDimension,
+)
+from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import (
+    SMachineType,
+)
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.sm_slot import SMSlot
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_mag.w_slot_mag import WSlotMag
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
 from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
-from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11 import PCondType11
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11 import (
+    PCondType11,
+)
 from pyleecan.machine.cond_type11 import CondType11
 from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
 from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
@@ -27,7 +33,6 @@ from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
 from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
 
 from tests.gui import gui_option  # Set unit as [m]
-from tests._test_paths import save_gui_path as save_path
 
 from pyleecan._core.io.load import load_matlib
 
@@ -39,9 +44,6 @@ mpl_logger = logging.getLogger("matplotlib")
 mpl_logger.setLevel(logging.WARNING)
 
 matlib_path = join(DATA_DIR, "material")
-save_path = join(save_path, "Test_New_Bechmark")
-if not isdir(save_path):
-    makedirs(save_path)
 
 
 class TestNewMachineBenchmark(object):
@@ -64,8 +66,10 @@ class TestNewMachineBenchmark(object):
             material_dict=material_dict, machine_path=join(DATA_DIR, "machine")
         )
 
-    def build_Benchmark(self, res_path):
-        """Create a new machine"""
+    def build_Benchmark(self, tmp_path):
+        """Create a new machine, return the folder of the results"""
+        res_path = (tmp_path / "results").as_posix()
+        makedirs(res_path)
         # Load data for readibility
         self.widget.nav_step.count() == 12
 
@@ -297,13 +301,11 @@ class TestNewMachineBenchmark(object):
         self.widget.w_step.b_plot_linear.clicked.emit()
         assert isinstance(self.widget.w_step.fig_linear, plt.Figure)
 
-        file_path = join(save_path, "winding_export.csv")
+        file_path = join(tmp_path, "winding_export.csv")
         return_value = (
             file_path,
             "CSV (*.csv)",
         )
-        if isfile(file_path):  # Written by the other test of the class
-            remove(file_path)
         with mock.patch(
             "PySide6.QtWidgets.QFileDialog.getSaveFileName", return_value=return_value
         ):
@@ -653,16 +655,16 @@ class TestNewMachineBenchmark(object):
         self.widget.w_step.si_Nt_tot.editingFinished.emit()
         self.widget.w_step.lf_Kmesh.setValue(0.6)
         self.widget.w_step.lf_Kmesh.editingFinished.emit()
+        return res_path
 
     def test_Benchmark(self, tmp_path):
         """Machine set with the GUI, up to the definition of the simulation"""
-        self.build_Benchmark(tmp_path.as_posix())
+        self.build_Benchmark(tmp_path)
 
     @pytest.mark.femm
     def test_Benchmark_femm(self, tmp_path):
         """Simulation run from the GUI"""
-        res_path = tmp_path.as_posix()
-        self.build_Benchmark(res_path)
+        res_path = self.build_Benchmark(tmp_path)
         assert len(listdir(res_path)) == 0
         with mock.patch("PySide6.QtWidgets.QMessageBox.information", return_value=None):
             self.widget.w_step.b_next.clicked.emit()

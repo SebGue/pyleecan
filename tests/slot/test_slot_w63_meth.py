@@ -5,7 +5,12 @@ import pytest
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot_w63 import SlotW63
 from pyleecan.slot.slot import Slot
-from pyleecan._core.errors import S63_InnerCheckError, S63_WindError, S63_W0CheckError, S63_H0CheckError
+from pyleecan._core.errors import (
+    S63_InnerCheckError,
+    S63_WindError,
+    S63_W0CheckError,
+    S63_H0CheckError,
+)
 
 
 # For AlmostEqual
@@ -218,7 +223,7 @@ class Test_SlotW63_meth(object):
         msg = "Act+Op=" + str(S1) + ", Full=" + str(S2)
         assert abs((S1 - S2) / S1) < DELTA, msg
 
-    def test_SlotW63_check_S63_W0CheckError(self):
+    def test_SlotW63_check_S63_W0CheckError_H1(self):
         """Check if the error S63_W0CheckError is correctly raised in the check method"""
         lam = LamSlot(
             Rint=0.135,
@@ -260,7 +265,7 @@ class Test_SlotW63_meth(object):
         with pytest.raises(S63_H0CheckError) as context:
             lam.slot.check(lam=lam)
 
-    def test_SlotW63_check_S63_W0CheckError(self):
+    def test_SlotW63_check_S63_W0CheckError_null_W0(self):
         """Check if the error S63_H0CheckError is correctly raised in the check method"""
         lam = LamSlot(
             Rint=0.135,

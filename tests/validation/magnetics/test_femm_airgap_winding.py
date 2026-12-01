@@ -9,13 +9,12 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 import matplotlib.pyplot as plt
-from tests._test_paths import save_validation_path as save_path
 from numpy.testing import assert_array_almost_equal
 
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_airgap_winding(show_fig=False):
+def test_FEMM_airgap_winding(tmp_path, show_fig=False):
     """Test to compute the Flux in FEMM with winding in the airgap and make sure that the simulation is running."""
 
     # Loading the Toyota Prius then closing its slots
@@ -49,7 +48,7 @@ def test_FEMM_airgap_winding(show_fig=False):
         "angle[0]{°}",
         data_list=[out_sym.mag.B],
         legend_list=["Full", "Periodic"],
-        save_path=join(save_path, simu.name + "_B_time.png"),
+        save_path=join(tmp_path, simu.name + "_B_time.png"),
         is_show_fig=show_fig,
         # **dict_2D
     )
@@ -76,6 +75,3 @@ def test_FEMM_airgap_winding(show_fig=False):
 
 
 # To run it without pytest
-if __name__ == "__main__":
-    out = test_FEMM_airgap_winding(True)
-    print("Done")

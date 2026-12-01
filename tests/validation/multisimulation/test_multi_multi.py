@@ -1,23 +1,13 @@
 from os.path import dirname, join
 
-import matplotlib.pyplot as plt
-import numpy as np
 import pytest
-from numpy import exp, linspace, ones, pi, sqrt, zeros
+from numpy import zeros
 from pyleecan.simulation.data_keeper import DataKeeper
-from pyleecan.electrical.drive_wave import DriveWave
-from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.force.force_mt import ForceMT
-from pyleecan.import_data.import_gen_matrix_sin import ImportGenMatrixSin
-from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
-from pyleecan.import_data.import_gen_vect_sin import ImportGenVectSin
-from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
-from pyleecan.output.output import Output
 from pyleecan.simulation.param_explorer_interval import ParamExplorerInterval
-from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 from pyleecan.post.post_function import PostFunction
 from pyleecan.post.post_plot import PostPlot
 from pyleecan.simulation.simu1 import Simu1
@@ -25,7 +15,6 @@ from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.simulation.var_param_sweep import VarParamSweep
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
-from tests._test_paths import save_validation_path as save_path
 
 # Prius MTPA
 N0_MTPA = [
@@ -99,7 +88,7 @@ Iq_MTPA = [
 @pytest.mark.femm
 @pytest.mark.slow
 @pytest.mark.very_slow
-def test_multi_multi():
+def test_multi_multi(tmp_path):
     """Run a multi-simulation of multi-simulation"""
 
     # Main loop parameters
@@ -116,7 +105,7 @@ def test_multi_multi():
     simu = Simu1(
         name="test_multi_multi",
         machine=Toyota_Prius,
-        path_result=join(save_path, "test_multi_multi"),
+        path_result=join(tmp_path, "test_multi_multi"),
         layer_log_warn=2,
     )
 
@@ -237,7 +226,7 @@ def test_multi_multi():
         method="plot_multi",
         param_list=["W0s", "max(6fs)"],
         param_dict={
-            "save_path": join(save_path, "multi_multi", "Max_6fs.png"),
+            "save_path": join(tmp_path, "Max_6fs.png"),
             "is_show_fig": False,
         },
     )
@@ -246,7 +235,7 @@ def test_multi_multi():
         method="plot_multi",
         param_list=["W0s", "max(12fs)"],
         param_dict={
-            "save_path": join(save_path, "multi_multi", "Max_12fs.png"),
+            "save_path": join(tmp_path, "Max_12fs.png"),
             "is_show_fig": False,
         },
     )
@@ -257,7 +246,3 @@ def test_multi_multi():
     results = simu.run()
     assert len(simu.var_simu.datakeeper_list) == 5
     assert len(simu.var_simu.var_simu.datakeeper_list) == 9
-
-
-if __name__ == "__main__":
-    test_multi_multi()

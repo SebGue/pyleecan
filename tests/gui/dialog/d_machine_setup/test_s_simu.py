@@ -18,12 +18,6 @@ from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 from pyleecan.loss.loss_fea import LossFEA
 
-from tests._test_paths import save_gui_path as save_path
-
-save_path = join(save_path, "Test_SSimu")
-if not isdir(save_path):
-    makedirs(save_path)
-
 
 class TestSSimu(object):
     """Test that the widget SSimu behave like it should"""
@@ -206,7 +200,7 @@ class TestSSimu(object):
         assert self.widget.simu.mag.is_get_meshsolution == False
 
     @pytest.mark.femm
-    def test_simu(self):
+    def test_simu(self, tmp_path):
         """Check the simu"""
         self.widget.si_Nt_tot.clear()  # Clear the field before writing
         QTest.keyClicks(self.widget.si_Nt_tot, "4")
@@ -233,7 +227,7 @@ class TestSSimu(object):
 
         assert self.widget.w_path_result.le_path.text() == ""
         assert "RESULT_DIR" not in self.test_config_dict["MAIN"]
-        res_path = join(save_path, "Simu_Results")
+        res_path = join(tmp_path, "Simu_Results")
         makedirs(res_path)
         with mock.patch(
             "PySide6.QtWidgets.QFileDialog.getExistingDirectory", return_value=res_path
@@ -302,13 +296,3 @@ class TestSSimu(object):
         ]
 
         assert list_file == list_file_expected
-
-
-if __name__ == "__main__":
-    a = TestSSimu()
-    a.setup_class()
-    a.setup_method()
-    a.test_set_nb_worker()
-    a.test_simu()
-
-    print("Done")

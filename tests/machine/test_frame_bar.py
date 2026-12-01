@@ -6,7 +6,6 @@ from os.path import join
 from pyleecan.machine.frame_bar import FrameBar
 from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
-from tests._test_paths import save_plot_path as save_path
 
 # Add FrameBar to machine template
 machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
@@ -44,14 +43,6 @@ def test_comp_surface():
     assert frame_area == pytest.approx(4970.7585, rel=DELTA)
 
 
-def test_build_geometry():
+def test_build_geometry(tmp_path):
     """Test creation of geometry of of FrameBar"""
-    machine.plot(is_show_fig=False, save_path=join(save_path, "test_FrameBar.png"))
-
-
-if __name__ == "__main__":
-    test_comp_height_gap()
-    test_comp_surface_bar()
-    test_comp_surface_gap()
-    test_comp_surface()
-    test_build_geometry()
+    machine.plot(is_show_fig=False, save_path=join(tmp_path, "test_FrameBar.png"))

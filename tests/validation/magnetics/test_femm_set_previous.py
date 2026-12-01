@@ -4,7 +4,6 @@ from time import time
 import pytest
 from numpy.testing import assert_allclose
 
-from tests._test_paths import save_validation_path as save_path
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
@@ -19,7 +18,7 @@ is_show_fig = False
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_set_previous():
+def test_FEMM_set_previous(tmp_path):
     """test to validate set previous .ans result file in current .fem to use it as initialization
     and speed up calculation time"""
 
@@ -81,9 +80,9 @@ def test_FEMM_set_previous():
             "time[0]",
             data_list=[out2.mag.B],
             legend_list=legend_list,
-            save_path=join(save_path, simu.name + "_B_t0.png"),
+            save_path=join(tmp_path, simu.name + "_B_t0.png"),
             is_show_fig=is_show_fig,
-            **dict_2D
+            **dict_2D,
         )
 
         out.mag.B.plot_2D_Data(
@@ -91,18 +90,18 @@ def test_FEMM_set_previous():
             "time[0]",
             data_list=[out2.mag.B],
             legend_list=legend_list,
-            save_path=join(save_path, simu.name + "_B_t1.png"),
+            save_path=join(tmp_path, simu.name + "_B_t1.png"),
             is_show_fig=is_show_fig,
-            **dict_2D
+            **dict_2D,
         )
 
         out.mag.Tem.plot_2D_Data(
             "time",
             data_list=[out2.mag.Tem],
             legend_list=legend_list,
-            save_path=join(save_path, simu.name + "_Tem.png"),
+            save_path=join(tmp_path, simu.name + "_Tem.png"),
             is_show_fig=is_show_fig,
-            **dict_2D
+            **dict_2D,
         )
 
         out.mag.Phi_wind_stator.plot_2D_Data(
@@ -110,13 +109,9 @@ def test_FEMM_set_previous():
             "phase",
             data_list=[out2.mag.Phi_wind_stator],
             legend_list=legend_list,
-            save_path=join(save_path, simu.name + "_Phi_wind_stator.png"),
+            save_path=join(tmp_path, simu.name + "_Phi_wind_stator.png"),
             is_show_fig=is_show_fig,
-            **dict_2D
+            **dict_2D,
         )
 
     return out, out2
-
-
-if __name__ == "__main__":
-    out, out2 = test_FEMM_set_previous()

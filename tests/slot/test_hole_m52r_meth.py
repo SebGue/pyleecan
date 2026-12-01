@@ -3,15 +3,18 @@
 import pytest
 
 from pyleecan._core.incomplete import incomplete_allowed
-from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.slot.hole_m52r import HoleM52R
 from pyleecan.machine.magnet import Magnet
-from pyleecan._core.errors import S52R_NoneError, S52R_R0CheckError, S52R_widthCheckError
+from pyleecan._core.errors import (
+    S52R_NoneError,
+    S52R_R0CheckError,
+    S52R_widthCheckError,
+)
 
-from numpy import exp, arcsin, ndarray, pi, angle
+from numpy import pi, angle
 
 # For AlmostEqual
 DELTA = 1e-6
@@ -121,7 +124,7 @@ class Test_Hole52_meth(object):
         assert abs((a - b) / a - 0) < DELTA, msg
 
     @pytest.mark.parametrize("test_dict", HoleM52R_test_radius)
-    def test_comp_surface(self, test_dict):
+    def test_comp_surface_radius(self, test_dict):
         """Check that the computation of the surface is correct"""
         test_obj = test_dict["test_obj"]
         result = test_obj.hole[0].comp_surface(lam=test_obj)

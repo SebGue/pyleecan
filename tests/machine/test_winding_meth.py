@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import pytest
-from os.path import join, isdir
-from os import makedirs
+from os.path import join
 
 from numpy import array_equal
 
@@ -12,13 +11,9 @@ from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot import Slot
 
 from tests._test_paths import TEST_DATA_DIR
-from tests._test_paths import save_load_path as save_path
 from tests.plot.lam_wind import wind_mat
 
 # Init result folder
-save_path = join(save_path, "Winding")
-if not isdir(save_path):
-    makedirs(save_path)
 
 exp_imp_list = list()
 # Nrad = Ntan = 1
@@ -56,14 +51,14 @@ exp_imp_list.append({"test_obj": test_obj, "exp_shape": exp_shape})
 
 
 @pytest.mark.parametrize("test_dict", exp_imp_list)
-def test_export_import_Head_Full(test_dict):
+def test_export_import_Head_Full(test_dict, tmp_path):
     """Check that export/import works"""
 
     exp_shape = test_dict["exp_shape"]
     wind_name = "Wind_" + str(exp_shape[0]) + "_" + str(exp_shape[1])
 
     # Header=True, Skip=False
-    save_path_1 = join(save_path, wind_name + "_" + "Head_Full.csv")
+    save_path_1 = join(tmp_path, wind_name + "_" + "Head_Full.csv")
     test_dict["test_obj"].winding.export_to_csv(
         file_path=save_path_1,
         is_add_header=True,
@@ -82,12 +77,12 @@ def test_export_import_Head_Full(test_dict):
 
 
 @pytest.mark.parametrize("test_dict", exp_imp_list)
-def test_export_import_Data_Full(test_dict):
+def test_export_import_Data_Full(test_dict, tmp_path):
     """Check that export/import works"""
     exp_shape = test_dict["exp_shape"]
     wind_name = "Wind_" + str(exp_shape[0]) + "_" + str(exp_shape[1])
     # Header=True, Skip=False
-    save_path_2 = join(save_path, wind_name + "_" + "Data_Full.csv")
+    save_path_2 = join(tmp_path, wind_name + "_" + "Data_Full.csv")
     test_dict["test_obj"].winding.export_to_csv(
         file_path=save_path_2,
         is_add_header=False,
@@ -106,12 +101,12 @@ def test_export_import_Data_Full(test_dict):
 
 
 @pytest.mark.parametrize("test_dict", exp_imp_list)
-def test_export_import_Head_Empty(test_dict):
+def test_export_import_Head_Empty(test_dict, tmp_path):
     """Check that export/import works"""
     exp_shape = test_dict["exp_shape"]
     wind_name = "Wind_" + str(exp_shape[0]) + "_" + str(exp_shape[1])
     # Header=True, Skip=True
-    save_path_3 = join(save_path, wind_name + "_" + "Head_Empty.csv")
+    save_path_3 = join(tmp_path, wind_name + "_" + "Head_Empty.csv")
     test_dict["test_obj"].winding.export_to_csv(
         file_path=save_path_3,
         is_add_header=True,
@@ -130,12 +125,12 @@ def test_export_import_Head_Empty(test_dict):
 
 
 @pytest.mark.parametrize("test_dict", exp_imp_list)
-def test_export_import_Data_Empty(test_dict):
+def test_export_import_Data_Empty(test_dict, tmp_path):
     """Check that export/import works"""
     exp_shape = test_dict["exp_shape"]
     wind_name = "Wind_" + str(exp_shape[0]) + "_" + str(exp_shape[1])
     # Header=False, Skip=True
-    save_path_4 = join(save_path, wind_name + "_" + "Data_Empty.csv")
+    save_path_4 = join(tmp_path, wind_name + "_" + "Data_Empty.csv")
     test_dict["test_obj"].winding.export_to_csv(
         file_path=save_path_4,
         is_add_header=False,
@@ -168,13 +163,3 @@ def test_import_periodicity():
         lam=lam,
     )
     assert array_equal(wind_per, lam.winding.get_connection_mat(lam=lam))
-
-
-if __name__ == "__main__":
-    for test_dict in exp_imp_list:
-        test_export_import_Head_Full(test_dict)
-        test_export_import_Data_Full(test_dict)
-        test_export_import_Head_Empty(test_dict)
-        test_export_import_Data_Empty(test_dict)
-    test_import_periodicity()
-    print("Done")

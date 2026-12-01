@@ -2,14 +2,8 @@ import pytest
 from pyleecan.machine.cond_type11 import CondType11
 from pyleecan.machine.cond_type12 import CondType12
 
-from tests._test_paths import save_plot_path as save_path
-from os.path import join, isdir, isfile
-from os import makedirs, remove
+from os.path import join
 
-SCHEMATICS_PATH = join(save_path, "Schematics")
-
-if not isdir(SCHEMATICS_PATH):
-    makedirs(SCHEMATICS_PATH)
 
 cond_test = list()
 cond_test.append(
@@ -26,13 +20,10 @@ cond_test.append(
 
 class Test_cond_schematics(object):
     @pytest.mark.parametrize("test_dict", cond_test)
-    def test_cond(self, test_dict):
+    def test_cond(self, test_dict, tmp_path):
         """Conductor Schematics"""
         file_name = type(test_dict["test_obj"]).__name__ + ".png"
-        file_path = join(SCHEMATICS_PATH, file_name)
-        # Delete previous plot
-        if isfile(file_path):
-            remove(file_path)
+        file_path = join(tmp_path, file_name)
         # Plot / Save schematics
         test_obj = test_dict["test_obj"]
         test_obj.plot_schematics(
@@ -43,10 +34,7 @@ class Test_cond_schematics(object):
             is_show_fig=False,
         )
         file_name_single = type(test_dict["test_obj"]).__name__ + "_single.png"
-        file_path_single = join(SCHEMATICS_PATH, file_name_single)
-        # Delete previous plot
-        if isfile(file_path_single):
-            remove(file_path_single)
+        file_path_single = join(tmp_path, file_name_single)
         test_obj.plot_schematics(
             is_default=True,
             is_add_schematics=True,

@@ -13,20 +13,17 @@ from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.force.force_mt import ForceMT
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.output.output import Output
 
 from pyleecan._core.io.load import load
 from pyleecan.plot.style import dict_2D, dict_3D
 
 from pyleecan.definitions import DATA_DIR
 
-from tests._test_paths import save_validation_path as save_path
-
 
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_AGSF_SynRM(nb_worker=int(cpu_count() / 2)):
+def test_AGSF_SynRM(tmp_path, nb_worker=int(cpu_count() / 2)):
     """Validation of a SynRM machine from Syr-e r29 open source software
     https://sourceforge.net/projects/syr-e/
     Test compute air-gap surface force with Maxwell Tensor and load the results
@@ -76,24 +73,24 @@ def test_AGSF_SynRM(nb_worker=int(cpu_count() / 2)):
     out = simu.run()
 
     # Test save with MeshSolution object in out
-    out.save(save_path=save_path + "/Output.json")
+    out.save(save_path=tmp_path / "Output.json")
 
     # Plot the AGSF as a function of space with the spatial fft
     r_max = 78
     out.force.AGSF.plot_2D_Data(
         "angle{°}",
         "time[0]",
-        save_path=join(save_path, "test_FM_SynRM_FL_001_plot_force_space.png"),
+        save_path=join(tmp_path, "test_FM_SynRM_FL_001_plot_force_space.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.force.AGSF.plot_2D_Data(
         "wavenumber=[0," + str(r_max) + "]",
         "time[0]",
-        save_path=join(save_path, "test_FM_SynRM_FL_001_plot_force_space_fft.png"),
+        save_path=join(tmp_path, "test_FM_SynRM_FL_001_plot_force_space_fft.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     # Plot the AGSF as a function of time with the time fft
@@ -101,22 +98,22 @@ def test_AGSF_SynRM(nb_worker=int(cpu_count() / 2)):
     out.force.AGSF.plot_2D_Data(
         "time",
         "angle[0]",
-        save_path=join(save_path, "test_FM_SynRM_FL_001_plot_force_time.png"),
+        save_path=join(tmp_path, "test_FM_SynRM_FL_001_plot_force_time.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.force.AGSF.plot_2D_Data(
         "freqs=[0," + str(freq_max) + "]",
         "angle[0]",
-        save_path=join(save_path, "test_FM_SynRM_FL_001_plot_force_time_fft.png"),
+        save_path=join(tmp_path, "test_FM_SynRM_FL_001_plot_force_time_fft.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     # ------------------------------------------------------
 
-    load_path = join(save_path, "Output.json")
+    load_path = join(tmp_path, "Output.json")
 
     # Test to load the Meshsolution object (inside the output):
     with open(load_path) as json_file:
@@ -128,17 +125,17 @@ def test_AGSF_SynRM(nb_worker=int(cpu_count() / 2)):
     out.force.AGSF.plot_2D_Data(
         "angle{°}",
         "time[0]",
-        save_path=join(save_path, "test_FM_SynRM_FL_001_plot_force_space2.png"),
+        save_path=join(tmp_path, "test_FM_SynRM_FL_001_plot_force_space2.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.force.AGSF.plot_2D_Data(
         "wavenumber=[0," + str(r_max) + "]",
         "time[0]",
-        save_path=join(save_path, "test_FM_SynRM_FL_001_plot_force_space_fft2.png"),
+        save_path=join(tmp_path, "test_FM_SynRM_FL_001_plot_force_space_fft2.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     # Plot the AGSF as a function of time with the time fft
@@ -146,55 +143,55 @@ def test_AGSF_SynRM(nb_worker=int(cpu_count() / 2)):
     out.force.AGSF.plot_2D_Data(
         "time",
         "angle[0]",
-        save_path=join(save_path, "test_FM_SynRM_FL_001_plot_force_space2.png"),
+        save_path=join(tmp_path, "test_FM_SynRM_FL_001_plot_force_space2.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.force.AGSF.plot_2D_Data(
         "freqs=[0," + str(freq_max) + "]",
         "angle[0]",
-        save_path=join(save_path, "test_FM_SynRM_FL_001_plot_force_space_fft2.png"),
+        save_path=join(tmp_path, "test_FM_SynRM_FL_001_plot_force_space_fft2.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.force.AGSF.plot_3D_Data(
         "freqs=[0," + str(freq_max) + "]",
         "wavenumber=[-" + str(r_max) + "," + str(r_max) + "]",
         component_list=["radial"],
-        save_path=join(save_path, "test_FM_SynRM_FL_001_plot_force_fft2.png"),
+        save_path=join(tmp_path, "test_FM_SynRM_FL_001_plot_force_fft2.png"),
         is_show_fig=False,
         is_2D_view=True,
-        **dict_3D
+        **dict_3D,
     )
 
     out.force.AGSF.plot_3D_Data(
         "freqs=[0," + str(freq_max) + "]",
         "wavenumber=[-" + str(r_max) + "," + str(r_max) + "]",
         component_list=["radial"],
-        save_path=join(save_path, "test_FM_SynRM_FL_001_plot_force_cfft2.png"),
+        save_path=join(tmp_path, "test_FM_SynRM_FL_001_plot_force_cfft2.png"),
         is_show_fig=False,
-        **dict_3D
+        **dict_3D,
     )
 
     out.force.AGSF.plot_3D_Data(
         "time",
         "angle{°}",
         component_list=["radial"],
-        save_path=join(save_path, "test_FM_SynRM_FL_001_plot_force_time_space"),
+        save_path=join(tmp_path, "test_FM_SynRM_FL_001_plot_force_time_space"),
         is_show_fig=False,
         is_2D_view=True,
-        **dict_3D
+        **dict_3D,
     )
     out.mag.B.plot_3D_Data(
         "time",
         "angle{°}",
         component_list=["radial"],
-        save_path=join(save_path, "test_FM_SynRM_FL_001_plot_flux_time_space"),
+        save_path=join(tmp_path, "test_FM_SynRM_FL_001_plot_flux_time_space"),
         is_show_fig=False,
         is_2D_view=True,
-        **dict_3D
+        **dict_3D,
     )
 
     return out
@@ -203,5 +200,3 @@ def test_AGSF_SynRM(nb_worker=int(cpu_count() / 2)):
 
 
 # To run it without pytest
-if __name__ == "__main__":
-    out = test_AGSF_SynRM()

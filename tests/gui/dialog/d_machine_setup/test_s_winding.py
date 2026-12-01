@@ -16,8 +16,6 @@ from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
 
-from tests._test_paths import save_gui_path
-
 
 class TestSWinding(object):
     """Test that the widget SWinding behave like it should"""
@@ -138,9 +136,9 @@ class TestSWinding(object):
         assert self.widget.out_Ncspc.text() == "Coils in series per parallel circuit: 6"
         assert self.widget.out_Ntspc.text() == "Turns in series per phase: 54"
 
-    def test_export_import(self):
+    def test_export_import(self, tmp_path):
         return_value = (
-            join(save_gui_path, "test_SWinding_export.csv"),
+            join(tmp_path, "test_SWinding_export.csv"),
             "CSV (*.csv)",
         )
 
@@ -228,22 +226,3 @@ class TestSWinding(object):
         rotor.winding = incomplete(Winding, p=8, qs=None)
 
         assert "Error in winding matrix gen" in self.widget.check(rotor)
-
-
-if __name__ == "__main__":
-    a = TestSWinding()
-    a.setup_class()
-    a.setup_method()
-    # a.test_init()
-    # a.test_set_wind_type()
-    # a.test_generate()
-    # a.test_export_import()
-    # a.test_set_is_reverse()
-    # a.test_set_is_reverse_layer()
-    # a.test_set_is_permute_B_C()
-    # a.test_set_Nslot()
-    a.test_set_Npcp()
-    # a.test_check()
-    # a.test_set_c_layer_def()
-    a.teardown_class()
-    print("Done")

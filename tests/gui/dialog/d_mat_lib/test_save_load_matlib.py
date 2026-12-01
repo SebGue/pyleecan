@@ -11,7 +11,6 @@ from pyleecan._core.io.load import load, load_matlib
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 from tests._test_paths import TEST_DATA_DIR
-from tests._test_paths import save_load_path as save_path
 
 
 import pytest
@@ -21,7 +20,7 @@ class Testsave_load_matlib(object):
     """Test that the widget DMachineSetup and DMatLib can save/load the MatLib (old and new)"""
 
     @pytest.fixture
-    def setup(self):
+    def setup(self, tmp_path):
         """Run at the begining of every test to setup the gui"""
 
         if not QtWidgets.QApplication.instance():
@@ -29,17 +28,12 @@ class Testsave_load_matlib(object):
         else:
             self.app = QtWidgets.QApplication.instance()
 
-        work_path = join(save_path, "Material").replace("\\", "/")
-        # Delete old test if needed
-        if isdir(work_path):
-            rmtree(work_path)
+        work_path = join(tmp_path, "Material").replace("\\", "/")
         mkdir(work_path)
 
         yield {"work_path": work_path}
 
         self.app.quit()
-
-        rmtree(work_path)
 
     def test_load_save_several_file(self, setup):
         """Check that you can load/save several machine files"""

@@ -1,24 +1,19 @@
 # -*- coding: utf-8 -*-
 from os.path import join
-import pytest
 
 import matplotlib.pyplot as plt
-from numpy import array, pi, zeros
+from numpy import pi
 
 from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.machine.machine_dfim import MachineDFIM
 from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan.slot.ventilation_polar import VentilationPolar
-from pyleecan.slot.ventilation_trap import VentilationTrap
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.slot.slot_w27 import SlotW27
 
-from tests._test_paths import save_plot_path as save_path
 from tests.plot.lam_wind import wind_mat
 
 
@@ -26,7 +21,7 @@ from tests.plot.lam_wind import wind_mat
 
 
 class Test_Slot_27_plot(object):
-    def test_Lam_Wind_27_wind_22(self):
+    def test_Lam_Wind_27_wind_22(self, tmp_path):
         """Test machine plot with Slot 27 and winding rad=2, tan=2"""
         print("\nTest plot Slot 27")
         plt.close("all")
@@ -69,34 +64,28 @@ class Test_Slot_27_plot(object):
 
         test_obj.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s27_1-Machine.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s27_1-Machine.png"))
         # Rotor + Stator + 2 for frame + 1 for shaft
         assert len(fig.axes[0].patches) == 73
 
         test_obj.rotor.plot(is_show_fig=False, machine=test_obj)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s27_2-Rotor.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s27_2-Rotor.png"))
         # 2 for lam + 4*6 for wind + 6 vent
         assert len(fig.axes[0].patches) == 32
 
         test_obj.stator.plot(is_show_fig=False, machine=test_obj)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s27_3-Stator.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s27_3-Stator.png"))
         # 2 for lam + 2*18 for wind
         assert len(fig.axes[0].patches) == 38
 
         tooth = test_obj.rotor.slot.get_surface_tooth(lam=test_obj.rotor)
         tooth.plot(color="r", is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s27_Tooth_in.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s27_Tooth_in.png"))
 
         tooth = test_obj.stator.slot.get_surface_tooth(lam=test_obj.stator)
         tooth.plot(color="r", is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s27_Tooth_out.png"))
-
-
-if __name__ == "__main__":
-    a = Test_Slot_27_plot()
-    a.test_Lam_Wind_27_wind_22()
-    print("Done")
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s27_Tooth_out.png"))

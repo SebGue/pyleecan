@@ -13,14 +13,22 @@ from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.machine.shaft import Shaft
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
-from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import SMachineDimension
-from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import SMachineType
+from pyleecan.gui.dialog.d_machine_setup.s_machine_dimension.s_machine_dimension import (
+    SMachineDimension,
+)
+from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import (
+    SMachineType,
+)
 from pyleecan.gui.dialog.d_machine_setup.sw_pole.sw_pole import SWPole
 from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot60.pw_slot60 import PWSlot60
 from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCond
-from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11 import PCondType11
-from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.p_cond_type12 import PCondType12
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11 import (
+    PCondType11,
+)
+from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type12.p_cond_type12 import (
+    PCondType12,
+)
 from pyleecan.machine.cond_type11 import CondType11
 from pyleecan.machine.cond_type12 import CondType12
 from pyleecan.gui.dialog.d_machine_setup.s_winding.s_winding import SWinding
@@ -31,7 +39,6 @@ from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
 from tests.gui import gui_option  # Set unit as [m]
 
 from pyleecan._core.io.load import load_matlib
-from tests._test_paths import save_gui_path as save_path
 
 from pyleecan.definitions import DATA_DIR
 
@@ -41,9 +48,6 @@ mpl_logger = logging.getLogger("matplotlib")
 mpl_logger.setLevel(logging.WARNING)
 
 matlib_path = join(DATA_DIR, "material")
-save_path = join(save_path, "Test_New_Zoe")
-if not isdir(save_path):
-    makedirs(save_path)
 
 
 class TestNewMachineZoe(object):
@@ -66,8 +70,10 @@ class TestNewMachineZoe(object):
             material_dict=material_dict, machine_path=join(DATA_DIR, "machine")
         )
 
-    def build_Zoe(self, res_path):
-        """Create a new machine"""
+    def build_Zoe(self, tmp_path):
+        """Create a new machine, return the folder of the results"""
+        res_path = (tmp_path / "results").as_posix()
+        makedirs(res_path)
         # Load data for readibility
         self.widget.nav_step.count() == 12
 
@@ -316,13 +322,11 @@ class TestNewMachineZoe(object):
         self.widget.w_step.b_plot_linear.clicked.emit()
         assert isinstance(self.widget.w_step.fig_linear, plt.Figure)
 
-        file_path = join(save_path, "winding_export.csv")
+        file_path = join(tmp_path, "winding_export.csv")
         return_value = (
             file_path,
             "CSV (*.csv)",
         )
-        if isfile(file_path):  # Written by the other test of the class
-            remove(file_path)
         with mock.patch(
             "PySide6.QtWidgets.QFileDialog.getSaveFileName", return_value=return_value
         ):
@@ -778,16 +782,16 @@ class TestNewMachineZoe(object):
         self.widget.w_step.lf_I1.editingFinished.emit()
         self.widget.w_step.lf_I2.setValue(80)
         self.widget.w_step.lf_I2.editingFinished.emit()
+        return res_path
 
     def test_Zoe(self, tmp_path):
         """Machine set with the GUI, up to the definition of the simulation"""
-        self.build_Zoe(tmp_path.as_posix())
+        self.build_Zoe(tmp_path)
 
     @pytest.mark.femm
     def test_Zoe_femm(self, tmp_path):
         """Simulation run from the GUI"""
-        res_path = tmp_path.as_posix()
-        self.build_Zoe(res_path)
+        res_path = self.build_Zoe(tmp_path)
         assert len(listdir(res_path)) == 0
         with mock.patch("PySide6.QtWidgets.QMessageBox.information", return_value=None):
             self.widget.w_step.b_next.clicked.emit()

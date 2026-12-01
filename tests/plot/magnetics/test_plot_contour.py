@@ -11,13 +11,12 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.machine.skew import Skew
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
-from tests._test_paths import save_plot_path as save_path
 
 
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_SPMSM015_plot_contour_B_FEMM():
+def test_SPMSM015_plot_contour_B_FEMM(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
     SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
@@ -52,23 +51,23 @@ def test_SPMSM015_plot_contour_B_FEMM():
 
     mag_mesh = out.mag.get_meshsolution()
 
-    mag_mesh.plot_contour(is_show_fig=False, save_path=join(save_path, "plot_mesh.png"))
+    mag_mesh.plot_contour(is_show_fig=False, save_path=join(tmp_path, "plot_mesh.png"))
     mag_mesh.get_group("stator core").plot_contour(
         is_show_fig=False,
-        save_path=join(save_path, "plot_mesh_stator.png"),
+        save_path=join(tmp_path, "plot_mesh_stator.png"),
     )
     # out.mag.get_meshsolution().plot_contour(
     #     is_animated=True,
     #     group_names="stator core",
     #     is_show_fig=False,
-    #     save_path=join(save_path, "plot_mesh_stator.gif"),
+    #     save_path=join(tmp_path, "plot_mesh_stator.gif"),
     # )
 
 
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_Benchmark_plot_contour_B_FEMM():
+def test_Benchmark_plot_contour_B_FEMM(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
     Benchmark = load(join(DATA_DIR, "machine", "Benchmark.json"))
@@ -92,27 +91,27 @@ def test_Benchmark_plot_contour_B_FEMM():
 
     out = simu.run()
 
-    out.plot_B_mesh(save_path=join(save_path, "plot_B_mesh.png"))
+    out.plot_B_mesh(save_path=join(tmp_path, "plot_B_mesh.png"))
 
     # out.plot_B_mesh(
     #     group_names="stator core",
     #     is_animated=True,
     #     is_show_fig=False,
-    #     save_path=join(save_path, "plot_B_mesh.gif"),
+    #     save_path=join(tmp_path, "plot_B_mesh.gif"),
     # )
 
     mag_mesh = out.mag.get_meshsolution()
 
     mag_mesh.get_group(["rotor magnets", "rotor core"]).plot_contour(
         is_show_fig=False,
-        save_path=join(save_path, "plot_mesh_stator.png"),
+        save_path=join(tmp_path, "plot_mesh_stator.png"),
     )
 
 
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_Benchmark_skew_plot_contour_B_FEMM():
+def test_Benchmark_skew_plot_contour_B_FEMM(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
     Benchmark = load(join(DATA_DIR, "machine", "Benchmark.json"))
@@ -143,26 +142,19 @@ def test_Benchmark_skew_plot_contour_B_FEMM():
     out = simu.run()
 
     out.plot_B_mesh(
-        "time[2]", "indice", "z[1]", save_path=join(save_path, "plot_B_mesh.png")
+        "time[2]", "indice", "z[1]", save_path=join(tmp_path, "plot_B_mesh.png")
     )
 
     # out.plot_B_mesh(
     #     group_names="stator core",
     #     is_animated=True,
     #     is_show_fig=False,
-    #     save_path=join(save_path, "plot_B_mesh.gif"),
+    #     save_path=join(tmp_path, "plot_B_mesh.gif"),
     # )
 
     mag_mesh = out.mag.get_meshsolution()
 
     mag_mesh.get_group(["rotor magnets", "rotor core"]).plot_contour(
         is_show_fig=False,
-        save_path=join(save_path, "plot_mesh_stator.png"),
+        save_path=join(tmp_path, "plot_mesh_stator.png"),
     )
-
-
-if __name__ == "__main__":
-    # test_SPMSM015_plot_contour_B_FEMM()
-    # test_Benchmark_plot_contour_B_FEMM()
-    test_Benchmark_skew_plot_contour_B_FEMM()
-    print("Done")

@@ -8,7 +8,6 @@ from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.definitions import config_dict
-from tests._test_paths import save_plot_path as save_path
 
 
 @pytest.fixture(scope="module")
@@ -28,7 +27,7 @@ def test_obj():
     return test_obj
 
 
-def test_slot(test_obj):
+def test_slot(test_obj, tmp_path):
     """Schematics for slot number"""
     CURVE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["CURVE_COLORS"]
 
@@ -53,10 +52,10 @@ def test_slot(test_obj):
     ax.text(test_obj.Rext * 1.2, 0.1, "X axis")
 
     # Save
-    fig.savefig(join(save_path, "test_Wind_Slot.png"))
+    fig.savefig(join(tmp_path, "test_Wind_Slot.png"))
 
 
-def test_rad_tan(test_obj):
+def test_rad_tan(test_obj, tmp_path):
     """Schematics for rad/tan layer"""
 
     plt.close("all")
@@ -81,4 +80,4 @@ def test_rad_tan(test_obj):
     fig.axes[0].get_legend().remove()
 
     # Save
-    fig.savefig(join(save_path, "test_Wind_Layer.png"))
+    fig.savefig(join(tmp_path, "test_Wind_Layer.png"))

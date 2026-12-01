@@ -1,22 +1,15 @@
 # -*- coding: utf-8 -*-
 
 import pytest
-from os import mkdir
-from os.path import isdir, join
+from os.path import join
 
 from numpy import linspace
 import matplotlib.pyplot as plt
 
 from pyleecan.import_data.import_gen_tooth_saw import ImportGenToothSaw
-from tests._test_paths import save_plot_path as save_path
 
 
-save_path = join(save_path, "Import")
-if not isdir(save_path):
-    mkdir(save_path)
-
-
-def test_forward():
+def test_forward(tmp_path):
     """Check that the ImportGenToothSaw can generate forward toothsaw"""
     Tf = 2
     N = 2048 * 4
@@ -30,7 +23,7 @@ def test_forward():
     plt.close("all")
     plt.plot(time, result)
     fig = plt.gcf()
-    fig.savefig(join(save_path, "test_forward.png"))
+    fig.savefig(join(tmp_path, "test_forward.png"))
 
     # Check the signal
     assert result.shape == (N,)
@@ -40,7 +33,7 @@ def test_forward():
     assert result[-1] == pytest.approx(-0.004, abs=0.001)
 
 
-def test_forward_delay():
+def test_forward_delay(tmp_path):
     """Check that the ImportGenToothSaw can generate forward toothsaw"""
     Tf = 2
     N = 2048 * 4
@@ -54,7 +47,7 @@ def test_forward_delay():
     plt.close("all")
     plt.plot(time, result)
     fig = plt.gcf()
-    fig.savefig(join(save_path, "test_forward_delay.png"))
+    fig.savefig(join(tmp_path, "test_forward_delay.png"))
 
     # Check the signal
     assert result.shape == (N,)
@@ -64,7 +57,7 @@ def test_forward_delay():
     assert result[-1] == pytest.approx(-0.8, abs=0.01)
 
 
-def test_backward():
+def test_backward(tmp_path):
     """Check that the ImportGenToothSaw can generate backward toothsaw"""
     Tf = 1
     N = 2048 * 4
@@ -78,7 +71,7 @@ def test_backward():
     plt.close("all")
     plt.plot(time, result)
     fig = plt.gcf()
-    fig.savefig(join(save_path, "test_backward.png"))
+    fig.savefig(join(tmp_path, "test_backward.png"))
 
     # Check the signal
     assert result.shape == (N,)
@@ -88,7 +81,7 @@ def test_backward():
     assert result[-1] == pytest.approx(0.0039, abs=0.01)
 
 
-def test_sym():
+def test_sym(tmp_path):
     """Check that the ImportGenToothSaw can generate symmetry toothsaw"""
     Tf = 1
     N = 2048 * 4
@@ -102,7 +95,7 @@ def test_sym():
     plt.close("all")
     plt.plot(time, result)
     fig = plt.gcf()
-    fig.savefig(join(save_path, "test_sym.png"))
+    fig.savefig(join(tmp_path, "test_sym.png"))
 
     # Check the signal
     assert result.shape == (N,)

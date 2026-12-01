@@ -5,8 +5,6 @@ import pytest
 from numpy import argmax, cos, abs as np_abs, angle as np_angle, exp, pi, array, zeros
 from pyleecan.simulation.op_dq import OPdq
 
-from tests._test_paths import save_plot_path as save_path
-from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
@@ -21,7 +19,7 @@ from pyleecan.definitions import config_dict
 CURVE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["CURVE_COLORS"]
 
 
-def test_axis_LamSlotMag():
+def test_axis_LamSlotMag(tmp_path):
     """Axis convention for LamSlot with magnet"""
     SIPMSM_001 = load(join(DATA_DIR, "machine", "SIPMSM_001.json"))
     SIPMSM_001.rotor.plot(is_show_fig=False, machine=SIPMSM_001)
@@ -62,13 +60,13 @@ def test_axis_LamSlotMag():
 
     # Save and check
     fig = plt.gcf()
-    fig.savefig(join(save_path, "test_axis_LamSlotMag.png"))
+    fig.savefig(join(tmp_path, "test_axis_LamSlotMag.png"))
     assert D_axis == pi / 4
     assert Q_axis == pi / 2
     plt.close("all")
 
 
-def test_axis_LamHoleMag():
+def test_axis_LamHoleMag(tmp_path):
     """Axis convention for LamHole with magnet"""
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     Toyota_Prius.rotor.plot(is_show_fig=False, machine=Toyota_Prius)
@@ -109,13 +107,13 @@ def test_axis_LamHoleMag():
 
     # Save and check
     fig = plt.gcf()
-    fig.savefig(join(save_path, "test_axis_LamHoleMag.png"))
+    fig.savefig(join(tmp_path, "test_axis_LamHoleMag.png"))
     assert D_axis == pi / 8
     assert Q_axis == pi / 4
     plt.close("all")
 
 
-def test_axis_LamHole():
+def test_axis_LamHole(tmp_path):
     """Axis convention for LamHole"""
     SynRM_001 = load(join(DATA_DIR, "machine", "SynRM_001.json"))
     SynRM_001.rotor.plot(is_show_fig=False, machine=SynRM_001)
@@ -157,7 +155,7 @@ def test_axis_LamHole():
     plt.title("Rotor of SynRM")
     # Save and check
     fig = plt.gcf()
-    fig.savefig(join(save_path, "test_axis_LamHole.png"))
+    fig.savefig(join(tmp_path, "test_axis_LamHole.png"))
     assert D_axis == 0
     assert Q_axis == pi / 4
     plt.close("all")
@@ -165,7 +163,7 @@ def test_axis_LamHole():
 
 @pytest.mark.femm
 @pytest.mark.slow
-def test_axis_LamWind():
+def test_axis_LamWind(tmp_path):
     """Axis convention for LamWind"""
     SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
     SCIM_001.stator.plot(is_show_fig=False, machine=SCIM_001)
@@ -207,10 +205,10 @@ def test_axis_LamWind():
 
     # Save and check
     fig = plt.gcf()
-    fig.savefig(join(save_path, "test_axis_LamWind.png"))
+    fig.savefig(join(tmp_path, "test_axis_LamWind.png"))
 
     SCIM_001.stator.plot_mmf_unit(
-        save_path=join(save_path, "test_axis_LamWind_mmf.png"), machine=SCIM_001
+        save_path=join(tmp_path, "test_axis_LamWind_mmf.png"), machine=SCIM_001
     )
 
     # Plot maximum of the fundamental of the mmf
@@ -243,7 +241,7 @@ def test_axis_LamWind():
         "Max at " + format(d_angle, ".5g") + " rad",
     )
 
-    fig.savefig(join(save_path, "test_axis_LamWind_fund.png"))
+    fig.savefig(join(tmp_path, "test_axis_LamWind_fund.png"))
 
     simu = Simu1(name="test_axis_LamWind", machine=SCIM_001)
 
@@ -284,10 +282,5 @@ def test_axis_LamWind():
     Br = out.mag.B.components["radial"].get_along("time", "angle")
     fig.axes[0].plot(d_angle, max(max(Br)), "rx")
     fig.axes[0].text(d_angle, max(max(Br)), "Max of mmf")
-    fig.savefig(join(save_path, "test_axis_LamWind_flux.png"))
+    fig.savefig(join(tmp_path, "test_axis_LamWind_flux.png"))
     plt.close("all")
-
-
-if __name__ == "__main__":
-    test_axis_LamWind()
-    print("Done")

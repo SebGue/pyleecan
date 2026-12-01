@@ -19,9 +19,10 @@ from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.d_notch_tab import DNotchTa
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.w_notch.w_notch import WNotch
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot10.pm_slot10 import PMSlot10
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot11.pm_slot11 import PMSlot11
-from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import WSlotCirc
+from pyleecan.gui.dialog.d_machine_setup.sm_slot.w_slot_circ.w_slot_circ import (
+    WSlotCirc,
+)
 from pyleecan.gui.dialog.d_machine_setup.s_lam_shape.s_lam_shape import SLamShape
-from tests._test_paths import save_gui_path as save_path
 
 matlib_path = join(DATA_DIR, "material")
 machine_name = "Toyota_Prius"
@@ -67,7 +68,7 @@ class TestNotcheAddition(object):
         cls.app.quit()
 
     @pytest.mark.slow
-    def test_notch_addition(self):
+    def test_notch_addition(self, tmp_path):
         """Checking that the UI allow the definition and the addition to a machine"""
 
         assert self.widget.machine.name == "Toyota_Prius"
@@ -308,13 +309,7 @@ class TestNotcheAddition(object):
 
         # Step 4 : Saving the machine with notches
         # Making sure that the updated machine was saved
-        file_path = join(save_path, "Machine", machine_name + "_with_notch.json")
-
-        # Check that the file didn't already exist
-        if isfile(file_path):
-            remove(file_path)
-        assert not isfile(file_path)
-
+        file_path = join(tmp_path, machine_name + "_with_notch.json")
         return_value = (file_path, "Json (*.json)")
         with mock.patch(
             "PySide6.QtWidgets.QFileDialog.getSaveFileName", return_value=return_value
@@ -324,10 +319,7 @@ class TestNotcheAddition(object):
 
         self.widget.close()
 
-        # Check that the file now exist => delete for next test
         assert isfile(file_path)
-        remove(file_path)
-        assert not isfile(file_path)
 
     def test_cancel_button(self):
         """Checking that when clicking on cancel button, the machine is not update (no new notches added)"""
@@ -430,7 +422,9 @@ class TestNotcheAddition(object):
         ):
             notche_wid.b_plot.clicked.emit()
 
-        assert notche_wid.err_msg == "Unable to generate a preview:\nYou must set W0, H0 !"
+        assert (
+            notche_wid.err_msg == "Unable to generate a preview:\nYou must set W0, H0 !"
+        )
 
         # Detecting that an error is raised after clicking on ok button of DNotchTab
         with mock.patch(
@@ -559,16 +553,3 @@ class TestNotcheAddition(object):
             return_value=QtWidgets.QMessageBox.No,
         ):
             self.widget.close()
-
-
-if __name__ == "__main__":
-    a = TestNotcheAddition()
-    a.setup_class()
-    a.setup_method()
-    a.test_notch_addition()
-    # a.test_cancel_button()
-    # a.test_notch_addition_without_input()
-    # a.test_notch_addition_wrong_input()
-    # a.test_set_empty_floatedit()
-    a.teardown_class()
-    print("Done")

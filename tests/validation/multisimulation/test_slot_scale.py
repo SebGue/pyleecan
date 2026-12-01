@@ -7,23 +7,15 @@ import numpy as np
 
 ## Reference simulation
 from pyleecan.simulation.simu1 import Simu1
-from numpy import pi, ones, zeros, linspace
+from numpy import zeros, linspace
 from os.path import join
-import matplotlib.pyplot as plt
-from tests._test_paths import save_validation_path as save_path
 
 from pyleecan.simulation.simu1 import Simu1
 
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
-from pyleecan.import_data.import_gen_vect_sin import ImportGenVectSin
-from pyleecan.import_data.import_gen_matrix_sin import ImportGenMatrixSin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.force.force_mt import ForceMT
-from pyleecan.electrical.eec_pmsm import EEC_PMSM
-from pyleecan.electrical.drive_wave import DriveWave
-from pyleecan.output.output import Output
 
 # Load the machine
 from os.path import join
@@ -35,7 +27,7 @@ import pytest
 
 @pytest.mark.femm
 @pytest.mark.slow
-def test_slot_scale():
+def test_slot_scale(tmp_path):
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     ref_simu = Simu1(name="test_slot_scale", machine=Toyota_Prius)
 
@@ -134,9 +126,5 @@ def test_slot_scale():
         y_symbol="Tem_av",
         title="Average torque in function of the stator slot scale factor ",
         is_show_fig=False,
-        save_path=join(save_path, "test_slot_scale"),
+        save_path=join(tmp_path, "test_slot_scale"),
     )
-
-
-if __name__ == "__main__":
-    test_slot_scale()

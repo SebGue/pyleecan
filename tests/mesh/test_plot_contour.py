@@ -1,15 +1,13 @@
 import numpy as np
-import pytest
 
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.node_mat import NodeMat
 from pyleecan.mesh.solution_mat import SolutionMat
-from tests._test_paths import save_plot_path as save_path
 
 
-def test_plot_contour_1group():
+def test_plot_contour_1group(tmp_path):
     mesh = MeshMat(dimension=3)
     mesh.node = NodeMat()
     mesh.node.add_node([0, 0, 0])
@@ -35,15 +33,15 @@ def test_plot_contour_1group():
     MSol = MeshSolution(mesh=mesh, solution_dict={solution.label: solution})
     MSol.group = {"stator core": np.array([11, 12])}
 
-    MSol.plot_contour(is_show_fig=False, save_path=save_path + "/plot_mesh.png")
+    MSol.plot_contour(is_show_fig=False, save_path=tmp_path / "plot_mesh.png")
     Msol_stator = MSol.get_group("stator core")
     Msol_stator.plot_contour(
         is_show_fig=False,
-        save_path=save_path + "/plot_mesh_stator.png",
+        save_path=tmp_path / "plot_mesh_stator.png",
     )
 
 
-def test_plot_contour_2group():
+def test_plot_contour_2group(tmp_path):
     mesh = MeshMat()
     mesh.element_dict["triangle"] = ElementMat(nb_node_per_element=3)
     mesh.node = NodeMat()
@@ -84,13 +82,8 @@ def test_plot_contour_2group():
     meshsol.group["stator"] = np.array([11])
     meshsol.group["rotor"] = np.array([98, 100, 101])
 
-    meshsol.plot_contour(is_show_fig=False, save_path=save_path + "/plot_mesh.png")
+    meshsol.plot_contour(is_show_fig=False, save_path=tmp_path / "plot_mesh.png")
     meshsol.get_group(["stator", "rotor"]).plot_contour(
         is_show_fig=False,
-        save_path=save_path + "/plot_mesh_stator.png",
+        save_path=tmp_path / "plot_mesh_stator.png",
     )
-
-
-if __name__ == "__main__":
-    test_plot_contour_1group()
-    test_plot_contour_2group()

@@ -1,6 +1,4 @@
-import pytest
 from os.path import join
-import matplotlib.pyplot as plt
 from numpy import linspace, pi
 
 from pyleecan._core.io.load import load
@@ -11,10 +9,9 @@ from pyleecan.slot.slot_circ import SlotCirc
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 
 from pyleecan.definitions import DATA_DIR
-from tests._test_paths import save_plot_path as save_path
 
 
-def test_LamSlotMultiWind(is_show_fig=False):
+def test_LamSlotMultiWind(tmp_path, is_show_fig=False):
     # Load machine
     SPMSM_001 = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
 
@@ -72,10 +69,5 @@ def test_LamSlotMultiWind(is_show_fig=False):
 
     # Plot the machine
     SPMSM_001.plot(
-        is_show_fig=is_show_fig, save_path=join(save_path, "test_LamSlotMultiWind.png")
+        is_show_fig=is_show_fig, save_path=join(tmp_path, "test_LamSlotMultiWind.png")
     )
-
-
-if __name__ == "__main__":
-    test_LamSlotMultiWind(is_show_fig=True)
-    plt.show()

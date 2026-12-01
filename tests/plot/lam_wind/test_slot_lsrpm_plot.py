@@ -3,22 +3,11 @@ from os.path import join
 import pytest
 
 import matplotlib.pyplot as plt
-from numpy import array, pi, zeros
+from numpy import array, zeros
 
-from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
-from pyleecan.machine.machine_dfim import MachineDFIM
-from pyleecan.machine.shaft import Shaft
-from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan.slot.ventilation_polar import VentilationPolar
-from pyleecan.slot.ventilation_trap import VentilationTrap
-from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w_lsrpm import SlotWLSRPM
-
-from tests._test_paths import save_plot_path as save_path
-
 
 
 """unittest for Lamination with winding plot"""
@@ -107,12 +96,12 @@ wind_mat_LSRPM[1, 1, :, :] = array(
 ).T
 
 
-def test_Lam_Wind_LSRPM_wind_tan(machine):
+def test_Lam_Wind_LSRPM_wind_tan(machine, tmp_path):
     """Test machine plot with Slot LSRPM and winding rad=1, tan=2"""
     machine.winding = WindingUD(wind_mat=wind_mat_LSRPM, qs=6, p=4, Lewout=0)
     machine.plot(is_show_fig=False)
     fig = plt.gcf()
-    fig.savefig(join(save_path, "test_Lam_Wind_sLSRPM_2-tan-wind.png"))
+    fig.savefig(join(tmp_path, "test_Lam_Wind_sLSRPM_2-tan-wind.png"))
     # 2 for lam + Zs*2 for wind
     # assert len(fig.axes[0].patches) == 26
 

@@ -3,9 +3,8 @@ from os import makedirs
 from multiprocessing import cpu_count
 import matplotlib.pyplot as plt
 import pytest
-from tests._test_paths import save_validation_path as save_path
 
-from numpy import exp, sqrt, pi, max as np_max
+from numpy import pi
 from numpy.testing import assert_array_almost_equal
 
 from pyleecan.simulation.op_dq import OPdq
@@ -26,9 +25,9 @@ from pyleecan.definitions import DATA_DIR
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_FEMM_NotchKey_Airgap():
+def test_FEMM_NotchKey_Airgap(tmp_path):
     """Validation of NotchKey in FEMM"""
-    res_path = join(save_path, "NotchKey_Airgap")
+    res_path = join(tmp_path, "NotchKey_Airgap")
     if not isdir(res_path):
         makedirs(res_path)
     B = load(join(DATA_DIR, "machine", "Benchmark.json"))
@@ -96,7 +95,7 @@ def test_FEMM_NotchKey_Airgap():
 
     # Check machine in FEMM with sym
     simu = Simu1(name="test_FEMM_Mag_Key", machine=B)
-    simu.path_result = join(save_path, simu.name)
+    simu.path_result = join(tmp_path, simu.name)
     simu.input = InputCurrent(
         OP=OPdq(N0=1000, Id_ref=0, Iq_ref=0),
         Na_tot=2048,
@@ -129,9 +128,9 @@ def test_FEMM_NotchKey_Airgap():
         "time[0]",
         data_list=[out2.mag.B],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_B_space.png"),
+        save_path=join(tmp_path, simu.name + "_B_space.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     # Compare both simu
@@ -154,9 +153,9 @@ def test_FEMM_NotchKey_Airgap():
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_FEMM_NotchKey_inner():
+def test_FEMM_NotchKey_inner(tmp_path):
     """Validation of NotchKey in FEMM"""
-    res_path = join(save_path, "NotchKey_inner")
+    res_path = join(tmp_path, "NotchKey_inner")
     if not isdir(res_path):
         makedirs(res_path)
     B = load(join(DATA_DIR, "machine", "Benchmark.json"))
@@ -221,7 +220,7 @@ def test_FEMM_NotchKey_inner():
 
     # Check machine in FEMM with sym
     simu = Simu1(name="test_FEMM_Mag_Key", machine=B)
-    simu.path_result = join(save_path, simu.name)
+    simu.path_result = join(tmp_path, simu.name)
     simu.input = InputCurrent(
         OP=OPdq(N0=1000, Id_ref=0, Iq_ref=0),
         Na_tot=2048,
@@ -254,9 +253,9 @@ def test_FEMM_NotchKey_inner():
         "time[0]",
         data_list=[out2.mag.B],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_B_space.png"),
+        save_path=join(tmp_path, simu.name + "_B_space.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     # Compare both simu
@@ -279,9 +278,9 @@ def test_FEMM_NotchKey_inner():
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_FEMM_NotchKey_2():
+def test_FEMM_NotchKey_2(tmp_path):
     """Validation of NotchKey in FEMM, 2 key with B(H) curves"""
-    res_path = join(save_path, "NotchKey_2")
+    res_path = join(tmp_path, "NotchKey_2")
     if not isdir(res_path):
         makedirs(res_path)
     B = load(join(DATA_DIR, "machine", "Benchmark.json"))
@@ -338,7 +337,7 @@ def test_FEMM_NotchKey_2():
 
     # Check machine in FEMM with sym
     simu = Simu1(name="test_FEMM_Mag_Key_2", machine=B)
-    simu.path_result = join(save_path, simu.name)
+    simu.path_result = join(tmp_path, simu.name)
     simu.input = InputCurrent(
         OP=OPdq(N0=1000, Id_ref=0, Iq_ref=0),
         Na_tot=2048,
@@ -365,9 +364,9 @@ def test_FEMM_NotchKey_2():
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_FEMM_NotchKey_NoCut():
+def test_FEMM_NotchKey_NoCut(tmp_path):
     """Validation of NotchKey in FEMM, No key on Ox axis"""
-    res_path = join(save_path, "NotchKey_NoCut")
+    res_path = join(tmp_path, "NotchKey_NoCut")
     if not isdir(res_path):
         makedirs(res_path)
     B = load(join(DATA_DIR, "machine", "Benchmark.json"))
@@ -437,7 +436,7 @@ def test_FEMM_NotchKey_NoCut():
 
     # Check machine in FEMM with sym
     simu = Simu1(name="test_FEMM_Mag_Key_NoCut", machine=B)
-    simu.path_result = join(save_path, simu.name)
+    simu.path_result = join(tmp_path, simu.name)
     simu.input = InputCurrent(
         OP=OPdq(N0=1000, Id_ref=0, Iq_ref=0),
         Na_tot=2048,
@@ -470,9 +469,9 @@ def test_FEMM_NotchKey_NoCut():
         "time[0]",
         data_list=[out2.mag.B],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_B_space.png"),
+        save_path=join(tmp_path, simu.name + "_B_space.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     # Compare both simu
@@ -493,9 +492,3 @@ def test_FEMM_NotchKey_NoCut():
 
 
 # To run it without pytest
-if __name__ == "__main__":
-    out = test_FEMM_NotchKey_NoCut()
-    out = test_FEMM_NotchKey_Airgap()
-    out = test_FEMM_NotchKey_inner()
-    out = test_FEMM_NotchKey_2()
-    print("Done")

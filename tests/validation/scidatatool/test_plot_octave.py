@@ -1,17 +1,15 @@
 from os.path import join
 
 import numpy as np
-import pytest
 from numpy.random import default_rng
 
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_freq import DataFreq
 from pyleecan.scidatatool.norm_ref import NormRef as Norm_ref
 from tests._test_paths import TEST_DATA_DIR
-from tests._test_paths import save_validation_path
 
 
-def test_plot_octave():
+def test_plot_octave(tmp_path):
 
     # Load data
     spec_data = np.load(join(TEST_DATA_DIR, "pinknoise_third_oct.npy"))
@@ -55,9 +53,5 @@ def test_plot_octave():
         type_plot="octave",
         data_list=[third_spec_1, third_spec_2],
         is_show_fig=False,
-        save_path=join(save_validation_path, "plot_2D_octave.png"),
+        save_path=join(tmp_path, "plot_2D_octave.png"),
     )
-
-
-if __name__ == "__main__":
-    test_plot_octave()

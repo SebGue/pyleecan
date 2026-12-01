@@ -13,7 +13,6 @@ from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.magnet import Magnet
 from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.hole_m51 import HoleM51
-from tests._test_paths import save_plot_path as save_path
 
 
 """pytest for Lamination with Hole 51 plot"""
@@ -55,7 +54,7 @@ class Test_Hole_51_plot(object):
         test_obj.frame = Frame(Rint=0.12, Rext=0.12, Lfra=0.7)
         return test_obj
 
-    def test_Lam_Hole_51_012(self, machine):
+    def test_Lam_Hole_51_012(self, machine, tmp_path):
         """Test machine plot hole 51 with all magnets"""
         machine.rotor.hole[0].magnet_0 = Magnet()
         machine.rotor.hole[0].magnet_1 = Magnet()
@@ -63,83 +62,83 @@ class Test_Hole_51_plot(object):
 
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s51_1-Rotor_012.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s51_1-Rotor_012.png"))
         # 2 for lam + 7*8 for holes
         assert len(fig.axes[0].patches) == 58
 
-    def test_Lam_Hole_51_N12(self, machine):
+    def test_Lam_Hole_51_N12(self, machine, tmp_path):
         """Test machine plot hole 51 with no magnet_0"""
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = Magnet()
         machine.rotor.hole[0].magnet_2 = Magnet()
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s51_2-Rotor_N12.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s51_2-Rotor_N12.png"))
         # 2 for lam + 5*8 for holes
         assert len(fig.axes[0].patches) == 42
 
-    def test_Lam_Hole_51_0N2(self, machine):
+    def test_Lam_Hole_51_0N2(self, machine, tmp_path):
         """Test machine plot hole 51 with no magnet_1"""
         machine.rotor.hole[0].magnet_0 = Magnet()
         machine.rotor.hole[0].magnet_1 = None
         machine.rotor.hole[0].magnet_2 = Magnet()
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s51_3-Rotor_0N2.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s51_3-Rotor_0N2.png"))
         # 2 for lam + 5*8 for holes
         assert len(fig.axes[0].patches) == 42
 
-    def test_Lam_Hole_51_NN2(self, machine):
+    def test_Lam_Hole_51_NN2(self, machine, tmp_path):
         """Test machine plot hole 51 with no magnet_0 and no magnet_1"""
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = None
         machine.rotor.hole[0].magnet_2 = Magnet()
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s51_4-Rotor_NN2.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s51_4-Rotor_NN2.png"))
         # 2 for lam + 3*8 for holes
         assert len(fig.axes[0].patches) == 26
 
-    def test_Lam_Hole_51_01N(self, machine):
+    def test_Lam_Hole_51_01N(self, machine, tmp_path):
         """Test machine plot hole 51 with no magnet_2"""
         machine.rotor.hole[0].magnet_0 = Magnet()
         machine.rotor.hole[0].magnet_1 = Magnet()
         machine.rotor.hole[0].magnet_2 = None
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s51_5-Rotor_01N.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s51_5-Rotor_01N.png"))
         # 2 for lam + 5*8 for holes
         assert len(fig.axes[0].patches) == 42
 
-    def test_Lam_Hole_51_N1N(self, machine):
+    def test_Lam_Hole_51_N1N(self, machine, tmp_path):
         """Test machine plot hole 51 with no magnet_0 and no magnet_2"""
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = Magnet()
         machine.rotor.hole[0].magnet_2 = None
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s51_6-Rotor_N1N.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s51_6-Rotor_N1N.png"))
         # 2 for lam + 3*8 for holes
         assert len(fig.axes[0].patches) == 26
 
-    def test_Lam_Hole_51_0NN(self, machine):
+    def test_Lam_Hole_51_0NN(self, machine, tmp_path):
         """Test machine plot hole 51 with no magnet_1 and no magnet_2"""
         machine.rotor.hole[0].magnet_0 = Magnet()
         machine.rotor.hole[0].magnet_1 = None
         machine.rotor.hole[0].magnet_2 = None
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s51_7-Rotor_0NN.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s51_7-Rotor_0NN.png"))
         # 2 for lam + 3*8 for holes
         assert len(fig.axes[0].patches) == 26
 
-    def test_Lam_Hole_51_NNN(self, machine):
+    def test_Lam_Hole_51_NNN(self, machine, tmp_path):
         """Test machine plot hole 51 with no magnet"""
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = None
         machine.rotor.hole[0].magnet_2 = None
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s51_8-Rotor_NNN.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s51_8-Rotor_NNN.png"))
         # 2 for lam + 1*8 for holes
         assert len(fig.axes[0].patches) == 10

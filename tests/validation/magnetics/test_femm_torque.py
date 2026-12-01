@@ -13,13 +13,12 @@ from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR, config_dict
 from pyleecan._core.io.load import load
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
-from tests._test_paths import save_validation_path as save_path
 
 
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-def test_FEMM_torque():
+def test_FEMM_torque(tmp_path):
     """Validation of a SynRM machine from Syr-e r29 open source software
     https://sourceforge.net/projects/syr-e/
     Test compute the Torque in FEMM as a function of Phi0
@@ -138,12 +137,8 @@ def test_FEMM_torque():
         xlabel="Current angle [°]",
         ylabel="Electrical torque [N.m]",
         title="Electrical torque vs current angle",
-        save_path=join(save_path, "test_FEMM_torque.png"),
+        save_path=join(tmp_path, "test_FEMM_torque.png"),
         is_show_fig=False,
     )
 
     return Xout
-
-
-if __name__ == "__main__":
-    Xout = test_FEMM_torque()

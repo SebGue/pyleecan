@@ -54,15 +54,8 @@ from pyleecan.slot.hole_m60 import HoleM60
 from pyleecan.slot.hole_m61 import HoleM61
 from pyleecan.slot.hole_m62 import HoleM62
 from pyleecan.slot.hole_m63 import HoleM63
-from tests._test_paths import SCHEMATICS_PATH
-from tests._test_paths import SCHEMATICS_POINT_PATH
-from os.path import join, isdir, isfile
-from os import makedirs, remove
+from os.path import join, isfile
 
-if not isdir(SCHEMATICS_PATH):
-    makedirs(SCHEMATICS_PATH)
-if not isdir(SCHEMATICS_POINT_PATH):
-    makedirs(SCHEMATICS_POINT_PATH)
 
 plot_test = list()
 
@@ -274,13 +267,10 @@ plot_test.extend(hole_test)
 
 # python -m pytest ./tests/plot/schematics/test_plot_schematics.py
 class Test_plot_schematics(object):
-    def test_BoreFlower(self):
+    def test_BoreFlower(self, tmp_path):
         """Bore Flower schematics"""
         file_name = "BoreFlower.png"
-        file_path = join(SCHEMATICS_PATH, file_name)
-        # Delete previous plot
-        if isfile(file_path):
-            remove(file_path)
+        file_path = join(tmp_path, file_name)
         # Plot / Save schematics
         test_obj = BoreFlower()
         test_obj.plot_schematics(
@@ -292,13 +282,10 @@ class Test_plot_schematics(object):
         )
         pass
 
-    def test_BoreSinePole(self):
+    def test_BoreSinePole(self, tmp_path):
         """Bore Flower schematics"""
         file_name = "BoreSinePole.png"
-        file_path = join(SCHEMATICS_PATH, file_name)
-        # Delete previous plot
-        if isfile(file_path):
-            remove(file_path)
+        file_path = join(tmp_path, file_name)
         # Plot / Save schematics
         test_obj = BoreSinePole()
         test_obj.plot_schematics(
@@ -418,7 +405,7 @@ class Test_plot_schematics(object):
         return file_name
 
     @pytest.mark.parametrize("test_dict", plot_test)
-    def test_plot(self, test_dict):
+    def test_plot(self, test_dict, tmp_path):
         """Generation Slot/Hole Schematics
 
         Parameters
@@ -441,10 +428,7 @@ class Test_plot_schematics(object):
 
         test_obj = test_dict["test_obj"]
         file_name = self.get_schematics_name(test_dict)
-        file_path = join(SCHEMATICS_PATH, file_name)
-        # Delete previous plot
-        if isfile(file_path):
-            remove(file_path)
+        file_path = join(tmp_path, file_name)
         # Plot / Save schematics
         print("Generating " + file_name)
 
@@ -468,7 +452,7 @@ class Test_plot_schematics(object):
                 )
                 test_dict["type_add_active"] = 0
                 file_name = self.get_schematics_name(test_dict)
-                file_path = join(SCHEMATICS_PATH, file_name)
+                file_path = join(tmp_path, file_name)
 
             plot_meth(
                 is_default=2,
@@ -480,7 +464,7 @@ class Test_plot_schematics(object):
                 is_show_fig=False,
             )
             test_dict["is_default"] = True
-            self.test_plot(test_dict)
+            self.test_plot(test_dict, tmp_path)
 
         # Generation with correct type_add_active
         else:
@@ -497,13 +481,13 @@ class Test_plot_schematics(object):
             if test_dict["type_add_active"] == 1:
                 test_dict["type_add_active"] = 3
                 file_name = self.get_schematics_name(test_dict)
-                file_path = join(SCHEMATICS_PATH, file_name)
-                self.test_plot(test_dict)
+                file_path = join(tmp_path, file_name)
+                self.test_plot(test_dict, tmp_path)
 
             # Empty
             test_dict["type_add_active"] = 0
             file_name = self.get_schematics_name(test_dict)
-            file_path = join(SCHEMATICS_PATH, file_name)
+            file_path = join(tmp_path, file_name)
             # Delete previous plot
             if isfile(file_path):
                 pass
@@ -521,7 +505,7 @@ class Test_plot_schematics(object):
                 )
 
     @pytest.mark.parametrize("test_dict", plot_test)
-    def test_plot_point(self, test_dict):
+    def test_plot_point(self, test_dict, tmp_path):
         """Genaration Slot/Hole Schematics with point
         Parameters
         ----------
@@ -541,10 +525,7 @@ class Test_plot_schematics(object):
 
         """
         file_name = type(test_dict["test_obj"]).__name__ + "_point.png"
-        file_path = join(SCHEMATICS_POINT_PATH, file_name)
-        # Delete previous plot
-        if isfile(file_path):
-            remove(file_path)
+        file_path = join(tmp_path, file_name)
         # Plot / Save schematics
         test_obj = test_dict["test_obj"]
         test_obj.plot_schematics(
@@ -557,15 +538,12 @@ class Test_plot_schematics(object):
             is_show_fig=False,
         )
 
-    def test_slotCirc_old(self):
+    def test_slotCirc_old(self, tmp_path):
         """Slot Schematics for SlotCirc, old H0 definition"""
         ## Empty
         test_obj = SlotCirc()
         file_name = "SlotCirc_empty_int_rot_old.png"
-        file_path = join(SCHEMATICS_PATH, file_name)
-        # Delete previous plot
-        if isfile(file_path):
-            remove(file_path)
+        file_path = join(tmp_path, file_name)
         # Plot / Save schematics
         print("Generating " + file_name)
         test_obj.plot_schematics(
@@ -580,10 +558,7 @@ class Test_plot_schematics(object):
         )
         # Ext stator
         file_name = "SlotCirc_empty_ext_sta_old.png"
-        file_path = join(SCHEMATICS_PATH, file_name)
-        # Delete previous plot
-        if isfile(file_path):
-            remove(file_path)
+        file_path = join(tmp_path, file_name)
         # Plot / Save schematics
         print("Generating " + file_name)
         test_obj.plot_schematics(
@@ -597,14 +572,6 @@ class Test_plot_schematics(object):
             is_show_fig=False,
         )
 
-
-if __name__ == "__main__":
-    a = Test_plot_schematics()
-    # a.test_BoreFlower()
-    # a.test_BoreSinePole()
-    a.test_plot(plot_test[41])
-    a.test_plot_point(plot_test[41])
-    a.test_plot(plot_test[19])
     # a.test_plot_point(plot_test[18])
     #
 

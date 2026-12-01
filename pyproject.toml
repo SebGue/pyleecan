@@ -163,7 +163,7 @@ exclude = [
 ]
 
 [tool.ruff]
-exclude = ["tests/results", "*.ipynb"]
+exclude = ["*.ipynb"]
 
 [tool.ruff.lint]
 select = [

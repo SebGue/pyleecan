@@ -1,20 +1,14 @@
-from os import mkdir
-from os.path import isdir, join
+from os.path import join
 
 import matplotlib.pyplot as plt
 import pytest
 
 from pyleecan.import_data.import_gen_pwm import ImportGenPWM
-from tests._test_paths import save_plot_path as save_path
-
-save_path = join(save_path, "Import")
-if not isdir(save_path):
-    mkdir(save_path)
 
 
 @pytest.mark.slow
 @pytest.mark.very_slow
-def testSPWM(is_save_fig=False):
+def testSPWM(tmp_path, is_save_fig=False):
     """Check"""
     # fs, duration, f,fmax,fmode, fswimode,fswi, fswi_max,typePWM, Vdc1, U0, type_carrier
     for ii in range(2):
@@ -53,7 +47,7 @@ def testSPWM(is_save_fig=False):
                     fig = plt.gcf()
                     fig.savefig(
                         join(
-                            save_path,
+                            tmp_path,
                             "test_ImportGenPWM_"
                             + str(ii)
                             + "_"
@@ -66,7 +60,7 @@ def testSPWM(is_save_fig=False):
 
 
 @pytest.mark.slow
-def testDPWM(is_save_fig=False):
+def testDPWM(tmp_path, is_save_fig=False):
     """Check"""
     for ii in range(9):
         # fs, duration, f,fmax,fmode, fswimode,fswi, fswi_max,typePWM, Vdc1, U0, type_carrier
@@ -100,9 +94,4 @@ def testDPWM(is_save_fig=False):
             plt.plot(time, Vas)
             plt.plot(time, carrier)
             fig = plt.gcf()
-            fig.savefig(join(save_path, "test_ImportGenPWM_" + str(ii) + ".png"))
-
-
-if __name__ == "__main__":
-    # testDPWM()
-    testSPWM()
+            fig.savefig(join(tmp_path, "test_ImportGenPWM_" + str(ii) + ".png"))

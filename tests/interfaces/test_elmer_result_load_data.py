@@ -4,7 +4,6 @@ import pytest
 
 from os.path import join
 from tests._test_paths import TEST_DATA_DIR
-from tests._test_paths import save_path
 from pyleecan.interfaces.elmer.elmer_results import ElmerResults
 
 

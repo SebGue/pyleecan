@@ -5,7 +5,6 @@ import mock
 import pytest
 from PySide6 import QtWidgets
 
-from tests._test_paths import save_gui_path
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
 from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
@@ -81,7 +80,7 @@ class TestSPreview(object):
 
     @pytest.mark.parametrize("test_dict", load_preview_test)
     @pytest.mark.femm
-    def test_load(self, test_dict):
+    def test_load(self, test_dict, tmp_path):
         """Check that you can load a machine"""
         assert isfile(test_dict["file_path"])
 
@@ -112,11 +111,7 @@ class TestSPreview(object):
         # falls back to file I/O and waits forever for a FEMM process)
         if sys.platform != "win32":
             return
-        FEMM_dir = join(save_gui_path, "Draw_FEMM")
-        if not isdir(FEMM_dir):
-            makedirs(FEMM_dir)
-        femm_path = join(FEMM_dir, self.widget.machine.name + ".fem")
-        assert not isfile(femm_path)
+        femm_path = join(tmp_path, self.widget.machine.name + ".fem")
 
         return_value = (
             femm_path,
@@ -127,13 +122,3 @@ class TestSPreview(object):
         ):
             self.widget.w_step.tab_machine.b_FEMM.clicked.emit()
         assert isfile(femm_path)
-
-
-if __name__ == "__main__":
-    a = TestSPreview()
-    a.setup_class()
-    a.setup_method()
-    for test_dict in load_preview_test:
-        a.test_load(test_dict)
-    a.teardown_class()
-    print("Done")

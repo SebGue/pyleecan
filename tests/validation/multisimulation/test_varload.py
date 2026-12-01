@@ -14,12 +14,11 @@ from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR, config_dict
 from pyleecan._core.io.load import load
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
-from tests._test_paths import save_validation_path as save_path
 
 
 @pytest.mark.femm
 @pytest.mark.slow
-def test_varload():
+def test_varload(tmp_path):
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
 
     # Initialization of the Simulation
@@ -121,17 +120,17 @@ def test_varload():
         "Phi0",
         "Tem_av",
         is_show_fig=False,
-        save_path=join(save_path, "EM_FEMM_IPMSM_varload_Tem.png"),
+        save_path=join(tmp_path, "EM_FEMM_IPMSM_varload_Tem.png"),
     )
-    # fig.savefig(join(save_path, "EM_FEMM_IPMSM_varload_Tem.png"))
+    # fig.savefig(join(tmp_path, "EM_FEMM_IPMSM_varload_Tem.png"))
 
     Xout.plot_multi(
         "Id",
         "Iq",
         is_show_fig=False,
-        save_path=join(save_path, "EM_FEMM_IPMSM_varload_Id_Iq.png"),
+        save_path=join(tmp_path, "EM_FEMM_IPMSM_varload_Id_Iq.png"),
     )
-    # fig.savefig(join(save_path, "EM_FEMM_IPMSM_varload_Id_Iq.png"))
+    # fig.savefig(join(tmp_path, "EM_FEMM_IPMSM_varload_Id_Iq.png"))
 
     curve_colors = config_dict["PLOT"]["COLOR_DICT"]["COLOR_LIST"]
 
@@ -143,13 +142,9 @@ def test_varload():
         xlabel="Current angle [°]",
         ylabel="Electrical torque [N.m]",
         title="Electrical torque vs current angle",
-        save_path=join(save_path, "EM_FEMM_IPMSM_varload_torque_validation.png"),
+        save_path=join(tmp_path, "EM_FEMM_IPMSM_varload_torque_validation.png"),
         is_show_fig=False,
     )
 
     Xout.print_memory(detail_level=4)
     return Xout
-
-
-if __name__ == "__main__":
-    Xout = test_varload()

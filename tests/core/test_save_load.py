@@ -2,10 +2,9 @@
 
 from os import getcwd, remove, listdir
 from os.path import isfile, join, isdir
-from unittest.mock import patch  # for unittest of input
 
 import pytest
-from numpy import array, ones, pi
+from numpy import array, pi
 from pyleecan.gui.utils.draft import empty_all
 from pyleecan._core.equality import differences
 from pyleecan._core.errors import InitUnKnowClassError
@@ -32,19 +31,17 @@ from pyleecan._core.io.load import load, load_list
 from pyleecan._core.errors import LoadWrongDictClassError, LoadWrongTypeError
 from pyleecan._core.errors import LoadMissingFileError
 from tests._test_paths import TEST_DATA_DIR
-from tests._test_paths import save_load_path as save_path
 from tests._test_paths import logger
 
 from pyleecan.definitions import DATA_DIR
 
 load_file_1 = join(TEST_DATA_DIR, "test_wrong_slot_load_1.json")
 load_file_2 = join(TEST_DATA_DIR, "test_wrong_slot_load_2.json")
-logger.info(save_path)
 
 """test for save and load functions"""
 
 
-def test_save_load_machine():
+def test_save_load_machine(tmp_path):
     """Check that you can save and load a machine object"""
     # SetUp
     test_obj = MachineSIPMSM(name="test", desc="test\non\nseveral lines")
@@ -57,9 +54,7 @@ def test_save_load_machine():
     test_obj.frame = None
 
     # Save Test
-    file_path = join(save_path, "test_machine.json")
-    if isfile(file_path):
-        remove(file_path)
+    file_path = join(tmp_path, "test_machine.json")
     assert isfile(file_path) == False
     test_obj.save(file_path)
     assert isfile(file_path)
@@ -99,7 +94,7 @@ def test_save_load_machine():
 
 
 @pytest.mark.femm
-def test_save_load_folder_path():
+def test_save_load_folder_path(tmp_path):
     """Save with a folder path"""
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(name="test_save_load_folder_path", machine=Toyota_Prius, struct=None)
@@ -133,13 +128,10 @@ def test_save_load_folder_path():
     test_obj = Output(simu=simu)
     test_obj.post.legend_name = "Slotless lamination"
 
-    loc_save_path = join(save_path, "FolderSaved")
+    loc_save_path = join(tmp_path, "FolderSaved")
     file_path = join(loc_save_path, "FolderSaved.json")
     logger.debug(loc_save_path)
     logger.debug(file_path)
-
-    if isfile(file_path):
-        remove(file_path)
 
     # Check save
     assert isfile(file_path) == False
@@ -218,8 +210,6 @@ def test_save_load_just_name():
     test_obj = SlotW10(Zs=10)
 
     file_path = join(getcwd(), "test_slot.json")
-    if isfile(file_path):
-        remove(file_path)
     assert isfile(file_path) == False
     test_obj.save("test_slot")
     assert isfile(file_path)
@@ -230,10 +220,10 @@ def test_save_load_just_name():
     # remove(file_path)
 
 
-def test_save_load_DXF_flat():
+def test_save_load_DXF_flat(tmp_path):
     """Check that you can save/load a machine with dxf slot/hole in flat mode"""
     Prius_DXF = load(join(DATA_DIR, "machine", "Toyota_Prius_DXF.json"))
-    save_dir = join(save_path, "Toyota_Prius_DXF")
+    save_dir = join(tmp_path, "Toyota_Prius_DXF")
     # Check save
     assert not isdir(save_dir)
     Prius_DXF.save(save_path=save_dir, is_folder=True)
@@ -255,10 +245,10 @@ def test_save_load_DXF_flat():
     assert Prius_3.rotor.hole[0] is None
 
 
-def test_load_error_missing():
+def test_load_error_missing(tmp_path):
     """Test that the load function can detect missing file"""
     with pytest.raises(LoadMissingFileError):
-        load(save_path)
+        load(tmp_path)
 
 
 def test_load_error_wrong_type():
@@ -284,7 +274,7 @@ def test_load_error_wrong_class():
 
 
 @pytest.mark.femm
-def test_save_load_simu():
+def test_save_load_simu(tmp_path):
     """Save the results of a simulation"""
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     simu = Simu1(name="test_save_load_simu", machine=Toyota_Prius, struct=None)
@@ -315,11 +305,8 @@ def test_save_load_simu():
     test_obj.simu.run()
     test_obj.post.legend_name = "Slotless lamination"
 
-    file_path = join(save_path, "test_save_simu.json")
+    file_path = join(tmp_path, "test_save_simu.json")
     logger.debug(file_path)
-
-    if isfile(file_path):
-        remove(file_path)
 
     assert isfile(file_path) == False
     test_obj.save(file_path)
@@ -328,21 +315,17 @@ def test_save_load_simu():
     assert test_obj == test_obj2
 
 
-def test_save_load_slash():
+def test_save_load_slash(tmp_path):
     """Check that str with "/" can be save/load"""
     test_obj = XOutput()
     empty_all(test_obj)
     test_obj.xoutput_dict = {"x/y": DataKeeper(name="x/y")}
 
-    file_path = join(save_path, "test_save_slash.json")
+    file_path = join(tmp_path, "test_save_slash.json")
     logger.debug(file_path)
-
-    if isfile(file_path):
-        remove(file_path)
 
     assert not isfile(file_path)
     test_obj.save(file_path)
     assert isfile(file_path)
     test_obj2 = load(file_path)
     assert test_obj2 == test_obj
-

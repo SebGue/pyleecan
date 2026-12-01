@@ -18,11 +18,12 @@ from pyleecan.machine.machine_srm import MachineSRM
 from pyleecan.machine.machine_lspm import MachineLSPM
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan._core.io.load import load_matlib
-from tests._test_paths import save_gui_path as save_path
 from tests._test_paths import TEST_DATA_DIR
 from pyleecan.definitions import DATA_DIR
 
-from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import SMachineType
+from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import (
+    SMachineType,
+)
 
 load_test = list()
 load_test.append({"type": "SCIM", "index": 0, "name": "SCIM_001", "p": 1, "count": 12})
@@ -105,7 +106,7 @@ class TestDMachineSetup(object):
         # Check that the nav_step is correct
         assert self.widget.nav_step.count() == test_dict["count"]
 
-    def test_set_save_machine_type(self):
+    def test_set_save_machine_type(self, tmp_path):
         """Check that the Widget allow to change the machine type and save"""
         # Check that all the machine type are available
         assert self.widget.w_step.c_type.count() == 8
@@ -113,51 +114,46 @@ class TestDMachineSetup(object):
         self.widget.w_step.c_type.setCurrentIndex(1)
         assert self.widget.w_step.c_type.currentText() == "DFIM"
         assert type(self.widget.machine) == MachineDFIM
-        save_function(self.widget, "test_dfim_save")
+        save_function(self.widget, tmp_path, "test_dfim_save")
         # SynRM
         self.widget.w_step.c_type.setCurrentIndex(2)
         assert self.widget.w_step.c_type.currentText() == "SynRM"
         assert type(self.widget.machine) == MachineSyRM
-        save_function(self.widget, "test_synrm_save")
+        save_function(self.widget, tmp_path, "test_synrm_save")
         # SIPMSM
         self.widget.w_step.c_type.setCurrentIndex(3)
         assert self.widget.w_step.c_type.currentText() == "SPMSM"
         assert type(self.widget.machine) == MachineSIPMSM
-        save_function(self.widget, "test_sipmsm_save")
+        save_function(self.widget, tmp_path, "test_sipmsm_save")
         # IPMSM
         self.widget.w_step.c_type.setCurrentIndex(4)
         assert self.widget.w_step.c_type.currentText() == "IPMSM"
         assert type(self.widget.machine) == MachineIPMSM
-        save_function(self.widget, "test_ipmsm_save")
+        save_function(self.widget, tmp_path, "test_ipmsm_save")
         # WRSM
         self.widget.w_step.c_type.setCurrentIndex(5)
         assert self.widget.w_step.c_type.currentText() == "WRSM"
         assert type(self.widget.machine) == MachineWRSM
-        save_function(self.widget, "test_wrsm_save")
+        save_function(self.widget, tmp_path, "test_wrsm_save")
         # SRM
         self.widget.w_step.c_type.setCurrentIndex(6)
         assert self.widget.w_step.c_type.currentText() == "SRM"
         assert type(self.widget.machine) == MachineSRM
-        save_function(self.widget, "test_srm_save")
+        save_function(self.widget, tmp_path, "test_srm_save")
         # LSPM
         self.widget.w_step.c_type.setCurrentIndex(7)
         assert self.widget.w_step.c_type.currentText() == "LSPM"
         assert type(self.widget.machine) == MachineLSPM
-        save_function(self.widget, "test_lspm_save")
+        save_function(self.widget, tmp_path, "test_lspm_save")
         # SCIM
         self.widget.w_step.c_type.setCurrentIndex(0)
         assert self.widget.w_step.c_type.currentText() == "SCIM"
         assert type(self.widget.machine) == MachineSCIM
 
 
-def save_function(widget, file_name):
+def save_function(widget, folder, file_name):
     """Function to save a machine from the GUI"""
-    file_path = join(save_path, file_name + ".json")
-
-    # Check that the file didn't already exist
-    if isfile(file_path):
-        remove(file_path)
-    assert not isfile(file_path)
+    file_path = join(folder, file_name + ".json")
 
     return_value = (file_path, "Json (*.json)")
     with mock.patch(
@@ -166,20 +162,7 @@ def save_function(widget, file_name):
         # To trigger the slot
         widget.b_save.clicked.emit()
 
-    # Check that the file now exist => delete for next test
     assert isfile(file_path)
-    remove(file_path)
     # Check that the GUI have been updated
     assert type(widget.w_step) == SMachineType
     assert widget.w_step.le_name.text() == file_name
-
-
-if __name__ == "__main__":
-    a = TestDMachineSetup()
-    a.setup_class()
-    a.setup_method()
-    for ii, test_dict in enumerate(load_test):
-        print(ii)
-        a.test_load(test_dict)
-    a.test_load(load_test[0])
-    print("Done")

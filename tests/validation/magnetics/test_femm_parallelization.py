@@ -14,12 +14,11 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
 from pyleecan.plot.style import dict_2D
-from tests._test_paths import save_validation_path as save_path
 
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_parallelization_mag():
+def test_FEMM_parallelization_mag(tmp_path):
     """test parallelization of FEMM to get B, Tem, PhiWind"""
 
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
@@ -67,9 +66,9 @@ def test_FEMM_parallelization_mag():
         "time[0]",
         data_list=[out2.mag.B],
         legend_list=["Serial", "Parallelization"],
-        save_path=join(save_path, simu.name + "_B_t0.png"),
+        save_path=join(tmp_path, simu.name + "_B_t0.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.B.plot_2D_Data(
@@ -77,18 +76,18 @@ def test_FEMM_parallelization_mag():
         "time[0]",
         data_list=[out2.mag.B],
         legend_list=["Serial", "Parallelization"],
-        save_path=join(save_path, simu.name + "_B_t1.png"),
+        save_path=join(tmp_path, simu.name + "_B_t1.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.Tem.plot_2D_Data(
         "time",
         data_list=[out2.mag.Tem],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_Tem.png"),
+        save_path=join(tmp_path, simu.name + "_Tem.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.mag.Phi_wind_stator.plot_2D_Data(
@@ -96,9 +95,9 @@ def test_FEMM_parallelization_mag():
         "phase[]",
         data_list=[out2.mag.Phi_wind_stator],
         legend_list=["Periodic", "Full"],
-        save_path=join(save_path, simu.name + "_Phi_wind_stator.png"),
+        save_path=join(tmp_path, simu.name + "_Phi_wind_stator.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     assert_allclose(
@@ -122,7 +121,7 @@ def test_FEMM_parallelization_mag():
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_parallelization_meshsolution():
+def test_FEMM_parallelization_meshsolution(tmp_path):
     """test parallelization of FEMM to get meshsolution"""
 
     SPMSM_003 = load(join(DATA_DIR, "machine", "SPMSM_003.json"))
@@ -173,12 +172,12 @@ def test_FEMM_parallelization_meshsolution():
     # %%
     # Plots solution computed without parallelization
     out.mag.get_meshsolution().plot_mesh(
-        save_path=join(save_path, simu.name + "_mesh_not_parallel.png"),
+        save_path=join(tmp_path, simu.name + "_mesh_not_parallel.png"),
         is_show_fig=False,
     )
 
     out.mag.get_meshsolution().get_group("stator core").plot_mesh(
-        save_path=join(save_path, simu.name + "_mesh_stator_not_parallel.png"),
+        save_path=join(tmp_path, simu.name + "_mesh_stator_not_parallel.png"),
         is_show_fig=False,
     )
 
@@ -186,7 +185,7 @@ def test_FEMM_parallelization_meshsolution():
         ["stator core", "/", "airgap", "stator winding"]
     ).plot_mesh(
         save_path=join(
-            save_path,
+            tmp_path,
             simu.name + "_mesh_stator_interface_not_parallel.png",
         ),
         is_show_fig=False,
@@ -194,28 +193,28 @@ def test_FEMM_parallelization_meshsolution():
 
     out.mag.get_meshsolution().plot_contour(
         label="\\mu",
-        save_path=join(save_path, simu.name + "_mu_not_parallel.png"),
+        save_path=join(tmp_path, simu.name + "_mu_not_parallel.png"),
         is_show_fig=False,
     )
     out.mag.get_meshsolution().plot_contour(
         label="B",
-        save_path=join(save_path, simu.name + "_B_not_parallel.png"),
+        save_path=join(tmp_path, simu.name + "_B_not_parallel.png"),
         is_show_fig=False,
     )
     out.mag.get_meshsolution().plot_contour(
         label="H",
-        save_path=join(save_path, simu.name + "_H_not_parallel.png"),
+        save_path=join(tmp_path, simu.name + "_H_not_parallel.png"),
         is_show_fig=False,
     )
 
     # %%
     # Plots solution computed with parallelization
     out2.mag.get_meshsolution().plot_mesh(
-        save_path=join(save_path, simu.name + "_mesh_parallel.png"), is_show_fig=False
+        save_path=join(tmp_path, simu.name + "_mesh_parallel.png"), is_show_fig=False
     )
 
     out2.mag.get_meshsolution().get_group("stator core").plot_mesh(
-        save_path=join(save_path, simu.name + "_mesh_stator_parallel.png"),
+        save_path=join(tmp_path, simu.name + "_mesh_stator_parallel.png"),
         is_show_fig=False,
     )
 
@@ -223,7 +222,7 @@ def test_FEMM_parallelization_meshsolution():
         ["stator core", "/", "airgap", "stator winding"]
     ).plot_mesh(
         save_path=join(
-            save_path,
+            tmp_path,
             simu.name + "_mesh_stator_interface_parallel.png",
         ),
         is_show_fig=False,
@@ -231,23 +230,20 @@ def test_FEMM_parallelization_meshsolution():
 
     out2.mag.get_meshsolution().plot_contour(
         label="\\mu",
-        save_path=join(save_path, simu.name + "_mu_parallel.png"),
+        save_path=join(tmp_path, simu.name + "_mu_parallel.png"),
         is_show_fig=False,
     )
     out2.mag.get_meshsolution().plot_contour(
         label="B",
-        save_path=join(save_path, simu.name + "_B_parallel.png"),
+        save_path=join(tmp_path, simu.name + "_B_parallel.png"),
         is_show_fig=False,
     )
     out2.mag.get_meshsolution().plot_contour(
         label="H",
-        save_path=join(save_path, simu.name + "_H_parallel.png"),
+        save_path=join(tmp_path, simu.name + "_H_parallel.png"),
         is_show_fig=False,
     )
 
     return out, out2
 
-
-if __name__ == "__main__":
-    out, out2 = test_FEMM_parallelization_mag()
     # out3, out4 = test_FEMM_parallelization_meshsolution()

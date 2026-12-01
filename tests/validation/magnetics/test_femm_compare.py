@@ -4,7 +4,6 @@ import matplotlib.pyplot as plt
 from multiprocessing import cpu_count
 import pytest
 
-from tests._test_paths import save_validation_path as save_path
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
@@ -21,7 +20,7 @@ from tests._test_paths import TEST_DATA_DIR
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_compare_IPMSM_xxx():
+def test_FEMM_compare_IPMSM_xxx(tmp_path):
     """Test compute the Flux in FEMM of machine IPMSM_xxx, with and without symmetry"""
     IPMSM_xxx = load(join(DATA_DIR, "machine", "IPMSM_xxx.json"))
     simu = Simu1(name="test_FEMM_compare_IPMSM_xxx", machine=IPMSM_xxx)
@@ -62,7 +61,7 @@ def test_FEMM_compare_IPMSM_xxx():
     simu_sym.mag.is_periodicity_a = True
 
     out = simu.run()
-    out.export_to_mat(join(save_path, "test_FEMM_compare_IPMSM_xxx.mat"))
+    out.export_to_mat(join(tmp_path, "test_FEMM_compare_IPMSM_xxx.mat"))
 
     out2 = simu_sym.run()
 
@@ -72,15 +71,15 @@ def test_FEMM_compare_IPMSM_xxx():
         "angle{°}",
         data_list=[out2.mag.B],
         legend_list=["No symmetry", "1/4 symmetry"],
-        save_path=join(save_path, "test_FEMM_compare_IPMSM_xxx.png"),
+        save_path=join(tmp_path, "test_FEMM_compare_IPMSM_xxx.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_compare_IPMSM_xxx_lam_sym():
+def test_FEMM_compare_IPMSM_xxx_lam_sym(tmp_path):
     """Test compute the Flux in FEMM of machine IPMSM_xxx, with is_fast_draw at True (with lamination symetry) or False (without)"""
     IPMSM_xxx = load(join(DATA_DIR, "machine", "IPMSM_xxx.json"))
     simu = Simu1(name="test_FEMM_compare_IPMSM_xxx_lam_sym", machine=IPMSM_xxx)
@@ -137,15 +136,15 @@ def test_FEMM_compare_IPMSM_xxx_lam_sym():
         "angle{°}",
         data_list=[out2.mag.B],
         legend_list=["WIthout lam symmetry", "With lam symmetry"],
-        save_path=join(save_path, "test_FEMM_compare_IPMSM_xxx.png"),
+        save_path=join(tmp_path, "test_FEMM_compare_IPMSM_xxx.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_compare_Prius():
+def test_FEMM_compare_Prius(tmp_path):
     """Validation of the TOYOTA Prius 2004 interior magnet (V shape) with distributed winding
     50 kW peak, 400 Nm peak at 1500 rpm from publication
 
@@ -201,15 +200,15 @@ def test_FEMM_compare_Prius():
         "angle{°}",
         data_list=[out2.mag.B],
         legend_list=["No symmetry", "1/2 symmetry"],
-        save_path=join(save_path, "test_FEMM_compare_Toyota_Prius.png"),
+        save_path=join(tmp_path, "test_FEMM_compare_Toyota_Prius.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_compare_SCIM():
+def test_FEMM_compare_SCIM(tmp_path):
     """Validation of the FEMM model of a polar SCIM machine
     Only one time step
 
@@ -282,9 +281,9 @@ def test_FEMM_compare_SCIM():
         "angle{°}",
         data_list=[out2.mag.B],
         legend_list=["No symmetry", "1/2 symmetry"],
-        save_path=join(save_path, "test_FEMM_compare_SCIM_sym.png"),
+        save_path=join(tmp_path, "test_FEMM_compare_SCIM_sym.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     # Plot the result by comparing the two simulation (no sym / MANATEE)
@@ -295,15 +294,15 @@ def test_FEMM_compare_SCIM():
         data_list=[out3.mag.B],
         legend_list=["No symmetry", "MANATEE MMF"],
         component_list=["radial"],
-        save_path=join(save_path, "test_FEMM_compare_SCIM_PMMF.png"),
+        save_path=join(tmp_path, "test_FEMM_compare_SCIM_PMMF.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_compare_SIPMSM():
+def test_FEMM_compare_SIPMSM(tmp_path):
     """Validation of a polar SIPMSM with inset magnet
     Armature load (magnet field canceled by is_mmfr=False)
 
@@ -378,15 +377,15 @@ def test_FEMM_compare_SIPMSM():
         "angle{°}",
         data_list=[out3.mag.B],
         legend_list=["No symmetry", "MANATEE SDM"],
-        save_path=join(save_path, "test_FEMM_compare_SIPMSM.png"),
+        save_path=join(tmp_path, "test_FEMM_compare_SIPMSM.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_SPMSM_load():
+def test_SPMSM_load(tmp_path):
     """Validation of a polar SPMSM with surface magnet
     Linear lamination material
 
@@ -462,9 +461,9 @@ def test_SPMSM_load():
         "angle{°}",
         data_list=[out2.mag.B],
         legend_list=["No symmetry", "1/2 symmetry"],
-        save_path=join(save_path, "test_FEMM_compare_SPMSM_load_sym.png"),
+        save_path=join(tmp_path, "test_FEMM_compare_SPMSM_load_sym.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     # Plot the result by comparing the two simulation (sym / MANATEE)
@@ -474,15 +473,15 @@ def test_SPMSM_load():
         "angle{°}",
         data_list=[out3.mag.B],
         legend_list=["No symmetry", "MANATEE SDM"],
-        save_path=join(save_path, "test_FEMM_compare_SPMSM_load_SDM.png"),
+        save_path=join(tmp_path, "test_FEMM_compare_SPMSM_load_SDM.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_SPMSM_noload():
+def test_SPMSM_noload(tmp_path):
     """Validation of External Rotor SPMSM
     Open circuit (Null Stator currents)
 
@@ -548,15 +547,11 @@ def test_SPMSM_noload():
         "angle{°}",
         data_list=[out3.mag.B],
         legend_list=["Symmetry", "MANATEE SDM"],
-        save_path=join(save_path, "test_FEMM_compare_SPMSM_noload.png"),
+        save_path=join(tmp_path, "test_FEMM_compare_SPMSM_noload.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
-
-if __name__ == "__main__":
-    test_FEMM_compare_IPMSM_xxx()
-    test_FEMM_compare_IPMSM_xxx_lam_sym()
     # test_FEMM_compare_Prius()
     # test_FEMM_compare_SCIM()
     # test_FEMM_compare_SIPMSM()

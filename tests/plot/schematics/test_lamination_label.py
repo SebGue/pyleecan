@@ -1,5 +1,4 @@
-from os import remove
-from os.path import isfile, join
+from os.path import join
 
 import matplotlib.pyplot as plt
 from numpy import exp, pi
@@ -11,16 +10,12 @@ from pyleecan.slot.slot_w22 import SlotW22
 from pyleecan.machine.winding import Winding
 
 from pyleecan.machine.utils.schematics import P_FONT_SIZE, TEXT_BOX
-from tests._test_paths import SCHEMATICS_PATH
 
 
-def test_MachineUD():
+def test_MachineUD(tmp_path):
     """Lamination label on MachineUD"""
 
-    file_path = join(SCHEMATICS_PATH, "Lamination_label.png")
-    # Delete previous plot
-    if isfile(file_path):
-        remove(file_path)
+    file_path = join(tmp_path, "Lamination_label.png")
 
     machine = MachineUD()
     machine.name = "Machine with 4 laminations"
@@ -95,7 +90,3 @@ def test_MachineUD():
             bbox=TEXT_BOX,
         )
     fig.savefig(file_path)
-
-
-if __name__ == "__main__":
-    test_MachineUD()

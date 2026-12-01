@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 
 from os.path import join
-import pytest
 
 import matplotlib.pyplot as plt
 from numpy import pi, exp
@@ -13,10 +12,9 @@ from pyleecan._core.io.load import load
 from pyleecan.machine.utils.labels import HOLEM_LAB, decode_label
 from pyleecan.slot.hole_m51 import HoleM51
 from pyleecan.definitions import DATA_DIR
-from tests._test_paths import save_plot_path as save_path
 
 
-def test_plot_radius():
+def test_plot_radius(tmp_path):
     """Plot the min/max radius of the Hole"""
     plt.close("all")
     BMW = load(join(DATA_DIR, "machine", "BMW_i3.json"))
@@ -81,12 +79,12 @@ def test_plot_radius():
     # Set rotor color to while
     ax.patches[0].set_facecolor((1, 1, 1, 1))
 
-    fig.savefig(join(save_path, "Schematics", "Hole_radius.png"))
+    fig.savefig(join(tmp_path, "Hole_radius.png"))
     # plt.show()
     plt.close(fig=fig)
 
 
-def test_plot_magnet_id():
+def test_plot_magnet_id(tmp_path):
     """Plot magnet_0, 1 and 2"""
     plt.close("all")
     rotor = LamHole(
@@ -136,11 +134,11 @@ def test_plot_magnet_id():
     ax.get_legend().remove()
     ax.set_title("")
 
-    fig.savefig(join(save_path, "Schematics", "Hole_magnet_id.png"))
+    fig.savefig(join(tmp_path, "Hole_magnet_id.png"))
     plt.close(fig=fig)
 
 
-def test_plot_hole_RTS():
+def test_plot_hole_RTS(tmp_path):
     """Run at the begining of every test to setup the machine"""
     plt.close("all")
     rotor = LamHole(
@@ -212,12 +210,5 @@ def test_plot_hole_RTS():
     ax.set_axis_off()
     ax.get_legend().remove()
     ax.set_title("")
-    fig.savefig(join(save_path, "Schematics", "Hole_RTS.png"))
+    fig.savefig(join(tmp_path, "Hole_RTS.png"))
     plt.close(fig=fig)
-
-
-if __name__ == "__main__":
-    test_plot_radius()
-    test_plot_magnet_id()
-    test_plot_hole_RTS()
-    print("Done")

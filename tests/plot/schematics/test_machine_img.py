@@ -1,18 +1,10 @@
 import pytest
 from pyleecan._core.io.load import load
 
-from tests._test_paths import save_plot_path as save_path
 from pyleecan.definitions import DATA_DIR
-from os.path import join, isdir, isfile
-from os import makedirs, remove
-import matplotlib.pyplot as plt
+from os.path import join
 from pyleecan.plot.figure import init_fig
 
-
-SCHEMATICS_PATH = join(save_path, "Schematics")
-
-if not isdir(SCHEMATICS_PATH):
-    makedirs(SCHEMATICS_PATH)
 
 MACH_PATH = join(DATA_DIR, "machine")
 mach_test = list()
@@ -35,13 +27,10 @@ mach_test.append(
 
 class Test_machine_img(object):
     @pytest.mark.parametrize("test_dict", mach_test)
-    def test_machine(self, test_dict):
+    def test_machine(self, test_dict, tmp_path):
         """Machine Illustration images (first page of the GUI)"""
         file_name = "machine_" + test_dict["machine_name"] + ".png"
-        save_path = join(SCHEMATICS_PATH, file_name)
-        # Delete previous plot
-        if isfile(save_path):
-            remove(save_path)
+        save_path = join(tmp_path, file_name)
         # Save schematics
         test_obj = load(test_dict["json_path"])
         fig, ax, _, _ = init_fig(shape="square")
@@ -60,10 +49,3 @@ class Test_machine_img(object):
         ax.set_axis_off()
         # Save
         fig.savefig(save_path)
-
-
-if __name__ == "__main__":
-    a = Test_machine_img()
-    for test_dict in mach_test:
-        a.test_machine(test_dict)
-    print("Done")

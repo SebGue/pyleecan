@@ -1,15 +1,12 @@
 import pytest
-import sys
 import json
 
-from os import makedirs
-from os.path import join, isdir
+from os.path import join
 from pyleecan._core.io.load import load
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.output.output import Output
 from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.definitions import DATA_DIR
-from tests._test_paths import save_plot_path
 from pyleecan.magnetics.mag_elmer import MagElmer
 
 try:
@@ -42,7 +39,7 @@ mesh_dict = {
 
 @pytest.mark.slow
 @pytest.mark.gmsh
-def test_gmsh_ipm():
+def test_gmsh_ipm(tmp_path):
     """Check generation of the 2D mesh with gmsh"""
     if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
@@ -50,9 +47,6 @@ def test_gmsh_ipm():
     # Import the machine from a script
     Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
     Toyota_Prius.stator.slot.H1 = 1e-3
-    save_path = join(save_plot_path, "GMSH")
-    if not isdir(save_path):
-        makedirs(save_path)
     # Plot the machine
     # im = Toyota_Prius.plot()
 
@@ -69,7 +63,7 @@ def test_gmsh_ipm():
         user_mesh_dict=mesh_dict,
         is_sliding_band=True,
         is_airbox=True,
-        path_save=join(save_path, "GSMH_model_ipm.msh"),
+        path_save=join(tmp_path, "GSMH_model_ipm.msh"),
     )
 
     with open("test_gmsh_ipm.json", "w") as fw:
@@ -80,7 +74,7 @@ def test_gmsh_ipm():
 
 @pytest.mark.slow
 @pytest.mark.gmsh
-def test_gmsh_spm():
+def test_gmsh_spm(tmp_path):
     """Check generation of the 2D mesh with gmsh"""
     if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
@@ -90,9 +84,6 @@ def test_gmsh_spm():
     PMSM_A.rotor.slot = SlotM10(W1=15e-3, H1=3e-3, H0=0.0, W0=15e-3, Zs=8)
 
     # PMSM_A.plot()
-    save_path = join(save_plot_path, "GMSH")
-    if not isdir(save_path):
-        makedirs(save_path)
 
     # Create the Simulation
     mySimu = Simu1(name="test_gmsh_spm", machine=PMSM_A)
@@ -108,7 +99,7 @@ def test_gmsh_spm():
         user_mesh_dict=mesh_dict,
         is_sliding_band=True,
         is_airbox=True,
-        path_save=join(save_path, "GSMH_model_spm.msh"),
+        path_save=join(tmp_path, "GSMH_model_spm.msh"),
     )
 
     with open("test_gmsh_spm.json", "w") as fw:
@@ -120,7 +111,7 @@ def test_gmsh_spm():
 @pytest.mark.slow
 @pytest.mark.gmsh
 # @pytest.mark.SPMSM
-def test_gmsh_benchmark():
+def test_gmsh_benchmark(tmp_path):
     """Check generation of the 2D mesh with gmsh"""
     if isinstance(gmsh_pyleecan, ImportError):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
@@ -128,9 +119,6 @@ def test_gmsh_benchmark():
     # Import the machine from a script
     Benchmark = load(join(DATA_DIR, "machine", "Benchmark.json"))
     # Benchmark.stator.slot.H1 = 1e-3
-    save_path = join(save_plot_path, "GMSH")
-    if not isdir(save_path):
-        makedirs(save_path)
     # Plot the machine
     # im = Toyota_Prius.plot()
 
@@ -147,7 +135,7 @@ def test_gmsh_benchmark():
         user_mesh_dict=mesh_dict,
         is_sliding_band=True,
         is_airbox=True,
-        path_save=join(save_path, "GSMH_model_benchmark.geo"),
+        path_save=join(tmp_path, "GSMH_model_benchmark.geo"),
     )
 
     with open("test_gmsh_ipm.json", "w") as fw:
@@ -159,9 +147,3 @@ def test_gmsh_benchmark():
 def encode_complex(z):
     if isinstance(z, complex):
         return (z.real, z.imag)
-
-
-if __name__ == "__main__":
-    # gmsh_dict = test_gmsh_ipm()
-    # gmsh_dict = test_gmsh_spm()
-    gmsh_dict = test_gmsh_benchmark()

@@ -21,9 +21,7 @@ from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib, LIB_KEY, MACH_KEY
 import matplotlib.pyplot as plt
 from tests.gui import gui_option  # Set unit as [m]
 from tests._test_paths import TEST_DATA_DIR
-from tests._test_paths import save_load_path as save_path
 
-work_path = join(save_path, "Material")
 csv_path = join(TEST_DATA_DIR, "test_BH_Import.csv")
 xlsx_path = join(TEST_DATA_DIR, "test_BH_Import.xlsx")
 xls_path = join(TEST_DATA_DIR, "test_BH_Import.xls")
@@ -47,15 +45,12 @@ class TestDMatSetup(object):
     @classmethod
     def teardown_class(cls):
         """Exit the app after the test"""
-        rmtree(work_path)
         cls.app.quit()
 
-    def setup_method(self):
+    @pytest.fixture(autouse=True)
+    def setup(self, tmp_path):
         """Run at the begining of every test to setup the gui"""
-
-        # Delete old test if needed
-        if isdir(work_path):
-            rmtree(work_path)
+        work_path = join(tmp_path, "Material")
         mkdir(work_path)
         copyfile(
             join(TEST_DATA_DIR, "material", "Magnet1.json"),
@@ -491,7 +486,7 @@ class TestDMatSetup(object):
 
         assert self.widget.w_setup.mat.HT.lambda_z == value
 
-    def test_BH_setup(self):
+    def test_BH_setup(self, tmp_path):
         """Check that the BH curve behave have expected"""
         w_imp = self.widget.w_setup.tab_values
         assert w_imp.si_row.value() == 4
@@ -631,7 +626,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.mag.BH_curve.value[3, 1] == 0.03
 
         # Export Csv
-        save_csv_path = join(save_path, "DMatSetup_csv_export.csv").replace("\\", "/")
+        save_csv_path = join(tmp_path, "DMatSetup_csv_export.csv").replace("\\", "/")
         with mock.patch(
             "PySide6.QtWidgets.QFileDialog.getSaveFileName",
             return_value=(save_csv_path, "CSV (*.csv)"),
@@ -680,7 +675,7 @@ class TestDMatSetup(object):
         setup.tab_values_losses.saveNeeded.emit()
         assert (setup.mat.mag.LossData.value == value).all()
 
-    def test_losse_curve(self):
+    def test_losse_curve(self, tmp_path):
         """Check that the losse curve behave have expected"""
         mat = self.widget.w_setup.tab_values_losses
         assert mat.si_row.value() == 5
@@ -781,7 +776,7 @@ class TestDMatSetup(object):
         assert self.widget.w_setup.mat.mag.LossData.value.shape == (3, 50)
 
         # Export Csv
-        save_csv_path_Loss = join(save_path, "DMatSetup_csv_export_Loss.csv").replace(
+        save_csv_path_Loss = join(tmp_path, "DMatSetup_csv_export_Loss.csv").replace(
             "\\", "/"
         )
         with mock.patch(
@@ -925,14 +920,3 @@ class TestDMatSetup(object):
         assert len(line) == 2
         assert line[0]._label == " 20 [Hz]"
         assert line[1]._label == " 30 [Hz]"
-
-
-if __name__ == "__main__":
-    a = TestDMatSetup()
-    a.setup_class()
-    a.setup_method()
-    # a.test_init()
-    # a.test_set_alpha_Br()
-    a.test_BH_setup()
-    a.test_losse_curve()
-    print("Done")

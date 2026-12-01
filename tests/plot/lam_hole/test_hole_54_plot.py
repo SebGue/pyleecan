@@ -1,25 +1,19 @@
 # -*- coding: utf-8 -*-
 
-import pytest
 
 from os.path import join
 import matplotlib.pyplot as plt
 from numpy import pi
 
-from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_hole import LamHole
-from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
-from pyleecan.machine.magnet import Magnet
-from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.hole_m54 import HoleM54
-from tests._test_paths import save_plot_path as save_path
 
 
 class Test_Hole_54_plot(object):
     """pytest for Lamination with Hole plot"""
 
-    def test_Lam_Hole_54_plot(self):
+    def test_Lam_Hole_54_plot(self, tmp_path):
         """Test machine plot hole 54"""
 
         plt.close("all")
@@ -37,10 +31,10 @@ class Test_Hole_54_plot(object):
 
         test_obj.rotor.plot(is_show_fig=False, machine=test_obj)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s54-Rotor.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s54-Rotor.png"))
         assert len(fig.axes[0].patches) == 18
 
         test_obj.rotor.hole[0].plot(is_show_fig=False, lam=test_obj.rotor)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s54-Rotor hole.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s54-Rotor hole.png"))
         assert len(fig.axes[0].patches) == 1

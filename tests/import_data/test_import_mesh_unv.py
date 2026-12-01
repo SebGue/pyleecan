@@ -2,19 +2,14 @@
 
 # TODO: debug mesh with mix of elements (not handled in pyuff)
 
-from os import mkdir
-from os.path import basename, isdir, join, splitext
+from os.path import basename, join, splitext
 
 import pytest
 
 from pyleecan.import_data.import_mesh_mat import ImportMeshMat
 from pyleecan.mesh.mesh_solution import MeshSolution
 from tests._test_paths import TEST_DIR
-from tests._test_paths import save_plot_path as save_path
 
-save_path = join(save_path, "Import")
-if not isdir(save_path):
-    mkdir(save_path)
 
 list_param = [
     {
@@ -51,7 +46,7 @@ list_param = [
     "unv_file",
     list_param,
 )
-def test_import_mesh_unv(unv_file):
+def test_import_mesh_unv(unv_file, tmp_path):
     """Check that .unv file are correctly imported"""
 
     test_obj = ImportMeshMat(
@@ -62,12 +57,7 @@ def test_import_mesh_unv(unv_file):
     meshsol = MeshSolution(dimension=3)
     meshsol.mesh = mesh
     meshsol.plot_mesh(
-        save_path=join(save_path, splitext(basename(unv_file["path"]))[0] + ".png"),
+        save_path=join(tmp_path, splitext(basename(unv_file["path"]))[0] + ".png"),
         is_show_axes=True,
         is_show_fig=False,
     )
-
-
-if __name__ == "__main__":
-    for param in list_param:
-        test_import_mesh_unv(param)

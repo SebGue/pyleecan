@@ -1,15 +1,13 @@
 from os.path import join
 
 import numpy as np
-import pytest
 
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.scidatatool.data_time import DataTime
-from tests._test_paths import save_validation_path
 
 
-def test_request_sum():
+def test_request_sum(tmp_path):
     f = 50
     Time = DataLinspace(
         name="time",
@@ -39,7 +37,7 @@ def test_request_sum():
         "angle",
         "time=sum",
         is_show_fig=False,
-        save_path=join(save_validation_path, "plot_2D_sum.png"),
+        save_path=join(tmp_path, "plot_2D_sum.png"),
     )
 
 

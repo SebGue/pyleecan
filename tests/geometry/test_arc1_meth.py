@@ -5,8 +5,13 @@ import matplotlib.pyplot as plt
 from numpy import array, exp, pi, sqrt
 
 from pyleecan.geometry.arc1 import Arc1
-from pyleecan._core.errors import PointArc1Error, RadiusArc1Error, NbPointArc1DError, AngleRotationArc1Error, PointTranslateArc1Error
-from tests._test_paths import save_plot_path as save_path
+from pyleecan._core.errors import (
+    PointArc1Error,
+    RadiusArc1Error,
+    NbPointArc1DError,
+    AngleRotationArc1Error,
+    PointTranslateArc1Error,
+)
 import pytest
 
 # For AlmostEqual
@@ -817,7 +822,7 @@ class Test_Arc1_meth(object):
         # Check length
         assert arc_split.comp_length() == pytest.approx(arc.comp_length() / 2)
 
-    def test_plot_schematics(self):
+    def test_plot_schematics(self, tmp_path):
         """Check that the schematics is correct"""
         begin = 1 + 1j
         end = 3 + 2j
@@ -858,7 +863,7 @@ class Test_Arc1_meth(object):
 
         plt.plot()
         fig = plt.gcf()
-        fig.savefig(join(save_path, "Arc1_schematics.png"))
+        fig.savefig(join(tmp_path, "Arc1_schematics.png"))
 
     def test_arc_rotate_error(self):
         """Check that the arc3 rotate raise an error"""

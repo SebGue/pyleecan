@@ -3,7 +3,6 @@ from os.path import isfile, join
 import pytest
 
 from pyleecan.slot.hole_ud import HoleUD
-from pyleecan.machine.lam_hole import LamHole
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.definitions import DATA_DIR
@@ -13,7 +12,6 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.machine.magnet import Magnet
-from tests._test_paths import save_validation_path as save_path
 import matplotlib.pyplot as plt
 
 # For AlmostEqual
@@ -24,7 +22,8 @@ if isfile(mach_path):
     Toyota_Prius = load(mach_path)
 
     surf_list = Toyota_Prius.rotor.hole[0].build_geometry(
-        lam=Toyota_Prius.rotor, lam_label=Toyota_Prius.rotor.get_label(machine=Toyota_Prius)
+        lam=Toyota_Prius.rotor,
+        lam_label=Toyota_Prius.rotor.get_label(machine=Toyota_Prius),
     )
     magnet_dict = {
         "magnet_0": Toyota_Prius.rotor.hole[0].magnet_0,
@@ -37,7 +36,8 @@ if isfile(mach_path):
     IPMSM_B.rotor.hole[0] = HUD
 
     surf_list = Toyota_Prius.rotor.hole[0].build_geometry(
-        lam=Toyota_Prius.rotor, lam_label=Toyota_Prius.rotor.get_label(machine=Toyota_Prius)
+        lam=Toyota_Prius.rotor,
+        lam_label=Toyota_Prius.rotor.get_label(machine=Toyota_Prius),
     )
     magnet_dict = {
         "magnet_0": Toyota_Prius.rotor.hole[0].magnet_0,
@@ -124,7 +124,7 @@ class Test_HoleUD_meth(object):
         assert IPMSM_C.rotor.hole[0].comp_surface_magnet_id(0, lam=IPMSM_C.rotor) == 0
 
     @pytest.mark.femm
-    def test_convert_UD(self):
+    def test_convert_UD(self, tmp_path):
         """Check that the simulation is the same with the usual hole and the UD equivalent"""
         Toyota_Prius = load(mach_path)
         simu = Simu1(name="Simu_Hole_normal", machine=Toyota_Prius)
@@ -185,15 +185,11 @@ class Test_HoleUD_meth(object):
             "angle",
             data_list=[out2.mag.B],
             legend_list=["Normal", "User-Defined"],
-            save_path=join(save_path, "test_HoleUD.png"),
+            save_path=join(tmp_path, "test_HoleUD.png"),
             is_show_fig=False,
             **dict_2D,
         )
 
-
-if __name__ == "__main__":
-    a = Test_HoleUD_meth()
-    a.test_convert_UD()
     # a.test_comp_magnet_surface()
     # a.test_comp_surface()
     # a.test_build_geometry_mag()

@@ -1,23 +1,13 @@
 # -*- coding: utf-8 -*-
 from os.path import join
-import pytest
 
 import matplotlib.pyplot as plt
-from numpy import array, pi, zeros
+from numpy import pi
 
-from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
-from pyleecan.machine.machine_dfim import MachineDFIM
-from pyleecan.machine.shaft import Shaft
-from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan.slot.ventilation_polar import VentilationPolar
-from pyleecan.slot.ventilation_trap import VentilationTrap
-from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w16 import SlotW16
 
-from tests._test_paths import save_plot_path as save_path
 from tests.plot.lam_wind import wind_mat, wind_mat2
 
 
@@ -43,51 +33,42 @@ class Test_Slot_16_plot(object):
 
         self.test_obj = test_obj
 
-    def test_Lam_Wind_16_wind_22(self):
+    def test_Lam_Wind_16_wind_22(self, tmp_path):
         """Test lamination plot with Slot 16 and winding rad=2, tan=2"""
         print("\nTest plot Slot 16")
         lamination = self.test_obj
         lamination.winding = WindingUD(wind_mat=wind_mat, qs=4, p=4, Lewout=60e-3)
         lamination.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s16_1-4-wind.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s16_1-4-wind.png"))
         # 2 for lam + 6*4 for wind
         assert len(fig.axes[0].patches) == 26
 
-    def test_Lam_Wind_16_wind_tan(self):
+    def test_Lam_Wind_16_wind_tan(self, tmp_path):
         """Test lamination plot with Slot 16 and winding rad=1, tan=2"""
         lamination = self.test_obj
         lamination.winding = WindingUD(qs=3, p=3)
         lamination.winding.init_as_CW2LT(lam=lamination)
         lamination.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s16_2-tan-wind.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s16_2-tan-wind.png"))
         # 2 for lam + 6*2 for wind
         assert len(fig.axes[0].patches) == 14
 
-    def test_Lam_Wind_16_wind_rad(self):
+    def test_Lam_Wind_16_wind_rad(self, tmp_path):
         """Test lamination plot with Slot 16 and winding rad=2, tan=1"""
         lamination = self.test_obj
         lamination.winding = WindingUD(wind_mat=wind_mat2, qs=3, p=3, Lewout=60e-3)
         lamination.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s16_3-rad-wind.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s16_3-rad-wind.png"))
         # 2 for lam + 6*2 for wind
         assert len(fig.axes[0].patches) == 14
 
-    def test_Lam_Wind_16_tooth(self):
+    def test_Lam_Wind_16_tooth(self, tmp_path):
         """Test the Slot 16 tooth plot"""
         lamination = self.test_obj
         tooth = lamination.slot.get_surface_tooth(lam=lamination)
         tooth.plot(color="r", is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s16_Tooth_in.png"))
-
-
-if __name__ == "__main__":
-    a = Test_Slot_16_plot()
-    a.setup_method()
-    a.test_Lam_Wind_16_wind_22()
-    a.test_Lam_Wind_16_wind_tan()
-    a.test_Lam_Wind_16_wind_rad()
-    print("Done")
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s16_Tooth_in.png"))

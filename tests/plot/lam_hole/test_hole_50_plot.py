@@ -16,8 +16,6 @@ from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_polar import VentilationPolar
 from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.machine.bore_flower import BoreFlower
-from tests._test_paths import save_plot_path as save_path
-
 
 
 """unittest for Machine with Hole 50 plot"""
@@ -73,12 +71,12 @@ class Test_Hole_50_plot(object):
 
         return test_obj
 
-    def test_Lam_Hole_50_W01(self, machine):
+    def test_Lam_Hole_50_W01(self, machine, tmp_path):
         """Test machine plot hole 50 with W1 > 0 and both magnets"""
 
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s50_Rotor_W01.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s50_Rotor_W01.png"))
         # 2 for lam + (3*2)*8 for holes + 16 vents
         assert len(fig.axes[0].patches) == 66
 
@@ -86,83 +84,83 @@ class Test_Hole_50_plot(object):
             is_show_fig=False, is_all_hole=True, lam=machine.rotor
         )
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_CircVent.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_CircVent.png"))
         assert len(fig.axes[0].patches) == 8
 
-    def test_Lam_Hole_50_N01(self, machine):
+    def test_Lam_Hole_50_N01(self, machine, tmp_path):
         """Test machine plot hole 50 with W1 = 0 and both magnets"""
         machine.rotor.hole[0].W1 = 0
         machine.rotor.hole[0].magnet_0 = Magnet()
         machine.rotor.hole[0].magnet_1 = Magnet()
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s50_RotorN01.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s50_RotorN01.png"))
         # 2 for lam + 5*8 for holes + 16 vents
         assert len(fig.axes[0].patches) == 58
 
-    def test_Lam_Hole_50_WN1(self, machine):
+    def test_Lam_Hole_50_WN1(self, machine, tmp_path):
         """Test machine plot hole 50 with W1 > 0 and only magnet_1"""
         machine.rotor.hole[0].W1 = 2e-3
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = Magnet()
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s50_RotorWN1.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s50_RotorWN1.png"))
         # 2 for lam + (1+3)*8 for holes + 16 vents
         assert len(fig.axes[0].patches) == 50
 
-    def test_Lam_Hole_50_NN1(self, machine):
+    def test_Lam_Hole_50_NN1(self, machine, tmp_path):
         """Test machine plot hole 50 with W1 = 0 and no magnet_0"""
         machine.rotor.hole[0].W1 = 0
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = Magnet()
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s50_RotorNN1.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s50_RotorNN1.png"))
         # 2 for lam + 3*8 for holes + 16 vents
         assert len(fig.axes[0].patches) == 42
 
-    def test_Lam_Hole_50_W0N(self, machine):
+    def test_Lam_Hole_50_W0N(self, machine, tmp_path):
         """Test machine plot hole 50 with W1 > 0 and no magnet_1"""
         machine.rotor.hole[0].W1 = 2e-3
         machine.rotor.hole[0].magnet_0 = Magnet()
         machine.rotor.hole[0].magnet_1 = None
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s50_RotorW0N.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s50_RotorW0N.png"))
         # 2 for lam + 4*8 for holes + 16 vents
         assert len(fig.axes[0].patches) == 50
 
-    def test_Lam_Hole_50_N0N(self, machine):
+    def test_Lam_Hole_50_N0N(self, machine, tmp_path):
         """Test machine plot hole 50 with W1 =0 and no magnet_1"""
         machine.rotor.hole[0].W1 = 0
         machine.rotor.hole[0].magnet_0 = Magnet()
         machine.rotor.hole[0].magnet_1 = None
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s50_RotorN0N.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s50_RotorN0N.png"))
         # 2 for lam + (1+2)*8 for holes + 16 vents
         assert len(fig.axes[0].patches) == 42
 
-    def test_Lam_Hole_50_WNN(self, machine):
+    def test_Lam_Hole_50_WNN(self, machine, tmp_path):
         """Test machine plot hole 50 with W1 > 0 and no magnets"""
         machine.rotor.hole[0].W1 = 2e-3
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = None
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s50_RotorWNN.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s50_RotorWNN.png"))
         # 2 for lam + (1+1)*8 for holes + 16 vents
         assert len(fig.axes[0].patches) == 34
 
-    def test_Lam_Hole_50_NNN(self, machine):
+    def test_Lam_Hole_50_NNN(self, machine, tmp_path):
         """Test machine plot hole 50 with W1 = 0 and no magnets"""
         machine.rotor.hole[0].W1 = 0
         machine.rotor.hole[0].magnet_0 = None
         machine.rotor.hole[0].magnet_1 = None
         machine.rotor.plot(is_show_fig=False, machine=machine)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s50_RotorNNN.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s50_RotorNNN.png"))
         # 2 for lam + 1*8 for holes + 16 vents
         assert len(fig.axes[0].patches) == 26
 
@@ -172,7 +170,7 @@ class Test_Hole_50_plot(object):
         with pytest.raises(TypeError, match="'lam'"):
             bf.get_bore_line()
 
-    def test_plot_stator_true(self, machine):
+    def test_plot_stator_true(self, machine, tmp_path):
         """Test if the plot is right with a stator LamHole"""
         machine.rotor = LamHole(
             is_internal=True, Rint=0.021, Rext=0.075, is_stator=True, L1=0.7
@@ -182,10 +180,4 @@ class Test_Hole_50_plot(object):
         # The rotor will be blue
 
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s50_stator_true.png"))
-
-
-if __name__ == "__main__":
-    a = Test_Hole_50_plot()
-    a.test_Lam_Hole_50_W01(a.machine())
-    print("Done")
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s50_stator_true.png"))

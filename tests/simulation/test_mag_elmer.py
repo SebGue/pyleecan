@@ -1,8 +1,7 @@
-from os import makedirs
-from os.path import isdir, join
+from os.path import join
 
 import pytest
-from numpy import array, cos, isfinite, linspace, ones, pi, sqrt, zeros
+from numpy import array, cos, isfinite, linspace, pi
 
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_elmer import MagElmer
@@ -13,12 +12,8 @@ from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
 from pyleecan.plot.style import dict_2D
-from tests._test_paths import save_plot_path
 
 # Gather results in the same folder
-save_path = join(save_plot_path, "Elmer")
-if not isdir(save_path):
-    makedirs(save_path)
 
 
 mesh_dict = {

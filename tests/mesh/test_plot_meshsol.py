@@ -9,7 +9,6 @@ from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.node_mat import NodeMat
 from pyleecan.mesh.solution_vector import SolutionVector
 from pyleecan.scidatatool.vector_field import VectorField
-from tests._test_paths import save_plot_path as save_path
 
 
 def _gen_mesh_solution():
@@ -119,7 +118,7 @@ def test_cylindrical_components(gen_mesh_solution, is_3D):
         np.testing.assert_allclose(field[:, 2], 5 * radial)
 
 
-def test_plot_glyph(gen_mesh_solution):
+def test_plot_glyph(gen_mesh_solution, tmp_path):
     mesh, solution = gen_mesh_solution
     MSol = MeshSolution(
         mesh=mesh,
@@ -129,11 +128,11 @@ def test_plot_glyph(gen_mesh_solution):
     MSol.plot_glyph(
         is_show_fig=False,
         is_point_arrow=True,
-        save_path=save_path + "/plot_glyph.png",
+        save_path=tmp_path / "plot_glyph.png",
     )
 
 
-def test_plot_glyph_animated(gen_mesh_solution):
+def test_plot_glyph_animated(gen_mesh_solution, tmp_path):
     mesh, solution = gen_mesh_solution
     MSol = MeshSolution(
         mesh=mesh,
@@ -142,12 +141,12 @@ def test_plot_glyph_animated(gen_mesh_solution):
     )
     MSol.plot_glyph(
         is_point_arrow=True,
-        save_path=save_path + "/plot_glyph_animated.gif",
+        save_path=tmp_path / "plot_glyph_animated.gif",
         is_animated=True,
     )
 
 
-def test_plot_deflection(gen_mesh_solution):
+def test_plot_deflection(gen_mesh_solution, tmp_path):
     mesh, solution = gen_mesh_solution
     MSol = MeshSolution(
         mesh=mesh,
@@ -155,11 +154,11 @@ def test_plot_deflection(gen_mesh_solution):
         dimension=3,
     )
     MSol.plot_deflection(
-        save_path=save_path + "/plot_deflection_animated.png",
+        save_path=tmp_path / "plot_deflection_animated.png",
     )
 
 
-def test_plot_deflection_animated(gen_mesh_solution):
+def test_plot_deflection_animated(gen_mesh_solution, tmp_path):
     mesh, solution = gen_mesh_solution
     MSol = MeshSolution(
         mesh=mesh,
@@ -167,14 +166,6 @@ def test_plot_deflection_animated(gen_mesh_solution):
         dimension=3,
     )
     MSol.plot_deflection(
-        save_path=save_path + "/plot_deflection_animated.gif",
+        save_path=tmp_path / "plot_deflection_animated.gif",
         is_animated=True,
     )
-
-
-if __name__ == "__main__":
-    mesh_solution = _gen_mesh_solution()
-    test_plot_glyph(mesh_solution)
-    test_plot_glyph_animated(mesh_solution)
-    test_plot_deflection(mesh_solution)
-    test_plot_deflection_animated(mesh_solution)

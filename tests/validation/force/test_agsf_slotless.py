@@ -8,7 +8,6 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.force.force_mt import ForceMT
 from pyleecan.plot.style import dict_2D
 
-from tests._test_paths import save_plot_path
 from os.path import join
 
 import pytest
@@ -16,7 +15,7 @@ import pytest
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_AGSF_slotless():
+def test_AGSF_slotless(tmp_path):
     """Validation of AGSF calculation on slotless machine.
 
     Electrical machine is an academic slotless machine inspired
@@ -48,22 +47,20 @@ def test_AGSF_slotless():
     out.force.AGSF.plot_2D_Data(
         "angle{rad}",
         component_list=["radial"],
-        save_path=join(save_plot_path, "test_AGSF_slotless_plot_force_space.png"),
+        save_path=join(tmp_path, "test_AGSF_slotless_plot_force_space.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out.force.AGSF.plot_2D_Data(
         "wavenumber=[0,78]",
         component_list=["radial"],
-        save_path=join(save_plot_path, "test_AGSF_slotless_plot_force_space_fft.png"),
+        save_path=join(tmp_path, "test_AGSF_slotless_plot_force_space_fft.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     return out
 
 
 # To run it without pytest
-if __name__ == "__main__":
-    out = test_AGSF_slotless()

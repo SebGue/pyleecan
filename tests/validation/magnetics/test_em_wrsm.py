@@ -1,30 +1,25 @@
-from numpy import pi, array, linspace, zeros
 from os.path import join
 import matplotlib.pyplot as plt
 from multiprocessing import cpu_count
 import pytest
 from numpy.testing import assert_array_almost_equal
-from tests._test_paths import save_validation_path as save_path
 from pyleecan.simulation.op_dqf import OPdqf
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.simulation.input_flux import InputFlux
-from pyleecan.import_data.import_matlab import ImportMatlab
-from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
-from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan._core.io.load import load
 from pyleecan.plot.style import dict_2D
 from pyleecan.definitions import DATA_DIR
-from tests._test_paths import TEST_DATA_DIR
 
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_compare_Zoe():
+def test_FEMM_compare_Zoe(tmp_path):
     """Test compute the Flux in FEMM of machine Zoe, with and without symmetry"""
     Zoe = load(join(DATA_DIR, "machine", "Renault_Zoe.json"))
-    simu = Simu1(name="test_FEMM_compare_Zoe", machine=Zoe, path_result=save_path)
+    simu = Simu1(
+        name="test_FEMM_compare_Zoe", machine=Zoe, path_result=tmp_path.as_posix()
+    )
 
     # Initialization of the simulation starting point
     simu.input = InputCurrent()
@@ -46,7 +41,7 @@ def test_FEMM_compare_Zoe():
     simu_sym.mag.is_periodicity_a = True
 
     out = simu.run()
-    out.export_to_mat(join(save_path, "test_FEMM_WRSM.mat"))
+    out.export_to_mat(join(tmp_path, "test_FEMM_WRSM.mat"))
 
     out2 = simu_sym.run()
 
@@ -56,9 +51,9 @@ def test_FEMM_compare_Zoe():
         "angle{°}",
         data_list=[out2.mag.B],
         legend_list=["No symmetry", "1/4 symmetry"],
-        save_path=join(save_path, "test_FEMM_compare_Zoe.png"),
+        save_path=join(tmp_path, "test_FEMM_compare_Zoe.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
     # Check Output
     B_rad = out.mag.B.components["radial"].get_along("time", "angle")["B_{rad}"]
@@ -73,8 +68,3 @@ def test_FEMM_compare_Zoe():
     assert max(B_rad) == pytest.approx(1.268, rel=0.1)
     assert max(B_tan) == pytest.approx(0.445, rel=0.1)
     assert out.mag.Tem_av == pytest.approx(51.987, rel=0.1)
-
-
-if __name__ == "__main__":
-    test_FEMM_compare_Zoe()
-    print("Done")

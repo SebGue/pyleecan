@@ -1,20 +1,15 @@
-from numpy import zeros, ones, pi, array
+from numpy import zeros, array
 from os.path import join
 import matplotlib.pyplot as plt
-from tests._test_paths import save_validation_path as save_path
 from pyleecan.simulation.op_dq import OPdq
 
 from pyleecan.simulation.simu1 import Simu1
 
 from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 
 from pyleecan.material.model_bh_langevin import ModelBH_Langevin
-from pyleecan.material.model_bh_linear_sat import ModelBH_linear_sat
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan.force.force_mt import ForceMT
-from pyleecan.output.output import Output
 import pytest
 from pyleecan._core.io.load import load
 from pyleecan.plot.style import dict_2D
@@ -25,7 +20,7 @@ import matplotlib.pyplot as plt
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_EM_BH_Model_001_Toyota_Prius():
+def test_EM_BH_Model_001_Toyota_Prius(tmp_path):
     """Validation of the TOYOTA Prius 2004 interior magnet (V shape) with distributed winding
     50 kW peak, 400 Nm peak at 1500 rpm from publication
 
@@ -85,7 +80,7 @@ def test_EM_BH_Model_001_Toyota_Prius():
 
     simu2.machine.stator.mat_type.mag.plot_BH(fig=fig, color="r")
     plt.legend(["a=1000", "a=25"])
-    plt.savefig(join(save_path, simu.name + "_sat_curve.png"))
+    plt.savefig(join(tmp_path, simu.name + "_sat_curve.png"))
 
     out = simu.run()
     out2 = simu2.run()
@@ -97,11 +92,7 @@ def test_EM_BH_Model_001_Toyota_Prius():
         "angle[smallestperiod]",
         data_list=[out2.mag.B],
         legend_list=["a=1000", "a=25"],
-        save_path=join(save_path, simu.name + "_B.png"),
+        save_path=join(tmp_path, simu.name + "_B.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
-
-
-if __name__ == "__main__":
-    test_EM_BH_Model_001_Toyota_Prius()

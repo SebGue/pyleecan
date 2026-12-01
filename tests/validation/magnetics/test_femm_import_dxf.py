@@ -1,6 +1,4 @@
 from os.path import join
-import matplotlib.pyplot as plt
-from tests._test_paths import save_validation_path as save_path
 from tests._test_paths import TEST_DATA_DIR
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
@@ -17,7 +15,7 @@ from pyleecan.definitions import DATA_DIR
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_FEMM_import_dxf():
+def test_FEMM_import_dxf(tmp_path):
     """Validation of the TOYOTA Prius electrical machine.
 
     Test compute the Flux in FEMM, with and without DXF Import
@@ -77,11 +75,7 @@ def test_FEMM_import_dxf():
         "angle{°}",
         data_list=[out2.mag.B],
         legend_list=["Rotor from DXF", "Rotor from pyleecan"],
-        save_path=join(save_path, "test_FEMM_import_dxf_B.png"),
+        save_path=join(tmp_path, "test_FEMM_import_dxf_B.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
-
-
-if __name__ == "__main__":
-    test_FEMM_import_dxf()

@@ -14,13 +14,14 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
 from pyleecan.plot.style import dict_2D
-from tests._test_paths import save_validation_path as save_path
 
 
 @pytest.mark.slow
 @pytest.mark.femm
-@pytest.mark.skip(reason="EEC_LSRPM is unfinished: to finish or delete (docs/v2/backlog.md)")
-def test_EEC_LSRPM(nb_worker=int(0.5 * cpu_count())):
+@pytest.mark.skip(
+    reason="EEC_LSRPM is unfinished: to finish or delete (docs/v2/backlog.md)"
+)
+def test_EEC_LSRPM(tmp_path, nb_worker=int(0.5 * cpu_count())):
     """Validation of LSRPM EEC from Sijie's PhD thesis"""
 
     LSRPM = load(join(DATA_DIR, "machine", "LSRPM_001.json"))
@@ -66,9 +67,9 @@ def test_EEC_LSRPM(nb_worker=int(0.5 * cpu_count())):
     out.elec.get_Is(output=out).plot_2D_Data(
         "time",
         "phase[]",
-        save_path=join(save_path, "EEC_FEMM_IPMSM_currents.png"),
+        save_path=join(tmp_path, "EEC_FEMM_IPMSM_currents.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     # from Yang et al, 2013
@@ -79,5 +80,3 @@ def test_EEC_LSRPM(nb_worker=int(0.5 * cpu_count())):
 
 
 # To run it without pytest
-if __name__ == "__main__":
-    out, out2 = test_EEC_LSRPM()

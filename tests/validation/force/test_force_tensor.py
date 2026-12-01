@@ -16,15 +16,16 @@ from pyleecan.scidatatool.vector_field import VectorField
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
 from tests._test_paths import TEST_DATA_DIR
-from tests._test_paths import save_plot_path as save_path
 
 DELTA = 1e-6
 
 
-@pytest.mark.skip(reason="FEMM: sign of the forces to decide first (docs/v2/backlog.md)")
+@pytest.mark.skip(
+    reason="FEMM: sign of the forces to decide first (docs/v2/backlog.md)"
+)
 @pytest.mark.slow
 @pytest.mark.femm
-def test_Benchmark_Tensor():
+def test_Benchmark_Tensor(tmp_path):
     """Validation of the AGSF spectrum calculation for IPMSM machine"""
 
     # Load machine
@@ -122,14 +123,14 @@ def test_Benchmark_Tensor():
         label="F",
         is_point_arrow=True,
         # is_show_fig=True,
-        save_path=join(save_path, "magneto_plot_glyph.png"),
+        save_path=join(tmp_path, "magneto_plot_glyph.png"),
     )
 
     out.force.meshsolution.plot_glyph(
         label="F2",
         is_point_arrow=True,
         # is_show_fig=True,
-        save_path=join(save_path, "magneto_plot_glyph2.png"),
+        save_path=join(tmp_path, "magneto_plot_glyph2.png"),
     )
 
     # Comparisons
@@ -204,11 +205,7 @@ def test_Benchmark_Tensor():
         label="Fdx",
         is_point_arrow=True,
         # is_show_fig=True,
-        save_path=join(save_path, "magneto_plot_glyph2.png"),
+        save_path=join(tmp_path, "magneto_plot_glyph2.png"),
     )
 
     return out
-
-
-if __name__ == "__main__":
-    out = test_Benchmark_Tensor()

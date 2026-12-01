@@ -2,7 +2,6 @@
 import pytest
 
 from os.path import join
-from multiprocessing import cpu_count
 
 from pyleecan.force.force_mt import ForceMT
 from pyleecan.simulation.op_dq import OPdq
@@ -13,14 +12,13 @@ from pyleecan.simulation.input_current import InputCurrent
 from pyleecan._core.io.load import load
 from pyleecan.plot.style import dict_2D
 from pyleecan.definitions import DATA_DIR
-from tests._test_paths import save_validation_path as save_path
 
 DELTA = 1e-6
 
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_IPMSM():
+def test_IPMSM(tmp_path):
     """Validation of the AGSF transfer calculation for IPMSM machine"""
 
     # Load machine
@@ -78,9 +76,9 @@ def test_IPMSM():
         "time=0",
         data_list=[out.force.AGSF],
         legend_list=["With Transfer", "No Transfer"],
-        save_path=join(save_path, "test_compare_transfer_IPMSM.png"),
+        save_path=join(tmp_path, "test_compare_transfer_IPMSM.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     max_r = 42
@@ -91,10 +89,10 @@ def test_IPMSM():
         x_max=+max_r,
         data_list=[out.force.AGSF],
         legend_list=["With Transfer", "No Transfer"],
-        save_path=join(save_path, "test_compare_transfer_IPMSM_fft2.png"),
+        save_path=join(tmp_path, "test_compare_transfer_IPMSM_fft2.png"),
         is_show_fig=False,
         barwidth=600,
-        **dict_2D
+        **dict_2D,
     )
 
     return out, out2
@@ -102,7 +100,7 @@ def test_IPMSM():
 
 @pytest.mark.slow
 @pytest.mark.femm
-def test_Benchmark():
+def test_Benchmark(tmp_path):
     """Validation test using AGSF transfer for the 12s10p benchmark
     machine from publication:
 
@@ -162,9 +160,9 @@ def test_Benchmark():
         "time=0",
         data_list=[out.force.AGSF, out3.force.AGSF],
         legend_list=["Rag + Transfer", "Rag", "Rsbo"],
-        save_path=join(save_path, "test_compare_transfer_Benchmark.png"),
+        save_path=join(tmp_path, "test_compare_transfer_Benchmark.png"),
         is_show_fig=False,
-        **dict_2D
+        **dict_2D,
     )
 
     out2.force.AGSF.plot_2D_Data(
@@ -175,14 +173,9 @@ def test_Benchmark():
         x_max=24,
         data_list=[out.force.AGSF, out3.force.AGSF],
         legend_list=["Rag + Transfer", "Rag", "Rsbo"],
-        save_path=join(save_path, "test_compare_transfer_Benchmark_fft2.png"),
+        save_path=join(tmp_path, "test_compare_transfer_Benchmark_fft2.png"),
         is_show_fig=False,
         barwidth=2000,
-        **dict_2D
+        **dict_2D,
     )
     return out, out2, out3
-
-
-if __name__ == "__main__":
-    # out, out2 = test_IPMSM()
-    out3, out4, out5 = test_Benchmark()

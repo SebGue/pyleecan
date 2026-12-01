@@ -7,11 +7,11 @@ def cross2d(a, b):
     (np.cross no longer accepts 2-D vectors since numpy 2.0)"""
     return a[0] * b[1] - a[1] * b[0]
 
+
 from pyleecan.mesh.element_mat import ElementMat
 from pyleecan.force.force_tensor import ForceTensor
 from pyleecan.mesh.mesh_mat import MeshMat
 from pyleecan.mesh.node_mat import NodeMat
-from tests._test_paths import save_plot_path as save_path
 
 
 def test_element_loop_1element():
@@ -101,7 +101,7 @@ def test_comp_magnetostrictive_tensor_1element():
     # print("test_comp_magnetostrictive_tensor succeeded")
 
 
-def test_comp_normal_to_edge():
+def test_comp_normal_to_edge(tmp_path):
     vec_x = []
     vec_y = []
     x_normal = []
@@ -217,10 +217,7 @@ def test_comp_normal_to_edge():
 
     plt.xlim([-lim, lim])
     plt.ylim([-lim, lim])
-    plt.savefig(save_path + "/normal_edge_.png")
+    plt.savefig(tmp_path / "normal_edge_.png")
 
-
-if __name__ == "__main__":
-    test_comp_normal_to_edge()
     # test_comp_magnetostrictive_tensor_1element()
     # test_element_loop_1element()

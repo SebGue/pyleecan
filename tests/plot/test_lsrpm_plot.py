@@ -1,11 +1,7 @@
 from os.path import join
 
-import json
-import pytest
-import matplotlib.pyplot as plt
 
 from numpy import array, pi, zeros
-from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_hole import LamHole
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
@@ -13,25 +9,20 @@ from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.bore_lsrpm import BoreLSRPM
 
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
-from pyleecan.machine.magnet import Magnet
 from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.hole_m_lsrpm import HoleMLSRPM
-from tests._test_paths import save_plot_path as save_path
 from pyleecan.slot.slot_w_lsrpm import SlotWLSRPM
 from pyleecan.machine.winding_ud import WindingUD
 
 
 from pyleecan.machine.cond_type11 import CondType11
 from pyleecan.machine.shaft import Shaft
-from pyleecan.machine.frame import Frame
-from pyleecan.material.material import Material
-from pyleecan.material.mat_magnetics import MatMagnetics
 
 from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
 
 
-def test_LSRPM():
+def test_LSRPM(tmp_path):
     mm = 1e-3  # Millimeter
 
     # Lamination setup
@@ -49,7 +40,12 @@ def test_LSRPM():
 
     # Slot setup
     stator.slot = SlotWLSRPM(
-        Zs=12, W1=8e-3, W3=11.6e-3, H2=14.8e-3, R1=0.75e-3, H3=2e-3  # Slot number
+        Zs=12,
+        W1=8e-3,
+        W3=11.6e-3,
+        H2=14.8e-3,
+        R1=0.75e-3,
+        H3=2e-3,  # Slot number
     )
 
     # Winding setup
@@ -173,8 +169,4 @@ def test_LSRPM():
     )
     # LSRPM.save(join(DATA_DIR, "machine", "LSRPM_001.json"))
 
-    LSRPM.plot(is_show_fig=False, save_path=join(save_path, "test_LSRPM.png"))
-
-
-if __name__ == "__main__":
-    test_LSRPM()
+    LSRPM.plot(is_show_fig=False, save_path=join(tmp_path, "test_LSRPM.png"))

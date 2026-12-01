@@ -4,20 +4,13 @@ from os.path import join
 import matplotlib.pyplot as plt
 from numpy import pi
 
-import pytest
 
-from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_hole import LamHole
-from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.machine.machine_ipmsm import MachineIPMSM
-from pyleecan.machine.magnet import Magnet
-from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.hole_m58 import HoleM58
-from tests._test_paths import save_plot_path as save_path
 
 
 class Test_Hole_58_plot(object):
-    def test_Lam_Hole_58_plot(self):
+    def test_Lam_Hole_58_plot(self, tmp_path):
         """Test machine plot hole 58"""
 
         plt.close("all")
@@ -41,10 +34,10 @@ class Test_Hole_58_plot(object):
 
         test_obj.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s58-Rotor.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s58-Rotor.png"))
         assert len(fig.axes[0].patches) == 26
 
         test_obj.hole[0].plot(is_show_fig=False, lam=test_obj)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Hole_s58-Rotor hole.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Hole_s58-Rotor hole.png"))
         assert len(fig.axes[0].patches) == 3

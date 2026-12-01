@@ -3,24 +3,16 @@
 from os.path import join
 
 import matplotlib.pyplot as plt
-from numpy import array, pi, zeros
 
 from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.machine.machine_dfim import MachineDFIM
 from pyleecan.machine.shaft import Shaft
-from pyleecan.slot.ventilation_circ import VentilationCirc
-from pyleecan.slot.ventilation_polar import VentilationPolar
-from pyleecan.slot.ventilation_trap import VentilationTrap
-from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.geometry.surf_line import SurfLine
 
-from pyleecan._core.errors import NotImplementedYetError
 
-from tests._test_paths import save_plot_path as save_path
 from tests.plot.lam_wind import wind_mat
 
 import pytest
@@ -30,7 +22,7 @@ import pytest
 
 
 class Test_Slot_10_plot(object):
-    def test_Lam_Wind_10_wind_22(self):
+    def test_Lam_Wind_10_wind_22(self, tmp_path):
         """Test machine plot with Slot 10 and winding rad=2, tan=2"""
         print("\nTest plot Slot 10")
         plt.close("all")
@@ -83,14 +75,14 @@ class Test_Slot_10_plot(object):
 
         test_obj.plot(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s10_1-Machine.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s10_1-Machine.png"))
         # Rotor + Stator + 2 for frame + 1 for Shaft
         assert len(fig.axes[0].patches) == 55
 
         test_obj.rotor.plot(is_show_fig=False, machine=test_obj)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 26
-        fig.savefig(join(save_path, "test_Lam_Wind_s10_2-Rotor.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s10_2-Rotor.png"))
         # 2 for lam + 6*4 for wind
         assert len(fig.axes[0].patches) == 26
         # Don't display the plot
@@ -105,7 +97,7 @@ class Test_Slot_10_plot(object):
 
         test_obj.stator.plot(is_show_fig=False, machine=test_obj)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s10_3-Stator.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s10_3-Stator.png"))
         # 2 for lam + 6*4 for wind
         assert len(fig.axes[0].patches) == 26
 
@@ -115,7 +107,7 @@ class Test_Slot_10_plot(object):
         surf = SurfLine(line_list=lines)
         surf.plot_lines(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s10_Tooth_bottom_out.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s10_Tooth_bottom_out.png"))
 
         lines = test_obj.stator.slot.build_geometry_half_tooth(
             is_top=True, lam=test_obj.stator
@@ -123,7 +115,7 @@ class Test_Slot_10_plot(object):
         surf = SurfLine(line_list=lines)
         surf.plot_lines(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s10_Tooth_top_out.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s10_Tooth_top_out.png"))
 
         lines = test_obj.rotor.slot.build_geometry_half_tooth(
             is_top=False, lam=test_obj.rotor
@@ -131,7 +123,7 @@ class Test_Slot_10_plot(object):
         surf = SurfLine(line_list=lines)
         surf.plot_lines(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s10_Tooth_bottom_in.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s10_Tooth_bottom_in.png"))
 
         lines = test_obj.rotor.slot.build_geometry_half_tooth(
             is_top=True, lam=test_obj.rotor
@@ -139,12 +131,12 @@ class Test_Slot_10_plot(object):
         surf = SurfLine(line_list=lines)
         surf.plot_lines(is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s10_Tooth_top_in.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s10_Tooth_top_in.png"))
 
         tooth = test_obj.rotor.slot.get_surface_tooth(lam=test_obj.rotor)
         tooth.plot(color="r", is_show_fig=False)
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s10_Tooth_in.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s10_Tooth_in.png"))
 
         tooth = test_obj.stator.slot.get_surface_tooth(lam=test_obj.stator)
         tooth.plot(color="r", is_show_fig=False)
@@ -153,7 +145,7 @@ class Test_Slot_10_plot(object):
         for ii, line in enumerate(tooth.get_lines()):
             mid = line.get_middle()
             plt.text(mid.real, mid.imag, str(mesh_dict[str(ii)]))
-        fig.savefig(join(save_path, "test_Lam_Wind_s10_Tooth_out.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s10_Tooth_out.png"))
 
         slot = SlotW10(
             Zs=6,
@@ -191,7 +183,7 @@ class Test_Slot_10_plot(object):
         test_obj.stator.winding = None
         assert test_obj.stator.comp_angle_d_axis(machine=test_obj) == 0
 
-    def test_plot_stator_true(self):
+    def test_plot_stator_true(self, tmp_path):
         """Test if the plot is right with a stator LamSlotWind"""
         plt.close("all")
         test_obj = MachineDFIM()
@@ -225,15 +217,8 @@ class Test_Slot_10_plot(object):
         # The rotor will be blue
 
         fig = plt.gcf()
-        fig.savefig(join(save_path, "test_Lam_Wind_s10_Stator.png"))
+        fig.savefig(join(tmp_path, "test_Lam_Wind_s10_Stator.png"))
 
         result = test_obj.stator.plot(is_display=False, machine=test_obj)
         # 2 lam + 4*6 wind
         assert len(result) == 26
-
-
-if __name__ == "__main__":
-    a = Test_Slot_10_plot()
-    a.test_Lam_Wind_10_wind_22()
-    a.test_plot_stator_true()
-    print("Done")
