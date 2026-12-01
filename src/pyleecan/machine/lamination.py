@@ -1794,7 +1794,9 @@ class Lamination(PyleecanModel):
             color = self.ROTOR_COLOR
         patch_leg = [
             mpl_patches.Patch(facecolor=color, edgecolor="k"),
-            mpl_patches.Patch(facecolor=self.PATCH_COLOR_ALPHA, edgecolor="r", linestyle="--"),
+            mpl_patches.Patch(
+                facecolor=self.PATCH_COLOR_ALPHA, edgecolor="r", linestyle="--"
+            ),
         ]
         label_leg = ["Current " + name, "Notches"]
         ax.set_axis_off()

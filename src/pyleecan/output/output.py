@@ -840,7 +840,10 @@ class Output(PyleecanModel):
             mem_str = tab + "Total Output size: " + str(size_of(self)) + " o\n"
         else:  # XOutput (print only the Output part of the size)
             mem_str = (
-                tab + "Total Output size: " + str(sum(size_of(getattr(self, name)) for name in Output.model_fields)) + " o\n"
+                tab
+                + "Total Output size: "
+                + str(sum(size_of(getattr(self, name)) for name in Output.model_fields))
+                + " o\n"
             )
         if detail_level == 0:
             print(mem_str)

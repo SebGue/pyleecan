@@ -96,9 +96,7 @@ class MeshVTK(Mesh):
     """Path where the mesh is stored"""
     name: str = "mesh"
     """Name of the mesh file"""
-    surf: PolyData | None = Field(
-        default=None, json_schema_extra={"as_dict": "1"}
-    )
+    surf: PolyData | None = Field(default=None, json_schema_extra={"as_dict": "1"})
     """Pyvista object of the outer surface"""
     is_vtk_surf: bool = False
     """Save the surface mesh in a vtk file"""
@@ -311,7 +309,9 @@ class MeshVTK(Mesh):
             if self.format != "vtk" and self.format != "vtu":
                 # Write vtk files with meshio
                 # in case replace whitespace in point data keys since vtk doesn't like it
-                mesh = meshio.read(self.get_path(name=self.name, file_format=self.format))
+                mesh = meshio.read(
+                    self.get_path(name=self.name, file_format=self.format)
+                )
                 mesh.point_data = {
                     k.replace(" ", "_"): v for k, v in mesh.point_data.items()
                 }

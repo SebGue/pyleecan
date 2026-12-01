@@ -211,7 +211,9 @@ class BoreSinePole(Bore):
     @staticmethod
     def _get_phi_max(obj, *, lam):
         """ "Internal method to get max. pole angle."""
-        phi_max = scipy_optimize.fmin(lambda x: -obj.get_pole_shape(x, lam=lam).imag, 0, disp=False)[0]
+        phi_max = scipy_optimize.fmin(
+            lambda x: -obj.get_pole_shape(x, lam=lam).imag, 0, disp=False
+        )[0]
         return min(np.pi / 2, phi_max)
 
     @staticmethod

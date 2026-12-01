@@ -286,7 +286,9 @@ class CondType11(Conductor):
         # Conductor insulation
         Wcond = self.comp_width()
         Hcond = self.comp_height()
-        patches_list.append(mpl_patches.Rectangle((0, 0), Wcond, Hcond, color=self.INS_COLOR))
+        patches_list.append(
+            mpl_patches.Rectangle((0, 0), Wcond, Hcond, color=self.INS_COLOR)
+        )
 
         # Wire conductor
         for ii in range(self.Nwppc_tan):
@@ -295,7 +297,9 @@ class CondType11(Conductor):
                 x = self.Wins_wire + ii * (self.Wwire + 2 * self.Wins_wire)
                 y = self.Wins_wire + jj * (self.Hwire + 2 * self.Wins_wire)
                 patches_list.append(
-                    mpl_patches.Rectangle((x, y), self.Wwire, self.Hwire, color=self.COND_COLOR)
+                    mpl_patches.Rectangle(
+                        (x, y), self.Wwire, self.Hwire, color=self.COND_COLOR
+                    )
                 )
 
         # Display

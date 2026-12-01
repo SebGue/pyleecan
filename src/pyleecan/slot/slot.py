@@ -1143,7 +1143,9 @@ class Slot(PyleecanModel):
                 if wind_mat is None or len(surf_list) != Ntan * Nrad:
                     x, y = point_list.real, point_list.imag
                     patches.append(
-                        mpl_patches.Polygon(list(zip(x, y)), color=enforced_default_color)
+                        mpl_patches.Polygon(
+                            list(zip(x, y)), color=enforced_default_color
+                        )
                     )
                 else:
                     # print "Nrad, Ntan, Zs : "+str((ii%Nrad,ii/Nrad,jj))

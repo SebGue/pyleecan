@@ -110,7 +110,9 @@ def get_interpolation(
         )
 
     else:
-        f = scipy_interpolate.interp1d(axis_values, values, axis=index, fill_value="extrapolate")
+        f = scipy_interpolate.interp1d(
+            axis_values, values, axis=index, fill_value="extrapolate"
+        )
         return f(new_axis_values)
 
 

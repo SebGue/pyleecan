@@ -249,7 +249,9 @@ class CondType21(Conductor):
 
         # Conductor
         patches_list.append(
-            mpl_patches.Rectangle((self.Wins, self.Wins), self.Wbar, self.Hbar, color="r")
+            mpl_patches.Rectangle(
+                (self.Wins, self.Wins), self.Wbar, self.Hbar, color="r"
+            )
         )
 
         # Display

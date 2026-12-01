@@ -541,7 +541,9 @@ class LamSlotMultiWind(LamSlotMulti):
                             if not phase_name[ii] in label_leg and not is_add_sign:
                                 # Avoid adding twice the same label
                                 index = ii % len(self.PHASE_COLORS)
-                                patch_leg.append(mpl_patches.Patch(color=self.PHASE_COLORS[index]))
+                                patch_leg.append(
+                                    mpl_patches.Patch(color=self.PHASE_COLORS[index])
+                                )
                                 label_leg.append(phase_name[ii])
                             if not "Phase +" in label_leg and is_add_sign:
                                 # Avoid adding twice the same label

@@ -66,7 +66,9 @@ class ModelBH(PyleecanModel):
         B = BH[:, 1]
 
         # Find the optimum parameter for curve fitting
-        popt, _ = scipy_optimize.curve_fit(self.BH_func, H, B, p0=np.array([self.param1, self.param2]))
+        popt, _ = scipy_optimize.curve_fit(
+            self.BH_func, H, B, p0=np.array([self.param1, self.param2])
+        )
 
         param1 = popt[0]
         param2 = popt[1]

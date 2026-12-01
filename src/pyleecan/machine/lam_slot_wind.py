@@ -1400,13 +1400,17 @@ class LamSlotWind(LamSlot):
                     if is_add_sign:
                         if "Phase +" not in label_leg:
                             # Adding + and - in the legend as separate patch
-                            patch_leg.append(mpl_patches.Patch(color="w", hatch=self.PLUS_HATCH))
+                            patch_leg.append(
+                                mpl_patches.Patch(color="w", hatch=self.PLUS_HATCH)
+                            )
                             patch_leg[-1].set_edgecolor("k")
                             label_leg.append("Phase +")
 
                         if "Phase -" not in label_leg:
                             # Adding + and - legend
-                            patch_leg.append(mpl_patches.Patch(color="w", hatch=self.MINUS_HATCH))
+                            patch_leg.append(
+                                mpl_patches.Patch(color="w", hatch=self.MINUS_HATCH)
+                            )
                             patch_leg[-1].set_edgecolor("k")
                             label_leg.append("Phase -")
 
@@ -1415,7 +1419,9 @@ class LamSlotWind(LamSlot):
                         if not phase_name[ii] in label_leg:
                             # Avoid adding twice the same label
                             index = ii % len(self.PHASE_COLORS)
-                            patch_leg.append(mpl_patches.Patch(color=self.PHASE_COLORS[index]))
+                            patch_leg.append(
+                                mpl_patches.Patch(color=self.PHASE_COLORS[index])
+                            )
                             label_leg.append(phase_name[ii])
 
                 if is_legend:

@@ -1186,7 +1186,9 @@ class Machine(PyleecanModel):
             )
             patch_leg = [
                 mpl_patches.Patch(facecolor=self.PATCH_COLOR_ALPHA, edgecolor="k"),
-                mpl_patches.Patch(facecolor=self.PATCH_COLOR_ALPHA, edgecolor="r", linestyle="--"),
+                mpl_patches.Patch(
+                    facecolor=self.PATCH_COLOR_ALPHA, edgecolor="r", linestyle="--"
+                ),
             ]
             if comp_legend is None:
                 comp_legend = "Compared machine"

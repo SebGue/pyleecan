@@ -130,7 +130,9 @@ class InputFlux(InputCurrent):
                     )
                     data = comp.get_data()
                     # The axes are given by axes_colrows
-                    B_comp, axes_values = data if isinstance(data, tuple) else (data, {})
+                    B_comp, axes_values = (
+                        data if isinstance(data, tuple) else (data, {})
+                    )
 
                 else:
                     B_comp = comp.get_data()
