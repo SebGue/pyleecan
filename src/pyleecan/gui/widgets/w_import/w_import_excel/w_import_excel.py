@@ -3,7 +3,7 @@ from typing import Any
 
 import numpy
 import re
-from pandas import ExcelFile, read_excel
+from pyleecan._core.lazy_modules import pd
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QDialog
 
@@ -97,7 +97,7 @@ class WImportExcel(Ui_WImportExcel, QDialog):
         """Complete the combobox with the sheet name from the Excel file"""
         if is_excel_file(self.load_path):
             # Get Sheet names
-            with ExcelFile(self.load_path) as xls_file:  # Closed: not locked on Windows
+            with pd.ExcelFile(self.load_path) as xls_file:  # Closed: not locked on Windows
                 sheet_names = xls_file.sheet_names
             # Disable combobox if only one sheet
             if len(sheet_names) > 1:
@@ -153,7 +153,7 @@ class WImportExcel(Ui_WImportExcel, QDialog):
         """Update the data before closing"""
         int_row_list = needed(self.int_row_list, "the range")
         skipped_rows = int_row_list[0] - 1
-        data_excel = read_excel(
+        data_excel = pd.read_excel(
             self.load_path,
             sheet_name=self.c_sheet.currentText(),
             skiprows=skipped_rows,

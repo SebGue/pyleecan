@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from sympy.solvers import solve
+from pyleecan._core.lazy_modules import sympy
 
 from pyleecan._core.check import needed
 from pyleecan.interfaces.motorcad.rule import Rule
@@ -126,6 +126,6 @@ class RuleEquation(Rule):
 
         equation = equation[0] + "-(" + equation[1] + ")"
 
-        value = solve(equation)
+        value = sympy.solve(equation)
         # value return a list of equation, all equations are first order so have only one solution
         return float(value[0])

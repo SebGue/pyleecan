@@ -43,7 +43,7 @@ from pyleecan.machine.utils.labels import (
 )
 from pyleecan.material.material import Material
 from pyleecan.output.out_geo import OutGeo
-from pyleecan.scidatatool.plot.figure import init_fig, remove_legend
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, remove_legend
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -1279,11 +1279,11 @@ class Machine(PyleecanModel):
         # Patches of the first image
         for surf in self.stator.build_geometry(machine=self):
             for patch in surf.get_patches():
-                axes.add_patch(patch)
+                add_patch(axes, patch)
         rotor_patches = [surf.get_patches() for surf in Rsurf]
         for patches in rotor_patches:
             for patch in patches:
-                axes.add_patch(patch)
+                add_patch(axes, patch)
         all_patches = [patch for patches in rotor_patches for patch in patches]
         axes.set_xlim(-Lim, Lim)
         axes.set_ylim(-Lim, Lim)

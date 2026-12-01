@@ -19,7 +19,7 @@ from pyleecan.machine.utils.labels import (
     YOKE_LAB,
     decode_label,
 )
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -393,7 +393,7 @@ class Surface(PyleecanModel):
             linestyle=linestyle,
         )
         for patch in patches:
-            ax.add_patch(patch)
+            add_patch(ax, patch)
 
         if is_disp_point_ref:
             point_ref = self.needed_point_ref()

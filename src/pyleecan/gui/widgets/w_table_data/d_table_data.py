@@ -3,7 +3,7 @@ from typing import cast
 from pyleecan._core.check import needed
 from numpy import hstack, ndarray, vstack, zeros, savetxt
 from PySide6.QtWidgets import QDialog, QFileDialog
-from pandas import read_csv
+from pyleecan._core.lazy_modules import pd
 from pyleecan.gui.widgets.float_edit import FloatEdit
 from pyleecan.gui.widgets.w_table_data.ui_d_table_data import Ui_DTableData
 from os.path import isfile
@@ -249,13 +249,13 @@ class DTableData(Ui_DTableData, QDialog):
         if isfile(load_path):
             if load_path.endswith(".csv"):
                 try:
-                    df = read_csv(
+                    df = pd.read_csv(
                         load_path,
                         header=None,
                     )
                     if type(df.values[0, 0]) is str:
                         # Load remove first line
-                        df = read_csv(
+                        df = pd.read_csv(
                             load_path,
                         )
                 except Exception as e:

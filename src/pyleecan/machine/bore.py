@@ -10,7 +10,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.geometry.utils.plane_geometry import cut_lines_between_angles
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -536,7 +536,7 @@ class Bore(PyleecanModel):
         else:
             patches = surf.get_patches(color=self.ROTOR_COLOR)
         for patch in patches:
-            ax.add_patch(patch)
+            add_patch(ax, patch)
 
         # Axis Setup
         ax.axis("equal")

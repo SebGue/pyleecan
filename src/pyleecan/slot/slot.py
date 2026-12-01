@@ -25,7 +25,7 @@ from pyleecan.machine.utils.labels import (
     YSR_LAB,
 )
 from pyleecan.material.material import Material
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig
 from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
@@ -1059,7 +1059,7 @@ class Slot(PyleecanModel):
         else:
             patches = surf.get_patches(color=self.ROTOR_COLOR)
         for patch in patches:
-            ax.add_patch(patch)
+            add_patch(ax, patch)
 
         # Axis Setup
         ax.axis("equal")
@@ -1179,7 +1179,7 @@ class Slot(PyleecanModel):
 
         # Add the magnet to the fig
         for patch in patches:
-            ax.add_patch(patch)
+            add_patch(ax, patch)
 
         # Axis Setup
         ax.axis("equal")

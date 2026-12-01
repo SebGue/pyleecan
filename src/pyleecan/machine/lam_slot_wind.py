@@ -30,7 +30,7 @@ from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_freq import DataFreq
 from pyleecan.scidatatool.data_time import DataTime
-from pyleecan.scidatatool.plot.figure import init_fig, remove_legend
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig, remove_legend
 from pyleecan.scidatatool.utils.dqh_transformation import dqh2n
 from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.simulation.input import (
@@ -1341,7 +1341,7 @@ class LamSlotWind(LamSlot):
             ax.set_xlabel("[m]")
             ax.set_ylabel("[m]")
             for patch in patches:
-                ax.add_patch(patch)
+                add_patch(ax, patch)
             # Axis Setup
             ax.axis("equal")
 

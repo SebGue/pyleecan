@@ -6,7 +6,7 @@ from matplotlib.backends.backend_qtagg import (
     FigureCanvasQTAgg,
     NavigationToolbar2QT as NavigationToolbar,
 )
-from ezdxf import readfile
+from pyleecan._core.lazy_modules import ezdxf
 from numpy import angle as np_angle
 from numpy import argmin, array, exp, angle
 from PySide6.QtCore import QSize, Qt, QUrl
@@ -159,7 +159,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         getLogger(GUI_LOG_NAME).debug("Reading dxf file: " + self.dxf_path)
         # Read the DXF file
         try:
-            document = readfile(self.dxf_path)
+            document = ezdxf.readfile(self.dxf_path)
             modelspace = document.modelspace()
             # Convert DXF to pyleecan objects
             self.line_list = dxf_to_pyleecan_list(modelspace)

@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 from pyleecan._core.optional_module import LazyModule
 
 if TYPE_CHECKING:
+    import ezdxf
     import imageio
     import matplotlib.animation as mpl_animation
     import matplotlib.colors as mpl_colors
@@ -32,8 +33,10 @@ if TYPE_CHECKING:
     import scipy.optimize as scipy_optimize
     import scipy.signal as scipy_signal
     import scipy.stats as scipy_stats
+    import sympy
     import vtkmodules.vtkCommonDataModel as vtk_data_model
 else:
+    ezdxf = LazyModule("ezdxf")
     imageio = LazyModule("imageio")
     mpl_animation = LazyModule("matplotlib.animation")
     mpl_colors = LazyModule("matplotlib.colors")
@@ -54,9 +57,11 @@ else:
     scipy_optimize = LazyModule("scipy.optimize")
     scipy_signal = LazyModule("scipy.signal")
     scipy_stats = LazyModule("scipy.stats")
+    sympy = LazyModule("sympy")
     vtk_data_model = LazyModule("vtkmodules.vtkCommonDataModel")
 
 __all__ = [
+    "ezdxf",
     "imageio",
     "meshio",
     "mpl_animation",
@@ -77,5 +82,6 @@ __all__ = [
     "scipy_optimize",
     "scipy_signal",
     "scipy_stats",
+    "sympy",
     "vtk_data_model",
 ]

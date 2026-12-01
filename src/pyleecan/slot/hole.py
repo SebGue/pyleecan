@@ -20,7 +20,7 @@ from pyleecan.machine.utils.labels import (
     update_RTS_index,
 )
 from pyleecan.material.material import Material
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -445,7 +445,7 @@ class Hole(PyleecanModel):
             ax.set_title(title)
         # Add all the hole (and magnet) to fig
         for patch in patches:
-            ax.add_patch(patch)
+            add_patch(ax, patch)
 
         # Magnetization
         if is_add_arrow:

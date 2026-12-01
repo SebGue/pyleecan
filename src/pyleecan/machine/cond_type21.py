@@ -6,7 +6,7 @@ from pydantic import Field
 
 from pyleecan._core.lazy_modules import mpl_patches
 from pyleecan.machine.conductor import Conductor
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -255,7 +255,7 @@ class CondType21(Conductor):
         # Display
         (fig, ax, _, _) = init_fig(fig=fig, ax=ax)
         for patch in patches_list:
-            ax.add_patch(patch)
+            add_patch(ax, patch)
 
         # Axis Setup
         ax.axis("equal")

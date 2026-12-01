@@ -8,7 +8,7 @@ from pyleecan._core.lazy_modules import mpl_patches, plt
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
 from pyleecan.slot.hole import Hole
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig
 from pyleecan.scidatatool.plot.figure import remove_legend
 
 if TYPE_CHECKING:
@@ -382,7 +382,7 @@ class LamH(Lamination):
         ax.set_ylabel("(m)")
 
         for patch in patches:
-            ax.add_patch(patch)
+            add_patch(ax, patch)
 
         # Add Magnetization arrow
         if is_add_arrow:

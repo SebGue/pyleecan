@@ -182,7 +182,7 @@ def test_excel_file_closed(tmp_path, monkeypatch, extension):
             super().close()
             files.remove(self)
 
-    monkeypatch.setattr(w_import_excel, "ExcelFile", File)
+    monkeypatch.setattr(pandas, "ExcelFile", File)
     path = join(TEST_DATA_DIR, "test_BH_Import." + extension)
     widget = WImportExcel(load_path=path)
     assert widget.c_sheet.count() > 0

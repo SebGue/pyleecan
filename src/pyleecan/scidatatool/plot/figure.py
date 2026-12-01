@@ -4,14 +4,15 @@ from __future__ import annotations
 
 import io
 import pickle
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
-from pyleecan._core.lazy_modules import plt
+from pyleecan._core.lazy_modules import mpl_patches, plt
 
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
+    from matplotlib.patches import Patch
 
 
 def init_fig(
@@ -99,6 +100,22 @@ def copy_fig(fig: Figure):
     # Loading the figure in a new figure
     fig_dock = pickle.load(buf)
     return fig_dock
+
+
+def add_patch(ax: Axes, patch: Patch) -> None:
+    """Add a patch to an axis, as ``ax.add_patch``
+
+    The limits of a polygon are the ones of its vertices: ``ax.add_patch`` looks for them on
+    each edge, most of the time of the plot of a machine.
+    """
+    if type(patch) is mpl_patches.Polygon and not patch.is_transform_set():
+        ax.add_artist(patch)
+        ax.update_datalim(patch.get_xy())
+        set_in_autoscale: Any = getattr(patch, "_set_in_autoscale", None)
+        if set_in_autoscale is not None:  # For ax.relim (recent matplotlib)
+            set_in_autoscale(True)
+    else:
+        ax.add_patch(patch)
 
 
 def remove_legend(ax: Axes) -> None:

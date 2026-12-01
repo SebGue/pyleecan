@@ -16,7 +16,7 @@ from pyleecan.geometry.utils.plane_geometry import inter_line_line
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.end_winding import EndWinding
 from pyleecan.machine.utils.labels import decode_label
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig
 from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
@@ -1167,7 +1167,7 @@ class Winding(PyleecanModel):
 
         # Step 3-3: Adding stator tooth patches to the figure
         for patch in patches:
-            ax.add_patch(patch)
+            add_patch(ax, patch)
 
         # Step 3-4: Adding plot slot number between each tooth
         for slot_nb in range(Zs_per):

@@ -6,7 +6,7 @@ from matplotlib.backends.backend_qtagg import (
     FigureCanvasQTAgg,
     NavigationToolbar2QT as NavigationToolbar,
 )
-from ezdxf import readfile
+from pyleecan._core.lazy_modules import ezdxf
 import numpy as np
 from PySide6.QtCore import QUrl, Qt
 from PySide6.QtGui import QIcon, QPixmap, QDesktopServices
@@ -189,7 +189,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         getLogger(GUI_LOG_NAME).debug("Reading dxf file: " + self.dxf_path)
         # Read the DXF file
         try:
-            document = readfile(self.dxf_path)
+            document = ezdxf.readfile(self.dxf_path)
             modelspace = document.modelspace()
             # Convert DXF to pyleecan objects
             self.line_list = dxf_to_pyleecan_list(modelspace)

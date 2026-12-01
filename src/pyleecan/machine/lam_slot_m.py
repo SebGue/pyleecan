@@ -9,7 +9,7 @@ from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.machine import Machine
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig
 from pyleecan.machine.utils.labels import MAG_LAB, decode_label
 from pyleecan.scidatatool.plot.figure import remove_legend
 
@@ -261,7 +261,7 @@ class LamSlotM(LamSlot):
         ax.set_xlabel("(m)")
         ax.set_ylabel("(m)")
         for patch in patches:
-            ax.add_patch(patch)
+            add_patch(ax, patch)
 
         # Axis Setup
         ax.axis("equal")

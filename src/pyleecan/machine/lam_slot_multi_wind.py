@@ -14,7 +14,7 @@ from pyleecan.machine.machine import Machine
 from pyleecan.machine.utils.labels import BAR_LAB, WIND_LAB, decode_label
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_sc import WindingSC
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig
 from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
@@ -498,7 +498,7 @@ class LamSlotMultiWind(LamSlotMulti):
             ax.set_xlabel("(m)")
             ax.set_ylabel("(m)")
             for patch in patches:
-                ax.add_patch(patch)
+                add_patch(ax, patch)
 
             # Axis Setup
             ax.axis("equal")

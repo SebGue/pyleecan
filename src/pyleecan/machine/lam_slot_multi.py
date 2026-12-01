@@ -13,7 +13,7 @@ from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine import Machine
 from pyleecan.slot.slot import Slot
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig
 from pyleecan.scidatatool.plot.figure import remove_legend
 
 if TYPE_CHECKING:
@@ -358,7 +358,7 @@ class LamSlotMulti(Lamination):
             ax.set_xlabel("(m)")
             ax.set_ylabel("(m)")
             for patch in patches:
-                ax.add_patch(patch)
+                add_patch(ax, patch)
 
             # Axis Setup
             ax.axis("equal")

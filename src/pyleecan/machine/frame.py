@@ -15,7 +15,7 @@ from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.geometry.surf_ring import SurfRing
 from pyleecan.material.material import Material
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -315,7 +315,7 @@ class Frame(PyleecanModel):
             ax.set_ylabel("(m)")
             ax.set_title("Frame")
             for patch in patches:
-                ax.add_patch(patch)
+                add_patch(ax, patch)
             ax.axis("equal")
 
             # The Lamination is centered in the figure

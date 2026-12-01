@@ -20,7 +20,7 @@ from pyleecan.scidatatool.utils.conversions import (
     xyz_to_rphiz,
 )
 from pyleecan.scidatatool.plot import REV_COMP_DICT
-from pyleecan.scidatatool.plot.figure import copy_fig, init_fig
+from pyleecan.scidatatool.plot.figure import add_patch, copy_fig, init_fig
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 if TYPE_CHECKING:
@@ -2316,7 +2316,7 @@ class VectorField(PyleecanModel):
                     patch_cpy.axes = None
                     patch_cpy.figure = None
                     patch_cpy.set_transform(ax.transData)
-                    ax.add_patch(patch_cpy)
+                    add_patch(ax, patch_cpy)
                 ax.set_xlim(deepcopy_ax.get_xlim())
                 ax.set_ylim(deepcopy_ax.get_ylim())
                 ax.set_xlabel(deepcopy_ax.get_xlabel())
