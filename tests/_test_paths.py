@@ -10,7 +10,7 @@ TEST_DIR = Path(__file__).resolve().parent.as_posix()
 TEST_DATA_DIR = (Path(TEST_DIR) / "data").as_posix()
 logger = logging.getLogger("logtest")
 
-save_path = (Path(__file__).resolve().parent / "Results").as_posix()
+save_path = (Path(__file__).resolve().parent / "results").as_posix()
 save_plot_path = (Path(save_path) / "Plot").as_posix()
 save_validation_path = (Path(save_path) / "Validation").as_posix()
 save_load_path = (Path(save_path) / "Save_Load").as_posix()
@@ -18,7 +18,7 @@ save_gui_path = (Path(save_path) / "GUI").as_posix()
 SCHEMATICS_PATH = (Path(save_plot_path) / "Schematics").as_posix()
 SCHEMATICS_POINT_PATH = (Path(SCHEMATICS_PATH) / "Point").as_posix()
 
-OTHER_FOLDERS = {"_vendor", "data", "Results"}
+OTHER_FOLDERS = {"_vendor", "data"}
 """Folders of the package without code to check"""
 
 

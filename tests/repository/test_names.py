@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-KEPT = re.compile(r"src/pyleecan/(gui/resources/images|Results)/")
-"""Images of the GUI (Qt resource names), results of the user (ignored by git)"""
+KEPT = re.compile(r"src/pyleecan/gui/resources/images/")
+"""Images of the GUI (Qt resource names)"""
 
 
 def tracked_files():

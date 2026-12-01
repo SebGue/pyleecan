@@ -57,8 +57,8 @@ uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fas
 
 - Markers: `slow` (5 s), `very_slow` (1 min), `femm`, `gmsh`, `elmer` (skipped without the tool),
   `gui`. The `very_slow` and `femm` tests are not the usual scope.
-- No window, and the folder of the user is `tests/Results/User` (`tests/conftest.py`). Never two runs
-  in the same tree: `tests/Results` is emptied at the start.
+- No window, and the folder of the user is `tests/results/User` (`tests/conftest.py`). Never two runs
+  in the same tree: `tests/results` is emptied at the start.
 - Every class: `tests/core/test_every_class.py`; layout, wheel, containers, v1 imports:
   `tests/repository`. Data in `tests/data`, paths in `tests/_test_paths.py`.
 - Lint: `ruff check` (no warning), `ruff format` (not the GUI); types: `uv run ty check`

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-RESULTS = Path(__file__).resolve().parent / "Results"
+RESULTS = Path(__file__).resolve().parent / "results"
 
 # Before any import of pyleecan, matplotlib or Qt: no window, and the folder of the user
 # (configuration, log, machines, results) is one of the tests

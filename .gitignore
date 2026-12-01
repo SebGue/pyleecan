@@ -1,7 +1,5 @@
 __pycache__/
 *.pyc
-/src/pyleecan/Results
-/tests/Results
 .idea/
 Internal/
 _Internal/
@@ -27,7 +25,7 @@ node_modules
 /.vscode/settings.json
 /pyleecan.egg-info/
 /.tox/
-/tests/Results
+/tests/results
 
 # Files written at the root by the tests
 /test_*.json

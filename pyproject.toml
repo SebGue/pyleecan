@@ -69,8 +69,8 @@ requires = ["uv_build>=0.13.0,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-# Sources of compiled files (kept in the source distribution), files of the users
-source-exclude = ["src/pyleecan/Results/**", "__pycache__", "*.log", ".ruff_cache"]
+source-exclude = ["__pycache__", "*.log", ".ruff_cache"]
+# Sources of compiled files (kept in the source distribution)
 wheel-exclude = [
     "*.ui",
     "*.qrc",
@@ -113,7 +113,7 @@ markers = [
 
 [tool.coverage.run]
 source = ["pyleecan"]
-omit = ["*/gui/resources/*", "*/ui_*.py", "*/Results/*"]
+omit = ["*/gui/resources/*", "*/ui_*.py"]
 
 [tool.tox]
 requires = ["tox>=4.21", "tox-uv>=1.11"]
@@ -150,7 +150,7 @@ exclude = [
 ]
 
 [tool.ruff]
-exclude = ["src/pyleecan/Results", "tests/Results", "*.ipynb"]
+exclude = ["tests/results", "*.ipynb"]
 
 [tool.ruff.lint]
 select = [
