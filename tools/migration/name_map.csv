@@ -325,7 +325,7 @@ core,,src/pyleecan/classes_common/parents.py,src/pyleecan/_core/parents.py,new
 core,src/pyleecan/Classes/_FEMMHandler.py,src/pyleecan/classes_common/femm_handler.py,src/pyleecan/interfaces/femm/femm_handler.py,rename
 core,src/pyleecan/Classes/_check.py,src/pyleecan/classes_common/check.py,src/pyleecan/_core/check.py,rename
 core,src/pyleecan/Functions/Load/retrocompatibility.py,src/pyleecan/classes_common/retrocompatibility.py,src/pyleecan/_core/io/retrocompatibility.py,rename
-data,src/pyleecan/Data/GUI/pyleecan.css,src/pyleecan/Data/GUI/pyleecan.css,src/pyleecan/data/gui/pyleecan.css,rename
+data,src/pyleecan/Data/GUI/pyleecan.css,src/pyleecan/Data/GUI/pyleecan.css,src/pyleecan/gui/resources/pyleecan.css,rename
 data,src/pyleecan/Data/Machine/AUDI_eTron.json,src/pyleecan/Data/Machine/AUDI_eTron.json,src/pyleecan/data/machine/AUDI_eTron.json,rename
 data,src/pyleecan/Data/Machine/BMW_i3.json,src/pyleecan/Data/Machine/BMW_i3.json,src/pyleecan/data/machine/BMW_i3.json,rename
 data,src/pyleecan/Data/Machine/Benchmark.json,src/pyleecan/Data/Machine/Benchmark.json,src/pyleecan/data/machine/Benchmark.json,rename

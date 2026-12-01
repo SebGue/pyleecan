@@ -1,7 +1,7 @@
 """Configuration and folder of the user.
 
-- The library (machines, materials, colors, style) is read in the package (``DATA_DIR``)
-  and never written.
+- The library (machines, materials, colors: ``DATA_DIR``; style of the GUI: ``RES_PATH``) is
+  read in the package and never written.
 - ``USER_DIR`` only holds the files of the user: ``machines``, ``materials``, the
   configuration (``config.json``, the values differing from the default ones) and the log.
   Nothing is created by an import: ``init_user_dir`` (GUI) and ``save_config_dict`` do.
@@ -55,7 +55,7 @@ def default_config() -> dict:
     config["MAIN"]["MACHINE_DIR"] = join(module.USER_DIR, "machines").replace("\\", "/")
     config["MAIN"]["MATLIB_DIR"] = join(module.USER_DIR, "materials").replace("\\", "/")
     config["GUI"]["CSS_PATH"] = _find_file(
-        ("GUI", "gui"), config["GUI"]["CSS_NAME"], join("gui", "pyleecan.css")
+        ("GUI", "gui"), config["GUI"]["CSS_NAME"], join(module.RES_PATH, "pyleecan.css")
     )
     config["PLOT"]["FONT_NAME"] = module.DEFAULT_FONT
     return config
@@ -218,7 +218,7 @@ def _find_file(folders, name, library=""):
         path = join(module.USER_DIR, folder, name)
         if isfile(path):
             return path.replace("\\", "/")
-    return join(module.DATA_DIR, library).replace("\\", "/") if library else ""
+    return library.replace("\\", "/")
 
 
 def update_dict(source, update):

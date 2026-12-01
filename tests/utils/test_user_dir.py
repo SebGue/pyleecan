@@ -161,6 +161,31 @@ def test_config_holds_the_changed_values_only(user_dir):
     assert json.loads((user_dir / "config.json").read_text()) == {"GUI": {"UNIT_M": 0}}
 
 
+def test_css(user_dir):
+    """Style of the package, or of the user; path of a file which is not there any more"""
+    library = Path(definitions.RES_PATH, "pyleecan.css").as_posix()
+    config = get_config_dict()
+    assert config["GUI"]["CSS_PATH"] == library and Path(library).is_file()
+    # Saved when the file was in data/gui
+    old = Path(definitions.DATA_DIR, "gui", "pyleecan.css").as_posix()
+    user_dir.mkdir()
+    saved = {"GUI": {"CSS_PATH": old, "UNIT_M": 0}}
+    (user_dir / "config.json").write_text(json.dumps(saved))
+    config = get_config_dict()
+    assert config["GUI"]["CSS_PATH"] == library and config["GUI"]["UNIT_M"] == 0
+    save_config_dict(config)
+    assert json.loads((user_dir / "config.json").read_text()) == {"GUI": {"UNIT_M": 0}}
+    # File of the user, in the folder of v1 or v2, or anywhere
+    (user_dir / "gui").mkdir()
+    (user_dir / "gui" / "pyleecan.css").write_text("QWidget {}")
+    path = Path(get_config_dict()["GUI"]["CSS_PATH"])
+    assert path.samefile(user_dir / "gui" / "pyleecan.css")
+    config["GUI"]["CSS_PATH"] = (user_dir / "mine.css").as_posix()
+    (user_dir / "mine.css").write_text("QWidget {}")
+    save_config_dict(config)
+    assert get_config_dict()["GUI"]["CSS_PATH"] == (user_dir / "mine.css").as_posix()
+
+
 def test_unreadable_config(user_dir):
     user_dir.mkdir()
     (user_dir / "config.json").write_text('{"GUI": ')
