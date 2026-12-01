@@ -21,11 +21,6 @@ from pyleecan.slot import SlotW28, SlotWLSRPM, VentilationCirc
 
 MACHINES = [basename(path)[:-5] for path in glob(join(DATA_DIR, "machine", "*.json"))]
 REFUSED = {
-    # Wins_cond: diameter of one wire
-    "BMW_i3": C12_WireDontFit,
-    "TESLA_S": C12_WireDontFit,
-    "Stellantis_IPMSM_test": C12_WireDontFit,
-    "Stellantis_IPMSM_test_doubleV": C12_WireDontFit,
     # Ring larger than the bore of the stator
     "SCIM_006": M1C_RingTooLarge,
     "SCIM_L2EP_48s_2p": M1C_RingTooLarge,

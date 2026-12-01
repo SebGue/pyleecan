@@ -39,7 +39,13 @@ def content(folder):
     }
 
 
-CHANGED = ("SPMSM_002.json",)
+CHANGED = (
+    "BMW_i3.json",
+    "SPMSM_002.json",
+    "Stellantis_IPMSM_test.json",
+    "Stellantis_IPMSM_test_doubleV.json",
+    "TESLA_S.json",
+)
 """Files of the library which are not the ones of v1 any more"""
 
 

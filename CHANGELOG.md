@@ -215,6 +215,9 @@ Machine, slots and windings:
 - `Machine.check` refused valid machines: `SlotWLSRPM` (inverted check), one hole in a
   `LamSquirrelCageMag`, slots `SlotW28` filling the pitch (rounding), ventilation ducts between the
   holes, `CondType12` without conductor diameter. `SPMSM_002`: diameter with the insulation.
+  `BMW_i3`, `TESLA_S`, `Stellantis_IPMSM_test`, `Stellantis_IPMSM_test_doubleV`: `Wins_cond` was
+  the diameter of one wire; smallest circle holding the wires with their insulation (computed,
+  not measured).
 - GUI: "draw in GMSH" always failed; a machine of a type the GUI does not know was a `ValueError`
   instead of the message; a simulation which fails raised a second error hiding the first one
   (now shown in a popup).

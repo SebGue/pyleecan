@@ -2975,9 +2975,10 @@ do not block the other Phase 2 increments.
         modules. A popup shows the error of a
         simulation which fails (only logged in v1; agreed).
 - [ ] **Next session (agreed 2026-11-30), in this order**:
-  - [ ] Full fast suite: not run on `23f1b91c9` since the last fix of a test (`test_user_dir.py`).
-  - [ ] `Wins_cond` of BMW_i3, TESLA_S and both Stellantis: smallest diameter containing the wires
-        (with their insulation); computed, not measured. Remove them from `REFUSED` in
+  - [x] (2026-12-01) Full fast suite on `b50f371dc`: 6474 passed, 16 skipped.
+  - [x] (2026-12-01) `Wins_cond` of BMW_i3, TESLA_S and both Stellantis: smallest diameter containing the wires
+        (with their insulation); computed, not measured: 4.522, 6.307 and 2.012 mm (optimal packings of 15, 26,
+        9 circles, rounded up to 1 um). Remove them from `REFUSED` in
         `tests/machine/test_machine_check.py`, add them to `CHANGED` in `tests/utils/test_user_dir.py`.
   - [ ] `LSPM_001`: `p = 2` for the cage (library and `tests/data/load_gui`), same two lists; run
         `tests/plot/test_lspm.py`.

@@ -1049,7 +1049,7 @@
       "conductor": {
         "Kwoh": null,
         "Nwppc": 9,
-        "Wins_cond": 0.0006,
+        "Wins_cond": 0.002012,
         "Wins_wire": 0,
         "Wwire": 0.0005566,
         "__class__": "CondType12",
