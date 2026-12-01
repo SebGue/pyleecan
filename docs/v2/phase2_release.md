@@ -292,9 +292,8 @@ everywhere. Background: [Challenges](#challenges).
   - [ ] Trial on Linux and macOS, with Python 3.11 to 3.13.
 - [x] (2026-12-01) Handler of FEMM 5.0: `interfaces/femm/femm5_handler.py`, without window (`femm_headless`). FEMM 4.2
       is kept for now (maintainer: benchmark): version chosen by `PYLEECAN_FEMM` or
-      `config_dict["MAIN"]["FEMM_VERSION"]`, else the installed one (4.2 when both are).
-  - [ ] Default when both are installed: 5.0 after the trial on Linux and macOS. FEMM 4.2
-      is replaced entirely if FEMM 5.0 works without problem on Windows, Linux and macOS, with
+      `config_dict["MAIN"]["FEMM_VERSION"]`, else the installed one (5.0 when both are, decided 2026-12-01).
+  - [ ] FEMM 4.2 is replaced entirely if FEMM 5.0 works without problem on Windows, Linux and macOS, with
       Python 3.11 to 3.14 (decided 2026-11-30; expected): to check in the trial, before the handler.
 - [x] (2026-12-01) Mesh and solution read in memory, instead of the lua scripts and files (FEMM 5.0).
 - [x] (2026-12-01) Parallel runs (`MagFEMM.solve_FEMM_parallel`): threads kept, not processes. FEMM already has one

@@ -140,20 +140,23 @@ def test_copy():
 
 
 @pytest.mark.parametrize(
-    "environment, config, has_42, path_5, expected",
+    "environment, config, has_42, path_5, platform, expected",
     [
-        ("", "", True, "femm", "4.2"),
-        ("", "", False, "femm", "5.0"),
-        ("", "", False, None, "4.2"),  # Error of FEMM 4.2 when it is opened
-        ("", "5.0", True, None, "5.0"),
-        ("4.2", "5.0", False, "femm", "4.2"),
+        ("", "", True, "femm", "win32", "5.0"),
+        ("", "", False, "femm", "linux", "5.0"),
+        ("", "", True, None, "win32", "4.2"),
+        ("", "", False, None, "win32", "5.0"),  # Error: 5.0 to install
+        ("", "", False, None, "linux", "4.2"),  # wine
+        ("", "5.0", True, None, "win32", "5.0"),
+        ("4.2", "5.0", False, "femm", "win32", "4.2"),
     ],
 )
-def test_version(monkeypatch, environment, config, has_42, path_5, expected):
+def test_version(monkeypatch, environment, config, has_42, path_5, platform, expected):
     monkeypatch.setenv("PYLEECAN_FEMM", environment)
     monkeypatch.setitem(config_dict["MAIN"], "FEMM_VERSION", config)
     monkeypatch.setattr(handlers, "has_femm42", lambda: has_42)
     monkeypatch.setattr(handlers, "find_femm5", lambda: path_5)
+    monkeypatch.setattr(handlers.sys, "platform", platform)
     assert handlers.femm_version() == expected
     if expected == "5.0":
         assert type(femm_pyleecan().handler) is _FEMM5Handler

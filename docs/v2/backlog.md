@@ -3034,6 +3034,15 @@ do not block the other Phase 2 increments.
   - [ ] `slow` optimization tests which fail (found 2026-12-01, without FEMM): `test_binh_and_korn`, `test_zdt3`
         (`plot_pareto`: "You must set solver"), `test_binh_and_korn_bayes`, `test_zdt3_bayes` (vendored smoot: option
         `random_state` not declared).
+  - [ ] **Next session (agreed 2026-12-01)**, Step 11 of [phase2_release.md](phase2_release.md):
+    - [ ] decision: `test_LossFEMM_Prius` with FEMM 5.0 (proposed: 1 % with 4.2, 4 % with 5.0);
+    - [ ] trial of FEMM 5.0 on Linux (WSL, or built from source in a CI job) and macOS, Python 3.11 to 3.13;
+    - [ ] short FEMM tests in the CI; `very_slow` FEMM tests with 5.0;
+    - [ ] wine and file exchange of `_FEMMHandler` (4.2 on Linux): to delete if 5.0 works there;
+    - [ ] option to see the window of FEMM in a simulation (`openfemm(0)`), if useful;
+    - [ ] slices solved together when there are fewer time steps than workers;
+    - [ ] guide of the users: installation of FEMM 5.0 (next to 4.2: for the user only), files of FEMM 4.2, links of
+          the messages of the GUI (`s_simu.py`: page of FEMM 4.2).
   - [ ] Then Steps 11 (FEMM 5.0), 12 (look-up tables).
 - [ ] **Previous session (agreed 2026-11-30)**, done but `tmp_path` and the decisions:
   - [x] (2026-12-01) Full fast suite on `b50f371dc`: 6474 passed, 16 skipped.

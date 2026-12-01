@@ -148,7 +148,7 @@ v2 is faster.
 - FEMM: the air gap flux density is read by one call for each time step (simulation with losses: 31 s -> 21 s).
 - Memory of a simulation: 451 MB (1045 MB in v1).
 - FEMM 5.0 (Windows, without window): 3 to 4.6 times faster than FEMM 4.2, which still works. Version: environment
-  variable `PYLEECAN_FEMM` or `config_dict["MAIN"]["FEMM_VERSION"]` (`"4.2"`, `"5.0"`), else the installed one (4.2 when both are).
+  variable `PYLEECAN_FEMM` or `config_dict["MAIN"]["FEMM_VERSION"]` (`"4.2"`, `"5.0"`), else the installed one (5.0 when both are).
 
 ### Robustness
 
