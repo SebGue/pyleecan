@@ -6,16 +6,15 @@ import pytest
 
 from numpy.testing import assert_array_almost_equal
 
+from pyleecan import load_machine
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.machine.lam_hole_ns import LamHoleNS
 from pyleecan.magnetics.mag_femm import MagFEMM
 
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
 
-from pyleecan.definitions import DATA_DIR
 
 
 # python -m pytest ./tests/validation/magnetics/test_femm_lam_hole_ns.py
@@ -27,7 +26,7 @@ def test_FEMM_LamHoleNS(tmp_path):
     res_path = join(tmp_path, "LamHoleNS")
     if not isdir(res_path):
         makedirs(res_path)
-    TP = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    TP = load_machine("Toyota_Prius")
     TP.name = "Toyota_Prius_HoleNS_FEMM"
     TPNS = TP.model_copy(deep=True)
     # Change rotor type to have different North/South Pole

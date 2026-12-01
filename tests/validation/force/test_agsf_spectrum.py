@@ -12,14 +12,13 @@ from numpy import (
 )
 from numpy.testing import assert_array_almost_equal
 
+from pyleecan import load_machine
 from pyleecan.force.force_mt import ForceMT
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.input_current import InputCurrent
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
 DELTA = 1e-6
 
@@ -31,7 +30,7 @@ def test_IPMSM_AGSF_spectrum_no_sym():
     """Validation of the AGSF spectrum calculation for IPMSM machine"""
 
     # Load machine
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     # Prepare simulation
     simu = Simu1(name="test_IPMSM_AGSF_spectrum_no_sym", machine=Toyota_Prius)
 
@@ -121,7 +120,7 @@ def test_IPMSM_AGSF_spectrum_sym():
     # Test 2 : With sym
 
     # Load machine
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     # Prepare simulation
     simu2 = Simu1(name="test_IPMSM_AGSF_spectrum_sym", machine=Toyota_Prius)
 

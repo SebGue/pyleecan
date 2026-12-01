@@ -5,19 +5,18 @@ from os.path import join
 import matplotlib.pyplot as plt
 from numpy import pi, exp
 
+from pyleecan import load_machine
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.magnet import Magnet
 from pyleecan.geometry.arc1 import Arc1
-from pyleecan._core.io.load import load
 from pyleecan.machine.utils.labels import HOLEM_LAB, decode_label
 from pyleecan.slot.hole_m51 import HoleM51
-from pyleecan.definitions import DATA_DIR
 
 
 def test_plot_radius(tmp_path):
     """Plot the min/max radius of the Hole"""
     plt.close("all")
-    BMW = load(join(DATA_DIR, "machine", "BMW_i3.json"))
+    BMW = load_machine("BMW_i3")
 
     # Modification for better visualization
     BMW.rotor.hole[0].Zh = 6

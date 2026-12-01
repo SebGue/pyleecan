@@ -6,6 +6,7 @@ Test Pyleecan optimization module using Zitzler–Deb–Thiele's function N. 3
 
 from os.path import join
 import pytest
+from pyleecan import load_machine
 from pyleecan.simulation.op_slip import OPslip
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
@@ -20,8 +21,6 @@ import matplotlib.pyplot as plt
 import matplotlib.image as img
 import numpy as np
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 from tests._test_paths import TEST_DIR
 
 
@@ -29,7 +28,7 @@ from tests._test_paths import TEST_DIR
 @pytest.mark.femm
 def test_zdt3(tmp_path):
     # ### Defining reference Output
-    SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
+    SCIM_001 = load_machine("Railway_Traction")
 
     # Definition of the enforced output of the electrical module
     Nt = 2

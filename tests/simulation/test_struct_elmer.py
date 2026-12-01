@@ -1,6 +1,6 @@
-from os.path import join
 from numpy import pi
 import pytest
+from pyleecan import load_machine
 from tests._test_paths import TEST_DATA_DIR
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.definitions import DATA_DIR
@@ -12,11 +12,10 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.structural.struct_elmer import StructElmer
 from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.output.output import Output
-from pyleecan._core.io.load import load
 
 
 # get the machine
-machine_1 = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+machine_1 = load_machine("Toyota_Prius")
 # mesh settings, original line label names have to be used (not the translated)
 n1 = 3
 n2 = 20

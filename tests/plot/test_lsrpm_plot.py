@@ -2,6 +2,7 @@ from os.path import join
 
 
 from numpy import array, pi, zeros
+from pyleecan import load_material
 from pyleecan.machine.lam_hole import LamHole
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
@@ -19,7 +20,6 @@ from pyleecan.machine.cond_type11 import CondType11
 from pyleecan.machine.shaft import Shaft
 
 from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 
 
 def test_LSRPM(tmp_path):
@@ -150,9 +150,9 @@ def test_LSRPM(tmp_path):
     )
 
     # Loading Materials
-    M400_50A = load(join(DATA_DIR, "material", "M400-50A.json"))
-    Copper1 = load(join(DATA_DIR, "material", "Copper1.json"))
-    MagnetLSRPM = load(join(DATA_DIR, "material", "MagnetPrius.json"))
+    M400_50A = load_material("M400-50A")
+    Copper1 = load_material("Copper1")
+    MagnetLSRPM = load_material("MagnetPrius")
 
     # Set Materials
     stator.mat_type = M400_50A

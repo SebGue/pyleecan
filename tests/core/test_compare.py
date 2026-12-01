@@ -1,7 +1,7 @@
 from numpy import ones, pi, array, linspace, zeros
-from os.path import join
 import pytest
 
+from pyleecan import load_machine, load_material
 from pyleecan._core.equality import differences
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
@@ -12,15 +12,13 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.post.post_plot import PostPlot
 from pyleecan.post.post_function import PostFunction
 from pyleecan.simulation.op_dq import OPdq
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
 
 @pytest.mark.femm
 def test_compare():
     """Test the compare method"""
     # Create reference object
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(name="test_compare", machine=Toyota_Prius)
 
     # Initialization of the simulation starting point
@@ -95,7 +93,7 @@ def test_compare():
 def test_compare_ignore():
     """Test the compare method ignore_list parameter"""
     # Create reference object
-    Mat1 = load(join(DATA_DIR, "material", "M400-50A.json"))
+    Mat1 = load_material("M400-50A")
     Mat2 = Mat1.model_copy(deep=True)
     Mat2.name = "test"
     Mat2.path = "different/path"

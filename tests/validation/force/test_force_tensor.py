@@ -4,6 +4,7 @@ from os.path import join
 import numpy as np
 import pytest
 
+from pyleecan import load_machine
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.force.force_tensor import ForceTensor
@@ -14,7 +15,6 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.mesh.solution_vector import SolutionVector
 from pyleecan.scidatatool.vector_field import VectorField
 from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 from tests._test_paths import TEST_DATA_DIR
 
 DELTA = 1e-6
@@ -29,7 +29,7 @@ def test_Benchmark_Tensor(tmp_path):
     """Validation of the AGSF spectrum calculation for IPMSM machine"""
 
     # Load machine
-    Benchmark = load(join(DATA_DIR, "machine", "Benchmark.json"))
+    Benchmark = load_machine("Benchmark")
     # Prepare simulation
     simu = Simu1(name="Benchmark_Tensor", machine=Benchmark)
 

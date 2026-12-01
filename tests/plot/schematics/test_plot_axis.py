@@ -3,6 +3,7 @@ from os.path import join
 import matplotlib.pyplot as plt
 import pytest
 from numpy import argmax, cos, abs as np_abs, angle as np_angle, exp, pi, array, zeros
+from pyleecan import load_machine
 from pyleecan.simulation.op_dq import OPdq
 
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
@@ -10,9 +11,7 @@ from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.output.output import Output
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
-from pyleecan.definitions import DATA_DIR
 from pyleecan.definitions import config_dict
 
 
@@ -21,7 +20,7 @@ CURVE_COLORS = config_dict["PLOT"]["COLOR_DICT"]["CURVE_COLORS"]
 
 def test_axis_LamSlotMag(tmp_path):
     """Axis convention for LamSlot with magnet"""
-    SIPMSM_001 = load(join(DATA_DIR, "machine", "SIPMSM_001.json"))
+    SIPMSM_001 = load_machine("SIPMSM_001")
     SIPMSM_001.rotor.plot(is_show_fig=False, machine=SIPMSM_001)
     R1 = SIPMSM_001.rotor.Rext * 1.1
     R2 = SIPMSM_001.rotor.Rext * 1.2
@@ -68,7 +67,7 @@ def test_axis_LamSlotMag(tmp_path):
 
 def test_axis_LamHoleMag(tmp_path):
     """Axis convention for LamHole with magnet"""
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     Toyota_Prius.rotor.plot(is_show_fig=False, machine=Toyota_Prius)
     R1 = Toyota_Prius.rotor.Rext * 1.1
     R2 = Toyota_Prius.rotor.Rext * 1.2
@@ -115,7 +114,7 @@ def test_axis_LamHoleMag(tmp_path):
 
 def test_axis_LamHole(tmp_path):
     """Axis convention for LamHole"""
-    SynRM_001 = load(join(DATA_DIR, "machine", "SynRM_001.json"))
+    SynRM_001 = load_machine("SynRM_001")
     SynRM_001.rotor.plot(is_show_fig=False, machine=SynRM_001)
     R1 = SynRM_001.rotor.Rext * 1.1
     R2 = SynRM_001.rotor.Rext * 1.2
@@ -165,7 +164,7 @@ def test_axis_LamHole(tmp_path):
 @pytest.mark.slow
 def test_axis_LamWind(tmp_path):
     """Axis convention for LamWind"""
-    SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
+    SCIM_001 = load_machine("Railway_Traction")
     SCIM_001.stator.plot(is_show_fig=False, machine=SCIM_001)
     R1 = SCIM_001.stator.Rext * 1.1
     R2 = SCIM_001.stator.Rext * 1.2

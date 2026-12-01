@@ -1,19 +1,18 @@
 from os.path import join
 from numpy import linspace, pi
 
-from pyleecan._core.io.load import load
+from pyleecan import load_machine
 from pyleecan.machine.lam_slot_multi_wind import LamSlotMultiWind
 from pyleecan.slot.slot_w22 import SlotW22
 from pyleecan.slot.slot_w11 import SlotW11
 from pyleecan.slot.slot_circ import SlotCirc
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 
-from pyleecan.definitions import DATA_DIR
 
 
 def test_LamSlotMultiWind(tmp_path, is_show_fig=False):
     # Load machine
-    SPMSM_001 = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
+    SPMSM_001 = load_machine("SPMSM_001")
 
     # New lamination main dimensions definition
     stator = LamSlotMultiWind(

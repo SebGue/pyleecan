@@ -5,6 +5,7 @@ import numpy as np
 import pytest
 from numpy.testing import assert_almost_equal
 
+from pyleecan import load_machine
 from pyleecan.electrical.elec_lut_dq import ElecLUTdq
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
@@ -12,7 +13,6 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.post.post_lut import PostLUT
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
-from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
@@ -26,7 +26,7 @@ is_show_fig = False
 def test_ElecLUTdq_solve_MTPA():
     """Validation of the PMSM Electrical Equivalent Circuit with the Prius machine for MTPA calculation"""
 
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
 
     LUT_enforced = None
 

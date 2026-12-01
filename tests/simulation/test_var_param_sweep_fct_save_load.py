@@ -2,6 +2,7 @@ from os.path import join, isdir
 from os import makedirs
 
 
+from pyleecan import load_machine
 from pyleecan._core.equality import differences
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
@@ -14,14 +15,13 @@ from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 
 from pyleecan._core.io.load import load
 
-from pyleecan.definitions import DATA_DIR
 
 
 def test_VarParamSweep_fct_save_load(tmp_path):
     """Test to check keeper, setter and getter functions defined as path containing
     global variable <PARAM_DIR>"""
 
-    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    machine = load_machine("Toyota_Prius")
 
     # First simulation creating femm file
     simu = Simu1(name="test_VarParamSweep_fct_save_load", machine=machine)

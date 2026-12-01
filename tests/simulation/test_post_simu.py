@@ -1,9 +1,7 @@
 import pytest
-from os.path import join
+from pyleecan import load_machine
 from pyleecan.simulation.op_dq import OPdq
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 from pyleecan.post.post_function import PostFunction
 from pyleecan.post.post_method import PostMethod
 from pyleecan.simulation.simu1 import Simu1
@@ -18,7 +16,7 @@ class ExamplePostMethod(PostMethod):
 def test_post_simu():
     """Test the simulation.post_list"""
 
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
 
     # simu1, simu without postprocessing
     simu1 = Simu1(name="test_post_simu", machine=Toyota_Prius)

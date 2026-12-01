@@ -7,6 +7,7 @@ from os.path import basename, join
 
 import pytest
 
+from pyleecan import load_machine
 from pyleecan._core.equality import values_equal
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.definitions import DATA_DIR, MAIN_DIR
@@ -50,7 +51,7 @@ def test_save_load_round_trip(tmp_path):
     """obj.save uses the functions of its own package"""
     from pyleecan._core.io.load import load
 
-    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    machine = load_machine("Toyota_Prius")
     path = str(tmp_path / "machine.json")
     machine.save(path)
     loaded = load(path)

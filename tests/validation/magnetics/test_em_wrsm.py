@@ -3,20 +3,19 @@ import matplotlib.pyplot as plt
 from multiprocessing import cpu_count
 import pytest
 from numpy.testing import assert_array_almost_equal
+from pyleecan import load_machine
 from pyleecan.simulation.op_dqf import OPdqf
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
-from pyleecan.definitions import DATA_DIR
 
 
 @pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_compare_Zoe(tmp_path):
     """Test compute the Flux in FEMM of machine Zoe, with and without symmetry"""
-    Zoe = load(join(DATA_DIR, "machine", "Renault_Zoe.json"))
+    Zoe = load_machine("Renault_Zoe")
     simu = Simu1(
         name="test_FEMM_compare_Zoe", machine=Zoe, path_result=tmp_path.as_posix()
     )

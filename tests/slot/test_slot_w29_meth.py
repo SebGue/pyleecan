@@ -2,6 +2,7 @@
 
 import pytest
 
+from pyleecan import load_material
 from pyleecan.geometry.segment import Segment
 
 from pyleecan.slot.slot_w29 import SlotW29
@@ -9,9 +10,6 @@ from numpy import ndarray, arcsin, exp
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot import Slot
 
-from pyleecan._core.io.load import load
-from os.path import join
-from pyleecan.definitions import DATA_DIR
 
 # For AlmostEqual
 DELTA = 1e-4
@@ -254,7 +252,7 @@ class Test_SlotW29_meth(object):
         slot = test_obj.slot
 
         if test_obj.slot.wedge_type == 1:
-            M400 = load(join(DATA_DIR, "material", "M400-50A.json"))
+            M400 = load_material("M400-50A")
             slot.wedge_mat = M400
             result = test_obj.slot.comp_surface_wedge(lam=test_obj)
 
@@ -269,7 +267,7 @@ class Test_SlotW29_meth(object):
             assert abs((a - b) / a - 0) < 1e-5, msg
 
         if test_obj.slot.wedge_type == 0:
-            M400 = load(join(DATA_DIR, "material", "M400-50A.json"))
+            M400 = load_material("M400-50A")
             slot.wedge_mat = M400
             result = test_obj.slot.comp_surface_wedge(lam=test_obj)
 

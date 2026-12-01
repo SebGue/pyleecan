@@ -5,14 +5,13 @@ import pytest
 from numpy import pi, sqrt
 from numpy.testing import assert_almost_equal
 
+from pyleecan import load_machine
 from pyleecan.electrical.eec_lsrpm import EEC_LSRPM
 from pyleecan.electrical.electrical import Electrical
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.output.output import Output
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
 
 
@@ -24,7 +23,7 @@ from pyleecan.definitions import dict_2D
 def test_EEC_LSRPM(tmp_path, nb_worker=int(0.5 * cpu_count())):
     """Validation of LSRPM EEC from Sijie's PhD thesis"""
 
-    LSRPM = load(join(DATA_DIR, "machine", "LSRPM_001.json"))
+    LSRPM = load_machine("LSRPM_001")
     simu = Simu1(name="test_EEC_LSRPM", machine=LSRPM)
 
     # Definition of the input

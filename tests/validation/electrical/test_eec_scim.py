@@ -1,15 +1,13 @@
 from multiprocessing import cpu_count
-from os.path import join
 
 import numpy as np
 import pytest
 from numpy.testing import assert_almost_equal
 
+from pyleecan import load_machine
 from pyleecan.electrical.eec_scim import EEC_SCIM
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 is_show_fig = False
@@ -20,7 +18,7 @@ def test_EEC_SCIM():
     """Calculate magnetizing flux"""
 
     # Prepare simulation
-    machine = load(join(DATA_DIR, "machine", "AUDI_eTron.json"))
+    machine = load_machine("AUDI_eTron")
 
     Rs = machine.stator.comp_resistance_wind()
     Rr = machine.rotor.comp_resistance_wind()

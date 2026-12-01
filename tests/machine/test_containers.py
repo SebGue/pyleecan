@@ -7,10 +7,10 @@ mass needs the machine, the equivalent circuit computes its resistance from
 the machine of the simulation.
 """
 
-from os.path import join
 
 import pytest
 
+from pyleecan import load_machine
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.electrical import Electrical
 from pyleecan.machine.frame_bar import FrameBar
@@ -18,13 +18,11 @@ from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_w11 import SlotW11
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
 
 @pytest.fixture
 def prius():
-    return load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    return load_machine("Toyota_Prius")
 
 
 def test_pydantic_objects_have_no_parent(prius):

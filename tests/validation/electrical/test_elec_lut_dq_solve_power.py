@@ -1,8 +1,8 @@
-from os.path import join
 
 import numpy as np
 import pytest
 
+from pyleecan import load_machine
 from pyleecan.electrical.elec_lut_dq import ElecLUTdq
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.input_voltage import InputVoltage
@@ -13,7 +13,6 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.post.post_lut import PostLUT
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
-from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
 from pyleecan.scidatatool.plot.plot_3d import plot_3D
 
@@ -23,7 +22,7 @@ def test_ElecLUTdq_solve_power():
     """Test to calculate Id/Iq in Toyota_Prius using solve_power
     to get requested power while minimizing losses"""
 
-    machine = load(join(DATA_DIR, "machine", "Toyota_Prius_loss.json"))
+    machine = load_machine("Toyota_Prius_loss")
 
     # LUT_enforced = load("C:/pyleecan/pyleecan_B/pyleecan/pyleecan/Results/LUT.h5")
     LUT_enforced = None

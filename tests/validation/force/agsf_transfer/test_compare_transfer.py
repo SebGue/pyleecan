@@ -3,15 +3,14 @@ import pytest
 
 from os.path import join
 
+from pyleecan import load_machine
 from pyleecan.force.force_mt import ForceMT
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.input_current import InputCurrent
 
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
-from pyleecan.definitions import DATA_DIR
 
 DELTA = 1e-6
 
@@ -22,7 +21,7 @@ def test_IPMSM(tmp_path):
     """Validation of the AGSF transfer calculation for IPMSM machine"""
 
     # Load machine
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
 
     # Prepare simulation
     simu = Simu1(name="test_compare_transfer_IPMSM_no_transfer", machine=Toyota_Prius)
@@ -111,7 +110,7 @@ def test_Benchmark(tmp_path):
     """
 
     # Load machine
-    Benchmark = load(join(DATA_DIR, "machine", "Benchmark.json"))
+    Benchmark = load_machine("Benchmark")
 
     # Prepare simulation
     simu = Simu1(name="test_compare_transfer_Benchmark_Rag", machine=Benchmark)

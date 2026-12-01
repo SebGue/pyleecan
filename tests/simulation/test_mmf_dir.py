@@ -3,19 +3,17 @@ import pytest
 from numpy import pi
 from numpy.testing import assert_almost_equal
 
-from os.path import join
 
 from multiprocessing import cpu_count
 
+from pyleecan import load_machine
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 
-from pyleecan._core.io.load import load
 from pyleecan.simulation.input import CURRENT_DIR_REF
 
-from pyleecan.definitions import DATA_DIR
 
 
 param_list = [
@@ -46,7 +44,7 @@ is_show_fig = False
 def test_mmf_dir(param_dict, nb_worker=int(cpu_count() / 2)):
     """test calculation of stator mmf rotating direction according to winding pattern and rotor direction"""
 
-    machine = load(join(DATA_DIR, "machine", param_dict["name"] + ".json"))
+    machine = load_machine(param_dict["name"])
 
     p = machine.get_pole_pair_number()
 

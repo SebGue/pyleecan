@@ -1,8 +1,6 @@
 import pytest
-from os.path import join
+from pyleecan import load_machine
 from pyleecan.slot.slot_ud2 import SlotUD2
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
 # For AlmostEqual
 DELTA = 1e-6
@@ -12,9 +10,9 @@ class TestSlotUD_meth(object):
     """pytest for SlotUD methods"""
 
     def setup_method(self):
-        self.Prius_Dxf = load(join(DATA_DIR, "machine", "Toyota_Prius_DXF.json"))
+        self.Prius_Dxf = load_machine("Toyota_Prius_DXF")
         self.slot_dxf = self.Prius_Dxf.stator.slot
-        self.Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+        self.Prius = load_machine("Toyota_Prius")
         self.slot = self.Prius.stator.slot
 
     def test_get_surface_X(self):

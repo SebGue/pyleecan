@@ -1,5 +1,6 @@
 from os.path import join
 
+from pyleecan import load_material
 from pyleecan.machine.cond_type21 import CondType21
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_squirrel_cage_mag import LamSquirrelCageMag
@@ -11,16 +12,15 @@ from pyleecan.slot.hole_m52 import HoleM52
 from pyleecan.slot.slot_w21 import SlotW21
 from pyleecan.machine.shaft import Shaft
 from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 
 
 def test_plot_LSPM(tmp_path):
     """Define and Plot the LSPM machine"""
     LSPM = MachineLSPM(name="LSPM_001")
 
-    Copper1 = load(join(DATA_DIR, "material", "Copper1.json"))
-    M400_50A = load(join(DATA_DIR, "material", "M400-50A.json"))
-    MagnetPrius = load(join(DATA_DIR, "material", "MagnetPrius.json"))
+    Copper1 = load_material("Copper1")
+    M400_50A = load_material("M400-50A")
+    MagnetPrius = load_material("MagnetPrius")
 
     mm = 1e-3  # Millimeter
 

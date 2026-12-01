@@ -10,6 +10,7 @@ In Proceedings of the third international Conference on Genetic Algorithms (Mend
 # Imports
 from os.path import join
 import pytest
+from pyleecan import load_machine
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.op_dq import OPdq
@@ -21,8 +22,6 @@ from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.var_opti import VarOpti
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 import matplotlib.pyplot as plt
 from pyleecan.definitions import DATA_DIR
 
@@ -38,7 +37,7 @@ def harm1(output):
 @pytest.mark.femm
 def test_opti_varopti(tmp_path):
     # Import the machine from a script
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     Toyota_Prius.plot()
     rotor_speed = 2000  # [rpm]
 

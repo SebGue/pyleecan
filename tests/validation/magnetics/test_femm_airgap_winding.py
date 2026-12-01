@@ -1,13 +1,12 @@
 import pytest
 from os.path import join
+from pyleecan import load_machine
 from pyleecan.simulation.op_dq import OPdq
 
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 import matplotlib.pyplot as plt
 from numpy.testing import assert_array_almost_equal
 
@@ -18,7 +17,7 @@ def test_FEMM_airgap_winding(tmp_path, show_fig=False):
     """Test to compute the Flux in FEMM with winding in the airgap and make sure that the simulation is running."""
 
     # Loading the Toyota Prius then closing its slots
-    M18 = load(join(DATA_DIR, "machine", "slotless_M18.json"))
+    M18 = load_machine("slotless_M18")
     simu = Simu1(name="test_FEMM_airgap_winding", machine=M18)
 
     simu.input = InputCurrent(

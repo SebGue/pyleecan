@@ -1,9 +1,9 @@
 from multiprocessing import cpu_count
-from os.path import join
 
 import numpy as np
 import pytest
 
+from pyleecan import load_machine
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.loss.loss import Loss
 from pyleecan.loss.loss_fea import LossFEA
@@ -18,8 +18,6 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.output.out_loss import OutLoss
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.machine.skew import Skew
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 
 is_show_fig = False
 
@@ -30,7 +28,7 @@ is_show_fig = False
 def test_FEMM_Loss_Prius():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 
-    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    machine = load_machine("Toyota_Prius")
 
     simu = Simu1(name="test_FEMM_Loss_Prius", machine=machine)
 
@@ -136,7 +134,7 @@ def test_FEMM_Loss_Prius():
 def test_FEMM_Loss_diff():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 
-    machine = load(join(DATA_DIR, "machine", "Toyota_Prius_loss.json"))
+    machine = load_machine("Toyota_Prius_loss")
 
     simu = Simu1(name="test_FEMM_Loss_Prius", machine=machine)
 
@@ -222,7 +220,7 @@ def test_FEMM_Loss_diff():
 def test_LossFEMM_Prius():
     """Test to calculate losses in Toyota_Prius using LossFEA model"""
 
-    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    machine = load_machine("Toyota_Prius")
 
     material = machine.stator.mat_type
 
@@ -439,7 +437,7 @@ def test_LossFEMM_Prius():
 def test_FEMM_Id_Iq():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 
-    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    machine = load_machine("Toyota_Prius")
 
     simu = Simu1(name="test_FEMM_Loss_Prius", machine=machine)
 

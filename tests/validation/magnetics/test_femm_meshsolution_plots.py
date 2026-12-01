@@ -4,6 +4,7 @@ from os.path import join
 import pytest
 from numpy import array, pi, zeros
 
+from pyleecan import load_machine
 from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.simulation.input_current import InputCurrent
@@ -11,7 +12,6 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.output.output import Output
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
 
 
@@ -28,7 +28,7 @@ def test_FEMM_meshsolution_plots_SPMSM(tmp_path):
     Test compute the Flux in FEMM, with and without symmetry
     and with MANATEE semi-analytical subdomain model
     """
-    SPMSM_003 = load(join(DATA_DIR, "machine", "SPMSM_003.json"))
+    SPMSM_003 = load_machine("SPMSM_003")
     simu = Simu1(name="test_meshsolution_plots_SPMSM", machine=SPMSM_003)
 
     # Definition of the enforced output of the electrical module
@@ -141,7 +141,7 @@ def test_FEMM_meshsolution_plots_slotless(tmp_path):
     Prius machine.
 
     """
-    Slotless_CEFC = load(join(DATA_DIR, "machine", "Slotless_CEFC.json"))
+    Slotless_CEFC = load_machine("Slotless_CEFC")
     simu = Simu1(name="test_meshsolution_plots_slotless", machine=Slotless_CEFC)
 
     simu.input = InputCurrent(
@@ -252,7 +252,7 @@ def test_FEMM_meshsolution_plots_slotless(tmp_path):
 @pytest.mark.femm
 def test_FEMM_meshsolution_plots_Prius(tmp_path):
     """Validation of extracting FEMM data with MeshSolution with Toyota Prius electrical machine."""
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(name="test_meshsolution_plots_Toyota_Prius", machine=Toyota_Prius)
 
     # Definition of the enforced output of the electrical module

@@ -4,17 +4,15 @@ HoleMLSRPM.comp_surface_magnet_id: the HoleMag magnet totals called it, the
 legacy class did not define it (AttributeError in comp_masses of LSRPM_001).
 """
 
-from os.path import join
 
 import pytest
 
-from pyleecan.definitions import DATA_DIR
+from pyleecan import load_machine
 
-from pyleecan._core.io.load import load
 
 
 def test_hole_mlsrpm_magnet_totals():
-    machine = load(join(DATA_DIR, "machine", "LSRPM_001.json"))
+    machine = load_machine("LSRPM_001")
     lam = machine.rotor
     hole = lam.hole[0]
     S = hole.comp_surface_magnet(lam=lam)

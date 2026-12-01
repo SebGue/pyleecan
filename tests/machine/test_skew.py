@@ -4,11 +4,10 @@ from os.path import join
 from numpy import pi
 from numpy.testing import assert_array_almost_equal, assert_almost_equal
 
+from pyleecan import load_machine
 from pyleecan.machine.skew import Skew
 
-from pyleecan._core.io.load import load
 
-from pyleecan.definitions import DATA_DIR
 
 
 is_show_fig = False
@@ -18,8 +17,8 @@ def test_skew_pattern(tmp_path):
     """Validation of the structural module for IPMSM machine"""
 
     # Load machines
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
-    Audi_eTron = load(join(DATA_DIR, "machine", "AUDI_eTron.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
+    Audi_eTron = load_machine("AUDI_eTron")
 
     Z1 = Toyota_Prius.stator.get_Zs()
     ssp1 = 2 * pi / Z1

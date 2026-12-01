@@ -4,16 +4,15 @@ import pytest
 
 from numpy import lcm, pi
 
+from pyleecan import load_machine
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.machine.skew import Skew
 from pyleecan.simulation.simu1 import Simu1
 
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
 
-from pyleecan.definitions import DATA_DIR
 
 
 is_show_fig = False
@@ -32,7 +31,7 @@ def test_FEMM_skew(tmp_path):
         """Inspired from equation number 5 (page 3) to determine skew angle function of number of steps"""
         return 2 * pi * (Nstep - 1) / (Nstep * lcm(Zs, 2 * p))
 
-    SPMSM_skew = load(join(DATA_DIR, "machine", "SPMSM_skew.json"))
+    SPMSM_skew = load_machine("SPMSM_skew")
     Zs = SPMSM_skew.stator.get_Zs()  # Stator slot number
     p = SPMSM_skew.get_pole_pair_number()  # Pole pair number
     ssp = 2 * pi / Zs  # Stator slot pitch

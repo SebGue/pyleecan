@@ -4,6 +4,7 @@ from os.path import join
 import numpy as np
 import pytest
 
+from pyleecan import load_machine
 from pyleecan.electrical.elec_lut_dq import ElecLUTdq
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
@@ -11,7 +12,6 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.post.post_lut import PostLUT
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
-from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
@@ -25,7 +25,7 @@ is_show_fig = True
 def test_ElecLUTdq_solve_MTPA():
     """Validation of the PMSM Electrical Equivalent Circuit with the Prius machine for MTPA calculation"""
 
-    machine = load(join(DATA_DIR, "machine", "Stellantis_IPMSM_test.json"))
+    machine = load_machine("Stellantis_IPMSM_test")
     LUT_enforced = None
 
     # Speed vector

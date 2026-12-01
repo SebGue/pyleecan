@@ -1,9 +1,7 @@
-from os.path import join
 
 import pytest
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
+from pyleecan import load_machine
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot_wind import LamSlotWind
@@ -11,7 +9,7 @@ from pyleecan.machine.lam_slot_wind import LamSlotWind
 
 def test_desc_SCIM():
     """Check that the description of a SCIM is correct"""
-    Railway_Traction = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
+    Railway_Traction = load_machine("Railway_Traction")
     desc_dict = Railway_Traction.comp_desc_dict()
     assert len(desc_dict) == 13
     assert desc_dict[0]["name"] == "Type"
@@ -56,7 +54,7 @@ def test_desc_SCIM():
 
 def test_desc_IPMSM():
     """Check that the description of an IPMSM is correct"""
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     desc_dict = Toyota_Prius.comp_desc_dict()
     assert len(desc_dict) == 12
     assert desc_dict[0]["name"] == "Type"

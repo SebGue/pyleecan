@@ -1,15 +1,14 @@
 """Class defined by a user (migration guide, "Your own classes")."""
 
-from os.path import join
 from typing import ClassVar
 
 import pytest
 from pydantic import Field
 
+from pyleecan import load_machine
 from pyleecan.slot import Slot, SlotW11
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.errors import CheckMinError
-from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
 
 
@@ -34,7 +33,7 @@ def test_user_class():
 
 
 def test_save_load(tmp_path):
-    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    machine = load_machine("Toyota_Prius")
     machine.stator.slot = SlotMine(W0=0.02, Zs=48)
     path = str(tmp_path / "machine.json")
     machine.save(path)

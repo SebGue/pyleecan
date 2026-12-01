@@ -10,6 +10,7 @@ In Proceedings of the third international Conference on Genetic Algorithms (Mend
 # Imports
 from os.path import join
 import pytest
+from pyleecan import load_machine
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.simu1 import Simu1
@@ -26,18 +27,16 @@ import matplotlib.pyplot as plt
 import matplotlib.image as img
 import numpy as np
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 from tests._test_paths import TEST_DIR
 
 
 @pytest.mark.slow
 @pytest.mark.femm
 def test_Binh_and_Korn(tmp_path):
-    SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
+    SCIM_001 = load_machine("Railway_Traction")
     # Defining reference Output
     # Definition of the enforced output of the electrical module
-    SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
+    SCIM_001 = load_machine("Railway_Traction")
     Nt = 2
     N0 = 3000
     Is = ImportMatrixVal(

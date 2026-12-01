@@ -1,13 +1,11 @@
 import pytest
-from os.path import join
+from pyleecan import load_machine
 from pyleecan.simulation.op_dq import OPdq
 
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
 
 @pytest.mark.slow
@@ -15,9 +13,7 @@ from pyleecan.definitions import DATA_DIR
 def test_FEMM_LamSlotMultiWind():
     """Test to compute the Flux in FEMM with LamSlotMultiWind."""
 
-    SPMSM_LamSlotMultiWind = load(
-        join(DATA_DIR, "machine", "SPMSM_LamSlotMultiWind.json")
-    )
+    SPMSM_LamSlotMultiWind = load_machine("SPMSM_LamSlotMultiWind")
     simu = Simu1(name="test_FEMM_LamSlotMultiWind", machine=SPMSM_LamSlotMultiWind)
 
     # SPMSM_LamSlotMultiWind.stator.sym_dict_enforced = {

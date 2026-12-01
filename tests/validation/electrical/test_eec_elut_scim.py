@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 from numpy.testing import assert_almost_equal
 
+from pyleecan import load_machine
 from pyleecan.electrical.eec_scim import EEC_SCIM
 from pyleecan.electrical.electrical import Electrical
 from pyleecan.import_data.import_matlab import ImportMatlab
@@ -11,9 +12,7 @@ from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.output.lut_slip import LUTslip
 from pyleecan.simulation.op_slip import OPslip
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import DATA_DIR
 from tests._test_paths import TEST_DIR
-from pyleecan._core.io.load import load
 
 is_show_fig = True
 
@@ -81,7 +80,7 @@ def test_EEC_ELUT_Railway_Traction(is_run=True, is_linear=False):
             param_dict[param] = value
 
     # Prepare simulation
-    Railway_Traction = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
+    Railway_Traction = load_machine("Railway_Traction")
 
     # Check material data
     assert Railway_Traction.stator.winding.conductor.cond_mat.elec.alpha == 0.00393
@@ -152,7 +151,7 @@ def test_EEC_ELUT_Railway_Traction(is_run=True, is_linear=False):
 def test_EEC_ELUT_SCIM_Audi_eTron(param_dict, is_run=True, is_linear=False):
     """Validation of the Audi eTron SCIM electrical equivalent circuits"""
 
-    Audi_eTron = load(join(DATA_DIR, "machine", "AUDI_eTron.json"))
+    Audi_eTron = load_machine("AUDI_eTron")
     Audi_eTron.stator.winding.Lewout = 0.05
     Audi_eTron.rotor.slot.wedge_mat = Audi_eTron.rotor.mat_type
 

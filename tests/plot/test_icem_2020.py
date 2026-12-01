@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 import pytest
 from numpy import array, linspace, pi, zeros
 
+from pyleecan import load_machine
 from pyleecan.machine.bore_flower import BoreFlower
 from pyleecan.machine.frame import Frame
 from pyleecan.slot.hole_m50 import HoleM50
@@ -48,7 +49,6 @@ from pyleecan.optimization.opti_problem import OptiProblem
 from pyleecan.output.output import Output
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_ud2 import SlotUD2
-from pyleecan.definitions import DATA_DIR
 from pyleecan._core.io.load import load
 from tests.plot.lam_wind import wind_mat
 
@@ -68,7 +68,7 @@ def test_FEMM_sym(tmp_path):
     """Figure 9: Check that the FEMM can handle symmetry
     From pyleecan/Tests/Validation/Simulation/test_EM_SCIM_NL_006.py
     """
-    SCIM_006 = load(join(DATA_DIR, "machine", "SCIM_006.json"))
+    SCIM_006 = load_machine("SCIM_006")
     simu = Simu1(name="test_ICEM_2020", machine=SCIM_006)
     simu.machine.name = "fig_09_FEMM_sym"
 
@@ -548,7 +548,7 @@ def test_BoreFlower(tmp_path, is_show_fig=False):
 @pytest.mark.slow
 def test_ecc_FEMM(tmp_path):
     """Figure 19: transfrom_list in FEMM for eccentricities"""
-    SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
+    SPMSM_015 = load_machine("SPMSM_015")
     simu = Simu1(name="test_ICEM_2020_ecc", machine=SPMSM_015)
     simu.machine.name = "fig_19_Transform_list"
 
@@ -634,7 +634,7 @@ def test_Optimization_problem(tmp_path):
     # This simulation will the base of every simulation during the optimization process
 
     # Load the machine
-    SPMSM_001 = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
+    SPMSM_001 = load_machine("SPMSM_001")
 
     # Definition of the enforced output of the electrical module
     Na_tot = 1024  # Angular steps

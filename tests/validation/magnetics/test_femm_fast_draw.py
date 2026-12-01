@@ -1,6 +1,6 @@
 import pytest
-from os.path import join
 from numpy import pi
+from pyleecan import load_material
 from pyleecan.simulation.op_dq import OPdq
 import matplotlib.pyplot as plt
 
@@ -19,11 +19,9 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
-M400_50A = load(join(DATA_DIR, "material", "M400-50A.json"))
-Copper1 = load(join(DATA_DIR, "material", "Copper1.json"))
+M400_50A = load_material("M400-50A")
+Copper1 = load_material("Copper1")
 
 machine = MachineDFIM(shaft=None, frame=None)
 machine.stator = LamSlotWind(

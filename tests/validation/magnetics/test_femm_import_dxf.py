@@ -1,4 +1,5 @@
 from os.path import join
+from pyleecan import load_machine
 from tests._test_paths import TEST_DATA_DIR
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
@@ -8,7 +9,6 @@ from pyleecan.simulation.input_current import InputCurrent
 
 from pyleecan.magnetics.mag_femm import MagFEMM
 import pytest
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
 from pyleecan.definitions import DATA_DIR
 
@@ -20,7 +20,7 @@ def test_FEMM_import_dxf(tmp_path):
 
     Test compute the Flux in FEMM, with and without DXF Import
     """
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
 
     simu = Simu1(name="test_FEMM_import_dxf", machine=Toyota_Prius)
 

@@ -5,6 +5,7 @@ import pytest
 from numpy import array, linspace, pi, sqrt, zeros
 from numpy.testing import assert_almost_equal
 
+from pyleecan import load_machine
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.electrical import Electrical
 from pyleecan.simulation.input_current import InputCurrent
@@ -12,8 +13,6 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
@@ -25,7 +24,7 @@ is_show_fig = False
 def test_EEC_PMSM(nb_worker=int(0.5 * cpu_count())):
     """Validation of the PMSM Electrical Equivalent Circuit by comparing torque with MagFEMM"""
 
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(name="test_EEC_PMSM", machine=Toyota_Prius)
 
     # Definition of the input
@@ -74,7 +73,7 @@ def test_EEC_PMSM_sync_rel(nb_worker=int(0.5 * cpu_count())):
     Compute Torque from EEC results and compare with Yang et al, 2013
     """
 
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(name="test_EEC_PMSM_sync_rel", machine=Toyota_Prius)
 
     # Definition of the input

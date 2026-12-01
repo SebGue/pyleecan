@@ -4,15 +4,13 @@ The surface builders of the slots and holes take ``lam_label`` (the laminations 
 ``self.get_label(machine=machine)``): they do not need the machine.
 """
 
-from os.path import join
 
 import pytest
 
-from pyleecan.definitions import DATA_DIR
+from pyleecan import load_machine
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_w10 import SlotW10
-from pyleecan._core.io.load import load
 
 
 def _lamination():
@@ -34,7 +32,7 @@ def test_default_label_from_lamination():
 
 
 def test_label_index_needs_the_machine():
-    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    machine = load_machine("Toyota_Prius")
     assert machine.stator.get_label(is_add_id=False) == "Stator"
     assert machine.stator.get_label(machine=machine) == "Stator-0"
     assert machine.stator.get_label() == "Stator"
@@ -42,7 +40,7 @@ def test_label_index_needs_the_machine():
 
 @pytest.mark.parametrize("name", ["Toyota_Prius", "SCIM_006", "SPMSM_003"])
 def test_machine_geometry_labels(name):
-    machine = load(join(DATA_DIR, "machine", name + ".json"))
+    machine = load_machine(name)
     surf_list = machine.build_geometry(sym=1)
     machine.comp_masses()
     labels = {surf.label.split("_")[0] for surf in surf_list}

@@ -6,6 +6,7 @@ import pytest
 from numpy import exp, sqrt, pi, max as np_max, ones
 from numpy.testing import assert_array_almost_equal
 
+from pyleecan import load_machine
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.geometry.segment import Segment
@@ -22,10 +23,8 @@ from pyleecan.machine.bore_flower import BoreFlower
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.force.force_mt import ForceMT
 
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
 
-from pyleecan.definitions import DATA_DIR
 
 
 # python -m pytest ./tests/validation/magnetics/test_femm_periodicity.py
@@ -35,7 +34,7 @@ from pyleecan.definitions import DATA_DIR
 def test_FEMM_periodicity_time_no_periodicity_a(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
-    SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
+    SPMSM_015 = load_machine("SPMSM_015")
 
     assert SPMSM_015.comp_periodicity_spatial() == (9, False)
 
@@ -175,7 +174,7 @@ def test_FEMM_periodicity_time_no_periodicity_a(tmp_path):
 def test_FEMM_periodicity_time(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
-    SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
+    SPMSM_015 = load_machine("SPMSM_015")
 
     assert SPMSM_015.comp_periodicity_spatial() == (9, False)
 
@@ -335,7 +334,7 @@ def test_FEMM_periodicity_time(tmp_path):
 def test_FEMM_periodicity_angle(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
-    SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
+    SPMSM_015 = load_machine("SPMSM_015")
     # Add ventilation ducts on symmetry lines
     Hy = SPMSM_015.stator.comp_height_yoke()
     H1 = SPMSM_015.stator.comp_radius_mid_yoke() - Hy / 4
@@ -512,7 +511,7 @@ def test_Bore_sym(tmp_path):
     res_path = join(tmp_path, "test_Bore_sym")
     if not isdir(res_path):
         makedirs(res_path)
-    TP = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    TP = load_machine("Toyota_Prius")
     # Add Bore shape with intersect method
     TP.rotor.bore = BoreFlower(
         N=8, Rarc=TP.rotor.Rext * 0.55, alpha=pi / 8, type_merge_slot=1
@@ -672,7 +671,7 @@ def test_Bore_sym(tmp_path):
 @pytest.mark.femm
 def test_Ring_Magnet(tmp_path):
     """Check that a machine with Ring magnet can be simulated with sym"""
-    machine = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
+    machine = load_machine("SPMSM_001")
     machine.rotor.slot = SlotM18.from_object(machine.rotor.slot)
     simu = Simu1(name="test_FEMM_periodicity_RingMag", machine=machine)
 
@@ -762,7 +761,7 @@ def test_Ring_Magnet(tmp_path):
 @pytest.mark.femm
 def test_Ring_Magnet_2(tmp_path):
     """Check that a machine with 2 Ring magnet can be simulated with sym"""
-    machine = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
+    machine = load_machine("SPMSM_001")
     H0 = machine.rotor.slot.H0
     machine.rotor.slot = SlotM18_2.from_object(machine.rotor.slot)
     machine.rotor.slot.H0_bore = machine.rotor.Rext - machine.rotor.Rint - H0

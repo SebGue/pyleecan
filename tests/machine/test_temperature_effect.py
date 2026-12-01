@@ -1,13 +1,11 @@
-from os.path import join
 
 import pytest
 
 from numpy import pi
 from numpy.testing import assert_almost_equal
 
-from pyleecan._core.io.load import load
+from pyleecan import load_machine
 
-from pyleecan.definitions import DATA_DIR
 
 
 def test_temperature_effect_magnet():
@@ -16,7 +14,7 @@ def test_temperature_effect_magnet():
     T_ref = 20
     T_op = 100
     # Load machines
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
 
     magnet = Toyota_Prius.rotor.hole[0].magnet_0.mat_type
 

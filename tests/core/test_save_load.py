@@ -5,6 +5,7 @@ from os.path import isfile, join, isdir
 
 import pytest
 from numpy import array, pi
+from pyleecan import load_machine
 from pyleecan.gui.utils.draft import empty_all
 from pyleecan._core.equality import differences
 from pyleecan._core.errors import InitUnKnowClassError
@@ -96,7 +97,7 @@ def test_save_load_machine(tmp_path):
 @pytest.mark.femm
 def test_save_load_folder_path(tmp_path):
     """Save with a folder path"""
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(name="test_save_load_folder_path", machine=Toyota_Prius, struct=None)
 
     # Definition of the enforced output of the electrical module
@@ -221,7 +222,7 @@ def test_save_load_just_name(tmp_path, monkeypatch):
 
 def test_save_load_DXF_flat(tmp_path):
     """Check that you can save/load a machine with dxf slot/hole in flat mode"""
-    Prius_DXF = load(join(DATA_DIR, "machine", "Toyota_Prius_DXF.json"))
+    Prius_DXF = load_machine("Toyota_Prius_DXF")
     save_dir = join(tmp_path, "Toyota_Prius_DXF")
     # Check save
     assert not isdir(save_dir)
@@ -275,7 +276,7 @@ def test_load_error_wrong_class():
 @pytest.mark.femm
 def test_save_load_simu(tmp_path):
     """Save the results of a simulation"""
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(name="test_save_load_simu", machine=Toyota_Prius, struct=None)
 
     # Definition of the enforced output of the electrical module

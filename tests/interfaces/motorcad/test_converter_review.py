@@ -1,15 +1,13 @@
 """Step 6 review of the converter (pyleecan to Motor-CAD): bugs found by ty."""
 
-from os.path import join
 
 import pytest
 
+from pyleecan import load_machine
 from pyleecan._core.incomplete import incomplete_object
-from pyleecan._core.io.load import load
 from pyleecan.interfaces.motorcad.convert_mc import ConvertMC
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
 from pyleecan.interfaces.motorcad.rule_simple import RuleSimple
-from pyleecan.definitions import DATA_DIR
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.slot.hole_m62 import HoleM62
 from pyleecan.slot.slot_m19 import SlotM19
@@ -19,7 +17,7 @@ from pyleecan.slot.ventilation_polar import VentilationPolar
 
 @pytest.fixture
 def converter():
-    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    machine = load_machine("Toyota_Prius")
     return ConvertMC(machine=machine, is_P_to_other=True)
 
 

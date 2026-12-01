@@ -5,6 +5,7 @@ from os.path import join
 import mock
 import pytest
 
+from pyleecan import load_machine
 from pyleecan._core.io.load import load, load_matlib
 from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.dialog.d_machine_setup import mach_list
@@ -20,7 +21,7 @@ CRITICAL = "PySide6.QtWidgets.QMessageBox.critical"
 
 @pytest.fixture
 def machine():
-    return load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    return load_machine("Toyota_Prius")
 
 
 @pytest.fixture

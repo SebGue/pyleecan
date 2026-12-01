@@ -1,17 +1,15 @@
 from multiprocessing import cpu_count
-from os.path import join
 
 import numpy as np
 import pytest
 
+from pyleecan import load_machine
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.loss.loss_fea import LossFEA
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.output.out_loss import OutLoss
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 
 is_show_fig = False
 
@@ -22,7 +20,7 @@ is_show_fig = False
 def test_LossFEA_SPMSM():
     """Test to calculate losses in SPMSM using LossFEA model from https://www.femm.info/wiki/SPMLoss"""
 
-    machine = load(join(DATA_DIR, "machine", "SPMSM_18s16p_loss.json"))
+    machine = load_machine("SPMSM_18s16p_loss")
 
     Ce = 0.530 / 7700
     Ch = 143 / 7700

@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 from numpy.testing import assert_almost_equal
 
+from pyleecan import load_machine
 from pyleecan.electrical.eec_scim import EEC_SCIM
 from pyleecan.electrical.electrical import Electrical
 from pyleecan.import_data.import_matlab import ImportMatlab
@@ -14,9 +15,7 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_slip import OPslip
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_voltage import VarLoadVoltage
-from pyleecan.definitions import DATA_DIR
 from tests._test_paths import TEST_DIR
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
@@ -30,7 +29,7 @@ def test_EM_Railway_Traction_maxwell_current_enforced():
     comparison with Maxwell linear transient"""
 
     # Prepare simulation
-    Railway_Traction = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
+    Railway_Traction = load_machine("Railway_Traction")
     Railway_Traction.stator.winding.Ntcoil = 21
     # Railway_Traction.plot()
 
@@ -143,7 +142,7 @@ def test_EM_Railway_Traction_varslip():
     with current calculated with fundamental EEC"""
 
     # Prepare simulation
-    Railway_Traction = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
+    Railway_Traction = load_machine("Railway_Traction")
     Railway_Traction.stator.winding.Ntcoil = 21
     # Railway_Traction.plot()
 

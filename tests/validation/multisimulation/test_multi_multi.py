@@ -2,6 +2,7 @@ from os.path import dirname, join
 
 import pytest
 from numpy import zeros
+from pyleecan import load_machine
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.force.force_mt import ForceMT
 from pyleecan.simulation.input_current import InputCurrent
@@ -13,8 +14,6 @@ from pyleecan.post.post_plot import PostPlot
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.simulation.var_param_sweep import VarParamSweep
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 
 # Prius MTPA
 N0_MTPA = [
@@ -101,7 +100,7 @@ def test_multi_multi(tmp_path):
     # N2 = 2  # Number of parameters for second sensitivity parameter
 
     # Reference simulation definition
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(
         name="test_multi_multi",
         machine=Toyota_Prius,

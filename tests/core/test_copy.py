@@ -1,25 +1,23 @@
 import time
 from multiprocessing import cpu_count
-from os.path import join
 
 import pytest
 from numpy import array
 
+from pyleecan import load_machine
 from pyleecan._core.equality import differences
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 
 
 @pytest.mark.femm
 def test_copy_out():
     """Test the compare method"""
     # Create reference object
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(name="test_copy_out", machine=Toyota_Prius)
 
     # Initialization of the simulation starting point

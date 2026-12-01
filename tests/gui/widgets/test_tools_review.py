@@ -9,7 +9,7 @@ import pytest
 from PySide6 import QtWidgets
 from PySide6.QtCore import QModelIndex, Qt
 
-from pyleecan import load
+from pyleecan import load_machine
 from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.widgets.checkable_combo_box import CheckableComboBox
 from pyleecan.gui.widgets.class_tree_widget import ClassTreeWidget
@@ -37,7 +37,7 @@ def app():
 
 @pytest.fixture(scope="module")
 def machine():
-    return load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    return load_machine("Toyota_Prius")
 
 
 def test_checkable_combo_box():

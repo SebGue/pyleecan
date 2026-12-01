@@ -5,6 +5,7 @@ from os.path import join
 import pytest
 from numpy import arange, array, exp, linspace, ones, pi, sqrt, zeros
 
+from pyleecan import load_machine
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
@@ -12,14 +13,13 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR, config_dict
-from pyleecan._core.io.load import load
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 
 @pytest.mark.femm
 @pytest.mark.slow
 def test_varload(tmp_path):
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
 
     # Initialization of the Simulation
     simu = Simu1(name="test_varload", machine=Toyota_Prius)

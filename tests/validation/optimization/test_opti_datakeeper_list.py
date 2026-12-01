@@ -7,8 +7,8 @@ Binh, T. and U. Korn, "MOBES: A multiobjective evolution strategy for constraine
 In Proceedings of the third international Conference on Genetic Algorithms (Mendel97), ", Brno, Czech Republic, pp. 176-182, 1997 
 """
 # Imports
-from os.path import join
 import pytest
+from pyleecan import load_machine
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
@@ -18,15 +18,13 @@ from pyleecan.optimization.opti_gen_alg_nsga2_deap import OptiGenAlgNsga2Deap
 
 import random
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
 
 @pytest.mark.femm
 def test_opti_datakeeper_list():
     # Defining reference Output
     # Definition of the enforced output of the electrical module
-    Railway_Traction = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
+    Railway_Traction = load_machine("Railway_Traction")
 
     # Definition of the simulation
     simu = Simu1(name="test_opti_datakeeper_list", machine=Railway_Traction)

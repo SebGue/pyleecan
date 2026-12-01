@@ -3,8 +3,7 @@ from os.path import join
 
 import matplotlib.pyplot as plt
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
+from pyleecan import load_machine
 
 
 class Test_get_polar_eq(object):
@@ -12,7 +11,7 @@ class Test_get_polar_eq(object):
 
     def test_get_polar_eq_SCIM(self, tmp_path):
         """Test that you can create polar equivalent of SCIM machine"""
-        SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
+        SCIM_001 = load_machine("Railway_Traction")
         polar_eq = SCIM_001.get_polar_eq()
 
         plt.close("all")

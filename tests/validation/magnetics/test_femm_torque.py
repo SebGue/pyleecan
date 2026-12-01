@@ -4,6 +4,7 @@ from os.path import join
 import pytest
 from numpy import array, ones, pi, sqrt, zeros
 
+from pyleecan import load_machine
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
@@ -11,7 +12,6 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
 from pyleecan.definitions import DATA_DIR, config_dict
-from pyleecan._core.io.load import load
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 
@@ -26,7 +26,7 @@ def test_FEMM_torque(tmp_path):
     """
     # The aim of this validation test is to compute the torque as a function of Phi0
     # As (for now) there is no electrical model, we will compute the current for each Phi0 here
-    SynRM_001 = load(join(DATA_DIR, "machine", "SynRM_001.json"))
+    SynRM_001 = load_machine("SynRM_001")
     felec = 50  # supply frequency [Hz]
     Nt_tot = 3  # Number of time step for each current angle Phi0
     Imax = 28.6878 / sqrt(2)  # RMS stator current magnitude [A]

@@ -1,4 +1,5 @@
 # Multisimulation objects
+from pyleecan import load_machine
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.var_param_sweep import VarParamSweep
 from pyleecan.simulation.param_explorer_set import ParamExplorerSet
@@ -19,8 +20,6 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 
 # Load the machine
 from os.path import join
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
 import pytest
 
@@ -28,7 +27,7 @@ import pytest
 @pytest.mark.femm
 @pytest.mark.slow
 def test_slot_scale(tmp_path):
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     ref_simu = Simu1(name="test_slot_scale", machine=Toyota_Prius)
 
     # Definition of the enforced output of the electrical module

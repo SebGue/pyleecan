@@ -3,13 +3,12 @@
 import pytest
 from os.path import join
 
+from pyleecan import load_machine, load_material
 from pyleecan.machine.frame_bar import FrameBar
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
 # Add FrameBar to machine template
-machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
-frame_mat = load(join(DATA_DIR, "material", "Steel1.json"))
+machine = load_machine("Toyota_Prius")
+frame_mat = load_material("Steel1")
 frame = FrameBar(
     Nbar=9, wbar=0.01, Lfra=0.12, Rint=0.140, Rext=0.145, mat_type=frame_mat
 )

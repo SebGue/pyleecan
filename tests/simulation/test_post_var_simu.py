@@ -5,6 +5,7 @@ from copy import copy
 
 from numpy import sqrt
 import numpy as np
+from pyleecan import load_machine
 from pyleecan.slot.hole_m51 import HoleM51
 from pyleecan.slot.hole_m52 import HoleM52
 from pyleecan.slot.hole_m53 import HoleM53
@@ -17,7 +18,6 @@ from pyleecan.simulation.var_param_sweep import VarParamSweep
 from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 from pyleecan.simulation.data_keeper import DataKeeper
 
-from pyleecan._core.io.load import load
 from pyleecan.definitions import DATA_DIR
 
 from tests._test_paths import TEST_DATA_DIR
@@ -38,7 +38,7 @@ class ExamplePostMethod(PostMethod):
 def test_post_var_simu():
     """Test the simulation.var_simu.post_list"""
 
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
 
     # simu1, simu without postprocessing
     simu1 = Simu1(name="test_post_simu", machine=Toyota_Prius)

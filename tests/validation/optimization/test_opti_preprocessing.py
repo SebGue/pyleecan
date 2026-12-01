@@ -7,8 +7,8 @@ Binh, T. and U. Korn, "MOBES: A multiobjective evolution strategy for constraine
 In Proceedings of the third international Conference on Genetic Algorithms (Mendel97), ", Brno, Czech Republic, pp. 176-182, 1997 
 """
 # Imports
-from os.path import join
 import pytest
+from pyleecan import load_machine
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.optimization.opti_design_var_interval import OptiDesignVarInterval
 from pyleecan.optimization.opti_objective import OptiObjective
@@ -18,15 +18,13 @@ from itertools import repeat
 
 import random
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
 
 @pytest.mark.femm
 def test_opti_preprocessing():
     # Defining reference Output
     # Definition of the enforced output of the electrical module
-    SCIM_001 = load(join(DATA_DIR, "machine", "Railway_Traction.json"))
+    SCIM_001 = load_machine("Railway_Traction")
 
     # Definition of the simulation
     simu = Simu1(name="test_opti_preprocessing", machine=SCIM_001)

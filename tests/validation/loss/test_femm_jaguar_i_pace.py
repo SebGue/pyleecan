@@ -1,8 +1,8 @@
-from os.path import join
 
 import numpy as np
 import pytest
 
+from pyleecan import load_machine
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.loss.loss import Loss
 from pyleecan.loss.loss_model_joule import LossModelJoule
@@ -12,8 +12,6 @@ from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 
 is_show_fig = False
 
@@ -50,7 +48,7 @@ def find_best_phi0_jaguar():
     # No need to draw the machine for all OP
     varload.is_reuse_femm_file = True
 
-    machine = load(join(DATA_DIR, "machine", "Jaguar_I_Pace_no_skew.json"))
+    machine = load_machine("Jaguar_I_Pace_no_skew")
 
     simu = Simu1(name="test_FEMM_Loss_Jaguar_I_Pace", machine=machine)
     Ic = 450 * np.exp(1j * 150 * np.pi / 180)
@@ -90,7 +88,7 @@ def find_best_phi0_jaguar():
 def test_FEMM_Loss_Jaguar():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 
-    machine = load(join(DATA_DIR, "machine", "Jaguar_I_Pace.json"))
+    machine = load_machine("Jaguar_I_Pace")
     machine.plot()
 
     machine.rotor.skew = None
@@ -200,7 +198,7 @@ def test_FEMM_Loss_Jaguar():
 def test_FEMM_Loss_Jaguar_no_skew():
     """Test to calculate losses in Toyota_Prius using LossFEA model based on motoranalysis validation"""
 
-    machine = load(join(DATA_DIR, "machine", "Jaguar_I_Pace_no_skew.json"))
+    machine = load_machine("Jaguar_I_Pace_no_skew")
 
     simu = Simu1(name="test_FEMM_Loss_Jaguar_I_Pace", machine=machine)
 

@@ -1,13 +1,11 @@
 import pytest
-from os.path import join
+from pyleecan import load_machine, load_material
 from pyleecan.simulation.op_dq import OPdq
 
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
 
 @pytest.mark.slow
@@ -16,8 +14,8 @@ def test_FEMM_closed_slot():
     """Test to compute the Flux in FEMM with closed slots and make sure that the simulation is running."""
 
     # Loading the Toyota Prius then closing its slots
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
-    M400 = load(join(DATA_DIR, "material", "M400-50A.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
+    M400 = load_material("M400-50A")
     Toyota_Prius.stator.slot.wedge_mat = M400
     simu = Simu1(name="test_FEMM_closed_slot", machine=Toyota_Prius)
 

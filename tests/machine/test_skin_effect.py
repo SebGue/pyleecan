@@ -1,12 +1,10 @@
-from os.path import join
 
 from numpy.testing import assert_almost_equal
 
+from pyleecan import load_material
 from pyleecan.machine.cond_type11 import CondType11
 from pyleecan.machine.cond_type21 import CondType21
-from pyleecan._core.io.load import load
 
-from pyleecan.definitions import DATA_DIR
 
 
 def test_skin_effect():
@@ -27,7 +25,7 @@ def test_skin_effect():
     T_op = 20
     sigma = 57e6
 
-    cond_mat = load(join(DATA_DIR, "material", "Copper1.json"))
+    cond_mat = load_material("Copper1")
     cond_mat.elec.rho = 1 / sigma
 
     cond = CondType11(
@@ -55,7 +53,7 @@ def test_skin_effect():
     T_op = 20
     sigma = 57e6
 
-    cond_mat = load(join(DATA_DIR, "material", "Copper1.json"))
+    cond_mat = load_material("Copper1")
     cond_mat.elec.rho = 1 / sigma
 
     cond = CondType11(
@@ -81,7 +79,7 @@ def test_skin_effect():
     T_op = 50
     sigma = 57e6
 
-    cond_mat = load(join(DATA_DIR, "material", "Copper1.json"))
+    cond_mat = load_material("Copper1")
     cond_mat.elec.rho = 1 / sigma
 
     cond = CondType21(Hbar=hc0, Wbar=bc0, cond_mat=cond_mat)

@@ -1,6 +1,7 @@
 from numpy import zeros, array
 from os.path import join
 import matplotlib.pyplot as plt
+from pyleecan import load_machine
 from pyleecan.simulation.op_dq import OPdq
 
 from pyleecan.simulation.simu1 import Simu1
@@ -11,9 +12,7 @@ from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.material.model_bh_langevin import ModelBH_Langevin
 from pyleecan.magnetics.mag_femm import MagFEMM
 import pytest
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
-from pyleecan.definitions import DATA_DIR
 
 import matplotlib.pyplot as plt
 
@@ -30,7 +29,7 @@ def test_EM_BH_Model_001_Toyota_Prius(tmp_path):
     Electric Machines & Drives Conference (IEMDC), 2013 IEEE International, Chicago, IL, 2013, pp. 295-302.
     Test compute the Flux in FEMM, with and without symmetry
     """
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     simu = Simu1(name="test_EM_BH_Model_001_Toyota_Prius", machine=Toyota_Prius)
 
     # Definition of the enforced output of the electrical module

@@ -3,6 +3,7 @@ from os.path import exists, join, split
 import numpy as np
 import pytest
 
+from pyleecan import load_machine
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.electrical.elec_lut_dq import ElecLUTdq
 from pyleecan.simulation.input_current import InputCurrent
@@ -34,7 +35,7 @@ def test_efficiency_map():
     "Electromagnetic Analysis and Design Methodology for Permanent Magnet Motors Using MotorAnalysis-PM Software",
     available at https://www.mdpi.com/2075-1702/7/4/75."""
 
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     LUT_file_name = "LUT_eff_Toyota_Prius.json"
     path_to_LUT = join(RESULT_DIR, LUT_file_name)
 

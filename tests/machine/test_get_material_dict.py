@@ -1,12 +1,10 @@
-from os.path import join
 import pytest
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
+from pyleecan import load_machine
 
 
 def test_material_dict():
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     mat_dict = Toyota_Prius.get_material_dict()
 
     # Check only names
@@ -28,7 +26,7 @@ def test_material_dict():
 
 
 def test_material_dict_unique():
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     mat_dict = Toyota_Prius.get_material_dict(is_unique=True)
 
     # Check only names

@@ -1,16 +1,14 @@
-from os.path import join
 
 from numpy import linspace, pi
+from pyleecan import load_machine
 from pyleecan.machine.lam_slot_multi_wind import LamSlotMultiWind
 from numpy.testing import assert_array_almost_equal
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 
 
 def test_wind_func():
     """Test to compute the winding function for a LamSlotMultiWind."""
     # Load machine
-    SPMSM_001 = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
+    SPMSM_001 = load_machine("SPMSM_001")
     SPMSM_001_multi = SPMSM_001.model_copy(deep=True)
 
     # New lamination main dimensions definition

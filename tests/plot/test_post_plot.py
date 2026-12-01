@@ -1,10 +1,10 @@
-from os.path import join
 
 import pytest
 
 from numpy import exp, sqrt, pi
 
 import matplotlib.pyplot as plt
+from pyleecan import load_machine
 from pyleecan.simulation.op_dq import OPdq
 
 from pyleecan.simulation.simu1 import Simu1
@@ -16,9 +16,7 @@ from pyleecan.force.force_mt import ForceMT
 
 from pyleecan.post.post_plot import PostPlot
 
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
-from pyleecan.definitions import DATA_DIR
 
 
 @pytest.mark.slow
@@ -26,7 +24,7 @@ from pyleecan.definitions import DATA_DIR
 def test_PostPlot():
     """Validation of the PostPlot class to plot airgap flux automatically as postprocessing at the end of the simulation"""
 
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
 
     simu = Simu1(name="test_PostPlot", machine=Toyota_Prius)
 

@@ -2,11 +2,10 @@ import pytest
 import json
 
 from os.path import join
-from pyleecan._core.io.load import load
+from pyleecan import load_machine
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.output.output import Output
 from pyleecan.slot.slot_m10 import SlotM10
-from pyleecan.definitions import DATA_DIR
 from pyleecan.magnetics.mag_elmer import MagElmer
 
 try:
@@ -45,7 +44,7 @@ def test_gmsh_ipm(tmp_path):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 
     # Import the machine from a script
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     Toyota_Prius.stator.slot.H1 = 1e-3
     # Plot the machine
     # im = Toyota_Prius.plot()
@@ -80,7 +79,7 @@ def test_gmsh_spm(tmp_path):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 
     # Import the machine from a script
-    PMSM_A = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
+    PMSM_A = load_machine("SPMSM_001")
     PMSM_A.rotor.slot = SlotM10(W1=15e-3, H1=3e-3, H0=0.0, W0=15e-3, Zs=8)
 
     # PMSM_A.plot()
@@ -117,7 +116,7 @@ def test_gmsh_benchmark(tmp_path):
         raise ImportError("Fail to import draw_GMSH (gmsh package missing)")
 
     # Import the machine from a script
-    Benchmark = load(join(DATA_DIR, "machine", "Benchmark.json"))
+    Benchmark = load_machine("Benchmark")
     # Benchmark.stator.slot.H1 = 1e-3
     # Plot the machine
     # im = Toyota_Prius.plot()

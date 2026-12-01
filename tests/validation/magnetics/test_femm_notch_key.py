@@ -7,6 +7,7 @@ import pytest
 from numpy import pi
 from numpy.testing import assert_array_almost_equal
 
+from pyleecan import load_machine, load_material
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_m10 import SlotM10
@@ -15,10 +16,8 @@ from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.magnetics.mag_femm import MagFEMM
 
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
 
-from pyleecan.definitions import DATA_DIR
 
 
 # python -m pytest ./tests/validation/magnetics/test_femm_notch_key.py
@@ -30,8 +29,8 @@ def test_FEMM_NotchKey_Airgap(tmp_path):
     res_path = join(tmp_path, "NotchKey_Airgap")
     if not isdir(res_path):
         makedirs(res_path)
-    B = load(join(DATA_DIR, "machine", "Benchmark.json"))
-    Steel = load(join(DATA_DIR, "material", "Steel1.json"))
+    B = load_machine("Benchmark")
+    Steel = load_material("Steel1")
     Steel2 = Steel.model_copy(deep=True)
     Steel2.name = "Steel2"
     Steel2.mag.mur_lin /= 2
@@ -158,8 +157,8 @@ def test_FEMM_NotchKey_inner(tmp_path):
     res_path = join(tmp_path, "NotchKey_inner")
     if not isdir(res_path):
         makedirs(res_path)
-    B = load(join(DATA_DIR, "machine", "Benchmark.json"))
-    Steel = load(join(DATA_DIR, "material", "Steel1.json"))
+    B = load_machine("Benchmark")
+    Steel = load_material("Steel1")
     B.name = "Benchmark_NotchKey_inner_FEMM"
     # Reduce magnet width
     B.rotor.slot.W1 /= 2
@@ -283,9 +282,9 @@ def test_FEMM_NotchKey_2(tmp_path):
     res_path = join(tmp_path, "NotchKey_2")
     if not isdir(res_path):
         makedirs(res_path)
-    B = load(join(DATA_DIR, "machine", "Benchmark.json"))
-    M400 = load(join(DATA_DIR, "material", "M400-50A.json"))
-    M270 = load(join(DATA_DIR, "material", "M270-35A.json"))
+    B = load_machine("Benchmark")
+    M400 = load_material("M400-50A")
+    M270 = load_material("M270-35A")
     B.name = "Benchmark_NotchKey_FEMM_2"
     # Reduce magnet width
     B.rotor.slot.W1 /= 2
@@ -369,9 +368,9 @@ def test_FEMM_NotchKey_NoCut(tmp_path):
     res_path = join(tmp_path, "NotchKey_NoCut")
     if not isdir(res_path):
         makedirs(res_path)
-    B = load(join(DATA_DIR, "machine", "Benchmark.json"))
-    M400 = load(join(DATA_DIR, "material", "M400-50A.json"))
-    M270 = load(join(DATA_DIR, "material", "M270-35A.json"))
+    B = load_machine("Benchmark")
+    M400 = load_material("M400-50A")
+    M270 = load_material("M270-35A")
     B.name = "Benchmark_NotchKey_FEMM_NoCut"
     # Reduce magnet width
     B.rotor.slot.W1 /= 2

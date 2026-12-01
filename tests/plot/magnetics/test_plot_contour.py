@@ -4,13 +4,12 @@ from os.path import join
 import numpy as np
 import pytest
 
+from pyleecan import load_machine
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.machine.skew import Skew
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 
 
 @pytest.mark.slow
@@ -19,7 +18,7 @@ from pyleecan._core.io.load import load
 def test_SPMSM015_plot_contour_B_FEMM(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
-    SPMSM_015 = load(join(DATA_DIR, "machine", "SPMSM_015.json"))
+    SPMSM_015 = load_machine("SPMSM_015")
 
     simu = Simu1(name="test_plot_contour_SPMSM_015", machine=SPMSM_015)
 
@@ -70,7 +69,7 @@ def test_SPMSM015_plot_contour_B_FEMM(tmp_path):
 def test_Benchmark_plot_contour_B_FEMM(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
-    Benchmark = load(join(DATA_DIR, "machine", "Benchmark.json"))
+    Benchmark = load_machine("Benchmark")
     simu = Simu1(name="test_plot_contour_Benchmark", machine=Benchmark)
 
     simu.input = InputCurrent(
@@ -114,7 +113,7 @@ def test_Benchmark_plot_contour_B_FEMM(tmp_path):
 def test_Benchmark_skew_plot_contour_B_FEMM(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
 
-    Benchmark = load(join(DATA_DIR, "machine", "Benchmark.json"))
+    Benchmark = load_machine("Benchmark")
     simu = Simu1(name="test_plot_contour_Benchmark", machine=Benchmark)
 
     simu.input = InputCurrent(

@@ -5,6 +5,7 @@ from os.path import join
 import mock
 import pytest
 
+from pyleecan import load_machine
 from pyleecan._core.io.load import load, load_matlib
 from pyleecan.definitions import DATA_DIR
 from pyleecan.gui import gui_option
@@ -269,7 +270,7 @@ def test_top_flat_63(qapp, materials):
 
 def test_several_holes(qapp):
     """Each hole has its draft and its magnets, the index follows"""
-    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    machine = load_machine("Toyota_Prius")
     materials = load_matlib(join(DATA_DIR, "material"))
     step = SMHoleMag(machine, materials, is_stator=False)
     step.b_add.clicked.emit()
@@ -303,7 +304,7 @@ def test_several_holes(qapp):
 
 
 def test_steps(qapp):
-    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    machine = load_machine("Toyota_Prius")
     widget = DMachineSetup(
         machine=machine, material_dict=load_matlib(join(DATA_DIR, "material"))
     )

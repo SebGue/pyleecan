@@ -1,15 +1,13 @@
-from os.path import join
 
 import pytest
 
 from numpy.testing import assert_almost_equal
 
+from pyleecan import load_machine
 from pyleecan.machine.end_winding_rect import EndWindingRect
 from pyleecan.machine.end_winding_circ import EndWindingCirc
 
-from pyleecan._core.io.load import load
 
-from pyleecan.definitions import DATA_DIR
 
 
 def test_resistance_inductance():
@@ -21,7 +19,7 @@ def test_resistance_inductance():
     # T_op = 100
 
     # Load machines
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius_loss.json"))
+    Toyota_Prius = load_machine("Toyota_Prius_loss")
     Toyota_Prius.stator.winding.Lewout = 0.003
 
     Ks = Toyota_Prius.stator.comp_fill_factor()

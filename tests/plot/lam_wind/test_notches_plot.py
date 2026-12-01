@@ -5,6 +5,7 @@ import pytest
 import matplotlib.pyplot as plt
 from numpy import pi
 
+from pyleecan import load_machine
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_dfim import MachineDFIM
 from pyleecan.machine.shaft import Shaft
@@ -14,12 +15,10 @@ from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 
 from tests.plot.lam_wind import wind_mat
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
 
 def test_LamHole_notch(tmp_path):
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     slot_r = SlotW10(Zs=8, W0=5e-3, W1=5e-3, W2=5e-3, H0=0, H1=0, H2=2.5e-3)
     notch = NotchEvenDist(notch_shape=slot_r, alpha=pi / 8)
     Toyota_Prius.rotor.notch = [notch]
@@ -31,7 +30,7 @@ def test_LamHole_notch(tmp_path):
 
 
 def test_LamHole_2_notch(tmp_path, is_show_fig=False):
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     slot1 = SlotM10(H0=0.005, H1=0, W0=0.004, W1=0, Zs=12)
     # alpha=2*pi/Zs == alpha=0
     notch1 = NotchEvenDist(alpha=2 * pi / 12, notch_shape=slot1)

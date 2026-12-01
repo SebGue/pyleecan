@@ -7,8 +7,7 @@ import mock
 import pytest
 from PySide6 import QtWidgets
 
-from pyleecan import load
-from pyleecan.definitions import DATA_DIR
+from pyleecan import load_machine
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
 from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
@@ -29,7 +28,7 @@ def app():
 
 @pytest.fixture(scope="module")
 def machine():
-    return load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    return load_machine("Toyota_Prius")
 
 
 def test_unknown_machine():

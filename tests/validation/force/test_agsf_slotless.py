@@ -1,6 +1,5 @@
+from pyleecan import load_machine
 from pyleecan.simulation.op_dq import OPdq
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
@@ -24,7 +23,7 @@ def test_AGSF_slotless(tmp_path):
     Prius machine.
 
     """
-    Slotless_CEFC = load(join(DATA_DIR, "machine", "Slotless_CEFC.json"))
+    Slotless_CEFC = load_machine("Slotless_CEFC")
     simu = Simu1(name="test_AGSF_slotless", machine=Slotless_CEFC)
 
     simu.input = InputCurrent(

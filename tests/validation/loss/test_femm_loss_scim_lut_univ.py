@@ -1,8 +1,8 @@
-from os.path import join
 
 import numpy as np
 import pytest
 
+from pyleecan import load_machine
 from pyleecan.electrical.eec_scim import EEC_SCIM
 from pyleecan.electrical.electrical import Electrical
 from pyleecan.simulation.input_current import InputCurrent
@@ -15,8 +15,6 @@ from pyleecan.output.lut_slip import LUTslip
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_slip import OPslip
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
 
 is_show_fig = True
@@ -28,7 +26,7 @@ is_show_fig = True
 def test_FEMM_loss_SCIM():
     """Test to calculate losses in Toyota_Prius using Loss model based on motoranalysis validation"""
 
-    machine = load(join(DATA_DIR, "machine", "SCIM_5kw_Zaheer.json"))
+    machine = load_machine("SCIM_5kw_Zaheer")
 
     simu = Simu1(name="test_FEMM_Loss_SCIM_5kw_Zaheer", machine=machine)
 
@@ -148,7 +146,7 @@ def test_FEMM_loss_SCIM():
 def test_FEMM_loss_SCIM_with_param():
     """Test to calculate losses in Toyota_Prius using Loss model based on motoranalysis validation"""
 
-    machine = load(join(DATA_DIR, "machine", "SCIM_5kw_Zaheer.json"))
+    machine = load_machine("SCIM_5kw_Zaheer")
     machine.rotor.skew = None
 
     simu = Simu1(name="test_FEMM_Loss_SCIM_5kW", machine=machine)

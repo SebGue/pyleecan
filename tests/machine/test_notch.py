@@ -1,20 +1,18 @@
-from os.path import join
 
 import matplotlib.pyplot as plt
 import pytest
 from numpy import pi
+from pyleecan import load_machine
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.slot.slot_circ import SlotCirc
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 
 
 def test_notch(is_show_fig=False):
     """Validation of rotor and stator notches"""
 
     # Load machines
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
-    Audi_eTron = load(join(DATA_DIR, "machine", "AUDI_eTron.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
+    Audi_eTron = load_machine("AUDI_eTron")
 
     # Add notches to Toyota_Prius
     p = Toyota_Prius.get_pole_pair_number()

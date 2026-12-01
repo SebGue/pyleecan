@@ -1,8 +1,8 @@
-from os.path import join
 
 import numpy as np
 import pytest
 
+from pyleecan import load_machine
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.loss.loss import Loss
 from pyleecan.loss.loss_model_steinmetz import LossModelSteinmetz
@@ -10,8 +10,6 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_load_current import VarLoadCurrent
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 
 is_show_fig = False
 
@@ -22,7 +20,7 @@ is_show_fig = False
 def test_FEMM_Loss_Prius():
     """Test to calculate losses in Toyota_Prius for different values of input current"""
 
-    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    machine = load_machine("Toyota_Prius")
 
     simu = Simu1(name="Multi simulation with varying current", machine=machine)
 

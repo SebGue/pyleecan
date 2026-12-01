@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 
 import pytest
-from os.path import join
 
 from mock import MagicMock
 from numpy import array, pi, zeros
 
+from pyleecan import load_machine
 from pyleecan.machine.machine_ud import MachineUD
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.lam_slot_wind import LamSlotWind
@@ -15,10 +15,8 @@ from pyleecan.slot.ventilation_polar import VentilationPolar
 from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.machine.frame import Frame
 from pyleecan.machine.shaft import Shaft
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
-Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+Toyota_Prius = load_machine("Toyota_Prius")
 
 # For AlmostEqual
 DELTA = 1e-4

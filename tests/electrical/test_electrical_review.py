@@ -1,12 +1,10 @@
 """Step 6 review of electrical: equivalent circuits without FEMM."""
 
-from os.path import join
 
 import numpy as np
 import pytest
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
+from pyleecan import load_machine
 from pyleecan.electrical.drive_wave import DriveWave
 from pyleecan.electrical.eec_lsrpm import EEC_LSRPM
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
@@ -83,7 +81,7 @@ def test_scim_solve():
 
 
 def machine():
-    return load(join(DATA_DIR, "machine", "Railway_Traction.json"))
+    return load_machine("Railway_Traction")
 
 
 def test_scim_needs_its_tables():

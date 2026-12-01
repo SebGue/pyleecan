@@ -2,6 +2,7 @@ from numpy import array
 from os.path import join
 import matplotlib.pyplot as plt
 from numpy.testing import assert_array_almost_equal
+from pyleecan import load_machine
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 
@@ -11,11 +12,9 @@ from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.magnetics.mag_femm import MagFEMM
 import pytest
 
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
-from pyleecan.definitions import DATA_DIR
 
-IPMSM_xxx = load(join(DATA_DIR, "machine", "IPMSM_xxx.json"))
+IPMSM_xxx = load_machine("IPMSM_xxx")
 
 
 @pytest.mark.femm

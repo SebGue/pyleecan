@@ -1,13 +1,11 @@
 import pytest
-from os.path import join
+from pyleecan import load_machine
 from pyleecan.simulation.op_dq import OPdq
 
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
 
 @pytest.mark.slow
@@ -21,7 +19,7 @@ def test_FEMM_slotless():
     Prius machine.
     """
 
-    Slotless_CEFC = load(join(DATA_DIR, "machine", "Slotless_CEFC.json"))
+    Slotless_CEFC = load_machine("Slotless_CEFC")
     simu = Simu1(name="test_FEMM_slotless", machine=Slotless_CEFC)
 
     simu.input = InputCurrent(

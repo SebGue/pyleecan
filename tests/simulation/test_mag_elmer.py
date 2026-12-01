@@ -1,16 +1,14 @@
-from os.path import join
 
 import pytest
 from numpy import array, cos, isfinite, linspace, pi
 
+from pyleecan import load_machine
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_elmer import MagElmer
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.output.output import Output
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_m10 import SlotM10
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
 
 # Gather results in the same folder
@@ -40,7 +38,7 @@ mesh_dict = {
 @pytest.mark.elmer
 @pytest.mark.slow
 def test_ipm_Elmer():
-    Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    Toyota_Prius = load_machine("Toyota_Prius")
     Toyota_Prius.stator.slot.H1 = 1e-3
     simu = Simu1(name="test_ipm_Elmer", machine=Toyota_Prius)
 
@@ -111,7 +109,7 @@ def test_ipm_Elmer():
 @pytest.mark.slow
 def test_spm_Elmer():
     # Import the machine from a script
-    PMSM_A = load(join(DATA_DIR, "machine", "SPMSM_001.json"))
+    PMSM_A = load_machine("SPMSM_001")
     PMSM_A.rotor.slot = SlotM10(W1=15e-3, H1=3e-3, H0=0.0, W0=15e-3, Zs=8)
     # PMSM_A.rotor.slot = SlotMFlat(H0=0.0, W0=15e-3, Zs=8)
     # PMSM_A.rotor.slot.magnet = [MagnetType10(W1=15e-3, H1=3e-3)]

@@ -4,12 +4,11 @@ from os.path import join
 import matplotlib.pyplot as plt
 from numpy import pi
 
+from pyleecan import load_machine
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w21 import SlotW21
 from pyleecan.slot.slot_w22 import SlotW22
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
 
 
 # python -m pytest ./tests/plot/test_winding_plot.py
@@ -180,7 +179,7 @@ class Test_Winding_plot(object):
 
     def test_plot_mmf_unit(self, tmp_path):
         """Test plot unit mmf"""
-        Toyota_Prius = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+        Toyota_Prius = load_machine("Toyota_Prius")
         Toyota_Prius.stator.plot_mmf_unit(
             save_path=join(tmp_path, "test_unit_mmf.png"), machine=Toyota_Prius
         )
@@ -196,7 +195,7 @@ class Test_Winding_plot(object):
         ]
         for machine_name in machine_list:
             # Plotting the machine with its winding
-            machine = load(join(DATA_DIR, "machine", machine_name + ".json"))
+            machine = load_machine(machine_name)
             machine.stator.plot(
                 is_winding_connection=True,
                 save_path=join(tmp_path, "test_plot_radial_" + machine_name + ".png"),
@@ -211,7 +210,7 @@ class Test_Winding_plot(object):
         ]
         for machine_name in machine_list:
             # Plotting the machine with its winding
-            machine = load(join(DATA_DIR, "machine", machine_name + ".json"))
+            machine = load_machine(machine_name)
 
             # Plotting the machine with its winding after applying the reverse winding transformation
             machine_reverse_wind = machine.model_copy(deep=True)
@@ -294,7 +293,7 @@ class Test_Winding_plot(object):
             "Protean_InWheel",
         ]
         for machine_name in machine_list:
-            machine = load(join(DATA_DIR, "machine", machine_name + ".json"))
+            machine = load_machine(machine_name)
 
             machine.stator.winding.plot_linear(
                 is_max_sym=True,
@@ -320,7 +319,7 @@ class Test_Winding_plot(object):
             "Protean_InWheel",
         ]
         for machine_name in machine_list:
-            machine = load(join(DATA_DIR, "machine", machine_name + ".json"))
+            machine = load_machine(machine_name)
 
             # Plotting the machine with its winding after applying the reverse winding transformation
             machine_reverse_wind = machine.model_copy(deep=True)

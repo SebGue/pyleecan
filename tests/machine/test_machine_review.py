@@ -1,14 +1,12 @@
 """Step 6 machine review: missing objects, check, plots, skew."""
 
-from os.path import join
 
 import matplotlib.pyplot as plt
 import mock
 import numpy as np
 import pytest
 
-from pyleecan._core.io.load import load
-from pyleecan.definitions import DATA_DIR
+from pyleecan import load_machine
 from pyleecan.machine.bore_flower import BoreFlower
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_mag import LamSlotMag
@@ -28,7 +26,7 @@ def close_figures():
 
 
 def machine(name):
-    return load(join(DATA_DIR, "machine", name + ".json"))
+    return load_machine(name)
 
 
 @pytest.mark.parametrize(

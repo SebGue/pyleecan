@@ -5,6 +5,7 @@ from os.path import join
 import mock
 import pytest
 
+from pyleecan import load_machine
 from pyleecan._core.io.load import load, load_matlib
 from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore import DBore
@@ -143,7 +144,7 @@ def test_impossible_bore(qapp, bore_lam):
 
 def test_remove_bore(qapp):
     """Bore removed by its own checkbox"""
-    machine = load(join(DATA_DIR, "machine", "Toyota_Prius.json"))
+    machine = load_machine("Toyota_Prius")
     machine.rotor.bore = BoreFlower(N=8, Rarc=0.06, alpha=0.39)
     step = SLamShape(machine, load_matlib(join(DATA_DIR, "material")))
     assert step.g_bore.isChecked()

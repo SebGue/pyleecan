@@ -1,16 +1,14 @@
 # Load the machine
-from os.path import join
 
 import matplotlib.pyplot as plt
 import pytest
 from numpy import array, cos, linspace, ones, pi, sqrt, zeros
 
+from pyleecan import load_machine
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
-from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load
 
 is_show_fig = False
 
@@ -20,7 +18,7 @@ is_show_fig = False
 @pytest.mark.skip(reason="FEMM: unfinished in v1, to run with FEMM 5.0 (docs/v2, Step 11)")
 def test_LSRPM_simulation():
     # Create the Simulation
-    LSRPM = load(join(DATA_DIR, "machine", "LSRPM_001.json"))
+    LSRPM = load_machine("LSRPM_001")
     # LSRPM.plot()
     simu_femm = Simu1(name="LSRPM_001_FEMM_simulation", machine=LSRPM)
     p = simu_femm.machine.stator.winding.p
