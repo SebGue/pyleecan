@@ -5,14 +5,15 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from pyleecan import load_machine
 from pyleecan.interfaces.elmer.section import Section
 from pyleecan.import_data.import_data import ImportData
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
+from pyleecan.interfaces.elmer.find_binary import find_binary
 from pyleecan.interfaces.femm import femm_handler
 from pyleecan.material.mat_electrical import MatElectrical
 from pyleecan.structural.mode import Mode
-from pyleecan.utils.make_ndarray_equal import make_ndarray_equal
 
 
 def test_section_comment():
@@ -36,12 +37,6 @@ def test_xls_all_sheets(tmp_path):
     assert data.shape == (2, 3, 3)
     for ii, values in enumerate(sheets):
         assert np.array_equal(data[..., ii], values)
-
-
-def test_make_ndarray_equal():
-    order, vector = make_ndarray_equal(np.array([3, 1, 2]), np.array([1, 2, 3]))
-    assert vector.tolist() == [3, 1, 2]
-    assert order.tolist() == [2, 0, 1]
 
 
 @pytest.mark.parametrize("is_windows", [True, False])
@@ -81,3 +76,21 @@ def test_no_matrix():
 def test_mode():
     with pytest.raises(NotImplementedError):
         Mode().get_shape_xyz()
+
+
+def test_find_binary_elmer():
+    with pytest.raises(FileNotFoundError, match="ElmerNothing"):
+        find_binary("ElmerNothing")
+
+
+def test_plot_winding_many_phases():
+    """The colors of the configuration are repeated, and not changed"""
+    lam = load_machine("SCIM_001").stator
+    n_colors = len(lam.PHASE_COLORS)
+    n_rad, n_tan = lam.winding.get_dim_wind(lam=lam)
+    n_phases = n_colors + 2
+    wind_mat = np.zeros((n_rad, n_tan, lam.slot.Zs, n_phases))
+    for phase in range(n_phases):
+        wind_mat[0, 0, phase, phase] = 1
+    lam.plot_winding(wind_mat=wind_mat, all_slot=True, is_show_fig=False)
+    assert len(lam.PHASE_COLORS) == n_colors

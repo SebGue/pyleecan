@@ -14,7 +14,6 @@ from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
 from pyleecan.material.material import Material
-from pyleecan.utils.path_tools import rel_file_path
 from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_mat_lib.d_mat_setup.ui_d_mat_setup import Ui_DMatSetup
@@ -414,9 +413,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
             return
 
         # Check that new name is correct (doesn't exist)
-        filepath = rel_file_path(
-            join(dirname(self.mat.path), file_name + ".json"), "MATLIB_DIR"
-        )
+        filepath = join(dirname(self.mat.path), file_name + ".json")
         if isfile(filepath):
             QMessageBox().critical(
                 self,
@@ -436,9 +433,7 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         # Update name and path
         self.mat.name = file_name
         self.le_name.setText(self.mat.name)
-        self.mat.path = rel_file_path(
-            join(dirname(self.mat.path), file_name + ".json"), "MATLIB_DIR"
-        )
+        self.mat.path = join(dirname(self.mat.path), file_name + ".json")
         self.set_save_needed(is_save_needed=False)
         self.materialToRename.emit()  # Update reference and treeview
 

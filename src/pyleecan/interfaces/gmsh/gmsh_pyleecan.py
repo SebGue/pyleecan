@@ -55,7 +55,7 @@ from pyleecan.machine.utils.labels import (
     decode_label,
     short_label,
 )
-from pyleecan.utils.optional_module import OptionalModule
+from pyleecan._core.optional_module import OptionalModule
 
 if TYPE_CHECKING:
     from typing import Any

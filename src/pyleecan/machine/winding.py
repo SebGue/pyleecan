@@ -16,7 +16,7 @@ from pyleecan._vendor.swat_em.config import config
 from pyleecan.definitions import config_dict
 from pyleecan.machine.conductor import Conductor
 from pyleecan.machine.end_winding import EndWinding
-from pyleecan.utils.gen_phase_list import gen_name
+from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.geometry.utils.plane_geometry import inter_line_line
 from pyleecan.plot.figure import init_fig
 from pyleecan.machine.utils.labels import decode_label

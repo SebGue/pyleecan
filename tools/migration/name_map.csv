@@ -628,7 +628,7 @@ functions,src/pyleecan/Functions/SciDataTool/symmetries.py,src/pyleecan/Function
 functions,src/pyleecan/Functions/Simulation/VarSimu/__init__.py,,,delete
 functions,src/pyleecan/Functions/Simulation/__init__.py,,,delete
 functions,src/pyleecan/Functions/Winding/__init__.py,,,delete
-functions,src/pyleecan/Functions/Winding/gen_phase_list.py,src/pyleecan/Functions_pydantic/Winding/gen_phase_list.py,src/pyleecan/utils/gen_phase_list.py,rename
+functions,src/pyleecan/Functions/Winding/gen_phase_list.py,src/pyleecan/Functions_pydantic/Winding/gen_phase_list.py,src/pyleecan/scidatatool/utils/gen_name.py,rename
 functions,src/pyleecan/Functions/__init__.py,,,delete
 functions,src/pyleecan/Functions/check_parent.py,,,delete
 functions,src/pyleecan/Functions/copy.py,,,delete

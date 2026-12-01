@@ -12,7 +12,7 @@ from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.material.material import Material
-from pyleecan.utils.gen_phase_list import gen_name
+from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BORE_LAB,

@@ -13,7 +13,7 @@ from pyleecan.interfaces.elmer.elmer_results_vtu import ElmerResultsVTU
 from pyleecan.interfaces.elmer.section import MATC, File, Section, Variable
 from pyleecan.interfaces.elmer.solver_input_file import SolverInputFile
 from pyleecan.structural.structural import Structural
-from pyleecan.utils.get_path_binary import get_path_binary
+from pyleecan.interfaces.elmer.find_binary import find_binary
 from pyleecan.machine.utils.labels import (
     AIRBOX_R_LAB,
     AIRBOX_SL_LAB,
@@ -46,7 +46,7 @@ from pyleecan.machine.utils.labels import (
     YSR_LAB,
     decode_label,
 )
-from pyleecan.utils.optional_module import OptionalModule
+from pyleecan._core.optional_module import OptionalModule
 
 gmsh = OptionalModule("gmsh", "gmsh")
 
@@ -410,7 +410,7 @@ class StructElmer(Structural):
     @staticmethod
     def _execute(binary_name, cwd, logger, parameter=None):
         """Function to execute Elmer Binaries in the current working directory 'cwd'"""
-        binary = get_path_binary(binary_name)
+        binary = find_binary(binary_name)
         cmd = ['"' + binary + '"']
         logger.info(f"Calling {binary_name}: " + " ".join(map(str, cmd)))
         if parameter:

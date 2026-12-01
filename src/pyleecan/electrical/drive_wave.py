@@ -11,7 +11,7 @@ from pyleecan.import_data.import_ import Import
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.scidatatool.data_time import DataTime
-from pyleecan.utils.gen_phase_list import gen_name
+from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
     from pyleecan.output.output import Output

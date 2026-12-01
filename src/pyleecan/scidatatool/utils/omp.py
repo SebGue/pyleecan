@@ -3,7 +3,7 @@ from math import floor
 import numpy as np
 from scipy.fft import idct
 
-from pyleecan.utils.optional_module import OptionalModule
+from pyleecan._core.optional_module import OptionalModule
 
 linear_model = OptionalModule("sklearn.linear_model", "omp")
 from pyleecan.scidatatool.data_1d import Data1D

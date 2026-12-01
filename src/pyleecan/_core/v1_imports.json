@@ -1489,9 +1489,9 @@
 "get_phase_id": "method Winding._get_phase_id, or Winding.get_phase_id, on the object"
 },
 "pyleecan.Functions.Winding.gen_phase_list": {
-"PHASE_COLORS": "from pyleecan.utils.gen_phase_list import PHASE_COLORS",
-"gen_color": "from pyleecan.utils.gen_phase_list import gen_color",
-"gen_name": "from pyleecan.utils.gen_phase_list import gen_name"
+"PHASE_COLORS": "removed, read it from pyleecan.definitions.config_dict[\"PLOT\"][\"COLOR_DICT\"] or from the class constants",
+"gen_color": "removed, use the class constant Winding.PHASE_COLORS",
+"gen_name": "from pyleecan.scidatatool.utils.gen_name import gen_name"
 },
 "pyleecan.Functions.Winding.reverse_wind_mat": {
 "reverse_wind_mat": "method Winding.reverse_wind_mat",
@@ -1512,7 +1512,7 @@
 "get_logger": "removed, use classes_common.logger_context.get_logger"
 },
 "pyleecan.Functions.get_path_binary": {
-"get_path_binary": "from pyleecan.utils.get_path_binary import get_path_binary"
+"get_path_binary": "removed, use shutil.which"
 },
 "pyleecan.Functions.getattr_recursive": {
 "getattr_recursive": "removed, it is not used by pyleecan"
@@ -1630,12 +1630,12 @@
 "load_switch": "removed, registry of the legacy classes (from Classes.import_all import *), imported by no new module: the class lookup of each backend replaces it"
 },
 "pyleecan.Functions.make_ndarray_equal": {
-"make_ndarray_equal": "from pyleecan.utils.make_ndarray_equal import make_ndarray_equal"
+"make_ndarray_equal": "removed, not used by pyleecan"
 },
 "pyleecan.Functions.path_tools": {
-"importName": "from pyleecan.utils.path_tools import importName",
-"rel_file_path": "from pyleecan.utils.path_tools import rel_file_path",
-"abs_file_path": "from pyleecan.utils.path_tools import abs_file_path",
+"importName": "removed, use importlib.import_module",
+"rel_file_path": "removed, it returned the path unchanged",
+"abs_file_path": "removed, use pyleecan._core.functions.resolve_wildcard_path (no check that the file exists)",
 "FileError": "from pyleecan.errors import FileError",
 "ImportError": "from pyleecan.errors import PathImportError"
 },

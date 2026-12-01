@@ -9,7 +9,7 @@ from pydantic import Field
 
 from pyleecan._core.errors import XlsFileError
 from pyleecan.import_data.import_matrix import ImportMatrix
-from pyleecan.utils.path_tools import abs_file_path
+from pyleecan._core.functions import resolve_wildcard_path
 
 
 class ImportMatrixXls(ImportMatrix):
@@ -67,7 +67,7 @@ class ImportMatrixXls(ImportMatrix):
             The object's matrix (with its axes dict when the file gives them)
 
         """
-        file_path = abs_file_path(self.file_path, is_check=False)
+        file_path = resolve_wildcard_path(self.file_path)
         if not os.path.isfile(file_path):
             raise XlsFileError("ERROR: The xls file doesn't exist " + self.file_path)
         if self.usecols == "":

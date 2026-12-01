@@ -7,8 +7,11 @@ from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_freq import DataFreq
 from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.norm_ref import NormRef as Norm_ref
-from pyleecan.scidatatool.utils.dqh_transformation import get_phase_dir_DataFreq, get_phase_dir_freq
-from pyleecan.utils.gen_phase_list import gen_name
+from pyleecan.scidatatool.utils.dqh_transformation import (
+    get_phase_dir_DataFreq,
+    get_phase_dir_freq,
+)
+from pyleecan.scidatatool.utils.gen_name import gen_name
 
 param_list = [
     {"qs": 3, "current_dir": -1, "phase_dir": -1},  # pyleecan convention, 3 phases

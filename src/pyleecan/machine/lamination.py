@@ -31,7 +31,7 @@ from pyleecan.machine.skew import Skew
 from pyleecan.material.material import Material
 from pyleecan.output.out_geo_lam import OutGeoLam
 from pyleecan.slot.hole import Hole
-from pyleecan.utils.gen_phase_list import gen_name
+from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BORE_LAB,

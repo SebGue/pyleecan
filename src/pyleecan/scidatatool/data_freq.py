@@ -25,7 +25,7 @@ from pyleecan.scidatatool.utils.sum_convolution import (
     get_sum_amplitudes,
     get_sum_indices,
 )
-from pyleecan.utils.gen_phase_list import gen_name
+from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
     from pyleecan.scidatatool.data import Data

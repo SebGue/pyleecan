@@ -25,7 +25,7 @@ from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.norm_ref import NormRef
 from pyleecan.scidatatool.vector_field import VectorField
 from pyleecan.machine.dxf_import import DXFImport
-from pyleecan.utils.get_path_binary import get_path_binary
+from pyleecan.interfaces.elmer.find_binary import find_binary
 from pyleecan.machine.utils.labels import (
     AIRBOX_R_LAB,
     AIRBOX_SL_LAB,
@@ -300,7 +300,7 @@ class MagElmer(Magnetics):
         project_name = self.get_path_save_fea(output)
         gmsh_filename = project_name + ".msh"
         elmermesh_folder = project_name
-        ElmerGrid_binary = get_path_binary("ElmerGrid")
+        ElmerGrid_binary = find_binary("ElmerGrid")
         cmd_elmergrid = [
             ElmerGrid_binary,
             "14",
@@ -1429,7 +1429,7 @@ class MagElmer(Magnetics):
         # ElmerSolver v8.4 must be installed and in the PATH
 
         elmer_settings = os.path.join(project_name, "pyleecan_elmer.sif")
-        ElmerSolver_binary = get_path_binary("ElmerSolver")
+        ElmerSolver_binary = find_binary("ElmerSolver")
         cmd_elmersolver = [
             ElmerSolver_binary,
             elmer_settings,

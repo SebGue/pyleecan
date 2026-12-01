@@ -27,7 +27,7 @@ from pyleecan.output.xoutput import XOutput
 from pyleecan.simulation.data_keeper import DataKeeper
 from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 from pyleecan.simulation.var_simu import VarSimu
-from pyleecan.utils.optional_module import OptionalModule
+from pyleecan._core.optional_module import OptionalModule
 
 base = OptionalModule("deap.base", "optimization")
 creator = OptionalModule("deap.creator", "optimization")

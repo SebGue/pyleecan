@@ -31,7 +31,7 @@ from pyleecan.simulation.input import (
 )
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.slot.slot_w22 import SlotW22
-from pyleecan.utils.gen_phase_list import gen_color, gen_name
+from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.plot.figure import init_fig
 from pyleecan.machine.utils.labels import (
     BAR_LAB,
@@ -1589,8 +1589,9 @@ class LamSlotWind(LamSlot):
         qs = wind_mat.shape[3]  # Number of phase
 
         # Symbole for pole
-        qs_color = gen_color(self.needed_winding().qs)
-        qs_name = gen_name(self.needed_winding().qs)
+        colors = self.PHASE_COLORS
+        qs_color = [colors[ii % len(colors)] for ii in range(qs)]
+        qs_name = gen_name(qs)
 
         # Schematic slot without ratio
         Wt = 0.5

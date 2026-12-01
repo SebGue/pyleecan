@@ -68,8 +68,8 @@ class SourceFunction:
 def resolve_wildcard_path(path):
     """Path with its "<NAME_DIR>/" prefix replaced by pyleecan.definitions.NAME_DIR.
 
-    Like ``utils.path_tools.abs_file_path`` (``"<PARAM_DIR>/setter_rotor.py"``),
-    without its existence check; a path without wildcard is returned as is.
+    ``"<DATA_DIR>/machine/setter.py"``; a path without wildcard (or with an unknown one)
+    is returned as is.
     """
     import re
 

@@ -19,7 +19,7 @@ from pyleecan.scidatatool.utils.dqh_transformation import (
 from pyleecan.scidatatool.utils.dqh_transformation import (
     n2dqh as n2dqh_fct,
 )
-from pyleecan.utils.gen_phase_list import gen_name
+from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
     from pyleecan.scidatatool.data import Data
