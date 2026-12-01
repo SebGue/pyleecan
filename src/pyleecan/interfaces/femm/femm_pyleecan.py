@@ -27,6 +27,7 @@ from pyleecan.interfaces.femm import (
     pbtype,
     precision,
 )
+from pyleecan.interfaces.femm.handlers import new_handler
 from pyleecan.machine.lam_h import LamH
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_hole_ns import LamHoleNS
@@ -97,9 +98,7 @@ class femm_pyleecan:
     def __init__(self, handler: _FEMMHandler | None = None) -> None:
         """Create the object, with a new handler if none is given."""
         if handler is None:
-            from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
-
-            handler = _FEMMHandler()
+            handler = new_handler()
         self.handler = handler
 
     def model_dump(self, **kwargs) -> dict:
@@ -148,7 +147,7 @@ class femm_pyleecan:
 
         group = mesh_dict["group"]
 
-        Clabel = 0  # By default no circuit
+        Clabel = "<None>"  # By default no circuit
         Ntcoil = 0  # By default no circuit
         mag = 0  # By default no magnetization
 

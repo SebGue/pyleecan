@@ -1,8 +1,6 @@
 from __future__ import annotations
 
-import inspect
 import os
-import sys
 from multiprocessing import cpu_count
 from multiprocessing.dummy import Pool
 from shutil import copyfile
@@ -813,43 +811,12 @@ class MagFEMM(Magnetics):
 
         """
 
-        idworker = str(id_worker)  # For parallelization TODO
-
-        # The Lua scripts are next to the FEMM interface
-        path_txt = os.path.dirname(inspect.getfile(type(femm)))
-        path_lua_in = os.path.join(path_txt, "get_mesh_data_femm.lua")
-        path_lua_out = os.path.join(save_path, "get_mesh_data_FEMM" + idworker + ".lua")
-        path_txt_out = save_path + "\\"
-        path_txt_out = path_txt_out.replace("\\", "/")
-
-        # Create a new LUA script with current paths
-        file_lua = open(path_lua_in, "r")
-        text_lua = file_lua.read()
-        file_lua.close()
-        text_lua = text_lua.replace("my_path_txt", path_txt_out)
-        text_lua = text_lua.replace("my_id_worker", idworker)
-
-        file_lua_out = open(path_lua_out, "w")
-        file_lua_out.write(text_lua)
-        file_lua_out.close()
-
-        # Run the LUA externally using FEMM LUA console and store the data in the
-        # temporary text files
-        path_lua_out2 = path_lua_out.replace("\\", "/")
-        femm.handler.callfemm('dofile("' + path_lua_out2 + '")')
-
-        # Delete the LUA script
-        os.remove(path_lua_out)
+        # Temporary files (FEMM 4.2)
+        base = os.path.join(save_path, "mesh" + str(id_worker))
+        results_nodes, listElem0, results = femm.handler.read_mesh_solution(base)
 
         # Save MeshMat for only 1 time step with sliding band
-        path_node = os.path.join(save_path, "nodes" + idworker + ".txt")
-        path_element = os.path.join(save_path, "elements" + idworker + ".txt")
-        results_nodes = np.loadtxt(path_node, delimiter=" ")
         if is_get_mesh:
-            # Read the nodes and elements files
-            listElem0 = np.loadtxt(path_element, dtype="f", delimiter=" ").astype(
-                np.float64
-            )
             NbNd = len(results_nodes)
             NbElem = len(listElem0)
 
@@ -905,17 +872,6 @@ class MagFEMM(Magnetics):
         else:
             mesh = None
             groups = None
-
-        # Delete text files
-        os.remove(path_node)
-        os.remove(path_element)
-
-        # Read the results file
-        path_results = os.path.join(save_path, "results" + idworker + ".txt")
-        results = np.loadtxt(path_results, delimiter=" ")
-
-        # Delete text files
-        os.remove(path_results)
 
         B = results[:, 0:2]
         H = results[:, 2:4]
@@ -987,7 +943,7 @@ class MagFEMM(Magnetics):
     ) -> tuple[np.ndarray, np.ndarray]:
         """Read the flux density in the middle of the air gap (sliding band)
 
-        A Lua script reads all the points: one call to FEMM instead of one for each point.
+        All the points are read together: one call to FEMM instead of one for each point.
 
         Parameters
         ----------
@@ -1005,26 +961,9 @@ class MagFEMM(Magnetics):
         Br, Bt: ndarray, ndarray
             Radial and circumferential flux density [T]
         """
-        degrees = angle * 180 / np.pi
-        if sys.platform != "win32":  # wine: other paths in the Lua scripts
-            values = [femm.handler.mo_getgapb("bc_ag2", value) for value in degrees]
-            return np.array(values)[:, 0], np.array(values)[:, 1]
-
-        # The Lua script is next to the FEMM interface
-        folder = os.path.dirname(inspect.getfile(type(femm)))
-        with open(os.path.join(folder, "get_airgap_flux_femm.lua")) as file:
-            script = file.read()
-        base = os.path.join(save_path, "airgap" + str(id_worker)).replace("\\", "/")
-        path_angle, path_flux = base + "_angle.txt", base + "_flux.txt"
-        path_lua = base + ".lua"
-        np.savetxt(path_angle, degrees, fmt="%.17g")
-        with open(path_lua, "w") as file:
-            script = script.replace("my_path", base)
-            file.write(script.replace("my_number", str(degrees.size)))
-        femm.handler.callfemm(f'dofile("{path_lua}")')
-        values = np.loadtxt(path_flux, ndmin=2)
-        for path in (path_angle, path_flux, path_lua):
-            os.remove(path)
+        # Temporary files (FEMM 4.2)
+        base = os.path.join(save_path, "airgap" + str(id_worker))
+        values = femm.handler.read_airgap_flux("bc_ag2", angle * 180 / np.pi, base)
         return values[:, 0], values[:, 1]
 
     def solve_FEMM(

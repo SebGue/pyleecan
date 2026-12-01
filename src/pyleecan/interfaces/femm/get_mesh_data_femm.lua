@@ -1,11 +1,10 @@
-path_txt = "my_path_txt" ;
-idworker = my_id_worker ;
+path = "my_path" ;
 
 mo_smooth("off"); 
 nelm=mo_numelements();
 nnod=mo_numnodes();
 
-fp1=openfile(path_txt .. "nodes" .. tostring(idworker) .. ".txt","w")
+fp1=openfile(path .. "_nodes.txt","w")
 
 for k=1,nnod do
     x,y=mo_getnode(k);
@@ -15,8 +14,8 @@ end
 
 closefile(fp1);
 
-fp2=openfile(path_txt .. "elements" .. tostring(idworker) .. ".txt","w")
-fp3=openfile(path_txt .. "results" .. tostring(idworker) .. ".txt","w")
+fp2=openfile(path .. "_elements.txt","w")
+fp3=openfile(path .. "_results.txt","w")
 
 for k=1,nelm do
 	p1,p2,p3,cx,cy,s,grp=mo_getelement(k);

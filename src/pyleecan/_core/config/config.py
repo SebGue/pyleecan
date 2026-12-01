@@ -26,7 +26,12 @@ REPLACE_DELAY = 0.05  # [s] between two attempts to replace the config file
 DEFAULT_COLOR_MAP = "RdBu_r"
 
 DEFAULT_CONFIG: dict[str, dict] = {
-    "MAIN": {"MACHINE_DIR": "", "MATLIB_DIR": "", "RESULT_DIR": ""},  # RESULT_DIR: GUI
+    "MAIN": {
+        "MACHINE_DIR": "",
+        "MATLIB_DIR": "",
+        "RESULT_DIR": "",  # GUI
+        "FEMM_VERSION": "",  # "4.2", "5.0", or the installed one
+    },
     "GUI": {
         "UNIT_M": 1,  # length unit: 0 for m, 1 for mm
         "UNIT_M2": 1,  # Surface unit: 0 for m^2, 1 for mm^2

@@ -26,16 +26,11 @@ def pytest_unconfigure(config):
 
 
 def has_femm():
-    """FEMM is installed (Windows)."""
-    if sys.platform != "win32":
-        return False
-    import winreg
+    """FEMM 4.2 or 5.0 is installed."""
+    from pyleecan.interfaces.femm.femm5_handler import find_femm5
+    from pyleecan.interfaces.femm.handlers import has_femm42
 
-    try:
-        winreg.CloseKey(winreg.OpenKey(winreg.HKEY_CLASSES_ROOT, "femm.ActiveFEMM"))
-    except OSError:
-        return False
-    return True
+    return has_femm42() or find_femm5() is not None
 
 
 TOOLS = {
@@ -79,9 +74,10 @@ def femm_marked(request, monkeypatch):
     """A test which is not marked "femm" does not start FEMM."""
     if request.node.get_closest_marker("femm"):
         return
-    from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
+    from pyleecan.interfaces.femm.handlers import HANDLERS
 
     def openfemm(self, *args, **kwargs):
         pytest.fail("FEMM is started: the test needs the marker femm")
 
-    monkeypatch.setattr(_FEMMHandler, "openfemm", openfemm)
+    for handler in HANDLERS.values():
+        monkeypatch.setattr(handler, "openfemm", openfemm)
