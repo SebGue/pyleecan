@@ -4,6 +4,7 @@
   in ``Field``), at construction AND on assignment (``validate_assignment``).
   Strict mode: no silent conversion ("3" is not an int, True is not an int), but an int
   is accepted for a float; the conversions are in ``field_values``.
+- Speed: the usual values are checked without pydantic (``fast_fields``), same result.
 - Errors: ``CheckTypeError``, ``CheckMinError``, ``CheckMaxError`` (the pydantic
   ``ValidationError`` chained as ``__cause__``), ``TypeError`` for an unknown argument.
 - Optional fields: None only when typed so (``incomplete``).
@@ -41,6 +42,7 @@ from pyleecan._core.base import PyleecanBase
 from pyleecan._core.class_lookup import LOOKUP, import_class
 from pyleecan._core.custom_setters import call_custom_setter, in_custom_setter
 from pyleecan._core.equality import values_equal
+from pyleecan._core.fast_fields import MISS, SCALARS, FastFields, fast_fields
 from pyleecan._core.field_values import convert_value
 from pyleecan._core.incomplete import (
     incomplete_allowed,
@@ -90,8 +92,31 @@ Complex = Annotated[complex, Strict(False)]
 """complex number (native pydantic type): int, float and "1+2j" are accepted"""
 
 
+_FAST: dict[type, FastFields] = {}
+"""Checks of each class, found once"""
+
+
+def _fast(cls):
+    """Checks of a class without pydantic."""
+    fast = _FAST.get(cls)
+    if fast is None:
+        fast = fast_fields(cls, PyleecanModel)
+        if cls.__pydantic_complete__:
+            _FAST[cls] = fast
+    return fast
+
+
 _DEFERRED_SETTERS = ContextVar("_DEFERRED_SETTERS", default=frozenset())
 """Custom-setter fields of the object being built, set after its validation"""
+
+
+def _set_state(obj, values, fields_set):
+    """Fill a new object with valid values."""
+    set_attribute = object.__setattr__
+    set_attribute(obj, "__dict__", values)
+    set_attribute(obj, "__pydantic_fields_set__", fields_set)
+    set_attribute(obj, "__pydantic_extra__", None)
+    set_attribute(obj, "__pydantic_private__", None)
 
 
 class PyleecanModel(BaseModel, PyleecanBase):
@@ -123,6 +148,13 @@ class PyleecanModel(BaseModel, PyleecanBase):
     """Fields whose None, in a file, is the default value"""
 
     def __init__(self, /, **data):
+        cls = type(self)
+        fast = _FAST.get(cls) or _fast(cls)
+        if fast.plan is not None:
+            values = fast.build(data)
+            if values is not None:
+                _set_state(self, values, set(data))
+                return
         empty = []
         if is_incomplete_allowed():
             data, empty = pop_empty(type(self), data)
@@ -151,6 +183,14 @@ class PyleecanModel(BaseModel, PyleecanBase):
                 call_custom_setter(self, name, getattr(self, name))
 
     def __setattr__(self, name, value):
+        cls = type(self)
+        check = (_FAST.get(cls) or _fast(cls)).checks.get(name)
+        if check is not None:
+            checked = check(value)
+            if checked is not MISS:
+                self.__dict__[name] = checked
+                self.__pydantic_fields_set__.add(name)
+                return
         if name in self._custom_setters and not in_custom_setter(self, name):
             call_custom_setter(self, name, value)
             return
@@ -211,19 +251,31 @@ class PyleecanModel(BaseModel, PyleecanBase):
 
     def __eq__(self, other):
         # BaseModel.__eq__ fails on ndarray fields
-        return type(other) is type(self) and all(
-            values_equal(getattr(self, name), getattr(other, name))
-            for name in type(self).model_fields
-        )
+        if type(other) is not type(self):
+            return False
+        others = other.__dict__
+        for name, value in self.__dict__.items():
+            value_2 = others[name]
+            if type(value) is type(value_2) and type(value) in SCALARS:
+                if value != value_2:
+                    return False
+            elif not values_equal(value, value_2):
+                return False
+        return True
 
     __hash__ = None
 
     def __deepcopy__(self, memo=None):
+        cls = type(self)
+        if cls.__private_attributes__:  # User class
+            return super().__deepcopy__(memo)
+        obj = cls.__new__(cls)  # Already valid values
         values = {
-            name: deepcopy(getattr(self, name), memo)
-            for name in type(self).model_fields
+            name: value if type(value) in SCALARS else deepcopy(value, memo)
+            for name, value in self.__dict__.items()
         }
-        return type(self).model_construct(**values)  # Already valid values
+        _set_state(obj, values, self.__pydantic_fields_set__.copy())
+        return obj
 
     @classmethod
     def from_object(cls, other):
