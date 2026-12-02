@@ -13,7 +13,7 @@ from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_circ.p_vent_circ import PVentCirc
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_polar.p_vent_polar import PVentPolar
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.p_vent_trap import PVentTrap
-from tests.gui.dialog.d_machine_setup.dav_duct import (
+from tests.src_pyleecan.gui.dialog.d_machine_setup.dav_duct import (
     VENT_CIRC_INDEX,
     VENT_POLAR_INDEX,
     VENT_TRAP_INDEX,

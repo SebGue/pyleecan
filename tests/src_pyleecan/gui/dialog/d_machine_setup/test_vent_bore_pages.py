@@ -19,7 +19,7 @@ from pyleecan.slot.hole_m50 import HoleM50
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_polar import VentilationPolar
 from pyleecan.slot.ventilation_trap import VentilationTrap
-from tests.gui import gui_option as _  # Set unit as [m]
+from tests.src_pyleecan.gui import gui_option as _  # Set unit as [m]
 
 VALUES = {
     VentilationCirc: {"H0": 0.02, "D0": 0.01},

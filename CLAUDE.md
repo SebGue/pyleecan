@@ -28,7 +28,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 | `_core/` | Base class (`PyleecanModel`), class lookup, `ClassInfo`, errors, checks, equality; `_core/config/`: paths, configuration and files of the user, loggers, colors and fonts of the plots (public names: `definitions.py`: `DATA_DIR`, `config_dict`, `dict_2D`...); `_core/io/`: load, save, retrocompatibility |
 | `interfaces/` | `femm/` (handlers of FEMM 4.2, `femm_handler.py`, and 5.0, `femm5_handler.py`; version: `handlers.py`, variable `PYLEECAN_FEMM` or `config_dict["MAIN"]["FEMM_VERSION"]`; FEMM 5.0 on Linux: `tools/femm/build_femm5_linux.sh`), `gmsh/`, `pyvista/`; `elmer/`, `motorcad/` (classes too, `CLASS_PACKAGES` of `_core/class_lookup.py`) |
 | `gui/` | PySide6 GUI; `ui_*` compiled from the `.ui` files (`tools/gui/compile_ui.py`), limits and help texts from the classes. Widgets in `gui/widgets`, functions in `gui/utils`. Pages on drafts (`widgets/draft_page.py`, `utils/draft.py`, `utils/float_field.py`): slots, magnets, notches, poles, holes (`sw_slot/slot_page.py`, `sm_slot/mag_page.py`, `sw_pole/pole_page.py`, `sm_hole_mag/hole_page.py`), conductors, bars, ventilations, bores, dimensions, lamination; simulation and materials checked before the run or save (`DirectDraft`) |
-| `library/` | Machines and materials, read only (`DATA_DIR`; `load_machine("Toyota_Prius")`, `load_material("Copper1")`, path: `library_path("machine", "Toyota_Prius")`). Subfolders: `machine/<class without Machine>` (`ipmsm`, `scim`...), `material/<kind>` (`lamination`, `magnet`, `conductor`, `steel`, `insulator`); a name is unique in its folder (`tests/core/test_library.py`) |
+| `library/` | Machines and materials, read only (`DATA_DIR`; `load_machine("Toyota_Prius")`, `load_material("Copper1")`, path: `library_path("machine", "Toyota_Prius")`). Subfolders: `machine/<class without Machine>` (`ipmsm`, `scim`...), `material/<kind>` (`lamination`, `magnet`, `conductor`, `steel`, `insulator`); a name is unique in its folder (`tests/src_pyleecan/core/test_library.py`) |
 | `_vendor/` | Vendored smoot and swat_em (see `VENDORED.md`), edited as little as possible |
 
 - Public imports (users, tutorials): `from pyleecan.slot import SlotW11`,
@@ -49,28 +49,28 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 - `if TYPE_CHECKING:` holds only the imports for the types, never a name already imported at run time
   (`tests/conventions/test_type_checking_imports.py`).
 - Checks of the values: `_core/fast_fields.py` without pydantic for the usual ones, same result
-  (`tests/core/test_fast_fields.py`). Speed: `tools/benchmark`.
+  (`tests/src_pyleecan/core/test_fast_fields.py`). Speed: `tools/benchmark`.
 
 ## Tests
 
 ```
 uv sync --all-extras
-uv run pytest tests/core tests/slot tests/machine
+uv run pytest tests/src_pyleecan/core tests/src_pyleecan/slot tests/src_pyleecan/machine
 uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fast tests (CI)
 ```
 
-- Layout: `tests/<package>` mirrors `src/pyleecan` (unit and non-regression tests, short: the smallest
-  simulation showing the feature, a checked value); `tests/validation`: validation cases (expected values of
-  a publication, another code..., long, run on demand); `tests/to_check`: tests to classify.
+- Layout: `tests/` mirrors the repository: `src_pyleecan/<package>` (mirror of `src/pyleecan`: unit and
+  non-regression tests, short: the smallest simulation showing the feature, a checked value; `_core` ->
+  `core`, `_vendor` -> `vendor`), `tools/` (mirror of `tools/`), `tutorials/`, `conventions/` (rules over the
+  whole code), `packaging/` (the wheel), `data/`; apart: `validation/` (expected values of a publication,
+  another code..., long, run on demand) and `to_check/` (tests to classify, when there are some).
 - Markers: `slow` (5 s), `very_slow` (1 min), `femm`, `gmsh`, `elmer` (skipped without the tool),
   `gui`. The `very_slow` and `femm` tests are not the usual scope (the short `femm` ones run in the CI, Linux,
   FEMM 5.0 built from its sources).
 - No window, and the folder of the user is a temporary one (`tests/conftest.py`). The tests write
   in `tmp_path` (kept for the last 3 runs in the temporary folder), never in the repository.
-- Every class: `tests/core/test_every_class.py`; rules over the whole code (layout, names, imports,
-  docstrings, containers, wheel): `tests/conventions`; tools: `tests/tools` (mirrors `tools/`); vendored
-  code: `tests/vendor`. Data in
-  `tests/data`, paths in `tests/_test_paths.py`.
+- Every class: `tests/src_pyleecan/core/test_every_class.py`. Paths in `tests/_test_paths.py` (`REPO_DIR`,
+  `TEST_DATA_DIR`).
 - Lint: `ruff check` (no warning), `ruff format` (not the GUI); types: `uv run ty check`
   (no error; `_vendor` and the `ui_*` modules excluded, `[tool.ty.src]` of `pyproject.toml`).
 
@@ -80,7 +80,7 @@ uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fas
 (`convert.py`) and of the user classes (CSV files, `classes.py`), `GUIDE.md`.
 `migration_map.json` and `v1_classes.json` were written before the switch: edited by
 hand when a target changes, then `python tools/migration/build_v1_imports.py` (errors of
-the v1 imports, `_core/v1_imports.py`; `tests/core/test_v1_imports.py`).
+the v1 imports, `_core/v1_imports.py`; `tests/src_pyleecan/core/test_v1_imports.py`).
 
 ## Conventions
 

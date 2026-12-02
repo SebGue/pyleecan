@@ -8,7 +8,7 @@ from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from pyleecan.material.material import Material
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import MACH_KEY, LIB_KEY
-from tests.gui import gui_option, incomplete  # Set unit as [m]
+from tests.src_pyleecan.gui import gui_option, incomplete  # Set unit as [m]
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_w27 import SlotW27
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot27.pw_slot27 import PWSlot27

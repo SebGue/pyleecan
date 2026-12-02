@@ -28,7 +28,7 @@ from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot17.pm_slot17 import PMSl
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot18.pm_slot18 import PMSlot18
 from pyleecan.gui.dialog.d_machine_setup.sm_slot.pm_slot19.pm_slot19 import PMSlot19
 import pytest
-from tests.gui import gui_option  # Set unit as [m]
+from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 
 
 class TestSMSlot(object):

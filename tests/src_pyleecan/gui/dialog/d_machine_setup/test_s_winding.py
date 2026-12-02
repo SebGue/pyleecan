@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from tests.gui import incomplete
+from tests.src_pyleecan.gui import incomplete
 import sys
 from os.path import join, isfile
 from random import uniform

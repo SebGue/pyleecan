@@ -33,7 +33,7 @@ from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.sw_slot import SWSlot
 from pyleecan.gui.dialog.d_machine_setup.s_skew.s_skew import SSkew
 
-from tests.gui import gui_option  # Set unit as [m]
+from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 
 from pyleecan._core.io.load import load_matlib
 

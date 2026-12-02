@@ -1,5 +1,5 @@
 import sys
-from tests.gui import gui_option  # Set unit as [m]
+from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest

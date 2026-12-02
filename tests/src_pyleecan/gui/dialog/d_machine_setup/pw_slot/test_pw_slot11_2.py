@@ -5,7 +5,7 @@ import sys
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 from numpy import pi
-from tests.gui import gui_option  # Set unit as [m]
+from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.slot.slot_w11_2 import SlotW11_2
 from pyleecan.machine.lam_slot_wind import LamSlotWind

@@ -7,7 +7,7 @@ import logging
 from numpy import pi
 from numpy.testing import assert_almost_equal
 import pytest
-from tests.gui import gui_option  # Set unit as [m]
+from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 from pyleecan.machine.bore_flower import BoreFlower
 from pyleecan.machine.bore_sine_pole import BoreSinePole
 from pyleecan.definitions import DATA_DIR

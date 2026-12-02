@@ -55,7 +55,7 @@ names of `LossFEA` and of the look-up tables, tolerance of `test_LossFEMM_Prius`
 - [ ] Bayesian optimization tests (`test_binh_and_korn_bayes`, `test_zdt3_bayes`): option `random_state` not declared
       (vendored smoot and installed smt).
 - [ ] `Machine.check` refuses 14 of the 37 machines of the library (never ran in v1 for most of them): machine or check
-      to review (`REFUSED` in `tests/machine/test_machine_check.py`).
+      to review (`REFUSED` in `tests/src_pyleecan/machine/test_machine_check.py`).
 - [ ] GUI: the bore page does not know `BoreLSRPM` and `BoreUD` (`ValueError` when it opens, as in v1).
 - [ ] GUI: `WGuiOption.change_matlib_dir` calls `DMatLib.load_mat_ref` and `add_machine_mat`, which do not exist (v1
       too).

@@ -118,7 +118,7 @@ markers = [
     "femm: runs FEMM (skipped without it)",
     "gmsh: needs gmsh (skipped without it)",
     "elmer: runs Elmer (skipped without it)",
-    "gui: test of the GUI (added to the tests of tests/gui)",
+    "gui: test of the GUI (added to the tests of tests/src_pyleecan/gui)",
 ]
 
 [tool.coverage.run]
@@ -140,9 +140,9 @@ commands = [
     [
         "pytest",
         { replace = "posargs", extend = true, default = [
-            "tests/core",
-            "tests/slot",
-            "tests/machine",
+            "tests/src_pyleecan/core",
+            "tests/src_pyleecan/slot",
+            "tests/src_pyleecan/machine",
         ] },
     ],
 ]

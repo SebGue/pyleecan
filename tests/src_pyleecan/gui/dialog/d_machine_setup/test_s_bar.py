@@ -14,7 +14,7 @@ from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.material.material import Material
 from pyleecan.slot.slot_w22 import SlotW22
-from tests.gui import gui_option, incomplete  # Set unit as [m]
+from tests.src_pyleecan.gui import gui_option, incomplete  # Set unit as [m]
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import LIB_KEY, MACH_KEY
 from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type21.p_cond_type21 import PCondType21
 from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.p_cond_type22 import PCondType22

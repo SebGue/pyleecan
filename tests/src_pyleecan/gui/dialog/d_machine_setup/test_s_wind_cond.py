@@ -1,4 +1,4 @@
-from tests.gui import incomplete
+from tests.src_pyleecan.gui import incomplete
 import sys
 from random import uniform
 

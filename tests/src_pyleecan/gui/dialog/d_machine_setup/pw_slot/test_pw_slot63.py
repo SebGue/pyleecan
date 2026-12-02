@@ -8,7 +8,7 @@ from PySide6.QtTest import QTest
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.slot.slot_w63 import SlotW63
-from tests.gui import gui_option, incomplete  # Set unit as [m]
+from tests.src_pyleecan.gui import gui_option, incomplete  # Set unit as [m]
 from pyleecan.gui.dialog.d_machine_setup.sw_pole.pw_slot63.pw_slot63 import PWSlot63
 
 

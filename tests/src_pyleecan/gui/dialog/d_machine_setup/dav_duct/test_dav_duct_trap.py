@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from tests.gui import incomplete
+from tests.src_pyleecan.gui import incomplete
 import sys
 
 import pytest
@@ -12,7 +12,7 @@ from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.ventilation_trap import VentilationTrap
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.dav_duct import DAVDuct
 from pyleecan.gui.dialog.d_machine_setup.dav_duct.p_vent_trap.p_vent_trap import PVentTrap
-from tests.gui.dialog.d_machine_setup.dav_duct import VENT_TRAP_INDEX
+from tests.src_pyleecan.gui.dialog.d_machine_setup.dav_duct import VENT_TRAP_INDEX
 from numpy import pi
 
 

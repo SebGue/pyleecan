@@ -33,7 +33,7 @@ from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.machine_lspm import MachineLSPM
 from pyleecan.machine.machine_syrm import MachineSyRM
 from pyleecan.material.material import Material
-from tests.gui import gui_option as _  # Set unit as [m]
+from tests.src_pyleecan.gui import gui_option as _  # Set unit as [m]
 
 PAGES = [page for page in WIDGET_LIST if issubclass(page, HolePage)]
 VALUES = {

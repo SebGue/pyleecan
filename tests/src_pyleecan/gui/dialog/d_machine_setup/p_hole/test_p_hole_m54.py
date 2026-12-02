@@ -5,7 +5,7 @@ import sys
 import pytest
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
-from tests.gui import gui_option  # Set unit as [m]
+from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 from pyleecan.slot.hole_m54 import HoleM54
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.material.material import Material

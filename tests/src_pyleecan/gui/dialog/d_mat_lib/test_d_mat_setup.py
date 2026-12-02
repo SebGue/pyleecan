@@ -19,7 +19,7 @@ from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib, LIB_KEY, MACH_KEY
 import matplotlib.pyplot as plt
-from tests.gui import gui_option  # Set unit as [m]
+from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 from tests._test_paths import TEST_DATA_DIR
 
 csv_path = join(TEST_DATA_DIR, "test_BH_Import.csv")

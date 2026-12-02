@@ -7,7 +7,7 @@ import pytest
 import matplotlib.pyplot as plt
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
-from tests.gui import gui_option  # Set unit as [m]
+from tests.src_pyleecan.gui import gui_option  # Set unit as [m]
 from pyleecan._core.incomplete import incomplete_object
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_scim import MachineSCIM

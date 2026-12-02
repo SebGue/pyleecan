@@ -10,7 +10,7 @@ from pyleecan.import_data.import_gen_vect_sin import ImportGenVectSin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
 from pyleecan._core.errors import GenSinDimError, GenSinEmptyError, GenSinTransposeError
-from tests.import_data import test_file
+from tests.src_pyleecan.import_data import test_file
 import pytest
 
 ImportMatrix_test = list()

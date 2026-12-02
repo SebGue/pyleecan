@@ -6,7 +6,7 @@ from numpy import pi
 from PySide6 import QtWidgets
 from PySide6.QtTest import QTest
 
-from tests.gui import incomplete
+from tests.src_pyleecan.gui import incomplete
 from pyleecan._core.errors import SlotCheckError
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.material.material import Material

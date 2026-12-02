@@ -163,10 +163,10 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 
 - [x] Coverage measured first (`pytest-cov`, 2026-11-30): 74 % with the fast tests (per
       package in the backlog).
-- [x] Tests organized as the package (`tests/slot/`, `tests/machine/`, ...), with separate `gui`,
+- [x] Tests organized as the package (`tests/src_pyleecan/slot/`, `tests/src_pyleecan/machine/`, ...), with separate `gui`,
       `validation`, `plot`, `repository` and `tutorials` folders (at the switch).
 - [x] Generated class tests (2250) replaced by one contract of every class
-      (`tests/core/test_every_class.py`, 2026-11-30).
+      (`tests/src_pyleecan/core/test_every_class.py`, 2026-11-30).
 - [x] Markers reduced to what selects tests: `slow`, `very_slow`, `femm`, `gmsh`, `elmer`, `gui`
       (45 before); `--strict-markers`; a test whose tool is missing is skipped.
 - [x] Skipped tests: 24 left, each one with its reason (FEMM, LUT, decisions; 2026-12-01, backlog).
@@ -254,7 +254,7 @@ Objectives met (2026-12-01, `tools/benchmark/benchmark.py`, median of 5 runs, on
       Test: `tests/conventions/test_imports.py`.
 - [x] Geometry: the usual values are checked without pydantic (`_core/fast_fields.py`), with the same result:
       nothing is skipped (no `model_construct` of unchecked values). Test: each field of each class, compared
-      with pydantic (`tests/core/test_fast_fields.py`). A user class with its own validators only uses pydantic.
+      with pydantic (`tests/src_pyleecan/core/test_fast_fields.py`). A user class with its own validators only uses pydantic.
 - [x] `==`: numbers and texts of an object compared together. NaN are equal, as those of the arrays were.
 - [x] Loading: class lookup and names of the fields computed once.
 - [x] Plots: limits of the polygons from their vertices (`add_patch`).
@@ -312,7 +312,7 @@ everywhere. Background: [Challenges](#challenges).
   - [x] (2026-12-02) Slices solved together when there are more workers than time steps (skew with few time
         steps): `MagFEMM.solve_slices`, each slice on a copy of the file of the first one.
 - [ ] Tests: the FEMM tests on Windows and Linux, the short ones in the CI, the
-      long ones on demand (Step 7). Done: tests of the parallel runs (`tests/magnetics/test_femm_parallel.py`).
+      long ones on demand (Step 7). Done: tests of the parallel runs (`tests/src_pyleecan/magnetics/test_femm_parallel.py`).
   - [x] (2026-12-02) Short FEMM tests (27) pass with 5.0 on Windows, after fixes found with them: plots of one
         time step, `plot_pareto` (needs `solver=`). CI job `femm` (Ubuntu, Python 3.11 and 3.14): FEMM 5.0 built by
         the tool, kept in the cache of the CI until the script changes.
@@ -334,13 +334,13 @@ Asked by the maintainer (2026-12-02), before the look-up tables. Two kinds of te
 - **validation**: a use case gives the expected values (analytical, another code, measures, a
   publication): long allowed, run on demand; dealt with later, apart.
 
-Today (inventory of 2026-12-02, 87 files in `tests/validation` and `tests/simulation`):
+Today (inventory of 2026-12-02, 87 files in `tests/validation` and `tests/src_pyleecan/simulation`):
 
 - `tests/validation/scidatatool` (18 files) holds unit tests of SciDataTool, fast, without simulation;
 - most FEMM tests of `tests/validation/magnetics` are non-regression (periodicity, fast draw, DXF and model
   import, non-salient laminations, multi-winding lamination, closed slot, slotless, notches and keys,
   parallelization, `set_previous`, mesh solution plots, air gap winding, skew); magnetics, force and
-  structural tests are also in `tests/simulation` (`mag_elmer`, `struct_elmer`, `force_tensor_compforce`,
+  structural tests are also in `tests/src_pyleecan/simulation` (`mag_elmer`, `struct_elmer`, `force_tensor_compforce`,
   `mmf_dir`, `femm_clean`, `femm_parallel`);
 - about 20 FEMM tests assert nothing (figures only: the AGSF transfer comparisons, closed slot, fast draw,
   slotless, multi-winding lamination...);
@@ -350,12 +350,12 @@ Today (inventory of 2026-12-02, 87 files in `tests/validation` and `tests/simula
   `post_plot`), `gui` (new machines, preview, simulation, notch addition), `core` (4), `interfaces` (GMSH,
   Elmer), `electrical`, `import_data`, `slot`; `tutorials` left out (rewritten for the release).
 
-- [ ] Classify each file of `tests/validation`, `tests/simulation` and of the other folders with FEMM, Elmer,
+- [ ] Classify each file of `tests/validation`, `tests/src_pyleecan/simulation` and of the other folders with FEMM, Elmer,
       GMSH or long tests: non-regression or validation, a file mixing both split; durations measured with
       FEMM 5.0.
 - [ ] Layout: the non-regression tests in `tests/<package>` next to the unit tests (`magnetics`, `force`,
       `loss`, `electrical`, `simulation`...), `tests/validation` for the validation cases only; SciDataTool
-      tests to `tests/scidatatool`. Moves in commits apart (`.git-blame-ignore-revs`).
+      tests to `tests/src_pyleecan/scidatatool`. Moves in commits apart (`.git-blame-ignore-revs`).
 - [ ] Non-regression tests made short (a few seconds each with FEMM 5.0, marker `femm` only), each with a
       check of a value.
 - [ ] Gaps found by [coverage.md](coverage.md): loss models (`comp_loss` only run by long tests), the

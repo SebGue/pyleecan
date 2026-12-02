@@ -17,7 +17,7 @@ from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.material.material import Material
 from pyleecan.slot.slot_w22 import SlotW22
-from tests.gui import gui_option as _  # Set unit as [m]
+from tests.src_pyleecan.gui import gui_option as _  # Set unit as [m]
 
 
 @pytest.fixture

@@ -3,7 +3,7 @@
 A value having the type of its field, between its bounds, is what pydantic would give: it is
 checked here, ten times faster. Any other value (to convert, wrong, not handled here) is
 ``MISS``: pydantic checks it, with its errors. Nothing is accepted without a check:
-``tests/core/test_fast_fields.py`` compares both for each field of each class.
+``tests/src_pyleecan/core/test_fast_fields.py`` compares both for each field of each class.
 
 A class with its own validators or configuration only uses pydantic.
 """
