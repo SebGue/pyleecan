@@ -7,7 +7,9 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).parents[2]
+from tests._test_paths import REPO_DIR
+
+ROOT = REPO_DIR
 sys.path.insert(0, str(ROOT / "tools" / "migration"))
 
 from pyleecan_migration import __main__ as command  # noqa: E402

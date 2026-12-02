@@ -3,7 +3,7 @@
     uv run python tools/migration/build_v1_imports.py
 
 From ``migration_map.json``: to run after a change of the map (checked by
-``tests/repository/test_v1_imports.py``).
+``tests/core/test_v1_imports.py``).
 """
 
 import json

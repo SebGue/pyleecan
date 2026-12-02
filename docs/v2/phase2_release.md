@@ -87,7 +87,7 @@ the maintainer, 2026-11-30 and 2026-12-02).
       name (`name_map.csv`), used for the migration map, the release note and the rename
       commits.
 - [x] Checked by `ruff` (`N999`) and a test on the folder names
-      (`tests/repository/test_names.py`). Case-only
+      (`tests/conventions/test_names.py`). Case-only
       renames (`Tests` -> `tests`) need a complete move in one commit on
       Windows.
 
@@ -251,7 +251,7 @@ Objectives met (2026-12-01, `tools/benchmark/benchmark.py`, median of 5 runs, on
 
 - [x] Benchmark script (`tools/benchmark`), run on v1 and v2.
 - [x] Imports: libraries loaded when they are used (`_core/lazy_modules.py`: `plt`, `pv`, `scipy_optimize`...).
-      Test: `tests/repository/test_imports.py`.
+      Test: `tests/conventions/test_imports.py`.
 - [x] Geometry: the usual values are checked without pydantic (`_core/fast_fields.py`), with the same result:
       nothing is skipped (no `model_construct` of unchecked values). Test: each field of each class, compared
       with pydantic (`tests/core/test_fast_fields.py`). A user class with its own validators only uses pydantic.

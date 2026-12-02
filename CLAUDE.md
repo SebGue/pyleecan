@@ -37,7 +37,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 - No parent links: the methods get their containers as arguments
   (`slot.comp_height(lam=lam)`, `eec.comp_parameters(machine=machine)`): keyword-only
   and required when the method always needs it, in all the classes of a family
-  (`tests/repository/test_containers.py`).
+  (`tests/conventions/test_containers.py`).
 - API: `model_dump`, `model_validate`, `model_copy`, `from_object`, `save`, `==`. Conversions
   of the values: `_core/field_values.py`; what only a file accepts: `_core/loading.py`; files:
   `_core/io` (`encoding.py`, `loader.py`, `saver.py`).
@@ -45,9 +45,9 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   `lam.needed_slot()`, `needed(value, name)` (`_core/check.py`); incomplete objects (loaded from a file, drafts
   of the GUI, converters) in `_core/incomplete.py`: `set_empty`, `incomplete_object`, no global switch.
 - Heavy libraries: `from pyleecan._core.lazy_modules import plt` (`pv`, `pd`, `scipy_optimize`...), loaded when
-  they are used (`tests/repository/test_imports.py`). Another import inside a function says why in a comment.
+  they are used (`tests/conventions/test_imports.py`). Another import inside a function says why in a comment.
 - `if TYPE_CHECKING:` holds only the imports for the types, never a name already imported at run time
-  (`tests/repository/test_type_checking_imports.py`).
+  (`tests/conventions/test_type_checking_imports.py`).
 - Checks of the values: `_core/fast_fields.py` without pydantic for the usual ones, same result
   (`tests/core/test_fast_fields.py`). Speed: `tools/benchmark`.
 
@@ -64,8 +64,9 @@ uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fas
   FEMM 5.0 built from its sources).
 - No window, and the folder of the user is a temporary one (`tests/conftest.py`). The tests write
   in `tmp_path` (kept for the last 3 runs in the temporary folder), never in the repository.
-- Every class: `tests/core/test_every_class.py`; layout, wheel, containers, v1 imports:
-  `tests/repository`. Data in `tests/data`, paths in `tests/_test_paths.py`.
+- Every class: `tests/core/test_every_class.py`; rules over the whole code (layout, names, imports,
+  docstrings, containers, wheel): `tests/conventions`; tools: `tests/tools` (mirrors `tools/`). Data in
+  `tests/data`, paths in `tests/_test_paths.py`.
 - Lint: `ruff check` (no warning), `ruff format` (not the GUI); types: `uv run ty check`
   (no error; `_vendor` and the `ui_*` modules excluded, `[tool.ty.src]` of `pyproject.toml`).
 
@@ -75,18 +76,18 @@ uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fas
 (`convert.py`) and of the user classes (CSV files, `classes.py`), `GUIDE.md`.
 `migration_map.json` and `v1_classes.json` were written before the switch: edited by
 hand when a target changes, then `python tools/migration/build_v1_imports.py` (errors of
-the v1 imports, `_core/v1_imports.py`; `tests/repository/test_v1_imports.py`).
+the v1 imports, `_core/v1_imports.py`; `tests/core/test_v1_imports.py`).
 
 ## Conventions
 
 - Class module (`slot_w11.py`: `SlotW11`): the class first (its body, then its methods in alphabetical
   order), then the internal functions and classes of the module; before the class only what its
-  definition or the values before it use (`tests/repository/test_class_layout.py`).
-- Absolute imports (`ruff` TID252, `tests/repository/test_absolute_imports.py`),
+  definition or the values before it use (`tests/conventions/test_class_layout.py`).
+- Absolute imports (`ruff` TID252, `tests/conventions/test_absolute_imports.py`),
   relative ones only in `_vendor`.
 - Packages and modules in lowercase snake_case, without `_` before a number.
 - Docstrings (numpy style): one line is enough; a section, if any, is complete and matches the signature
-  (`tests/repository/test_docstrings.py`). An attribute (of a module or class, constants included) has a docstring on the line below (hover text of the editors).
+  (`tests/conventions/test_docstrings.py`). An attribute (of a module or class, constants included) has a docstring on the line below (hover text of the editors).
 - A test for each fix or feature; CHANGELOG and `docs/v2` up to date.
 - White space or renames of whole files: commit apart, listed in
   `.git-blame-ignore-revs` (`git config blame.ignoreRevsFile .git-blame-ignore-revs`).

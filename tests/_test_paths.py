@@ -6,7 +6,9 @@ from pathlib import Path
 from pyleecan.definitions import MAIN_DIR
 
 TEST_DIR = Path(__file__).resolve().parent.as_posix()
-"""Folder holding the input data (Data)"""
+"""Folder of the tests"""
+REPO_DIR = Path(TEST_DIR).parent
+"""Root of the repository (src, tests, tools)"""
 TEST_DATA_DIR = (Path(TEST_DIR) / "data").as_posix()
 logger = logging.getLogger("logtest")
 

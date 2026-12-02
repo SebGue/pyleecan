@@ -85,3 +85,5 @@ d8917b5054d3f47d6e3cc7ece1d5f8d7f67e631b
 09b43bb564658cdbf727dc51e7089f1c08d0ff80
 # Backlog archived (rename only)
 aacca7af5c3cee971efb9227c5de318b95973b41
+# tests/repository -> tests/conventions, tests/core, tests/tools (moves only)
+2f14dbf1d4aedcfe8fe29a2ef3d7822efcc3fe9c

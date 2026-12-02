@@ -4,7 +4,7 @@
 module is imported by the first access to one of its names. The type checker sees the real
 modules.
 
-Checked by ``tests/repository/test_imports.py``.
+Checked by ``tests/conventions/test_imports.py``.
 """
 
 from typing import TYPE_CHECKING
