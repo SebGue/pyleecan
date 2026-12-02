@@ -75,8 +75,9 @@ The tasks are in [phase2_release.md](phase2_release.md). Left for the next sessi
     `test_notches_plot`, `test_plot_conductor`, `test_lspm`, `test_lsrpm_plot`, `test_machine_img`), of `slot`
     (`test_plot_schematics`, `test_slot_lsrpm_plot` 5, `test_hole_lsrpm` 3: mass, surface and volume printed
     only, `test_hole_convention` 3, `test_slot_16_plot`, `test_hole_50_plot`, `test_rounding`), of `mesh`
-    (`test_plot_contour`, `test_plot_mesh`, `test_plot_meshsol` 4), of `scidatatool` (`plot/test_plot_octave`, `test_export`, `test_convert::test_noct`, `test_axes_request::test_request_sum`), `gmsh`
-    (4), `import_data/test_import_gen_pwm::testDPWM`, `test_import_mesh_unv`, `machine/test_machine_review::
+    (`test_plot_contour`, `test_plot_mesh`, `test_plot_meshsol` 4), of `scidatatool`
+    (`plot/test_plot_octave`, `test_data_nd_export`, `utils/test_conversions::test_noct`,
+    `test_data_nd_axes_request::test_request_sum`), `gmsh` (4), `import_data/test_import_gen_pwm::testDPWM`, `test_import_mesh_unv`, `machine/test_machine_review::
     test_check*` (2). The plots: one figure test per plot method (a file written, its count), the others
     deleted; the computations (`test_hole_lsrpm`): a recorded value.
   - **Same bodies** (101 groups): the `test_*_meth.py` of `slot` repeat the same tests (`comp_surface`,
