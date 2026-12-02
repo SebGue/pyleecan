@@ -38,6 +38,9 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 
 ### Added
 
+- **Documentation site** (Sphinx, `docs/`): the API generated from the docstrings (one page per module
+  and class), the migration guide, the changelog; built at each push, published on GitHub Pages at each
+  release.
 - **Loss models** (#751): frequency-domain models (Bertotti, Steinmetz, Joule, proximity,
   magnets, windage), fitted or given coefficients, fitting plots, `LossFEA`, losses of
   multi-simulations, input and output power, efficiency and torque in `OutLoss`.

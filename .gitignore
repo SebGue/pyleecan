@@ -31,3 +31,7 @@ node_modules
 
 # Coverage
 .coverage
+
+# Documentation (generated)
+/docs/_build/
+/docs/api/

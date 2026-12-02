@@ -227,6 +227,13 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
     `pydata-sphinx-theme`; MyST (`myst-parser`) optional, to include the Markdown files already written
     (`CHANGELOG.md`, the migration guide) instead of rewriting them, and `myst-nb` or the HTML export of marimo
     for the notebooks.
+  - [x] Site (2026-12-02): Sphinx in `docs/` (`conf.py`, Markdown pages: home, migration guide, changelog), the
+        API generated (`autosummary`, 360 modules, a page per module and class; the fields from the
+        `Attributes` section of the class docstring, not twice), no warning (`-W`: 5 docstrings fixed, `
+`
+        escapes forbidden by `tests/conventions/test_docstrings.py`), CI job `docs.yml` building at each push
+        and publishing on GitHub Pages at a release (to enable in the settings of the repository). Left: the
+        pages written by hand (tutorials, how-tos, physics, developer), the notebooks in the site, `llms.txt`.
   - **Notebooks**: marimo recommended for the new tutorials: plain `.py` files (readable diffs, `ruff`, run by
     `pytest` as the tests of `tests/tutorials`), reactive, exported to HTML for the site. The Jupyter notebooks
     of v1 (`tutorials/*.ipynb`) rewritten, not converted.

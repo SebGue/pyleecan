@@ -19,6 +19,10 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   frozen), changes for the users [CHANGELOG.md](CHANGELOG.md).
   Phase 1 is closed: do not edit `docs/v2/phase1_benchmark.md`. These files name the
   paths of before the switch; old and new paths: `tools/migration/name_map.csv`.
+- Documentation: Sphinx in `docs/` (`conf.py`, pages in Markdown, API generated from the docstrings by
+  `autosummary`; `docs/v2` is not a page), `uv run --group docs sphinx-build -W -j auto docs docs/_build/html`
+  (no warning; CI `docs.yml`, GitHub Pages at a release). The fields of a class are described in the
+  `Attributes` section of its docstring (what the site shows).
 
 ## Package layout (`src/pyleecan/`)
 

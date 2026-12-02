@@ -89,6 +89,11 @@ dev = [
     "ruff>=0.17.1",
     "ty>=0.0.88",
 ]
+docs = [
+    "myst-parser>=5.2.0",
+    "pydata-sphinx-theme>=0.24.0",
+    "sphinx>=9.0.4",
+]
 notebook = [
     "ipykernel>=7.4.0",
     "ipympl>=0.10.0",
