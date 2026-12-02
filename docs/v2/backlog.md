@@ -69,6 +69,38 @@ The tasks are in [phase2_release.md](phase2_release.md). Left for the next sessi
       air gap flux and of the mesh, today in `test_femm_versions.py` with a fake handler; `comp_flux_wind`,
       `comp_torque`: only through the simulations of `magnetics`). Same for `elmer`, `gmsh` (and `pyvista`,
       no test of its own).
+- [ ] Redundant or outdated tests (audit of 2026-12-02, `tests/` without `validation` and `to_check`), to delete,
+      merge or give a check:
+  - **Tests with nothing checked** (88, figures or a run only; GUI apart): the plots of `machine`
+    (`test_winding_plot` 10, `test_plot_machine_dimensions` and `_mag` 7, `test_wind_schematics` 3,
+    `test_notches_plot`, `test_plot_conductor`, `test_lspm`, `test_lsrpm_plot`, `test_machine_img`), of `slot`
+    (`test_plot_schematics`, `test_slot_lsrpm_plot` 5, `test_hole_lsrpm` 3: mass, surface and volume printed
+    only, `test_hole_convention` 3, `test_slot_16_plot`, `test_hole_50_plot`, `test_rounding`), of `mesh`
+    (`test_plot_contour`, `test_plot_mesh`, `test_plot_meshsol` 4), of `scidatatool` (`test_plot` 4,
+    `test_plot_octave`, `test_export`, `test_convert::test_noct`, `test_axes_request::test_request_sum`), `gmsh`
+    (4), `import_data/test_import_gen_pwm::testDPWM`, `test_import_mesh_unv`, `machine/test_machine_review::
+    test_check*` (2). The plots: one figure test per plot method (a file written, its count), the others
+    deleted; the computations (`test_hole_lsrpm`): a recorded value.
+  - **Same bodies** (101 groups): the `test_*_meth.py` of `slot` repeat the same tests (`comp_surface`,
+    `comp_height`, `comp_angle_opening`, `build_geometry_active`...) on a `test_dict` per slot: one test per
+    method parametrized on the slots (`slot/conftest.py` or a table of cases), the values kept.
+    `test_hole_m52r_meth` repeats `test_hole_m52_meth` (and `test_comp_surface_r`). `core/test_small_packages_review::
+    test_missing_value` and `machine/test_machine_review::test_needed`: the same test.
+  - **Overlapping files**: `magnetics/test_femm_parallelization` (1 vs 2 workers: B, Tem; meshsolution 1 vs 3) is
+    covered by `magnetics/test_femm_parallel` (`test_same_results`, `test_steps`, slices): merge it there;
+    `magnetics/test_femm_periodicity` (6 tests, 800 lines, the same output checks copied) and
+    `magnetics/test_femm_symmetry`: same feature, the copied checks in a helper; `interfaces/gmsh/test_gmsh` and
+    `test_gmsh2` (no check, 4 machines); `magnetics/test_plot_contour` (FEMM) and `mesh/test_plot_contour`;
+    `core/test_save_load_array`, `core/test_copy` (`test_copy_out`, docstring "the compare method") next to
+    `test_save_load` and `test_every_class`; the `*_review.py` files (written during the switch, one per package):
+    their tests to the file of the module they test.
+  - **Outdated**: `slot/test_plot_schematics::test_slotCirc_old` ("old H0 definition" of v1);
+    `magnetics/test_lsrpm_simulation` (skipped: unfinished in v1) and `structural/test_struct_elmer` (3 skipped):
+    finish or delete; 36 tests return a value (pattern of v1 to call them from `__main__`, a
+    `PytestReturnNotNoneWarning` each): the `return` and the `if __name__ == "__main__"` blocks deleted;
+    `TODO`s left in the tests (`test_get_data_along` 2 discrepancies, `test_slice` `'X<2'` error,
+    `test_import_mesh_unv` mixed elements, `test_lam_slot_wind_meth` assert commented, `test_elmer_result_load_data`,
+    `test_struct_elmer`): solved or turned into tasks.
 
 ## Step 13: look-up tables
 
