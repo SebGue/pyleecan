@@ -98,7 +98,14 @@ The tasks are in [phase2_release.md](phase2_release.md). Left for the next sessi
 ## Step 13: look-up tables
 
 The tasks are in [phase2_release.md](phase2_release.md) (`LUTdqGrid`, MTPA, skipped LUT tests, tutorials, loss
-names of `LossFEA` and of the look-up tables, tolerance of `test_LossFEMM_Prius` with FEMM 5.0).
+names of `LossFEA` and of the look-up tables, tolerance of `test_LossFEMM_Prius` with FEMM 5.0, losses split
+between the electrical, magnetic and mechanical models).
+
+## Steps 9, 14, 15: documentation, use cases, mechanical model
+
+The tasks are in [phase2_release.md](phase2_release.md) (proposals of the maintainer, 2026-12-02). To decide:
+documentation tools (MkDocs Material + mkdocstrings and marimo recommended), place of the use cases (package or
+tests), Step 15 before or after the release.
 
 ## Bugs and small fixes
 

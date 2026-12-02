@@ -36,7 +36,9 @@ the maintainer, 2026-11-30 and 2026-12-02).
 | 10. Performance (before the release) | done |
 | 11. FEMM 5.0 (before the release) | in progress |
 | 12. Tests: non-regression apart from validation, short (before the release) | to do |
-| 13. Look-up tables: `LUTdqGrid` (before the release) | to do |
+| 13. Look-up tables: `LUTdqGrid`, losses split by model (before the release) | to do |
+| 14. Use cases: validation and non-regression on the same definitions | to do (maintainer, 2026-12-02) |
+| 15. Mechanical model: `structural` -> `mechanical` (modal, vibration, noise) | to decide: before or after the release |
 
 ### Step 0: pydantic backend accepted — done
 
@@ -201,7 +203,29 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
 ### Step 9: documentation, migration tool, release
 
 - [ ] User documentation, tutorials (`load_machine`: today `join(DATA_DIR, "Machine", ...)`, wrong on
-      Linux) and release note with the v2 imports.
+      Linux) and release note with the v2 imports. The website and the tutorials of v1 are outdated or offline;
+      proposals of the maintainer (2026-12-02), recommendations to decide:
+  - **Kinds of pages**: knowledge base / how-to / hands-on (tutorials). It is the Diátaxis classification
+    (tutorials, how-to guides, reference, explanation): the knowledge base splits into *explanation* (the
+    physics: models, algorithms, their references) and *reference* (the API, generated from the docstrings).
+    The tutorials show the main use cases in detail (Step 14) and link to the how-tos and the knowledge base.
+  - **Readers** (one entry per persona, the same pages behind): the *engineer* (use cases, physics, how-tos),
+    the *developer* (package layout, UML diagrams, template of a new class, rules of the tests, setup, how to
+    contribute, enriched with the issues), the *AI agent* (`llms.txt`: an index of the pages in Markdown,
+    `CLAUDE.md` / `AGENTS.md` for the code, the migration guide already written for agents).
+  - **Format and site**: Markdown in `docs/`, built and published by a GitHub Actions job on GitHub Pages at each
+    release. Recommended: MkDocs (Material) with mkdocstrings (API pages generated from the numpy docstrings,
+    complete since the convention test), and the notebooks rendered as pages. Hugo: no reading of the Python
+    code (the API pages would be written apart), so not recommended.
+  - **Notebooks**: marimo recommended for the new tutorials: plain `.py` files (readable diffs, `ruff`, run by
+    `pytest` as the tests of `tests/tutorials`), reactive, exported to HTML for the site. The Jupyter notebooks
+    of v1 (`tutorials/*.ipynb`) rewritten, not converted.
+  - **Physics**: the main algorithms (air gap flux, flux linkage, torque, AGSF, losses, EEC...) linked to their
+    references (articles, books, online), in Markdown or notebooks; first an inventory of what exists (docstrings,
+    v1 website, publications of the validation cases), then the base for the roadmap.
+  - **Software**: description of the package (the table of `CLAUDE.md`), UML diagrams generated from the classes
+    (`ClassInfo`: Mermaid, so no image to keep up to date), template of a new class (the conventions checked by
+    `tests/conventions`), rules of the tests (Step 12), setup (`uv`), `CONTRIBUTING.md`.
 - [ ] Migration from v1 (no import fallback in the code, decided 2026-11-29):
   - [x] map old -> new of every class, function and method (data file): new
         location, new arguments, renamed or removed (2026-11-29);
@@ -394,6 +418,42 @@ by the types only.
       `test_mtpa_stel.py`, `test_mtpa_stel_2v.py`, `test_efficiency_map.py`,
       `test_femm_loss_scim_lut_univ.py` (2). A LUT small enough for the fast tests, without FEMM.
 - [ ] Tutorials of the LUT and of the efficiency map (with Step 9).
+- [ ] Losses split by the model which computes them (maintainer, 2026-12-02): electrical (Joule, proximity: the
+      currents), magnetic (iron, magnets: the fields of `MagFEMM`, the look-up tables), mechanical (windage,
+      bearings: Step 15). `Loss` / `LossFEA` reworked: each model gives its losses, `OutLoss` gathers them with the
+      same names (the names of `LossFEA` and of the look-up tables aligned at the same time).
+
+### Step 14: use cases
+
+Proposed by the maintainer (2026-12-02). A use case describes a physical study once: the machine, the
+simulation(s), the inputs asked, the outputs asked; the validation, the non-regression tests and the tutorials use
+the same definitions.
+
+- [ ] Class `UseCase` (package `simulation`?): name, description, machine (library name or object), simulation(s)
+      (`Simu1`, multi-simulation), inputs and outputs asked (data keepers), expected values with their source and
+      tolerance (publication, other code, measures, analytical), and a *fidelity*: `full` (the validation: time
+      steps, angles, mesh of the publication) or `fast` (the non-regression: fewest steps, coarse mesh, symmetries,
+      as reduced by hand in Step 12). `run(fidelity)` gives the outputs and their comparison with the expected
+      values.
+- [ ] Each validation case of `tests/validation` becomes a use case (with its reference); its test runs it at
+      `full`; the non-regression test of the same feature runs it at `fast` (one definition instead of two copies).
+- [ ] New physical validations: new use cases.
+- [ ] The main use cases shown in notebooks (marimo, Step 9), which link to the how-tos and the knowledge base.
+- [ ] Open: use cases in the package (users run them, the GUI could list them) or in `tests/` only; their file
+      format (Python, or JSON / YAML as the other objects).
+
+### Step 15: mechanical model
+
+Proposed by the maintainer (2026-12-02), with the integration of the modal analysis, the vibrations and the noise.
+To decide: before the release (one rename only) or after (a minor version).
+
+- [ ] Package `structural` -> `mechanical` (the structural analysis is a part of it): `Mechanical` model holding
+      sub-models: structural (today `Structural`, `StructElmer`), stresses, mechanical losses (windage, bearings:
+      from `loss`, Step 13), modal analysis (`Mode`), vibrations, noise. `Simu1.struct` -> `Simu1.mech`, `OutStruct`
+      -> `OutMech`: a v1 file still loads (retrocompatibility), the migration tool converts the names.
+- [ ] Modal analysis, vibration and noise: models and their validation cases (Step 14), with the references
+      (knowledge base, Step 9).
+- [ ] `StructElmer` (skipped tests, see the backlog) finished or replaced in this step.
 
 ## Decisions
 
