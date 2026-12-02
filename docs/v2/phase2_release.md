@@ -345,10 +345,14 @@ Today (inventory of 2026-12-02, 87 files in `tests/validation` and `tests/simula
 - about 20 FEMM tests assert nothing (figures only: the AGSF transfer comparisons, closed slot, fast draw,
   slotless, multi-winding lamination...);
 - simulations larger than their check needs (`Nt_tot` up to 96, `Na_tot` up to 4096): the long FEMM tests
-  take up to 23 s each with FEMM 5.0.
+  take up to 23 s each with FEMM 5.0;
+- in the other folders, 23 files with FEMM, Elmer, GMSH or long tests: `plot` (contour, axis, `icem_2020`,
+  `post_plot`), `gui` (new machines, preview, simulation, notch addition), `core` (4), `interfaces` (GMSH,
+  Elmer), `electrical`, `import_data`, `slot`; `tutorials` left out (rewritten for the release).
 
-- [ ] Classify each file of `tests/validation` and `tests/simulation` (and the other `slow` / `very_slow`
-      tests): non-regression or validation, a file mixing both split; durations measured with FEMM 5.0.
+- [ ] Classify each file of `tests/validation`, `tests/simulation` and of the other folders with FEMM, Elmer,
+      GMSH or long tests: non-regression or validation, a file mixing both split; durations measured with
+      FEMM 5.0.
 - [ ] Layout: the non-regression tests in `tests/<package>` next to the unit tests (`magnetics`, `force`,
       `loss`, `electrical`, `simulation`...), `tests/validation` for the validation cases only; SciDataTool
       tests to `tests/scidatatool`. Moves in commits apart (`.git-blame-ignore-revs`).
