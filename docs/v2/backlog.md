@@ -69,6 +69,18 @@ The tasks are in [phase2_release.md](phase2_release.md). Left for the next sessi
       air gap flux and of the mesh, today in `test_femm_versions.py` with a fake handler; `comp_flux_wind`,
       `comp_torque`: only through the simulations of `magnetics`). Same for `elmer`, `gmsh` (and `pyvista`,
       no test of its own).
+- [ ] `tests/src_pyleecan/scidatatool` mirrors `scidatatool` (its `plot/` and `utils/` subfolders), with the
+      names of the modules tested (moves and renames in commits apart):
+  - `plot/`: `test_figure` (`figure.py`), `test_plot` (2D and 3D: `test_plot_2d`, `test_plot_3d`), `test_plot_octave`
+    (`plot_2d`?), the animations of `test_scidatatool_review` (`test_gif`);
+  - `utils/`: `test_fft` (`test_fft_functions`), `test_ndft` (`test_nudft_functions`), `test_sum_conv`
+    (`test_sum_convolution`), `test_change_referential`, `test_dqh_transformation` and `_freq`,
+    `test_filter_spectral_leakage`, `test_omp`, `test_set_routines`, the `rect_window` and `omp` tests of
+    `test_scidatatool_review`;
+  - at the root, named after the class: `test_datadual` (`test_data_dual`), `test_vectfield` (`test_vector_field`),
+    `test_normalization_retrocompatibility` (`test_normalization`); the tests of the `DataND` methods
+    (`test_get_data_along`, `test_axes_request`, `test_slice`, `test_period`, `test_filter`, `test_export`,
+    `test_convert`) to `test_data_nd_<feature>` (or `test_requested_axis` for the requests of axes).
 - [ ] Redundant or outdated tests (audit of 2026-12-02, `tests/` without `validation` and `to_check`), to delete,
       merge or give a check:
   - **Tests with nothing checked** (88, figures or a run only; GUI apart): the plots of `machine`
