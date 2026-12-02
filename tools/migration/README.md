@@ -11,5 +11,8 @@ Nothing is written without `--write`. What cannot be converted safely is reporte
 `pyleecan-migrate --guide` explains what to do with the report, for people and AI
 agents.
 
+Tutorial (`.h5` files, user classes and the scripts using them):
+`tutorials/tuto_migration_v1.ipynb`.
+
 `name_map.csv` gives the v1 and v2 paths of every file. The scripts that built the
 tables and the switch are in the tag `v2-before-switch`.

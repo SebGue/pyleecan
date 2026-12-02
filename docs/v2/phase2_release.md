@@ -220,8 +220,13 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
     depending on the source), MkDocs 2.0 drops the plugins (mkdocstrings) and the `mkdocs.yml`, and its team moves
     to Zensical (reads `mkdocs.yml`; support of mkdocstrings not confirmed). Alternative proposed: Sphinx with the
     PyData theme, MyST (pages in Markdown), numpydoc and autosummary (the standard of NumPy, SciPy, pandas;
-    stable). Decision: Sphinx, or Zensical once it supports mkdocstrings. Hugo: no reading of the Python code,
-    not recommended.
+    stable). Hugo: no reading of the Python code, not recommended. **Decided (maintainer, 2026-12-02): Sphinx**,
+    the easiest to generate and keep up to date by itself (Markdown not required): `autosummary` with
+    `autosummary_generate` and `:recursive:` (one API page per module and class, nothing written by hand),
+    `napoleon` (built in, reads the numpy docstrings; `numpydoc` only if its stricter checks are wanted),
+    `pydata-sphinx-theme`; MyST (`myst-parser`) optional, to include the Markdown files already written
+    (`CHANGELOG.md`, the migration guide) instead of rewriting them, and `myst-nb` or the HTML export of marimo
+    for the notebooks.
   - **Notebooks**: marimo recommended for the new tutorials: plain `.py` files (readable diffs, `ruff`, run by
     `pytest` as the tests of `tests/tutorials`), reactive, exported to HTML for the site. The Jupyter notebooks
     of v1 (`tutorials/*.ipynb`) rewritten, not converted.
@@ -245,6 +250,11 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
   - [x] tested on the legacy tests and tutorials (2026-11-29): 426 files
         converted; the converted tests run on the pydantic classes, 2457 of 2544
         pass without editing (97 %).
+  - [x] tutorial (2026-12-02, `tutorials/tuto_migration_v1.ipynb`): `.h5` files, user classes (a grid
+        look-up table and a magnetic model reading it) and the scripts using them, on synthetic data. Found and
+        fixed: the module of a class named after a v2 class (`LUTdqGrid`: `lut_dq_grid`, not `lu_tdq_grid`),
+        the scripts importing the user classes (`--classes`), `--diff` of files with Windows line ends. A
+        Jupyter notebook like the other tutorials (marimo is not a dependency yet): converted with them.
 - [ ] Release note, first: save the `.pkl` files as `.json` or `.h5` with v1
       before upgrading; `pip install "pyleecan<2"` to stay on v1.
 - [ ] `CONTRIBUTING.md`.
@@ -446,8 +456,8 @@ the same definitions.
       `full`; the non-regression test of the same feature runs it at `fast` (one definition instead of two copies).
 - [ ] New physical validations: new use cases.
 - [ ] The main use cases shown in notebooks (marimo, Step 9), which link to the how-tos and the knowledge base.
-- [ ] Open: use cases in the package (users run them, the GUI could list them) or in `tests/` only; a file format
-      (JSON, as the other objects) later, if needed.
+- [ ] The use cases ship with the package (maintainer, 2026-12-02): users run them, the GUI could list them; a
+      file format (JSON, as the other objects) later, if needed.
 
 ### Step 15: mechanical model
 
@@ -506,6 +516,8 @@ Decisions shared with Phase 1: [phase1_benchmark.md](phase1_benchmark.md#decisio
 | smoot, swat_em | vendored unmodified under `pyleecan/_vendor/` (Phase 2) |
 | SciDataTool | a pyleecan subpackage sharing the class system; no longer a separate library (Phase 2) |
 | Executable | `Exe_gen` replaced by a uv-based release script (Phase 2); Windows, Ubuntu and macOS for v2 (how: to discuss) |
+| Documentation | Sphinx: `autosummary` (API generated), `napoleon` (numpy docstrings), PyData theme, MyST optional; notebooks in marimo (decided 2026-12-02) |
+| Use cases | callable Python objects on generic use case classes, shipped with the package (decided 2026-12-02) |
 
 ## Repository layout
 

@@ -135,6 +135,8 @@ slot.
 
 v2 has no class generator. The tool converts a class written with a CSV file and a
 folder of methods into one module: the fields, the methods.
+A worked example, with `.h5` files and the scripts using the classes:
+`tutorials/tuto_migration_v1.ipynb`.
 
 ```
 pyleecan-migrate classes MySlot.csv --methods Methods/ --output my_package/
