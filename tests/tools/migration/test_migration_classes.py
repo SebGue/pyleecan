@@ -256,6 +256,20 @@ def test_command(user, capsys):
     assert "SlotMine -> SlotMine" in capsys.readouterr().out
 
 
+def test_command_code(user, capsys):
+    """The code using the user classes imports them from their package"""
+    script = user / "scripts" / "script.py"
+    script.parent.mkdir()
+    script.write_text("from pyleecan.Classes.SlotMine import SlotMine\n")
+    arguments = [str(script.parent), "--classes", str(user), "--write"]
+    arguments += ["--methods", str(user / "Methods")]
+    with pytest.raises(SystemExit):
+        command.main(arguments)
+    assert "--classes needs --package" in capsys.readouterr().err
+    assert command.main([*arguments, "--package", "my_package"]) == 0
+    assert script.read_text() == "from my_package.slot_mine import SlotMine\n"
+
+
 @pytest.mark.parametrize(
     "name, expected",
     [

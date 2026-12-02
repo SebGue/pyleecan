@@ -155,6 +155,12 @@ pyleecan-migrate classes MySlot.csv --methods Methods/ --output my_package/
   `maybe` (a call that may need a container), `type`, `value`, `method`, `import`,
   `changed` (method or field not as in v1: your change, or another version of pyleecan).
 - Run `ruff check --fix` and `ruff format` on the result, then your tests.
+- The code using these classes: give them to its conversion, it imports them from your
+  package (`from pyleecan.Classes.MySlot import MySlot` becomes `from my_package.my_slot
+  import MySlot`):
+  `pyleecan-migrate my_code/ --classes MySlot.csv --methods Methods/ --package my_package`.
+- Files saved with v1 holding your classes (`.h5` converted to `.json`) load once your package
+  is imported (`import my_package`): its classes are then known by their name.
 
 The result is a normal class, edited by hand:
 

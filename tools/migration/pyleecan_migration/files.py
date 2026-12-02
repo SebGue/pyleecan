@@ -108,7 +108,9 @@ def _encode_array(array):
         data["data"] = b64encode(array.tobytes(order="C")).decode("ascii")
     elif array.dtype.kind in "fc":
         data["data"] = [
-            item if isinstance(item, float) and math.isfinite(item) else repr(item).strip("()")
+            item
+            if isinstance(item, float) and math.isfinite(item)
+            else repr(item).strip("()")
             for item in array.ravel().tolist()
         ]
     else:

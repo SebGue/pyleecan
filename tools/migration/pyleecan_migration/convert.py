@@ -26,6 +26,11 @@ from pathlib import Path
 
 MAP_PATH = Path(__file__).with_name("migration_map.json")
 TODO = "MIGRATION (pyleecan v2)"
+FILE_TODO = {
+    "pkl": "does not load in v2: save it again as .json with v1",
+    ".h5": "convert it (pyleecan-migrate files) and load the .json",
+}
+"""What to do with a file of v1 named in the code, by extension (last 3 characters)"""
 
 CONTAINER_FIELDS = {
     # field -> (argument given to the methods of the object of this field, base classes
@@ -642,11 +647,7 @@ class _Converter:
             ("pyleecan.", "SciDataTool.")
         ):
             if isinstance(value, str) and re.search(r"\.(pkl|h5)$", value):
-                self.todo(
-                    node,
-                    "file",
-                    f"{value}: .pkl files do not load in v2, .h5 are converted",
-                )
+                self.todo(node, "file", f"{value}: {FILE_TODO[value[-3:]]}")
             return
         new = self.string_target(value)
         if new is None:

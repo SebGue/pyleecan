@@ -4,6 +4,9 @@ pyleecan-migrate my_scripts/            # what would change, nothing is written
 pyleecan-migrate my_scripts/ --write    # converts the files
 pyleecan-migrate classes MySlot.csv --methods Methods/ --output my_package/
                                         # classes (CSV files) -> pydantic classes
+pyleecan-migrate my_scripts/ --classes MySlot.csv --package my_package
+                                        # scripts using these classes
+pyleecan-migrate files my_results/      # .h5 files -> .json
 pyleecan-migrate --guide                # guide for the rest (people, AI agents)
 pyleecan-migrate --lookup pyleecan.Functions.load
 """
@@ -16,7 +19,7 @@ from collections import Counter
 from pathlib import Path
 
 from pyleecan_migration import files
-from pyleecan_migration.classes import convert_classes
+from pyleecan_migration.classes import ClassConverter, convert_classes
 from pyleecan_migration.convert import MigrationMap, convert_file
 
 GUIDE = Path(__file__).with_name("GUIDE.md")
@@ -137,11 +140,30 @@ def main(argv=None):
         "--guide", action="store_true", help="print the migration guide"
     )
     parser.add_argument("--lookup", help="what becomes of a v1 module, name or class")
+    parser.add_argument(
+        "--classes",
+        nargs="+",
+        default=[],
+        help="CSV files of your classes, converted with --package: their imports too",
+    )
+    parser.add_argument(
+        "--methods", nargs="*", default=[], help="folders of their methods (Methods)"
+    )
+    parser.add_argument("--package", help="import name of your converted classes")
+    parser.add_argument(
+        "--prefix", default="My", help="as given to pyleecan-migrate classes (My)"
+    )
     args = parser.parse_args(argv)
     if args.guide:
         print(GUIDE.read_text(encoding="utf-8"))
         return 0
+    if args.classes and not args.package:
+        parser.error("--classes needs --package (the one of pyleecan-migrate classes)")
     migration_map = MigrationMap()
+    if args.classes:  # The converter adds the user classes to the map
+        migration_map = ClassConverter(
+            args.classes, args.methods, args.package, args.prefix, migration_map
+        ).map
     if args.lookup:
         return lookup(migration_map, args.lookup)
     if not args.paths:

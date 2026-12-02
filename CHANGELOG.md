@@ -30,7 +30,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   `pyleecan-migrate files`.
 - User code and user classes (CSV files): `pyleecan-migrate`, with a guide for people and AI
   agents (`tools/migration`). 97 % of the v1 tests passed once converted by the tool,
-  without editing.
+  without editing. The code using your classes imports them from their new package
+  (`--classes`).
 - An import of v1 raises an error giving the import of v2.
 
 ### Added

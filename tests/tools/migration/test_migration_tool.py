@@ -136,7 +136,10 @@ def convert(source):
             'p = "pyleecan.load"\n',
         ),
         # Nothing to do
-        ("import numpy as np\nx = np.array([1])\n", "import numpy as np\nx = np.array([1])\n"),
+        (
+            "import numpy as np\nx = np.array([1])\n",
+            "import numpy as np\nx = np.array([1])\n",
+        ),
     ],
 )
 def test_convert(source, expected):
@@ -149,7 +152,10 @@ def test_convert(source, expected):
 @pytest.mark.parametrize(
     "source, kind",
     [
-        ("from pyleecan.Classes.SlotW11 import SlotW11\nlam = SlotW11().parent\n", "parent"),
+        (
+            "from pyleecan.Classes.SlotW11 import SlotW11\nlam = SlotW11().parent\n",
+            "parent",
+        ),
         (
             "from pyleecan.Classes.SlotW11 import SlotW11\ns = SlotW11()\ns.comp_surface()\n",
             "container",
@@ -173,13 +179,24 @@ def test_reported(source, kind):
     ast.parse(converted)
 
 
+def test_reported_file():
+    """What to do with a .pkl or .h5 file named in the code"""
+    report = convert("import pyleecan\nload('a.pkl')\nload('b.h5')\n")[1]
+    messages = [item["message"] for item in report.todo]
+    assert messages[0] == "a.pkl: does not load in v2: save it again as .json with v1"
+    assert messages[1] == "b.h5: convert it (pyleecan-migrate files) and load the .json"
+
+
 def test_notebook():
     notebook = {
         "cells": [
             {"cell_type": "markdown", "source": ["# Title"]},
             {
                 "cell_type": "code",
-                "source": ["%matplotlib inline\n", "from pyleecan.Functions.load import load"],
+                "source": [
+                    "%matplotlib inline\n",
+                    "from pyleecan.Functions.load import load",
+                ],
             },
             {"cell_type": "code", "source": ["m.stator.slot.comp_surface()"]},
         ]
@@ -187,7 +204,9 @@ def test_notebook():
     text, _ = convert_notebook(json.dumps(notebook), MAP)
     cells = json.loads(text)["cells"]
     assert cells[0] == notebook["cells"][0]
-    assert "".join(cells[1]["source"]) == "%matplotlib inline\nfrom pyleecan import load"
+    assert (
+        "".join(cells[1]["source"]) == "%matplotlib inline\nfrom pyleecan import load"
+    )
     assert "".join(cells[2]["source"]) == "m.stator.slot.comp_surface(lam=m.stator)"
 
 
@@ -195,7 +214,9 @@ def test_command(tmp_path, capsys):
     path = tmp_path / "script.py"
     path.write_text("from pyleecan.Functions.load import load\n")
     assert command.main([str(tmp_path)]) == 0
-    assert path.read_text() == "from pyleecan.Functions.load import load\n"  # Not written
+    assert (
+        path.read_text() == "from pyleecan.Functions.load import load\n"
+    )  # Not written
     assert command.main([str(tmp_path), "--write"]) == 0
     assert path.read_text() == "from pyleecan import load\n"
     assert command.main(["--lookup", "pyleecan.Functions.load"]) == 0
