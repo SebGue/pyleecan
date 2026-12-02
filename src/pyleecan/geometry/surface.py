@@ -196,7 +196,7 @@ class Surface(PyleecanModel):
                         raise ValueError(
                             f"draw_FEMM needs BC_dict to set the boundary condition of {self.label!r}"
                         )
-                    propname = femm.get_FEMM_BC_propname(
+                    propname = femm.get_BC_propname(
                         line_label=line.prop_dict[BOUNDARY_PROP_LAB],
                         BC_dict=BC_dict,
                     )

@@ -103,7 +103,7 @@ def convert(source):
             "from pyleecan.Functions.FEMM.draw_FEMM_lamination import "
             "draw_FEMM_lamination\n"
             "draw_FEMM_lamination(a, b, c, femm)\n",
-            "femm.draw_FEMM_lamination(a, b, c)\n",
+            "femm.draw_lamination(a, b, c)\n",
         ),
         (
             "from pyleecan.Functions.Electrical.dqh_transformation import n2dqh_DataTime\n"

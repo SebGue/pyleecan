@@ -118,7 +118,7 @@ def test_femm_boundary_magnet(sym):
     femm = femm_pyleecan(handler=mock.Mock())
     BC_dict = {"sym": sym, "is_antiper": True}
     label = "Rotor-0_" + YSMR_LAB + "-1"
-    femm.create_FEMM_boundary_conditions(label, BC_dict)
+    femm.create_boundary_conditions(label, BC_dict)
     expected = "None" if sym == 1 else "bc_ys_r0_M1"
     assert BC_dict[label] == BC_dict["Rotor-0_" + YSML_LAB + "-1"] == expected
     assert femm.handler.mi_addboundprop.called == (sym != 1)

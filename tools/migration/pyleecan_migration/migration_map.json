@@ -2264,7 +2264,7 @@
   },
   "pyleecan.Functions.FEMM.assign_FEMM_surface": {
    "assign_FEMM_surface": {
-    "method": "femm_pyleecan.assign_FEMM_surface",
+    "method": "femm_pyleecan.assign_surface",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
     "self": 0
@@ -2277,7 +2277,7 @@
   },
   "pyleecan.Functions.FEMM.comp_FEMM_Phi_wind": {
    "comp_FEMM_Phi_wind": {
-    "method": "femm_pyleecan.comp_FEMM_Phi_wind",
+    "method": "femm_pyleecan.comp_Phi_wind",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
     "self": 0
@@ -2292,7 +2292,7 @@
   },
   "pyleecan.Functions.FEMM.comp_FEMM_torque": {
    "comp_FEMM_torque": {
-    "method": "femm_pyleecan.comp_FEMM_torque",
+    "method": "femm_pyleecan.comp_torque",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
     "self": 0
@@ -2305,7 +2305,7 @@
   },
   "pyleecan.Functions.FEMM.create_FEMM_boundary_conditions": {
    "create_FEMM_boundary_conditions": {
-    "method": "femm_pyleecan.create_FEMM_boundary_conditions",
+    "method": "femm_pyleecan.create_boundary_conditions",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
     "self": 0
@@ -2313,7 +2313,7 @@
   },
   "pyleecan.Functions.FEMM.create_FEMM_circuit_material": {
    "create_FEMM_circuit_material": {
-    "method": "femm_pyleecan.create_FEMM_circuit_material",
+    "method": "femm_pyleecan.create_circuit_material",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
     "self": 0
@@ -2321,7 +2321,7 @@
   },
   "pyleecan.Functions.FEMM.create_FEMM_magnet": {
    "create_FEMM_magnet": {
-    "method": "femm_pyleecan.create_FEMM_magnet",
+    "method": "femm_pyleecan.create_magnet",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
     "self": 0
@@ -2329,7 +2329,7 @@
   },
   "pyleecan.Functions.FEMM.create_FEMM_materials": {
    "create_FEMM_materials": {
-    "method": "femm_pyleecan.create_FEMM_materials",
+    "method": "femm_pyleecan.create_materials",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
     "self": 0
@@ -2343,7 +2343,7 @@
   },
   "pyleecan.Functions.FEMM.draw_FEMM": {
    "draw_FEMM": {
-    "method": "femm_pyleecan.draw_FEMM",
+    "method": "femm_pyleecan.draw_machine",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
     "self": 0
@@ -2354,7 +2354,7 @@
   },
   "pyleecan.Functions.FEMM.draw_FEMM_lamination": {
    "draw_FEMM_lamination": {
-    "method": "femm_pyleecan.draw_FEMM_lamination",
+    "method": "femm_pyleecan.draw_lamination",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
     "self": 3
@@ -2362,7 +2362,7 @@
   },
   "pyleecan.Functions.FEMM.draw_FEMM_surfaces": {
    "draw_FEMM_surfaces": {
-    "method": "femm_pyleecan.draw_FEMM_surfaces",
+    "method": "femm_pyleecan.draw_surfaces",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
     "self": 0
@@ -2370,7 +2370,7 @@
   },
   "pyleecan.Functions.FEMM.get_FEMM_BC_propname": {
    "get_FEMM_BC_propname": {
-    "method": "femm_pyleecan.get_FEMM_BC_propname",
+    "method": "femm_pyleecan.get_BC_propname",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
     "self": 0
@@ -2399,7 +2399,7 @@
   },
   "pyleecan.Functions.FEMM.set_FEMM_circuit_prop": {
    "set_FEMM_circuit_prop": {
-    "method": "femm_pyleecan.set_FEMM_circuit_prop",
+    "method": "femm_pyleecan.set_circuit_prop",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
     "self": 0
@@ -2407,7 +2407,7 @@
   },
   "pyleecan.Functions.FEMM.set_FEMM_wind_material": {
    "set_FEMM_wind_material": {
-    "method": "femm_pyleecan.set_FEMM_wind_material",
+    "method": "femm_pyleecan.set_wind_material",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
     "self": 0
@@ -2415,7 +2415,7 @@
   },
   "pyleecan.Functions.FEMM.update_FEMM_simulation": {
    "update_FEMM_simulation": {
-    "method": "femm_pyleecan.update_FEMM_simulation",
+    "method": "femm_pyleecan.update_simulation",
     "static": false,
     "module": "pyleecan.interfaces.femm.femm_pyleecan",
     "self": 0

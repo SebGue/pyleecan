@@ -562,7 +562,7 @@ class MagFEMM(Magnetics):
             Bt[jj] = -Bx * np.sin(alpha) + By * np.cos(alpha)
         return Br, Bt
 
-    def get_FEMM_mesh_results(
+    def get_mesh_results(
         self,
         femm: femm_pyleecan,
         FEMM_dict,
@@ -824,7 +824,7 @@ class MagFEMM(Magnetics):
         if self.import_file is None:
             path_femm = self.get_path_save_fem(output)
             logger.debug("Drawing machine in FEMM at " + path_femm)
-            FEMM_dict = femm.draw_FEMM(
+            FEMM_dict = femm.draw_machine(
                 output,
                 is_mmfr=self.is_mmfr,
                 is_mmfs=self.is_mmfs,
@@ -1059,7 +1059,7 @@ class MagFEMM(Magnetics):
         out_dict, FEMM_dict = steps.out_dict, steps.FEMM_dict
         machine = steps.output.simu.machine
         # Rotor position and currents
-        femm.update_FEMM_simulation(
+        femm.update_simulation(
             FEMM_dict=FEMM_dict,
             is_sliding_band=self.is_sliding_band,
             is_internal_rotor=machine.rotor.is_internal,
@@ -1077,12 +1077,12 @@ class MagFEMM(Magnetics):
         if self.is_calc_torque_energy:
             label_rot = machine.rotor.get_label(machine=machine)
             rotor_groups = FEMM_dict["groups"]["lam_group_list"][label_rot]
-            out_dict["Tem"][ii] = femm.comp_FEMM_torque(
+            out_dict["Tem"][ii] = femm.comp_torque(
                 rotor_groups=rotor_groups, sym=steps.sym
             )
         # TODO fix inconsistency for multi lam machines here
         for key, (qs, Npcp) in steps.windings.items():
-            out_dict["Phi_wind"][key][ii, :] = femm.comp_FEMM_Phi_wind(
+            out_dict["Phi_wind"][key][ii, :] = femm.comp_Phi_wind(
                 qs,
                 Npcp,
                 is_stator=machine.get_lam_by_label(key).is_stator,
@@ -1093,7 +1093,7 @@ class MagFEMM(Magnetics):
 
         if not self.is_get_meshsolution:
             return None
-        mesh, B, H, mu, A_node, groups, A_elem = self.get_FEMM_mesh_results(
+        mesh, B, H, mu, A_node, groups, A_elem = self.get_mesh_results(
             femm,
             FEMM_dict,
             steps.save_path,

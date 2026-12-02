@@ -47,7 +47,7 @@ MAP = json.loads(
         ),
         (
             "from pyleecan.Functions.FEMM.assign_FEMM_surface import assign_FEMM_surface",
-            "method femm_pyleecan.assign_FEMM_surface",
+            "method femm_pyleecan.assign_surface",
         ),
         (
             "from pyleecan.Functions.Electrical.comp_MTPA import comp_MTPA",

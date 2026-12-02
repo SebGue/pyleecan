@@ -1010,48 +1010,48 @@
 "AIRGAP_MAT_NAME": "from pyleecan.interfaces.femm import AIRGAP_MAT_NAME"
 },
 "pyleecan.Functions.FEMM.assign_FEMM_surface": {
-"assign_FEMM_surface": "method femm_pyleecan.assign_FEMM_surface (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+"assign_FEMM_surface": "method femm_pyleecan.assign_surface (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.FEMM.comp_FEMM_Jcus": {
 "comp_FEMM_Jcus": "removed, it is not used by pyleecan"
 },
 "pyleecan.Functions.FEMM.comp_FEMM_Phi_wind": {
-"comp_FEMM_Phi_wind": "method femm_pyleecan.comp_FEMM_Phi_wind (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+"comp_FEMM_Phi_wind": "method femm_pyleecan.comp_Phi_wind (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.FEMM.comp_FEMM_dict": {
 "comp_FEMM_dict": "method femm_pyleecan.comp_FEMM_dict (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.FEMM.comp_FEMM_torque": {
-"comp_FEMM_torque": "method femm_pyleecan.comp_FEMM_torque (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+"comp_FEMM_torque": "method femm_pyleecan.comp_torque (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.FEMM.create_FEMM_bar": {
 "create_FEMM_bar": "removed, it is not used by pyleecan"
 },
 "pyleecan.Functions.FEMM.create_FEMM_boundary_conditions": {
-"create_FEMM_boundary_conditions": "method femm_pyleecan.create_FEMM_boundary_conditions (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+"create_FEMM_boundary_conditions": "method femm_pyleecan.create_boundary_conditions (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.FEMM.create_FEMM_circuit_material": {
-"create_FEMM_circuit_material": "method femm_pyleecan.create_FEMM_circuit_material (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+"create_FEMM_circuit_material": "method femm_pyleecan.create_circuit_material (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.FEMM.create_FEMM_magnet": {
-"create_FEMM_magnet": "method femm_pyleecan.create_FEMM_magnet (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+"create_FEMM_magnet": "method femm_pyleecan.create_magnet (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.FEMM.create_FEMM_materials": {
-"create_FEMM_materials": "method femm_pyleecan.create_FEMM_materials (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)",
+"create_FEMM_materials": "method femm_pyleecan.create_materials (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)",
 "add_BH_curve": "method femm_pyleecan.add_BH_curve (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.FEMM.draw_FEMM": {
-"draw_FEMM": "method femm_pyleecan.draw_FEMM (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)",
+"draw_FEMM": "method femm_pyleecan.draw_machine (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)",
 "FEMMError": "from pyleecan.errors import FEMMError"
 },
 "pyleecan.Functions.FEMM.draw_FEMM_lamination": {
-"draw_FEMM_lamination": "method femm_pyleecan.draw_FEMM_lamination (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+"draw_FEMM_lamination": "method femm_pyleecan.draw_lamination (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.FEMM.draw_FEMM_surfaces": {
-"draw_FEMM_surfaces": "method femm_pyleecan.draw_FEMM_surfaces (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+"draw_FEMM_surfaces": "method femm_pyleecan.draw_surfaces (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.FEMM.get_FEMM_BC_propname": {
-"get_FEMM_BC_propname": "method femm_pyleecan.get_FEMM_BC_propname (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+"get_FEMM_BC_propname": "method femm_pyleecan.get_BC_propname (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.FEMM.get_airgap_surface": {
 "get_airgap_surface": "method femm_pyleecan.get_airgap_surface (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
@@ -1063,13 +1063,13 @@
 "get_sliding_band": "method femm_pyleecan.get_sliding_band (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.FEMM.set_FEMM_circuit_prop": {
-"set_FEMM_circuit_prop": "method femm_pyleecan.set_FEMM_circuit_prop (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+"set_FEMM_circuit_prop": "method femm_pyleecan.set_circuit_prop (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.FEMM.set_FEMM_wind_material": {
-"set_FEMM_wind_material": "method femm_pyleecan.set_FEMM_wind_material (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+"set_FEMM_wind_material": "method femm_pyleecan.set_wind_material (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.FEMM.update_FEMM_simulation": {
-"update_FEMM_simulation": "method femm_pyleecan.update_FEMM_simulation (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
+"update_FEMM_simulation": "method femm_pyleecan.update_simulation (from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan)"
 },
 "pyleecan.Functions.GMSH": {
 "InputError": "from pyleecan.errors import GMSHInputError"

@@ -61,6 +61,9 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - Magnetic solve (`MagFEMM`, `MagElmer`): a slice is solved by `solve_slice` (was `comp_flux_airgap`). `MagFEMM`:
   `solve_timesteps` (was `solve_FEMM` and `solve_FEMM_parallel`: one worker is the usual case of several),
   `solve_worker`, `solve_timestep`; `comp_flux_airgap` reads the air gap flux density from the solution of FEMM.
+- Methods of `femm_pyleecan` without `_FEMM` (a name of the time they were functions): `comp_torque`,
+  `comp_Phi_wind`, `draw_machine` (was `draw_FEMM`), `draw_lamination`, `update_simulation`... (the migration tool
+  converts the v1 functions to them); `MagFEMM.get_mesh_results`. `draw_FEMM` of the geometry is kept.
 - `Ndisc` is accepted by `comp_height` and `comp_surface` of every slot (not used by the analytical
   ones); `Slot.build_geometry_active(Nrad, Ntan, is_simplified, ...)` on every slot.
 - **Containers given as arguments**: `slot.comp_height()` -> `slot.comp_height(lam=lam)`

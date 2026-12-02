@@ -184,7 +184,7 @@ class femm_pyleecan:
             for B, H in BH:
                 self.handler.mi_addbhpoint(mat_name, H, B)
 
-    def assign_FEMM_surface(
+    def assign_surface(
         self, surf: Surface, prop: str, FEMM_dict: dict, machine: Machine
     ) -> None:
         """Assign the property given in parameter to surface having the label given
@@ -542,7 +542,7 @@ class femm_pyleecan:
 
         return FEMM_dict
 
-    def comp_FEMM_Phi_wind(
+    def comp_Phi_wind(
         self,
         qs: int,
         Npcp: int,
@@ -601,7 +601,7 @@ class femm_pyleecan:
                 Phi_wind[0, q] = None
         return Phi_wind
 
-    def comp_FEMM_torque(self, rotor_groups: list, sym: int = 1) -> float:
+    def comp_torque(self, rotor_groups: list, sym: int = 1) -> float:
         """Compute the torque of the current FEMM simulation result
         Parameters
         ----------
@@ -632,7 +632,7 @@ class femm_pyleecan:
         """New object with a new handler (the FEMM instance is not copied)."""
         return femm_pyleecan(handler=self.handler.copy())
 
-    def create_FEMM_boundary_conditions(self, line_label: str, BC_dict: dict) -> None:
+    def create_boundary_conditions(self, line_label: str, BC_dict: dict) -> None:
         """Create the boundary conditions in FEMM
 
         Parameters
@@ -753,7 +753,7 @@ class femm_pyleecan:
             BC_dict[label_dict["lam_label"] + "_" + YSL_LAB + "-" + line_id] = bc_name
             BC_dict[label_dict["lam_label"] + "_" + YSR_LAB + "-" + line_id] = bc_name
 
-    def create_FEMM_circuit_material(
+    def create_circuit_material(
         self,
         circuits: list,
         label_dict: dict,
@@ -817,7 +817,7 @@ class femm_pyleecan:
         else:
             Clabel = "Circs" + str(q_id)
 
-        circuits = self.set_FEMM_circuit_prop(circuits, Clabel, I=None)
+        circuits = self.set_circuit_prop(circuits, Clabel, I=None)
 
         # definition of armature field current sources
         if ROTOR_LAB in label_dict["lam_type"]:
@@ -830,10 +830,10 @@ class femm_pyleecan:
             cname = Jlabel + str(q_id) + "-"
 
         # circuit definition
-        circuits = self.set_FEMM_circuit_prop(circuits, Clabel, I=None)
+        circuits = self.set_circuit_prop(circuits, Clabel, I=None)
 
         # adding new current source material if necessary
-        materials = self.set_FEMM_wind_material(
+        materials = self.set_wind_material(
             materials,
             cname=cname,
             Cduct=is_eddies * 1e-6 / rho,
@@ -842,7 +842,7 @@ class femm_pyleecan:
 
         return cname, materials, circuits
 
-    def create_FEMM_magnet(
+    def create_magnet(
         self,
         is_mmf: bool,
         is_eddies: bool,
@@ -902,7 +902,7 @@ class femm_pyleecan:
 
         return mat_name, materials
 
-    def create_FEMM_materials(
+    def create_materials(
         self,
         machine: Machine,
         surf_list: list,
@@ -1139,7 +1139,7 @@ class femm_pyleecan:
                 I = Is if is_stator else Ir
                 is_mmf = is_mmfs if is_stator else is_mmfr
                 lam_obj = get_obj_from_label(machine, label_dict=label_dict)
-                prop, materials, circuits = self.create_FEMM_circuit_material(
+                prop, materials, circuits = self.create_circuit_material(
                     circuits,
                     label_dict,
                     is_eddies,
@@ -1158,7 +1158,7 @@ class femm_pyleecan:
                 is_stator = STATOR_LAB in label_dict["lam_type"]
                 is_mmf = is_mmfs if is_stator else is_mmfr
                 mag_obj = get_obj_from_label(machine, label_dict=label_dict)
-                prop, materials = self.create_FEMM_magnet(
+                prop, materials = self.create_magnet(
                     is_mmf, is_eddies, materials, mag_obj, T_mag
                 )
                 prop_dict[label_dict["full"]] = prop
@@ -1171,7 +1171,179 @@ class femm_pyleecan:
         FEMM_dict["circuits"] = circuits
         return prop_dict, FEMM_dict
 
-    def draw_FEMM(
+    def draw_lamination(
+        self,
+        machine: Machine,
+        lam: Lamination,
+        sym: int,
+        FEMM_dict: dict,
+        transform_list: list,
+        lam_dxf: DXFImport | None,
+        BC_dict: dict,
+        Is: DataND | None,
+        Ir: DataND | None,
+        is_mmfs: bool = True,
+        is_mmfr: bool = True,
+        type_BH_stator: int = 0,
+        type_BH_rotor: int = 0,
+        is_fast_draw: bool = False,
+        lam_machine: Machine | None = None,
+    ) -> dict:
+        """Draw a Lamination in FEMM
+
+        Parameters
+        ----------
+        machine : Machine
+            Machine object to draw
+        lam : Lamination
+            Lamination object to draw
+        sym : int
+            the symmetry applied on the stator and the rotor (take into account antiperiodicity)
+        self : femm_pyleecan
+            client to send command to a FEMM instance
+        FEMM_dict : dict
+            dictionary containing the main parameters of FEMM
+        transform_list : list
+            List of transfromation to apply on the surfaces
+        lam_dxf : DXFImport
+            To use a dxf version of the Lamination instead of build_geometry
+        BC_dict : dict
+            Boundary condition dict ([line label] = BC name)
+        Is : DataND
+            Stator current matrix [A]
+        Ir : DataND
+            Rotor current matrix [A]
+        is_mmfs : bool
+            1 to compute the stator magnetomotive force/stator magnetic field
+        is_mmfr : bool
+            1 to compute the rotor magnetomotive force / rotor magnetic field
+        type_BH_stator: int
+            2 Infinite permeability, 1 to use linear B(H) curve according to mur_lin, 0 to use the B(H) curve
+        type_BH_rotor: int
+            2 Infinite permeability, 1 to use linear B(H) curve according to mur_lin, 0 to use the B(H) curve
+        is_fast_draw: bool
+            True to draw the lamination using the highest periodicity
+        lam_machine: Machine, optional
+            Machine holding lam, for its label (default: machine; draw_machine
+            draws the laminations of an edited copy of the machine)
+        Returns
+        -------
+        FEMM_dict : dict
+            dictionary containing the main parameters of FEMM
+        """
+
+        if lam_machine is None:  # Machine holding lam (labels with its index)
+            lam_machine = machine
+        # Adding lamination surfaces (or import from DXF)
+        if lam_dxf is not None:
+            self.handler.mi_readdxf(lam_dxf.file_path)
+            surf_list = lam_dxf.get_surfaces()
+
+            sym_draw = sym
+            is_draw = True
+            type_set_BC = 0
+            type_assign = 0
+        else:
+            # Drawing with smallest periodicities of the lamination depending on is_fast_draw
+            if is_fast_draw:
+                # Getting the periodicity of the lamination
+                sym_draw, is_antiper_a = lam.comp_periodicity_geo()
+                if sym_draw is None:  # No periodicity
+                    sym_draw = 1
+
+                if is_antiper_a:
+                    sym_draw *= 2
+
+                surf_list = lam.build_geometry(
+                    sym=sym_draw, is_circular_radius=True, machine=lam_machine
+                )
+                is_draw = False
+                type_set_BC = 1
+                # Disabling the assign on the build_geometry with sym_draw (done later on build_geometry with sym)
+                type_assign = 2
+            else:
+                sym_draw = sym
+                surf_list = lam.build_geometry(
+                    sym=sym, is_circular_radius=True, machine=lam_machine
+                )
+                is_draw = True
+                type_set_BC = 0
+                type_assign = 0
+
+        # Applying user defined modifications
+        for transform in transform_list:
+            for surf in surf_list:
+                if transform["label"] in surf.label and transform["type"] == "rotate":
+                    surf.rotate(transform["value"])
+                elif (
+                    transform["label"] in surf.label
+                    and transform["type"] == "translate"
+                ):
+                    surf.translate(transform["value"])
+
+        # Draw all the lamination related surfaces with/without assigning the surfaces
+        FEMM_dict = self.draw_surfaces(
+            machine,
+            surf_list,
+            FEMM_dict,
+            BC_dict,
+            Is,
+            Ir,
+            is_mmfs,
+            is_mmfr,
+            type_BH_stator,
+            type_BH_rotor,
+            type_assign=type_assign,
+            type_set_BC=type_set_BC,
+        )
+
+        # Duplicate periodic parts if sym_draw > sym
+        if sym != sym_draw:
+            self.handler.mi_seteditmode("group")
+            lam_label = lam.get_label(machine=lam_machine)
+            for val in FEMM_dict["groups"]["lam_group_list"][lam_label]:
+                self.handler.mi_selectgroup(val)
+            Ncopy = int(round(sym_draw / sym))
+            self.handler.mi_copyrotate(0, 0, 360 / sym / Ncopy, Ncopy - 1)
+
+        # BC + Assigning surface with the machine symetry instead of the lam symetry
+        if is_fast_draw:
+            surf_list_2 = lam.build_geometry(
+                sym=sym, is_circular_radius=True, machine=lam_machine
+            )
+
+            FEMM_dict = self.draw_surfaces(
+                machine,
+                surf_list_2,
+                FEMM_dict,
+                BC_dict,
+                Is,
+                Ir,
+                is_mmfs,
+                is_mmfr,
+                type_BH_stator,
+                type_BH_rotor,
+                type_assign=1,
+                type_set_BC=0,
+                is_draw=is_draw,
+            )
+
+        # Apply BC for DXF import
+        if lam_dxf is not None:
+            for BC in lam_dxf.BC_list:
+                if BC[1] is True:  # Select Arc
+                    self.handler.mi_selectarcsegment(BC[0].real, BC[0].imag)
+                    self.handler.mi_setarcsegmentprop(
+                        FEMM_dict["mesh"]["arcspan"], BC[2], False, None
+                    )
+                else:  # Select Line
+                    self.handler.mi_selectsegment(BC[0].real, BC[0].imag)
+                    self.handler.mi_setsegmentprop(BC[2], None, None, False, None)
+                self.handler.mi_clearselected()
+
+        return FEMM_dict
+
+    def draw_machine(
         self,
         output: Output,
         is_mmfr: bool,
@@ -1329,7 +1501,7 @@ class femm_pyleecan:
                 lam_dxf = stator_dxf
             else:
                 lam_dxf = rotor_dxf
-            FEMM_dict = self.draw_FEMM_lamination(
+            FEMM_dict = self.draw_lamination(
                 machine,
                 lam,
                 sym,
@@ -1382,7 +1554,7 @@ class femm_pyleecan:
                 # FEMM_dict["point_ref_ag"] = point_ref_ag Unused
 
         # Draw the surfaces not related to lamination
-        self.draw_FEMM_surfaces(
+        self.draw_surfaces(
             machine,
             other_surf_list,
             FEMM_dict,
@@ -1415,179 +1587,7 @@ class femm_pyleecan:
 
         return FEMM_dict
 
-    def draw_FEMM_lamination(
-        self,
-        machine: Machine,
-        lam: Lamination,
-        sym: int,
-        FEMM_dict: dict,
-        transform_list: list,
-        lam_dxf: DXFImport | None,
-        BC_dict: dict,
-        Is: DataND | None,
-        Ir: DataND | None,
-        is_mmfs: bool = True,
-        is_mmfr: bool = True,
-        type_BH_stator: int = 0,
-        type_BH_rotor: int = 0,
-        is_fast_draw: bool = False,
-        lam_machine: Machine | None = None,
-    ) -> dict:
-        """Draw a Lamination in FEMM
-
-        Parameters
-        ----------
-        machine : Machine
-            Machine object to draw
-        lam : Lamination
-            Lamination object to draw
-        sym : int
-            the symmetry applied on the stator and the rotor (take into account antiperiodicity)
-        self : femm_pyleecan
-            client to send command to a FEMM instance
-        FEMM_dict : dict
-            dictionary containing the main parameters of FEMM
-        transform_list : list
-            List of transfromation to apply on the surfaces
-        lam_dxf : DXFImport
-            To use a dxf version of the Lamination instead of build_geometry
-        BC_dict : dict
-            Boundary condition dict ([line label] = BC name)
-        Is : DataND
-            Stator current matrix [A]
-        Ir : DataND
-            Rotor current matrix [A]
-        is_mmfs : bool
-            1 to compute the stator magnetomotive force/stator magnetic field
-        is_mmfr : bool
-            1 to compute the rotor magnetomotive force / rotor magnetic field
-        type_BH_stator: int
-            2 Infinite permeability, 1 to use linear B(H) curve according to mur_lin, 0 to use the B(H) curve
-        type_BH_rotor: int
-            2 Infinite permeability, 1 to use linear B(H) curve according to mur_lin, 0 to use the B(H) curve
-        is_fast_draw: bool
-            True to draw the lamination using the highest periodicity
-        lam_machine: Machine, optional
-            Machine holding lam, for its label (default: machine; draw_FEMM
-            draws the laminations of an edited copy of the machine)
-        Returns
-        -------
-        FEMM_dict : dict
-            dictionary containing the main parameters of FEMM
-        """
-
-        if lam_machine is None:  # Machine holding lam (labels with its index)
-            lam_machine = machine
-        # Adding lamination surfaces (or import from DXF)
-        if lam_dxf is not None:
-            self.handler.mi_readdxf(lam_dxf.file_path)
-            surf_list = lam_dxf.get_surfaces()
-
-            sym_draw = sym
-            is_draw = True
-            type_set_BC = 0
-            type_assign = 0
-        else:
-            # Drawing with smallest periodicities of the lamination depending on is_fast_draw
-            if is_fast_draw:
-                # Getting the periodicity of the lamination
-                sym_draw, is_antiper_a = lam.comp_periodicity_geo()
-                if sym_draw is None:  # No periodicity
-                    sym_draw = 1
-
-                if is_antiper_a:
-                    sym_draw *= 2
-
-                surf_list = lam.build_geometry(
-                    sym=sym_draw, is_circular_radius=True, machine=lam_machine
-                )
-                is_draw = False
-                type_set_BC = 1
-                # Disabling the assign on the build_geometry with sym_draw (done later on build_geometry with sym)
-                type_assign = 2
-            else:
-                sym_draw = sym
-                surf_list = lam.build_geometry(
-                    sym=sym, is_circular_radius=True, machine=lam_machine
-                )
-                is_draw = True
-                type_set_BC = 0
-                type_assign = 0
-
-        # Applying user defined modifications
-        for transform in transform_list:
-            for surf in surf_list:
-                if transform["label"] in surf.label and transform["type"] == "rotate":
-                    surf.rotate(transform["value"])
-                elif (
-                    transform["label"] in surf.label
-                    and transform["type"] == "translate"
-                ):
-                    surf.translate(transform["value"])
-
-        # Draw all the lamination related surfaces with/without assigning the surfaces
-        FEMM_dict = self.draw_FEMM_surfaces(
-            machine,
-            surf_list,
-            FEMM_dict,
-            BC_dict,
-            Is,
-            Ir,
-            is_mmfs,
-            is_mmfr,
-            type_BH_stator,
-            type_BH_rotor,
-            type_assign=type_assign,
-            type_set_BC=type_set_BC,
-        )
-
-        # Duplicate periodic parts if sym_draw > sym
-        if sym != sym_draw:
-            self.handler.mi_seteditmode("group")
-            lam_label = lam.get_label(machine=lam_machine)
-            for val in FEMM_dict["groups"]["lam_group_list"][lam_label]:
-                self.handler.mi_selectgroup(val)
-            Ncopy = int(round(sym_draw / sym))
-            self.handler.mi_copyrotate(0, 0, 360 / sym / Ncopy, Ncopy - 1)
-
-        # BC + Assigning surface with the machine symetry instead of the lam symetry
-        if is_fast_draw:
-            surf_list_2 = lam.build_geometry(
-                sym=sym, is_circular_radius=True, machine=lam_machine
-            )
-
-            FEMM_dict = self.draw_FEMM_surfaces(
-                machine,
-                surf_list_2,
-                FEMM_dict,
-                BC_dict,
-                Is,
-                Ir,
-                is_mmfs,
-                is_mmfr,
-                type_BH_stator,
-                type_BH_rotor,
-                type_assign=1,
-                type_set_BC=0,
-                is_draw=is_draw,
-            )
-
-        # Apply BC for DXF import
-        if lam_dxf is not None:
-            for BC in lam_dxf.BC_list:
-                if BC[1] is True:  # Select Arc
-                    self.handler.mi_selectarcsegment(BC[0].real, BC[0].imag)
-                    self.handler.mi_setarcsegmentprop(
-                        FEMM_dict["mesh"]["arcspan"], BC[2], False, None
-                    )
-                else:  # Select Line
-                    self.handler.mi_selectsegment(BC[0].real, BC[0].imag)
-                    self.handler.mi_setsegmentprop(BC[2], None, None, False, None)
-                self.handler.mi_clearselected()
-
-        return FEMM_dict
-
-    def draw_FEMM_surfaces(
+    def draw_surfaces(
         self,
         machine: Machine,
         surf_list: list,
@@ -1641,7 +1641,7 @@ class femm_pyleecan:
             dictionary containing the main parameters of FEMM
         """
         # Creation of all the materials and circuit in FEMM
-        prop_dict, FEMM_dict = self.create_FEMM_materials(
+        prop_dict, FEMM_dict = self.create_materials(
             machine,
             surf_list,
             FEMM_dict,
@@ -1688,7 +1688,7 @@ class femm_pyleecan:
                 or (type_assign == 1 and is_mag_wind_lab)
                 or (type_assign == 2 and not is_mag_wind_lab)
             ):
-                self.assign_FEMM_surface(surf, prop_dict[label], FEMM_dict, machine)
+                self.assign_surface(surf, prop_dict[label], FEMM_dict, machine)
 
         return FEMM_dict
 
@@ -1750,7 +1750,7 @@ class femm_pyleecan:
 
         return surf_list, point_ref
 
-    def get_FEMM_BC_propname(self, line_label: str, BC_dict: dict) -> str:
+    def get_BC_propname(self, line_label: str, BC_dict: dict) -> str:
         """Get/create the Boundary coundition corresponding the line
 
         Parameters
@@ -1769,7 +1769,7 @@ class femm_pyleecan:
         """
 
         if line_label not in BC_dict:
-            self.create_FEMM_boundary_conditions(line_label, BC_dict)
+            self.create_boundary_conditions(line_label, BC_dict)
         return BC_dict[line_label]
 
     @staticmethod
@@ -2133,7 +2133,7 @@ class femm_pyleecan:
             os.remove(path)
         return arrays[0], arrays[1], arrays[2]
 
-    def set_FEMM_circuit_prop(
+    def set_circuit_prop(
         self, circuits: list, Clabel: str, I: np.ndarray | None = None
     ) -> list:
         """Create or update the property of a circuit
@@ -2172,7 +2172,7 @@ class femm_pyleecan:
 
         return circuits
 
-    def set_FEMM_wind_material(
+    def set_wind_material(
         self,
         materials: list,
         cname: str,
@@ -2225,7 +2225,7 @@ class femm_pyleecan:
 
         return materials
 
-    def update_FEMM_simulation(
+    def update_simulation(
         self,
         FEMM_dict: dict,
         is_internal_rotor: bool,
@@ -2282,13 +2282,13 @@ class femm_pyleecan:
             circuits = FEMM_dict["circuits"]
             for label in circuits:
                 if "Circs" in label and Is is not None:  # Stator
-                    self.set_FEMM_circuit_prop(
+                    self.set_circuit_prop(
                         circuits,
                         label,
                         Is[:, ii],
                     )
                 if "Circr" in label and Ir is not None:  # Rotor
-                    self.set_FEMM_circuit_prop(
+                    self.set_circuit_prop(
                         circuits,
                         label,
                         Ir[:, ii],

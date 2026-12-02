@@ -3091,6 +3091,10 @@ do not block the other Phase 2 increments.
       connection in its module). The binding of FEMM 5.0 (`FemmSession`, one object by connection) is not on PyPI,
       its module is also named `femm`, and its answers are read by `eval` (texts with `i` changed): to use when it
       is published, for `_FEMM5Handler`;
+    - [x] (2026-12-02) readers of FEMM (`read_airgap_flux`, `read_mesh_solution`) in `femm_pyleecan`, `run_lua` in the
+      handler of FEMM 4.2; methods of `femm_pyleecan` and `MagFEMM.get_FEMM_mesh_results` without `_FEMM` (asked by
+      the maintainer); kept: `draw_FEMM` of the geometry (target of the drawing), `comp_FEMM_dict` and `FEMM_dict`
+      (name of the data), `convert_dxf_with_FEMM`;
     - [ ] guide of the users: installation of FEMM 5.0 (next to 4.2: for the user only), files of FEMM 4.2, links of
           the messages of the GUI (`s_simu.py`: page of FEMM 4.2).
   - [ ] Then Steps 11 (FEMM 5.0), 12 (look-up tables).

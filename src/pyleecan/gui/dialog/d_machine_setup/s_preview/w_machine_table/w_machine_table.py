@@ -126,7 +126,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
                 normalization="angle_rotor"
             )
             # Draw the machine
-            FEMM_dict = femm.draw_FEMM(
+            FEMM_dict = femm.draw_machine(
                 output,
                 is_mmfr=True,
                 is_mmfs=True,
@@ -138,7 +138,7 @@ class WMachineTable(Ui_WMachineTable, QWidget):
                 is_fast_draw=False,
             )
             # Set the current
-            femm.update_FEMM_simulation(
+            femm.update_simulation(
                 FEMM_dict=FEMM_dict,
                 is_sliding_band=True,
                 is_internal_rotor=self.machine.rotor.is_internal,
