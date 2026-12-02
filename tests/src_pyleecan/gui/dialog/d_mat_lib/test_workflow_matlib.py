@@ -15,7 +15,7 @@ from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.s_wind_cond import SWindCon
 from pyleecan.gui.dialog.d_machine_setup.s_bar.s_bar import SBar
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib
 
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 
 Ref_path = join(TEST_DATA_DIR, "material", "workflow")
 

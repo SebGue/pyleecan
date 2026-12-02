@@ -5,7 +5,7 @@ from pyleecan.geometry.circle import Circle
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan._core.io.load import load
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 
 # Configuring the test of is_inside
 inside_test = list()

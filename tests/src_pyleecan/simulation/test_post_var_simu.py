@@ -20,7 +20,7 @@ from pyleecan.simulation.data_keeper import DataKeeper
 
 from pyleecan.definitions import DATA_DIR
 
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 
 
 class ExamplePostMethod(PostMethod):

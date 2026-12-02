@@ -6,7 +6,7 @@ from numpy.random import default_rng
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_freq import DataFreq
 from pyleecan.scidatatool.norm_ref import NormRef as Norm_ref
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 
 
 def test_plot_octave(tmp_path):

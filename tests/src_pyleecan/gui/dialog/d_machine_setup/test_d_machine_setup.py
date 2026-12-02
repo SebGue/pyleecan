@@ -18,7 +18,7 @@ from pyleecan.machine.machine_srm import MachineSRM
 from pyleecan.machine.machine_lspm import MachineLSPM
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan._core.io.load import load_matlib
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 from pyleecan.definitions import DATA_DIR
 
 from pyleecan.gui.dialog.d_machine_setup.s_machine_type.s_machine_type import (

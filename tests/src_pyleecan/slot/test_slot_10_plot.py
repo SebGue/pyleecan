@@ -13,7 +13,7 @@ from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.geometry.surf_line import SurfLine
 
 
-from tests._windings import wind_mat
+from tests.data.windings import wind_mat
 
 import pytest
 

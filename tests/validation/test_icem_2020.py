@@ -50,7 +50,7 @@ from pyleecan.output.output import Output
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_ud2 import SlotUD2
 from pyleecan._core.io.load import load
-from tests._windings import wind_mat
+from tests.data.windings import wind_mat
 
 # Gather results in the same folder
 

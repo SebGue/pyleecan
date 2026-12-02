@@ -16,7 +16,7 @@ from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.slot.slot_w21 import SlotW21
 
-from tests._windings import wind_mat
+from tests.data.windings import wind_mat
 
 
 """pytest for Lamination with winding plot"""

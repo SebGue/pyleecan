@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt
 import matplotlib.image as img
 import numpy as np
 
-from tests._test_paths import TEST_DIR
+from tests.data import TEST_DIR
 
 
 @pytest.mark.slow

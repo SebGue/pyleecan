@@ -10,8 +10,8 @@ from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot import Slot
 
-from tests._test_paths import TEST_DATA_DIR
-from tests._windings import wind_mat
+from tests.data import TEST_DATA_DIR
+from tests.data.windings import wind_mat
 
 # Init result folder
 

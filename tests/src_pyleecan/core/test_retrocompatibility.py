@@ -9,7 +9,7 @@ from pyleecan._core.equality import differences
 from pyleecan import library_path
 from pyleecan._core.io.load import load
 from pyleecan._core.io.retrocompatibility import convert_init_dict, is_before_version, convert_Wmag_Hmag, is_Wmag_Hmag
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 
 
 def test_legacy_loading_keeps_normalization_class_names():

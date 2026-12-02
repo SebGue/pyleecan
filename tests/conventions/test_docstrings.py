@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from pyleecan.definitions import MAIN_DIR
-from tests._test_paths import package_modules
+from tests.conventions.modules import package_modules
 
 NO_CHECK = {
     "interfaces/femm/femm_handler.py",  # Wrappers of pyfemm: manual of FEMM

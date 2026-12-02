@@ -31,10 +31,12 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan._core.io.load import load, load_list
 from pyleecan._core.errors import LoadWrongDictClassError, LoadWrongTypeError
 from pyleecan._core.errors import LoadMissingFileError
-from tests._test_paths import TEST_DATA_DIR
-from tests._test_paths import logger
-
+from tests.data import TEST_DATA_DIR
+import logging
 from pyleecan.definitions import DATA_DIR
+
+logger = logging.getLogger("logtest")
+"""Logger of the tests"""
 
 load_file_1 = join(TEST_DATA_DIR, "test_wrong_slot_load_1.json")
 load_file_2 = join(TEST_DATA_DIR, "test_wrong_slot_load_2.json")

@@ -5,7 +5,7 @@ from numpy.testing import assert_array_almost_equal
 
 from pyleecan.import_data.import_mesh_mat import ImportMeshMat
 from pyleecan.mesh.mesh_vtk import MeshVTK
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 
 
 def test_convert_MeshVTK():

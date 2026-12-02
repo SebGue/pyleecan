@@ -13,7 +13,7 @@ import pytest
 from pyleecan._core import v1_imports
 from pyleecan._core.class_lookup import LOOKUP
 from pyleecan._core.v1_imports import V1Finder, V1ImportError, install, v1_names
-from tests._test_paths import REPO_DIR
+from tests.data import REPO_DIR
 
 ROOT = REPO_DIR
 TOOLS = ROOT / "tools" / "migration"

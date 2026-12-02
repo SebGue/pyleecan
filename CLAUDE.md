@@ -69,8 +69,10 @@ uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fas
   FEMM 5.0 built from its sources).
 - No window, and the folder of the user is a temporary one (`tests/conftest.py`). The tests write
   in `tmp_path` (kept for the last 3 runs in the temporary folder), never in the repository.
-- Every class: `tests/src_pyleecan/core/test_every_class.py`. Paths in `tests/_test_paths.py` (`REPO_DIR`,
-  `TEST_DATA_DIR`).
+- Every class: `tests/src_pyleecan/core/test_every_class.py`. Paths in `tests/data/__init__.py`
+  (`from tests.data import REPO_DIR, TEST_DATA_DIR`), shared winding matrices `tests/data/windings.py`, modules
+  checked by the conventions `tests/conventions/modules.py`. `tests/conftest.py` stays at the root (it applies to
+  every test).
 - Lint: `ruff check` (no warning), `ruff format` (not the GUI); types: `uv run ty check`
   (no error; `_vendor` and the `ui_*` modules excluded, `[tool.ty.src]` of `pyproject.toml`).
 

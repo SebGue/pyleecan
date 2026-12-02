@@ -8,7 +8,7 @@ import pytest
 
 from pyleecan.import_data.import_mesh_mat import ImportMeshMat
 from pyleecan.mesh.mesh_solution import MeshSolution
-from tests._test_paths import TEST_DIR
+from tests.data import TEST_DIR
 
 
 list_param = [

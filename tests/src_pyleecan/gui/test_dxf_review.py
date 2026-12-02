@@ -12,7 +12,7 @@ from pyleecan import load
 from pyleecan.gui.dxf.dxf_hole import TYPE_COL, DXF_Hole
 from pyleecan.gui.dxf.dxf_slot import DXF_Slot
 from pyleecan.gui.dxf.dxf_surf import DXF_Surf
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 
 pytestmark = pytest.mark.gui
 DXF = join(TEST_DATA_DIR, "prius_test.dxf")

@@ -1,7 +1,7 @@
 import numpy as np
 from os.path import join
 from pyleecan import load_machine
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 

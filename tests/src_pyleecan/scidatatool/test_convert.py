@@ -15,7 +15,7 @@ from pyleecan.scidatatool.norm_indices import NormIndices as Norm_indices
 from pyleecan.scidatatool.norm_ref import NormRef as Norm_ref
 from pyleecan.scidatatool.norm_vector import NormVector as Norm_vector
 from pyleecan._core.errors import NormError
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 
 
 def test_units():

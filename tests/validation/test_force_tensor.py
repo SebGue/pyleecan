@@ -15,7 +15,7 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.mesh.solution_vector import SolutionVector
 from pyleecan.scidatatool.vector_field import VectorField
 from pyleecan.definitions import DATA_DIR
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 
 DELTA = 1e-6
 

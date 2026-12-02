@@ -42,7 +42,33 @@ A task done leaves this file: its change goes to the CHANGELOG when a user sees 
 
 ## Step 12: tests, non-regression and validation
 
-The tasks are in [phase2_release.md](phase2_release.md).
+The tasks are in [phase2_release.md](phase2_release.md). Left for the next session (2026-12-02):
+
+- [ ] Gaps of [coverage.md](coverage.md): loss models (`comp_loss` only run by the validation tests), machine
+      types without a library machine (`MachineDFIM`, `MachineSRM`, `MachineUD`), common checks on the minimum
+      list of machines (Toyota_Prius, Benchmark, SPMSM_015, Railway_Traction, SynRM_001, Renault_Zoe, LSPM_001).
+- [ ] CI: the job `femm` runs all the non-regression FEMM tests of `tests/src_pyleecan` (81 tests, 4 min on
+      Windows, of which about 95 s for the FEMM 4.2 variants of `test_femm_parallel`, gone at the release);
+      its duration on Linux measured.
+- [ ] Validation cases (`tests/validation`) listed with what they compare to; their rework and the files of
+      `tests/to_check`: maintainer.
+- [ ] Test modules named after the class module they test, `test_<module>[_<feature>].py` (rule checked by a
+      test of `tests/conventions`, the GUI apart). About 120 files do not follow it today, for example:
+      `magnetics/test_femm_*` (`test_femm_parallel` -> `test_mag_femm_parallel`, `test_femm_periodicity` ->
+      `test_mag_femm_periodicity`...), `force/test_agsf_spectrum` (`test_force_mt_agsf_spectrum`?),
+      `mesh/test_get_field`... (`test_mesh_mat_*`, `test_mesh_solution_*`), `scidatatool/test_fft`
+      (`test_fft_functions`), `machine/test_plot_axis`, `simulation/test_varload` (`test_var_load_current`),
+      `interfaces/gmsh/test_gmsh`, `test_gmsh2` (`test_gmsh_pyleecan_*`), `interfaces/femm/test_femm_versions`
+      (`test_handlers`), the `*_review` files (split by module). The tests of functions (`utils/`) named after
+      the function module. Renames in commits apart (`.git-blame-ignore-revs`).
+- [ ] Tests of the FEMM interface gathered in `tests/src_pyleecan/interfaces/femm`, one file per module:
+      `test_femm_handler.py` (today in `core/test_small_packages_review.py`: `callfemm_noeval`,
+      `_read_result`; in `core/test_compare.py` and `core/test_custom_setters.py`: the handler saved and
+      loaded), `test_femm5_handler.py` and `test_handlers.py` (today `test_femm_versions.py`: answers, errors,
+      lost connection, commands, `find_femm5`, choice of the version), `test_femm_pyleecan.py` (readers of the
+      air gap flux and of the mesh, today in `test_femm_versions.py` with a fake handler; `comp_flux_wind`,
+      `comp_torque`: only through the simulations of `magnetics`). Same for `elmer`, `gmsh` (and `pyvista`,
+      no test of its own).
 
 ## Step 13: look-up tables
 

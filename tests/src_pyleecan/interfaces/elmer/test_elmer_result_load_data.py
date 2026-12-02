@@ -3,7 +3,7 @@
 import pytest
 
 from os.path import join
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 from pyleecan.interfaces.elmer.elmer_results import ElmerResults
 
 

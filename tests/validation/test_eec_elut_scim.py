@@ -12,7 +12,7 @@ from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.output.lut_slip import LUTslip
 from pyleecan.simulation.op_slip import OPslip
 from pyleecan.simulation.simu1 import Simu1
-from tests._test_paths import TEST_DIR
+from tests.data import TEST_DIR
 
 is_show_fig = True
 

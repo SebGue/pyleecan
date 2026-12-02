@@ -1,7 +1,7 @@
 from numpy import pi
 import pytest
 from pyleecan import load_machine
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.definitions import DATA_DIR
 

@@ -17,7 +17,7 @@ from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.slot.slot_m11 import SlotM11
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.slot.slot_w11 import SlotW11
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 
 SLOT = {"H0": 0.001, "H1": 0.0015, "H2": 0.02, "W0": 0.003, "W1": 0.004, "W2": 0.005}
 

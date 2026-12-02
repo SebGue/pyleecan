@@ -10,7 +10,7 @@ from pyleecan.machine.lam_hole import LamHole
 from pyleecan.slot.hole_ud import HoleUD
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.p_hole_ud.p_hole_ud import PHoleMUD
 from tests.src_pyleecan.gui import gui_option  # Set unit to m
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 from pyleecan.material.material import Material
 from pyleecan._core.io.load import load_matlib
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup

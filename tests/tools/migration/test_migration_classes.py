@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from tests._test_paths import REPO_DIR
+from tests.data import REPO_DIR
 
 ROOT = REPO_DIR
 sys.path.insert(0, str(ROOT / "tools" / "migration"))

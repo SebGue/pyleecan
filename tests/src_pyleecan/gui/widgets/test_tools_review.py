@@ -24,7 +24,7 @@ from pyleecan.gui.widgets.w_table_parameter_edit.w_table_parameter_edit import (
 )
 from pyleecan.gui.widgets.w_tree_edit.w_tree_edit import WTreeEdit
 from pyleecan.mesh import ElementMat, MeshMat, MeshSolution, NodeMat, SolutionMat
-from tests._test_paths import TEST_DATA_DIR
+from tests.data import TEST_DATA_DIR
 
 pytestmark = pytest.mark.gui
 
