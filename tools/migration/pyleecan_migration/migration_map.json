@@ -6933,6 +6933,81 @@
    "default_config_dict": {
     "to": "pyleecan._core.config.config:DEFAULT_CONFIG"
    }
+  },
+  "pyleecan.Classes.WindingCW1L": {
+   "WindingCW1L": {
+    "removed": "removed in v1 (1.3): the winding is a Winding (qs, Zs, p, Ntcoil, Nlayer, coil_pitch); files of the old classes still load"
+   }
+  },
+  "pyleecan.Classes.WindingCW2LR": {
+   "WindingCW2LR": {
+    "removed": "removed in v1 (1.3): the winding is a Winding (qs, Zs, p, Ntcoil, Nlayer, coil_pitch); files of the old classes still load"
+   }
+  },
+  "pyleecan.Classes.WindingCW2LT": {
+   "WindingCW2LT": {
+    "removed": "removed in v1 (1.3): the winding is a Winding (qs, Zs, p, Ntcoil, Nlayer, coil_pitch); files of the old classes still load"
+   }
+  },
+  "pyleecan.Classes.WindingDW1L": {
+   "WindingDW1L": {
+    "removed": "removed in v1 (1.3): the winding is a Winding (qs, Zs, p, Ntcoil, Nlayer, coil_pitch); files of the old classes still load"
+   }
+  },
+  "pyleecan.Classes.WindingDW2L": {
+   "WindingDW2L": {
+    "removed": "removed in v1 (1.3): the winding is a Winding (qs, Zs, p, Ntcoil, Nlayer, coil_pitch); files of the old classes still load"
+   }
+  },
+  "pyleecan.Classes.PointMat": {
+   "PointMat": {
+    "removed": "renamed NodeMat in v1 (1.2): from pyleecan.mesh import NodeMat"
+   }
+  },
+  "pyleecan.Classes.CellMat": {
+   "CellMat": {
+    "removed": "renamed ElementMat in v1 (1.5.2): from pyleecan.mesh import ElementMat"
+   }
+  },
+  "pyleecan.Classes.RefCell": {
+   "RefCell": {
+    "removed": "renamed RefElement in v1 (1.5.2): from pyleecan.mesh import RefElement"
+   }
+  },
+  "pyleecan.Classes.FluxLink": {
+   "FluxLink": {
+    "removed": "removed in v1 (1.3): the flux linkage and the inductance are computed by the EEC (comp_fluxlink, its Magnetics model)"
+   }
+  },
+  "pyleecan.Classes.FluxLinkFEMM": {
+   "FluxLinkFEMM": {
+    "removed": "removed in v1 (1.3): the flux linkage and the inductance are computed by the EEC (comp_fluxlink, its Magnetics model)"
+   }
+  },
+  "pyleecan.Classes.IndMag": {
+   "IndMag": {
+    "removed": "removed in v1 (1.3): the flux linkage and the inductance are computed by the EEC (comp_fluxlink, its Magnetics model)"
+   }
+  },
+  "pyleecan.Classes.IndMagFEMM": {
+   "IndMagFEMM": {
+    "removed": "removed in v1 (1.3): the flux linkage and the inductance are computed by the EEC (comp_fluxlink, its Magnetics model)"
+   }
+  },
+  "pyleecan.Functions.Plot.plot_A_2D": {
+   "plot_A_2D": {
+    "removed": "removed in v1 (1.0): plot the fields with their methods (plot_2D_Data)"
+   }
+  },
+  "pyleecan.Functions.Plot.plot_A_3D": {
+   "plot_A_3D": {
+    "removed": "removed in v1 (1.0): plot the fields with their methods (plot_3D_Data)"
+   }
+  },
+  "pyleecan.Functions.Plot.plot_A_4D": {
+   "plot_A_4D": {
+    "removed": "removed in v1 (1.0): plot the fields with their methods (plot_4D_Data)"
+   }
   }
  },
  "modules": {

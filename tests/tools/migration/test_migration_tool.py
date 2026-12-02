@@ -156,6 +156,11 @@ def test_convert(source, expected):
         ),
         ("import pyleecan\ndef f(slot):\n    return slot.comp_surface()\n", "maybe"),
         ("from pyleecan.Functions.copy import copy\n", "removed"),
+        # Removed or renamed during v1 (before 1.5.2): what replaced them
+        ("from pyleecan.Classes.PointMat import PointMat\n", "removed"),
+        ("from pyleecan.Classes.WindingDW1L import WindingDW1L\n", "removed"),
+        ("from pyleecan.Classes.FluxLinkFEMM import FluxLinkFEMM\n", "removed"),
+        ("from pyleecan.Functions.Plot.plot_A_2D import plot_A_2D\n", "removed"),
         ("from pyleecan.Classes.Unknown import Unknown\n", "import"),
         ("from pyleecan.Classes.Arc1 import Arc1\na = Arc1(*args)\n", "constructor"),
         ("import pyleecan\nload('old.pkl')\n", "file"),

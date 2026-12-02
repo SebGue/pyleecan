@@ -483,7 +483,11 @@ use cases of Step 14) and many `.h5` result files (to check the migration tool).
 - [ ] Migration tool on the private `.h5` files and notebooks (local report only: failures fixed in the tool).
       `.h5` (2026-12-02): 126 converted, 104 loaded by v2; the 22 others hold classes of the private work not in
       v2 yet (`LUTdqGrid`: 19, a time-domain loss model: 3), so with Step 13. Found: an unknown class in a field
-      typed `X | None` gave a type error ("dict given") instead of naming the class (fixed). Notebooks: to do.
+      typed `X | None` gave a type error ("dict given") instead of naming the class (fixed). Notebooks
+      (2026-12-02, dry run): 40 of 42 converted (498 changes; 1 cell with a syntax error left as it is); left to
+      check by hand: 88 imports (mostly functions of the private work, to port; the names removed during v1 now
+      get their replacement from the map: old windings, `PointMat`, `CellMat`, `FluxLinkFEMM`, `plot_A_2D`...),
+      72 calls on objects which may need a container, 7 containers to give.
 - [ ] Items of Steps 13 to 15 taken one by one: code ported, public test data, private validation run locally.
 
 ## Decisions
