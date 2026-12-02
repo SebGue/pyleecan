@@ -41,19 +41,12 @@ def test_xls_all_sheets(tmp_path):
         assert np.array_equal(data[..., ii], values)
 
 
-@pytest.mark.parametrize("is_windows", [True, False])
-def test_femm_noeval(is_windows):
-    handler = femm_handler._FEMMHandler()
-    names = ("callfemm_noeval_Windows", "callfemm_noeval_Linux")
-    with (
-        mock.patch.object(femm_handler, "is_windows_os", is_windows),
-        mock.patch.object(handler, names[0]) as windows,
-        mock.patch.object(handler, names[1]) as linux,
-    ):
-        handler.callfemm_noeval("quit()")
-    used, other = (windows, linux) if is_windows else (linux, windows)
-    used.assert_called_once_with("quit()")
-    other.assert_not_called()
+def test_femm_noeval():
+    """The command is sent to FEMM 4.2 (COM), its answer is not read (TypeError in v1)"""
+    handler = femm_handler._FEMMHandler(HandleToFEMM=mock.Mock())
+    handler.HandleToFEMM.mlab2femm.return_value = "error: not read"
+    handler.callfemm_noeval("quit()")
+    handler.HandleToFEMM.mlab2femm.assert_called_once_with("quit()")
 
 
 @pytest.mark.parametrize(
