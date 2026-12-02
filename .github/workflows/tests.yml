@@ -109,11 +109,22 @@ jobs:
         run: |
           set -o pipefail
           uv run --no-sync pytest -m "femm and not slow and not very_slow and not gui" --timeout=600 --tb=short -rfEs -q 2>&1 | tee tests.log
-      - name: Tests of the GUI
+      # The abort follows the GUI tests: one step for each file (new machines, preview, simulation)
+      - name: Tests of the GUI, new machines
         if: success() || failure()
         run: |
           set -o pipefail
-          uv run --no-sync pytest -m "femm and not slow and not very_slow and gui" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
+          uv run --no-sync pytest tests/gui/dialog/d_machine_setup/new_machine -m "femm and not slow and not very_slow" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
+      - name: Tests of the GUI, preview
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          uv run --no-sync pytest tests/gui/dialog/d_machine_setup/test_s_preview.py -m "femm and not slow and not very_slow" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
+      - name: Tests of the GUI, simulation
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          uv run --no-sync pytest tests/gui/dialog/d_machine_setup/test_s_simu.py -m "femm and not slow and not very_slow" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
       - name: Failures in the summary of the run
         if: failure()
         run: |
