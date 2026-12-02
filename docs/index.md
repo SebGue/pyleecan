@@ -30,8 +30,11 @@ package from `pyleecan` (`load`, `load_machine`, `load_material`). Every object 
 set, saves itself in a `.json` file (`machine.save("my_machine.json")`) and loads back with `load`.
 
 ```{toctree}
-:maxdepth: 1
+:maxdepth: 2
 
+user_guide/index
+how_to/index
+developer/index
 migration
 api
 changelog

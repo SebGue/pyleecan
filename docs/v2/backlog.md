@@ -109,6 +109,12 @@ classes shipped with the package, Step 15 before the release.
 
 ## Bugs and small fixes
 
+- [ ] `SlotW11.plot_schematics()` fails on the slot of `Toyota_Prius` (`H1 = 0`: arc of null radius,
+      `RadiusArc1Error`); other slots with a null dimension to check.
+- [ ] `machine.check()` accepts a slot wider than the slot pitch (`SlotW11.W1 = 0.1` on `Toyota_Prius`): the
+      checks of a slot compare its own dimensions only; a check against the lamination to add (all slots).
+- [ ] An output with one time step (periodicities, `Nt_tot=8` on `Toyota_Prius`): `Tem.get_along("time")`
+      raises `AxisError` ("must provide delta for symmetries with one sample"); `Tem_rip_pp` is 0.
 - [ ] `test_LossFEA_SPMSM` (`very_slow`, FEMM) fails, before the rework of `MagFEMM` too: cause to find.
 - [ ] Bayesian optimization tests (`test_binh_and_korn_bayes`, `test_zdt3_bayes`): option `random_state` not declared
       (vendored smoot and installed smt).

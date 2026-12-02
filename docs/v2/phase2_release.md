@@ -232,8 +232,13 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
         `Attributes` section of the class docstring, not twice), no warning (`-W`: 5 docstrings fixed, `
 `
         escapes forbidden by `tests/conventions/test_docstrings.py`), CI job `docs.yml` building at each push
-        and publishing on GitHub Pages at a release (to enable in the settings of the repository). Left: the
-        pages written by hand (tutorials, how-tos, physics, developer), the notebooks in the site, `llms.txt`.
+        and publishing on GitHub Pages at a release (to enable in the settings of the repository).
+  - [x] First pages written by hand (2026-12-02): user guide (concepts, first simulation), how-tos (change a
+        machine, sweep operating points, FEMM settings), developer guide (setup, package, writing a class,
+        tests); their code runs in `tests/docs/test_pages.py` (FEMM pages marked `femm`). Left: tutorials
+        (marimo, Step 14), more how-tos (electrical model, losses, forces, GUI, own materials), the physics
+        (inventory of the models and their references first), `CONTRIBUTING.md`, the notebooks in the site,
+        `llms.txt`.
   - **Notebooks**: marimo recommended for the new tutorials: plain `.py` files (readable diffs, `ruff`, run by
     `pytest` as the tests of `tests/tutorials`), reactive, exported to HTML for the site. The Jupyter notebooks
     of v1 (`tutorials/*.ipynb`) rewritten, not converted.

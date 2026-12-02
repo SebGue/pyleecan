@@ -22,7 +22,8 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 - Documentation: Sphinx in `docs/` (`conf.py`, pages in Markdown, API generated from the docstrings by
   `autosummary`; `docs/v2` is not a page), `uv run --group docs sphinx-build -W -j auto docs docs/_build/html`
   (no warning; CI `docs.yml`, GitHub Pages at a release). The fields of a class are described in the
-  `Attributes` section of its docstring (what the site shows).
+  `Attributes` section of its docstring (what the site shows). Pages written by hand: `user_guide/`,
+  `how_to/`, `developer/`; their code runs in `tests/docs/test_pages.py`.
 
 ## Package layout (`src/pyleecan/`)
 
@@ -65,8 +66,8 @@ uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fas
 
 - Layout: `tests/` mirrors the repository: `src_pyleecan/<package>` (mirror of `src/pyleecan`: unit and
   non-regression tests, short: the smallest simulation showing the feature, a checked value; `_core` ->
-  `core`, `_vendor` -> `vendor`), `tools/` (mirror of `tools/`), `tutorials/`, `conventions/` (rules over the
-  whole code), `packaging/` (the wheel), `data/`; apart: `validation/` (expected values of a publication,
+  `core`, `_vendor` -> `vendor`), `tools/` (mirror of `tools/`), `tutorials/`, `docs/` (the Python blocks of the
+  pages, run in order), `conventions/` (rules over the whole code), `packaging/` (the wheel), `data/`; apart: `validation/` (expected values of a publication,
   another code..., long, run on demand) and `to_check/` (tests to classify, when there are some).
 - Names: `test_<module>[_<feature>].py`, after the module tested (`magnetics/test_mag_femm_periodicity.py`,
   `scidatatool/utils/test_fft_functions.py`; `tests/conventions/test_test_names.py`).
