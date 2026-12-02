@@ -15,14 +15,12 @@ A task done leaves this file: its change goes to the CHANGELOG when a user sees 
 - [ ] `antiderivate` of an anti-periodic signal: its first value is the integral of the whole half period.
 - [ ] Two parameter studies without any check (`test_agsf_rag_variation.py`, `test_compare_rag_var.py`): delete, or
       keep as examples.
-- [ ] `EEC_LSRPM.comp_parameters`, `EEC_SCIM._comp_Lm_FEA`: unfinished in v1 (`NotImplementedError`): finish or
-      delete (`test_eec_lsrpm.py`, skipped).
+- [ ] `EEC_SCIM._comp_Lm_FEA`: unfinished in v1 (`NotImplementedError`): finish or delete (`EEC_LSRPM` deleted
+      2026-12-02).
 - [ ] `StructElmer` (3 tests skipped; runs up to `process_mesh`): the contacts (`paired_bnds` of `gen_case`) and the
       mesh sizes name lines which the geometry does not have since v1 (`Magnet_0_Top`, `Hole_0_Left`...): contact
       pairs to define again (lines shared by a magnet and the lamination, per hole type), no reference for the
       stresses. Disk test: `SlotM11(H0=0)` is refused, another way to define a rotor without magnets.
-- [ ] Loss names: `LossFEA.run` and `VarSimu.get_loss_datakeeper` use `"stator joule"`, `"rotor magnets"`...,
-      `LUTdq.interp_Ploss_dqh` and `ElecLUTdq.run` use `"joule"`, `"magnets"`...: to align (with Step 12).
 - [ ] [coverage.md](coverage.md): the 37 functions never used (`VectorField.change_periodicity`,
       `DataND.compare_*_along`, `has_period`...): delete or test; a library machine for `MachineDFIM`,
       `MachineSRM`, `MachineUD` (none today); common tests on the minimum list of machines (Toyota_Prius,
@@ -48,7 +46,8 @@ A task done leaves this file: its change goes to the CHANGELOG when a user sees 
 
 ## Step 12: look-up tables
 
-The tasks are in [phase2_release.md](phase2_release.md) (`LUTdqGrid`, MTPA, skipped LUT tests, tutorials).
+The tasks are in [phase2_release.md](phase2_release.md) (`LUTdqGrid`, MTPA, skipped LUT tests, tutorials, loss
+names of `LossFEA` and of the look-up tables).
 
 ## Bugs and small fixes
 

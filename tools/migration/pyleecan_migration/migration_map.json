@@ -641,7 +641,7 @@
   },
   "pyleecan.Classes.EEC_LSRPM": {
    "EEC_LSRPM": {
-    "to": "pyleecan.electrical:EEC_LSRPM"
+    "removed": "never finished (v1 already): the equivalent circuit of an LSRPM is to write again"
    }
   },
   "pyleecan.Classes.EEC_PMSM": {
@@ -7842,28 +7842,6 @@
    "module": "pyleecan.electrical.eec",
    "package": "pyleecan.electrical",
    "mothers": [],
-   "parameters": [
-    "type_skin_effect",
-    "OP",
-    "Tsta",
-    "Trot",
-    "Xkr_skinS",
-    "Xke_skinS",
-    "Xkr_skinR",
-    "Xke_skinR",
-    "R1",
-    "fluxlink"
-   ],
-   "renamed": {},
-   "removed": []
-  },
-  "EEC_LSRPM": {
-   "class": "EEC_LSRPM",
-   "module": "pyleecan.electrical.eec_lsrpm",
-   "package": "pyleecan.electrical",
-   "mothers": [
-    "EEC"
-   ],
    "parameters": [
     "type_skin_effect",
     "OP",

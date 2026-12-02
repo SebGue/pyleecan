@@ -12,7 +12,6 @@ if TYPE_CHECKING:
     from pyleecan.electrical.drive import Drive
     from pyleecan.electrical.drive_wave import DriveWave
     from pyleecan.electrical.eec import EEC
-    from pyleecan.electrical.eec_lsrpm import EEC_LSRPM
     from pyleecan.electrical.eec_pmsm import EEC_PMSM
     from pyleecan.electrical.eec_scim import EEC_SCIM
     from pyleecan.electrical.elec_lut_dq import ElecLUTdq
@@ -22,7 +21,6 @@ __all__ = [
     "Drive",
     "DriveWave",
     "EEC",
-    "EEC_LSRPM",
     "EEC_PMSM",
     "EEC_SCIM",
     "ElecLUTdq",
@@ -35,7 +33,6 @@ __getattr__, __dir__ = lazy_classes(
         "Drive": "drive",
         "DriveWave": "drive_wave",
         "EEC": "eec",
-        "EEC_LSRPM": "eec_lsrpm",
         "EEC_PMSM": "eec_pmsm",
         "EEC_SCIM": "eec_scim",
         "ElecLUTdq": "elec_lut_dq",

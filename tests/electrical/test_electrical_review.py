@@ -6,7 +6,6 @@ import pytest
 
 from pyleecan import load_machine
 from pyleecan.electrical.drive_wave import DriveWave
-from pyleecan.electrical.eec_lsrpm import EEC_LSRPM
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.eec_scim import EEC_SCIM
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
@@ -89,11 +88,6 @@ def test_scim_needs_its_tables():
     eec.Lm_table = None
     with pytest.raises(ValueError, match="You must set Lm_table"):
         eec.solve()
-
-
-def test_lsrpm():
-    with pytest.raises(NotImplementedError):
-        EEC_LSRPM().solve(None)
 
 
 def test_drive_wave():

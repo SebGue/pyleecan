@@ -71,8 +71,6 @@ def test_required_containers_given(trees):
             needed = required.get(node.func.attr, set())
             if None not in given and needed - given:
                 missing.append(f"{path.name}:{node.lineno} {ast.unparse(node)}")
-    # Unfinished class, which did not run in v1 either (backlog)
-    missing = [line for line in missing if not line.startswith("eec_lsrpm.py")]
     assert missing == []
 
 

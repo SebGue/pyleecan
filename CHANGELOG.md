@@ -99,6 +99,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - Class generator, CSV files, parent links, imports of v1.
 - `.h5`, `.pkl` and `.json.gz` files are not written any more.
 - Constants never read: `IS_SYMMETRICAL` of the slots, `NAME` of the windings, `MESH_PROP_LAB`.
+- `EEC_LSRPM`: never finished, it did not run in v1 either (fields which do not exist).
 - FEMM 4.2 on Linux through wine (commands exchanged by files): FEMM 5.0 runs on Linux
   (`tools/femm/build_femm5_linux.sh`). FEMM 4.2 stays on Windows (COM).
 - A file path given for an object (`LamSlotWind(slot="slot.json")`): `load(path)`; a method
@@ -371,8 +372,7 @@ GUI:
   machine or check to review. The GUI and the simulations do not call it.
 - `InputForce`: never worked in v1 (it reads fields it does not have): `NotImplementedError`.
 - `structural.Mode`: its methods never worked in v1 (missing fields): `NotImplementedError`.
-- `EEC_LSRPM`, `EEC_SCIM._comp_Lm_FEA` are not finished, as in v1 (fields which do not exist):
-  `NotImplementedError`.
+- `EEC_SCIM._comp_Lm_FEA` is not finished, as in v1 (fields which do not exist): `NotImplementedError`.
 - Bayesian optimization with the current `smt`.
 - GUI: the page of the bores does not know `BoreLSRPM` and `BoreUD` (as in v1).
 - Conversion pyleecan -> Motor-CAD: the materials are not converted; machines without frame or shaft refused.
