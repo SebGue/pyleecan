@@ -154,8 +154,32 @@ def read_class(path):
     return legacy
 
 
-def module_name(class_name):
-    """Module of a class: ``SlotMine2`` -> ``slot_mine2`` (rule of pyleecan v2)."""
+def module_name(class_name, classes=None):
+    """Module of a class: ``SlotMine2`` -> ``slot_mine2`` (rule of pyleecan v2).
+
+    A name starting with the name of a v2 class keeps the module of that class:
+    ``LUTdqGrid`` -> ``lut_dq_grid`` (``LUTdq`` is in ``lut_dq``), as the v2 names do not
+    all follow the rule (``OPdq``, ``Data1D``).
+
+    Parameters
+    ----------
+    class_name : str
+        Name of the class
+    classes : dict, optional
+        {v2 class: {"module": "pyleecan.package.module", ...}} (classes of the migration map)
+
+    Returns
+    -------
+    name : str
+        Name of the module
+    """
+    for known in sorted(classes or {}, key=len, reverse=True):
+        rest = class_name[len(known) :]
+        if class_name.startswith(known) and (
+            not rest or rest[0].isupper() or rest[0].isdigit()
+        ):
+            module = classes[known]["module"].rpartition(".")[2]
+            return module + "_" + module_name(rest) if rest else module
     name = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", class_name)
     name = re.sub(r"([a-z])([A-Z])", r"\1_\2", name)
     name = re.sub(r"([0-9])([A-Z][a-z])", r"\1_\2", name).lower()
@@ -672,7 +696,7 @@ class ClassConverter:
         self.declare()
 
     def module(self, name):
-        module = module_name(self.names[name])
+        module = module_name(self.names[name], self.map.classes)
         return f"{self.package}.{module}" if self.package else module
 
     # --- methods

@@ -13,11 +13,13 @@ ROOT = REPO_DIR
 sys.path.insert(0, str(ROOT / "tools" / "migration"))
 
 from pyleecan_migration import __main__ as command  # noqa: E402
+from pyleecan_migration.convert import MigrationMap  # noqa: E402
 from pyleecan_migration.classes import (  # noqa: E402
     V1_PATH,
     absolute_imports,
     convert_classes,
     indent,
+    module_name,
     read_class,
 )
 
@@ -244,3 +246,20 @@ def test_command(user, capsys):
         "slot_mine.py",
     ]
     assert "SlotMine -> SlotMine" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "name, expected",
+    [
+        ("SlotMine2", "slot_mine2"),  # The rule
+        ("LUTdqGrid", "lut_dq_grid"),  # After the module of LUTdq (not lu_tdq_grid)
+        ("OPdqMine", "op_dq_mine"),
+        ("Data1DMine", "data_1d_mine"),
+        ("SlotW11Mine", "slot_w11_mine"),  # The longest class name
+        ("Slotted", "slotted"),  # Not a class name followed by a word
+        ("LUTdq", "lut_dq"),
+    ],
+)
+def test_module_name(name, expected):
+    """Module of a user class: the module of the v2 class its name starts with"""
+    assert module_name(name, MigrationMap().classes) == expected
