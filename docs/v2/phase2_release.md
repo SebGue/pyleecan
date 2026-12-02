@@ -36,7 +36,7 @@ the maintainer, 2026-11-30 and 2026-12-02).
 | 10. Performance (before the release) | done |
 | 11. FEMM 5.0 (before the release) | in progress |
 | 12. Tests: non-regression apart from validation, short (before the release) | to do |
-| 13. Look-up tables: `LUTdqGrid`, losses split by model (before the release) | to do |
+| 13. Look-up tables: `LUTdqGrid`, losses split by model (before the release) | in progress |
 | 14. Use cases: validation and non-regression on the same definitions | to do (maintainer, 2026-12-02) |
 | 15. Mechanical model: `structural` -> `mechanical` (modal, vibration, noise) (before the release) | to do |
 
@@ -427,11 +427,18 @@ Asked by the maintainer before the release (2026-11-30). The LUT tests failed or
 finished in v1, so they are skipped: `LUTdq` and `ElecLUTdq` are today checked by reading and
 by the types only.
 
-- [ ] `LUTdqGrid`: the maintainer puts it on a legacy (v1) branch; converted with the migration tool
-      (`pyleecan-migrate classes` and code), which is tested again this way: its failures are fixed
-      in the tool. Then containers as arguments, types, tests of every class.
-- [ ] Use: which parts of `LUTdq` it replaces or completes (`interp_*`, `Electrical.run`,
-      `ElecLUTdq`), to decide with the code. Files of `LUTdq` still load.
+- [x] (2026-12-02) `LUTdqGrid` and `MagLUT`, written for v2 from the v1 work of the maintainer (not
+      converted by the tool: the v1 classes depend on other private changes). `LUTdqGrid` (`output`): the grid
+      reduced from a `LUTdq` (`set_from_LUTdq`): flux linkages, secant and incremental inductances, torque;
+      `interp(name, Id, Iq)` replaces the v1 interpolants (`set_interpolant`, `*_interp`, never saved, ignored when a
+      v1 file loads). `MagLUT` (`magnetics`): the magnetic outputs of the operating point read in a `LUTdq`
+      with its outputs (`is_keep_all_output`), at another speed (time axes and power scaled), mesh solutions
+      for the losses (`type_meshsolution=1`); one table shared by the simulations of a `VarSimu`.
+      `Electrical(LUT_enforced=LUTdqGrid)`: `EEC_PMSM.update_from_grid` (flux linkages, secant inductances `Ld`,
+      `Lq`, incremental `Ld_inc`, `Lq_inc`). Migration map: imports and classes. Tests: `output/test_lut_dq_grid`,
+      `electrical/test_eec_pmsm_grid` (a linear machine, exact values), `magnetics/test_mag_lut` (FEMM, 3 x 3).
+- [ ] Use: which parts of `LUTdq` the grid replaces (`interp_*`, `ElecLUTdq`), to decide with the code; the
+      parts of the v1 work on the PWM currents are left for later. Files of `LUTdq` still load.
 - [ ] MTPA: `ElecLUTdq.solve_MTPA` and `solve_power` on the grid.
 - [ ] Tolerance of `test_LossFEMM_Prius` with FEMM 5.0 (maintainer, 2026-12-02): it fails with the values of
       FEMM 4.2 and a tolerance of 1 % (other meshes; 2.7 % apart with the default mesh, 0.5 % with

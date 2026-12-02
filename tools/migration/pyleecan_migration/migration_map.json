@@ -7008,6 +7008,16 @@
    "plot_A_4D": {
     "removed": "removed in v1 (1.0): plot the fields with their methods (plot_4D_Data)"
    }
+  },
+  "pyleecan.Classes.LUTdqGrid": {
+   "LUTdqGrid": {
+    "to": "pyleecan.output:LUTdqGrid"
+   }
+  },
+  "pyleecan.Classes.MagLUT": {
+   "MagLUT": {
+    "to": "pyleecan.magnetics:MagLUT"
+   }
   }
  },
  "modules": {
@@ -12868,6 +12878,84 @@
    ],
    "renamed": {},
    "removed": []
+  },
+  "LUTdqGrid": {
+   "class": "LUTdqGrid",
+   "module": "pyleecan.output.lut_dq_grid",
+   "package": "pyleecan.output",
+   "mothers": [
+    "LUTdq",
+    "LUT",
+    "XOutput",
+    "Output"
+   ],
+   "parameters": [
+    "simu",
+    "path_result",
+    "geo",
+    "elec",
+    "mag",
+    "struct",
+    "post",
+    "logger_name",
+    "force",
+    "loss",
+    "paramexplorer_list",
+    "output_list",
+    "xoutput_dict",
+    "nb_simu",
+    "xoutput_ref",
+    "xoutput_ref_index",
+    "Phi_dqh_mean",
+    "Phi_dqh_mag",
+    "Id",
+    "Iq",
+    "phid",
+    "phiq",
+    "phidm",
+    "Lds",
+    "Lqs",
+    "Ldi",
+    "Lqi",
+    "Tem_av",
+    "Tem_rip_pp"
+   ],
+   "renamed": {},
+   "removed": []
+  },
+  "MagLUT": {
+   "class": "MagLUT",
+   "module": "pyleecan.magnetics.mag_lut",
+   "package": "pyleecan.magnetics",
+   "mothers": [
+    "Magnetics"
+   ],
+   "parameters": [
+    "is_remove_slotS",
+    "is_remove_slotR",
+    "is_remove_ventS",
+    "is_remove_ventR",
+    "is_mmfs",
+    "is_mmfr",
+    "type_BH_stator",
+    "type_BH_rotor",
+    "is_periodicity_t",
+    "is_periodicity_a",
+    "angle_stator_shift",
+    "angle_rotor_shift",
+    "logger_name",
+    "Slice_enforced",
+    "Nslices_enforced",
+    "type_distribution_enforced",
+    "is_current_harm",
+    "T_mag",
+    "is_periodicity_rotor",
+    "is_get_meshsolution",
+    "type_meshsolution",
+    "LUT_enforced"
+   ],
+   "renamed": {},
+   "removed": []
   }
  },
  "methods": {
@@ -17562,6 +17650,13 @@
    "plot_pareto": {
     "added": [
      "solver"
+    ]
+   }
+  },
+  "MagLUT": {
+   "run": {
+    "added": [
+     "output"
     ]
    }
   }

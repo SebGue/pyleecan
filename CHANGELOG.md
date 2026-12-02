@@ -50,6 +50,11 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   The message of the class is shown on the field and above the outputs, the missing fields
   after a first Next; an unfinished machine can be saved. Simulation and materials: a refused
   or missing value is shown, and stops the run or the save.
+- **Look-up tables on a grid of dq currents**: `LUTdqGrid` (`pyleecan.output`), reduced from a `LUTdq` computed on
+  a grid (`set_from_LUTdq`): flux linkages, secant and incremental inductances, torque and its ripple, interpolated
+  by `interp("Lds", Id, Iq)`. `Electrical(LUT_enforced=grid)` sets the equivalent circuit from it
+  (`EEC_PMSM.update_from_grid`; new fields `Ld_inc`, `Lq_inc`). `MagLUT` (`pyleecan.magnetics`): the magnetic
+  results of an operating point read in a `LUTdq` (torque, flux, mesh solutions for the losses), at any speed.
 - `load_machine("Toyota_Prius")`, `load_material("Copper1")`: library of pyleecan, without its path.
   The library is sorted in subfolders: machines by type (`machine/ipmsm`, `machine/scim`...), materials
   by kind (`material/lamination`, `material/magnet`...); `library_path("machine", "Toyota_Prius")` gives

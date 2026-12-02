@@ -18,6 +18,7 @@ from pyleecan.scidatatool.data_time import DataTime
 if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
     from pyleecan.output.lut_dq import LUTdq
+    from pyleecan.output.lut_dq_grid import LUTdqGrid
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.normalization import Normalization
 
@@ -28,10 +29,10 @@ class EEC_PMSM(EEC):
     Attributes
     ----------
     Ld : float or None
-        Stator winding inductance along d-axis
+        Stator winding secant inductance along d-axis
         Unit: H; Default: None
     Lq : float or None
-        Stator winding inductance along q-axis
+        Stator winding secant inductance along q-axis
         Unit: H; Default: None
     Phid : float or None
         Stator winding flux along d-axis
@@ -45,12 +46,18 @@ class EEC_PMSM(EEC):
     Phiq_mag : float or None
         Stator winding flux along q-axis in open-circuit (rotor flux linkage)
         Unit: Wb; Default: None
+    Ld_inc : float or None
+        Stator winding incremental inductance along d-axis
+        Unit: H; Default: None
+    Lq_inc : float or None
+        Stator winding incremental inductance along q-axis
+        Unit: H; Default: None
     """
 
     Ld: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Stator winding inductance along d-axis"""
+    """Stator winding secant inductance along d-axis"""
     Lq: float | None = Field(default=None, json_schema_extra={"unit": "H"})
-    """Stator winding inductance along q-axis"""
+    """Stator winding secant inductance along q-axis"""
     Phid: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
     """Stator winding flux along d-axis"""
     Phiq: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
@@ -59,6 +66,10 @@ class EEC_PMSM(EEC):
     """Stator winding flux along d-axis in open-circuit (rotor flux linkage)"""
     Phiq_mag: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
     """Stator winding flux along q-axis in open-circuit (rotor flux linkage)"""
+    Ld_inc: float | None = Field(default=None, json_schema_extra={"unit": "H"})
+    """Stator winding incremental inductance along d-axis"""
+    Lq_inc: float | None = Field(default=None, json_schema_extra={"unit": "H"})
+    """Stator winding incremental inductance along q-axis"""
 
     def clear_parameters(self) -> None:
         """Clear all the parameters of an EEC_PMSM
@@ -76,6 +87,8 @@ class EEC_PMSM(EEC):
         self.Phiq_mag = None
         self.Ld = None
         self.Lq = None
+        self.Ld_inc = None
+        self.Lq_inc = None
         self.Xkr_skinS, self.Xke_skinS = 1, 1
         self.Xkr_skinR, self.Xke_skinR = 1, 1
 
@@ -721,6 +734,34 @@ class EEC_PMSM(EEC):
         Is_PWM_n = Is_PWM_n.get_data_along("freqs=" + str(freqs_n.tolist()), "phase")
 
         return Is_PWM_n
+
+    def update_from_grid(self, LUT_grid: LUTdqGrid, *, machine: Machine) -> None:
+        """Set the parameters of the EEC at its operating point from a look-up table on a grid: resistance,
+        flux linkages, secant and incremental inductances
+
+        Parameters
+        ----------
+        self : EEC_PMSM
+            an EEC_PMSM object
+        LUT_grid : LUTdqGrid
+            a LUTdqGrid object
+        machine : Machine
+            Machine of the equivalent circuit
+        """
+        if self.type_skin_effect:
+            self.comp_skin_effect(machine=machine)
+        self.comp_R1(machine=machine)
+
+        Idq = needed(self.OP, "OP").get_Id_Iq()
+        Id, Iq = Idq["Id"], Idq["Iq"]
+        self.Phid_mag = needed(LUT_grid.phidm, "phidm")
+        self.Phiq_mag = 0
+        self.Phid = LUT_grid.interp("phid", Id, Iq)
+        self.Phiq = LUT_grid.interp("phiq", Id, Iq)
+        self.Ld = LUT_grid.interp("Lds", Id, Iq)
+        self.Lq = LUT_grid.interp("Lqs", Id, Iq)
+        self.Ld_inc = LUT_grid.interp("Ldi", Id, Iq)
+        self.Lq_inc = LUT_grid.interp("Lqi", Id, Iq)
 
     def update_from_ref(self, LUT_ref: LUTdq, *, machine: Machine) -> None:
         """Compute and set the parameter attributes of the EEC from a reference LUT:

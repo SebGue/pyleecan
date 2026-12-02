@@ -11,11 +11,13 @@ from pyleecan._core.lazy_classes import lazy_classes
 if TYPE_CHECKING:
     from pyleecan.magnetics.mag_elmer import MagElmer
     from pyleecan.magnetics.mag_femm import MagFEMM
+    from pyleecan.magnetics.mag_lut import MagLUT
     from pyleecan.magnetics.magnetics import Magnetics
 
 __all__ = [
     "MagElmer",
     "MagFEMM",
+    "MagLUT",
     "Magnetics",
 ]
 
@@ -24,6 +26,7 @@ __getattr__, __dir__ = lazy_classes(
     {
         "MagElmer": "mag_elmer",
         "MagFEMM": "mag_femm",
+        "MagLUT": "mag_lut",
         "Magnetics": "magnetics",
     },
 )

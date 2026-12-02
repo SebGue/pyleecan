@@ -11,6 +11,7 @@ from pyleecan._core.lazy_classes import lazy_classes
 if TYPE_CHECKING:
     from pyleecan.output.lut import LUT
     from pyleecan.output.lut_dq import LUTdq
+    from pyleecan.output.lut_dq_grid import LUTdqGrid
     from pyleecan.output.lut_slip import LUTslip
     from pyleecan.output.out_elec import OutElec
     from pyleecan.output.out_force import OutForce
@@ -30,6 +31,7 @@ if TYPE_CHECKING:
 __all__ = [
     "LUT",
     "LUTdq",
+    "LUTdqGrid",
     "LUTslip",
     "OutElec",
     "OutForce",
@@ -52,6 +54,7 @@ __getattr__, __dir__ = lazy_classes(
     {
         "LUT": "lut",
         "LUTdq": "lut_dq",
+        "LUTdqGrid": "lut_dq_grid",
         "LUTslip": "lut_slip",
         "OutElec": "out_elec",
         "OutForce": "out_force",

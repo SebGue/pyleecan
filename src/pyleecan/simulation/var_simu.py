@@ -970,7 +970,9 @@ class VarSimu(PyleecanModel):
             Name of the multi-simulation kind
         """
 
+        # Import cycles: the models of look-up tables import the outputs, which import this module
         from pyleecan.electrical.elec_lut_dq import ElecLUTdq
+        from pyleecan.magnetics.mag_lut import MagLUT
 
         if simu.layer == 2:
             TAB = "    "
@@ -993,13 +995,22 @@ class VarSimu(PyleecanModel):
             simu.mag.import_file = output.mag.internal.FEMM_dict["path_save"]
             simu.mag.FEMM_dict_enforced = output.mag.internal.FEMM_dict
 
-        if self.is_reuse_LUT and isinstance(simu.elec, ElecLUTdq):
+        ref_elec, ref_mag = output.simu.elec, output.simu.mag
+        is_elec_LUT = simu.elec is not None and (
+            isinstance(simu.elec, ElecLUTdq)
+            or (ref_elec is not None and ref_elec.LUT_enforced is not None)
+        )
+        is_mag_LUT = isinstance(simu.mag, MagLUT) and isinstance(ref_mag, MagLUT)
+        if self.is_reuse_LUT and (is_elec_LUT or is_mag_LUT):
             if is_log:
                 get_logger(self).info(
                     TAB + simu_type + ": Using same LUT for all simulations"
                 )
-            if output.simu.elec is None:
-                raise FieldMissingError(
-                    "Simulation.elec is None: the reference simulation has no electrical model"
-                )
-            simu.elec.LUT_enforced = output.simu.elec.LUT_enforced
+            if is_elec_LUT:
+                if ref_elec is None:
+                    raise FieldMissingError(
+                        "Simulation.elec is None: the reference simulation has no electrical model"
+                    )
+                needed(simu.elec, "elec").LUT_enforced = ref_elec.LUT_enforced
+            if is_mag_LUT:
+                simu.mag.LUT_enforced = ref_mag.LUT_enforced
