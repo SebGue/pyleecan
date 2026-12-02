@@ -18,6 +18,7 @@ imported from their package: `from pyleecan.slot import SlotW11`.
    pyleecan.force
    pyleecan.loss
    pyleecan.structural
+   pyleecan.use_case
    pyleecan.output
    pyleecan.post
    pyleecan.mesh

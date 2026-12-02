@@ -37,7 +37,7 @@ the maintainer, 2026-11-30 and 2026-12-02).
 | 11. FEMM 5.0 (before the release) | in progress |
 | 12. Tests: non-regression apart from validation, short (before the release) | to do |
 | 13. Look-up tables: `LUTdqGrid`, losses split by model (before the release) | in progress |
-| 14. Use cases: validation and non-regression on the same definitions | to do (maintainer, 2026-12-02) |
+| 14. Use cases: validation and non-regression on the same definitions | in progress (maintainer, 2026-12-02) |
 | 15. Mechanical model: `structural` -> `mechanical` (modal, vibration, noise) (before the release) | to do |
 
 ### Step 0: pydantic backend accepted — done
@@ -464,13 +464,24 @@ simulation(s), the inputs asked, the outputs asked; the validation, the non-regr
 the same definitions.
 
 - [ ] Use cases as callable Python objects (maintainer, 2026-12-02), built on generic use case classes: a base
-      class `UseCase` (package `simulation`?) and generic ones by kind of study (one operating point, a sweep of
+      class `UseCase` (package `use_case`, done) and generic ones by kind of study (one operating point, a sweep of
       operating points, a parameter study, a look-up table...). A use case holds its name, description, machine
       (library name or object), simulation(s) (`Simu1`, multi-simulation), the inputs and outputs asked (data
       keepers), the expected values with their source and tolerance (publication, other code, measures,
       analytical), and a *fidelity*: `full` (the validation: time steps, angles, mesh of the publication) or `fast`
       (the non-regression: fewest steps, coarse mesh, symmetries, as reduced by hand in Step 12). Calling it,
       `use_case(fidelity="fast")`, gives the outputs and their comparison with the expected values.
+- [x] (2026-12-02) Base classes, package `use_case`: `UseCase` (the objects of the simulation given as fields:
+      `machine` or `machine_name`, `simu`, `input`, `elec`, `mag`, `force`, `loss`, `var_simu`; `fast`: the settings
+      of the fidelity "fast" by their path in the use case; `results`: values asked by their path in the output;
+      `references`: `Reference` with tolerance, source and fidelity), called, it gives a `UseCaseResult` (output,
+      values, `check()`, `compare(other)`: a simulation compared with a reference or with another one). Children
+      override `run_simu` and `get_values`; first child `UseCaseLUT` (grid of dq currents, a `LUTdq` reduced to a
+      `LUTdqGrid`). Tests: `tests/src_pyleecan/use_case` (FEMM: the LUT at "fast").
+- [ ] Children of the studies of the maintainer (2026-12-02): losses at operating points (`MagLUT` and `LossFEA`
+      on a table, sine currents), losses with PWM currents (after the port of the PWM model), a look-up table
+      compared with a reference table, simulations compared between them (a use case of several use cases?).
+      Validated locally on the private data first, nothing of it public.
 - [ ] Each validation case of `tests/validation` becomes a use case (with its reference); its test runs it at
       `full`; the non-regression test of the same feature runs it at `fast` (one definition instead of two copies).
 - [ ] New physical validations: new use cases.

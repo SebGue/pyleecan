@@ -62,6 +62,7 @@ CLASS_PACKAGES = (
     "simulation",
     "slot",
     "structural",
+    "use_case",
 )
 """Sub-packages holding the classes ("folder.sub_folder" for a nested one)"""
 

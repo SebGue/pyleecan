@@ -55,6 +55,12 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   by `interp("Lds", Id, Iq)`. `Electrical(LUT_enforced=grid)` sets the equivalent circuit from it
   (`EEC_PMSM.update_from_grid`; new fields `Ld_inc`, `Lq_inc`). `MagLUT` (`pyleecan.magnetics`): the magnetic
   results of an operating point read in a `LUTdq` (torque, flux, mesh solutions for the losses), at any speed.
+- **Use cases** (`pyleecan.use_case`): a study defined once and called, `use_case(fidelity="fast")`. A `UseCase`
+  holds the objects of its simulation (machine or the name of a library machine, input, models, multi-simulation),
+  the settings of the fidelity "fast" (fewer steps, coarser mesh, for the non-regression tests), the values asked
+  and their expected values (`Reference`: tolerance, source). The `UseCaseResult` gives the output, the values,
+  `check()` against the references and `compare(other)` with another result. `UseCaseLUT`: look-up table on a grid
+  of dq currents (a `LUTdq` with its outputs, reduced to a `LUTdqGrid`).
 - `load_machine("Toyota_Prius")`, `load_material("Copper1")`: library of pyleecan, without its path.
   The library is sorted in subfolders: machines by type (`machine/ipmsm`, `machine/scim`...), materials
   by kind (`material/lamination`, `material/magnet`...); `library_path("machine", "Toyota_Prius")` gives
