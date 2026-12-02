@@ -1065,7 +1065,7 @@ class ClassConverter:
         files = {}
         ordered = self.order()
         for name in ordered:
-            files[module_name(self.names[name]) + ".py"] = self.convert(name)
+            files[self.module(name).rpartition(".")[2] + ".py"] = self.convert(name)
         if self.package:
             # All the classes known by their name (files loaded)
             files["__init__.py"] = "".join(

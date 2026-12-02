@@ -181,7 +181,12 @@ def test_modified_class(tmp_path):
 
     rows.append("key,m,Key width,0,float,0.005,0,,")
     path.write_text(
-        HEADER + "\n".join(rows) + "\n" + tail.format(methods[0]) + table + ",,comp_key,,,,,,\n"
+        HEADER
+        + "\n".join(rows)
+        + "\n"
+        + tail.format(methods[0])
+        + table
+        + ",,comp_key,,,,,,\n"
     )
     folder = tmp_path / "Methods" / "Machine" / "Shaft"
     folder.mkdir(parents=True)
@@ -202,7 +207,8 @@ def test_side_by_side_csv(tmp_path):
     """First layout of the CSV files: the two tables side by side"""
     path = tmp_path / "Mine.csv"
     path.write_text(
-        HEADER.strip() + ",Package,Inherit,Methods,Constant Name,Constant Value,Class description\n"
+        HEADER.strip()
+        + ",Package,Inherit,Methods,Constant Name,Constant Value,Class description\n"
         "a,,First,0,float,1,,,,Slot,Slot,run,VERSION,1,My class\n"
         "b,,Second,0,int,2,,,,,,stop,,,\n"
     )
@@ -220,7 +226,9 @@ def test_not_a_class(tmp_path):
 
 
 def test_relative_imports():
-    source = "from .... import __version__\nfrom ....Classes.Arc1 import (\n    Arc1,\n)\n"
+    source = (
+        "from .... import __version__\nfrom ....Classes.Arc1 import (\n    Arc1,\n)\n"
+    )
     parts = ["pyleecan", "Methods", "Slot", "SlotMine"]
     assert absolute_imports(source, parts) == (
         "from pyleecan import __version__\nfrom pyleecan.Classes.Arc1 import (\n    Arc1,\n)\n"
@@ -263,3 +271,13 @@ def test_command(user, capsys):
 def test_module_name(name, expected):
     """Module of a user class: the module of the v2 class its name starts with"""
     assert module_name(name, MigrationMap().classes) == expected
+
+
+def test_module_name_file(tmp_path):
+    """The file written is the module imported by __init__.py"""
+    csv = HEADER + ",,,,,,,,\nPackage,Inherit,Methods,Constant Name,Constant Value,"
+    csv += "Class description,,,\nOutput,LUTdq,,VERSION,1,My table,,,\n"
+    (tmp_path / "LUTdqGrid.csv").write_text(csv, encoding="utf-8")
+    files = convert(tmp_path)[0]
+    assert sorted(files) == ["__init__.py", "lut_dq_grid.py"]
+    assert files["__init__.py"] == "from my_package.lut_dq_grid import LUTdqGrid\n"
