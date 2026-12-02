@@ -299,6 +299,8 @@ everywhere. Background: [Challenges](#challenges).
       `config_dict["MAIN"]["FEMM_VERSION"]`, else the installed one (5.0 when both are, decided 2026-12-01).
   - [ ] FEMM 4.2 is replaced entirely if FEMM 5.0 works without problem on Windows, Linux and macOS, with
       Python 3.11 to 3.14 (decided 2026-11-30; expected): to check in the trial, before the handler.
+      FEMM 4.2 is kept until then only to check that both give the same outputs; removed for the release
+      (maintainer, 2026-12-02).
 - [x] (2026-12-01) Mesh and solution read in memory, instead of the lua scripts and files (FEMM 5.0).
 - [x] (2026-12-01) Parallel runs (`MagFEMM.solve_FEMM_parallel`): threads kept, not processes. FEMM already has one
       process for each worker; Python uses 2 % of the time of the solve (10 % with the mesh). Prius, 96 steps with the
@@ -314,6 +316,10 @@ everywhere. Background: [Challenges](#challenges).
         time step, `plot_pareto` (needs `solver=`). CI job `femm` (Ubuntu, Python 3.11 and 3.14): FEMM 5.0 built by
         the tool, kept in the cache of the CI until the script changes.
 - [ ] Guide of the users: installation of FEMM 5.0, files of FEMM 4.2.
+- [ ] Benchmark v1 (FEMM 4.2) against v2 (FEMM 5.0) for the release, the time gained on use cases (maintainer,
+      2026-12-02): air gap flux density, flux linkage, mesh import (read in one Python command with 5.0: 0.03 s for
+      the Prius, 4499 elements; the Lua script through the Lua client of 5.0 takes 2.3 s, 4.2 not measured), and
+      above all the look-up tables with losses (Step 12). In `tools/benchmark` (run on v1 and v2).
 
 ### Step 12: look-up tables
 
