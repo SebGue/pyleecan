@@ -103,8 +103,9 @@ jobs:
         run: |
           uv run --no-sync python -c "from pyleecan.interfaces.femm.femm5_handler import find_femm5; path = find_femm5(); print(path); assert path"
           ~/.local/opt/femm-qt/femm_headless --version
-      # Two runs: Python 3.11 aborted at its exit (bool_dealloc) after the GUI tests (all
-      # together only); the Qt application is freed at the end of the session (tests/gui/conftest.py)
+      # Two runs: Python 3.11 aborts at its exit (bool_dealloc) after the GUI tests (all together
+      # only, not after any pair of their files). Measure: change of the references to True and
+      # False during each test (REFCOUNT lines), to find the test which releases too many
       - name: Tests without the GUI
         run: |
           set -o pipefail
@@ -115,49 +116,31 @@ jobs:
         run: |
           set -o pipefail
           echo "== Step GUI" >> tests.log
-          uv run --no-sync pytest -m "femm and not slow and not very_slow and gui" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
-      # Two runs: Python 3.11 aborted at its exit (bool_dealloc) after the tests had passed,
-      # in this job only: which tests cause it
-      - name: Tests without the GUI
-        run: |
-          set -o pipefail
-          uv run --no-sync pytest -m "femm and not slow and not very_slow and not gui" --timeout=600 --tb=short -rfEs -q 2>&1 | tee tests.log
-      # The abort follows the GUI tests run together, not each file alone: the pairs of files
-      # (new machines N, preview P, simulation S), and the three together as a control
-      - name: Tests of the GUI, N + P
-        if: success() || failure()
-        env:
-          FILES: tests/gui/dialog/d_machine_setup/new_machine tests/gui/dialog/d_machine_setup/test_s_preview.py
-        run: |
-          set -o pipefail
-          echo "== Step N + P" >> tests.log
-          uv run --no-sync pytest $FILES -m "femm and not slow and not very_slow" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
-      - name: Tests of the GUI, N + S
-        if: success() || failure()
-        env:
-          FILES: tests/gui/dialog/d_machine_setup/new_machine tests/gui/dialog/d_machine_setup/test_s_simu.py
-        run: |
-          set -o pipefail
-          echo "== Step N + S" >> tests.log
-          uv run --no-sync pytest $FILES -m "femm and not slow and not very_slow" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
-      - name: Tests of the GUI, P + S
-        if: success() || failure()
-        env:
-          FILES: tests/gui/dialog/d_machine_setup/test_s_preview.py tests/gui/dialog/d_machine_setup/test_s_simu.py
-        run: |
-          set -o pipefail
-          echo "== Step P + S" >> tests.log
-          uv run --no-sync pytest $FILES -m "femm and not slow and not very_slow" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
-      - name: Tests of the GUI, N + P + S
-        if: success() || failure()
-        run: |
-          set -o pipefail
-          echo "== Step N + P + S" >> tests.log
-          uv run --no-sync pytest -m "femm and not slow and not very_slow and gui" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
+          mkdir -p "$RUNNER_TEMP/plugin"
+          cat > "$RUNNER_TEMP/plugin/refcount_plugin.py" << 'EOF_PLUGIN'
+          import gc, sys
+          import pytest
+
+          def counts():
+              gc.collect()
+              return sys.getrefcount(True), sys.getrefcount(False)
+
+          @pytest.hookimpl(hookwrapper=True)
+          def pytest_runtest_protocol(item, nextitem):
+              before = counts()
+              yield
+              after = counts()
+              print(f"\nREFCOUNT {item.name}: True {after[0] - before[0]:+d}, False {after[1] - before[1]:+d} (now {after[0]}, {after[1]})", flush=True)
+
+          def pytest_unconfigure(config):
+              print(f"\nREFCOUNT end of the session: {counts()}", flush=True)
+          EOF_PLUGIN
+          sed -i 's/^          //' "$RUNNER_TEMP/plugin/refcount_plugin.py"
+          PYTHONPATH="$RUNNER_TEMP/plugin" uv run --no-sync pytest -p refcount_plugin -s -m "femm and not slow and not very_slow and gui" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
       - name: Failures in the summary of the run
         if: failure()
         run: |
-          text=$(grep -aE "^== Step|^(FAILED|ERROR) |passed|failed|[Ff]atal|Timeout|Abort|core dumped|^E  |^  File " tests.log | cut -c1-200 | tail -n 60 || true)
+          text=$(grep -aE "^== Step|REFCOUNT|^(FAILED|ERROR) |passed|failed|[Ff]atal|Timeout|Abort|core dumped|^E  |^  File " tests.log | cut -c1-200 | tail -n 60 || true)
           echo "$text" >> "$GITHUB_STEP_SUMMARY"
           # Annotation: readable without logging in to GitHub (crash: last lines of the log)
           [ -n "$text" ] || text=$(tail -n 30 tests.log | cut -c1-200)
