@@ -103,6 +103,19 @@ jobs:
         run: |
           uv run --no-sync python -c "from pyleecan.interfaces.femm.femm5_handler import find_femm5; path = find_femm5(); print(path); assert path"
           ~/.local/opt/femm-qt/femm_headless --version
+      # Two runs: Python 3.11 aborted at its exit (bool_dealloc) after the GUI tests (all
+      # together only); the Qt application is freed at the end of the session (tests/gui/conftest.py)
+      - name: Tests without the GUI
+        run: |
+          set -o pipefail
+          echo "== Step without the GUI" >> tests.log
+          uv run --no-sync pytest -m "femm and not slow and not very_slow and not gui" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
+      - name: Tests of the GUI
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          echo "== Step GUI" >> tests.log
+          uv run --no-sync pytest -m "femm and not slow and not very_slow and gui" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
       # Two runs: Python 3.11 aborted at its exit (bool_dealloc) after the tests had passed,
       # in this job only: which tests cause it
       - name: Tests without the GUI
