@@ -48,29 +48,30 @@ The tasks are in [phase2_release.md](phase2_release.md). Left for the next sessi
       types without a library machine (`MachineDFIM`, `MachineSRM`, `MachineUD`), common checks on the minimum
       list of machines (Toyota_Prius, Benchmark, SPMSM_015, Railway_Traction, SynRM_001, Renault_Zoe, LSPM_001).
 - [ ] CI: the job `femm` runs all the non-regression FEMM tests of `tests/src_pyleecan` (81 tests, 4 min on
-      Windows, of which about 95 s for the FEMM 4.2 variants of `test_femm_parallel`, gone at the release);
+      Windows, of which about 95 s for the FEMM 4.2 variants of `test_mag_femm_parallel`, gone at the release);
       its duration on Linux measured.
 - [ ] Validation cases (`tests/validation`) listed with what they compare to; their rework and the files of
       `tests/to_check`: maintainer.
-- [ ] Test modules named after the class module they test, `test_<module>[_<feature>].py` (rule checked by a
-      test of `tests/conventions`, the GUI apart). About 120 files do not follow it today, for example:
-      `magnetics/test_femm_*` (`test_femm_parallel` -> `test_mag_femm_parallel`, `test_femm_periodicity` ->
-      `test_mag_femm_periodicity`...), `force/test_agsf_spectrum` (`test_force_mt_agsf_spectrum`?),
-      `mesh/test_get_field`... (`test_mesh_mat_*`, `test_mesh_solution_*`), `machine/test_plot_axis`, `simulation/test_varload` (`test_var_load_current`),
-      `interfaces/gmsh/test_gmsh`, `test_gmsh2` (`test_gmsh_pyleecan_*`), the `*_review` files (split by module, as done for `scidatatool`). The tests of functions (`utils/`) named after
-      the function module. Renames in commits apart (`.git-blame-ignore-revs`).
+- [ ] Test modules named after the module they test, `test_<module>[_<feature>].py`
+      (`tests/conventions/test_test_names.py`; 87 renamed, 2026-12-02). Left, in `TO_RENAME` of the test: the
+      tests over several modules, to split or rename: `core` (12: `test_every_class`, `test_save_load`,
+      `test_compare`, `test_copy`, `test_library`...), the `*_review` files (`core/test_small_packages_review`,
+      `geometry/test_geometry_review`, `motorcad/test_converter_review`: their tests to the file of the module, as
+      done for `scidatatool` and `femm`), `machine` (`test_containers`, `test_lam_meth`, `test_lsrpm_plot`,
+      `test_plot_axis`, `test_resistance_inductance`, `test_wind_schematics`), `slot` (`test_implicit_none_returns`,
+      `test_plot_schematics`, `test_rounding`), `vendor/test_vendor`. The GUI tests apart (their own layout).
 - [ ] Tests of the interfaces, one file per module (done for `femm`: `test_femm_handler`, `test_femm5_handler`,
       `test_handlers`, `test_femm_pyleecan`): `elmer`, `gmsh`, `pyvista` (no test of its own). `femm_pyleecan`:
       `comp_flux_wind`, `comp_torque` and the drawing are only run by the simulations of `magnetics` (FEMM).
 - [ ] Redundant or outdated tests (audit of 2026-12-02, `tests/` without `validation` and `to_check`), to delete,
       merge or give a check:
   - **Tests with nothing checked** (88, figures or a run only; GUI apart): the plots of `machine`
-    (`test_winding_plot` 10, `test_plot_machine_dimensions` and `_mag` 7, `test_wind_schematics` 3,
-    `test_notches_plot`, `test_plot_conductor`, `test_lspm`, `test_lsrpm_plot`, `test_machine_img`), of `slot`
+    (`test_winding_plot` 10, `test_schematics_machine_dimensions` and `_mag` 7, `test_wind_schematics` 3,
+    `test_notch_even_dist_plot`, `test_conductor_plot_schematics`, `test_machine_lspm`, `test_lsrpm_plot`, `test_machine_img`), of `slot`
     (`test_plot_schematics`, `test_slot_lsrpm_plot` 5, `test_hole_lsrpm` 3: mass, surface and volume printed
     only, `test_hole_convention` 3, `test_slot_16_plot`, `test_hole_50_plot`, `test_rounding`), of `mesh`
-    (`test_plot_contour`, `test_plot_mesh`, `test_plot_meshsol` 4), of `scidatatool`
-    (`plot/test_plot_octave`, `test_data_nd_export`, `utils/test_conversions::test_noct`,
+    (`test_mesh_solution_plot_contour`, `_plot_mesh`, `_plot` 4), of `scidatatool`
+    (`plot/test_plot_2d_octave`, `test_data_nd_export`, `utils/test_conversions::test_noct`,
     `test_data_nd_axes_request::test_request_sum`), `gmsh` (4), `import_data/test_import_gen_pwm::testDPWM`, `test_import_mesh_unv`, `machine/test_machine_review::
     test_check*` (2). The plots: one figure test per plot method (a file written, its count), the others
     deleted; the computations (`test_hole_lsrpm`): a recorded value.
@@ -79,16 +80,16 @@ The tasks are in [phase2_release.md](phase2_release.md). Left for the next sessi
     method parametrized on the slots (`slot/conftest.py` or a table of cases), the values kept.
     `test_hole_m52r_meth` repeats `test_hole_m52_meth` (and `test_comp_surface_r`). `core/test_small_packages_review::
     test_missing_value` and `machine/test_machine_review::test_needed`: the same test.
-  - **Overlapping files**: `magnetics/test_femm_parallelization` (1 vs 2 workers: B, Tem; meshsolution 1 vs 3) is
-    covered by `magnetics/test_femm_parallel` (`test_same_results`, `test_steps`, slices): merge it there;
-    `magnetics/test_femm_periodicity` (6 tests, 800 lines, the same output checks copied) and
-    `magnetics/test_femm_symmetry`: same feature, the copied checks in a helper; `interfaces/gmsh/test_gmsh` and
-    `test_gmsh2` (no check, 4 machines); `magnetics/test_plot_contour` (FEMM) and `mesh/test_plot_contour`;
+  - **Overlapping files**: `magnetics/test_mag_femm_parallelization` (1 vs 2 workers: B, Tem; meshsolution 1 vs 3) is
+    covered by `magnetics/test_mag_femm_parallel` (`test_same_results`, `test_steps`, slices): merge it there;
+    `magnetics/test_mag_femm_periodicity` (6 tests, 800 lines, the same output checks copied) and
+    `magnetics/test_mag_femm_symmetry`: same feature, the copied checks in a helper; `interfaces/gmsh/test_gmsh_pyleecan_3d` and
+    `_2d` (no check, 4 machines); `magnetics/test_mag_femm_plot_contour` and `mesh/test_mesh_solution_plot_contour`;
     `core/test_save_load_array`, `core/test_copy` (`test_copy_out`, docstring "the compare method") next to
     `test_save_load` and `test_every_class`; the `*_review.py` files (written during the switch, one per package):
     their tests to the file of the module they test.
   - **Outdated**: `slot/test_plot_schematics::test_slotCirc_old` ("old H0 definition" of v1);
-    `magnetics/test_lsrpm_simulation` (skipped: unfinished in v1) and `structural/test_struct_elmer` (3 skipped):
+    `magnetics/test_mag_femm_lsrpm` (skipped: unfinished in v1) and `structural/test_struct_elmer` (3 skipped):
     finish or delete; 36 tests return a value (pattern of v1 to call them from `__main__`, a
     `PytestReturnNotNoneWarning` each): the `return` and the `if __name__ == "__main__"` blocks deleted;
     `TODO`s left in the tests (`test_get_data_along` 2 discrepancies, `test_slice` `'X<2'` error,

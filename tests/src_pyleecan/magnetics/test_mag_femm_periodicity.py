@@ -27,7 +27,7 @@ from pyleecan.definitions import dict_2D
 
 
 
-# python -m pytest ./tests/src_pyleecan/magnetics/test_femm_periodicity.py
+# python -m pytest ./tests/src_pyleecan/magnetics/test_mag_femm_periodicity.py
 @pytest.mark.femm
 def test_FEMM_periodicity_time_no_periodicity_a(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""

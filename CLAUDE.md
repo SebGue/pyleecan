@@ -64,6 +64,8 @@ uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fas
   `core`, `_vendor` -> `vendor`), `tools/` (mirror of `tools/`), `tutorials/`, `conventions/` (rules over the
   whole code), `packaging/` (the wheel), `data/`; apart: `validation/` (expected values of a publication,
   another code..., long, run on demand) and `to_check/` (tests to classify, when there are some).
+- Names: `test_<module>[_<feature>].py`, after the module tested (`magnetics/test_mag_femm_periodicity.py`,
+  `scidatatool/utils/test_fft_functions.py`; `tests/conventions/test_test_names.py`).
 - Markers: `slow` (5 s), `very_slow` (1 min), `femm`, `gmsh`, `elmer` (skipped without the tool),
   `gui`. The `very_slow` and `femm` tests are not the usual scope (the short `femm` ones run in the CI, Linux,
   FEMM 5.0 built from its sources).

@@ -97,3 +97,7 @@ b5b426c5c3f5d183cb127274896cd4de0777c5b9
 c60ecdbbc068e99986f369679c38d5d9241052d9
 # tests/src_pyleecan/scidatatool mirrors scidatatool (moves only)
 a03fb820d0360e9229f30ff14fdef42ace476255
+# Test modules named after the module they test (moves only)
+00963a751aa2e83be1aed8498923dd8458a10c9e
+# Machine test modules named after the module they test (moves only)
+1175f07836febadb953d3a2d16f988c81802e8f1

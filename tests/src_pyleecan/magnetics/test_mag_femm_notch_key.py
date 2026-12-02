@@ -20,7 +20,7 @@ from pyleecan.definitions import dict_2D
 
 
 
-# python -m pytest ./tests/src_pyleecan/magnetics/test_femm_notch_key.py
+# python -m pytest ./tests/src_pyleecan/magnetics/test_mag_femm_notch_key.py
 @pytest.mark.femm
 def test_FEMM_NotchKey_Airgap(tmp_path):
     """Validation of NotchKey in FEMM"""
