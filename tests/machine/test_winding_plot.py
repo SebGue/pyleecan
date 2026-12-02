@@ -11,7 +11,7 @@ from pyleecan.slot.slot_w21 import SlotW21
 from pyleecan.slot.slot_w22 import SlotW22
 
 
-# python -m pytest ./tests/plot/test_winding_plot.py
+# python -m pytest ./tests/machine/test_winding_plot.py
 
 
 class Test_Winding_plot(object):

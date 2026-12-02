@@ -59,6 +59,9 @@ uv run pytest tests/core tests/slot tests/machine
 uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fast tests (CI)
 ```
 
+- Layout: `tests/<package>` mirrors `src/pyleecan` (unit and non-regression tests, short: the smallest
+  simulation showing the feature, a checked value); `tests/validation`: validation cases (expected values of
+  a publication, another code..., long, run on demand); `tests/to_check`: tests to classify.
 - Markers: `slow` (5 s), `very_slow` (1 min), `femm`, `gmsh`, `elmer` (skipped without the tool),
   `gui`. The `very_slow` and `femm` tests are not the usual scope (the short `femm` ones run in the CI, Linux,
   FEMM 5.0 built from its sources).

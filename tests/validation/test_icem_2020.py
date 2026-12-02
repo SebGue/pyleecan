@@ -50,7 +50,7 @@ from pyleecan.output.output import Output
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.slot.slot_ud2 import SlotUD2
 from pyleecan._core.io.load import load
-from tests.plot.lam_wind import wind_mat
+from tests._windings import wind_mat
 
 # Gather results in the same folder
 
@@ -417,7 +417,7 @@ def test_SlotUD(tmp_path):
 
 def test_WindingUD(tmp_path):
     """Figure 16: User-defined Winding
-    From pyleecan/tests/plot/lam_wind/test_slot_12_plot.py
+    From pyleecan/tests/slot/test_slot_12_plot.py
     """
     plt.close("all")
     machine = MachineDFIM()
@@ -501,7 +501,7 @@ def test_WindingUD_layer(tmp_path):
 
 def test_BoreFlower(tmp_path, is_show_fig=False):
     """Figure 18: LamHole with uneven bore shape
-    From pyleecan/tests/plot/lam_hole/test_hole_50_plot.py
+    From pyleecan/tests/slot/test_hole_50_plot.py
     """
     # Rotor definition
     rotor = LamHole(is_internal=True, Rint=0.021, Rext=0.075, is_stator=False, L1=0.7)

@@ -61,7 +61,7 @@ Names decided on 2026-11-29, applied by the switch on 2026-11-30 (Step 4 of
 4. Spelling mistakes of v1 corrected with the rename: `end_winding_lenght` ->
    `end_winding_length`, `test_notche_addition` -> `test_notch_addition`.
 5. `utils/plot.py` for the shared colors, hatches and text boxes.
-6. Plot tests kept together in `tests/plot/`.
+6. Plot tests kept together in `tests/plot/` (2026-12-02: spread in the folders of their packages, Step 12).
 7. Tutorials in lowercase, not renumbered.
 8. GUI dialog `DClassGenerator` deleted.
 9. Public imports of the support code (`_core` is private): `from pyleecan import

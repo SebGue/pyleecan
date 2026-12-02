@@ -20,7 +20,7 @@ from pyleecan.definitions import dict_2D
 
 
 
-# python -m pytest ./tests/validation/magnetics/test_femm_notch_key.py
+# python -m pytest ./tests/magnetics/test_femm_notch_key.py
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm

@@ -312,7 +312,7 @@ everywhere. Background: [Challenges](#challenges).
   - [x] (2026-12-02) Slices solved together when there are more workers than time steps (skew with few time
         steps): `MagFEMM.solve_slices`, each slice on a copy of the file of the first one.
 - [ ] Tests: the FEMM tests on Windows and Linux, the short ones in the CI, the
-      long ones on demand (Step 7). Done: tests of the parallel runs (`tests/simulation/test_femm_parallel.py`).
+      long ones on demand (Step 7). Done: tests of the parallel runs (`tests/magnetics/test_femm_parallel.py`).
   - [x] (2026-12-02) Short FEMM tests (27) pass with 5.0 on Windows, after fixes found with them: plots of one
         time step, `plot_pareto` (needs `solver=`). CI job `femm` (Ubuntu, Python 3.11 and 3.14): FEMM 5.0 built by
         the tool, kept in the cache of the CI until the script changes.

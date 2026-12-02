@@ -14,7 +14,7 @@ from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 
-from tests.plot.lam_wind import wind_mat
+from tests._windings import wind_mat
 
 
 def test_LamHole_notch(tmp_path):

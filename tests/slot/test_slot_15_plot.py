@@ -8,7 +8,7 @@ from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w15 import SlotW15
 
-from tests.plot.lam_wind import wind_mat
+from tests._windings import wind_mat
 
 
 """pytesy for Lamination with winding plot"""
