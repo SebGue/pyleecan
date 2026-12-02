@@ -78,6 +78,9 @@ the v1 imports, `_core/v1_imports.py`; `tests/repository/test_v1_imports.py`).
 
 ## Conventions
 
+- Class module (`slot_w11.py`: `SlotW11`): the class first (its body, then its methods in alphabetical
+  order), then the internal functions and classes of the module; before the class only what its
+  definition or the values before it use (`tests/repository/test_class_layout.py`).
 - Absolute imports (`ruff` TID252, `tests/repository/test_absolute_imports.py`),
   relative ones only in `_vendor`.
 - Packages and modules in lowercase snake_case, without `_` before a number.
