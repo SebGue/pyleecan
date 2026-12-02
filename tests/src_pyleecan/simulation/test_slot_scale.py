@@ -22,10 +22,10 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from os.path import join
 
 import pytest
+from numpy.testing import assert_allclose
 
 
 @pytest.mark.femm
-@pytest.mark.slow
 def test_slot_scale(tmp_path):
     Toyota_Prius = load_machine("Toyota_Prius")
     ref_simu = Simu1(name="test_slot_scale", machine=Toyota_Prius)
@@ -89,7 +89,7 @@ def test_slot_scale(tmp_path):
             symbol="stat_slot",
             unit="",
             setter=slot_scale,
-            value=linspace(0.1, 1.1, 11).tolist(),
+            value=[0.1, 0.6, 1.1],  # 11 values in v1
         )
     ]
 
@@ -119,6 +119,10 @@ def test_slot_scale(tmp_path):
 
     # Execute every simulation
     results = ref_simu.run()
+    # The torque decreases with the slot size (FEMM 5.0)
+    assert len(results["Tem_av"].result) == 3
+    assert_allclose(results["Tem_av"].result, [19.06, 18.41, 17.06], rtol=0.05)
+    assert len(results["B"].result) == 3
 
     results.plot_multi(
         x_symbol="stat_slot",

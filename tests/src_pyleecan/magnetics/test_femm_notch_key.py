@@ -20,9 +20,7 @@ from pyleecan.definitions import dict_2D
 
 
 
-# python -m pytest ./tests/magnetics/test_femm_notch_key.py
-@pytest.mark.slow
-@pytest.mark.very_slow
+# python -m pytest ./tests/src_pyleecan/magnetics/test_femm_notch_key.py
 @pytest.mark.femm
 def test_FEMM_NotchKey_Airgap(tmp_path):
     """Validation of NotchKey in FEMM"""
@@ -74,7 +72,6 @@ def test_FEMM_NotchKey_Airgap(tmp_path):
         is_show_fig=False,
     )
     fig.savefig(join(res_path, "machine_sym.png"))
-    fig.savefig(join(res_path, "machine_sym.svg"), format="svg")
 
     fig, ax = B.plot(
         save_path=join(res_path, "machine_full.png"),
@@ -82,11 +79,9 @@ def test_FEMM_NotchKey_Airgap(tmp_path):
         is_show_fig=False,
     )
     fig.savefig(join(res_path, "machine_full.png"))
-    fig.savefig(join(res_path, "machine_full.svg"), format="svg")
 
     fig, ax = B.rotor.plot(is_add_arrow=True, is_show_fig=False, machine=B)
     fig.savefig(join(res_path, "rotor.png"))
-    fig.savefig(join(res_path, "rotor.svg"), format="svg")
 
     # plt.show()
     # Check periodicity
@@ -149,8 +144,6 @@ def test_FEMM_NotchKey_Airgap(tmp_path):
     return out
 
 
-@pytest.mark.slow
-@pytest.mark.very_slow
 @pytest.mark.femm
 def test_FEMM_NotchKey_inner(tmp_path):
     """Validation of NotchKey in FEMM"""
@@ -199,7 +192,6 @@ def test_FEMM_NotchKey_inner(tmp_path):
         is_show_fig=False,
     )
     fig.savefig(join(res_path, "machine_sym.png"))
-    fig.savefig(join(res_path, "machine_sym.svg"), format="svg")
 
     fig, ax = B.plot(
         save_path=join(res_path, "machine_full.png"),
@@ -207,11 +199,9 @@ def test_FEMM_NotchKey_inner(tmp_path):
         is_show_fig=False,
     )
     fig.savefig(join(res_path, "machine_full.png"))
-    fig.savefig(join(res_path, "machine_full.svg"), format="svg")
 
     fig, ax = B.rotor.plot(is_add_arrow=True, is_show_fig=False, machine=B)
     fig.savefig(join(res_path, "rotor.png"))
-    fig.savefig(join(res_path, "rotor.svg"), format="svg")
 
     # plt.show()
     # Check periodicity
@@ -274,8 +264,6 @@ def test_FEMM_NotchKey_inner(tmp_path):
     return out
 
 
-@pytest.mark.slow
-@pytest.mark.very_slow
 @pytest.mark.femm
 def test_FEMM_NotchKey_2(tmp_path):
     """Validation of NotchKey in FEMM, 2 key with B(H) curves"""
@@ -324,11 +312,9 @@ def test_FEMM_NotchKey_2(tmp_path):
         is_show_fig=False,
     )
     fig.savefig(join(res_path, "machine_full.png"))
-    fig.savefig(join(res_path, "machine_full.svg"), format="svg")
 
     fig, ax = B.rotor.plot(is_add_arrow=True, is_show_fig=False, machine=B)
     fig.savefig(join(res_path, "rotor.png"))
-    fig.savefig(join(res_path, "rotor.svg"), format="svg")
 
     # plt.show()
     # Check periodicity
@@ -360,8 +346,6 @@ def test_FEMM_NotchKey_2(tmp_path):
     return out
 
 
-@pytest.mark.slow
-@pytest.mark.very_slow
 @pytest.mark.femm
 def test_FEMM_NotchKey_NoCut(tmp_path):
     """Validation of NotchKey in FEMM, No key on Ox axis"""
@@ -424,11 +408,9 @@ def test_FEMM_NotchKey_NoCut(tmp_path):
         is_show_fig=False,
     )
     fig.savefig(join(res_path, "machine_full.png"))
-    fig.savefig(join(res_path, "machine_full.svg"), format="svg")
 
     fig, ax = B.rotor.plot(is_add_arrow=True, is_show_fig=False, machine=B)
     fig.savefig(join(res_path, "rotor.png"))
-    fig.savefig(join(res_path, "rotor.svg"), format="svg")
 
     # Check periodicity
     assert B.comp_periodicity_spatial() == (1, True)

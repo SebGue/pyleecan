@@ -138,7 +138,7 @@ Conv_test["test_obj"].slot.convert_to_H0_bore(lam=Conv_test["test_obj"])
 slotCirc_test.append(Conv_test)
 
 
-# python -m pytest ./tests/slot/test_slot_circ_meth.py
+# python -m pytest ./tests/src_pyleecan/slot/test_slot_circ_meth.py
 class Test_SlotCirc_meth(object):
     """pytest for SlotCirc methods"""
 

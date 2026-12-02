@@ -13,9 +13,6 @@ from pyleecan.definitions import dict_2D
 
 
 is_show_fig = False
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_set_previous(tmp_path):
     """test to validate set previous .ans result file in current .fem to use it as initialization

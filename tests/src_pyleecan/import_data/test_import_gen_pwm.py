@@ -1,22 +1,22 @@
 from os.path import join
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pytest
 
 from pyleecan.import_data.import_gen_pwm import ImportGenPWM
 
 
-@pytest.mark.slow
-@pytest.mark.very_slow
 def testSPWM(tmp_path, is_save_fig=False):
-    """Check"""
+    """Every mode of frequency, of switching frequency and of carrier: voltages of a three-phase
+    inverter (levels of Vdc1 / 3, sum of the phases 0)"""
     # fs, duration, f,fmax,fmode, fswimode,fswi, fswi_max,typePWM, Vdc1, U0, type_carrier
     for ii in range(2):
         for jj in range(5):
             for hh in range(4):
                 test_obj = ImportGenPWM(
                     fs=96000 / 100,
-                    duration=2,
+                    duration=0.5,  # The modes are tested (2 s in v1)
                     f=1,
                     fmax=5,
                     fmode=ii,
@@ -35,6 +35,10 @@ def testSPWM(tmp_path, is_save_fig=False):
                 )
                 # Generate the signal
                 Uabc, Vas, _, carrier, time = test_obj.get_data()
+                assert Uabc.shape == (time.size, 3) and Vas.shape == carrier.shape == time.shape
+                levels = Uabc / (2 / 3)  # Vdc1 / 3
+                np.testing.assert_allclose(levels, np.round(levels), atol=1e-9)
+                np.testing.assert_allclose(Uabc.sum(axis=1), 0, atol=1e-9)
 
                 # print(f"{ii}/1, {jj}/4, {hh}/3")
 
@@ -57,9 +61,6 @@ def testSPWM(tmp_path, is_save_fig=False):
                             + "_SPWM.png",
                         )
                     )
-
-
-@pytest.mark.slow
 def testDPWM(tmp_path, is_save_fig=False):
     """Check"""
     for ii in range(9):

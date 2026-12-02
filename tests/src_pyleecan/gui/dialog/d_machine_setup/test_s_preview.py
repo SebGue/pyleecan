@@ -54,7 +54,7 @@ IPMSM_dict = {
 load_preview_test = [SCIM_dict, IPMSM_dict]
 
 
-# python -m pytest ./tests/gui/dialog/d_machine_setup/test_s_preview.py
+# python -m pytest ./tests/src_pyleecan/gui/dialog/d_machine_setup/test_s_preview.py
 class TestSPreview(object):
     def setup_method(self):
         """Setup the workspace and the GUI"""

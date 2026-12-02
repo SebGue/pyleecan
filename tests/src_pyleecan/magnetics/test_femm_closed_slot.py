@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 from pyleecan import load_machine, load_material
 from pyleecan.simulation.op_dq import OPdq
@@ -5,10 +6,6 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
-
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_closed_slot():
     """Test to compute the Flux in FEMM with closed slots and make sure that the simulation is running."""
@@ -35,6 +32,8 @@ def test_FEMM_closed_slot():
     )
 
     out = simu.run()
+    # Value of a run with FEMM 5.0 (non-regression; FEMM 4.2: other mesh)
+    assert np.sqrt(np.mean(out.mag.B.components["radial"].values ** 2)) == pytest.approx(0.660, rel=0.02)
 
     return out
 

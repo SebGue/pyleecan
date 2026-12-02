@@ -16,8 +16,6 @@ from pyleecan.definitions import dict_2D
 
 
 # python -m pytest ./Tests/Validation/Magnetics/test_FEMM_LamSlotMagNS.py
-@pytest.mark.slow
-@pytest.mark.very_slow
 @pytest.mark.femm
 def test_FEMM_LamSlotMagNS(tmp_path):
     """Validation of LamSlotMagNS in FEMM"""

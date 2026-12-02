@@ -36,7 +36,6 @@ mesh_dict = {
 
 
 @pytest.mark.elmer
-@pytest.mark.slow
 def test_ipm_Elmer():
     Toyota_Prius = load_machine("Toyota_Prius")
     Toyota_Prius.stator.slot.H1 = 1e-3
@@ -65,7 +64,7 @@ def test_ipm_Elmer():
     # simu.input.Na_tot = 2048     # Spatial discretization
     simu.input.OP = OPdq(N0=2000)  # Rotor speed [rpm]
     p = Toyota_Prius.stator.winding.p
-    time = linspace(0, 60 / simu.input.OP.N0, num=32 * p, endpoint=False)
+    time = linspace(0, 60 / simu.input.OP.N0, num=4 * p, endpoint=False)  # 32 * p in v1: the coupling is tested
     simu.input.time = time
     simu.input.angle = linspace(0, 2 * pi, num=2048, endpoint=False)
     I0 = 250
@@ -106,7 +105,6 @@ def test_ipm_Elmer():
 
 
 @pytest.mark.elmer
-@pytest.mark.slow
 def test_spm_Elmer():
     # Import the machine from a script
     PMSM_A = load_machine("SPMSM_001")
@@ -126,7 +124,7 @@ def test_spm_Elmer():
     # simu.input.Na_tot = 2048     # Spatial discretization
     simu.input.OP = OPdq(N0=2000)  # Rotor speed [rpm]
     p = PMSM_A.stator.winding.p
-    time = linspace(0, 60 / simu.input.OP.N0, num=32 * p, endpoint=False)
+    time = linspace(0, 60 / simu.input.OP.N0, num=4 * p, endpoint=False)  # 32 * p in v1: the coupling is tested
     simu.input.time = time
     simu.input.angle = linspace(0, 2 * pi, num=2048, endpoint=False)
     I0 = 150

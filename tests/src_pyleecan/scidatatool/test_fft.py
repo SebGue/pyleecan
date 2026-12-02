@@ -947,3 +947,25 @@ if __name__ == "__main__":
     test_fft1d_non_uniform(is_add_zero_freq=False)
     # test_fft1d_non_uniform(is_add_zero_freq=False)
     # test_fft2_interp()
+
+
+@pytest.mark.parametrize("number", [8, 9])
+def test_fft_nyquist(number):
+    """Even number of samples: the last frequency (Nyquist) is not doubled; the signal is rebuilt
+    from the spectrum (its Nyquist amplitude was doubled in v1)"""
+    Time = DataLinspace(
+        name="time", unit="s", initial=0, final=1, number=number, include_endpoint=False
+    )
+    time = Time.get_values()
+    signal = 2 + np.cos(np.pi * 8 * time) + 0.5 * np.sin(4 * np.pi * time)
+    Signal = DataTime(name="x", symbol="x", unit="m", axes=[Time], values=signal)
+    result = Signal.get_along("freqs")
+    rebuilt = sum(
+        np.real(value * np.exp(2j * np.pi * freq * time))
+        for freq, value in zip(result["freqs"], result["x"])
+    )
+    np.testing.assert_allclose(rebuilt, signal, atol=1e-12)
+    if number % 2 == 0:
+        assert np.abs(result["x"][-1]) == pytest.approx(1)
+        back = Signal.time_to_freq().freq_to_time().get_along("time")["x"]
+        np.testing.assert_allclose(back, signal, atol=1e-12)

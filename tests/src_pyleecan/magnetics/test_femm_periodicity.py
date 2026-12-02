@@ -27,9 +27,7 @@ from pyleecan.definitions import dict_2D
 
 
 
-# python -m pytest ./tests/magnetics/test_femm_periodicity.py
-@pytest.mark.slow
-@pytest.mark.very_slow
+# python -m pytest ./tests/src_pyleecan/magnetics/test_femm_periodicity.py
 @pytest.mark.femm
 def test_FEMM_periodicity_time_no_periodicity_a(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
@@ -62,7 +60,7 @@ def test_FEMM_periodicity_time_no_periodicity_a(tmp_path):
         is_periodicity_a=False,
         is_periodicity_t=True,
         nb_worker=cpu_count(),
-        # Kmesh_fineness=2,
+        Kmesh_fineness=0.5,  # Both runs on the same mesh
     )
     simu.force = ForceMT()
 
@@ -167,9 +165,6 @@ def test_FEMM_periodicity_time_no_periodicity_a(tmp_path):
     # Compare both simu
     assert_array_almost_equal((Prad - Prad2) / Prad2, 0, decimal=2)
     assert_array_almost_equal(time3, time4, decimal=6)
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_periodicity_time(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
@@ -326,10 +321,6 @@ def test_FEMM_periodicity_time(tmp_path):
     time = result_AGSF2["time"]
 
     assert_array_almost_equal(Prad / 100000, Prad2 / 100000, decimal=2)
-
-
-@pytest.mark.slow
-@pytest.mark.very_slow
 @pytest.mark.femm
 def test_FEMM_periodicity_angle(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
@@ -502,9 +493,6 @@ def test_FEMM_periodicity_angle(tmp_path):
     Brad2 = result2["radial"]
 
     assert_array_almost_equal(Brad, Brad2, decimal=1)
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_Bore_sym(tmp_path):
     """Check that angular periodicity can be applied on Bore shape"""
@@ -664,10 +652,6 @@ def test_Bore_sym(tmp_path):
     Brad2 = result2["radial"]
 
     assert_array_almost_equal(Brad, Brad2, decimal=1)
-
-
-@pytest.mark.slow
-@pytest.mark.very_slow
 @pytest.mark.femm
 def test_Ring_Magnet(tmp_path):
     """Check that a machine with Ring magnet can be simulated with sym"""
@@ -755,9 +739,6 @@ def test_Ring_Magnet(tmp_path):
     # Compare both simu
     assert_array_almost_equal((Brad - Brad2) / Brad2, 0, decimal=2)
     assert_array_almost_equal(time, time2, decimal=6)
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_Ring_Magnet_2(tmp_path):
     """Check that a machine with 2 Ring magnet can be simulated with sym"""

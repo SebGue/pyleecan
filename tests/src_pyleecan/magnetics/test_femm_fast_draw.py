@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 from numpy import pi
 from pyleecan import load_material
@@ -118,9 +119,6 @@ machine292.rotor.slot = SlotW29(
     Zs=12, W0=5e-3, W1=30e-3, W2=30e-3, H0=10e-3, H1=0, H2=50e-3
 )
 machine_list.append(machine292)
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 @pytest.mark.parametrize("test_machine", machine_list)
 def test_FEMM_fast_draw(test_machine, is_plot=False):
@@ -155,7 +153,7 @@ def test_FEMM_fast_draw(test_machine, is_plot=False):
     simu = Simu1(name="test_fast_draw", machine=test_machine)
 
     simu.input = InputCurrent(
-        OP=OPdq(N0=1200, Id_ref=0, Iq_ref=0),
+        OP=OPdq(N0=1200, Id_ref=0, Iq_ref=10),
         Ir=None,
         Na_tot=2**6,
         Nt_tot=1,
@@ -173,6 +171,8 @@ def test_FEMM_fast_draw(test_machine, is_plot=False):
     simu.force = None
 
     out = simu.run()
+    # The windings are drawn and fed: a field in the air gap
+    assert np.sqrt(np.mean(out.mag.B.components["radial"].values ** 2)) > 0
 
 
 # To run it without pytest

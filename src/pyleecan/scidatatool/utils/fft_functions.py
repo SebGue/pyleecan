@@ -300,6 +300,12 @@ def comp_fftn(values: np.ndarray, axes_list, is_real: bool = True):
                     slice_0 *= 0.5
                 other_values = np.delete(values_FT, 0, axis=axes[-1])
                 values_FT = np.insert(other_values, 0, slice_0, axis=axes[-1])
+            if values.shape[axes[-1]] % 2 == 0:
+                # Even number of samples: the last frequency (Nyquist) has no conjugate
+                # either, it is not doubled (as f=0)
+                nyquist: list[slice | int] = [slice(None)] * values_FT.ndim
+                nyquist[axes[-1]] = -1
+                values_FT[tuple(nyquist)] *= 0.25 if is_twice else 0.5
             values_FT2 = 2.0 * np.fft.fftshift(values_FT, axes=axes[:-1]) / size
             if is_twice:
                 values_FT2 *= 2.0
@@ -478,6 +484,10 @@ def comp_ifftn(values: np.ndarray, axes_requ_list, is_real: bool = True, axes_li
                 slice_0 *= 2
             other_values = np.delete(values_shift, 0, axis=axes[-1])
             values = np.insert(other_values, 0, slice_0, axis=axes[-1])
+            # Last frequency (Nyquist, even number of samples): not doubled in comp_fftn
+            nyquist: list[slice | int] = [slice(None)] * values.ndim
+            nyquist[axes[-1]] = -1
+            values[tuple(nyquist)] *= 4 if is_half else 2
             values_IFT = np.fft.irfftn(values, axes=axes)
         elif is_half:
             values = values * size / 2

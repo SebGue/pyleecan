@@ -11,7 +11,6 @@ from pyleecan.slot.slot_w10 import SlotW10
 
 
 @pytest.mark.gmsh
-@pytest.mark.slow
 def test_slot_10(tmp_path):
     """Check generation of the 3D mesh of Slot 10 with gmsh"""
     if isinstance(gmsh_pyleecan, ImportError):

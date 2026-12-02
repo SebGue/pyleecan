@@ -39,9 +39,6 @@ mesh_dict_1 = {
     "ROTOR_BORE_CURVE": 100,
     "Lamination_Rotor_Bore_Radius_Ext": 100,
 }
-
-
-@pytest.mark.slow
 @pytest.mark.elmer
 class Test_StructElmer(object):
     """Test some basic workflow of StructElmer simulations"""

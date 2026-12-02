@@ -18,9 +18,6 @@ param_list = [
     {"strategy": "Sine", "type_PWM": 8, "val1": 0.34, "val2": 0.371},
     {"strategy": "Space_Vector", "type_PWM": 7, "val1": 0.23, "val2": 0.393},
 ]
-
-
-@pytest.mark.slow
 @pytest.mark.parametrize("param_dict", param_list)
 def test_EEC_PWM(param_dict):
     """Validate that voltage amplitudes are consistent with modulation index"""

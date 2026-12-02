@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from inspect import signature
+
 import os
 from typing import TYPE_CHECKING, ClassVar
 
@@ -402,14 +404,20 @@ class Output(PyleecanModel):
 
         """
 
+        def call(method):
+            """Value of a get method; the output given if it needs it (no parent link)"""
+            if "output" in signature(method).parameters:
+                return method(output=self)
+            return method()
+
         # Get Data object names
         phys = getattr(self, data_str.split(".")[0])
         if "get_" in data_str.split(".")[1]:  # get method
             if "[" in data_str.split(".")[1]:  # dict
-                d = getattr(phys, data_str.split(".")[1].split("[")[0])()
+                d = call(getattr(phys, data_str.split(".")[1].split("[")[0]))
                 data = d[data_str.split("[")[1].rstrip("]")]
             else:
-                data = getattr(phys, data_str.split(".")[1])()
+                data = call(getattr(phys, data_str.split(".")[1]))
         elif "[" in data_str.split(".")[1]:  # dict
             d = getattr(phys, data_str.split(".")[1].split("[")[0])
             data = d[data_str.split(".")[1].split("[")[1].rstrip("]")]

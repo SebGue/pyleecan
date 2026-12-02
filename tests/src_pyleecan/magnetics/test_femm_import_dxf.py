@@ -1,3 +1,4 @@
+import numpy as np
 from os.path import join
 from pyleecan import load_machine
 from tests._test_paths import TEST_DATA_DIR
@@ -11,9 +12,6 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 import pytest
 from pyleecan.definitions import dict_2D
 from pyleecan.definitions import DATA_DIR
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_import_dxf(tmp_path):
     """Validation of the TOYOTA Prius electrical machine.
@@ -69,6 +67,9 @@ def test_FEMM_import_dxf(tmp_path):
     # Run both simulations
     out = simu.run()
     out2 = simu2.run()
+    # The rotor read from the DXF file gives the same results (its lines differ a little)
+    assert out.mag.Tem_av == pytest.approx(out2.mag.Tem_av, rel=1e-3)
+    assert np.sqrt(np.mean(out.mag.B.components["radial"].values ** 2)) == pytest.approx(np.sqrt(np.mean(out2.mag.B.components["radial"].values ** 2)), rel=0.01)
 
     # Plot/compare the flux
     out.mag.B.plot_2D_Data(

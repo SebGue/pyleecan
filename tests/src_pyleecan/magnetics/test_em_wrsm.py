@@ -9,9 +9,6 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.definitions import dict_2D
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_compare_Zoe(tmp_path):
     """Test compute the Flux in FEMM of machine Zoe, with and without symmetry"""

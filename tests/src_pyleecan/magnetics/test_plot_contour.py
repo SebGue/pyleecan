@@ -12,8 +12,6 @@ from pyleecan.simulation.simu1 import Simu1
 from pyleecan.machine.skew import Skew
 
 
-@pytest.mark.slow
-@pytest.mark.very_slow
 @pytest.mark.femm
 def test_SPMSM015_plot_contour_B_FEMM(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
@@ -55,6 +53,7 @@ def test_SPMSM015_plot_contour_B_FEMM(tmp_path):
         is_show_fig=False,
         save_path=join(tmp_path, "plot_mesh_stator.png"),
     )
+    assert {x.name for x in tmp_path.iterdir()} >= {"plot_mesh.png", "plot_mesh_stator.png"}
     # out.mag.get_meshsolution().plot_contour(
     #     is_animated=True,
     #     group_names="stator core",
@@ -63,8 +62,6 @@ def test_SPMSM015_plot_contour_B_FEMM(tmp_path):
     # )
 
 
-@pytest.mark.slow
-@pytest.mark.very_slow
 @pytest.mark.femm
 def test_Benchmark_plot_contour_B_FEMM(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
@@ -74,18 +71,18 @@ def test_Benchmark_plot_contour_B_FEMM(tmp_path):
 
     simu.input = InputCurrent(
         OP=OPdq(Id_ref=0, Iq_ref=0, N0=2504),
-        Na_tot=2048,
-        Nt_tot=50,
+        Na_tot=256,
+        Nt_tot=3,  # The plots are tested, not the field (time[2] plotted with skew)
     )
 
-    # Definition of the magnetic simulation: with periodicity
     simu.mag = MagFEMM(
         type_BH_stator=0,
         type_BH_rotor=0,
         is_periodicity_a=False,
-        is_periodicity_t=True,
+        is_periodicity_t=False,
         is_get_meshsolution=True,
-        nb_worker=int(0.5 * cpu_count()),
+        nb_worker=3,
+        Kmesh_fineness=0.5,
     )
 
     out = simu.run()
@@ -105,10 +102,10 @@ def test_Benchmark_plot_contour_B_FEMM(tmp_path):
         is_show_fig=False,
         save_path=join(tmp_path, "plot_mesh_stator.png"),
     )
+    assert out.mag.B.components["radial"].values.shape[0] == 3  # Time steps
+    assert {x.name for x in tmp_path.iterdir()} >= {"plot_B_mesh.png", "plot_mesh_stator.png"}
 
 
-@pytest.mark.slow
-@pytest.mark.very_slow
 @pytest.mark.femm
 def test_Benchmark_skew_plot_contour_B_FEMM(tmp_path):
     """Validation of the implementaiton of periodic angle axis in Magnetic (MagFEMM) and Force (ForceMT) modules"""
@@ -118,18 +115,18 @@ def test_Benchmark_skew_plot_contour_B_FEMM(tmp_path):
 
     simu.input = InputCurrent(
         OP=OPdq(Id_ref=0, Iq_ref=0, N0=2504),
-        Na_tot=2048,
-        Nt_tot=50,
+        Na_tot=256,
+        Nt_tot=3,  # The plots are tested, not the field (time[2] plotted with skew)
     )
 
-    # Definition of the magnetic simulation: with periodicity
     simu.mag = MagFEMM(
         type_BH_stator=0,
         type_BH_rotor=0,
         is_periodicity_a=False,
-        is_periodicity_t=True,
+        is_periodicity_t=False,
         is_get_meshsolution=True,
-        nb_worker=int(0.5 * cpu_count()),
+        nb_worker=3,
+        Kmesh_fineness=0.5,
     )
 
     simu.machine.rotor.skew = Skew(
@@ -157,3 +154,5 @@ def test_Benchmark_skew_plot_contour_B_FEMM(tmp_path):
         is_show_fig=False,
         save_path=join(tmp_path, "plot_mesh_stator.png"),
     )
+    assert out.mag.B.components["radial"].values.shape[0] == 3  # Time steps
+    assert {x.name for x in tmp_path.iterdir()} >= {"plot_B_mesh.png", "plot_mesh_stator.png"}

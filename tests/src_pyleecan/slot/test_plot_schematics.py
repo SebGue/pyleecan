@@ -265,7 +265,7 @@ hole_test.append(
 plot_test.extend(hole_test)
 
 
-# python -m pytest ./tests/slot/test_plot_schematics.py
+# python -m pytest ./tests/src_pyleecan/slot/test_plot_schematics.py
 class Test_plot_schematics(object):
     def test_BoreFlower(self, tmp_path):
         """Bore Flower schematics"""

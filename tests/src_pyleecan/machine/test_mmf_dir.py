@@ -36,9 +36,6 @@ param_list = [
 ]
 
 is_show_fig = False
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 @pytest.mark.parametrize("param_dict", param_list)
 def test_mmf_dir(param_dict, nb_worker=int(cpu_count() / 2)):

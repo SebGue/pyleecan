@@ -13,9 +13,6 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.definitions import dict_2D
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_parallelization_mag(tmp_path):
     """test parallelization of FEMM to get B, Tem, PhiWind"""
@@ -116,9 +113,6 @@ def test_FEMM_parallelization_mag(tmp_path):
     assert_allclose(out.mag.Tem.values, out2.mag.Tem.values, rtol=1e-5, atol=1e-5)
 
     return out, out2
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_parallelization_meshsolution(tmp_path):
     """test parallelization of FEMM to get meshsolution"""
@@ -158,6 +152,7 @@ def test_FEMM_parallelization_meshsolution(tmp_path):
         is_periodicity_t=False,
         is_get_meshsolution=True,
         nb_worker=1,
+        Kmesh_fineness=0.5,
     )
     simu.force = None
     simu.struct = None
@@ -168,80 +163,19 @@ def test_FEMM_parallelization_meshsolution(tmp_path):
     out = simu.run()
     out2 = simu2.run()
 
-    # %%
-    # Plots solution computed without parallelization
-    out.mag.get_meshsolution().plot_mesh(
-        save_path=join(tmp_path, simu.name + "_mesh_not_parallel.png"),
-        is_show_fig=False,
-    )
+    # The same mesh solution with 1 and 3 workers
+    mesh, mesh2 = out.mag.get_meshsolution(), out2.mag.get_meshsolution()
+    for label in ("B", "H", "\\mu"):
+        field = mesh.get_field(label=label)
+        assert_allclose(mesh2.get_field(label=label), field, atol=1e-5 * abs(field).max())
 
-    out.mag.get_meshsolution().get_group("stator core").plot_mesh(
-        save_path=join(tmp_path, simu.name + "_mesh_stator_not_parallel.png"),
-        is_show_fig=False,
+    # Plots of the mesh solution computed with parallelization
+    mesh2.plot_mesh(save_path=join(tmp_path, "mesh.png"), is_show_fig=False)
+    mesh2.get_group(["stator core", "/", "airgap", "stator winding"]).plot_mesh(
+        save_path=join(tmp_path, "mesh_stator_interface.png"), is_show_fig=False
     )
-
-    out.mag.get_meshsolution().get_group(
-        ["stator core", "/", "airgap", "stator winding"]
-    ).plot_mesh(
-        save_path=join(
-            tmp_path,
-            simu.name + "_mesh_stator_interface_not_parallel.png",
-        ),
-        is_show_fig=False,
-    )
-
-    out.mag.get_meshsolution().plot_contour(
-        label="\\mu",
-        save_path=join(tmp_path, simu.name + "_mu_not_parallel.png"),
-        is_show_fig=False,
-    )
-    out.mag.get_meshsolution().plot_contour(
-        label="B",
-        save_path=join(tmp_path, simu.name + "_B_not_parallel.png"),
-        is_show_fig=False,
-    )
-    out.mag.get_meshsolution().plot_contour(
-        label="H",
-        save_path=join(tmp_path, simu.name + "_H_not_parallel.png"),
-        is_show_fig=False,
-    )
-
-    # %%
-    # Plots solution computed with parallelization
-    out2.mag.get_meshsolution().plot_mesh(
-        save_path=join(tmp_path, simu.name + "_mesh_parallel.png"), is_show_fig=False
-    )
-
-    out2.mag.get_meshsolution().get_group("stator core").plot_mesh(
-        save_path=join(tmp_path, simu.name + "_mesh_stator_parallel.png"),
-        is_show_fig=False,
-    )
-
-    out2.mag.get_meshsolution().get_group(
-        ["stator core", "/", "airgap", "stator winding"]
-    ).plot_mesh(
-        save_path=join(
-            tmp_path,
-            simu.name + "_mesh_stator_interface_parallel.png",
-        ),
-        is_show_fig=False,
-    )
-
-    out2.mag.get_meshsolution().plot_contour(
-        label="\\mu",
-        save_path=join(tmp_path, simu.name + "_mu_parallel.png"),
-        is_show_fig=False,
-    )
-    out2.mag.get_meshsolution().plot_contour(
-        label="B",
-        save_path=join(tmp_path, simu.name + "_B_parallel.png"),
-        is_show_fig=False,
-    )
-    out2.mag.get_meshsolution().plot_contour(
-        label="H",
-        save_path=join(tmp_path, simu.name + "_H_parallel.png"),
-        is_show_fig=False,
-    )
+    mesh2.plot_contour(label="B", save_path=join(tmp_path, "B.png"), is_show_fig=False)
+    assert len(list(tmp_path.iterdir())) == 3
 
     return out, out2
 

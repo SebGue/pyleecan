@@ -161,7 +161,6 @@ def test_axis_LamHole(tmp_path):
 
 
 @pytest.mark.femm
-@pytest.mark.slow
 def test_axis_LamWind(tmp_path):
     """Axis convention for LamWind"""
     SCIM_001 = load_machine("Railway_Traction")
@@ -283,3 +282,4 @@ def test_axis_LamWind(tmp_path):
     fig.axes[0].text(d_angle, max(max(Br)), "Max of mmf")
     fig.savefig(join(tmp_path, "test_axis_LamWind_flux.png"))
     plt.close("all")
+    assert len(list(tmp_path.glob("test_axis_LamWind*.png"))) == 4  # Each figure saved

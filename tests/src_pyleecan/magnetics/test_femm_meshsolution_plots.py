@@ -13,9 +13,6 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.output.output import Output
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan._core.io.load import load
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_meshsolution_plots_SPMSM(tmp_path):
     """Validation of a polar SIPMSM with surface magnet
@@ -127,10 +124,8 @@ def test_FEMM_meshsolution_plots_SPMSM(tmp_path):
         is_show_fig=False,
     )
 
+    assert len(list(tmp_path.glob("*.png"))) == 9  # Each figure saved
     return out
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_meshsolution_plots_slotless(tmp_path):
     """Validation of extracting FEMM data with MeshSolution.
@@ -228,7 +223,8 @@ def test_FEMM_meshsolution_plots_slotless(tmp_path):
     # Test to load the Meshsolution object (inside the output):
     FEMM = load(load_path)
 
-    # TODO : out.compare(FEMM)
+    # The same mesh solution after save and load
+    assert FEMM.mag.get_meshsolution() == out.mag.get_meshsolution()
 
     # [Important] To test that fields are still working after saving and loading
     FEMM.mag.get_meshsolution().plot_mesh(
@@ -246,9 +242,6 @@ def test_FEMM_meshsolution_plots_slotless(tmp_path):
         save_path=join(tmp_path, simu.name + "_mu_rotor_load.png"),
         is_show_fig=False,
     )
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_meshsolution_plots_Prius(tmp_path):
     """Validation of extracting FEMM data with MeshSolution with Toyota Prius electrical machine."""
@@ -349,7 +342,8 @@ def test_FEMM_meshsolution_plots_Prius(tmp_path):
     # Test to load the Meshsolution object (inside the output):
     FEMM = load(load_path)
 
-    # TODO : out.compare(FEMM)
+    # The same mesh solution after save and load
+    assert FEMM.mag.get_meshsolution() == out.mag.get_meshsolution()
 
     # [Important] To test that fields are still working after saving and loading
     FEMM.mag.get_meshsolution().plot_mesh(

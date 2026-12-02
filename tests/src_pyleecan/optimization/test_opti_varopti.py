@@ -36,9 +36,9 @@ def harm1(output):
 
 @pytest.mark.femm
 def test_opti_varopti(tmp_path):
-    # Import the machine from a script
+    """Optimization of a simulation with FEMM (2 generations of 4 individuals: the loop, not the
+    optimum), its results and plots"""
     Toyota_Prius = load_machine("Toyota_Prius")
-    Toyota_Prius.plot()
     rotor_speed = 2000  # [rpm]
 
     # Create the Simulation
@@ -48,10 +48,10 @@ def test_opti_varopti(tmp_path):
     simu_ref.input = InputCurrent()
 
     # time discretization [s]
-    simu_ref.input.Nt_tot = 16
+    simu_ref.input.Nt_tot = 4
 
     # Angular discretization along the airgap circonference for flux density calculation
-    simu_ref.input.Na_tot = 1024
+    simu_ref.input.Na_tot = 256
 
     # Defining Operating Point
     simu_ref.input.OP = OPdq()
@@ -72,8 +72,7 @@ def test_opti_varopti(tmp_path):
         is_periodicity_a=True,  # Use Angular periodicity
         is_periodicity_t=True,  # Use time periodicity,
         is_sliding_band=True,
-        # Kmesh_fineness = 0.2, # Decrease mesh precision
-        # Kgeo_fineness = 0.2, # Decrease mesh precision
+        Kmesh_fineness=0.5,  # Coarse mesh: the loop is tested, not the values
     )
 
     # We only use the magnetic part
@@ -133,7 +132,7 @@ def test_opti_varopti(tmp_path):
     ]
 
     # Solving the problem
-    solver = OptiGenAlgNsga2Deap(size_pop=8, nb_gen=8, p_mutate=0.5)
+    solver = OptiGenAlgNsga2Deap(size_pop=4, nb_gen=2, p_mutate=0.5)
 
     # Creating a VarOpti and launch the simulation
     simu_ref.var_simu = VarOpti(
@@ -145,6 +144,9 @@ def test_opti_varopti(tmp_path):
     )
     simu_ref.var_simu.check(simu=simu_ref)
     res = simu_ref.run()
+    # Each individual of each generation evaluated, with its objectives
+    assert sorted(set(res["ngen"].result)) == [0, 1]
+    assert len(res["ngen"].result) == len(res["Tem_av"].result) == len(res["Tem_h1"].result)
 
     # Create a figure containing 4 subfigures (axes)
     fig, axs = plt.subplots(2, 2, figsize=(8, 8))

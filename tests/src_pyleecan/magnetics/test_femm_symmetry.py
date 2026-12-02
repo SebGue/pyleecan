@@ -13,9 +13,6 @@ from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.magnetics.mag_femm import MagFEMM
 from pyleecan.definitions import dict_2D
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_compare_IPMSM_xxx(tmp_path):
     """Test compute the Flux in FEMM of machine IPMSM_xxx, with and without symmetry"""
@@ -72,9 +69,6 @@ def test_FEMM_compare_IPMSM_xxx(tmp_path):
         is_show_fig=False,
         **dict_2D,
     )
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_compare_IPMSM_xxx_lam_sym(tmp_path):
     """Test compute the Flux in FEMM of machine IPMSM_xxx, with is_fast_draw at True (with lamination symetry) or False (without)"""

@@ -24,8 +24,6 @@ DELTA = 1e-6
 
 
 @pytest.mark.femm
-@pytest.mark.slow
-@pytest.mark.very_slow
 def test_IPMSM_AGSF_spectrum_no_sym():
     """Validation of the AGSF spectrum calculation for IPMSM machine"""
 
@@ -38,7 +36,7 @@ def test_IPMSM_AGSF_spectrum_no_sym():
         OP=OPdq(Id_ref=0, Iq_ref=0, N0=1200),
         Ir=None,
         Na_tot=2**6,
-        Nt_tot=4 * 2**4,
+        Nt_tot=2**4,  # Enough for the transforms checked (64 in v1)
     )
 
     simu.elec = None
@@ -48,6 +46,7 @@ def test_IPMSM_AGSF_spectrum_no_sym():
         type_BH_rotor=1,
         is_periodicity_a=False,
         is_periodicity_t=False,
+        Kmesh_fineness=0.5,  # The transforms are tested, not the field
     )
     simu.force = ForceMT(
         is_periodicity_a=False,
@@ -114,7 +113,6 @@ def test_IPMSM_AGSF_spectrum_no_sym():
 
 
 @pytest.mark.femm
-@pytest.mark.slow
 def test_IPMSM_AGSF_spectrum_sym():
     """Validation of the AGSF spectrum calculation for IPMSM machine with symmetries"""
     # Test 2 : With sym

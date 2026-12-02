@@ -350,14 +350,19 @@ Today (inventory of 2026-12-02, 87 files in `tests/validation` and `tests/src_py
   `post_plot`), `gui` (new machines, preview, simulation, notch addition), `core` (4), `interfaces` (GMSH,
   Elmer), `electrical`, `import_data`, `slot`; `tutorials` left out (rewritten for the release).
 
-- [ ] Classify each file of `tests/validation`, `tests/src_pyleecan/simulation` and of the other folders with FEMM, Elmer,
+- [x] Classify each file of `tests/validation`, `tests/src_pyleecan/simulation` and of the other folders with FEMM, Elmer,
       GMSH or long tests: non-regression or validation, a file mixing both split; durations measured with
       FEMM 5.0.
-- [ ] Layout: the non-regression tests in `tests/<package>` next to the unit tests (`magnetics`, `force`,
+- [x] Layout: the non-regression tests in `tests/<package>` next to the unit tests (`magnetics`, `force`,
       `loss`, `electrical`, `simulation`...), `tests/validation` for the validation cases only; SciDataTool
       tests to `tests/src_pyleecan/scidatatool`. Moves in commits apart (`.git-blame-ignore-revs`).
-- [ ] Non-regression tests made short (a few seconds each with FEMM 5.0, marker `femm` only), each with a
-      check of a value.
+- [x] Non-regression tests made short (a few seconds each with FEMM 5.0, marker `femm` only), each with a
+      check of a value. Done 2026-12-02: `tests/` mirrors the repository (`conventions`, `data`, `packaging`,
+      `src_pyleecan/<package>`, `tools`, `tutorials`; apart `validation` and `to_check`); no `slow` / `very_slow`
+      marker left in `tests/src_pyleecan`; the longest FEMM test 6 s (30 s before: `test_opti_varopti`, AGSF
+      spectrum 22 s, `plot_contour` 19 s, `multi_multi` 17 s, `mag_elmer` 27 s); a checked value added to about
+      20 tests (recorded values, `rel` 0.02 to 0.05, or equality of two runs). Found on the way: FFT Nyquist
+      amplitude doubled (v1), `PostPlot` of `elec.get_Is` (v2).
 - [ ] Gaps found by [coverage.md](coverage.md): loss models (`comp_loss` only run by long tests), the
       machine types without a library machine (`MachineDFIM`, `MachineSRM`, `MachineUD`), common checks on
       the minimum list of machines (Toyota_Prius, Benchmark, SPMSM_015 external rotor, Railway_Traction,

@@ -11,9 +11,6 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 
 is_show_fig = False
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 @pytest.mark.skip(reason="FEMM: unfinished in v1, to run with FEMM 5.0 (docs/v2, Step 11)")
 def test_LSRPM_simulation():

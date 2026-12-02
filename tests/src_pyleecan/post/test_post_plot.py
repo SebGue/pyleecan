@@ -1,3 +1,4 @@
+import pathlib
 
 import pytest
 
@@ -17,9 +18,6 @@ from pyleecan.force.force_mt import ForceMT
 from pyleecan.post.post_plot import PostPlot
 
 from pyleecan.definitions import dict_2D
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_PostPlot():
     """Validation of the PostPlot class to plot airgap flux automatically as postprocessing at the end of the simulation"""
@@ -37,7 +35,7 @@ def test_PostPlot():
 
     simu.input = InputCurrent(
         Na_tot=252 * 8,
-        Nt_tot=20 * 8,
+        Nt_tot=4 * 8,  # The plots are tested (20 * 8 in v1)
         OP=OPdq(N0=1000, Id_ref=Id_ref, Iq_ref=Iq_ref),
     )
 
@@ -150,6 +148,14 @@ def test_PostPlot():
 
     # Run simulations
     out = simu.run()
+    # Each post-processing saved its figure (an error is only logged)
+    files = {x.name for x in pathlib.Path(out.get_path_result()).iterdir()}
+    assert files >= {
+        "plot_B_rad_tan_space.png",
+        "plot_machine_Tem_time.png",
+        "plot_P_radial_space.svg",
+        "plot_Is.png",
+    }
 
     return out
 

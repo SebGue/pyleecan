@@ -287,6 +287,9 @@ Machine, slots and windings:
 - FEMM handler: `callfemm_noeval` (`TypeError`).
 - `get_data_along("time=antiderivate")` of an anti-periodic signal: an offset (the mean over half a period) and
   a wrong first value (the integral over the half period); the antiderivative is now anti-periodic too.
+- FFT (`comp_fftn`, `comp_ifftn`) with an even number of samples: the amplitude of the last frequency (Nyquist)
+  was doubled, and the signal rebuilt from the spectrum was wrong (AGSF spectrum with 16 time steps).
+- `PostPlot` with a get method needing the output (`elec.get_Is`): an error, the figure not drawn.
 - FEMM: boundary conditions of the yoke side of the magnets without symmetry (an index not set).
 - `MagFEMM` without sliding band: the drawn file (or the file of the user, with one worker) was replaced by the one of
   the last time step, the rotor turned: a simulation reusing it (`import_file`) started from a wrong position.

@@ -9,9 +9,6 @@ from pyleecan.magnetics.mag_femm import MagFEMM
 
 import matplotlib.pyplot as plt
 from numpy.testing import assert_array_almost_equal
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_airgap_winding(tmp_path, show_fig=False):
     """Test to compute the Flux in FEMM with winding in the airgap and make sure that the simulation is running."""

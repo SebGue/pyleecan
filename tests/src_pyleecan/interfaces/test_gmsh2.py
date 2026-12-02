@@ -34,9 +34,6 @@ mesh_dict = {
     "airbox_line_2": 10,
     "airbox_arc": 20,
 }
-
-
-@pytest.mark.slow
 @pytest.mark.gmsh
 def test_gmsh_ipm(tmp_path):
     """Check generation of the 2D mesh with gmsh"""
@@ -69,9 +66,6 @@ def test_gmsh_ipm(tmp_path):
         json.dump(gmsh_dict, fw, default=encode_complex, indent=4)
 
     return gmsh_dict
-
-
-@pytest.mark.slow
 @pytest.mark.gmsh
 def test_gmsh_spm(tmp_path):
     """Check generation of the 2D mesh with gmsh"""
@@ -105,9 +99,6 @@ def test_gmsh_spm(tmp_path):
         json.dump(gmsh_dict, fw, default=encode_complex, indent=4)
 
     return gmsh_dict
-
-
-@pytest.mark.slow
 @pytest.mark.gmsh
 # @pytest.mark.SPMSM
 def test_gmsh_benchmark(tmp_path):

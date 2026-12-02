@@ -19,8 +19,8 @@ def test_FEMM_clean():
     # Definition of a sinusoidal current
     simu.input = InputCurrent()
     simu.input.OP = OPdq(Id_ref=-100, Iq_ref=200, N0=2000)
-    simu.input.Nt_tot = 16  # Number of time step
-    simu.input.Na_tot = 1024  # Spatial discretization
+    simu.input.Nt_tot = 4  # Number of time step
+    simu.input.Na_tot = 256  # Spatial discretization
 
     # Definition of the magnetic simulation
     simu.mag = MagFEMM(
@@ -32,9 +32,13 @@ def test_FEMM_clean():
     )
 
     out = simu.run()
+    assert out.mag.meshsolution is not None and out.mag.B is not None
 
     # Clean out.mag and out.mag.internal
     out.mag.clean(3)
+    # Level 3: the mesh solution, the air gap flux density and the torque removed
+    assert out.mag.meshsolution is None and out.mag.B is None and out.mag.Tem is None
+    assert out.mag.Tem_av is not None  # Kept
 
 
 if __name__ == "__main__":

@@ -17,9 +17,7 @@ from pyleecan.definitions import dict_2D
 
 
 
-# python -m pytest ./tests/magnetics/test_femm_lam_hole_ns.py
-@pytest.mark.slow
-@pytest.mark.very_slow
+# python -m pytest ./tests/src_pyleecan/magnetics/test_femm_lam_hole_ns.py
 @pytest.mark.femm
 def test_FEMM_LamHoleNS(tmp_path):
     """Validation of LamHoleNS in FEMM"""

@@ -30,7 +30,7 @@ mpl_logger = logging.getLogger("matplotlib")
 mpl_logger.setLevel(logging.WARNING)
 
 
-# python -m pytest ./tests/gui/dialog/d_machine_setup/test_bore_addition.py
+# python -m pytest ./tests/src_pyleecan/gui/dialog/d_machine_setup/test_bore_addition.py
 class TestBoreAddition(object):
     """Test that the widget SLamShape enables to add Bore shape"""
 

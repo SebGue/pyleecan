@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 from pyleecan import load_machine
 from pyleecan.simulation.op_dq import OPdq
@@ -5,10 +6,6 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.magnetics.mag_femm import MagFEMM
-
-
-
-@pytest.mark.slow
 @pytest.mark.femm
 def test_FEMM_slotless():
     """Test to compute the Flux in FEMM without slots and without sliding band.
@@ -39,6 +36,8 @@ def test_FEMM_slotless():
     )
 
     out = simu.run()
+    # Value of a run with FEMM 5.0 (non-regression; FEMM 4.2: other mesh)
+    assert np.sqrt(np.mean(out.mag.B.components["radial"].values ** 2)) == pytest.approx(0.654, rel=0.02)
 
     return out
 

@@ -3,6 +3,7 @@ from multiprocessing import cpu_count
 from os.path import join
 
 import pytest
+from numpy.testing import assert_allclose
 from numpy import arange, array, exp, linspace, ones, pi, sqrt, zeros
 
 from pyleecan import load_machine
@@ -17,7 +18,6 @@ from pyleecan.scidatatool.plot.plot_2d import plot_2D
 
 
 @pytest.mark.femm
-@pytest.mark.slow
 def test_varload(tmp_path):
     Toyota_Prius = load_machine("Toyota_Prius")
 
@@ -45,14 +45,14 @@ def test_varload(tmp_path):
     Phi0_ref = linspace(60 * pi / 180, 180 * pi / 180, Tem_av_ref.size)
 
     # Choose which operating points to run
-    step = 2  # step=1 to do all OP
+    step = 4  # step=1 to do all OP (the multi-simulation is tested)
     # step=2 to do 1 OP out of 2 (fastest)
     I_simu = arange(0, Tem_av_ref.size, step)
     N_simu = I_simu.size
 
     I0_rms = 250 / sqrt(2)
 
-    simu.input.Nt_tot = 8 * 5  # Number of time step
+    simu.input.Nt_tot = 8  # Number of time step
     simu.input.Na_tot = 2048  # Spatial discretization
     simu.input.OP = OPdq(N0=2000)
 
@@ -107,6 +107,11 @@ def test_varload(tmp_path):
     simu.var_simu.datakeeper_list = [I0_dk, Phi0_dk, B_dk, Phi_wind_stator_dk, Tem_dk]
 
     Xout = simu.run()
+    # One value per operating point (FEMM 5.0, Nt_tot=8); Yang et al: 79, 237, 353, 22
+    assert len(Xout["Tem_av"].result) == N_simu
+    assert_allclose(
+        Xout["Tem_av"].result, [81.3, 263.7, 402.7, -0.5], rtol=0.05, atol=2
+    )
 
     print("Values available in XOutput:")
     print(Xout.xoutput_dict.keys())
@@ -147,4 +152,3 @@ def test_varload(tmp_path):
     )
 
     Xout.print_memory(detail_level=4)
-    return Xout
