@@ -65,7 +65,8 @@ uv run pytest -m "not slow and not very_slow and not femm and not elmer"   # fas
 - No window, and the folder of the user is a temporary one (`tests/conftest.py`). The tests write
   in `tmp_path` (kept for the last 3 runs in the temporary folder), never in the repository.
 - Every class: `tests/core/test_every_class.py`; rules over the whole code (layout, names, imports,
-  docstrings, containers, wheel): `tests/conventions`; tools: `tests/tools` (mirrors `tools/`). Data in
+  docstrings, containers, wheel): `tests/conventions`; tools: `tests/tools` (mirrors `tools/`); vendored
+  code: `tests/vendor`. Data in
   `tests/data`, paths in `tests/_test_paths.py`.
 - Lint: `ruff check` (no warning), `ruff format` (not the GUI); types: `uv run ty check`
   (no error; `_vendor` and the `ui_*` modules excluded, `[tool.ty.src]` of `pyproject.toml`).
