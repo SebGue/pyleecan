@@ -91,16 +91,6 @@ def test_object_list_accepts_none_items():
     assert xoutput.output_list == [None, None]
 
 
-def test_femm_handler_dump_is_loaded():
-    from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
-
-    assert import_class("_FEMMHandler") is _FEMMHandler
-    OutMagFEMM = import_class("OutMagFEMM")
-    dump = {"__class__": "_FEMMHandler", "HandleToFEMM": None}
-    out = load({"__class__": "OutMagFEMM", "handler_list": [dump]})
-    assert isinstance(out.handler_list[0], _FEMMHandler)  # Loaded (both backends)
-
-
 def test_invalid_function_rejected():
     ParamExplorerSet = import_class("ParamExplorerSet")
     with pytest.raises(Exception):

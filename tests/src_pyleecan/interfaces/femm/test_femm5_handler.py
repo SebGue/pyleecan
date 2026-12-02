@@ -1,19 +1,16 @@
-"""Handlers of FEMM 4.2 and 5.0: choice of the version, commands of FEMM 5.0 (without FEMM)."""
+"""Handler of FEMM 5.0 (TCP): answers, errors, commands, program found and started"""
 
 import copy
 import socket
 from threading import Thread
-from unittest import mock
 
 import numpy as np
 import pytest
 
 from pyleecan._core.errors import FEMMError
-from pyleecan.definitions import config_dict
-from pyleecan.interfaces.femm import femm5_handler, femm_handler, handlers
+from pyleecan.interfaces.femm import femm5_handler
 from pyleecan.interfaces.femm.femm5_handler import _FEMM5Handler, find_femm5
 from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
-from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
 
 
 class Server:
@@ -109,24 +106,6 @@ def test_commands(femm):
     assert commands[3] == 'mi_readdxf("a.dxf", 0.1)'
 
 
-def test_airgap_flux(femm):
-    """More angles than in a command"""
-    number = femm5_handler.BLOCK_SIZE + 3
-    handler, commands = femm({})
-    sent = []
-
-    def call_array(command, size):
-        sent.append(command)
-        rows = command.split("(", 2)[2].split(")")[0].count(",")
-        return np.full((rows, size), len(sent))
-
-    with mock.patch.object(handler, "call_array", call_array):
-        femm_object = femm_pyleecan(handler)
-        values = femm_object.read_airgap_flux("bc_ag2", np.linspace(0, 90, number), "")
-    assert values.shape == (number, 2) and len(sent) == 2
-    assert values[-1, 0] == 2 and 'mo_getgapb("bc_ag2",a)' in sent[0]
-
-
 def test_mesh_solution(femm):
     handler, commands = femm({"mo_getallelements()": "1\t2\t3\t0.5\t0.5\t1e-3\t10"})
     array = handler.call_array("mo_getallelements()", 7)
@@ -138,47 +117,6 @@ def test_copy():
     assert type(handler.copy()) is type(copy.deepcopy(handler)) is _FEMM5Handler
     assert handler == _FEMMHandler()  # No value
     assert _FEMMHandler.model_validate(handler.model_dump()) == handler
-
-
-@pytest.mark.parametrize(
-    "environment, config, has_42, path_5, platform, expected",
-    [
-        ("", "", True, "femm", "win32", "5.0"),
-        ("", "", False, "femm", "linux", "5.0"),
-        ("", "", True, None, "win32", "4.2"),
-        ("", "", False, None, "win32", "5.0"),  # Error: 5.0 to install
-        ("", "", False, None, "linux", "5.0"),  # Error: 5.0 to install
-        ("", "5.0", True, None, "win32", "5.0"),
-        ("4.2", "5.0", False, "femm", "win32", "4.2"),
-    ],
-)
-def test_version(monkeypatch, environment, config, has_42, path_5, platform, expected):
-    monkeypatch.setenv("PYLEECAN_FEMM", environment)
-    monkeypatch.setitem(config_dict["MAIN"], "FEMM_VERSION", config)
-    monkeypatch.setattr(handlers, "has_femm42", lambda: has_42)
-    monkeypatch.setattr(handlers, "find_femm5", lambda: path_5)
-    monkeypatch.setattr(handlers.sys, "platform", platform)
-    assert handlers.femm_version() == expected
-    if expected == "5.0":
-        assert type(femm_pyleecan().handler) is _FEMM5Handler
-
-
-OPENFEMM_42 = _FEMMHandler.openfemm
-"""Method of the class, before the fixture which forbids starting FEMM (tests/conftest.py)"""
-
-
-def test_femm42_windows_only(monkeypatch):
-    """FEMM 4.2 (COM) outside Windows: an error giving FEMM 5.0 (FEMM is not started)"""
-    monkeypatch.setattr(femm_handler, "is_windows_os", False)
-    monkeypatch.setattr(_FEMMHandler, "openfemm", OPENFEMM_42)
-    with pytest.raises(FEMMError, match="FEMM 4.2 runs on Windows only"):
-        _FEMMHandler().openfemm(1)
-
-
-def test_unknown_version(monkeypatch):
-    monkeypatch.setenv("PYLEECAN_FEMM", "6.0")
-    with pytest.raises(FEMMError, match=r"FEMM 6.0: the versions are 4.2, 5.0"):
-        handlers.new_handler()
 
 
 @pytest.mark.parametrize("is_window", [False, True])
@@ -224,20 +162,3 @@ def test_open_close():
     for handler in opened:
         handler.closefemm()
     assert all(process.poll() is not None for process in processes)
-
-
-def test_pyfemm_commands():
-    """The commands of pyfemm (official) send through the connection of each handler"""
-    first = _FEMMHandler(HandleToFEMM=mock.Mock())
-    second = _FEMMHandler(HandleToFEMM=mock.Mock())
-    for handler in (first, second):
-        handler.HandleToFEMM.mlab2femm.return_value = "[ 0.1 1.5 2 ]"
-    first.mi_addnode(1, 2.5)
-    first.mi_addcircprop("A", 1 + 2j, 1)
-    assert second.mo_getb(0, 0.5) == [1.5, 2]
-    sent = [call.args[0] for call in first.HandleToFEMM.mlab2femm.call_args_list]
-    assert sent == ["mi_addnode(1,2.5)", 'mi_addcircprop("A",(1+2*I),1)']
-    second.HandleToFEMM.mlab2femm.assert_called_once_with("mo_getpointvalues(0,0.5)")
-    assert first.AWG(10) == pytest.approx(8.2514694 * np.exp(-1.15943))
-    with pytest.raises(AttributeError, match="no attribute 'mi_nothing'"):
-        first.mi_nothing()

@@ -1,6 +1,5 @@
 """Step 6 review of the small packages: bugs found by ty."""
 
-import mock
 import numpy as np
 import pandas as pd
 import pytest
@@ -11,9 +10,6 @@ from pyleecan.import_data.import_data import ImportData
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
 from pyleecan.interfaces.elmer.utils.find_binary import find_binary
-from pyleecan.interfaces.femm import femm_handler
-from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
-from pyleecan.machine.utils.labels import YSML_LAB, YSMR_LAB
 from pyleecan.material.mat_electrical import MatElectrical
 from pyleecan.structural.mode import Mode
 
@@ -39,14 +35,6 @@ def test_xls_all_sheets(tmp_path):
     assert data.shape == (2, 3, 3)
     for ii, values in enumerate(sheets):
         assert np.array_equal(data[..., ii], values)
-
-
-def test_femm_noeval():
-    """The command is sent to FEMM 4.2 (COM), its answer is not read (TypeError in v1)"""
-    handler = femm_handler._FEMMHandler(HandleToFEMM=mock.Mock())
-    handler.HandleToFEMM.mlab2femm.return_value = "error: not read"
-    handler.callfemm_noeval("quit()")
-    handler.HandleToFEMM.mlab2femm.assert_called_once_with("quit()")
 
 
 @pytest.mark.parametrize(
@@ -91,34 +79,3 @@ def test_plot_winding_many_phases():
     assert len(lam.PHASE_COLORS) == n_colors
 
 
-@pytest.mark.parametrize(
-    "text, expected",
-    [
-        ("", []),
-        ("[ 1.5 -2 ]", [1.5, -2]),
-        ("[ 3 ]", 3),
-        ("[ 1e-3 ]", 1e-3),
-        ("[ 1+I*2 3 ]", [1 + 2j, 3]),
-        ("[]", []),
-    ],
-)
-def test_read_result_femm(text, expected):
-    result = femm_handler._read_result(text)
-    assert result == expected and type(result) is type(expected)
-
-
-def test_read_error_femm():
-    with pytest.raises(Exception, match="error: no document 1"):
-        femm_handler._read_result("error: no document 1")
-
-
-@pytest.mark.parametrize("sym", [1, 2])
-def test_femm_boundary_magnet(sym):
-    """Yoke side of the magnets: no condition without symmetry"""
-    femm = femm_pyleecan(handler=mock.Mock())
-    BC_dict = {"sym": sym, "is_antiper": True}
-    label = "Rotor-0_" + YSMR_LAB + "-1"
-    femm.create_boundary_conditions(label, BC_dict)
-    expected = "None" if sym == 1 else "bc_ys_r0_M1"
-    assert BC_dict[label] == BC_dict["Rotor-0_" + YSML_LAB + "-1"] == expected
-    assert femm.handler.mi_addboundprop.called == (sym != 1)

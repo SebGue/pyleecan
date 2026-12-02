@@ -57,17 +57,11 @@ The tasks are in [phase2_release.md](phase2_release.md). Left for the next sessi
       `magnetics/test_femm_*` (`test_femm_parallel` -> `test_mag_femm_parallel`, `test_femm_periodicity` ->
       `test_mag_femm_periodicity`...), `force/test_agsf_spectrum` (`test_force_mt_agsf_spectrum`?),
       `mesh/test_get_field`... (`test_mesh_mat_*`, `test_mesh_solution_*`), `machine/test_plot_axis`, `simulation/test_varload` (`test_var_load_current`),
-      `interfaces/gmsh/test_gmsh`, `test_gmsh2` (`test_gmsh_pyleecan_*`), `interfaces/femm/test_femm_versions`
-      (`test_handlers`), the `*_review` files (split by module, as done for `scidatatool`). The tests of functions (`utils/`) named after
+      `interfaces/gmsh/test_gmsh`, `test_gmsh2` (`test_gmsh_pyleecan_*`), the `*_review` files (split by module, as done for `scidatatool`). The tests of functions (`utils/`) named after
       the function module. Renames in commits apart (`.git-blame-ignore-revs`).
-- [ ] Tests of the FEMM interface gathered in `tests/src_pyleecan/interfaces/femm`, one file per module:
-      `test_femm_handler.py` (today in `core/test_small_packages_review.py`: `callfemm_noeval`,
-      `_read_result`; in `core/test_compare.py` and `core/test_custom_setters.py`: the handler saved and
-      loaded), `test_femm5_handler.py` and `test_handlers.py` (today `test_femm_versions.py`: answers, errors,
-      lost connection, commands, `find_femm5`, choice of the version), `test_femm_pyleecan.py` (readers of the
-      air gap flux and of the mesh, today in `test_femm_versions.py` with a fake handler; `comp_flux_wind`,
-      `comp_torque`: only through the simulations of `magnetics`). Same for `elmer`, `gmsh` (and `pyvista`,
-      no test of its own).
+- [ ] Tests of the interfaces, one file per module (done for `femm`: `test_femm_handler`, `test_femm5_handler`,
+      `test_handlers`, `test_femm_pyleecan`): `elmer`, `gmsh`, `pyvista` (no test of its own). `femm_pyleecan`:
+      `comp_flux_wind`, `comp_torque` and the drawing are only run by the simulations of `magnetics` (FEMM).
 - [ ] Redundant or outdated tests (audit of 2026-12-02, `tests/` without `validation` and `to_check`), to delete,
       merge or give a check:
   - **Tests with nothing checked** (88, figures or a run only; GUI apart): the plots of `machine`

@@ -1,11 +1,10 @@
-from numpy import ones, pi, array, linspace, zeros
+from numpy import pi, array, linspace, zeros
 import pytest
 
 from pyleecan import load_machine, load_material
 from pyleecan._core.equality import differences
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.input_current import InputCurrent
-from pyleecan.import_data.import_gen_vect_lin import ImportGenVectLin
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.magnetics.mag_femm import MagFEMM
@@ -111,14 +110,6 @@ def test_compare_ignore():
     assert len(diff_list2) == 2
     assert "self.path" in diff_list2
     assert "self.mag.mur_lin" in diff_list2
-
-
-def test_femm_handlers_equal():
-    """The handlers saved with the results hold no value."""
-    from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
-
-    assert _FEMMHandler() == _FEMMHandler()
-    assert _FEMMHandler() != 1
 
 
 if __name__ == "__main__":
