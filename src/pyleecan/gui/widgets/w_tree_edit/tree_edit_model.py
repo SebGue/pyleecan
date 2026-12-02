@@ -34,6 +34,202 @@ class TreeEditModel(QAbstractItemModel):
 
         self.objChanged.connect(self.updateItem)
 
+    def _get_object(self, item):
+        """
+        Get the object that is referenced by the 'item' indirecly, i.e. from its parent.
+        """
+        parent = item.parent().object()
+
+        if item.parent().name() == "root":
+            ref_obj = self._obj
+        elif isinstance(parent, (list, dict)):
+            ref_obj = parent[item.index()]
+        else:
+            ref_obj = getattr(parent, item.name())
+
+        return ref_obj
+
+    def columnCount(self, parent=QModelIndex()):
+        """Get the number of columns of the model."""
+        if self.rootItem is not None:
+            return self.rootItem.columnCount()
+        return 0
+
+    def data(self, index, role=None):
+        """Get data of the given role for the item referred to by the index."""
+        item = self.item(index)
+
+        if role == Qt.ItemDataRole.DisplayRole:
+            return item.name()
+        elif role == Qt.ItemDataRole.FontRole:
+            obj = item.object()
+            is_empty = isinstance(obj, (list, dict)) and not obj
+            if isinstance(item, UnknownItem) or is_empty or obj is None:
+                font = QFont()
+                font.setItalic(True)
+                return font
+        elif role == Qt.ItemDataRole.ForegroundRole:
+            if isinstance(item, UnknownItem):
+                return QBrush(QColor("#777777"))
+        elif role is None:
+            return item.object()
+        else:
+            return item.data(role=role)
+
+        # check if object has changed and update in case
+        if not self.isValid(item):
+            self.objChanged.emit(index)
+
+    def get_obj_info(self, item):
+        """Get some information on the object in the context of its parent."""
+        obj = item.object()
+        parent = item.parent()
+        parent_obj = parent.object()
+        parent_typ = type(parent_obj).__name__
+
+        name = item.name()
+        index = item.index()
+
+        # item must be the root if parent is None
+        # if parent_obj is None:
+        #     obj_info = dict()
+        #     obj_info["obj"] = obj
+        #     obj_info["parent"] = None
+        #     obj_info["parent_typ"] = None
+        #     obj_info["property"] = name
+        #     obj_info["ref_typ"] = None
+        #     obj_info["index"] = None
+
+        # setup object information
+        obj_info = dict()
+        obj_info["obj"] = obj
+        obj_info["parent"] = item.parent().object()
+        obj_info["parent_typ"] = parent_typ
+        obj_info["property"] = name
+        obj_info["ref_typ"] = None
+        obj_info["index"] = index  # list index of dict key in case parent is list/dict
+
+        # add 'reference type' if parent is a pyleecan object
+        if parent_typ in self._class_dict:
+            props = self._class_dict[parent_typ]["prop_dict"]
+            obj_info["ref_typ"] = props[name]["type"]
+
+        # for lists/dicts get ref. type information from parent (due to model structure)
+        elif isinstance(parent_obj, (list, dict)):
+            parent_info = self.get_obj_info(parent)
+            obj_info["property"] = parent_info["property"]
+            ref_typ = parent_info["ref_typ"]
+            if self.isListType(ref_typ) or self.isDictType(ref_typ):
+                obj_info["ref_typ"] = ref_typ[1:-1]
+
+        return obj_info
+
+    def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
+        """Get the data for the given role and section in the header with the specified
+        orientation.
+        """
+        if orientation == Qt.Orientation.Horizontal and role == Qt.ItemDataRole.DisplayRole:
+            return self._header[section]
+
+    def index(self, row, column, parent=QModelIndex()):
+        """Get the index of the item in the model."""
+        if not self.hasIndex(row, column, parent):
+            return QModelIndex()
+
+        item = self.item(parent) if parent.isValid() else self.rootItem
+        child = item.child(row) if item is not None else None
+        if child:
+            return self.createIndex(row, column, child)
+        return QModelIndex()
+
+    def is_not_tree_type(self, prop, prop_type):
+        """True for a value which is not shown in the tree"""
+        if prop_type in ["float", "bool", "int", "str"]:
+            return True
+        if isinstance(prop, (float, bool, int, str)):
+            return True
+        return False
+
+    def isDictType(self, typ):
+        """True for a type dict of pyleecan objects"""
+        return (
+            typ and typ[0] == "{" and typ[-1] == "}" and typ[1:-1] in self._class_dict
+        )
+
+    def isListType(self, typ):
+        """True for a type list of pyleecan objects"""
+        return (
+            typ and typ[0] == "[" and typ[-1] == "]" and typ[1:-1] in self._class_dict
+        )
+
+    def isValid(self, item):
+        """Check if the view item still represent the respective object."""
+        ref_obj = self._get_object(item)
+        if isinstance(ref_obj, (list, dict)):
+            nb_not_tree = 0
+            iter = enumerate(ref_obj) if isinstance(ref_obj, list) else ref_obj.items()
+            for ii, iter_item in iter:
+                if self.is_not_tree_type(iter_item, type(iter_item).__name__):
+                    nb_not_tree += 1
+            return True if len(ref_obj) - nb_not_tree == item.childCount() else False
+        return True if ref_obj is item.object() else False
+
+    def item(self, index):
+        """Get the item from the given index."""
+        if not index.isValid():
+            return None
+
+        item = index.internalPointer()
+        if isinstance(item, ObjectItem):
+            return item
+        else:
+            print("TreeEditModel: Invalid index")
+
+    # TODO add check to 'index' and 'parent' method / test rowcount etc.
+    def parent(self, index):  # ty: ignore[invalid-method-override]
+        """Get the parent of the item with the given index. If the item has no parent,
+        an invalid QModelIndex is returned.
+        """
+        if not index.isValid():
+            return QModelIndex()
+
+        item = self.item(index)
+        if not item:
+            return QModelIndex()
+
+        parent = item.parent()
+        if parent is self.rootItem or parent is None or parent.row() is None:
+            return QModelIndex()
+
+        return self.createIndex(parent.row(), 0, parent)
+
+    def removeRows(self, row, count, parent=QModelIndex()):
+        """Remove the given rows from the model."""
+        self._cache.clear()
+        if not parent.isValid():
+            return False
+        item = self.item(parent)
+        self.beginRemoveRows(parent, row, row + count - 1)
+        # self.beginResetModel()
+
+        children = item.children()
+        for ii in reversed(range(row, row + count)):
+            child = children.pop(ii)
+            print(f"Cached removed child '{child.name()}'")
+            # the object is cached for some time to avoid a crash when the views
+            # try to get the object via the model index's internalPointer method
+            self._cache.append(child)
+
+        # self.endResetModel()
+        self.endRemoveRows()
+        return True
+
+    def rowCount(self, parent=QModelIndex()):
+        """Get the number of rows of the item of the given index."""
+
+        item = self.item(parent) if parent.isValid() else self.rootItem
+        return item.childCount() if item is not None else 0
+
     def setRoot(self):
         """New root of the tree"""
         self.rootItem = ObjectItem(None, "root", parent=None)
@@ -112,147 +308,6 @@ class TreeEditModel(QAbstractItemModel):
             else:
                 child = UnknownItem(prop, name=prop_name, index=index, parent=viewItem)
 
-    def is_not_tree_type(self, prop, prop_type):
-        """True for a value which is not shown in the tree"""
-        if prop_type in ["float", "bool", "int", "str"]:
-            return True
-        if isinstance(prop, (float, bool, int, str)):
-            return True
-        return False
-
-    def get_obj_info(self, item):
-        """Get some information on the object in the context of its parent."""
-        obj = item.object()
-        parent = item.parent()
-        parent_obj = parent.object()
-        parent_typ = type(parent_obj).__name__
-
-        name = item.name()
-        index = item.index()
-
-        # item must be the root if parent is None
-        # if parent_obj is None:
-        #     obj_info = dict()
-        #     obj_info["obj"] = obj
-        #     obj_info["parent"] = None
-        #     obj_info["parent_typ"] = None
-        #     obj_info["property"] = name
-        #     obj_info["ref_typ"] = None
-        #     obj_info["index"] = None
-
-        # setup object information
-        obj_info = dict()
-        obj_info["obj"] = obj
-        obj_info["parent"] = item.parent().object()
-        obj_info["parent_typ"] = parent_typ
-        obj_info["property"] = name
-        obj_info["ref_typ"] = None
-        obj_info["index"] = index  # list index of dict key in case parent is list/dict
-
-        # add 'reference type' if parent is a pyleecan object
-        if parent_typ in self._class_dict:
-            props = self._class_dict[parent_typ]["prop_dict"]
-            obj_info["ref_typ"] = props[name]["type"]
-
-        # for lists/dicts get ref. type information from parent (due to model structure)
-        elif isinstance(parent_obj, (list, dict)):
-            parent_info = self.get_obj_info(parent)
-            obj_info["property"] = parent_info["property"]
-            ref_typ = parent_info["ref_typ"]
-            if self.isListType(ref_typ) or self.isDictType(ref_typ):
-                obj_info["ref_typ"] = ref_typ[1:-1]
-
-        return obj_info
-
-    def index(self, row, column, parent=QModelIndex()):
-        """Get the index of the item in the model."""
-        if not self.hasIndex(row, column, parent):
-            return QModelIndex()
-
-        item = self.item(parent) if parent.isValid() else self.rootItem
-        child = item.child(row) if item is not None else None
-        if child:
-            return self.createIndex(row, column, child)
-        return QModelIndex()
-
-    def item(self, index):
-        """Get the item from the given index."""
-        if not index.isValid():
-            return None
-
-        item = index.internalPointer()
-        if isinstance(item, ObjectItem):
-            return item
-        else:
-            print("TreeEditModel: Invalid index")
-
-    # TODO add check to 'index' and 'parent' method / test rowcount etc.
-    def parent(self, index):  # ty: ignore[invalid-method-override]
-        """Get the parent of the item with the given index. If the item has no parent,
-        an invalid QModelIndex is returned.
-        """
-        if not index.isValid():
-            return QModelIndex()
-
-        item = self.item(index)
-        if not item:
-            return QModelIndex()
-
-        parent = item.parent()
-        if parent is self.rootItem or parent is None or parent.row() is None:
-            return QModelIndex()
-
-        return self.createIndex(parent.row(), 0, parent)
-
-    def rowCount(self, parent=QModelIndex()):
-        """Get the number of rows of the item of the given index."""
-
-        item = self.item(parent) if parent.isValid() else self.rootItem
-        return item.childCount() if item is not None else 0
-
-    def columnCount(self, parent=QModelIndex()):
-        """Get the number of columns of the model."""
-        if self.rootItem is not None:
-            return self.rootItem.columnCount()
-        return 0
-
-    def data(self, index, role=None):
-        """Get data of the given role for the item referred to by the index."""
-        item = self.item(index)
-
-        if role == Qt.ItemDataRole.DisplayRole:
-            return item.name()
-        elif role == Qt.ItemDataRole.FontRole:
-            obj = item.object()
-            is_empty = isinstance(obj, (list, dict)) and not obj
-            if isinstance(item, UnknownItem) or is_empty or obj is None:
-                font = QFont()
-                font.setItalic(True)
-                return font
-        elif role == Qt.ItemDataRole.ForegroundRole:
-            if isinstance(item, UnknownItem):
-                return QBrush(QColor("#777777"))
-        elif role is None:
-            return item.object()
-        else:
-            return item.data(role=role)
-
-        # check if object has changed and update in case
-        if not self.isValid(item):
-            self.objChanged.emit(index)
-
-    def isValid(self, item):
-        """Check if the view item still represent the respective object."""
-        ref_obj = self._get_object(item)
-        if isinstance(ref_obj, (list, dict)):
-            nb_not_tree = 0
-            iter = enumerate(ref_obj) if isinstance(ref_obj, list) else ref_obj.items()
-            for ii, iter_item in iter:
-                if self.is_not_tree_type(iter_item, type(iter_item).__name__):
-                    nb_not_tree += 1
-            return True if len(ref_obj) - nb_not_tree == item.childCount() else False
-        return True if ref_obj is item.object() else False
-
     def updateItem(self, index):
         """Update the items of an object of the tree"""
         print("TreeEditModel: Updating.")
@@ -269,58 +324,3 @@ class TreeEditModel(QAbstractItemModel):
 
         self.layoutChanged.emit()
         self.dataChanged.emit(QModelIndex(), QModelIndex())
-
-    def removeRows(self, row, count, parent=QModelIndex()):
-        """Remove the given rows from the model."""
-        self._cache.clear()
-        if not parent.isValid():
-            return False
-        item = self.item(parent)
-        self.beginRemoveRows(parent, row, row + count - 1)
-        # self.beginResetModel()
-
-        children = item.children()
-        for ii in reversed(range(row, row + count)):
-            child = children.pop(ii)
-            print(f"Cached removed child '{child.name()}'")
-            # the object is cached for some time to avoid a crash when the views
-            # try to get the object via the model index's internalPointer method
-            self._cache.append(child)
-
-        # self.endResetModel()
-        self.endRemoveRows()
-        return True
-
-    def _get_object(self, item):
-        """
-        Get the object that is referenced by the 'item' indirecly, i.e. from its parent.
-        """
-        parent = item.parent().object()
-
-        if item.parent().name() == "root":
-            ref_obj = self._obj
-        elif isinstance(parent, (list, dict)):
-            ref_obj = parent[item.index()]
-        else:
-            ref_obj = getattr(parent, item.name())
-
-        return ref_obj
-
-    def headerData(self, section, orientation, role=Qt.ItemDataRole.DisplayRole):
-        """Get the data for the given role and section in the header with the specified
-        orientation.
-        """
-        if orientation == Qt.Orientation.Horizontal and role == Qt.ItemDataRole.DisplayRole:
-            return self._header[section]
-
-    def isListType(self, typ):
-        """True for a type list of pyleecan objects"""
-        return (
-            typ and typ[0] == "[" and typ[-1] == "]" and typ[1:-1] in self._class_dict
-        )
-
-    def isDictType(self, typ):
-        """True for a type dict of pyleecan objects"""
-        return (
-            typ and typ[0] == "{" and typ[-1] == "}" and typ[1:-1] in self._class_dict
-        )

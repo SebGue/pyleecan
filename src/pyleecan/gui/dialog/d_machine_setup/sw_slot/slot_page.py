@@ -64,79 +64,10 @@ class SlotPage(DraftPage):
         self.machine = machine
         self.start(self.edited_lamination.slot)
 
-    def init_page(self):
-        """Setup of the other widgets of the page"""
-        if self.wedge_image is not None:
-            self.init_wedge()
-
-    def init_wedge(self):
-        """Setup of the widgets of the wedge"""
-        self.g_wedge.setChecked(self.slot.wedge_mat is not None)
-        self.w_wedge_mat.setText("Wedge Material")
-        mat_type = self.edited_lamination.mat_type
-        if mat_type is not None and mat_type.name not in ["", None]:
-            self.w_wedge_mat.def_mat = mat_type.name
-        else:
-            self.w_wedge_mat.def_mat = "M400-50A"
-        self.mat_widgets = (self.w_wedge_mat,)
-        self.update_wedge_mat()
-        self.g_wedge.toggled.connect(self.set_wedge)
-        self.w_wedge_mat.saveNeeded.connect(self.draft_changed)
-
-    def update_wedge_mat(self):
-        """List of the materials (the default one is set if there is none)"""
-        if self.g_wedge.isChecked():
-            self.w_wedge_mat.update_widget(
-                self.get_object(), "wedge_mat", self.material_dict
-            )
-
-    def set_wedge(self):
-        """Setup the slot wedge according to the GUI"""
-        if not self.g_wedge.isChecked():
-            self.get_object().wedge_mat = None
-        self.update_wedge_mat()
-        self.draft_changed()
-
-    def get_image(self):
-        """Name of the schematics to show"""
-        if self.wedge_image is not None and self.g_wedge.isChecked():
-            return self.wedge_image
-        return self.image
-
     @classmethod
     def all_fields(cls):
         """Fields set by the user: the ones of the page, and Zs (SWSlot)"""
         return ("Zs", *cls.fields)
-
-    @property
-    def slot(self):
-        """Slot being edited (draft)"""
-        return self.draft.obj
-
-    @property
-    def lamination(self):
-        """Lamination with the slot being edited (the output is computed on it)"""
-        return self.edited_lamination.model_copy(update={"slot": self.draft.obj})
-
-    def get_out_widget(self):
-        """Widget of the output, below the message"""
-        return self.w_out
-
-    def comp_output(self):
-        """Update the output with the computed values"""
-        self.w_out.comp_output()
-
-    def check_draft(self):
-        """Message of what is wrong in the draft (None: valid)"""
-        return self.check(self.lamination)
-
-    def get_object(self):
-        """Object of the machine"""
-        return self.edited_lamination.slot
-
-    def set_object(self, obj):
-        """Put the object in the machine"""
-        self.edited_lamination.slot = obj
 
     @classmethod
     def check(cls, lam):
@@ -188,6 +119,75 @@ class SlotPage(DraftPage):
             Slot not valid
         """
         lam.slot.check(lam=lam)
+
+    def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
+        return self.check(self.lamination)
+
+    def comp_output(self):
+        """Update the output with the computed values"""
+        self.w_out.comp_output()
+
+    def get_image(self):
+        """Name of the schematics to show"""
+        if self.wedge_image is not None and self.g_wedge.isChecked():
+            return self.wedge_image
+        return self.image
+
+    def get_object(self):
+        """Object of the machine"""
+        return self.edited_lamination.slot
+
+    def get_out_widget(self):
+        """Widget of the output, below the message"""
+        return self.w_out
+
+    def init_page(self):
+        """Setup of the other widgets of the page"""
+        if self.wedge_image is not None:
+            self.init_wedge()
+
+    def init_wedge(self):
+        """Setup of the widgets of the wedge"""
+        self.g_wedge.setChecked(self.slot.wedge_mat is not None)
+        self.w_wedge_mat.setText("Wedge Material")
+        mat_type = self.edited_lamination.mat_type
+        if mat_type is not None and mat_type.name not in ["", None]:
+            self.w_wedge_mat.def_mat = mat_type.name
+        else:
+            self.w_wedge_mat.def_mat = "M400-50A"
+        self.mat_widgets = (self.w_wedge_mat,)
+        self.update_wedge_mat()
+        self.g_wedge.toggled.connect(self.set_wedge)
+        self.w_wedge_mat.saveNeeded.connect(self.draft_changed)
+
+    @property
+    def lamination(self):
+        """Lamination with the slot being edited (the output is computed on it)"""
+        return self.edited_lamination.model_copy(update={"slot": self.draft.obj})
+
+    def set_object(self, obj):
+        """Put the object in the machine"""
+        self.edited_lamination.slot = obj
+
+    def set_wedge(self):
+        """Setup the slot wedge according to the GUI"""
+        if not self.g_wedge.isChecked():
+            self.get_object().wedge_mat = None
+        self.update_wedge_mat()
+        self.draft_changed()
+
+    @property
+    def slot(self):
+        """Slot being edited (draft)"""
+        return self.draft.obj
+
+    def update_wedge_mat(self):
+        """List of the materials (the default one is set if there is none)"""
+        if self.g_wedge.isChecked():
+            self.w_wedge_mat.update_widget(
+                self.get_object(), "wedge_mat", self.material_dict
+            )
 
 
 def empty_slot(page, Zs=None):

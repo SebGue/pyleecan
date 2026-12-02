@@ -212,11 +212,6 @@ class SSimu(Ui_SSimu, QWidget):
             edit.editingFinished.connect(self.read_fields)
         self.float_fields[widget] = field
 
-    def read_fields(self):
-        """Put the values typed by the user in the simulation"""
-        for field in self.float_fields.values():
-            field.read()
-
     def problem(self):
         """Message of what is wrong in the simulation (None if it is valid)"""
         self.read_fields()
@@ -233,6 +228,11 @@ class SSimu(Ui_SSimu, QWidget):
             if edit.value() is None and not edit.isHidden():
                 missing.append(getattr(self, "in_" + widget).text().strip(" :"))
         return "\n".join(errors) or missing_message(missing)
+
+    def read_fields(self):
+        """Put the values typed by the user in the simulation"""
+        for field in self.float_fields.values():
+            field.read()
 
     def run(self):
         """Run the current simulation"""
@@ -543,42 +543,6 @@ class SSimu(Ui_SSimu, QWidget):
             self.test_err_msg,
         )
 
-    def set_Id_Iq(self):
-        """Update Id/Iq according to the widget"""
-        if None in (self.lf_I1.value(), self.lf_I2.value()):
-            return  # Refused by run
-        if self.machine.is_synchronous():
-            self.simu.input.OP.Id_ref = self.lf_I1.value()
-            self.simu.input.OP.Iq_ref = self.lf_I2.value()
-        else:
-            self.simu.input.OP.set_I0_Phi0(
-                I0=self.lf_I1.value(), Phi0=self.lf_I2.value()
-            )
-
-    def set_I3(self):
-        """Update If according to the widget"""
-        self.simu.input.OP.If_ref = self.lf_I3.value()
-
-    def set_Na_tot(self):
-        """Update Na_tot according to the widget"""
-        self.simu.input.Na_tot = self.si_Na_tot.value()
-
-    def set_Nt_tot(self):
-        """Update Nt_tot according to the widget"""
-        self.simu.input.Nt_tot = self.si_Nt_tot.value()
-
-    def set_per_a(self):
-        """Update is_per_a according to the widget"""
-        self.simu.mag.is_periodicity_a = self.is_per_a.isChecked()
-
-    def set_per_t(self):
-        """Update is_per_t according to the widget"""
-        self.simu.mag.is_periodicity_t = self.is_per_t.isChecked()
-
-    def set_nb_worker(self):
-        """Update nb_worker according to the widget"""
-        self.simu.mag.nb_worker = self.si_nb_worker.value()
-
     def set_g_losses_model(self):
         """Update g_losses_model according to the widget"""
         if self.g_losses_model.isChecked():
@@ -596,6 +560,22 @@ class SSimu(Ui_SSimu, QWidget):
             self.simu.loss = None
             self.is_mesh_sol.setDisabled(False)
 
+    def set_I3(self):
+        """Update If according to the widget"""
+        self.simu.input.OP.If_ref = self.lf_I3.value()
+
+    def set_Id_Iq(self):
+        """Update Id/Iq according to the widget"""
+        if None in (self.lf_I1.value(), self.lf_I2.value()):
+            return  # Refused by run
+        if self.machine.is_synchronous():
+            self.simu.input.OP.Id_ref = self.lf_I1.value()
+            self.simu.input.OP.Iq_ref = self.lf_I2.value()
+        else:
+            self.simu.input.OP.set_I0_Phi0(
+                I0=self.lf_I1.value(), Phi0=self.lf_I2.value()
+            )
+
     def set_mesh_sol(self):
         """Update is_mesh_sol according to the widget"""
         if self.is_mesh_sol.isChecked():
@@ -604,3 +584,23 @@ class SSimu(Ui_SSimu, QWidget):
         else:
             self.simu.mag.is_get_meshsolution = False
             self.simu.mag.is_save_meshsolution_as_file = False
+
+    def set_Na_tot(self):
+        """Update Na_tot according to the widget"""
+        self.simu.input.Na_tot = self.si_Na_tot.value()
+
+    def set_nb_worker(self):
+        """Update nb_worker according to the widget"""
+        self.simu.mag.nb_worker = self.si_nb_worker.value()
+
+    def set_Nt_tot(self):
+        """Update Nt_tot according to the widget"""
+        self.simu.input.Nt_tot = self.si_Nt_tot.value()
+
+    def set_per_a(self):
+        """Update is_per_a according to the widget"""
+        self.simu.mag.is_periodicity_a = self.is_per_a.isChecked()
+
+    def set_per_t(self):
+        """Update is_per_t according to the widget"""
+        self.simu.mag.is_periodicity_t = self.is_per_t.isChecked()

@@ -5,35 +5,6 @@ from pyleecan._core.incomplete import incomplete_object, required_fields, set_em
 from pyleecan._core.pyleecan_model import PyleecanModel
 
 
-def missing_fields(obj, names):
-    """Names of the empty fields of an object."""
-    return [name for name in names if getattr(obj, name) is None]
-
-
-def missing_message(names):
-    """Message for empty fields (None if there is none)."""
-    return f"You must set {', '.join(names)} !" if names else None
-
-
-def empty_object(cls, names):
-    """New object with empty fields, the ones the user has to fill."""
-    obj = incomplete_object(cls)
-    for name in names:
-        set_empty(obj, name)
-    return obj
-
-
-def empty_all(obj):
-    """Empty every field of an object and of its objects (machine or material to fill)."""
-    for name in type(obj).model_fields:
-        value = getattr(obj, name)
-        if isinstance(value, PyleecanModel):
-            empty_all(value)
-        else:
-            set_empty(obj, name)
-    return obj
-
-
 class Draft:
     """Copy of an object, whose fields can be empty until the user fills them.
 
@@ -66,6 +37,21 @@ class Draft:
             if not info.is_required():  # The ones without default value stay empty
                 setattr(self.obj, name, info.get_default(call_default_factory=True))
 
+    @property
+    def error_message(self):
+        """Message of the errors (None if there is none)"""
+        return "\n".join(self.errors.values()) or None
+
+    @property
+    def missing(self):
+        """Fields to fill, without the ones having an error"""
+        names = missing_fields(self.obj, self.needed)
+        return [name for name in names if name not in self.errors]
+
+    def result(self):
+        """Object to put in the machine"""
+        return self.obj.model_copy()
+
     def set(self, name, value):
         """Set a field: None empties it, a value refused by the class too (``errors``)"""
         self.is_edited = True
@@ -88,20 +74,34 @@ class Draft:
         set_empty(self.obj, name)
         self.errors[name] = message.replace(name, self.labels.get(name, name))
 
-    @property
-    def missing(self):
-        """Fields to fill, without the ones having an error"""
-        names = missing_fields(self.obj, self.needed)
-        return [name for name in names if name not in self.errors]
 
-    @property
-    def error_message(self):
-        """Message of the errors (None if there is none)"""
-        return "\n".join(self.errors.values()) or None
+def missing_fields(obj, names):
+    """Names of the empty fields of an object."""
+    return [name for name in names if getattr(obj, name) is None]
 
-    def result(self):
-        """Object to put in the machine"""
-        return self.obj.model_copy()
+
+def missing_message(names):
+    """Message for empty fields (None if there is none)."""
+    return f"You must set {', '.join(names)} !" if names else None
+
+
+def empty_object(cls, names):
+    """New object with empty fields, the ones the user has to fill."""
+    obj = incomplete_object(cls)
+    for name in names:
+        set_empty(obj, name)
+    return obj
+
+
+def empty_all(obj):
+    """Empty every field of an object and of its objects (machine or material to fill)."""
+    for name in type(obj).model_fields:
+        value = getattr(obj, name)
+        if isinstance(value, PyleecanModel):
+            empty_all(value)
+        else:
+            set_empty(obj, name)
+    return obj
 
 
 class DirectDraft(Draft):

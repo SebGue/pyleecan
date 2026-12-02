@@ -158,6 +158,225 @@ class SSkew(Ui_SSkew, QWidget):
 
         self.saveNeeded.emit()
 
+    @staticmethod
+    def check(lamination):
+        """Check that the current machine have all the needed field set
+
+        Parameters
+        ----------
+        lamination : Lamination
+            Lamination to check
+
+        Returns
+        -------
+        error : str
+            Error message (return None if no error)
+        """
+
+        pass
+
+    def check_values(self):
+        """Check if values are consistent"""
+
+        if not self.is_step:
+            # Continuous skew can only be linear
+            self.type_skew = "linear"
+            self.cb_type.setCurrentIndex(self.type_skew_list.index(self.type_skew))
+
+        if self.type_skew in ["vshape", "zig-zag"] and self.Nslice < 3:
+            self.Nslice = 3
+            self.sb_nslice.setValue(self.Nslice)
+
+        elif self.type_skew == "user-defined":
+            self.tab_angle.clear()
+            self.skew_object = None
+            self.set_table()
+
+        self.update_hide()
+
+    def comp_skew(self):
+        """Compute skew"""
+
+        is_step = self.is_step
+        rate = self.rate
+        Nslices = self.Nslice
+        type_skew = self.type_skew
+
+        angle_list = None
+        if type_skew == "user-defined":
+            Nlines = self.tab_angle.rowCount()
+            if Nlines > 0:
+                angle_list = list()
+                for ii in range(Nlines):
+                    wid = cast(FloatEdit, self.tab_angle.cellWidget(ii, 0))
+                    if wid.value() is not None:
+                        angle_list.append(wid.value() * pi / 180)
+                    else:
+                        angle_list.append(0)
+                # wid = self.tab_angle.cellWidget(
+                #     Nlines - 1,
+                #     0,
+                # )
+                # if wid.currentIndex() == 1:
+                #     angle_list = [a * pi / 180 for a in angle_list]
+
+        angle_overall = (
+            self.lf_angle.value() * pi / 180
+            if self.lf_angle.value() is not None
+            else None
+        )
+        self.skew_object = Skew(
+            type_skew=self.type_skew,
+            is_step=is_step,
+            angle_overall=angle_overall,
+            rate=rate,
+            Nstep=Nslices,
+            angle_list=angle_list,
+            z_list=None,
+        )
+
+        if self.is_stator:
+            lam = self.machine.stator
+        else:
+            lam = self.machine.rotor
+        lam.skew = self.skew_object
+
+        try:
+            self.skew_object.comp_angle(lam=lam, machine=self.machine)
+        except Exception as e:
+            QMessageBox().critical(
+                self,
+                self.tr("Error"),
+                self.tr("Error while calculating skew angle:\n" + str(e)),
+            )
+
+        self.update_graph()
+        if self.type_skew != "user-defined":
+            self.set_table()
+
+    def emit_save(self):
+        """Notify that the machine has changed"""
+        self.saveNeeded.emit()
+
+    def set_Nslice(self):
+        """Set number of slices"""
+
+        self.Nslice = self.sb_nslice.value()
+
+        self.check_values()
+
+        self.comp_skew()
+
+        self.saveNeeded.emit()
+
+    def set_rate(self):
+        """Set rate in slot pitch"""
+
+        self.rate = self.lf_angle.value() / self.slot_pitch
+
+        self.update_angle_deg()
+
+        self.comp_skew()
+        self.saveNeeded.emit()
+
+    def set_step(self):
+        """Set step/continuous"""
+
+        self.is_step = self.cb_step.currentIndex() == 0
+
+        self.check_values()
+
+        self.comp_skew()
+
+        self.saveNeeded.emit()
+
+    def set_table(self):
+        """Fill angle table"""
+
+        if self.is_step:
+            # stepped skew
+            Nlines = self.Nslice  # +1
+        else:
+            # continuous skew
+            Nlines = 2  # +1
+
+        self.tab_angle.clear()
+        self.tab_angle.setRowCount(Nlines)
+        self.tab_angle.setColumnCount(1)
+        self.tab_angle.setVerticalHeaderLabels(
+            [str(i + 1) for i in range(Nlines - 1)]  # + ["unit"]
+        )
+        self.tab_angle.setHorizontalHeaderLabels(["Skew Angles [°]"])
+
+        if self.skew_object is None:
+            angle_list = [0 for ii in range(self.Nslice)]
+        else:
+            angle_list = needed(self.skew_object.angle_list, "angle_list")
+
+        for ii in range(Nlines):
+            widget = FloatEdit()
+            widget.setValue(angle_list[ii] * 180 / pi)
+            if self.type_skew == "user-defined":
+                widget.editingFinished.connect(self.comp_skew)
+            else:
+                widget.setEnabled(False)
+            self.tab_angle.setCellWidget(
+                ii,
+                0,
+                widget,
+            )
+
+    def set_type(self):
+        """Set skew widget"""
+
+        self.type_skew = self.type_skew_list[self.cb_type.currentIndex()]
+
+        self.check_values()
+
+        self.comp_skew()
+
+        self.saveNeeded.emit()
+
+    def update_angle_deg(self):
+        """Set angle label in °"""
+
+        if self.is_PMSM:
+            lam_name = "Stator "
+        else:
+            lam_name = "Rotor "
+        self.in_slot_pitch.setText(
+            lam_name
+            + "slot pitch: "
+            + format(self.slot_pitch, ".2g")
+            + " [°] / Skew rate: "
+            + format(self.rate * 100, ".3g")
+            + "%"
+        )
+
+    def update_graph(self):
+        """Plot the skew"""
+
+        self.w_viewer.axes.clear()
+
+        # Plot the skew in the viewer fig
+        try:
+            self.machine.rotor.skew.plot(
+                fig=self.w_viewer.fig,
+                ax=self.w_viewer.axes,
+                lam=self.machine.rotor,
+                machine=self.machine,
+            )
+        except Exception as e:
+            QMessageBox().critical(
+                self,
+                self.tr("Error"),
+                self.tr("Error while plotting skew:\n" + str(e)),
+            )
+
+        # Update the Graph
+        # self.w_viewer.fig.set_size_inches(8, 4)
+        self.w_viewer.draw()
+
     def update_hide(self):
         """Hide / show widget depending on parameters"""
 
@@ -222,233 +441,3 @@ class SSkew(Ui_SSkew, QWidget):
             self.w_viewer.axes.clear()
             self.w_viewer.draw()
             self.w_viewer.hide()
-
-    def set_step(self):
-        """Set step/continuous"""
-
-        self.is_step = self.cb_step.currentIndex() == 0
-
-        self.check_values()
-
-        self.comp_skew()
-
-        self.saveNeeded.emit()
-
-    def set_type(self):
-        """Set skew widget"""
-
-        self.type_skew = self.type_skew_list[self.cb_type.currentIndex()]
-
-        self.check_values()
-
-        self.comp_skew()
-
-        self.saveNeeded.emit()
-
-    def set_Nslice(self):
-        """Set number of slices"""
-
-        self.Nslice = self.sb_nslice.value()
-
-        self.check_values()
-
-        self.comp_skew()
-
-        self.saveNeeded.emit()
-
-    def check_values(self):
-        """Check if values are consistent"""
-
-        if not self.is_step:
-            # Continuous skew can only be linear
-            self.type_skew = "linear"
-            self.cb_type.setCurrentIndex(self.type_skew_list.index(self.type_skew))
-
-        if self.type_skew in ["vshape", "zig-zag"] and self.Nslice < 3:
-            self.Nslice = 3
-            self.sb_nslice.setValue(self.Nslice)
-
-        elif self.type_skew == "user-defined":
-            self.tab_angle.clear()
-            self.skew_object = None
-            self.set_table()
-
-        self.update_hide()
-
-    def set_rate(self):
-        """Set rate in slot pitch"""
-
-        self.rate = self.lf_angle.value() / self.slot_pitch
-
-        self.update_angle_deg()
-
-        self.comp_skew()
-        self.saveNeeded.emit()
-
-    def update_angle_deg(self):
-        """Set angle label in °"""
-
-        if self.is_PMSM:
-            lam_name = "Stator "
-        else:
-            lam_name = "Rotor "
-        self.in_slot_pitch.setText(
-            lam_name
-            + "slot pitch: "
-            + format(self.slot_pitch, ".2g")
-            + " [°] / Skew rate: "
-            + format(self.rate * 100, ".3g")
-            + "%"
-        )
-
-    def set_table(self):
-        """Fill angle table"""
-
-        if self.is_step:
-            # stepped skew
-            Nlines = self.Nslice  # +1
-        else:
-            # continuous skew
-            Nlines = 2  # +1
-
-        self.tab_angle.clear()
-        self.tab_angle.setRowCount(Nlines)
-        self.tab_angle.setColumnCount(1)
-        self.tab_angle.setVerticalHeaderLabels(
-            [str(i + 1) for i in range(Nlines - 1)]  # + ["unit"]
-        )
-        self.tab_angle.setHorizontalHeaderLabels(["Skew Angles [°]"])
-
-        if self.skew_object is None:
-            angle_list = [0 for ii in range(self.Nslice)]
-        else:
-            angle_list = needed(self.skew_object.angle_list, "angle_list")
-
-        for ii in range(Nlines):
-            widget = FloatEdit()
-            widget.setValue(angle_list[ii] * 180 / pi)
-            if self.type_skew == "user-defined":
-                widget.editingFinished.connect(self.comp_skew)
-            else:
-                widget.setEnabled(False)
-            self.tab_angle.setCellWidget(
-                ii,
-                0,
-                widget,
-            )
-        # combobox = QComboBox()
-        # listView = QListView(combobox)
-        # combobox.setView(listView)
-        # combobox.addItems(["rad", "°"])
-        # combobox.setCurrentIndex(1)
-        # combobox.setEnabled(False)
-        # self.tab_angle.setCellWidget(
-        #     Nlines - 1,
-        #     0,
-        #     combobox,
-        # )
-
-    def comp_skew(self):
-        """Compute skew"""
-
-        is_step = self.is_step
-        rate = self.rate
-        Nslices = self.Nslice
-        type_skew = self.type_skew
-
-        angle_list = None
-        if type_skew == "user-defined":
-            Nlines = self.tab_angle.rowCount()
-            if Nlines > 0:
-                angle_list = list()
-                for ii in range(Nlines):
-                    wid = cast(FloatEdit, self.tab_angle.cellWidget(ii, 0))
-                    if wid.value() is not None:
-                        angle_list.append(wid.value() * pi / 180)
-                    else:
-                        angle_list.append(0)
-                # wid = self.tab_angle.cellWidget(
-                #     Nlines - 1,
-                #     0,
-                # )
-                # if wid.currentIndex() == 1:
-                #     angle_list = [a * pi / 180 for a in angle_list]
-
-        angle_overall = (
-            self.lf_angle.value() * pi / 180
-            if self.lf_angle.value() is not None
-            else None
-        )
-        self.skew_object = Skew(
-            type_skew=self.type_skew,
-            is_step=is_step,
-            angle_overall=angle_overall,
-            rate=rate,
-            Nstep=Nslices,
-            angle_list=angle_list,
-            z_list=None,
-        )
-
-        if self.is_stator:
-            lam = self.machine.stator
-        else:
-            lam = self.machine.rotor
-        lam.skew = self.skew_object
-
-        try:
-            self.skew_object.comp_angle(lam=lam, machine=self.machine)
-        except Exception as e:
-            QMessageBox().critical(
-                self,
-                self.tr("Error"),
-                self.tr("Error while calculating skew angle:\n" + str(e)),
-            )
-
-        self.update_graph()
-        if self.type_skew != "user-defined":
-            self.set_table()
-
-    def update_graph(self):
-        """Plot the skew"""
-
-        self.w_viewer.axes.clear()
-
-        # Plot the skew in the viewer fig
-        try:
-            self.machine.rotor.skew.plot(
-                fig=self.w_viewer.fig,
-                ax=self.w_viewer.axes,
-                lam=self.machine.rotor,
-                machine=self.machine,
-            )
-        except Exception as e:
-            QMessageBox().critical(
-                self,
-                self.tr("Error"),
-                self.tr("Error while plotting skew:\n" + str(e)),
-            )
-
-        # Update the Graph
-        # self.w_viewer.fig.set_size_inches(8, 4)
-        self.w_viewer.draw()
-
-    def emit_save(self):
-        """Notify that the machine has changed"""
-        self.saveNeeded.emit()
-
-    @staticmethod
-    def check(lamination):
-        """Check that the current machine have all the needed field set
-
-        Parameters
-        ----------
-        lamination : Lamination
-            Lamination to check
-
-        Returns
-        -------
-        error : str
-            Error message (return None if no error)
-        """
-
-        pass

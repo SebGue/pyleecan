@@ -33,18 +33,6 @@ class PCondType12(Ui_PCondType12, CondPage):
     }
     """Name of the other fields"""
 
-    def update_page(self):
-        """Show the state of the draft"""
-        is_single = self.is_single()
-        for name in ("in_Wins_cond", "lf_Wins_cond", "unit_Wins_cond"):
-            getattr(self, name).setHidden(is_single)
-        super().update_page()
-
-    @classmethod
-    def needed_insulation(cls, cond):
-        """Insulation fields to fill (the conductor has no insulation with a single wire)"""
-        return ["Wins_wire"] if is_single(cls, cond) else ["Wins_wire", "Wins_cond"]
-
     @classmethod
     def check(cls, lam):
         """Message of what is wrong in the conductor (None: valid)"""
@@ -53,3 +41,15 @@ class PCondType12(Ui_PCondType12, CondPage):
         if error is None and cond.Wins_cond is not None and cond.Wins_cond < cond.Wwire:
             return "Overall diameter must be larger than strand diameter"
         return error
+
+    @classmethod
+    def needed_insulation(cls, cond):
+        """Insulation fields to fill (the conductor has no insulation with a single wire)"""
+        return ["Wins_wire"] if is_single(cls, cond) else ["Wins_wire", "Wins_cond"]
+
+    def update_page(self):
+        """Show the state of the draft"""
+        is_single = self.is_single()
+        for name in ("in_Wins_cond", "lf_Wins_cond", "unit_Wins_cond"):
+            getattr(self, name).setHidden(is_single)
+        super().update_page()

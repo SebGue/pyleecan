@@ -71,10 +71,6 @@ class MeshSolution(PyleecanModel):
     path: str | None = None
     """Path where the MeshSolution is stored as a file"""
 
-    def needed_mesh(self) -> Mesh:
-        """Mesh of the solutions, which must be set"""
-        return needed(self.mesh, "mesh")
-
     def __getitem__(self, label: str) -> Solution:
         """Mimic dict behaviour
 
@@ -137,6 +133,206 @@ class MeshSolution(PyleecanModel):
 
         self.solution_dict[label] = solution
 
+    @staticmethod
+    def apply_normal_center_surf_vectorfield(
+        field: np.ndarray,
+        ind_otherdim,
+        shape_otherdim,
+        is_center: bool,
+        is_normal: bool,
+        is_surf: bool,
+        is_rms: bool,
+        is_rthetaz: bool,
+        is_radial: bool,
+        is_pol2cart,
+        mesh_pv,
+        normals,
+        points,
+        cell_area,
+        shape_result,
+        dtype,
+        indices: list | None,
+        ind_indices,
+    ) -> np.ndarray:
+        """Perform the required operation on the input field by performing a recursive call on all axes.
+        This function is necessary as pyvista operators require field with only indice axis (and component axis).
+
+        Parameters
+        ----------
+        field : ndarray
+            a vector field
+        ind_otherdim : list
+            Indices of the axes which are not the points nor the components
+        shape_otherdim : list
+            Lengths of these axes
+        is_center : bool
+            field at element centers
+        indices : list
+            list of indices to extract from mesh and field
+        is_rthetaz : bool
+            cylindrical coordinates
+        is_radial : bool
+            radial component only
+        is_normal : bool
+            normal component only (on nodes or centers)
+        is_rms : bool
+            rms over surface sum((F.n)**2 dS)/S
+
+        is_surf : bool
+            field over outer surface
+        is_pol2cart : bool
+            True to convert the cylindrical components to cartesian ones
+        mesh_pv : pyvista.UnstructuredGrid
+            Mesh of the field
+        normals : ndarray, optional
+            Normals of the surface
+        points : ndarray
+            Coordinates of the points of the field
+        cell_area : ndarray, optional
+            Areas of the cells
+        shape_result : list
+            Shape of the result
+        dtype : type
+            Type of the values of the result
+        ind_indices : int
+            Index of the axis of the points
+
+        Returns
+        -------
+        result : ndarray
+            field
+
+        """
+
+        new_ind_otherdim = list(ind_otherdim)
+
+        if len(ind_otherdim) == 0:
+            # Reduce field to requested indices
+            if indices is not None:
+                field = field.take(indices, axis=ind_indices)
+
+            # Cylindrical components: the normals and the conversions are cartesian
+            if is_pol2cart:
+                field = pol2cart(field, points)
+
+            if is_center:
+                # Add field to mesh
+                if field.dtype == float:
+                    mesh_pv["real"] = field
+                else:
+                    mesh_pv["real"] = np.real(field)
+                    mesh_pv["imag"] = np.imag(field)
+                if is_center:
+                    # Points to centers
+                    mesh_cell = mesh_pv.point_data_to_cell_data()
+                else:
+                    mesh_cell = mesh_pv
+            if is_surf:
+                # Extract surface
+                surf = mesh_cell.extract_surface(
+                    algorithm="geometry", pass_pointid=False, pass_cellid=False
+                )
+                if field.dtype == float:
+                    field = surf["real"]
+                else:
+                    field = surf["real"] + 1j * surf["imag"]
+            elif is_center:
+                if field.dtype == float:
+                    field = mesh_cell["real"]
+                else:
+                    field = mesh_cell["real"] + 1j * mesh_cell["imag"]
+
+            # Project on normals if necessary
+            if is_normal:
+                # Without axial component: 0
+                field = np.einsum("ij,ij->i", normals[:, : field.shape[1]], field)
+            # rms computation
+            if is_rms:
+                field = np.sqrt(
+                    np.sum(np.abs(field**2) * cell_area) / np.sum(cell_area)
+                )
+            # Coordinates
+            if is_rthetaz:
+                field = cart2pol(field, points)
+            if is_radial:
+                field = field[:, 0]
+
+            field = np.reshape(field, shape_result)
+
+            return field
+
+        else:
+            result = np.zeros(shape_result, dtype=dtype)
+
+            for i in range(shape_otherdim[-1]):
+                field_i = field.take((i), axis=new_ind_otherdim[-1])
+
+                ind_other_dim_i = list(new_ind_otherdim)
+                ind_other_dim_i.pop()
+                shape_otherdim_i = list(shape_otherdim)
+                shape_otherdim_i.pop()
+                shape_result_i = list(shape_result)
+                shape_result_i.pop(new_ind_otherdim[-1])
+
+                result[..., i] = MeshSolution.apply_normal_center_surf_vectorfield(
+                    field_i,
+                    ind_other_dim_i,
+                    shape_otherdim_i,
+                    is_center,
+                    is_normal,
+                    is_surf,
+                    is_rms,
+                    is_rthetaz,
+                    is_radial,
+                    is_pol2cart,
+                    mesh_pv,
+                    normals,
+                    points,
+                    cell_area,
+                    shape_result_i,
+                    dtype,
+                    indices,
+                    ind_indices,
+                )
+
+            return result
+
+    @staticmethod
+    def del_value_None(mesh_dict: dict):
+        """Delate value set at None in dict
+
+        Parameters
+        ----------
+        mesh_dict : dict
+            dict Mesh Solution
+
+        Returns
+        -------
+        mesh_dict : dict
+            Dict without the None
+        """
+        for key, value in mesh_dict.items():
+            if isinstance(value, dict):
+                if len(mesh_dict[key]) == 0:
+                    mesh_dict.pop(key)
+                    MeshSolution.del_value_None(mesh_dict)
+                    break
+
+                else:
+                    MeshSolution.del_value_None(mesh_dict[key])
+
+            elif isinstance(value, list):
+                for ele in value:
+                    if isinstance(ele, dict):
+                        MeshSolution.del_value_None(ele)
+
+            elif value is None:
+                del mesh_dict[key]
+                MeshSolution.del_value_None(mesh_dict)
+                break
+
+        return mesh_dict
+
     def export_to_mat(self, save_path: str) -> None:
         """Save mesh and all solutions to a .mat file
 
@@ -182,41 +378,33 @@ class MeshSolution(PyleecanModel):
         # Save result
         scipy_io.savemat(save_path, mesh_dict)
 
-    @staticmethod
-    def del_value_None(mesh_dict: dict):
-        """Delate value set at None in dict
+    def get_area(
+        self, group_names: list[str] | str | None = None, indices: list | None = None
+    ) -> float:
+        """Get the surface area of the specified groups of a MeshSolution
 
         Parameters
         ----------
-        mesh_dict : dict
-            dict Mesh Solution
+        self : MeshSolution
+            a MeshSolution object
+        group_names : list of str
+            list of the groups names or string of a single group
+        indices : list
+            list of indices, if not given all indices are considered
+        Return
+        ------
+        area : float
+            surface area of the specified groups and indices
 
-        Returns
-        -------
-        mesh_dict : dict
-            Dict without the None
         """
-        for key, value in mesh_dict.items():
-            if isinstance(value, dict):
-                if len(mesh_dict[key]) == 0:
-                    mesh_dict.pop(key)
-                    MeshSolution.del_value_None(mesh_dict)
-                    break
+        if group_names is not None:
+            meshsol = self.get_group(group_names=group_names)
+        else:
+            meshsol = self
 
-                else:
-                    MeshSolution.del_value_None(mesh_dict[key])
+        msh = meshsol.mesh
 
-            elif isinstance(value, list):
-                for ele in value:
-                    if isinstance(ele, dict):
-                        MeshSolution.del_value_None(ele)
-
-            elif value is None:
-                del mesh_dict[key]
-                MeshSolution.del_value_None(mesh_dict)
-                break
-
-        return mesh_dict
+        return msh.get_element_area(indices=indices).sum()
 
     def get_deflection(
         self, *args, label: str | None, indices: list | None, field_name: str | None
@@ -517,170 +705,6 @@ class MeshSolution(PyleecanModel):
 
         return result
 
-    @staticmethod
-    def apply_normal_center_surf_vectorfield(
-        field: np.ndarray,
-        ind_otherdim,
-        shape_otherdim,
-        is_center: bool,
-        is_normal: bool,
-        is_surf: bool,
-        is_rms: bool,
-        is_rthetaz: bool,
-        is_radial: bool,
-        is_pol2cart,
-        mesh_pv,
-        normals,
-        points,
-        cell_area,
-        shape_result,
-        dtype,
-        indices: list | None,
-        ind_indices,
-    ) -> np.ndarray:
-        """Perform the required operation on the input field by performing a recursive call on all axes.
-        This function is necessary as pyvista operators require field with only indice axis (and component axis).
-
-        Parameters
-        ----------
-        field : ndarray
-            a vector field
-        ind_otherdim : list
-            Indices of the axes which are not the points nor the components
-        shape_otherdim : list
-            Lengths of these axes
-        is_center : bool
-            field at element centers
-        indices : list
-            list of indices to extract from mesh and field
-        is_rthetaz : bool
-            cylindrical coordinates
-        is_radial : bool
-            radial component only
-        is_normal : bool
-            normal component only (on nodes or centers)
-        is_rms : bool
-            rms over surface sum((F.n)**2 dS)/S
-
-        is_surf : bool
-            field over outer surface
-        is_pol2cart : bool
-            True to convert the cylindrical components to cartesian ones
-        mesh_pv : pyvista.UnstructuredGrid
-            Mesh of the field
-        normals : ndarray, optional
-            Normals of the surface
-        points : ndarray
-            Coordinates of the points of the field
-        cell_area : ndarray, optional
-            Areas of the cells
-        shape_result : list
-            Shape of the result
-        dtype : type
-            Type of the values of the result
-        ind_indices : int
-            Index of the axis of the points
-
-        Returns
-        -------
-        result : ndarray
-            field
-
-        """
-
-        new_ind_otherdim = list(ind_otherdim)
-
-        if len(ind_otherdim) == 0:
-            # Reduce field to requested indices
-            if indices is not None:
-                field = field.take(indices, axis=ind_indices)
-
-            # Cylindrical components: the normals and the conversions are cartesian
-            if is_pol2cart:
-                field = pol2cart(field, points)
-
-            if is_center:
-                # Add field to mesh
-                if field.dtype == float:
-                    mesh_pv["real"] = field
-                else:
-                    mesh_pv["real"] = np.real(field)
-                    mesh_pv["imag"] = np.imag(field)
-                if is_center:
-                    # Points to centers
-                    mesh_cell = mesh_pv.point_data_to_cell_data()
-                else:
-                    mesh_cell = mesh_pv
-            if is_surf:
-                # Extract surface
-                surf = mesh_cell.extract_surface(
-                    algorithm="geometry", pass_pointid=False, pass_cellid=False
-                )
-                if field.dtype == float:
-                    field = surf["real"]
-                else:
-                    field = surf["real"] + 1j * surf["imag"]
-            elif is_center:
-                if field.dtype == float:
-                    field = mesh_cell["real"]
-                else:
-                    field = mesh_cell["real"] + 1j * mesh_cell["imag"]
-
-            # Project on normals if necessary
-            if is_normal:
-                # Without axial component: 0
-                field = np.einsum("ij,ij->i", normals[:, : field.shape[1]], field)
-            # rms computation
-            if is_rms:
-                field = np.sqrt(
-                    np.sum(np.abs(field**2) * cell_area) / np.sum(cell_area)
-                )
-            # Coordinates
-            if is_rthetaz:
-                field = cart2pol(field, points)
-            if is_radial:
-                field = field[:, 0]
-
-            field = np.reshape(field, shape_result)
-
-            return field
-
-        else:
-            result = np.zeros(shape_result, dtype=dtype)
-
-            for i in range(shape_otherdim[-1]):
-                field_i = field.take((i), axis=new_ind_otherdim[-1])
-
-                ind_other_dim_i = list(new_ind_otherdim)
-                ind_other_dim_i.pop()
-                shape_otherdim_i = list(shape_otherdim)
-                shape_otherdim_i.pop()
-                shape_result_i = list(shape_result)
-                shape_result_i.pop(new_ind_otherdim[-1])
-
-                result[..., i] = MeshSolution.apply_normal_center_surf_vectorfield(
-                    field_i,
-                    ind_other_dim_i,
-                    shape_otherdim_i,
-                    is_center,
-                    is_normal,
-                    is_surf,
-                    is_rms,
-                    is_rthetaz,
-                    is_radial,
-                    is_pol2cart,
-                    mesh_pv,
-                    normals,
-                    points,
-                    cell_area,
-                    shape_result_i,
-                    dtype,
-                    indices,
-                    ind_indices,
-                )
-
-            return result
-
     def get_glyph(
         self, *args, label: str | None, indices: list | None, field_name: str | None
     ):
@@ -859,6 +883,60 @@ class MeshSolution(PyleecanModel):
 
         return meshsol_grp
 
+    def get_indices_limited(
+        self,
+        label: str | None = None,
+        group_names: list[str] | str | None = None,
+        max_value: float = float("Inf"),
+        min_value: float = float("-Inf"),
+    ) -> np.ndarray | list:
+        """Get the indices of the specified groups of a MeshSolution,
+        with the field 'label' values magnitude must be within the given limits.
+
+        Parameters
+        ----------
+        self : MeshSolution
+            a MeshSolution object
+        label : str
+            label of a MeshSolution solution field
+        group_names : list of str
+            list of the groups names or string of a single group
+
+        max_value : float
+            max. field magnitude (over time)
+        min_value : float
+            min. field magnitude (over time)
+
+        Return
+        ------
+        area : float
+            surface area of the specified groups and indices
+
+        """
+        grp = self.get_group(group_names=group_names)
+        msh = grp.mesh
+
+        indices = msh.element_dict["triangle"].indice
+
+        field = grp.get_field(label=label)
+
+        # TODO check field size and axes
+        field_mag = (field[:, :, 0] ** 2 + field[:, :, 1] ** 2) ** (1 / 2)
+        field_max = field_mag.max(axis=0)
+        field_min = field_mag.min(axis=0)
+
+        idx_max = field_max >= max_value
+        idx_min = field_min <= min_value
+
+        idx = idx_max + idx_min
+
+        if any(idx):
+            inds = indices[idx]
+        else:
+            inds = []
+
+        return inds
+
     def get_mesh_field_pv(
         self,
         *args,
@@ -989,6 +1067,10 @@ class MeshSolution(PyleecanModel):
             _description_
         """
         return self.solution_dict.keys()
+
+    def needed_mesh(self) -> Mesh:
+        """Mesh of the solutions, which must be set"""
+        return needed(self.mesh, "mesh")
 
     def perm_coord(
         self,
@@ -1714,85 +1796,3 @@ class MeshSolution(PyleecanModel):
             _description_
         """
         return self.solution_dict.values()
-
-    def get_area(
-        self, group_names: list[str] | str | None = None, indices: list | None = None
-    ) -> float:
-        """Get the surface area of the specified groups of a MeshSolution
-
-        Parameters
-        ----------
-        self : MeshSolution
-            a MeshSolution object
-        group_names : list of str
-            list of the groups names or string of a single group
-        indices : list
-            list of indices, if not given all indices are considered
-        Return
-        ------
-        area : float
-            surface area of the specified groups and indices
-
-        """
-        if group_names is not None:
-            meshsol = self.get_group(group_names=group_names)
-        else:
-            meshsol = self
-
-        msh = meshsol.mesh
-
-        return msh.get_element_area(indices=indices).sum()
-
-    def get_indices_limited(
-        self,
-        label: str | None = None,
-        group_names: list[str] | str | None = None,
-        max_value: float = float("Inf"),
-        min_value: float = float("-Inf"),
-    ) -> np.ndarray | list:
-        """Get the indices of the specified groups of a MeshSolution,
-        with the field 'label' values magnitude must be within the given limits.
-
-        Parameters
-        ----------
-        self : MeshSolution
-            a MeshSolution object
-        label : str
-            label of a MeshSolution solution field
-        group_names : list of str
-            list of the groups names or string of a single group
-
-        max_value : float
-            max. field magnitude (over time)
-        min_value : float
-            min. field magnitude (over time)
-
-        Return
-        ------
-        area : float
-            surface area of the specified groups and indices
-
-        """
-        grp = self.get_group(group_names=group_names)
-        msh = grp.mesh
-
-        indices = msh.element_dict["triangle"].indice
-
-        field = grp.get_field(label=label)
-
-        # TODO check field size and axes
-        field_mag = (field[:, :, 0] ** 2 + field[:, :, 1] ** 2) ** (1 / 2)
-        field_max = field_mag.max(axis=0)
-        field_min = field_mag.min(axis=0)
-
-        idx_max = field_max >= max_value
-        idx_min = field_min <= min_value
-
-        idx = idx_max + idx_min
-
-        if any(idx):
-            inds = indices[idx]
-        else:
-            inds = []
-
-        return inds

@@ -82,129 +82,28 @@ class DTableData(Ui_DTableData, QDialog):
         self.b_import.clicked.connect(self.import_csv)
         self.b_plot.clicked.connect(self.s_plot)
 
-    def update_widget(self):
-        """Update the Widget according to the current data"""
-        self.si_row.setValue(self.data.shape[0])
-        self.si_col.setValue(self.data.shape[1])
-        self.in_col.setText(self.N_col_txt)
-        self.in_row.setText(self.N_row_txt)
-
-        self.b_plot.setText("Plot " + self.button_plot_title)
-        # Set row shape limit
-        Rmin = 1
-        Rmax = 999999999
-        if self.shape_min[0] is not None:
-            Rmin = max(Rmin, self.shape_min[0])
-        if self.shape_max[0] is not None and self.shape_max[0] >= Rmin:
-            Rmax = min(Rmax, self.shape_max[0])
-        self.si_row.setMinimum(Rmin)
-        self.si_row.setMaximum(Rmax)
-
-        if Rmin == Rmax:
-            self.si_row.setValue(Rmin)
-            self.set_Nrow()
-            self.si_row.setEnabled(False)
-        else:
-            self.si_row.setEnabled(True)
-
-        # Set column shape limit
-        Cmin = 1
-        Cmax = 999999999
-        if self.shape_min[1] is not None:
-            Cmin = max(Cmin, self.shape_min[1])
-        if self.shape_max[1] is not None and self.shape_max[1] >= Cmin:
-            Cmax = min(Cmax, self.shape_max[1])
-        self.si_col.setMinimum(Cmin)
-        self.si_col.setMaximum(Cmax)
-
-        if Cmin == Cmax:
-            self.si_col.setValue(Cmin)
-
-            self.si_col.setEnabled(False)
-        else:
-            self.si_col.setEnabled(True)
-
-        # Set title
-        if self.title is not None:
-            self.setWindowTitle(self.title)
-
-        # Fill the table
-        self.update_tab()
+    def accept(self):
+        """Update the data before closing"""
+        self.data = self.get_data()
+        super().accept()
 
     def clear(self):
         """Remove the rows of the table"""
         self.w_tab.clear()
         self.si_row.setValue(0)
 
-    def update_tab(self):
-        """Update the Table to display the current data + setup edit"""
-        self.w_tab.clear()
-        nrow = self.data.shape[0]
-        # Reshape vector to matrix with one column
-        if len(self.data.shape) == 1:
-            self.data = self.data.reshape((nrow, 1))
-        ncol = self.data.shape[1]
-        self.si_row.setValue(nrow)
-        self.si_col.setValue(ncol)
-        self.w_tab.setRowCount(nrow)
-        self.w_tab.setColumnCount(ncol)
+    def emit_save(self):
+        """Send a saveNeeded signal to the DMachineSetup"""
+        self.saveNeeded.emit()
 
-        # Set column header
-        if self.col_header is not None:
-            self.w_tab.setHorizontalHeaderLabels(self.col_header)
-
-        for ii in range(nrow):
-            for jj in range(ncol):
-                cell = FloatEdit()
-                self.w_tab.setCellWidget(ii, jj, cell)
-                # Add the min/max to the widget
-                cell.validator().setBottom(self.Vmin)
-                cell.validator().setTop(self.Vmax)
-                # Set the values
-                cell.setValue(self.data[ii, jj])
-                # Enable / Disable
-                cell.setEnabled(self.isEnabled_widget)
-                # Connect the slot
-                cell.editingFinished.connect(self.emit_save)
-
-        if ncol == 2:
-            self.b_plot.setHidden(False)
-        else:
-            self.b_plot.setHidden(True)
-
-    def set_Nrow(self):
-        """Change the number of row"""
-        Nrow_1 = self.data.shape[0]
-        Nrow_2 = self.si_row.value()
-
-        if Nrow_1 < Nrow_2:
-            # Add some new lines
-            data = zeros((Nrow_2, self.data.shape[1]))
-            data[:Nrow_1, :] = self.data
-            self.data = data
-            self.update_tab()
-        elif Nrow_1 > Nrow_2:
-            # Remove the last lines
-            self.data = self.data[:Nrow_2, :]
-            self.update_tab()
-        # Else do nothing
-
-    def set_Ncol(self):
-        """Change the number of column"""
-        Ncol_1 = self.data.shape[1]
-        Ncol_2 = self.si_col.value()
-
-        if Ncol_1 < Ncol_2:
-            # Add some new columns
-            data = zeros((self.data.shape[0], Ncol_2))
-            data[:, :Ncol_1] = self.data
-            self.data = data
-            self.update_tab()
-        elif Ncol_1 > Ncol_2:
-            # Remove the last columns
-            self.data = self.data[:, :Ncol_2]
-            self.update_tab()
-        # Else do nothing
+    def export_csv(self):
+        """Write the current table data into a csv file"""
+        data = self.get_data()
+        save_file_path = QFileDialog.getSaveFileName(
+            self, self.tr("Save file"), "", "CSV (*.csv)"
+        )[0]
+        if save_file_path not in [None, ""]:
+            savetxt(save_file_path, data, delimiter=",")
 
     def get_data(self):
         """Return the current data matrix"""
@@ -216,30 +115,6 @@ class DTableData(Ui_DTableData, QDialog):
                     cellwidget.value() if cellwidget is not None else self.def_value
                 )
         return data
-
-    def setEnabled_widgets(self, isEnabled):
-        """Enable or disable the widgets"""
-        self.isEnabled_widget = isEnabled
-        self.b_import.setEnabled(isEnabled)
-        self.b_export.setEnabled(isEnabled)
-        self.si_row.setEnabled(isEnabled)
-        self.si_col.setEnabled(isEnabled)
-        self.in_row.setEnabled(isEnabled)
-        self.in_col.setEnabled(isEnabled)
-        for ii in range(self.w_tab.rowCount()):
-            for jj in range(self.w_tab.columnCount()):
-                wid = self.w_tab.cellWidget(ii, jj)
-                if wid is not None:
-                    wid.setEnabled(isEnabled)
-
-    def export_csv(self):
-        """Write the current table data into a csv file"""
-        data = self.get_data()
-        save_file_path = QFileDialog.getSaveFileName(
-            self, self.tr("Save file"), "", "CSV (*.csv)"
-        )[0]
-        if save_file_path not in [None, ""]:
-            savetxt(save_file_path, data, delimiter=",")
 
     def import_csv(self):
         """Import the data from a csv file and update the tavle"""
@@ -309,6 +184,165 @@ class DTableData(Ui_DTableData, QDialog):
                 self.tr("File not found:\n" + load_path),
             )
 
+    def s_plot(self):
+        """display the data in a plot"""
+        try:
+            data = self.data
+        except Exception as e:
+            QMessageBox.critical(self, self.tr("Error"), str(e))
+            return
+        if len(data.shape) == 2 and data.shape[0] == 2:
+            # Data in line
+            x, y = data[0, :], data[1, :]
+        elif len(data.shape) == 2 and data.shape[1] == 2:
+            # Data in column
+            x, y = data[:, 0], data[:, 1]
+        else:
+            return  # Not a curve
+        fig, axes = plt.subplots()
+        axes.plot(x, y)
+        if self.col_header is not None:
+            axes.set_xlabel(self.col_header[0])
+            axes.set_ylabel(self.col_header[1])
+        fig.show()
+
+        manager = fig.canvas.manager
+        if self.col_header is not None and manager is not None:
+            manager.set_window_title(self.col_header[0] + " plot")
+        set_plot_gui_icon()
+
+    def set_Ncol(self):
+        """Change the number of column"""
+        Ncol_1 = self.data.shape[1]
+        Ncol_2 = self.si_col.value()
+
+        if Ncol_1 < Ncol_2:
+            # Add some new columns
+            data = zeros((self.data.shape[0], Ncol_2))
+            data[:, :Ncol_1] = self.data
+            self.data = data
+            self.update_tab()
+        elif Ncol_1 > Ncol_2:
+            # Remove the last columns
+            self.data = self.data[:, :Ncol_2]
+            self.update_tab()
+
+    def set_Nrow(self):
+        """Change the number of row"""
+        Nrow_1 = self.data.shape[0]
+        Nrow_2 = self.si_row.value()
+
+        if Nrow_1 < Nrow_2:
+            # Add some new lines
+            data = zeros((Nrow_2, self.data.shape[1]))
+            data[:Nrow_1, :] = self.data
+            self.data = data
+            self.update_tab()
+        elif Nrow_1 > Nrow_2:
+            # Remove the last lines
+            self.data = self.data[:Nrow_2, :]
+            self.update_tab()
+
+    def setEnabled_widgets(self, isEnabled):
+        """Enable or disable the widgets"""
+        self.isEnabled_widget = isEnabled
+        self.b_import.setEnabled(isEnabled)
+        self.b_export.setEnabled(isEnabled)
+        self.si_row.setEnabled(isEnabled)
+        self.si_col.setEnabled(isEnabled)
+        self.in_row.setEnabled(isEnabled)
+        self.in_col.setEnabled(isEnabled)
+        for ii in range(self.w_tab.rowCount()):
+            for jj in range(self.w_tab.columnCount()):
+                wid = self.w_tab.cellWidget(ii, jj)
+                if wid is not None:
+                    wid.setEnabled(isEnabled)
+
+    def update_tab(self):
+        """Update the Table to display the current data + setup edit"""
+        self.w_tab.clear()
+        nrow = self.data.shape[0]
+        # Reshape vector to matrix with one column
+        if len(self.data.shape) == 1:
+            self.data = self.data.reshape((nrow, 1))
+        ncol = self.data.shape[1]
+        self.si_row.setValue(nrow)
+        self.si_col.setValue(ncol)
+        self.w_tab.setRowCount(nrow)
+        self.w_tab.setColumnCount(ncol)
+
+        # Set column header
+        if self.col_header is not None:
+            self.w_tab.setHorizontalHeaderLabels(self.col_header)
+
+        for ii in range(nrow):
+            for jj in range(ncol):
+                cell = FloatEdit()
+                self.w_tab.setCellWidget(ii, jj, cell)
+                # Add the min/max to the widget
+                cell.validator().setBottom(self.Vmin)
+                cell.validator().setTop(self.Vmax)
+                # Set the values
+                cell.setValue(self.data[ii, jj])
+                # Enable / Disable
+                cell.setEnabled(self.isEnabled_widget)
+                # Connect the slot
+                cell.editingFinished.connect(self.emit_save)
+
+        if ncol == 2:
+            self.b_plot.setHidden(False)
+        else:
+            self.b_plot.setHidden(True)
+
+    def update_widget(self):
+        """Update the Widget according to the current data"""
+        self.si_row.setValue(self.data.shape[0])
+        self.si_col.setValue(self.data.shape[1])
+        self.in_col.setText(self.N_col_txt)
+        self.in_row.setText(self.N_row_txt)
+
+        self.b_plot.setText("Plot " + self.button_plot_title)
+        # Set row shape limit
+        Rmin = 1
+        Rmax = 999999999
+        if self.shape_min[0] is not None:
+            Rmin = max(Rmin, self.shape_min[0])
+        if self.shape_max[0] is not None and self.shape_max[0] >= Rmin:
+            Rmax = min(Rmax, self.shape_max[0])
+        self.si_row.setMinimum(Rmin)
+        self.si_row.setMaximum(Rmax)
+
+        if Rmin == Rmax:
+            self.si_row.setValue(Rmin)
+            self.set_Nrow()
+            self.si_row.setEnabled(False)
+        else:
+            self.si_row.setEnabled(True)
+
+        # Set column shape limit
+        Cmin = 1
+        Cmax = 999999999
+        if self.shape_min[1] is not None:
+            Cmin = max(Cmin, self.shape_min[1])
+        if self.shape_max[1] is not None and self.shape_max[1] >= Cmin:
+            Cmax = min(Cmax, self.shape_max[1])
+        self.si_col.setMinimum(Cmin)
+        self.si_col.setMaximum(Cmax)
+
+        if Cmin == Cmax:
+            self.si_col.setValue(Cmin)
+
+            self.si_col.setEnabled(False)
+        else:
+            self.si_col.setEnabled(True)
+
+        # Set title
+        if self.title is not None:
+            self.setWindowTitle(self.title)
+
+        # Fill the table
+        self.update_tab()
+
     def validate_wimport_excel(self):
         """UPDATE THE DATA IN THE TAB"""
         val = needed(needed(self.wimport_excel, "wimport_excel").datas, "datas")
@@ -351,39 +385,3 @@ class DTableData(Ui_DTableData, QDialog):
                 self.tr("Error while loading excel file:\n" + error),
             )
             return error
-
-    def s_plot(self):
-        """display the data in a plot"""
-        try:
-            data = self.data
-        except Exception as e:
-            QMessageBox.critical(self, self.tr("Error"), str(e))
-            return
-        if len(data.shape) == 2 and data.shape[0] == 2:
-            # Data in line
-            x, y = data[0, :], data[1, :]
-        elif len(data.shape) == 2 and data.shape[1] == 2:
-            # Data in column
-            x, y = data[:, 0], data[:, 1]
-        else:
-            return  # Not a curve
-        fig, axes = plt.subplots()
-        axes.plot(x, y)
-        if self.col_header is not None:
-            axes.set_xlabel(self.col_header[0])
-            axes.set_ylabel(self.col_header[1])
-        fig.show()
-
-        manager = fig.canvas.manager
-        if self.col_header is not None and manager is not None:
-            manager.set_window_title(self.col_header[0] + " plot")
-        set_plot_gui_icon()
-
-    def accept(self):
-        """Update the data before closing"""
-        self.data = self.get_data()
-        super().accept()
-
-    def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
-        self.saveNeeded.emit()

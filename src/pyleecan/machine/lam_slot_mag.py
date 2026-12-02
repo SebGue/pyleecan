@@ -40,10 +40,6 @@ class LamSlotMag(LamSlotM):
     magnet: Magnet | None = Field(default_factory=lambda: import_class("Magnet")())
     """Magnet of the lamination"""
 
-    def needed_magnet(self) -> Magnet:
-        """Magnet of the lamination, which must have one"""
-        return needed(self.magnet, "magnet")
-
     def build_geometry(
         self,
         sym: int = 1,
@@ -376,6 +372,10 @@ class LamSlotMag(LamSlotM):
             ]
             Brm20_list = [mag.mat_type.needed_mag().Brm20 for mag in mag_list]
             return mag_list[Brm20_list.index(Brm20)]
+
+    def needed_magnet(self) -> Magnet:
+        """Magnet of the lamination, which must have one"""
+        return needed(self.magnet, "magnet")
 
     def set_Lmag(self, value: float) -> None:
         """Set the Length of the magnet

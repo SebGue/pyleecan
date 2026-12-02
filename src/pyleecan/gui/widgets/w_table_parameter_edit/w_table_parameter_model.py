@@ -49,39 +49,9 @@ class WTableParameterModel(QAbstractTableModel):
 
         self.generatePropList(obj)
 
-    def generatePropList(self, obj):
-        """Fields of an object, and what can be edited"""
-        if self.isPyleecanType(obj):
-            props = self._class_dict[type(obj).__name__]["properties"]
-            for _propDict in props:
-                value = getattr(obj, _propDict["name"])
-                # convert propsDict
-                propDict = dict()
-                propDict[NAME_KEY] = _propDict["name"]
-                propDict[TYPE_KEY] = _propDict["type"]
-                propDict[DESC_KEY] = _propDict["desc"]
-                propDict[UNIT_KEY] = _propDict["unit"]
-                if isinstance(value, SUPPORTED_TYPES):
-                    propDict["_editable_"] = True
-                elif propDict[TYPE_KEY] in SUPPORTED_TYPE_NAMES and value is None:
-                    propDict["_editable_"] = True
-                else:
-                    propDict["_editable_"] = False
-                self._propList.append(propDict)
-
-        elif isinstance(obj, PyleecanModel):
-            for key in type(obj).model_fields:
-                if not key.startswith("_"):
-                    value = getattr(obj, key)
-                    typ = type(value).__name__
-                    propDict = dict()
-                    propDict[NAME_KEY] = key
-                    propDict[TYPE_KEY] = typ
-                    if isinstance(value, SUPPORTED_TYPES) or value is None:
-                        propDict["_editable_"] = True
-                    else:
-                        propDict["_editable_"] = False
-                    self._propList.append(propDict)
+    def columnCount(self, parent=QModelIndex()):
+        """Number of columns (Qt model)"""
+        return len(self._items)
 
     def data(self, index, role=Qt.ItemDataRole.UserRole):
         """Value of an item (Qt model)"""
@@ -132,6 +102,84 @@ class WTableParameterModel(QAbstractTableModel):
                 return getattr(self._obj, propDict[NAME_KEY])
             return propDict[item]
 
+    def editable(self, row):
+        """True if the value of a row can be edited"""
+        propDict = self._propList[row]
+        if propDict["_editable_"]:
+            return True
+        return False
+
+    def flags(self, index):
+        """What can be done with an item (Qt model)"""
+        if self._items[index.column()] == VALUE_KEY:
+            if self.editable(index.row()):
+                return Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsEditable  # | Qt.ItemIsSelectable
+            return Qt.ItemFlag.ItemIsEnabled
+        return Qt.ItemFlag.ItemIsEnabled  # Qt.NoItemFlags
+
+    def generatePropList(self, obj):
+        """Fields of an object, and what can be edited"""
+        if self.isPyleecanType(obj):
+            props = self._class_dict[type(obj).__name__]["properties"]
+            for _propDict in props:
+                value = getattr(obj, _propDict["name"])
+                # convert propsDict
+                propDict = dict()
+                propDict[NAME_KEY] = _propDict["name"]
+                propDict[TYPE_KEY] = _propDict["type"]
+                propDict[DESC_KEY] = _propDict["desc"]
+                propDict[UNIT_KEY] = _propDict["unit"]
+                if isinstance(value, SUPPORTED_TYPES):
+                    propDict["_editable_"] = True
+                elif propDict[TYPE_KEY] in SUPPORTED_TYPE_NAMES and value is None:
+                    propDict["_editable_"] = True
+                else:
+                    propDict["_editable_"] = False
+                self._propList.append(propDict)
+
+        elif isinstance(obj, PyleecanModel):
+            for key in type(obj).model_fields:
+                if not key.startswith("_"):
+                    value = getattr(obj, key)
+                    typ = type(value).__name__
+                    propDict = dict()
+                    propDict[NAME_KEY] = key
+                    propDict[TYPE_KEY] = typ
+                    if isinstance(value, SUPPORTED_TYPES) or value is None:
+                        propDict["_editable_"] = True
+                    else:
+                        propDict["_editable_"] = False
+                    self._propList.append(propDict)
+
+    def headerData(self, column, orientation, role=Qt.ItemDataRole.DisplayRole):
+        """Header of a row or of a column (Qt model)"""
+        if orientation == Qt.Orientation.Horizontal:
+            if role == Qt.ItemDataRole.DisplayRole:
+                return self._items[column]
+
+            elif role == Qt.ItemDataRole.SizeHintRole:
+                if self._items[column] == NAME_KEY:
+                    return QSize(120, HEADER_HEIGHT_HINT)
+                elif self._items[column] == VALUE_KEY:
+                    return QSize(180, HEADER_HEIGHT_HINT)
+                # elif self._items[column] == UNIT_KEY:
+                #     return QSize(50, HEADER_HEIGHT_HINT)
+                # elif self._items[column] == DESC_KEY:
+                #     return QSize(300, HEADER_HEIGHT_HINT)
+
+            elif role == Qt.ItemDataRole.FontRole:
+                font = QFont()
+                font.setBold(True)
+                return font
+
+    def isPyleecanType(self, obj):
+        """True for an object of a pyleecan class"""
+        return type(obj).__name__ in self._class_dict.keys()
+
+    def rowCount(self, parent=QModelIndex()):
+        """Number of rows (Qt model)"""
+        return len(self._propList)
+
     def setData(self, index, value, role=Qt.ItemDataRole.EditRole):
         """Change the value of an item, False if it is refused (Qt model)"""
         if role == Qt.ItemDataRole.EditRole:
@@ -159,51 +207,3 @@ class WTableParameterModel(QAbstractTableModel):
             self.dataChanged.emit()
             return True
         return False
-
-    def flags(self, index):
-        """What can be done with an item (Qt model)"""
-        if self._items[index.column()] == VALUE_KEY:
-            if self.editable(index.row()):
-                return Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsEditable  # | Qt.ItemIsSelectable
-            return Qt.ItemFlag.ItemIsEnabled
-        return Qt.ItemFlag.ItemIsEnabled  # Qt.NoItemFlags
-
-    def rowCount(self, parent=QModelIndex()):
-        """Number of rows (Qt model)"""
-        return len(self._propList)
-
-    def columnCount(self, parent=QModelIndex()):
-        """Number of columns (Qt model)"""
-        return len(self._items)
-
-    def headerData(self, column, orientation, role=Qt.ItemDataRole.DisplayRole):
-        """Header of a row or of a column (Qt model)"""
-        if orientation == Qt.Orientation.Horizontal:
-            if role == Qt.ItemDataRole.DisplayRole:
-                return self._items[column]
-
-            elif role == Qt.ItemDataRole.SizeHintRole:
-                if self._items[column] == NAME_KEY:
-                    return QSize(120, HEADER_HEIGHT_HINT)
-                elif self._items[column] == VALUE_KEY:
-                    return QSize(180, HEADER_HEIGHT_HINT)
-                # elif self._items[column] == UNIT_KEY:
-                #     return QSize(50, HEADER_HEIGHT_HINT)
-                # elif self._items[column] == DESC_KEY:
-                #     return QSize(300, HEADER_HEIGHT_HINT)
-
-            elif role == Qt.ItemDataRole.FontRole:
-                font = QFont()
-                font.setBold(True)
-                return font
-
-    def editable(self, row):
-        """True if the value of a row can be edited"""
-        propDict = self._propList[row]
-        if propDict["_editable_"]:
-            return True
-        return False
-
-    def isPyleecanType(self, obj):
-        """True for an object of a pyleecan class"""
-        return type(obj).__name__ in self._class_dict.keys()

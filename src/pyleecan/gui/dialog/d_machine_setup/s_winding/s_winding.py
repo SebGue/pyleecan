@@ -209,6 +209,97 @@ class SWinding(Ui_SWinding, QWidget):
         self.b_plot_radial.clicked.connect(self.s_plot_radial)
         self.b_plot_mmf.clicked.connect(self.s_plot_mmf)
 
+    @staticmethod
+    def check(lamination):
+        """Check that the lamination have all the needed field set
+
+        Parameters
+        ----------
+        lamination : Lamination
+            Lamination to check
+
+        Returns
+        -------
+        error: str
+            Error message (return None if no error)
+        """
+        try:
+            wind_mat = lamination.winding.get_connection_mat(lam=lamination)
+        except Exception as e:
+            return "Error in winding matrix generation:\n" + str(e)
+        try:
+            # Check that everything is set
+            if wind_mat is None:
+                return "You must set the winding connection matrix !"
+            if lamination.winding.qs is None:
+                return "You must set qs !"
+            if lamination.winding.Nslot_shift_wind is None:
+                lamination.winding.Nslot_shift_wind = 0
+            if lamination.winding.is_reverse_wind is None:
+                lamination.winding.is_reverse_wind = False
+            if lamination.winding.Ntcoil is None:
+                return "You must set Ntcoil !"
+            if lamination.winding.Npcp is None:
+                return "You must set Npcp !"
+        except Exception as e:
+            return str(e)
+
+    def comp_output(self):
+        """Update the shape and period Label to match the current winding setup
+
+        Parameters
+        ----------
+        self : SWinding
+            a SWinding object
+        """
+
+        wind = self.obj.winding  # For readability
+
+        try:
+            mmf_dir = self.obj.comp_mmf_dir(machine=self.machine)
+            if mmf_dir == 1:
+                mmf_dir = "CCW"
+            elif mmf_dir == -1:
+                mmf_dir = "CW"
+            else:
+                mmf_dir = "?"
+        except Exception:  # Unable to compute the connection matrix
+            mmf_dir = "?"
+        self.out_rot_dir.setText(self.tr("Rotation direction: ") + mmf_dir)
+
+        try:
+            ms = str(self.obj.slot.Zs / (wind.p * wind.qs * 2.0))
+        except TypeError:  # One of the value is None
+            ms = "?"
+        self.out_ms.setText(self.tr("Slots per pole per phase: ") + ms)
+        if self.obj.is_stator:
+            self.out_ms.setToolTip(self.tr("Zs / (2*p*qs)"))
+        else:
+            self.out_ms.setToolTip(self.tr("Zr / (2*p*qr)"))
+
+        try:
+            Nperw, _ = wind.get_periodicity()
+
+        except Exception:  # Unable to compution the connection matrix
+            Nperw = "?"
+
+        self.out_Nperw.setText(self.tr("Winding periodicity: ") + str(Nperw))
+
+        try:
+            Ntspc = str(self.obj.winding.comp_Ntsp(self.obj.slot.Zs, lam=self.obj))
+            Ntspc = Ntspc[:-2] if Ntspc[-2:] == ".0" else Ntspc
+        except:
+            Ntspc = "?"
+        try:
+            Ncspc = str(self.obj.winding.comp_Ncspc(self.obj.slot.Zs, lam=self.obj))
+            Ncspc = Ncspc[:-2] if Ncspc[-2:] == ".0" else Ncspc
+        except:
+            Ncspc = "?"
+        self.out_Ncspc.setText(
+            self.tr("Coils in series per parallel circuit: ") + Ncspc
+        )
+        self.out_Ntspc.setText(self.tr("Turns in series per phase: ") + Ntspc)
+
     def hide_star_widget(self, is_hide=True):
         """To display/hide the star of slot widgets"""
         if is_hide:
@@ -236,44 +327,31 @@ class SWinding(Ui_SWinding, QWidget):
             self.b_plot_linear.setEnabled(True)
             self.b_plot_radial.setEnabled(True)
 
-    def show_layer_widget(self):
-        """Show the widgets of the layers and of the coil pitch"""
-        # Coil pitch (or coil span)
-        if self.obj.winding.coil_pitch in [0, None]:
-            if self.obj.winding.p is None:  # SRM
-                self.obj.winding.coil_pitch = 1  # Tooth winding
-            else:
-                Zs = self.obj.slot.Zs
-                qs = self.obj.winding.qs
-                p = self.obj.winding.p
-                # Number of slots per pole and per phase
-                spp = Zs / (2 * p * qs)
-                if spp > 0.5:
-                    # distributed winding
-                    self.obj.winding.coil_pitch = int(qs * spp)
-                else:
-                    # tooth concentrated winding
-                    self.obj.winding.coil_pitch = 1
-        self.si_coil_pitch.setValue(self.obj.winding.coil_pitch)
-        # Showing the right transformation depending on the number of layer
-        if self.c_layer_def.currentIndex() == IDX_SINGLE_LAYER:
-            self.is_reverse_layer.hide()
-        else:
-            self.is_reverse_layer.show()
-            # is_reverse_layer
-            if self.obj.winding.is_reverse_layer is None:
-                self.obj.winding.is_reverse_layer = False
-            if self.obj.winding.is_reverse_layer:
-                self.is_reverse_layer.setCheckState(Qt.CheckState.Checked)
-            else:
-                self.is_reverse_layer.setCheckState(Qt.CheckState.Unchecked)
-            # is_change_layer
-            if self.obj.winding.is_change_layer is None:
-                self.obj.winding.is_change_layer = False
-
     def refresh_needed(self):
         """The winding has changed: it can be generated again"""
         self.b_generate.setEnabled(True)
+
+    def s_export_csv(self):
+        """Export the winding matrix to csv"""
+        if self.machine.name is not None:
+            name = self.machine.name + "_Winding.csv"
+        else:
+            name = "Winding.csv"
+        save_file_path = QFileDialog().getSaveFileName(
+            self,
+            self.tr("Save file"),
+            name,
+            "CSV (*.csv);;All files (*.*)",
+        )[0]
+
+        if save_file_path not in ["", None]:
+            try:
+                self.obj.winding.export_to_csv(
+                    file_path=save_file_path, is_add_header=True, is_skip_empty=False, lam=self.obj
+                )
+            except Exception as e:
+                log_error(self, "Error while exporting the winding:\n" + str(e))
+                return
 
     def s_generate(self):
         """Signal to generate the winding from the widgets"""
@@ -349,6 +427,188 @@ class SWinding(Ui_SWinding, QWidget):
         # Notify the machine GUI that the machine has changed
         self.saveNeeded.emit()
 
+    def s_import_csv(self):
+        """Import the winding matrix to csv"""
+        load_path = str(
+            QFileDialog.getOpenFileName(
+                self, self.tr("Load file"), "", "CSV (*.csv);;All files (*.*)"
+            )[0]
+        )
+        if load_path != "":
+            try:
+                self.obj.winding.import_from_csv(file_path=load_path, lam=self.obj)
+                # Update GUI
+                self.comp_output()
+                self.update_graph()
+                # Notify the machine GUI that the machine has changed
+                self.saveNeeded.emit()
+            except Exception as e:
+                log_error(self, "Error while importing the winding:\n" + str(e))
+                return
+
+    def s_plot_linear(self):
+        """Plot linear pattern of the winding defined
+
+        Parameters
+        ----------
+        self : SWinding
+            A SWinding object
+        """
+        try:
+            fig, _ = self.obj.winding.plot_linear(
+                is_show_fig=not self.is_test, lam=self.obj, machine=self.machine
+            )
+            set_plot_gui_icon()
+            self.fig_linear = fig
+        except Exception as e:
+            if self.obj.is_stator:  # Adapt the text to the current lamination
+                err_msg = (
+                    "Error while plotting linear pattern in Stator Winding:\n" + str(e)
+                )
+            else:
+                err_msg = (
+                    "Error while plotting linear pattern in Rotor Winding:\n" + str(e)
+                )
+            log_error(self, err_msg)
+
+    def s_plot_mmf(self):
+        """Plot the unit mmf of the stator"""
+        if self.machine is not None:
+            try:
+                self.fig_mmf = self.machine.stator.plot_mmf_unit(
+                    is_show_fig=not self.is_test, machine=self.machine
+                )
+            except Exception as e:
+                if self.obj.is_stator:  # Adapt the text to the current lamination
+                    err_msg = "Error while plotting Stator mmf unit:\n" + str(e)
+                else:
+                    err_msg = "Error while plotting Rotor mmf unit:\n" + str(e)
+                log_error(self, err_msg)
+
+    def s_plot_radial(self):
+        """Plot radial pattern of the winding defined
+
+        Parameters
+        ----------
+        self : SWinding
+            A SWinding object
+        """
+        try:
+            fig, _ = self.obj.plot(
+                is_winding_connection=True,
+                is_show_fig=not self.is_test,
+                is_add_sign=True,
+                machine=self.machine,
+            )
+            set_plot_gui_icon()
+            self.fig_radial = fig
+        except Exception as e:
+            if self.obj.is_stator:  # Adapt the text to the current lamination
+                err_msg = (
+                    "Error while plotting radial pattern in Stator Winding:\n" + str(e)
+                )
+            else:
+                err_msg = (
+                    "Error while plotting radial pattern in Rotor Winding:\n" + str(e)
+                )
+            log_error(self, err_msg)
+
+    def set_is_permute_B_C(self, value):
+        """Signal to update the value of is_permute_B_C according to the
+        widget
+
+        Parameters
+        ----------
+        self : SWinding
+            A SWinding object
+        value : int
+            New value of is_permute_B_C
+        """
+
+        value = self.is_permute_B_C.isChecked()
+        self.obj.winding.is_permute_B_C = value
+        self.update_graph()
+        self.comp_output()
+        # Notify the machine GUI that the machine has changed
+        self.saveNeeded.emit()
+
+    def set_is_reverse_layer(self, value):
+        """Signal to update the value of is_reverse_layer according to the
+        widget
+
+        Parameters
+        ----------
+        self : SWinding
+            A SWinding object
+        value : int
+            New value of is_reverse_layer
+        """
+
+        value = self.is_reverse_layer.isChecked()
+        self.obj.winding.is_reverse_layer = value
+        self.update_graph()
+        # Notify the machine GUI that the machine has changed
+        self.saveNeeded.emit()
+
+    def set_is_reverse_wind(self, value):
+        """Signal to update the value of is_reverse_wind according to the
+        widget
+
+        Parameters
+        ----------
+        self : SWinding
+            A SWinding object
+        value : int
+            New value of is_reverse_wind
+        """
+
+        value = self.is_reverse.isChecked()
+        self.obj.winding.is_reverse_wind = value
+        self.update_graph()
+        self.comp_output()
+        # Notify the machine GUI that the machine has changed
+        self.saveNeeded.emit()
+
+    def set_Npcp(self):
+        """Signal to update the value of Npcp according to the line edit
+
+        Parameters
+        ----------
+        self : SWinding
+            a SWinding object
+        """
+        self.obj.winding.Npcp = self.si_Npcp.value()
+        self.comp_output()
+        # Notify the machine GUI that the machine has changed
+        self.saveNeeded.emit()
+
+    def set_Nslot(self):
+        """Signal to update the value of Nslot_shift_wind according to the
+        spinbox
+
+        Parameters
+        ----------
+        self : SWinding
+            A SWinding object
+        """
+        self.obj.winding.Nslot_shift_wind = self.si_Nslot.value()
+        self.update_graph()
+        # Notify the machine GUI that the machine has changed
+        self.saveNeeded.emit()
+
+    def set_Ntcoil(self):
+        """Signal to update the value of Ntcoil according to the
+        spinbox
+
+        Parameters
+        ----------
+        self : SWinding
+            A SWinding object
+        """
+        self.obj.winding.Ntcoil = self.si_Ntcoil.value()
+        # Notify the machine GUI that the machine has changed
+        self.saveNeeded.emit()
+
     def set_type(self, index):
         """Signal to update the winding type
 
@@ -392,198 +652,40 @@ class SWinding(Ui_SWinding, QWidget):
             self.hide_star_widget(True)
         self.obj.winding.Npcp = self.si_Npcp.value()
 
-    def set_Ntcoil(self):
-        """Signal to update the value of Ntcoil according to the
-        spinbox
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
-        """
-        self.obj.winding.Ntcoil = self.si_Ntcoil.value()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def set_Nslot(self):
-        """Signal to update the value of Nslot_shift_wind according to the
-        spinbox
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
-        """
-        self.obj.winding.Nslot_shift_wind = self.si_Nslot.value()
-        self.update_graph()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def set_is_reverse_wind(self, value):
-        """Signal to update the value of is_reverse_wind according to the
-        widget
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
-        value : int
-            New value of is_reverse_wind
-        """
-
-        value = self.is_reverse.isChecked()
-        self.obj.winding.is_reverse_wind = value
-        self.update_graph()
-        self.comp_output()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def set_is_reverse_layer(self, value):
-        """Signal to update the value of is_reverse_layer according to the
-        widget
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
-        value : int
-            New value of is_reverse_layer
-        """
-
-        value = self.is_reverse_layer.isChecked()
-        self.obj.winding.is_reverse_layer = value
-        self.update_graph()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def set_is_permute_B_C(self, value):
-        """Signal to update the value of is_permute_B_C according to the
-        widget
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
-        value : int
-            New value of is_permute_B_C
-        """
-
-        value = self.is_permute_B_C.isChecked()
-        self.obj.winding.is_permute_B_C = value
-        self.update_graph()
-        self.comp_output()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def set_Npcp(self):
-        """Signal to update the value of Npcp according to the line edit
-
-        Parameters
-        ----------
-        self : SWinding
-            a SWinding object
-        """
-        self.obj.winding.Npcp = self.si_Npcp.value()
-        self.comp_output()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def s_export_csv(self):
-        """Export the winding matrix to csv"""
-        if self.machine.name is not None:
-            name = self.machine.name + "_Winding.csv"
-        else:
-            name = "Winding.csv"
-        save_file_path = QFileDialog().getSaveFileName(
-            self,
-            self.tr("Save file"),
-            name,
-            "CSV (*.csv);;All files (*.*)",
-        )[0]
-
-        if save_file_path not in ["", None]:
-            try:
-                self.obj.winding.export_to_csv(
-                    file_path=save_file_path, is_add_header=True, is_skip_empty=False, lam=self.obj
-                )
-            except Exception as e:
-                log_error(self, "Error while exporting the winding:\n" + str(e))
-                return
-
-    def s_import_csv(self):
-        """Import the winding matrix to csv"""
-        load_path = str(
-            QFileDialog.getOpenFileName(
-                self, self.tr("Load file"), "", "CSV (*.csv);;All files (*.*)"
-            )[0]
-        )
-        if load_path != "":
-            try:
-                self.obj.winding.import_from_csv(file_path=load_path, lam=self.obj)
-                # Update GUI
-                self.comp_output()
-                self.update_graph()
-                # Notify the machine GUI that the machine has changed
-                self.saveNeeded.emit()
-            except Exception as e:
-                log_error(self, "Error while importing the winding:\n" + str(e))
-                return
-
-    def comp_output(self):
-        """Update the shape and period Label to match the current winding setup
-
-        Parameters
-        ----------
-        self : SWinding
-            a SWinding object
-        """
-
-        wind = self.obj.winding  # For readability
-
-        try:
-            mmf_dir = self.obj.comp_mmf_dir(machine=self.machine)
-            if mmf_dir == 1:
-                mmf_dir = "CCW"
-            elif mmf_dir == -1:
-                mmf_dir = "CW"
+    def show_layer_widget(self):
+        """Show the widgets of the layers and of the coil pitch"""
+        # Coil pitch (or coil span)
+        if self.obj.winding.coil_pitch in [0, None]:
+            if self.obj.winding.p is None:  # SRM
+                self.obj.winding.coil_pitch = 1  # Tooth winding
             else:
-                mmf_dir = "?"
-        except Exception:  # Unable to compute the connection matrix
-            mmf_dir = "?"
-        self.out_rot_dir.setText(self.tr("Rotation direction: ") + mmf_dir)
-
-        try:
-            ms = str(self.obj.slot.Zs / (wind.p * wind.qs * 2.0))
-        except TypeError:  # One of the value is None
-            ms = "?"
-        self.out_ms.setText(self.tr("Slots per pole per phase: ") + ms)
-        if self.obj.is_stator:
-            self.out_ms.setToolTip(self.tr("Zs / (2*p*qs)"))
+                Zs = self.obj.slot.Zs
+                qs = self.obj.winding.qs
+                p = self.obj.winding.p
+                # Number of slots per pole and per phase
+                spp = Zs / (2 * p * qs)
+                if spp > 0.5:
+                    # distributed winding
+                    self.obj.winding.coil_pitch = int(qs * spp)
+                else:
+                    # tooth concentrated winding
+                    self.obj.winding.coil_pitch = 1
+        self.si_coil_pitch.setValue(self.obj.winding.coil_pitch)
+        # Showing the right transformation depending on the number of layer
+        if self.c_layer_def.currentIndex() == IDX_SINGLE_LAYER:
+            self.is_reverse_layer.hide()
         else:
-            self.out_ms.setToolTip(self.tr("Zr / (2*p*qr)"))
-
-        try:
-            Nperw, _ = wind.get_periodicity()
-
-        except Exception:  # Unable to compution the connection matrix
-            Nperw = "?"
-
-        self.out_Nperw.setText(self.tr("Winding periodicity: ") + str(Nperw))
-
-        try:
-            Ntspc = str(self.obj.winding.comp_Ntsp(self.obj.slot.Zs, lam=self.obj))
-            Ntspc = Ntspc[:-2] if Ntspc[-2:] == ".0" else Ntspc
-        except:
-            Ntspc = "?"
-        try:
-            Ncspc = str(self.obj.winding.comp_Ncspc(self.obj.slot.Zs, lam=self.obj))
-            Ncspc = Ncspc[:-2] if Ncspc[-2:] == ".0" else Ncspc
-        except:
-            Ncspc = "?"
-        self.out_Ncspc.setText(
-            self.tr("Coils in series per parallel circuit: ") + Ncspc
-        )
-        self.out_Ntspc.setText(self.tr("Turns in series per phase: ") + Ntspc)
+            self.is_reverse_layer.show()
+            # is_reverse_layer
+            if self.obj.winding.is_reverse_layer is None:
+                self.obj.winding.is_reverse_layer = False
+            if self.obj.winding.is_reverse_layer:
+                self.is_reverse_layer.setCheckState(Qt.CheckState.Checked)
+            else:
+                self.is_reverse_layer.setCheckState(Qt.CheckState.Unchecked)
+            # is_change_layer
+            if self.obj.winding.is_change_layer is None:
+                self.obj.winding.is_change_layer = False
 
     def update_graph(self, is_lam_only=False):
         """Plot the lamination with/without the winding"""
@@ -610,105 +712,3 @@ class SWinding(Ui_SWinding, QWidget):
         self.w_viewer.axes.set_axis_off()
         self.w_viewer.axes.axis("equal")
         self.w_viewer.draw()
-
-    def s_plot_linear(self):
-        """Plot linear pattern of the winding defined
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
-        """
-        try:
-            fig, _ = self.obj.winding.plot_linear(
-                is_show_fig=not self.is_test, lam=self.obj, machine=self.machine
-            )
-            set_plot_gui_icon()
-            self.fig_linear = fig
-        except Exception as e:
-            if self.obj.is_stator:  # Adapt the text to the current lamination
-                err_msg = (
-                    "Error while plotting linear pattern in Stator Winding:\n" + str(e)
-                )
-            else:
-                err_msg = (
-                    "Error while plotting linear pattern in Rotor Winding:\n" + str(e)
-                )
-            log_error(self, err_msg)
-
-    def s_plot_radial(self):
-        """Plot radial pattern of the winding defined
-
-        Parameters
-        ----------
-        self : SWinding
-            A SWinding object
-        """
-        try:
-            fig, _ = self.obj.plot(
-                is_winding_connection=True,
-                is_show_fig=not self.is_test,
-                is_add_sign=True,
-                machine=self.machine,
-            )
-            set_plot_gui_icon()
-            self.fig_radial = fig
-        except Exception as e:
-            if self.obj.is_stator:  # Adapt the text to the current lamination
-                err_msg = (
-                    "Error while plotting radial pattern in Stator Winding:\n" + str(e)
-                )
-            else:
-                err_msg = (
-                    "Error while plotting radial pattern in Rotor Winding:\n" + str(e)
-                )
-            log_error(self, err_msg)
-
-    def s_plot_mmf(self):
-        """Plot the unit mmf of the stator"""
-        if self.machine is not None:
-            try:
-                self.fig_mmf = self.machine.stator.plot_mmf_unit(
-                    is_show_fig=not self.is_test, machine=self.machine
-                )
-            except Exception as e:
-                if self.obj.is_stator:  # Adapt the text to the current lamination
-                    err_msg = "Error while plotting Stator mmf unit:\n" + str(e)
-                else:
-                    err_msg = "Error while plotting Rotor mmf unit:\n" + str(e)
-                log_error(self, err_msg)
-
-    @staticmethod
-    def check(lamination):
-        """Check that the lamination have all the needed field set
-
-        Parameters
-        ----------
-        lamination : Lamination
-            Lamination to check
-
-        Returns
-        -------
-        error: str
-            Error message (return None if no error)
-        """
-        try:
-            wind_mat = lamination.winding.get_connection_mat(lam=lamination)
-        except Exception as e:
-            return "Error in winding matrix generation:\n" + str(e)
-        try:
-            # Check that everything is set
-            if wind_mat is None:
-                return "You must set the winding connection matrix !"
-            if lamination.winding.qs is None:
-                return "You must set qs !"
-            if lamination.winding.Nslot_shift_wind is None:
-                lamination.winding.Nslot_shift_wind = 0
-            if lamination.winding.is_reverse_wind is None:
-                lamination.winding.is_reverse_wind = False
-            if lamination.winding.Ntcoil is None:
-                return "You must set Ntcoil !"
-            if lamination.winding.Npcp is None:
-                return "You must set Npcp !"
-        except Exception as e:
-            return str(e)

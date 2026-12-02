@@ -44,10 +44,6 @@ class LamSlotMulti(Lamination):
     sym_dict_enforced: dict[str, Any] | None = None
     """Dictionary to enforce the lamination symmetry"""
 
-    def needed_alpha(self) -> np.ndarray:
-        """Angular position of the slots, which must be set"""
-        return needed(self.alpha, "alpha")
-
     def check(self) -> None:
         """Check that the Lamination object is correct
 
@@ -261,6 +257,10 @@ class LamSlotMulti(Lamination):
             return any([slot.is_bore in [None, True] for slot in self.slot_list])
         else:
             return any([slot.is_bore == False for slot in self.slot_list])
+
+    def needed_alpha(self) -> np.ndarray:
+        """Angular position of the slots, which must be set"""
+        return needed(self.alpha, "alpha")
 
     def plot(  # ty: ignore[invalid-method-override]
         self,

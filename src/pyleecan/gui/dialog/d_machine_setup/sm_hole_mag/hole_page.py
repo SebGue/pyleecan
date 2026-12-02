@@ -84,94 +84,13 @@ class HolePage(DraftPage):
         self.machine = machine
         self.start(hole)
 
-    @property
-    def hole(self):
-        """Hole being edited (draft)"""
-        return self.draft.obj
-
-    def has_magnet(self):
-        """False if there is no magnet to set (SyRM)"""
-        return getattr(self.hole, "magnet_0", None) is not None
-
-    def init_page(self):
-        """Setup of the other widgets of the page"""
-        for widget, name in self.mats.items():
-            w_mat = getattr(self, widget)
-            w_mat.setText(name)
-            w_mat.is_hide_button = True
-            if name == "mat_void":
-                w_mat.def_mat = "Air"
-                self.mat_widgets = (w_mat,)
-                self.update_mat(w_mat, name)
-                w_mat.saveNeeded.connect(self.draft_changed)
-            else:
-                w_mat.def_mat = DEFAULT_MAG_MAT
-                w_mat.saveNeeded.connect(self.saveNeeded)
-                if self.has_magnet():
-                    self.update_mat(w_mat, name)
-                else:
-                    w_mat.hide()
-
-    def update_mat(self, w_mat, name):
-        """List of the materials (the default one is set if there is none)"""
-        obj, attribute = self.get_object(), name
-        if name != "mat_void":
-            obj, attribute = getattr(self.hole, name), "mat_type"
-        w_mat.update_widget(obj, attribute, self.material_dict, machine=self.machine)
-
-    def get_image(self):
-        """Name of the schematics to show"""
-        return self.image if self.has_magnet() else self.empty_image
-
-    def get_out_widget(self):
-        """Widget of the output, below the message"""
-        return self.g_output
-
-    def comp_output(self):
-        """Update the output with the computed values"""
-        unit = gui_option.unit
-        is_valid = self.find_problem() is None
-        lam = self.lamination
-        for widget, label, kind, compute in self.outputs:
-            text = "?"
-            try:
-                if is_valid:
-                    value = compute(self.hole, lam)
-                    if kind == "m2":
-                        text = f"{unit.get_m2(value):.4g} [{unit.get_m2_name()}]"
-                    elif kind == "m":
-                        text = f"{unit.get_m(value):.4g} [{unit.get_m_name()}]"
-                    else:
-                        text = f"{value:.4g} [rad] ({value * 180 / pi:.4g}°)"
-            except Exception:  # Not an error of the hole
-                text = "?"
-            getattr(self, widget).setText(f"{label}: {text}")
-
-    def check_draft(self):
-        """Message of what is wrong in the draft (None: valid)"""
-        return self.check_hole(self.hole, self.lamination)
-
     def check(self):
         """Message of what is wrong in the hole being edited (None if it is valid)"""
         return self.find_problem()
 
-    @property
-    def lamination(self):
-        """Lamination with the hole being edited"""
-        holes = [self.hole if hole is self.edited_hole else hole for hole in self.lam.hole]
-        return self.lam.model_copy(update={"hole": holes})
-
-    def get_object(self):
-        """Object of the machine"""
-        return self.edited_hole
-
-    def set_object(self, obj):
-        """Replace the hole of the lamination"""
-        for ii, hole in enumerate(self.lam.hole):
-            if hole is self.edited_hole:
-                self.lam.hole[ii] = obj
-                self.edited_hole = obj
-                return
+    def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
+        return self.check_hole(self.hole, self.lamination)
 
     @classmethod
     def check_hole(cls, hole, lam):
@@ -202,6 +121,87 @@ class HolePage(DraftPage):
         if not isfinite(surface):
             return "Unable to compute the hole: no geometry with these values"
         return None
+
+    def comp_output(self):
+        """Update the output with the computed values"""
+        unit = gui_option.unit
+        is_valid = self.find_problem() is None
+        lam = self.lamination
+        for widget, label, kind, compute in self.outputs:
+            text = "?"
+            try:
+                if is_valid:
+                    value = compute(self.hole, lam)
+                    if kind == "m2":
+                        text = f"{unit.get_m2(value):.4g} [{unit.get_m2_name()}]"
+                    elif kind == "m":
+                        text = f"{unit.get_m(value):.4g} [{unit.get_m_name()}]"
+                    else:
+                        text = f"{value:.4g} [rad] ({value * 180 / pi:.4g}°)"
+            except Exception:  # Not an error of the hole
+                text = "?"
+            getattr(self, widget).setText(f"{label}: {text}")
+
+    def get_image(self):
+        """Name of the schematics to show"""
+        return self.image if self.has_magnet() else self.empty_image
+
+    def get_object(self):
+        """Object of the machine"""
+        return self.edited_hole
+
+    def get_out_widget(self):
+        """Widget of the output, below the message"""
+        return self.g_output
+
+    def has_magnet(self):
+        """False if there is no magnet to set (SyRM)"""
+        return getattr(self.hole, "magnet_0", None) is not None
+
+    @property
+    def hole(self):
+        """Hole being edited (draft)"""
+        return self.draft.obj
+
+    def init_page(self):
+        """Setup of the other widgets of the page"""
+        for widget, name in self.mats.items():
+            w_mat = getattr(self, widget)
+            w_mat.setText(name)
+            w_mat.is_hide_button = True
+            if name == "mat_void":
+                w_mat.def_mat = "Air"
+                self.mat_widgets = (w_mat,)
+                self.update_mat(w_mat, name)
+                w_mat.saveNeeded.connect(self.draft_changed)
+            else:
+                w_mat.def_mat = DEFAULT_MAG_MAT
+                w_mat.saveNeeded.connect(self.saveNeeded)
+                if self.has_magnet():
+                    self.update_mat(w_mat, name)
+                else:
+                    w_mat.hide()
+
+    @property
+    def lamination(self):
+        """Lamination with the hole being edited"""
+        holes = [self.hole if hole is self.edited_hole else hole for hole in self.lam.hole]
+        return self.lam.model_copy(update={"hole": holes})
+
+    def set_object(self, obj):
+        """Replace the hole of the lamination"""
+        for ii, hole in enumerate(self.lam.hole):
+            if hole is self.edited_hole:
+                self.lam.hole[ii] = obj
+                self.edited_hole = obj
+                return
+
+    def update_mat(self, w_mat, name):
+        """List of the materials (the default one is set if there is none)"""
+        obj, attribute = self.get_object(), name
+        if name != "mat_void":
+            obj, attribute = getattr(self.hole, name), "mat_type"
+        w_mat.update_widget(obj, attribute, self.material_dict, machine=self.machine)
 
 
 def empty_magnet():

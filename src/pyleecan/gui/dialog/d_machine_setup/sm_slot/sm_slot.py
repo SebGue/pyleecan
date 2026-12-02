@@ -124,62 +124,118 @@ class SMSlot(Ui_SMSlot, QWidget):
         self.c_NS_type.currentIndexChanged.connect(self.set_lam_type)
         self.b_plot.clicked.connect(self.s_plot)
 
-    def update_tab(self):
-        """Update the tab widget with one or two tabs
+    def apply_draft(self):
+        """Put the slots being edited in the lamination, even if they are not finished"""
+        for _, tab in self.get_tabs():
+            tab.apply_draft()
+
+    @staticmethod
+    def check(lamination):
+        """Check that the current lamination have all the needed field set
+
+        Parameters
+        ----------
+        self: SMSlot
+            A SMSlot object
+
+        lamination: Lamination
+            Lamination to check
+
+        Returns
+        -------
+        error: str
+            Error message (return None if no error)
+        """
+        err_msg = None
+        if isinstance(lamination, LamSlotMag):  # even case
+            # Check that the slot is correctly set
+            try:
+                index = INIT_INDEX.index(type(lamination.slot))
+                err_msg = WIDGET_LIST[index].check(lamination)
+                if err_msg is not None:
+                    return err_msg
+            except SlotCheckError as error:
+                return str(error)
+        elif isinstance(lamination, LamSlotMagNS):  # uneven case
+            # Check that the slot for the north pole is correctly set
+            try:
+                index = INIT_INDEX.index(type(lamination.slot))
+                err_msg = WIDGET_LIST[index].check(lamination)
+                if err_msg is not None:
+                    return f"North Pole: {err_msg}"
+            except SlotCheckError as error:
+                return f"North Pole: {error}"
+            # Check that the slot for the south pole is correctly set
+            try:
+                # Create a LamSlotMag with the south pole of lamination
+                lamination_south = LamSlotMag.from_object(lamination)
+                lamination_south.slot = lamination.slot_south
+                lamination_south.magnet = lamination.magnet_south
+                index = INIT_INDEX.index(type(lamination_south.slot))
+                err_msg = WIDGET_LIST[index].check(lamination_south)
+                if err_msg is not None:
+                    return f"South Pole: {err_msg}"
+            except SlotCheckError as error:
+                return f"South Pole: {error}"
+
+    def emit_save(self):
+        """Send a saveNeeded signal to the DMachineSetup"""
+        self.saveNeeded.emit()
+
+    def get_tabs(self):
+        """Widgets of the poles, with their name ("" if there is only one)"""
+        tabs = [self.tab_slot.widget(ii) for ii in range(self.tab_slot.count())]
+        names = ("North Pole: ", "South Pole: ") if len(tabs) == 2 else ("",)
+        return list(zip(names, tabs))
+
+    def problem(self):
+        """Message of what is wrong in the slots being edited (None if they are valid)"""
+        problem = None
+        for name, tab in self.get_tabs():  # All of them: to show their errors
+            error = tab.problem()
+            if error is not None and problem is None:
+                problem = name + error
+        return problem
+
+    def s_plot(self):
+        """Try to plot the lamination
 
         Parameters
         ----------
         self : SMSlot
-            a SMSlot object
+            A SMSlot object
         """
-        self.tab_slot.clear()  # remove previous tabs
-        if isinstance(self.obj, LamSlotMag):  # one pole
-            tab = WSlotMag(
-                lam=self.obj, material_dict=self.material_dict, machine=self.machine
-            )
-            tab.saveNeeded.connect(self.emit_save)
-            self.tab_slot.addTab(tab, "Pole")
-        elif isinstance(self.obj, LamSlotMagNS):  # two poles
-            # Adding north pole
-            lam_north = LamSlotMag.from_object(self.obj)
-            lam_north.slot = self.obj.slot
-            lam_north.magnet = self.obj.magnet_north
-            tab_north = WSlotMag(
-                lam=lam_north,
-                material_dict=self.material_dict,
-                machine=self.machine,
-            )
-            tab_north.typeSlotShanged.connect(self.update_slot_type)
-            tab_north.saveNeeded.connect(self.emit_save)
-            self.tab_slot.addTab(tab_north, "North Pole")
-            # Adding south pole
-            lam_south = LamSlotMag.from_object(self.obj)
-            lam_south.slot = self.obj.slot_south
-            lam_south.magnet = self.obj.magnet_south
-            tab_south = WSlotMag(
-                lam=lam_south,
-                material_dict=self.material_dict,
-                machine=self.machine,
-            )
-            tab_south.typeSlotShanged.connect(self.update_slot_type)
-            tab_south.saveNeeded.connect(self.emit_save)
-            self.tab_slot.addTab(tab_south, "South Pole")
-        self.tab_slot.setCurrentIndex(0)
-        if self.obj.slot.Zs is not None:
-            self.set_slot_pitch(self.obj.slot.Zs)
+        # We have to make sure the slot is right before trying to plot it
+        error = self.problem() or self.check(self.obj)
+        if self.obj.is_stator:
+            name = "Stator"
+        else:
+            name = "Rotor"
 
-    def update_slot_type(self):
-        """Update the slot in the lamination when it changed in tab (for uneven case only)
-
-        Parameters
-        ----------
-        self : SMSlot
-            a SMSlot object
-        """
-        if not isinstance(self.obj, LamSlotMagNS) or self.tab_slot.count() < 2:
-            return
-        self.obj.slot = cast(WSlotMag, self.tab_slot.widget(0)).lam.slot  # north pole
-        self.obj.slot_south = cast(WSlotMag, self.tab_slot.widget(1)).lam.slot
+        if error:  # Error => Display it
+            self.test_err_msg = "Error in " + name + " Slot definition:\n" + error
+            getLogger(GUI_LOG_NAME).debug(self.test_err_msg)
+            QMessageBox().critical(self, self.tr("Error"), self.test_err_msg)
+        else:  # No error => Plot the lamination
+            try:
+                self.obj.plot(
+                    is_show_fig=not self.is_test,
+                    is_add_arrow=True,
+                    machine=self.machine,
+                )
+                set_plot_gui_icon()
+            except Exception as e:
+                if self.is_stator:
+                    self.test_err_msg = (
+                        "Error while plotting Lamination in Stator Magnet step:\n"
+                        + str(e)
+                    )
+                else:
+                    self.test_err_msg = (
+                        "Error while plotting Lamination in Rotor Magnet step:\n"
+                        + str(e)
+                    )
+                log_error(self, self.test_err_msg)
 
     def set_lam_type(self):
         "Update the type of lamination according to the combobox to allow/disallow uneven pole pairs"
@@ -234,30 +290,6 @@ class SMSlot(Ui_SMSlot, QWidget):
         # Updating tab widget
         self.update_tab()
 
-    def get_tabs(self):
-        """Widgets of the poles, with their name ("" if there is only one)"""
-        tabs = [self.tab_slot.widget(ii) for ii in range(self.tab_slot.count())]
-        names = ("North Pole: ", "South Pole: ") if len(tabs) == 2 else ("",)
-        return list(zip(names, tabs))
-
-    def problem(self):
-        """Message of what is wrong in the slots being edited (None if they are valid)"""
-        problem = None
-        for name, tab in self.get_tabs():  # All of them: to show their errors
-            error = tab.problem()
-            if error is not None and problem is None:
-                problem = name + error
-        return problem
-
-    def apply_draft(self):
-        """Put the slots being edited in the lamination, even if they are not finished"""
-        for _, tab in self.get_tabs():
-            tab.apply_draft()
-
-    def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
-        self.saveNeeded.emit()
-
     def set_slot_pitch(self, Zs):
         """Update out_slot_pitch with the correct value
 
@@ -281,91 +313,59 @@ class SMSlot(Ui_SMSlot, QWidget):
             + " [rad])"
         )
 
-    def s_plot(self):
-        """Try to plot the lamination
+    def update_slot_type(self):
+        """Update the slot in the lamination when it changed in tab (for uneven case only)
 
         Parameters
         ----------
         self : SMSlot
-            A SMSlot object
+            a SMSlot object
         """
-        # We have to make sure the slot is right before trying to plot it
-        error = self.problem() or self.check(self.obj)
-        if self.obj.is_stator:
-            name = "Stator"
-        else:
-            name = "Rotor"
+        if not isinstance(self.obj, LamSlotMagNS) or self.tab_slot.count() < 2:
+            return
+        self.obj.slot = cast(WSlotMag, self.tab_slot.widget(0)).lam.slot  # north pole
+        self.obj.slot_south = cast(WSlotMag, self.tab_slot.widget(1)).lam.slot
 
-        if error:  # Error => Display it
-            self.test_err_msg = "Error in " + name + " Slot definition:\n" + error
-            getLogger(GUI_LOG_NAME).debug(self.test_err_msg)
-            QMessageBox().critical(self, self.tr("Error"), self.test_err_msg)
-        else:  # No error => Plot the lamination
-            try:
-                self.obj.plot(
-                    is_show_fig=not self.is_test,
-                    is_add_arrow=True,
-                    machine=self.machine,
-                )
-                set_plot_gui_icon()
-            except Exception as e:
-                if self.is_stator:
-                    self.test_err_msg = (
-                        "Error while plotting Lamination in Stator Magnet step:\n"
-                        + str(e)
-                    )
-                else:
-                    self.test_err_msg = (
-                        "Error while plotting Lamination in Rotor Magnet step:\n"
-                        + str(e)
-                    )
-                log_error(self, self.test_err_msg)
-
-    @staticmethod
-    def check(lamination):
-        """Check that the current lamination have all the needed field set
+    def update_tab(self):
+        """Update the tab widget with one or two tabs
 
         Parameters
         ----------
-        self: SMSlot
-            A SMSlot object
-
-        lamination: Lamination
-            Lamination to check
-
-        Returns
-        -------
-        error: str
-            Error message (return None if no error)
+        self : SMSlot
+            a SMSlot object
         """
-        err_msg = None
-        if isinstance(lamination, LamSlotMag):  # even case
-            # Check that the slot is correctly set
-            try:
-                index = INIT_INDEX.index(type(lamination.slot))
-                err_msg = WIDGET_LIST[index].check(lamination)
-                if err_msg is not None:
-                    return err_msg
-            except SlotCheckError as error:
-                return str(error)
-        elif isinstance(lamination, LamSlotMagNS):  # uneven case
-            # Check that the slot for the north pole is correctly set
-            try:
-                index = INIT_INDEX.index(type(lamination.slot))
-                err_msg = WIDGET_LIST[index].check(lamination)
-                if err_msg is not None:
-                    return f"North Pole: {err_msg}"
-            except SlotCheckError as error:
-                return f"North Pole: {error}"
-            # Check that the slot for the south pole is correctly set
-            try:
-                # Create a LamSlotMag with the south pole of lamination
-                lamination_south = LamSlotMag.from_object(lamination)
-                lamination_south.slot = lamination.slot_south
-                lamination_south.magnet = lamination.magnet_south
-                index = INIT_INDEX.index(type(lamination_south.slot))
-                err_msg = WIDGET_LIST[index].check(lamination_south)
-                if err_msg is not None:
-                    return f"South Pole: {err_msg}"
-            except SlotCheckError as error:
-                return f"South Pole: {error}"
+        self.tab_slot.clear()  # remove previous tabs
+        if isinstance(self.obj, LamSlotMag):  # one pole
+            tab = WSlotMag(
+                lam=self.obj, material_dict=self.material_dict, machine=self.machine
+            )
+            tab.saveNeeded.connect(self.emit_save)
+            self.tab_slot.addTab(tab, "Pole")
+        elif isinstance(self.obj, LamSlotMagNS):  # two poles
+            # Adding north pole
+            lam_north = LamSlotMag.from_object(self.obj)
+            lam_north.slot = self.obj.slot
+            lam_north.magnet = self.obj.magnet_north
+            tab_north = WSlotMag(
+                lam=lam_north,
+                material_dict=self.material_dict,
+                machine=self.machine,
+            )
+            tab_north.typeSlotShanged.connect(self.update_slot_type)
+            tab_north.saveNeeded.connect(self.emit_save)
+            self.tab_slot.addTab(tab_north, "North Pole")
+            # Adding south pole
+            lam_south = LamSlotMag.from_object(self.obj)
+            lam_south.slot = self.obj.slot_south
+            lam_south.magnet = self.obj.magnet_south
+            tab_south = WSlotMag(
+                lam=lam_south,
+                material_dict=self.material_dict,
+                machine=self.machine,
+            )
+            tab_south.typeSlotShanged.connect(self.update_slot_type)
+            tab_south.saveNeeded.connect(self.emit_save)
+            self.tab_slot.addTab(tab_south, "South Pole")
+        self.tab_slot.setCurrentIndex(0)
+        if self.obj.slot.Zs is not None:
+            self.set_slot_pitch(self.obj.slot.Zs)

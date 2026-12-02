@@ -72,6 +72,54 @@ class SBar(Ui_SBar, DraftPage):
 
         self.start(machine.rotor)
 
+    def apply_draft(self):
+        """Put the drafts of the page and of the bar in the machine"""
+        super().apply_draft()
+        self.w_bar.apply_draft()
+
+    @classmethod
+    def check(cls, lamination):
+        """Check that the current machine have all the needed field set
+
+        Parameters
+        ----------
+        lamination : Lamination
+            Lamination to check
+
+        Returns
+        -------
+        error : str
+            Error message (return None if no error)
+        """
+
+        try:
+            missing = missing_fields(lamination, cls.fields)
+            missing += missing_fields(lamination.winding, ["Lewout"])
+            if missing:
+                return missing_message(missing)
+            if lamination.ring_mat is None or lamination.ring_mat.name is None:
+                return "You must set the ring material !"
+            conductor = lamination.winding.conductor
+            if type(conductor) not in INIT_INDEX:
+                return "You must set the bar !"
+            return WIDGET_LIST[INIT_INDEX.index(type(conductor))].check_cond(conductor)
+        except Exception as e:
+            return str(e)
+
+    def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
+        if self.machine.rotor.ring_mat is None:
+            return "You must set the ring material !"
+        return None
+
+    def get_object(self):
+        """Object of the machine"""
+        return self.machine.rotor
+
+    def get_out_widget(self):
+        """Widget of the output, below the message"""
+        return self.g_bar
+
     def init_draft(self):
         """Values of the draft to set before the page shows them"""
         self.winding_draft = Draft(self.machine.rotor.winding, ("Lewout",))
@@ -115,54 +163,22 @@ class SBar(Ui_SBar, DraftPage):
         self.c_bar_type.currentIndexChanged.connect(self.s_set_bar_type)
         self.b_plot.clicked.connect(self.s_plot)
 
-    def get_out_widget(self):
-        """Widget of the output, below the message"""
-        return self.g_bar
-
-    def get_object(self):
-        """Object of the machine"""
-        return self.machine.rotor
-
-    def set_object(self, obj):
-        """Values of the rotor set by the page"""
-        rotor = self.machine.rotor
-        for target, source, name in (
-            (rotor, obj, "Hscr"),
-            (rotor, obj, "Lscr"),
-            (rotor.winding, self.winding_draft.obj, "Lewout"),
-        ):
-            value = getattr(source, name)
-            if value is None:
-                set_empty(target, name)
-            else:
-                setattr(target, name, value)
-
-    def check_draft(self):
-        """Message of what is wrong in the draft (None: valid)"""
-        if self.machine.rotor.ring_mat is None:
-            return "You must set the ring material !"
-        return None
-
     def problem(self):
         """Message of what is wrong in the page or in the bar (None: valid)"""
         problem = super().problem()
         bar_problem = self.w_bar.problem()  # Always: to show its errors
         return problem or bar_problem
 
-    def apply_draft(self):
-        """Put the drafts of the page and of the bar in the machine"""
-        super().apply_draft()
-        self.w_bar.apply_draft()
+    def s_plot(self):
+        """Try to plot the machine
 
-    def show_bar(self, index):
-        """Show the page of a conductor"""
-        layout = needed(self.g_bar.layout(), "layout")
-        layout.removeWidget(self.w_bar)
-        self.w_bar.hide()  # Deleted by Qt (no garbage collection crash)
-        self.w_bar.deleteLater()
-        self.w_bar = WIDGET_LIST[index](self.machine, self.material_dict)
-        self.w_bar.saveNeeded.connect(self.saveNeeded)
-        layout.addWidget(self.w_bar)
+        Parameters
+        ----------
+        self : SBar
+            A SBar object
+        """
+        self.machine.plot()
+        set_plot_gui_icon()
 
     def s_set_bar_type(self, index):
         """Setup the Gui for the selected conductor type
@@ -183,42 +199,26 @@ class SBar(Ui_SBar, DraftPage):
         except Exception as e:
             log_error(self, "Error while selecting bar type:\n" + str(e))
 
-    def s_plot(self):
-        """Try to plot the machine
+    def set_object(self, obj):
+        """Values of the rotor set by the page"""
+        rotor = self.machine.rotor
+        for target, source, name in (
+            (rotor, obj, "Hscr"),
+            (rotor, obj, "Lscr"),
+            (rotor.winding, self.winding_draft.obj, "Lewout"),
+        ):
+            value = getattr(source, name)
+            if value is None:
+                set_empty(target, name)
+            else:
+                setattr(target, name, value)
 
-        Parameters
-        ----------
-        self : SBar
-            A SBar object
-        """
-        self.machine.plot()
-        set_plot_gui_icon()
-
-    @classmethod
-    def check(cls, lamination):
-        """Check that the current machine have all the needed field set
-
-        Parameters
-        ----------
-        lamination : Lamination
-            Lamination to check
-
-        Returns
-        -------
-        error : str
-            Error message (return None if no error)
-        """
-
-        try:
-            missing = missing_fields(lamination, cls.fields)
-            missing += missing_fields(lamination.winding, ["Lewout"])
-            if missing:
-                return missing_message(missing)
-            if lamination.ring_mat is None or lamination.ring_mat.name is None:
-                return "You must set the ring material !"
-            conductor = lamination.winding.conductor
-            if type(conductor) not in INIT_INDEX:
-                return "You must set the bar !"
-            return WIDGET_LIST[INIT_INDEX.index(type(conductor))].check_cond(conductor)
-        except Exception as e:
-            return str(e)
+    def show_bar(self, index):
+        """Show the page of a conductor"""
+        layout = needed(self.g_bar.layout(), "layout")
+        layout.removeWidget(self.w_bar)
+        self.w_bar.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_bar.deleteLater()
+        self.w_bar = WIDGET_LIST[index](self.machine, self.material_dict)
+        self.w_bar.saveNeeded.connect(self.saveNeeded)
+        layout.addWidget(self.w_bar)

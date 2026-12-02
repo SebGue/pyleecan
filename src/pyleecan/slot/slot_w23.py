@@ -208,33 +208,6 @@ class SlotW23(Slot):
         point_dict["Z8"] = Z1.conjugate()
         return point_dict
 
-    def _get_W1_W2(self, *, lam: Lamination) -> tuple[float, float]:
-        """W1 and W2, computed first from W3 with a constant tooth
-
-        Parameters
-        ----------
-        self : SlotW23
-            A SlotW23 object
-        lam : Lamination
-            Lamination holding the slot
-
-        Returns
-        -------
-        W1, W2 : float, float
-            Slot widths [m]
-        """
-        if self.is_cstt_tooth and (self.W1 is None or self.W2 is None):
-            self._comp_W(lam=lam)
-        if self.W1 is None or self.W2 is None:
-            raise SlotCheckError("You must set W1 and W2, or W3 (constant tooth)")
-        return self.W1, self.W2
-
-    def _get_W3(self) -> float:
-        """Tooth width, needed with a constant tooth"""
-        if self.W3 is None:
-            raise SlotCheckError("In constant tooth mode, you must set W3 !")
-        return self.W3
-
     def _comp_W(self, *, lam: Lamination) -> None:
         """Compute W1 and W2 method (cste tooth compatibility)
 
@@ -278,6 +251,33 @@ class SlotW23(Slot):
         alpha_T2 = float(np.arcsin(W3 / (2 * R2)))
         alpha_S2 = slot_pitch - 2 * alpha_T2
         self.W2 = 2 * np.sin(alpha_S2 / 2) * R2
+
+    def _get_W1_W2(self, *, lam: Lamination) -> tuple[float, float]:
+        """W1 and W2, computed first from W3 with a constant tooth
+
+        Parameters
+        ----------
+        self : SlotW23
+            A SlotW23 object
+        lam : Lamination
+            Lamination holding the slot
+
+        Returns
+        -------
+        W1, W2 : float, float
+            Slot widths [m]
+        """
+        if self.is_cstt_tooth and (self.W1 is None or self.W2 is None):
+            self._comp_W(lam=lam)
+        if self.W1 is None or self.W2 is None:
+            raise SlotCheckError("You must set W1 and W2, or W3 (constant tooth)")
+        return self.W1, self.W2
+
+    def _get_W3(self) -> float:
+        """Tooth width, needed with a constant tooth"""
+        if self.W3 is None:
+            raise SlotCheckError("In constant tooth mode, you must set W3 !")
+        return self.W3
 
     def _set_W3(self, value, lam: Lamination | None = None) -> None:
         """setter of W3

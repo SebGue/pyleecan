@@ -15,25 +15,11 @@ _float_re = compile(r"(([+-]?\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?)")
 """Pattern of a float in a text"""
 
 
-def valid_float_string(string):
-    """Check if a text is a float
-
-    Parameters
-    ----------
-    string : str
-        Text to check
-
-    Returns
-    -------
-    is_valid : bool
-        True if the text is a float
-    """
-    match = _float_re.search(string)
-    return match.groups()[0] == string if match else False
-
-
 class FloatEdit(QLineEdit):
     """A Line Edit Widget optimized to input float"""
+    if TYPE_CHECKING:
+        # Validator of the constructor, for the type checkers (not defined at runtime)
+        def validator(self) -> FloatValidator: ...
 
     def __init__(self, *args, unit="", **kwargs):
         """Same constructor as QLineEdit + config validator"""
@@ -47,10 +33,6 @@ class FloatEdit(QLineEdit):
         Validator = FloatValidator(-1e18, 1e18, 10)
         Validator.setNotation(QDoubleValidator.Notation.ScientificNotation)
         self.setValidator(Validator)
-
-    if TYPE_CHECKING:
-        # Validator of the constructor, for the type checkers (not defined at runtime)
-        def validator(self) -> FloatValidator: ...
 
     def setValue(self, value):
         """Allow to set the containt of the Widget with a float
@@ -107,6 +89,23 @@ class FloatEdit(QLineEdit):
                 return value
         except Exception:
             return None
+
+
+def valid_float_string(string):
+    """Check if a text is a float
+
+    Parameters
+    ----------
+    string : str
+        Text to check
+
+    Returns
+    -------
+    is_valid : bool
+        True if the text is a float
+    """
+    match = _float_re.search(string)
+    return match.groups()[0] == string if match else False
 
 
 class FloatValidator(QDoubleValidator):

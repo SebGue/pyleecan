@@ -18,99 +18,25 @@ from pyleecan._core.check import needed
 from pyleecan._core.errors import FEMMError
 
 
-def _read_result(text):
-    """Values of the text given by FEMM for a command: "[ 1.5 2 ]", "error: ..." or ""."""
-    if not text:
-        return []
-    if text[0] == "e":
-        raise Exception(text)
-    values = _read_numbers(text)
-    if values is None:  # Complex numbers, texts, matrices
-        values = eval(
-            text.replace("[ ", "[")
-            .replace(" ]", "]")
-            .replace(" ", ",")
-            .replace("I", "1j")
-        )
-    return values[0] if len(values) == 1 else values
-
-
-def _read_numbers(text):
-    """Numbers of a text "[ 1.5 2 ]" (ten times faster than eval), None for another text."""
-    text = text.strip()
-    if text[:1] != "[" or text[-1:] != "]":
-        return None
-    try:
-        return [
-            int(item) if item.lstrip("-").isdigit() else float(item)
-            for item in text[1:-1].split()
-        ]
-    except ValueError:
-        return None
-
-
 class _FEMMHandler(object):
     """
     Object to handle FEMM
     enable to start FEMM and run commands in it
     """
 
-    def __init__(self, HandleToFEMM=None):
-        self.HandleToFEMM = HandleToFEMM
-        if is_windows_os:
-            pythoncom.CoInitialize()
-
-    def model_dump(self, **kwargs):
-        """Saved data: the connection to FEMM is not saved"""
-        return {"__class__": "_FEMMHandler"}
-
-    @classmethod
-    def model_validate(cls, data, **kwargs):
-        """Handler of saved data: not connected to FEMM"""
-        return cls()
+    __hash__ = None
 
     def __deepcopy__(self, memo=None):
-        return _FEMMHandler()
-
-    def copy(self):
         return _FEMMHandler()
 
     def __eq__(self, other):
         # The connection to FEMM is not a value: it is neither saved nor copied
         return isinstance(other, _FEMMHandler)
 
-    __hash__ = None
-
-    def fixpath(self, myPath):
-        return myPath.replace("\\", "/").replace("//", "/")
-
-    def openfemm(self, *arg):
-        """Start FEMM 4.2 (Windows, COM): openfemm(1) without window, openfemm() with it.
-
-        FEMM 4.2 runs on Windows only; FEMM 5.0 runs on Linux and macOS (handlers.py).
-        """
-        if not is_windows_os:
-            raise FEMMError(
-                "FEMM 4.2 runs on Windows only: install FEMM 5.0 "
-                "(Linux: tools/femm/build_femm5_linux.sh), or set PYLEECAN_FEMM=5.0"
-            )
-        if self.HandleToFEMM is not None:
-            raise FEMMError("An instance FEMM is already open")
-        self.HandleToFEMM = win32com.client.Dispatch("femm.ActiveFEMM")
-        self.callfemm(
-            "setcurrentdirectory(" + self.quote(self.fixpath(os.getcwd())) + ")"
-        )
-        if len(arg) == 0 or arg[0] == 0:
-            self.main_restore()
-
-    def closefemm(self):
-        """No reference to the COM object: FEMM 4.2 closes."""
-        self.HandleToFEMM = None
-
-    def callfemm(self, myString):
-        """Send a command, and return its values."""
-        HandleToFEMM: Any = needed(self.HandleToFEMM, "HandleToFEMM: FEMM is not open")
-        return _read_result(HandleToFEMM.mlab2femm(myString))
+    def __init__(self, HandleToFEMM=None):
+        self.HandleToFEMM = HandleToFEMM
+        if is_windows_os:
+            pythoncom.CoInitialize()
 
     def _run_lua(self, name, **values):
         """Run a Lua script of this folder, its words being replaced by the values."""
@@ -124,75 +50,13 @@ class _FEMMHandler(object):
         self.callfemm(f'dofile("{path}")')
         os.remove(path)
 
-    def read_airgap_flux(self, name, degrees, base):
-        """Flux density Br, Bt (n, 2) of an air gap element at some angles [deg].
-
-        A Lua script reads all the points (files named after base): one call to FEMM.
-        """
-        base = base.replace("\\", "/")
-        path_angle, path_flux = base + "_angle.txt", base + "_flux.txt"
-        np.savetxt(path_angle, degrees, fmt="%.17g")
-        self._run_lua(
-            "get_airgap_flux_femm.lua",
-            my_path=base,
-            my_number=len(degrees),
-            my_name=name,
-        )
-        values = np.loadtxt(path_flux, ndmin=2)
-        os.remove(path_angle)
-        os.remove(path_flux)
-        return values
-
-    def read_mesh_solution(self, base):
-        """Nodes (x, y, A), elements (3 nodes, center, area, group), results (B, H, mu, A).
-
-        A Lua script writes them in files named after base.
-        """
-        base = base.replace("\\", "/")
-        self._run_lua("get_mesh_data_femm.lua", my_path=base)
-        arrays = []
-        for name in ("nodes", "elements", "results"):
-            path = f"{base}_{name}.txt"
-            arrays.append(np.loadtxt(path, delimiter=" ", ndmin=2))
-            os.remove(path)
-        return tuple(arrays)
-
-    def main_restore(self):
-        self.callfemm("main_restore()")
-
-    def num(self, n):
-        return str(n).replace("j", "*I")
-
-    def numc(self, n):
-        return self.num(n) + ","
-
-    def quote(self, myString):
-        return '"' + myString + '"'
-
-    def quotec(self, myString):
-        return '"' + myString + '",'
-
-    def doargs(self, *arg):
-        if len(arg) == 0:
-            return "()"
-        x = "("
-        for k in range(0, len(arg)):
-            y = arg[k]
-            if isinstance(y, string_types):
-                x = x + '"' + y + '"'
-            else:
-                x = x + str(y)
-            if k == (len(arg) - 1):
-                x = x + ")"
-            else:
-                x = x + ","
-        return x
-
-    def newdocument(self, k):
-        self.callfemm("newdocument(" + self.num(k) + ")")
-
     def AWG(self, awg):
         return 8.2514694 * exp(-0.115943 * awg)
+
+    def callfemm(self, myString):
+        """Send a command, and return its values."""
+        HandleToFEMM: Any = needed(self.HandleToFEMM, "HandleToFEMM: FEMM is not open")
+        return _read_result(HandleToFEMM.mlab2femm(myString))
 
     def callfemm_noeval(self, myString):
         """Send a command, without its values."""
@@ -223,11 +87,11 @@ class _FEMMHandler(object):
     def ci_addsegment(self, *arg):
         self.callfemm("ci_addsegment" + self.doargs(*arg))
 
-    def ci_analyze(self, *arg):
-        self.callfemm("ci_analyze" + self.doargs(*arg))
-
     def ci_analyse(self, n):
         self.ci_analyze(n)
+
+    def ci_analyze(self, *arg):
+        self.callfemm("ci_analyze" + self.doargs(*arg))
 
     def ci_attachdefault(self):
         self.callfemm("ci_attachdefault()")
@@ -534,6 +398,10 @@ class _FEMMHandler(object):
     def ci_zoomout(self):
         self.callfemm("ci_zoomout()")
 
+    def closefemm(self):
+        """No reference to the COM object: FEMM 4.2 closes."""
+        self.HandleToFEMM = None
+
     def co_addcontour(self, x, y):
         self.callfemm("co_addcontour(" + self.numc(x) + self.num(y) + ")")
 
@@ -727,8 +595,27 @@ class _FEMMHandler(object):
     def complex2str(self, x):
         return str(x)
 
+    def copy(self):
+        return _FEMMHandler()
+
     def create(self, n):
         self.callfemm("create(" + self.num(n) + ")")
+
+    def doargs(self, *arg):
+        if len(arg) == 0:
+            return "()"
+        x = "("
+        for k in range(0, len(arg)):
+            y = arg[k]
+            if isinstance(y, string_types):
+                x = x + '"' + y + '"'
+            else:
+                x = x + str(y)
+            if k == (len(arg) - 1):
+                x = x + ")"
+            else:
+                x = x + ","
+        return x
 
     def ei_addarc(self, x1, y1, x2, y2, angle, maxseg):
         self.callfemm(
@@ -795,11 +682,11 @@ class _FEMMHandler(object):
             + ")"
         )
 
-    def ei_analyze(self, *arg):
-        self.callfemm("ei_analyze" + self.doargs(*arg))
-
     def ei_analyse(self, n):
         self.ei_analyze(n)
+
+    def ei_analyze(self, *arg):
+        self.callfemm("ei_analyze" + self.doargs(*arg))
 
     def ei_attachdefault(self):
         self.callfemm("ei_attachdefault()")
@@ -1338,6 +1225,9 @@ class _FEMMHandler(object):
     def eo_zoomout(self):
         self.callfemm("eo_zoomout()")
 
+    def fixpath(self, myPath):
+        return myPath.replace("\\", "/").replace("//", "/")
+
     def hi_addarc(self, x1, y1, x2, y2, angle, maxseg):
         self.callfemm(
             "hi_addarc("
@@ -1383,11 +1273,11 @@ class _FEMMHandler(object):
             "hi_addtkpoint(" + self.quotec(name) + self.numc(b) + self.num(h) + ")"
         )
 
-    def hi_analyze(self, *arg):
-        self.callfemm("hi_analyze" + self.doargs(*arg))
-
     def hi_analyse(self, n):
         self.hi_analyze(n)
+
+    def hi_analyze(self, *arg):
+        self.callfemm("hi_analyze" + self.doargs(*arg))
 
     def hi_attachdefault(self):
         self.callfemm("hi_attachdefault()")
@@ -1943,6 +1833,9 @@ class _FEMMHandler(object):
     def main_resize(self, nWidth, nHeight):
         self.callfemm("main_resize(" + self.numc(nWidth) + self.num(nHeight) + ")")
 
+    def main_restore(self):
+        self.callfemm("main_restore()")
+
     def messagebox(self, msg):
         self.callfemm("messagebox(" + self.quote(msg) + ")")
 
@@ -1999,11 +1892,11 @@ class _FEMMHandler(object):
             + ")"
         )
 
-    def mi_analyze(self, *arg):
-        self.callfemm("mi_analyze" + self.doargs(*arg))
-
     def mi_analyse(self, n):
         self.mi_analyze(n)
+
+    def mi_analyze(self, *arg):
+        self.callfemm("mi_analyze" + self.doargs(*arg))
 
     def mi_attachdefault(self):
         self.callfemm("mi_attachdefault()")
@@ -2590,11 +2483,87 @@ class _FEMMHandler(object):
     def mo_zoomout(self):
         self.callfemm("mo_zoomout()")
 
+    def model_dump(self, **kwargs):
+        """Saved data: the connection to FEMM is not saved"""
+        return {"__class__": "_FEMMHandler"}
+
+    @classmethod
+    def model_validate(cls, data, **kwargs):
+        """Handler of saved data: not connected to FEMM"""
+        return cls()
+
+    def newdocument(self, k):
+        self.callfemm("newdocument(" + self.num(k) + ")")
+
+    def num(self, n):
+        return str(n).replace("j", "*I")
+
+    def numc(self, n):
+        return self.num(n) + ","
+
     def opendocument(self, fn):
         self.callfemm("open(" + self.quote(self.fixpath(fn)) + ")")
 
+    def openfemm(self, *arg):
+        """Start FEMM 4.2 (Windows, COM): openfemm(1) without window, openfemm() with it.
+
+        FEMM 4.2 runs on Windows only; FEMM 5.0 runs on Linux and macOS (handlers.py).
+        """
+        if not is_windows_os:
+            raise FEMMError(
+                "FEMM 4.2 runs on Windows only: install FEMM 5.0 "
+                "(Linux: tools/femm/build_femm5_linux.sh), or set PYLEECAN_FEMM=5.0"
+            )
+        if self.HandleToFEMM is not None:
+            raise FEMMError("An instance FEMM is already open")
+        self.HandleToFEMM = win32com.client.Dispatch("femm.ActiveFEMM")
+        self.callfemm(
+            "setcurrentdirectory(" + self.quote(self.fixpath(os.getcwd())) + ")"
+        )
+        if len(arg) == 0 or arg[0] == 0:
+            self.main_restore()
+
     def prompt(self, msg):
         return self.callfemm("prompt(" + self.quote(msg) + ")")
+
+    def quote(self, myString):
+        return '"' + myString + '"'
+
+    def quotec(self, myString):
+        return '"' + myString + '",'
+
+    def read_airgap_flux(self, name, degrees, base):
+        """Flux density Br, Bt (n, 2) of an air gap element at some angles [deg].
+
+        A Lua script reads all the points (files named after base): one call to FEMM.
+        """
+        base = base.replace("\\", "/")
+        path_angle, path_flux = base + "_angle.txt", base + "_flux.txt"
+        np.savetxt(path_angle, degrees, fmt="%.17g")
+        self._run_lua(
+            "get_airgap_flux_femm.lua",
+            my_path=base,
+            my_number=len(degrees),
+            my_name=name,
+        )
+        values = np.loadtxt(path_flux, ndmin=2)
+        os.remove(path_angle)
+        os.remove(path_flux)
+        return values
+
+    def read_mesh_solution(self, base):
+        """Nodes (x, y, A), elements (3 nodes, center, area, group), results (B, H, mu, A).
+
+        A Lua script writes them in files named after base.
+        """
+        base = base.replace("\\", "/")
+        self._run_lua("get_mesh_data_femm.lua", my_path=base)
+        arrays = []
+        for name in ("nodes", "elements", "results"):
+            path = f"{base}_{name}.txt"
+            arrays.append(np.loadtxt(path, delimiter=" ", ndmin=2))
+            os.remove(path)
+        return tuple(arrays)
 
     def showconsole(self):
         self.callfemm("showconsole()")
@@ -2604,3 +2573,34 @@ class _FEMMHandler(object):
 
     def smartmesh(self, n):
         self.callfemm("smartmesh(" + self.num(n) + ")")
+
+
+def _read_result(text):
+    """Values of the text given by FEMM for a command: "[ 1.5 2 ]", "error: ..." or ""."""
+    if not text:
+        return []
+    if text[0] == "e":
+        raise Exception(text)
+    values = _read_numbers(text)
+    if values is None:  # Complex numbers, texts, matrices
+        values = eval(
+            text.replace("[ ", "[")
+            .replace(" ]", "]")
+            .replace(" ", ",")
+            .replace("I", "1j")
+        )
+    return values[0] if len(values) == 1 else values
+
+
+def _read_numbers(text):
+    """Numbers of a text "[ 1.5 2 ]" (ten times faster than eval), None for another text."""
+    text = text.strip()
+    if text[:1] != "[" or text[-1:] != "]":
+        return None
+    try:
+        return [
+            int(item) if item.lstrip("-").isdigit() else float(item)
+            for item in text[1:-1].split()
+        ]
+    except ValueError:
+        return None

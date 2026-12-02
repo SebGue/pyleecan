@@ -190,9 +190,17 @@ class Lamination(PyleecanModel):
 
         def set_pole_pair_number(self, *args: Any, **kwargs: Any) -> None: ...
 
-    def needed_pole_pair_number(self) -> int:
-        """Number of pole pairs of the lamination, which must have poles"""
-        return needed(self.get_pole_pair_number(), "the pole pair number")
+    def _comp_vent_radius(self) -> tuple[float, float]:
+        """Radius between which the ventilation ducts must be (the yoke)
+
+        Returns
+        -------
+        Rin, Rout : float
+            Minimum and maximum radius [m]
+        """
+        if self.is_internal:
+            return self.Rint, self.Rint + self.comp_height_yoke()
+        return self.Rint + self.comp_height_yoke(), self.Rext
 
     def build_geometry(
         self,
@@ -744,49 +752,6 @@ class Lamination(PyleecanModel):
 
         return right_list, left_list
 
-    @staticmethod
-    def merge_line_list(Z1, Z2, label, inter_list):
-        """Merge the ventilation lines and the yoke side line"""
-        is_int_to_ext = abs(Z1) < abs(Z2)
-        #  Always number the lines from int to out (to match both sides)
-        if not is_int_to_ext:
-            Z1, Z2 = Z2, Z1
-        # Sort the inter_list by begin (assume that the vents doesn't collide)
-        inter_list.sort(key=lambda x: abs(x.get_begin()), reverse=False)
-        # Make sure that all the lines are int to ext
-        for line in inter_list:
-            if abs(line.get_end()) < abs(line.get_begin()):
-                line.reverse()
-
-        line_list = []
-        Zb = Z1  # Current Begin
-        ii = 0  # Line index
-        for line in inter_list:
-            line_list.append(
-                Segment(
-                    begin=Zb,
-                    end=line.get_begin(),
-                    prop_dict={BOUNDARY_PROP_LAB: label + "-" + str(ii)},
-                )
-            )
-            ii += 1
-            line.prop_dict[BOUNDARY_PROP_LAB] = label + "-" + str(ii)
-            ii += 1
-            Zb = line.get_end()
-        # Add last line (or Z1 to Z2 if no intersection)
-        line_list.append(
-            Segment(
-                begin=Zb, end=Z2, prop_dict={BOUNDARY_PROP_LAB: label + "-" + str(ii)}
-            )
-        )
-        # reverse the lines if needed
-        if not is_int_to_ext:
-            line_list = line_list[::-1]
-            for line in line_list:
-                line.reverse()
-
-        return line_list
-
     def check(self) -> None:
         """Check that the Lamination object is correct
 
@@ -830,18 +795,6 @@ class Lamination(PyleecanModel):
                     raise LC_VentYokeOut(
                         "The ventilation ducts cross the yoke external radius"
                     )
-
-    def _comp_vent_radius(self) -> tuple[float, float]:
-        """Radius between which the ventilation ducts must be (the yoke)
-
-        Returns
-        -------
-        Rin, Rout : float
-            Minimum and maximum radius [m]
-        """
-        if self.is_internal:
-            return self.Rint, self.Rint + self.comp_height_yoke()
-        return self.Rint + self.comp_height_yoke(), self.Rext
 
     def comp_angle_q_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first q+ axis
@@ -1588,6 +1541,96 @@ class Lamination(PyleecanModel):
         """
         return not self.is_internal
 
+    @staticmethod
+    def merge_line_list(Z1, Z2, label, inter_list):
+        """Merge the ventilation lines and the yoke side line"""
+        is_int_to_ext = abs(Z1) < abs(Z2)
+        #  Always number the lines from int to out (to match both sides)
+        if not is_int_to_ext:
+            Z1, Z2 = Z2, Z1
+        # Sort the inter_list by begin (assume that the vents doesn't collide)
+        inter_list.sort(key=lambda x: abs(x.get_begin()), reverse=False)
+        # Make sure that all the lines are int to ext
+        for line in inter_list:
+            if abs(line.get_end()) < abs(line.get_begin()):
+                line.reverse()
+
+        line_list = []
+        Zb = Z1  # Current Begin
+        ii = 0  # Line index
+        for line in inter_list:
+            line_list.append(
+                Segment(
+                    begin=Zb,
+                    end=line.get_begin(),
+                    prop_dict={BOUNDARY_PROP_LAB: label + "-" + str(ii)},
+                )
+            )
+            ii += 1
+            line.prop_dict[BOUNDARY_PROP_LAB] = label + "-" + str(ii)
+            ii += 1
+            Zb = line.get_end()
+        # Add last line (or Z1 to Z2 if no intersection)
+        line_list.append(
+            Segment(
+                begin=Zb, end=Z2, prop_dict={BOUNDARY_PROP_LAB: label + "-" + str(ii)}
+            )
+        )
+        # reverse the lines if needed
+        if not is_int_to_ext:
+            line_list = line_list[::-1]
+            for line in line_list:
+                line.reverse()
+
+        return line_list
+
+    @staticmethod
+    def merge_notch_list(notch_list_1: list, notch_list_2: list) -> list:
+        """Merge two notches list
+
+        Parameters
+        ----------
+        notch_list_1 : list
+            First notch list to merge
+        notch_list_2 : list
+            Second notch list to merge
+
+        Returns
+        -------
+        notch_list : list
+            list of dictionary with key: "begin_angle", "end_angle", "obj"
+        """
+        N1 = len(notch_list_1)
+        N2 = len(notch_list_2)
+
+        merged = []
+        ii, jj = 0, 0  # Index to go thought the lists
+
+        while ii < N1 and jj < N2:
+            if (
+                notch_list_1[ii]["begin_angle"] < notch_list_2[jj]["begin_angle"]
+                and notch_list_1[ii]["end_angle"] <= notch_list_2[jj]["begin_angle"]
+            ):  # Add a notch from notch_list_1
+                merged.append(notch_list_1[ii])
+                ii += 1
+            elif (
+                notch_list_2[jj]["begin_angle"] < notch_list_1[ii]["begin_angle"]
+                and notch_list_2[jj]["end_angle"] <= notch_list_1[ii]["begin_angle"]
+            ):  # Add a notch from notch_list_2
+                merged.append(notch_list_2[jj])
+                jj += 1
+            else:
+                raise NotchError("Notches and/or Slots are colliding")
+
+        # One of the list is not "finished"
+        merged = merged + notch_list_1[ii:] + notch_list_2[jj:]
+
+        return merged
+
+    def needed_pole_pair_number(self) -> int:
+        """Number of pole pairs of the lamination, which must have poles"""
+        return needed(self.get_pole_pair_number(), "the pole pair number")
+
     def plot(
         self,
         fig: Figure | None = None,
@@ -1779,46 +1822,3 @@ class Lamination(PyleecanModel):
         ax.legend(patch_leg, label_leg)
 
         return fig, ax
-
-    @staticmethod
-    def merge_notch_list(notch_list_1: list, notch_list_2: list) -> list:
-        """Merge two notches list
-
-        Parameters
-        ----------
-        notch_list_1 : list
-            First notch list to merge
-        notch_list_2 : list
-            Second notch list to merge
-
-        Returns
-        -------
-        notch_list : list
-            list of dictionary with key: "begin_angle", "end_angle", "obj"
-        """
-        N1 = len(notch_list_1)
-        N2 = len(notch_list_2)
-
-        merged = []
-        ii, jj = 0, 0  # Index to go thought the lists
-
-        while ii < N1 and jj < N2:
-            if (
-                notch_list_1[ii]["begin_angle"] < notch_list_2[jj]["begin_angle"]
-                and notch_list_1[ii]["end_angle"] <= notch_list_2[jj]["begin_angle"]
-            ):  # Add a notch from notch_list_1
-                merged.append(notch_list_1[ii])
-                ii += 1
-            elif (
-                notch_list_2[jj]["begin_angle"] < notch_list_1[ii]["begin_angle"]
-                and notch_list_2[jj]["end_angle"] <= notch_list_1[ii]["begin_angle"]
-            ):  # Add a notch from notch_list_2
-                merged.append(notch_list_2[jj])
-                jj += 1
-            else:
-                raise NotchError("Notches and/or Slots are colliding")
-
-        # One of the list is not "finished"
-        merged = merged + notch_list_1[ii:] + notch_list_2[jj:]
-
-        return merged

@@ -30,6 +30,10 @@ class LamH(Lamination):
 
         def _plot_arrow_mag(self, *args: Any, **kwargs: Any) -> None: ...
 
+    def _comp_vent_radius(self) -> tuple[float, float]:
+        """The ducts can be air cavities between the holes"""
+        return self.Rint, self.Rext
+
     def comp_angle_d_axis(self, *, machine: Machine) -> float:
         """Compute the angle between the X axis and the first d+ axis
         By convention a "Tooth" is centered on the X axis
@@ -86,10 +90,6 @@ class LamH(Lamination):
             return R - self.Rint
         else:
             return self.Rext - R
-
-    def _comp_vent_radius(self) -> tuple[float, float]:
-        """The ducts can be air cavities between the holes"""
-        return self.Rint, self.Rext
 
     def comp_masses(self) -> dict:
         """Compute the Lamination masses

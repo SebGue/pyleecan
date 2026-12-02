@@ -153,6 +153,24 @@ class Output(PyleecanModel):
 
         return angle_rotor
 
+    @staticmethod
+    def detail_prop(self, prop_name, tab_level=1):
+        """Detail the content of the property"""
+
+        tab = ""
+        for _ in range(tab_level):
+            tab += "    "
+
+        mem_str = ""
+        prop = getattr(self, prop_name)
+        if prop is None:
+            return mem_str
+        for name in type(prop).model_fields:
+            if name != "logger_name":
+                size = size_of(getattr(prop, name))
+                mem_str += f"{tab}{prop_name}.{name}: {size} o\n"
+        return mem_str
+
     def export_to_mat(self, file_path: str) -> None:
         """Export the main outputs to a .mat file
 
@@ -405,6 +423,49 @@ class Output(PyleecanModel):
             data2 = data
 
         return data2
+
+    def get_frame_meshsolution(
+        self, group: str, loss_name: str = "losses"
+    ) -> tuple[MeshSolution, str]:
+        """Get the magnetic meshsolution and the label suffix of the frame (stator or rotor)
+        in which the magnetic quantities of the group are calculated.
+
+        Magnetic meshsolution contains solutions in stator frame (e.g. "B_S") and in rotor frame (e.g. "B_R"),
+        each one defined on the elements of its frame and on its own time axis.
+
+        Parameters
+        ----------
+        self : Output
+            an Output object containing a magnetic meshsolution
+        group : str
+            name of the mesh group (e.g. "stator core", "rotor magnets")
+        loss_name : str
+            name of the losses to calculate (for error messages)
+
+        Returns
+        -------
+        meshsol : MeshSolution
+            magnetic meshsolution
+        suffix : str
+            "_S" for stator frame solutions, "_R" for rotor frame solutions
+        """
+
+        if self.mag is None:
+            raise ValueError("Cannot calculate " + loss_name + " if OutMag is None")
+
+        meshsol = self.mag.meshsolution
+
+        if meshsol is None:
+            raise ValueError(
+                "Cannot calculate " + loss_name + " if OutMag.meshsolution is None"
+            )
+
+        if group not in needed(meshsol.group, "group"):
+            raise ValueError("Cannot calculate " + loss_name + " for group=" + group)
+
+        suffix = "_S" if "stator" in group else "_R"
+
+        return meshsol, suffix
 
     def get_fund_harm(self, data: DataND) -> dict | None:
         """Return the fundamental harmonic of the physical quantity in the data object
@@ -872,64 +933,3 @@ class Output(PyleecanModel):
             print(mem_str)
         else:
             return mem_str
-
-    @staticmethod
-    def detail_prop(self, prop_name, tab_level=1):
-        """Detail the content of the property"""
-
-        tab = ""
-        for _ in range(tab_level):
-            tab += "    "
-
-        mem_str = ""
-        prop = getattr(self, prop_name)
-        if prop is None:
-            return mem_str
-        for name in type(prop).model_fields:
-            if name != "logger_name":
-                size = size_of(getattr(prop, name))
-                mem_str += f"{tab}{prop_name}.{name}: {size} o\n"
-        return mem_str
-
-    def get_frame_meshsolution(
-        self, group: str, loss_name: str = "losses"
-    ) -> tuple[MeshSolution, str]:
-        """Get the magnetic meshsolution and the label suffix of the frame (stator or rotor)
-        in which the magnetic quantities of the group are calculated.
-
-        Magnetic meshsolution contains solutions in stator frame (e.g. "B_S") and in rotor frame (e.g. "B_R"),
-        each one defined on the elements of its frame and on its own time axis.
-
-        Parameters
-        ----------
-        self : Output
-            an Output object containing a magnetic meshsolution
-        group : str
-            name of the mesh group (e.g. "stator core", "rotor magnets")
-        loss_name : str
-            name of the losses to calculate (for error messages)
-
-        Returns
-        -------
-        meshsol : MeshSolution
-            magnetic meshsolution
-        suffix : str
-            "_S" for stator frame solutions, "_R" for rotor frame solutions
-        """
-
-        if self.mag is None:
-            raise ValueError("Cannot calculate " + loss_name + " if OutMag is None")
-
-        meshsol = self.mag.meshsolution
-
-        if meshsol is None:
-            raise ValueError(
-                "Cannot calculate " + loss_name + " if OutMag.meshsolution is None"
-            )
-
-        if group not in needed(meshsol.group, "group"):
-            raise ValueError("Cannot calculate " + loss_name + " for group=" + group)
-
-        suffix = "_S" if "stator" in group else "_R"
-
-        return meshsol, suffix

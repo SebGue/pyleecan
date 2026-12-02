@@ -137,198 +137,6 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
         # Display the GUI
         self.show()
 
-    def enable_tolerance(self):
-        """Enable/Disable tolerance widget"""
-        self.lf_tol.setEnabled(self.is_convert.isChecked())
-        self.in_tol.setEnabled(self.is_convert.isChecked())
-
-    def open_document(self):
-        """Open a new dxf in the viewer
-
-        Parameters
-        ----------
-        self : DXF_Slot
-            a DXF_Slot object
-        """
-
-        if self.dxf_path is None:
-            return  # No file
-
-        # Check convertion
-        if self.is_convert.isChecked():
-            getLogger(GUI_LOG_NAME).info("Converting dxf file: " + self.dxf_path)
-            self.dxf_path = self.convert_dxf_with_FEMM(
-                self.dxf_path, self.lf_tol.value()
-            )
-            self.w_path_selector.blockSignals(True)
-            self.w_path_selector.set_path_txt(self.dxf_path)
-            self.w_path_selector.blockSignals(False)
-
-        getLogger(GUI_LOG_NAME).debug("Reading dxf file: " + self.dxf_path)
-        # Read the DXF file
-        try:
-            document = ezdxf.readfile(self.dxf_path)
-            modelspace = document.modelspace()
-            # Convert DXF to pyleecan objects
-            self.line_list = dxf_to_pyleecan_list(modelspace)
-            # Display
-            self.selected_list = [False for line in self.line_list]
-            self.update_graph()
-        except Exception as e:
-            QMessageBox().critical(
-                self,
-                self.tr("Error"),
-                self.tr("Error while reading dxf file:\n" + str(e)),
-            )
-
-    def init_graph(self):
-        """Initialize the viewer
-
-        Parameters
-        ----------
-        self : DXF_Slot
-            a DXF_Slot object
-        """
-        # Init fig
-        fig, axes = plt.subplots(tight_layout=False)
-        self.fig = fig
-        self.axes = axes
-        # Set plot layout
-        canvas = FigureCanvasQTAgg(fig)
-        toolbar = NavigationToolbar(canvas, self)
-        # Remove Subplots button
-        unwanted_buttons = ["Subplots", "Customize", "Save"]
-        for x in toolbar.actions():
-            if x.text() in unwanted_buttons:
-                toolbar.removeAction(x)
-        # Adding custom icon on mpl toobar
-        icons_buttons = [
-            "Home",
-            "Pan",
-            "Zoom",
-            "Back",
-            "Forward",
-        ]
-        for action in toolbar.actions():
-            if action.text() in icons_buttons and "mpl_" + action.text() in pixmap_dict:
-                action.setIcon(QIcon(pixmap_dict["mpl_" + action.text()]))
-        # Change default file name
-        setattr(canvas, "get_default_filename", lambda: "DXF_slot_visu.png")
-        self.layout_plot.insertWidget(1, toolbar)
-        self.layout_plot.insertWidget(2, canvas)
-        self.canvas = canvas
-        axes.set_axis_off()
-        self.toolbar = toolbar
-        self.xlim = self.axes.get_xlim()
-        self.ylim = self.axes.get_ylim()
-
-        def on_draw(event):
-            self.xlim = self.axes.get_xlim()
-            self.ylim = self.axes.get_ylim()
-
-        # Setup interaction with graph
-        def select_line(event):
-            """Function to select/unselect the closest line from click"""
-            # Ignore if matplotlib action is clicked
-            is_ignore = False
-            for action in self.toolbar.actions():
-                if action.isChecked():
-                    is_ignore = True
-            if not is_ignore:
-                X = event.xdata  # X position of the click
-                Y = event.ydata  # Y position of the click
-                # Get closer pyleecan object
-                Z = X + 1j * Y
-                min_dist = float("inf")
-                closest_id = -1
-                for ii, line in enumerate(self.line_list):
-                    line_dist = line.comp_distance(Z)
-                    if line_dist < min_dist:
-                        closest_id = ii
-                        min_dist = line_dist
-                # Select/unselect line
-                self.selected_list[closest_id] = not self.selected_list[closest_id]
-                # Change line color
-                point_list = array(self.line_list[closest_id].discretize(20))
-                if self.selected_list[closest_id]:
-                    color = "r"
-                else:
-                    color = "k"
-                axes.plot(point_list.real, point_list.imag, color, zorder=2)
-                self.axes.set_xlim(self.xlim)
-                self.axes.set_ylim(self.ylim)
-                self.canvas.draw()
-
-        def zoom(event):
-            """Function to zoom/unzoom according the mouse wheel"""
-
-            base_scale = 0.8  # Scaling factor
-            # get the current x and y limits
-            ax = self.axes
-            cur_xlim = ax.get_xlim()
-            cur_ylim = ax.get_ylim()
-            cur_xrange = (cur_xlim[1] - cur_xlim[0]) * 0.5
-            cur_yrange = (cur_ylim[1] - cur_ylim[0]) * 0.5
-            xdata = event.xdata  # get event x location
-            ydata = event.ydata  # get event y location
-            if event.button == "down":
-                # deal with zoom in
-                scale_factor = 1 / base_scale
-            elif event.button == "up":
-                # deal with zoom out
-                scale_factor = base_scale
-            else:
-                # deal with something that should never happen
-                scale_factor = 1
-            # set new limits
-            ax.set_xlim(
-                xdata - cur_xrange * scale_factor, xdata + cur_xrange * scale_factor
-            )
-            ax.set_ylim(
-                ydata - cur_yrange * scale_factor, ydata + cur_yrange * scale_factor
-            )
-            self.canvas.draw()  # force re-draw
-
-        # Connect the function
-        self.canvas.mpl_connect("draw_event", on_draw)
-        self.canvas.mpl_connect("button_press_event", select_line)
-        self.canvas.mpl_connect("scroll_event", zoom)
-
-        # Axis cleanup
-        axes.axis("equal")
-        axes.set_axis_off()
-
-    def set_center(self):
-        """Update the position of the center"""
-        self.Zcenter = self.lf_center_x.value() + 1j * self.lf_center_y.value()
-        self.update_graph()
-
-    def update_graph(self):
-        """Clean and redraw all the lines in viewer
-
-        Parameters
-        ----------
-        self : DXF_Slot
-            a DXF_Slot object
-        """
-        fig, axes = self.fig, self.axes
-        axes.clear()
-        axes.set_axis_off()
-
-        # Draw the lines in the correct color
-        for ii, line in enumerate(self.line_list):
-            point_list = array(line.discretize(20))
-            if self.selected_list[ii]:
-                color = "r"
-            else:
-                color = "k"
-            axes.plot(point_list.real, point_list.imag, color, zorder=1)
-        # Add lamination center
-        axes.plot(self.Zcenter.real, self.Zcenter.imag, "rx", zorder=0)
-        axes.text(self.Zcenter.real, self.Zcenter.imag, "O")
-
-        self.canvas.draw()
-
     def check_selection(self):
         """Check if every line in the selection are connected
 
@@ -370,11 +178,10 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
 
         return True
 
-    def remove_selection(self):
-        """Remove the selection"""
-        # Remove selection
-        self.selected_list = [False for line in self.line_list]
-        self.update_graph()
+    def enable_tolerance(self):
+        """Enable/Disable tolerance widget"""
+        self.lf_tol.setEnabled(self.is_convert.isChecked())
+        self.in_tol.setEnabled(self.is_convert.isChecked())
 
     def get_slot(self):
         """Generate the SlotUD object corresponding to the selected lines
@@ -530,6 +337,166 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
 
         return slot
 
+    def init_graph(self):
+        """Initialize the viewer
+
+        Parameters
+        ----------
+        self : DXF_Slot
+            a DXF_Slot object
+        """
+        # Init fig
+        fig, axes = plt.subplots(tight_layout=False)
+        self.fig = fig
+        self.axes = axes
+        # Set plot layout
+        canvas = FigureCanvasQTAgg(fig)
+        toolbar = NavigationToolbar(canvas, self)
+        # Remove Subplots button
+        unwanted_buttons = ["Subplots", "Customize", "Save"]
+        for x in toolbar.actions():
+            if x.text() in unwanted_buttons:
+                toolbar.removeAction(x)
+        # Adding custom icon on mpl toobar
+        icons_buttons = [
+            "Home",
+            "Pan",
+            "Zoom",
+            "Back",
+            "Forward",
+        ]
+        for action in toolbar.actions():
+            if action.text() in icons_buttons and "mpl_" + action.text() in pixmap_dict:
+                action.setIcon(QIcon(pixmap_dict["mpl_" + action.text()]))
+        # Change default file name
+        setattr(canvas, "get_default_filename", lambda: "DXF_slot_visu.png")
+        self.layout_plot.insertWidget(1, toolbar)
+        self.layout_plot.insertWidget(2, canvas)
+        self.canvas = canvas
+        axes.set_axis_off()
+        self.toolbar = toolbar
+        self.xlim = self.axes.get_xlim()
+        self.ylim = self.axes.get_ylim()
+
+        def on_draw(event):
+            self.xlim = self.axes.get_xlim()
+            self.ylim = self.axes.get_ylim()
+
+        # Setup interaction with graph
+        def select_line(event):
+            """Function to select/unselect the closest line from click"""
+            # Ignore if matplotlib action is clicked
+            is_ignore = False
+            for action in self.toolbar.actions():
+                if action.isChecked():
+                    is_ignore = True
+            if not is_ignore:
+                X = event.xdata  # X position of the click
+                Y = event.ydata  # Y position of the click
+                # Get closer pyleecan object
+                Z = X + 1j * Y
+                min_dist = float("inf")
+                closest_id = -1
+                for ii, line in enumerate(self.line_list):
+                    line_dist = line.comp_distance(Z)
+                    if line_dist < min_dist:
+                        closest_id = ii
+                        min_dist = line_dist
+                # Select/unselect line
+                self.selected_list[closest_id] = not self.selected_list[closest_id]
+                # Change line color
+                point_list = array(self.line_list[closest_id].discretize(20))
+                if self.selected_list[closest_id]:
+                    color = "r"
+                else:
+                    color = "k"
+                axes.plot(point_list.real, point_list.imag, color, zorder=2)
+                self.axes.set_xlim(self.xlim)
+                self.axes.set_ylim(self.ylim)
+                self.canvas.draw()
+
+        def zoom(event):
+            """Function to zoom/unzoom according the mouse wheel"""
+
+            base_scale = 0.8  # Scaling factor
+            # get the current x and y limits
+            ax = self.axes
+            cur_xlim = ax.get_xlim()
+            cur_ylim = ax.get_ylim()
+            cur_xrange = (cur_xlim[1] - cur_xlim[0]) * 0.5
+            cur_yrange = (cur_ylim[1] - cur_ylim[0]) * 0.5
+            xdata = event.xdata  # get event x location
+            ydata = event.ydata  # get event y location
+            if event.button == "down":
+                # deal with zoom in
+                scale_factor = 1 / base_scale
+            elif event.button == "up":
+                # deal with zoom out
+                scale_factor = base_scale
+            else:
+                # deal with something that should never happen
+                scale_factor = 1
+            # set new limits
+            ax.set_xlim(
+                xdata - cur_xrange * scale_factor, xdata + cur_xrange * scale_factor
+            )
+            ax.set_ylim(
+                ydata - cur_yrange * scale_factor, ydata + cur_yrange * scale_factor
+            )
+            self.canvas.draw()  # force re-draw
+
+        # Connect the function
+        self.canvas.mpl_connect("draw_event", on_draw)
+        self.canvas.mpl_connect("button_press_event", select_line)
+        self.canvas.mpl_connect("scroll_event", zoom)
+
+        # Axis cleanup
+        axes.axis("equal")
+        axes.set_axis_off()
+
+    def open_document(self):
+        """Open a new dxf in the viewer
+
+        Parameters
+        ----------
+        self : DXF_Slot
+            a DXF_Slot object
+        """
+
+        if self.dxf_path is None:
+            return  # No file
+
+        # Check convertion
+        if self.is_convert.isChecked():
+            getLogger(GUI_LOG_NAME).info("Converting dxf file: " + self.dxf_path)
+            self.dxf_path = self.convert_dxf_with_FEMM(
+                self.dxf_path, self.lf_tol.value()
+            )
+            self.w_path_selector.blockSignals(True)
+            self.w_path_selector.set_path_txt(self.dxf_path)
+            self.w_path_selector.blockSignals(False)
+
+        getLogger(GUI_LOG_NAME).debug("Reading dxf file: " + self.dxf_path)
+        # Read the DXF file
+        try:
+            document = ezdxf.readfile(self.dxf_path)
+            modelspace = document.modelspace()
+            # Convert DXF to pyleecan objects
+            self.line_list = dxf_to_pyleecan_list(modelspace)
+            # Display
+            self.selected_list = [False for line in self.line_list]
+            self.update_graph()
+        except Exception as e:
+            QMessageBox().critical(
+                self,
+                self.tr("Error"),
+                self.tr("Error while reading dxf file:\n" + str(e)),
+            )
+
+    def open_tuto(self):
+        """Open the tutorial video in a web browser"""
+        QDesktopServices.openUrl(QUrl(self.url))
+
     def plot(self):
         """Plot the current state of the slot
 
@@ -590,6 +557,12 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
                 )
                 return
 
+    def remove_selection(self):
+        """Remove the selection"""
+        # Remove selection
+        self.selected_list = [False for line in self.line_list]
+        self.update_graph()
+
     def save(self):
         """Save the SlotUD object in a json file
 
@@ -643,6 +616,33 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
                     )
                 return
 
-    def open_tuto(self):
-        """Open the tutorial video in a web browser"""
-        QDesktopServices.openUrl(QUrl(self.url))
+    def set_center(self):
+        """Update the position of the center"""
+        self.Zcenter = self.lf_center_x.value() + 1j * self.lf_center_y.value()
+        self.update_graph()
+
+    def update_graph(self):
+        """Clean and redraw all the lines in viewer
+
+        Parameters
+        ----------
+        self : DXF_Slot
+            a DXF_Slot object
+        """
+        fig, axes = self.fig, self.axes
+        axes.clear()
+        axes.set_axis_off()
+
+        # Draw the lines in the correct color
+        for ii, line in enumerate(self.line_list):
+            point_list = array(line.discretize(20))
+            if self.selected_list[ii]:
+                color = "r"
+            else:
+                color = "k"
+            axes.plot(point_list.real, point_list.imag, color, zorder=1)
+        # Add lamination center
+        axes.plot(self.Zcenter.real, self.Zcenter.imag, "rx", zorder=0)
+        axes.text(self.Zcenter.real, self.Zcenter.imag, "O")
+
+        self.canvas.draw()

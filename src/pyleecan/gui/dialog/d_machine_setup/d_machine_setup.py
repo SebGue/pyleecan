@@ -90,10 +90,6 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
 
         self.qmessagebox_question = None
 
-    def save_needed(self):
-        """Set is_save_needed to True"""
-        self.is_save_needed = True
-
     def closeEvent(self, event):
         """Display a message before leaving
 
@@ -120,10 +116,155 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
             if reply == QMessageBox.StandardButton.Yes:
                 self.s_save()
 
+    def get_draft_step(self):
+        """Current step, if it edits a draft of the current machine (else None)"""
+        if (
+            hasattr(self.w_step, "apply_draft")
+            and getattr(self.w_step, "machine", None) is self.machine
+        ):
+            return self.w_step
+        return None
+
+    def get_load_dir(self):
+        """Folder to load a machine from: the last one, else the one of the user,
+        else the library of pyleecan
+
+        Parameters
+        ----------
+        self : DMachineSetup
+            A DMachineSetup object
+
+        Returns
+        -------
+        path : str
+            Path of the folder
+        """
+        if self.load_dir:
+            return self.load_dir
+        if isdir(self.machine_path) and any(
+            name.endswith((".json", ".mot")) for name in listdir(self.machine_path)
+        ):
+            return self.machine_path
+        return join(DATA_DIR, "machine").replace("\\", "/")
+
+    def get_machine_index(self):
+        """Get the index corresponding to the current machine in the mach_list"""
+        # Get the correct machine dictionary
+        if type(self.machine) not in mach_index:
+            QMessageBox().critical(
+                self, self.tr("Error"), self.tr("Unknown machine type")
+            )
+            self.machine = mach_list[0]["init_machine"].model_copy(deep=True)
+        return mach_index.index(type(self.machine))
+
     def reject(self):
         """Close the window (Escape)"""
         self.rejected.emit()
         self.close()
+
+    def s_load(self):
+        """Slot to load a machine from a .json file (triggered by b_load)
+
+        Parameters
+        ----------
+        self : DMachineSetup
+            A DMachineSetup object
+        """
+        ### TODO: handle material data, i.e. "connect", set new material, etc.
+
+        # Ask the user to select a .json or .mot file to load
+        load_path = str(
+            QFileDialog.getOpenFileName(
+                self,
+                self.tr("Load file"),
+                self.get_load_dir(),
+                "Machine (*.json *.mot);; all (*.*)",
+            )[0]
+        )
+        if load_path != "":
+            try:
+                # Update the machine path to remember the last used folder
+                self.load_dir = dirname(load_path)
+                if not is_library_file(load_path):
+                    self.machine_path = self.load_dir
+
+                # Load and convert file .mot in obj machine
+                list_path = load_path.split(".")
+                if list_path[-1] == "mot":
+                    conv = ConvertMC()
+                    machine = conv.convert_to_P(load_path)
+
+                # Load and check type of instance
+                else:
+                    machine = load(load_path)
+                if isinstance(machine, Machine):
+                    self.machine = machine
+                    load_machine_materials(self.material_dict, self.machine)
+                else:
+                    QMessageBox().critical(
+                        self,
+                        self.tr("Error"),
+                        self.tr("The choosen file is not a machine file."),
+                    )
+                    return
+                self.machineChanged.emit()
+                self.is_save_needed = False
+            except Exception as e:
+                QMessageBox().critical(
+                    self,
+                    self.tr("Error"),
+                    self.tr(
+                        "The machine file is incorrect:\n",
+                        "Please keep the \n, another " "message is following this one",
+                    )
+                    + type(e).__name__
+                    + ": "
+                    + str(e),
+                )
+                return
+            self.update_nav()
+
+    def s_next(self):
+        """Signal to set the next step as accessible (and selected)
+
+        Parameters
+        ----------
+        self : DMachineSetup
+            A DMachineSetup object
+        """
+        next_index = self.nav_step.currentRow() + 1
+        mach_dict = mach_list[self.get_machine_index()]
+
+        draft_step = self.get_draft_step()
+        problem = draft_step.problem() if draft_step is not None else None
+        if problem is not None:
+            error = problem
+        elif next_index - 1 < len(mach_dict["start_step"]):
+            error = self.w_step.check(self.machine)
+        elif next_index - 1 < len(mach_dict["start_step"]) + len(
+            mach_dict["stator_step"]
+        ):
+            error = self.w_step.check(self.machine.stator)
+        else:
+            error = self.w_step.check(self.machine.rotor)
+
+        if error is not None:  # An error: display it in a popup
+            QMessageBox().critical(self, self.tr("Error"), error)
+        else:  # No error => Go to the next page
+            self.nav_step.item(next_index).setFlags(ENABLE_ITEM)
+            self.last_index = next_index
+            self.nav_step.setCurrentRow(next_index)  # The row changed: set_nav is called
+
+    def s_previous(self):
+        """Signal to set the previous page of w_page_stack as accessible (and selected)
+
+        Parameters
+        ----------
+        self : DMachineSetup
+            A DMachineSetup object
+        """
+        next_index = self.nav_step.currentRow() - 1
+        self.nav_step.setCurrentRow(next_index)
 
     def s_save(self):
         """Slot for saving the current machine to a json file
@@ -198,173 +339,9 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         if to_close:
             self.close()
 
-    def get_load_dir(self):
-        """Folder to load a machine from: the last one, else the one of the user,
-        else the library of pyleecan
-
-        Parameters
-        ----------
-        self : DMachineSetup
-            A DMachineSetup object
-
-        Returns
-        -------
-        path : str
-            Path of the folder
-        """
-        if self.load_dir:
-            return self.load_dir
-        if isdir(self.machine_path) and any(
-            name.endswith((".json", ".mot")) for name in listdir(self.machine_path)
-        ):
-            return self.machine_path
-        return join(DATA_DIR, "machine").replace("\\", "/")
-
-    def s_load(self):
-        """Slot to load a machine from a .json file (triggered by b_load)
-
-        Parameters
-        ----------
-        self : DMachineSetup
-            A DMachineSetup object
-        """
-        ### TODO: handle material data, i.e. "connect", set new material, etc.
-
-        # Ask the user to select a .json or .mot file to load
-        load_path = str(
-            QFileDialog.getOpenFileName(
-                self,
-                self.tr("Load file"),
-                self.get_load_dir(),
-                "Machine (*.json *.mot);; all (*.*)",
-            )[0]
-        )
-        if load_path != "":
-            try:
-                # Update the machine path to remember the last used folder
-                self.load_dir = dirname(load_path)
-                if not is_library_file(load_path):
-                    self.machine_path = self.load_dir
-
-                # Load and convert file .mot in obj machine
-                list_path = load_path.split(".")
-                if list_path[-1] == "mot":
-                    conv = ConvertMC()
-                    machine = conv.convert_to_P(load_path)
-
-                # Load and check type of instance
-                else:
-                    machine = load(load_path)
-                if isinstance(machine, Machine):
-                    self.machine = machine
-                    load_machine_materials(self.material_dict, self.machine)
-                else:
-                    QMessageBox().critical(
-                        self,
-                        self.tr("Error"),
-                        self.tr("The choosen file is not a machine file."),
-                    )
-                    return
-                self.machineChanged.emit()
-                self.is_save_needed = False
-            except Exception as e:
-                QMessageBox().critical(
-                    self,
-                    self.tr("Error"),
-                    self.tr(
-                        "The machine file is incorrect:\n",
-                        "Please keep the \n, another " "message is following this one",
-                    )
-                    + type(e).__name__
-                    + ": "
-                    + str(e),
-                )
-                return
-            self.update_nav()
-
-    def update_nav(self, next_step=None):
-        """Update the nav list to match the step of the current machine"""
-        mach_dict = mach_list[self.get_machine_index()]
-        self.nav_step.blockSignals(True)
-        self.nav_step.clear()
-        index = 1
-        for step in mach_dict["start_step"]:
-            self.nav_step.addItem(" " + str(index) + ": " + step.step_name)
-            index += 1
-        for step in mach_dict["stator_step"]:
-            self.nav_step.addItem(" " + str(index) + ": Stator " + step.step_name)
-            index += 1
-        for step in mach_dict["rotor_step"]:
-            if index < 10:
-                self.nav_step.addItem(" " + str(index) + ": Rotor " + step.step_name)
-            else:
-                self.nav_step.addItem(str(index) + ": Rotor " + step.step_name)
-            index += 1
-        # Adding step Machine Summary
-        if index < 10:
-            self.nav_step.addItem(" " + str(index) + ": " + SPreview.step_name)
-        else:
-            self.nav_step.addItem(str(index) + ": " + SPreview.step_name)
-        index += 1
-        # Adding Simulation Step
-        if index < 10:
-            self.nav_step.addItem(" " + str(index) + ": " + SSimu.step_name)
-        else:
-            self.nav_step.addItem(str(index) + ": " + SSimu.step_name)
-        # Update GUI and select correct step
-        self.update_enable_nav()
-        self.nav_step.blockSignals(False)
-        if next_step is None:
-            self.nav_step.setCurrentRow(self.last_index)
-        else:
-            self.nav_step.setCurrentRow(next_step)
-
-    def update_enable_nav(self):
-        """Enable the steps which can be reached, according to the machine"""
-        # Load for readibility
-        nav = self.nav_step
-        machine = self.machine
-        mach_dict = mach_list[self.get_machine_index()]
-        # First we disable all the item in the navigation widget
-        for ii in range(0, nav.count()):
-            nav.item(ii).setFlags(DISABLE_ITEM)
-        # First step is always available
-        nav.item(0).setFlags(ENABLE_ITEM)
-        index = 1
-        # Check the start steps
-        for step in mach_dict["start_step"]:
-            if step.check(machine) is not None:
-                self.last_index = index - 1
-                return None  # Exit at the first fail
-            nav.item(index).setFlags(ENABLE_ITEM)
-            index += 1
-        # Check the stator steps
-        for step in mach_dict["stator_step"]:
-            if step.check(machine.stator) is not None:
-                self.last_index = index - 1
-                return None  # Exit at the first fail
-            nav.item(index).setFlags(ENABLE_ITEM)
-            index += 1
-        # Check the rotor steps
-        for step in mach_dict["rotor_step"]:
-            if step.check(machine.rotor) is not None:
-                self.last_index = index - 1
-                return None  # Exit at the first fail
-            nav.item(index).setFlags(ENABLE_ITEM)
-            index += 1
-        # Enable and select FEMM Simulation
-        nav.item(index).setFlags(ENABLE_ITEM)
-        self.last_index = index
-
-    def get_machine_index(self):
-        """Get the index corresponding to the current machine in the mach_list"""
-        # Get the correct machine dictionary
-        if type(self.machine) not in mach_index:
-            QMessageBox().critical(
-                self, self.tr("Error"), self.tr("Unknown machine type")
-            )
-            self.machine = mach_list[0]["init_machine"].model_copy(deep=True)
-        return mach_index.index(type(self.machine))
+    def save_needed(self):
+        """Set is_save_needed to True"""
+        self.is_save_needed = True
 
     def set_nav(self, index):
         """Select the current widget according to the current machine type
@@ -430,55 +407,79 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
         # Refresh the GUI
         self.main_layout.insertWidget(1, self.w_step)
 
-    def get_draft_step(self):
-        """Current step, if it edits a draft of the current machine (else None)"""
-        if (
-            hasattr(self.w_step, "apply_draft")
-            and getattr(self.w_step, "machine", None) is self.machine
-        ):
-            return self.w_step
-        return None
-
-    def s_next(self):
-        """Signal to set the next step as accessible (and selected)
-
-        Parameters
-        ----------
-        self : DMachineSetup
-            A DMachineSetup object
-        """
-        next_index = self.nav_step.currentRow() + 1
+    def update_enable_nav(self):
+        """Enable the steps which can be reached, according to the machine"""
+        # Load for readibility
+        nav = self.nav_step
+        machine = self.machine
         mach_dict = mach_list[self.get_machine_index()]
+        # First we disable all the item in the navigation widget
+        for ii in range(0, nav.count()):
+            nav.item(ii).setFlags(DISABLE_ITEM)
+        # First step is always available
+        nav.item(0).setFlags(ENABLE_ITEM)
+        index = 1
+        # Check the start steps
+        for step in mach_dict["start_step"]:
+            if step.check(machine) is not None:
+                self.last_index = index - 1
+                return None  # Exit at the first fail
+            nav.item(index).setFlags(ENABLE_ITEM)
+            index += 1
+        # Check the stator steps
+        for step in mach_dict["stator_step"]:
+            if step.check(machine.stator) is not None:
+                self.last_index = index - 1
+                return None  # Exit at the first fail
+            nav.item(index).setFlags(ENABLE_ITEM)
+            index += 1
+        # Check the rotor steps
+        for step in mach_dict["rotor_step"]:
+            if step.check(machine.rotor) is not None:
+                self.last_index = index - 1
+                return None  # Exit at the first fail
+            nav.item(index).setFlags(ENABLE_ITEM)
+            index += 1
+        # Enable and select FEMM Simulation
+        nav.item(index).setFlags(ENABLE_ITEM)
+        self.last_index = index
 
-        draft_step = self.get_draft_step()
-        problem = draft_step.problem() if draft_step is not None else None
-        if problem is not None:
-            error = problem
-        elif next_index - 1 < len(mach_dict["start_step"]):
-            error = self.w_step.check(self.machine)
-        elif next_index - 1 < len(mach_dict["start_step"]) + len(
-            mach_dict["stator_step"]
-        ):
-            error = self.w_step.check(self.machine.stator)
+    def update_nav(self, next_step=None):
+        """Update the nav list to match the step of the current machine"""
+        mach_dict = mach_list[self.get_machine_index()]
+        self.nav_step.blockSignals(True)
+        self.nav_step.clear()
+        index = 1
+        for step in mach_dict["start_step"]:
+            self.nav_step.addItem(" " + str(index) + ": " + step.step_name)
+            index += 1
+        for step in mach_dict["stator_step"]:
+            self.nav_step.addItem(" " + str(index) + ": Stator " + step.step_name)
+            index += 1
+        for step in mach_dict["rotor_step"]:
+            if index < 10:
+                self.nav_step.addItem(" " + str(index) + ": Rotor " + step.step_name)
+            else:
+                self.nav_step.addItem(str(index) + ": Rotor " + step.step_name)
+            index += 1
+        # Adding step Machine Summary
+        if index < 10:
+            self.nav_step.addItem(" " + str(index) + ": " + SPreview.step_name)
         else:
-            error = self.w_step.check(self.machine.rotor)
+            self.nav_step.addItem(str(index) + ": " + SPreview.step_name)
+        index += 1
+        # Adding Simulation Step
+        if index < 10:
+            self.nav_step.addItem(" " + str(index) + ": " + SSimu.step_name)
+        else:
+            self.nav_step.addItem(str(index) + ": " + SSimu.step_name)
+        # Update GUI and select correct step
+        self.update_enable_nav()
+        self.nav_step.blockSignals(False)
+        if next_step is None:
+            self.nav_step.setCurrentRow(self.last_index)
+        else:
+            self.nav_step.setCurrentRow(next_step)
 
-        if error is not None:  # An error: display it in a popup
-            QMessageBox().critical(self, self.tr("Error"), error)
-        else:  # No error => Go to the next page
-            self.nav_step.item(next_index).setFlags(ENABLE_ITEM)
-            self.last_index = next_index
-            self.nav_step.setCurrentRow(next_index)
-            # As the current row have changed, set_nav is called
 
-    def s_previous(self):
-        """Signal to set the previous page of w_page_stack as accessible (and selected)
-
-        Parameters
-        ----------
-        self : DMachineSetup
-            A DMachineSetup object
-        """
-        next_index = self.nav_step.currentRow() - 1
-        self.nav_step.setCurrentRow(next_index)
         # As the current row have change, set_nav is called

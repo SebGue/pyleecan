@@ -215,6 +215,12 @@ class HoleM61(HoleMag):
 
         return point_dict
 
+    def _magnet_widths(self) -> tuple[float, float]:
+        """Widths of the magnets (None in a hole without magnet)"""
+        if self.W1 is None or self.W2 is None:
+            raise S61_NoneError("You must set W1 and W2 (hole with magnets) !")
+        return self.W1, self.W2
+
     def build_geometry(
         self,
         alpha: float = 0,
@@ -698,12 +704,6 @@ class HoleM61(HoleMag):
         Rmin = np.abs((Rbo - self.H0) + 1j * self.W0 / 2)
 
         return (Rmin, Rmax)
-
-    def _magnet_widths(self) -> tuple[float, float]:
-        """Widths of the magnets (None in a hole without magnet)"""
-        if self.W1 is None or self.W2 is None:
-            raise S61_NoneError("You must set W1 and W2 (hole with magnets) !")
-        return self.W1, self.W2
 
     def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
         """Compute the surface of the hole magnet of the corresponding index

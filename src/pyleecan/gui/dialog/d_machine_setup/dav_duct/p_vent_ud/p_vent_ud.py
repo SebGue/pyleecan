@@ -71,18 +71,6 @@ class PVentUD(Ui_PVentUD, QWidget):
         self.w_path_json.pathChanged.connect(self.load_hole)
         self.si_Zh.valueChanged.connect(self.set_Zh)
 
-    def set_Zh(self):
-        """Signal to update the value of Zh according to the line edit
-
-        Parameters
-        ----------
-        self : PVentUD
-            A PVentUD object
-        """
-        self.vent.Zh = self.si_Zh.value()
-        self.update_graph()
-        self.w_out.comp_output()
-
     def check(self):
         """Check that the current machine have all the needed field set
 
@@ -104,25 +92,9 @@ class PVentUD(Ui_PVentUD, QWidget):
             self.vent.Alpha0 = 0
         return None
 
-    def update_graph(self):
-        """Plot the lamination with/without the slot"""
-        # Use a copy to avoid changing the main object
-        lam = self.lam.model_copy(deep=True)
-        try:
-            self.vent.check(lam=self.lam)
-            lam.axial_vent = [self.vent]
-        except SlotCheckError:
-            # Plot only the lamination
-            lam.axial_vent = list()
-        # Plot the lamination in the viewer fig
-        lam.plot(fig=self.w_viewer.fig, is_show_fig=False)
-
-        # Update the Graph
-        self.w_viewer.axes.set_axis_off()
-        self.w_viewer.axes.axis("equal")
-        if self.w_viewer.axes.get_legend() is not None:
-            self.w_viewer.axes.get_legend().remove()
-        self.w_viewer.draw()
+    def emit_save(self):
+        """Send a saveNeeded signal to the DMachineSetup"""
+        self.saveNeeded.emit()
 
     def load_hole(self):
         """Load the selected json file and display the hole"""
@@ -181,6 +153,34 @@ class PVentUD(Ui_PVentUD, QWidget):
         self.load_hole()
         self.dxf_gui = None
 
-    def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
-        self.saveNeeded.emit()
+    def set_Zh(self):
+        """Signal to update the value of Zh according to the line edit
+
+        Parameters
+        ----------
+        self : PVentUD
+            A PVentUD object
+        """
+        self.vent.Zh = self.si_Zh.value()
+        self.update_graph()
+        self.w_out.comp_output()
+
+    def update_graph(self):
+        """Plot the lamination with/without the slot"""
+        # Use a copy to avoid changing the main object
+        lam = self.lam.model_copy(deep=True)
+        try:
+            self.vent.check(lam=self.lam)
+            lam.axial_vent = [self.vent]
+        except SlotCheckError:
+            # Plot only the lamination
+            lam.axial_vent = list()
+        # Plot the lamination in the viewer fig
+        lam.plot(fig=self.w_viewer.fig, is_show_fig=False)
+
+        # Update the Graph
+        self.w_viewer.axes.set_axis_off()
+        self.w_viewer.axes.axis("equal")
+        if self.w_viewer.axes.get_legend() is not None:
+            self.w_viewer.axes.get_legend().remove()
+        self.w_viewer.draw()

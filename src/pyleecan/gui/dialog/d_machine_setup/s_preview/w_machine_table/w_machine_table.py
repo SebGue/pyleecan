@@ -69,57 +69,6 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             self.b_GMSH_3D.clicked.connect(self.draw_GMSH_3D)
         self.b_plot_machine.clicked.connect(self.plot_machine)
 
-    def update_tab(self, machine):
-        """Update the table to match the machine
-
-        Parameters
-        ----------
-        self : WMachineTable
-            A WMachineTable object
-        machine : Machine
-            Machine to show
-        """
-
-        self.machine = machine
-        desc_dict = self.machine.comp_desc_dict()
-
-        self.tab_param.clear()
-        # Set header
-        self.tab_param.setColumnCount(2)
-        item = QTableWidgetItem("Name")
-        self.tab_param.setHorizontalHeaderItem(0, item)
-        item = QTableWidgetItem("Value")
-        self.tab_param.setHorizontalHeaderItem(1, item)
-        # Set containt
-        for ii, desc in enumerate(desc_dict):
-            if desc["value"] is not None:
-                self.tab_param.insertRow(ii)
-                self.tab_param.setItem(ii, 0, QTableWidgetItem(desc["verbose"]))
-                if desc["type"] is float:
-                    txt = format(desc["value"], ".4g")
-                else:
-                    txt = str(desc["value"])
-                if desc["unit"] not in ["", None]:
-                    txt += " " + desc["unit"]
-                self.tab_param.setItem(ii, 1, QTableWidgetItem(txt))
-
-    def plot_mmf(self):
-        """Plot the unit mmf of the stator"""
-        try:
-            if self.machine is not None:
-                self.fig_mmf = self.machine.stator.plot_mmf_unit(
-                    is_show_fig=not self.is_test, machine=self.machine
-                )
-        except Exception as e:
-            err_msg = "Error while plotting Stator mmf unit:\n" + str(e)
-            log_error(self, err_msg)
-
-    def plot_machine(self):
-        """Plot the machine"""
-        if self.machine is not None:
-            self.machine.plot(is_show_fig=not self.is_test)
-        set_plot_gui_icon()
-
     def draw_FEMM(self):
         """Draw the Machine in FEMM"""
 
@@ -283,3 +232,54 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             return QFileDialog.getSaveFileName(
                 self, self.tr("Save file"), def_path, file_type
             )[0]
+
+    def plot_machine(self):
+        """Plot the machine"""
+        if self.machine is not None:
+            self.machine.plot(is_show_fig=not self.is_test)
+        set_plot_gui_icon()
+
+    def plot_mmf(self):
+        """Plot the unit mmf of the stator"""
+        try:
+            if self.machine is not None:
+                self.fig_mmf = self.machine.stator.plot_mmf_unit(
+                    is_show_fig=not self.is_test, machine=self.machine
+                )
+        except Exception as e:
+            err_msg = "Error while plotting Stator mmf unit:\n" + str(e)
+            log_error(self, err_msg)
+
+    def update_tab(self, machine):
+        """Update the table to match the machine
+
+        Parameters
+        ----------
+        self : WMachineTable
+            A WMachineTable object
+        machine : Machine
+            Machine to show
+        """
+
+        self.machine = machine
+        desc_dict = self.machine.comp_desc_dict()
+
+        self.tab_param.clear()
+        # Set header
+        self.tab_param.setColumnCount(2)
+        item = QTableWidgetItem("Name")
+        self.tab_param.setHorizontalHeaderItem(0, item)
+        item = QTableWidgetItem("Value")
+        self.tab_param.setHorizontalHeaderItem(1, item)
+        # Set containt
+        for ii, desc in enumerate(desc_dict):
+            if desc["value"] is not None:
+                self.tab_param.insertRow(ii)
+                self.tab_param.setItem(ii, 0, QTableWidgetItem(desc["verbose"]))
+                if desc["type"] is float:
+                    txt = format(desc["value"], ".4g")
+                else:
+                    txt = str(desc["value"])
+                if desc["unit"] not in ["", None]:
+                    txt += " " + desc["unit"]
+                self.tab_param.setItem(ii, 1, QTableWidgetItem(txt))

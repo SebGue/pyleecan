@@ -90,6 +90,65 @@ class WVent(Ui_WVent, QWidget):
         self.lf_Alpha0.editingFinished.connect(self.set_Alpha0)
         self.c_Alpha0_unit.currentIndexChanged.connect(self.set_Alpha0_unit)
 
+    def apply_draft(self):
+        """Put the ventilation being edited in the lamination, even if it is not finished"""
+        if isinstance(self.w_vent, VentPage):
+            self.w_vent.apply_draft()
+
+    def check(self):
+        """Check that the current machine have all the needed field set
+
+        Parameters
+        ----------
+        self : WVent
+            A WVent object
+
+        Returns
+        -------
+        error : str
+            Error message (return None if no error)
+        """
+
+        return self.w_vent.check()
+
+    def get_index(self):
+        """Index of the ventilation being edited (the ones before it can be removed)"""
+        vent = self.w_vent.vent
+        if isinstance(self.w_vent, VentPage):
+            vent = self.w_vent.edited_vent
+        return next(ii for ii, item in enumerate(self.obj.axial_vent) if item is vent)
+
+    def set_Alpha0(self):
+        """Signal to update the value of Alpha0 according to the line edit
+
+        Parameters
+        ----------
+        self : WVent
+            A WVent object
+        """
+        self.set_vent_Alpha0(self.obj.axial_vent[self.get_index()])
+        if isinstance(self.w_vent, VentPage):
+            self.w_vent.draft_changed()
+        else:  # Update lamination plot for UD
+            self.w_vent.update_graph()
+
+    def set_Alpha0_unit(self):
+        """Change current unit of Alpha0"""
+        if self.c_Alpha0_unit.currentText() == "[rad]":
+            self.lf_Alpha0.validator().setTop(6.29)
+        else:
+            self.lf_Alpha0.validator().setTop(360)
+        self.set_Alpha0()
+
+    def set_vent_Alpha0(self, vent):
+        """Angle of the widget, in its unit, for a ventilation"""
+        if self.lf_Alpha0.value() is None:
+            vent.Alpha0 = 0
+        elif self.c_Alpha0_unit.currentText() == "[rad]":
+            vent.Alpha0 = self.lf_Alpha0.value()
+        else:
+            vent.Alpha0 = self.lf_Alpha0.value() * pi / 180
+
     def set_vent_type(self, c_index):
         """Initialize self.obj with the vent corresponding to index
 
@@ -136,62 +195,3 @@ class WVent(Ui_WVent, QWidget):
                 self,
                 "Error while opening corresponding cooling duct widget:\n" + str(e),
             )
-
-    def set_Alpha0(self):
-        """Signal to update the value of Alpha0 according to the line edit
-
-        Parameters
-        ----------
-        self : WVent
-            A WVent object
-        """
-        self.set_vent_Alpha0(self.obj.axial_vent[self.get_index()])
-        if isinstance(self.w_vent, VentPage):
-            self.w_vent.draft_changed()
-        else:  # Update lamination plot for UD
-            self.w_vent.update_graph()
-
-    def set_vent_Alpha0(self, vent):
-        """Angle of the widget, in its unit, for a ventilation"""
-        if self.lf_Alpha0.value() is None:
-            vent.Alpha0 = 0
-        elif self.c_Alpha0_unit.currentText() == "[rad]":
-            vent.Alpha0 = self.lf_Alpha0.value()
-        else:
-            vent.Alpha0 = self.lf_Alpha0.value() * pi / 180
-
-    def get_index(self):
-        """Index of the ventilation being edited (the ones before it can be removed)"""
-        vent = self.w_vent.vent
-        if isinstance(self.w_vent, VentPage):
-            vent = self.w_vent.edited_vent
-        return next(ii for ii, item in enumerate(self.obj.axial_vent) if item is vent)
-
-    def apply_draft(self):
-        """Put the ventilation being edited in the lamination, even if it is not finished"""
-        if isinstance(self.w_vent, VentPage):
-            self.w_vent.apply_draft()
-
-    def set_Alpha0_unit(self):
-        """Change current unit of Alpha0"""
-        if self.c_Alpha0_unit.currentText() == "[rad]":
-            self.lf_Alpha0.validator().setTop(6.29)
-        else:
-            self.lf_Alpha0.validator().setTop(360)
-        self.set_Alpha0()
-
-    def check(self):
-        """Check that the current machine have all the needed field set
-
-        Parameters
-        ----------
-        self : WVent
-            A WVent object
-
-        Returns
-        -------
-        error : str
-            Error message (return None if no error)
-        """
-
-        return self.w_vent.check()

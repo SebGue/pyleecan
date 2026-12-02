@@ -84,32 +84,54 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
 
         self.b_plot.clicked.connect(self.s_plot)
 
+    def add_tab(self, index):
+        """Add the tab of a hole"""
+        tab = WHoleMag(
+            self, is_mag=self.is_mag(), index=index, material_dict=self.material_dict
+        )
+        tab.saveNeeded.connect(self.emit_save)
+        self.tab_hole.addTab(tab, "Hole Set " + str(index + 1))
+
+    def apply_draft(self):
+        """Put the holes being edited in the lamination, even if they are not finished"""
+        for ii in range(self.tab_hole.count()):
+            self.get_tab(ii).apply_draft()
+
+    @staticmethod
+    def check(lamination):
+        """Check that the current machine have all the needed field set
+
+        Parameters
+        ----------
+        lamination : Lamination
+            Lamination to check
+
+        Returns
+        -------
+        error : str
+            Error message (return None if no error)
+        """
+
+        # Check that everything is set
+        for hole in lamination.hole:
+            pages = [page for page in WIDGET_LIST if page.hole_type is type(hole)]
+            if pages and issubclass(pages[0], HolePage):
+                error = pages[0].check_hole(hole, lamination)
+                if error is not None:
+                    return error
+                continue
+            try:
+                hole.check(lam=lamination)
+            except SlotCheckError as error:
+                return str(error)
+
     def emit_save(self):
         """Send a saveNeeded signal to the DMachineSetup"""
         self.saveNeeded.emit()
 
-    def set_hole_pitch(self, Zh):
-        """Update out_hole_pitch with the correct value
-
-        Parameters
-        ----------
-        self : SMHoleMag
-            A SMHoleMag object
-        Zh : int
-            The current value of Zh
-        """
-        Zh_txt = self.tr("Slot pitch: 360 / 2p = ")
-        if Zh in [None, 0]:
-            self.out_hole_pitch.setText(Zh_txt + "?")
-        else:
-            hole_pitch = 360.0 / Zh
-            self.out_hole_pitch.setText(
-                Zh_txt
-                + "%.4g" % (hole_pitch)
-                + " [°] = "
-                + "%.4g" % (hole_pitch * pi / 180)
-                + " [rad]"
-            )
+    def get_tab(self, index) -> WHoleMag:
+        """Tab of a hole"""
+        return cast(WHoleMag, self.tab_hole.widget(index))
 
     def is_mag(self):
         """False: no magnet in the holes (SyRM)"""
@@ -122,29 +144,6 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
             magnet = first_magnet(self.obj.hole[0] if self.obj.hole else None)
         return empty_hole(PHoleM50, Zh=Zh, magnet=magnet)
 
-    def s_add(self):
-        """Signal to add a new hole
-
-        Parameters
-        ----------
-        self : SMHoleMag
-            a SMHoleMag object
-        """
-        self.obj.hole.append(self.new_hole(self.obj.hole[0].Zh))
-        self.add_tab(len(self.obj.hole) - 1)
-
-    def get_tab(self, index) -> WHoleMag:
-        """Tab of a hole"""
-        return cast(WHoleMag, self.tab_hole.widget(index))
-
-    def add_tab(self, index):
-        """Add the tab of a hole"""
-        tab = WHoleMag(
-            self, is_mag=self.is_mag(), index=index, material_dict=self.material_dict
-        )
-        tab.saveNeeded.connect(self.emit_save)
-        self.tab_hole.addTab(tab, "Hole Set " + str(index + 1))
-
     def problem(self):
         """Message of what is wrong in the holes being edited (None if they are valid)"""
         problem = None
@@ -155,35 +154,16 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
                 problem = f"Hole Set {ii + 1}: {error}" if count > 1 else error
         return problem
 
-    def apply_draft(self):
-        """Put the holes being edited in the lamination, even if they are not finished"""
-        for ii in range(self.tab_hole.count()):
-            self.get_tab(ii).apply_draft()
-
-    def s_remove(self, index):
-        """Signal to remove the last hole
+    def s_add(self):
+        """Signal to add a new hole
 
         Parameters
         ----------
         self : SMHoleMag
             a SMHoleMag object
-        index : int
-            Index of the tab to remove
         """
-        if len(self.obj.hole) > 1:
-            self.tab_hole.removeTab(index)
-            self.obj.hole.pop(index)
-            for ii in range(self.tab_hole.count()):
-                self.tab_hole.setTabText(ii, "Hole Set " + str(ii + 1))
-
-            self.emit_save()
-        else:
-            QMessageBox().warning(
-                self,
-                self.tr("Warning"),
-                "Impossible to remove the hole as it is the last one defined",
-            )
-            return
+        self.obj.hole.append(self.new_hole(self.obj.hole[0].Zh))
+        self.add_tab(len(self.obj.hole) - 1)
 
     def s_plot(self):
         """Try to plot the lamination
@@ -215,30 +195,50 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
                 getLogger(GUI_LOG_NAME).error(self.test_err_msg)
                 QMessageBox().critical(self, self.tr("Error"), self.test_err_msg)
 
-    @staticmethod
-    def check(lamination):
-        """Check that the current machine have all the needed field set
+    def s_remove(self, index):
+        """Signal to remove the last hole
 
         Parameters
         ----------
-        lamination : Lamination
-            Lamination to check
-
-        Returns
-        -------
-        error : str
-            Error message (return None if no error)
+        self : SMHoleMag
+            a SMHoleMag object
+        index : int
+            Index of the tab to remove
         """
+        if len(self.obj.hole) > 1:
+            self.tab_hole.removeTab(index)
+            self.obj.hole.pop(index)
+            for ii in range(self.tab_hole.count()):
+                self.tab_hole.setTabText(ii, "Hole Set " + str(ii + 1))
 
-        # Check that everything is set
-        for hole in lamination.hole:
-            pages = [page for page in WIDGET_LIST if page.hole_type is type(hole)]
-            if pages and issubclass(pages[0], HolePage):
-                error = pages[0].check_hole(hole, lamination)
-                if error is not None:
-                    return error
-                continue
-            try:
-                hole.check(lam=lamination)
-            except SlotCheckError as error:
-                return str(error)
+            self.emit_save()
+        else:
+            QMessageBox().warning(
+                self,
+                self.tr("Warning"),
+                "Impossible to remove the hole as it is the last one defined",
+            )
+            return
+
+    def set_hole_pitch(self, Zh):
+        """Update out_hole_pitch with the correct value
+
+        Parameters
+        ----------
+        self : SMHoleMag
+            A SMHoleMag object
+        Zh : int
+            The current value of Zh
+        """
+        Zh_txt = self.tr("Slot pitch: 360 / 2p = ")
+        if Zh in [None, 0]:
+            self.out_hole_pitch.setText(Zh_txt + "?")
+        else:
+            hole_pitch = 360.0 / Zh
+            self.out_hole_pitch.setText(
+                Zh_txt
+                + "%.4g" % (hole_pitch)
+                + " [°] = "
+                + "%.4g" % (hole_pitch * pi / 180)
+                + " [rad]"
+            )

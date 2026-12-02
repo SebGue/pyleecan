@@ -45,12 +45,6 @@ class LamSlotMultiWind(LamSlotMulti):
     winding: Winding | None = Field(default_factory=lambda: Winding())
     """Lamination's Winding"""
 
-    def needed_winding(self) -> Winding:
-        """Winding of the lamination, which must have one"""
-        if self.winding is None:
-            raise ValueError(f"{type(self).__name__} needs a winding")
-        return self.winding
-
     def build_geometry(
         self,
         sym=1,
@@ -359,6 +353,12 @@ class LamSlotMultiWind(LamSlotMulti):
             return self.winding.p
         else:
             return None
+
+    def needed_winding(self) -> Winding:
+        """Winding of the lamination, which must have one"""
+        if self.winding is None:
+            raise ValueError(f"{type(self).__name__} needs a winding")
+        return self.winding
 
     def plot(  # ty: ignore[invalid-method-override]
         self,

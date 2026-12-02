@@ -31,66 +31,6 @@ class Loader:
     """Load the objects of the files: ``.json`` (folder mode too), v1 ``.json.gz``."""
 
     @staticmethod
-    def find_file(path):
-        """File of a path: the path, its extension added, or the file of a folder.
-
-        Raises
-        ------
-        LoadMissingFileError
-            If there is no file
-        """
-        path = str(path).rstrip("\\/")
-        if os.path.isdir(path):  # Folder mode: the file has the name of the folder
-            path = path + "/" + os.path.basename(path.replace("\\", "/"))
-        if not os.path.splitext(path)[1]:
-            for extension in (".json.gz", ".json"):
-                if os.path.isfile(path + extension):
-                    path += extension
-                    break
-        if not os.path.isfile(path):
-            raise LoadMissingFileError(path + " doesn't exist")
-        return path
-
-    @staticmethod
-    def read(path):
-        """Content of a file.
-
-        Parameters
-        ----------
-        path : str
-            Path of the file, or of the folder in folder mode
-
-        Returns
-        -------
-        path, data : str, object
-            Path of the file, its content (the objects are dicts)
-        """
-        extension = os.path.splitext(str(path))[1].lower()
-        if extension in V1_FORMATS and not os.path.isdir(path):
-            raise FormatError(
-                f"{path}: {extension} files are not read by pyleecan v2, "
-                + V1_FORMATS[extension]
-            )
-        path = Loader.find_file(path)
-        if not path.endswith((".json", ".json.gz")):
-            raise FormatError("Load error: only json format supported: " + path)
-        opener = gzip.open if path.endswith(".gz") else open
-        with opener(path, "rb") as file:
-            content = file.read().removeprefix(b"\xef\xbb\xbf")
-        try:
-            return path, decode(Loader.parse(content))
-        except ValueError as error:
-            raise ValueError(f"Error while loading {path}\n{error}") from error
-
-    @staticmethod
-    def parse(content):
-        """Data of a JSON text (v1 wrote the not finite numbers NaN, Infinity)."""
-        try:
-            return orjson.loads(content)
-        except orjson.JSONDecodeError:
-            return json.loads(content)
-
-    @staticmethod
     def build(data, folder=None):
         """Objects of the content of a file (lists and dicts of objects too).
 
@@ -118,6 +58,27 @@ class Loader:
                 return cls.model_validate(data)
         except ValidationError as error:
             raise check_error(cls, error) from error
+
+    @staticmethod
+    def find_file(path):
+        """File of a path: the path, its extension added, or the file of a folder.
+
+        Raises
+        ------
+        LoadMissingFileError
+            If there is no file
+        """
+        path = str(path).rstrip("\\/")
+        if os.path.isdir(path):  # Folder mode: the file has the name of the folder
+            path = path + "/" + os.path.basename(path.replace("\\", "/"))
+        if not os.path.splitext(path)[1]:
+            for extension in (".json.gz", ".json"):
+                if os.path.isfile(path + extension):
+                    path += extension
+                    break
+        if not os.path.isfile(path):
+            raise LoadMissingFileError(path + " doesn't exist")
+        return path
 
     @staticmethod
     def load(source):
@@ -159,6 +120,45 @@ class Loader:
             )
         _convert_collections(data)
         return Loader.build(data, os.path.dirname(path))
+
+    @staticmethod
+    def parse(content):
+        """Data of a JSON text (v1 wrote the not finite numbers NaN, Infinity)."""
+        try:
+            return orjson.loads(content)
+        except orjson.JSONDecodeError:
+            return json.loads(content)
+
+    @staticmethod
+    def read(path):
+        """Content of a file.
+
+        Parameters
+        ----------
+        path : str
+            Path of the file, or of the folder in folder mode
+
+        Returns
+        -------
+        path, data : str, object
+            Path of the file, its content (the objects are dicts)
+        """
+        extension = os.path.splitext(str(path))[1].lower()
+        if extension in V1_FORMATS and not os.path.isdir(path):
+            raise FormatError(
+                f"{path}: {extension} files are not read by pyleecan v2, "
+                + V1_FORMATS[extension]
+            )
+        path = Loader.find_file(path)
+        if not path.endswith((".json", ".json.gz")):
+            raise FormatError("Load error: only json format supported: " + path)
+        opener = gzip.open if path.endswith(".gz") else open
+        with opener(path, "rb") as file:
+            content = file.read().removeprefix(b"\xef\xbb\xbf")
+        try:
+            return path, decode(Loader.parse(content))
+        except ValueError as error:
+            raise ValueError(f"Error while loading {path}\n{error}") from error
 
 
 def _convert_collections(data):

@@ -66,6 +66,51 @@ def _int(value):
     return value if type(value) is int else MISS
 
 
+_TYPES = {bool: _bool, str: _str, complex: _complex, float: _float, int: _int}
+"""{type of a field: function which checks and converts a value}"""
+
+
+# --- classes
+class FastFields:
+    """Checks of a class.
+
+    Attributes
+    ----------
+    checks : dict
+        {field: check}, without the fields that pydantic always checks
+    plan : list or None
+        (field, check, default value, default factory) of all the fields, None when
+        pydantic builds the objects
+    """
+
+    __slots__ = ("checks", "plan")
+
+    def __init__(self, checks, plan):
+        self.checks = checks
+        self.plan = plan
+
+    def build(self, data):
+        """Values and default values of the fields of a new object, None if pydantic builds it."""
+        values = {}
+        count = 0
+        for name, check, default, factory in self.plan:
+            if name in data:
+                if check is None:
+                    return None
+                value = check(data[name])
+                if value is MISS:
+                    return None
+                count += 1
+            elif factory is not None:
+                value = factory()
+            elif default is REQUIRED:
+                return None
+            else:
+                value = default
+            values[name] = value
+        return values if count == len(data) else None  # Alias, unknown name
+
+
 def _bounded(check, low, high):
     """Check of a number between bounds (None: no bound); NaN is refused by pydantic."""
 
@@ -122,10 +167,6 @@ def _optional(check):
         return None if value is None else check(value)
 
     return optional
-
-
-_TYPES = {bool: _bool, str: _str, complex: _complex, float: _float, int: _int}
-"""{type of a field: function which checks and converts a value}"""
 
 
 def field_check(info: FieldInfo):
@@ -187,47 +228,6 @@ def _type_check(annotation, metadata):
 
 def _is_object_class(annotation):
     return isinstance(annotation, type) and issubclass(annotation, PyleecanBase)
-
-
-# --- classes
-class FastFields:
-    """Checks of a class.
-
-    Attributes
-    ----------
-    checks : dict
-        {field: check}, without the fields that pydantic always checks
-    plan : list or None
-        (field, check, default value, default factory) of all the fields, None when
-        pydantic builds the objects
-    """
-
-    __slots__ = ("checks", "plan")
-
-    def __init__(self, checks, plan):
-        self.checks = checks
-        self.plan = plan
-
-    def build(self, data):
-        """Values and default values of the fields of a new object, None if pydantic builds it."""
-        values = {}
-        count = 0
-        for name, check, default, factory in self.plan:
-            if name in data:
-                if check is None:
-                    return None
-                value = check(data[name])
-                if value is MISS:
-                    return None
-                count += 1
-            elif factory is not None:
-                value = factory()
-            elif default is REQUIRED:
-                return None
-            else:
-                value = default
-            values[name] = value
-        return values if count == len(data) else None  # Alias, unknown name
 
 
 NOTHING = FastFields({}, None)

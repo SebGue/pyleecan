@@ -480,6 +480,28 @@ class HoleMLSRPM(HoleMag):
 
         return S_magnet
 
+    def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
+        """Compute the surface of the hole magnet of the corresponding index
+
+        Parameters
+        ----------
+        self : HoleMLSRPM
+            A HoleMLSRPM object
+        index : int
+            Index of the magnet to compute the surface (the hole has one magnet)
+        lam : Lamination
+            Lamination holding the hole
+
+        Returns
+        -------
+        Smag: float
+            Surface of the Magnet [m**2]
+        """
+
+        if index == 0 and self.magnet_0:
+            return self.comp_surface_magnet(lam=lam)
+        return 0
+
     def comp_volume_magnet(self, *, lam: Lamination) -> float:
         """Compute the volume of the magnet (if any)
 
@@ -898,25 +920,3 @@ class HoleMLSRPM(HoleMag):
         """
 
         self.magnet_0 = None
-
-    def comp_surface_magnet_id(self, index: int, *, lam: Lamination) -> float:
-        """Compute the surface of the hole magnet of the corresponding index
-
-        Parameters
-        ----------
-        self : HoleMLSRPM
-            A HoleMLSRPM object
-        index : int
-            Index of the magnet to compute the surface (the hole has one magnet)
-        lam : Lamination
-            Lamination holding the hole
-
-        Returns
-        -------
-        Smag: float
-            Surface of the Magnet [m**2]
-        """
-
-        if index == 0 and self.magnet_0:
-            return self.comp_surface_magnet(lam=lam)
-        return 0

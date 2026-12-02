@@ -47,12 +47,29 @@ class BarPage(DraftPage):
         winding.conductor.ins_mat = None  # No insulation for Bar
         self.start(winding.conductor)
 
-    @property
-    def lam(self):
-        """Rotor with the bar being edited (the output is computed on it)"""
-        rotor = self.machine.rotor
-        winding = rotor.winding.model_copy(update={"conductor": self.draft.obj})
-        return rotor.model_copy(update={"winding": winding})
+    @classmethod
+    def check_cond(cls, cond):
+        """Message of what is wrong in a bar (None if it is valid)"""
+        missing = missing_message(missing_fields(cond, cls.fields))
+        if missing is None and cond.cond_mat is None:
+            return "You must set the bar material !"
+        return missing
+
+    def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
+        return self.check_cond(self.draft.obj)
+
+    def comp_output(self):
+        """Update the output with the computed values"""
+        self.w_out.comp_output()
+
+    def get_object(self):
+        """Object of the machine"""
+        return self.machine.rotor.winding.conductor
+
+    def get_out_widget(self):
+        """Widget of the output, below the message"""
+        return self.w_out
 
     def init_page(self):
         """Setup of the other widgets of the page"""
@@ -65,30 +82,13 @@ class BarPage(DraftPage):
         )
         self.w_mat.saveNeeded.connect(self.draft_changed)
 
-    def get_out_widget(self):
-        """Widget of the output, below the message"""
-        return self.w_out
-
-    def comp_output(self):
-        """Update the output with the computed values"""
-        self.w_out.comp_output()
-
-    def check_draft(self):
-        """Message of what is wrong in the draft (None: valid)"""
-        return self.check_cond(self.draft.obj)
-
-    def get_object(self):
-        """Object of the machine"""
-        return self.machine.rotor.winding.conductor
+    @property
+    def lam(self):
+        """Rotor with the bar being edited (the output is computed on it)"""
+        rotor = self.machine.rotor
+        winding = rotor.winding.model_copy(update={"conductor": self.draft.obj})
+        return rotor.model_copy(update={"winding": winding})
 
     def set_object(self, obj):
         """Put the object in the machine"""
         self.machine.rotor.winding.conductor = obj
-
-    @classmethod
-    def check_cond(cls, cond):
-        """Message of what is wrong in a bar (None if it is valid)"""
-        missing = missing_message(missing_fields(cond, cls.fields))
-        if missing is None and cond.cond_mat is None:
-            return "You must set the bar material !"
-        return missing

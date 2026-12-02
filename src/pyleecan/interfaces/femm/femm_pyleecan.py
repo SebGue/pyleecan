@@ -95,28 +95,92 @@ class femm_pyleecan:
     OutMagFEMM.handler_list). The FEMM commands are sent with self.handler.
     """
 
+    __hash__ = None
+
+    def __deepcopy__(self, memo=None):
+        return self.copy()
+
+    def __eq__(self, other):
+        # No value: equal to another interface, or to the handler saved for it
+        return isinstance(other, femm_pyleecan) or other == self.handler
+
     def __init__(self, handler: _FEMMHandler | None = None) -> None:
         """Create the object, with a new handler if none is given."""
         if handler is None:
             handler = new_handler()
         self.handler = handler
 
-    def model_dump(self, **kwargs) -> dict:
-        """Saved data of the handler (the FEMM instance is not saved)."""
-        return self.handler.model_dump(**kwargs)
+    @staticmethod
+    def _get_radius_boundary(
+        sym: int, lam_int: Lamination, lam_ext: Lamination
+    ) -> tuple[float, float]:
+        """Returns the radii of the laminations on the x axis
 
-    def __eq__(self, other):
-        # No value: equal to another interface, or to the handler saved for it
-        return isinstance(other, femm_pyleecan) or other == self.handler
+        Parameters
+        ----------
+        lam_int: LamSlot
+            Lamination on the internal side
+        lam_ext: LamSlot
+            Lamination on the external side
 
-    __hash__ = None
+        Returns
+        -------
+        Rint, Rext: float
+            Radii of the laminantions on the x axis
+        """
+        # No bore => is_circular_radius make sure Rbo is Ok even
+        # with notch on Ox
+        if lam_int.bore is None and not lam_int.has_key():
+            Rint = lam_int.get_Rbo()
+        elif lam_int.has_key():
+            Rint = None
+            for notch in lam_int.notch:
+                # get_key_Ox_radius return None if no intersection
+                # Only one set can intersect with Ox
+                if notch.has_key() and Rint is None:
+                    Rint = notch.get_key_Ox_radius(lam=lam_int)
+            # No key on Ox => Rbo (if notches, closing surface is added)
+            if Rint is None:
+                Rint = lam_int.get_Rbo()
+        else:
+            # With bore shape even with notches, we compute the first point coordinate
+            bore_list = lam_int.build_radius_lines(sym=sym, is_bore=True)
+            Rint = abs(bore_list[0].get_begin())
 
-    def __deepcopy__(self, memo=None):
-        return self.copy()
+        # Same for external lamination
+        if lam_ext.bore is None and not lam_ext.has_key():
+            Rext = lam_ext.get_Rbo()
+        elif lam_ext.has_key():
+            Rext = None
+            for notch in lam_ext.notch:
+                # get_key_Ox_radius return None if no intersection
+                # Only one set can intersect with Ox
+                if notch.has_key() and Rext is None:
+                    Rext = notch.get_key_Ox_radius(lam=lam_ext)
+            # No key on Ox => Rbo (if notches, closing surface is added)
+            if Rext is None:
+                Rext = lam_ext.get_Rbo()
+        else:
+            bore_list = lam_ext.build_radius_lines(sym=sym, is_bore=True)
+            Rext = abs(bore_list[0].get_begin())
 
-    def copy(self) -> "femm_pyleecan":
-        """New object with a new handler (the FEMM instance is not copied)."""
-        return femm_pyleecan(handler=self.handler.copy())
+        return Rint, Rext
+
+    def add_BH_curve(self, BH: np.ndarray, mat_name: str) -> None:
+        """Add the BH curve of a lamination on femm
+
+        Parameters
+        ----------
+        self : femm_pyleecan
+            client to send command to a FEMM instance
+        BH : ndarray
+            BH curve of the material
+        mat_name : string
+            material name
+        """
+        if BH is not None and BH.shape[0] > 1:
+            for B, H in BH:
+                self.handler.mi_addbhpoint(mat_name, H, B)
 
     def assign_FEMM_surface(
         self, surf: Surface, prop: str, FEMM_dict: dict, machine: Machine
@@ -561,6 +625,10 @@ class femm_pyleecan:
         self.handler.mo_clearblock()
 
         return Tem
+
+    def copy(self) -> "femm_pyleecan":
+        """New object with a new handler (the FEMM instance is not copied)."""
+        return femm_pyleecan(handler=self.handler.copy())
 
     def create_FEMM_boundary_conditions(self, line_label: str, BC_dict: dict) -> None:
         """Create the boundary conditions in FEMM
@@ -1100,22 +1168,6 @@ class femm_pyleecan:
         FEMM_dict["materials"] = materials
         FEMM_dict["circuits"] = circuits
         return prop_dict, FEMM_dict
-
-    def add_BH_curve(self, BH: np.ndarray, mat_name: str) -> None:
-        """Add the BH curve of a lamination on femm
-
-        Parameters
-        ----------
-        self : femm_pyleecan
-            client to send command to a FEMM instance
-        BH : ndarray
-            BH curve of the material
-        mat_name : string
-            material name
-        """
-        if BH is not None and BH.shape[0] > 1:
-            for B, H in BH:
-                self.handler.mi_addbhpoint(mat_name, H, B)
 
     def draw_FEMM(
         self,
@@ -1985,61 +2037,9 @@ class femm_pyleecan:
 
         return surf_list
 
-    @staticmethod
-    def _get_radius_boundary(
-        sym: int, lam_int: Lamination, lam_ext: Lamination
-    ) -> tuple[float, float]:
-        """Returns the radii of the laminations on the x axis
-
-        Parameters
-        ----------
-        lam_int: LamSlot
-            Lamination on the internal side
-        lam_ext: LamSlot
-            Lamination on the external side
-
-        Returns
-        -------
-        Rint, Rext: float
-            Radii of the laminantions on the x axis
-        """
-        # No bore => is_circular_radius make sure Rbo is Ok even
-        # with notch on Ox
-        if lam_int.bore is None and not lam_int.has_key():
-            Rint = lam_int.get_Rbo()
-        elif lam_int.has_key():
-            Rint = None
-            for notch in lam_int.notch:
-                # get_key_Ox_radius return None if no intersection
-                # Only one set can intersect with Ox
-                if notch.has_key() and Rint is None:
-                    Rint = notch.get_key_Ox_radius(lam=lam_int)
-            # No key on Ox => Rbo (if notches, closing surface is added)
-            if Rint is None:
-                Rint = lam_int.get_Rbo()
-        else:
-            # With bore shape even with notches, we compute the first point coordinate
-            bore_list = lam_int.build_radius_lines(sym=sym, is_bore=True)
-            Rint = abs(bore_list[0].get_begin())
-
-        # Same for external lamination
-        if lam_ext.bore is None and not lam_ext.has_key():
-            Rext = lam_ext.get_Rbo()
-        elif lam_ext.has_key():
-            Rext = None
-            for notch in lam_ext.notch:
-                # get_key_Ox_radius return None if no intersection
-                # Only one set can intersect with Ox
-                if notch.has_key() and Rext is None:
-                    Rext = notch.get_key_Ox_radius(lam=lam_ext)
-            # No key on Ox => Rbo (if notches, closing surface is added)
-            if Rext is None:
-                Rext = lam_ext.get_Rbo()
-        else:
-            bore_list = lam_ext.build_radius_lines(sym=sym, is_bore=True)
-            Rext = abs(bore_list[0].get_begin())
-
-        return Rint, Rext
+    def model_dump(self, **kwargs) -> dict:
+        """Saved data of the handler (the FEMM instance is not saved)."""
+        return self.handler.model_dump(**kwargs)
 
     def set_FEMM_circuit_prop(
         self, circuits: list, Clabel: str, I: np.ndarray | None = None

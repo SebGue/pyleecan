@@ -75,12 +75,6 @@ class FloatField:
                     texts.append(f"{label} {sign} {value:g}")
         return ", ".join(texts)
 
-    def show_value(self, is_hidden=False):
-        """Put the value of the draft in the widget (is_hidden: value not used, not shown)"""
-        self.edit.setValue(None if is_hidden else getattr(self.draft.obj, self.name))
-        self._shown = self.edit.text()
-        self.show_state()
-
     def read(self, force=False):
         """Put the value of the widget in the draft, if the user changed it (a value not
         edited is not rounded to the digits of the widget)
@@ -113,3 +107,9 @@ class FloatField:
             style = ""
         self.edit.setStyleSheet(style)
         self.edit.setToolTip(f"{error}\n{self.help}" if error else self.help)
+
+    def show_value(self, is_hidden=False):
+        """Put the value of the draft in the widget (is_hidden: value not used, not shown)"""
+        self.edit.setValue(None if is_hidden else getattr(self.draft.obj, self.name))
+        self._shown = self.edit.text()
+        self.show_state()

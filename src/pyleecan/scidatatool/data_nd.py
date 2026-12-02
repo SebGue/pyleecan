@@ -121,14 +121,6 @@ class DataND(Data):
 
         def time_to_freq(self, *args: Any, **kwargs: Any) -> Any: ...
 
-    def needed_axes(self) -> list[Data]:
-        """Axes of the field, which must be set"""
-        return needed(self.axes, "axes")
-
-    def needed_values(self) -> np.ndarray:
-        """Values of the field, which must be set"""
-        return needed(self.values, "values")
-
     def _apply_operations(
         self, values: np.ndarray, axes_list, is_magnitude, unit, corr_unit
     ) -> np.ndarray:
@@ -1438,13 +1430,6 @@ class DataND(Data):
         else:
             raise Exception("export format not supported")
 
-    @staticmethod
-    def format_matrix(a, char_list):
-        """Remove characters from the texts of an array"""
-        for char in char_list:
-            a = np.char.replace(a, char, "")
-        return a
-
     def filter_spectral_leakage(
         self,
         freqs_th: np.ndarray,
@@ -1629,6 +1614,13 @@ class DataND(Data):
 
         else:
             return data_filt
+
+    @staticmethod
+    def format_matrix(a, char_list):
+        """Remove characters from the texts of an array"""
+        for char in char_list:
+            a = np.char.replace(a, char, "")
+        return a
 
     def get_along(
         self,
@@ -2318,6 +2310,14 @@ class DataND(Data):
                 answer = True
 
         return answer
+
+    def needed_axes(self) -> list[Data]:
+        """Axes of the field, which must be set"""
+        return needed(self.axes, "axes")
+
+    def needed_values(self) -> np.ndarray:
+        """Values of the field, which must be set"""
+        return needed(self.values, "values")
 
     def orthogonal_mp(
         self,

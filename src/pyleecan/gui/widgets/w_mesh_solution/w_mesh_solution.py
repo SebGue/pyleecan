@@ -48,55 +48,11 @@ class WMeshSolution(QWidget):
         # finalize
         self.onSelectionChanged()  # trigger initial plot
 
-    def setupUi(self):
-        """Setup of the widgets"""
-        self.mainLayout = QVBoxLayout()
-        self.subLayout = QHBoxLayout()
-
-        groups = [ALL_GROUPS]
-        groups.extend(self.obj.group or {})
-        self.groupSelection = CheckableComboBox(label="Groups", allowNoSelection=False)
-        self.groupSelection.addItems(groups)
-
-        self.labelSelection = CheckableComboBox(
-            label="Solution", allowNoSelection=False, singleSelection=True
-        )
-        self.labelSelection.addItems(list(self.obj.solution_dict))
-
-        self.indexLabel = QLabel()
-        self.indexSelection = QSpinBox()
-        self.indexSelection.setMinimum(0)
-        self.indexSelection.setMaximum(0)
-        self.indexSelection.setValue(0)
-
-        self.colorLevelEdit = QSpinBox()
-        self.colorLevelEdit.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.NoButtons)
-        self.colorLevelEdit.setMinimum(256)
-        self.colorLevelEdit.setMinimum(2)
-        self.colorLevelEdit.setValue(11)
-
-        self.minValueEdit = FloatEdit()
-        self.maxValueEdit = FloatEdit()
-
-        self.mainLayout.addWidget(self.groupSelection)
-        self.mainLayout.addWidget(self.labelSelection)
-        self.mainLayout.addLayout(self.subLayout)
-        self.mainLayout.addWidget(self.plotWidget)
-
-        self.subLayout.addWidget(self.indexLabel)
-        self.subLayout.addWidget(self.indexSelection)
-        self.subLayout.addWidget(QLabel("Min."))
-        self.subLayout.addWidget(self.minValueEdit)
-
-        self.subLayout.addWidget(QLabel("Max."))
-        self.subLayout.addWidget(self.maxValueEdit)
-
-        self.subLayout.addWidget(QLabel("Color Levels"))
-        self.subLayout.addWidget(self.colorLevelEdit)
-
-        self.setLayout(self.mainLayout)
-
-        self.setMinimumWidth(700)
+    def clear(self):
+        """Clear the plot"""
+        fig = self.plotWidget.get_figure()
+        fig.clear()
+        self.plotWidget.draw()
 
     def onIndexChanged(self):
         """Plot again when an index changes"""
@@ -196,15 +152,59 @@ class WMeshSolution(QWidget):
 
         self.plotWidget.draw()
 
-    def clear(self):
-        """Clear the plot"""
-        fig = self.plotWidget.get_figure()
-        fig.clear()
-        self.plotWidget.draw()
-
     def resetRange(self):
         """Limits of the colors from the field"""
         self._vmin, self._vmax = self._field.min(), self._field.max()
         self._vmin = 0 if self._vmin > 0 else self._vmin
         self.minValueEdit.setValue(self._vmin)
         self.maxValueEdit.setValue(self._vmax)
+
+    def setupUi(self):
+        """Setup of the widgets"""
+        self.mainLayout = QVBoxLayout()
+        self.subLayout = QHBoxLayout()
+
+        groups = [ALL_GROUPS]
+        groups.extend(self.obj.group or {})
+        self.groupSelection = CheckableComboBox(label="Groups", allowNoSelection=False)
+        self.groupSelection.addItems(groups)
+
+        self.labelSelection = CheckableComboBox(
+            label="Solution", allowNoSelection=False, singleSelection=True
+        )
+        self.labelSelection.addItems(list(self.obj.solution_dict))
+
+        self.indexLabel = QLabel()
+        self.indexSelection = QSpinBox()
+        self.indexSelection.setMinimum(0)
+        self.indexSelection.setMaximum(0)
+        self.indexSelection.setValue(0)
+
+        self.colorLevelEdit = QSpinBox()
+        self.colorLevelEdit.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.NoButtons)
+        self.colorLevelEdit.setMinimum(256)
+        self.colorLevelEdit.setMinimum(2)
+        self.colorLevelEdit.setValue(11)
+
+        self.minValueEdit = FloatEdit()
+        self.maxValueEdit = FloatEdit()
+
+        self.mainLayout.addWidget(self.groupSelection)
+        self.mainLayout.addWidget(self.labelSelection)
+        self.mainLayout.addLayout(self.subLayout)
+        self.mainLayout.addWidget(self.plotWidget)
+
+        self.subLayout.addWidget(self.indexLabel)
+        self.subLayout.addWidget(self.indexSelection)
+        self.subLayout.addWidget(QLabel("Min."))
+        self.subLayout.addWidget(self.minValueEdit)
+
+        self.subLayout.addWidget(QLabel("Max."))
+        self.subLayout.addWidget(self.maxValueEdit)
+
+        self.subLayout.addWidget(QLabel("Color Levels"))
+        self.subLayout.addWidget(self.colorLevelEdit)
+
+        self.setLayout(self.mainLayout)
+
+        self.setMinimumWidth(700)

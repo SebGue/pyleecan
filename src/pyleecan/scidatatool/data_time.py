@@ -32,6 +32,144 @@ class DataTime(DataND):
     ----------
     """
 
+    def dqh2n(
+        self, n: int, is_n_rms: bool = False, phase_dir: int | None = None
+    ) -> DataTime:
+        """dqh to n phase coordinate transformation of DataTime object
+
+        Parameters
+        ----------
+        self : DataTime
+            data object containing values over time in dqh frame
+        n: int
+            number of phases
+        is_n_rms : boolean
+            True to return n currents in rms value, False to return peak values (Pyleecan convention)
+        phase_dir: int
+            direction of phase distribution: +/-1 (-1 clockwise) to enforce
+
+        Returns
+        -------
+        data_n : DataTime
+            data object containing values over time and phase axes
+        """
+
+        if "angle_elec" not in self.needed_axes()[0].normalizations:
+            raise Exception("Time axis should contain angle_elec normalization")
+
+        # Get values for one time period converted in electrical angle and for all phases
+        angle_elec = self.needed_axes()[0].get_values(
+            normalization="angle_elec", is_oneperiod=True
+        )
+        data_dqh_val = self.get_along("time[oneperiod]", "phase", is_squeeze=False)[
+            self.symbol
+        ]
+
+        # Convert values to dqh frame
+        data_n_val = dqh2n_fct(data_dqh_val, angle_elec, n, is_n_rms, phase_dir)
+
+        # Get time axis on one period
+        per_t, is_aper_t = self.needed_axes()[0].get_periodicity()
+        per_t = int(per_t / 2) if is_aper_t else per_t
+        Time = self.needed_axes()[0].get_axis_periodic(per_t, is_aper=False)
+
+        # Create DQH axis
+        Phase = Data1D(
+            name="phase",
+            unit="",
+            values=np.array(gen_name(n)),
+            is_components=True,
+        )
+
+        # Get normalizations
+        normalizations: dict[str, Normalization] = {}
+        if self.normalizations is not None and len(self.normalizations) > 0:
+            for key, val in self.normalizations.items():
+                normalizations[key] = val.model_copy(deep=True)
+
+        # Create DataTime object in dqh frame
+        data_n = DataTime(
+            name=self.name.replace(" in DQH frame", ""),
+            unit=self.unit,
+            symbol=self.symbol,
+            values=data_n_val,
+            axes=[Time, Phase],
+            normalizations=normalizations,
+            is_real=self.is_real,
+        )
+
+        return data_n
+
+    def n2dqh(self, is_dqh_rms: bool = True, phase_dir: int | None = None) -> DataTime:
+        """n phases to dqh equivalent coordinate transformation of DataTime object
+
+        Parameters
+        ----------
+        self : DataTime
+            data object containing values over time and phase axes
+        is_dqh_rms : boolean
+            True to return dq currents in rms value (Pyleecan convention), False to return peak values
+        phase_dir: int
+            direction of phase distribution: +/-1 (-1 clockwise) to enforce
+
+        Returns
+        -------
+        data_dqh : DataTime
+            data object transformed in dqh frame
+
+        """
+
+        if phase_dir is None:
+            # Check if input data object is compliant with dqh transformation
+            # and get phase_dir from data object
+            phase_dir = get_phase_dir_DataTime(self)
+
+        if "angle_elec" not in self.needed_axes()[0].normalizations:
+            raise Exception("Time axis should contain angle_elec normalization")
+
+        # Get values for one time period converted in electrical angle and for all phases
+        angle_elec = self.needed_axes()[0].get_values(
+            normalization="angle_elec", is_oneperiod=True
+        )
+        data_n_val = self.get_along("time[oneperiod]", "phase", is_squeeze=False)[
+            self.symbol
+        ]
+
+        # Convert values to dqh frame
+        data_dqh_val = n2dqh_fct(data_n_val, angle_elec, is_dqh_rms, phase_dir)
+
+        # Get time axis on one period
+        per_t, is_aper_t = self.needed_axes()[0].get_periodicity()
+        per_t = int(per_t / 2) if is_aper_t else per_t
+        Time = self.needed_axes()[0].get_axis_periodic(per_t, is_aper=False)
+
+        # Create DQH axis
+        axis_dq = Data1D(
+            name="phase",
+            unit="",
+            values=["direct", "quadrature", "homopolar"],
+            is_components=True,
+        )
+
+        # Get normalizations
+        normalizations: dict[str, Normalization] = {}
+        if self.normalizations is not None and len(self.normalizations) > 0:
+            for key, val in self.normalizations.items():
+                normalizations[key] = val.model_copy(deep=True)
+
+        # Create DataTime object in dqh frame
+        data_dqh = DataTime(
+            name=self.name + " in DQH frame",
+            unit=self.unit,
+            symbol=self.symbol,
+            values=data_dqh_val,
+            axes=[Time, axis_dq],
+            normalizations=normalizations,
+            is_real=self.is_real,
+        )
+
+        return data_dqh
+
     def time_to_freq(self):
         """Performs the Fourier Transform and stores the resulting field in a DataFreq object.
         Parameters
@@ -141,141 +279,3 @@ class DataTime(DataND):
         datadual.values_df = datafreq.values
 
         return datadual
-
-    def n2dqh(self, is_dqh_rms: bool = True, phase_dir: int | None = None) -> DataTime:
-        """n phases to dqh equivalent coordinate transformation of DataTime object
-
-        Parameters
-        ----------
-        self : DataTime
-            data object containing values over time and phase axes
-        is_dqh_rms : boolean
-            True to return dq currents in rms value (Pyleecan convention), False to return peak values
-        phase_dir: int
-            direction of phase distribution: +/-1 (-1 clockwise) to enforce
-
-        Returns
-        -------
-        data_dqh : DataTime
-            data object transformed in dqh frame
-
-        """
-
-        if phase_dir is None:
-            # Check if input data object is compliant with dqh transformation
-            # and get phase_dir from data object
-            phase_dir = get_phase_dir_DataTime(self)
-
-        if "angle_elec" not in self.needed_axes()[0].normalizations:
-            raise Exception("Time axis should contain angle_elec normalization")
-
-        # Get values for one time period converted in electrical angle and for all phases
-        angle_elec = self.needed_axes()[0].get_values(
-            normalization="angle_elec", is_oneperiod=True
-        )
-        data_n_val = self.get_along("time[oneperiod]", "phase", is_squeeze=False)[
-            self.symbol
-        ]
-
-        # Convert values to dqh frame
-        data_dqh_val = n2dqh_fct(data_n_val, angle_elec, is_dqh_rms, phase_dir)
-
-        # Get time axis on one period
-        per_t, is_aper_t = self.needed_axes()[0].get_periodicity()
-        per_t = int(per_t / 2) if is_aper_t else per_t
-        Time = self.needed_axes()[0].get_axis_periodic(per_t, is_aper=False)
-
-        # Create DQH axis
-        axis_dq = Data1D(
-            name="phase",
-            unit="",
-            values=["direct", "quadrature", "homopolar"],
-            is_components=True,
-        )
-
-        # Get normalizations
-        normalizations: dict[str, Normalization] = {}
-        if self.normalizations is not None and len(self.normalizations) > 0:
-            for key, val in self.normalizations.items():
-                normalizations[key] = val.model_copy(deep=True)
-
-        # Create DataTime object in dqh frame
-        data_dqh = DataTime(
-            name=self.name + " in DQH frame",
-            unit=self.unit,
-            symbol=self.symbol,
-            values=data_dqh_val,
-            axes=[Time, axis_dq],
-            normalizations=normalizations,
-            is_real=self.is_real,
-        )
-
-        return data_dqh
-
-    def dqh2n(
-        self, n: int, is_n_rms: bool = False, phase_dir: int | None = None
-    ) -> DataTime:
-        """dqh to n phase coordinate transformation of DataTime object
-
-        Parameters
-        ----------
-        self : DataTime
-            data object containing values over time in dqh frame
-        n: int
-            number of phases
-        is_n_rms : boolean
-            True to return n currents in rms value, False to return peak values (Pyleecan convention)
-        phase_dir: int
-            direction of phase distribution: +/-1 (-1 clockwise) to enforce
-
-        Returns
-        -------
-        data_n : DataTime
-            data object containing values over time and phase axes
-        """
-
-        if "angle_elec" not in self.needed_axes()[0].normalizations:
-            raise Exception("Time axis should contain angle_elec normalization")
-
-        # Get values for one time period converted in electrical angle and for all phases
-        angle_elec = self.needed_axes()[0].get_values(
-            normalization="angle_elec", is_oneperiod=True
-        )
-        data_dqh_val = self.get_along("time[oneperiod]", "phase", is_squeeze=False)[
-            self.symbol
-        ]
-
-        # Convert values to dqh frame
-        data_n_val = dqh2n_fct(data_dqh_val, angle_elec, n, is_n_rms, phase_dir)
-
-        # Get time axis on one period
-        per_t, is_aper_t = self.needed_axes()[0].get_periodicity()
-        per_t = int(per_t / 2) if is_aper_t else per_t
-        Time = self.needed_axes()[0].get_axis_periodic(per_t, is_aper=False)
-
-        # Create DQH axis
-        Phase = Data1D(
-            name="phase",
-            unit="",
-            values=np.array(gen_name(n)),
-            is_components=True,
-        )
-
-        # Get normalizations
-        normalizations: dict[str, Normalization] = {}
-        if self.normalizations is not None and len(self.normalizations) > 0:
-            for key, val in self.normalizations.items():
-                normalizations[key] = val.model_copy(deep=True)
-
-        # Create DataTime object in dqh frame
-        data_n = DataTime(
-            name=self.name.replace(" in DQH frame", ""),
-            unit=self.unit,
-            symbol=self.symbol,
-            values=data_n_val,
-            axes=[Time, Phase],
-            normalizations=normalizations,
-            is_real=self.is_real,
-        )
-
-        return data_n

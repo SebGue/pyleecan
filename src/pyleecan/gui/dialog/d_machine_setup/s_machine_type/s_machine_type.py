@@ -107,16 +107,31 @@ class SMachineType(Ui_SMachineType, QWidget):
         self.in_machine_desc.textChanged.connect(self.set_desc)
         self.c_type.currentIndexChanged.connect(self.set_machine_type)
 
-    def set_desc(self):
-        """Set the description of the machine
+    @staticmethod
+    def check(machine):
+        """Check that the current machine have all the needed field set
 
         Parameters
         ----------
-        self : SMachineType
-            A SMachineType object
+        machine : Machine
+            Machine to check
+
+        Returns
+        -------
+        error: str
+            Error message (return None if no error)
         """
-        self.machine.desc = self.in_machine_desc.toPlainText()
-        self.saveNeeded.emit()
+        try:
+            if machine.stator.winding is None:
+                return "Missing stator winding"
+            if not isinstance(
+                machine, MachineSRM
+            ) and machine.stator.get_pole_pair_number() in [None, 0]:
+                return "p must be >0 !"
+            if machine.name in [None, ""]:
+                return "name of the machine is missing"
+        except Exception as e:
+            return str(e)
 
     def s_set_name(self):
         """Set the name of the machine
@@ -130,26 +145,15 @@ class SMachineType(Ui_SMachineType, QWidget):
         # Notify the machine GUI that the machine has changed
         self.saveNeeded.emit()
 
-    def set_p(self):
-        """Signal to update the value of p according to the spinbox
+    def set_desc(self):
+        """Set the description of the machine
 
         Parameters
         ----------
         self : SMachineType
             A SMachineType object
         """
-        value = self.si_p.value()
-        if self.machine.stator.winding is None:
-            self.machine.stator.winding = empty_all(Winding())
-        else:
-            # If a winding is defined, clearing it as it will have to be re-generated
-            self.machine.stator.winding.clean()
-
-        self.machine.set_pole_pair_number(value)
-        if isinstance(self.machine, MachineWRSM):
-            self.machine.rotor.slot.Zs = value
-
-        # Notify the machine GUI that the machine has changed
+        self.machine.desc = self.in_machine_desc.toPlainText()
         self.saveNeeded.emit()
 
     def set_inner_rotor(self):
@@ -194,28 +198,24 @@ class SMachineType(Ui_SMachineType, QWidget):
         if self.parent() is not None:  # Not replaced by update_nav
             parent.main_layout.removeWidget(self)
 
-    @staticmethod
-    def check(machine):
-        """Check that the current machine have all the needed field set
+    def set_p(self):
+        """Signal to update the value of p according to the spinbox
 
         Parameters
         ----------
-        machine : Machine
-            Machine to check
-
-        Returns
-        -------
-        error: str
-            Error message (return None if no error)
+        self : SMachineType
+            A SMachineType object
         """
-        try:
-            if machine.stator.winding is None:
-                return "Missing stator winding"
-            if not isinstance(
-                machine, MachineSRM
-            ) and machine.stator.get_pole_pair_number() in [None, 0]:
-                return "p must be >0 !"
-            if machine.name in [None, ""]:
-                return "name of the machine is missing"
-        except Exception as e:
-            return str(e)
+        value = self.si_p.value()
+        if self.machine.stator.winding is None:
+            self.machine.stator.winding = empty_all(Winding())
+        else:
+            # If a winding is defined, clearing it as it will have to be re-generated
+            self.machine.stator.winding.clean()
+
+        self.machine.set_pole_pair_number(value)
+        if isinstance(self.machine, MachineWRSM):
+            self.machine.rotor.slot.Zs = value
+
+        # Notify the machine GUI that the machine has changed
+        self.saveNeeded.emit()

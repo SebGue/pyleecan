@@ -36,6 +36,39 @@ class DataDual(DataND):
     values_df: NDArray | None = None
     """Values of the field in fourier domain"""
 
+    def dqh2n(
+        self, n: int, is_n_rms: bool = False, phase_dir: int | None = None
+    ) -> DataTime:
+        """dqh to n phase coordinate transformation of the time data
+
+        Parameters
+        ----------
+        self : DataDual
+            A DataDual object
+        n : int
+            number of phases
+        is_n_rms : bool
+            True to return n currents in rms value, False to return peak values (Pyleecan convention)
+        phase_dir : int
+            direction of phase distribution: +/-1 (-1 clockwise) to enforce
+
+        Returns
+        -------
+        data_n : DataTime
+            data object containing values over time in n phase frame
+        """
+
+        data_time = DataTime(
+            name=self.name,
+            unit=self.unit,
+            symbol=self.symbol,
+            axes=self.axes_dt,
+            values=self.values_dt,
+            normalizations=self.normalizations,
+            is_real=self.is_real,
+        )
+        return data_time.dqh2n(n=n, is_n_rms=is_n_rms, phase_dir=phase_dir)
+
     def get_along(
         self,
         *args,
@@ -102,18 +135,6 @@ class DataDual(DataND):
             corr_unit=corr_unit,
         )
 
-    @staticmethod
-    def is_freq(*args):
-        """Determine if input args require FreqPart"""
-        is_freq = False
-        if len(args) == 1 and type(args[0]) == tuple:
-            args = args[0]
-        for arg in args:
-            if "freqs" in arg or "wavenumber" in arg:
-                is_freq = True
-                break
-        return is_freq
-
     def get_axes(self, *args):
         """Returns the list of axes.
         Parameters
@@ -143,6 +164,18 @@ class DataDual(DataND):
 
         return axes_list
 
+    @staticmethod
+    def is_freq(*args):
+        """Determine if input args require FreqPart"""
+        is_freq = False
+        if len(args) == 1 and type(args[0]) == tuple:
+            args = args[0]
+        for arg in args:
+            if "freqs" in arg or "wavenumber" in arg:
+                is_freq = True
+                break
+        return is_freq
+
     def n2dqh(self, is_dqh_rms: bool = True, phase_dir: int | None = None) -> DataTime:
         """n phases to dqh equivalent coordinate transformation of the time data
 
@@ -171,36 +204,3 @@ class DataDual(DataND):
             is_real=self.is_real,
         )
         return data_time.n2dqh(is_dqh_rms=is_dqh_rms, phase_dir=phase_dir)
-
-    def dqh2n(
-        self, n: int, is_n_rms: bool = False, phase_dir: int | None = None
-    ) -> DataTime:
-        """dqh to n phase coordinate transformation of the time data
-
-        Parameters
-        ----------
-        self : DataDual
-            A DataDual object
-        n : int
-            number of phases
-        is_n_rms : bool
-            True to return n currents in rms value, False to return peak values (Pyleecan convention)
-        phase_dir : int
-            direction of phase distribution: +/-1 (-1 clockwise) to enforce
-
-        Returns
-        -------
-        data_n : DataTime
-            data object containing values over time in n phase frame
-        """
-
-        data_time = DataTime(
-            name=self.name,
-            unit=self.unit,
-            symbol=self.symbol,
-            axes=self.axes_dt,
-            values=self.values_dt,
-            normalizations=self.normalizations,
-            is_real=self.is_real,
-        )
-        return data_time.dqh2n(n=n, is_n_rms=is_n_rms, phase_dir=phase_dir)

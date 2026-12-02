@@ -157,20 +157,158 @@ class SWSlot(Ui_SWSlot, QWidget):
         self.si_Zs.valueChanged.connect(self.set_Zs)
         self.b_plot.clicked.connect(self.s_plot)
 
+    def apply_draft(self):
+        """Put the slot being edited in the lamination, even if it is not finished"""
+        if isinstance(self.w_slot, SlotPage):
+            self.w_slot.apply_draft()
+
+    @staticmethod
+    def check(lam):
+        """Check that the current lamination have all the needed field set
+
+        Parameters
+        ----------
+        lam: LamSlotWind
+            Lamination to check
+
+        Returns
+        -------
+        error: str
+            Error message (return None if no error)
+        """
+        try:
+            # Check that everything is set
+            if lam.slot.Zs is None:
+                return "You must set Zs !"
+
+            # Call the check method of the slot (every slot type have a
+            # different check method)
+            if isinstance(lam.slot, SlotUD2):
+                index = 0
+            elif isinstance(lam.slot, SlotW11_2):
+                index = INIT_INDEX.index(SlotW11)
+            else:
+                index = INIT_INDEX.index(type(lam.slot))
+            return WIDGET_LIST[index].check(lam)
+        except Exception as e:
+            return str(e)
+
+    def emit_save(self):
+        """Send a saveNeeded signal to the DMachineSetup"""
+        self.saveNeeded.emit()
+
     def problem(self):
         """Message of what is wrong in the slot being edited (None if it is valid)"""
         if isinstance(self.w_slot, SlotPage):
             return self.w_slot.problem()
         return None
 
-    def apply_draft(self):
-        """Put the slot being edited in the lamination, even if it is not finished"""
-        if isinstance(self.w_slot, SlotPage):
-            self.w_slot.apply_draft()
+    def s_change_slot(self, index):
+        """Signal to update the slot object and widget
 
-    def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
-        self.saveNeeded.emit()
+        Parameters
+        ----------
+        self : SWSlot
+            A SWSlot object
+        index : int
+            Current index of the combobox
+        """
+        # Current slot is removed and replaced by the new one
+        self.set_slot_type(index)
+        self.s_update_slot()
+
+    def s_plot(self):
+        """Try to plot the lamination
+
+        Parameters
+        ----------
+        self : SWSlot
+            A SWSlot object
+        """
+        # We have to make sure the slot is right before trying to plot it
+        error = self.problem() or self.check(self.obj)
+        if self.obj.is_stator:
+            name = "Stator"
+        else:
+            name = "Rotor"
+
+        if error:  # Error => Display it
+            self.test_err_msg = "Error in " + name + " Slot definition:\n" + error
+            getLogger(GUI_LOG_NAME).debug(self.test_err_msg)
+            QMessageBox().critical(self, self.tr("Error"), self.test_err_msg)
+        else:  # No error => Plot the lamination
+            try:
+                self.obj.plot(
+                    is_lam_only=not (type(self.obj) is LamSlotWind),
+                    is_show_fig=not self.is_test,
+                    machine=self.machine,
+                )
+                set_plot_gui_icon()
+            except Exception as e:
+                if self.is_stator:
+                    self.test_err_msg = (
+                        "Error while plotting Lamination in Stator Slot step:\n"
+                        + str(e)
+                    )
+                else:
+                    self.test_err_msg = (
+                        "Error while plotting Lamination in Rotor Slot step:\n" + str(e)
+                    )
+                getLogger(GUI_LOG_NAME).error(self.test_err_msg)
+                QMessageBox().warning(
+                    self,
+                    self.tr("Error while plotting"),
+                    self.tr(self.test_err_msg),
+                )
+
+    def s_update_slot(self):
+        """Update the slot widget
+
+        Parameters
+        ----------
+        self : SWSlot
+            A SWSlot object
+        """
+
+        # Regenerate the pages with the new values
+        self.w_slot.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_slot.deleteLater()
+        self.w_slot = WIDGET_LIST[self.c_slot_type.currentIndex()](
+            self.obj, material_dict=self.material_dict
+        )
+        self.w_slot.saveNeeded.connect(self.emit_save)
+        # Refresh the GUI
+        self.main_layout.removeWidget(self.w_slot)
+        self.main_layout.insertWidget(1, self.w_slot)
+        # Update Zs for PWSlotUD
+        if isinstance(self.w_slot, PWSlotUD):
+            self.w_slot.ZsChanged.connect(self.set_Zs_UD)
+
+    def set_slot_pitch(self, Zs):
+        """Update out_slot_pitch with the correct value
+
+        Parameters
+        ----------
+        self : SWSlot
+            A SWSlot object
+        Zs : int
+            The current value of Zs
+        """
+        sp_txt = self.tr("Slot pitch: 360 / Zs = ")
+
+        if Zs in [None, 0]:
+            self.out_Slot_pitch.setText(sp_txt + "?")
+        else:
+            Slot_pitch = 360.0 / Zs
+            Slot_pitch_rad = Slot_pitch * pi / 180
+
+            self.out_Slot_pitch.setText(
+                sp_txt
+                + "%.4g" % (Slot_pitch)
+                + " [°] ("
+                + "%.4g" % (Slot_pitch_rad)
+                + " [rad])"
+            )
 
     def set_slot_type(self, index):
         """Initialize self.obj with the slot corresponding to index
@@ -236,147 +374,9 @@ class SWSlot(Ui_SWSlot, QWidget):
         # Notify the machine GUI that the machine has changed
         self.saveNeeded.emit()
 
-    def set_slot_pitch(self, Zs):
-        """Update out_slot_pitch with the correct value
-
-        Parameters
-        ----------
-        self : SWSlot
-            A SWSlot object
-        Zs : int
-            The current value of Zs
-        """
-        sp_txt = self.tr("Slot pitch: 360 / Zs = ")
-
-        if Zs in [None, 0]:
-            self.out_Slot_pitch.setText(sp_txt + "?")
-        else:
-            Slot_pitch = 360.0 / Zs
-            Slot_pitch_rad = Slot_pitch * pi / 180
-
-            self.out_Slot_pitch.setText(
-                sp_txt
-                + "%.4g" % (Slot_pitch)
-                + " [°] ("
-                + "%.4g" % (Slot_pitch_rad)
-                + " [rad])"
-            )
-
-    def s_update_slot(self):
-        """Update the slot widget
-
-        Parameters
-        ----------
-        self : SWSlot
-            A SWSlot object
-        """
-
-        # Regenerate the pages with the new values
-        self.w_slot.hide()  # Deleted by Qt (no garbage collection crash)
-        self.w_slot.deleteLater()
-        self.w_slot = WIDGET_LIST[self.c_slot_type.currentIndex()](
-            self.obj, material_dict=self.material_dict
-        )
-        self.w_slot.saveNeeded.connect(self.emit_save)
-        # Refresh the GUI
-        self.main_layout.removeWidget(self.w_slot)
-        self.main_layout.insertWidget(1, self.w_slot)
-        # Update Zs for PWSlotUD
-        if isinstance(self.w_slot, PWSlotUD):
-            self.w_slot.ZsChanged.connect(self.set_Zs_UD)
-
     def set_Zs_UD(self):
         """Update the number of slots from the user-defined slot"""
         self.si_Zs.blockSignals(True)
         self.obj.slot = self.w_slot.slot  # Update pointer
         self.si_Zs.setValue(self.obj.slot.Zs)
         self.si_Zs.blockSignals(False)
-
-    def s_change_slot(self, index):
-        """Signal to update the slot object and widget
-
-        Parameters
-        ----------
-        self : SWSlot
-            A SWSlot object
-        index : int
-            Current index of the combobox
-        """
-        # Current slot is removed and replaced by the new one
-        self.set_slot_type(index)
-        self.s_update_slot()
-
-    def s_plot(self):
-        """Try to plot the lamination
-
-        Parameters
-        ----------
-        self : SWSlot
-            A SWSlot object
-        """
-        # We have to make sure the slot is right before trying to plot it
-        error = self.problem() or self.check(self.obj)
-        if self.obj.is_stator:
-            name = "Stator"
-        else:
-            name = "Rotor"
-
-        if error:  # Error => Display it
-            self.test_err_msg = "Error in " + name + " Slot definition:\n" + error
-            getLogger(GUI_LOG_NAME).debug(self.test_err_msg)
-            QMessageBox().critical(self, self.tr("Error"), self.test_err_msg)
-        else:  # No error => Plot the lamination
-            try:
-                self.obj.plot(
-                    is_lam_only=not (type(self.obj) is LamSlotWind),
-                    is_show_fig=not self.is_test,
-                    machine=self.machine,
-                )
-                set_plot_gui_icon()
-            except Exception as e:
-                if self.is_stator:
-                    self.test_err_msg = (
-                        "Error while plotting Lamination in Stator Slot step:\n"
-                        + str(e)
-                    )
-                else:
-                    self.test_err_msg = (
-                        "Error while plotting Lamination in Rotor Slot step:\n" + str(e)
-                    )
-                getLogger(GUI_LOG_NAME).error(self.test_err_msg)
-                QMessageBox().warning(
-                    self,
-                    self.tr("Error while plotting"),
-                    self.tr(self.test_err_msg),
-                )
-
-    @staticmethod
-    def check(lam):
-        """Check that the current lamination have all the needed field set
-
-        Parameters
-        ----------
-        lam: LamSlotWind
-            Lamination to check
-
-        Returns
-        -------
-        error: str
-            Error message (return None if no error)
-        """
-        try:
-            # Check that everything is set
-            if lam.slot.Zs is None:
-                return "You must set Zs !"
-
-            # Call the check method of the slot (every slot type have a
-            # different check method)
-            if isinstance(lam.slot, SlotUD2):
-                index = 0
-            elif isinstance(lam.slot, SlotW11_2):
-                index = INIT_INDEX.index(SlotW11)
-            else:
-                index = INIT_INDEX.index(type(lam.slot))
-            return WIDGET_LIST[index].check(lam)
-        except Exception as e:
-            return str(e)

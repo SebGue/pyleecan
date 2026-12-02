@@ -170,13 +170,8 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         # Display the GUI
         self.show()
 
-    def enable_tolerance(self):
-        """Enable/Disable tolerance widget"""
-        self.lf_tol.setEnabled(self.is_convert.isChecked())
-        self.in_tol.setEnabled(self.is_convert.isChecked())
-
-    def open_document(self):
-        """Open a new dxf in the viewer
+    def add_surface(self):
+        """Validate the selection and create a surface object
 
         Parameters
         ----------
@@ -184,41 +179,102 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
             a DXF_Hole object
         """
 
-        if self.dxf_path is None:
-            return  # No file
+        # Sort the selected lines (begin = end)
+        curve_list, str_list = self.sort_lines()
 
-        # Check convertion
-        if self.is_convert.isChecked() and "_converted" not in basename(self.dxf_path):
-            getLogger(GUI_LOG_NAME).info("Converting dxf file: " + self.dxf_path)
-            self.dxf_path = self.convert_dxf_with_FEMM(
-                self.dxf_path, self.lf_tol.value()
-            )
-            self.w_path_selector.blockSignals(True)
-            self.w_path_selector.set_path_txt(self.dxf_path)
-            self.w_path_selector.blockSignals(False)
+        # Create the Surface object
+        self.surf_list.append(SurfLine(line_list=curve_list))
+        self.surf_list[-1].comp_point_ref(is_set=True)
 
-        getLogger(GUI_LOG_NAME).debug("Reading dxf file: " + self.dxf_path)
-        # Read the DXF file
-        try:
-            document = ezdxf.readfile(self.dxf_path)
-            modelspace = document.modelspace()
-            # Convert DXF to pyleecan objects
-            self.line_list = dxf_to_pyleecan_list(modelspace)
-            # selected line: 0: unselected, 1:selected, 2: selected bottom magnet
-            self.selected_line = np.zeros(len(self.line_list), dtype=int)
-            self.surf_list = list()
-            self.w_surface_list.setRowCount(0)
-            # Calculate connection matrix and matrix of points coordinates
-            if AUTO_SELECT:
-                self.comp_connection()
-            # Display
-            self.update_graph()
-        except Exception as e:
-            QMessageBox().critical(
-                self,
-                self.tr("Error"),
-                self.tr("Error while reading dxf file:\n" + str(e)),
-            )
+        # Add a line in the Table
+        nrows = self.w_surface_list.rowCount()
+        self.w_surface_list.setRowCount(nrows + 1)
+        # Adding Surface Type combobox
+
+        combobox = QComboBox()
+        combobox.addItems(["Hole", "Magnet"])
+        self.w_surface_list.setCellWidget(
+            nrows,
+            TYPE_COL,
+            combobox,
+        )
+        if np.any(self.selected_line == 2):
+            combobox.setCurrentIndex(1)  # Magnet
+        combobox.currentIndexChanged.connect(self.enable_magnetization)
+
+        # Adding Delete button
+        del_button = QPushButton("")
+        del_button.setIcon(QIcon(self.delete_icon))
+        del_button.pressed.connect(self.delete_surface)
+        self.w_surface_list.setCellWidget(
+            nrows,
+            DEL_COL,
+            del_button,
+        )
+
+        # Adding Highlight button
+        HL_button = QPushButton("")
+        HL_button.setIcon(QIcon(self.highlight_icon))
+        HL_button.pressed.connect(self.highlight_surface)
+        self.w_surface_list.setCellWidget(
+            nrows,
+            HL_COL,
+            HL_button,
+        )
+
+        # Add reference combobox
+        combobox = QComboBox()
+        combobox.addItems(str_list)
+        self.w_surface_list.setCellWidget(
+            nrows,
+            REF_COL,
+            combobox,
+        )
+        Imag = np.where(self.selected_line == 2)[0]
+        if Imag.size > 0:
+            combobox.setCurrentIndex(str_list.index(str(Imag[0])))
+        else:
+            combobox.setEnabled(False)
+
+        # Add Offset FloatEdit
+        lf_off = FloatEdit()
+        lf_off.validator().setBottom(-360)
+        lf_off.validator().setTop(360)
+        lf_off.setValue(0)
+        # lf_off.setText("0")
+        lf_off.setEnabled(bool(np.any(self.selected_line == 2)))
+        self.w_surface_list.setCellWidget(
+            nrows,
+            OFF_COL,
+            lf_off,
+        )
+
+        # Remove selection to start new one
+        self.remove_selection()
+
+    def check_selection(self):
+        """Check if every line in the selection form a surface
+
+        Parameters
+        ----------
+        self : DXF_Hole
+            a DXF_Hole object
+
+        Returns
+        -------
+        is_surf : bool
+            True if it forms a surface
+        """
+
+        Iselect = np.where(self.selected_line)[0]
+        if len(Iselect) == 0:  # No line selected
+            return False
+        # line2point contains index (int), no need for Z_tol
+        _, count0 = np.unique(
+            needed(self.line2point, "line2point")[Iselect, :].ravel(), return_counts=True
+        )
+
+        return np.all(count0 == 2)
 
     def comp_connection(self):
         """Calculate connection matrices:
@@ -270,6 +326,33 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         self.point_coord[:, 0] = np.real(point_coord)
         self.point_coord[:, 1] = np.imag(point_coord)
 
+    def delete_surface(self):
+        """Delete a selected surface
+
+        Parameters
+        ----------
+        self : DXF_Hole
+            a DXF_Hole object
+        """
+        nrow = self.w_surface_list.currentRow()
+        self.surf_list.pop(nrow)
+        self.w_surface_list.removeRow(nrow)
+
+    def enable_magnetization(self):
+        """Enable/Disable the combobox/float edit for magnetization according to type"""
+        for ii in range(self.w_surface_list.rowCount()):
+            if self.get_combobox(ii, TYPE_COL).currentIndex() == 0:
+                self.w_surface_list.cellWidget(ii, REF_COL).setEnabled(False)
+                self.w_surface_list.cellWidget(ii, OFF_COL).setEnabled(False)
+            else:
+                self.w_surface_list.cellWidget(ii, REF_COL).setEnabled(True)
+                self.w_surface_list.cellWidget(ii, OFF_COL).setEnabled(True)
+
+    def enable_tolerance(self):
+        """Enable/Disable tolerance widget"""
+        self.lf_tol.setEnabled(self.is_convert.isChecked())
+        self.in_tol.setEnabled(self.is_convert.isChecked())
+
     def get_closest_line_id(self, X, Y):
         """Get closest line id to input X and Y coordinates
 
@@ -310,6 +393,10 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         closest_id = Ilin[np.argmin(point_dist)]
 
         return closest_id
+
+    def get_combobox(self, row, column) -> QComboBox:
+        """Combobox of the table of the surfaces (type or reference line)"""
+        return cast(QComboBox, self.w_surface_list.cellWidget(row, column))
 
     def get_connected_lines(self, connected_lines, lin_curr, pt_curr):
         """Get connected lines to the current line starting at the current point
@@ -355,6 +442,159 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
                 is_next = False
 
         return is_closed
+
+    def get_hole(self):
+        """Generate the HoleUD object corresponding to the selected surfaces
+
+        Parameters
+        ----------
+        self : DXF_Hole
+            a DXF_Hole object
+
+        Returns
+        -------
+        hole : HoleUD
+            User defined hole according to selected surfaces
+        """
+
+        if self.lf_scaling.value() == 0:  # Avoid error
+            self.lf_scaling.setValue(1)
+        hole = HoleUD(surf_list=[])
+        bottom_list = list()
+        offset_list = list()
+        # Set labels
+        Nmag = 0
+        for ii in range(self.w_surface_list.rowCount()):
+            hole.surf_list.append(self.surf_list[ii].model_copy(deep=True))
+            hole.surf_list[ii].scale(self.lf_scaling.value())
+            if self.get_combobox(ii, TYPE_COL).currentIndex() == 0:
+                hole.surf_list[ii].label = HOLEV_LAB
+            else:
+                hole.surf_list[ii].label = HOLEM_LAB
+                Nmag += 1
+            bottom_list.append(
+                self.line_list[
+                    int(self.get_combobox(ii, REF_COL).currentText())
+                ]
+            )
+            lf_off = cast(FloatEdit, self.w_surface_list.cellWidget(ii, OFF_COL))
+            offset_list.append(lf_off.value())
+        # Create magnet objects
+        hole.magnet_dict = dict()
+        for ii in range(Nmag):
+            hole.magnet_dict["magnet_" + str(ii)] = Magnet(type_magnetization=1)
+
+        # Sort the surfaces
+        angles = [np.angle(surf.needed_point_ref()) for surf in hole.surf_list]
+        idx = sorted(range(len(angles)), key=lambda k: angles[k])
+        surf_list_sorted = [hole.surf_list[ii] for ii in idx]
+        bottom_list_sorted = [bottom_list[ii] for ii in idx]
+        offset_list_sorted = [offset_list[ii] for ii in idx]
+        hole.surf_list = surf_list_sorted
+
+        # Translate
+        if self.Zcenter != 0:
+            for surf in hole.surf_list:
+                surf.translate(-self.Zcenter * self.lf_scaling.value())
+
+        # Rotation
+        Zref = sum([surf.needed_point_ref() for surf in hole.surf_list])
+        for surf in hole.surf_list:
+            surf.rotate(-1 * np.angle(Zref))
+
+        # Magnetization dict
+        mag_dict = dict()
+        Nmag = 0
+        for ii in range(len(hole.surf_list)):
+            if HOLEM_LAB in hole.surf_list[ii].label:
+                line = bottom_list_sorted[ii].model_copy(deep=True)
+                line.rotate(-1 * np.angle(Zref))
+                mag_dict["magnet_" + str(Nmag)] = line.comp_normal()
+                mag_dict["magnet_" + str(Nmag)] += offset_list_sorted[ii] * np.pi / 180
+                Nmag += 1
+        hole.magnetization_dict_offset = mag_dict
+
+        # Set metadata
+        hole.Zh = self.si_Zh.value()
+        for magnet in hole.magnet_dict.values():
+            needed(magnet, "magnet").Lmag = self.lf_mag_len.value()
+
+        # Remove all materials => To be set in GUI
+        hole.mat_void = None
+        for magnet in hole.magnet_dict.values():
+            set_empty(magnet, "mat_type")
+
+        # Sort Hole then magnets
+        # (for plot when Magnets are inside Hole surface)
+        mag_list = list()
+        hole_list = list()
+        for surf in hole.surf_list:
+            if HOLEM_LAB in surf.label:
+                mag_list.append(surf)
+            else:
+                hole_list.append(surf)
+        hole.surf_list = hole_list + mag_list
+
+        # Correct hole ref_point (when Magnets are inside Hole surface)
+        for surf in hole.surf_list:
+            if HOLEV_LAB in surf.label:
+                line_list = surf.get_lines()
+                # Get middle list
+                middle_array = np.array([line.get_middle() for line in line_list])
+                # Get the extrema line on the top or bottom of the hole
+                if np.min(middle_array.imag) > 0 and np.max(middle_array.imag) > 0:
+                    start_idx = int(np.argmax(middle_array.imag))
+                else:
+                    start_idx = int(np.argmin(middle_array.imag))
+                # Get the two lines middle besides the extrema line middle
+                if start_idx == 0:
+                    ref_mid = [middle_array[-1], middle_array[0], middle_array[1]]
+                elif start_idx == len(line_list) - 1:
+                    ref_mid = [middle_array[-2], middle_array[-1], middle_array[0]]
+                else:
+                    ref_mid = [
+                        middle_array[start_idx - 1],
+                        middle_array[start_idx],
+                        middle_array[start_idx + 1],
+                    ]
+                # Barycenter of these middles as new reference
+                surf.point_ref = sum(ref_mid) / 3
+
+        return hole
+
+    def highlight_surface(self):
+        """Highlight a surface to find it on the viewer
+
+        Parameters
+        ----------
+        self : DXF_Hole
+            a DXF_Hole object
+        """
+        self.selected_line = np.zeros(len(self.line_list), dtype=int)
+        surf = self.surf_list[self.w_surface_list.currentRow()]
+        # Find the index of the surface line in self.line_list
+        for surf_line in surf.line_list:
+            mid = surf_line.get_middle()
+            for ii, line in enumerate(self.line_list):
+                if abs(mid - line.get_middle()) < Z_TOL:
+                    self.selected_line[ii] = 1
+                    self.axes.text(
+                        mid.real,
+                        mid.imag,
+                        str(ii),
+                        # fontsize=fontsize,
+                    )
+        self.update_graph()
+        # Add Label
+        for ii in range(len(self.selected_line)):
+            if self.selected_line[ii] == 1:
+                Zmid = self.line_list[ii].get_middle()
+                self.axes.text(
+                    Zmid.real,
+                    Zmid.imag,
+                    str(ii),
+                    # fontsize=fontsize,
+                )
 
     def init_graph(self):
         """Initialize the viewer
@@ -515,61 +755,116 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         axes.axis("equal")
         axes.set_axis_off()
 
+    def open_document(self):
+        """Open a new dxf in the viewer
+
+        Parameters
+        ----------
+        self : DXF_Hole
+            a DXF_Hole object
+        """
+
+        if self.dxf_path is None:
+            return  # No file
+
+        # Check convertion
+        if self.is_convert.isChecked() and "_converted" not in basename(self.dxf_path):
+            getLogger(GUI_LOG_NAME).info("Converting dxf file: " + self.dxf_path)
+            self.dxf_path = self.convert_dxf_with_FEMM(
+                self.dxf_path, self.lf_tol.value()
+            )
+            self.w_path_selector.blockSignals(True)
+            self.w_path_selector.set_path_txt(self.dxf_path)
+            self.w_path_selector.blockSignals(False)
+
+        getLogger(GUI_LOG_NAME).debug("Reading dxf file: " + self.dxf_path)
+        # Read the DXF file
+        try:
+            document = ezdxf.readfile(self.dxf_path)
+            modelspace = document.modelspace()
+            # Convert DXF to pyleecan objects
+            self.line_list = dxf_to_pyleecan_list(modelspace)
+            # selected line: 0: unselected, 1:selected, 2: selected bottom magnet
+            self.selected_line = np.zeros(len(self.line_list), dtype=int)
+            self.surf_list = list()
+            self.w_surface_list.setRowCount(0)
+            # Calculate connection matrix and matrix of points coordinates
+            if AUTO_SELECT:
+                self.comp_connection()
+            # Display
+            self.update_graph()
+        except Exception as e:
+            QMessageBox().critical(
+                self,
+                self.tr("Error"),
+                self.tr("Error while reading dxf file:\n" + str(e)),
+            )
+
+    def open_tuto(self):
+        """Open the tutorial video in a web browser"""
+        QDesktopServices.openUrl(QUrl(self.url))
+
+    def plot(self):
+        """Plot the current state of the hole
+
+        Parameters
+        ----------
+        self : DXF_Hole
+            a DXF_Hole object
+        """
+        hole = self.get_hole()
+        if self.lam is None:
+            hole.plot(is_add_arrow=True)
+        else:
+            fig, (ax1, ax2) = plt.subplots(1, 2)
+            hole.plot(
+                fig=fig, ax=ax1, is_add_arrow=True, is_add_ref=False, lam=self.lam
+            )
+            self.lam.hole = [hole]
+            self.lam.plot(fig=fig, ax=ax2)
+
+    def remove_selection(self):
+        """Remove the selection"""
+        # Remove selection
+        self.selected_line = np.zeros(len(self.line_list), dtype=int)
+        # Redraw all the lines (in black)
+        for ii, line in enumerate(self.line_list):
+            point_list = np.array(line.discretize(20))
+            color = COLOR_LIST[self.selected_line[ii]]
+            self.axes.plot(point_list.real, point_list.imag, color, zorder=2)
+        self.canvas.draw()
+
+    def save(self):
+        """Save the HoleUD object in a json file
+
+        Parameters
+        ----------
+        self : DXF_Hole
+            a DXF_Hole object
+        """
+
+        hole = self.get_hole()
+
+        save_file_path = QFileDialog.getSaveFileName(
+            self, self.tr("Save file"), dirname(self.dxf_path or ""), "Json (*.json)"
+        )[0]
+        if save_file_path not in ["", ".json", None]:
+            self.save_path = save_file_path
+            hole.name = splitext(basename(self.save_path))[0]
+            try:
+                hole.save(save_file_path)
+                self.accept()
+            except Exception as e:
+                QMessageBox().critical(
+                    self,
+                    self.tr("Error"),
+                    self.tr("Error while saving hole json file:\n" + str(e)),
+                )
+
     def set_center(self):
         """Update the position of the center"""
         self.Zcenter = self.lf_center_x.value() + 1j * self.lf_center_y.value()
         self.update_graph()
-
-    def update_graph(self):
-        """Clean and redraw all the lines in viewer
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-        """
-
-        _, axes = self.fig, self.axes
-        axes.clear()
-        axes.set_axis_off()
-
-        # Draw the lines in the correct color
-        for ii, line in enumerate(self.line_list):
-            point_list = np.array(line.discretize(20))
-            color = COLOR_LIST[self.selected_line[ii]]
-            axes.plot(point_list.real, point_list.imag, color, zorder=1)
-            if IS_ADD_LINE_ID:
-                Zmid = line.get_middle()
-                axes.text(Zmid.real, Zmid.imag, str(ii))
-        # Add lamination center
-        axes.plot(self.Zcenter.real, self.Zcenter.imag, "rx", zorder=0)
-        axes.text(self.Zcenter.real, self.Zcenter.imag, "O")
-
-        self.canvas.draw()
-
-    def check_selection(self):
-        """Check if every line in the selection form a surface
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-
-        Returns
-        -------
-        is_surf : bool
-            True if it forms a surface
-        """
-
-        Iselect = np.where(self.selected_line)[0]
-        if len(Iselect) == 0:  # No line selected
-            return False
-        # line2point contains index (int), no need for Z_tol
-        _, count0 = np.unique(
-            needed(self.line2point, "line2point")[Iselect, :].ravel(), return_counts=True
-        )
-
-        return np.all(count0 == 2)
 
     def sort_lines(self):
         """Sort selected lines so that current line's starting point is the same as previous line's ending point
@@ -620,8 +915,8 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
 
         return curve_list, str_list
 
-    def add_surface(self):
-        """Validate the selection and create a surface object
+    def update_graph(self):
+        """Clean and redraw all the lines in viewer
 
         Parameters
         ----------
@@ -629,315 +924,20 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
             a DXF_Hole object
         """
 
-        # Sort the selected lines (begin = end)
-        curve_list, str_list = self.sort_lines()
+        _, axes = self.fig, self.axes
+        axes.clear()
+        axes.set_axis_off()
 
-        # Create the Surface object
-        self.surf_list.append(SurfLine(line_list=curve_list))
-        self.surf_list[-1].comp_point_ref(is_set=True)
-
-        # Add a line in the Table
-        nrows = self.w_surface_list.rowCount()
-        self.w_surface_list.setRowCount(nrows + 1)
-        # Adding Surface Type combobox
-
-        combobox = QComboBox()
-        combobox.addItems(["Hole", "Magnet"])
-        self.w_surface_list.setCellWidget(
-            nrows,
-            TYPE_COL,
-            combobox,
-        )
-        if np.any(self.selected_line == 2):
-            combobox.setCurrentIndex(1)  # Magnet
-        combobox.currentIndexChanged.connect(self.enable_magnetization)
-
-        # Adding Delete button
-        del_button = QPushButton("")
-        del_button.setIcon(QIcon(self.delete_icon))
-        del_button.pressed.connect(self.delete_surface)
-        self.w_surface_list.setCellWidget(
-            nrows,
-            DEL_COL,
-            del_button,
-        )
-
-        # Adding Highlight button
-        HL_button = QPushButton("")
-        HL_button.setIcon(QIcon(self.highlight_icon))
-        HL_button.pressed.connect(self.highlight_surface)
-        self.w_surface_list.setCellWidget(
-            nrows,
-            HL_COL,
-            HL_button,
-        )
-
-        # Add reference combobox
-        combobox = QComboBox()
-        combobox.addItems(str_list)
-        self.w_surface_list.setCellWidget(
-            nrows,
-            REF_COL,
-            combobox,
-        )
-        Imag = np.where(self.selected_line == 2)[0]
-        if Imag.size > 0:
-            combobox.setCurrentIndex(str_list.index(str(Imag[0])))
-        else:
-            combobox.setEnabled(False)
-
-        # Add Offset FloatEdit
-        lf_off = FloatEdit()
-        lf_off.validator().setBottom(-360)
-        lf_off.validator().setTop(360)
-        lf_off.setValue(0)
-        # lf_off.setText("0")
-        lf_off.setEnabled(bool(np.any(self.selected_line == 2)))
-        self.w_surface_list.setCellWidget(
-            nrows,
-            OFF_COL,
-            lf_off,
-        )
-
-        # Remove selection to start new one
-        self.remove_selection()
-
-    def get_combobox(self, row, column) -> QComboBox:
-        """Combobox of the table of the surfaces (type or reference line)"""
-        return cast(QComboBox, self.w_surface_list.cellWidget(row, column))
-
-    def enable_magnetization(self):
-        """Enable/Disable the combobox/float edit for magnetization according to type"""
-        for ii in range(self.w_surface_list.rowCount()):
-            if self.get_combobox(ii, TYPE_COL).currentIndex() == 0:
-                self.w_surface_list.cellWidget(ii, REF_COL).setEnabled(False)
-                self.w_surface_list.cellWidget(ii, OFF_COL).setEnabled(False)
-            else:
-                self.w_surface_list.cellWidget(ii, REF_COL).setEnabled(True)
-                self.w_surface_list.cellWidget(ii, OFF_COL).setEnabled(True)
-
-    def remove_selection(self):
-        """Remove the selection"""
-        # Remove selection
-        self.selected_line = np.zeros(len(self.line_list), dtype=int)
-        # Redraw all the lines (in black)
+        # Draw the lines in the correct color
         for ii, line in enumerate(self.line_list):
             point_list = np.array(line.discretize(20))
             color = COLOR_LIST[self.selected_line[ii]]
-            self.axes.plot(point_list.real, point_list.imag, color, zorder=2)
+            axes.plot(point_list.real, point_list.imag, color, zorder=1)
+            if IS_ADD_LINE_ID:
+                Zmid = line.get_middle()
+                axes.text(Zmid.real, Zmid.imag, str(ii))
+        # Add lamination center
+        axes.plot(self.Zcenter.real, self.Zcenter.imag, "rx", zorder=0)
+        axes.text(self.Zcenter.real, self.Zcenter.imag, "O")
+
         self.canvas.draw()
-
-    def get_hole(self):
-        """Generate the HoleUD object corresponding to the selected surfaces
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-
-        Returns
-        -------
-        hole : HoleUD
-            User defined hole according to selected surfaces
-        """
-
-        if self.lf_scaling.value() == 0:  # Avoid error
-            self.lf_scaling.setValue(1)
-        hole = HoleUD(surf_list=[])
-        bottom_list = list()
-        offset_list = list()
-        # Set labels
-        Nmag = 0
-        for ii in range(self.w_surface_list.rowCount()):
-            hole.surf_list.append(self.surf_list[ii].model_copy(deep=True))
-            hole.surf_list[ii].scale(self.lf_scaling.value())
-            if self.get_combobox(ii, TYPE_COL).currentIndex() == 0:
-                hole.surf_list[ii].label = HOLEV_LAB
-            else:
-                hole.surf_list[ii].label = HOLEM_LAB
-                Nmag += 1
-            bottom_list.append(
-                self.line_list[
-                    int(self.get_combobox(ii, REF_COL).currentText())
-                ]
-            )
-            lf_off = cast(FloatEdit, self.w_surface_list.cellWidget(ii, OFF_COL))
-            offset_list.append(lf_off.value())
-        # Create magnet objects
-        hole.magnet_dict = dict()
-        for ii in range(Nmag):
-            hole.magnet_dict["magnet_" + str(ii)] = Magnet(type_magnetization=1)
-
-        # Sort the surfaces
-        angles = [np.angle(surf.needed_point_ref()) for surf in hole.surf_list]
-        idx = sorted(range(len(angles)), key=lambda k: angles[k])
-        surf_list_sorted = [hole.surf_list[ii] for ii in idx]
-        bottom_list_sorted = [bottom_list[ii] for ii in idx]
-        offset_list_sorted = [offset_list[ii] for ii in idx]
-        hole.surf_list = surf_list_sorted
-
-        # Translate
-        if self.Zcenter != 0:
-            for surf in hole.surf_list:
-                surf.translate(-self.Zcenter * self.lf_scaling.value())
-
-        # Rotation
-        Zref = sum([surf.needed_point_ref() for surf in hole.surf_list])
-        for surf in hole.surf_list:
-            surf.rotate(-1 * np.angle(Zref))
-
-        # Magnetization dict
-        mag_dict = dict()
-        Nmag = 0
-        for ii in range(len(hole.surf_list)):
-            if HOLEM_LAB in hole.surf_list[ii].label:
-                line = bottom_list_sorted[ii].model_copy(deep=True)
-                line.rotate(-1 * np.angle(Zref))
-                mag_dict["magnet_" + str(Nmag)] = line.comp_normal()
-                mag_dict["magnet_" + str(Nmag)] += offset_list_sorted[ii] * np.pi / 180
-                Nmag += 1
-        hole.magnetization_dict_offset = mag_dict
-
-        # Set metadata
-        hole.Zh = self.si_Zh.value()
-        for magnet in hole.magnet_dict.values():
-            needed(magnet, "magnet").Lmag = self.lf_mag_len.value()
-
-        # Remove all materials => To be set in GUI
-        hole.mat_void = None
-        for magnet in hole.magnet_dict.values():
-            set_empty(magnet, "mat_type")
-
-        # Sort Hole then magnets
-        # (for plot when Magnets are inside Hole surface)
-        mag_list = list()
-        hole_list = list()
-        for surf in hole.surf_list:
-            if HOLEM_LAB in surf.label:
-                mag_list.append(surf)
-            else:
-                hole_list.append(surf)
-        hole.surf_list = hole_list + mag_list
-
-        # Correct hole ref_point (when Magnets are inside Hole surface)
-        for surf in hole.surf_list:
-            if HOLEV_LAB in surf.label:
-                line_list = surf.get_lines()
-                # Get middle list
-                middle_array = np.array([line.get_middle() for line in line_list])
-                # Get the extrema line on the top or bottom of the hole
-                if np.min(middle_array.imag) > 0 and np.max(middle_array.imag) > 0:
-                    start_idx = int(np.argmax(middle_array.imag))
-                else:
-                    start_idx = int(np.argmin(middle_array.imag))
-                # Get the two lines middle besides the extrema line middle
-                if start_idx == 0:
-                    ref_mid = [middle_array[-1], middle_array[0], middle_array[1]]
-                elif start_idx == len(line_list) - 1:
-                    ref_mid = [middle_array[-2], middle_array[-1], middle_array[0]]
-                else:
-                    ref_mid = [
-                        middle_array[start_idx - 1],
-                        middle_array[start_idx],
-                        middle_array[start_idx + 1],
-                    ]
-                # Barycenter of these middles as new reference
-                surf.point_ref = sum(ref_mid) / 3
-
-        return hole
-
-    def plot(self):
-        """Plot the current state of the hole
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-        """
-        hole = self.get_hole()
-        if self.lam is None:
-            hole.plot(is_add_arrow=True)
-        else:
-            fig, (ax1, ax2) = plt.subplots(1, 2)
-            hole.plot(
-                fig=fig, ax=ax1, is_add_arrow=True, is_add_ref=False, lam=self.lam
-            )
-            self.lam.hole = [hole]
-            self.lam.plot(fig=fig, ax=ax2)
-
-    def delete_surface(self):
-        """Delete a selected surface
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-        """
-        nrow = self.w_surface_list.currentRow()
-        self.surf_list.pop(nrow)
-        self.w_surface_list.removeRow(nrow)
-
-    def highlight_surface(self):
-        """Highlight a surface to find it on the viewer
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-        """
-        self.selected_line = np.zeros(len(self.line_list), dtype=int)
-        surf = self.surf_list[self.w_surface_list.currentRow()]
-        # Find the index of the surface line in self.line_list
-        for surf_line in surf.line_list:
-            mid = surf_line.get_middle()
-            for ii, line in enumerate(self.line_list):
-                if abs(mid - line.get_middle()) < Z_TOL:
-                    self.selected_line[ii] = 1
-                    self.axes.text(
-                        mid.real,
-                        mid.imag,
-                        str(ii),
-                        # fontsize=fontsize,
-                    )
-        self.update_graph()
-        # Add Label
-        for ii in range(len(self.selected_line)):
-            if self.selected_line[ii] == 1:
-                Zmid = self.line_list[ii].get_middle()
-                self.axes.text(
-                    Zmid.real,
-                    Zmid.imag,
-                    str(ii),
-                    # fontsize=fontsize,
-                )
-
-    def save(self):
-        """Save the HoleUD object in a json file
-
-        Parameters
-        ----------
-        self : DXF_Hole
-            a DXF_Hole object
-        """
-
-        hole = self.get_hole()
-
-        save_file_path = QFileDialog.getSaveFileName(
-            self, self.tr("Save file"), dirname(self.dxf_path or ""), "Json (*.json)"
-        )[0]
-        if save_file_path not in ["", ".json", None]:
-            self.save_path = save_file_path
-            hole.name = splitext(basename(self.save_path))[0]
-            try:
-                hole.save(save_file_path)
-                self.accept()
-            except Exception as e:
-                QMessageBox().critical(
-                    self,
-                    self.tr("Error"),
-                    self.tr("Error while saving hole json file:\n" + str(e)),
-                )
-
-    def open_tuto(self):
-        """Open the tutorial video in a web browser"""
-        QDesktopServices.openUrl(QUrl(self.url))

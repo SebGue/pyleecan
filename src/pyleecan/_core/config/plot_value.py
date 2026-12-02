@@ -19,10 +19,6 @@ class PlotValue:
         Value when the last key is missing
     """
 
-    def __init__(self, *keys: str | int, default: Any = None):
-        self.keys = keys
-        self.default = default
-
     def __get__(self, instance: object, owner: type | None = None) -> Any:
         value = config_dict["PLOT"]
         for key in self.keys[:-1]:
@@ -30,3 +26,7 @@ class PlotValue:
         if self.default is not None:
             return value.get(self.keys[-1], self.default)
         return value[self.keys[-1]]
+
+    def __init__(self, *keys: str | int, default: Any = None):
+        self.keys = keys
+        self.default = default

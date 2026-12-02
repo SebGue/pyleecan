@@ -43,24 +43,6 @@ class Section(Elmer):
     comments: dict[str, Any] = Field(alias="_comments", default_factory=dict)
     """internal dict to store comments on single statements"""
 
-    @property
-    def _statements(self):
-        """Legacy name of statements"""
-        return self.statements
-
-    @_statements.setter
-    def _statements(self, value):
-        self.statements = value
-
-    @property
-    def _comments(self):
-        """Legacy name of comments"""
-        return self.comments
-
-    @_comments.setter
-    def _comments(self, value):
-        self.comments = value
-
     def __delitem__(self, key) -> None:
         """Called to implement deletion of self[key]."""
         self._statements.__delitem__(key)
@@ -99,6 +81,61 @@ class Section(Elmer):
         else:
             self._statements.__setitem__(key, value)
             self._comments.__setitem__(key, None)
+
+    @property
+    def _comments(self):
+        """Legacy name of comments"""
+        return self.comments
+
+    @_comments.setter
+    def _comments(self, value):
+        self.comments = value
+
+    @staticmethod
+    def _convert(value, get_type: bool = True):
+        """internal method to convert the data corresponding to Elmer SIF needs"""
+        if isinstance(value, File):  # check before str due to inheretance
+            return "File " * get_type + f'"{value}"'
+
+        if isinstance(value, str):
+            return "String " * get_type + f'"{value}"'
+
+        if isinstance(value, float):
+            return "Real " * get_type + f"{value}"
+
+        if isinstance(value, bool):
+            return "Logical " * get_type + f"{value}"
+
+        if isinstance(value, int):
+            return "Integer " * get_type + f"{value}"
+
+        if isinstance(value, list):
+            val_str = ""
+            for idx, val in enumerate(value):
+                get_type = True if idx == 0 else False
+                val_str += Section._convert(val, get_type=get_type) + " "
+            return val_str
+
+        if isinstance(value, Variable):
+            return (
+                "Variable "
+                + value.name
+                + Section.NEWLINE
+                + 2 * Section.INDENT
+                + Section._convert(value.value)
+            )
+
+        if isinstance(value, MATC):
+            return f'Real MATC "{value.expr}"'
+
+    @property
+    def _statements(self):
+        """Legacy name of statements"""
+        return self.statements
+
+    @_statements.setter
+    def _statements(self, value):
+        self.statements = value
 
     def keys(self):
         """Return keys to behave like a dict"""
@@ -151,43 +188,6 @@ class Section(Elmer):
         stream.write(self.NEWLINE + self.END + self.NEWLINE)
 
         return stream
-
-    @staticmethod
-    def _convert(value, get_type: bool = True):
-        """internal method to convert the data corresponding to Elmer SIF needs"""
-        if isinstance(value, File):  # check before str due to inheretance
-            return "File " * get_type + f'"{value}"'
-
-        if isinstance(value, str):
-            return "String " * get_type + f'"{value}"'
-
-        if isinstance(value, float):
-            return "Real " * get_type + f"{value}"
-
-        if isinstance(value, bool):
-            return "Logical " * get_type + f"{value}"
-
-        if isinstance(value, int):
-            return "Integer " * get_type + f"{value}"
-
-        if isinstance(value, list):
-            val_str = ""
-            for idx, val in enumerate(value):
-                get_type = True if idx == 0 else False
-                val_str += Section._convert(val, get_type=get_type) + " "
-            return val_str
-
-        if isinstance(value, Variable):
-            return (
-                "Variable "
-                + value.name
-                + Section.NEWLINE
-                + 2 * Section.INDENT
-                + Section._convert(value.value)
-            )
-
-        if isinstance(value, MATC):
-            return f'Real MATC "{value.expr}"'
 
 
 class File(str):

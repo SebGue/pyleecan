@@ -81,6 +81,122 @@ class WMatSelectV(QGroupBox):
         self.c_mat_type.currentIndexChanged.connect(self.set_mat_type)
         self.b_matlib.clicked.connect(self.s_open_matlib)
 
+    def emit_save(self):
+        """
+        Emit saveNeeded if a material has been edited
+        """
+        self.saveNeeded.emit()
+
+    def s_open_matlib(self):
+        """
+        Open the GUI (DMatLib widget) to Edit the Material library
+
+        Parameters
+        ----------
+        self :
+            A WMatSelectV object
+        """
+        # Making sure that we do not try to edit a material when is index is -1 => not a actual material
+        if self.c_mat_type.currentIndex() == -1:
+            self.test_err_msg = "Attempting to edit a material that is not set. Please select a material in the list to edit it."
+            QMessageBox().warning(None, "Warning", self.test_err_msg)
+            return None
+
+        if self.c_mat_type.currentIndex() >= len(self.material_dict[LIB_KEY]):
+            index = self.c_mat_type.currentIndex() - len(self.material_dict[LIB_KEY])
+            is_lib_mat = False
+        else:
+            index = self.c_mat_type.currentIndex()
+            is_lib_mat = True
+        try:
+            self.current_dialog = DMatLib(
+                material_dict=self.material_dict,
+                machine=self.machine,
+                is_lib_mat=is_lib_mat,
+                selected_id=index,
+            )
+            self.current_dialog.materialListChanged.connect(self.update_mat_list)
+            self.current_dialog.saveNeeded.connect(self.emit_save)
+            self.current_dialog.show()
+        except Exception as e:
+            log_error(self, "Error while opening the Material Library : \n" + str(e))
+
+    def set_mat_type(self, index):
+        """
+        Signal to set the referenced material from the material libary
+        by the selected Combobox index
+
+        Parameters
+        ----------
+        self :
+            A WMatSelectV object
+        index : int
+            Current index of the combobox
+        """
+        if index >= len(self.material_dict[LIB_KEY]):
+            index -= len(self.material_dict[LIB_KEY])
+            dict_key = MACH_KEY
+        else:
+            dict_key = LIB_KEY
+
+        setattr(self.obj, self.mat_attr_name, self.material_dict[dict_key][index])
+        # Notify the machine GUI that the machine has changed
+        self.saveNeeded.emit()
+
+    def setText(self, txt):
+        """
+        Set the Label's text
+
+        Parameters
+        ----------
+        self :
+            A WMatSelectV object
+        txt : str
+            A text string
+        """
+        self.setTitle(txt)
+
+    def update_mat_list(self):
+        """Update the combobox with the new materials
+
+        Parameters
+        ----------
+        self :
+            A WMatSelectV object
+        """
+        # Empty and fill the list to keep the same object (to change it everywhere)
+        # del self.matlib[:]
+        # self.matlib.extend(self.current_dialog.matlib)
+        # Update the material
+        # index = int(self.current_dialog.nav_mat.currentItem().text()[:3]) - 1
+
+        # not needed if machine materials are "connected" properly
+        # mat_dict = (self.current_dialog.matlib[index]).as_dict()
+        # self.mat.__init__(init_dict=mat_dict)
+
+        # Do not clear for now to keep editor (DMatLib) open
+        # # Clear the window
+        # self.current_dialog.deleteLater()
+        # self.current_dialog = None
+
+        # Update the widget
+        # Avoid trigger signal currentIndexChanged
+        self.c_mat_type.blockSignals(True)
+
+        self.c_mat_type.clear()
+
+        items_to_add = []
+        # Add RefMatLib materials
+        items_to_add.extend([mat.name for mat in self.material_dict[LIB_KEY]])
+        # Add machine-specific materials
+        items_to_add.extend([mat.name for mat in self.material_dict[MACH_KEY]])
+        self.c_mat_type.addItems(items_to_add)
+
+        index = self.c_mat_type.findText(getattr(self.obj, self.mat_attr_name).name)
+        self.c_mat_type.setCurrentIndex(index)
+
+        self.c_mat_type.blockSignals(False)
+
     def update_widget(self, obj, mat_attr_name, material_dict, machine=None):
         """
         Set a reference to a material libray and material data path,
@@ -138,120 +254,4 @@ class WMatSelectV(QGroupBox):
         else:
             index = self.c_mat_type.findText(mat.name)
         self.c_mat_type.setCurrentIndex(index)
-        self.c_mat_type.blockSignals(False)
-
-    def setText(self, txt):
-        """
-        Set the Label's text
-
-        Parameters
-        ----------
-        self :
-            A WMatSelectV object
-        txt : str
-            A text string
-        """
-        self.setTitle(txt)
-
-    def set_mat_type(self, index):
-        """
-        Signal to set the referenced material from the material libary
-        by the selected Combobox index
-
-        Parameters
-        ----------
-        self :
-            A WMatSelectV object
-        index : int
-            Current index of the combobox
-        """
-        if index >= len(self.material_dict[LIB_KEY]):
-            index -= len(self.material_dict[LIB_KEY])
-            dict_key = MACH_KEY
-        else:
-            dict_key = LIB_KEY
-
-        setattr(self.obj, self.mat_attr_name, self.material_dict[dict_key][index])
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def s_open_matlib(self):
-        """
-        Open the GUI (DMatLib widget) to Edit the Material library
-
-        Parameters
-        ----------
-        self :
-            A WMatSelectV object
-        """
-        # Making sure that we do not try to edit a material when is index is -1 => not a actual material
-        if self.c_mat_type.currentIndex() == -1:
-            self.test_err_msg = "Attempting to edit a material that is not set. Please select a material in the list to edit it."
-            QMessageBox().warning(None, "Warning", self.test_err_msg)
-            return None
-
-        if self.c_mat_type.currentIndex() >= len(self.material_dict[LIB_KEY]):
-            index = self.c_mat_type.currentIndex() - len(self.material_dict[LIB_KEY])
-            is_lib_mat = False
-        else:
-            index = self.c_mat_type.currentIndex()
-            is_lib_mat = True
-        try:
-            self.current_dialog = DMatLib(
-                material_dict=self.material_dict,
-                machine=self.machine,
-                is_lib_mat=is_lib_mat,
-                selected_id=index,
-            )
-            self.current_dialog.materialListChanged.connect(self.update_mat_list)
-            self.current_dialog.saveNeeded.connect(self.emit_save)
-            self.current_dialog.show()
-        except Exception as e:
-            log_error(self, "Error while opening the Material Library : \n" + str(e))
-
-    def emit_save(self):
-        """
-        Emit saveNeeded if a material has been edited
-        """
-        self.saveNeeded.emit()
-
-    def update_mat_list(self):
-        """Update the combobox with the new materials
-
-        Parameters
-        ----------
-        self :
-            A WMatSelectV object
-        """
-        # Empty and fill the list to keep the same object (to change it everywhere)
-        # del self.matlib[:]
-        # self.matlib.extend(self.current_dialog.matlib)
-        # Update the material
-        # index = int(self.current_dialog.nav_mat.currentItem().text()[:3]) - 1
-
-        # not needed if machine materials are "connected" properly
-        # mat_dict = (self.current_dialog.matlib[index]).as_dict()
-        # self.mat.__init__(init_dict=mat_dict)
-
-        # Do not clear for now to keep editor (DMatLib) open
-        # # Clear the window
-        # self.current_dialog.deleteLater()
-        # self.current_dialog = None
-
-        # Update the widget
-        # Avoid trigger signal currentIndexChanged
-        self.c_mat_type.blockSignals(True)
-
-        self.c_mat_type.clear()
-
-        items_to_add = []
-        # Add RefMatLib materials
-        items_to_add.extend([mat.name for mat in self.material_dict[LIB_KEY]])
-        # Add machine-specific materials
-        items_to_add.extend([mat.name for mat in self.material_dict[MACH_KEY]])
-        self.c_mat_type.addItems(items_to_add)
-
-        index = self.c_mat_type.findText(getattr(self.obj, self.mat_attr_name).name)
-        self.c_mat_type.setCurrentIndex(index)
-
         self.c_mat_type.blockSignals(False)

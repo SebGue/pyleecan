@@ -118,36 +118,6 @@ class LossModelSteinmetz(LossModel):
             for index, value in zip(free_indices, popt):
                 setattr(self, parameter_names[index], value)
 
-    @staticmethod
-    def comp_loss_val(
-        xdata: np.ndarray, k_hy: float, k_ed: float, alpha_f: float, alpha_B: float
-    ) -> np.ndarray:
-        """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density
-
-        Parameters
-        ----------
-        xdata : ndarray
-            input matrix with f in the first line and B in the second line
-        k_hy : float
-            hysteresis loss coefficient
-        k_ed : float
-            Eddy current loss coefficient
-        alpha_f : float
-            hysteresis frequency power
-        alpha_B : float
-            hysteresis flux density amplitude exponent
-
-        Returns
-        -------
-        loss : ndarray
-            loss for each value of f and B in the input array
-        """
-
-        f = xdata[0]
-        B = xdata[1]
-
-        return k_hy * f**alpha_f * B**alpha_B + k_ed * (f * B) ** 2
-
     def comp_loss(
         self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
     ) -> tuple[np.ndarray, np.ndarray]:
@@ -542,6 +512,36 @@ class LossModelSteinmetz(LossModel):
         self.coeff_dict = {"2": A, str(alpha_f): B}
 
         return Pcore_density, Pcore_dict
+
+    @staticmethod
+    def comp_loss_val(
+        xdata: np.ndarray, k_hy: float, k_ed: float, alpha_f: float, alpha_B: float
+    ) -> np.ndarray:
+        """A function that compute the loss with respect to the maximum value and the frequency of the magnetic flux density
+
+        Parameters
+        ----------
+        xdata : ndarray
+            input matrix with f in the first line and B in the second line
+        k_hy : float
+            hysteresis loss coefficient
+        k_ed : float
+            Eddy current loss coefficient
+        alpha_f : float
+            hysteresis frequency power
+        alpha_B : float
+            hysteresis flux density amplitude exponent
+
+        Returns
+        -------
+        loss : ndarray
+            loss for each value of f and B in the input array
+        """
+
+        f = xdata[0]
+        B = xdata[1]
+
+        return k_hy * f**alpha_f * B**alpha_B + k_ed * (f * B) ** 2
 
     def plot_fitting(self, material: Material, is_show_fig: bool = True) -> None:
         """Plot the fitted loss curves (from fitted coefficients k_hy, k_ed, k_ex, beta) and the loss data stored in the material

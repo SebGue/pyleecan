@@ -55,6 +55,55 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
     toolbox: Any = None
     """DEAP toolbox"""
 
+    def check_cstr(self, indiv: Any) -> bool:
+        """Check the number of constraints violations of the individual
+
+        Parameters
+        ----------
+        self : OptiGenAlgNsga2Deap
+            Global optimization problem solver
+        indiv : individual
+            Individual of the population
+
+        Returns
+        -------
+        is_feasible : bool
+            Individual feasibility
+        """
+
+        # Non valid simulation violate every constraints
+        if indiv.is_simu_valid == False:
+            indiv.cstr_viol = len(self.problem.constraint)
+            return True  # To not add errors to infeasible
+
+        # Browse constraints
+        for constraint in self.problem.constraint:
+            # Compute value to compare
+            var_val = needed(constraint.keeper, "keeper")(indiv.output)
+
+            # Compare the value with the constraint
+            type_const = constraint.type_const
+
+            if type_const == "<=":
+                if var_val > constraint.value:
+                    indiv.cstr_viol += 1
+            elif type_const in ["==", "="]:
+                if var_val != constraint.value:
+                    indiv.cstr_viol += 1
+            elif type_const == ">=":
+                if var_val < constraint.value:
+                    indiv.cstr_viol += 1
+            elif type_const == "<":
+                if var_val >= constraint.value:
+                    indiv.cstr_viol += 1
+            elif type_const == ">":
+                if var_val <= constraint.value:
+                    indiv.cstr_viol += 1
+            else:
+                raise ValueError("Wrong type of constraint")
+
+        return indiv.cstr_viol == 0
+
     def check_optimization_input(self) -> None:
         """Check optimization parameters before solving the problem"""
 
@@ -162,49 +211,48 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
                     )
                     raise OptimizationAttributeError(mess)
 
-    def create_toolbox(self) -> None:
-        """OptiGenAlgNsga2Deap method to create DEAP toolbox
+    @staticmethod
+    def choseDCD(indiv_1, indiv_2):
+        """Chose between two individuals
+
         Parameters
         ----------
-        self : OptiGenAlgNsga2Deap
+        indiv_1 : individual
+            First individual
+        indiv_2 : individual
+            Second individual
 
         Returns
         -------
-        self : OptiGenAlgNsga2Deap
-            OptiGenAlgNsga2Deap with toolbox created
+        individual selected
+
         """
-
-        # Create toolbox
-        self.toolbox = base.Toolbox()
-
-        # Create Fitness and individual
-        creator.create(
-            "FitnessMin", base.Fitness, weights=[-1 for _ in self.problem.obj_func]
-        )
-        creator.create("Individual", list, typecode="d", fitness=creator.FitnessMin)
-
-        self.toolbox.register("creator", creator.Individual)
-
-        # Create default output
-        if isinstance(
-            self.problem.simu.var_simu, VarSimu
-        ):  # Optimization of a multi-simulation
-            output = XOutput(simu=self.problem.simu.model_copy(deep=True))
-        else:
-            output = Output(simu=self.problem.simu.model_copy(deep=True))
-
-        # Register individual and population
-        self.toolbox.register(
-            "individual",
-            self.create_indiv,
-            self.toolbox.creator,
-            output,
-            self.problem.design_var,
-        )
-
-        self.toolbox.register(
-            "population", tools.initRepeat, list, self.toolbox.individual
-        )
+        if indiv_1.cstr_viol == 0 and indiv_2.cstr_viol > 0:  # only indiv_1 feasible
+            return indiv_1
+        elif indiv_1.cstr_viol > 0 and indiv_2.cstr_viol == 0:  # only indiv_2 feasible
+            return indiv_2
+        elif (
+            indiv_1.cstr_viol > 0 and indiv_2.cstr_viol > 0
+        ):  # indiv_1 and indiv_2 unfeasible
+            # Compare the number of constraint violations
+            if indiv_1.cstr_viol < indiv_2.cstr_viol:
+                return indiv_1
+            elif indiv_1.cstr_viol > indiv_2.cstr_viol:
+                return indiv_2
+            else:
+                return choice([indiv_1, indiv_2])
+        else:  # Both indiv feasible
+            # Check domination, else check crowding distance, else random choice
+            if indiv_1.fitness.dominates(indiv_2.fitness):
+                return indiv_1
+            elif indiv_2.fitness.dominates(indiv_1.fitness):
+                return indiv_2
+            elif indiv_1.fitness.crowding_dist > indiv_2.fitness.crowding_dist:
+                return indiv_1
+            elif indiv_1.fitness.crowding_dist < indiv_2.fitness.crowding_dist:
+                return indiv_2
+            else:
+                return choice([indiv_1, indiv_2])
 
     @staticmethod
     def create_indiv(create, output: Output, design_var_list: list):
@@ -256,6 +304,50 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
 
         return ind
 
+    def create_toolbox(self) -> None:
+        """OptiGenAlgNsga2Deap method to create DEAP toolbox
+        Parameters
+        ----------
+        self : OptiGenAlgNsga2Deap
+
+        Returns
+        -------
+        self : OptiGenAlgNsga2Deap
+            OptiGenAlgNsga2Deap with toolbox created
+        """
+
+        # Create toolbox
+        self.toolbox = base.Toolbox()
+
+        # Create Fitness and individual
+        creator.create(
+            "FitnessMin", base.Fitness, weights=[-1 for _ in self.problem.obj_func]
+        )
+        creator.create("Individual", list, typecode="d", fitness=creator.FitnessMin)
+
+        self.toolbox.register("creator", creator.Individual)
+
+        # Create default output
+        if isinstance(
+            self.problem.simu.var_simu, VarSimu
+        ):  # Optimization of a multi-simulation
+            output = XOutput(simu=self.problem.simu.model_copy(deep=True))
+        else:
+            output = Output(simu=self.problem.simu.model_copy(deep=True))
+
+        # Register individual and population
+        self.toolbox.register(
+            "individual",
+            self.create_indiv,
+            self.toolbox.creator,
+            output,
+            self.problem.design_var,
+        )
+
+        self.toolbox.register(
+            "population", tools.initRepeat, list, self.toolbox.individual
+        )
+
     def cross(self, indiv1, indiv2) -> bool:
         """Perform the crossover (One crossover by default)
 
@@ -299,6 +391,161 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         module = import_module("deap.creator")
         delattr(module, "FitnessMin")
         delattr(module, "Individual")
+
+    def evaluate(self, indiv: Any) -> bool:
+        """Evaluate the individual according to the solver method
+
+        Parameters
+        ----------
+        self : OptiGenAlgNsga2Deap
+            optimization solver
+        indiv : individual
+            individual to evaluate
+
+        Returns
+        -------
+        evaluation_failure : bool
+            failure of the evaluation
+        """
+        # Get solver logger
+        logger = get_logger(self)
+
+        tb = StringIO()  # to store the traceback in case of error
+
+        logger.debug("Design variables :")
+        for i, design_variable in enumerate(indiv.design_var_name_list):
+            logger.debug(design_variable + " : " + str(indiv[i]))
+
+        try:
+            # Run the preprocessing
+            if self.problem.preprocessing is not None:
+                self.problem.preprocessing(indiv.output.simu)
+
+            if self.problem.eval_func == None:
+                indiv.output.simu.run(output=indiv.output)
+            else:
+                self.problem.eval_func(indiv.output)
+
+            # Add the fitness values, handle exception for each fitness
+            fitness = []
+            for obj_func in self.problem.obj_func:
+                try:
+                    fitness.append(
+                        float(needed(obj_func.keeper, "keeper")(indiv.output))
+                    )
+                # Raise KeyboardInterrupt to stop optimization
+                except KeyboardInterrupt:
+                    raise KeyboardInterrupt
+
+                # Except error and try to compute the error_keeper
+                except Exception as err:
+                    logger.warning(
+                        "Objectiv computation " + obj_func.name + " failed:" + str(err)
+                    )
+                    if obj_func.error_keeper is None:  # Set fitness value as infinity
+                        fitness.append(float("inf"))
+                    else:
+                        try:
+                            fitness.append(float(obj_func.error_keeper(indiv.output)))
+                        # Raise KeyboardInterrupt to stop optimization
+                        except KeyboardInterrupt:
+                            raise KeyboardInterrupt
+                        # Set the fitness value as infinity
+                        except Exception as err:
+                            logger.warning(
+                                "Objectiv error computation "
+                                + obj_func.name
+                                + " failed:"
+                                + str(err)
+                            )
+                            fitness.append(float("inf"))
+
+            # Add fitness values to indiv object
+            indiv.fitness.values = fitness
+
+            # Execute the DataKeepers
+            for datakeeper in self.problem.datakeeper_list:
+                try:
+                    datakeeper.result.append(
+                        needed(datakeeper.keeper, "keeper")(indiv.output)
+                    )
+                except KeyboardInterrupt:
+                    raise KeyboardInterrupt("Stopped by the user.")
+                except Exception as err:
+                    logger.warning(
+                        "DataKeeper"
+                        + datakeeper.name
+                        + ".keeper execution failed:"
+                        + str(err)
+                    )
+                    if datakeeper.error_keeper:
+                        try:
+                            datakeeper.result.append(
+                                datakeeper.error_keeper(indiv.output.simu)
+                            )
+                        except KeyboardInterrupt:
+                            raise KeyboardInterrupt("Stopped by the user.")
+                        except Exception as err:
+                            logger.warning(
+                                "DataKeeper"
+                                + datakeeper.name
+                                + ".error_keeper execution failed:"
+                                + str(err)
+                            )
+                            datakeeper.result.append(np.nan)
+                    else:
+                        datakeeper.result.append(np.nan)
+
+            indiv.is_simu_valid = True
+
+            evaluation_failure = False  # Evaluation succeed
+
+        except KeyboardInterrupt:
+            raise KeyboardInterrupt("Stopped by the user.")
+
+        except:
+            # Logging
+            print("The following simulation failed :", file=tb)
+
+            if (
+                logger.level > 10
+            ):  # Log design variables values if it is not already done
+                print("Design variables :", file=tb)
+                for i, design_variable in enumerate(indiv.design_var_name_list):
+                    print(design_variable + " : " + str(indiv[i]), file=tb)
+
+            # Log the simulation error
+            traceback.print_exc(file=tb)
+            logger.warning(tb.getvalue())
+
+            # Set fitness as inf
+            indiv.fitness.values = [float("inf") for _ in self.problem.obj_func]
+            indiv.is_simu_valid = False
+
+            # Execute the DataKeepers
+            for datakeeper in self.problem.datakeeper_list:
+                if datakeeper.error_keeper:
+                    try:
+                        datakeeper.result.append(
+                            datakeeper.error_keeper(indiv.output.simu)
+                        )
+                    except KeyboardInterrupt:
+                        raise KeyboardInterrupt("Stopped by the user.")
+                    except Exception as err:
+                        logger.warning(
+                            "DataKeeper"
+                            + datakeeper.name
+                            + ".error_keeper execution failed:"
+                            + str(err)
+                        )
+                        datakeeper.result.append(np.nan)
+                else:
+                    datakeeper.result.append(np.nan)
+
+            # Reset standard output and error
+            evaluation_failure = True  # Evaluation failed
+
+        return evaluation_failure
 
     def mutate(self, indiv) -> bool:
         """Mutate the individual design variables with different strategies according to the variables types :
@@ -546,6 +793,42 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             return ax
         else:
             fig.show()
+
+    @staticmethod
+    def print_gen_simu(time, gen_id, simu_id, size_pop, nb_error, to_eval) -> None:
+        """Print the progress of a generation and the design variables of a simulation"""
+        print(
+            "\r{}  gen {:>5}: simu {}/{} ({:>5.2f}%), {:>4} errors.".format(
+                time,
+                gen_id,
+                (simu_id + 1),
+                size_pop,
+                (simu_id) * 100 / size_pop,
+                nb_error,
+            )
+        )
+        msg = "Design Variables: "
+        for ii in range(len(to_eval[simu_id])):
+            msg += (
+                to_eval[simu_id].design_var[ii].symbol
+                + ": "
+                + format(to_eval[simu_id][ii], ".2e")
+                + ", "
+            )
+        print(msg[:-2])
+
+    @staticmethod
+    def print_obj(obj_func, indiv) -> None:
+        """Print the objectives of an individual"""
+        msg = "Objectives: "
+        for ii in range(len(obj_func)):
+            msg += (
+                obj_func[ii].symbol
+                + ": "
+                + format(indiv.fitness.values[ii], ".2e")
+                + ", "
+            )
+        print(msg[:-2] + "\n")
 
     def solve(self, xoutput=None):
         """Method to perform NSGA-II using DEAP tools
@@ -814,246 +1097,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             raise err
 
     @staticmethod
-    def print_gen_simu(time, gen_id, simu_id, size_pop, nb_error, to_eval) -> None:
-        """Print the progress of a generation and the design variables of a simulation"""
-        print(
-            "\r{}  gen {:>5}: simu {}/{} ({:>5.2f}%), {:>4} errors.".format(
-                time,
-                gen_id,
-                (simu_id + 1),
-                size_pop,
-                (simu_id) * 100 / size_pop,
-                nb_error,
-            )
-        )
-        msg = "Design Variables: "
-        for ii in range(len(to_eval[simu_id])):
-            msg += (
-                to_eval[simu_id].design_var[ii].symbol
-                + ": "
-                + format(to_eval[simu_id][ii], ".2e")
-                + ", "
-            )
-        print(msg[:-2])
-
-    @staticmethod
-    def print_obj(obj_func, indiv) -> None:
-        """Print the objectives of an individual"""
-        msg = "Objectives: "
-        for ii in range(len(obj_func)):
-            msg += (
-                obj_func[ii].symbol
-                + ": "
-                + format(indiv.fitness.values[ii], ".2e")
-                + ", "
-            )
-        print(msg[:-2] + "\n")
-
-    def evaluate(self, indiv: Any) -> bool:
-        """Evaluate the individual according to the solver method
-
-        Parameters
-        ----------
-        self : OptiGenAlgNsga2Deap
-            optimization solver
-        indiv : individual
-            individual to evaluate
-
-        Returns
-        -------
-        evaluation_failure : bool
-            failure of the evaluation
-        """
-        # Get solver logger
-        logger = get_logger(self)
-
-        tb = StringIO()  # to store the traceback in case of error
-
-        logger.debug("Design variables :")
-        for i, design_variable in enumerate(indiv.design_var_name_list):
-            logger.debug(design_variable + " : " + str(indiv[i]))
-
-        try:
-            # Run the preprocessing
-            if self.problem.preprocessing is not None:
-                self.problem.preprocessing(indiv.output.simu)
-
-            if self.problem.eval_func == None:
-                indiv.output.simu.run(output=indiv.output)
-            else:
-                self.problem.eval_func(indiv.output)
-
-            # Add the fitness values, handle exception for each fitness
-            fitness = []
-            for obj_func in self.problem.obj_func:
-                try:
-                    fitness.append(
-                        float(needed(obj_func.keeper, "keeper")(indiv.output))
-                    )
-                # Raise KeyboardInterrupt to stop optimization
-                except KeyboardInterrupt:
-                    raise KeyboardInterrupt
-
-                # Except error and try to compute the error_keeper
-                except Exception as err:
-                    logger.warning(
-                        "Objectiv computation " + obj_func.name + " failed:" + str(err)
-                    )
-                    if obj_func.error_keeper is None:  # Set fitness value as infinity
-                        fitness.append(float("inf"))
-                    else:
-                        try:
-                            fitness.append(float(obj_func.error_keeper(indiv.output)))
-                        # Raise KeyboardInterrupt to stop optimization
-                        except KeyboardInterrupt:
-                            raise KeyboardInterrupt
-                        # Set the fitness value as infinity
-                        except Exception as err:
-                            logger.warning(
-                                "Objectiv error computation "
-                                + obj_func.name
-                                + " failed:"
-                                + str(err)
-                            )
-                            fitness.append(float("inf"))
-
-            # Add fitness values to indiv object
-            indiv.fitness.values = fitness
-
-            # Execute the DataKeepers
-            for datakeeper in self.problem.datakeeper_list:
-                try:
-                    datakeeper.result.append(
-                        needed(datakeeper.keeper, "keeper")(indiv.output)
-                    )
-                except KeyboardInterrupt:
-                    raise KeyboardInterrupt("Stopped by the user.")
-                except Exception as err:
-                    logger.warning(
-                        "DataKeeper"
-                        + datakeeper.name
-                        + ".keeper execution failed:"
-                        + str(err)
-                    )
-                    if datakeeper.error_keeper:
-                        try:
-                            datakeeper.result.append(
-                                datakeeper.error_keeper(indiv.output.simu)
-                            )
-                        except KeyboardInterrupt:
-                            raise KeyboardInterrupt("Stopped by the user.")
-                        except Exception as err:
-                            logger.warning(
-                                "DataKeeper"
-                                + datakeeper.name
-                                + ".error_keeper execution failed:"
-                                + str(err)
-                            )
-                            datakeeper.result.append(np.nan)
-                    else:
-                        datakeeper.result.append(np.nan)
-
-            indiv.is_simu_valid = True
-
-            evaluation_failure = False  # Evaluation succeed
-
-        except KeyboardInterrupt:
-            raise KeyboardInterrupt("Stopped by the user.")
-
-        except:
-            # Logging
-            print("The following simulation failed :", file=tb)
-
-            if (
-                logger.level > 10
-            ):  # Log design variables values if it is not already done
-                print("Design variables :", file=tb)
-                for i, design_variable in enumerate(indiv.design_var_name_list):
-                    print(design_variable + " : " + str(indiv[i]), file=tb)
-
-            # Log the simulation error
-            traceback.print_exc(file=tb)
-            logger.warning(tb.getvalue())
-
-            # Set fitness as inf
-            indiv.fitness.values = [float("inf") for _ in self.problem.obj_func]
-            indiv.is_simu_valid = False
-
-            # Execute the DataKeepers
-            for datakeeper in self.problem.datakeeper_list:
-                if datakeeper.error_keeper:
-                    try:
-                        datakeeper.result.append(
-                            datakeeper.error_keeper(indiv.output.simu)
-                        )
-                    except KeyboardInterrupt:
-                        raise KeyboardInterrupt("Stopped by the user.")
-                    except Exception as err:
-                        logger.warning(
-                            "DataKeeper"
-                            + datakeeper.name
-                            + ".error_keeper execution failed:"
-                            + str(err)
-                        )
-                        datakeeper.result.append(np.nan)
-                else:
-                    datakeeper.result.append(np.nan)
-
-            # Reset standard output and error
-            evaluation_failure = True  # Evaluation failed
-
-        return evaluation_failure
-
-    def check_cstr(self, indiv: Any) -> bool:
-        """Check the number of constraints violations of the individual
-
-        Parameters
-        ----------
-        self : OptiGenAlgNsga2Deap
-            Global optimization problem solver
-        indiv : individual
-            Individual of the population
-
-        Returns
-        -------
-        is_feasible : bool
-            Individual feasibility
-        """
-
-        # Non valid simulation violate every constraints
-        if indiv.is_simu_valid == False:
-            indiv.cstr_viol = len(self.problem.constraint)
-            return True  # To not add errors to infeasible
-
-        # Browse constraints
-        for constraint in self.problem.constraint:
-            # Compute value to compare
-            var_val = needed(constraint.keeper, "keeper")(indiv.output)
-
-            # Compare the value with the constraint
-            type_const = constraint.type_const
-
-            if type_const == "<=":
-                if var_val > constraint.value:
-                    indiv.cstr_viol += 1
-            elif type_const in ["==", "="]:
-                if var_val != constraint.value:
-                    indiv.cstr_viol += 1
-            elif type_const == ">=":
-                if var_val < constraint.value:
-                    indiv.cstr_viol += 1
-            elif type_const == "<":
-                if var_val >= constraint.value:
-                    indiv.cstr_viol += 1
-            elif type_const == ">":
-                if var_val <= constraint.value:
-                    indiv.cstr_viol += 1
-            else:
-                raise ValueError("Wrong type of constraint")
-
-        return indiv.cstr_viol == 0
-
-    @staticmethod
     def tournamentDCD(pop: list, size: int) -> list:
         """Select individuals from the population with a tournament based on the domination and the crowding distance
         This function is inspired by DEAP selTournamentDCD function at https://github.com/DEAP/deap/blob/master/deap/tools/emo.py
@@ -1098,49 +1141,6 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             )
 
         return selection
-
-    @staticmethod
-    def choseDCD(indiv_1, indiv_2):
-        """Chose between two individuals
-
-        Parameters
-        ----------
-        indiv_1 : individual
-            First individual
-        indiv_2 : individual
-            Second individual
-
-        Returns
-        -------
-        individual selected
-
-        """
-        if indiv_1.cstr_viol == 0 and indiv_2.cstr_viol > 0:  # only indiv_1 feasible
-            return indiv_1
-        elif indiv_1.cstr_viol > 0 and indiv_2.cstr_viol == 0:  # only indiv_2 feasible
-            return indiv_2
-        elif (
-            indiv_1.cstr_viol > 0 and indiv_2.cstr_viol > 0
-        ):  # indiv_1 and indiv_2 unfeasible
-            # Compare the number of constraint violations
-            if indiv_1.cstr_viol < indiv_2.cstr_viol:
-                return indiv_1
-            elif indiv_1.cstr_viol > indiv_2.cstr_viol:
-                return indiv_2
-            else:
-                return choice([indiv_1, indiv_2])
-        else:  # Both indiv feasible
-            # Check domination, else check crowding distance, else random choice
-            if indiv_1.fitness.dominates(indiv_2.fitness):
-                return indiv_1
-            elif indiv_2.fitness.dominates(indiv_1.fitness):
-                return indiv_2
-            elif indiv_1.fitness.crowding_dist > indiv_2.fitness.crowding_dist:
-                return indiv_1
-            elif indiv_1.fitness.crowding_dist < indiv_2.fitness.crowding_dist:
-                return indiv_2
-            else:
-                return choice([indiv_1, indiv_2])
 
     @staticmethod
     def update(indiv: Any) -> None:

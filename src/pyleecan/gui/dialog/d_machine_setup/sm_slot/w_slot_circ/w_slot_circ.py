@@ -17,6 +17,21 @@ class WSlotCirc(Ui_WSlotCirc, SlotPage):
     fields = ("W0", "H0")
     """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
 
+    @classmethod
+    def check_design(cls, lam):
+        """Check of the object of the page, raises its errors"""
+        for name in cls.fields:
+            if getattr(lam.slot, name) <= 0:
+                raise SlotCheckError(f"{name} must be higher than 0")
+        super().check_design(lam)
+
+    def get_image(self):
+        """Name of the schematics to show"""
+        names = ("int_rotor", "int_rot_old")
+        if not self.edited_lamination.is_internal:
+            names = ("ext_stator", "ext_sta_old")
+        return "SlotCirc_empty_" + names[0 if self.slot.is_H0_bore else 1]
+
     def init_page(self):
         """Setup of the other widgets of the page"""
         self.c_H0_bore.setCurrentIndex(0 if self.slot.is_H0_bore else 1)
@@ -34,18 +49,3 @@ class WSlotCirc(Ui_WSlotCirc, SlotPage):
         """
         self.draft.set("is_H0_bore", index == 0)
         self.draft_changed()
-
-    def get_image(self):
-        """Name of the schematics to show"""
-        names = ("int_rotor", "int_rot_old")
-        if not self.edited_lamination.is_internal:
-            names = ("ext_stator", "ext_sta_old")
-        return "SlotCirc_empty_" + names[0 if self.slot.is_H0_bore else 1]
-
-    @classmethod
-    def check_design(cls, lam):
-        """Check of the object of the page, raises its errors"""
-        for name in cls.fields:
-            if getattr(lam.slot, name) <= 0:
-                raise SlotCheckError(f"{name} must be higher than 0")
-        super().check_design(lam)

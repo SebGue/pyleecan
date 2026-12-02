@@ -101,24 +101,85 @@ class DBore(Ui_DBore, QDialog):
         self.b_cancel.clicked.connect(self.reject)
         self.b_ok.clicked.connect(self.valid_bore)
 
-    def valid_bore(self):
-        """Validate the bore and update the lamination
+    def check(self):
+        """Check that the current lamination have all the needed field set
 
         Parameters
         ----------
-        self : DBore
-            a DBore object
-        """
-        error = self.check()
+        self: DBore
+            A DBore object
 
-        if error:  # Error => Display it
-            QMessageBox().critical(self, self.tr("Error"), error)
-        else:
-            self.accept()
+        Returns
+        -------
+        error: str
+            Error message (return None if no error)
+        """
+        return self.w_bore.problem()
 
     def emit_save(self):
         """Send a saveNeeded signal to the DMachineSetup"""
         self.saveNeeded.emit()
+
+    def s_change_bore(self, index):
+        """Signal to update the bore object and widget
+
+        Parameters
+        ----------
+        self : DBore
+            A DBore object
+        index : int
+            Current index of the combobox
+        """
+        # Current bore is removed and replaced by the new one
+        self.set_bore_type(index)
+        self.s_update_bore()
+
+    def s_plot(self):
+        """Try to plot the lamination
+
+        Parameters
+        ----------
+        self : DBore
+            A DBore object
+        """
+        # We have to make sure the bore is right before trying to plot it
+        error = self.check()
+        if self.lam.is_stator:
+            name = "Stator"
+        else:
+            name = "Rotor"
+
+        if error:  # Error => Display it
+            err_msg = "Error in " + name + " bore definition:\n" + error
+            getLogger(GUI_LOG_NAME).debug(err_msg)
+            QMessageBox().critical(self, self.tr("Error"), err_msg)
+        else:  # No error => Plot the lamination
+            try:
+                self.lam.plot()
+                set_plot_gui_icon()
+            except Exception as e:
+                err_msg = (
+                    "Error while plotting " + name + " in bore definition:\n" + str(e)
+                )
+                log_error(self, err_msg)
+
+    def s_update_bore(self):
+        """Update the bore widget
+
+        Parameters
+        ----------
+        self : DBore
+            A DBore object
+        """
+
+        # Regenerate the pages with the new values
+        self.w_bore.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_bore.deleteLater()
+        self.w_bore = WIDGET_LIST[self.c_bore_type.currentIndex()](self.lam)
+        self.w_bore.saveNeeded.connect(self.emit_save)
+        # Refresh the GUI
+        self.main_layout.removeWidget(self.w_bore)
+        self.main_layout.insertWidget(1, self.w_bore)
 
     def set_alpha(self):
         """Signal to update the value of alpha according to the line edit
@@ -164,78 +225,17 @@ class DBore(Ui_DBore, QDialog):
         # Notify the machine GUI that the machine has changed
         self.saveNeeded.emit()
 
-    def s_update_bore(self):
-        """Update the bore widget
+    def valid_bore(self):
+        """Validate the bore and update the lamination
 
         Parameters
         ----------
         self : DBore
-            A DBore object
+            a DBore object
         """
-
-        # Regenerate the pages with the new values
-        self.w_bore.hide()  # Deleted by Qt (no garbage collection crash)
-        self.w_bore.deleteLater()
-        self.w_bore = WIDGET_LIST[self.c_bore_type.currentIndex()](self.lam)
-        self.w_bore.saveNeeded.connect(self.emit_save)
-        # Refresh the GUI
-        self.main_layout.removeWidget(self.w_bore)
-        self.main_layout.insertWidget(1, self.w_bore)
-
-    def s_change_bore(self, index):
-        """Signal to update the bore object and widget
-
-        Parameters
-        ----------
-        self : DBore
-            A DBore object
-        index : int
-            Current index of the combobox
-        """
-        # Current bore is removed and replaced by the new one
-        self.set_bore_type(index)
-        self.s_update_bore()
-
-    def s_plot(self):
-        """Try to plot the lamination
-
-        Parameters
-        ----------
-        self : DBore
-            A DBore object
-        """
-        # We have to make sure the bore is right before trying to plot it
         error = self.check()
-        if self.lam.is_stator:
-            name = "Stator"
-        else:
-            name = "Rotor"
 
         if error:  # Error => Display it
-            err_msg = "Error in " + name + " bore definition:\n" + error
-            getLogger(GUI_LOG_NAME).debug(err_msg)
-            QMessageBox().critical(self, self.tr("Error"), err_msg)
-        else:  # No error => Plot the lamination
-            try:
-                self.lam.plot()
-                set_plot_gui_icon()
-            except Exception as e:
-                err_msg = (
-                    "Error while plotting " + name + " in bore definition:\n" + str(e)
-                )
-                log_error(self, err_msg)
-
-    def check(self):
-        """Check that the current lamination have all the needed field set
-
-        Parameters
-        ----------
-        self: DBore
-            A DBore object
-
-        Returns
-        -------
-        error: str
-            Error message (return None if no error)
-        """
-        return self.w_bore.problem()
+            QMessageBox().critical(self, self.tr("Error"), error)
+        else:
+            self.accept()

@@ -144,11 +144,114 @@ class Winding(PyleecanModel):
     is_wye: bool = True
     """True if the alimentation is wye (else delta)"""
 
-    def needed_conductor(self) -> Conductor:
-        """Conductor of the winding, which must have one"""
-        if self.conductor is None:
-            raise ValueError(f"{type(self).__name__} needs a conductor")
-        return self.conductor
+    @staticmethod
+    def _find_wind_phase_color(
+        label: str, wind_mat: np.ndarray | None
+    ) -> tuple[str | list, str | None]:
+        """Returns Color phase of the Winding surface (first phase color without
+        winding matrix: no winding, WindingSC)
+
+        Parameters
+        ----------
+        label : str
+            the label of the surface
+
+        wind_mat : numpy.ndarray
+            A matrix [Nrad,Ntan,Zs,qs] representing the winding
+
+        Returns
+        -------
+        color: str
+            Color of the zone
+
+        """
+
+        label_dict = decode_label(label)
+        Nrad = label_dict["R_id"]
+        Ntan = label_dict["T_id"]
+        Zs_id = label_dict["S_id"]
+        if wind_mat is not None:
+            q_id = Winding._get_phase_id(wind_mat, Nrad, Ntan, Zs_id)
+            if q_id is None:  # No phase => White
+                color = "w"
+                sign = None
+            else:
+                # Looping colors when there are more than 8 phases
+                color = Winding.PHASE_COLORS[q_id % len(Winding.PHASE_COLORS)]
+                if wind_mat[Nrad, Ntan, Zs_id, q_id] > 0:
+                    sign = "+"
+                elif wind_mat[Nrad, Ntan, Zs_id, q_id] < 0:
+                    sign = "-"
+                else:
+                    sign = None
+        else:
+            color = Winding.PHASE_COLORS[0]
+            sign = None
+
+        return color, sign
+
+    @staticmethod
+    def _get_phase_id(
+        wind_mat: np.ndarray, Nrad: int, Ntan: int, Zs: int
+    ) -> int | None:
+        """Return the id of the corresponding phase for the zone (Nrad,Ntan,Zs)
+
+        Parameters
+        ----------
+        wind_mat : numpy.ndarray
+            A matrix [Nrad,Ntan,Zs,qs] representing the winding
+        Nrad : int
+            Zone radial coordinate
+        Ntan : int
+            Zone tagential coordinate
+        Zs : int
+            Zone slot number coordinate
+
+        Returns
+        -------
+        q_id: int
+            Id of the phase
+
+        """
+        A = wind_mat[Nrad, Ntan, Zs, :]
+        for zz in range(len(A)):
+            if A[zz] != 0:
+                return zz
+        return None  # If all the phase are at 0 : the zone is empty
+
+    @staticmethod
+    def change_layer(wind_mat: np.ndarray) -> np.ndarray:
+        """Change the Winding Matrix along the layer
+
+        Parameters
+        ----------
+        wind_mat : numpy.ndarray
+            A Winding Matrix (Nlay_r, Nlay_theta, Zs, qs)
+            (created by comp_connection_mat)
+
+        Returns
+        -------
+        wind_mat: numpy.ndarray
+            The winding matrix with changed layers
+
+        """
+        wind_shape = wind_mat.shape
+        assert len(wind_shape) == 4, "wind_mat has a wrong shape (dim 4)"
+
+        if wind_shape[0] == 1 and wind_shape[1] != 1:
+            wind_mat2 = np.zeros(
+                (wind_shape[1], wind_shape[0], wind_shape[2], wind_shape[3])
+            )
+            wind_mat2[:, 0, :, :] = wind_mat[0, :, :, :]
+            return wind_mat2
+        elif wind_shape[0] != 1 and wind_shape[1] == 1:
+            wind_mat2 = np.zeros(
+                (wind_shape[1], wind_shape[0], wind_shape[2], wind_shape[3])
+            )
+            wind_mat2[0, :, :, :] = wind_mat[:, 0, :, :]
+            return wind_mat2
+        else:
+            return wind_mat
 
     def clean(self) -> None:
         """Clean the internal properties (wind_mat and periodicity)
@@ -739,6 +842,37 @@ class Winding(PyleecanModel):
         with open(file_path, "w") as csv_file:
             csv_file.write(csv_txt)
 
+    def find_wind_phase_color(
+        self,
+        label: str,
+        wind_mat: np.ndarray | None = None,
+        lam: Lamination | None = None,
+    ) -> tuple[str | list, str | None]:
+        """Returns Color phase of the Winding surface
+
+        Parameters
+        ----------
+        self : Winding
+            A Winding object
+        label : str
+            the label of the surface
+        wind_mat : numpy.ndarray
+            A matrix [Nrad,Ntan,Zs,qs] representing the winding
+            (default: self.get_connection_mat())
+        lam : Lamination, optional
+            Lamination holding the winding
+
+        Returns
+        -------
+        color: str
+            Color of the zone
+        sign: str
+            "+" or "-" (None without phase)
+        """
+        if wind_mat is None:
+            wind_mat = self.get_connection_mat(lam=lam)
+        return self._find_wind_phase_color(label, wind_mat)
+
     def get_connection_mat(
         self, Zs: int | None = None, p: int | None = None, lam: Lamination | None = None
     ) -> np.ndarray:
@@ -828,6 +962,72 @@ class Winding(PyleecanModel):
             self.per_a, self.is_aper_a = self.comp_periodicity(lam=lam)
 
         return self.per_a, self.is_aper_a
+
+    def get_phase_id(
+        self,
+        Nrad: int,
+        Ntan: int,
+        Zs: int,
+        wind_mat: np.ndarray | None = None,
+        lam: Lamination | None = None,
+    ) -> int | None:
+        """Return the id of the corresponding phase for the zone (Nrad,Ntan,Zs)
+
+        Parameters
+        ----------
+        self : Winding
+            A Winding object
+        wind_mat : numpy.ndarray
+            A matrix [Nrad,Ntan,Zs,qs] representing the winding
+            (default: self.get_connection_mat())
+        Nrad : int
+            Zone radial coordinate
+        Ntan : int
+            Zone tagential coordinate
+        Zs : int
+            Zone slot number coordinate
+        lam : Lamination, optional
+            Lamination holding the winding
+
+        Returns
+        -------
+        q_id: int
+            Id of the phase
+        """
+        if wind_mat is None:
+            wind_mat = self.get_connection_mat(lam=lam)
+        return self._get_phase_id(wind_mat, Nrad, Ntan, Zs)
+
+    def needed_conductor(self) -> Conductor:
+        """Conductor of the winding, which must have one"""
+        if self.conductor is None:
+            raise ValueError(f"{type(self).__name__} needs a conductor")
+        return self.conductor
+
+    @staticmethod
+    def permute_B_C(wind_mat: np.ndarray) -> np.ndarray:
+        """Permute B & C phases
+
+        Parameters
+        ----------
+        wind_mat : numpy.ndarray
+            A Winding Matrix (Nlay_r, Nlay_theta, Zs, qs)
+            (created by comp_connection_mat)
+
+        Returns
+        -------
+        wind_mat: numpy.ndarray
+            The winding matrix with permuted phases
+
+        """
+        wind_shape = wind_mat.shape
+        assert len(wind_shape) == 4, "wind_mat has a wrong shape (dim 4)"
+        assert wind_shape[3] > 2
+
+        wind_mat2 = wind_mat.copy()
+        wind_mat2[:, :, :, 1] = wind_mat[:, :, :, 2]
+        wind_mat2[:, :, :, 2] = wind_mat[:, :, :, 1]
+        return wind_mat2
 
     def plot_linear(
         self,
@@ -1296,6 +1496,29 @@ class Winding(PyleecanModel):
         plt.plot(show=is_show_fig, optimize_overhang=False)
 
     @staticmethod
+    def reverse_layer(wind_mat: np.ndarray) -> np.ndarray:
+        """reverse the Winding Matrix along the layer
+
+        Parameters
+        ----------
+        wind_mat : numpy.ndarray
+            A Winding Matrix (Nlay_r, Nlay_theta, Zs, qs)
+            (created by comp_connection_mat)
+
+        Returns
+        -------
+        wind_mat: numpy.ndarray
+            The reverse matrix along the layer
+
+        """
+        assert len(wind_mat.shape) == 4, "wind_mat has a wrong shape (dim 4)"
+
+        wind_mat = wind_mat[:, ::-1, :, :]
+        wind_mat = wind_mat[::-1, :, :, :]
+
+        return wind_mat
+
+    @staticmethod
     def reverse_wind_mat(wind_mat: np.ndarray) -> np.ndarray:
         """reverse a Winding Matrix along the slot
 
@@ -1320,88 +1543,6 @@ class Winding(PyleecanModel):
         return wind_mat
 
     @staticmethod
-    def reverse_layer(wind_mat: np.ndarray) -> np.ndarray:
-        """reverse the Winding Matrix along the layer
-
-        Parameters
-        ----------
-        wind_mat : numpy.ndarray
-            A Winding Matrix (Nlay_r, Nlay_theta, Zs, qs)
-            (created by comp_connection_mat)
-
-        Returns
-        -------
-        wind_mat: numpy.ndarray
-            The reverse matrix along the layer
-
-        """
-        assert len(wind_mat.shape) == 4, "wind_mat has a wrong shape (dim 4)"
-
-        wind_mat = wind_mat[:, ::-1, :, :]
-        wind_mat = wind_mat[::-1, :, :, :]
-
-        return wind_mat
-
-    @staticmethod
-    def change_layer(wind_mat: np.ndarray) -> np.ndarray:
-        """Change the Winding Matrix along the layer
-
-        Parameters
-        ----------
-        wind_mat : numpy.ndarray
-            A Winding Matrix (Nlay_r, Nlay_theta, Zs, qs)
-            (created by comp_connection_mat)
-
-        Returns
-        -------
-        wind_mat: numpy.ndarray
-            The winding matrix with changed layers
-
-        """
-        wind_shape = wind_mat.shape
-        assert len(wind_shape) == 4, "wind_mat has a wrong shape (dim 4)"
-
-        if wind_shape[0] == 1 and wind_shape[1] != 1:
-            wind_mat2 = np.zeros(
-                (wind_shape[1], wind_shape[0], wind_shape[2], wind_shape[3])
-            )
-            wind_mat2[:, 0, :, :] = wind_mat[0, :, :, :]
-            return wind_mat2
-        elif wind_shape[0] != 1 and wind_shape[1] == 1:
-            wind_mat2 = np.zeros(
-                (wind_shape[1], wind_shape[0], wind_shape[2], wind_shape[3])
-            )
-            wind_mat2[0, :, :, :] = wind_mat[:, 0, :, :]
-            return wind_mat2
-        else:
-            return wind_mat
-
-    @staticmethod
-    def permute_B_C(wind_mat: np.ndarray) -> np.ndarray:
-        """Permute B & C phases
-
-        Parameters
-        ----------
-        wind_mat : numpy.ndarray
-            A Winding Matrix (Nlay_r, Nlay_theta, Zs, qs)
-            (created by comp_connection_mat)
-
-        Returns
-        -------
-        wind_mat: numpy.ndarray
-            The winding matrix with permuted phases
-
-        """
-        wind_shape = wind_mat.shape
-        assert len(wind_shape) == 4, "wind_mat has a wrong shape (dim 4)"
-        assert wind_shape[3] > 2
-
-        wind_mat2 = wind_mat.copy()
-        wind_mat2[:, :, :, 1] = wind_mat[:, :, :, 2]
-        wind_mat2[:, :, :, 2] = wind_mat[:, :, :, 1]
-        return wind_mat2
-
-    @staticmethod
     def shift_wind_mat(wind_mat: np.ndarray, Nshift: int) -> np.ndarray:
         """Shift the Winding Matrix of Nshift number of Slot
 
@@ -1423,144 +1564,3 @@ class Winding(PyleecanModel):
         assert Nshift % 1 == 0, "Nshift must be an integer"
 
         return np.roll(wind_mat, shift=Nshift, axis=2)
-
-    @staticmethod
-    def _find_wind_phase_color(
-        label: str, wind_mat: np.ndarray | None
-    ) -> tuple[str | list, str | None]:
-        """Returns Color phase of the Winding surface (first phase color without
-        winding matrix: no winding, WindingSC)
-
-        Parameters
-        ----------
-        label : str
-            the label of the surface
-
-        wind_mat : numpy.ndarray
-            A matrix [Nrad,Ntan,Zs,qs] representing the winding
-
-        Returns
-        -------
-        color: str
-            Color of the zone
-
-        """
-
-        label_dict = decode_label(label)
-        Nrad = label_dict["R_id"]
-        Ntan = label_dict["T_id"]
-        Zs_id = label_dict["S_id"]
-        if wind_mat is not None:
-            q_id = Winding._get_phase_id(wind_mat, Nrad, Ntan, Zs_id)
-            if q_id is None:  # No phase => White
-                color = "w"
-                sign = None
-            else:
-                # Looping colors when there are more than 8 phases
-                color = Winding.PHASE_COLORS[q_id % len(Winding.PHASE_COLORS)]
-                if wind_mat[Nrad, Ntan, Zs_id, q_id] > 0:
-                    sign = "+"
-                elif wind_mat[Nrad, Ntan, Zs_id, q_id] < 0:
-                    sign = "-"
-                else:
-                    sign = None
-        else:
-            color = Winding.PHASE_COLORS[0]
-            sign = None
-
-        return color, sign
-
-    def find_wind_phase_color(
-        self,
-        label: str,
-        wind_mat: np.ndarray | None = None,
-        lam: Lamination | None = None,
-    ) -> tuple[str | list, str | None]:
-        """Returns Color phase of the Winding surface
-
-        Parameters
-        ----------
-        self : Winding
-            A Winding object
-        label : str
-            the label of the surface
-        wind_mat : numpy.ndarray
-            A matrix [Nrad,Ntan,Zs,qs] representing the winding
-            (default: self.get_connection_mat())
-        lam : Lamination, optional
-            Lamination holding the winding
-
-        Returns
-        -------
-        color: str
-            Color of the zone
-        sign: str
-            "+" or "-" (None without phase)
-        """
-        if wind_mat is None:
-            wind_mat = self.get_connection_mat(lam=lam)
-        return self._find_wind_phase_color(label, wind_mat)
-
-    @staticmethod
-    def _get_phase_id(
-        wind_mat: np.ndarray, Nrad: int, Ntan: int, Zs: int
-    ) -> int | None:
-        """Return the id of the corresponding phase for the zone (Nrad,Ntan,Zs)
-
-        Parameters
-        ----------
-        wind_mat : numpy.ndarray
-            A matrix [Nrad,Ntan,Zs,qs] representing the winding
-        Nrad : int
-            Zone radial coordinate
-        Ntan : int
-            Zone tagential coordinate
-        Zs : int
-            Zone slot number coordinate
-
-        Returns
-        -------
-        q_id: int
-            Id of the phase
-
-        """
-        A = wind_mat[Nrad, Ntan, Zs, :]
-        for zz in range(len(A)):
-            if A[zz] != 0:
-                return zz
-        return None  # If all the phase are at 0 : the zone is empty
-
-    def get_phase_id(
-        self,
-        Nrad: int,
-        Ntan: int,
-        Zs: int,
-        wind_mat: np.ndarray | None = None,
-        lam: Lamination | None = None,
-    ) -> int | None:
-        """Return the id of the corresponding phase for the zone (Nrad,Ntan,Zs)
-
-        Parameters
-        ----------
-        self : Winding
-            A Winding object
-        wind_mat : numpy.ndarray
-            A matrix [Nrad,Ntan,Zs,qs] representing the winding
-            (default: self.get_connection_mat())
-        Nrad : int
-            Zone radial coordinate
-        Ntan : int
-            Zone tagential coordinate
-        Zs : int
-            Zone slot number coordinate
-        lam : Lamination, optional
-            Lamination holding the winding
-
-        Returns
-        -------
-        q_id: int
-            Id of the phase
-        """
-        if wind_mat is None:
-            wind_mat = self.get_connection_mat(lam=lam)
-        return self._get_phase_id(wind_mat, Nrad, Ntan, Zs)

@@ -63,10 +63,6 @@ class Data1D(Data):
     char_to_rm: list[Any] | None = None
     """List of characters to remove in filter table"""
 
-    def needed_values(self) -> np.ndarray:
-        """Values of the axis, which must be set"""
-        return needed(self.values, "values")
-
     def check_filter(self) -> list:
         """Check if filter is correctly defined
         Parameters
@@ -405,6 +401,10 @@ class Data1D(Data):
                 answer = True
 
         return answer
+
+    def needed_values(self) -> np.ndarray:
+        """Values of the axis, which must be set"""
+        return needed(self.values, "values")
 
     def to_linspace(self):
         """Tests if values are a linspace and returns a DataLinspace (or Data1D if not possible)

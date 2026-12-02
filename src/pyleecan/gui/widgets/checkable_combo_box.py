@@ -54,105 +54,6 @@ class CheckableComboBox(QComboBox):
         # Prevent popup from closing when clicking on an item
         self.view().viewport().installEventFilter(self)
 
-    def line(self) -> QLineEdit:
-        """Line of the combobox (editable: it has one)"""
-        return cast(QLineEdit, self.lineEdit())
-
-    def items(self) -> QStandardItemModel:
-        """Model of the combobox (the one of a QComboBox without setModel)"""
-        return cast(QStandardItemModel, self.model())
-
-    def resizeEvent(self, event):
-        """Elide the text for the new width"""
-        # Recompute text to elide as needed
-        self.updateText()
-        super().resizeEvent(event)
-
-    def eventFilter(self, object, event):
-        """Click on the line or on an item: the popup is shown, hidden or updated"""
-        if object == self.lineEdit():
-            if event.type() == QEvent.Type.MouseButtonRelease:
-                if self.closeOnLineEditClick:
-                    self.hidePopup()
-                else:
-                    self.showPopup()
-                return True
-            return False
-
-        if object == self.view().viewport():
-            if event.type() == QEvent.Type.MouseButtonRelease:
-                index = self.view().indexAt(event.pos())
-                item = self.items().item(index.row())
-
-                if item.checkState() == Qt.CheckState.Checked:
-                    item.setCheckState(Qt.CheckState.Unchecked)
-                else:
-                    item.setCheckState(Qt.CheckState.Checked)
-                return True
-        return False
-
-    def showPopup(self):
-        """Show the items"""
-        super().showPopup()
-        # When the popup is displayed, a click on the lineedit should close it
-        self.closeOnLineEditClick = True
-
-    def hidePopup(self):
-        """Hide the items, and notify the changes of selection"""
-        super().hidePopup()
-        # Used to prevent immediate reopening when clicking on the lineEdit
-        self.startTimer(100)
-        # Refresh the display text when closing
-        self.updateText()
-        if self._selectionChanged:
-            self.selectionChanged.emit()
-            self._selectionChanged = False
-
-    def timerEvent(self, event):
-        """A click on the line shows the items again"""
-        # After timeout, kill timer, and reenable click on line edit
-        self.killTimer(event.timerId())
-        self.closeOnLineEditClick = False
-
-    def onDataChanged(self, topLeft=None, bottomRight=None):
-        """Update the text and keep at least an item checked, if needed"""
-        current = self.currentData()
-
-        item = None
-        if topLeft is not None and topLeft.isValid():
-            item = self.items().itemFromIndex(topLeft)
-
-        if not self._allowNoSelection:
-            if not current and self.model().rowCount() > 0:
-                self.items().item(0).setCheckState(Qt.CheckState.Checked)
-
-        if self._singleSelection:
-            if item is not None and item.checkState() == Qt.CheckState.Checked:
-                text = item.text()
-                for i in range(self.model().rowCount()):
-                    others = self.items().item(i)
-                    if others.checkState() == Qt.CheckState.Checked and others.text() != text:
-                        self.items().item(i).setCheckState(Qt.CheckState.Unchecked)
-
-        self._selectionChanged = True
-        self.updateText()
-
-    def updateText(self):
-        """Show the texts of the checked items"""
-        texts = []
-        for i in range(self.model().rowCount()):
-            if self.items().item(i).checkState() == Qt.CheckState.Checked:
-                texts.append(self.items().item(i).text())
-        text = self._label + ": " if self._label else ""
-        text += ", ".join(texts)
-
-        # Compute elided text (with "...")
-        # metrics = QFontMetrics(self.lineEdit().font())
-        # elidedText = metrics.elidedText(text, Qt.ElideRight, self.lineEdit().width())
-        # self.lineEdit().setText(elidedText)
-
-        self.line().setText(text)  # no elided text for now
-
     def addItem(self, text, data=None):  # ty: ignore[invalid-method-override]
         """Add an item"""
         item = QStandardItem()
@@ -182,3 +83,102 @@ class CheckableComboBox(QComboBox):
             if self.items().item(i).checkState() == Qt.CheckState.Checked:
                 res.append(self.items().item(i).data())
         return res
+
+    def eventFilter(self, object, event):
+        """Click on the line or on an item: the popup is shown, hidden or updated"""
+        if object == self.lineEdit():
+            if event.type() == QEvent.Type.MouseButtonRelease:
+                if self.closeOnLineEditClick:
+                    self.hidePopup()
+                else:
+                    self.showPopup()
+                return True
+            return False
+
+        if object == self.view().viewport():
+            if event.type() == QEvent.Type.MouseButtonRelease:
+                index = self.view().indexAt(event.pos())
+                item = self.items().item(index.row())
+
+                if item.checkState() == Qt.CheckState.Checked:
+                    item.setCheckState(Qt.CheckState.Unchecked)
+                else:
+                    item.setCheckState(Qt.CheckState.Checked)
+                return True
+        return False
+
+    def hidePopup(self):
+        """Hide the items, and notify the changes of selection"""
+        super().hidePopup()
+        # Used to prevent immediate reopening when clicking on the lineEdit
+        self.startTimer(100)
+        # Refresh the display text when closing
+        self.updateText()
+        if self._selectionChanged:
+            self.selectionChanged.emit()
+            self._selectionChanged = False
+
+    def items(self) -> QStandardItemModel:
+        """Model of the combobox (the one of a QComboBox without setModel)"""
+        return cast(QStandardItemModel, self.model())
+
+    def line(self) -> QLineEdit:
+        """Line of the combobox (editable: it has one)"""
+        return cast(QLineEdit, self.lineEdit())
+
+    def onDataChanged(self, topLeft=None, bottomRight=None):
+        """Update the text and keep at least an item checked, if needed"""
+        current = self.currentData()
+
+        item = None
+        if topLeft is not None and topLeft.isValid():
+            item = self.items().itemFromIndex(topLeft)
+
+        if not self._allowNoSelection:
+            if not current and self.model().rowCount() > 0:
+                self.items().item(0).setCheckState(Qt.CheckState.Checked)
+
+        if self._singleSelection:
+            if item is not None and item.checkState() == Qt.CheckState.Checked:
+                text = item.text()
+                for i in range(self.model().rowCount()):
+                    others = self.items().item(i)
+                    if others.checkState() == Qt.CheckState.Checked and others.text() != text:
+                        self.items().item(i).setCheckState(Qt.CheckState.Unchecked)
+
+        self._selectionChanged = True
+        self.updateText()
+
+    def resizeEvent(self, event):
+        """Elide the text for the new width"""
+        # Recompute text to elide as needed
+        self.updateText()
+        super().resizeEvent(event)
+
+    def showPopup(self):
+        """Show the items"""
+        super().showPopup()
+        # When the popup is displayed, a click on the lineedit should close it
+        self.closeOnLineEditClick = True
+
+    def timerEvent(self, event):
+        """A click on the line shows the items again"""
+        # After timeout, kill timer, and reenable click on line edit
+        self.killTimer(event.timerId())
+        self.closeOnLineEditClick = False
+
+    def updateText(self):
+        """Show the texts of the checked items"""
+        texts = []
+        for i in range(self.model().rowCount()):
+            if self.items().item(i).checkState() == Qt.CheckState.Checked:
+                texts.append(self.items().item(i).text())
+        text = self._label + ": " if self._label else ""
+        text += ", ".join(texts)
+
+        # Compute elided text (with "...")
+        # metrics = QFontMetrics(self.lineEdit().font())
+        # elidedText = metrics.elidedText(text, Qt.ElideRight, self.lineEdit().width())
+        # self.lineEdit().setText(elidedText)
+
+        self.line().setText(text)  # no elided text for now

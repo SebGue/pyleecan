@@ -65,13 +65,13 @@ class CondType12(Conductor):
     Kwoh: float | None = Field(default=0.5, ge=0)
     """winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)"""
 
-    def _Wins_wire(self) -> float:
-        """Thickness of the strand insulation (None: no insulation)"""
-        return 0 if self.Wins_wire is None else self.Wins_wire
-
     def _Wins_cond(self) -> float:
         """Conductor diameter"""
         return needed(self.Wins_cond, "Wins_cond")
+
+    def _Wins_wire(self) -> float:
+        """Thickness of the strand insulation (None: no insulation)"""
+        return 0 if self.Wins_wire is None else self.Wins_wire
 
     def check(self) -> None:
         """Check that the Conductor object is correct

@@ -30,10 +30,6 @@ class PolePage(SlotPage):
         out_yoke_height: Any
         """Output label of the .ui file"""
 
-    def get_out_widget(self):
-        """Widget of the output, below the message"""
-        return self.g_output
-
     def comp_output(self):
         """Update the output with the computed values ("?" if the slot is not valid)"""
         unit = gui_option.unit
@@ -57,3 +53,7 @@ class PolePage(SlotPage):
         self.out_op_angle.setText(self.tr("Opening angle: ") + texts["angle"])
         self.out_slot_height.setText(self.tr("Slot height: ") + texts["slot"])
         self.out_yoke_height.setText(self.tr("Yoke height: ") + texts["yoke"])
+
+    def get_out_widget(self):
+        """Widget of the output, below the message"""
+        return self.g_output

@@ -57,6 +57,42 @@ class MeshMat(Mesh):
     is_renum: bool = Field(default=False, alias="_is_renum")
     """True if renumering the nodes and elements is useful when renum method is called (saving calculation time)"""
 
+    @staticmethod
+    def _check_element_name(
+        element_mat_dict: Dict[str, ElementMat], element_name: Union[List[str], str]
+    ) -> List[str]:
+        """Check if the element names provided are in the element dictionnary
+
+        Parameters
+        ----------
+        element_mat_dict : Dict[str, ElementMat]
+            Dict of elements
+        element_name : Union[List[str], str]
+            name of elements
+
+        Returns
+        -------
+        List[str]
+            Name of elements processed
+
+        Raises
+        ------
+        ValueError
+            A provided name is not in the dictionnary
+        """
+        if isinstance(element_name, str):
+            element_name = [element_name]
+        elif len(element_name) == 0:
+            return list(element_mat_dict.keys())
+
+        all_element_names = element_mat_dict.keys()
+        for elem_name in element_name:
+            if elem_name not in all_element_names:
+                raise ValueError(
+                    f'Wrong element_name value, "{elem_name}" not in {list(all_element_names)}'
+                )
+        return element_name
+
     @property
     def _is_renum(self):
         """Legacy name of is_renum"""
@@ -400,42 +436,6 @@ class MeshMat(Mesh):
                 ]
 
         return dict_connectivity, nb_element, dict_index
-
-    @staticmethod
-    def _check_element_name(
-        element_mat_dict: Dict[str, ElementMat], element_name: Union[List[str], str]
-    ) -> List[str]:
-        """Check if the element names provided are in the element dictionnary
-
-        Parameters
-        ----------
-        element_mat_dict : Dict[str, ElementMat]
-            Dict of elements
-        element_name : Union[List[str], str]
-            name of elements
-
-        Returns
-        -------
-        List[str]
-            Name of elements processed
-
-        Raises
-        ------
-        ValueError
-            A provided name is not in the dictionnary
-        """
-        if isinstance(element_name, str):
-            element_name = [element_name]
-        elif len(element_name) == 0:
-            return list(element_mat_dict.keys())
-
-        all_element_names = element_mat_dict.keys()
-        for elem_name in element_name:
-            if elem_name not in all_element_names:
-                raise ValueError(
-                    f'Wrong element_name value, "{elem_name}" not in {list(all_element_names)}'
-                )
-        return element_name
 
     def get_element_area(
         self,

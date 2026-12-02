@@ -82,95 +82,6 @@ class TreeEditContextMenu(QMenu):
         actionImportObj.triggered.connect(self.loadObject)
         actionSetNone.triggered.connect(self.setNone)
 
-    def setProp(self, value):
-        """
-        Method to set the object, i.e. the respective parents property, list index or
-        dict key respectively.
-        """
-        parent_obj = self._obj_dict["parent"]
-        if isinstance(parent_obj, (list, dict)):
-            parent_obj[self._obj_dict["index"]] = value
-        else:
-            setattr(parent_obj, self._obj_dict["property"], value)
-
-        return True
-
-    def setNone(self):
-        """Set respective pyleecan class property to None."""
-        self.setProp(None)
-
-    def getNewObject(self, ref_type=None):
-        """Get a new object from the user."""
-        keys = [self._obj_dict["ref_typ"]] if ref_type is None else [ref_type]
-        dialog = ClassTreeWidget(keys)
-        if dialog.exec():
-            cls_name = dialog.getSelectedClass()
-            new_obj = import_class(cls_name, "")()
-            return new_obj
-
-    def newObject(self):
-        """Get a new object from the user and set it to the respective property."""
-        new_obj = self.getNewObject()
-        if new_obj is not None:
-            self.setProp(new_obj)
-
-    def saveObject(self):
-        """Slot for saving the data."""
-        path = ""
-        path = QFileDialog.getSaveFileName(self, self.tr("Save file"), path, FILE_TYPES)
-        if path[0] == "":
-            return False
-        self._obj_dict["obj"].save(path[0])
-        if self._obj_dict["parent"] is None:
-            self._parent.setSaveNeeded(False)
-        return True
-
-    def loadObject(self):
-        """Load an object."""
-        if self._obj_dict["parent"] is None:
-            reply = QMessageBox.warning(
-                self,
-                "Are you sure?",
-                "The reference to the 'Design' machine will be lost, if an object is "
-                + "imported. \nSwitching to 'Design' will restore the reference "
-                + "but also replace the imported object without any warning.",
-                QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel,
-                QMessageBox.StandardButton.Cancel,
-            )
-            if reply != QMessageBox.StandardButton.Ok:
-                return
-
-        # Ask the user to select a .json, h5, ... file to load
-        path = ""
-        load_path = str(
-            QFileDialog.getOpenFileName(self, self.tr("Load file"), path, FILE_TYPES)[0]
-        )
-        if load_path != "":
-            try:
-                obj = load(load_path)
-
-            except Exception as e:
-                msg = self.tr("While loading file the follow error occured:\n")
-                QMessageBox().critical(
-                    self, self.tr("Error"), msg + f"{type(e).__name__}: {str(e)}"
-                )
-                return
-
-            if self._obj_dict["parent"] is not None:
-                obj_type = type(obj).__name__
-                # get the allowed object types for this property
-                ref_type = self._obj_dict["ref_typ"]
-                daughter_types = self._parent.class_dict[ref_type]["daughters"]
-                if obj_type == ref_type or obj_type in daughter_types:
-                    print(f"Loaded class {type(obj).__name__}")
-                    self.setProp(obj)
-                else:
-                    msg = f"Wrong object type '{obj_type}', '{ref_type}' expected."
-                    QMessageBox().critical(self, self.tr("Error"), self.tr(msg))
-
-            else:
-                self._parent.update_widget(obj)
-
     def appendElement(self):
         """Append an element to the list."""
         ref_type = self._obj_dict["ref_typ"]
@@ -224,13 +135,14 @@ class TreeEditContextMenu(QMenu):
                     # user canceled
                     return
 
-    def removeElement(self):
-        """Remove an element from the list."""
-        parent = self._obj_dict["parent"]
-        if self._obj_dict["parent_typ"] == "list":
-            parent.pop(self._obj_dict["index"])
-        elif self._obj_dict["parent_typ"] == "dict":
-            del parent[self._obj_dict["index"]]
+    def getNewObject(self, ref_type=None):
+        """Get a new object from the user."""
+        keys = [self._obj_dict["ref_typ"]] if ref_type is None else [ref_type]
+        dialog = ClassTreeWidget(keys)
+        if dialog.exec():
+            cls_name = dialog.getSelectedClass()
+            new_obj = import_class(cls_name, "")()
+            return new_obj
 
     def insertElement(self):
         """Insert an element in the list."""
@@ -245,3 +157,91 @@ class TreeEditContextMenu(QMenu):
 
         # insert the new object to the list
         parent.insert(self._obj_dict["index"], new_obj)
+
+    def loadObject(self):
+        """Load an object."""
+        if self._obj_dict["parent"] is None:
+            reply = QMessageBox.warning(
+                self,
+                "Are you sure?",
+                "The reference to the 'Design' machine will be lost, if an object is "
+                + "imported. \nSwitching to 'Design' will restore the reference "
+                + "but also replace the imported object without any warning.",
+                QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel,
+                QMessageBox.StandardButton.Cancel,
+            )
+            if reply != QMessageBox.StandardButton.Ok:
+                return
+
+        # Ask the user to select a .json, h5, ... file to load
+        path = ""
+        load_path = str(
+            QFileDialog.getOpenFileName(self, self.tr("Load file"), path, FILE_TYPES)[0]
+        )
+        if load_path != "":
+            try:
+                obj = load(load_path)
+
+            except Exception as e:
+                msg = self.tr("While loading file the follow error occured:\n")
+                QMessageBox().critical(
+                    self, self.tr("Error"), msg + f"{type(e).__name__}: {str(e)}"
+                )
+                return
+
+            if self._obj_dict["parent"] is not None:
+                obj_type = type(obj).__name__
+                # get the allowed object types for this property
+                ref_type = self._obj_dict["ref_typ"]
+                daughter_types = self._parent.class_dict[ref_type]["daughters"]
+                if obj_type == ref_type or obj_type in daughter_types:
+                    print(f"Loaded class {type(obj).__name__}")
+                    self.setProp(obj)
+                else:
+                    msg = f"Wrong object type '{obj_type}', '{ref_type}' expected."
+                    QMessageBox().critical(self, self.tr("Error"), self.tr(msg))
+
+            else:
+                self._parent.update_widget(obj)
+
+    def newObject(self):
+        """Get a new object from the user and set it to the respective property."""
+        new_obj = self.getNewObject()
+        if new_obj is not None:
+            self.setProp(new_obj)
+
+    def removeElement(self):
+        """Remove an element from the list."""
+        parent = self._obj_dict["parent"]
+        if self._obj_dict["parent_typ"] == "list":
+            parent.pop(self._obj_dict["index"])
+        elif self._obj_dict["parent_typ"] == "dict":
+            del parent[self._obj_dict["index"]]
+
+    def saveObject(self):
+        """Slot for saving the data."""
+        path = ""
+        path = QFileDialog.getSaveFileName(self, self.tr("Save file"), path, FILE_TYPES)
+        if path[0] == "":
+            return False
+        self._obj_dict["obj"].save(path[0])
+        if self._obj_dict["parent"] is None:
+            self._parent.setSaveNeeded(False)
+        return True
+
+    def setNone(self):
+        """Set respective pyleecan class property to None."""
+        self.setProp(None)
+
+    def setProp(self, value):
+        """
+        Method to set the object, i.e. the respective parents property, list index or
+        dict key respectively.
+        """
+        parent_obj = self._obj_dict["parent"]
+        if isinstance(parent_obj, (list, dict)):
+            parent_obj[self._obj_dict["index"]] = value
+        else:
+            setattr(parent_obj, self._obj_dict["property"], value)
+
+        return True

@@ -54,19 +54,55 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         self.b_cancel.clicked.connect(self.reject)
         self.b_ok.clicked.connect(self.valid_vent)
 
+    def check(self):
+        """Check that all the ventilation are correctly set
+
+        Parameters
+        ----------
+        self : DAVDuct
+            a DAVDuct object
+
+        Returns
+        -------
+        error : str or None
+            Message of the error, None without error
+        """
+        for ii in range(self.tab_vent.count()):
+            error = self.get_tab(ii).check()
+            if error is not None:
+                return "Vent " + str(ii + 1) + ": " + error
+        return None
+
+    def get_tab(self, index) -> WVent:
+        """Tab of a ventilation"""
+        return cast(WVent, self.tab_vent.widget(index))
+
     def keyPressEvent(self, event):
         """Enter: the dialog is validated, and not closed by Qt"""
         if event.text() == "\r":
             self.valid_vent()
         event.accept()
 
-    def get_tab(self, index) -> WVent:
-        """Tab of a ventilation"""
-        return cast(WVent, self.tab_vent.widget(index))
-
     def new_vent(self):
         """Ventilation to fill"""
         return empty_object(VentilationCirc, (*PVentCirc.fields, "Zh"))
+
+    def plot(self):
+        """Plot the ventilation ducts according to the table
+
+        Parameters
+        ----------
+        self : DAVDuct
+            a DAVDuct object
+        """
+        # We have to make sure the hole is right before trying to plot it
+        error = self.check()
+
+        if error:  # Error => Display it
+            QMessageBox().critical(self, self.tr("Error"), error)
+        else:  # No error => Plot the hole (No winding for LamSquirrelCage)
+            self.lam.plot()
+            set_plot_gui_icon()
 
     def s_add(self, vent=False, idx_vent=None):
         """Signal to add a new hole
@@ -112,23 +148,6 @@ class DAVDuct(Ui_DAVDuct, QDialog):
             self.s_add(vent, idx_vent)
         self.tab_vent.setCurrentIndex(0)
 
-    def plot(self):
-        """Plot the ventilation ducts according to the table
-
-        Parameters
-        ----------
-        self : DAVDuct
-            a DAVDuct object
-        """
-        # We have to make sure the hole is right before trying to plot it
-        error = self.check()
-
-        if error:  # Error => Display it
-            QMessageBox().critical(self, self.tr("Error"), error)
-        else:  # No error => Plot the hole (No winding for LamSquirrelCage)
-            self.lam.plot()
-            set_plot_gui_icon()
-
     def valid_vent(self):
         """Validate the new ventilation and update the lamination
 
@@ -144,22 +163,3 @@ class DAVDuct(Ui_DAVDuct, QDialog):
         else:
             self.obj.axial_vent = self.lam.axial_vent
             self.accept()
-
-    def check(self):
-        """Check that all the ventilation are correctly set
-
-        Parameters
-        ----------
-        self : DAVDuct
-            a DAVDuct object
-
-        Returns
-        -------
-        error : str or None
-            Message of the error, None without error
-        """
-        for ii in range(self.tab_vent.count()):
-            error = self.get_tab(ii).check()
-            if error is not None:
-                return "Vent " + str(ii + 1) + ": " + error
-        return None

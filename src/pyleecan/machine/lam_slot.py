@@ -31,12 +31,6 @@ class LamSlot(Lamination):
     slot: Slot | None = Field(default_factory=lambda: Slot())
     """lamination Slot"""
 
-    def needed_slot(self) -> Slot:
-        """Slot of the lamination, which must have one"""
-        if self.slot is None:
-            raise ValueError(f"{type(self).__name__} needs a slot")
-        return self.slot
-
     def check(self) -> None:
         """Check that the Lamination object is correct
 
@@ -351,6 +345,12 @@ class LamSlot(Lamination):
         if self.slot.is_bore is None:
             self.slot.is_bore = True  # Default value
         return self.slot.Zs != 0 and self.slot.is_bore == is_bore
+
+    def needed_slot(self) -> Slot:
+        """Slot of the lamination, which must have one"""
+        if self.slot is None:
+            raise ValueError(f"{type(self).__name__} needs a slot")
+        return self.slot
 
     def plot(  # ty: ignore[invalid-method-override]
         self,

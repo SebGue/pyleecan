@@ -138,26 +138,198 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         self.b_save.clicked.connect(self.save)
         self.b_cancel.clicked.connect(lambda: self.materialToRevert.emit())
 
-    def set_save_needed(self, is_save_needed=True):
-        """Set if there are unsaved modifications within the object
+    def change_type_material(self):
+        """Hide or show units that need to be defined depending on the type of the material
+        Parameters
+        ----------
+        self :
+            A DMatSetup object
+
+        Returns
+        -------
+        None
+        """
+
+        if self.c_type_material.currentIndex() == 0:  # Linear
+            self.b_plot_BrmHc.setHidden(True)
+            self.in_Brm20.setHidden(True)
+            self.lf_Brm20.setHidden(True)
+            self.unit_Brm20.setHidden(True)
+            self.in_alpha_Br.setHidden(True)
+            self.lf_alpha_Br.setHidden(True)
+            self.unit_alpha_Br.setHidden(True)
+            self.nav_mag.setCurrentIndex(0)
+
+        elif self.c_type_material.currentIndex() == 1:  # Magnetic
+            self.b_plot_BrmHc.setHidden(False)
+            self.in_Brm20.setHidden(False)
+            self.lf_Brm20.setHidden(False)
+            self.unit_Brm20.setHidden(False)
+            self.in_alpha_Br.setHidden(False)
+            self.lf_alpha_Br.setHidden(False)
+            self.unit_alpha_Br.setHidden(False)
+            self.nav_mag.setCurrentIndex(0)
+
+        else:  # Lamination
+            self.nav_mag.setCurrentIndex(1)
+
+    def plot_BrmHc(self):
+        """Plot the magnet material property as fct of temperature
+
+        Parameters
+        ----------
+        self :
+            A DMatSetup object
+        """
+        try:
+            self.mat.mag.plot_BrmHc()
+        except Exception as e:
+            log_error(self, "Error while for Brm/Hc plot:\n" + str(e))
+
+    def problem(self):
+        """Message of the refused values (None if there is none)"""
+        self.read_fields()  # Text being typed
+        errors = [field.draft.error_message for field in self.float_fields.values()]
+        return "\n".join(error for error in errors if error is not None) or None
+
+    def read_fields(self):
+        """Put the values typed by the user in the material"""
+        changes = [field.read() for field in self.float_fields.values()]
+        if any(changes):
+            self.set_save_needed(is_save_needed=True)
+
+    def s_plot_losses(self):
+        """Signal to plot the value of the Loss table
+
+        Parameters
+        ----------
+        self :
+            A DMatSetup object
+
+        Returns
+        -------
+        None
+        """
+        try:
+            data = self.tab_values_losses.data
+        except Exception as e:
+            self.test_err_msg = f"Error while plotting losses, {e}"
+            log_error(
+                self,
+                self.test_err_msg,
+                get_logger(self.mat.mag),
+                is_popup=True,
+                is_warning=False,
+            )
+
+        if len(data.shape) == 2 and data.shape[1] == 3:
+            # Data in column
+            self.fig, self.ax = plt.subplots()
+            a = data[0, 0]
+            temp = 0
+            end = 0
+            one_curve = True
+            while temp < data.shape[0] - 1:
+                temp += 1
+                if a != data[temp, 0]:
+                    a = format(a, ".8g")
+                    one_curve = False
+                    self.ax.plot(
+                        data[end:temp, 1],
+                        data[end:temp, 2],
+                        label=f" {a} [Hz]",
+                    )
+                    end = temp
+                    a = data[temp, 0]
+
+            if one_curve:
+                a = format(data[0, 0], ".8g")
+                self.ax.plot(
+                    data[:, 1],
+                    data[:, 2],
+                    label=f" {a} [Hz]",
+                )
+
+            else:
+                a = format(a, ".8g")
+                self.ax.plot(
+                    data[end:temp, 1],
+                    data[end:temp, 2],
+                    label=f" {a} [Hz]",
+                )
+
+            self.ax.set_xlabel("B [T]")
+            self.ax.set_ylabel("Loss [W/Kg]")
+            self.ax.set_xlim(left=min(data[:, 1]))
+            self.ax.set_ylim(bottom=min(data[:, 2]))
+
+            self.ax.legend()
+            self.ax.set_yscale("log")
+            self.ax.grid(True)
+            self.ax.set_title("Curve Loss(B)")
+
+            manager = plt.get_current_fig_manager()
+            if manager is not None:
+                manager.set_window_title(f"{self.mat.name}: Curve Loss(B)")
+
+            self.fig.show()
+
+        set_plot_gui_icon()
+
+    def save(self):
+        """Ask to save the material, if its values are valid"""
+        problem = self.problem()
+        if problem is not None:
+            QMessageBox().critical(self, self.tr("Error"), problem)
+            return
+        self.materialToSave.emit()
+
+    def set_default(self, attr):
+        """When mat.elec or mat.mag are None, initialize with default values
 
         Parameters
         ----------
         self : DMatSetup
-            A DMatSetup object
-        is_save_needed : bool
-            New value for is_save_needed
+            A DMatSetup widget
+        attr : str
+            name of the property to set
         """
-        old = self.is_save_needed  # Keep old values
+        setattr(self.mat, attr, type(getattr(Material(), attr))())
 
-        self.is_save_needed = is_save_needed
-        self.b_save.setEnabled(is_save_needed)
-        self.b_cancel.setEnabled(is_save_needed)
+    def set_fields(self):
+        """Link the widgets to the fields of the material"""
+        for widget, part, name, unit, links in FIELDS:
+            draft = DirectDraft(getattr(self.mat, part), links=links)
+            self.float_fields[widget] = FloatField(
+                draft,
+                name,
+                getattr(self, "lf_" + widget),
+                label=getattr(self, "in_" + widget, None),
+                unit=unit,
+            )
 
-        if is_save_needed != old:
-            # Raise signal only if value is different
-            getLogger(GUI_LOG_NAME).debug("DMatSetup: Sending saveNeededChanged")
-            self.saveNeededChanged.emit()
+    def set_is_isotropic(self):
+        """Signal to update the value of is_isotropic according to the checkbox
+
+        Parameters
+        ----------
+        self :
+            A DMatSetup object
+
+        Returns
+        -------
+        None
+        """
+        if self.cb_material_type.currentText() == "Isotropic":
+            self.mat.is_isotropic = True
+            self.nav_meca.setCurrentIndex(1)
+            self.nav_ther.setCurrentIndex(1)
+        elif self.cb_material_type.currentText() == "Orthotropic":
+            self.mat.is_isotropic = False
+            self.nav_meca.setCurrentIndex(0)
+            self.nav_ther.setCurrentIndex(0)
+
+        self.set_save_needed(is_save_needed=True)
 
     def set_material(self, material, is_save_needed=False):
         """Update the current material and setup all the widgets
@@ -335,50 +507,6 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         self.tab_values_losses.update_widget()
         self.mat.mag.LossData.value = transpose(self.tab_values_losses.data)
 
-    def set_fields(self):
-        """Link the widgets to the fields of the material"""
-        for widget, part, name, unit, links in FIELDS:
-            draft = DirectDraft(getattr(self.mat, part), links=links)
-            self.float_fields[widget] = FloatField(
-                draft,
-                name,
-                getattr(self, "lf_" + widget),
-                label=getattr(self, "in_" + widget, None),
-                unit=unit,
-            )
-
-    def read_fields(self):
-        """Put the values typed by the user in the material"""
-        changes = [field.read() for field in self.float_fields.values()]
-        if any(changes):
-            self.set_save_needed(is_save_needed=True)
-
-    def problem(self):
-        """Message of the refused values (None if there is none)"""
-        self.read_fields()  # Text being typed
-        errors = [field.draft.error_message for field in self.float_fields.values()]
-        return "\n".join(error for error in errors if error is not None) or None
-
-    def save(self):
-        """Ask to save the material, if its values are valid"""
-        problem = self.problem()
-        if problem is not None:
-            QMessageBox().critical(self, self.tr("Error"), problem)
-            return
-        self.materialToSave.emit()
-
-    def set_default(self, attr):
-        """When mat.elec or mat.mag are None, initialize with default values
-
-        Parameters
-        ----------
-        self : DMatSetup
-            A DMatSetup widget
-        attr : str
-            name of the property to set
-        """
-        setattr(self.mat, attr, type(getattr(Material(), attr))())
-
     def set_name(self):
         """Signal to update the value of name according to the line edit
 
@@ -445,41 +573,26 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         self.set_save_needed(is_save_needed=False)
         self.materialToRename.emit()  # Update reference and treeview
 
-    def set_is_isotropic(self):
-        """Signal to update the value of is_isotropic according to the checkbox
+    def set_save_needed(self, is_save_needed=True):
+        """Set if there are unsaved modifications within the object
 
         Parameters
         ----------
-        self :
+        self : DMatSetup
             A DMatSetup object
-
-        Returns
-        -------
-        None
+        is_save_needed : bool
+            New value for is_save_needed
         """
-        if self.cb_material_type.currentText() == "Isotropic":
-            self.mat.is_isotropic = True
-            self.nav_meca.setCurrentIndex(1)
-            self.nav_ther.setCurrentIndex(1)
-        elif self.cb_material_type.currentText() == "Orthotropic":
-            self.mat.is_isotropic = False
-            self.nav_meca.setCurrentIndex(0)
-            self.nav_ther.setCurrentIndex(0)
+        old = self.is_save_needed  # Keep old values
 
-        self.set_save_needed(is_save_needed=True)
+        self.is_save_needed = is_save_needed
+        self.b_save.setEnabled(is_save_needed)
+        self.b_cancel.setEnabled(is_save_needed)
 
-    def plot_BrmHc(self):
-        """Plot the magnet material property as fct of temperature
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-        """
-        try:
-            self.mat.mag.plot_BrmHc()
-        except Exception as e:
-            log_error(self, "Error while for Brm/Hc plot:\n" + str(e))
+        if is_save_needed != old:
+            # Raise signal only if value is different
+            getLogger(GUI_LOG_NAME).debug("DMatSetup: Sending saveNeededChanged")
+            self.saveNeededChanged.emit()
 
     def set_table_values(self):
         """Signal to update the value of the table according to the table
@@ -500,41 +613,6 @@ class DMatSetup(Ui_DMatSetup, QDialog):
         elif isinstance(self.mat.mag.BH_curve, (ImportMatrixXls, ImportMatrix)):
             self.mat.mag.BH_curve = ImportMatrixVal(value=self.tab_values.get_data())
             self.set_save_needed(is_save_needed=True)
-
-    def change_type_material(self):
-        """Hide or show units that need to be defined depending on the type of the material
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-
-        if self.c_type_material.currentIndex() == 0:  # Linear
-            self.b_plot_BrmHc.setHidden(True)
-            self.in_Brm20.setHidden(True)
-            self.lf_Brm20.setHidden(True)
-            self.unit_Brm20.setHidden(True)
-            self.in_alpha_Br.setHidden(True)
-            self.lf_alpha_Br.setHidden(True)
-            self.unit_alpha_Br.setHidden(True)
-            self.nav_mag.setCurrentIndex(0)
-
-        elif self.c_type_material.currentIndex() == 1:  # Magnetic
-            self.b_plot_BrmHc.setHidden(False)
-            self.in_Brm20.setHidden(False)
-            self.lf_Brm20.setHidden(False)
-            self.unit_Brm20.setHidden(False)
-            self.in_alpha_Br.setHidden(False)
-            self.lf_alpha_Br.setHidden(False)
-            self.unit_alpha_Br.setHidden(False)
-            self.nav_mag.setCurrentIndex(0)
-
-        else:  # Lamination
-            self.nav_mag.setCurrentIndex(1)
 
     def set_table_values_losses(self):
         """Signal to update the value of the table according to the table
@@ -559,81 +637,3 @@ class DMatSetup(Ui_DMatSetup, QDialog):
                 value=transpose(self.tab_values_losses.get_data())
             )
             self.set_save_needed(is_save_needed=True)
-
-    def s_plot_losses(self):
-        """Signal to plot the value of the Loss table
-
-        Parameters
-        ----------
-        self :
-            A DMatSetup object
-
-        Returns
-        -------
-        None
-        """
-        try:
-            data = self.tab_values_losses.data
-        except Exception as e:
-            self.test_err_msg = f"Error while plotting losses, {e}"
-            log_error(
-                self,
-                self.test_err_msg,
-                get_logger(self.mat.mag),
-                is_popup=True,
-                is_warning=False,
-            )
-
-        if len(data.shape) == 2 and data.shape[1] == 3:
-            # Data in column
-            self.fig, self.ax = plt.subplots()
-            a = data[0, 0]
-            temp = 0
-            end = 0
-            one_curve = True
-            while temp < data.shape[0] - 1:
-                temp += 1
-                if a != data[temp, 0]:
-                    a = format(a, ".8g")
-                    one_curve = False
-                    self.ax.plot(
-                        data[end:temp, 1],
-                        data[end:temp, 2],
-                        label=f" {a} [Hz]",
-                    )
-                    end = temp
-                    a = data[temp, 0]
-
-            if one_curve:
-                a = format(data[0, 0], ".8g")
-                self.ax.plot(
-                    data[:, 1],
-                    data[:, 2],
-                    label=f" {a} [Hz]",
-                )
-
-            else:
-                a = format(a, ".8g")
-                self.ax.plot(
-                    data[end:temp, 1],
-                    data[end:temp, 2],
-                    label=f" {a} [Hz]",
-                )
-
-            self.ax.set_xlabel("B [T]")
-            self.ax.set_ylabel("Loss [W/Kg]")
-            self.ax.set_xlim(left=min(data[:, 1]))
-            self.ax.set_ylim(bottom=min(data[:, 2]))
-
-            self.ax.legend()
-            self.ax.set_yscale("log")
-            self.ax.grid(True)
-            self.ax.set_title("Curve Loss(B)")
-
-            manager = plt.get_current_fig_manager()
-            if manager is not None:
-                manager.set_window_title(f"{self.mat.name}: Curve Loss(B)")
-
-            self.fig.show()
-
-        set_plot_gui_icon()

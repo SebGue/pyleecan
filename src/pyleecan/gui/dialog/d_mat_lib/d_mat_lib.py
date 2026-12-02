@@ -99,343 +99,6 @@ class DMatLib(Ui_DMatLib, QDialog):
         self.w_setup.materialToSave.connect(self.save_material)
         self.w_setup.saveNeededChanged.connect(self.update_material_edit_status)
 
-    def user_path(self, path):
-        """Path to save a material: the library of pyleecan is not written
-
-        Parameters
-        ----------
-        self : DMatLib
-            A DMatLib object
-        path : str
-            Path of the material
-
-        Returns
-        -------
-        path : str
-            The path, in the folder of the user for a file of the library
-        """
-        if is_library_file(path):
-            folder = self.material_dict.get(PATH_KEY)
-            if not folder or is_library_file(folder):
-                folder = config_dict["MAIN"]["MATLIB_DIR"]
-            path = join(folder, basename(path)).replace("\\", "/")
-        makedirs(dirname(abspath(path)), exist_ok=True)
-        return path
-
-    def update_treeview_material(self):
-        """Update the list of Material with the current content of MatLib/Machine
-
-        Parameters
-        ----------
-        self : DMatLib
-            A DMatLib object
-        """
-        material_dict = self.material_dict
-
-        # Filter the material Library
-        self.nav_mat.blockSignals(True)
-        self.nav_mat.clear()
-        for ii, mat in enumerate(material_dict[LIB_KEY]):
-            if self.le_search.text() != "" and not match(
-                ".*" + self.le_search.text().lower() + ".*", str(mat.name).lower()
-            ):
-                continue  # Skip add if not matching filter
-            # Add material name as "005 - M400_50A"
-            mat_text = "%03d" % (ii + 1) + " - " + str(mat.name)
-            if mat in self.edited_material_list:
-                mat_text += " *"
-            self.nav_mat.addItem(mat_text)
-        self.nav_mat.blockSignals(False)
-
-        # Filter the Machine materials
-        self.nav_mat_mach.blockSignals(True)
-        self.nav_mat_mach.clear()
-        for ii, mat in enumerate(material_dict[MACH_KEY]):
-            if self.le_search.text() != "" and not match(
-                ".*" + self.le_search.text().lower() + ".*", str(mat.name).lower()
-            ):
-                continue  # Skip add if not matching filter
-            # Add material name as "005 - M400_50A"
-            mat_text = (
-                "%03d" % (len(material_dict[LIB_KEY]) + ii + 1) + " - " + str(mat.name)
-            )
-            if mat in self.edited_material_list:
-                mat_text += " *"
-            self.nav_mat_mach.addItem(mat_text)
-        self.nav_mat_mach.blockSignals(False)
-
-        # Hide the machine treeview if machine material list is empty
-        if len(material_dict[MACH_KEY]) == 0:
-            self.in_machine_mat.setVisible(False)
-            self.nav_mat_mach.setVisible(False)
-        elif not self.in_machine_mat.isVisible():
-            self.in_machine_mat.setVisible(True)
-            self.nav_mat_mach.setVisible(True)
-
-    def get_current_material(self, is_reference=False):
-        """Return the current selected material
-
-        Parameters
-        ----------
-        self : DMatLib
-            A DMatLib object
-        is_reference : bool
-            False (default): return from edited matlib else from reference
-
-        Returns
-        -------
-        mat, key, index : Material, str, int
-            Material, key of its list and index in it (None without selection)
-        """
-        if is_reference:
-            mat_dict = self.material_dict_ref
-        else:
-            mat_dict = self.material_dict
-
-        # Get the selected material
-        if self.is_lib_mat:
-            if self.nav_mat.currentRow() == -1:  # No material selected
-                return None, None, None
-            index = int(self.nav_mat.currentItem().text()[:3]) - 1
-            key = LIB_KEY
-        else:
-            if self.nav_mat_mach.currentRow() == -1:  # No material selected
-                return None, None, None
-            index = (
-                int(self.nav_mat_mach.currentItem().text()[:3])
-                - 1
-                - len(self.material_dict[LIB_KEY])
-            )
-            key = MACH_KEY
-
-        return mat_dict[key][index], key, index
-
-    def select_current_material(self, index=None, is_lib_mat=True):
-        """Change the current selected material
-
-        Parameters
-        ----------
-        self : DMatLib
-            A DMatLib object
-        index : int
-            Row indew to select in the treeview (None use current)
-        is_lib_mat : bool
-            True: new current is from Library, False from machine
-        """
-        self.is_lib_mat = is_lib_mat
-        if self.is_lib_mat:
-            self.b_switch.setEnabled(True)
-        else:
-            self.b_switch.setEnabled(False)
-        # Set the selected treeview currentRow (if needed)
-        if index is not None:
-            if self.is_lib_mat:
-                self.nav_mat.setCurrentRow(index)
-            else:
-                self.nav_mat_mach.setCurrentRow(index)
-        self.update_material_wid()
-
-    def update_material_wid(self):
-        """Display the current selected material"""
-        material, _, _ = self.get_current_material()
-        is_save_needed = material in self.edited_material_list
-        self.w_setup.set_material(material=material, is_save_needed=is_save_needed)
-
-    def revert_material(self):
-        """Revert current material"""
-
-        mat_ref, key, index = self.get_current_material(is_reference=True)
-        mat = mat_ref.model_copy(deep=True)
-        getLogger(GUI_LOG_NAME).debug("DMatLib: reverting " + str(mat.name))
-        self.material_dict[key][index] = mat
-        self.w_setup.set_material(material=mat, is_save_needed=False)
-        self.update_material_edit_status()  # Set Material to no longer edited
-
-    def save_material(self):
-        """Material have been saved => Update references"""
-        mat, key, index = self.get_current_material()
-
-        # Saving material (if in Library only)
-        if self.is_lib_mat:
-            try:
-                mat.path = self.user_path(mat.path)
-                mat.save(mat.path)
-            except Exception as e:
-                err_msg = (
-                    "Error while saving material "
-                    + str(mat.name)
-                    + " at "
-                    + str(mat.path)
-                    + ":\n"
-                    + str(e)
-                )
-                QMessageBox().critical(
-                    self,
-                    self.tr("Error"),
-                    self.tr(err_msg),
-                )
-                getLogger(GUI_LOG_NAME).error(err_msg)
-                return
-            getLogger(GUI_LOG_NAME).debug(mat.path + " saved")
-
-        # Updating reference
-        getLogger(GUI_LOG_NAME).debug(
-            "DMatLib: Updating reference for " + str(mat.name)
-        )
-        self.material_dict_ref[key][index] = mat.model_copy(deep=True)
-
-        # Update materials in the machine
-        if self.machine is not None:
-            mach_mat_dict = self.machine.get_material_dict(path="self.machine")
-            for mat_path, mach_mat in mach_mat_dict.items():
-                if mach_mat.name == mat.name:  # Use original name
-                    mat_path_split = mat_path.split(".")
-                    setattr(
-                        eval(".".join(mat_path_split[:-1])),
-                        mat_path_split[-1],
-                        self.material_dict_ref[key][index],
-                    )
-                    self.saveNeeded.emit()
-        self.w_setup.set_save_needed(is_save_needed=False)
-
-    def update_material_edit_status(self):
-        """Keep track that the current material is different from the reference
-        and not saved yet
-        """
-        if self.is_lib_mat:  # Available only for library materials
-            mat, _, _ = self.get_current_material()
-            item = self.nav_mat.currentItem()
-            if self.w_setup.is_save_needed:
-                if mat not in self.edited_material_list:
-                    self.edited_material_list.append(mat)
-                # Add "*" in treeview if needed
-                if "*" not in item.text():
-                    item.setText(item.text() + " *")
-            else:
-                if mat in self.edited_material_list:
-                    self.edited_material_list.remove(mat)
-                # Remove "*" in treeview if needed
-                if "*" in item.text():
-                    item.setText(item.text()[:-2])
-
-    #########################################
-    def new_material(self, is_copy=True):
-        """Open the setup material GUI to create a new material according to
-        the current material
-
-        Parameters
-        ----------
-        self : DMatLib
-            A DMatLib object
-        is_copy : bool
-            True copy current material, else use empty material
-        """
-        # Create new material
-        if is_copy:
-            current_mat, _, _ = self.get_current_material()
-            new_mat = current_mat.model_copy(deep=True)
-            if "_copy" not in str(new_mat.name):
-                new_mat.name = str(new_mat.name) + "_copy"
-                new_mat.path = new_mat.path[:-5] + "_copy.json"
-        else:
-            new_mat = empty_all(Material())
-            new_mat.name = "New Material"
-            new_mat.path = join(self.material_dict[PATH_KEY], new_mat.name + ".json")
-        # Adapt name to be unique
-        name_list = [mat.name for mat in self.material_dict[LIB_KEY]]
-        name_list.extend([mat.name for mat in self.material_dict[MACH_KEY]])
-
-        # Renaming the material so that we have "_copy","_copy_2","_copy_3"...
-        if new_mat.name in name_list:
-            # Adding number after copy
-            if new_mat.name[-4:] == "copy":
-                new_mat.name = new_mat.name + "_2"
-            # Setting the index after the current one
-            else:
-                index = 1
-                while int(new_mat.name[-1]) >= index:
-                    index += 1
-                new_mat.name = new_mat.name[:-1]
-                new_mat.name = new_mat.name + str(index)
-            new_mat.path = join(dirname(new_mat.path), new_mat.name + ".json")
-
-        # Save if in MatLib
-        if self.is_lib_mat:
-            try:
-                new_mat.path = self.user_path(new_mat.path)
-                new_mat.save(new_mat.path)
-            except Exception as e:
-                err_msg = (
-                    "Error while saving new material at "
-                    + str(new_mat.path)
-                    + ":\n"
-                    + str(e)
-                )
-                QMessageBox().critical(
-                    self,
-                    self.tr("Error"),
-                    self.tr(err_msg),
-                )
-                getLogger(GUI_LOG_NAME).error(err_msg)
-                return
-
-        # Add material to proper list
-        key = LIB_KEY if self.is_lib_mat else MACH_KEY
-        self.material_dict[key].append(new_mat)
-        self.material_dict_ref[key].append(new_mat)
-        # Update treeview and select current material
-        self.le_search.setText("")
-        self.update_treeview_material()
-        self.select_current_material(
-            index=len(self.material_dict[key]) - 1, is_lib_mat=self.is_lib_mat
-        )
-        # Signal set by WMatSelect to update Combobox
-        self.materialListChanged.emit()
-
-    def edit_in_machine(self):
-        """Copy the material to be edited in the machine only"""
-        # Create new material from unmodified version of material
-        current_mat, _, _ = self.get_current_material(is_reference=True)
-        new_mat = current_mat.model_copy(deep=True)
-        if "_edit" not in str(new_mat.name):
-            new_mat.name = str(new_mat.name) + "_edit"
-            new_mat.path = new_mat.path[:-5] + "_edit.json"
-
-        # Adapt name to be unique
-        name_list = [mat.name for mat in self.material_dict[LIB_KEY]]
-        name_list.extend([mat.name for mat in self.material_dict[MACH_KEY]])
-        if new_mat.name in name_list:
-            index = 1
-            while new_mat.name + "_" + str(index) in name_list:
-                index += 1
-            new_mat.name = new_mat.name + "_" + str(index)
-            new_mat.path = join(dirname(new_mat.path), new_mat.name + ".json")
-
-        # Add material to machine list
-        key = MACH_KEY
-        self.material_dict[key].append(new_mat)
-        self.material_dict_ref[key].append(new_mat)
-        # Update treeview and select current material
-        self.le_search.setText("")
-        self.update_treeview_material()
-        self.select_current_material(
-            index=len(self.material_dict[key]) - 1, is_lib_mat=False
-        )
-        # Update machine to use new material
-        if self.machine is not None:
-            mach_mat_dict = self.machine.get_material_dict(path="self.machine")
-            for mat_path, mach_mat in mach_mat_dict.items():
-                if mach_mat.name == current_mat.name:
-                    mat_path_split = mat_path.split(".")
-                    setattr(
-                        eval(".".join(mat_path_split[:-1])),
-                        mat_path_split[-1],
-                        new_mat.model_copy(deep=True),
-                    )
-                    self.saveNeeded.emit()
-        # Signal set by WMatSelect to update Combobox
-        self.materialListChanged.emit()
-
     def delete_material(self):
         """Delete the selected material from the Library
 
@@ -516,6 +179,162 @@ class DMatLib(Ui_DMatLib, QDialog):
         # Signal set by WMatSelect to update Combobox
         self.materialListChanged.emit()
 
+    def edit_in_machine(self):
+        """Copy the material to be edited in the machine only"""
+        # Create new material from unmodified version of material
+        current_mat, _, _ = self.get_current_material(is_reference=True)
+        new_mat = current_mat.model_copy(deep=True)
+        if "_edit" not in str(new_mat.name):
+            new_mat.name = str(new_mat.name) + "_edit"
+            new_mat.path = new_mat.path[:-5] + "_edit.json"
+
+        # Adapt name to be unique
+        name_list = [mat.name for mat in self.material_dict[LIB_KEY]]
+        name_list.extend([mat.name for mat in self.material_dict[MACH_KEY]])
+        if new_mat.name in name_list:
+            index = 1
+            while new_mat.name + "_" + str(index) in name_list:
+                index += 1
+            new_mat.name = new_mat.name + "_" + str(index)
+            new_mat.path = join(dirname(new_mat.path), new_mat.name + ".json")
+
+        # Add material to machine list
+        key = MACH_KEY
+        self.material_dict[key].append(new_mat)
+        self.material_dict_ref[key].append(new_mat)
+        # Update treeview and select current material
+        self.le_search.setText("")
+        self.update_treeview_material()
+        self.select_current_material(
+            index=len(self.material_dict[key]) - 1, is_lib_mat=False
+        )
+        # Update machine to use new material
+        if self.machine is not None:
+            mach_mat_dict = self.machine.get_material_dict(path="self.machine")
+            for mat_path, mach_mat in mach_mat_dict.items():
+                if mach_mat.name == current_mat.name:
+                    mat_path_split = mat_path.split(".")
+                    setattr(
+                        eval(".".join(mat_path_split[:-1])),
+                        mat_path_split[-1],
+                        new_mat.model_copy(deep=True),
+                    )
+                    self.saveNeeded.emit()
+        # Signal set by WMatSelect to update Combobox
+        self.materialListChanged.emit()
+
+    def get_current_material(self, is_reference=False):
+        """Return the current selected material
+
+        Parameters
+        ----------
+        self : DMatLib
+            A DMatLib object
+        is_reference : bool
+            False (default): return from edited matlib else from reference
+
+        Returns
+        -------
+        mat, key, index : Material, str, int
+            Material, key of its list and index in it (None without selection)
+        """
+        if is_reference:
+            mat_dict = self.material_dict_ref
+        else:
+            mat_dict = self.material_dict
+
+        # Get the selected material
+        if self.is_lib_mat:
+            if self.nav_mat.currentRow() == -1:  # No material selected
+                return None, None, None
+            index = int(self.nav_mat.currentItem().text()[:3]) - 1
+            key = LIB_KEY
+        else:
+            if self.nav_mat_mach.currentRow() == -1:  # No material selected
+                return None, None, None
+            index = (
+                int(self.nav_mat_mach.currentItem().text()[:3])
+                - 1
+                - len(self.material_dict[LIB_KEY])
+            )
+            key = MACH_KEY
+
+        return mat_dict[key][index], key, index
+
+    #########################################
+    def new_material(self, is_copy=True):
+        """Open the setup material GUI to create a new material according to
+        the current material
+
+        Parameters
+        ----------
+        self : DMatLib
+            A DMatLib object
+        is_copy : bool
+            True copy current material, else use empty material
+        """
+        # Create new material
+        if is_copy:
+            current_mat, _, _ = self.get_current_material()
+            new_mat = current_mat.model_copy(deep=True)
+            if "_copy" not in str(new_mat.name):
+                new_mat.name = str(new_mat.name) + "_copy"
+                new_mat.path = new_mat.path[:-5] + "_copy.json"
+        else:
+            new_mat = empty_all(Material())
+            new_mat.name = "New Material"
+            new_mat.path = join(self.material_dict[PATH_KEY], new_mat.name + ".json")
+        # Adapt name to be unique
+        name_list = [mat.name for mat in self.material_dict[LIB_KEY]]
+        name_list.extend([mat.name for mat in self.material_dict[MACH_KEY]])
+
+        # Renaming the material so that we have "_copy","_copy_2","_copy_3"...
+        if new_mat.name in name_list:
+            # Adding number after copy
+            if new_mat.name[-4:] == "copy":
+                new_mat.name = new_mat.name + "_2"
+            # Setting the index after the current one
+            else:
+                index = 1
+                while int(new_mat.name[-1]) >= index:
+                    index += 1
+                new_mat.name = new_mat.name[:-1]
+                new_mat.name = new_mat.name + str(index)
+            new_mat.path = join(dirname(new_mat.path), new_mat.name + ".json")
+
+        # Save if in MatLib
+        if self.is_lib_mat:
+            try:
+                new_mat.path = self.user_path(new_mat.path)
+                new_mat.save(new_mat.path)
+            except Exception as e:
+                err_msg = (
+                    "Error while saving new material at "
+                    + str(new_mat.path)
+                    + ":\n"
+                    + str(e)
+                )
+                QMessageBox().critical(
+                    self,
+                    self.tr("Error"),
+                    self.tr(err_msg),
+                )
+                getLogger(GUI_LOG_NAME).error(err_msg)
+                return
+
+        # Add material to proper list
+        key = LIB_KEY if self.is_lib_mat else MACH_KEY
+        self.material_dict[key].append(new_mat)
+        self.material_dict_ref[key].append(new_mat)
+        # Update treeview and select current material
+        self.le_search.setText("")
+        self.update_treeview_material()
+        self.select_current_material(
+            index=len(self.material_dict[key]) - 1, is_lib_mat=self.is_lib_mat
+        )
+        # Signal set by WMatSelect to update Combobox
+        self.materialListChanged.emit()
+
     def rename_material(self):
         """Rename the selected material from the Library/Machine
 
@@ -587,6 +406,187 @@ class DMatLib(Ui_DMatLib, QDialog):
 
         # Signal set by WMatSelect to update Combobox
         self.materialListChanged.emit()
+
+    def revert_material(self):
+        """Revert current material"""
+
+        mat_ref, key, index = self.get_current_material(is_reference=True)
+        mat = mat_ref.model_copy(deep=True)
+        getLogger(GUI_LOG_NAME).debug("DMatLib: reverting " + str(mat.name))
+        self.material_dict[key][index] = mat
+        self.w_setup.set_material(material=mat, is_save_needed=False)
+        self.update_material_edit_status()  # Set Material to no longer edited
+
+    def save_material(self):
+        """Material have been saved => Update references"""
+        mat, key, index = self.get_current_material()
+
+        # Saving material (if in Library only)
+        if self.is_lib_mat:
+            try:
+                mat.path = self.user_path(mat.path)
+                mat.save(mat.path)
+            except Exception as e:
+                err_msg = (
+                    "Error while saving material "
+                    + str(mat.name)
+                    + " at "
+                    + str(mat.path)
+                    + ":\n"
+                    + str(e)
+                )
+                QMessageBox().critical(
+                    self,
+                    self.tr("Error"),
+                    self.tr(err_msg),
+                )
+                getLogger(GUI_LOG_NAME).error(err_msg)
+                return
+            getLogger(GUI_LOG_NAME).debug(mat.path + " saved")
+
+        # Updating reference
+        getLogger(GUI_LOG_NAME).debug(
+            "DMatLib: Updating reference for " + str(mat.name)
+        )
+        self.material_dict_ref[key][index] = mat.model_copy(deep=True)
+
+        # Update materials in the machine
+        if self.machine is not None:
+            mach_mat_dict = self.machine.get_material_dict(path="self.machine")
+            for mat_path, mach_mat in mach_mat_dict.items():
+                if mach_mat.name == mat.name:  # Use original name
+                    mat_path_split = mat_path.split(".")
+                    setattr(
+                        eval(".".join(mat_path_split[:-1])),
+                        mat_path_split[-1],
+                        self.material_dict_ref[key][index],
+                    )
+                    self.saveNeeded.emit()
+        self.w_setup.set_save_needed(is_save_needed=False)
+
+    def select_current_material(self, index=None, is_lib_mat=True):
+        """Change the current selected material
+
+        Parameters
+        ----------
+        self : DMatLib
+            A DMatLib object
+        index : int
+            Row indew to select in the treeview (None use current)
+        is_lib_mat : bool
+            True: new current is from Library, False from machine
+        """
+        self.is_lib_mat = is_lib_mat
+        if self.is_lib_mat:
+            self.b_switch.setEnabled(True)
+        else:
+            self.b_switch.setEnabled(False)
+        # Set the selected treeview currentRow (if needed)
+        if index is not None:
+            if self.is_lib_mat:
+                self.nav_mat.setCurrentRow(index)
+            else:
+                self.nav_mat_mach.setCurrentRow(index)
+        self.update_material_wid()
+
+    def update_material_edit_status(self):
+        """Keep track that the current material is different from the reference
+        and not saved yet
+        """
+        if self.is_lib_mat:  # Available only for library materials
+            mat, _, _ = self.get_current_material()
+            item = self.nav_mat.currentItem()
+            if self.w_setup.is_save_needed:
+                if mat not in self.edited_material_list:
+                    self.edited_material_list.append(mat)
+                # Add "*" in treeview if needed
+                if "*" not in item.text():
+                    item.setText(item.text() + " *")
+            else:
+                if mat in self.edited_material_list:
+                    self.edited_material_list.remove(mat)
+                # Remove "*" in treeview if needed
+                if "*" in item.text():
+                    item.setText(item.text()[:-2])
+
+    def update_material_wid(self):
+        """Display the current selected material"""
+        material, _, _ = self.get_current_material()
+        is_save_needed = material in self.edited_material_list
+        self.w_setup.set_material(material=material, is_save_needed=is_save_needed)
+
+    def update_treeview_material(self):
+        """Update the list of Material with the current content of MatLib/Machine
+
+        Parameters
+        ----------
+        self : DMatLib
+            A DMatLib object
+        """
+        material_dict = self.material_dict
+
+        # Filter the material Library
+        self.nav_mat.blockSignals(True)
+        self.nav_mat.clear()
+        for ii, mat in enumerate(material_dict[LIB_KEY]):
+            if self.le_search.text() != "" and not match(
+                ".*" + self.le_search.text().lower() + ".*", str(mat.name).lower()
+            ):
+                continue  # Skip add if not matching filter
+            # Add material name as "005 - M400_50A"
+            mat_text = "%03d" % (ii + 1) + " - " + str(mat.name)
+            if mat in self.edited_material_list:
+                mat_text += " *"
+            self.nav_mat.addItem(mat_text)
+        self.nav_mat.blockSignals(False)
+
+        # Filter the Machine materials
+        self.nav_mat_mach.blockSignals(True)
+        self.nav_mat_mach.clear()
+        for ii, mat in enumerate(material_dict[MACH_KEY]):
+            if self.le_search.text() != "" and not match(
+                ".*" + self.le_search.text().lower() + ".*", str(mat.name).lower()
+            ):
+                continue  # Skip add if not matching filter
+            # Add material name as "005 - M400_50A"
+            mat_text = (
+                "%03d" % (len(material_dict[LIB_KEY]) + ii + 1) + " - " + str(mat.name)
+            )
+            if mat in self.edited_material_list:
+                mat_text += " *"
+            self.nav_mat_mach.addItem(mat_text)
+        self.nav_mat_mach.blockSignals(False)
+
+        # Hide the machine treeview if machine material list is empty
+        if len(material_dict[MACH_KEY]) == 0:
+            self.in_machine_mat.setVisible(False)
+            self.nav_mat_mach.setVisible(False)
+        elif not self.in_machine_mat.isVisible():
+            self.in_machine_mat.setVisible(True)
+            self.nav_mat_mach.setVisible(True)
+
+    def user_path(self, path):
+        """Path to save a material: the library of pyleecan is not written
+
+        Parameters
+        ----------
+        self : DMatLib
+            A DMatLib object
+        path : str
+            Path of the material
+
+        Returns
+        -------
+        path : str
+            The path, in the folder of the user for a file of the library
+        """
+        if is_library_file(path):
+            folder = self.material_dict.get(PATH_KEY)
+            if not folder or is_library_file(folder):
+                folder = config_dict["MAIN"]["MATLIB_DIR"]
+            path = join(folder, basename(path)).replace("\\", "/")
+        makedirs(dirname(abspath(path)), exist_ok=True)
+        return path
 
 
 def update_text(label, name, value, unit):

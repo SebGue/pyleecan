@@ -130,6 +130,36 @@ class WNotch(Ui_WNotch, QWidget):
         self.c_alpha_unit.currentIndexChanged.connect(self.set_alpha_unit)
         self.b_plot.clicked.connect(self.preview_notch)
 
+    def apply_draft(self):
+        """Put the shape being edited in the notch, even if it is not finished"""
+        if isinstance(self.w_notch, SlotPage):
+            self.w_notch.apply_draft()
+
+    def check(self):
+        """Check that the current machine have all the needed field set
+
+        Parameters
+        ----------
+        self : WNotch
+            A WnotchMag widget
+
+        Returns
+        -------
+        error : str
+            Error message (return None if no error)
+        """
+
+        if isinstance(self.w_notch, SlotPage):
+            return self.w_notch.problem()
+        return self.w_notch.check(self.lam_notch)
+
+    def connect_notch(self):
+        """Connect the signals of the page giving the shape of the notch"""
+        if isinstance(self.w_notch, PWSlotUD):  # Update Zs
+            self.w_notch.ZsChanged.connect(self.set_Zs_UD)
+        else:
+            self.w_notch.draftApplied.connect(self.update_shape)
+
     def emit_save(self):
         """Send a saveNeeded signal to the DMachineSetup"""
         self.saveNeeded.emit()
@@ -157,15 +187,6 @@ class WNotch(Ui_WNotch, QWidget):
             self.obj.notch[self.index].alpha = self.lf_alpha.value() * pi / 180
         if isinstance(self.w_notch, PWSlotUD):
             self.w_notch.update_graph()
-
-    def set_Zn(self):
-        """Set the value of Zn"""
-        self.lam_notch.slot.Zs = self.si_Zn.value()
-        if isinstance(self.w_notch, PWSlotUD):
-            self.w_notch.update_graph()
-        elif isinstance(self.w_notch, SlotPage):
-            self.w_notch.draft.set("Zs", self.si_Zn.value())
-            self.w_notch.draft_changed()
 
     def set_alpha_unit(self):
         """Change the current unit of alpha"""
@@ -219,21 +240,14 @@ class WNotch(Ui_WNotch, QWidget):
         # Notify the machine GUI that the machine has changed
         self.saveNeeded.emit()
 
-    def connect_notch(self):
-        """Connect the signals of the page giving the shape of the notch"""
-        if isinstance(self.w_notch, PWSlotUD):  # Update Zs
-            self.w_notch.ZsChanged.connect(self.set_Zs_UD)
-        else:
-            self.w_notch.draftApplied.connect(self.update_shape)
-
-    def update_shape(self):
-        """The notch gets the shape being edited"""
-        self.obj.notch[self.index].notch_shape = self.lam_notch.slot
-
-    def apply_draft(self):
-        """Put the shape being edited in the notch, even if it is not finished"""
-        if isinstance(self.w_notch, SlotPage):
-            self.w_notch.apply_draft()
+    def set_Zn(self):
+        """Set the value of Zn"""
+        self.lam_notch.slot.Zs = self.si_Zn.value()
+        if isinstance(self.w_notch, PWSlotUD):
+            self.w_notch.update_graph()
+        elif isinstance(self.w_notch, SlotPage):
+            self.w_notch.draft.set("Zs", self.si_Zn.value())
+            self.w_notch.draft_changed()
 
     def set_Zs_UD(self):
         """Update the number of slots from the user-defined slot"""
@@ -242,20 +256,6 @@ class WNotch(Ui_WNotch, QWidget):
         self.obj.notch[self.index].notch_shape = self.w_notch.slot  # Update pointer
         self.si_Zn.blockSignals(False)
 
-    def check(self):
-        """Check that the current machine have all the needed field set
-
-        Parameters
-        ----------
-        self : WNotch
-            A WnotchMag widget
-
-        Returns
-        -------
-        error : str
-            Error message (return None if no error)
-        """
-
-        if isinstance(self.w_notch, SlotPage):
-            return self.w_notch.problem()
-        return self.w_notch.check(self.lam_notch)
+    def update_shape(self):
+        """The notch gets the shape being edited"""
+        self.obj.notch[self.index].notch_shape = self.lam_notch.slot

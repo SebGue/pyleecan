@@ -33,6 +33,12 @@ class PHoleM62(Ui_PHoleM62, HolePage):
     empty_image = "HoleM62_empty_int_rotor"
     """Schematics of the hole without magnet"""
 
+    def get_image(self):
+        """Name of the schematics to show"""
+        if self.has_magnet() and self.hole.W0_is_rad:
+            return "HoleM62_mag_int_rotor_radial"
+        return super().get_image()
+
     def init_page(self):
         """Setup of the other widgets of the page"""
         super().init_page()
@@ -48,9 +54,3 @@ class PHoleM62(Ui_PHoleM62, HolePage):
         """Signal to update the unit of a field and the type of its dimension"""
         super().set_unit(name, index)
         self.ck_is_radial.setChecked(self.hole.W0_is_rad)
-
-    def get_image(self):
-        """Name of the schematics to show"""
-        if self.has_magnet() and self.hole.W0_is_rad:
-            return "HoleM62_mag_int_rotor_radial"
-        return super().get_image()

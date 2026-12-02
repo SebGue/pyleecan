@@ -63,25 +63,6 @@ class SidebarWindow(QtWidgets.QMainWindow):
         self.show()
         self.centerOnScreen()
 
-    def close_application(self):
-        """Close the application"""
-        sys.exit()
-
-    def switch_stack(self, btn):
-        """Show the widget of a button and run its function"""
-        # print('Button Nbr. %2d pressed' % btn)
-        self.io_stack.setCurrentIndex(btn)  # set stack
-        if self.btn_grp_fct[btn] is not None:  # execute user function
-            self.btn_grp_fct[btn]()
-
-    def centerOnScreen(self):
-        """centerOnScreen() - Centers the window on the screen."""
-        screen = self.screen()
-        geometry = screen.availableGeometry()
-        x = (geometry.width() - self.width()) // 2 + geometry.x()
-        y = (geometry.height() - self.height()) // 2 + geometry.y()
-        self.move(x, y)
-
     def addSubWindow(self, name, widget, btn_fct=None):
         """add a new sub window to the stack including the coresponding button"""
         # Button
@@ -96,6 +77,22 @@ class SidebarWindow(QtWidgets.QMainWindow):
         # Stack
         self.io_stack.addWidget(widget)
 
+    def centerOnScreen(self):
+        """centerOnScreen() - Centers the window on the screen."""
+        screen = self.screen()
+        geometry = screen.availableGeometry()
+        x = (geometry.width() - self.width()) // 2 + geometry.x()
+        y = (geometry.height() - self.height()) // 2 + geometry.y()
+        self.move(x, y)
+
+    def close_application(self):
+        """Close the application"""
+        sys.exit()
+
+    def closeEvent(self, event):
+        """Overload the methode to call DesignWidget.closeEvent"""
+        self.DesignWidget.closeEvent(event)
+
     def eventFilter(self, obj, event):
         """
         Event Filter to disable 'Esc'-Key in a Widgets.
@@ -107,6 +104,9 @@ class SidebarWindow(QtWidgets.QMainWindow):
                 return True
         return super(SidebarWindow, self).eventFilter(obj, event)
 
-    def closeEvent(self, event):
-        """Overload the methode to call DesignWidget.closeEvent"""
-        self.DesignWidget.closeEvent(event)
+    def switch_stack(self, btn):
+        """Show the widget of a button and run its function"""
+        # print('Button Nbr. %2d pressed' % btn)
+        self.io_stack.setCurrentIndex(btn)  # set stack
+        if self.btn_grp_fct[btn] is not None:  # execute user function
+            self.btn_grp_fct[btn]()

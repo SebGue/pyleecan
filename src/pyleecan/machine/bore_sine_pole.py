@@ -65,6 +65,57 @@ class BoreSinePole(Bore):
     W0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
     """Width of the pole"""
 
+    @staticmethod
+    def _get_phi(obj: BoreSinePole, w, *, lam: Lamination) -> float:
+        """Return the angle of the pole width
+
+        Parameters
+        ----------
+        obj : BoreSinePole
+            a BoreSinePole object
+
+        Returns
+        -------
+        phi : float
+            angle of the pole width [rad]
+        """
+        phi_max = BoreSinePole._get_phi_max(obj, lam=lam)
+        phi = scipy_optimize.fmin(
+            lambda x: (
+                abs(obj.get_pole_shape(x, lam=lam).imag - w / 2) + max(x - phi_max, 0)
+            ),
+            0,
+            disp=False,
+        )[0]
+        return phi
+
+    @staticmethod
+    def _get_phi_max(obj, *, lam):
+        """ "Internal method to get max. pole angle."""
+        phi_max = scipy_optimize.fmin(
+            lambda x: -obj.get_pole_shape(x, lam=lam).imag, 0, disp=False
+        )[0]
+        return min(np.pi / 2, phi_max)
+
+    @staticmethod
+    def _get_pole_width_max(obj: BoreSinePole, *, lam: Lamination) -> float:
+        """Return the max. pole width and the angle of the max. pole width
+
+        Parameters
+        ----------
+        obj : BoreSinePole
+            a BoreSinePole object
+
+        Returns
+        -------
+        w_max : float
+            max. pole width [m]
+        """
+        phi_max = BoreSinePole._get_phi_max(obj, lam=lam)
+        w_max = 2 * obj.get_pole_shape(phi_max, lam=lam).imag
+
+        return w_max
+
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore
 
@@ -180,57 +231,6 @@ class BoreSinePole(Bore):
                 )
 
         return bore_list
-
-    @staticmethod
-    def _get_phi(obj: BoreSinePole, w, *, lam: Lamination) -> float:
-        """Return the angle of the pole width
-
-        Parameters
-        ----------
-        obj : BoreSinePole
-            a BoreSinePole object
-
-        Returns
-        -------
-        phi : float
-            angle of the pole width [rad]
-        """
-        phi_max = BoreSinePole._get_phi_max(obj, lam=lam)
-        phi = scipy_optimize.fmin(
-            lambda x: (
-                abs(obj.get_pole_shape(x, lam=lam).imag - w / 2) + max(x - phi_max, 0)
-            ),
-            0,
-            disp=False,
-        )[0]
-        return phi
-
-    @staticmethod
-    def _get_phi_max(obj, *, lam):
-        """ "Internal method to get max. pole angle."""
-        phi_max = scipy_optimize.fmin(
-            lambda x: -obj.get_pole_shape(x, lam=lam).imag, 0, disp=False
-        )[0]
-        return min(np.pi / 2, phi_max)
-
-    @staticmethod
-    def _get_pole_width_max(obj: BoreSinePole, *, lam: Lamination) -> float:
-        """Return the max. pole width and the angle of the max. pole width
-
-        Parameters
-        ----------
-        obj : BoreSinePole
-            a BoreSinePole object
-
-        Returns
-        -------
-        w_max : float
-            max. pole width [m]
-        """
-        phi_max = BoreSinePole._get_phi_max(obj, lam=lam)
-        w_max = 2 * obj.get_pole_shape(phi_max, lam=lam).imag
-
-        return w_max
 
     def get_pole_shape(self, phi: float, *, lam: Lamination) -> complex:
         """Return the complex coordinates of the point at phi

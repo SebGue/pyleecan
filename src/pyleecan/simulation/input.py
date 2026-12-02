@@ -95,10 +95,6 @@ class Input(PyleecanModel):
 
         def gen_input(self, *args: Any, **kwargs: Any) -> None: ...
 
-    def needed_OP(self) -> _field_type_OP:
-        """Operating point, which must be set"""
-        return needed(self.OP, "OP")
-
     def comp_axes(
         self,
         axes_list: list,
@@ -549,3 +545,7 @@ class Input(PyleecanModel):
             Time = Time.to_linspace()
 
         return Time
+
+    def needed_OP(self) -> _field_type_OP:
+        """Operating point, which must be set"""
+        return needed(self.OP, "OP")

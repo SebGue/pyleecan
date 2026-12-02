@@ -93,56 +93,9 @@ class WImportExcel(Ui_WImportExcel, QDialog):
         self.b_ok.clicked.connect(self.save)
         self.b_cancel.clicked.connect(self.cancel)
 
-    def update_widget(self):
-        """Fill the widget with the current value of the data"""
-        self.set_sheet_list()
-        self.le_range.setText(self.data.usecols)
-
-    def set_sheet_list(self):
-        """Complete the combobox with the sheet name from the Excel file"""
-        if is_excel_file(self.load_path):
-            # Get Sheet names
-            with pd.ExcelFile(self.load_path) as xls_file:  # Closed: not locked on Windows
-                sheet_names = xls_file.sheet_names
-            # Disable combobox if only one sheet
-            if len(sheet_names) > 1:
-                self.c_sheet.setEnabled(True)
-            else:
-                self.c_sheet.setEnabled(False)
-            self.c_sheet.blockSignals(True)
-            # Fill combobox
-            self.c_sheet.clear()
-            for name in sheet_names:
-                self.c_sheet.addItem(name)
-            # Select current index
-            if (
-                self.data.sheet not in ["", None]
-                and self.data.sheet in sheet_names
-            ):
-                self.c_sheet.setCurrentText(self.data.sheet)
-            else:
-                self.data.sheet = sheet_names[0]
-                self.c_sheet.setCurrentIndex(0)
-            self.c_sheet.blockSignals(False)
-        else:
-            self.c_sheet.setEnabled(False)
-
-    def set_sheet(self):
-        """Change the current sheet selected"""
-        self.data.sheet = self.c_sheet.currentText()
-
-    def set_range(self):
-        """Change the range of data selected"""
-        if pattern_validation_input.match(self.le_range.text()) is not None:
-            self.b_ok.setEnabled(True)
-            pattern_row = r"\d+"
-            pattern_cols = r"[a-zA-Z]{1,}"
-            str_row_list = re.findall(pattern_row, self.le_range.text())
-            self.int_row_list = list(map(int, str_row_list))
-            str_col_list = re.findall(pattern_cols, self.le_range.text())
-            self.cols = str_col_list[0].upper() + ":" + str_col_list[1].upper()
-        else:
-            self.b_ok.setEnabled(False)
+    def cancel(self):
+        """Close"""
+        self.close()
 
     def s_convert(self):
         """Convert data to ImportMatrixVal"""
@@ -174,9 +127,56 @@ class WImportExcel(Ui_WImportExcel, QDialog):
             self.datas = numpy.array(self.data_reversed)
         self.accept()
 
-    def cancel(self):
-        """Close"""
-        self.close()
+    def set_range(self):
+        """Change the range of data selected"""
+        if pattern_validation_input.match(self.le_range.text()) is not None:
+            self.b_ok.setEnabled(True)
+            pattern_row = r"\d+"
+            pattern_cols = r"[a-zA-Z]{1,}"
+            str_row_list = re.findall(pattern_row, self.le_range.text())
+            self.int_row_list = list(map(int, str_row_list))
+            str_col_list = re.findall(pattern_cols, self.le_range.text())
+            self.cols = str_col_list[0].upper() + ":" + str_col_list[1].upper()
+        else:
+            self.b_ok.setEnabled(False)
+
+    def set_sheet(self):
+        """Change the current sheet selected"""
+        self.data.sheet = self.c_sheet.currentText()
+
+    def set_sheet_list(self):
+        """Complete the combobox with the sheet name from the Excel file"""
+        if is_excel_file(self.load_path):
+            # Get Sheet names
+            with pd.ExcelFile(self.load_path) as xls_file:  # Closed: not locked on Windows
+                sheet_names = xls_file.sheet_names
+            # Disable combobox if only one sheet
+            if len(sheet_names) > 1:
+                self.c_sheet.setEnabled(True)
+            else:
+                self.c_sheet.setEnabled(False)
+            self.c_sheet.blockSignals(True)
+            # Fill combobox
+            self.c_sheet.clear()
+            for name in sheet_names:
+                self.c_sheet.addItem(name)
+            # Select current index
+            if (
+                self.data.sheet not in ["", None]
+                and self.data.sheet in sheet_names
+            ):
+                self.c_sheet.setCurrentText(self.data.sheet)
+            else:
+                self.data.sheet = sheet_names[0]
+                self.c_sheet.setCurrentIndex(0)
+            self.c_sheet.blockSignals(False)
+        else:
+            self.c_sheet.setEnabled(False)
+
+    def update_widget(self):
+        """Fill the widget with the current value of the data"""
+        self.set_sheet_list()
+        self.le_range.setText(self.data.usecols)
 
 
 def is_excel_file(file_path):

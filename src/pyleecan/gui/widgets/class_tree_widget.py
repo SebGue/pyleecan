@@ -44,6 +44,61 @@ class ClassTreeWidget(QDialog):
         # === Generate content ===
         self.generate()
 
+    def addRow(self, parent, name="", desc=""):
+        """Add a new row to the parent item."""
+        item = QtGui.QStandardItem(name)
+        item.setEditable(False)
+        item.setData(desc)
+        parent.appendRow([item])
+        return item
+
+    def generate(self):
+        """Method to (recursively) build the tree (view) of the data object."""
+        self.treeDict = dict()
+        for key in self.keys:
+            self.genTreeDict(key, self.treeDict)
+
+        self.genTreeView(self.treeDict)
+
+        # set first row active & expand all branches
+        index = self.treeView.model().index(0, 0)
+        self.treeView.setCurrentIndex(index)
+        self.treeView.expandAll()
+        wHint = self.treeView.sizeHintForColumn(0)
+        self.treeView.setMinimumWidth(wHint)
+        self.treeView.setColumnWidth(0, wHint)
+        if not self.expandAll:
+            self.treeView.collapseAll()
+
+    def genTreeDict(self, key, parent):
+        """Generate a dict structure of the classes recursively on the parent dict."""
+        parent[key] = dict()
+        for typ in self.classDict[key]["daughters"]:
+            if key == self.classDict[typ]["mother"]:
+                self.genTreeDict(typ, parent[key])
+
+    def genTreeView(self, tree, parent=None):
+        """Generate the view item structure on the parent item."""
+        # init if root
+        if parent is None:
+            parent = self.rootNode
+            self.rootNode.removeRows(0, self.rootNode.rowCount())
+
+        for key, item in tree.items():
+            desc = (
+                f"Class: {key} \nPackage: {self.classDict[key]['package']}"
+                + f"\nDescription: {self.classDict[key]['desc']}"
+            )
+            row = self.addRow(parent, key, desc)
+
+            if item:
+                self.genTreeView(item, parent=row)
+
+    def getSelectedClass(self):
+        """Get the currently selected class by its name."""
+        index = self.selectionModel.selectedIndexes()[0]
+        return self.model.itemFromIndex(index).text()
+
     def onClassSelected(self, index):
         """Method to accept the selection if a class was double clicked."""
         if index.isValid():
@@ -54,11 +109,6 @@ class ClassTreeWidget(QDialog):
         index = itSelection.indexes()[0]
         desc = self.model.itemFromIndex(index).data()
         self.text.setText(desc)
-
-    def getSelectedClass(self):
-        """Get the currently selected class by its name."""
-        index = self.selectionModel.selectedIndexes()[0]
-        return self.model.itemFromIndex(index).text()
 
     def setupUi(self):
         """Init. the UI."""
@@ -110,53 +160,3 @@ class ClassTreeWidget(QDialog):
         layout.addWidget(self.buttons)
 
         self.setLayout(layout)
-
-    def generate(self):
-        """Method to (recursively) build the tree (view) of the data object."""
-        self.treeDict = dict()
-        for key in self.keys:
-            self.genTreeDict(key, self.treeDict)
-
-        self.genTreeView(self.treeDict)
-
-        # set first row active & expand all branches
-        index = self.treeView.model().index(0, 0)
-        self.treeView.setCurrentIndex(index)
-        self.treeView.expandAll()
-        wHint = self.treeView.sizeHintForColumn(0)
-        self.treeView.setMinimumWidth(wHint)
-        self.treeView.setColumnWidth(0, wHint)
-        if not self.expandAll:
-            self.treeView.collapseAll()
-
-    def genTreeDict(self, key, parent):
-        """Generate a dict structure of the classes recursively on the parent dict."""
-        parent[key] = dict()
-        for typ in self.classDict[key]["daughters"]:
-            if key == self.classDict[typ]["mother"]:
-                self.genTreeDict(typ, parent[key])
-
-    def genTreeView(self, tree, parent=None):
-        """Generate the view item structure on the parent item."""
-        # init if root
-        if parent is None:
-            parent = self.rootNode
-            self.rootNode.removeRows(0, self.rootNode.rowCount())
-
-        for key, item in tree.items():
-            desc = (
-                f"Class: {key} \nPackage: {self.classDict[key]['package']}"
-                + f"\nDescription: {self.classDict[key]['desc']}"
-            )
-            row = self.addRow(parent, key, desc)
-
-            if item:
-                self.genTreeView(item, parent=row)
-
-    def addRow(self, parent, name="", desc=""):
-        """Add a new row to the parent item."""
-        item = QtGui.QStandardItem(name)
-        item.setEditable(False)
-        item.setData(desc)
-        parent.appendRow([item])
-        return item

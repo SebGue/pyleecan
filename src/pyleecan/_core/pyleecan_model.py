@@ -63,18 +63,6 @@ from pyleecan._core.loading import (
 from pyleecan._core.validation_errors import check_error
 
 
-def _import_model(class_name):
-    """Class of serialized data ("__class__" key), only known at runtime."""
-    from pyleecan._core.errors import InitUnKnowClassError
-
-    try:
-        return import_class(class_name)
-    except InitUnKnowClassError as error:
-        raise PydanticCustomError(
-            "unknown_class", "Unknown class {class_name}", {"class_name": class_name}
-        ) from error
-
-
 def _to_ndarray(value):
     if isinstance(value, np.ndarray):
         return value
@@ -98,40 +86,12 @@ _FAST: dict[type, FastFields] = {}
 """Checks of each class, found once"""
 
 
-def _fast(cls):
-    """Checks of a class without pydantic."""
-    fast = _FAST.get(cls)
-    if fast is None:
-        fast = fast_fields(cls, PyleecanModel)
-        if cls.__pydantic_complete__:
-            _FAST[cls] = fast
-    return fast
-
-
 _EQUALITY: dict[type, tuple[Any, list[str]]] = {}
 """Values of the fields holding a number or a text, names of the others, of each class"""
 
 
-def _equality(cls):
-    fields = cls.__pydantic_fields__
-    numbers = [name for name, info in fields.items() if is_scalar(info.annotation)]
-    getter = itemgetter(*numbers) if numbers else lambda values: None
-    others = [name for name in fields if name not in numbers]
-    _EQUALITY[cls] = getter, others
-    return _EQUALITY[cls]
-
-
 _DEFERRED_SETTERS = ContextVar("_DEFERRED_SETTERS", default=frozenset())
 """Custom-setter fields of the object being built, set after its validation"""
-
-
-def _set_state(obj, values, fields_set):
-    """Fill a new object with valid values."""
-    set_attribute = object.__setattr__
-    set_attribute(obj, "__dict__", values)
-    set_attribute(obj, "__pydantic_fields_set__", fields_set)
-    set_attribute(obj, "__pydantic_extra__", None)
-    set_attribute(obj, "__pydantic_private__", None)
 
 
 class PyleecanModel(BaseModel, PyleecanBase):
@@ -150,17 +110,37 @@ class PyleecanModel(BaseModel, PyleecanBase):
         validate_by_alias=True,
         serialize_by_alias=True,
     )
-
-    @classmethod
-    def __pydantic_init_subclass__(cls, **kwargs):
-        super().__pydantic_init_subclass__(**kwargs)
-        LOOKUP.register(cls)  # User classes: loaded by their name
-
     _custom_setters: ClassVar[tuple[str, ...]] = ()
     """Fields set by a method (_set_<field>)"""
-
     _none_is_default: ClassVar[tuple[str, ...]] = ()
     """Fields whose None, in a file, is the default value"""
+    __hash__ = None
+
+    def __deepcopy__(self, memo=None):
+        cls = type(self)
+        if cls.__private_attributes__:  # User class
+            return super().__deepcopy__(memo)
+        obj = cls.__new__(cls)  # Already valid values
+        values = {
+            name: value if type(value) in SCALARS else deepcopy(value, memo)
+            for name, value in self.__dict__.items()
+        }
+        _set_state(obj, values, self.__pydantic_fields_set__.copy())
+        return obj
+
+    def __eq__(self, other):
+        # BaseModel.__eq__ fails on ndarray fields
+        if type(other) is not type(self):
+            return False
+        values, others = self.__dict__, other.__dict__
+        cls = type(self)
+        numbers, names = _EQUALITY.get(cls) or _equality(cls)
+        if numbers(values) != numbers(others):
+            names = values  # NaN, or different
+        for name in names:
+            if not values_equal(values[name], others[name]):
+                return False
+        return True
 
     def __init__(self, /, **data):
         cls = type(self)
@@ -191,12 +171,10 @@ class PyleecanModel(BaseModel, PyleecanBase):
         finally:
             _DEFERRED_SETTERS.reset(token)
 
-    def model_post_init(self, context):
-        """Run the custom setters on the values which are not given"""
-        deferred = _DEFERRED_SETTERS.get()
-        for name in self._custom_setters:
-            if name not in deferred:  # Called by __init__ with the given value
-                call_custom_setter(self, name, getattr(self, name))
+    @classmethod
+    def __pydantic_init_subclass__(cls, **kwargs):
+        super().__pydantic_init_subclass__(**kwargs)
+        LOOKUP.register(cls)  # User classes: loaded by their name
 
     def __setattr__(self, name, value):
         cls = type(self)
@@ -222,10 +200,23 @@ class PyleecanModel(BaseModel, PyleecanBase):
         except ValidationError as error:
             raise check_error(type(self), error) from error
 
+    def __sizeof__(self):
+        """Size of the object with its fields"""
+        return object.__sizeof__(self) + sum(map(size_of, self.__dict__.values()))
+
     @field_validator("*", mode="before")
     @classmethod
     def _convert_value(cls, value, info):
         return convert_value(cls, info.field_name, value)
+
+    @model_serializer(mode="wrap")
+    def _dump_class(self, handler):
+        data = handler(self)
+        if not isinstance(data, dict):
+            # None in a field typed with a class (incomplete object)
+            return data
+        data["__class__"] = type(self).__name__
+        return data
 
     @model_validator(mode="wrap")
     @classmethod
@@ -256,46 +247,11 @@ class PyleecanModel(BaseModel, PyleecanBase):
         put_empty_items(obj, items)
         return obj
 
-    @model_serializer(mode="wrap")
-    def _dump_class(self, handler):
-        data = handler(self)
-        if not isinstance(data, dict):
-            # None in a field typed with a class (incomplete object)
-            return data
-        data["__class__"] = type(self).__name__
-        return data
-
-    def __eq__(self, other):
-        # BaseModel.__eq__ fails on ndarray fields
-        if type(other) is not type(self):
-            return False
-        values, others = self.__dict__, other.__dict__
-        cls = type(self)
-        numbers, names = _EQUALITY.get(cls) or _equality(cls)
-        if numbers(values) != numbers(others):
-            names = values  # NaN, or different
-        for name in names:
-            if not values_equal(values[name], others[name]):
-                return False
-        return True
-
-    __hash__ = None
-
-    def __sizeof__(self):
-        """Size of the object with its fields"""
-        return object.__sizeof__(self) + sum(map(size_of, self.__dict__.values()))
-
-    def __deepcopy__(self, memo=None):
-        cls = type(self)
-        if cls.__private_attributes__:  # User class
-            return super().__deepcopy__(memo)
-        obj = cls.__new__(cls)  # Already valid values
-        values = {
-            name: value if type(value) in SCALARS else deepcopy(value, memo)
-            for name, value in self.__dict__.items()
-        }
-        _set_state(obj, values, self.__pydantic_fields_set__.copy())
-        return obj
+    def copy(self, *args, **kwargs):
+        """The copy of pydantic is shallow, the one of v1 was deep."""
+        raise AttributeError(
+            f"{type(self).__name__}.copy() does not exist: use model_copy(deep=True)"
+        )
 
     @classmethod
     def from_object(cls, other):
@@ -309,12 +265,6 @@ class PyleecanModel(BaseModel, PyleecanBase):
         with incomplete_allowed():  # The other object can be incomplete
             return cls(**values)
 
-    def copy(self, *args, **kwargs):
-        """The copy of pydantic is shallow, the one of v1 was deep."""
-        raise AttributeError(
-            f"{type(self).__name__}.copy() does not exist: use model_copy(deep=True)"
-        )
-
     def model_dump_json(self, *, indent=None):  # ty: ignore[invalid-method-override]
         """JSON text of the object, exact (NaN, arrays...: ``io/encoding``)."""
         import orjson
@@ -323,6 +273,13 @@ class PyleecanModel(BaseModel, PyleecanBase):
 
         option = orjson.OPT_INDENT_2 if indent else 0
         return orjson.dumps(encode(self), option=option).decode()
+
+    def model_post_init(self, context):
+        """Run the custom setters on the values which are not given"""
+        deferred = _DEFERRED_SETTERS.get()
+        for name in self._custom_setters:
+            if name not in deferred:  # Called by __init__ with the given value
+                call_custom_setter(self, name, getattr(self, name))
 
     @classmethod
     def model_validate_json(cls, json_data):  # ty: ignore[invalid-method-override]
@@ -347,3 +304,43 @@ class PyleecanModel(BaseModel, PyleecanBase):
         from pyleecan._core.io.saver import save
 
         save(self, save_path, is_folder=is_folder, type_handle_old=type_handle_old)
+
+
+def _import_model(class_name):
+    """Class of serialized data ("__class__" key), only known at runtime."""
+    from pyleecan._core.errors import InitUnKnowClassError
+
+    try:
+        return import_class(class_name)
+    except InitUnKnowClassError as error:
+        raise PydanticCustomError(
+            "unknown_class", "Unknown class {class_name}", {"class_name": class_name}
+        ) from error
+
+
+def _fast(cls):
+    """Checks of a class without pydantic."""
+    fast = _FAST.get(cls)
+    if fast is None:
+        fast = fast_fields(cls, PyleecanModel)
+        if cls.__pydantic_complete__:
+            _FAST[cls] = fast
+    return fast
+
+
+def _equality(cls):
+    fields = cls.__pydantic_fields__
+    numbers = [name for name, info in fields.items() if is_scalar(info.annotation)]
+    getter = itemgetter(*numbers) if numbers else lambda values: None
+    others = [name for name in fields if name not in numbers]
+    _EQUALITY[cls] = getter, others
+    return _EQUALITY[cls]
+
+
+def _set_state(obj, values, fields_set):
+    """Fill a new object with valid values."""
+    set_attribute = object.__setattr__
+    set_attribute(obj, "__dict__", values)
+    set_attribute(obj, "__pydantic_fields_set__", fields_set)
+    set_attribute(obj, "__pydantic_extra__", None)
+    set_attribute(obj, "__pydantic_private__", None)

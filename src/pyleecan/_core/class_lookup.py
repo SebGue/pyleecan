@@ -74,6 +74,124 @@ SUPPORT_CLASSES = {
 by the class packages (not generated classes)"""
 
 
+class ClassLookup:
+    """Lookup of the classes of a package by name.
+
+    Parameters
+    ----------
+    package : str
+        Name of the package holding the class sub-packages
+        (e.g. "pyleecan")
+    """
+
+    def __init__(self, package):
+        self.package = package
+        self._module_paths = None
+        self._classes = {}
+        self.user_classes = {}
+
+    def _find_class(self, class_name):
+        if (
+            not isinstance(class_name, str)
+            or not class_name.isidentifier()
+            or class_name.startswith("_")
+        ):
+            return None
+        path = self.module_path(class_module_name(class_name))
+        if path is None:
+            return None
+        target = self.package + "." + path
+        try:
+            module = import_module(target)
+        except ModuleNotFoundError as error:
+            if error.name != target:  # Missing dependency of an existing module
+                raise
+            return None
+        cls = getattr(module, class_name, None)
+        if not isinstance(cls, type) or cls.__module__ != module.__name__:
+            return None
+        return cls
+
+    def find_class(self, class_name):
+        """Return the class defined in the module named after it, or None."""
+        cls = self._classes.get(class_name) if type(class_name) is str else None
+        if cls is None:
+            cls = self._find_class(class_name)
+            if cls is not None:
+                self._classes[class_name] = cls
+        return cls
+
+    def import_class(self, class_name, prop_name=""):
+        """Import a Pyleecan class from its name (legacy names are accepted).
+
+        Parameters
+        ----------
+        class_name : str
+            Name of the class to import
+        prop_name : str
+            Name of the property being loaded (for the error message)
+
+        Returns
+        -------
+        cls : type
+            The class
+
+        Raises
+        ------
+        InitUnKnowClassError
+            If there is no Pyleecan class with this name
+        """
+        if class_name in SUPPORT_CLASSES:  # Shared by the class packages
+            module_name, name = SUPPORT_CLASSES[class_name]
+            return getattr(import_module(module_name), name)
+        cls = self.find_class(class_name)
+        if cls is None and class_name in NORMALIZATION_CLASS_NAMES:
+            cls = self.find_class(NORMALIZATION_CLASS_NAMES[class_name])
+        if cls is None:
+            cls = self.user_classes.get(class_name)
+        if cls is None:
+            from pyleecan._core.errors import InitUnKnowClassError
+
+            message = "Unknow class name " + str(class_name)
+            if prop_name:
+                message += " in init_dict for property " + prop_name
+            else:
+                message += " when loading"
+            raise InitUnKnowClassError(message)
+        return cls
+
+    def module_path(self, module_name):
+        """Path of a class module in the package ("arc1" -> "geometry.arc1").
+
+        Parameters
+        ----------
+        module_name : str
+            Name of the class module (see class_module_name)
+
+        Returns
+        -------
+        path : str or None
+            "subpackage.module", None if there is no such class module
+        """
+        return self.module_paths().get(module_name)
+
+    def module_paths(self):
+        """{module name: "subpackage.module"} of the class modules (cached)."""
+        if self._module_paths is None:
+            package_dir = Path(import_module(self.package).__path__[0])
+            self._module_paths = find_module_paths(package_dir)
+        return self._module_paths
+
+    def register(self, cls):
+        """Make a class defined outside the package known by its name.
+
+        The objects of the user classes can then be loaded; a class of the package
+        has priority over a user class of the same name.
+        """
+        if not cls.__module__.startswith(self.package + "."):
+            self.user_classes[cls.__name__] = cls
+
+
 def class_module_name(class_name):
     """Convert a class name to its module name, keeping acronyms together.
 
@@ -147,124 +265,6 @@ def find_module_paths(package_dir, subpackages=None):
                 )
             paths[module] = f"{name}.{module}"
     return paths
-
-
-class ClassLookup:
-    """Lookup of the classes of a package by name.
-
-    Parameters
-    ----------
-    package : str
-        Name of the package holding the class sub-packages
-        (e.g. "pyleecan")
-    """
-
-    def __init__(self, package):
-        self.package = package
-        self._module_paths = None
-        self._classes = {}
-        self.user_classes = {}
-
-    def register(self, cls):
-        """Make a class defined outside the package known by its name.
-
-        The objects of the user classes can then be loaded; a class of the package
-        has priority over a user class of the same name.
-        """
-        if not cls.__module__.startswith(self.package + "."):
-            self.user_classes[cls.__name__] = cls
-
-    def module_paths(self):
-        """{module name: "subpackage.module"} of the class modules (cached)."""
-        if self._module_paths is None:
-            package_dir = Path(import_module(self.package).__path__[0])
-            self._module_paths = find_module_paths(package_dir)
-        return self._module_paths
-
-    def module_path(self, module_name):
-        """Path of a class module in the package ("arc1" -> "geometry.arc1").
-
-        Parameters
-        ----------
-        module_name : str
-            Name of the class module (see class_module_name)
-
-        Returns
-        -------
-        path : str or None
-            "subpackage.module", None if there is no such class module
-        """
-        return self.module_paths().get(module_name)
-
-    def find_class(self, class_name):
-        """Return the class defined in the module named after it, or None."""
-        cls = self._classes.get(class_name) if type(class_name) is str else None
-        if cls is None:
-            cls = self._find_class(class_name)
-            if cls is not None:
-                self._classes[class_name] = cls
-        return cls
-
-    def _find_class(self, class_name):
-        if (
-            not isinstance(class_name, str)
-            or not class_name.isidentifier()
-            or class_name.startswith("_")
-        ):
-            return None
-        path = self.module_path(class_module_name(class_name))
-        if path is None:
-            return None
-        target = self.package + "." + path
-        try:
-            module = import_module(target)
-        except ModuleNotFoundError as error:
-            if error.name != target:  # Missing dependency of an existing module
-                raise
-            return None
-        cls = getattr(module, class_name, None)
-        if not isinstance(cls, type) or cls.__module__ != module.__name__:
-            return None
-        return cls
-
-    def import_class(self, class_name, prop_name=""):
-        """Import a Pyleecan class from its name (legacy names are accepted).
-
-        Parameters
-        ----------
-        class_name : str
-            Name of the class to import
-        prop_name : str
-            Name of the property being loaded (for the error message)
-
-        Returns
-        -------
-        cls : type
-            The class
-
-        Raises
-        ------
-        InitUnKnowClassError
-            If there is no Pyleecan class with this name
-        """
-        if class_name in SUPPORT_CLASSES:  # Shared by the class packages
-            module_name, name = SUPPORT_CLASSES[class_name]
-            return getattr(import_module(module_name), name)
-        cls = self.find_class(class_name)
-        if cls is None and class_name in NORMALIZATION_CLASS_NAMES:
-            cls = self.find_class(NORMALIZATION_CLASS_NAMES[class_name])
-        if cls is None:
-            cls = self.user_classes.get(class_name)
-        if cls is None:
-            from pyleecan._core.errors import InitUnKnowClassError
-
-            message = "Unknow class name " + str(class_name)
-            if prop_name:
-                message += " in init_dict for property " + prop_name
-            else:
-                message += " when loading"
-            raise InitUnKnowClassError(message)
-        return cls
 
 
 LOOKUP = ClassLookup("pyleecan")

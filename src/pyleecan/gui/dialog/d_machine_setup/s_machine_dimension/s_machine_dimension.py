@@ -62,6 +62,97 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
         """Fields set by the user"""
         return RADII
 
+    @staticmethod
+    def check(machine):
+        """Check that the current machine have all the needed field set
+
+        Parameters
+        ----------
+        machine : Machine
+            Machine to check
+
+        Returns
+        -------
+        error : str
+            Error message (return None if no error)
+
+        """
+        try:
+            # Check that everything is set
+            stator, rotor = machine.stator, machine.rotor
+            missing = [
+                f"{label}.{name}"
+                for label, lam in (("Stator", stator), ("Rotor", rotor))
+                for name in RADII
+                if getattr(lam, name) is None
+            ]
+            if missing:
+                return missing_message(missing)
+            if machine.shaft is not None and machine.shaft.mat_type is None:
+                return "You must set the shaft material !"
+            if machine.frame is not None and machine.frame.mat_type is None:
+                return "You must set the frame material !"
+
+            # Check that everything is set right
+            if stator.Rext <= stator.Rint:
+                return "The Stator can't have an internal radius greater than the external one !"
+            if rotor.Rext <= rotor.Rint:
+                return "The Rotor can't have an internal radius greater than the external one !"
+            if rotor.is_internal and stator.Rint <= rotor.Rext:
+                return "For Internal Rotor machine, you must have: Rotor.Rext < Stator.Rint !"
+            if not rotor.is_internal and stator.Rext >= rotor.Rint:
+                return "For External Rotor machine, you must have: Stator.Rext < Rotor.Rint !"
+        except Exception as e:
+            return str(e)
+
+    def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
+        update = {
+            name: lam.model_copy(update={key: getattr(draft.obj, key) for key in RADII})
+            for name, lam, draft in (
+                ("stator", self.machine.stator, self.draft),
+                ("rotor", self.machine.rotor, self.rotor_draft),
+            )
+        }
+        if self.g_shaft.isChecked() and self.rotor_draft.obj.Rint == 0:
+            return "You must have Rotor.Rint > 0 with a shaft !"
+        return self.check(self.machine.model_copy(update=update))
+
+    def comp_output(self):
+        """Update the airgap"""
+        stator, rotor = self.draft.obj, self.rotor_draft.obj
+        inner, outer = rotor.Rext, stator.Rint
+        if not self.machine.rotor.is_internal:
+            inner, outer = stator.Rext, rotor.Rint
+        text = "?"
+        if inner is not None and outer is not None:
+            text = format((outer - inner) * 1000, ".6g") + " [mm]"
+        self.out_airgap.setText(self.tr("Airgap magnetic width = ") + text)
+        if rotor.Rint is not None and self.g_shaft.isChecked():
+            Drsh = format(gui_option.unit.get_m(2 * rotor.Rint), ".4g")
+            unit = gui_option.unit.get_m_name()
+            self.out_Drsh.setText(f"{self.tr('Drsh = ')}{Drsh} [{unit}]")
+
+    def get_image(self):
+        """Name of the schematics to show"""
+        mag = "_mag" if isinstance(self.machine.rotor, LamSlotMag) else ""
+        if not self.machine.rotor.is_internal:
+            return "Dim_Ext_Rotor" + mag
+        shaft = "Shaft" if self.g_shaft.isChecked() else "No_Shaft"
+        return f"Dim_In_Rotor_{shaft}{mag}"
+
+    def get_object(self):
+        """Object of the machine"""
+        return self.machine.stator
+
+    def get_out_widget(self):
+        """Widget of the output, below the message"""
+        return self.out_airgap
+
+    def has_rotor_bore(self, is_shaft):
+        """True if the internal radius of the rotor has to be set"""
+        return is_shaft or not self.machine.rotor.is_internal
+
     def init_draft(self):
         """Values of the draft to set before the page shows them"""
         machine = self.machine
@@ -118,37 +209,6 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
         self.g_shaft.toggled.connect(self.set_shaft)
         self.g_frame.toggled.connect(self.set_frame)
 
-    def update_materials(self):
-        """Lists of the materials of the shaft and frame of the machine"""
-        for widget, obj in (
-            (self.w_mat_0, self.machine.shaft),
-            (self.w_mat_1, self.machine.frame),
-        ):
-            if obj is not None:
-                widget.update_widget(
-                    obj, "mat_type", self.material_dict, machine=self.machine
-                )
-
-    def has_rotor_bore(self, is_shaft):
-        """True if the internal radius of the rotor has to be set"""
-        return is_shaft or not self.machine.rotor.is_internal
-
-    def set_shaft(self, is_checked):
-        """Signal to add or remove the shaft, according to g_shaft"""
-        self.rotor_draft.errors.pop("Rint", None)
-        if is_checked:
-            shaft = self.shaft_draft.result()
-            set_empty(shaft, "mat_type")  # Default one set by the widget
-            set_empty(shaft, "Drsh")
-            self.machine.shaft = shaft
-            self.rotor_draft.set("Rint", None)  # To fill
-        else:
-            self.machine.shaft = None
-            self.rotor_draft.set("Rint", 0)
-        self.float_fields["RRint"].show_value()
-        self.update_materials()
-        self.draft_changed()
-
     def set_frame(self, is_checked):
         """Signal to add or remove the frame, according to g_frame"""
         self.frame_draft.errors.clear()
@@ -165,58 +225,6 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
             self.machine.frame = None
         self.update_materials()
         self.draft_changed()
-
-    def update_page(self):
-        """Show the state of the draft"""
-        is_bore = self.has_rotor_bore(self.g_shaft.isChecked())
-        self.rotor_draft.needed = RADII if is_bore else ("Rext",)
-        self.frame_draft.needed = ("Rext",) if self.g_frame.isChecked() else ()
-        self.lf_RRint.setEnabled(is_bore)
-        super().update_page()
-
-    def get_image(self):
-        """Name of the schematics to show"""
-        mag = "_mag" if isinstance(self.machine.rotor, LamSlotMag) else ""
-        if not self.machine.rotor.is_internal:
-            return "Dim_Ext_Rotor" + mag
-        shaft = "Shaft" if self.g_shaft.isChecked() else "No_Shaft"
-        return f"Dim_In_Rotor_{shaft}{mag}"
-
-    def get_out_widget(self):
-        """Widget of the output, below the message"""
-        return self.out_airgap
-
-    def comp_output(self):
-        """Update the airgap"""
-        stator, rotor = self.draft.obj, self.rotor_draft.obj
-        inner, outer = rotor.Rext, stator.Rint
-        if not self.machine.rotor.is_internal:
-            inner, outer = stator.Rext, rotor.Rint
-        text = "?"
-        if inner is not None and outer is not None:
-            text = format((outer - inner) * 1000, ".6g") + " [mm]"
-        self.out_airgap.setText(self.tr("Airgap magnetic width = ") + text)
-        if rotor.Rint is not None and self.g_shaft.isChecked():
-            Drsh = format(gui_option.unit.get_m(2 * rotor.Rint), ".4g")
-            unit = gui_option.unit.get_m_name()
-            self.out_Drsh.setText(f"{self.tr('Drsh = ')}{Drsh} [{unit}]")
-
-    def check_draft(self):
-        """Message of what is wrong in the draft (None: valid)"""
-        update = {
-            name: lam.model_copy(update={key: getattr(draft.obj, key) for key in RADII})
-            for name, lam, draft in (
-                ("stator", self.machine.stator, self.draft),
-                ("rotor", self.machine.rotor, self.rotor_draft),
-            )
-        }
-        if self.g_shaft.isChecked() and self.rotor_draft.obj.Rint == 0:
-            return "You must have Rotor.Rint > 0 with a shaft !"
-        return self.check(self.machine.model_copy(update=update))
-
-    def get_object(self):
-        """Object of the machine"""
-        return self.machine.stator
 
     def set_object(self, obj):
         """Values of the machine set by the page"""
@@ -235,48 +243,40 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
             set_value(machine.frame, "Rext", Rext)
             machine.frame.Lfra = self.frame_draft.obj.Lfra
 
-    @staticmethod
-    def check(machine):
-        """Check that the current machine have all the needed field set
+    def set_shaft(self, is_checked):
+        """Signal to add or remove the shaft, according to g_shaft"""
+        self.rotor_draft.errors.pop("Rint", None)
+        if is_checked:
+            shaft = self.shaft_draft.result()
+            set_empty(shaft, "mat_type")  # Default one set by the widget
+            set_empty(shaft, "Drsh")
+            self.machine.shaft = shaft
+            self.rotor_draft.set("Rint", None)  # To fill
+        else:
+            self.machine.shaft = None
+            self.rotor_draft.set("Rint", 0)
+        self.float_fields["RRint"].show_value()
+        self.update_materials()
+        self.draft_changed()
 
-        Parameters
-        ----------
-        machine : Machine
-            Machine to check
+    def update_materials(self):
+        """Lists of the materials of the shaft and frame of the machine"""
+        for widget, obj in (
+            (self.w_mat_0, self.machine.shaft),
+            (self.w_mat_1, self.machine.frame),
+        ):
+            if obj is not None:
+                widget.update_widget(
+                    obj, "mat_type", self.material_dict, machine=self.machine
+                )
 
-        Returns
-        -------
-        error : str
-            Error message (return None if no error)
-
-        """
-        try:
-            # Check that everything is set
-            stator, rotor = machine.stator, machine.rotor
-            missing = [
-                f"{label}.{name}"
-                for label, lam in (("Stator", stator), ("Rotor", rotor))
-                for name in RADII
-                if getattr(lam, name) is None
-            ]
-            if missing:
-                return missing_message(missing)
-            if machine.shaft is not None and machine.shaft.mat_type is None:
-                return "You must set the shaft material !"
-            if machine.frame is not None and machine.frame.mat_type is None:
-                return "You must set the frame material !"
-
-            # Check that everything is set right
-            if stator.Rext <= stator.Rint:
-                return "The Stator can't have an internal radius greater than the external one !"
-            if rotor.Rext <= rotor.Rint:
-                return "The Rotor can't have an internal radius greater than the external one !"
-            if rotor.is_internal and stator.Rint <= rotor.Rext:
-                return "For Internal Rotor machine, you must have: Rotor.Rext < Stator.Rint !"
-            if not rotor.is_internal and stator.Rext >= rotor.Rint:
-                return "For External Rotor machine, you must have: Stator.Rext < Rotor.Rint !"
-        except Exception as e:
-            return str(e)
+    def update_page(self):
+        """Show the state of the draft"""
+        is_bore = self.has_rotor_bore(self.g_shaft.isChecked())
+        self.rotor_draft.needed = RADII if is_bore else ("Rext",)
+        self.frame_draft.needed = ("Rext",) if self.g_frame.isChecked() else ()
+        self.lf_RRint.setEnabled(is_bore)
+        super().update_page()
 
 
 def has_width(frame):

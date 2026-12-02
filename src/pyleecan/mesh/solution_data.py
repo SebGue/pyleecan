@@ -29,6 +29,59 @@ class SolutionData(Solution):
     field: DataND | None = None
     """Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values [\'x\',\'y\'] for example."""
 
+    @staticmethod
+    def build_solution_data(
+        field: np.ndarray,
+        axis_list: list,
+        name: str = "",
+        symbol: str = "",
+        unit: str = "",
+        is_real: bool = True,
+        type_element: str = "triangle",
+    ) -> SolutionData:
+        """Build the MeshSolution objets from FEMM outputs.
+
+        Parameters
+        ----------
+        field : ndarray
+            a data field
+        axis_list : list
+            a list of SciDataTool axis
+        name : str
+            Name of the field
+        symbol : str
+            Symbol of the field
+        unit : str
+            Unit of the field
+        is_real : bool
+            True if the signal is real (positive frequencies only)
+        type_element : str
+            Type of the elements of the mesh ("triangle", "quad"...)
+
+        Returns
+        -------
+        solution: SolutionData
+            a SolutionData object
+        """
+
+        if axis_list[0].name == "time":
+            DataClass = DataTime
+        elif axis_list[0].name == "freqs":
+            DataClass = DataFreq
+        else:
+            DataClass = DataND
+
+        data = DataClass(
+            name=name,
+            unit=unit,
+            symbol=symbol,
+            axes=axis_list,
+            values=field,
+            is_real=is_real,
+        )
+
+        return SolutionData(field=data, label=symbol, type_element=type_element)
+
     def get_axes_list(self, *args) -> tuple[list, list]:
         """Get the axis of variables stored in Solution.
 
@@ -198,56 +251,3 @@ class SolutionData(Solution):
             field.values = field_dict[field.symbol]
 
         return solution
-
-    @staticmethod
-    def build_solution_data(
-        field: np.ndarray,
-        axis_list: list,
-        name: str = "",
-        symbol: str = "",
-        unit: str = "",
-        is_real: bool = True,
-        type_element: str = "triangle",
-    ) -> SolutionData:
-        """Build the MeshSolution objets from FEMM outputs.
-
-        Parameters
-        ----------
-        field : ndarray
-            a data field
-        axis_list : list
-            a list of SciDataTool axis
-        name : str
-            Name of the field
-        symbol : str
-            Symbol of the field
-        unit : str
-            Unit of the field
-        is_real : bool
-            True if the signal is real (positive frequencies only)
-        type_element : str
-            Type of the elements of the mesh ("triangle", "quad"...)
-
-        Returns
-        -------
-        solution: SolutionData
-            a SolutionData object
-        """
-
-        if axis_list[0].name == "time":
-            DataClass = DataTime
-        elif axis_list[0].name == "freqs":
-            DataClass = DataFreq
-        else:
-            DataClass = DataND
-
-        data = DataClass(
-            name=name,
-            unit=unit,
-            symbol=symbol,
-            axes=axis_list,
-            values=field,
-            is_real=is_real,
-        )
-
-        return SolutionData(field=data, label=symbol, type_element=type_element)

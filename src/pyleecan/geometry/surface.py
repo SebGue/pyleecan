@@ -81,18 +81,6 @@ class Surface(PyleecanModel):
 
         def scale(self, *args: Any, **kwargs: Any) -> None: ...
 
-    def needed_point_ref(self) -> complex:
-        """Center of symmetry, for what is not defined without it
-
-        Returns
-        -------
-        point_ref : complex
-            the reference point of the surface
-        """
-        if self.point_ref is None:
-            raise ValueError(f"{type(self).__name__} needs point_ref")
-        return self.point_ref
-
     def comp_mesh_dict(self, element_size: float, prefix: str = "") -> dict:
         """Returns the number of mesh elements on each line of the surface
         to match the element_size.
@@ -337,6 +325,44 @@ class Surface(PyleecanModel):
 
         return is_top and is_left and is_right and is_bot
 
+    @staticmethod
+    def join_surf_line(split_list, prop_dict_join):
+        """Join the surface to make sur the the surface is closed"""
+        final_list = []
+        for ii in range(len(split_list) - 1):
+            final_list.append(split_list[ii])
+            if abs(split_list[ii].get_end() - split_list[ii + 1].get_begin()) > 1e-6:
+                final_list.append(
+                    Segment(
+                        begin=split_list[ii].get_end(),
+                        end=split_list[ii + 1].get_begin(),
+                        prop_dict=prop_dict_join,
+                    )
+                )
+        final_list.append(split_list[-1])
+        # Add last line
+        if abs(split_list[-1].get_end() - split_list[0].get_begin()) > 1e-6:
+            final_list.append(
+                Segment(
+                    begin=split_list[-1].get_end(),
+                    end=split_list[0].get_begin(),
+                    prop_dict=prop_dict_join,
+                )
+            )
+        return final_list
+
+    def needed_point_ref(self) -> complex:
+        """Center of symmetry, for what is not defined without it
+
+        Returns
+        -------
+        point_ref : complex
+            the reference point of the surface
+        """
+        if self.point_ref is None:
+            raise ValueError(f"{type(self).__name__} needs point_ref")
+        return self.point_ref
+
     def plot(
         self,
         fig: Figure | None = None,
@@ -476,29 +502,3 @@ class Surface(PyleecanModel):
             bot_surf = None
 
         return top_surf, bot_surf
-
-    @staticmethod
-    def join_surf_line(split_list, prop_dict_join):
-        """Join the surface to make sur the the surface is closed"""
-        final_list = []
-        for ii in range(len(split_list) - 1):
-            final_list.append(split_list[ii])
-            if abs(split_list[ii].get_end() - split_list[ii + 1].get_begin()) > 1e-6:
-                final_list.append(
-                    Segment(
-                        begin=split_list[ii].get_end(),
-                        end=split_list[ii + 1].get_begin(),
-                        prop_dict=prop_dict_join,
-                    )
-                )
-        final_list.append(split_list[-1])
-        # Add last line
-        if abs(split_list[-1].get_end() - split_list[0].get_begin()) > 1e-6:
-            final_list.append(
-                Segment(
-                    begin=split_list[-1].get_end(),
-                    end=split_list[0].get_begin(),
-                    prop_dict=prop_dict_join,
-                )
-            )
-        return final_list

@@ -23,6 +23,12 @@ class MagPage(SlotPage):
     notch_image = None
     """Schematics of the notch, without _int_rotor or _ext_stator"""
 
+    def get_image(self):
+        """Name of the schematics to show"""
+        if self.is_notch:
+            return self.side_image(self.notch_image)
+        return super().get_image()
+
     def init_page(self):
         """Setup of the other widgets of the page"""
         if self.is_notch:
@@ -32,12 +38,6 @@ class MagPage(SlotPage):
                 self.edited_lamination, self.material_dict, machine=self.machine
             )
         self.w_mag.saveNeeded.connect(self.saveNeeded)
-
-    def get_image(self):
-        """Name of the schematics to show"""
-        if self.is_notch:
-            return self.side_image(self.notch_image)
-        return super().get_image()
 
     def side_image(self, name):
         """Name of a schematics for the side of the notch"""

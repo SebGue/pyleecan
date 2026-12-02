@@ -3,18 +3,6 @@ from PySide6.QtWidgets import QTableView, QDialog, QVBoxLayout
 from PySide6.QtCore import Qt, QAbstractTableModel, QModelIndex, Signal
 
 
-class DTableData(QDialog):
-    """Dialog to show and edit a table"""
-
-    def __init__(self, data=zeros((1, 1))):
-        super(DTableData, self).__init__()
-        self.data = data
-
-        self.main_layout = QVBoxLayout(self)
-        self.tab = WTableData(data)
-        self.main_layout.addWidget(self.tab)
-
-
 class WTableData(QTableView):
     """Table of a ndarray or of a list"""
 
@@ -33,6 +21,18 @@ class WTableData(QTableView):
         self.resizeColumnsToContents()
 
         self.data_model.dataChanged.connect(self.dataChanged.emit)
+
+
+class DTableData(QDialog):
+    """Dialog to show and edit a table"""
+
+    def __init__(self, data=zeros((1, 1))):
+        super(DTableData, self).__init__()
+        self.data = data
+
+        self.main_layout = QVBoxLayout(self)
+        self.tab = WTableData(data)
+        self.main_layout.addWidget(self.tab)
 
 
 class TableModelNumpy(QAbstractTableModel):

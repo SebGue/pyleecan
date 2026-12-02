@@ -49,67 +49,6 @@ if TYPE_CHECKING:
     """B, H (Nt, Nelem, 3), mu (Nt, Nelem), A of the nodes (Nt, Nnode), mesh, groups, A of the elements (Nt, Nelem): None without mesh solution"""
 
 
-def _temp_files(file: str) -> tuple[str, str]:
-    """Model and results of a time step without sliding band, next to a file of FEMM"""
-    return file[:-4] + "_temp.fem", file[:-4] + "_temp.ans"
-
-
-@dataclass
-class _TimeSteps:
-    """Values shared by the time steps of a slice (MagFEMM.solve_timesteps)"""
-
-    output: Output
-    """Output of the simulation"""
-    out_dict: dict
-    """Results to fill for each time step"""
-    FEMM_dict: dict
-    """Parameters of the FEMM model"""
-    sym: int
-    """Spatial symmetry factor"""
-    angle: np.ndarray
-    """Angles of the air gap flux density [rad]"""
-    Is: np.ndarray | None
-    """Stator currents (qs, Nt) [A], None without current"""
-    Ir: np.ndarray | None
-    """Rotor currents (qr, Nt) [A], None without current"""
-    angle_rotor: np.ndarray
-    """Rotor position with the shift of the slice (rotor - stator) [rad]"""
-    Rag: float
-    """Radius of the air gap flux density without sliding band [m]"""
-    save_path: str
-    """Folder of the temporary files"""
-    windings: dict[str, tuple[int, int]]
-    """{label of the lamination: (number of phases, parallel paths)}"""
-
-    @classmethod
-    def new(cls, mag, output, out_dict, FEMM_dict, sym, angle, Is, Ir, angle_rotor):
-        """Values of a slice of a MagFEMM"""
-        machine = output.simu.machine
-        Rag = (
-            mag.Rag_enforced
-            if mag.Rag_enforced is not None
-            else machine.comp_Rgap_mec()
-        )
-        windings = {
-            key: (phi.shape[1], machine.get_lam_by_label(key).winding.Npcp)
-            for key, phi in out_dict.get("Phi_wind", {}).items()
-        }
-        return cls(
-            output=output,
-            out_dict=out_dict,
-            FEMM_dict=FEMM_dict,
-            sym=sym,
-            angle=angle,
-            # No current: None (FEMM is not given zeros)
-            Is=None if Is is not None and np.all(Is == 0) else Is,
-            Ir=None if Ir is not None and np.all(Ir == 0) else Ir,
-            angle_rotor=angle_rotor + mag.angle_rotor_shift - mag.angle_stator_shift,
-            Rag=Rag,
-            save_path=mag.get_path_save(output),
-            windings=windings,
-        )
-
-
 class MagFEMM(Magnetics):
     """Magnetic module: Finite Element model with FEMM
 
@@ -586,84 +525,223 @@ class MagFEMM(Magnetics):
 
         return MS_sliced_new
 
-    def solve_slices(
-        self,
-        output: Output,
-        axes_dict: dict[str, Data],
-        Is_val: np.ndarray | None,
-        Ir_val: np.ndarray | None,
-        *,
-        shifts: list[tuple[float, float]],
-        Nt: int,
-    ) -> list[dict]:
-        """Air gap flux of the slices after the first one, solved together when there are more
-        workers than time steps (else one after the other, each on the workers)
+    def comp_flux_airgap(
+        self, femm, angle: np.ndarray, Rag: float, save_path: str, id_worker: int
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Flux density in the air gap, from the solution of FEMM (one time step)
 
-        Each slice is solved by a copy of this object, with its angles, on a copy of the file
-        of the first slice (FEMM writes its results next to the file).
+        With a sliding band, all the points are read together in the middle of the air gap
+        (one call to FEMM); else each point at the radius Rag.
 
         Parameters
         ----------
-        output : Output
-            Output of the simulation
-        axes_dict : dict
-            Axes of the simulation
-        Is_val : ndarray or None
-            Stator currents (qs, Nt) [A]
-        Ir_val : ndarray or None
-            Rotor currents (qr, Nt) [A]
-        shifts : list
-            (angle of the stator, angle of the rotor) of each slice [rad]
-        Nt : int
-            Number of time steps of each slice
+        femm: femm_pyleecan
+            Object to handle FEMM, with a solution
+        angle: ndarray
+            Angles of the points [rad]
+        Rag: float
+            Radius of the points without sliding band [m]
+        save_path: str
+            Folder of the temporary files (FEMM 4.2)
+        id_worker : int
+            Worker index, for the names of the files
 
         Returns
         -------
-        out_dict_list : list
-            out_dict of solve_slice for each slice
+        Br, Bt: ndarray, ndarray
+            Radial and circumferential flux density [T]
         """
-        nb_worker = min(self.nb_worker, len(shifts))
-        if self.nb_worker <= Nt or nb_worker < 2:
-            return super().solve_slices(
-                output, axes_dict, Is_val, Ir_val, shifts=shifts, Nt=Nt
-            )
-        logger = get_logger(self)
-        logger.info(f"Solving slices 2 to {len(shifts) + 1} on {nb_worker} workers")
-        path_fem = self.get_path_save_fem(output)
-        fem_file = self.import_file or path_fem  # Drawn for the first slice
-        files = [f"{path_fem[:-4]}_slice{ii + 2}.fem" for ii in range(len(shifts))]
+        if self.is_sliding_band:
+            base = os.path.join(save_path, "airgap" + str(id_worker))
+            values = femm.handler.read_airgap_flux("bc_ag2", angle * 180 / np.pi, base)
+            return values[:, 0], values[:, 1]
+        Br, Bt = np.zeros(angle.size), np.zeros(angle.size)
+        for jj, alpha in enumerate(angle):
+            Bx, By = femm.handler.mo_getb(Rag * np.cos(alpha), Rag * np.sin(alpha))[:2]
+            Br[jj] = Bx * np.cos(alpha) + By * np.sin(alpha)
+            Bt[jj] = -Bx * np.sin(alpha) + By * np.cos(alpha)
+        return Br, Bt
 
-        def solve(shift, file):
-            """Air gap flux of one slice, its time steps one after the other"""
-            angle_stator, angle_rotor = shift
-            mag = self.model_copy(
-                update={
-                    "angle_stator_shift": angle_stator,
-                    "angle_rotor_shift": angle_rotor,
-                    "nb_worker": 1,
-                    "import_file": file,
-                    "is_close_femm": True,
-                }
-            )
-            return mag.solve_slice(output, axes_dict, Is_val=Is_val, Ir_val=Ir_val)
+    def get_FEMM_mesh_results(
+        self,
+        femm: femm_pyleecan,
+        FEMM_dict,
+        save_path: str,
+        j_t0: int,
+        id_worker: int = 0,
+        is_get_mesh: bool = False,
+    ) -> tuple[
+        MeshMat | None,
+        np.ndarray,
+        np.ndarray,
+        np.ndarray,
+        np.ndarray,
+        dict | None,
+        np.ndarray,
+    ]:
+        """Load the mesh data and solution data. FEMM must be working and a simulation must have been solved.
 
-        try:
-            for file in files:
-                copyfile(fem_file, file)
-            with ThreadPoolExecutor(nb_worker) as pool:
-                out_dict_list = list(pool.map(solve, shifts, files))
-        finally:
-            for file in files:
-                for path in (file, file[:-4] + ".ans"):
-                    try:
-                        os.remove(path)
-                    except FileNotFoundError:
-                        pass
-                    except OSError:
-                        logger.warning("Could not remove file: " + path)
-        # As after the slices solved one after the other
-        self.angle_stator_shift, self.angle_rotor_shift = shifts[-1]
-        return out_dict_list
+        Parameters
+        ----------
+        self : MagFEMM
+            a MagFEMM object
+        femm : FEMMHandler
+            client to send command to a FEMM instance
+        FEMM_dict : dict
+            Parameters of the FEMM model
+        save_path: str
+            Full path to folder in which to save results
+        j_t0 : int
+            time step index
+        id_worker : int
+            worker index
+        is_get_mesh : bool
+            True to load and create the mesh or not
+
+        Returns
+        -------
+        mesh: MeshMat
+            Object containing magnetic mesh
+        B : ndarray
+                3D Magnetic flux density for each element (Nelem, 3) [T]
+        H : ndarray
+            3D Magnetic field for each element (Nelem, 3) [A/m]
+        mu : ndarray
+            Magnetic relative permeability for each element (Nelem,1) []
+        A : ndarray
+            Magnetic Vector Potential for each node (Nnode,1) []
+        groups: dict
+            Dict whose values are group label and values are array of indices of related elements
+        A_elem : ndarray
+            Magnetic Vector Potential for each elem (Nelem,1) []
+
+        """
+
+        # Temporary files (FEMM 4.2)
+        base = os.path.join(save_path, "mesh" + str(id_worker))
+        results_nodes, listElem0, results = femm.handler.read_mesh_solution(base)
+
+        # Save MeshMat for only 1 time step with sliding band
+        if is_get_mesh:
+            NbNd = len(results_nodes)
+            NbElem = len(listElem0)
+
+            # Node list
+            listNd = np.zeros(shape=(NbNd, 3))
+            listNd[:, 0] = results_nodes[:, 0]
+            listNd[:, 1] = results_nodes[:, 1]
+
+            # Element list
+            # listElem = np.zeros(shape=(NbElem, 3))
+            listElem = listElem0[:, 0:3] - 1
+
+            mesh = MeshMat()
+            mesh.element_dict["triangle"] = ElementMat(
+                connectivity=listElem,
+                nb_element=NbElem,
+                nb_node_per_element=3,
+                indice=np.linspace(0, NbElem - 1, NbElem, dtype=int),
+            )
+            mesh.element_dict["triangle"].ref_element = RefTriangle3(epsilon=1e-9)
+            mesh.element_dict["triangle"].gauss_point = FPGNTri(nb_gauss_point=1)
+            mesh.element_dict["triangle"].scalar_product = ScalarProductL2()
+
+            mesh.node = NodeMat(
+                coordinate=listNd[:, 0:2],
+                nb_node=NbNd,
+                indice=np.linspace(0, NbNd - 1, NbNd, dtype=int),
+            )
+            # get all groups that are in the FEMM model
+            groups = {}
+            triangle_indices = np.arange(NbElem, dtype=int)
+            for grp, val in FEMM_dict["groups"].items():
+                if grp != "lam_group_list":
+                    idx = FEMM_GROUPS[grp]["ID"]
+                    name = FEMM_GROUPS[grp]["name"]
+                    if isinstance(val, list):
+                        # Create a sub group for each index of the list, e.g for magnets
+                        ind = np.array([], dtype=int)
+                        for ii, id_i in enumerate(val):
+                            name_i = name + "_" + str(ii)
+                            ind_i = np.where(listElem0[:, 6] == id_i)[0]
+                            if ind_i.size > 0:
+                                # Store the list of indices for the ith subgroup
+                                groups[name_i] = triangle_indices[ind_i].tolist()
+                                # Concatenate all sub groups to keep the main group of rotor magnets
+                                ind = np.concatenate((ind, ind_i))
+                    else:
+                        # Create a group with all elements og group indice idx
+                        ind = np.where(listElem0[:, 6] == idx)[0]
+
+                    if ind.size > 0:
+                        groups[name] = triangle_indices[ind].tolist()
+        else:
+            mesh = None
+            groups = None
+
+        B = results[:, 0:2]
+        H = results[:, 2:4]
+        mu = results[:, 4]
+        A_elem = results[:, 5]
+        A = results_nodes[:, 2]
+
+        return mesh, B, H, mu, A, groups, A_elem
+
+    def get_path_save(self, output: Output) -> str:
+        """Return the path to save the FEMM simulation
+
+        Parameters
+        ----------
+        self : MagFEMM
+            a MagFEMM object
+        output : Output
+            an Output object
+
+            Returns
+        -------
+        save_path: str
+            Path to save the FEMM simulation
+
+        """
+        path_res = output.get_path_result()
+
+        save_dir = os.path.join(path_res, "Femm")
+        if not os.path.exists(save_dir):
+            os.makedirs(save_dir)
+
+        return save_dir
+
+    def get_path_save_fem(self, output: Output) -> str:
+        """Return the path to save the FEMM simulation
+
+        Parameters
+        ----------
+        self : MagFEMM
+            a MagFEMM object
+        output : Output
+            an Output object
+
+            Returns
+        -------
+        save_path: str
+            Path to save the .fem file
+
+        """
+        save_dir = self.get_path_save(output)
+
+        if self.file_name not in [None, ""]:
+            if self.file_name[-4:] != ".fem":
+                file_name = self.file_name + ".fem"
+            else:
+                file_name = self.file_name
+        elif output.simu.machine.name not in [None, ""]:
+            file_name = output.simu.machine.name + "_model.fem"
+        elif output.simu.name not in [None, ""]:
+            file_name = output.simu.name + "_model.fem"
+        else:  # Default name
+            file_name = "FEMM_simulation.fem"
+
+        return os.path.join(save_dir, file_name)
 
     def solve_slice(
         self, output: Output, axes_dict: dict[str, Data], Is_val=None, Ir_val=None
@@ -875,223 +953,155 @@ class MagFEMM(Magnetics):
 
         return out_dict
 
-    def get_FEMM_mesh_results(
+    def solve_slices(
         self,
-        femm: femm_pyleecan,
-        FEMM_dict,
-        save_path: str,
-        j_t0: int,
-        id_worker: int = 0,
-        is_get_mesh: bool = False,
-    ) -> tuple[
-        MeshMat | None,
-        np.ndarray,
-        np.ndarray,
-        np.ndarray,
-        np.ndarray,
-        dict | None,
-        np.ndarray,
-    ]:
-        """Load the mesh data and solution data. FEMM must be working and a simulation must have been solved.
+        output: Output,
+        axes_dict: dict[str, Data],
+        Is_val: np.ndarray | None,
+        Ir_val: np.ndarray | None,
+        *,
+        shifts: list[tuple[float, float]],
+        Nt: int,
+    ) -> list[dict]:
+        """Air gap flux of the slices after the first one, solved together when there are more
+        workers than time steps (else one after the other, each on the workers)
+
+        Each slice is solved by a copy of this object, with its angles, on a copy of the file
+        of the first slice (FEMM writes its results next to the file).
 
         Parameters
         ----------
-        self : MagFEMM
-            a MagFEMM object
-        femm : FEMMHandler
-            client to send command to a FEMM instance
-        FEMM_dict : dict
-            Parameters of the FEMM model
-        save_path: str
-            Full path to folder in which to save results
-        j_t0 : int
-            time step index
-        id_worker : int
-            worker index
-        is_get_mesh : bool
-            True to load and create the mesh or not
+        output : Output
+            Output of the simulation
+        axes_dict : dict
+            Axes of the simulation
+        Is_val : ndarray or None
+            Stator currents (qs, Nt) [A]
+        Ir_val : ndarray or None
+            Rotor currents (qr, Nt) [A]
+        shifts : list
+            (angle of the stator, angle of the rotor) of each slice [rad]
+        Nt : int
+            Number of time steps of each slice
 
         Returns
         -------
-        mesh: MeshMat
-            Object containing magnetic mesh
-        B : ndarray
-                3D Magnetic flux density for each element (Nelem, 3) [T]
-        H : ndarray
-            3D Magnetic field for each element (Nelem, 3) [A/m]
-        mu : ndarray
-            Magnetic relative permeability for each element (Nelem,1) []
-        A : ndarray
-            Magnetic Vector Potential for each node (Nnode,1) []
-        groups: dict
-            Dict whose values are group label and values are array of indices of related elements
-        A_elem : ndarray
-            Magnetic Vector Potential for each elem (Nelem,1) []
-
+        out_dict_list : list
+            out_dict of solve_slice for each slice
         """
-
-        # Temporary files (FEMM 4.2)
-        base = os.path.join(save_path, "mesh" + str(id_worker))
-        results_nodes, listElem0, results = femm.handler.read_mesh_solution(base)
-
-        # Save MeshMat for only 1 time step with sliding band
-        if is_get_mesh:
-            NbNd = len(results_nodes)
-            NbElem = len(listElem0)
-
-            # Node list
-            listNd = np.zeros(shape=(NbNd, 3))
-            listNd[:, 0] = results_nodes[:, 0]
-            listNd[:, 1] = results_nodes[:, 1]
-
-            # Element list
-            # listElem = np.zeros(shape=(NbElem, 3))
-            listElem = listElem0[:, 0:3] - 1
-
-            mesh = MeshMat()
-            mesh.element_dict["triangle"] = ElementMat(
-                connectivity=listElem,
-                nb_element=NbElem,
-                nb_node_per_element=3,
-                indice=np.linspace(0, NbElem - 1, NbElem, dtype=int),
+        nb_worker = min(self.nb_worker, len(shifts))
+        if self.nb_worker <= Nt or nb_worker < 2:
+            return super().solve_slices(
+                output, axes_dict, Is_val, Ir_val, shifts=shifts, Nt=Nt
             )
-            mesh.element_dict["triangle"].ref_element = RefTriangle3(epsilon=1e-9)
-            mesh.element_dict["triangle"].gauss_point = FPGNTri(nb_gauss_point=1)
-            mesh.element_dict["triangle"].scalar_product = ScalarProductL2()
+        logger = get_logger(self)
+        logger.info(f"Solving slices 2 to {len(shifts) + 1} on {nb_worker} workers")
+        path_fem = self.get_path_save_fem(output)
+        fem_file = self.import_file or path_fem  # Drawn for the first slice
+        files = [f"{path_fem[:-4]}_slice{ii + 2}.fem" for ii in range(len(shifts))]
 
-            mesh.node = NodeMat(
-                coordinate=listNd[:, 0:2],
-                nb_node=NbNd,
-                indice=np.linspace(0, NbNd - 1, NbNd, dtype=int),
+        def solve(shift, file):
+            """Air gap flux of one slice, its time steps one after the other"""
+            angle_stator, angle_rotor = shift
+            mag = self.model_copy(
+                update={
+                    "angle_stator_shift": angle_stator,
+                    "angle_rotor_shift": angle_rotor,
+                    "nb_worker": 1,
+                    "import_file": file,
+                    "is_close_femm": True,
+                }
             )
-            # get all groups that are in the FEMM model
-            groups = {}
-            triangle_indices = np.arange(NbElem, dtype=int)
-            for grp, val in FEMM_dict["groups"].items():
-                if grp != "lam_group_list":
-                    idx = FEMM_GROUPS[grp]["ID"]
-                    name = FEMM_GROUPS[grp]["name"]
-                    if isinstance(val, list):
-                        # Create a sub group for each index of the list, e.g for magnets
-                        ind = np.array([], dtype=int)
-                        for ii, id_i in enumerate(val):
-                            name_i = name + "_" + str(ii)
-                            ind_i = np.where(listElem0[:, 6] == id_i)[0]
-                            if ind_i.size > 0:
-                                # Store the list of indices for the ith subgroup
-                                groups[name_i] = triangle_indices[ind_i].tolist()
-                                # Concatenate all sub groups to keep the main group of rotor magnets
-                                ind = np.concatenate((ind, ind_i))
-                    else:
-                        # Create a group with all elements og group indice idx
-                        ind = np.where(listElem0[:, 6] == idx)[0]
+            return mag.solve_slice(output, axes_dict, Is_val=Is_val, Ir_val=Ir_val)
 
-                    if ind.size > 0:
-                        groups[name] = triangle_indices[ind].tolist()
-        else:
-            mesh = None
-            groups = None
+        try:
+            for file in files:
+                copyfile(fem_file, file)
+            with ThreadPoolExecutor(nb_worker) as pool:
+                out_dict_list = list(pool.map(solve, shifts, files))
+        finally:
+            for file in files:
+                for path in (file, file[:-4] + ".ans"):
+                    try:
+                        os.remove(path)
+                    except FileNotFoundError:
+                        pass
+                    except OSError:
+                        logger.warning("Could not remove file: " + path)
+        # As after the slices solved one after the other
+        self.angle_stator_shift, self.angle_rotor_shift = shifts[-1]
+        return out_dict_list
 
-        B = results[:, 0:2]
-        H = results[:, 2:4]
-        mu = results[:, 4]
-        A_elem = results[:, 5]
-        A = results_nodes[:, 2]
-
-        return mesh, B, H, mu, A, groups, A_elem
-
-    def get_path_save(self, output: Output) -> str:
-        """Return the path to save the FEMM simulation
-
-        Parameters
-        ----------
-        self : MagFEMM
-            a MagFEMM object
-        output : Output
-            an Output object
-
-            Returns
-        -------
-        save_path: str
-            Path to save the FEMM simulation
-
-        """
-        path_res = output.get_path_result()
-
-        save_dir = os.path.join(path_res, "Femm")
-        if not os.path.exists(save_dir):
-            os.makedirs(save_dir)
-
-        return save_dir
-
-    def get_path_save_fem(self, output: Output) -> str:
-        """Return the path to save the FEMM simulation
-
-        Parameters
-        ----------
-        self : MagFEMM
-            a MagFEMM object
-        output : Output
-            an Output object
-
-            Returns
-        -------
-        save_path: str
-            Path to save the .fem file
-
-        """
-        save_dir = self.get_path_save(output)
-
-        if self.file_name not in [None, ""]:
-            if self.file_name[-4:] != ".fem":
-                file_name = self.file_name + ".fem"
-            else:
-                file_name = self.file_name
-        elif output.simu.machine.name not in [None, ""]:
-            file_name = output.simu.machine.name + "_model.fem"
-        elif output.simu.name not in [None, ""]:
-            file_name = output.simu.name + "_model.fem"
-        else:  # Default name
-            file_name = "FEMM_simulation.fem"
-
-        return os.path.join(save_dir, file_name)
-
-    def comp_flux_airgap(
-        self, femm, angle: np.ndarray, Rag: float, save_path: str, id_worker: int
-    ) -> tuple[np.ndarray, np.ndarray]:
-        """Flux density in the air gap, from the solution of FEMM (one time step)
-
-        With a sliding band, all the points are read together in the middle of the air gap
-        (one call to FEMM); else each point at the radius Rag.
+    def solve_timestep(
+        self, femm, ii: int, steps: _TimeSteps, id_worker: int, is_get_mesh: bool
+    ) -> tuple[MeshMat | None, dict | None, list[np.ndarray]] | None:
+        """Solve one time step, and store its air gap flux density, torque and winding flux
 
         Parameters
         ----------
         femm: femm_pyleecan
-            Object to handle FEMM, with a solution
-        angle: ndarray
-            Angles of the points [rad]
-        Rag: float
-            Radius of the points without sliding band [m]
-        save_path: str
-            Folder of the temporary files (FEMM 4.2)
+            Object to handle FEMM, the model open
+        ii: int
+            Index of the time step
+        steps: _TimeSteps
+            Values shared by the time steps
         id_worker : int
             Worker index, for the names of the files
+        is_get_mesh : bool
+            True to read the mesh too (first time step of a worker)
 
         Returns
         -------
-        Br, Bt: ndarray, ndarray
-            Radial and circumferential flux density [T]
+        results : tuple or None
+            mesh, groups of the elements, [B, H (Nelem, 2), mu (Nelem,), A_node (Nnode,),
+            A_elem (Nelem,)]; None without mesh solution
         """
-        if self.is_sliding_band:
-            base = os.path.join(save_path, "airgap" + str(id_worker))
-            values = femm.handler.read_airgap_flux("bc_ag2", angle * 180 / np.pi, base)
-            return values[:, 0], values[:, 1]
-        Br, Bt = np.zeros(angle.size), np.zeros(angle.size)
-        for jj, alpha in enumerate(angle):
-            Bx, By = femm.handler.mo_getb(Rag * np.cos(alpha), Rag * np.sin(alpha))[:2]
-            Br[jj] = Bx * np.cos(alpha) + By * np.sin(alpha)
-            Bt[jj] = -Bx * np.sin(alpha) + By * np.cos(alpha)
-        return Br, Bt
+        out_dict, FEMM_dict = steps.out_dict, steps.FEMM_dict
+        machine = steps.output.simu.machine
+        # Rotor position and currents
+        femm.update_FEMM_simulation(
+            FEMM_dict=FEMM_dict,
+            is_sliding_band=self.is_sliding_band,
+            is_internal_rotor=machine.rotor.is_internal,
+            angle_rotor=steps.angle_rotor,
+            Is=steps.Is,
+            Ir=steps.Ir,
+            ii=ii,
+        )
+        femm.handler.mi_analyze()
+        femm.handler.mi_loadsolution()
+
+        out_dict["B_{rad}"][ii, :], out_dict["B_{circ}"][ii, :] = self.comp_flux_airgap(
+            femm, steps.angle, steps.Rag, steps.save_path, id_worker
+        )
+        if self.is_calc_torque_energy:
+            label_rot = machine.rotor.get_label(machine=machine)
+            rotor_groups = FEMM_dict["groups"]["lam_group_list"][label_rot]
+            out_dict["Tem"][ii] = femm.comp_FEMM_torque(
+                rotor_groups=rotor_groups, sym=steps.sym
+            )
+        # TODO fix inconsistency for multi lam machines here
+        for key, (qs, Npcp) in steps.windings.items():
+            out_dict["Phi_wind"][key][ii, :] = femm.comp_FEMM_Phi_wind(
+                qs,
+                Npcp,
+                is_stator=machine.get_lam_by_label(key).is_stator,
+                L1=machine.stator.L1,
+                L2=machine.rotor.L1,
+                sym=steps.sym,
+            )
+
+        if not self.is_get_meshsolution:
+            return None
+        mesh, B, H, mu, A_node, groups, A_elem = self.get_FEMM_mesh_results(
+            femm,
+            FEMM_dict,
+            steps.save_path,
+            j_t0=ii,
+            id_worker=id_worker,
+            is_get_mesh=is_get_mesh,
+        )
+        return mesh, groups, [B, H, mu, A_node, A_elem]
 
     def solve_timesteps(
         self,
@@ -1328,73 +1338,63 @@ class MagFEMM(Magnetics):
         B3[..., :2], H3[..., :2] = B, H
         return B3, H3, mu, A_node, mesh, groups, A_elem
 
-    def solve_timestep(
-        self, femm, ii: int, steps: _TimeSteps, id_worker: int, is_get_mesh: bool
-    ) -> tuple[MeshMat | None, dict | None, list[np.ndarray]] | None:
-        """Solve one time step, and store its air gap flux density, torque and winding flux
 
-        Parameters
-        ----------
-        femm: femm_pyleecan
-            Object to handle FEMM, the model open
-        ii: int
-            Index of the time step
-        steps: _TimeSteps
-            Values shared by the time steps
-        id_worker : int
-            Worker index, for the names of the files
-        is_get_mesh : bool
-            True to read the mesh too (first time step of a worker)
+def _temp_files(file: str) -> tuple[str, str]:
+    """Model and results of a time step without sliding band, next to a file of FEMM"""
+    return file[:-4] + "_temp.fem", file[:-4] + "_temp.ans"
 
-        Returns
-        -------
-        results : tuple or None
-            mesh, groups of the elements, [B, H (Nelem, 2), mu (Nelem,), A_node (Nnode,),
-            A_elem (Nelem,)]; None without mesh solution
-        """
-        out_dict, FEMM_dict = steps.out_dict, steps.FEMM_dict
-        machine = steps.output.simu.machine
-        # Rotor position and currents
-        femm.update_FEMM_simulation(
+
+@dataclass
+class _TimeSteps:
+    """Values shared by the time steps of a slice (MagFEMM.solve_timesteps)"""
+
+    output: Output
+    """Output of the simulation"""
+    out_dict: dict
+    """Results to fill for each time step"""
+    FEMM_dict: dict
+    """Parameters of the FEMM model"""
+    sym: int
+    """Spatial symmetry factor"""
+    angle: np.ndarray
+    """Angles of the air gap flux density [rad]"""
+    Is: np.ndarray | None
+    """Stator currents (qs, Nt) [A], None without current"""
+    Ir: np.ndarray | None
+    """Rotor currents (qr, Nt) [A], None without current"""
+    angle_rotor: np.ndarray
+    """Rotor position with the shift of the slice (rotor - stator) [rad]"""
+    Rag: float
+    """Radius of the air gap flux density without sliding band [m]"""
+    save_path: str
+    """Folder of the temporary files"""
+    windings: dict[str, tuple[int, int]]
+    """{label of the lamination: (number of phases, parallel paths)}"""
+
+    @classmethod
+    def new(cls, mag, output, out_dict, FEMM_dict, sym, angle, Is, Ir, angle_rotor):
+        """Values of a slice of a MagFEMM"""
+        machine = output.simu.machine
+        Rag = (
+            mag.Rag_enforced
+            if mag.Rag_enforced is not None
+            else machine.comp_Rgap_mec()
+        )
+        windings = {
+            key: (phi.shape[1], machine.get_lam_by_label(key).winding.Npcp)
+            for key, phi in out_dict.get("Phi_wind", {}).items()
+        }
+        return cls(
+            output=output,
+            out_dict=out_dict,
             FEMM_dict=FEMM_dict,
-            is_sliding_band=self.is_sliding_band,
-            is_internal_rotor=machine.rotor.is_internal,
-            angle_rotor=steps.angle_rotor,
-            Is=steps.Is,
-            Ir=steps.Ir,
-            ii=ii,
+            sym=sym,
+            angle=angle,
+            # No current: None (FEMM is not given zeros)
+            Is=None if Is is not None and np.all(Is == 0) else Is,
+            Ir=None if Ir is not None and np.all(Ir == 0) else Ir,
+            angle_rotor=angle_rotor + mag.angle_rotor_shift - mag.angle_stator_shift,
+            Rag=Rag,
+            save_path=mag.get_path_save(output),
+            windings=windings,
         )
-        femm.handler.mi_analyze()
-        femm.handler.mi_loadsolution()
-
-        out_dict["B_{rad}"][ii, :], out_dict["B_{circ}"][ii, :] = self.comp_flux_airgap(
-            femm, steps.angle, steps.Rag, steps.save_path, id_worker
-        )
-        if self.is_calc_torque_energy:
-            label_rot = machine.rotor.get_label(machine=machine)
-            rotor_groups = FEMM_dict["groups"]["lam_group_list"][label_rot]
-            out_dict["Tem"][ii] = femm.comp_FEMM_torque(
-                rotor_groups=rotor_groups, sym=steps.sym
-            )
-        # TODO fix inconsistency for multi lam machines here
-        for key, (qs, Npcp) in steps.windings.items():
-            out_dict["Phi_wind"][key][ii, :] = femm.comp_FEMM_Phi_wind(
-                qs,
-                Npcp,
-                is_stator=machine.get_lam_by_label(key).is_stator,
-                L1=machine.stator.L1,
-                L2=machine.rotor.L1,
-                sym=steps.sym,
-            )
-
-        if not self.is_get_meshsolution:
-            return None
-        mesh, B, H, mu, A_node, groups, A_elem = self.get_FEMM_mesh_results(
-            femm,
-            FEMM_dict,
-            steps.save_path,
-            j_t0=ii,
-            id_worker=id_worker,
-            is_get_mesh=is_get_mesh,
-        )
-        return mesh, groups, [B, H, mu, A_node, A_elem]

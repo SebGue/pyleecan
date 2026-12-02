@@ -15,6 +15,12 @@ class PMSlot17(Ui_PMSlot17, MagPage):
     is_yoke = False
     """False if the lamination can have no yoke (magnet only)"""
 
+    @classmethod
+    def check(cls, lam):
+        """Message of what is wrong in the magnet (None: valid)"""
+        missing = missing_message(missing_fields(lam.magnet, ("Lmag",)))
+        return missing or super().check(lam)
+
     def init_page(self):
         """Setup of the other widgets of the page"""
         super().init_page()
@@ -31,9 +37,3 @@ class PMSlot17(Ui_PMSlot17, MagPage):
         """Put the object in the machine"""
         self.edited_lamination.magnet.Lmag = self.magnet_draft.obj.Lmag
         super().set_object(obj)
-
-    @classmethod
-    def check(cls, lam):
-        """Message of what is wrong in the magnet (None: valid)"""
-        missing = missing_message(missing_fields(lam.magnet, ("Lmag",)))
-        return missing or super().check(lam)

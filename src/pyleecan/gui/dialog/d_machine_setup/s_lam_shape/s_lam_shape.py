@@ -70,6 +70,99 @@ class SLamShape(Ui_SLamShape, DraftPage):
         """Fields set by the user"""
         return ("L1", "Kf1")  # Wrvd: with radial ventilations
 
+    @staticmethod
+    def check(lamination):
+        """Check that the current machine have all the needed field set
+
+        Parameters
+        ----------
+        lamination : Lamination
+            Lamination to check
+
+        Returns
+        -------
+        error : str
+            Error message (return None if no error)
+        """
+
+        # Check that everything is set
+        try:
+            missing = missing_fields(lamination, ("L1", "Kf1"))
+            if missing:
+                return missing_message(missing)
+            elif lamination.mat_type is None:
+                return "You must set the lamination material !"
+        except Exception as e:
+            return str(e)
+
+    def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
+        return self.check(self.draft.obj)
+
+    def comp_output(self):
+        """Update the output with the computed values"""
+        self.update_lenght()
+
+    def enable_ax_vent(self, is_checked):
+        """Clear axial vent value if g_axial is unselected
+
+        Parameters
+        ----------
+        self : SLamShape
+            A SLamShape object
+        is_checked : bool
+            State of the g_axial checkbox
+        """
+        if not is_checked:
+            self.obj.axial_vent = list()  # Default empty
+            self.update_avd_text()
+            self.update_graph()
+        # Notify the machine GUI that the machine has changed
+        self.saveNeeded.emit()
+
+    def enable_bore(self):
+        """Clear bore if g_bore is unselected"""
+        if not self.g_bore.isChecked():
+            self.obj.bore = None
+            self.update_graph()
+        # Notify the machine GUI that the machine has changed
+        self.saveNeeded.emit()
+
+    def enable_notches(self):
+        """Clear notches values if g_notches is unselected"""
+        if not self.g_notches.isChecked():
+            # remove notches
+            self.obj.notch = list()
+            self.update_notches_text()
+            self.update_graph()
+            # Notify the machine GUI that the machine has changed
+            self.saveNeeded.emit()
+
+    def enable_rad_vent(self, is_checked):
+        """Clear radial vent value if g_radial is unselected
+
+        Parameters
+        ----------
+        self : SLamShape
+            A SLamShape object
+        is_checked : bool
+            State of the g_radial checkbox
+        """
+        if not is_checked:
+            self.si_Nrvd.setValue(0)
+            self.draft.errors.pop("Wrvd", None)
+            self.draft.set("Wrvd", 0)
+            self.float_fields["Wrvd"].show_value()
+        self.draft_changed()
+
+    def get_object(self):
+        """Object of the machine"""
+        return self.obj
+
+    def get_out_widget(self):
+        """Widget of the output, below the message"""
+        return self.g_radial
+
     def init_page(self):
         """Setup of the other widgets of the page"""
         # Material setup
@@ -130,68 +223,6 @@ class SLamShape(Ui_SLamShape, DraftPage):
         needed = self.all_fields()
         return (*needed, "Wrvd") if self.g_radial.isChecked() else needed
 
-    def get_out_widget(self):
-        """Widget of the output, below the message"""
-        return self.g_radial
-
-    def comp_output(self):
-        """Update the output with the computed values"""
-        self.update_lenght()
-
-    def get_object(self):
-        """Object of the machine"""
-        return self.obj
-
-    def set_object(self, obj):
-        """Values of the lamination set by the page"""
-        is_L1_changed = obj.L1 != self.obj.L1
-        for name in self.fields:
-            value = getattr(obj, name)
-            if value is None:
-                set_empty(self.obj, name)
-            else:
-                setattr(self.obj, name, value)
-        if is_L1_changed and obj.L1 is not None and self.obj.has_magnet():
-            self.obj.set_Lmag(obj.L1)
-
-    def check_draft(self):
-        """Message of what is wrong in the draft (None: valid)"""
-        return self.check(self.draft.obj)
-
-    def enable_rad_vent(self, is_checked):
-        """Clear radial vent value if g_radial is unselected
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        is_checked : bool
-            State of the g_radial checkbox
-        """
-        if not is_checked:
-            self.si_Nrvd.setValue(0)
-            self.draft.errors.pop("Wrvd", None)
-            self.draft.set("Wrvd", 0)
-            self.float_fields["Wrvd"].show_value()
-        self.draft_changed()
-
-    def enable_ax_vent(self, is_checked):
-        """Clear axial vent value if g_axial is unselected
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        is_checked : bool
-            State of the g_axial checkbox
-        """
-        if not is_checked:
-            self.obj.axial_vent = list()  # Default empty
-            self.update_avd_text()
-            self.update_graph()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
     def set_avd(self):
         """Open the GUI to allow the edition of the axial ventilation duct
 
@@ -207,19 +238,54 @@ class SLamShape(Ui_SLamShape, DraftPage):
         except Exception as e:
             log_error(self, "Error while opening cooling duct widget:\n" + str(e))
 
-    def validate_avd(self):
-        """Validate the ventilation
+    def set_bore(self):
+        """Opens widget to define bore to add to the lamination
 
         Parameters
         ----------
         self : SLamShape
             A SLamShape object
         """
-        self.obj.axial_vent = self.avd_win.obj.axial_vent
-        self.update_avd_text()
-        self.update_graph()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
+        self.bore_win = DBore(self.obj)
+        self.bore_win.show()
+        self.bore_win.accepted.connect(self.validate_bore)
+
+    def set_notches(self):
+        """Opens widget to define notches to add to the lamination
+
+        Parameters
+        ----------
+        self : SLamShape
+            A SLamShape object
+        """
+        self.notches_win = DNotchTab(
+            self.machine, self.is_stator, material_dict=self.material_dict
+        )
+        self.notches_win.show()
+        self.notches_win.accepted.connect(self.validate_notches)
+
+    def set_Nrvd(self):
+        """Signal to update the value of Nrvd according to the spinbox
+
+        Parameters
+        ----------
+        self : SLamShape
+            A SLamShape object
+        """
+        self.obj.Nrvd = self.si_Nrvd.value()
+        self.draft_changed()
+
+    def set_object(self, obj):
+        """Values of the lamination set by the page"""
+        is_L1_changed = obj.L1 != self.obj.L1
+        for name in self.fields:
+            value = getattr(obj, name)
+            if value is None:
+                set_empty(self.obj, name)
+            else:
+                setattr(self.obj, name, value)
+        if is_L1_changed and obj.L1 is not None and self.obj.has_magnet():
+            self.obj.set_Lmag(obj.L1)
 
     def update_avd_text(self):
         """Update the text with the current number of axial vent
@@ -241,147 +307,6 @@ class SLamShape(Ui_SLamShape, DraftPage):
             + str(Nduct)
             + self.tr(" ducts)", "Part of Axial: X set (Y ducts)")
         )
-
-    def set_Nrvd(self):
-        """Signal to update the value of Nrvd according to the spinbox
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
-        self.obj.Nrvd = self.si_Nrvd.value()
-        self.draft_changed()
-
-    def enable_notches(self):
-        """Clear notches values if g_notches is unselected"""
-        if not self.g_notches.isChecked():
-            # remove notches
-            self.obj.notch = list()
-            self.update_notches_text()
-            self.update_graph()
-            # Notify the machine GUI that the machine has changed
-            self.saveNeeded.emit()
-
-    def set_notches(self):
-        """Opens widget to define notches to add to the lamination
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
-        self.notches_win = DNotchTab(
-            self.machine, self.is_stator, material_dict=self.material_dict
-        )
-        self.notches_win.show()
-        self.notches_win.accepted.connect(self.validate_notches)
-
-    def validate_notches(self):
-        """validates the notches defined by the user
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
-        self.obj.notch = needed(self.notches_win, "notches_win").obj.notch
-        self.notches_win = None
-        self.update_notches_text()
-        self.update_graph()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def update_notches_text(self):
-        """Update the text with the current number of notches
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
-        Nset = len(self.obj.notch)
-        Nnotch = 0
-        for notch in self.obj.notch:
-            Nnotch += notch.notch_shape.Zs
-        self.out_notch.setText(str(Nset) + " set (" + str(Nnotch) + " notches)")
-
-    def enable_bore(self):
-        """Clear bore if g_bore is unselected"""
-        if not self.g_bore.isChecked():
-            self.obj.bore = None
-            self.update_graph()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def set_bore(self):
-        """Opens widget to define bore to add to the lamination
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
-        self.bore_win = DBore(self.obj)
-        self.bore_win.show()
-        self.bore_win.accepted.connect(self.validate_bore)
-
-    def validate_bore(self):
-        """validates the bore shape defined by the user
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
-        self.obj.bore = needed(self.bore_win, "bore_win").lam.bore
-        self.bore_win = None
-        self.update_graph()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
-
-    def update_lenght(self):
-        """Update the text of out_length
-
-        Parameters
-        ----------
-        self : SLamShape
-            A SLamShape object
-        """
-        if self.obj.is_stator:  # Adapt the text to the current lamination
-            lam_txt = self.tr("Stator total length = ")
-        else:
-            lam_txt = self.tr("Rotor total length = ")
-
-        lam = self.draft.obj
-        if lam.L1 is None or lam.Wrvd is None:
-            self.out_length.setText(lam_txt + "?")
-        else:
-            length = format(self.u.get_m(lam.L1 + (lam.Nrvd or 0) * lam.Wrvd), ".4g")
-            self.out_length.setText(lam_txt + length + " [" + self.u.get_m_name() + "]")
-
-    @staticmethod
-    def check(lamination):
-        """Check that the current machine have all the needed field set
-
-        Parameters
-        ----------
-        lamination : Lamination
-            Lamination to check
-
-        Returns
-        -------
-        error : str
-            Error message (return None if no error)
-        """
-
-        # Check that everything is set
-        try:
-            missing = missing_fields(lamination, ("L1", "Kf1"))
-            if missing:
-                return missing_message(missing)
-            elif lamination.mat_type is None:
-                return "You must set the lamination material !"
-        except Exception as e:
-            return str(e)
 
     def update_graph(self):
         """Plot the lamination without the winding"""
@@ -408,3 +333,78 @@ class SLamShape(Ui_SLamShape, DraftPage):
             else:
                 err_msg = "Error while plotting machine in Rotor Lamination:\n" + str(e)
             log_error(self, err_msg)
+
+    def update_lenght(self):
+        """Update the text of out_length
+
+        Parameters
+        ----------
+        self : SLamShape
+            A SLamShape object
+        """
+        if self.obj.is_stator:  # Adapt the text to the current lamination
+            lam_txt = self.tr("Stator total length = ")
+        else:
+            lam_txt = self.tr("Rotor total length = ")
+
+        lam = self.draft.obj
+        if lam.L1 is None or lam.Wrvd is None:
+            self.out_length.setText(lam_txt + "?")
+        else:
+            length = format(self.u.get_m(lam.L1 + (lam.Nrvd or 0) * lam.Wrvd), ".4g")
+            self.out_length.setText(lam_txt + length + " [" + self.u.get_m_name() + "]")
+
+    def update_notches_text(self):
+        """Update the text with the current number of notches
+
+        Parameters
+        ----------
+        self : SLamShape
+            A SLamShape object
+        """
+        Nset = len(self.obj.notch)
+        Nnotch = 0
+        for notch in self.obj.notch:
+            Nnotch += notch.notch_shape.Zs
+        self.out_notch.setText(str(Nset) + " set (" + str(Nnotch) + " notches)")
+
+    def validate_avd(self):
+        """Validate the ventilation
+
+        Parameters
+        ----------
+        self : SLamShape
+            A SLamShape object
+        """
+        self.obj.axial_vent = self.avd_win.obj.axial_vent
+        self.update_avd_text()
+        self.update_graph()
+        # Notify the machine GUI that the machine has changed
+        self.saveNeeded.emit()
+
+    def validate_bore(self):
+        """validates the bore shape defined by the user
+        Parameters
+        ----------
+        self : SLamShape
+            A SLamShape object
+        """
+        self.obj.bore = needed(self.bore_win, "bore_win").lam.bore
+        self.bore_win = None
+        self.update_graph()
+        # Notify the machine GUI that the machine has changed
+        self.saveNeeded.emit()
+
+    def validate_notches(self):
+        """validates the notches defined by the user
+        Parameters
+        ----------
+        self : SLamShape
+            A SLamShape object
+        """
+        self.obj.notch = needed(self.notches_win, "notches_win").obj.notch
+        self.notches_win = None
+        self.update_notches_text()
+        self.update_graph()
+        # Notify the machine GUI that the machine has changed
+        self.saveNeeded.emit()

@@ -81,6 +81,30 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         self.b_cancel.clicked.connect(self.reject)
         self.b_plot.clicked.connect(self.s_plot)
 
+    def check(self):
+        """Check that the notches are correctly defined
+
+        Parameters
+        ----------
+        self : DNotchTab
+            A DNotchTab object
+
+        Returns
+        -------
+        error : str
+            Error message (return None if no error)
+        """
+        self.err_msg = None
+        # Check that everything is set
+        for ii in range(len(self.obj.notch)):
+            try:
+                wid = self.get_tab(ii)
+                self.err_msg = wid.check()
+                if self.err_msg is not None:
+                    return "Notch " + str(ii + 1) + ": " + self.err_msg
+            except SlotCheckError as error:
+                return "Notch " + str(ii + 1) + ": " + str(error)
+
     def emit_save(self):
         """Send a saveNeeded signal to the DMachineSetup"""
         self.saveNeeded.emit()
@@ -118,29 +142,6 @@ class DNotchTab(Ui_DNotchTab, QDialog):
         tab.saveNeeded.connect(self.emit_save)
         self.tab_notch.addTab(tab, "Notch Set " + str(notch_index + 1))
 
-    def s_remove(self, index):
-        """Signal to remove the last notch
-
-        Parameters
-        ----------
-        self : DNotchTab
-            A DNotchTab widget
-        index : int
-            Index of the tab to remove
-        """
-        # The tabs are built again
-        for ii in range(self.tab_notch.count()):
-            self.get_tab(ii).apply_draft()
-        if len(self.obj.notch) > 1:
-            self.tab_notch.removeTab(index)
-            self.obj.notch.pop(index)
-
-        # Make sure that the tab have the correct number in their name
-        self.tab_notch.clear()
-        for idx_notch, notch in enumerate(self.obj.notch):
-            self.s_add(notch, idx_notch)
-        self.tab_notch.setCurrentIndex(0)
-
     def s_plot(self):
         """Try to plot the lamination
 
@@ -167,29 +168,28 @@ class DNotchTab(Ui_DNotchTab, QDialog):
                 getLogger(GUI_LOG_NAME).error(self.err_msg)
                 QMessageBox().critical(self, self.tr("Error"), self.err_msg)
 
-    def check(self):
-        """Check that the notches are correctly defined
+    def s_remove(self, index):
+        """Signal to remove the last notch
 
         Parameters
         ----------
         self : DNotchTab
-            A DNotchTab object
-
-        Returns
-        -------
-        error : str
-            Error message (return None if no error)
+            A DNotchTab widget
+        index : int
+            Index of the tab to remove
         """
-        self.err_msg = None
-        # Check that everything is set
-        for ii in range(len(self.obj.notch)):
-            try:
-                wid = self.get_tab(ii)
-                self.err_msg = wid.check()
-                if self.err_msg is not None:
-                    return "Notch " + str(ii + 1) + ": " + self.err_msg
-            except SlotCheckError as error:
-                return "Notch " + str(ii + 1) + ": " + str(error)
+        # The tabs are built again
+        for ii in range(self.tab_notch.count()):
+            self.get_tab(ii).apply_draft()
+        if len(self.obj.notch) > 1:
+            self.tab_notch.removeTab(index)
+            self.obj.notch.pop(index)
+
+        # Make sure that the tab have the correct number in their name
+        self.tab_notch.clear()
+        for idx_notch, notch in enumerate(self.obj.notch):
+            self.s_add(notch, idx_notch)
+        self.tab_notch.setCurrentIndex(0)
 
     def update_and_close(self):
         """Method called when clicking on ok button to check the machine before sending acceted signal

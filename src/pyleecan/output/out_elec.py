@@ -125,10 +125,6 @@ class OutElec(PyleecanModel):
     Erms: float | None = Field(default=None, json_schema_extra={"unit": "V"})
     """RMS back-emf"""
 
-    def needed_OP(self) -> _field_type_OP:
-        """Operating point, which must be set"""
-        return needed(self.OP, "OP")
-
     def get_electrical(
         self,
         data_dict: dict,
@@ -506,6 +502,10 @@ class OutElec(PyleecanModel):
         )
 
         return Us
+
+    def needed_OP(self) -> _field_type_OP:
+        """Operating point, which must be set"""
+        return needed(self.OP, "OP")
 
     def store(self, out_dict: dict, *, output: Output) -> None:
         """Store the standard outputs of Electrical that are temporarily in out_dict as arrays into OutElec as Data object

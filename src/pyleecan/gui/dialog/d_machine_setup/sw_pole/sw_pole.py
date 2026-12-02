@@ -109,17 +109,93 @@ class SWPole(Ui_SWPole, QWidget):
         self.c_slot_type.currentIndexChanged.connect(self.s_change_slot)
         self.b_plot.clicked.connect(self.s_plot)
 
-    def problem(self):
-        """Message of what is wrong in the pole being edited (None if it is valid)"""
-        return self.w_slot.problem()
-
     def apply_draft(self):
         """Put the pole being edited in the lamination, even if it is not finished"""
         self.w_slot.apply_draft()
 
+    @staticmethod
+    def check(lam):
+        """Check that the current machine have all the needed field set
+
+        Parameters
+        ----------
+        lam : Lamination
+            Lamination to check
+
+        Returns
+        -------
+        error: str
+            Error message (return None if no error)
+
+        """
+
+        # Call the check method of the slot (every slot type have a
+        # different check method)
+        try:
+            index = INIT_INDEX.index(type(lam.slot))
+            return WIDGET_LIST[index].check(lam)
+        except Exception as e:
+            return str(e)
+
     def emit_save(self):
         """Send a saveNeeded signal to the DMachineSetup"""
         self.saveNeeded.emit()
+
+    def problem(self):
+        """Message of what is wrong in the pole being edited (None if it is valid)"""
+        return self.w_slot.problem()
+
+    def s_change_slot(self, index):
+        """Signal to update the interface and show a specific page
+
+        Parameters
+        ----------
+        self : SWPole
+            a SWPole object
+        index : int
+            Index of w_page_stack to show
+        """
+        # Current slot is removed and replaced by the new one
+        self.set_slot_type(index)
+        self.s_update_slot()
+
+    def s_plot(self):
+        """Try to plot the lamination
+
+        Parameters
+        ----------
+        self : SWPole
+            A SWPole object
+        """
+        # We have to make sure the slot is right before trying to plot it
+        error = self.problem() or self.check(self.obj)
+
+        if error:  # Error => Display it
+            self.test_err_msg = error
+            QMessageBox().critical(self, self.tr("Error"), self.test_err_msg)
+        else:  # No error => Plot the lamination
+            self.obj.plot(machine=self.machine)
+            set_plot_gui_icon()
+
+    def s_update_slot(self):
+        """Update the slot widget
+
+        Parameters
+        ----------
+        self : SWPole
+            a SWPole object
+        """
+
+        # Regenerate the pages with the new values
+        self.w_slot.hide()  # Deleted by Qt (no garbage collection crash)
+        self.w_slot.deleteLater()
+        self.w_slot = WIDGET_LIST[self.c_slot_type.currentIndex()](
+            self.obj, material_dict=self.material_dict
+        )
+        self.w_slot.saveNeeded.connect(self.emit_save)
+        # Refresh the GUI
+        self.main_layout.removeWidget(self.w_slot)
+        self.main_layout.insertWidget(1, self.w_slot)
 
     def set_slot_type(self, index):
         """Initialize self.obj with the slot corresponding to index
@@ -173,79 +249,3 @@ class SWPole(Ui_SWPole, QWidget):
                 + "%.4g" % (Slot_pitch_rad)
                 + " [rad])"
             )
-
-    def s_update_slot(self):
-        """Update the slot widget
-
-        Parameters
-        ----------
-        self : SWPole
-            a SWPole object
-        """
-
-        # Regenerate the pages with the new values
-        self.w_slot.hide()  # Deleted by Qt (no garbage collection crash)
-        self.w_slot.deleteLater()
-        self.w_slot = WIDGET_LIST[self.c_slot_type.currentIndex()](
-            self.obj, material_dict=self.material_dict
-        )
-        self.w_slot.saveNeeded.connect(self.emit_save)
-        # Refresh the GUI
-        self.main_layout.removeWidget(self.w_slot)
-        self.main_layout.insertWidget(1, self.w_slot)
-
-    def s_change_slot(self, index):
-        """Signal to update the interface and show a specific page
-
-        Parameters
-        ----------
-        self : SWPole
-            a SWPole object
-        index : int
-            Index of w_page_stack to show
-        """
-        # Current slot is removed and replaced by the new one
-        self.set_slot_type(index)
-        self.s_update_slot()
-
-    def s_plot(self):
-        """Try to plot the lamination
-
-        Parameters
-        ----------
-        self : SWPole
-            A SWPole object
-        """
-        # We have to make sure the slot is right before trying to plot it
-        error = self.problem() or self.check(self.obj)
-
-        if error:  # Error => Display it
-            self.test_err_msg = error
-            QMessageBox().critical(self, self.tr("Error"), self.test_err_msg)
-        else:  # No error => Plot the lamination
-            self.obj.plot(machine=self.machine)
-            set_plot_gui_icon()
-
-    @staticmethod
-    def check(lam):
-        """Check that the current machine have all the needed field set
-
-        Parameters
-        ----------
-        lam : Lamination
-            Lamination to check
-
-        Returns
-        -------
-        error: str
-            Error message (return None if no error)
-
-        """
-
-        # Call the check method of the slot (every slot type have a
-        # different check method)
-        try:
-            index = INIT_INDEX.index(type(lam.slot))
-            return WIDGET_LIST[index].check(lam)
-        except Exception as e:
-            return str(e)

@@ -55,84 +55,21 @@ class WTreeEdit(QWidget):
         self.treeView.setCurrentIndex(self.treeView.model().index(0, 0))
         self.treeView.resizeColumnToContents(0)
 
-    def setupUi(self):
-        """Setup the UI"""
-        # === Widgets ===
-        # TreeView
-        self.treeView = QTreeView()
-        # self.treeView.rootNode = model.invisibleRootItem()
-        self.treeView.setModel(self.model)
-        self.treeView.setAlternatingRowColors(False)
+    def isDictType(self, typ):
+        """True for a type dict of pyleecan objects"""
+        if not typ:
+            return False
+        return typ[0] == "{" and typ[-1] == "}" and typ[1:-1] in self.class_dict
 
-        # self.treeView.setColumnWidth(0, 150)
-        self.treeView.setMinimumWidth(100)
+    def isListType(self, typ):
+        """True for a type list of pyleecan objects"""
+        if not typ:
+            return False
+        return typ[0] == "[" and typ[-1] == "]" and typ[1:-1] in self.class_dict
 
-        self.treeView.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
-        self.selectionModel = self.treeView.selectionModel()
-
-        self.statusBar = QStatusBar()
-        self.statusBar.setSizeGripEnabled(False)
-        self.statusBar.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
-        self.statusBar.setStyleSheet(
-            "QStatusBar {border: 1px solid rgb(200, 200, 200)}"
-        )
-        self.saveLabel = QLabel("unsaved")
-        self.saveLabel.setVisible(False)
-        self.statusBar.addPermanentWidget(self.saveLabel)
-
-        # Splitters
-        self.leftSplitter = QSplitter()
-        self.leftSplitter.setStretchFactor(0, 0)
-        self.leftSplitter.setStretchFactor(1, 1)
-
-        # === Layout ===
-        # Horizontal Div.
-        self.hLayout = QVBoxLayout()
-        self.hLayout.setContentsMargins(0, 0, 0, 0)
-        self.hLayout.setSpacing(0)
-
-        # add widgets to layout
-        self.hLayout.addWidget(self.leftSplitter)
-        self.hLayout.addWidget(self.statusBar)
-
-        # add widgets
-        self.leftSplitter.addWidget(self.treeView)
-
-        self.setLayout(self.hLayout)
-
-    def update_widget(self, obj):
-        """Check if object has changed and update tree in case."""
-        if not obj is self.obj:
-            self.obj = obj
-            self.model = TreeEditModel(obj)
-            self.treeView.setModel(self.model)
-            self.model.dataChanged.connect(self.onDataChanged)
-            self.selectionModel = self.treeView.selectionModel()
-            self.selectionModel.selectionChanged.connect(self.onSelectionChanged)
-            self.treeView.setCurrentIndex(self.treeView.model().index(0, 0))
-            self.setSaveNeeded(True)
-
-    def setSaveNeeded(self, state=True):
-        """Show whether the object has to be saved"""
-        self.is_save_needed = state
-        self.saveLabel.setVisible(state)
-
-    def openContextMenu(self, point):
-        """Generate and open context the menu at the given point position."""
-        index = self.treeView.indexAt(point)
-        pos = QtGui.QCursor.pos()
-
-        if not index.isValid():
-            return
-
-        # get the data
-        item = self.model.item(index)
-        obj_info = self.model.get_obj_info(item)
-
-        # init the menu
-        menu = TreeEditContextMenu(obj_dict=obj_info, parent=self)
-        menu.exec_(pos)
-
+    def onDataChanged(self, first=None, last=None):
+        """Slot for changed data"""
+        self.dataChanged.emit()
         self.onSelectionChanged(self.selectionModel.selection())
 
     def onItemCollapse(self, index):
@@ -146,11 +83,6 @@ class WTreeEdit(QWidget):
         # dynamic resize
         for ii in range(3):
             self.treeView.resizeColumnToContents(ii)
-
-    def onDataChanged(self, first=None, last=None):
-        """Slot for changed data"""
-        self.dataChanged.emit()
-        self.onSelectionChanged(self.selectionModel.selection())
 
     def onSelectionChanged(self, itemSelection):
         """Slot for changed item selection"""
@@ -212,14 +144,82 @@ class WTreeEdit(QWidget):
             widget.show()
         pass
 
-    def isListType(self, typ):
-        """True for a type list of pyleecan objects"""
-        if not typ:
-            return False
-        return typ[0] == "[" and typ[-1] == "]" and typ[1:-1] in self.class_dict
+    def openContextMenu(self, point):
+        """Generate and open context the menu at the given point position."""
+        index = self.treeView.indexAt(point)
+        pos = QtGui.QCursor.pos()
 
-    def isDictType(self, typ):
-        """True for a type dict of pyleecan objects"""
-        if not typ:
-            return False
-        return typ[0] == "{" and typ[-1] == "}" and typ[1:-1] in self.class_dict
+        if not index.isValid():
+            return
+
+        # get the data
+        item = self.model.item(index)
+        obj_info = self.model.get_obj_info(item)
+
+        # init the menu
+        menu = TreeEditContextMenu(obj_dict=obj_info, parent=self)
+        menu.exec_(pos)
+
+        self.onSelectionChanged(self.selectionModel.selection())
+
+    def setSaveNeeded(self, state=True):
+        """Show whether the object has to be saved"""
+        self.is_save_needed = state
+        self.saveLabel.setVisible(state)
+
+    def setupUi(self):
+        """Setup the UI"""
+        # === Widgets ===
+        # TreeView
+        self.treeView = QTreeView()
+        # self.treeView.rootNode = model.invisibleRootItem()
+        self.treeView.setModel(self.model)
+        self.treeView.setAlternatingRowColors(False)
+
+        # self.treeView.setColumnWidth(0, 150)
+        self.treeView.setMinimumWidth(100)
+
+        self.treeView.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.selectionModel = self.treeView.selectionModel()
+
+        self.statusBar = QStatusBar()
+        self.statusBar.setSizeGripEnabled(False)
+        self.statusBar.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
+        self.statusBar.setStyleSheet(
+            "QStatusBar {border: 1px solid rgb(200, 200, 200)}"
+        )
+        self.saveLabel = QLabel("unsaved")
+        self.saveLabel.setVisible(False)
+        self.statusBar.addPermanentWidget(self.saveLabel)
+
+        # Splitters
+        self.leftSplitter = QSplitter()
+        self.leftSplitter.setStretchFactor(0, 0)
+        self.leftSplitter.setStretchFactor(1, 1)
+
+        # === Layout ===
+        # Horizontal Div.
+        self.hLayout = QVBoxLayout()
+        self.hLayout.setContentsMargins(0, 0, 0, 0)
+        self.hLayout.setSpacing(0)
+
+        # add widgets to layout
+        self.hLayout.addWidget(self.leftSplitter)
+        self.hLayout.addWidget(self.statusBar)
+
+        # add widgets
+        self.leftSplitter.addWidget(self.treeView)
+
+        self.setLayout(self.hLayout)
+
+    def update_widget(self, obj):
+        """Check if object has changed and update tree in case."""
+        if not obj is self.obj:
+            self.obj = obj
+            self.model = TreeEditModel(obj)
+            self.treeView.setModel(self.model)
+            self.model.dataChanged.connect(self.onDataChanged)
+            self.selectionModel = self.treeView.selectionModel()
+            self.selectionModel.selectionChanged.connect(self.onSelectionChanged)
+            self.treeView.setCurrentIndex(self.treeView.model().index(0, 0))
+            self.setSaveNeeded(True)

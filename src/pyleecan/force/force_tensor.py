@@ -267,6 +267,12 @@ class ForceTensor(Force):
 
         return magnetostric_tensor
 
+    @staticmethod
+    def cross2d(a, b):
+        """z component of the cross product of two 2-D vectors
+        (np.cross no longer accepts 2-D vectors since numpy 2.0)"""
+        return a[0] * b[1] - a[1] * b[0]
+
     def element_loop(
         self,
         mesh: MeshMat,
@@ -415,9 +421,3 @@ class ForceTensor(Force):
                     f[next_node_indice, :, :] = f[next_node_indice, :, :] + fe / 2
 
         return f, connect
-
-    @staticmethod
-    def cross2d(a, b):
-        """z component of the cross product of two 2-D vectors
-        (np.cross no longer accepts 2-D vectors since numpy 2.0)"""
-        return a[0] * b[1] - a[1] * b[0]

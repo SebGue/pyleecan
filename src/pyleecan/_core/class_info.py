@@ -94,25 +94,15 @@ class ClassInfo:
         """
         return _build_class_dict(self.package)
 
-    def get_dict(self):
-        """Information on every class: {class name: dict}"""
-        return self.class_dict
-
-    def get_prop_types(self):
-        """Get a set of all defined property types of all classes."""
-        type_set = set()
-
-        for cls in self.class_dict.values():
-            for prop in cls["prop_dict"].values():
-                type_set.add(prop["type"])
-
-        return type_set
-
     def get_base_classes(self):
         """Get the base classes, i.e. classes that have no mother class."""
         return sorted(
             key for key, item in self.class_dict.items() if not item["mother"]
         )
+
+    def get_dict(self):
+        """Information on every class: {class name: dict}"""
+        return self.class_dict
 
     def get_mothers(self, cls_name, stop=""):
         """Get a ordered list of the mothers of a class."""
@@ -127,6 +117,16 @@ class ClassInfo:
                 mother = self.class_dict[mother]["mother"]
 
         return mothers
+
+    def get_prop_types(self):
+        """Get a set of all defined property types of all classes."""
+        type_set = set()
+
+        for cls in self.class_dict.values():
+            for prop in cls["prop_dict"].values():
+                type_set.add(prop["type"])
+
+        return type_set
 
 
 @cache

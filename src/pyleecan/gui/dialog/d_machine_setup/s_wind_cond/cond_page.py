@@ -72,17 +72,53 @@ class CondPage(DraftPage):
             winding.Lewout = 0
         self.start(winding.conductor)
 
+    @classmethod
+    def check(cls, lam):
+        """Check that the conductor of a lamination is set and valid
+
+        Parameters
+        ----------
+        lam: LamSlotWind
+            Lamination to check
+
+        Returns
+        -------
+        error: str
+            Error message (return None if no error)
+        """
+        cond = lam.winding.conductor
+        names = [name for name in cls.fields if name not in cls.insulation]
+        if getattr(cond, cls.insulation[0]) is not None and not is_single(cls, cond):
+            names += cls.needed_insulation(cond)
+        missing = missing_fields(cond, [*cls.strands, *names])
+        missing += missing_fields(lam.winding, ["Lewout"])
+        labels = get_labels(cls, cond)
+        return missing_message([labels.get(name, name) for name in missing])
+
+    def check_draft(self):
+        """Message of what is wrong in the draft (None: valid)"""
+        return self.check(self.lam)
+
+    def comp_output(self):
+        """Update the output with the computed values"""
+        self.w_out.comp_output()
+
     @property
     def cond(self):
         """Conductor being edited (draft)"""
         return self.draft.obj
 
-    @property
-    def lam(self):
-        """Lamination with the conductor being edited (the output is computed on it)"""
-        update = {"conductor": self.cond, "Lewout": self.winding_draft.obj.Lewout}
-        winding = self.edited_lam.winding.model_copy(update=update)
-        return self.edited_lam.model_copy(update={"winding": winding})
+    def get_image(self):
+        """Name of the schematics to show"""
+        return self.single_image if self.is_single() else self.image
+
+    def get_object(self):
+        """Object of the machine"""
+        return self.edited_lam.winding.conductor
+
+    def get_out_widget(self):
+        """Widget of the output, below the message"""
+        return self.w_out
 
     def init_draft(self):
         """Values of the draft to set before the page shows them"""
@@ -128,15 +164,48 @@ class CondPage(DraftPage):
         """True if the conductor has a single wire"""
         return is_single(type(self), self.cond)
 
+    def is_wire_required(self):
+        """True if the class needs a thickness (0: no insulation)"""
+        return self.cond_type.model_fields["Wins_wire"].annotation is float
+
+    @property
+    def lam(self):
+        """Lamination with the conductor being edited (the output is computed on it)"""
+        update = {"conductor": self.cond, "Lewout": self.winding_draft.obj.Lewout}
+        winding = self.edited_lam.winding.model_copy(update=update)
+        return self.edited_lam.model_copy(update={"winding": winding})
+
+    @classmethod
+    def needed_insulation(cls, cond):
+        """Fields to fill with an insulation"""
+        return list(cls.insulation)
+
+    def page_needed(self):
+        """Fields to fill, according to the widgets too"""
+        needed = [name for name in self.fields if name not in self.insulation]
+        if self.g_ins.isChecked():
+            needed += self.needed_insulation(self.cond)
+        return tuple(needed)
+
+    def set_insulation(self):
+        """Signal to add or remove the insulation"""
+        self.update_insulation()
+        self.draft_changed()
+
+    def set_object(self, obj):
+        """Put the object in the machine"""
+        winding = self.edited_lam.winding
+        winding.conductor = obj
+        Lewout = self.winding_draft.obj.Lewout
+        if Lewout is None:
+            set_empty(winding, "Lewout")
+        else:
+            winding.Lewout = Lewout
+
     def set_strands(self):
         """Signal to update the numbers of strands"""
         for name, spin in self.strands.items():
             self.draft.set(name, getattr(self, "si_" + spin).value())
-        self.update_insulation()
-        self.draft_changed()
-
-    def set_insulation(self):
-        """Signal to add or remove the insulation"""
         self.update_insulation()
         self.draft_changed()
 
@@ -150,22 +219,6 @@ class CondPage(DraftPage):
                 is_none = name != "Wins_wire" or not self.is_wire_required()
                 self.draft.set(name, None if is_none else 0)
 
-    def is_wire_required(self):
-        """True if the class needs a thickness (0: no insulation)"""
-        return self.cond_type.model_fields["Wins_wire"].annotation is float
-
-    def page_needed(self):
-        """Fields to fill, according to the widgets too"""
-        needed = [name for name in self.fields if name not in self.insulation]
-        if self.g_ins.isChecked():
-            needed += self.needed_insulation(self.cond)
-        return tuple(needed)
-
-    @classmethod
-    def needed_insulation(cls, cond):
-        """Fields to fill with an insulation"""
-        return list(cls.insulation)
-
     def update_page(self):
         """Show the state of the draft"""
         labels = get_labels(type(self), self.cond)
@@ -175,59 +228,6 @@ class CondPage(DraftPage):
         text = "Conductor material" if self.is_single() else "Strand material"
         self.w_mat_0.setText(text)
         super().update_page()
-
-    def get_image(self):
-        """Name of the schematics to show"""
-        return self.single_image if self.is_single() else self.image
-
-    def get_out_widget(self):
-        """Widget of the output, below the message"""
-        return self.w_out
-
-    def comp_output(self):
-        """Update the output with the computed values"""
-        self.w_out.comp_output()
-
-    def check_draft(self):
-        """Message of what is wrong in the draft (None: valid)"""
-        return self.check(self.lam)
-
-    def get_object(self):
-        """Object of the machine"""
-        return self.edited_lam.winding.conductor
-
-    def set_object(self, obj):
-        """Put the object in the machine"""
-        winding = self.edited_lam.winding
-        winding.conductor = obj
-        Lewout = self.winding_draft.obj.Lewout
-        if Lewout is None:
-            set_empty(winding, "Lewout")
-        else:
-            winding.Lewout = Lewout
-
-    @classmethod
-    def check(cls, lam):
-        """Check that the conductor of a lamination is set and valid
-
-        Parameters
-        ----------
-        lam: LamSlotWind
-            Lamination to check
-
-        Returns
-        -------
-        error: str
-            Error message (return None if no error)
-        """
-        cond = lam.winding.conductor
-        names = [name for name in cls.fields if name not in cls.insulation]
-        if getattr(cond, cls.insulation[0]) is not None and not is_single(cls, cond):
-            names += cls.needed_insulation(cond)
-        missing = missing_fields(cond, [*cls.strands, *names])
-        missing += missing_fields(lam.winding, ["Lewout"])
-        labels = get_labels(cls, cond)
-        return missing_message([labels.get(name, name) for name in missing])
 
 
 def is_single(page, cond):

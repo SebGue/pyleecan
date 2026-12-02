@@ -47,6 +47,9 @@ class OptionalModule(LazyModule):
         super().__init__(name)
         self._extra = extra
 
+    def __repr__(self):
+        return f"OptionalModule({self._name!r}, {self._extra!r})"
+
     def _load(self):
         try:
             return super()._load()
@@ -55,6 +58,3 @@ class OptionalModule(LazyModule):
                 f"{self._name} is needed: pip install pyleecan[{self._extra}]",
                 name=self._name,
             ) from error
-
-    def __repr__(self):
-        return f"OptionalModule({self._name!r}, {self._extra!r})"

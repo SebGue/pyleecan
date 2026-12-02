@@ -132,51 +132,119 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         # Display the GUI
         self.show()
 
-    def enable_tolerance(self):
-        """Enable/Disable tolerance widget"""
-        self.lf_tol.setEnabled(self.is_convert.isChecked())
-        self.in_tol.setEnabled(self.is_convert.isChecked())
-
-    def open_document(self):
-        """Open a new dxf in the viewer
+    def check_selection(self):
+        """Check if every line in the selection form a surface
 
         Parameters
         ----------
         self : DXF_Surf
             a DXF_Surf object
+
+        Returns
+        -------
+        is_surf : bool
+            True if it forms a surface
         """
 
-        if self.dxf_path is None:
-            return  # No file
+        # Create list of begin and end point for all lines
+        point_list = list()
+        for ii, line in enumerate(self.line_list):
+            if self.selected_list[ii]:
+                point_list.append(line.get_begin())
+                point_list.append(line.get_end())
 
-        # Check convertion
-        if self.is_convert.isChecked():
-            getLogger(GUI_LOG_NAME).info("Converting dxf file: " + self.dxf_path)
-            self.dxf_path = self.convert_dxf_with_FEMM(
-                self.dxf_path, self.lf_tol.value()
-            )
-            self.w_path_selector.blockSignals(True)
-            self.w_path_selector.set_path_txt(self.dxf_path)
-            self.w_path_selector.blockSignals(False)
+        # Check with a tolerance if every point is twice in the list
+        if len(point_list) == 0:
+            return False
 
-        getLogger(GUI_LOG_NAME).debug("Reading dxf file: " + self.dxf_path)
-        # Read the DXF file
-        try:
-            document = ezdxf.readfile(self.dxf_path)
-            modelspace = document.modelspace()
-            # Convert DXF to pyleecan objects
-            self.line_list = dxf_to_pyleecan_list(modelspace)
-            # Display
-            # selected line: 0: unselected, 1:selected
-            self.selected_list = [0 for line in self.line_list]
-            self.surf_list = list()
-            self.update_graph()
-        except Exception as e:
-            QMessageBox().critical(
-                self,
-                self.tr("Error"),
-                self.tr("Error while reading dxf file:\n" + str(e)),
-            )
+        for p1 in point_list:
+            count = 0
+            for p2 in point_list:
+                if abs(p1 - p2) < Z_TOL:
+                    count += 1
+            if count != 2:
+                return False
+
+        return True
+
+    def enable_tolerance(self):
+        """Enable/Disable tolerance widget"""
+        self.lf_tol.setEnabled(self.is_convert.isChecked())
+        self.in_tol.setEnabled(self.is_convert.isChecked())
+
+    def get_hole(self):
+        """Generate the HoleUD object corresponding to the selected surfaces
+
+        Parameters
+        ----------
+        self : DXF_Surf
+            a DXF_Surf object
+
+        Returns
+        -------
+        hole : HoleUD
+            User defined hole according to selected surfaces
+        """
+
+        if self.lf_scaling.value() == 0:  # Avoid error
+            self.lf_scaling.setValue(1)
+        surf = self.get_surface()
+        surf.scale(self.lf_scaling.value())
+        surf.label = HOLEV_LAB
+        hole = HoleUD(surf_list=[surf])
+
+        # Translate
+        if self.Zcenter != 0:
+            surf.translate(-self.Zcenter * self.lf_scaling.value())
+
+        # Rotation
+        surf.rotate(-1 * np_angle(surf.point_ref))
+
+        # Set metadata
+        hole.Zh = self.si_Zh.value()
+
+        # Remove materials => To be set in GUI
+        hole.mat_void = None
+
+        return hole
+
+    def get_surface(self):
+        """Validate the selection and create a surface object
+
+        Parameters
+        ----------
+        self : DXF_Surf
+            a DXF_Surf object
+
+        Returns
+        -------
+        surf : Surface
+            Surface of the selection
+        """
+
+        # Get all the selected lines
+        line_list = list()
+        index_list = list()
+        for ii, line in enumerate(self.line_list):
+            if self.selected_list[ii]:
+                index_list.append(str(ii))
+                line_list.append(line.model_copy(deep=True))
+        # Sort the lines (begin = end)
+        curve_list = list()
+        curve_list.append(line_list.pop())
+        while len(line_list) > 0:
+            end = curve_list[-1].get_end()
+            for ii in range(len(line_list)):
+                if abs(line_list[ii].get_begin() - end) < Z_TOL:
+                    break
+                if abs(line_list[ii].get_end() - end) < Z_TOL:
+                    line_list[ii].reverse()
+                    break
+            curve_list.append(line_list.pop(ii))
+        # Create the Surface object
+        surf = SurfLine(line_list=curve_list)
+        surf.comp_point_ref(is_set=True)
+        return surf
 
     def init_graph(self):
         """Initialize the viewer
@@ -296,153 +364,50 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
         axes.axis("equal")
         axes.set_axis_off()
 
-    def set_center(self):
-        """Update the position of the center"""
-        self.Zcenter = self.lf_center_x.value() + 1j * self.lf_center_y.value()
-        self.update_graph()
-
-    def update_graph(self):
-        """Clean and redraw all the lines in viewer
+    def open_document(self):
+        """Open a new dxf in the viewer
 
         Parameters
         ----------
         self : DXF_Surf
             a DXF_Surf object
         """
-        fig, axes = self.fig, self.axes
-        axes.clear()
-        axes.set_axis_off()
 
-        # Draw the lines in the correct color
-        for ii, line in enumerate(self.line_list):
-            point_list = array(line.discretize(20))
-            color = COLOR_LIST[self.selected_list[ii]]
-            axes.plot(point_list.real, point_list.imag, color, zorder=1)
-        # Add lamination center
-        axes.plot(self.Zcenter.real, self.Zcenter.imag, "rx", zorder=0)
-        axes.text(self.Zcenter.real, self.Zcenter.imag, "O")
+        if self.dxf_path is None:
+            return  # No file
 
-        self.canvas.draw()
+        # Check convertion
+        if self.is_convert.isChecked():
+            getLogger(GUI_LOG_NAME).info("Converting dxf file: " + self.dxf_path)
+            self.dxf_path = self.convert_dxf_with_FEMM(
+                self.dxf_path, self.lf_tol.value()
+            )
+            self.w_path_selector.blockSignals(True)
+            self.w_path_selector.set_path_txt(self.dxf_path)
+            self.w_path_selector.blockSignals(False)
 
-    def check_selection(self):
-        """Check if every line in the selection form a surface
+        getLogger(GUI_LOG_NAME).debug("Reading dxf file: " + self.dxf_path)
+        # Read the DXF file
+        try:
+            document = ezdxf.readfile(self.dxf_path)
+            modelspace = document.modelspace()
+            # Convert DXF to pyleecan objects
+            self.line_list = dxf_to_pyleecan_list(modelspace)
+            # Display
+            # selected line: 0: unselected, 1:selected
+            self.selected_list = [0 for line in self.line_list]
+            self.surf_list = list()
+            self.update_graph()
+        except Exception as e:
+            QMessageBox().critical(
+                self,
+                self.tr("Error"),
+                self.tr("Error while reading dxf file:\n" + str(e)),
+            )
 
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-
-        Returns
-        -------
-        is_surf : bool
-            True if it forms a surface
-        """
-
-        # Create list of begin and end point for all lines
-        point_list = list()
-        for ii, line in enumerate(self.line_list):
-            if self.selected_list[ii]:
-                point_list.append(line.get_begin())
-                point_list.append(line.get_end())
-
-        # Check with a tolerance if every point is twice in the list
-        if len(point_list) == 0:
-            return False
-
-        for p1 in point_list:
-            count = 0
-            for p2 in point_list:
-                if abs(p1 - p2) < Z_TOL:
-                    count += 1
-            if count != 2:
-                return False
-
-        return True
-
-    def get_surface(self):
-        """Validate the selection and create a surface object
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-
-        Returns
-        -------
-        surf : Surface
-            Surface of the selection
-        """
-
-        # Get all the selected lines
-        line_list = list()
-        index_list = list()
-        for ii, line in enumerate(self.line_list):
-            if self.selected_list[ii]:
-                index_list.append(str(ii))
-                line_list.append(line.model_copy(deep=True))
-        # Sort the lines (begin = end)
-        curve_list = list()
-        curve_list.append(line_list.pop())
-        while len(line_list) > 0:
-            end = curve_list[-1].get_end()
-            for ii in range(len(line_list)):
-                if abs(line_list[ii].get_begin() - end) < Z_TOL:
-                    break
-                if abs(line_list[ii].get_end() - end) < Z_TOL:
-                    line_list[ii].reverse()
-                    break
-            curve_list.append(line_list.pop(ii))
-        # Create the Surface object
-        surf = SurfLine(line_list=curve_list)
-        surf.comp_point_ref(is_set=True)
-        return surf
-
-    def remove_selection(self):
-        """Remove the selection"""
-        # Remove selection
-        self.selected_list = [0 for line in self.line_list]
-        # Redraw all the lines (in black)
-        for ii, line in enumerate(self.line_list):
-            point_list = array(line.discretize(20))
-            color = COLOR_LIST[self.selected_list[ii]]
-            self.axes.plot(point_list.real, point_list.imag, color, zorder=2)
-        self.canvas.draw()
-
-    def get_hole(self):
-        """Generate the HoleUD object corresponding to the selected surfaces
-
-        Parameters
-        ----------
-        self : DXF_Surf
-            a DXF_Surf object
-
-        Returns
-        -------
-        hole : HoleUD
-            User defined hole according to selected surfaces
-        """
-
-        if self.lf_scaling.value() == 0:  # Avoid error
-            self.lf_scaling.setValue(1)
-        surf = self.get_surface()
-        surf.scale(self.lf_scaling.value())
-        surf.label = HOLEV_LAB
-        hole = HoleUD(surf_list=[surf])
-
-        # Translate
-        if self.Zcenter != 0:
-            surf.translate(-self.Zcenter * self.lf_scaling.value())
-
-        # Rotation
-        surf.rotate(-1 * np_angle(surf.point_ref))
-
-        # Set metadata
-        hole.Zh = self.si_Zh.value()
-
-        # Remove materials => To be set in GUI
-        hole.mat_void = None
-
-        return hole
+    def open_tuto(self):
+        """Open the tutorial video in a web browser"""
+        QDesktopServices.openUrl(QUrl(self.url))
 
     def plot(self):
         """Plot the current state of the hole
@@ -460,6 +425,17 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
             hole.plot(fig=fig, ax=ax1, is_add_arrow=True, is_add_ref=False)
             self.lam.axial_vent = [hole]
             self.lam.plot(fig=fig, ax=ax2)
+
+    def remove_selection(self):
+        """Remove the selection"""
+        # Remove selection
+        self.selected_list = [0 for line in self.line_list]
+        # Redraw all the lines (in black)
+        for ii, line in enumerate(self.line_list):
+            point_list = array(line.discretize(20))
+            color = COLOR_LIST[self.selected_list[ii]]
+            self.axes.plot(point_list.real, point_list.imag, color, zorder=2)
+        self.canvas.draw()
 
     def save(self):
         """Save the HoleUD object in a json file
@@ -488,6 +464,30 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
                     self.tr("Error while saving hole json file:\n" + str(e)),
                 )
 
-    def open_tuto(self):
-        """Open the tutorial video in a web browser"""
-        QDesktopServices.openUrl(QUrl(self.url))
+    def set_center(self):
+        """Update the position of the center"""
+        self.Zcenter = self.lf_center_x.value() + 1j * self.lf_center_y.value()
+        self.update_graph()
+
+    def update_graph(self):
+        """Clean and redraw all the lines in viewer
+
+        Parameters
+        ----------
+        self : DXF_Surf
+            a DXF_Surf object
+        """
+        fig, axes = self.fig, self.axes
+        axes.clear()
+        axes.set_axis_off()
+
+        # Draw the lines in the correct color
+        for ii, line in enumerate(self.line_list):
+            point_list = array(line.discretize(20))
+            color = COLOR_LIST[self.selected_list[ii]]
+            axes.plot(point_list.real, point_list.imag, color, zorder=1)
+        # Add lamination center
+        axes.plot(self.Zcenter.real, self.Zcenter.imag, "rx", zorder=0)
+        axes.text(self.Zcenter.real, self.Zcenter.imag, "O")
+
+        self.canvas.draw()

@@ -86,17 +86,40 @@ class SWindCond(Ui_SWindCond, QWidget):
         # Connect the widget
         self.c_cond_type.currentIndexChanged.connect(self.s_set_cond_type)
 
-    def problem(self):
-        """Message of what is wrong in the conductor being edited (None if it is valid)"""
-        return self.w_cond.problem()
-
     def apply_draft(self):
         """Put the conductor being edited in the machine, even if it is not finished"""
         self.w_cond.apply_draft()
 
+    @staticmethod
+    def check(lamination):
+        """Check that the current lamination have all the needed field set
+
+        Parameters
+        ----------
+        lamination : Lamination
+            Lamination to check
+
+        Returns
+        -------
+        error: str
+            Error message (return None if no error)
+        """
+
+        try:
+            # Call the check method of the conductor (every cond type have a
+            # different check method)
+            index = type_list.index(type(lamination.winding.conductor))
+            return wid_list[index].check(lamination)
+        except Exception as e:
+            return str(e)
+
     def emit_save(self):
         """Send a saveNeeded signal to the DMachineSetup"""
         self.saveNeeded.emit()
+
+    def problem(self):
+        """Message of what is wrong in the conductor being edited (None if it is valid)"""
+        return self.w_cond.problem()
 
     def s_set_cond_type(self, index):
         """Setup the Gui for the selected conductor type
@@ -141,26 +164,3 @@ class SWindCond(Ui_SWindCond, QWidget):
         # Refresh the GUI
         self.main_layout.removeWidget(self.w_cond)
         self.main_layout.insertWidget(1, self.w_cond)
-
-    @staticmethod
-    def check(lamination):
-        """Check that the current lamination have all the needed field set
-
-        Parameters
-        ----------
-        lamination : Lamination
-            Lamination to check
-
-        Returns
-        -------
-        error: str
-            Error message (return None if no error)
-        """
-
-        try:
-            # Call the check method of the conductor (every cond type have a
-            # different check method)
-            index = type_list.index(type(lamination.winding.conductor))
-            return wid_list[index].check(lamination)
-        except Exception as e:
-            return str(e)

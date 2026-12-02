@@ -461,48 +461,6 @@ class Magnetics(PyleecanModel):
 
         return self.Slice_enforced
 
-    def solve_slices(
-        self,
-        output: Output,
-        axes_dict: dict[str, Data],
-        Is_val: np.ndarray | None,
-        Ir_val: np.ndarray | None,
-        *,
-        shifts: list[tuple[float, float]],
-        Nt: int,
-    ) -> list[dict]:
-        """Air gap flux of the slices after the first one, one after the other
-
-        Parameters
-        ----------
-        output : Output
-            Output of the simulation
-        axes_dict : dict
-            Axes of the simulation
-        Is_val : ndarray or None
-            Stator currents (qs, Nt) [A]
-        Ir_val : ndarray or None
-            Rotor currents (qr, Nt) [A]
-        shifts : list
-            (angle of the stator, angle of the rotor) of each slice [rad]
-        Nt : int
-            Number of time steps of each slice
-
-        Returns
-        -------
-        out_dict_list : list
-            out_dict of solve_slice for each slice
-        """
-        out_dict_list = []
-        for ii, (angle_stator, angle_rotor) in enumerate(shifts):
-            get_logger(self).info(f"Solving slice {ii + 2} / {len(shifts) + 1}")
-            self.angle_stator_shift = angle_stator
-            self.angle_rotor_shift = angle_rotor
-            out_dict_list.append(
-                self.solve_slice(output, axes_dict, Is_val=Is_val, Ir_val=Ir_val)
-            )
-        return out_dict_list
-
     def run(self, *, output: Output) -> None:
         """Run the Magnetics module
 
@@ -644,3 +602,45 @@ class Magnetics(PyleecanModel):
         # Store magnetic quantities contained in out_dict in OutMag, as Data object if necessary
         output.mag.store(out_dict, axes_dict, output=output)
         output.mag.comp_power(output=output)
+
+    def solve_slices(
+        self,
+        output: Output,
+        axes_dict: dict[str, Data],
+        Is_val: np.ndarray | None,
+        Ir_val: np.ndarray | None,
+        *,
+        shifts: list[tuple[float, float]],
+        Nt: int,
+    ) -> list[dict]:
+        """Air gap flux of the slices after the first one, one after the other
+
+        Parameters
+        ----------
+        output : Output
+            Output of the simulation
+        axes_dict : dict
+            Axes of the simulation
+        Is_val : ndarray or None
+            Stator currents (qs, Nt) [A]
+        Ir_val : ndarray or None
+            Rotor currents (qr, Nt) [A]
+        shifts : list
+            (angle of the stator, angle of the rotor) of each slice [rad]
+        Nt : int
+            Number of time steps of each slice
+
+        Returns
+        -------
+        out_dict_list : list
+            out_dict of solve_slice for each slice
+        """
+        out_dict_list = []
+        for ii, (angle_stator, angle_rotor) in enumerate(shifts):
+            get_logger(self).info(f"Solving slice {ii + 2} / {len(shifts) + 1}")
+            self.angle_stator_shift = angle_stator
+            self.angle_rotor_shift = angle_rotor
+            out_dict_list.append(
+                self.solve_slice(output, axes_dict, Is_val=Is_val, Ir_val=Ir_val)
+            )
+        return out_dict_list

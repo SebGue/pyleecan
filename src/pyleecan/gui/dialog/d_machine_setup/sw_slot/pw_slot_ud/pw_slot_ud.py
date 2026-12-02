@@ -94,44 +94,39 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
         self.w_path_json.pathChanged.connect(self.load_slot)
         self.g_wedge.toggled.connect(self.set_wedge)
 
-    def set_wedge(self):
-        """Setup the slot wedge according to the GUI"""
-        if self.g_wedge.isChecked():
-            if isinstance(self.slot, SlotUD2) and self.slot.wedge_surf_list in [
-                None,
-                list(),
-            ]:
-                self.test_err_msg = "To add wedges on imported slot, please select wedges surface during the import"
-                log_error(self, self.test_err_msg)
-                self.g_wedge.setChecked(False)
-                return
-            self.w_wedge_mat.update_widget(self.slot, "wedge_mat", self.material_dict)
-        else:
-            self.slot.wedge_mat = None
-        self.update_graph()
-        # Notify the machine GUI that the machine has changed
-        self.saveNeeded.emit()
+    @staticmethod
+    def check(lam):
+        """Check that the current machine have all the needed field set
 
-    def update_graph(self):
-        """Plot the lamination with/without the slot"""
-        # Use a copy to avoid changing the main object
-        lam = self.lamination.model_copy(deep=True)
+        Parameters
+        ----------
+        lam: LamSlotWind
+            Lamination to check
+
+        Returns
+        -------
+        error: str
+            Error message (return None if no error)
+        """
+
+        # Constraints
         try:
-            self.slot.check(lam=self.lamination)
-            lam.slot = self.slot
-        except Exception:
-            # Plot only the lamination
-            lam.slot = None
-        # Plot the lamination in the viewer fig
-        lam.plot(fig=self.w_viewer.fig, is_show_fig=False)
+            lam.slot.check(lam=lam)
+        except SlotCheckError as error:
+            return str(error)
 
-        # Update the Graph
-        self.w_viewer.axes.set_title("")
-        self.w_viewer.axes.set_axis_off()
-        self.w_viewer.axes.axis("equal")
-        if self.w_viewer.axes.get_legend() is not None:
-            self.w_viewer.axes.get_legend().remove()
-        self.w_viewer.draw()
+        # Output
+        try:
+            yoke_height = lam.comp_height_yoke()
+        except Exception as error:
+            return "Unable to compute yoke height:" + str(error)
+
+        if yoke_height <= 0:
+            return "The slot height is greater than the lamination !"
+
+    def emit_save(self):
+        """Send a saveNeeded signal to the DMachineSetup"""
+        self.saveNeeded.emit()
 
     def load_slot(self):
         """Load the selected json file and display the slot"""
@@ -192,36 +187,41 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
         self.load_slot()
         self.dxf_gui = None
 
-    @staticmethod
-    def check(lam):
-        """Check that the current machine have all the needed field set
-
-        Parameters
-        ----------
-        lam: LamSlotWind
-            Lamination to check
-
-        Returns
-        -------
-        error: str
-            Error message (return None if no error)
-        """
-
-        # Constraints
-        try:
-            lam.slot.check(lam=lam)
-        except SlotCheckError as error:
-            return str(error)
-
-        # Output
-        try:
-            yoke_height = lam.comp_height_yoke()
-        except Exception as error:
-            return "Unable to compute yoke height:" + str(error)
-
-        if yoke_height <= 0:
-            return "The slot height is greater than the lamination !"
-
-    def emit_save(self):
-        """Send a saveNeeded signal to the DMachineSetup"""
+    def set_wedge(self):
+        """Setup the slot wedge according to the GUI"""
+        if self.g_wedge.isChecked():
+            if isinstance(self.slot, SlotUD2) and self.slot.wedge_surf_list in [
+                None,
+                list(),
+            ]:
+                self.test_err_msg = "To add wedges on imported slot, please select wedges surface during the import"
+                log_error(self, self.test_err_msg)
+                self.g_wedge.setChecked(False)
+                return
+            self.w_wedge_mat.update_widget(self.slot, "wedge_mat", self.material_dict)
+        else:
+            self.slot.wedge_mat = None
+        self.update_graph()
+        # Notify the machine GUI that the machine has changed
         self.saveNeeded.emit()
+
+    def update_graph(self):
+        """Plot the lamination with/without the slot"""
+        # Use a copy to avoid changing the main object
+        lam = self.lamination.model_copy(deep=True)
+        try:
+            self.slot.check(lam=self.lamination)
+            lam.slot = self.slot
+        except Exception:
+            # Plot only the lamination
+            lam.slot = None
+        # Plot the lamination in the viewer fig
+        lam.plot(fig=self.w_viewer.fig, is_show_fig=False)
+
+        # Update the Graph
+        self.w_viewer.axes.set_title("")
+        self.w_viewer.axes.set_axis_off()
+        self.w_viewer.axes.axis("equal")
+        if self.w_viewer.axes.get_legend() is not None:
+            self.w_viewer.axes.get_legend().remove()
+        self.w_viewer.draw()

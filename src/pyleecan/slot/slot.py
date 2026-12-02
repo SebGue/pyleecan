@@ -707,6 +707,33 @@ class Slot(PyleecanModel):
 
         return new_slot
 
+    @staticmethod
+    def get_color(wind_mat, Nrad, Ntan, Zs):
+        """Return the color (corresponding phase) for the zone (Nrad,Ntan,Zs)
+
+        Parameters
+        ----------
+        wind_mat : ndarray, optional
+            A matrix [Nrad,Ntan,Zs,qs] representing the winding
+        Nrad : int, optional
+            Zone radial coordinate
+        Ntan : int, optional
+            Zone tagential coordinate
+        Zs : int, optional
+            Zone slot number coordinate
+
+        Returns
+        -------
+        str
+            color: Color of the zone
+
+        """
+        A = wind_mat[Nrad, Ntan, Zs, :]
+        for zz in range(len(A)):
+            if A[zz] != 0:
+                return Slot.PHASE_COLORS[zz]
+        return "w"  # If all the phase are at 0 : the zone is empty => white
+
     def get_is_stator(self, *, lam: Lamination) -> bool:
         """Return True if the parent lamination is stator and False if is a rotor
 
@@ -1213,33 +1240,6 @@ class Slot(PyleecanModel):
         if is_show_fig:
             fig.show()
         return fig, ax
-
-    @staticmethod
-    def get_color(wind_mat, Nrad, Ntan, Zs):
-        """Return the color (corresponding phase) for the zone (Nrad,Ntan,Zs)
-
-        Parameters
-        ----------
-        wind_mat : ndarray, optional
-            A matrix [Nrad,Ntan,Zs,qs] representing the winding
-        Nrad : int, optional
-            Zone radial coordinate
-        Ntan : int, optional
-            Zone tagential coordinate
-        Zs : int, optional
-            Zone slot number coordinate
-
-        Returns
-        -------
-        str
-            color: Color of the zone
-
-        """
-        A = wind_mat[Nrad, Ntan, Zs, :]
-        for zz in range(len(A)):
-            if A[zz] != 0:
-                return Slot.PHASE_COLORS[zz]
-        return "w"  # If all the phase are at 0 : the zone is empty => white
 
     def set_label(
         self, surf_list: list[Surface], Nrad: int, Ntan: int, lam_label: str
