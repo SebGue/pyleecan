@@ -1,15 +1,11 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
 
 from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.data_nd import DataND
 from pyleecan.scidatatool.data_time import DataTime
-
-if TYPE_CHECKING:
-    from pyleecan.scidatatool.data_time import DataTime
 
 
 class DataDual(DataND):

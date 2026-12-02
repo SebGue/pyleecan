@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
 
 import numpy as np
 from pydantic import Field
@@ -12,9 +11,6 @@ from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.electrical import Electrical
 from pyleecan.output.lut import LUT
 from pyleecan.scidatatool.data_nd import DataND
-
-if TYPE_CHECKING:
-    from pyleecan.scidatatool.data_nd import DataND
 
 
 class LUTdq(LUT):

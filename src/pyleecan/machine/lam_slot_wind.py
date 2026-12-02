@@ -42,12 +42,9 @@ from pyleecan.simulation.op_dq import OPdq
 from pyleecan.slot.slot_w22 import SlotW22
 
 if TYPE_CHECKING:
-    from typing import Any
-
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from pyleecan.machine.machine import Machine
     from pyleecan.output.out_geo_lam import OutGeoLam
 
 

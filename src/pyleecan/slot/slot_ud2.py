@@ -12,7 +12,6 @@ from pyleecan.geometry.surface import Surface
 from pyleecan.slot.slot import Slot
 
 if TYPE_CHECKING:
-    from pyleecan.geometry.surface import Surface
     from pyleecan.machine.lamination import Lamination
 
 

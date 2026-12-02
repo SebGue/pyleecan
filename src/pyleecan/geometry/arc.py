@@ -17,7 +17,6 @@ if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from pyleecan.geometry.line import Line
     from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
 
 

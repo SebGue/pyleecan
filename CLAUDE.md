@@ -45,6 +45,8 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   of the GUI, converters) in `_core/incomplete.py`: `set_empty`, `incomplete_object`, no global switch.
 - Heavy libraries: `from pyleecan._core.lazy_modules import plt` (`pv`, `pd`, `scipy_optimize`...), loaded when
   they are used (`tests/repository/test_imports.py`). Another import inside a function says why in a comment.
+- `if TYPE_CHECKING:` holds only the imports for the types, never a name already imported at run time
+  (`tests/repository/test_type_checking_imports.py`).
 - Checks of the values: `_core/fast_fields.py` without pydantic for the usual ones, same result
   (`tests/core/test_fast_fields.py`). Speed: `tools/benchmark`.
 

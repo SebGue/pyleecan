@@ -35,7 +35,6 @@ tools = OptionalModule("deap.tools", "optimization")
 
 if TYPE_CHECKING:
     from matplotlib.figure import Figure
-    from typing import Any
 
     from matplotlib.axes import Axes
 

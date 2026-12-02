@@ -17,8 +17,6 @@ if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from pyleecan.machine.machine import Machine
-
 
 class LamSlot(Lamination):
     """Lamination with empty Slot

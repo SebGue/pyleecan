@@ -22,9 +22,7 @@ from pyleecan.scidatatool.utils.dqh_transformation import (
 from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
-    from pyleecan.scidatatool.data import Data
     from pyleecan.scidatatool.data_freq import DataFreq
-    from pyleecan.scidatatool.normalization import Normalization
 
 
 class DataTime(DataND):

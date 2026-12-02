@@ -15,7 +15,6 @@ from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.vector_field import VectorField
 
 if TYPE_CHECKING:
-    from pyleecan.mesh.mesh_mat import MeshMat
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.data import Data
     from pyleecan.scidatatool.data_nd import DataND

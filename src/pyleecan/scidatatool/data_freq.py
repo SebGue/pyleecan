@@ -28,9 +28,7 @@ from pyleecan.scidatatool.utils.sum_convolution import (
 from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
-    from pyleecan.scidatatool.data import Data
     from pyleecan.scidatatool.data_time import DataTime
-    from pyleecan.scidatatool.normalization import Normalization
 
 
 class DataFreq(DataND):

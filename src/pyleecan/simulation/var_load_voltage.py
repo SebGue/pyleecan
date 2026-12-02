@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
 
 from pyleecan._core.check import needed
 from pyleecan._core.functions import SourceFunction
@@ -8,9 +7,6 @@ from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.simulation.param_explorer_set import ParamExplorerSet
 from pyleecan.simulation.simulation import Simulation
 from pyleecan.simulation.var_load import VarLoad
-
-if TYPE_CHECKING:
-    from pyleecan.simulation.simulation import Simulation
 
 
 class VarLoadVoltage(VarLoad):

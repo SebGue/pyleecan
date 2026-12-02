@@ -81,8 +81,6 @@ if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from pyleecan.scidatatool.data import Data
-
 
 class DataND(Data):
     """Abstract class for fields (time or frequency domain)

@@ -23,7 +23,6 @@ from pyleecan.machine.utils.labels import STATOR_LAB
 if TYPE_CHECKING:
     from pyleecan.mesh.solution import Solution
     from pyleecan.output.output import Output
-    from pyleecan.scidatatool.data import Data
     from pyleecan.scidatatool.data_1d import Data1D
 
 

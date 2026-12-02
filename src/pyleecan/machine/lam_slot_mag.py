@@ -25,7 +25,6 @@ from pyleecan.machine.utils.labels import (
 
 if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
-    from pyleecan.machine.magnet import Magnet
 
 
 class LamSlotMag(LamSlotM):

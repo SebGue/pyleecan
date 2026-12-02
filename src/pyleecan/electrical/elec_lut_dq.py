@@ -16,9 +16,7 @@ from pyleecan.simulation.simulation import Simulation
 
 if TYPE_CHECKING:
     from pyleecan.simulation.var_load import VarLoad
-    from pyleecan.output.lut_dq import LUTdq
     from pyleecan.output.output import Output
-    from pyleecan.simulation.simulation import Simulation
 
 
 class ElecLUTdq(Electrical):

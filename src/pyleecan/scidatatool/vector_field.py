@@ -27,8 +27,6 @@ if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from pyleecan.scidatatool.data_nd import DataND
-
 
 class VectorField(PyleecanModel):
     """Class for 2D or 3D vector fields (time or frequency domain)

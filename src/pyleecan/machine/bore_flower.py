@@ -27,8 +27,6 @@ if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from pyleecan.machine.lamination import Lamination
-
 
 class BoreFlower(Bore):
     """Class for Bore flower shape

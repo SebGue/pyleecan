@@ -15,7 +15,6 @@ if TYPE_CHECKING:
     from matplotlib.axes import Axes
 
     from pyleecan.machine.machine import Machine
-    from pyleecan.slot.hole import Hole
 
 
 class LamHole(LamH):

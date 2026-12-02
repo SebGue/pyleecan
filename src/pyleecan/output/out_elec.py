@@ -19,8 +19,6 @@ from pyleecan.simulation.op import OP as _field_type_OP
 
 if TYPE_CHECKING:
     from pyleecan.output.output import Output
-    from pyleecan.scidatatool.data import Data
-    from pyleecan.scidatatool.data_nd import DataND
     from pyleecan.scidatatool.normalization import Normalization
 
 

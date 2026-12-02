@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
 
 from pydantic import Field
 
@@ -9,9 +8,6 @@ from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.vector_field import VectorField
-
-if TYPE_CHECKING:
-    from pyleecan.scidatatool.data import Data
 
 
 class OutForce(PyleecanModel):

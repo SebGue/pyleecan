@@ -46,9 +46,6 @@ from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_polar import VentilationPolar
 from pyleecan.slot.ventilation_trap import VentilationTrap
 
-if TYPE_CHECKING:
-    from pyleecan.machine.machine import Machine
-
 
 class Convert(PyleecanModel):
     """initialisation of conversion abstract

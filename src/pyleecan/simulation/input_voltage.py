@@ -20,7 +20,6 @@ from pyleecan.simulation.simulation import Simulation
 
 if TYPE_CHECKING:
     from pyleecan.output.output import Output
-    from pyleecan.simulation.simulation import Simulation
 
 
 class InputVoltage(Input):

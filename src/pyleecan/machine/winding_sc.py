@@ -1,15 +1,12 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import ClassVar
 
 import numpy as np
 
 from pyleecan._core.errors import WindingError, WindingT10DefQsError
 from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.winding import Winding
-
-if TYPE_CHECKING:
-    from pyleecan.machine.lamination import Lamination
 
 
 class WindingSC(Winding):

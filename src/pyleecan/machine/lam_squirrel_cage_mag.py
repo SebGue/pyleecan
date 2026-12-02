@@ -18,7 +18,6 @@ if TYPE_CHECKING:
     from matplotlib.figure import Figure
 
     from pyleecan.machine.machine import Machine
-    from pyleecan.slot.hole import Hole
 
 
 class LamSquirrelCageMag(LamSquirrelCage):

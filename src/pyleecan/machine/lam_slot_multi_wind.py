@@ -21,7 +21,6 @@ if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-    from pyleecan.machine.machine import Machine
     from pyleecan.scidatatool.data_nd import DataND
 
 

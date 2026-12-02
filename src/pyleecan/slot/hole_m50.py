@@ -36,8 +36,6 @@ from pyleecan.machine.utils.schematics import (
 from pyleecan.scidatatool.plot.figure import remove_legend
 
 if TYPE_CHECKING:
-    from typing import Any
-
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 

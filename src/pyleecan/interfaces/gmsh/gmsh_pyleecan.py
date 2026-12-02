@@ -56,8 +56,6 @@ from pyleecan.machine.utils.labels import (
 from pyleecan._core.optional_module import OptionalModule
 
 if TYPE_CHECKING:
-    from typing import Any
-
     from pyleecan.geometry.line import Line
     from pyleecan.geometry.surface import Surface
     from pyleecan.machine.lam_slot import LamSlot

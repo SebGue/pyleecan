@@ -49,13 +49,10 @@ from pyleecan.scidatatool.utils.gen_name import gen_name
 from pyleecan.slot.hole import Hole
 
 if TYPE_CHECKING:
-    from typing import Any
-
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
     from pyleecan.geometry.line import Line
-    from pyleecan.machine.machine import Machine
 
 
 class Lamination(PyleecanModel):

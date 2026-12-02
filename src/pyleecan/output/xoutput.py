@@ -24,7 +24,6 @@ if TYPE_CHECKING:
     from matplotlib.figure import Figure
 
     from pyleecan.optimization.opti_solver import OptiSolver
-    from pyleecan.simulation.simulation import Simulation
 
 
 class XOutput(Output):
