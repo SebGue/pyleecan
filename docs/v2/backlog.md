@@ -3086,6 +3086,11 @@ do not block the other Phase 2 increments.
       density from the solution). Fixed with it: without sliding band the drawn file was replaced by the last time
       step (rotor turned), so a reused file gave wrong results (Br 84 %, Tem 15 % apart). FEMM 5.0 opens and solves
       the files of FEMM 4.2 (checked 2026-12-02);
+    - [x] (2026-12-02) commands of FEMM from pyfemm (official, asked by the maintainer): 608 of the 625 methods of
+      `_FEMMHandler` were the functions of pyfemm; they come from it (rebound to each handler: pyfemm keeps one
+      connection in its module). The binding of FEMM 5.0 (`FemmSession`, one object by connection) is not on PyPI,
+      its module is also named `femm`, and its answers are read by `eval` (texts with `i` changed): to use when it
+      is published, for `_FEMM5Handler`;
     - [ ] guide of the users: installation of FEMM 5.0 (next to 4.2: for the user only), files of FEMM 4.2, links of
           the messages of the GUI (`s_simu.py`: page of FEMM 4.2).
   - [ ] Then Steps 11 (FEMM 5.0), 12 (look-up tables).

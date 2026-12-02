@@ -223,3 +223,20 @@ def test_open_close():
     for handler in opened:
         handler.closefemm()
     assert all(process.poll() is not None for process in processes)
+
+
+def test_pyfemm_commands():
+    """The commands of pyfemm (official) send through the connection of each handler"""
+    first = _FEMMHandler(HandleToFEMM=mock.Mock())
+    second = _FEMMHandler(HandleToFEMM=mock.Mock())
+    for handler in (first, second):
+        handler.HandleToFEMM.mlab2femm.return_value = "[ 0.1 1.5 2 ]"
+    first.mi_addnode(1, 2.5)
+    first.mi_addcircprop("A", 1 + 2j, 1)
+    assert second.mo_getb(0, 0.5) == [1.5, 2]
+    sent = [call.args[0] for call in first.HandleToFEMM.mlab2femm.call_args_list]
+    assert sent == ["mi_addnode(1,2.5)", 'mi_addcircprop("A",(1+2*I),1)']
+    second.HandleToFEMM.mlab2femm.assert_called_once_with("mo_getpointvalues(0,0.5)")
+    assert first.AWG(10) == pytest.approx(8.2514694 * np.exp(-1.15943))
+    with pytest.raises(AttributeError, match="no attribute 'mi_nothing'"):
+        first.mi_nothing()

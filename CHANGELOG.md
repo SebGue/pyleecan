@@ -194,6 +194,8 @@ v2 is faster.
   repository, one release, no version to keep compatible.
 - **Docstrings** for every class, function, method and attribute (labels, colors, delays, signals...), checked
   with the signatures by a test.
+- **FEMM commands of pyfemm** (official): the 610 copied wrappers of the handler are replaced by the
+  functions of pyfemm, sending through the connection of each handler (`femm_handler.py`: 2800 -> 230 lines).
 - **One configuration file** (`pyproject.toml`): build (`uv`), dependencies locked (`uv.lock`),
   pytest, coverage, ruff, ty, tox.
 - **Less code**: a new field is one line in one file (v1: CSV file, generated module, GUI
