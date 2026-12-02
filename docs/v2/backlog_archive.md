@@ -1,4 +1,7 @@
-# Backlog of the class refactoring
+# Backlog of the class refactoring (archive)
+
+Frozen on 2026-12-02: the tasks done and their findings until then. The tasks left are in
+[backlog.md](backlog.md).
 
 Detailed tasks of the remaining steps of [phase1_benchmark.md](phase1_benchmark.md) and
 [phase2_release.md](phase2_release.md), with the findings

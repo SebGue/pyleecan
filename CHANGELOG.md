@@ -90,6 +90,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - `DATA_DIR` is the folder `library` of the package; `ROOT_DIR`, `TEST_DIR` and `GUI_DIR` of
   `pyleecan.definitions` are removed (wrong in an installed package, or not used).
 - Configuration: one package (`_core/config`); default font `sans-serif` (the one of matplotlib).
+- The colors of the plots are read when a plot is made: a change of the configuration is seen without
+  restarting. The files of the library do not hold paths of the computers of their authors any more.
 - Python 3.11 or more, numpy 2, pydantic 2.12 or more.
 
 ### Removed
@@ -178,11 +180,13 @@ v2 is faster.
   where its object was put before.
 - **Files**: every value is written and read exactly (NaN, infinity, complex, arrays, tuples...).
   The library is read only, the files of the user are never replaced nor deleted.
-- **Tests**: about 6150 fast tests (2 min), run on each push; coverage measured (74 % with the fast
-  tests only). Every class is checked with the same contract (creation, copy, save, load,
+- **Tests**: about 9000 fast tests (2 min), run on each push with the short FEMM tests (FEMM 5.0 built on
+  Linux); coverage measured (80 % of the lines with all the tests but the very long and Elmer ones,
+  `docs/v2/coverage.md`). Every class is checked with the same contract (creation, copy, save, load,
   limits), every converted GUI page too (empty, refused and valid value of each field); layout,
   imports, containers, names and content of the wheel are tested. No window, no dependence
-  on the files of the user, same random values in every run.
+  on the files of the user, same random values in every run; the tests write in a temporary folder, so two
+  runs at the same time are possible.
 - The bugs of v1 fixed on the way are listed below.
 
 ### Maintainability
@@ -280,6 +284,7 @@ Machine, slots and windings:
 - `MeshSolution.replace_solution`: infinite recursion; `MeshVTK.convert` to `MeshVTK`;
   `SliceModel.plot`.
 - FEMM handler: `callfemm_noeval` (`TypeError`).
+- FEMM: boundary conditions of the yoke side of the magnets without symmetry (an index not set).
 - `MagFEMM` without sliding band: the drawn file (or the file of the user, with one worker) was replaced by the one of
   the last time step, the rotor turned: a simulation reusing it (`import_file`) started from a wrong position.
 - Plots of a simulation with one time step (simulation page of the GUI): x axis with equal limits (a warning of matplotlib),
@@ -369,6 +374,8 @@ GUI:
 - `EEC_LSRPM`, `EEC_SCIM._comp_Lm_FEA` are not finished, as in v1 (fields which do not exist):
   `NotImplementedError`.
 - Bayesian optimization with the current `smt`.
+- GUI: the page of the bores does not know `BoreLSRPM` and `BoreUD` (as in v1).
+- Conversion pyleecan -> Motor-CAD: the materials are not converted; machines without frame or shaft refused.
 - Python 3.11 on Linux: after several simulations run from the GUI, Python may abort when it ends
   (`bool_dealloc`, a C extension releases `True` or `False` once too often); the results are written
   before. The tests on Python 3.11 end without the shutdown of Python. Not seen from Python 3.12.

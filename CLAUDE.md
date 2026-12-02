@@ -14,8 +14,9 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 - Pyleecan v2: the classes are pydantic models, with their methods, written by hand
   (no generator, no CSV). v1 is in the branch `legacy`.
 - Plan: [docs/v2/phase2_release.md](docs/v2/phase2_release.md), overview
-  [docs/v2/roadmap.md](docs/v2/roadmap.md), tasks and findings
-  [docs/v2/backlog.md](docs/v2/backlog.md), history [CHANGELOG.md](CHANGELOG.md).
+  [docs/v2/roadmap.md](docs/v2/roadmap.md), tasks left [docs/v2/backlog.md](docs/v2/backlog.md) (a task
+  done leaves it; tasks done until 2026-12-02, with their findings: `docs/v2/backlog_archive.md`,
+  frozen), changes for the users [CHANGELOG.md](CHANGELOG.md).
   Phase 1 is closed: do not edit `docs/v2/phase1_benchmark.md`. These files name the
   paths of before the switch; old and new paths: `tools/migration/name_map.csv`.
 
