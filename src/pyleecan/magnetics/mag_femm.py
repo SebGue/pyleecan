@@ -523,6 +523,85 @@ class MagFEMM(Magnetics):
 
         return MS_sliced_new
 
+    def comp_flux_slices(
+        self,
+        output: Output,
+        axes_dict: dict[str, Data],
+        Is_val: np.ndarray | None,
+        Ir_val: np.ndarray | None,
+        *,
+        shifts: list[tuple[float, float]],
+        Nt: int,
+    ) -> list[dict]:
+        """Air gap flux of the slices after the first one, solved together when there are more
+        workers than time steps (else one after the other, each on the workers)
+
+        Each slice is solved by a copy of this object, with its angles, on a copy of the file
+        of the first slice (FEMM writes its results next to the file).
+
+        Parameters
+        ----------
+        output : Output
+            Output of the simulation
+        axes_dict : dict
+            Axes of the simulation
+        Is_val : ndarray or None
+            Stator currents (qs, Nt) [A]
+        Ir_val : ndarray or None
+            Rotor currents (qr, Nt) [A]
+        shifts : list
+            (angle of the stator, angle of the rotor) of each slice [rad]
+        Nt : int
+            Number of time steps of each slice
+
+        Returns
+        -------
+        out_dict_list : list
+            out_dict of comp_flux_airgap for each slice
+        """
+        nb_worker = min(self.nb_worker, len(shifts))
+        if self.nb_worker <= Nt or nb_worker < 2:
+            return super().comp_flux_slices(
+                output, axes_dict, Is_val, Ir_val, shifts=shifts, Nt=Nt
+            )
+        logger = get_logger(self)
+        logger.info(f"Solving slices 2 to {len(shifts) + 1} on {nb_worker} workers")
+        path_fem = self.get_path_save_fem(output)
+        fem_file = self.import_file or path_fem  # Drawn for the first slice
+        files = [f"{path_fem[:-4]}_slice{ii + 2}.fem" for ii in range(len(shifts))]
+
+        def solve(shift, file):
+            """Air gap flux of one slice, its time steps one after the other"""
+            angle_stator, angle_rotor = shift
+            mag = self.model_copy(
+                update={
+                    "angle_stator_shift": angle_stator,
+                    "angle_rotor_shift": angle_rotor,
+                    "nb_worker": 1,
+                    "import_file": file,
+                    "is_close_femm": True,
+                }
+            )
+            return mag.comp_flux_airgap(output, axes_dict, Is_val=Is_val, Ir_val=Ir_val)
+
+        try:
+            for file in files:
+                copyfile(fem_file, file)
+            with ThreadPoolExecutor(nb_worker) as pool:
+                out_dict_list = list(pool.map(solve, shifts, files))
+        finally:
+            for file in files:
+                for path in (file, file[:-4] + ".ans"):
+                    try:
+                        os.remove(path)
+                    except FileNotFoundError:
+                        pass
+                    except OSError:
+                        logger.warning("Could not remove file: " + path)
+        # As after the slices solved one after the other
+        self.angle_stator_shift, self.angle_rotor_shift = shifts[-1]
+        return out_dict_list
+
     def comp_flux_airgap(
         self, output: Output, axes_dict: dict[str, Data], Is_val=None, Ir_val=None
     ) -> dict:

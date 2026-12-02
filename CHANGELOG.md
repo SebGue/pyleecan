@@ -157,6 +157,7 @@ v2 is faster.
   variable `PYLEECAN_FEMM` or `config_dict["MAIN"]["FEMM_VERSION"]` (`"4.2"`, `"5.0"`), else the installed one (5.0 when both are).
   Linux: `tools/femm/build_femm5_linux.sh` builds FEMM 5.0 from its sources into `~/.local/opt/femm-qt`, where pyleecan
   finds it (no package of FEMM 5.0 for Linux yet).
+- FEMM, skewed machine with more workers than time steps: the slices are solved together.
 
 ### Robustness
 

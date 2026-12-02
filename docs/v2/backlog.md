@@ -3077,7 +3077,9 @@ do not block the other Phase 2 increments.
     - [x] (2026-12-02) wine and file exchange of `_FEMMHandler` (4.2 on Linux) deleted: 5.0 works there. FEMM 4.2
       outside Windows: an error giving FEMM 5.0; none installed: 5.0 (its error says how to install it);
     - [ ] option to see the window of FEMM in a simulation (`openfemm(0)`), if useful;
-    - [ ] slices solved together when there are fewer time steps than workers;
+    - [x] (2026-12-02) slices solved together when there are fewer time steps than workers
+      (`MagFEMM.comp_flux_slices`: copies of the object and of the file of the first slice; same results,
+      `tests/simulation/test_femm_parallel.py`);
     - [ ] guide of the users: installation of FEMM 5.0 (next to 4.2: for the user only), files of FEMM 4.2, links of
           the messages of the GUI (`s_simu.py`: page of FEMM 4.2).
   - [ ] Then Steps 11 (FEMM 5.0), 12 (look-up tables).

@@ -11,6 +11,7 @@ from pyleecan.interfaces.femm.femm5_handler import find_femm5
 from pyleecan.interfaces.femm.handlers import has_femm42
 from pyleecan.magnetics import MagFEMM
 from pyleecan.output import Output, OutMagFEMM
+from pyleecan.machine import Skew
 from pyleecan.simulation import InputCurrent, OPdq, Simu1
 
 VERSIONS = [
@@ -141,3 +142,70 @@ def test_error(tmp_path):
 
     with pytest.raises(ValueError, match="step"):
         run_parallel(MagFEMM(nb_worker=2), Output(), tmp_path, 4, solve)
+
+
+def run_slices(tmp_path, nb_worker, Nt, shifts):
+    """comp_flux_slices with comp_flux_airgap replaced: (copy of MagFEMM, its angles) by slice"""
+    path = tmp_path / "model.fem"
+    path.write_text("drawn")
+    seen = []
+
+    def comp_flux_airgap(self, output, axes_dict, Is_val=None, Ir_val=None):
+        seen.append((self.nb_worker, self.import_file))
+        return {"angles": (self.angle_stator_shift, self.angle_rotor_shift)}
+
+    mag = MagFEMM(nb_worker=nb_worker)
+    with (
+        mock.patch.object(MagFEMM, "comp_flux_airgap", comp_flux_airgap),
+        mock.patch.object(MagFEMM, "get_path_save_fem", lambda self, out: str(path)),
+    ):
+        out_dicts = mag.comp_flux_slices(Output(), {}, None, None, shifts=shifts, Nt=Nt)
+    return mag, out_dicts, seen
+
+
+@pytest.mark.parametrize("nb_worker, Nt", [(4, 1), (3, 2), (8, 3)])
+def test_slices_together(tmp_path, nb_worker, Nt):
+    """More workers than time steps: slices solved together, each on a copy of the file"""
+    shifts = [(0.0, 0.1), (0.0, 0.2), (0.0, 0.3), (0.0, 0.4)]
+    mag, out_dicts, seen = run_slices(tmp_path, nb_worker, Nt, shifts)
+    assert [x["angles"] for x in out_dicts] == shifts  # In the order of the slices
+    files = {Path(file).name for _, file in seen}
+    assert files == {f"model_slice{ii}.fem" for ii in range(2, 6)}  # One copy by slice
+    assert all(workers == 1 for workers, _ in seen)
+    assert mag.nb_worker == nb_worker and mag.import_file is None  # Not changed
+    assert (mag.angle_stator_shift, mag.angle_rotor_shift) == shifts[-1]
+    assert [x.name for x in tmp_path.iterdir()] == ["model.fem"]
+
+
+@pytest.mark.parametrize("nb_worker, Nt", [(1, 1), (2, 2), (4, 10)])
+def test_slices_one_after_the_other(tmp_path, nb_worker, Nt):
+    """As many workers as time steps or fewer: the slices one after the other, on the workers"""
+    shifts = [(0.0, 0.1), (0.0, 0.2)]
+    mag, out_dicts, seen = run_slices(tmp_path, nb_worker, Nt, shifts)
+    assert [x["angles"] for x in out_dicts] == shifts
+    assert seen == [(nb_worker, None)] * 2
+
+
+@pytest.mark.femm
+@pytest.mark.parametrize("version", VERSIONS)
+def test_slices_same_results(monkeypatch, tmp_path, version):
+    """Skew, 3 slices and 2 time steps: the same results with the slices solved together"""
+    monkeypatch.setenv("PYLEECAN_FEMM", version)
+    machine = load_machine("SPMSM_skew")
+    machine.rotor.skew = Skew(type_skew="linear", is_step=True, rate=0.5, Nstep=3)
+    outs = []
+    for nb_worker in (1, 4):
+        simu = Simu1(name="slices", machine=machine.model_copy(deep=True))
+        simu.path_result = str(tmp_path / str(nb_worker))
+        simu.input = InputCurrent(
+            OP=OPdq(Id_ref=0, Iq_ref=10, N0=1200), Nt_tot=2, Na_tot=256
+        )
+        simu.mag = MagFEMM(
+            is_periodicity_a=True, nb_worker=nb_worker, Kmesh_fineness=0.5
+        )
+        outs.append(simu.run())
+    assert outs[1].mag.B.components["radial"].values.shape[-1] == 3  # Slices
+    for first, second in zip(values(outs[0]), values(outs[1]), strict=True):
+        np.testing.assert_allclose(second, first, atol=1e-5 * np.abs(first).max())
+    names = [x.name for x in (tmp_path / "4" / "Femm").iterdir()]
+    assert not [x for x in names if "_slice" in x]

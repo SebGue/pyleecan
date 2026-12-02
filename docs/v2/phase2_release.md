@@ -306,7 +306,8 @@ everywhere. Background: [Challenges](#challenges).
       4.3 s and 3.4 s, without the 1.1 s of their imports, and they need `if __name__ == "__main__":` in the scripts.
       Fixed: field shifted once for each worker (`angle_stator_shift`), one common temporary file without sliding band,
       handlers left open after an error, file given by the user replaced (no sliding band).
-  - [ ] Slices solved one after the other: faster together when there are fewer time steps than workers.
+  - [x] (2026-12-02) Slices solved together when there are more workers than time steps (skew with few time
+        steps): `MagFEMM.comp_flux_slices`, each slice on a copy of the file of the first one.
 - [ ] Tests: the FEMM tests on Windows and Linux, the short ones in the CI, the
       long ones on demand (Step 7). Done: tests of the parallel runs (`tests/simulation/test_femm_parallel.py`).
   - [x] (2026-12-02) Short FEMM tests (27) pass with 5.0 on Windows, after fixes found with them: plots of one

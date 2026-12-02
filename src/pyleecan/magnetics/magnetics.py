@@ -461,6 +461,48 @@ class Magnetics(PyleecanModel):
 
         return self.Slice_enforced
 
+    def comp_flux_slices(
+        self,
+        output: Output,
+        axes_dict: dict[str, Data],
+        Is_val: np.ndarray | None,
+        Ir_val: np.ndarray | None,
+        *,
+        shifts: list[tuple[float, float]],
+        Nt: int,
+    ) -> list[dict]:
+        """Air gap flux of the slices after the first one, one after the other
+
+        Parameters
+        ----------
+        output : Output
+            Output of the simulation
+        axes_dict : dict
+            Axes of the simulation
+        Is_val : ndarray or None
+            Stator currents (qs, Nt) [A]
+        Ir_val : ndarray or None
+            Rotor currents (qr, Nt) [A]
+        shifts : list
+            (angle of the stator, angle of the rotor) of each slice [rad]
+        Nt : int
+            Number of time steps of each slice
+
+        Returns
+        -------
+        out_dict_list : list
+            out_dict of comp_flux_airgap for each slice
+        """
+        out_dict_list = []
+        for ii, (angle_stator, angle_rotor) in enumerate(shifts):
+            get_logger(self).info(f"Solving slice {ii + 2} / {len(shifts) + 1}")
+            self.angle_stator_shift = angle_stator
+            self.angle_rotor_shift = angle_rotor
+            out_dict_list.append(
+                self.comp_flux_airgap(output, axes_dict, Is_val=Is_val, Ir_val=Ir_val)
+            )
+        return out_dict_list
+
     def run(self, *, output: Output) -> None:
         """Run the Magnetics module
 
@@ -569,22 +611,15 @@ class Magnetics(PyleecanModel):
                             out_dict[key][key2][..., 0] = field
 
             # Loop over other slices
-            for ii, index in enumerate(unique_indices[1:]):
-                get_logger(self).info(
-                    "Solving slice " + str(ii + 2) + " / " + str(Nslices)
-                )
-                # Assign stator and rotor angle shifts
-                self.angle_stator_shift = float(angle_stator[index])
-                self.angle_rotor_shift = float(angle_rotor[index])
-
-                # Calculate airgap flux
-                out_dict_index = self.comp_flux_airgap(
-                    output,
-                    axes_dict,
-                    Is_val=Is_val,
-                    Ir_val=Ir_val,
-                )
-
+            shifts = [
+                (float(angle_stator[index]), float(angle_rotor[index]))
+                for index in unique_indices[1:]
+            ]
+            Nt = out_dict["B_{rad}"].shape[0] if "B_{rad}" in out_dict else 1
+            out_dict_list = self.comp_flux_slices(
+                output, axes_dict, Is_val, Ir_val, shifts=shifts, Nt=Nt
+            )
+            for ii, out_dict_index in enumerate(out_dict_list):
                 # Store in out_dict matrices
                 for key in out_dict_index:
                     if isinstance(out_dict_index[key], np.ndarray):
