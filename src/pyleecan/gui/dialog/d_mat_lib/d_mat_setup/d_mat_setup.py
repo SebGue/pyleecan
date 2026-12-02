@@ -52,6 +52,7 @@ FIELDS = (
     ("nu_xz", "struct", "nu_xz", None, ()),
     ("nu_yz", "struct", "nu_yz", None, ()),
 )
+"""Fields edited by the material dialog: (widget, part of the material, field, unit of the widget, fields with the same value)"""
 
 
 class DMatSetup(Ui_DMatSetup, QDialog):

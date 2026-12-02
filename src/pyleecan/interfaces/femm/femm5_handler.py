@@ -16,11 +16,17 @@ from pyleecan._core.errors import FEMMError
 from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
 
 HOST = "127.0.0.1"
-START_DELAY = 30  # [s] to wait for the start of FEMM
-CLOSE_DELAY = 5  # [s] to wait for the end of FEMM
-ATTEMPTS = 3  # Starts of FEMM, on another port each time
-BLOCK_SIZE = 100  # Number of angles in a command
-UNIX_FOLDER = "~/.local/opt/femm-qt"  # FEMM 5.0 installed for the user (Linux, FreeBSD)
+"""Address of FEMM 5.0 (TCP, this computer only)"""
+START_DELAY = 30
+"""Time to wait for the start of FEMM [s]"""
+CLOSE_DELAY = 5
+"""Time to wait for the end of FEMM before it is killed [s]"""
+ATTEMPTS = 3
+"""Starts of FEMM, on another port each time"""
+BLOCK_SIZE = 100
+"""Number of angles read in one command (air gap flux density)"""
+UNIX_FOLDER = "~/.local/opt/femm-qt"
+"""Folder of FEMM 5.0 installed for the user (Linux, FreeBSD; tools/femm/build_femm5_linux.sh)"""
 
 _used_ports: set[int] = set()
 _lock = Lock()

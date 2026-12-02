@@ -2,6 +2,7 @@ from typing import Any
 
 # regions IDs and names (must be unique)
 FEMM_GROUPS: dict[str, dict[str, Any]] = {}
+"""{key: {name, ID}} of the regions of the FEMM model (unique IDs, used to select the elements)"""
 
 # airgap GROUP for segments added between the rotor and stator (except middle airgap)
 FEMM_GROUPS["GROUP_AG"] = {"name": "airgap", "ID": 0}
@@ -49,4 +50,6 @@ acsolver = 0  # AC solver type 0 for successive approx, 1 for Newton
 
 
 LAM_MAT_NAME = "Iron"
+"""Name of the material of a lamination in FEMM, after the label of the lamination"""
 AIRGAP_MAT_NAME = "Airgap"
+"""Name of the material of the air gap in FEMM"""

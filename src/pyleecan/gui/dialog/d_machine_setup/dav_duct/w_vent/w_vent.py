@@ -19,8 +19,11 @@ from pyleecan.slot.hole import Hole
 
 # List to convert index of combobox to slot type
 PAGE_INDEX = [PVentCirc, PVentTrap, PVentPolar, PVentUD]
+"""Pages of the ventilation duct shapes, in the order of the combobox"""
 INIT_INDEX = [wid.hole_type for wid in PAGE_INDEX]
+"""Ventilation duct classes, in the order of the combobox"""
 HOLE_NAME = [wid.hole_name for wid in PAGE_INDEX]
+"""Names of the ventilation duct shapes shown in the combobox"""
 
 
 class WVent(Ui_WVent, QWidget):

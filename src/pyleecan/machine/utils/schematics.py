@@ -8,24 +8,35 @@ if TYPE_CHECKING:
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
-P_FONT_SIZE = 12  # Point Font size
-SC_FONT_SIZE = 12  # Schematics Font size
+P_FONT_SIZE = 12
+"""Font size of the names of the points"""
+SC_FONT_SIZE = 12
+"""Font size of the names of the dimensions"""
 TEXT_BOX = dict(  # Parameter of the text box
     boxstyle="round",
     ec=(0.0, 0.0, 0.0),
     fc=(1.0, 1.0, 1.0),
 )
+"""Box of the texts (matplotlib bbox)"""
 # Arrow parameters
 ARROW_WIDTH = 2
+"""Width of the dimension arrows"""
 ARROW_COLOR = "black"
+"""Color of the dimension arrows"""
 # Schematics lines
 SC_LINE_COLOR = "black"
+"""Color of the construction lines"""
 SC_LINE_STYLE = "dotted"
+"""Style of the construction lines"""
 SC_LINE_WIDTH = 1
+"""Width of the construction lines"""
 # Main lines
-MAIN_LINE_COLOR = "0.5"  # Gray
+MAIN_LINE_COLOR = "0.5"
+"""Color of the main lines (axes, radii)"""
 MAIN_LINE_STYLE = "dotted"
+"""Style of the main lines"""
 MAIN_LINE_WIDTH = 1
+"""Width of the main lines"""
 
 
 def plot_quote(

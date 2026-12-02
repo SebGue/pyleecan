@@ -10,9 +10,11 @@ from pyleecan._core.check import needed
 from pyleecan.definitions import config_dict
 
 FONT_FAMILY_PYVISTA = config_dict["PLOT"]["FONT_FAMILY_PYVISTA"]
+"""Font of the PyVista plots (read at the import)"""
 
 
 COLOR_MAP = config_dict["PLOT"]["COLOR_DICT"]["COLOR_MAP"]
+"""Colormap of the PyVista plots (read at the import)"""
 
 
 class pv_plotter_pyleecan:

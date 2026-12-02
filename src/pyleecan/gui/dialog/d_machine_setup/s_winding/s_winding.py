@@ -14,8 +14,11 @@ from pyleecan.gui.dialog.d_machine_setup.s_winding.ui_s_winding import Ui_SWindi
 from pyleecan.gui.utils.spin_info import set_help, set_spin_info
 
 IDX_SINGLE_LAYER = 0
+"""Index of the single layer winding in the combobox of the layers"""
 IDX_DOUBLE_LAYER_RAD = 1
+"""Index of the double layer winding, radial layers, in the combobox of the layers"""
 IDX_DOUBLE_LAYER_TAN = 2
+"""Index of the double layer winding, tangential layers, in the combobox of the layers"""
 
 
 class SWinding(Ui_SWinding, QWidget):

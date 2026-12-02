@@ -79,6 +79,7 @@ class Machine(PyleecanModel):
     """
 
     PATCH_COLOR_ALPHA: ClassVar = PlotValue("COLOR_DICT", "PATCH_COLOR_ALPHA")
+    """Face color with transparency (RGBA) of the patches of the legend"""
 
     frame: Frame | None = Field(default_factory=lambda: Frame())
     """Machine's Frame"""

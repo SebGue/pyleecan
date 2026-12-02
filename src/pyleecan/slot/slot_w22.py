@@ -59,6 +59,7 @@ class SlotW22(Slot):
     """
 
     IS_SYMMETRICAL: ClassVar = 1
+    """1: the slot is symmetrical about its radial axis (not used by the code, as in v1)"""
 
     W0: float = Field(default=0.043633, ge=0, json_schema_extra={"unit": "rad"})
     """Slot isthmus orthoradial angular width."""

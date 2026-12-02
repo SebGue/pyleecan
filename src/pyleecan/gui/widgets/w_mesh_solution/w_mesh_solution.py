@@ -13,6 +13,7 @@ from pyleecan.gui.widgets.float_edit import FloatEdit
 
 
 ALL_GROUPS = "all"
+"""Name of the choice of every group of the mesh"""
 
 
 class WMeshSolution(QWidget):

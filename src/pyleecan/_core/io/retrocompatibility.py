@@ -39,6 +39,7 @@ NORMALIZATION_CLASS_NAMES = {
     "Norm_indices": "NormIndices",
     "Norm_vector": "NormVector",
 }
+"""{class name of a normalization in the old files: class name today}"""
 
 
 Normalization_VERSION = "1.5.2"
@@ -220,6 +221,7 @@ def move_yoke_notch(obj_dict):
 # Introducing OP_matrix object
 ############################################
 OP_MAT_VERSION = "1.4.0"
+"""Version of pyleecan which introduced OPMatrix: older files are converted"""
 
 
 def is_OP_matrix_dict(obj_dict):
@@ -271,6 +273,7 @@ def convert_OP_matrix(obj_dict):
 # Introducing OP object (assume all is OPdq)
 ############################################
 OP_VERSION = "1.3.8"
+"""Version of pyleecan which introduced the OP classes: older files are converted"""
 
 
 def is_OP_dict(obj_dict):
@@ -339,6 +342,7 @@ def convert_HoleUD(hole_dict):
 # Winding star of slot
 ######################
 WIND_VERSION = "1.2.2"
+"""Version of pyleecan which changed the windings: older files are converted"""
 
 
 def is_Winding_dict(obj_dict):
@@ -446,6 +450,7 @@ def convert_Winding(wind_dict):
 # VarParam is now VarParamSweep
 ######################
 VARPARAM_VERSION = "1.4.2"
+"""Version of pyleecan which introduced VarParamSweep: older files are converted"""
 
 
 def is_VarParam_dict(obj_dict):
@@ -668,6 +673,7 @@ OBJECT_VERSION_DICT = {
     "MeshSolution": MeshSolution_VERSION,
     "Normalization": Normalization_VERSION,
 }
+"""{object to convert: version of pyleecan of its last change}"""
 
 
 def create_update_dict(file_version):

@@ -39,6 +39,7 @@ class LamSlotMultiWind(LamSlotMulti):
     """
 
     PHASE_COLORS: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS")
+    """Colors of the phases in the plots"""
 
     Ksfill: float | None = Field(default=None, ge=0, le=1)
     """Imposed Slot Fill factor (if None, will be computed according to the winding and the slot)"""

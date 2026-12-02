@@ -18,6 +18,7 @@ class Line(PyleecanModel):
     """
 
     LINE_NPOINT_D: ClassVar = 1
+    """Default number of points added inside a line in discretize"""
 
     prop_dict: dict[str, Any] | None = None
     """Property dictionary"""

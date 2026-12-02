@@ -1,6 +1,7 @@
 """Limits and help text of the spinboxes, from the classes."""
 
 MAX = 999999
+"""Largest absolute value of a spin box"""
 
 
 def set_spin_info(spin, cls, name, label=None):

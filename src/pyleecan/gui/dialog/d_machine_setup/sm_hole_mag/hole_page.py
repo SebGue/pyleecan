@@ -25,13 +25,16 @@ OUT_SURFACE = (
     "m2",
     lambda hole, lam: hole.comp_surface(lam=lam),
 )
+"""Output of the hole pages: surface of the hole (widget, label, unit, function)"""
 OUT_MAGNET = (
     "out_magnet_surface",
     "Magnet surface",
     "m2",
     lambda hole, lam: hole.comp_surface_magnets(lam=lam),
 )
+"""Output of the hole pages: surface of the magnets (widget, label, unit, function)"""
 OUT_ALPHA = ("out_alpha", "alpha", "rad", lambda hole, lam: hole.comp_alpha(lam=lam))
+"""Output of the hole pages: angular width of the hole (widget, label, unit, function)"""
 
 
 class HolePage(DraftPage):

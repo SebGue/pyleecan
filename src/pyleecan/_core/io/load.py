@@ -15,8 +15,11 @@ if TYPE_CHECKING:
 
 # Matlib Keys
 LIB_KEY = "RefMatLib"
+"""Key of the materials of the library in the dict of load_machine_materials"""
 MACH_KEY = "MachineMatLib"
+"""Key of the materials of the machine, not in the library, in the dict of load_machine_materials"""
 PATH_KEY = "MATLIB_PATH"
+"""Key of the folder of the material library in the dict of load_machine_materials"""
 
 
 def load(source: str | dict):

@@ -15,6 +15,7 @@ from pyleecan._core.class_info import ClassInfo
 from pyleecan.gui.resources import pixmap_dict
 
 ICON = pixmap_dict["soft_icon"]
+"""Icon of the window of the class tree"""
 
 
 class ClassTreeWidget(QDialog):

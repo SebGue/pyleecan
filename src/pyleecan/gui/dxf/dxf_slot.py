@@ -29,12 +29,19 @@ from pyleecan.scidatatool.plot.figure import init_fig
 
 # Column index for table
 TYPE_COL = 0
+"""Column of the type of the surface in the table"""
 DEL_COL = 1
+"""Column of the delete buttons in the table"""
 HL_COL = 2
+"""Column of the highlight buttons in the table"""
 WIND_COLOR = config_dict["PLOT"]["COLOR_DICT"]["BAR_COLOR"]
+"""Color of the winding area on the plot (read at the import)"""
 FONT_SIZE = 12
+"""Font size of the texts of the plot"""
 FONT_NAME = config_dict["PLOT"]["FONT_NAME"]
-Z_TOL = 1e-4  # Point comparison tolerance
+"""Font of the texts of the plot (read at the import)"""
+Z_TOL = 1e-4
+"""Distance under which two points of the DXF are the same [m]"""
 
 
 class DXF_Slot(Ui_DXF_Slot, QDialog):

@@ -27,7 +27,8 @@ REQUIRED: Any = object()
 SCALARS = frozenset((bool, int, float, complex, str, NoneType))
 """Immutable types, without objects"""
 
-_EXACT_INT = 2**53  # Every int below is a float
+_EXACT_INT = 2**53
+"""Integers of a smaller absolute value are exactly represented by a float"""
 
 
 # --- checks: value of the field, or MISS
@@ -124,6 +125,7 @@ def _optional(check):
 
 
 _TYPES = {bool: _bool, str: _str, complex: _complex, float: _float, int: _int}
+"""{type of a field: function which checks and converts a value}"""
 
 
 def field_check(info: FieldInfo):

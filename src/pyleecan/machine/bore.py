@@ -35,7 +35,9 @@ class Bore(PyleecanModel):
     """
 
     ROTOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "ROTOR_COLOR")
+    """Color of a rotor bore in the plots"""
     STATOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "STATOR_COLOR")
+    """Color of a stator bore in the plots"""
 
     type_merge_slot: int = Field(default=1, ge=0, le=2)
     """how to merge slot/notch into the bore radius (0: connect the dot, 1: intersection, 2: translate)"""

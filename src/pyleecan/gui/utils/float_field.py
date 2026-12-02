@@ -3,7 +3,9 @@
 from pyleecan.gui import gui_option
 
 ERROR_STYLE = "QLineEdit { border: 2px solid #d03030; }"
+"""Style of a field whose value is refused (red border)"""
 MISSING_STYLE = "QLineEdit { border: 2px solid #e0a030; }"
+"""Style of a field which is needed and empty (orange border)"""
 
 
 class FloatField:

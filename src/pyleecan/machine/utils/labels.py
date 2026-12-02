@@ -2,88 +2,159 @@
 """Labels of the surfaces and of the lines."""
 
 STATOR_LAB = "Stator"
+"""Label of a stator lamination"""
 ROTOR_LAB = "Rotor"
-NO_LAM_LAB = "None"  # To replace "Stator-X" when no lamination
+"""Label of a rotor lamination"""
+NO_LAM_LAB = "None"
+"""Label in place of a lamination when there is none (air gap without lamination)"""
 # Short Lamination label alternative
-STATOR_LAB_S = "STA"  # Short version
-ROTOR_LAB_S = "ROT"  # Short version
+STATOR_LAB_S = "STA"
+"""Short label of a stator lamination"""
+ROTOR_LAB_S = "ROT"
+"""Short label of a rotor lamination"""
 
 ## Surface label
 LAM_LAB = "Lamination"
+"""Label of the surface of a lamination"""
 SHAFT_LAB = "Shaft"
+"""Label of the surface of the shaft"""
 BORE_LAB = "Bore"
+"""Label of the bore (radius on the air gap side of a lamination)"""
 YOKE_LAB = "Yoke"
+"""Label of the yoke (radius opposite to the air gap)"""
 SLID_LAB = "SlidingBand"
+"""Label of the sliding band (FEMM)"""
 WIND_LAB = "Winding"
+"""Label of the surface of a winding"""
 SOP_LAB = "SlotOpening"
+"""Label of the surface of a slot opening"""
 WEDGE_LAB = "SlotWedge"
+"""Label of the surface of a slot wedge"""
 BAR_LAB = "Bar"
+"""Label of the surface of a bar of a squirrel cage"""
 HOLEV_LAB = "HoleVoid"
+"""Label of the surface of a hole without magnet"""
 HOLEM_LAB = "HoleMag"
+"""Label of the surface of a magnet in a hole"""
 MAG_LAB = "Magnet"
+"""Label of the surface of a magnet"""
 AIRGAP_LAB = "Airgap"
+"""Label of the surface of the air gap"""
 NO_MESH_LAB = "NoMesh"
+"""Label of a surface which is not meshed"""
 VENT_LAB = "Ventilation"
+"""Label of the surface of a ventilation duct"""
 TOOTH_LAB = "Tooth"
+"""Label of the surface of a tooth"""
 AIRBOX_LAB = "Airbox"
+"""Label of the surface of the air box around the machine"""
 NOTCH_LAB = "Notch"
+"""Label of the surface of a notch"""
 KEY_LAB = "Key"
+"""Label of the surface of a key (in a notch)"""
 # Short Surface label alternative
 LAM_LAB_S = "Lam"
+"""Short label of a lamination surface"""
 HOLEV_LAB_S = "HV"
+"""Short label of a hole without magnet"""
 WIND_LAB_S = "Wind"
+"""Short label of a winding"""
 HOLEM_LAB_S = "HM"
+"""Short label of a magnet in a hole"""
 VENT_LAB_S = "Vent"
+"""Short label of a ventilation duct"""
 
 ## Line Property dict
 DRAW_PROP_LAB = "IS_DRAW"
+"""Key of the line properties: True to draw the line"""
 BOUNDARY_PROP_LAB = "Boundary"
+"""Key of the line properties: name of the boundary condition of the line"""
 # Line where BC can be applied but not always
 COND_BOUNDARY_PROP_LAB = "ConditionalBoundary"
-RIGHT_LAB = "Right"  # Right is 0x line
+"""Key of the line properties: boundary condition applied only in some cases"""
+RIGHT_LAB = "Right"
+"""Label of the right side (on the x axis)"""
 LEFT_LAB = "Left"
+"""Label of the left side"""
 BOT_LAB = "Bot"
+"""Label of the bottom side"""
 TOP_LAB = "Top"
+"""Label of the top side"""
 YS_LAB = "YokeSide"
+"""Label of the side lines of the yoke"""
 YSN_LAB = YS_LAB + NOTCH_LAB
+"""Label of the side lines of the yoke with a notch"""
 YSM_LAB = YS_LAB + MAG_LAB
+"""Label of the side lines of the yoke at a magnet"""
 YSK_LAB = YS_LAB + KEY_LAB
+"""Label of the side lines of the yoke at a key"""
 YSR_LAB = YS_LAB + "-" + RIGHT_LAB
+"""Label of the right side line of the yoke"""
 YSL_LAB = YS_LAB + "-" + LEFT_LAB
+"""Label of the left side line of the yoke"""
 YSNR_LAB = YSN_LAB + "-" + RIGHT_LAB
+"""Label of the right side line of the yoke with a notch"""
 YSNL_LAB = YSN_LAB + "-" + LEFT_LAB
+"""Label of the left side line of the yoke with a notch"""
 YSMR_LAB = YSM_LAB + "-" + RIGHT_LAB
+"""Label of the right side line of the yoke at a magnet"""
 YSML_LAB = YSM_LAB + "-" + LEFT_LAB
+"""Label of the left side line of the yoke at a magnet"""
 YSKR_LAB = YSK_LAB + "-" + RIGHT_LAB
+"""Label of the right side line of the yoke at a key"""
 YSKL_LAB = YSK_LAB + "-" + LEFT_LAB
+"""Label of the left side line of the yoke at a key"""
 # Shaft BC properties
 SHAFTS_LAB = "ShaftSide"
+"""Label of the side lines of the shaft"""
 SHAFTSR_LAB = SHAFTS_LAB + "-" + RIGHT_LAB
+"""Label of the right side line of the shaft"""
 SHAFTSL_LAB = SHAFTS_LAB + "-" + LEFT_LAB
+"""Label of the left side line of the shaft"""
 SHAFTR_LAB = "ShaftRadius"
+"""Label of the radius of the shaft"""
 # AirBox BC properties
 AIRBOX_S_LAB = "ABSide"
+"""Label of the side lines of the air box"""
 AIRBOX_SR_LAB = AIRBOX_S_LAB + "-" + RIGHT_LAB
+"""Label of the right side line of the air box"""
 AIRBOX_SL_LAB = AIRBOX_S_LAB + "-" + LEFT_LAB
+"""Label of the left side line of the air box"""
 AIRBOX_R_LAB = "ABRadius"
+"""Label of the outer radius of the air box"""
 # Sliding Band BC properties
 SBS_TR_LAB = "sliding_sideline_" + TOP_LAB + "_" + RIGHT_LAB
+"""Label of the top right side line of the sliding band"""
 SBS_TL_LAB = "sliding_sideline_" + TOP_LAB + "_" + LEFT_LAB
+"""Label of the top left side line of the sliding band"""
 SBS_BR_LAB = "sliding_sideline_" + BOT_LAB + "_" + RIGHT_LAB
+"""Label of the bottom right side line of the sliding band"""
 SBS_BL_LAB = "sliding_sideline_" + BOT_LAB + "_" + LEFT_LAB
+"""Label of the bottom left side line of the sliding band"""
 SBR_B_LAB = "sliding_radius_" + BOT_LAB
+"""Label of the bottom radius of the sliding band"""
 SBR_T_LAB = "sliding_radius_" + TOP_LAB
+"""Label of the top radius of the sliding band"""
 # Airgap  BC properties
 AS_TR_LAB = "airgap_sideline_" + TOP_LAB + "_" + RIGHT_LAB
+"""Label of the top right side line of the air gap"""
 AS_TL_LAB = "airgap_sideline_" + TOP_LAB + "_" + LEFT_LAB
+"""Label of the top left side line of the air gap"""
 AS_BR_LAB = "airgap_sideline_" + BOT_LAB + "_" + RIGHT_LAB
+"""Label of the bottom right side line of the air gap"""
 AS_BL_LAB = "airgap_sideline_" + BOT_LAB + "_" + LEFT_LAB
+"""Label of the bottom left side line of the air gap"""
 AR_B_LAB = "airgap_radius_" + BOT_LAB
+"""Label of the bottom radius of the air gap"""
 AR_T_LAB = "airgap_radius_" + TOP_LAB
+"""Label of the top radius of the air gap"""
 
 RADIUS_PROP_LAB = "LamRadius"
+"""Key of the line properties: the line is a radius of the lamination (bore or yoke)"""
 MAGNET_PROP_LAB = "MagnetLines"
+"""Key of the line properties: name of the magnet side of the line"""
 MESH_PROP_LAB = "Mesh"
+"""Key of the line properties: mesh of the line (not used)"""
 
 
 def decode_label(label):

@@ -24,8 +24,11 @@ from pyleecan.gui.dialog.d_machine_setup.sw_slot.pw_slot29.pw_slot29 import PWSl
 
 # List to convert index of combobox to slot type
 INIT_INDEX = [SlotW60, SlotW61, SlotW62, SlotW63, SlotW29]
+"""Pole classes of a wound rotor, in the order of the combobox"""
 NAME_INDEX = [slot.__name__ for slot in INIT_INDEX]
+"""Class names of the poles, in the order of the combobox"""
 WIDGET_LIST = [PWSlot60, PWSlot61, PWSlot62, PWSlot63, PWSlot29]
+"""Pages of the pole types, in the order of the combobox"""
 
 
 class SWPole(Ui_SWPole, QWidget):

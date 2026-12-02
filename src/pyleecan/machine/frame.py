@@ -45,6 +45,7 @@ class Frame(PyleecanModel):
     """
 
     FRAME_COLOR: ClassVar = PlotValue("COLOR_DICT", "FRAME_COLOR")
+    """Color of the frame in the plots"""
 
     Lfra: float | None = Field(default=0.35, ge=0, json_schema_extra={"unit": "m"})
     """frame length [m]"""

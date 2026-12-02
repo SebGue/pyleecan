@@ -50,6 +50,7 @@ class CondType12(Conductor):
     """
 
     COND_INS_COLOR: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS", 2)
+    """Color of the insulation of the conductors in the plots"""
 
     Wwire: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
     """cf schematics, single strand diameter without insulation"""

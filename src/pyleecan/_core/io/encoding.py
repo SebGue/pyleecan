@@ -31,6 +31,7 @@ FORMAT = 2
 """Version of the format ("__format__" of the files)"""
 
 _INT64 = (-(2**63), 2**64 - 1)
+"""Smallest and largest integers of the numpy arrays read from a file (int64, uint64)"""
 
 
 def object_data(obj):
@@ -129,6 +130,7 @@ _DECODERS = {
     },
     "__function__": lambda data: SourceFunction(data["__function__"]),
 }
+"""{key of a JSON object: function giving the Python value of the object}"""
 
 
 def decode(value):

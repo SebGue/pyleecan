@@ -62,8 +62,11 @@ WIDGET_LIST = [
     PWSlot29,
     PWSlot30,
 ]
+"""Pages of the slot types of a wound lamination, in the order of the combobox"""
 INIT_INDEX = [wid.slot_type for wid in WIDGET_LIST]
+"""Slot classes, in the order of the combobox"""
 SLOT_NAME = [wid.slot_name for wid in WIDGET_LIST]
+"""Names of the slot types shown in the combobox"""
 
 
 class SWSlot(Ui_SWSlot, QWidget):

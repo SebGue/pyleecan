@@ -46,6 +46,7 @@ class Shaft(PyleecanModel):
     """
 
     SHAFT_COLOR: ClassVar = PlotValue("COLOR_DICT", "SHAFT_COLOR")
+    """Color of the shaft in the plots"""
 
     Lshaft: float | None = Field(default=0.442, ge=0, json_schema_extra={"unit": "m"})
     """length of the rotor shaft [m] (used for weight & cost estimation only)"""

@@ -182,6 +182,8 @@ v2 is faster.
 - **Unmaintained libraries in the package**: SciDataTool (now a sub-package with the same class
   system), SWAT-EM and SMOOT (`pyleecan._vendor`, licenses and local changes listed). One
   repository, one release, no version to keep compatible.
+- **Docstrings** for every class, function, method and constant (labels, colors, delays...), checked
+  with the signatures by a test.
 - **One configuration file** (`pyproject.toml`): build (`uv`), dependencies locked (`uv.lock`),
   pytest, coverage, ruff, ty, tox.
 - **Less code**: a new field is one line in one file (v1: CSV file, generated module, GUI

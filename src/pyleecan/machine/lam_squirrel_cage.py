@@ -52,8 +52,11 @@ class LamSquirrelCage(LamSlotWind):
     """
 
     SCR_COLOR: ClassVar = PlotValue("COLOR_DICT", "SCR_COLOR")
+    """Color of the short-circuit rings in the plots"""
     MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
+    """Color of the magnets in the plots"""
     BAR_COLOR: ClassVar = PlotValue("COLOR_DICT", "BAR_COLOR")
+    """Color of the bars in the plots"""
 
     Hscr: float = Field(default=0.03, ge=0, json_schema_extra={"unit": "m"})
     """short circuit ring section radial height [m]"""

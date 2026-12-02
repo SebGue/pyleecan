@@ -16,10 +16,15 @@ class Elmer(PyleecanModel):
     """
 
     WHITESPACE: ClassVar[str] = " "
+    """Separator of the keywords and values in a file of Elmer"""
     INDENT: ClassVar[str] = 2 * WHITESPACE
+    """Indentation of the lines of a section"""
     COMMENT: ClassVar[str] = "! "
+    """Beginning of a comment in a file of Elmer"""
     NEWLINE: ClassVar[str] = "\n"
+    """End of a line"""
     END: ClassVar[str] = "End"
+    """Keyword closing a section"""
 
     logger_name: str = "Pyleecan.Elmer"
     """Name of the logger to use"""

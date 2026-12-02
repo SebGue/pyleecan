@@ -44,6 +44,7 @@ class BoreFlower(Bore):
     """
 
     MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
+    """Color of the magnets in the plots"""
 
     N: int = Field(default=8, ge=0)
     """Number of flower arc"""

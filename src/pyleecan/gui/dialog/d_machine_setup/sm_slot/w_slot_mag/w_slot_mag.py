@@ -31,8 +31,11 @@ WIDGET_LIST = [
     PMSlot18,
     PMSlot19,
 ]
+"""Pages of the magnet slot types, in the order of the combobox"""
 INIT_INDEX = [wid.slot_type for wid in WIDGET_LIST]
+"""Slot classes, in the order of the combobox"""
 SLOT_NAME = [wid.slot_name for wid in WIDGET_LIST]
+"""Names of the slot types shown in the combobox"""
 
 
 class WSlotMag(Ui_WSlotMag, QWidget):

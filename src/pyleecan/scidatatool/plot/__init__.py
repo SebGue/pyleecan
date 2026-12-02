@@ -93,6 +93,7 @@ COLORS = [
     "darkviolet",
     "deeppink",
 ]
+"""Colors of the curves of the 2D plots, in this order"""
 
 LINESTYLES = [
     "solid",
@@ -106,6 +107,7 @@ LINESTYLES = [
     (0, (3, 5, 1, 5, 1, 5)),
     (0, (3, 1, 1, 1, 1, 1)),
 ]
+"""Line styles of the curves of the 2D plots, in this order"""
 
 REV_COMP_DICT = {
     "radial": "radial",
@@ -115,6 +117,7 @@ REV_COMP_DICT = {
     "comp_y": "y-axis component",
     "comp_z": "z-axis component",
 }
+"""{component of a vector field: its name in the titles}"""
 
 PARAM_3D = [
     "is_2D_view",
@@ -126,6 +129,7 @@ PARAM_3D = [
     "marker_color",
     "z_range",
 ]
+"""Arguments of the 3D plots (taken from the arguments of plot_2D_Data and plot_3D_Data)"""
 
 PARAM_2D = [
     "color_list",
@@ -134,3 +138,4 @@ PARAM_2D = [
     "fund_harm_dict",
     "is_show_legend",
 ]
+"""Arguments of the 2D plots (taken from the arguments of plot_2D_Data)"""

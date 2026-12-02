@@ -29,6 +29,7 @@ class Arc(Line):
     """
 
     ARC_NPOINT_D: ClassVar = 99
+    """Default number of points of an arc in discretize"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

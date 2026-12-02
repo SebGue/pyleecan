@@ -36,17 +36,27 @@ from pyleecan.scidatatool.plot.figure import init_fig
 # Column index for table
 
 DEL_COL = 0
+"""Column of the delete buttons in the table of the surfaces"""
 HL_COL = 1
+"""Column of the highlight buttons in the table of the surfaces"""
 TYPE_COL = 2
+"""Column of the magnet type in the table of the surfaces"""
 REF_COL = 3
+"""Column of the reference point in the table of the surfaces"""
 OFF_COL = 4
+"""Column of the offset of the magnetization [deg] in the table of the surfaces"""
 
 ICON_SIZE = 24
+"""Size of the icons of the table [px]"""
 # Unselected, selected, selected-bottom-mag
 COLOR_LIST = ["k", "r", "c"]
-Z_TOL = 1e-4  # Point comparison tolerance
+"""Colors of the lines: not selected, selected, selected as bottom of a magnet"""
+Z_TOL = 1e-4
+"""Distance under which two points of the DXF are the same [m]"""
 AUTO_SELECT = True
-IS_ADD_LINE_ID = False  # For debug
+"""True to select the closed contour of a line when the line is selected"""
+IS_ADD_LINE_ID = False
+"""True to write the index of each line on the plot (debug)"""
 
 
 class DXF_Hole(Ui_DXF_Hole, QDialog):

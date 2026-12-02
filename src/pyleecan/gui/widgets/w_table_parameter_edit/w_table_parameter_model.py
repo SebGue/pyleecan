@@ -6,24 +6,36 @@ from pyleecan._core.class_info import ClassInfo
 
 
 NAME_KEY = "name"
+"""Key of the name of a parameter"""
 VALUE_KEY = "value"
+"""Key of the value of a parameter"""
 UNIT_KEY = "unit"
+"""Key of the unit of a parameter"""
 DESC_KEY = "description"
+"""Key of the description of a parameter"""
 TYPE_KEY = "type"
+"""Key of the type of a parameter"""
 
 NOT_AVAILABLE = "na"
+"""Text of a cell without value"""
 
 SUPPORTED_TYPES = (int, float, bool, str)
+"""Types of the values which can be edited in the table"""
 SUPPORTED_TYPE_NAMES = [type(cls()).__name__ for cls in SUPPORTED_TYPES]
+"""Names of the types which can be edited in the table"""
 
 # TODO find better way to highlight non editable cells but with background color
 #      since this will conflict with style sheets
 COL_LIGHT_GRAY = QColor(211, 211, 211, 255)
+"""Light gray (not used)"""
 COL_GRAY = QColor(127, 127, 127, 255)
+"""Gray (not used)"""
 
 COL_WHITE_SMOKE = QColor(245, 245, 245, 255)
+"""Background color of the cells which cannot be edited"""
 
 HEADER_HEIGHT_HINT = 20
+"""Height of the header of the table [px]"""
 
 
 class WTableParameterModel(QAbstractTableModel):

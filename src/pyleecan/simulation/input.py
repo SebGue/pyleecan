@@ -24,8 +24,11 @@ if TYPE_CHECKING:
     from pyleecan.simulation.simulation import Simulation
 
 ROT_DIR_REF = -1
+"""Rotation direction of the rotor in the reference (-1: clockwise), for the unit MMF"""
 CURRENT_DIR_REF = -1
+"""Rotation direction of the currents in the reference (-1: clockwise)"""
 PHASE_DIR_REF = -1
+"""Rotation direction of the phases in the reference (-1: clockwise)"""
 
 
 class Input(PyleecanModel):

@@ -95,9 +95,13 @@ class Winding(PyleecanModel):
     """
 
     NAME: ClassVar = "Star of slots"
+    """Name of the winding type (not used)"""
     PHASE_COLORS: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS")
+    """Colors of the phases in the plots"""
     ROTOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "ROTOR_COLOR")
+    """Color of a rotor in the plots"""
     STATOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "STATOR_COLOR")
+    """Color of a stator in the plots"""
 
     is_reverse_wind: bool = False
     """True to reverse the default winding algorithm along the airgap (c, b, a instead of a, b, c along the trigonometric direction)"""

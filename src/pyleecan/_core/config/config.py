@@ -21,9 +21,12 @@ from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan._core.config.user_files import is_in
 
 REPLACE_ATTEMPTS = 20
-REPLACE_DELAY = 0.05  # [s] between two attempts to replace the config file
+"""Attempts to replace the configuration file when another process has it open (Windows)"""
+REPLACE_DELAY = 0.05
+"""Delay between two attempts to replace the configuration file [s]"""
 
 DEFAULT_COLOR_MAP = "RdBu_r"
+"""Default colormap of matplotlib (public name of pyleecan.definitions, not used by the package)"""
 
 DEFAULT_CONFIG: dict[str, dict] = {
     "MAIN": {

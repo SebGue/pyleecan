@@ -16,6 +16,7 @@ from importlib.machinery import ModuleSpec
 from importlib.resources import files
 
 MODULES = ("default_config_dict", "loggers", "run_GUI")
+"""v1 modules of the root of pyleecan which do not exist in v2 (the others are packages)"""
 ROOTS = ("Classes", "Functions", "GUI", "Generator", "Methods", *MODULES)
 """v1 modules and packages of pyleecan which do not exist in v2"""
 
@@ -23,6 +24,7 @@ HELP = (
     "Convert the code with the migration tool (tools/migration, pyleecan-migrate), "
     'or stay on v1: pip install "pyleecan<2".'
 )
+"""End of the error message of a v1 import"""
 MAX_NAMES = 8
 """Names listed for a module, at most"""
 

@@ -6,6 +6,7 @@ from os.path import dirname, join, realpath
 from pathlib import Path
 
 PACKAGE_NAME = "pyleecan"
+"""Name of the package (folder of the user, resources)"""
 
 
 def _user_dir():

@@ -27,6 +27,7 @@ class VarLoad(VarSimu):
     """
 
     NAME: ClassVar = "Variable Load"
+    """Name of the multi-simulation in the messages and outputs"""
 
     OP_matrix: OPMatrix | None = None
     """Operating point matrix object"""

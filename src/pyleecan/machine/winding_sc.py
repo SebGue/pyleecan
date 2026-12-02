@@ -20,6 +20,7 @@ class WindingSC(Winding):
     """
 
     NAME: ClassVar = "short-circuit"
+    """Name of the winding type (not used)"""
 
     # TODO: update docstring -> there should not be elementary circuits since
     #       every bar could have its own unique current

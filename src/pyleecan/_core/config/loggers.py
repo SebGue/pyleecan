@@ -9,16 +9,25 @@ from pyleecan._core.config.paths import USER_DIR
 
 # Default level in every loggers
 DEFAULT_LOG_NAME = "Pyleecan"
+"""Name of the main logger of pyleecan (parent of the others)"""
 GUI_LOG_NAME = DEFAULT_LOG_NAME + ".GUI"
+"""Name of the logger of the GUI"""
 SUB_LOG_LIST = ["Machine", "Electrical", "Magnetics", "Force", "Structural", "Loss"]
+"""Loggers of the modules, children of the main logger (Pyleecan.Machine...)"""
 
 CONSOLE_LEVEL = INFO
+"""Lowest level of the messages printed in the console"""
 CONSOLE_FORMAT = "[%(asctime)s] %(message)s"
+"""Format of the messages printed in the console"""
 CONSOLE_DATE_FORMAT = "%H:%M:%S"
+"""Format of the time of the messages printed in the console"""
 
 FILE_LEVEL = DEBUG
+"""Lowest level of the messages written in the log file of the user"""
 FILE_FORMAT = "%(asctime)s-%(levelname)7s: %(message)s [%(name)s]"
+"""Format of the messages written in the log file"""
 FILE_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
+"""Format of the date of the messages written in the log file"""
 
 
 class UserFileHandler(FileHandler):

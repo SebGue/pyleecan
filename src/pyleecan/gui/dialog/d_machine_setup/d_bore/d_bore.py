@@ -24,8 +24,11 @@ WIDGET_LIST = [
     PBoreFlower,
     PBoreSinePole,
 ]
+"""Pages of the bore shapes, in the order of the combobox"""
 INIT_INDEX: list[Any] = [wid.bore_type for wid in WIDGET_LIST]
+"""Bore classes, in the order of the combobox"""
 BORE_NAME = [wid.bore_name for wid in WIDGET_LIST]
+"""Names of the bore shapes shown in the combobox"""
 
 
 class DBore(Ui_DBore, QDialog):

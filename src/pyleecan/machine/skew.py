@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
 
 TYPE_SKEW_LIST = ["linear", "vshape", "zig-zag", "user-defined", "function"]
+"""Types of skew (type_skew)"""
 
 
 class Skew(PyleecanModel):

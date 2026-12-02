@@ -23,7 +23,9 @@ from pyleecan._core.config.user_files import is_library_file
 
 # Flag for set the enable property of w_nav (List_Widget)
 DISABLE_ITEM = Qt.ItemFlag.NoItemFlags
+"""Flags of a step of the navigation list which cannot be selected yet"""
 ENABLE_ITEM = Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled
+"""Flags of a step of the navigation list which can be selected"""
 
 
 class DMachineSetup(Ui_DMachineSetup, QWidget):

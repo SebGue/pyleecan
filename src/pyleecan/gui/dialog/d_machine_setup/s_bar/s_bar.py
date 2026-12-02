@@ -19,8 +19,11 @@ from pyleecan.gui.dialog.d_machine_setup.s_bar.p_cond_type22.p_cond_type22 impor
 
 # Information to fill the conductor type combobox
 WIDGET_LIST = [PCondType21, PCondType22]
+"""Pages of the bar types (conductors of a squirrel cage), in the order of the combobox"""
 INIT_INDEX = [wid.cond_type for wid in WIDGET_LIST]
+"""Conductor classes of the bars, in the order of the combobox"""
 COND_NAME = [wid.cond_name for wid in WIDGET_LIST]
+"""Names of the bar types shown in the combobox"""
 
 
 class SBar(Ui_SBar, DraftPage):

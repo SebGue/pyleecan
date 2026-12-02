@@ -42,6 +42,7 @@ class VarOpti(VarParam):
     """
 
     NAME: ClassVar = "Optimization"
+    """Name of the multi-simulation in the messages and outputs"""
 
     objective_list: list[OptiObjective] = Field(default_factory=list)
     """List containing OptiObjective objects"""

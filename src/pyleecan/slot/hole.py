@@ -51,7 +51,9 @@ class Hole(PyleecanModel):
     """
 
     MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
+    """Color of the magnets in the plots"""
     ARROW_COLOR: ClassVar = PlotValue("COLOR_DICT", "STATOR_COLOR")
+    """Color of the magnetization arrows in the plots"""
 
     Zh: int = Field(default=36, ge=0)
     """Number of Hole around the circumference"""

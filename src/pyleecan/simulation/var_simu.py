@@ -101,6 +101,7 @@ class VarSimu(PyleecanModel):
         # (not defined at runtime: no field, no method)
 
         NAME: ClassVar[str]
+        """Name of the multi-simulation in the messages and outputs"""
 
     def check_param(self, *, simu: Simulation) -> None:
         """Check VarParamSweep parameters validity

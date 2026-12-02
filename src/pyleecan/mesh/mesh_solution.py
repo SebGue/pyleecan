@@ -54,7 +54,9 @@ class MeshSolution(PyleecanModel):
     """
 
     COLOR_MAP: ClassVar = PlotValue("COLOR_DICT", "COLOR_MAP")
+    """Colormap of the plots"""
     FONT_FAMILY_PYVISTA: ClassVar = PlotValue("FONT_FAMILY_PYVISTA")
+    """Font of the PyVista plots"""
 
     label: str = ""
     """(Optional) Descriptive name of the mesh"""

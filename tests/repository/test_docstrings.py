@@ -145,7 +145,61 @@ def test_docstrings(name, path):
     for qualified, function, owner in functions(tree):
         for problem in problems(qualified, function, owner):
             found.append(f"{qualified} (line {function.lineno}): {problem}")
+    for constant, line in undocumented_constants(tree.body):
+        found.append(f"{constant} (line {line}): constant without docstring")
     assert found == []
+
+
+CONSTANT = re.compile(r"^_?[A-Z][A-Z0-9_]*$")
+NOT_CONSTANTS = {"TypeVar", "ContextVar"}
+
+
+def undocumented_constants(body, owner=""):
+    """(name, line) of the constants (UPPER_CASE names) without a docstring below them."""
+    for i, node in enumerate(body):
+        if isinstance(node, ast.Assign):
+            names = [t.id for t in node.targets if isinstance(t, ast.Name)]
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            names = [node.target.id]
+        else:
+            names = []
+        call = getattr(node, "value", None)
+        is_constant = not (
+            isinstance(call, ast.Call) and getattr(call.func, "id", "") in NOT_CONSTANTS
+        )
+        following = body[i + 1] if i + 1 < len(body) else None
+        is_documented = (
+            isinstance(following, ast.Expr)
+            and isinstance(following.value, ast.Constant)
+            and isinstance(following.value.value, str)
+        )
+        for name in names:
+            if CONSTANT.match(name) and is_constant and not is_documented:
+                yield owner + name, node.lineno
+        if isinstance(node, ast.ClassDef):
+            yield from undocumented_constants(node.body, node.name + ".")
+        elif isinstance(node, (ast.If, ast.Try)):
+            yield from undocumented_constants(node.body, owner)
+
+
+def test_undocumented_constants():
+    """Constants of modules and classes; not the variables, TypeVar and ContextVar"""
+    code = '''
+SIZE = 1
+"""Size"""
+LIMIT = 2
+T = TypeVar("T")
+value = 3
+if True:
+    _HIDDEN = 4
+
+class A:
+    COLOR: ClassVar = "r"
+    NAME: ClassVar = "a"
+    """Name"""
+'''
+    found = list(undocumented_constants(ast.parse(code).body))
+    assert found == [("LIMIT", 4), ("_HIDDEN", 8), ("A.COLOR", 11)]
 
 
 def test_problems():

@@ -10,6 +10,7 @@ from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.shaft import Shaft
 
 RADII = ("Rint", "Rext")
+"""Radii of a lamination set on the page of the machine dimensions"""
 
 
 class SMachineDimension(Ui_SMachineDimension, DraftPage):

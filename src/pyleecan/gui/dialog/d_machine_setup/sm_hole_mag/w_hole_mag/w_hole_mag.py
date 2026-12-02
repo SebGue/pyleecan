@@ -41,6 +41,7 @@ WIDGET_LIST = [
     PHoleM63,
     PHoleMUD,
 ]
+"""Pages of the hole types, in the order of the combobox"""
 
 
 class WHoleMag(Ui_WHoleMag, QWidget):

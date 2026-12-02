@@ -9,7 +9,9 @@ from pyleecan._core.errors import CheckMaxError, CheckMinError, CheckTypeError
 from pyleecan._core.field_values import annotation_classes
 
 _MIN_ERRORS = {"greater_than_equal": ("ge", ">="), "greater_than": ("gt", ">")}
+"""{type of a pydantic error: (constraint, operator)} for the minimum values"""
 _MAX_ERRORS = {"less_than_equal": ("le", "<="), "less_than": ("lt", "<")}
+"""{type of a pydantic error: (constraint, operator)} for the maximum values"""
 
 
 def check_error(cls, error, constructor=False):

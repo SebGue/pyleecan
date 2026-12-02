@@ -54,7 +54,9 @@ class SlotM11(Slot):
     """
 
     IS_SYMMETRICAL: ClassVar = 1
+    """1: the slot is symmetrical about its radial axis (not used by the code, as in v1)"""
     KEY_COLOR: ClassVar = PlotValue("COLOR_DICT", "KEY_COLOR", default="y")
+    """Color of the keys in the plots"""
 
     W0: float = Field(default=0, ge=0, json_schema_extra={"unit": "rad"})
     """Slot isthmus angular width."""

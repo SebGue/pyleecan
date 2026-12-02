@@ -6,6 +6,7 @@ from pyleecan._core.io.load import load
 from pyleecan.gui.widgets.class_tree_widget import ClassTreeWidget
 
 FILE_TYPES = "Json (*.json)"
+"""Filter of the file dialogs (JSON files of pyleecan)"""
 
 
 class TreeEditContextMenu(QMenu):

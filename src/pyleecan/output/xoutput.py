@@ -53,11 +53,17 @@ class XOutput(Output):
     """
 
     COLORS: ClassVar = PlotValue("COLOR_DICT", "COLOR_LIST")
+    """Colors of the curves of the plots"""
     COLORMAP: ClassVar = PlotValue("COLOR_DICT", "COLOR_MAP")
+    """Colormap of the plots"""
     FONT_NAME: ClassVar = PlotValue("FONT_NAME")
+    """Font of the plots"""
     FONT_SIZE_TITLE: ClassVar = PlotValue("FONT_SIZE_TITLE")
+    """Font size of the titles"""
     FONT_SIZE_LABEL: ClassVar = PlotValue("FONT_SIZE_LABEL")
+    """Font size of the axis labels"""
     FONT_SIZE_LEGEND: ClassVar = PlotValue("FONT_SIZE_LEGEND")
+    """Font size of the legends"""
 
     paramexplorer_list: list[ParamExplorer] = Field(default_factory=list)
     """List containing ParamExplorer"""

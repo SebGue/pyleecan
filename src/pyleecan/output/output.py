@@ -71,7 +71,9 @@ class Output(PyleecanModel):
     """
 
     COLOR_MAP: ClassVar = PlotValue("COLOR_DICT", "COLOR_MAP")
+    """Colormap of the plots"""
     FONT_FAMILY_PYVISTA: ClassVar = PlotValue("FONT_FAMILY_PYVISTA")
+    """Font of the PyVista plots"""
 
     simu: Simulation = Field(default_factory=lambda: Simulation())
     """Simulation object that generated the Output"""

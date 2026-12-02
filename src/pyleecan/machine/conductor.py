@@ -29,7 +29,9 @@ class Conductor(PyleecanModel):
     """
 
     COND_COLOR: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS", 0)
+    """Color of the conductors in the plots"""
     INS_COLOR: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS", 1)
+    """Color of the insulation in the plots"""
 
     cond_mat: Material = Field(default_factory=lambda: Material())
     """Material of the conductor"""

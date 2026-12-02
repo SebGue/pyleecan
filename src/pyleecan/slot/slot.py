@@ -55,11 +55,17 @@ class Slot(PyleecanModel):
     """
 
     KEY_COLOR: ClassVar = PlotValue("COLOR_DICT", "KEY_COLOR")
+    """Color of the keys in the plots"""
     MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
+    """Color of the magnets in the plots"""
     ROTOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "ROTOR_COLOR")
+    """Color of a rotor in the plots"""
     STATOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "STATOR_COLOR")
+    """Color of a stator in the plots"""
     PHASE_COLORS: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS")
+    """Colors of the phases in the plots"""
     WEDGE_COLOR: ClassVar = PlotValue("COLOR_DICT", "WEDGE_COLOR", default="y")
+    """Color of the slot wedges in the plots"""
 
     Zs: int = Field(default=36, ge=0)
     """slot number"""

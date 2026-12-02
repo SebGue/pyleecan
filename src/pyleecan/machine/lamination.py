@@ -108,10 +108,15 @@ class Lamination(PyleecanModel):
     """
 
     PLUS_HATCH: ClassVar[str] = "++"
+    """Hatch of the conductors with a positive current in the plots"""
     MINUS_HATCH: ClassVar[str] = ".."
+    """Hatch of the conductors with a negative current in the plots"""
     ROTOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "ROTOR_COLOR")
+    """Color of a rotor lamination in the plots"""
     STATOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "STATOR_COLOR")
+    """Color of a stator lamination in the plots"""
     PATCH_COLOR_ALPHA: ClassVar = PlotValue("COLOR_DICT", "PATCH_COLOR_ALPHA")
+    """Face color with transparency (RGBA) of the patch of the notches in the legend"""
 
     L1: float = Field(default=0.35, ge=0, json_schema_extra={"unit": "m"})
     """Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets"""

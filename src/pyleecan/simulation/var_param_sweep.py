@@ -21,6 +21,7 @@ class VarParamSweep(VarParam):
     """
 
     NAME: ClassVar = "Parameter Sweep"
+    """Name of the multi-simulation in the messages and outputs"""
 
     def check_param(self, *, simu: Simulation) -> None:
         """Check VarParamSweep parameters validity

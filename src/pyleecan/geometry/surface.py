@@ -43,9 +43,13 @@ class Surface(PyleecanModel):
     """
 
     PATCH_COLOR: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR"]
+    """Face color of the patches of a surface (read at the import)"""
     PATCH_COLOR_ALPHA: ClassVar = PlotValue("COLOR_DICT", "PATCH_COLOR_ALPHA")
+    """Face color with transparency (RGBA) of the patches of a surface"""
     PATCH_EDGE: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["PATCH_EDGE"]
+    """Edge color of the patches of a surface (read at the import)"""
     PATCH_EDGE_ALPHA: ClassVar = PlotValue("COLOR_DICT", "PATCH_EDGE_ALPHA")
+    """Edge color with transparency (RGBA) of the patches of a surface"""
 
     point_ref: Complex | None = 0j
     """Center of symmetry"""
