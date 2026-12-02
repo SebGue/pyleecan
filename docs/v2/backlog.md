@@ -3031,13 +3031,19 @@ do not block the other Phase 2 increments.
         (Python 3.11 to 3.14, PySide6, extras; the warning on Python 3.11 and PySide2 is wrong), new documentation in place
         of the pyleecan.org links, FEMM (5.0, Linux), ruff badge instead of black, migration from v1 (`GUIDE.md`),
         tutorials, roadmap.
-  - [ ] `slow` optimization tests which fail (found 2026-12-01, without FEMM): `test_binh_and_korn`, `test_zdt3`
-        (`plot_pareto`: "You must set solver"), `test_binh_and_korn_bayes`, `test_zdt3_bayes` (vendored smoot: option
-        `random_state` not declared).
+  - [ ] `slow` optimization tests which fail (found 2026-12-01, without FEMM): `test_binh_and_korn_bayes`,
+        `test_zdt3_bayes` (vendored smoot: option `random_state` not declared). `test_binh_and_korn`, `test_zdt3`:
+        fixed 2026-12-02 (`plot_pareto`).
   - [ ] **Next session (agreed 2026-12-01)**, Step 11 of [phase2_release.md](phase2_release.md):
     - [ ] decision: `test_LossFEMM_Prius` with FEMM 5.0 (proposed: 1 % with 4.2, 4 % with 5.0);
     - [ ] trial of FEMM 5.0 on Linux (WSL, or built from source in a CI job) and macOS, Python 3.11 to 3.13;
-    - [ ] short FEMM tests in the CI; `very_slow` FEMM tests with 5.0;
+      (2026-12-02) `tools/femm/build_femm5_linux.sh` (asked by the maintainer), used by the CI job `femm`: to check
+      on the first run of the job; macOS left (`macos_build.sh` of FEMM, 984 lines);
+    - [x] (2026-12-02) short FEMM tests in the CI (job `femm`, Linux). Fixed for them: plots of one time step
+      (`xticks` not set, equal limits), the 5 GUI tests count 19 files (the 3D FFT plot failed in v1) and check that
+      no plot failed; `plot_pareto` (`solver=` required, data of the XOutput, colors), `test_opti_varopti`,
+      `test_binh_and_korn`, `test_zdt3` pass;
+    - [ ] `very_slow` FEMM tests with 5.0;
     - [ ] wine and file exchange of `_FEMMHandler` (4.2 on Linux): to delete if 5.0 works there;
     - [ ] option to see the window of FEMM in a simulation (`openfemm(0)`), if useful;
     - [ ] slices solved together when there are fewer time steps than workers;

@@ -4,3 +4,5 @@
 /tests/  export-ignore
 # exclude Tutorials
 /tutorials/   export-ignore
+# Shell scripts run on Linux: LF even in a Windows clone
+*.sh text eol=lf

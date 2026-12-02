@@ -290,6 +290,9 @@ everywhere. Background: [Challenges](#challenges).
       optimization tests, which also fail with 4.2 (backlog). The `very_slow` ones are not run, but the losses of the Prius:
   - [ ] `test_LossFEMM_Prius` fails with 5.0 (tolerance of 1 % on values of 4.2): tolerance or values to decide.
   - [ ] Trial on Linux and macOS, with Python 3.11 to 3.13.
+    - (2026-12-02) No package of FEMM 5.0 for Linux: `tools/femm/build_femm5_linux.sh` builds a release from its sources
+      (`linux_build.sh` of FEMM, without Qt: `femm_headless` only) into `~/.local/opt/femm-qt`, as the installer of
+      FEMM, where `find_femm5` looks. No WSL on the computer of the trial: tried in the CI job only (below).
 - [x] (2026-12-01) Handler of FEMM 5.0: `interfaces/femm/femm5_handler.py`, without window (`femm_headless`). FEMM 4.2
       is kept for now (maintainer: benchmark): version chosen by `PYLEECAN_FEMM` or
       `config_dict["MAIN"]["FEMM_VERSION"]`, else the installed one (5.0 when both are, decided 2026-12-01).
@@ -303,8 +306,11 @@ everywhere. Background: [Challenges](#challenges).
       Fixed: field shifted once for each worker (`angle_stator_shift`), one common temporary file without sliding band,
       handlers left open after an error, file given by the user replaced (no sliding band).
   - [ ] Slices solved one after the other: faster together when there are fewer time steps than workers.
-- [ ] Tests: the FEMM tests on Windows and Linux, the short ones in the CI (none runs there today), the
+- [ ] Tests: the FEMM tests on Windows and Linux, the short ones in the CI, the
       long ones on demand (Step 7). Done: tests of the parallel runs (`tests/simulation/test_femm_parallel.py`).
+  - [x] (2026-12-02) Short FEMM tests (27) pass with 5.0 on Windows, after fixes found with them: plots of one
+        time step, `plot_pareto` (needs `solver=`). CI job `femm` (Ubuntu, Python 3.11 and 3.14): FEMM 5.0 built by
+        the tool, kept in the cache of the CI until the script changes.
 - [ ] Guide of the users: installation of FEMM 5.0, files of FEMM 4.2.
 
 ### Step 12: look-up tables

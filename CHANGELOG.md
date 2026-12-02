@@ -149,6 +149,8 @@ v2 is faster.
 - Memory of a simulation: 451 MB (1045 MB in v1).
 - FEMM 5.0 (Windows, without window): 3 to 4.6 times faster than FEMM 4.2, which still works. Version: environment
   variable `PYLEECAN_FEMM` or `config_dict["MAIN"]["FEMM_VERSION"]` (`"4.2"`, `"5.0"`), else the installed one (5.0 when both are).
+  Linux: `tools/femm/build_femm5_linux.sh` builds FEMM 5.0 from its sources into `~/.local/opt/femm-qt`, where pyleecan
+  finds it (no package of FEMM 5.0 for Linux yet).
 
 ### Robustness
 
@@ -261,6 +263,11 @@ Machine, slots and windings:
 - `MeshSolution.replace_solution`: infinite recursion; `MeshVTK.convert` to `MeshVTK`;
   `SliceModel.plot`.
 - FEMM handler: `callfemm_noeval` (`TypeError`).
+- Plots of a simulation with one time step (simulation page of the GUI): x axis with equal limits (a warning of matplotlib),
+  `plot_2D_Data` when no axis has several values (`UnboundLocalError`); the "flux 3D FFT" plot of the GUI failed in v1 too.
+- Pareto front of the genetic and Bayesian solvers: one color given as `c` (warning of matplotlib).
+- `XOutput.plot_pareto(..., solver=solver)` (no parent link): it plots the data of this XOutput, the result of a
+  `VarOpti` included (the solver kept another one).
 - `MagFEMM` with several workers: air gap field shifted several times (`angle_stator_shift`), wrong files without sliding
   band, FEMM left open after an error. Without sliding band, the file of `import_file` is not replaced.
 - Elmer `Section`: value with a comment; `make_ndarray_equal`.
@@ -342,6 +349,5 @@ GUI:
 - `structural.Mode`: its methods never worked in v1 (missing fields): `NotImplementedError`.
 - `EEC_LSRPM`, `EEC_SCIM._comp_Lm_FEA` are not finished, as in v1 (fields which do not exist):
   `NotImplementedError`.
-- `XOutput.plot_pareto`, plots of `test_opti_varopti`, Bayesian optimization with the current
-  `smt`.
-- The FEMM, look-up table and long tests are not run in CI.
+- Bayesian optimization with the current `smt`.
+- The look-up table and long tests are not run in CI; the short FEMM tests run on Linux only (FEMM 5.0).

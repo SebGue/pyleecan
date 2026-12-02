@@ -181,6 +181,21 @@ def test_no_window(monkeypatch, tmp_path, is_window):
     assert femm5_handler.os.path.basename(path).removesuffix(".exe") in names
 
 
+def test_user_folder_linux(monkeypatch, tmp_path):
+    """Linux: FEMM 5.0 found in ~/.local/opt/femm-qt without FEMM_DIR nor PATH"""
+    folder = tmp_path / ".local" / "opt" / "femm-qt"
+    folder.mkdir(parents=True)
+    (folder / "femm_headless").touch()
+    monkeypatch.setattr(femm5_handler.sys, "platform", "linux")
+    monkeypatch.delenv("FEMM_DIR", raising=False)
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))  # expanduser on Windows
+    monkeypatch.setattr(femm5_handler.shutil, "which", lambda name: None)
+    path = find_femm5()
+    assert path is not None
+    assert femm5_handler.os.path.samefile(path, folder / "femm_headless")
+
+
 @pytest.mark.femm
 @pytest.mark.skipif(find_femm5() is None, reason="FEMM 5.0 is needed")
 def test_open_close():

@@ -20,6 +20,7 @@ START_DELAY = 30  # [s] to wait for the start of FEMM
 CLOSE_DELAY = 5  # [s] to wait for the end of FEMM
 ATTEMPTS = 3  # Starts of FEMM, on another port each time
 BLOCK_SIZE = 100  # Number of angles in a command
+UNIX_FOLDER = "~/.local/opt/femm-qt"  # FEMM 5.0 installed for the user (Linux, FreeBSD)
 
 _used_ports: set[int] = set()
 _lock = Lock()
@@ -38,6 +39,9 @@ def find_femm5(is_window: bool = False) -> str | None:
     folders = [os.environ.get("FEMM_DIR", "")]
     if is_windows_os:
         folders.append("c:/femm-qt/bin")
+    else:
+        # Installers of FEMM and tools/femm/build_femm5_linux.sh
+        folders.append(os.path.expanduser(UNIX_FOLDER))
     for folder in ("/Applications", os.path.expanduser("~/Applications")):
         folders.append(folder + "/femm_gui.app/Contents/MacOS")
     for name in names:
