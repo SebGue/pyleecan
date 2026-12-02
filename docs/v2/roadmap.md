@@ -110,9 +110,10 @@ Branch `release_v2`. Steps and status: [phase2_release.md](phase2_release.md).
 | Switch to the final layout, legacy deleted | done (2026-11-30) |
 | Legacy compatibility layer removed | done |
 | Type hints, GUI validation (from Phase 1) | done |
-| Tests refactored, one configuration file | in progress |
+| Tests refactored, one configuration file | done; non-regression apart from validation: before the release |
 | Data, packaging, executables | done, except the executables |
-| Performance, FEMM 5.0, look-up tables (`LUTdqGrid`): before the release | to do |
+| Performance | done |
+| FEMM 5.0, look-up tables (`LUTdqGrid`): before the release | in progress |
 | Documentation, tutorials, migration tool | to do |
 
 ## What changes for the users

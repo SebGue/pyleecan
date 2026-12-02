@@ -14,7 +14,7 @@ from pyleecan._core.io.load import load
 from pyleecan.scidatatool.plot.plot_3d import plot_3D
 
 
-@pytest.mark.skip(reason="LUT: to run again with LUTdqGrid (docs/v2, Step 12)")
+@pytest.mark.skip(reason="LUT: to run again with LUTdqGrid (docs/v2, Step 13)")
 def test_LUTdq_grid_vect(is_load=True):
     """Test to compare LUTdq calculated on a Id/Iq 2D grid with a LUTdq calculated for Id and Iq vectors
     and the grid is synthetized afterwards assuming no cross coupling between d and q axes

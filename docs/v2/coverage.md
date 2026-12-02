@@ -42,7 +42,7 @@ Why the lowest ones are low:
   computer of the measure, and `StructElmer` is skipped (labels of v1, backlog).
 - `loss`: the `comp_loss` of the loss models (Bertotti, Steinmetz, magnets, proximity, Joule) only run in
   `very_slow` FEMM tests.
-- `electrical`: `ElecLUTdq` (`run`, `solve_MTPA`, `solve_power`: 313 lines), skipped until Step 12.
+- `electrical`: `ElecLUTdq` (`run`, `solve_MTPA`, `solve_power`: 313 lines), skipped until Step 13.
 - `interfaces/motorcad`: conversion pyleecan -> Motor-CAD (`convert_*_to_P`), left for later.
 - `interfaces/femm`: 88 wrappers of pyfemm never called (whole FEMM API, `femm_handler.py`).
 - `scidatatool`: `VectorField.get_*_along` (4 functions, 347 lines), animations, comparisons.

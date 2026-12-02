@@ -20,9 +20,7 @@ A task done leaves this file: its change goes to the CHANGELOG when a user sees 
       pairs to define again (lines shared by a magnet and the lamination, per hole type), no reference for the
       stresses. Disk test: `SlotM11(H0=0)` is refused, another way to define a rotor without magnets.
 - [ ] [coverage.md](coverage.md): the 37 functions never used (`VectorField.change_periodicity`,
-      `DataND.compare_*_along`, `has_period`...): delete or test; a library machine for `MachineDFIM`,
-      `MachineSRM`, `MachineUD` (none today); common tests on the minimum list of machines (Toyota_Prius,
-      Benchmark, SPMSM_015 external rotor, Railway_Traction, SynRM_001, Renault_Zoe, LSPM_001).
+      `DataND.compare_*_along`, `has_period`...): delete or test (the gaps of the tests: Step 12).
 - [ ] Option to see the window of FEMM during a simulation (`openfemm(0)`), if useful.
 
 ## Step 11: FEMM 5.0
@@ -42,7 +40,11 @@ A task done leaves this file: its change goes to the CHANGELOG when a user sees 
 - [ ] Binding of FEMM 5.0 (`FemmSession`, one object by connection) for `_FEMM5Handler` when it is on PyPI: its module
       is also named `femm` (as pyfemm), and its answers are read by `eval` (a text with `i` is changed).
 
-## Step 12: look-up tables
+## Step 12: tests, non-regression and validation
+
+The tasks are in [phase2_release.md](phase2_release.md).
+
+## Step 13: look-up tables
 
 The tasks are in [phase2_release.md](phase2_release.md) (`LUTdqGrid`, MTPA, skipped LUT tests, tutorials, loss
 names of `LossFEA` and of the look-up tables, tolerance of `test_LossFEMM_Prius` with FEMM 5.0).

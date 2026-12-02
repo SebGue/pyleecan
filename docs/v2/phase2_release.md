@@ -17,9 +17,9 @@ new paths: `tools/migration/name_map.csv`).
 
 ## Steps
 
-Proposed order; Steps 6 to 8 can run in parallel with the others. Steps 10 to 12 (performance,
-wider tests) come before the release itself, the last items of Step 9 (added by the maintainer,
-2026-11-30).
+Proposed order; Steps 6 to 8 can run in parallel with the others. Steps 10 to 13 (performance,
+FEMM 5.0, tests, look-up tables) come before the release itself, the last items of Step 9 (added by
+the maintainer, 2026-11-30 and 2026-12-02).
 
 | Step | Status |
 |---|---|
@@ -30,12 +30,13 @@ wider tests) come before the release itself, the last items of Step 9 (added by 
 | 4. Switch to the final layout | done |
 | 5. Legacy compatibility layer removed | done |
 | 6. Carried over from Phase 1 (type hints, GUI validation) | done, except the comparison of the GUI with v1 |
-| 7. Tests and configuration | in progress (skipped tests, warnings left) |
+| 7. Tests and configuration | done, except the skipped tests of FEMM, LUT and Elmer |
 | 8. Data, packaging, executables | done, except the executables |
 | 9. Documentation, migration tool, release | to do |
-| 10. Performance (before the release) | to do |
+| 10. Performance (before the release) | done |
 | 11. FEMM 5.0 (before the release) | in progress |
-| 12. Look-up tables: `LUTdqGrid` (before the release) | to do |
+| 12. Tests: non-regression apart from validation, short (before the release) | to do |
+| 13. Look-up tables: `LUTdqGrid` (before the release) | to do |
 
 ### Step 0: pydantic backend accepted — done
 
@@ -319,9 +320,48 @@ everywhere. Background: [Challenges](#challenges).
 - [ ] Benchmark v1 (FEMM 4.2) against v2 (FEMM 5.0) for the release, the time gained on use cases (maintainer,
       2026-12-02): air gap flux density, flux linkage, mesh import (read in one Python command with 5.0: 0.03 s for
       the Prius, 4499 elements; the Lua script through the Lua client of 5.0 takes 2.3 s, 4.2 not measured), and
-      above all the look-up tables with losses (Step 12). In `tools/benchmark` (run on v1 and v2).
+      above all the look-up tables with losses (Step 13). In `tools/benchmark` (run on v1 and v2).
 
-### Step 12: look-up tables
+### Step 12: tests, non-regression and validation
+
+Asked by the maintainer (2026-12-02), before the look-up tables. Two kinds of tests, apart:
+
+- **non-regression**: a feature keeps working and gives the same values (periodicity, slices and skew,
+  mesh fineness, parallel runs, import of a model, drawing of each lamination type...): the smallest
+  simulation which shows the feature (few time steps and angles, coarse mesh, symmetries), a check of a
+  value in each test (a value recorded from a run when nothing analytical exists), all of them short (no
+  `slow` / `very_slow` marker), run in the CI with FEMM 5.0;
+- **validation**: a use case gives the expected values (analytical, another code, measures, a
+  publication): long allowed, run on demand; dealt with later, apart.
+
+Today (inventory of 2026-12-02, 87 files in `tests/validation` and `tests/simulation`):
+
+- `tests/validation/scidatatool` (18 files) holds unit tests of SciDataTool, fast, without simulation;
+- most FEMM tests of `tests/validation/magnetics` are non-regression (periodicity, fast draw, DXF and model
+  import, non-salient laminations, multi-winding lamination, closed slot, slotless, notches and keys,
+  parallelization, `set_previous`, mesh solution plots, air gap winding, skew); magnetics, force and
+  structural tests are also in `tests/simulation` (`mag_elmer`, `struct_elmer`, `force_tensor_compforce`,
+  `mmf_dir`, `femm_clean`, `femm_parallel`);
+- about 20 FEMM tests assert nothing (figures only: the AGSF transfer comparisons, closed slot, fast draw,
+  slotless, multi-winding lamination...);
+- simulations larger than their check needs (`Nt_tot` up to 96, `Na_tot` up to 4096): the long FEMM tests
+  take up to 23 s each with FEMM 5.0.
+
+- [ ] Classify each file of `tests/validation` and `tests/simulation` (and the other `slow` / `very_slow`
+      tests): non-regression or validation, a file mixing both split; durations measured with FEMM 5.0.
+- [ ] Layout: the non-regression tests in `tests/<package>` next to the unit tests (`magnetics`, `force`,
+      `loss`, `electrical`, `simulation`...), `tests/validation` for the validation cases only; SciDataTool
+      tests to `tests/scidatatool`. Moves in commits apart (`.git-blame-ignore-revs`).
+- [ ] Non-regression tests made short (a few seconds each with FEMM 5.0, marker `femm` only), each with a
+      check of a value.
+- [ ] Gaps found by [coverage.md](coverage.md): loss models (`comp_loss` only run by long tests), the
+      machine types without a library machine (`MachineDFIM`, `MachineSRM`, `MachineUD`), common checks on
+      the minimum list of machines (Toyota_Prius, Benchmark, SPMSM_015 external rotor, Railway_Traction,
+      SynRM_001, Renault_Zoe, LSPM_001).
+- [ ] CI: the job `femm` runs all the non-regression tests; its duration measured.
+- [ ] Validation cases listed with what they compare to (their rework: later, maintainer).
+
+### Step 13: look-up tables
 
 Asked by the maintainer before the release (2026-11-30). The LUT tests failed or were not
 finished in v1, so they are skipped: `LUTdq` and `ElecLUTdq` are today checked by reading and

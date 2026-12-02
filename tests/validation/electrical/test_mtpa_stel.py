@@ -21,7 +21,7 @@ is_show_fig = True
 @pytest.mark.slow
 @pytest.mark.very_slow
 @pytest.mark.femm
-@pytest.mark.skip(reason="LUT: to run again with LUTdqGrid (docs/v2, Step 12)")
+@pytest.mark.skip(reason="LUT: to run again with LUTdqGrid (docs/v2, Step 13)")
 def test_ElecLUTdq_solve_MTPA():
     """Validation of the PMSM Electrical Equivalent Circuit with the Prius machine for MTPA calculation"""
 
