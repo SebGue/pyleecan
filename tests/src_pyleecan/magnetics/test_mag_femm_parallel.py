@@ -154,6 +154,23 @@ def test_steps(tmp_path, nb_worker, Nt):
     assert last[:-1] == [None] * (used - 1) and Path(last[-1]).name == "model.ans"
 
 
+@pytest.mark.parametrize("is_show_window, argument", [(False, 1), (True, 0)])
+def test_show_window(tmp_path, is_show_window, argument):
+    """The workers start FEMM with its window (openfemm(0)) or without (openfemm(1))"""
+    workers = []
+
+    def solve(self, femm, file, indices, steps, id_worker, result_ans):
+        workers.append(femm)
+        values = indices.astype(float)[:, None]
+        return values, values, values, values, None, {}, values
+
+    mag = MagFEMM(nb_worker=2, is_show_window=is_show_window)
+    main, _ = run_parallel(mag, Output(), tmp_path, 4, solve)
+    started = [femm for femm in workers if femm is not main]
+    assert len(started) == 1
+    started[0].handler.openfemm.assert_called_once_with(argument)
+
+
 @pytest.mark.parametrize("failing", [0, 1])
 def test_error(tmp_path, failing):
     """An error in a worker: raised, the programs are stopped and the files removed"""

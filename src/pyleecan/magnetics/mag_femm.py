@@ -90,6 +90,9 @@ class MagFEMM(Magnetics):
     is_close_femm : bool
         To close femm automatically after the simulation
         Default: True
+    is_show_window : bool
+        True to start FEMM with its window (to follow the drawing and the solving), else without
+        Default: False
     nb_worker : int
         To run FEMM in parallel (the parallelization is on the time loop)
         Default: 1
@@ -131,6 +134,8 @@ class MagFEMM(Magnetics):
     """To import an existing femm file"""
     is_close_femm: bool = True
     """To close femm automatically after the simulation"""
+    is_show_window: bool = False
+    """True to start FEMM with its window (to follow the drawing and the solving), else without"""
     nb_worker: int = 1
     """To run FEMM in parallel (the parallelization is on the time loop)"""
     Rag_enforced: float | None = Field(default=None, json_schema_extra={"unit": "m"})
@@ -847,6 +852,7 @@ class MagFEMM(Magnetics):
                 stator_dxf=self.stator_dxf,
                 is_fast_draw=self.is_fast_draw,
                 T_mag=self.T_mag,
+                is_show_window=self.is_show_window,
             )
         else:
             logger.debug("Reusing the FEMM file: " + self.import_file)
@@ -1188,18 +1194,20 @@ class MagFEMM(Magnetics):
         # Results of the last time step, to look at in FEMM
         result_ans = path_fem[:-4] + ".ans"
 
+        window = 0 if self.is_show_window else 1  # openfemm(0): with its window
+
         def solve(id_worker):
             """Time steps of a worker"""
             last = result_ans if id_worker == nb_worker - 1 else None
             if id_worker == 0:
                 if self.import_file is not None:
-                    femm.handler.openfemm(1)
+                    femm.handler.openfemm(window)
                 femm.handler.opendocument(files[0])
                 return self.solve_worker(femm, files[0], indices[0], steps, 0, last)
             # Created in the thread (needed by the COM interface of FEMM 4.2)
             femm_worker = femm_pyleecan()
             try:
-                femm_worker.handler.openfemm(1)
+                femm_worker.handler.openfemm(window)
                 femm_worker.handler.opendocument(files[id_worker])
                 return self.solve_worker(
                     femm_worker,

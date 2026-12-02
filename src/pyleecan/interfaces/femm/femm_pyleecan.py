@@ -1367,6 +1367,7 @@ class femm_pyleecan:
         stator_dxf: DXFImport | None = None,
         is_fast_draw: bool = False,
         T_mag: float = 20,
+        is_show_window: bool = False,
     ) -> dict:
         """Draws and assigns the property of the machine in FEMM
 
@@ -1420,6 +1421,8 @@ class femm_pyleecan:
             True to use lamination symetry to accelerate the drawing of the machine
         T_mag: float
             Permanent magnet temperature [deg Celsius]
+        is_show_window : bool
+            True to start FEMM with its window (to follow the drawing), else without
 
         Returns
         -------
@@ -1455,7 +1458,7 @@ class femm_pyleecan:
 
         # The package must be initialized with the openfemm command.
         try:
-            self.handler.openfemm(1)  # 1 == open in background, 0 == open normally
+            self.handler.openfemm(0 if is_show_window else 1)  # 0: with its window
         except Exception as e:
             raise FEMMError(
                 "Unable to open FEMM, please check that FEMM is correctly installed\n"

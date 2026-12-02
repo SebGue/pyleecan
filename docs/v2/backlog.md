@@ -21,7 +21,6 @@ A task done leaves this file: its change goes to the CHANGELOG when a user sees 
       stresses. Disk test: `SlotM11(H0=0)` is refused, another way to define a rotor without magnets.
 - [ ] [coverage.md](coverage.md): the 37 functions never used (`VectorField.change_periodicity`,
       `DataND.compare_*_along`, `has_period`...): delete or test (the gaps of the tests: Step 12).
-- [ ] Option to see the window of FEMM during a simulation (`openfemm(0)`), if useful.
 
 ## Step 11: FEMM 5.0
 

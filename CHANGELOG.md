@@ -47,6 +47,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   by kind (`material/lamination`, `material/magnet`...); `library_path("machine", "Toyota_Prius")` gives
   the path of a file.
 - `Class.from_object(other)`: object of another class with the shared fields.
+- `MagFEMM(is_show_window=True)`: FEMM started with its window, to follow the drawing and the solving
+  (each worker in its own window); without window by default.
 - `PYLEECAN_USER_DIR`: folder of the user files.
 - Installation extras `gmsh`, `optimization`, `omp`, `all`.
 
