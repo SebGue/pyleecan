@@ -666,7 +666,9 @@ class TestNewMachinePrius(object):
             self.widget.w_step.b_next.clicked.emit()
         # Run creates a new results folder with execution time in the name
         assert len(listdir(res_path)) == 1
-        assert len(listdir(join(res_path, listdir(res_path)[0]))) == 18
+        # No plot failed (they are only logged): 19 files, with the 3D FFT (18 in v1)
+        assert self.widget.w_step.test_err_msg.startswith("Simulation ")
+        assert len(listdir(join(res_path, listdir(res_path)[0]))) == 19
         assert np_max(
             self.widget.w_step.last_out.mag.B.components["radial"].values
         ) == pytest.approx(0.548, rel=0.1)

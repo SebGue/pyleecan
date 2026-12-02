@@ -44,7 +44,7 @@ def test_plots(xoutput):
 
 
 def test_plot_pareto_needs_solver(xoutput):
-    with pytest.raises(ValueError, match="You must set solver"):
+    with pytest.raises(TypeError, match="solver"):
         xoutput.plot_pareto("P", "T")
 
 

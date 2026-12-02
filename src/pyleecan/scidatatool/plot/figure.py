@@ -123,3 +123,10 @@ def remove_legend(ax: Axes) -> None:
     legend = ax.get_legend()
     if legend is not None:
         legend.remove()
+
+
+def axis_range(low: Any, high: Any) -> tuple[Any, Any]:
+    """Limits of an axis, (None, None) when they are equal (one value: range left to matplotlib)."""
+    if low is not None and high is not None and low == high:
+        return None, None
+    return low, high

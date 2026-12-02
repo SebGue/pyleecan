@@ -250,10 +250,9 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             for i in range(len(self.xoutput["y_opt"].result))
         ]
 
-        colors = pyleecan_color
+        colors = [pyleecan_color]  # One row: the same color for all the points
 
-        if cmap is None:
-            cmap = plt.cm.jet
+        cmap = None  # One color: no colormap (matplotlib warns)
 
         if ax is None:
             fig, ax = plt.subplots()

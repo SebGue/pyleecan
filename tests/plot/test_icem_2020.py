@@ -788,7 +788,7 @@ def test_Optimization_problem(tmp_path):
     fig.savefig(join(tmp_path, "fig_20_Individuals_in_fitness_space.png"))
     fig.savefig(join(tmp_path, "fig_20_Individuals_in_fitness_space.svg"), format="svg")
 
-    res.plot_pareto(x_symbol="Tem_av", y_symbol="Tem_rip_pp")
+    res.plot_pareto(x_symbol="Tem_av", y_symbol="Tem_rip_pp", solver=solver)
     fig = plt.gcf()
     fig.savefig(join(tmp_path, "Pareto_front_in_fitness_space.png"))
     fig.savefig(join(tmp_path, "Pareto_front_in_fitness_space.svg"), format="svg")

@@ -454,13 +454,15 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             fig = cast("Figure", ax.get_figure())
 
         if c_symbol is None:
-            colors = pyleecan_color
+            colors = [pyleecan_color]  # One row: the same color for all the points
         else:
             # get the color data
             c_values, _ = self.xoutput._get_symbol_data_(c_symbol, indx)
             colors = c_values[idx_non_dom][:, np.newaxis]
 
-        if cmap is None:
+        if c_symbol is None:
+            cmap = None  # One color: no colormap (matplotlib warns)
+        elif cmap is None:
             cmap = plt.cm.jet
 
         # Plot Pareto front

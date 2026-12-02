@@ -2658,6 +2658,8 @@ class DataND(Data):
         # Build xlabel and title
         title1 = self.name[0].capitalize() + self.name[1:] + " "
         title2 = "for "
+        # No main axis when each axis has one value (a single time step, among others)
+        xticks = xticklabels = main_axis_name = None
         for axis in axes_list:
             if axis.unit in norm_dict and axis.unit != "Hz":
                 name = norm_dict[axis.unit].split(" [")[0]

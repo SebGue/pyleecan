@@ -34,3 +34,18 @@ class OptiSolver(PyleecanModel):
     """Name of the logger to use"""
     is_keep_all_output: bool = False
     """Boolean to keep every output"""
+
+    def plot_pareto(
+        self,
+        x_symbol: str,
+        y_symbol: str,
+        c_symbol: str | None = None,
+        cmap=None,
+        ax=None,
+        title=None,
+        grid: bool = False,
+        is_show_fig: bool = True,
+        save_path: str | None = None,
+    ):
+        """Plot the pareto front for 2 objective functions (in the daughter classes)."""
+        raise NotImplementedError(f"{type(self).__name__} does not plot a pareto front")

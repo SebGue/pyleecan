@@ -8,7 +8,7 @@ import numpy as np
 
 from pyleecan._core.lazy_modules import mpl_art3d, mpl_colors, mpl_image, mplot3d, plt
 from pyleecan.scidatatool.plot import COLORS
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import axis_range, init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -209,9 +209,9 @@ def plot_3D(
                 color=cmap(0),
             )
             ax.add_line(line)
-        ax.set_xlim3d(x_max, x_min)
-        ax.set_ylim3d(y_min, y_max)
-        ax.set_zlim3d(z_min, z_max)
+        ax.set_xlim3d(*axis_range(x_max, x_min))
+        ax.set_ylim3d(*axis_range(y_min, y_max))
+        ax.set_zlim3d(*axis_range(z_min, z_max))
         # set correct angle
         ax.view_init(elev=20.0, azim=45)
         ax.zaxis.set_rotate_label(False)
@@ -239,9 +239,9 @@ def plot_3D(
         if not isinstance(ax, mplot3d.Axes3D):
             raise TypeError("3D plots need 3D axes (projection=3d)")
         ax.plot_surface(Xdata, Ydata, Zdata, cmap=colormap)
-        ax.set_xlim3d(x_max, x_min)
-        ax.set_ylim3d(y_min, y_max)
-        ax.set_zlim3d(z_min, z_max)
+        ax.set_xlim3d(*axis_range(x_max, x_min))
+        ax.set_ylim3d(*axis_range(y_min, y_max))
+        ax.set_zlim3d(*axis_range(z_min, z_max))
         ax.zaxis.set_rotate_label(False)
         ax.set_zlabel(zlabel, rotation=0)
         ax.xaxis.labelpad = 5
@@ -311,8 +311,8 @@ def plot_3D(
             ax.set_xticklabels(xticklabels, rotation=90)
         if yticklabels is not None:
             ax.set_yticklabels(yticklabels, rotation=90)
-        ax.set_xlim(x_min, x_max)
-        ax.set_ylim(y_min, y_max)
+        ax.set_xlim(*axis_range(x_min, x_max))
+        ax.set_ylim(*axis_range(y_min, y_max))
     elif type_plot == "pcolormesh":
         if is_shading_flat:
             shading = "flat"
@@ -376,8 +376,8 @@ def plot_3D(
             ax.set_xticklabels(xticklabels, rotation=90)
         if yticklabels is not None:
             ax.set_yticklabels(yticklabels, rotation=90)
-        ax.set_xlim(x_min, x_max)
-        ax.set_ylim(y_min, y_max)
+        ax.set_xlim(*axis_range(x_min, x_max))
+        ax.set_ylim(*axis_range(y_min, y_max))
     elif type_plot == "scatter":
         c = ax.scatter(
             Xdata,

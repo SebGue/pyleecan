@@ -156,5 +156,7 @@ def test_Binh_and_Korn(tmp_path):
     except (TypeError, ValueError):
         print("Pillow is needed to import jpg files")
 
-    res.plot_pareto(x_symbol="obj1", y_symbol="obj2", ax=axs[0], is_show_fig=False)
+    res.plot_pareto(
+        x_symbol="obj1", y_symbol="obj2", ax=axs[0], is_show_fig=False, solver=solver
+    )
     fig.savefig(join(tmp_path, "test_Binh_and_Korn.png"))

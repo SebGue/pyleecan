@@ -160,10 +160,10 @@ def test_opti_varopti(tmp_path):
     res.plot_generation(x_symbol="SW0", y_symbol="Rext", ax=axs[0, 1])
 
     # Plot pareto front in fitness space
-    res.plot_pareto(x_symbol="Tem_av", y_symbol="Tem_h1", ax=axs[1, 0])
+    res.plot_pareto(x_symbol="Tem_av", y_symbol="Tem_h1", ax=axs[1, 0], solver=solver)
 
     # Plot pareto front in design space
-    res.plot_pareto(x_symbol="SW0", y_symbol="Rext", ax=axs[1, 1])
+    res.plot_pareto(x_symbol="SW0", y_symbol="Rext", ax=axs[1, 1], solver=solver)
 
     fig.tight_layout()
 

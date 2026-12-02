@@ -486,9 +486,10 @@ class XOutput(Output):
         grid: bool = False,
         is_show_fig: bool = True,
         save_path: str | None = None,
-        solver: OptiSolver | None = None,
+        *,
+        solver: OptiSolver,
     ):
-        """Plot the pareto front for 2 objective functions
+        """Plot the pareto front for 2 objective functions (computed by the solver)
 
         Parameters
         ----------
@@ -511,8 +512,8 @@ class XOutput(Output):
             True to show figure after plot
         save_path : str
             full path of the png file where the figure is saved if save_path is not None
-        solver : OptiSolver, optional
-            Solver holding the XOutput
+        solver : OptiSolver
+            Solver which gave the XOutput
 
         Returns
         -------
@@ -520,7 +521,8 @@ class XOutput(Output):
             Axes of the plot
         """
 
-        return getattr(needed(solver, "solver"), "plot_pareto")(
+        # This XOutput, not the one of the solver (VarOpti: the result is another object)
+        return solver.model_copy(update={"xoutput": self}).plot_pareto(
             x_symbol,
             y_symbol,
             c_symbol,

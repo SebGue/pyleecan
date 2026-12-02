@@ -8,7 +8,7 @@ import numpy as np
 
 from pyleecan._core.lazy_modules import plt
 from pyleecan.scidatatool.plot import COLORS, LINESTYLES
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.scidatatool.plot.figure import axis_range, init_fig
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -506,6 +506,8 @@ def plot_2D(
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
 
+    x_min, x_max = axis_range(x_min, x_max)
+    y_min, y_max = axis_range(y_min, y_max)
     if x_max is not None:
         ax.set_xlim(right=x_max)
     if x_min is not None:
