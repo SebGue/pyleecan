@@ -586,3 +586,31 @@ if __name__ == "__main__":
     # test_get_data_along_to_linspace()
     # test_get_data_along_integrate_local()
     test_get_data_along_integrate_local_pattern()
+
+
+@pytest.mark.parametrize("phase", [0, np.pi / 2, 1])
+def test_get_data_along_antiderivate_antiperiod(phase):
+    """Anti-periodic time axis (half period stored): the antiderivative is anti-periodic too,
+    without the offset of the mean over half a period nor a wrong first value (v1)"""
+    f = 50
+    omega = 2 * np.pi * f
+    Time = DataLinspace(
+        name="time",
+        unit="s",
+        initial=0,
+        final=1 / (2 * f),
+        number=200,
+        include_endpoint=False,
+        symmetries={"antiperiod": 2},
+    )
+    time = Time.get_values(is_smallestperiod=True)
+    Field = DataTime(
+        name="Example field",
+        symbol="X",
+        unit="m",
+        axes=[Time],
+        values=np.cos(omega * time + phase),
+    )
+    result = Field.get_data_along("time=antiderivate").values
+    expected = np.sin(omega * time + phase) / omega
+    assert_array_almost_equal(result * omega, expected * omega, decimal=3)

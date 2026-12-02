@@ -333,6 +333,9 @@ by the types only.
 - [ ] Use: which parts of `LUTdq` it replaces or completes (`interp_*`, `Electrical.run`,
       `ElecLUTdq`), to decide with the code. Files of `LUTdq` still load.
 - [ ] MTPA: `ElecLUTdq.solve_MTPA` and `solve_power` on the grid.
+- [ ] Tolerance of `test_LossFEMM_Prius` with FEMM 5.0 (maintainer, 2026-12-02): it fails with the values of
+      FEMM 4.2 and a tolerance of 1 % (other meshes; 2.7 % apart with the default mesh, 0.5 % with
+      `Kmesh_fineness=4`); proposed: 1 % with FEMM 4.2, 4 % with 5.0.
 - [ ] Loss names aligned (maintainer, 2026-12-02): `LossFEA.run` and `VarSimu.get_loss_datakeeper` use
       `"stator joule"`, `"rotor magnets"`, `"stator proximity"`...; `LUTdq.interp_Ploss_dqh` and `ElecLUTdq.run` use
       `"joule"`, `"magnets"`, `"proximity"`... (found with the merge of #751).

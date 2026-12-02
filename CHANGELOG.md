@@ -285,6 +285,8 @@ Machine, slots and windings:
 - `MeshSolution.replace_solution`: infinite recursion; `MeshVTK.convert` to `MeshVTK`;
   `SliceModel.plot`.
 - FEMM handler: `callfemm_noeval` (`TypeError`).
+- `get_data_along("time=antiderivate")` of an anti-periodic signal: an offset (the mean over half a period) and
+  a wrong first value (the integral over the half period); the antiderivative is now anti-periodic too.
 - FEMM: boundary conditions of the yoke side of the magnets without symmetry (an index not set).
 - `MagFEMM` without sliding band: the drawn file (or the file of the user, with one worker) was replaced by the one of
   the last time step, the rotor turned: a simulation reusing it (`import_file`) started from a wrong position.

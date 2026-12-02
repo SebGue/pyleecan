@@ -72,14 +72,25 @@ def antiderivate(
                 # Last value is the same as (respectively the opposite of) the first value
                 # in case of periodicity (respectively anti-periodicity)
                 values_full[-1, ...] = (-1) ** int(is_aper) * values[0, ...]
-            # Anti-derivate along axis
-            values = np.roll(
-                scipy_integrate.cumulative_trapezoid(values_full, x=ax_full, axis=0),
-                shift=1,
-                axis=0,
-            )
-            # Integration constant is given by removing average value
-            values = values - np.mean(values, axis=0)
+            if is_aper and Nper is not None:
+                # Anti-periodic (half period stored): the integral from the first point, and the
+                # constant making the antiderivative anti-periodic too, F(T/2) = -F(0)
+                integral = scipy_integrate.cumulative_trapezoid(
+                    values_full, x=ax_full, axis=0, initial=0
+                )
+                values = integral[:-1, ...] - integral[-1, ...] / 2
+            else:
+                # Anti-derivate along axis (periodic: the integral over the whole period, zero
+                # for a signal without mean value, is the first one)
+                values = np.roll(
+                    scipy_integrate.cumulative_trapezoid(
+                        values_full, x=ax_full, axis=0
+                    ),
+                    shift=1,
+                    axis=0,
+                )
+                # Integration constant is given by removing average value
+                values = values - np.mean(values, axis=0)
             # Get N first values and swap axes back to origin
             values = np.swapaxes(values, 0, index)
 

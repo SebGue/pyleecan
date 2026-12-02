@@ -9,10 +9,8 @@ A task done leaves this file: its change goes to the CHANGELOG when a user sees 
 
 ## Decisions for the maintainer
 
-- [ ] `test_LossFEMM_Prius` with FEMM 5.0: tolerance (proposed: 1 % with FEMM 4.2, 4 % with 5.0; other meshes).
 - [ ] Sign of the nodal forces of `ForceTensor`: the code gives the opposite of the analytical values of its v1
       test; then `test_force_tensor.py` (FEMM, skipped).
-- [ ] `antiderivate` of an anti-periodic signal: its first value is the integral of the whole half period.
 - [ ] Two parameter studies without any check (`test_agsf_rag_variation.py`, `test_compare_rag_var.py`): delete, or
       keep as examples.
 - [ ] `EEC_SCIM._comp_Lm_FEA`: unfinished in v1 (`NotImplementedError`): finish or delete (`EEC_LSRPM` deleted
@@ -47,7 +45,7 @@ A task done leaves this file: its change goes to the CHANGELOG when a user sees 
 ## Step 12: look-up tables
 
 The tasks are in [phase2_release.md](phase2_release.md) (`LUTdqGrid`, MTPA, skipped LUT tests, tutorials, loss
-names of `LossFEA` and of the look-up tables).
+names of `LossFEA` and of the look-up tables, tolerance of `test_LossFEMM_Prius` with FEMM 5.0).
 
 ## Bugs and small fixes
 
