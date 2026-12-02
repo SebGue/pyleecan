@@ -54,8 +54,6 @@ class SlotM10(Slot):
         Unit: m; Default: 0; Minimum: 0
     """
 
-    IS_SYMMETRICAL: ClassVar = 1
-    """1: the slot is symmetrical about its radial axis (not used by the code, as in v1)"""
     KEY_COLOR: ClassVar = PlotValue("COLOR_DICT", "KEY_COLOR", default="y")
     """Color of the keys in the plots"""
 

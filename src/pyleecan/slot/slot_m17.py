@@ -37,9 +37,6 @@ class SlotM17(Slot):
     ----------
     """
 
-    IS_SYMMETRICAL: ClassVar = 1
-    """1: the slot is symmetrical about its radial axis (not used by the code, as in v1)"""
-
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the Slot.
         The ending point of a curve is the starting point of the next curve in

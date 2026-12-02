@@ -31,9 +31,6 @@ class HoleUD(HoleMag):
         Default: ""
     """
 
-    IS_SYMMETRICAL: ClassVar = 1
-    """1: the slot is symmetrical about its radial axis (not used by the code, as in v1)"""
-
     surf_list: list[Surface] = Field(default_factory=list)
     """List of surface to draw the Hole. Surfaces must be ordered in trigo order, label must contain HoleMagnet for Magnet and Hole for holes"""
     magnet_dict: dict[str, Magnet | None] = Field(default_factory=dict)

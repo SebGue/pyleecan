@@ -69,9 +69,6 @@ class SlotW30(Slot):
         Unit: m; Default: 0.001; Minimum: 0
     """
 
-    IS_SYMMETRICAL: ClassVar = 1
-    """1: the slot is symmetrical about its radial axis (not used by the code, as in v1)"""
-
     W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus width."""
     W3: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})

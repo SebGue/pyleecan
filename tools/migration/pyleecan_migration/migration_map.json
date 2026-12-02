@@ -3724,7 +3724,7 @@
     "to": "pyleecan.machine.utils.labels:MAGNET_PROP_LAB"
    },
    "MESH_PROP_LAB": {
-    "to": "pyleecan.machine.utils.labels:MESH_PROP_LAB"
+    "removed": "not used"
    },
    "decode_label": {
     "to": "pyleecan.machine.utils.labels:decode_label"

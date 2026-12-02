@@ -3020,10 +3020,10 @@ do not block the other Phase 2 increments.
   - [x] (2026-12-01) Docstrings (asked by the maintainer): all the classes, modules of functions and public methods
         have one, GUI included; it matches the signature (`tests/repository/test_docstrings.py`). FEMM wrappers
         (`femm_handler.py`) left out. (2026-12-02) The constants too (323, asked by the maintainer): a docstring on
-        the line below, checked by `test_docstrings.py`. Defined but never used (to delete, or keep as public names?):
+        the line below, checked by `test_docstrings.py`. Defined but never used, deleted (maintainer):
         `IS_SYMMETRICAL` of the slots (not read in v1 either), `NAME` of `Winding`, `WindingSC`, `WindingUD`,
         `MESH_PROP_LAB`, `COL_GRAY` and `COL_LIGHT_GRAY` (`w_table_parameter_model.py`), `DEBUG`
-        (`machine_plot_widget.py`), `DEFAULT_COLOR_MAP` (only a public name of `pyleecan.definitions`).
+        (`machine_plot_widget.py`).
         Found while reading the code:
     - [x] `femm_pyleecan.create_FEMM_boundary_conditions`: `R_id` not set for the yoke side of magnets without symmetry;
     - [x] `Convert.select_material_rules` calls `ConvertMC.convert_material_to_other(path_P)`, which takes

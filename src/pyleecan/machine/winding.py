@@ -94,8 +94,6 @@ class Winding(PyleecanModel):
         Default: True
     """
 
-    NAME: ClassVar = "Star of slots"
-    """Name of the winding type (not used)"""
     PHASE_COLORS: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS")
     """Colors of the phases in the plots"""
     ROTOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "ROTOR_COLOR")

@@ -56,9 +56,6 @@ class SlotWLSRPM(Slot):
         Unit: m; Default: 0.001; Minimum: 0
     """
 
-    IS_SYMMETRICAL: ClassVar = 1
-    """1: the slot is symmetrical about its radial axis (not used by the code, as in v1)"""
-
     W1: float = Field(default=0.008, ge=0, json_schema_extra={"unit": "m"})
     """Slot bottom side width."""
     W3: float = Field(default=0.0116, ge=0, json_schema_extra={"unit": "m"})

@@ -83,9 +83,6 @@ class HoleM61(HoleMag):
         Default: Magnet()
     """
 
-    IS_SYMMETRICAL: ClassVar = 1
-    """1: the slot is symmetrical about its radial axis (not used by the code, as in v1)"""
-
     W0: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """Distance beetween two Hole"""
     W1: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})

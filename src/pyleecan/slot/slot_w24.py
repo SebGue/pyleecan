@@ -51,9 +51,6 @@ class SlotW24(Slot):
         Unit: m; Default: 0.003; Minimum: 0
     """
 
-    IS_SYMMETRICAL: ClassVar = 1
-    """1: the slot is symmetrical about its radial axis (not used by the code, as in v1)"""
-
     W3: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
     """Teeth width"""
     H2: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})

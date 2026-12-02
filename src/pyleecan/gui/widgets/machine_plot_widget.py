@@ -5,8 +5,6 @@ from matplotlib.pyplot import subplots
 import numpy as np
 
 
-DEBUG = True
-"""Not used"""
 
 
 # =============================================================================

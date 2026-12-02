@@ -74,9 +74,6 @@ class SlotW60(Slot):
         Unit: m; Default: 0; Minimum: 0
     """
 
-    IS_SYMMETRICAL: ClassVar = 0
-    """0: the slot (pole) is not symmetrical about its radial axis (not used by the code, as in v1)"""
-
     W1: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
     """Pole top width"""
     W2: float = Field(default=0.03, ge=0, json_schema_extra={"unit": "m"})

@@ -27,9 +27,6 @@ class WindingUD(Winding):
     ----------
     """
 
-    NAME: ClassVar = "User defined"
-    """Name of the winding type (not used)"""
-
     def import_from_csv(
         self,
         file_path: str,

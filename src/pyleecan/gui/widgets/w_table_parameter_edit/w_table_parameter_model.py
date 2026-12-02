@@ -26,10 +26,6 @@ SUPPORTED_TYPE_NAMES = [type(cls()).__name__ for cls in SUPPORTED_TYPES]
 
 # TODO find better way to highlight non editable cells but with background color
 #      since this will conflict with style sheets
-COL_LIGHT_GRAY = QColor(211, 211, 211, 255)
-"""Light gray (not used)"""
-COL_GRAY = QColor(127, 127, 127, 255)
-"""Gray (not used)"""
 
 COL_WHITE_SMOKE = QColor(245, 245, 245, 255)
 """Background color of the cells which cannot be edited"""

@@ -26,7 +26,7 @@ REPLACE_DELAY = 0.05
 """Delay between two attempts to replace the configuration file [s]"""
 
 DEFAULT_COLOR_MAP = "RdBu_r"
-"""Default colormap of matplotlib (public name of pyleecan.definitions, not used by the package)"""
+"""Colormap of matplotlib used when the color set has none or its file is missing"""
 
 DEFAULT_CONFIG: dict[str, dict] = {
     "MAIN": {

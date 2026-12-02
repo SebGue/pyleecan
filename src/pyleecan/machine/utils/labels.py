@@ -153,8 +153,6 @@ RADIUS_PROP_LAB = "LamRadius"
 """Key of the line properties: the line is a radius of the lamination (bore or yoke)"""
 MAGNET_PROP_LAB = "MagnetLines"
 """Key of the line properties: name of the magnet side of the line"""
-MESH_PROP_LAB = "Mesh"
-"""Key of the line properties: mesh of the line (not used)"""
 
 
 def decode_label(label):

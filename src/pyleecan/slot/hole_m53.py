@@ -80,9 +80,6 @@ class HoleM53(HoleMag):
         Default: Magnet()
     """
 
-    IS_SYMMETRICAL: ClassVar = 1
-    """1: the slot is symmetrical about its radial axis (not used by the code, as in v1)"""
-
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
     """Slot depth"""
     H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})

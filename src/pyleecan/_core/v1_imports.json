@@ -1603,7 +1603,7 @@
 "AR_T_LAB": "from pyleecan.machine.utils.labels import AR_T_LAB",
 "RADIUS_PROP_LAB": "from pyleecan.machine.utils.labels import RADIUS_PROP_LAB",
 "MAGNET_PROP_LAB": "from pyleecan.machine.utils.labels import MAGNET_PROP_LAB",
-"MESH_PROP_LAB": "from pyleecan.machine.utils.labels import MESH_PROP_LAB",
+"MESH_PROP_LAB": "removed, not used",
 "decode_label": "from pyleecan.machine.utils.labels import decode_label",
 "update_RTS_index": "from pyleecan.machine.utils.labels import update_RTS_index",
 "get_obj_from_label": "from pyleecan.machine.utils.labels import get_obj_from_label",
