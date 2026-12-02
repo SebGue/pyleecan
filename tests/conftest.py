@@ -19,10 +19,30 @@ USER_DIR = mkdtemp(prefix="pyleecan_tests_")
 os.environ["PYLEECAN_USER_DIR"] = USER_DIR.replace("\\", "/")
 
 
+EXIT_STATUS = {"value": 0}
+"""Exit status of the session, for the end of the process (Python 3.11)"""
+
+
+def pytest_sessionfinish(session, exitstatus):
+    """Keep the exit status of the session"""
+    EXIT_STATUS["value"] = int(exitstatus)
+
+
+@pytest.hookimpl(trylast=True)
 def pytest_unconfigure(config):
-    """Remove the folder of the user (its log file is closed first)."""
+    """Remove the folder of the user (its log file is closed first).
+
+    Python 3.11: the process then ends without the shutdown of Python. After the 8 GUI FEMM tests
+    together, Python 3.11 on Linux aborted in its shutdown, the results already written
+    (bool_dealloc: a C extension releases True or False once too often while the objects left are
+    freed; not found, docs/v2/backlog.md). True and False are never freed from Python 3.12.
+    """
     logging.shutdown()
     shutil.rmtree(USER_DIR, ignore_errors=True)
+    if sys.version_info < (3, 12):
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(EXIT_STATUS["value"])
 
 
 def has_femm():

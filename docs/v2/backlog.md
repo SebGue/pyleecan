@@ -3064,8 +3064,13 @@ do not block the other Phase 2 increments.
       `test_binh_and_korn`, `test_zdt3` pass;
     - [ ] (2026-12-02) CI femm job, Python 3.11 on Linux: Python aborts at its exit (`bool_dealloc`: refcount error of
       a C extension, PySide6 likely) after the 8 GUI FEMM tests have passed together; each of the 3 files run
-      alone does not abort, nor any run on 3.14 (immortal True and False since 3.12). Hidden by one CI step for
-      each file, not fixed: find the pair of files which aborts, then a reproduction of a few lines;
+      alone does not abort, nor any run on 3.14 (immortal True and False since 3.12). Found 2026-12-02: no pair of
+      files aborts, only the three together; the references to True and False only grow during each test (Linux
+      and Windows), so a C extension releases one too many while Python frees the objects left at its shutdown;
+      freeing the Qt application at the end of the session does not change it; no known issue of PySide6 6.12,
+      VTK 9.7, numpy 2.4, orjson 3.13. Contained: the tests on Python < 3.12 end with `os._exit` after pytest
+      (`pytest_unconfigure`, `tests/conftest.py`). Left: free each group of objects (matplotlib, PyVista, caches)
+      at the end of the session to find the extension; a GUI user on 3.11 and Linux may see the abort at exit;
     - [ ] `very_slow` FEMM tests with 5.0;
     - [ ] wine and file exchange of `_FEMMHandler` (4.2 on Linux): to delete if 5.0 works there;
     - [ ] option to see the window of FEMM in a simulation (`openfemm(0)`), if useful;

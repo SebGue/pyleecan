@@ -356,4 +356,7 @@ GUI:
 - `EEC_LSRPM`, `EEC_SCIM._comp_Lm_FEA` are not finished, as in v1 (fields which do not exist):
   `NotImplementedError`.
 - Bayesian optimization with the current `smt`.
+- Python 3.11 on Linux: after several simulations run from the GUI, Python may abort when it ends
+  (`bool_dealloc`, a C extension releases `True` or `False` once too often); the results are written
+  before. The tests on Python 3.11 end without the shutdown of Python. Not seen from Python 3.12.
 - The look-up table and long tests are not run in CI; the short FEMM tests run on Linux only (FEMM 5.0).
