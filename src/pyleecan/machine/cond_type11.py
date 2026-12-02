@@ -51,7 +51,7 @@ class CondType11(Conductor):
         (advanced) cf schematics, winding coil insulation  thickness
         Unit: m; Default: 0; Minimum: 0
     type_winding_shape : int
-        type of winding shape for end winding length calculation\n0 for hairpin windings\n1 for normal windings
+        type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings
         Default: 0; Minimum: 0; Maximum: 1
     alpha_ew : float
         angle of winding overhang hairpin coils [deg]
@@ -71,7 +71,7 @@ class CondType11(Conductor):
     Wins_coil: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
     """(advanced) cf schematics, winding coil insulation  thickness"""
     type_winding_shape: int = Field(default=0, ge=0, le=1)
-    """type of winding shape for end winding length calculation\\n0 for hairpin windings\\n1 for normal windings"""
+    """type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings"""
     alpha_ew: float = Field(default=58, ge=0, le=180, json_schema_extra={"unit": "deg"})
     """angle of winding overhang hairpin coils [deg]"""
 

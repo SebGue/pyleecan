@@ -464,17 +464,17 @@ class EEC_PMSM(EEC):
     def solve(self) -> dict:
         """Compute the parameters dict for the equivalent electrical circuit
         cf "Advanced Electrical Drives, analysis, modeling, control"
-        Rik de doncker, Duco W.J. Pulle, Andre Veltman, Springer edition
+        Rik de doncker, Duco W.J. Pulle, Andre Veltman, Springer edition::
 
-                     <---                               --->
-         -----R-----wsLqIq----              -----R-----wsLdId----
-        |                     |            |                     |
-        |                     |            |                    BEMF
-        |                     |            |                     |
-         ---------Id----------              ---------Iq----------
+                         <---                               --->
+             -----R-----wsLqIq----              -----R-----wsLdId----
+            |                     |            |                     |
+            |                     |            |                    BEMF
+            |                     |            |                     |
+             ---------Id----------              ---------Iq----------
 
-                 --->                               --->
-                  Ud                                 Uq
+                     --->                               --->
+                      Ud                                 Uq
 
         Parameters
         ----------
@@ -482,7 +482,7 @@ class EEC_PMSM(EEC):
             an EEC_PMSM object
 
         Returns
-        ------
+        -------
         out_dict : dict
             Dict containing all magnetic quantities that have been calculated in EEC
         """

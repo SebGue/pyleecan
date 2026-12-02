@@ -263,3 +263,26 @@ class A:
         "b is documented twice",
         "b is documented twice",
     ]
+
+
+def escaped_docstrings(source):
+    """Lines of the docstrings written with a line break escape (a real break in the text)"""
+    lines = source.split("\n")
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
+            if isinstance(node.value.value, str):
+                text = "\n".join(lines[node.lineno - 1 : node.end_lineno])
+                if "\\n" in text and text.lstrip()[:1] not in ("r", "R"):
+                    yield node.lineno
+
+
+@pytest.mark.parametrize("name, path", list(modules()))
+def test_no_escape(name, path):
+    """A docstring is read as text (editors, documentation): no line break escape"""
+    assert list(escaped_docstrings(path.read_text(encoding="utf-8"))) == []
+
+
+def test_escaped_docstrings():
+    """A docstring with an escape is found, a raw one is not"""
+    code = 'def f():\n    """One\\nTwo"""\n\n\ndef g():\n    r"""A \\n"""\n'
+    assert list(escaped_docstrings(code)) == [2]

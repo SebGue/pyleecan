@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 
 class CondType21(Conductor):
-    """single rectangular conductor \nhas to be used for LamSquirrelCages's conductor
+    """single rectangular conductor, to be used for the conductor of LamSquirrelCage
 
     Attributes
     ----------

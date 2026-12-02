@@ -498,15 +498,17 @@ class EEC_SCIM(EEC):
     def solve(self) -> dict:
         """Solve the equivalent electrical circuit of SCIM
 
-                      --->                     ---->
-         -----Rs------XsIs---- --- -----Rr'----XrIr----
-        |                     |   |                       |
-        |                     Rfe Xm                      Rr*(s-1)/s
-        |                     |   |                       |
-         ---------Is---------- --- ---------Ir------------
+        Circuit::
 
-                 --->
-                  Us
+                          --->                     ---->
+             -----Rs------XsIs---- --- -----Rr'----XrIr----
+            |                     |   |                       |
+            |                     Rfe Xm                      Rr*(s-1)/s
+            |                     |   |                       |
+             ---------Is---------- --- ---------Ir------------
+
+                     --->
+                      Us
 
         Parameters
         ----------

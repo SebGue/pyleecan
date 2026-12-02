@@ -217,9 +217,7 @@ class MeshVTK(Mesh):
         nb_element: int
             Number of element in the connectivity
         dict_index: dict
-            When apply get_element on a MeshMat :
-                Dict of the element element_indices for each ElementMat.
-            Not use here, because it as any meanings for a MeshVTK
+            Not used: for a MeshMat, the element indices of each ElementMat
 
         """
         # Extract mesh
