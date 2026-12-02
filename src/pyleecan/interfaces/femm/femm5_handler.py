@@ -104,7 +104,7 @@ class _FEMM5Handler(_FEMMHandler):
         """New handler, not connected to FEMM"""
         return _FEMM5Handler()
 
-    def openfemm(self, *arg, winepath="", femmpath=""):
+    def openfemm(self, *arg, femmpath=""):
         """Start FEMM: openfemm(1) without window, openfemm() with its window."""
         if self.HandleToFEMM is not None:
             raise FEMMError("An instance FEMM is already open")

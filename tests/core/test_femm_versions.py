@@ -10,7 +10,7 @@ import pytest
 
 from pyleecan._core.errors import FEMMError
 from pyleecan.definitions import config_dict
-from pyleecan.interfaces.femm import femm5_handler, handlers
+from pyleecan.interfaces.femm import femm5_handler, femm_handler, handlers
 from pyleecan.interfaces.femm.femm5_handler import _FEMM5Handler, find_femm5
 from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
 from pyleecan.interfaces.femm.femm_pyleecan import femm_pyleecan
@@ -146,7 +146,7 @@ def test_copy():
         ("", "", False, "femm", "linux", "5.0"),
         ("", "", True, None, "win32", "4.2"),
         ("", "", False, None, "win32", "5.0"),  # Error: 5.0 to install
-        ("", "", False, None, "linux", "4.2"),  # wine
+        ("", "", False, None, "linux", "5.0"),  # Error: 5.0 to install
         ("", "5.0", True, None, "win32", "5.0"),
         ("4.2", "5.0", False, "femm", "win32", "4.2"),
     ],
@@ -160,6 +160,18 @@ def test_version(monkeypatch, environment, config, has_42, path_5, platform, exp
     assert handlers.femm_version() == expected
     if expected == "5.0":
         assert type(femm_pyleecan().handler) is _FEMM5Handler
+
+
+OPENFEMM_42 = _FEMMHandler.openfemm
+"""Method of the class, before the fixture which forbids starting FEMM (tests/conftest.py)"""
+
+
+def test_femm42_windows_only(monkeypatch):
+    """FEMM 4.2 (COM) outside Windows: an error giving FEMM 5.0 (FEMM is not started)"""
+    monkeypatch.setattr(femm_handler, "is_windows_os", False)
+    monkeypatch.setattr(_FEMMHandler, "openfemm", OPENFEMM_42)
+    with pytest.raises(FEMMError, match="FEMM 4.2 runs on Windows only"):
+        _FEMMHandler().openfemm(1)
 
 
 def test_unknown_version(monkeypatch):

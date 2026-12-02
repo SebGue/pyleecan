@@ -91,6 +91,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - Class generator, CSV files, parent links, imports of v1.
 - `.h5`, `.pkl` and `.json.gz` files are not written any more.
 - Constants never read: `IS_SYMMETRICAL` of the slots, `NAME` of the windings, `MESH_PROP_LAB`.
+- FEMM 4.2 on Linux through wine (commands exchanged by files): FEMM 5.0 runs on Linux
+  (`tools/femm/build_femm5_linux.sh`). FEMM 4.2 stays on Windows (COM).
 - A file path given for an object (`LamSlotWind(slot="slot.json")`): `load(path)`; a method
   replaced on an object.
 - Unused code: `comp_MTPA` (it did not run), `comp_loss_joule`, `create_surface`,

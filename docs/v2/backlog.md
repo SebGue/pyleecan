@@ -3055,7 +3055,9 @@ do not block the other Phase 2 increments.
         fixed 2026-12-02 (`plot_pareto`).
   - [ ] **Next session (agreed 2026-12-01)**, Step 11 of [phase2_release.md](phase2_release.md):
     - [ ] decision: `test_LossFEMM_Prius` with FEMM 5.0 (proposed: 1 % with 4.2, 4 % with 5.0);
-    - [ ] trial of FEMM 5.0 on Linux (WSL, or built from source in a CI job) and macOS, Python 3.11 to 3.13;
+    - [x] (2026-12-02) trial of FEMM 5.0 on Linux: built from its sources in the CI job `femm` (Ubuntu, Python 3.11
+      and 3.14), the short FEMM tests pass. Left: macOS;
+    - [ ] trial of FEMM 5.0 on macOS, Python 3.11 to 3.13;
       (2026-12-02) `tools/femm/build_femm5_linux.sh` (asked by the maintainer), used by the CI job `femm`: to check
       on the first run of the job; macOS left (`macos_build.sh` of FEMM, 984 lines);
     - [x] (2026-12-02) short FEMM tests in the CI (job `femm`, Linux). Fixed for them: plots of one time step
@@ -3072,7 +3074,8 @@ do not block the other Phase 2 increments.
       (`pytest_unconfigure`, `tests/conftest.py`). Left: free each group of objects (matplotlib, PyVista, caches)
       at the end of the session to find the extension; a GUI user on 3.11 and Linux may see the abort at exit;
     - [ ] `very_slow` FEMM tests with 5.0;
-    - [ ] wine and file exchange of `_FEMMHandler` (4.2 on Linux): to delete if 5.0 works there;
+    - [x] (2026-12-02) wine and file exchange of `_FEMMHandler` (4.2 on Linux) deleted: 5.0 works there. FEMM 4.2
+      outside Windows: an error giving FEMM 5.0; none installed: 5.0 (its error says how to install it);
     - [ ] option to see the window of FEMM in a simulation (`openfemm(0)`), if useful;
     - [ ] slices solved together when there are fewer time steps than workers;
     - [ ] guide of the users: installation of FEMM 5.0 (next to 4.2: for the user only), files of FEMM 4.2, links of

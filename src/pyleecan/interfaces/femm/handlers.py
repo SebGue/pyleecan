@@ -1,4 +1,4 @@
-"""Choice of the handler: FEMM 4.2 (COM, wine on Linux) or FEMM 5.0 (TCP)."""
+"""Choice of the handler: FEMM 4.2 (COM, Windows) or FEMM 5.0 (TCP, Windows, Linux, macOS)."""
 
 import os
 import sys
@@ -30,7 +30,7 @@ def femm_version() -> str:
     """Version of FEMM to use: "4.2" or "5.0".
 
     The environment variable PYLEECAN_FEMM, else config_dict["MAIN"]["FEMM_VERSION"], else the
-    installed one (5.0 when both are).
+    installed one (5.0 when both are or none is).
     """
     version = os.environ.get("PYLEECAN_FEMM") or config_dict["MAIN"]["FEMM_VERSION"]
     if version:
@@ -39,9 +39,8 @@ def femm_version() -> str:
         return version
     if find_femm5():
         return "5.0"
-    # FEMM 4.2 can be run with wine on Linux: not looked for here
-    is_none = sys.platform == "win32" and not has_femm42()
-    return "5.0" if is_none else "4.2"
+    # Neither: FEMM 5.0, whose error says how to install it
+    return "4.2" if has_femm42() else "5.0"
 
 
 def new_handler() -> _FEMMHandler:

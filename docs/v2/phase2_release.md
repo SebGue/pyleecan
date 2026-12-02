@@ -289,7 +289,8 @@ everywhere. Background: [Challenges](#challenges).
     - all the short FEMM tests pass with both, the slow ones too (tolerance of `test_mmf_dir` widened to 1 %) but the
       optimization tests, which also fail with 4.2 (backlog). The `very_slow` ones are not run, but the losses of the Prius:
   - [ ] `test_LossFEMM_Prius` fails with 5.0 (tolerance of 1 % on values of 4.2): tolerance or values to decide.
-  - [ ] Trial on Linux and macOS, with Python 3.11 to 3.13.
+  - [ ] Trial on Linux and macOS, with Python 3.11 to 3.13. Linux done (2026-12-02): CI job `femm`, Python 3.11
+        and 3.14; wine path of FEMM 4.2 deleted. Left: macOS.
     - (2026-12-02) No package of FEMM 5.0 for Linux: `tools/femm/build_femm5_linux.sh` builds a release from its sources
       (`linux_build.sh` of FEMM, without Qt: `femm_headless` only) into `~/.local/opt/femm-qt`, as the installer of
       FEMM, where `find_femm5` looks. No WSL on the computer of the trial: tried in the CI job only (below).
