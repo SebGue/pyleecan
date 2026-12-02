@@ -103,9 +103,9 @@ between the electrical, magnetic and mechanical models).
 
 ## Steps 9, 14, 15: documentation, use cases, mechanical model
 
-The tasks are in [phase2_release.md](phase2_release.md) (proposals of the maintainer, 2026-12-02). To decide:
-documentation tools (MkDocs Material + mkdocstrings and marimo recommended), place of the use cases (package or
-tests), Step 15 before or after the release.
+The tasks are in [phase2_release.md](phase2_release.md) (proposals of the maintainer, 2026-12-02). Decided: marimo,
+use cases as callable Python objects on generic classes, Step 15 before the release. To decide: site generator
+(Sphinx proposed, as MkDocs Material is in maintenance mode; or Zensical), place of the use cases (package or tests).
 
 ## Bugs and small fixes
 

@@ -38,7 +38,7 @@ the maintainer, 2026-11-30 and 2026-12-02).
 | 12. Tests: non-regression apart from validation, short (before the release) | to do |
 | 13. Look-up tables: `LUTdqGrid`, losses split by model (before the release) | to do |
 | 14. Use cases: validation and non-regression on the same definitions | to do (maintainer, 2026-12-02) |
-| 15. Mechanical model: `structural` -> `mechanical` (modal, vibration, noise) | to decide: before or after the release |
+| 15. Mechanical model: `structural` -> `mechanical` (modal, vibration, noise) (before the release) | to do |
 
 ### Step 0: pydantic backend accepted — done
 
@@ -214,9 +214,14 @@ no coverage measure, no parallel run, no CI. `tox.toml` listed Python 3.9 to
     contribute, enriched with the issues), the *AI agent* (`llms.txt`: an index of the pages in Markdown,
     `CLAUDE.md` / `AGENTS.md` for the code, the migration guide already written for agents).
   - **Format and site**: Markdown in `docs/`, built and published by a GitHub Actions job on GitHub Pages at each
-    release. Recommended: MkDocs (Material) with mkdocstrings (API pages generated from the numpy docstrings,
-    complete since the convention test), and the notebooks rendered as pages. Hugo: no reading of the Python
-    code (the API pages would be written apart), so not recommended.
+    release, the API pages generated from the numpy docstrings (complete since the convention test), the
+    notebooks rendered as pages. MkDocs Material with mkdocstrings accepted by the maintainer (2026-12-02), but
+    its future is unsure: Material for MkDocs is in maintenance mode (fixes only, until 2026-11 or 2027-05
+    depending on the source), MkDocs 2.0 drops the plugins (mkdocstrings) and the `mkdocs.yml`, and its team moves
+    to Zensical (reads `mkdocs.yml`; support of mkdocstrings not confirmed). Alternative proposed: Sphinx with the
+    PyData theme, MyST (pages in Markdown), numpydoc and autosummary (the standard of NumPy, SciPy, pandas;
+    stable). Decision: Sphinx, or Zensical once it supports mkdocstrings. Hugo: no reading of the Python code,
+    not recommended.
   - **Notebooks**: marimo recommended for the new tutorials: plain `.py` files (readable diffs, `ruff`, run by
     `pytest` as the tests of `tests/tutorials`), reactive, exported to HTML for the site. The Jupyter notebooks
     of v1 (`tutorials/*.ipynb`) rewritten, not converted.
@@ -429,23 +434,25 @@ Proposed by the maintainer (2026-12-02). A use case describes a physical study o
 simulation(s), the inputs asked, the outputs asked; the validation, the non-regression tests and the tutorials use
 the same definitions.
 
-- [ ] Class `UseCase` (package `simulation`?): name, description, machine (library name or object), simulation(s)
-      (`Simu1`, multi-simulation), inputs and outputs asked (data keepers), expected values with their source and
-      tolerance (publication, other code, measures, analytical), and a *fidelity*: `full` (the validation: time
-      steps, angles, mesh of the publication) or `fast` (the non-regression: fewest steps, coarse mesh, symmetries,
-      as reduced by hand in Step 12). `run(fidelity)` gives the outputs and their comparison with the expected
-      values.
+- [ ] Use cases as callable Python objects (maintainer, 2026-12-02), built on generic use case classes: a base
+      class `UseCase` (package `simulation`?) and generic ones by kind of study (one operating point, a sweep of
+      operating points, a parameter study, a look-up table...). A use case holds its name, description, machine
+      (library name or object), simulation(s) (`Simu1`, multi-simulation), the inputs and outputs asked (data
+      keepers), the expected values with their source and tolerance (publication, other code, measures,
+      analytical), and a *fidelity*: `full` (the validation: time steps, angles, mesh of the publication) or `fast`
+      (the non-regression: fewest steps, coarse mesh, symmetries, as reduced by hand in Step 12). Calling it,
+      `use_case(fidelity="fast")`, gives the outputs and their comparison with the expected values.
 - [ ] Each validation case of `tests/validation` becomes a use case (with its reference); its test runs it at
       `full`; the non-regression test of the same feature runs it at `fast` (one definition instead of two copies).
 - [ ] New physical validations: new use cases.
 - [ ] The main use cases shown in notebooks (marimo, Step 9), which link to the how-tos and the knowledge base.
-- [ ] Open: use cases in the package (users run them, the GUI could list them) or in `tests/` only; their file
-      format (Python, or JSON / YAML as the other objects).
+- [ ] Open: use cases in the package (users run them, the GUI could list them) or in `tests/` only; a file format
+      (JSON, as the other objects) later, if needed.
 
 ### Step 15: mechanical model
 
 Proposed by the maintainer (2026-12-02), with the integration of the modal analysis, the vibrations and the noise.
-To decide: before the release (one rename only) or after (a minor version).
+Before the release (maintainer, 2026-12-02): the names change once.
 
 - [ ] Package `structural` -> `mechanical` (the structural analysis is a part of it): `Mechanical` model holding
       sub-models: structural (today `Structural`, `StructElmer`), stresses, mechanical losses (windage, bearings:
