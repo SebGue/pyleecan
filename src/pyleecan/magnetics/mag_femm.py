@@ -553,7 +553,7 @@ class MagFEMM(Magnetics):
         """
         if self.is_sliding_band:
             base = os.path.join(save_path, "airgap" + str(id_worker))
-            values = femm.handler.read_airgap_flux("bc_ag2", angle * 180 / np.pi, base)
+            values = femm.read_airgap_flux("bc_ag2", angle * 180 / np.pi, base)
             return values[:, 0], values[:, 1]
         Br, Bt = np.zeros(angle.size), np.zeros(angle.size)
         for jj, alpha in enumerate(angle):
@@ -619,7 +619,7 @@ class MagFEMM(Magnetics):
 
         # Temporary files (FEMM 4.2)
         base = os.path.join(save_path, "mesh" + str(id_worker))
-        results_nodes, listElem0, results = femm.handler.read_mesh_solution(base)
+        results_nodes, listElem0, results = femm.read_mesh_solution(base)
 
         # Save MeshMat for only 1 time step with sliding band
         if is_get_mesh:

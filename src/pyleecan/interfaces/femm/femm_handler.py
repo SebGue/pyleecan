@@ -7,7 +7,6 @@ from types import FunctionType
 from typing import Any
 
 import femm as pyfemm
-import numpy as np
 
 if hasattr(pyfemm, "FemmSession"):  # Python binding of FEMM 5.0: also named femm
     raise ImportError(
@@ -66,18 +65,6 @@ class _FEMMHandler(object):
         if commands is None:
             commands = self.__dict__["_commands"] = _bind_pyfemm(self)
         return commands
-
-    def _run_lua(self, name, **values):
-        """Run a Lua script of this folder, its words being replaced by the values."""
-        with open(os.path.join(os.path.dirname(__file__), name)) as file:
-            script = file.read()
-        for word, value in values.items():
-            script = script.replace(word, str(value))
-        path = values["my_path"] + ".lua"
-        with open(path, "w") as file:
-            file.write(script)
-        self.callfemm(f'dofile("{path}")')
-        os.remove(path)
 
     def callfemm(self, myString):
         """Send a command, and return its values."""
@@ -141,39 +128,6 @@ class _FEMMHandler(object):
         )
         if len(arg) == 0 or arg[0] == 0:
             self.main_restore()
-
-    def read_airgap_flux(self, name, degrees, base):
-        """Flux density Br, Bt (n, 2) of an air gap element at some angles [deg].
-
-        A Lua script reads all the points (files named after base): one call to FEMM.
-        """
-        base = base.replace("\\", "/")
-        path_angle, path_flux = base + "_angle.txt", base + "_flux.txt"
-        np.savetxt(path_angle, degrees, fmt="%.17g")
-        self._run_lua(
-            "get_airgap_flux_femm.lua",
-            my_path=base,
-            my_number=len(degrees),
-            my_name=name,
-        )
-        values = np.loadtxt(path_flux, ndmin=2)
-        os.remove(path_angle)
-        os.remove(path_flux)
-        return values
-
-    def read_mesh_solution(self, base):
-        """Nodes (x, y, A), elements (3 nodes, center, area, group), results (B, H, mu, A).
-
-        A Lua script writes them in files named after base.
-        """
-        base = base.replace("\\", "/")
-        self._run_lua("get_mesh_data_femm.lua", my_path=base)
-        arrays = []
-        for name in ("nodes", "elements", "results"):
-            path = f"{base}_{name}.txt"
-            arrays.append(np.loadtxt(path, delimiter=" ", ndmin=2))
-            os.remove(path)
-        return tuple(arrays)
 
 
 def _read_result(text):

@@ -121,7 +121,8 @@ def test_airgap_flux(femm):
         return np.full((rows, size), len(sent))
 
     with mock.patch.object(handler, "call_array", call_array):
-        values = handler.read_airgap_flux("bc_ag2", np.linspace(0, 90, number), "")
+        femm_object = femm_pyleecan(handler)
+        values = femm_object.read_airgap_flux("bc_ag2", np.linspace(0, 90, number), "")
     assert values.shape == (number, 2) and len(sent) == 2
     assert values[-1, 0] == 2 and 'mo_getgapb("bc_ag2",a)' in sent[0]
 

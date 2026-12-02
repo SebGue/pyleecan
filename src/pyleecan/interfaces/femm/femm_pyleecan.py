@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from typing import TYPE_CHECKING
 
 import numpy as np
@@ -27,6 +28,7 @@ from pyleecan.interfaces.femm import (
     pbtype,
     precision,
 )
+from pyleecan.interfaces.femm.femm5_handler import BLOCK_SIZE, _FEMM5Handler
 from pyleecan.interfaces.femm.handlers import new_handler
 from pyleecan.machine.lam_h import LamH
 from pyleecan.machine.lam_hole import LamHole
@@ -165,6 +167,18 @@ class femm_pyleecan:
             Rext = abs(bore_list[0].get_begin())
 
         return Rint, Rext
+
+    def _run_lua(self, name: str, **values) -> None:
+        """Run a Lua script of this folder in FEMM 4.2, its words being replaced by the values."""
+        with open(os.path.join(os.path.dirname(__file__), name)) as file:
+            script = file.read()
+        for word, value in values.items():
+            script = script.replace(word, str(value))
+        path = values["my_path"] + ".lua"
+        with open(path, "w") as file:
+            file.write(script)
+        self.handler.callfemm(f'dofile("{path}")')
+        os.remove(path)
 
     def add_BH_curve(self, BH: np.ndarray, mat_name: str) -> None:
         """Add the BH curve of a lamination on femm
@@ -2040,6 +2054,96 @@ class femm_pyleecan:
     def model_dump(self, **kwargs) -> dict:
         """Saved data of the handler (the FEMM instance is not saved)."""
         return self.handler.model_dump(**kwargs)
+
+    def read_airgap_flux(self, name: str, degrees: np.ndarray, base: str) -> np.ndarray:
+        """Flux density Br, Bt (n, 2) of an air gap element at some angles [deg]
+
+        All the points are read together: FEMM 5.0 by Python commands (blocks of BLOCK_SIZE
+        angles), FEMM 4.2 by a Lua script writing in files named after base.
+
+        Parameters
+        ----------
+        name : str
+            Name of the air gap element (boundary condition)
+        degrees : ndarray
+            Angles of the points [deg]
+        base : str
+            Beginning of the path of the temporary files (FEMM 4.2)
+
+        Returns
+        -------
+        values : ndarray
+            Br and Bt of each angle (n, 2) [T]
+        """
+        handler = self.handler
+        if isinstance(handler, _FEMM5Handler):
+            blocks = []
+            for start in range(0, len(degrees), BLOCK_SIZE):
+                angles = ",".join(
+                    repr(float(angle)) for angle in degrees[start : start + BLOCK_SIZE]
+                )
+                command = (
+                    f"tuple([v for a in ({angles},) "
+                    f"for v in mo_getgapb({handler.quote(name)},a)])"
+                )
+                blocks.append(handler.call_array(command, 2))
+            return np.concatenate(blocks)
+        base = base.replace("\\", "/")
+        path_angle, path_flux = base + "_angle.txt", base + "_flux.txt"
+        np.savetxt(path_angle, degrees, fmt="%.17g")
+        self._run_lua(
+            "get_airgap_flux_femm.lua",
+            my_path=base,
+            my_number=len(degrees),
+            my_name=name,
+        )
+        values = np.loadtxt(path_flux, ndmin=2)
+        os.remove(path_angle)
+        os.remove(path_flux)
+        return values
+
+    def read_mesh_solution(
+        self, base: str
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Mesh and solution of FEMM: nodes (x, y, A), elements (3 nodes, center, area, group),
+        results of the elements (B, H, mu, A)
+
+        FEMM 5.0 by Python commands, FEMM 4.2 by a Lua script writing in files named after base.
+
+        Parameters
+        ----------
+        base : str
+            Beginning of the path of the temporary files (FEMM 4.2)
+
+        Returns
+        -------
+        nodes, elements, results : ndarray
+            Values read, one row by node or element
+        """
+        handler = self.handler
+        if isinstance(handler, _FEMM5Handler):
+            handler.mo_smooth("off")
+            elements = handler.call_array("mo_getallelements()", 7)
+            nodes = handler.call_array(
+                "tuple([v for k in range(1,int(mo_numnodes())+1) for p in (mo_getnode(k),)"
+                " for v in (p[0],p[1],mo_getpointvalues(p[0],p[1])[0])])",
+                3,
+            )
+            results = handler.call_array(
+                "tuple([p[i] for k in range(1,int(mo_numelements())+1)"
+                " for e in (mo_getelement(k),) for p in (mo_getpointvalues(e[3],e[4]),)"
+                " for i in (1,2,5,6,9,0)])",
+                6,
+            )
+            return nodes, elements, results
+        base = base.replace("\\", "/")
+        self._run_lua("get_mesh_data_femm.lua", my_path=base)
+        arrays = []
+        for name in ("nodes", "elements", "results"):
+            path = f"{base}_{name}.txt"
+            arrays.append(np.loadtxt(path, delimiter=" ", ndmin=2))
+            os.remove(path)
+        return arrays[0], arrays[1], arrays[2]
 
     def set_FEMM_circuit_prop(
         self, circuits: list, Clabel: str, I: np.ndarray | None = None

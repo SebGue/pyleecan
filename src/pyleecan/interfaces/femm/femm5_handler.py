@@ -156,37 +156,6 @@ class _FEMM5Handler(_FEMMHandler):
             "setcurrentdirectory(" + self.quote(self.fixpath(os.getcwd())) + ")"
         )
 
-    def read_airgap_flux(self, name, degrees, base):
-        """Flux density Br, Bt (n, 2) of an air gap element at some angles [deg]."""
-        blocks = []
-        for start in range(0, len(degrees), BLOCK_SIZE):
-            angles = ",".join(
-                repr(float(angle)) for angle in degrees[start : start + BLOCK_SIZE]
-            )
-            command = (
-                f"tuple([v for a in ({angles},) "
-                f"for v in mo_getgapb({self.quote(name)},a)])"
-            )
-            blocks.append(self.call_array(command, 2))
-        return np.concatenate(blocks)
-
-    def read_mesh_solution(self, base):
-        """Nodes (x, y, A), elements (3 nodes, center, area, group), results (B, H, mu, A)."""
-        self.mo_smooth("off")
-        elements = self.call_array("mo_getallelements()", 7)
-        nodes = self.call_array(
-            "tuple([v for k in range(1,int(mo_numnodes())+1) for p in (mo_getnode(k),)"
-            " for v in (p[0],p[1],mo_getpointvalues(p[0],p[1])[0])])",
-            3,
-        )
-        results = self.call_array(
-            "tuple([p[i] for k in range(1,int(mo_numelements())+1)"
-            " for e in (mo_getelement(k),) for p in (mo_getpointvalues(e[3],e[4]),)"
-            " for i in (1,2,5,6,9,0)])",
-            6,
-        )
-        return nodes, elements, results
-
 
 def find_femm5(is_window: bool = False) -> str | None:
     """Path of the program of FEMM 5.0 (with its window or not), None if it is not installed."""
