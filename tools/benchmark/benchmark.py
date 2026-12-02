@@ -27,9 +27,10 @@ from time import perf_counter
 os.environ.setdefault("MPLBACKEND", "Agg")
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-IS_V1 = find_spec("pyleecan.definitions") is not None and (
-    Path(find_spec("pyleecan").submodule_search_locations[0]) / "Classes"
-).is_dir()
+IS_V1 = (
+    find_spec("pyleecan.definitions") is not None
+    and (Path(find_spec("pyleecan").submodule_search_locations[0]) / "Classes").is_dir()
+)
 MACHINE = "Toyota_Prius"
 
 
@@ -225,7 +226,9 @@ def simulation(is_force, n_time=256, n_angle=2048):
             "Phi_wind": {label: flux},
         }
 
-    MagFEMM.comp_flux_airgap = comp_flux_airgap
+    # Solve of a slice: solve_slice in v2, comp_flux_airgap in v1
+    name = "solve_slice" if hasattr(MagFEMM, "solve_slice") else "comp_flux_airgap"
+    setattr(MagFEMM, name, comp_flux_airgap)
     simu = get("Simu1", "simulation")(name="simu", machine=machine())
     simu.input = get("InputCurrent", "simulation")(
         OP=get("OPdq", "simulation")(N0=2000, Id_ref=-100, Iq_ref=200),

@@ -106,6 +106,8 @@ slot.
   change the class, `load(data)` for saved data; `Class(init_str=path)` is
   `load(path)`.
 - Own classes: `from pyleecan.model import PyleecanModel, NDArray, Complex`.
+- `MagFEMM.comp_flux_airgap(output, axes_dict)` is `solve_slice`; `solve_FEMM` and `solve_FEMM_parallel` are
+  `solve_timesteps` (not converted by the tool: these methods are called by `Magnetics.run`).
 - Library of pyleecan: `load_machine("Toyota_Prius")` (`from pyleecan import load_machine`) in place of
   `load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))`. The files of the library are in subfolders by type
   (`machine/ipmsm`, `material/magnet`...): a path is `library_path("machine", "Toyota_Prius.json")`

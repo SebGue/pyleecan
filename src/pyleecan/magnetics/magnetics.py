@@ -135,7 +135,7 @@ class Magnetics(PyleecanModel):
         # Members of the daughter classes, for the type checkers
         # (not defined at runtime: no field, no method)
 
-        def comp_flux_airgap(self, *args: Any, **kwargs: Any) -> dict: ...
+        def solve_slice(self, *args: Any, **kwargs: Any) -> dict: ...
 
         def build_MS_sliced(self, *args: Any, **kwargs: Any) -> Any: ...
 
@@ -461,7 +461,7 @@ class Magnetics(PyleecanModel):
 
         return self.Slice_enforced
 
-    def comp_flux_slices(
+    def solve_slices(
         self,
         output: Output,
         axes_dict: dict[str, Data],
@@ -491,7 +491,7 @@ class Magnetics(PyleecanModel):
         Returns
         -------
         out_dict_list : list
-            out_dict of comp_flux_airgap for each slice
+            out_dict of solve_slice for each slice
         """
         out_dict_list = []
         for ii, (angle_stator, angle_rotor) in enumerate(shifts):
@@ -499,7 +499,7 @@ class Magnetics(PyleecanModel):
             self.angle_stator_shift = angle_stator
             self.angle_rotor_shift = angle_rotor
             out_dict_list.append(
-                self.comp_flux_airgap(output, axes_dict, Is_val=Is_val, Ir_val=Ir_val)
+                self.solve_slice(output, axes_dict, Is_val=Is_val, Ir_val=Ir_val)
             )
         return out_dict_list
 
@@ -543,9 +543,7 @@ class Magnetics(PyleecanModel):
         Nslices = len(unique_indices)
         if Nslices > 1:
             get_logger(self).info("Solving slice 1 / " + str(Nslices))
-        out_dict = self.comp_flux_airgap(
-            output, axes_dict, Is_val=Is_val, Ir_val=Ir_val
-        )
+        out_dict = self.solve_slice(output, axes_dict, Is_val=Is_val, Ir_val=Ir_val)
 
         is_loop = True
 
@@ -616,7 +614,7 @@ class Magnetics(PyleecanModel):
                 for index in unique_indices[1:]
             ]
             Nt = out_dict["B_{rad}"].shape[0] if "B_{rad}" in out_dict else 1
-            out_dict_list = self.comp_flux_slices(
+            out_dict_list = self.solve_slices(
                 output, axes_dict, Is_val, Ir_val, shifts=shifts, Nt=Nt
             )
             for ii, out_dict_index in enumerate(out_dict_list):

@@ -515,7 +515,7 @@ class OutMag(PyleecanModel):
         self : OutMag
             the OutMag object to update
         out_dict : dict
-            Dict containing all magnetic quantities that have been calculated in comp_flux_airgap
+            Dict containing all magnetic quantities that have been calculated in solve_slice
         axes_dict: {Data}
             Dict of axes used for magnetic calculation
         output : Output

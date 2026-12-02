@@ -133,7 +133,7 @@ class MagElmer(Magnetics):
     nb_worker: int = 1
     """To run Elmer in parallel (the parallelization is on the time loop)"""
 
-    def comp_flux_airgap(
+    def solve_slice(
         self, output: Output, axes_dict: dict[str, Data], Is_val=None, Ir_val=None
     ):
         """Build and solve Elmer model to calculate and store magnetic quantities

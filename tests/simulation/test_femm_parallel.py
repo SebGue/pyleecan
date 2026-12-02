@@ -1,6 +1,7 @@
 """Parallel runs of FEMM: same results as with one worker, files and programs removed."""
 
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 import numpy as np
@@ -10,6 +11,7 @@ from pyleecan import load_machine
 from pyleecan.interfaces.femm.femm5_handler import find_femm5
 from pyleecan.interfaces.femm.handlers import has_femm42
 from pyleecan.magnetics import MagFEMM
+from pyleecan.magnetics.mag_femm import _TimeSteps
 from pyleecan.output import Output, OutMagFEMM
 from pyleecan.machine import Skew
 from pyleecan.simulation import InputCurrent, OPdq, Simu1
@@ -93,6 +95,7 @@ def test_import_file(monkeypatch, tmp_path, version, nb_worker):
 
 
 def run_parallel(mag, output, tmp_path, Nt, solve):
+    """solve_timesteps with solve_worker replaced, FEMM not started"""
     path = tmp_path / "model.fem"
     path.touch()
     opened = []
@@ -102,42 +105,61 @@ def run_parallel(mag, output, tmp_path, Nt, solve):
             self.handler = mock.Mock()
             opened.append(self)
 
+    if output.mag.internal is None:
+        output.mag.internal = OutMagFEMM()
+    main = Femm()  # The FEMM of the drawn machine: worker 0
+    output.mag.internal.handler_list.append(main)
     name = "pyleecan.interfaces.femm.femm_pyleecan.femm_pyleecan"
     with (
         mock.patch(name, Femm),
-        mock.patch.object(MagFEMM, "solve_FEMM", solve),
+        mock.patch.object(MagFEMM, "solve_worker", solve),
         mock.patch.object(MagFEMM, "get_path_save_fem", lambda self, out: str(path)),
+        mock.patch.object(_TimeSteps, "new", lambda *args: SimpleNamespace(Rag=0.0)),
     ):
         try:
-            return mag.solve_FEMM_parallel(
-                None, output, {}, {}, 1, Nt, np.zeros(1), None, None, np.zeros(Nt), None
+            return main, mag.solve_timesteps(
+                main, output, {}, {}, 1, Nt, np.zeros(1), None, None, np.zeros(Nt)
             )
         finally:
             assert all(x.handler.closefemm.called for x in opened)
             assert [x.name for x in Path(tmp_path).iterdir()] == ["model.fem"]
+            assert output.mag.internal.handler_list == []
 
 
-@pytest.mark.parametrize("nb_worker, Nt", [(2, 5), (4, 3), (3, 9)])
+@pytest.mark.parametrize("nb_worker, Nt", [(1, 4), (2, 5), (4, 3), (3, 9)])
 def test_steps(tmp_path, nb_worker, Nt):
-    """Each time step is solved once, the fields are in the order of the steps"""
+    """Each time step is solved once, the fields are in the order of the steps; worker 0 is
+    the open FEMM, the others new ones; each on its copy of the drawn file (not changed); the
+    worker of the last step moves its results next to the drawn file"""
+    workers = {}
 
-    def solve(self, femm, output, out_dict, FEMM_dict, start_t, end_t, **kwargs):
-        steps = np.arange(start_t, end_t, dtype=float)[:, None]
-        return steps, steps, steps, steps, f"mesh {start_t}", {}, steps
+    def solve(self, femm, file, indices, steps, id_worker, result_ans):
+        workers[id_worker] = (femm, Path(file).name, result_ans)
+        Path(file).with_suffix(".ans").write_text("results")
+        values = indices.astype(float)[:, None]
+        return values, values, values, values, f"mesh {indices[0]}", {}, values
 
-    output = Output()
-    output.mag.internal = OutMagFEMM()
     mag = MagFEMM(nb_worker=nb_worker, is_get_meshsolution=True)
-    B, *_, mesh, groups, A = run_parallel(mag, output, tmp_path, Nt, solve)
+    main, (B, *_, mesh, groups, A) = run_parallel(mag, Output(), tmp_path, Nt, solve)
     assert B[:, 0].tolist() == A[:, 0].tolist() == list(range(Nt))
     assert mesh == "mesh 0" and groups == {}
+    used = min(nb_worker, Nt)
+    assert sorted(workers) == list(range(used))
+    assert workers[0][0] is main
+    assert all(workers[ii][0] is not main for ii in range(1, used))
+    assert [workers[ii][1] for ii in range(used)] == [
+        f"model_{ii}.fem" for ii in range(used)
+    ]
+    last = [workers[ii][2] for ii in range(used)]
+    assert last[:-1] == [None] * (used - 1) and Path(last[-1]).name == "model.ans"
 
 
-def test_error(tmp_path):
+@pytest.mark.parametrize("failing", [0, 1])
+def test_error(tmp_path, failing):
     """An error in a worker: raised, the programs are stopped and the files removed"""
 
-    def solve(self, *args, start_t, **kwargs):
-        if start_t:
+    def solve(self, femm, file, indices, steps, id_worker, result_ans):
+        if id_worker == failing:
             raise ValueError("step")
 
     with pytest.raises(ValueError, match="step"):
@@ -145,21 +167,21 @@ def test_error(tmp_path):
 
 
 def run_slices(tmp_path, nb_worker, Nt, shifts):
-    """comp_flux_slices with comp_flux_airgap replaced: (copy of MagFEMM, its angles) by slice"""
+    """solve_slices with solve_slice replaced: (copy of MagFEMM, its angles) by slice"""
     path = tmp_path / "model.fem"
     path.write_text("drawn")
     seen = []
 
-    def comp_flux_airgap(self, output, axes_dict, Is_val=None, Ir_val=None):
+    def solve_slice(self, output, axes_dict, Is_val=None, Ir_val=None):
         seen.append((self.nb_worker, self.import_file))
         return {"angles": (self.angle_stator_shift, self.angle_rotor_shift)}
 
     mag = MagFEMM(nb_worker=nb_worker)
     with (
-        mock.patch.object(MagFEMM, "comp_flux_airgap", comp_flux_airgap),
+        mock.patch.object(MagFEMM, "solve_slice", solve_slice),
         mock.patch.object(MagFEMM, "get_path_save_fem", lambda self, out: str(path)),
     ):
-        out_dicts = mag.comp_flux_slices(Output(), {}, None, None, shifts=shifts, Nt=Nt)
+        out_dicts = mag.solve_slices(Output(), {}, None, None, shifts=shifts, Nt=Nt)
     return mag, out_dicts, seen
 
 
@@ -209,3 +231,23 @@ def test_slices_same_results(monkeypatch, tmp_path, version):
         np.testing.assert_allclose(second, first, atol=1e-5 * np.abs(first).max())
     names = [x.name for x in (tmp_path / "4" / "Femm").iterdir()]
     assert not [x for x in names if "_slice" in x]
+
+
+@pytest.mark.femm
+@pytest.mark.parametrize("version", VERSIONS)
+def test_drawn_file_reused(monkeypatch, tmp_path, version):
+    """Without sliding band, the drawn file is not replaced by the last time step (rotor
+    turned): reused, it gives the same results"""
+    monkeypatch.setenv("PYLEECAN_FEMM", version)
+    first = simulation(tmp_path / "a", 1, is_sliding_band=False).run()
+    path = tmp_path / "drawn.fem"
+    (tmp_path / "a" / "Femm" / "Toyota_Prius_model.fem").rename(path)
+    again = simulation(
+        tmp_path / "b",
+        1,
+        is_sliding_band=False,
+        import_file=path.as_posix(),
+        FEMM_dict_enforced=first.mag.internal.FEMM_dict,
+    ).run()
+    for value, value_again in zip(values(first), values(again), strict=True):
+        np.testing.assert_allclose(value_again, value, atol=1e-6 * np.abs(value).max())

@@ -3078,8 +3078,14 @@ do not block the other Phase 2 increments.
       outside Windows: an error giving FEMM 5.0; none installed: 5.0 (its error says how to install it);
     - [ ] option to see the window of FEMM in a simulation (`openfemm(0)`), if useful;
     - [x] (2026-12-02) slices solved together when there are fewer time steps than workers
-      (`MagFEMM.comp_flux_slices`: copies of the object and of the file of the first slice; same results,
+      (`MagFEMM.solve_slices`: copies of the object and of the file of the first slice; same results,
       `tests/simulation/test_femm_parallel.py`);
+    - [x] (2026-12-02) `MagFEMM` reworked (asked by the maintainer): `solve_slice` (was `comp_flux_airgap`, `MagElmer`
+      too), `solve_timesteps` (was `solve_FEMM` and `solve_FEMM_parallel`: worker 0 is the open FEMM on the
+      original file, the others new ones on copies), `solve_worker`, `solve_timestep`, `comp_flux_airgap` (air gap flux
+      density from the solution). Fixed with it: without sliding band the drawn file was replaced by the last time
+      step (rotor turned), so a reused file gave wrong results (Br 84 %, Tem 15 % apart). FEMM 5.0 opens and solves
+      the files of FEMM 4.2 (checked 2026-12-02);
     - [ ] guide of the users: installation of FEMM 5.0 (next to 4.2: for the user only), files of FEMM 4.2, links of
           the messages of the GUI (`s_simu.py`: page of FEMM 4.2).
   - [ ] Then Steps 11 (FEMM 5.0), 12 (look-up tables).

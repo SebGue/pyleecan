@@ -58,6 +58,9 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - A method which can't do without an optional object or value says so (`LamSlot needs a slot`, `You
   must set Lmag`: `ValueError`) in place of an `AttributeError` on None.
 - `LamSlotMag.build_geometry`: `is_magnet` is the last argument, as in the other laminations.
+- Magnetic solve (`MagFEMM`, `MagElmer`): a slice is solved by `solve_slice` (was `comp_flux_airgap`). `MagFEMM`:
+  `solve_timesteps` (was `solve_FEMM` and `solve_FEMM_parallel`: one worker is the usual case of several),
+  `solve_worker`, `solve_timestep`; `comp_flux_airgap` reads the air gap flux density from the solution of FEMM.
 - `Ndisc` is accepted by `comp_height` and `comp_surface` of every slot (not used by the analytical
   ones); `Slot.build_geometry_active(Nrad, Ntan, is_simplified, ...)` on every slot.
 - **Containers given as arguments**: `slot.comp_height()` -> `slot.comp_height(lam=lam)`
@@ -272,6 +275,8 @@ Machine, slots and windings:
 - `MeshSolution.replace_solution`: infinite recursion; `MeshVTK.convert` to `MeshVTK`;
   `SliceModel.plot`.
 - FEMM handler: `callfemm_noeval` (`TypeError`).
+- `MagFEMM` without sliding band: the drawn file (or the file of the user, with one worker) was replaced by the one of
+  the last time step, the rotor turned: a simulation reusing it (`import_file`) started from a wrong position.
 - Plots of a simulation with one time step (simulation page of the GUI): x axis with equal limits (a warning of matplotlib),
   `plot_2D_Data` when no axis has several values (`UnboundLocalError`); the "flux 3D FFT" plot of the GUI failed in v1 too.
 - Pareto front of the genetic and Bayesian solvers: one color given as `c` (warning of matplotlib).
