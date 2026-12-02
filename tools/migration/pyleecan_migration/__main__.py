@@ -179,14 +179,14 @@ def main(argv=None):
             print(f"{path}: not converted, {error}")
             continue
         if args.diff and report.changes:
-            sys.stdout.writelines(
-                difflib.unified_diff(
-                    before.splitlines(keepends=True),
-                    converted.splitlines(keepends=True),
-                    str(path),
-                    f"{path} (v2)",
-                )
-            )
+            for line in difflib.unified_diff(  # Lines without their ends (\r\n too)
+                before.splitlines(),
+                converted.splitlines(),
+                str(path),
+                f"{path} (v2)",
+                lineterm="",
+            ):
+                print(line)
         if report.changes or report.todo:
             reports.append(report)
     for report in reports:

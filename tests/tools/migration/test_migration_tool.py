@@ -253,3 +253,15 @@ def test_h5_file(tmp_path, capsys):
     assert np.array_equal(data.axes[0].values, np.linspace(0, 1, 2000))
     assert data.axes[0].is_components is False
     assert command.main(["files", str(tmp_path)]) == 1  # Not overwritten
+
+
+def test_diff_crlf(tmp_path, capsys):
+    """A file with Windows line ends: one line of the diff per line"""
+    source = b"from pyleecan.Functions.load import load\r\nx = 1\r\n"
+    (tmp_path / "script.py").write_bytes(source)
+    assert command.main([str(tmp_path), "--diff"]) == 0
+    out = capsys.readouterr().out
+    assert (
+        "-from pyleecan.Functions.load import load\n+from pyleecan import load\n" in out
+    )
+    assert "\r" not in out
