@@ -168,18 +168,6 @@ class femm_pyleecan:
 
         return Rint, Rext
 
-    def _run_lua(self, name: str, **values) -> None:
-        """Run a Lua script of this folder in FEMM 4.2, its words being replaced by the values."""
-        with open(os.path.join(os.path.dirname(__file__), name)) as file:
-            script = file.read()
-        for word, value in values.items():
-            script = script.replace(word, str(value))
-        path = values["my_path"] + ".lua"
-        with open(path, "w") as file:
-            file.write(script)
-        self.handler.callfemm(f'dofile("{path}")')
-        os.remove(path)
-
     def add_BH_curve(self, BH: np.ndarray, mat_name: str) -> None:
         """Add the BH curve of a lamination on femm
 
@@ -2091,7 +2079,7 @@ class femm_pyleecan:
         base = base.replace("\\", "/")
         path_angle, path_flux = base + "_angle.txt", base + "_flux.txt"
         np.savetxt(path_angle, degrees, fmt="%.17g")
-        self._run_lua(
+        self.handler.run_lua(
             "get_airgap_flux_femm.lua",
             my_path=base,
             my_number=len(degrees),
@@ -2137,7 +2125,7 @@ class femm_pyleecan:
             )
             return nodes, elements, results
         base = base.replace("\\", "/")
-        self._run_lua("get_mesh_data_femm.lua", my_path=base)
+        self.handler.run_lua("get_mesh_data_femm.lua", my_path=base)
         arrays = []
         for name in ("nodes", "elements", "results"):
             path = f"{base}_{name}.txt"

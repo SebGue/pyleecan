@@ -129,6 +129,28 @@ class _FEMMHandler(object):
         if len(arg) == 0 or arg[0] == 0:
             self.main_restore()
 
+    def run_lua(self, name: str, **values) -> None:
+        """Run a Lua script of the folder of the FEMM interface, its words being replaced by values
+
+        The script is written next to the files of my_path (one of the values), then removed.
+
+        Parameters
+        ----------
+        name : str
+            File name of the script
+        **values
+            {word of the script: value}; my_path: beginning of the path of the script
+        """
+        with open(os.path.join(os.path.dirname(__file__), name)) as file:
+            script = file.read()
+        for word, value in values.items():
+            script = script.replace(word, str(value))
+        path = values["my_path"] + ".lua"
+        with open(path, "w") as file:
+            file.write(script)
+        self.callfemm(f'dofile("{path}")')
+        os.remove(path)
+
 
 def _read_result(text):
     """Values of the text given by FEMM for a command: "[ 1.5 2 ]", "error: ..." or ""."""
