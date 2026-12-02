@@ -116,5 +116,5 @@ def test_plot_LSPM(tmp_path):
     LSPM.stator = stator
     LSPM.rotor = rotor
     LSPM.shaft = Shaft(Drsh=rotor.Rint * 2)
-    # LSPM.save(join(DATA_DIR, "machine", "LSPM_001.json"))
+    # LSPM.save(library_path("machine", "LSPM_001"))
     LSPM.plot(is_show_fig=False, save_path=join(tmp_path, "test_LSPM.png"))

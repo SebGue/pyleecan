@@ -14,7 +14,8 @@ Converted:
 - container arguments whose value is in the call: ``machine.stator.slot.comp_surface()``
   -> ``machine.stator.slot.comp_surface(lam=machine.stator)``;
 - module names in strings (``mock.patch("pyleecan.Classes...")``);
-- folders of the library: ``join(DATA_DIR, "Machine", ...)``.
+- folders of the library: ``join(DATA_DIR, "Machine", ...)``; a file of the library:
+  ``library_path("machine", "X.json")`` (subfolders by type in v2).
 """
 
 import ast
@@ -357,7 +358,11 @@ class _Converter:
         return isinstance(parent, ast.Call) and parent.func is node
 
     def convert_library_path(self, node):
-        """join(DATA_DIR, "Machine", ...): folders of the library in lowercase."""
+        """join(DATA_DIR, "Machine", ...): folders of the library in lowercase.
+
+        A file of the library is in a subfolder of its type in v2:
+        join(DATA_DIR, "Machine", "X.json") -> library_path("machine", "X.json").
+        """
         if len(node.args) < 2:
             return
         root, folder = node.args[:2]
@@ -368,6 +373,15 @@ class _Converter:
             and folder.value in ("Machine", "Material")
         ):
             text = self.text(folder)
+            if len(node.args) == 3 and not node.keywords:
+                file_name = self.text(node.args[2])
+                self.edit(
+                    self.start(node),
+                    self.end(node),
+                    f"library_path({text.lower()}, {file_name})",
+                )
+                self.new_imports.add(("pyleecan", "library_path"))
+                return
             self.edit(self.start(folder), self.end(folder), text.lower())
 
     def convert_call(self, node):

@@ -107,7 +107,9 @@ slot.
   `load(path)`.
 - Own classes: `from pyleecan.model import PyleecanModel, NDArray, Complex`.
 - Library of pyleecan: `load_machine("Toyota_Prius")` (`from pyleecan import load_machine`) in place of
-  `load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))`, whose folder is now in lowercase (converted by the tool).
+  `load(join(DATA_DIR, "Machine", "Toyota_Prius.json"))`. The files of the library are in subfolders by type
+  (`machine/ipmsm`, `material/magnet`...): a path is `library_path("machine", "Toyota_Prius.json")`
+  (converted by the tool), a folder is in lowercase (`join(DATA_DIR, "machine")`).
 - **Validation.** A value is checked when it is set: `CheckTypeError`,
   `CheckMinError`, `CheckMaxError` (`pyleecan.errors`). An int given to a float field is
   stored as a float. An unknown attribute is refused: store extra data elsewhere.

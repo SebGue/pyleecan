@@ -3036,6 +3036,15 @@ do not block the other Phase 2 increments.
         (Python 3.11 to 3.14, PySide6, extras; the warning on Python 3.11 and PySide2 is wrong), new documentation in place
         of the pyleecan.org links, FEMM (5.0, Linux), ruff badge instead of black, migration from v1 (`GUIDE.md`),
         tutorials, roadmap.
+  - [x] (2026-12-02) Coverage and unused code (asked by the maintainer): [coverage.md](coverage.md). 80 % of the
+        lines without the `very_slow` and Elmer tests; lowest: `structural`, `loss`, `magnetics`, `electrical`.
+  - [ ] To decide (coverage.md): the 37 functions never used (`VectorField.change_periodicity`,
+        `DataND.compare_*_along`, `has_period`...): delete or test; a library machine for `MachineDFIM`,
+        `MachineSRM`, `MachineUD` (none today); tests on the minimum list of machines (Toyota_Prius, Benchmark,
+        SPMSM_015 external rotor, Railway_Traction, SynRM_001, Renault_Zoe, LSPM_001).
+  - [x] (2026-12-02) Library sorted in subfolders (asked by the maintainer): machines by class (`machine/ipmsm`...),
+        materials by kind (`material/lamination`, `magnet`, `conductor`, `steel`, `insulator`); `library_path`;
+        the migration tool converts `join(DATA_DIR, "Machine", "X.json")` to `library_path("machine", "X.json")`.
   - [ ] Values of the configuration file of the user (`config.json`) checked when read (noted 2026-12-02): a wrong
         type or an unknown key is used without check today and fails later. Small pydantic model or type checks in
         `_core/config/config.py`, a warning and the default value. Decided with the maintainer: the defaults

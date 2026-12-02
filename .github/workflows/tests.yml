@@ -110,5 +110,9 @@ jobs:
       - name: Failures in the summary of the run
         if: failure()
         run: |
-          text=$(grep -aE "^(FAILED|ERROR) |passed|failed|[Ff]atal|Timeout|^E  " tests.log | cut -c1-200 | tail -n 60 || true)
+          text=$(grep -aE "^(FAILED|ERROR) |passed|failed|[Ff]atal|Timeout|Abort|core dumped|^E  |^  File " tests.log | cut -c1-200 | tail -n 60 || true)
           echo "$text" >> "$GITHUB_STEP_SUMMARY"
+          # Annotation: readable without logging in to GitHub (crash: last lines of the log)
+          [ -n "$text" ] || text=$(tail -n 30 tests.log | cut -c1-200)
+          text="${text//'%'/'%25'}"; text="${text//$'\r'/}"; text="${text//$'\n'/'%0A'}"
+          echo "::error title=Failed FEMM tests::$text"

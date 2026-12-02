@@ -167,6 +167,6 @@ def test_LSRPM(tmp_path):
     LSRPM = MachineIPMSM(
         name="LSRPM LSEE", stator=stator, rotor=rotor, shaft=shaft, frame=None
     )
-    # LSRPM.save(join(DATA_DIR, "machine", "LSRPM_001.json"))
+    # LSRPM.save(library_path("machine", "LSRPM_001"))
 
     LSRPM.plot(is_show_fig=False, save_path=join(tmp_path, "test_LSRPM.png"))

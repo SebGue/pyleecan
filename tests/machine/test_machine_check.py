@@ -1,12 +1,10 @@
 """Machine.check: machines of the library, rules of the laminations, slots, conductors"""
 
-from glob import glob
-from os.path import basename, join
 
 import pytest
 
 from pyleecan import load
-from pyleecan.definitions import DATA_DIR
+from pyleecan._core.io.load import library_files, library_path
 from pyleecan.errors import (
     C12_WireDontFit,
     LC_VentYokeOut,
@@ -19,7 +17,7 @@ from pyleecan.errors import (
 from pyleecan.machine import CondType12, LamHole, LamSlot
 from pyleecan.slot import SlotW28, SlotWLSRPM, VentilationCirc
 
-MACHINES = [basename(path)[:-5] for path in glob(join(DATA_DIR, "machine", "*.json"))]
+MACHINES = sorted(library_files("machine"))
 REFUSED = {
     # Ring larger than the bore of the stator
     "SCIM_006": M1C_RingTooLarge,
@@ -30,7 +28,7 @@ REFUSED = {
 
 
 def load_machine(name):
-    return load(join(DATA_DIR, "machine", name + ".json"))
+    return load(library_path("machine", name))
 
 
 @pytest.mark.parametrize("name", sorted(MACHINES))

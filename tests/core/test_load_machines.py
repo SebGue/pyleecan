@@ -2,7 +2,6 @@
 
 import importlib
 import re
-from glob import glob
 from os.path import basename, join
 
 import pytest
@@ -10,7 +9,8 @@ import pytest
 from pyleecan import load_machine
 from pyleecan._core.equality import values_equal
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.definitions import DATA_DIR, MAIN_DIR
+from pyleecan._core.io.load import library_files
+from pyleecan.definitions import MAIN_DIR
 from tests._test_paths import package_modules
 
 def module_names():
@@ -38,7 +38,7 @@ def test_import(module):
 
 @pytest.mark.parametrize(
     "path",
-    sorted(glob(join(DATA_DIR, "machine", "*.json"))),
+    sorted(library_files("machine").values()),
     ids=lambda path: basename(path),
 )
 def test_load_machine(path):

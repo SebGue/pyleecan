@@ -13,6 +13,7 @@ from pyleecan.slot.slot_m10 import SlotM10
 from pyleecan.slot.slot_m11 import SlotM11
 from pyleecan.slot.slot_circ import SlotCirc
 from pyleecan.definitions import DATA_DIR
+from pyleecan import library_path
 from pyleecan._core.io.load import load_matlib, load
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.d_notch_tab.d_notch_tab import DNotchTab
@@ -53,7 +54,7 @@ class TestNotcheAddition(object):
 
         # Loading Prius machine
         return_value = (
-            join(DATA_DIR, "machine", machine_name + ".json"),
+            library_path("machine", machine_name),
             "Json (*.json)",
         )
         with mock.patch(

@@ -61,8 +61,9 @@ def convert(source):
             "import os\nfrom pyleecan.definitions import DATA_DIR\n"
             "a = os.path.join(DATA_DIR, 'Machine', 'A.json')\n"
             'b = join(DATA_DIR, "Material")\nc = join(x, "Machine")\n',
-            "import os\nfrom pyleecan.definitions import DATA_DIR\n"
-            "a = os.path.join(DATA_DIR, 'machine', 'A.json')\n"
+            "from pyleecan import library_path\nimport os\n"
+            "from pyleecan.definitions import DATA_DIR\n"
+            "a = library_path('machine', 'A.json')\n"
             'b = join(DATA_DIR, "material")\nc = join(x, "Machine")\n',
         ),
         # Constructors

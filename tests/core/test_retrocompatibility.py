@@ -6,7 +6,7 @@ from os.path import isfile, join
 import pytest
 from numpy import array_equal
 from pyleecan._core.equality import differences
-from pyleecan.definitions import DATA_DIR
+from pyleecan import library_path
 from pyleecan._core.io.load import load
 from pyleecan._core.io.retrocompatibility import convert_init_dict, is_before_version, convert_Wmag_Hmag, is_Wmag_Hmag
 from tests._test_paths import TEST_DATA_DIR
@@ -56,7 +56,7 @@ OPM_list.append(  # VarLoadCurrent (I0/Phi0/Tem)
 hole_list = list()
 hole_list.append(  # WindingCW1L
     {
-        "ref": join(DATA_DIR, "machine", "BMW_i3.json"),
+        "ref": library_path("machine", "BMW_i3"),
         "old": join(TEST_DATA_DIR, "retrocompatibility", "label", "BMW_i3.json"),
     }
 )
@@ -97,37 +97,37 @@ opti_list.append(
 wind_list = list()
 # wind_list.append(  # WindingSC + WindingDW2L
 #     {
-#         "ref": join(DATA_DIR, "machine", "SCIM_001.json"),
+#         "ref": library_path("machine", "SCIM_001"),
 #         "old": join(TEST_DATA_DIR, "retrocompatibility", "winding", "SCIM_001.json"),
 #     }
 # )
 wind_list.append(  # WindingCW1L
     {
-        "ref": join(DATA_DIR, "machine", "SPMSM_002.json"),
+        "ref": library_path("machine", "SPMSM_002"),
         "old": join(TEST_DATA_DIR, "retrocompatibility", "winding", "SPMSM_002.json"),
     }
 )
 wind_list.append(  # WindingCW2LT
     {
-        "ref": join(DATA_DIR, "machine", "SPMSM_015.json"),
+        "ref": library_path("machine", "SPMSM_015"),
         "old": join(TEST_DATA_DIR, "retrocompatibility", "winding", "SPMSM_015.json"),
     }
 )
 wind_list.append(  # WindingUD
     {
-        "ref": join(DATA_DIR, "machine", "SPMSM_020.json"),
+        "ref": library_path("machine", "SPMSM_020"),
         "old": join(TEST_DATA_DIR, "retrocompatibility", "winding", "SPMSM_020.json"),
     }
 )
 # wind_list.append(  # WindingSC + WindingDW2L
 #     {
-#         "ref": join(DATA_DIR, "machine", "Tesla_S.json"),
+#         "ref": library_path("machine", "Tesla_S"),
 #         "old": join(TEST_DATA_DIR, "retrocompatibility", "winding", "Tesla_S.json"),
 #     }
 # )
 wind_list.append(  # WindingDW1L
     {
-        "ref": join(DATA_DIR, "machine", "Toyota_Prius.json"),
+        "ref": library_path("machine", "Toyota_Prius"),
         "old": join(
             TEST_DATA_DIR, "retrocompatibility", "winding", "Toyota_Prius.json"
         ),
@@ -137,7 +137,7 @@ wind_list.append(  # WindingDW1L
 Hmag_Wmag_list = list()
 Hmag_Wmag_list.append(  # WindingCW1L
     {
-        "ref": join(DATA_DIR, "machine", "Benchmark.json"),
+        "ref": library_path("machine", "Benchmark"),
         "old": join(
             TEST_DATA_DIR, "retrocompatibility", "wmag_hmag", "Benchmark_old.json"
         ),

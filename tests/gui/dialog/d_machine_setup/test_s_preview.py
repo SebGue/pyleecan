@@ -9,13 +9,13 @@ from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.s_simu.s_simu import SSimu
 from pyleecan.gui.dialog.d_machine_setup.s_preview.s_preview import SPreview
 from pyleecan.definitions import DATA_DIR
-from pyleecan._core.io.load import load_matlib
+from pyleecan._core.io.load import library_path, load_matlib
 
 matlib_path = join(DATA_DIR, "material")
 machine_path = join(DATA_DIR, "machine")
 
 SCIM_dict = {
-    "file_path": join(machine_path, "Railway_Traction.json").replace("\\", "/"),
+    "file_path": library_path("machine", "Railway_Traction"),
     "table": [
         ("Machine Type", "SCIM"),
         ("Stator slot number", "36"),
@@ -34,7 +34,7 @@ SCIM_dict = {
     "Nrow": 13,
 }
 IPMSM_dict = {
-    "file_path": join(machine_path, "Toyota_Prius.json").replace("\\", "/"),
+    "file_path": library_path("machine", "Toyota_Prius"),
     "table": [
         ("Machine Type", "IPMSM"),
         ("Stator slot number", "48"),

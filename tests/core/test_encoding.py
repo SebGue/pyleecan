@@ -13,7 +13,7 @@ import pytest
 from pyleecan._core.errors import FormatError, LoadMissingFileError
 from pyleecan._core.functions import SourceFunction
 from pyleecan._core.io.encoding import MAX_LIST, decode, encode
-from pyleecan._core.io.load import load, load_dict, load_list
+from pyleecan._core.io.load import library_path, load, load_dict, load_list
 from pyleecan._core.io.saver import save
 from pyleecan.definitions import DATA_DIR
 from pyleecan.import_data import ImportMatrixVal
@@ -195,8 +195,8 @@ def test_v1_not_finite(tmp_path):
 
 
 def test_v1_gz_and_bom(tmp_path):
-    content = (Path(DATA_DIR) / "machine" / "Toyota_Prius.json").read_bytes()
-    machine = load((Path(DATA_DIR) / "machine" / "Toyota_Prius.json").as_posix())
+    content = Path(library_path("machine", "Toyota_Prius")).read_bytes()
+    machine = load(Path(library_path("machine", "Toyota_Prius")).as_posix())
     (tmp_path / "gz.json.gz").write_bytes(gzip.compress(content))
     (tmp_path / "bom.json").write_bytes(b"\xef\xbb\xbf" + content)
     assert load((tmp_path / "gz.json.gz").as_posix()) == machine

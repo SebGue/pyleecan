@@ -39,17 +39,59 @@ def load(source: str | dict):
     return Loader.load(source)
 
 
-def _load_from_library(folder: str, name: str):
-    """Load an object of the library of pyleecan"""
+def library_files(folder: str) -> dict[str, str]:
+    """Files of the library of pyleecan, in all the subfolders
+
+    Parameters
+    ----------
+    folder : str
+        "machine" (subfolders by type: "ipmsm", "scim"...) or "material" (by kind:
+        "lamination", "magnet"...)
+
+    Returns
+    -------
+    paths : dict
+        {name of the file without .json: path}
+    """
     from pyleecan.definitions import DATA_DIR
 
-    path = os.path.join(DATA_DIR, folder)
-    names = sorted(file[:-5] for file in os.listdir(path) if file.endswith(".json"))
-    if name not in names:
+    paths = {}
+    for dirpath, dirnames, filenames in os.walk(os.path.join(DATA_DIR, folder)):
+        dirnames.sort()
+        for file_name in sorted(filenames):
+            if file_name.endswith(".json"):
+                path = os.path.join(dirpath, file_name).replace("\\", "/")
+                paths[file_name[:-5]] = path
+    return paths
+
+
+def library_path(folder: str, name: str) -> str:
+    """Path of a file of the library of pyleecan, whatever its subfolder
+
+    Parameters
+    ----------
+    folder : str
+        "machine" or "material"
+    name : str
+        Name of the file, with or without .json ("Toyota_Prius")
+
+    Returns
+    -------
+    path : str
+        Path of the file
+    """
+    paths = library_files(folder)
+    name = name.removesuffix(".json")
+    if name not in paths:
         raise ValueError(
-            f"No {folder} {name!r} in the library of pyleecan: {', '.join(names)}"
+            f"No {folder} {name!r} in the library of pyleecan: {', '.join(sorted(paths))}"
         )
-    return load(os.path.join(path, name + ".json").replace("\\", "/"))
+    return paths[name]
+
+
+def _load_from_library(folder: str, name: str):
+    """Load an object of the library of pyleecan"""
+    return load(library_path(folder, name))
 
 
 def load_machine(name: str) -> Machine:

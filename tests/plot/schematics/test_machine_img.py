@@ -1,27 +1,25 @@
 import pytest
-from pyleecan._core.io.load import load
+from pyleecan._core.io.load import library_path, load
 
-from pyleecan.definitions import DATA_DIR
 from os.path import join
 from pyleecan.scidatatool.plot.figure import init_fig
 
 
-MACH_PATH = join(DATA_DIR, "machine")
 mach_test = list()
 mach_test.append(
-    {"json_path": join(MACH_PATH, "Railway_Traction.json"), "machine_name": "SCIM"}
+    {"json_path": library_path("machine", "Railway_Traction"), "machine_name": "SCIM"}
 )
 mach_test.append(
-    {"json_path": join(MACH_PATH, "Toyota_Prius.json"), "machine_name": "IPMSM"}
+    {"json_path": library_path("machine", "Toyota_Prius"), "machine_name": "IPMSM"}
 )
 mach_test.append(
-    {"json_path": join(MACH_PATH, "SynRM_001.json"), "machine_name": "SynRM"}
+    {"json_path": library_path("machine", "SynRM_001"), "machine_name": "SynRM"}
 )
 mach_test.append(
-    {"json_path": join(MACH_PATH, "Benchmark.json"), "machine_name": "SPMSM"}
+    {"json_path": library_path("machine", "Benchmark"), "machine_name": "SPMSM"}
 )
 mach_test.append(
-    {"json_path": join(MACH_PATH, "LSPM_001.json"), "machine_name": "LSPM"}
+    {"json_path": library_path("machine", "LSPM_001"), "machine_name": "LSPM"}
 )
 
 

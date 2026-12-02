@@ -7,6 +7,7 @@ import pytest
 from PySide6.QtWidgets import QApplication, QMessageBox
 
 from pyleecan._core.io.load import LIB_KEY, load, load_matlib
+from pyleecan import library_path
 from pyleecan.definitions import DATA_DIR
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_mat_lib.d_mat_lib import DMatLib
@@ -68,10 +69,10 @@ def test_library_material_not_deleted(widget):
 
 
 def test_machine_not_saved_in_the_library(tmp_path, library):
-    machine = load((LIBRARY / "machine" / "Toyota_Prius.json").as_posix())
+    machine = load(library_path("machine", "Toyota_Prius"))
     widget = DMachineSetup(machine=machine, machine_path=tmp_path.as_posix())
     assert widget.get_load_dir() == (LIBRARY / "machine").as_posix()  # Nothing saved
-    path = (LIBRARY / "machine" / "Toyota_Prius.json").as_posix()
+    path = library_path("machine", "Toyota_Prius")
     module = "pyleecan.gui.dialog.d_machine_setup.d_machine_setup"
     with (
         mock.patch(f"{module}.QFileDialog.getSaveFileName", return_value=(path, "")),

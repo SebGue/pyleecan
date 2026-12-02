@@ -11,7 +11,7 @@ install()  # Errors of the v1 imports
 
 def __getattr__(name):
     """Public names given on first access: ``from pyleecan import load``."""
-    if name in ("load", "load_machine", "load_material"):
+    if name in ("load", "load_machine", "load_material", "library_path"):
         from pyleecan._core.io import load as module
 
         return getattr(module, name)

@@ -11,7 +11,7 @@ import pytest
 
 import pyleecan.definitions as definitions
 from pyleecan._core.config import paths
-from pyleecan._core.io.load import LIB_KEY, load_matlib
+from pyleecan._core.io.load import LIB_KEY, library_path, load_matlib
 from pyleecan.material import Material
 from pyleecan._core.config.config import get_config_dict, save_config_dict
 from pyleecan._core.config.user_files import (
@@ -46,7 +46,7 @@ def v1_dir(user_dir):
     """Folder of a user of v1: copies of the library, own and modified files."""
     for name, v1_name in (("machine", "Machine"), ("material", "Material")):
         (user_dir / v1_name).mkdir(parents=True)
-        for path in (LIBRARY / name).glob("*.json"):
+        for path in (LIBRARY / name).rglob("*.json"):  # Flat folders in v1
             if _digest(path) not in _v1_library().get(path.name, ()):
                 continue  # Changed since v1
             copyfile(path, user_dir / v1_name / path.name)
@@ -141,7 +141,9 @@ def test_old_v1_library_recognized(tmp_path):
     """Line endings do not count."""
     v1, v2 = tmp_path / "v1", tmp_path / "v2"
     v1.mkdir()
-    data = (LIBRARY / "material" / "Copper1.json").read_bytes().replace(b"\r\n", b"\n")
+    data = (
+        Path(library_path("material", "Copper1")).read_bytes().replace(b"\r\n", b"\n")
+    )
     (v1 / "Copper1.json").write_bytes(data.replace(b"\n", b"\r\n"))
     (v1 / "mine.json").write_bytes(data)
     assert copy_user_files(str(v1), str(v2)) == 1

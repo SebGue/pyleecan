@@ -11,6 +11,7 @@ from tests.gui import gui_option  # Set unit as [m]
 from pyleecan.machine.bore_flower import BoreFlower
 from pyleecan.machine.bore_sine_pole import BoreSinePole
 from pyleecan.definitions import DATA_DIR
+from pyleecan import library_path
 from pyleecan._core.io.load import load_matlib, load
 from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup
 from pyleecan.gui.dialog.d_machine_setup.d_bore.d_bore import DBore
@@ -52,7 +53,7 @@ class TestBoreAddition(object):
 
         # Loading Prius machine
         return_value = (
-            join(DATA_DIR, "machine", machine_name + ".json"),
+            library_path("machine", machine_name),
             "Json (*.json)",
         )
         with mock.patch(

@@ -43,6 +43,9 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   after a first Next; an unfinished machine can be saved. Simulation and materials: a refused
   or missing value is shown, and stops the run or the save.
 - `load_machine("Toyota_Prius")`, `load_material("Copper1")`: library of pyleecan, without its path.
+  The library is sorted in subfolders: machines by type (`machine/ipmsm`, `machine/scim`...), materials
+  by kind (`material/lamination`, `material/magnet`...); `library_path("machine", "Toyota_Prius")` gives
+  the path of a file.
 - `Class.from_object(other)`: object of another class with the shared fields.
 - `PYLEECAN_USER_DIR`: folder of the user files.
 - Installation extras `gmsh`, `optimization`, `omp`, `all`.

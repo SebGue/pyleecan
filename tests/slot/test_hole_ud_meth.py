@@ -5,7 +5,7 @@ import pytest
 from pyleecan.slot.hole_ud import HoleUD
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.geometry.surf_line import SurfLine
-from pyleecan.definitions import DATA_DIR
+from pyleecan import library_path
 from pyleecan._core.io.load import load
 from pyleecan.definitions import dict_2D
 from pyleecan.simulation.simu1 import Simu1
@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 # For AlmostEqual
 DELTA = 1e-4
 
-mach_path = join(DATA_DIR, "machine", "Toyota_Prius.json")
+mach_path = library_path("machine", "Toyota_Prius")
 if isfile(mach_path):
     Toyota_Prius = load(mach_path)
 
