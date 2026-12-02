@@ -3031,6 +3031,11 @@ do not block the other Phase 2 increments.
         (Python 3.11 to 3.14, PySide6, extras; the warning on Python 3.11 and PySide2 is wrong), new documentation in place
         of the pyleecan.org links, FEMM (5.0, Linux), ruff badge instead of black, migration from v1 (`GUIDE.md`),
         tutorials, roadmap.
+  - [ ] Values of the configuration file of the user (`config.json`) checked when read (noted 2026-12-02): a wrong
+        type or an unknown key is used without check today and fails later. Small pydantic model or type checks in
+        `_core/config/config.py`, a warning and the default value. Decided with the maintainer: the defaults
+        (`DEFAULT_CONFIG`), the style of the schematics (`machine/utils/schematics.py`) and the labels
+        (`machine/utils/labels.py`) stay Python constants, no YAML/TOML/JSON file for them.
   - [ ] `slow` optimization tests which fail (found 2026-12-01, without FEMM): `test_binh_and_korn_bayes`,
         `test_zdt3_bayes` (vendored smoot: option `random_state` not declared). `test_binh_and_korn`, `test_zdt3`:
         fixed 2026-12-02 (`plot_pareto`).
