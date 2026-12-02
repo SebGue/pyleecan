@@ -4,6 +4,7 @@ import pytest
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.utils.omp import comp_undersampled_axe, comp_undersampling
+from pyleecan.scidatatool.utils.omp import omp
 
 
 def test_omp_SMV():
@@ -183,3 +184,15 @@ def test_comp_undersampling():
 
     assert len(M) == len(Time_undersampled.values)
     np.testing.assert_array_equal(M, comp_undersampled_axe(Time, Time_undersampled))
+
+
+def test_omp_dictionary():
+    """The dictionaries given are used"""
+    pytest.importorskip("sklearn")
+    time = np.linspace(0, 1, 50, endpoint=False)
+    kept = np.arange(0, 50, 2)
+    atoms = np.stack([np.ones(50), time, time**2], axis=1)
+    atoms /= np.linalg.norm(atoms[kept], axis=0)
+    signal = atoms @ np.array([[0.0], [2.0], [0.0]])
+    result = omp(signal[kept], kept, 50, n_coefs=1, dictionary=(atoms[kept], atoms))
+    np.testing.assert_allclose(result.ravel(), signal.ravel(), atol=1e-12)

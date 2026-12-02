@@ -56,10 +56,9 @@ The tasks are in [phase2_release.md](phase2_release.md). Left for the next sessi
       test of `tests/conventions`, the GUI apart). About 120 files do not follow it today, for example:
       `magnetics/test_femm_*` (`test_femm_parallel` -> `test_mag_femm_parallel`, `test_femm_periodicity` ->
       `test_mag_femm_periodicity`...), `force/test_agsf_spectrum` (`test_force_mt_agsf_spectrum`?),
-      `mesh/test_get_field`... (`test_mesh_mat_*`, `test_mesh_solution_*`), `scidatatool/test_fft`
-      (`test_fft_functions`), `machine/test_plot_axis`, `simulation/test_varload` (`test_var_load_current`),
+      `mesh/test_get_field`... (`test_mesh_mat_*`, `test_mesh_solution_*`), `machine/test_plot_axis`, `simulation/test_varload` (`test_var_load_current`),
       `interfaces/gmsh/test_gmsh`, `test_gmsh2` (`test_gmsh_pyleecan_*`), `interfaces/femm/test_femm_versions`
-      (`test_handlers`), the `*_review` files (split by module). The tests of functions (`utils/`) named after
+      (`test_handlers`), the `*_review` files (split by module, as done for `scidatatool`). The tests of functions (`utils/`) named after
       the function module. Renames in commits apart (`.git-blame-ignore-revs`).
 - [ ] Tests of the FEMM interface gathered in `tests/src_pyleecan/interfaces/femm`, one file per module:
       `test_femm_handler.py` (today in `core/test_small_packages_review.py`: `callfemm_noeval`,
@@ -69,18 +68,6 @@ The tasks are in [phase2_release.md](phase2_release.md). Left for the next sessi
       air gap flux and of the mesh, today in `test_femm_versions.py` with a fake handler; `comp_flux_wind`,
       `comp_torque`: only through the simulations of `magnetics`). Same for `elmer`, `gmsh` (and `pyvista`,
       no test of its own).
-- [ ] `tests/src_pyleecan/scidatatool` mirrors `scidatatool` (its `plot/` and `utils/` subfolders), with the
-      names of the modules tested (moves and renames in commits apart):
-  - `plot/`: `test_figure` (`figure.py`), `test_plot` (2D and 3D: `test_plot_2d`, `test_plot_3d`), `test_plot_octave`
-    (`plot_2d`?), the animations of `test_scidatatool_review` (`test_gif`);
-  - `utils/`: `test_fft` (`test_fft_functions`), `test_ndft` (`test_nudft_functions`), `test_sum_conv`
-    (`test_sum_convolution`), `test_change_referential`, `test_dqh_transformation` and `_freq`,
-    `test_filter_spectral_leakage`, `test_omp`, `test_set_routines`, the `rect_window` and `omp` tests of
-    `test_scidatatool_review`;
-  - at the root, named after the class: `test_datadual` (`test_data_dual`), `test_vectfield` (`test_vector_field`),
-    `test_normalization_retrocompatibility` (`test_normalization`); the tests of the `DataND` methods
-    (`test_get_data_along`, `test_axes_request`, `test_slice`, `test_period`, `test_filter`, `test_export`,
-    `test_convert`) to `test_data_nd_<feature>` (or `test_requested_axis` for the requests of axes).
 - [ ] Redundant or outdated tests (audit of 2026-12-02, `tests/` without `validation` and `to_check`), to delete,
       merge or give a check:
   - **Tests with nothing checked** (88, figures or a run only; GUI apart): the plots of `machine`
@@ -88,8 +75,7 @@ The tasks are in [phase2_release.md](phase2_release.md). Left for the next sessi
     `test_notches_plot`, `test_plot_conductor`, `test_lspm`, `test_lsrpm_plot`, `test_machine_img`), of `slot`
     (`test_plot_schematics`, `test_slot_lsrpm_plot` 5, `test_hole_lsrpm` 3: mass, surface and volume printed
     only, `test_hole_convention` 3, `test_slot_16_plot`, `test_hole_50_plot`, `test_rounding`), of `mesh`
-    (`test_plot_contour`, `test_plot_mesh`, `test_plot_meshsol` 4), of `scidatatool` (`test_plot` 4,
-    `test_plot_octave`, `test_export`, `test_convert::test_noct`, `test_axes_request::test_request_sum`), `gmsh`
+    (`test_plot_contour`, `test_plot_mesh`, `test_plot_meshsol` 4), of `scidatatool` (`plot/test_plot_octave`, `test_export`, `test_convert::test_noct`, `test_axes_request::test_request_sum`), `gmsh`
     (4), `import_data/test_import_gen_pwm::testDPWM`, `test_import_mesh_unv`, `machine/test_machine_review::
     test_check*` (2). The plots: one figure test per plot method (a file written, its count), the others
     deleted; the computations (`test_hole_lsrpm`): a recorded value.

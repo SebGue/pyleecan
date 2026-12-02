@@ -10,6 +10,7 @@ from pyleecan.scidatatool.data_linspace import DataLinspace
 from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.norm_indices import NormIndices as Norm_indices
 from pyleecan.scidatatool.vector_field import VectorField
+from pyleecan.scidatatool.utils.fft_functions import rect_window
 
 
 def test_fft2_remove_periodicity():
@@ -969,3 +970,11 @@ def test_fft_nyquist(number):
         assert np.abs(result["x"][-1]) == pytest.approx(1)
         back = Signal.time_to_freq().freq_to_time().get_along("time")["x"]
         np.testing.assert_allclose(back, signal, atol=1e-12)
+
+
+def test_rect_window():
+    """Spectrum of M ones, sampled with dt"""
+    freqs, n_samples, dt = np.array([-30.0, 0.0, 12.5, 1 / 0.001]), 20, 0.001
+    times = dt * np.arange(n_samples)
+    expected = np.exp(-2j * np.pi * np.outer(freqs, times)).mean(axis=1)
+    np.testing.assert_allclose(rect_window(freqs, n_samples, dt), expected)

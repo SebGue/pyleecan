@@ -95,3 +95,5 @@ aacca7af5c3cee971efb9227c5de318b95973b41
 b5b426c5c3f5d183cb127274896cd4de0777c5b9
 # tests/src_pyleecan/interfaces mirrors pyleecan/interfaces, test helpers in tests/data (moves only)
 c60ecdbbc068e99986f369679c38d5d9241052d9
+# tests/src_pyleecan/scidatatool mirrors scidatatool (moves only)
+a03fb820d0360e9229f30ff14fdef42ace476255
