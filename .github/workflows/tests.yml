@@ -109,26 +109,42 @@ jobs:
         run: |
           set -o pipefail
           uv run --no-sync pytest -m "femm and not slow and not very_slow and not gui" --timeout=600 --tb=short -rfEs -q 2>&1 | tee tests.log
-      # The abort follows the GUI tests: one step for each file (new machines, preview, simulation)
-      - name: Tests of the GUI, new machines
+      # The abort follows the GUI tests run together, not each file alone: the pairs of files
+      # (new machines N, preview P, simulation S), and the three together as a control
+      - name: Tests of the GUI, N + P
+        if: success() || failure()
+        env:
+          FILES: tests/gui/dialog/d_machine_setup/new_machine tests/gui/dialog/d_machine_setup/test_s_preview.py
+        run: |
+          set -o pipefail
+          echo "== Step N + P" >> tests.log
+          uv run --no-sync pytest $FILES -m "femm and not slow and not very_slow" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
+      - name: Tests of the GUI, N + S
+        if: success() || failure()
+        env:
+          FILES: tests/gui/dialog/d_machine_setup/new_machine tests/gui/dialog/d_machine_setup/test_s_simu.py
+        run: |
+          set -o pipefail
+          echo "== Step N + S" >> tests.log
+          uv run --no-sync pytest $FILES -m "femm and not slow and not very_slow" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
+      - name: Tests of the GUI, P + S
+        if: success() || failure()
+        env:
+          FILES: tests/gui/dialog/d_machine_setup/test_s_preview.py tests/gui/dialog/d_machine_setup/test_s_simu.py
+        run: |
+          set -o pipefail
+          echo "== Step P + S" >> tests.log
+          uv run --no-sync pytest $FILES -m "femm and not slow and not very_slow" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
+      - name: Tests of the GUI, N + P + S
         if: success() || failure()
         run: |
           set -o pipefail
-          uv run --no-sync pytest tests/gui/dialog/d_machine_setup/new_machine -m "femm and not slow and not very_slow" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
-      - name: Tests of the GUI, preview
-        if: success() || failure()
-        run: |
-          set -o pipefail
-          uv run --no-sync pytest tests/gui/dialog/d_machine_setup/test_s_preview.py -m "femm and not slow and not very_slow" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
-      - name: Tests of the GUI, simulation
-        if: success() || failure()
-        run: |
-          set -o pipefail
-          uv run --no-sync pytest tests/gui/dialog/d_machine_setup/test_s_simu.py -m "femm and not slow and not very_slow" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
+          echo "== Step N + P + S" >> tests.log
+          uv run --no-sync pytest -m "femm and not slow and not very_slow and gui" --timeout=600 --tb=short -rfEs -q 2>&1 | tee -a tests.log
       - name: Failures in the summary of the run
         if: failure()
         run: |
-          text=$(grep -aE "^(FAILED|ERROR) |passed|failed|[Ff]atal|Timeout|Abort|core dumped|^E  |^  File " tests.log | cut -c1-200 | tail -n 60 || true)
+          text=$(grep -aE "^== Step|^(FAILED|ERROR) |passed|failed|[Ff]atal|Timeout|Abort|core dumped|^E  |^  File " tests.log | cut -c1-200 | tail -n 60 || true)
           echo "$text" >> "$GITHUB_STEP_SUMMARY"
           # Annotation: readable without logging in to GitHub (crash: last lines of the log)
           [ -n "$text" ] || text=$(tail -n 30 tests.log | cut -c1-200)
