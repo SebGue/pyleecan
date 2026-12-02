@@ -3062,6 +3062,10 @@ do not block the other Phase 2 increments.
       (`xticks` not set, equal limits), the 5 GUI tests count 19 files (the 3D FFT plot failed in v1) and check that
       no plot failed; `plot_pareto` (`solver=` required, data of the XOutput, colors), `test_opti_varopti`,
       `test_binh_and_korn`, `test_zdt3` pass;
+    - [ ] (2026-12-02) CI femm job, Python 3.11 on Linux: Python aborts at its exit (`bool_dealloc`: refcount error of
+      a C extension, PySide6 likely) after the 8 GUI FEMM tests have passed together; each of the 3 files run
+      alone does not abort, nor any run on 3.14 (immortal True and False since 3.12). Hidden by one CI step for
+      each file, not fixed: find the pair of files which aborts, then a reproduction of a few lines;
     - [ ] `very_slow` FEMM tests with 5.0;
     - [ ] wine and file exchange of `_FEMMHandler` (4.2 on Linux): to delete if 5.0 works there;
     - [ ] option to see the window of FEMM in a simulation (`openfemm(0)`), if useful;
