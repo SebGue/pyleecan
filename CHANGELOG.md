@@ -292,6 +292,8 @@ Machine, slots and windings:
 - FFT (`comp_fftn`, `comp_ifftn`) with an even number of samples: the amplitude of the last frequency (Nyquist)
   was doubled, and the signal rebuilt from the spectrum was wrong (AGSF spectrum with 16 time steps).
 - `PostPlot` with a get method needing the output (`elec.get_Is`): an error, the figure not drawn.
+- Loading a file with an unknown class in a field typed `X | None`: a type error ("dict given") instead of the
+  name of the class and of the field.
 - FEMM: boundary conditions of the yoke side of the magnets without symmetry (an index not set).
 - `MagFEMM` without sliding band: the drawn file (or the file of the user, with one worker) was replaced by the one of
   the last time step, the rotor turned: a simulation reusing it (`import_file`) started from a wrong position.

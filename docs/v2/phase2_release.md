@@ -479,8 +479,11 @@ use cases of Step 14) and many `.h5` result files (to check the migration tool).
 - **Guard**: a local `pre-push` hook (not versioned) which refuses a push whose changes hold a word of a deny
   list kept outside the repository (machine and project names, the private paths).
 
-- [ ] Guard installed and checked on a dry run.
+- [x] Guard installed and checked on a dry run (2026-12-02).
 - [ ] Migration tool on the private `.h5` files and notebooks (local report only: failures fixed in the tool).
+      `.h5` (2026-12-02): 126 converted, 104 loaded by v2; the 22 others hold classes of the private work not in
+      v2 yet (`LUTdqGrid`: 19, a time-domain loss model: 3), so with Step 13. Found: an unknown class in a field
+      typed `X | None` gave a type error ("dict given") instead of naming the class (fixed). Notebooks: to do.
 - [ ] Items of Steps 13 to 15 taken one by one: code ported, public test data, private validation run locally.
 
 ## Decisions

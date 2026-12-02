@@ -275,6 +275,25 @@ def test_load_error_wrong_class():
         load(load_file_2)
 
 
+@pytest.mark.parametrize(
+    "data",
+    [
+        {"__class__": "Simu1", "loss": {"__class__": "LossNothing"}},
+        {
+            "__class__": "Output",
+            "simu": {"__class__": "Simu1", "loss": {"__class__": "LossNothing"}},
+        },
+    ],
+)
+def test_load_unknown_class_in_union(data):
+    """An unknown class in a field typed X | None: named, not a type error (dict given)"""
+    with pytest.raises(
+        InitUnKnowClassError,
+        match=r"Unknow class name LossNothing when loading \(field loss\)",
+    ):
+        load(data)
+
+
 @pytest.mark.femm
 def test_save_load_simu(tmp_path):
     """Save the results of a simulation"""

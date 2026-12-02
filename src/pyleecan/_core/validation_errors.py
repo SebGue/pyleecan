@@ -5,7 +5,12 @@ from typing import Union, get_args, get_origin
 
 from pydantic import BaseModel
 
-from pyleecan._core.errors import CheckMaxError, CheckMinError, CheckTypeError
+from pyleecan._core.errors import (
+    CheckMaxError,
+    CheckMinError,
+    CheckTypeError,
+    InitUnKnowClassError,
+)
 from pyleecan._core.field_values import annotation_classes
 
 _MIN_ERRORS = {"greater_than_equal": ("ge", ">="), "greater_than": ("gt", ">")}
@@ -41,7 +46,15 @@ def check_error(cls, error, constructor=False):
     details = error.errors(include_url=False)
     if not details:
         return CheckTypeError(str(error))
-    detail = details[0]
+    # An unknown class first: in a union field (Loss | None) it is not the first error
+    unknown = [item for item in details if item["type"] == "unknown_class"]
+    detail = unknown[0] if unknown else details[0]
+    if unknown:
+        names = [part for part in detail["loc"] if isinstance(part, str)]
+        return InitUnKnowClassError(
+            f"Unknow class name {detail['ctx']['class_name']} when loading"
+            + (f" (field {names[0]})" if names else "")
+        )
     location = detail["loc"]
     name, info, in_item = _error_field(cls, location)
     if name is None:
