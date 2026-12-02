@@ -455,6 +455,27 @@ To decide: before the release (one rename only) or after (a minor version).
       (knowledge base, Step 9).
 - [ ] `StructElmer` (skipped tests, see the backlog) finished or replaced in this step.
 
+### Private material of the maintainer
+
+The maintainer has v1 work which is not public (2026-12-02): an updated `LUTdqGrid`, loss calculations, the
+EEC with PWM, a structural modal analysis, a 5-phase winding machine (not tested yet), notebooks (a base for the
+use cases of Step 14) and many `.h5` result files (to check the migration tool). It feeds Steps 13 to 15, carefully:
+
+- **Nothing private is pushed**: no file, value, name or path of it in the public repository, its history, the
+  commit messages, the tests or these plan files. The private checkout is never added as a remote of the public
+  one (its objects would come with the branches), and is read from its folder only.
+- **Use at first**: to build and validate the new features locally; the tests which read it are local only
+  (a folder ignored by git, skipped without it), their files named anonymously.
+- **What becomes public**, decided by the maintainer for each item: the code (models, methods) rewritten in v2
+  with the migration tool (which is tested this way, Step 9); public data in place of the private one (a library
+  machine, synthetic values) for the tests and the use cases.
+- **Guard**: a local `pre-push` hook (not versioned) which refuses a push whose changes hold a word of a deny
+  list kept outside the repository (machine and project names, the private paths).
+
+- [ ] Guard installed and checked on a dry run.
+- [ ] Migration tool on the private `.h5` files and notebooks (local report only: failures fixed in the tool).
+- [ ] Items of Steps 13 to 15 taken one by one: code ported, public test data, private validation run locally.
+
 ## Decisions
 
 Decisions shared with Phase 1: [phase1_benchmark.md](phase1_benchmark.md#decisions).
