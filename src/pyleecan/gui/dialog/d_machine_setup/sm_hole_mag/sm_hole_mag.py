@@ -24,8 +24,10 @@ class SMHoleMag(Ui_SMHoleMag, QWidget):
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
     # Information for DMachineSetup
     step_name = "Hole"
+    """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
         """Initialize the widget according to machine

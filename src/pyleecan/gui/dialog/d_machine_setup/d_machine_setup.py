@@ -34,10 +34,13 @@ class DMachineSetup(Ui_DMachineSetup, QWidget):
     if TYPE_CHECKING:
         # Page of the current step, for the type checkers
         w_step: Any
+        """Page of the current step"""
 
     # Signal to update the simulation
     machineChanged = Signal()
+    """Signal: the machine changed (to update the simulation)"""
     rejected = Signal()
+    """Signal: the dialog is closed without saving"""
 
     def __init__(self, machine=None, material_dict=None, machine_path=""):
         """Initialize the GUI according to machine type

@@ -21,9 +21,12 @@ class PVentUD(Ui_PVentUD, QWidget):
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
     # Information for WslotMag
     hole_name = "Import from DXF"
+    """Name of the hole in the combobox"""
     hole_type = HoleUD
+    """Hole class of the page"""
 
     def __init__(self, lam=None, vent=None):
         """Initialize the widget according the current lamination

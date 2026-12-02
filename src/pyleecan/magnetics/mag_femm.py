@@ -46,6 +46,7 @@ if TYPE_CHECKING:
         dict | None,
         np.ndarray | None,
     ]
+    """B, H (Nt, Nelem, 3), mu (Nt, Nelem), A of the nodes (Nt, Nnode), mesh, groups, A of the elements (Nt, Nelem): None without mesh solution"""
 
 
 def _temp_files(file: str) -> tuple[str, str]:
@@ -58,13 +59,19 @@ class _TimeSteps:
     """Values shared by the time steps of a slice (MagFEMM.solve_timesteps)"""
 
     output: Output
+    """Output of the simulation"""
     out_dict: dict
+    """Results to fill for each time step"""
     FEMM_dict: dict
+    """Parameters of the FEMM model"""
     sym: int
+    """Spatial symmetry factor"""
     angle: np.ndarray
     """Angles of the air gap flux density [rad]"""
     Is: np.ndarray | None
+    """Stator currents (qs, Nt) [A], None without current"""
     Ir: np.ndarray | None
+    """Rotor currents (qr, Nt) [A], None without current"""
     angle_rotor: np.ndarray
     """Rotor position with the shift of the slice (rotor - stator) [rad]"""
     Rag: float

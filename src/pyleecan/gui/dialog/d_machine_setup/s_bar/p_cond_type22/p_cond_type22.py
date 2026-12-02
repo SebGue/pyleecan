@@ -8,7 +8,9 @@ class PCondType22(Ui_PCondType22, BarPage):
 
     # Information for SBar combobox
     cond_name = "Die cast bar"
+    """Name of the conductor in the combobox"""
     cond_type = CondType22
+    """Conductor class of the page"""
 
     def init_draft(self):
         """Values of the draft to set before the page shows them"""

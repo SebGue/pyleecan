@@ -10,19 +10,28 @@ class PCondType11(Ui_PCondType11, CondPage):
 
     # Information for SWindCond combobox
     cond_type = CondType11
+    """Conductor class of the page"""
     cond_name = "Form wound"
+    """Name of the conductor in the combobox"""
     fields = ("Wwire", "Hwire", "Wins_wire")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
     strands = {"Nwppc_tan": "Nwpc1_tan", "Nwppc_rad": "Nwpc1_rad"}
+    """Numbers of strands: name of the spinbox of each field (si_X, in_X)"""
     insulation = ("Wins_wire",)
+    """Fields of the insulation, not used without it"""
     image = "Cond11"
+    """Schematics (None: the one of the .ui file)"""
     single_image = "Cond11_single"
+    """Schematics with one strand"""
     strand_labels = {
         "Wwire": ("Strand width", "Conductor width"),
         "Hwire": ("Strand height", "Conductor height"),
     }
+    """Name of the fields for the user: field, text with several strands, with one"""
     labels = {
         "Nwppc_tan": "Strands in tangential direction",
         "Nwppc_rad": "Strands in radial direction",
         "Wins_wire": "Insulator thickness",
         "Lewout": "End winding length",
     }
+    """Name of the other fields"""

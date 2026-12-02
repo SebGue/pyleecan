@@ -11,6 +11,7 @@ class CheckableComboBox(QComboBox):
     """Combobox whose items can be checked"""
 
     selectionChanged = Signal()
+    """Signal: the checked items changed"""
 
     # Subclass Delegate to increase item height
     class Delegate(QStyledItemDelegate):

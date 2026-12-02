@@ -8,7 +8,8 @@ from pyleecan.definitions import config_dict
 class WPathSelector(Ui_WPathSelector, QWidget):
     """Widget to select the path to a file or a folder"""
 
-    pathChanged = Signal()  # Changed and correct
+    pathChanged = Signal()
+    """Signal: the path changed, and is correct"""
 
     def __init__(self, parent=None):
         """Create the widget

@@ -12,8 +12,11 @@ from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.ui_s_wind_cond import Ui_SW
 
 # For the Conductor combobox
 wid_list = [PCondType11, PCondType12]
+"""Pages of the conductor types, in the order of the combobox"""
 type_list = [wid.cond_type for wid in wid_list]
+"""Conductor classes, in the order of the combobox"""
 name_list = [wid.cond_name for wid in wid_list]
+"""Names of the conductor types shown in the combobox"""
 
 
 class SWindCond(Ui_SWindCond, QWidget):
@@ -22,11 +25,14 @@ class SWindCond(Ui_SWindCond, QWidget):
     if TYPE_CHECKING:
         # Page of the conductor (of wid_list), for the type checkers
         w_cond: Any
+        """Page of the conductor (of wid_list)"""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
     # Information for DMachineSetup nav
     step_name = "Conductor"
+    """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
         """Initialize the GUI according to machine

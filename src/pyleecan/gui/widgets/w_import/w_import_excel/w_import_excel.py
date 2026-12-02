@@ -13,15 +13,20 @@ from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
 from pyleecan.gui.widgets.w_import.w_import_excel.ui_w_import_excel import Ui_WImportExcel
 
 pattern_validation_input = re.compile(r"[a-zA-Z]{1,}\d+:[a-zA-Z]{1,}\d+")
+"""Pattern of a range of cells (A1:B2)"""
 
 
 class WImportExcel(Ui_WImportExcel, QDialog):
     """Widget to define an ImportMatrixXls"""
 
     import_name = "Import from Excel"
+    """Name of the import in the combobox"""
     import_type = ImportMatrixXls
+    """Import class of the widget"""
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
     dataTypeChanged = Signal()
+    """Signal: the type of the data changed"""
 
     def __init__(
         self,

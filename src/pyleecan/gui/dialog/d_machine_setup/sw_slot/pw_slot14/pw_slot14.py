@@ -8,9 +8,16 @@ class PWSlot14(Ui_PWSlot14, WedgeTypePage):
 
     # Information for Slot combobox
     slot_name = "Slot Type 14"
+    """Name of the slot in the combobox"""
     slot_type = SlotW14
+    """Slot class of the page"""
     fields = ("W0", "W3", "H0", "H1", "H3")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
     unit_combos = {"H1": H1_UNITS}
+    """Units of the fields having a combobox to choose it (widget c_X_unit)"""
     image = "SlotW14_wind_ext_stator"
+    """Schematics (None: the one of the .ui file)"""
     wedge_image = "SlotW14_wedge_full_ext_stator"
+    """Schematics of the slot with a wedge (None: no wedge)"""
     wedge_type_image = "SlotW14_wedge_type_1_ext_stator"
+    """Schematics with the wedge of type 1"""

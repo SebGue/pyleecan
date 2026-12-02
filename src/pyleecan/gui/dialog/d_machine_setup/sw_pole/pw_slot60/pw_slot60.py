@@ -7,4 +7,6 @@ class PWSlot60(Ui_PWSlot60, PolePage):
     """Page to set the Slot Type 60"""
 
     slot_type = SlotW60
+    """Slot class of the page"""
     fields = ("R1", "W1", "W2", "H1", "H2", "W3", "H3", "H4")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""

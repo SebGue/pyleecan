@@ -48,6 +48,7 @@ class Data(PyleecanModel):
     _custom_setters: ClassVar[tuple[str, ...]] = ("normalizations",)
     """Fields set by a custom setter (_set_<field>)"""
     _none_is_default: ClassVar[tuple[str, ...]] = ("normalizations",)
+    """Fields whose None, in a file, is the default value"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

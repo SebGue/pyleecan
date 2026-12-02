@@ -8,6 +8,10 @@ class PMSlot18(Ui_PMSlot18, MagPage):
 
     # Information for Slot combobox
     slot_name = "Ring Magnet"
+    """Name of the slot in the combobox"""
     slot_type = SlotM18
+    """Slot class of the page"""
     fields = ("H0",)
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
     is_yoke = False
+    """False if the lamination can have no yoke (magnet only)"""

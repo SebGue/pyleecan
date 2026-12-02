@@ -22,11 +22,13 @@ from pyleecan.magnetics.mag_elmer import MagElmer
 try:
     from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
     draw_GMSH = gmsh_pyleecan.draw_GMSH
+    """Drawing of the machine in GMSH (module attribute: replaced in the tests)"""
 except Exception as e:
     draw_GMSH = e
 try:
     from pyleecan.interfaces.gmsh.gmsh_pyleecan import gmsh_pyleecan
     gen_3D_mesh = gmsh_pyleecan.gen_3D_mesh
+    """3D mesh of a lamination by GMSH (module attribute: replaced in the tests)"""
 except Exception as e:
     gen_3D_mesh = e
 

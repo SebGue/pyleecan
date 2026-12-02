@@ -9,8 +9,11 @@ class PMSlot17(Ui_PMSlot17, MagPage):
 
     # Information for Slot combobox
     slot_name = "Cylindrical magnet (no lamination)"
+    """Name of the slot in the combobox"""
     slot_type = SlotM17
+    """Slot class of the page"""
     is_yoke = False
+    """False if the lamination can have no yoke (magnet only)"""
 
     def init_page(self):
         """Setup of the other widgets of the page"""

@@ -22,7 +22,9 @@ class DMatLib(Ui_DMatLib, QDialog):
 
     # Signal to W_MachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
     materialListChanged = Signal()
+    """Signal: the list of materials changed"""
 
     def __init__(self, material_dict, machine=None, is_lib_mat=True, selected_id=0):
         """Init the Matlib GUI

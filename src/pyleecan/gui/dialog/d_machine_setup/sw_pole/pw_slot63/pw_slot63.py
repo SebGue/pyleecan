@@ -7,5 +7,8 @@ class PWSlot63(Ui_PWSlot63, PolePage):
     """Page to set the Slot Type 63"""
 
     slot_type = SlotW63
+    """Slot class of the page"""
     fields = ("W0", "W1", "W2", "H0", "H1", "H2")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
     unit_combos = {"H1": ("rad", "deg")}
+    """Units of the fields having a combobox to choose it (widget c_X_unit)"""

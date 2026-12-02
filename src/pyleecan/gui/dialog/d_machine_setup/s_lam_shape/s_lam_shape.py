@@ -21,8 +21,11 @@ class SLamShape(Ui_SLamShape, DraftPage):
 
     # Information for DMachineSetup nav
     step_name = "Lamination"
+    """Name of the step in the navigation list"""
     fields = ("L1", "Kf1", "Wrvd")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
     direct_fields = ("mat_type", "Nrvd")
+    """Fields set in the object of the machine, which the draft follows (materials)"""
 
     def __init__(self, machine, material_dict, is_stator=False):
         """Initialize the GUI according to machine

@@ -8,5 +8,8 @@ class PBoreFlower(Ui_PBoreFlower, BorePage):
 
     # Information for bore combobox
     bore_name = "Bore Flower"
+    """Name of the bore shape in the combobox"""
     bore_type = BoreFlower
+    """Bore class of the page"""
     fields = ("Rarc",)
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""

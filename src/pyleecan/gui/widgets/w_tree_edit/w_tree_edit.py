@@ -28,6 +28,7 @@ class WTreeEdit(QWidget):
 
     # Signals
     dataChanged = Signal()
+    """Signal: the data changed"""
 
     def __init__(self, obj, *args, **kwargs):
         QWidget.__init__(self, *args, **kwargs)

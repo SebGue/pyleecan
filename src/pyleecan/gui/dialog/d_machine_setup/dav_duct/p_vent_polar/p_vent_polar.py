@@ -8,6 +8,10 @@ class PVentPolar(Ui_PVentPolar, VentPage):
 
     # Information for Hole combobox
     hole_name = "Polar"
+    """Name of the hole in the combobox"""
     hole_type = VentilationPolar
+    """Hole class of the page"""
     fields = ("H0", "D0", "W1")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
     unit_combos = {"W1": ("rad", "deg")}
+    """Units of the fields having a combobox to choose it (widget c_X_unit)"""

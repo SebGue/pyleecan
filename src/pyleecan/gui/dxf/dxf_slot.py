@@ -48,6 +48,7 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
     """Dialog to create SlotUD objects from DXF files"""
 
     convert_dxf_with_FEMM = convert_dxf_with_FEMM
+    """Conversion of a DXF file by FEMM (attribute: replaced in the tests)"""
 
     def __init__(self, dxf_path=None, Zs=None, lam=None, is_notch=False):
         """Initialize the Dialog

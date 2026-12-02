@@ -34,9 +34,11 @@ class SSimu(Ui_SSimu, QWidget):
     """Step to define and run a simulation"""
 
     # Signal to DMachineSetup to know that the save popup is needed
-    saveNeeded = Signal()  # No used here
+    saveNeeded = Signal()
+    """Signal: the machine changed (to save); not used by this page"""
     # Information for DMachineSetup nav
     step_name = "FEMM Simulation"
+    """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator, test_config_dict=None):
         """Initialize the GUI according to machine

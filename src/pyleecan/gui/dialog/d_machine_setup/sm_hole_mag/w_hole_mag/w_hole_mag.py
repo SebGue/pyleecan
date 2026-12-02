@@ -50,9 +50,11 @@ class WHoleMag(Ui_WHoleMag, QWidget):
     if TYPE_CHECKING:
         # Page of the hole (of WIDGET_LIST), for the type checkers
         w_hole: Any
+        """Page of the hole (of WIDGET_LIST)"""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
 
     def __init__(self, parent, is_mag, index, material_dict):
         """Initialize the GUI according to lamination

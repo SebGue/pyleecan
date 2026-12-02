@@ -38,15 +38,22 @@ FEMM_GROUPS["lam_group_list"] = {
 }
 
 # global Values
-pbtype = "planar"  # problem type
-precision = 1e-8  # solver precision (default: 1e-8)
-is_eddies = False  # True to calculate eddy currents
-hidebc = 0  # 1 to hide BC properties
-type_yokeS = 0  # 0 for circular stator yoke, 1 for squared yoke
-minangle = 15  # finite element mesh min angle
-is_middleag = 0  # 1 to draw an arc in the middle of the airgap for torque calculations(
-# not necessary)
-acsolver = 0  # AC solver type 0 for successive approx, 1 for Newton
+pbtype = "planar"
+"""Problem type of FEMM"""
+precision = 1e-8
+"""Precision of the solver of FEMM"""
+is_eddies = False
+"""True to compute the eddy currents"""
+hidebc = 0
+"""1 to hide the boundary conditions"""
+type_yokeS = 0
+"""Stator yoke: 0 circular, 1 squared"""
+minangle = 15
+"""Minimum angle of the mesh elements [deg]"""
+is_middleag = 0
+"""1 to draw an arc in the middle of the air gap (not needed for the torque)"""
+acsolver = 0
+"""AC solver: 0 successive approximations, 1 Newton"""
 
 
 LAM_MAT_NAME = "Iron"

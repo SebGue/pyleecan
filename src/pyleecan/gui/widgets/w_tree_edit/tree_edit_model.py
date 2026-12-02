@@ -17,7 +17,9 @@ class TreeEditModel(QAbstractItemModel):
     """Qt model of the tree of an object"""
 
     objChanged = Signal(object)
+    """Signal: an object of the tree changed (the object)"""
     dataChanged = Signal(object, object)
+    """Signal: the data changed"""
 
     def __init__(self, obj, parent=None):
         super(TreeEditModel, self).__init__(parent)

@@ -7,6 +7,7 @@ try:
     import win32com.client  # ty: ignore[unresolved-import]  (Windows)
 
     is_windows_os = True
+    """True if the COM interface of FEMM 4.2 is available (Windows)"""
 except ImportError:
     is_windows_os = False
 

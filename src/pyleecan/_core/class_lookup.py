@@ -271,7 +271,9 @@ LOOKUP = ClassLookup("pyleecan")
 """Lookup of the pyleecan classes"""
 
 import_class = LOOKUP.import_class
+"""Class of a name (LOOKUP.import_class)"""
 module_path = LOOKUP.module_path
+"""Module of a class name (LOOKUP.module_path)"""
 
 
 def __getattr__(name):

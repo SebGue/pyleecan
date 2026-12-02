@@ -32,11 +32,15 @@ class SBar(Ui_SBar, DraftPage):
     if TYPE_CHECKING:
         # Page of the conductor (of WIDGET_LIST), for the type checkers
         w_bar: Any
+        """Page of the bar (of WIDGET_LIST)"""
 
     # Information for the DMachineSetup nav
     step_name = "Bar"
+    """Name of the step in the navigation list"""
     fields = ("Hscr", "Lscr")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
     direct_fields = ("ring_mat",)
+    """Fields set in the object of the machine, which the draft follows (materials)"""
 
     def __init__(self, machine, material_dict, is_stator=False):
         """Initialize the widget according to machine

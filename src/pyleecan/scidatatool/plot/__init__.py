@@ -18,6 +18,7 @@ unit_dict = {
     "modes": "",
     "designs": "",
 }
+"""{axis: unit shown in the labels}"""
 
 axis_norm_dict = {
     "time": ["angle_rotor", "speed"],
@@ -27,6 +28,7 @@ axis_norm_dict = {
     "z": ["x L"],
     "Critical band rate": ["Hz"],
 }
+"""{axis: normalizations shown in the menus of the plots}"""
 
 norm_name_dict = {
     "elec_order": "Electrical order",
@@ -39,6 +41,7 @@ norm_name_dict = {
     "Hz": "Hz",
     "speed": "speed",
 }
+"""{normalization: name in the labels}"""
 
 norm_dict = {
     "elec_order": "Electrical order []",
@@ -53,6 +56,7 @@ norm_dict = {
     "time": "Time [s]",
     "speed": "Rotation speed [rpm]",
 }
+"""{normalization: name and unit in the labels}"""
 
 axes_dict = {
     "freqs": "frequency",
@@ -60,16 +64,19 @@ axes_dict = {
     "z": "axial direction",
     "loadcases": "load cases",
 }
+"""{axis: name in the labels}"""
 
 fft_dict = {
     "time": "freqs",
     "angle": "wavenumber",
 }
+"""{axis: axis of its Fourier transform}"""
 
 ifft_dict = {
     "freqs": "time",
     "wavenumber": "angle",
 }
+"""{axis: axis of its inverse Fourier transform}"""
 
 # Colors and linestyles
 COLORS = [

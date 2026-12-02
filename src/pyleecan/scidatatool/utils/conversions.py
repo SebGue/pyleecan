@@ -46,6 +46,7 @@ unit_symbols = [
     ("H", 1.0, (1, -2, -2, 0, 0, -2)),  # Henry
     ("m", 1.0, (1, 0, 0, 0, 0, 0)),  # meter
 ]
+"""Units: (symbol, factor to SI, exponents of the base units)"""
 
 
 unit_prefixes = {
@@ -73,6 +74,7 @@ unit_prefixes = {
     "z": 1e-21,
     "y": 1e-24,
 }
+"""{prefix of a unit: factor}"""
 
 
 def get_dim_prefix(unit_str):

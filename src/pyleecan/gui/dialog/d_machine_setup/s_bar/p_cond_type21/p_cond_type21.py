@@ -8,5 +8,8 @@ class PCondType21(Ui_PCondType21, BarPage):
 
     # Information for SBar combobox
     cond_name = "Rectangular bar"
+    """Name of the conductor in the combobox"""
     cond_type = CondType21
+    """Conductor class of the page"""
     fields = ("Hbar", "Wbar")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""

@@ -8,8 +8,11 @@ class PBoreSinePole(Ui_PBoreSinePole, BorePage):
 
     # Information for bore combobox
     bore_name = "Bore Sine Pole"
+    """Name of the bore shape in the combobox"""
     bore_type = BoreSinePole
+    """Bore class of the page"""
     fields = ("W0", "k", "delta_d", "delta_q")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
 
     def init_draft(self):
         """Values of the draft to set before the page shows them"""

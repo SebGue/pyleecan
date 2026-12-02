@@ -46,14 +46,19 @@ class HolePage(DraftPage):
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
         g_output: Any
+        """Group box of the .ui file"""
 
     # Information for WHoleMag
     hole_name = None
+    """Name of the hole in the combobox"""
     hole_type = None
+    """Hole class of the page"""
     mats = {}
     """Material set by each widget: mat_void, or the one of magnet_X"""
     outputs = ()
-    direct_fields = ("Zh", "mat_void")  # Zh: by SMHoleMag
+    """Outputs of the page: (widget, label, unit, function of the hole and lamination)"""
+    direct_fields = ("Zh", "mat_void")
+    """Fields set in the object of the machine, which the draft follows: the material, Zh (set by SMHoleMag)"""
     empty_image = None
     """Schematics of the hole without magnet"""
 

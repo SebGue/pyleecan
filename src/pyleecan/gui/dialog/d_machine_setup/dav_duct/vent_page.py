@@ -15,13 +15,19 @@ class VentPage(DraftPage):
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
         si_Zh: Any
+        """Spin box of the .ui file"""
         in_Zh: Any
+        """Label of a field of the .ui file"""
         w_out: Any
+        """Widget of the .ui file"""
 
     # Information for Hole combobox
     hole_name = None
+    """Name of the hole in the combobox"""
     hole_type = None
-    direct_fields = ("Zh", "Alpha0")  # Always set; Alpha0: by WVent
+    """Hole class of the page"""
+    direct_fields = ("Zh", "Alpha0")
+    """Fields set in the object of the machine, which the draft follows: always set (Alpha0 by WVent)"""
 
     def __init__(self, lam=None, vent=None):
         """Initialize the widget according the current lamination

@@ -44,11 +44,14 @@ class WSlotMag(Ui_WSlotMag, QWidget):
     if TYPE_CHECKING:
         # Page of the slot (of WIDGET_LIST), for the type checkers
         w_slot: Any
+        """Page of the slot (of WIDGET_LIST)"""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
     # Signal to SMSLotMag to know that a slot has changed
     typeSlotShanged = Signal()
+    """Signal to SMSlot: the slot type changed"""
 
     def __init__(self, lam, material_dict, machine=None):
         """Initialize the GUI according to lamination

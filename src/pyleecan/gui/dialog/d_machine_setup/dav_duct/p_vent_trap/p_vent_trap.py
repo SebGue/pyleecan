@@ -8,5 +8,8 @@ class PVentTrap(Ui_PVentTrap, VentPage):
 
     # Information for Hole combobox
     hole_name = "Trapeze"
+    """Name of the hole in the combobox"""
     hole_type = VentilationTrap
+    """Hole class of the page"""
     fields = ("H0", "D0", "W1", "W2")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""

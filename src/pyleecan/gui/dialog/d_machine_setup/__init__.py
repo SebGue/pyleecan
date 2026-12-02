@@ -39,23 +39,32 @@ from pyleecan.gui.resources import pixmap_dict
 
 # Steps needed to setup a LamSlotWind
 LSW_step = [SWSlot, SLamShape, SWinding, SWindCond]
+"""Steps to set a LamSlotWind"""
 # Steps needed to setup a LamSlotWind for the rotor of a WRSM
 LP_step = [SWPole, SLamShape, SWinding, SWindCond, SSkew]
+"""Steps to set a LamSlotWind with poles (rotor of a WRSM)"""
 # Steps needed to setup a LamSquirrelCage
 LSC_step = [SWSlot, SBar, SLamShape, SSkew]
+"""Steps to set a LamSquirrelCage"""
 # Steps needed to setup a LamSquirrelCageMag
 LSCM_step = [SWSlot, SBar, SMHoleMag, SLamShape, SSkew]
+"""Steps to set a LamSquirrelCageMag"""
 # Steps needed to setup a LamHole
 LH_step = [SMHoleMag, SLamShape, SSkew]
+"""Steps to set a LamHole"""
 # Steps needed to setup a LamSlot
 LS_step = [SWSlot, SLamShape, SSkew]
+"""Steps to set a LamSlot"""
 # Steps needed to setup a LamSlotMag
 LSM_step = [SMSlot, SLamShape, SSkew]
+"""Steps to set a LamSlotMag"""
 # Steps to start the design of a machine with 2 laminations
 S_step = [SMachineType, SMachineDimension]
+"""Steps to start the design of a machine with 2 laminations"""
 
 # Defaut machine for initialization
 machine1 = MachineSCIM(frame=None, shaft=None)
+"""Default SCIM of the GUI"""
 machine1.stator = LamSlotWind()
 machine1.stator.winding = Winding()
 machine1.rotor = LamSquirrelCage()
@@ -70,6 +79,7 @@ machine1.rotor.winding.Nlayer = 1
 machine1.rotor.winding.coil_pitch = 0
 
 machine4 = MachineDFIM(frame=None, shaft=None)
+"""Default DFIM of the GUI"""
 machine4.stator = LamSlotWind()
 machine4.stator.winding = Winding()
 machine4.rotor = LamSlotWind()
@@ -80,6 +90,7 @@ machine4.stator.is_stator = True
 machine4.rotor.is_stator = False
 
 machine5 = MachineSyRM(frame=None, shaft=None)
+"""Default SynRM of the GUI"""
 machine5.stator = LamSlotWind()
 machine5.stator.winding = Winding()
 machine5.rotor = LamHole()
@@ -91,6 +102,7 @@ machine5.stator.is_stator = True
 machine5.rotor.is_stator = False
 
 machine7 = MachineSIPMSM(frame=None, shaft=None)
+"""Default SIPMSM of the GUI"""
 machine7.stator = LamSlotWind()
 machine7.stator.winding = Winding()
 machine7.rotor = LamSlotMag()
@@ -101,6 +113,7 @@ machine7.stator.is_stator = True
 machine7.rotor.is_stator = False
 
 machine8 = MachineIPMSM(frame=None, shaft=None)
+"""Default IPMSM of the GUI"""
 machine8.stator = LamSlotWind()
 machine8.stator.winding = Winding()
 machine8.rotor = LamHole()
@@ -112,6 +125,7 @@ machine8.stator.is_stator = True
 machine8.rotor.is_stator = False
 
 machine9 = MachineWRSM(frame=None, shaft=None)
+"""Default WRSM of the GUI"""
 machine9.stator = LamSlotWind()
 machine9.stator.winding = Winding()
 machine9.rotor = LamSlotWind()
@@ -127,6 +141,7 @@ machine9.stator.is_stator = True
 machine9.rotor.is_stator = False
 
 machine10 = MachineSRM(frame=None, shaft=None)
+"""Default SRM of the GUI"""
 machine10.stator = LamSlotWind()
 machine10.stator.winding = Winding()
 machine10.rotor = LamSlot()
@@ -136,6 +151,7 @@ machine10.stator.is_stator = True
 machine10.rotor.is_stator = False
 
 machine11 = MachineLSPM(frame=None, shaft=None)
+"""Default LSPM of the GUI"""
 machine11.stator = LamSlotWind()
 machine11.stator.winding = Winding()
 machine11.rotor = LamSquirrelCageMag()
@@ -158,6 +174,7 @@ SCIM_dict: dict[str, Any] = {
     "img": pixmap_dict["SCIM"],
     "txt": "SCIM (Squirrel Cage Induction Machine)",
 }
+"""Information to set a SCIM: name, default machine, steps"""
 # dictionary with all the information to set a DFIM
 DFIM_dict: dict[str, Any] = {
     "machine_type": MachineDFIM,
@@ -169,6 +186,7 @@ DFIM_dict: dict[str, Any] = {
     "img": pixmap_dict["DFIM"],
     "txt": "DFIM (Doubly Fed Induction Machine)",
 }
+"""Information to set a DFIM: name, default machine, steps"""
 # dictionary with all the information to set a SynRM
 SynRM_dict: dict[str, Any] = {
     "machine_type": MachineSyRM,
@@ -180,6 +198,7 @@ SynRM_dict: dict[str, Any] = {
     "img": pixmap_dict["SynRM"],
     "txt": "SynRM (Synchronous Reluctance Machine)",
 }
+"""Information to set a SynRM: name, default machine, steps"""
 # dictionary with all the information to set a SIPMSM
 SIPMSM_dict: dict[str, Any] = {
     "machine_type": MachineSIPMSM,
@@ -191,6 +210,7 @@ SIPMSM_dict: dict[str, Any] = {
     "img": pixmap_dict["SPMSM"],
     "txt": "SPMSM (Surface Permanent Magnet Synchronous Machine)",
 }
+"""Information to set a SIPMSM: name, default machine, steps"""
 # dictionary with all the information to set a IPMSM
 IPMSM_dict: dict[str, Any] = {
     "machine_type": MachineIPMSM,
@@ -202,6 +222,7 @@ IPMSM_dict: dict[str, Any] = {
     "img": pixmap_dict["IPMSM"],
     "txt": "IPMSM (Interior Permanent Magnet Synchronous Machine)",
 }
+"""Information to set an IPMSM: name, default machine, steps"""
 # dictionary with all the information to set a WRSM
 WRSM_dict: dict[str, Any] = {
     "machine_type": MachineWRSM,
@@ -213,6 +234,7 @@ WRSM_dict: dict[str, Any] = {
     "img": pixmap_dict["WRSM"],
     "txt": "WRSM (Wound Rotor Synchronous Machine)",
 }
+"""Information to set a WRSM: name, default machine, steps"""
 # dictionary with all the information to set a SCIM
 SRM_dict: dict[str, Any] = {
     "machine_type": MachineSRM,
@@ -224,6 +246,7 @@ SRM_dict: dict[str, Any] = {
     "img": pixmap_dict["SCIM"],
     "txt": "SRM (Switched Reluctance Machine)",
 }
+"""Information to set a SRM: name, default machine, steps"""
 # dictionary with all the information to set a LSPM
 LSPM_dict: dict[str, Any] = {
     "machine_type": MachineLSPM,
@@ -235,6 +258,7 @@ LSPM_dict: dict[str, Any] = {
     "img": pixmap_dict["LSPM"],
     "txt": "LSPM (Line Start Permanent Magnet)",
 }
+"""Information to set a LSPM: name, default machine, steps"""
 
 # List of machine types available in the GUI
 mach_list: list[dict[str, Any]] = [
@@ -247,5 +271,7 @@ mach_list: list[dict[str, Any]] = [
     SRM_dict,
     LSPM_dict,
 ]
+"""Machine types of the GUI"""
 # To find the correct index according to the machine
 mach_index: list[Any] = [mach_dict["machine_type"] for mach_dict in mach_list]
+"""Machine classes of the GUI, to find the index of a machine"""

@@ -8,5 +8,8 @@ class PWSlot24(Ui_PWSlot24, SlotPage):
 
     # Information for Slot combobox
     slot_name = "Slot Type 24"
+    """Name of the slot in the combobox"""
     slot_type = SlotW24
+    """Slot class of the page"""
     fields = ("W3", "H2")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""

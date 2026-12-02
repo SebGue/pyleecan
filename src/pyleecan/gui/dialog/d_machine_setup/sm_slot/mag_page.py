@@ -16,6 +16,7 @@ class MagPage(SlotPage):
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
         w_mag: Any
+        """Widget of the .ui file"""
 
     notch_name = None
     """Name for the combobox of the notches (None: not a notch)"""
@@ -51,7 +52,9 @@ class KeyPage(MagPage):
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
         g_key: Any
+        """Group box of the .ui file"""
         w_key_mat: Any
+        """Widget of the .ui file"""
 
     key_image = None
     """Schematics of the notch with a key, without _int_rotor or _ext_stator"""

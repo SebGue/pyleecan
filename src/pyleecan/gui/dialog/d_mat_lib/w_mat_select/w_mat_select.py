@@ -16,6 +16,7 @@ class WMatSelect(Ui_WMatSelect, QWidget):
 
     # Signal to W_MachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
 
     def __init__(self, parent=None):
         """

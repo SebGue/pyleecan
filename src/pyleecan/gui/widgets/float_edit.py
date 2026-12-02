@@ -12,6 +12,7 @@ from PySide6.QtWidgets import QLineEdit
 from pyleecan.gui import gui_option
 
 _float_re = compile(r"(([+-]?\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?)")
+"""Pattern of a float in a text"""
 
 
 def valid_float_string(string):

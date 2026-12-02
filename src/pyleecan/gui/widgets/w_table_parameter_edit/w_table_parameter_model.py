@@ -38,6 +38,7 @@ class WTableParameterModel(QAbstractTableModel):
     """Qt model of the fields of an object"""
 
     dataChanged = Signal()
+    """Signal: the data changed"""
 
     def __init__(self, obj):
         super(WTableParameterModel, self).__init__()

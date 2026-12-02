@@ -21,15 +21,21 @@ class SlotPage(DraftPage):
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
         w_out: Any
+        """Widget of the .ui file"""
         g_wedge: Any
+        """Group box of the .ui file"""
         w_wedge_mat: Any
+        """Widget of the .ui file"""
 
     # Information for Slot combobox, of each page
     slot_name = None
+    """Name of the slot in the combobox"""
     slot_type = None
+    """Slot class of the page"""
     is_yoke = True
     """False if the lamination can have no yoke (magnet only)"""
     direct_fields = ("wedge_mat",)
+    """Fields set in the object of the machine, which the draft follows (materials)"""
     wedge_image = None
     """Schematics of the slot with a wedge (None: no wedge)"""
 
@@ -200,12 +206,18 @@ class ToothPage(SlotPage):
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
         is_cst_tooth: Any
+        """Check box of the .ui file"""
         lf_W1: Any
+        """Field (float) of the .ui file"""
         lf_W2: Any
+        """Field (float) of the .ui file"""
         lf_W3: Any
+        """Field (float) of the .ui file"""
 
     cst_tooth_image = None
+    """Schematics of the slot with a constant tooth width"""
     cst_tooth_wedge_image = None
+    """Schematics of the slot with a constant tooth width and a wedge"""
 
     def init_draft(self):
         """Values of the draft to set before the page shows them"""
@@ -294,6 +306,7 @@ class WedgeTypePage(SlotPage):
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
         c_wedge_type: Any
+        """Combobox of the .ui file"""
 
     wedge_type_image = None
     """Schematics with the wedge of type 1"""

@@ -10,19 +10,28 @@ class PCondType12(Ui_PCondType12, CondPage):
 
     # Information for SWindCond combobox
     cond_type = CondType12
+    """Conductor class of the page"""
     cond_name = "Stranded"
+    """Name of the conductor in the combobox"""
     fields = ("Wwire", "Wins_wire", "Wins_cond")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
     strands = {"Nwppc": "Nwpc1"}
+    """Numbers of strands: name of the spinbox of each field (si_X, in_X)"""
     insulation = ("Wins_wire", "Wins_cond")
+    """Fields of the insulation, not used without it"""
     image = "Cond12"
+    """Schematics (None: the one of the .ui file)"""
     single_image = "Cond12_single"
+    """Schematics with one strand"""
     strand_labels = {"Wwire": ("Strand diameter", "Conductor diameter")}
+    """Name of the fields for the user: field, text with several strands, with one"""
     labels = {
         "Nwppc": "Strands per hand",
         "Wins_wire": "Insulator thickness",
         "Wins_cond": "Overall diameter",
         "Lewout": "End winding length",
     }
+    """Name of the other fields"""
 
     def update_page(self):
         """Show the state of the draft"""

@@ -59,6 +59,7 @@ class DXF_Surf(Ui_DXF_Surf, QDialog):
     """Dialog to create Vents or BoreUD objects from DXF files"""
 
     convert_dxf_with_FEMM = convert_dxf_with_FEMM
+    """Conversion of a DXF file by FEMM (attribute: replaced in the tests)"""
 
     def __init__(self, dxf_path=None, Zh=None, lam=None, is_vent=True):
         """Initialize the Dialog

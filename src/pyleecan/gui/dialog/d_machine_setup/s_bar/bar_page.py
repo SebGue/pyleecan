@@ -15,12 +15,17 @@ class BarPage(DraftPage):
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
         w_mat: Any
+        """Widget of the .ui file"""
         w_out: Any
+        """Widget of the .ui file"""
 
     # Information for SBar combobox
     cond_type: Any = None
+    """Conductor class of the page"""
     cond_name = None
+    """Name of the conductor in the combobox"""
     direct_fields = ("cond_mat",)
+    """Fields set in the object of the machine, which the draft follows (materials)"""
 
     def __init__(self, machine=None, material_dict=None):
         """Initialize the page according to the machine

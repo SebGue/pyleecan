@@ -14,16 +14,24 @@ class PHoleM62(Ui_PHoleM62, HolePage):
 
     # Information for WHoleMag
     hole_name = "Hole Type 62"
+    """Name of the hole in the combobox"""
     hole_type = HoleM62
+    """Hole class of the page"""
     fields = ("W0", "H0", "H1")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
     unit_combos = {"W0": ("m", "rad", "deg")}
+    """Units of the fields having a combobox to choose it (widget c_X_unit)"""
     mats = {"w_mat_0": "magnet_0"}
+    """Material set by each widget: mat_void, or the one of magnet_X"""
     outputs = (
         OUT_SURFACE,
         OUT_MAGNET,
     )
+    """Outputs of the page: (widget, label, unit, function of the hole and lamination)"""
     image = "HoleM62_mag_int_rotor"
+    """Schematics (None: the one of the .ui file)"""
     empty_image = "HoleM62_empty_int_rotor"
+    """Schematics of the hole without magnet"""
 
     def init_page(self):
         """Setup of the other widgets of the page"""

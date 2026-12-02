@@ -15,9 +15,13 @@ class PHoleM52(Ui_PHoleM52, HolePage):
 
     # Information for WHoleMag
     hole_name = "Hole Type 52"
+    """Name of the hole in the combobox"""
     hole_type = HoleM52
+    """Hole class of the page"""
     fields = ("W0", "W3", "H0", "H1", "H2")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
     mats = {"w_mat_0": "mat_void", "w_mat_1": "magnet_0"}
+    """Material set by each widget: mat_void, or the one of magnet_X"""
     outputs = (
         OUT_SURFACE,
         OUT_MAGNET,
@@ -29,4 +33,6 @@ class PHoleM52(Ui_PHoleM52, HolePage):
             lambda hole, lam: hole.comp_W1(lam=lam),
         ),
     )
+    """Outputs of the page: (widget, label, unit, function of the hole and lamination)"""
     empty_image = "HoleM52_empty_int_rotor"
+    """Schematics of the hole without magnet"""

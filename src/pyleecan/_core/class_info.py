@@ -322,11 +322,17 @@ class _FieldRecord(NamedTuple):
     """Field of a dataclass or of a pydantic model, in a common form."""
 
     name: str
+    """Name of the field"""
     annotation: Any
+    """Type of the field"""
     metadata: Mapping[Any, Any]
+    """Metadata of the field (unit, limits...)"""
     default: Any
+    """Default value (MISSING: none)"""
     default_factory: Any
+    """Function giving the default value (MISSING: none)"""
     field: Any
+    """Field of the dataclass or of pydantic"""
 
 
 def _class_fields(cls):

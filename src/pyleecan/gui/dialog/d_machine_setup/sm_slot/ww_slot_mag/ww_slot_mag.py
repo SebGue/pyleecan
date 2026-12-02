@@ -20,6 +20,7 @@ class WWSlotMag(QGroupBox):
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
 
     def __init__(self, parent=None):
         """Initialize the widget"""

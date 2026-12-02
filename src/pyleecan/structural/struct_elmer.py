@@ -49,6 +49,7 @@ from pyleecan.machine.utils.labels import (
 from pyleecan._core.optional_module import OptionalModule
 
 gmsh = OptionalModule("gmsh", "gmsh")
+"""GMSH, imported when it is used (extra gmsh)"""
 
 if TYPE_CHECKING:
     from pyleecan.material.material import Material

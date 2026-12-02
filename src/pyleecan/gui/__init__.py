@@ -12,5 +12,6 @@ if "matplotlib.pyplot" not in sys.modules:
     use("qtagg")  # Use PySide6 backend
 
 gui_option = GUIOption()
+"""Options of the GUI (units)"""
 gui_option.unit.unit_m = config_dict["GUI"]["UNIT_M"]  # Use mm
 gui_option.unit.unit_m2 = config_dict["GUI"]["UNIT_M2"]  # Use mm²

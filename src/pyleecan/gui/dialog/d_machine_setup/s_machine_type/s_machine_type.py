@@ -18,8 +18,10 @@ class SMachineType(Ui_SMachineType, QWidget):
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
     # Information for the DMachineSetup nav
     step_name = "Machine Type"
+    """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
         """Initialize the widget according to machine

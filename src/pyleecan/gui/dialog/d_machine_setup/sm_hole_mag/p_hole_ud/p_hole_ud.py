@@ -21,9 +21,12 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
     # Information for WHoleMag
     hole_name = "Import from DXF"
+    """Name of the hole in the combobox"""
     hole_type = HoleUD
+    """Hole class of the page"""
 
     def __init__(self, hole=None, material_dict=None, lam=None, machine=None):
         """Initialize the widget according to hole

@@ -27,14 +27,17 @@ class DraftPage(QWidget):
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
     # The machine has a new object
     draftApplied = Signal()
+    """Signal: the machine has a new object"""
     fields: tuple = ()
     """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
     unit_combos: dict = {}
     """Units of the fields having a combobox to choose it (widget c_X_unit); the field
     X_is_rad is set as well, if the class has it"""
     image_widget = "img_slot"
+    """Widget showing the schematics"""
     direct_fields: tuple = ()
     """Fields set in the object of the machine, which the draft follows: the materials
     (the library dialog replaces them in the machine)"""

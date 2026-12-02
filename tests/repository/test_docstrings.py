@@ -145,17 +145,26 @@ def test_docstrings(name, path):
     for qualified, function, owner in functions(tree):
         for problem in problems(qualified, function, owner):
             found.append(f"{qualified} (line {function.lineno}): {problem}")
-    for constant, line in undocumented_constants(tree.body):
-        found.append(f"{constant} (line {line}): constant without docstring")
+    for name, line in undocumented_attributes(tree.body):
+        found.append(f"{name} (line {line}): attribute without docstring")
     assert found == []
 
 
-CONSTANT = re.compile(r"^_?[A-Z][A-Z0-9_]*$")
+NOT_ATTRIBUTES = {
+    "__all__",
+    "__version__",
+    "__slots__",
+    "__hash__",
+    "model_config",
+    "__test__",
+}
+"""Names of Python and pydantic, documented by them"""
 NOT_CONSTANTS = {"TypeVar", "ContextVar"}
+"""Calls whose result is not an attribute to document"""
 
 
-def undocumented_constants(body, owner=""):
-    """(name, line) of the constants (UPPER_CASE names) without a docstring below them."""
+def undocumented_attributes(body, owner=""):
+    """(name, line) of the attributes of a module or class without a docstring below them."""
     for i, node in enumerate(body):
         if isinstance(node, ast.Assign):
             names = [t.id for t in node.targets if isinstance(t, ast.Name)]
@@ -174,16 +183,16 @@ def undocumented_constants(body, owner=""):
             and isinstance(following.value.value, str)
         )
         for name in names:
-            if CONSTANT.match(name) and is_constant and not is_documented:
+            if name not in NOT_ATTRIBUTES and is_constant and not is_documented:
                 yield owner + name, node.lineno
         if isinstance(node, ast.ClassDef):
-            yield from undocumented_constants(node.body, node.name + ".")
+            yield from undocumented_attributes(node.body, node.name + ".")
         elif isinstance(node, (ast.If, ast.Try)):
-            yield from undocumented_constants(node.body, owner)
+            yield from undocumented_attributes(node.body, owner)
 
 
-def test_undocumented_constants():
-    """Constants of modules and classes; not the variables, TypeVar and ContextVar"""
+def test_undocumented_attributes():
+    """Attributes of modules and classes; not TypeVar, ContextVar, __all__"""
     code = '''
 SIZE = 1
 """Size"""
@@ -198,8 +207,8 @@ class A:
     NAME: ClassVar = "a"
     """Name"""
 '''
-    found = list(undocumented_constants(ast.parse(code).body))
-    assert found == [("LIMIT", 4), ("_HIDDEN", 8), ("A.COLOR", 11)]
+    found = list(undocumented_attributes(ast.parse(code).body))
+    assert found == [("LIMIT", 4), ("value", 6), ("_HIDDEN", 8), ("A.COLOR", 11)]
 
 
 def test_problems():

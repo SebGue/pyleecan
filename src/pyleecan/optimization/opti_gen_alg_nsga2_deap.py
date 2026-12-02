@@ -30,8 +30,11 @@ from pyleecan.simulation.var_simu import VarSimu
 from pyleecan._core.optional_module import OptionalModule
 
 base = OptionalModule("deap.base", "optimization")
+"""deap.base, imported when it is used (extra optimization)"""
 creator = OptionalModule("deap.creator", "optimization")
+"""deap.creator, imported when it is used (extra optimization)"""
 tools = OptionalModule("deap.tools", "optimization")
+"""deap.tools, imported when it is used (extra optimization)"""
 
 if TYPE_CHECKING:
     from matplotlib.figure import Figure

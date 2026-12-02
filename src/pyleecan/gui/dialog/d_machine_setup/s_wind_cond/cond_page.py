@@ -16,15 +16,23 @@ class CondPage(DraftPage):
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
         in_Lewout: Any
+        """Label of a field of the .ui file"""
         unit_Lewout: Any
+        """Unit of a field of the .ui file"""
         g_ins: Any
+        """Group box of the .ui file"""
         w_mat_0: Any
+        """Widget of the .ui file"""
         w_mat_1: Any
+        """Widget of the .ui file"""
         w_out: Any
+        """Widget of the .ui file"""
 
     # Information for the combobox
     cond_type: Any = None
+    """Conductor class of the page"""
     cond_name = None
+    """Name of the conductor in the combobox"""
     strands = {}
     """Numbers of strands: name of the spinbox of each field (si_X, in_X)"""
     single_image = None
@@ -36,7 +44,9 @@ class CondPage(DraftPage):
     labels = {}
     """Name of the other fields"""
     direct_fields = ("cond_mat", "ins_mat")
+    """Fields set in the object of the machine, which the draft follows (materials)"""
     image_widget = "img_cond"
+    """Widget showing the schematics"""
 
     def __init__(self, lamination=None, material_dict=None, machine=None):
         """Initialize the page according to the lamination

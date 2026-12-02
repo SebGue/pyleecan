@@ -29,7 +29,9 @@ UNIX_FOLDER = "~/.local/opt/femm-qt"
 """Folder of FEMM 5.0 installed for the user (Linux, FreeBSD; tools/femm/build_femm5_linux.sh)"""
 
 _used_ports: set[int] = set()
+"""Ports given to the handlers which are open (none twice)"""
 _lock = Lock()
+"""Lock of _used_ports (handlers opened in threads)"""
 
 
 def find_femm5(is_window: bool = False) -> str | None:

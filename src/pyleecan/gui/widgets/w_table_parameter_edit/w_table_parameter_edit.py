@@ -17,6 +17,7 @@ class WTableParameterEdit(QWidget):
     """Table to edit the fields of an object"""
 
     dataChanged = Signal()
+    """Signal: the data changed"""
 
     def __init__(self, obj):
         super(WTableParameterEdit, self).__init__()

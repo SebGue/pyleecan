@@ -43,6 +43,7 @@ NORMALIZATION_CLASS_NAMES = {
 
 
 Normalization_VERSION = "1.5.2"
+"""Version of pyleecan which renamed the normalization classes: older files are converted"""
 
 
 def convert_normalization(init_dict):
@@ -189,6 +190,7 @@ def _search_and_update(obj_dict, parent, parent_index, update_dict):
 # moved yoke_notch to notch (list)
 ############################################
 Yoke_Notch_VERSION = "1.4.0"
+"""Version of pyleecan which moved yoke_notch to notch: older files are converted"""
 
 
 def is_yoke_notch(obj_dict):
@@ -306,6 +308,7 @@ def convert_OP(obj_dict):
 # Label reorganization
 ############################################
 HoleUD_VERSION = "1.3.3"
+"""Version of pyleecan which changed the labels of HoleUD: older files are converted"""
 
 
 def is_HoleUD_dict(obj_dict):
@@ -476,6 +479,7 @@ def rename_varparam(varparam_dict):
 # VarParam is now VarParamSweep
 ######################
 OptiConstraint_VERSION = "1.4.2"
+"""Version of pyleecan which changed OptiConstraint: older files are converted"""
 
 
 def is_OptiConstraint_dict(obj_dict):
@@ -508,6 +512,7 @@ def convert_opticonstraint(opticonstraint_dict):
 # VarParam is now VarParamSweep
 ######################
 OptiDesignVar_VERSION = "1.4.2"
+"""Version of pyleecan which changed OptiDesignVar: older files are converted"""
 
 
 def is_OptiDesignVar_dict(obj_dict):
@@ -538,6 +543,7 @@ def convert_optidesignvar(optidesignvar_dict):
 # Wmag/Hmag renamed as W1/H1
 ######################
 WmagRenaming_VERSION = "1.5.2"
+"""Version of pyleecan which renamed Wmag and Hmag as W1 and H1: older files are converted"""
 
 
 def is_Wmag_Hmag(obj_dict):
@@ -575,6 +581,7 @@ def convert_Wmag_Hmag(Wmag_Hmag_dict):
 # MeshSolution.mesh is now a single mesh instead of a list of meshes
 ######################
 MeshSolution_VERSION = "1.5.1"
+"""Version of pyleecan where MeshSolution has one mesh: older files are converted"""
 
 
 def is_MeshSolution_dict(obj_dict):

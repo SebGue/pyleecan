@@ -59,11 +59,16 @@ class DMatSetup(Ui_DMatSetup, QDialog):
     """Dialog to show and edit a material"""
 
     # Signal to DMatLib to update material treeview
-    saveNeededChanged = Signal()  # Modified / Saved / Canceled (add/remove *)
-    materialToDelete = Signal()  # Material will be deleted in DMatLib
-    materialToRename = Signal()  # Material name/path has changed => rename in DMatLib
-    materialToRevert = Signal()  # Revert reference from DMatLib
-    materialToSave = Signal()  # Material to save (update reference/file/machine)
+    saveNeededChanged = Signal()
+    """Signal to DMatLib: the material is modified, saved or canceled (* of the name)"""
+    materialToDelete = Signal()
+    """Signal to DMatLib: the material is to delete"""
+    materialToRename = Signal()
+    """Signal to DMatLib: the name or path of the material changed"""
+    materialToRevert = Signal()
+    """Signal to DMatLib: the material goes back to its reference"""
+    materialToSave = Signal()
+    """Signal to DMatLib: the material is to save (reference, file, machine)"""
 
     def __init__(self, parent=None, material=None):
         """Dialog for edit/show material properties

@@ -8,5 +8,8 @@ class PMSlot12(Ui_PMSlot12, MagPage):
 
     # Information for Slot combobox
     slot_name = "Rectangular Magnet with polar top"
+    """Name of the slot in the combobox"""
     slot_type = SlotM12
+    """Slot class of the page"""
     fields = ("W0", "W1", "H0", "H1")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""

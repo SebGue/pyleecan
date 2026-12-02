@@ -22,6 +22,7 @@ class DNotchTab(Ui_DNotchTab, QDialog):
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
 
     def __init__(self, machine, is_stator=False, material_dict=None):
         """Initialize the widget according to machine

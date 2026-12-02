@@ -82,7 +82,7 @@ the v1 imports, `_core/v1_imports.py`; `tests/repository/test_v1_imports.py`).
   relative ones only in `_vendor`.
 - Packages and modules in lowercase snake_case, without `_` before a number.
 - Docstrings (numpy style): one line is enough; a section, if any, is complete and matches the signature
-  (`tests/repository/test_docstrings.py`). A constant (UPPER_CASE, module or class) has a docstring on the line below.
+  (`tests/repository/test_docstrings.py`). An attribute (of a module or class, constants included) has a docstring on the line below (hover text of the editors).
 - A test for each fix or feature; CHANGELOG and `docs/v2` up to date.
 - White space or renames of whole files: commit apart, listed in
   `.git-blame-ignore-revs` (`git config blame.ignoreRevsFile .git-blame-ignore-revs`).

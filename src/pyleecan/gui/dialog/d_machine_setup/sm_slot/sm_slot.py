@@ -53,8 +53,10 @@ class SMSlot(Ui_SMSlot, QWidget):
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
     # Information for DMachineSetup nav
     step_name = "Magnet"
+    """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
         """Initialize the GUI according to machine

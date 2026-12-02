@@ -18,6 +18,7 @@ class DTableData(Ui_DTableData, QDialog):
     """Dialog to show and edit a table"""
 
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
 
     def __init__(
         self,

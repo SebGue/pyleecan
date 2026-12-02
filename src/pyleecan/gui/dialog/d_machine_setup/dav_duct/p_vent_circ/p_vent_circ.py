@@ -8,5 +8,8 @@ class PVentCirc(Ui_PVentCirc, VentPage):
 
     # Information for Hole combobox
     hole_name = "Circular"
+    """Name of the hole in the combobox"""
     hole_type = VentilationCirc
+    """Hole class of the page"""
     fields = ("H0", "D0")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""

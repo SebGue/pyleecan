@@ -17,13 +17,19 @@ class BorePage(DraftPage):
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
         si_N: Any
+        """Spin box of the .ui file"""
         in_N: Any
+        """Label of a field of the .ui file"""
         w_out: Any
+        """Widget of the .ui file"""
 
     # Information for bore combobox
     bore_name = None
+    """Name of the bore shape in the combobox"""
     bore_type = None
-    direct_fields = ("N", "alpha")  # Always set; alpha: by DBore
+    """Bore class of the page"""
+    direct_fields = ("N", "alpha")
+    """Fields set in the object of the machine, which the draft follows: always set (alpha by DBore)"""
 
     def __init__(self, lamination=None):
         """Initialize the GUI according to current lamination

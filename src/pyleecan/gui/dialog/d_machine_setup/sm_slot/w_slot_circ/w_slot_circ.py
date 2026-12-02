@@ -9,9 +9,13 @@ class WSlotCirc(Ui_WSlotCirc, SlotPage):
 
     # Information for Slot combobox
     slot_name = "Circular Slot"
+    """Name of the slot in the combobox"""
     notch_name = "Circular"
+    """Name for the combobox of the notches (None: not a notch)"""
     slot_type = SlotCirc
+    """Slot class of the page"""
     fields = ("W0", "H0")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
 
     def init_page(self):
         """Setup of the other widgets of the page"""

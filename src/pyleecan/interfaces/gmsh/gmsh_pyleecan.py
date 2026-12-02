@@ -64,8 +64,10 @@ if TYPE_CHECKING:
 
 
 gmsh = OptionalModule("gmsh", "gmsh")
+"""GMSH, imported when it is used (extra gmsh)"""
 
 tol = 1e-6
+"""Distance under which two points are the same [m]"""
 
 
 class gmsh_pyleecan:

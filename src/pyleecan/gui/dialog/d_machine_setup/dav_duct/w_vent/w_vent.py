@@ -32,9 +32,11 @@ class WVent(Ui_WVent, QWidget):
     if TYPE_CHECKING:
         # Page of the ventilation (of PAGE_INDEX), for the type checkers
         w_vent: Any
+        """Page of the ventilation duct (of PAGE_INDEX)"""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
 
     def __init__(self, lam, index):
         """Initialize the widget according the current lamination

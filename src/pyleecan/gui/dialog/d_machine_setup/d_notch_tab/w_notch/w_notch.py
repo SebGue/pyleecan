@@ -26,9 +26,11 @@ class WNotch(Ui_WNotch, QWidget):
     if TYPE_CHECKING:
         # Page of the notch (of wid_list), for the type checkers
         w_notch: Any
+        """Page of the notch (of wid_list)"""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
 
     def __init__(self, parent, index, material_dict=None):
         """Initialize the GUI according to lamination

@@ -75,11 +75,14 @@ class SWSlot(Ui_SWSlot, QWidget):
     if TYPE_CHECKING:
         # Page of the slot (of WIDGET_LIST), for the type checkers
         w_slot: Any
+        """Page of the slot (of WIDGET_LIST)"""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
     # Information for DMachineSetup nav
     step_name = "Slot"
+    """Name of the step in the navigation list"""
 
     def __init__(self, machine, material_dict, is_stator=False):
         """Initialize the GUI according to machine

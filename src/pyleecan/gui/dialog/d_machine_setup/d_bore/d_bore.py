@@ -37,9 +37,11 @@ class DBore(Ui_DBore, QDialog):
     if TYPE_CHECKING:
         # Page of the bore (of WIDGET_LIST), for the type checkers
         w_bore: Any
+        """Page of the bore (of WIDGET_LIST)"""
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
+    """Signal: the machine changed (to save)"""
 
     def __init__(self, lam):
         """Initialize the GUI according to machine

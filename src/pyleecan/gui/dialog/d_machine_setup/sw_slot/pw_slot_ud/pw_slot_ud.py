@@ -21,12 +21,17 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
 
     # Signal to DMachineSetup to know that the save popup is needed
     saveNeeded = Signal()
-    ZsChanged = Signal()  # Signal to update the slot number after loading a slot
+    """Signal: the machine changed (to save)"""
+    ZsChanged = Signal()
+    """Signal: the number of slots changed (slot loaded)"""
 
     # Information for WslotMag
     slot_name = "Import from DXF"
+    """Name of the slot in the combobox"""
     notch_name = "Import from DXF"
+    """Name for the combobox of the notches (None: not a notch)"""
     slot_type = SlotUD
+    """Slot class of the page"""
 
     def __init__(self, lamination=None, material_dict=None, notch_obj=None):
         """Initialize the widget according to lamination

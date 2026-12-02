@@ -23,7 +23,9 @@ class SMachineDimension(Ui_SMachineDimension, DraftPage):
 
     # Information for the DMachineSetup nav
     step_name = "Machine Dimensions"
+    """Name of the step in the navigation list"""
     image_widget = "img_machine"
+    """Widget showing the schematics"""
 
     def __init__(self, machine, material_dict, is_stator=False):
         """Initialize the widget according to machine

@@ -14,13 +14,21 @@ class PolePage(SlotPage):
     if TYPE_CHECKING:
         # Widgets of the .ui files, for the type checkers
         g_output: Any
+        """Group box of the .ui file"""
         out_tooth_width: Any
+        """Output label of the .ui file"""
         out_Wlam: Any
+        """Output label of the .ui file"""
         out_wind_surface: Any
+        """Output label of the .ui file"""
         out_tot_surface: Any
+        """Output label of the .ui file"""
         out_op_angle: Any
+        """Output label of the .ui file"""
         out_slot_height: Any
+        """Output label of the .ui file"""
         out_yoke_height: Any
+        """Output label of the .ui file"""
 
     def get_out_widget(self):
         """Widget of the output, below the message"""

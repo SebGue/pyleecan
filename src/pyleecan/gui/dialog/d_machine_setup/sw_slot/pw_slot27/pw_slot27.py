@@ -8,7 +8,12 @@ class PWSlot27(Ui_PWSlot27, SlotPage):
 
     # Information for Slot combobox
     slot_name = "Slot Type 27"
+    """Name of the slot in the combobox"""
     slot_type = SlotW27
+    """Slot class of the page"""
     fields = ("W0", "W1", "W2", "W3", "H0", "H1", "H2")
+    """Fields set by the page (widgets lf_X, in_X, unit_X of the .ui file)"""
     image = "SlotW27_wind_ext_stator"
+    """Schematics (None: the one of the .ui file)"""
     wedge_image = "SlotW27_wedge_full_ext_stator"
+    """Schematics of the slot with a wedge (None: no wedge)"""

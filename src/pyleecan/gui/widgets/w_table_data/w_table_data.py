@@ -19,6 +19,7 @@ class WTableData(QTableView):
     """Table of a ndarray or of a list"""
 
     dataChanged = Signal()  # ty: ignore[invalid-attribute-override]
+    """Signal: the data changed"""
 
     def __init__(self, data=zeros((1, 1)), editable=False):
         super(WTableData, self).__init__()
@@ -38,6 +39,7 @@ class TableModelNumpy(QAbstractTableModel):
     """Qt model of a ndarray (1 or 2 dimensions)"""
 
     dataChanged = Signal()
+    """Signal: the data changed"""
 
     def __init__(self, data, editable=False):
         super(TableModelNumpy, self).__init__()
@@ -96,6 +98,7 @@ class TableModelList(QAbstractTableModel):
     """Qt model of a list, or of a list of lists"""
 
     dataChanged = Signal()
+    """Signal: the data changed"""
 
     def __init__(self, data, editable=False):
         super(TableModelList, self).__init__()
