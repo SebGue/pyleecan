@@ -135,6 +135,24 @@ def convert(source):
             'p = "pyleecan.Functions.load.load"\n',
             'p = "pyleecan.load"\n',
         ),
+        # needed of the drafts of v2 (removed)
+        (
+            "from pyleecan._core.check import needed\n"
+            "import pyleecan\n"
+            'w = needed(lam.winding, "winding").needed_conductor()\n'
+            'x = needed(needed(lam.slot, "slot").W0, "W0") + needed(a + b, "sum")\n'
+            "p, op = lam.needed_pole_pair_number(), out.elec.needed_OP()\n",
+            "import pyleecan\n"
+            "w = lam.winding.conductor\n"
+            "x = lam.slot.W0 + (a + b)\n"
+            "p, op = lam.get_pole_pair_number(), out.elec.OP\n",
+        ),
+        (
+            "from pyleecan._core.check import needed, check_var\n"
+            'def f(lam):\n    return needed(lam.slot,\n                  "slot")\n',
+            "from pyleecan._core.check import check_var\n"
+            "def f(lam):\n    return lam.slot\n",
+        ),
         # Nothing to do
         (
             "import numpy as np\nx = np.array([1])\n",

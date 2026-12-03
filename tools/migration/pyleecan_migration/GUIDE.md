@@ -98,6 +98,9 @@ slot.
 - `None` is accepted by the optional fields only (`Machine.frame`, the magnets of a
   hole...): give a value, or leave the argument out to get the default. A file having
   None still loads.
+- Code written for the drafts of v2: `needed(value, "name")` and the `needed_*()` methods
+  (`lam.needed_slot()`) are removed, the types say which fields are always set: the tool writes
+  `value` and `lam.slot` (`lam.needed_pole_pair_number()` is `lam.get_pole_pair_number()`).
 - `Class(field=-1)`: leave the argument out (same default value).
 - `Class(field="file.json")` for an object: `Class(field=load("file.json"))`.
 - `obj.copy()` is `obj.model_copy(deep=True)` (the old name raises an error: the one of
