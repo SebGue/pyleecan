@@ -22,8 +22,11 @@ class UseCaseResult(PyleecanModel):
     fidelity : str
         Fidelity of the run ("full", "fast")
         Default: "full"
+    variants : list
+        Labels of the variants compared, in the order of the outputs; [] without comparison
+        Default: []
     output : Output or None
-        Output of the simulation (an XOutput for several operating points, a LUTdq for a look-up table)
+        Output of the simulation (an XOutput for several operating points or variants, a LUTdq for a look-up table)
         Default: None
     values : dict
         Values asked, by name (numbers, arrays, objects)
@@ -37,8 +40,10 @@ class UseCaseResult(PyleecanModel):
     """Name of the use case"""
     fidelity: Literal["full", "fast"] = "full"
     """Fidelity of the run ("full", "fast")"""
+    variants: list[str] = Field(default_factory=list)
+    """Labels of the variants compared, in the order of the outputs; [] without comparison"""
     output: Output | None = None
-    """Output of the simulation (an XOutput for several operating points, a LUTdq for a look-up table)"""
+    """Output of the simulation (an XOutput for several operating points or variants, a LUTdq for a look-up table)"""
     values: dict[str, Any] = Field(default_factory=dict)
     """Values asked, by name (numbers, arrays, objects)"""
     references: list[Reference] = Field(default_factory=list)

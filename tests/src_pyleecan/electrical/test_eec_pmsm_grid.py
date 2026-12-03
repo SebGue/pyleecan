@@ -1,11 +1,12 @@
-"""EEC_PMSM.update_from_grid: the electrical model given a LUTdqGrid (a linear machine: exact values)"""
+"""EEC_PMSM.update_from_ref: the electrical model given a LUTdq reduced to its grid (a linear machine: exact
+values)"""
 
 import numpy as np
 import pytest
 
 from pyleecan import load_machine
 from pyleecan.electrical import Electrical
-from pyleecan.output import LUTdqGrid
+from pyleecan.output import LUTdq
 from pyleecan.simulation import InputCurrent, OPdq, Simu1
 
 LD, LQ, PHIM = 1e-3, 2e-3, 0.1
@@ -16,7 +17,7 @@ def linear_grid():
     """Grid of a linear machine, with a saturation along q (incremental and secant inductances differ)"""
     Id, Iq = np.array([-100.0, 0.0]), np.array([0.0, 100.0, 200.0])
     phiq = LQ * Iq - 2e-6 * Iq**2
-    return LUTdqGrid(
+    return LUTdq(
         Id=Id,
         Iq=Iq,
         phidm=PHIM,
@@ -30,7 +31,7 @@ def linear_grid():
 
 
 @pytest.mark.parametrize("type_skin_effect", [0, 1])
-def test_update_from_grid(type_skin_effect):
+def test_update_from_ref(type_skin_effect):
     """Flux linkages and inductances of the operating point, interpolated; resistance of the winding"""
     simu = Simu1(name="grid", machine=load_machine("Toyota_Prius"))
     simu.input = InputCurrent(

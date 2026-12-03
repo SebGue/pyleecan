@@ -6,6 +6,7 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.errors import FieldMissingError
+from pyleecan._core.lazy_modules import scipy_interpolate
 from pyleecan._core.logger_context import get_logger
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.electrical import Electrical
@@ -15,7 +16,6 @@ from pyleecan.output.out_loss_model import OutLossModel
 from pyleecan.simulation.simulation import Simulation
 
 if TYPE_CHECKING:
-    from pyleecan.simulation.var_load import VarLoad
     from pyleecan.output.output import Output
 
 
@@ -25,32 +25,9 @@ class ElecLUTdq(Electrical):
     Attributes
     ----------
     n_interp : int
-        Number of id values used for interpolation
+        Number of points of the grid of the search of the operating point (refined around it), shared between d
+        and q in proportion to the currents of the table
         Default: 10; Minimum: 1
-    Id_min : float or None
-        Minimum Id for LUT calculation
-        Unit: Arms; Default: None
-    Id_max : float or None
-        Maximum Id for LUT calculation
-        Unit: Arms; Default: None
-    Iq_min : float or None
-        Minimum Iq for LUT calculation
-        Unit: Arms; Default: None
-    Iq_max : float or None
-        Maximum Iq for LUT calculation
-        Unit: Arms; Default: None
-    n_Id : int
-        Number of Id for LUT calculation
-        Default: 1
-    n_Iq : int
-        Number of Iq for LUT calculation
-        Default: 1
-    LUT_simu : Simulation or None
-        Simulation object to run for LUT calculation
-        Default: None
-    is_grid_dq : bool
-        True to build a n_Id*n_Iq grid, otherwise calculate n_Id+n_Iq simulations and extrapolate to the dq plane
-        Default: True
     Urms_max : float or None
         Maximum rms phase voltage
         Unit: Vrms; Default: None; Minimum: 0
@@ -66,23 +43,8 @@ class ElecLUTdq(Electrical):
     """
 
     n_interp: int = Field(default=10, ge=1)
-    """Number of id values used for interpolation"""
-    Id_min: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Minimum Id for LUT calculation"""
-    Id_max: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Maximum Id for LUT calculation"""
-    Iq_min: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Minimum Iq for LUT calculation"""
-    Iq_max: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
-    """Maximum Iq for LUT calculation"""
-    n_Id: int = 1
-    """Number of Id for LUT calculation"""
-    n_Iq: int = 1
-    """Number of Iq for LUT calculation"""
-    LUT_simu: Simulation | None = None
-    """Simulation object to run for LUT calculation"""
-    is_grid_dq: bool = True
-    """True to build a n_Id*n_Iq grid, otherwise calculate n_Id+n_Iq simulations and extrapolate to the dq plane"""
+    """Number of points of the grid of the search of the operating point (refined around it), shared between d
+    and q in proportion to the currents of the table"""
     Urms_max: float | None = Field(
         default=None, ge=0, json_schema_extra={"unit": "Vrms"}
     )
@@ -95,79 +57,6 @@ class ElecLUTdq(Electrical):
     """Maximum rms phase current"""
     load_rate: float = Field(default=1, ge=0, le=1)
     """Load rate between 0 (no-load) and 1 (full-load) for MTPA calculation"""
-
-    def comp_LUTdq(self, *, simu: Simulation) -> LUTdq:
-        """Compute Look up table function of Id / Iq
-
-        Parameters
-        ----------
-        self : ElecLUTdq
-            a ElecLUTdq object
-        simu : Simulation
-            Simulation holding the model
-
-        Returns
-        ----------
-        LUT : LUTdq
-            Calculated look-up table
-        """
-
-        if self.LUT_simu is None:
-            raise Exception("Cannot calculate LUTdq if self.LUT_simu is None")
-        else:
-            LUT_simu = self.LUT_simu.model_copy(deep=True)
-
-        if simu.input.OP is None:
-            raise FieldMissingError(
-                f"{type(simu.input).__name__}.OP is not set: give the operating point to simulate"
-            )
-        N0 = simu.input.OP.N0
-
-        Id_min, Id_max = self.Id_min, self.Id_max
-        Iq_min, Iq_max = self.Iq_min, self.Iq_max
-        if Id_min is None or Id_max is None or Iq_min is None or Iq_max is None:
-            raise FieldMissingError(
-                "ElecLUTdq: Id_min, Id_max, Iq_min and Iq_max are not set: run the model (they"
-                " are given by Irms_max), or set them"
-            )
-        if self.is_grid_dq:
-            N_OP = self.n_Id * self.n_Iq
-            Id, Iq = np.meshgrid(
-                np.linspace(Id_min, Id_max, self.n_Id),
-                np.linspace(Iq_min, Iq_max, self.n_Iq),
-            )
-        else:
-            Id0 = np.linspace(Id_min, Id_max, self.n_Id)
-            Iq0 = np.linspace(Iq_min, Iq_max, self.n_Iq)
-            if 0 in Id0 and 0 in Iq0:
-                Iq0 = np.array([val for val in Iq0 if val != 0])
-            N_OP = self.n_Id + Iq0.size
-            Id = np.zeros(N_OP)
-            Iq = np.zeros(N_OP)
-            Id[: self.n_Id] = Id0
-            Iq[self.n_Id :] = Iq0
-
-        OP_matrix = np.zeros((N_OP, 3))
-        OP_matrix[:, 0] = N0
-        OP_matrix[:, 1] = Id.ravel()
-        OP_matrix[:, 2] = Iq.ravel()
-
-        LUT_simu.machine = simu.machine
-        cast("VarLoad", LUT_simu.var_simu).set_OP_array(
-            OP_matrix,
-            "N0",
-            "Id",
-            "Iq",
-            is_update_input=True,
-            input_index=0,
-            simu=LUT_simu,
-        )
-
-        LUT = LUTdq(simu=LUT_simu)
-
-        LUT.simu.run(output=LUT)
-
-        return LUT
 
     def run(self, *, output: Output) -> None:
         """Run the ElecLUTdq module
@@ -214,50 +103,11 @@ class ElecLUTdq(Electrical):
             Npcp = machine.stator.winding.Npcp
             self.Irms_max = self.Jrms_max * Swire * Npcp
 
-        if self.LUT_enforced is not None:
-            # Take enforced LUT
-            LUT = cast("LUTdq", self.LUT_enforced)
-
-            # Get Id_min, Id_max, Iq_min, Iq_max from OP_matrix
-            OP_matrix = LUT.get_OP_array("N0", "Id", "Iq")
-            self.Id_min = OP_matrix[:, 1].min()
-            self.Id_max = OP_matrix[:, 1].max()
-            self.Iq_min = OP_matrix[:, 2].min()
-            self.Iq_max = OP_matrix[:, 2].max()
-
-        else:
-            # Run look up table calculation
-            # Check dq current boundaries
-            if self.Id_min is None:
-                if self.n_Id == 1 and self.Id_max is not None:
-                    self.Id_min = self.Id_max
-                else:
-                    self.Id_min = -self.Irms_max
-            if self.Id_max is None:
-                if self.n_Id == 1 and self.Id_min is not None:
-                    self.Id_max = self.Id_min
-                else:
-                    self.Id_max = self.Irms_max
-            if self.Iq_min is None:
-                if self.n_Iq == 1 and self.Iq_max is not None:
-                    self.Iq_min = self.Iq_max
-                else:
-                    self.Iq_min = -self.Irms_max
-            if self.Iq_max is None:
-                if self.n_Iq == 1 and self.Iq_min is not None:
-                    self.Iq_max = self.Iq_min
-                else:
-                    self.Iq_max = self.Irms_max
-
-            # Run method to calculate LUT
-            LUT = self.comp_LUTdq(simu=output.simu)
-
-            # LUT.save(save_path=r"C:\Users\LAP10\Documents\Loss\LUT_eff.h5")
-
-            # Store LUT
-            elec = output.simu.elec
-            assert elec is not None  # The model running
-            elec.LUT_enforced = LUT
+        if self.LUT_enforced is None:
+            raise FieldMissingError(
+                "ElecLUTdq.LUT_enforced is not set: compute the look-up table with UseCaseLUTdq and give it"
+            )
+        LUT = cast("LUTdq", self.LUT_enforced)
 
         if OP.Pem_av_ref is not None or OP.Pem_av_in is not None:
             out_dict = self.solve_power(LUT, Rs, output=output)
@@ -389,28 +239,11 @@ class ElecLUTdq(Electrical):
         niter_Tem = 1
         Tem_max_old = 0
         Id_old = 0
-        Id_min = self.Id_min
-        Id_max = self.Id_max
-        Iq_min = self.Iq_min
-        Iq_max = self.Iq_max
-        if Id_min is None or Id_max is None or Iq_min is None or Iq_max is None:
-            raise FieldMissingError(
-                "ElecLUTdq: Id_min, Id_max, Iq_min and Iq_max are not set: run the model (they"
-                " are given by Irms_max), or set them"
-            )
-        Nd = (
-            self.n_Id
-            if self.n_Id == 1
-            else int(self.n_Id * self.n_interp / (self.n_Id + self.n_Iq))
-        )
-        Nq = (
-            self.n_Iq
-            if self.n_Iq == 1
-            else int(self.n_Iq * self.n_interp / (self.n_Id + self.n_Iq))
-        )
+        Id_min, Id_max, Iq_min, Iq_max, Nd, Nq = _search_grid(LUT, self.n_interp)
 
         # Check if there is a loss model
-        is_loss_model = LUT.simu.loss is not None
+        # The base Simulation (a table reduced to its grid) has no loss model
+        is_loss_model = getattr(LUT.simu, "loss", None) is not None
 
         while abs(delta_Tem) > delta_Tem_max and niter_Tem < Nmax:
             # Refine Id/Iq mesh
@@ -423,7 +256,7 @@ class ElecLUTdq(Electrical):
             Imax_interp = np.sqrt(Id**2 + Iq**2)
 
             # Interpolate Phid/Phiq on the refined mesh
-            (Phid, Phiq, Phih) = np.asarray(LUT.interp_Phi_dqh(Id, Iq))
+            Phid, Phiq = _interp_flux(LUT, Id, Iq)
 
             # Calculate voltage (Ud/Uq) for the refined mesh
             Ud = Rs * Id - Phiq * ws
@@ -438,9 +271,10 @@ class ElecLUTdq(Electrical):
 
             if is_loss_model:
                 # Interpolate losses from LUT
-                Ploss_dqh = np.asarray(LUT.interp_Ploss_dqh(Id, Iq, N0=OP.get_N0()))
+                Ploss_dqh = _interp_losses(LUT, Id, Iq, N0=OP.get_N0())
                 Ploss_ovl = np.sum(Ploss_dqh, axis=1)
-                Ploss_dqh_wo_Joule = LUT.interp_Ploss_dqh(
+                Ploss_dqh_wo_Joule = _interp_losses(
+                    LUT,
                     Id,
                     Iq,
                     N0=OP.get_N0(),
@@ -559,8 +393,8 @@ class ElecLUTdq(Electrical):
             out_dict["Lq"] = Phiq[i0][imin] / Iq[i0][imin]
 
         # Calculate torque ripple
-        Tem_rip_pp = LUT.interp_Tem_rip_dqh(Id[i0][imin], Iq[i0][imin])
-        if Tem_rip_pp is not None:
+        if LUT.Tem_rip_pp is not None:
+            Tem_rip_pp = LUT.interp("Tem_rip_pp", Id[i0][imin], Iq[i0][imin])
             out_dict["Tem_rip_pp"] = float(Tem_rip_pp)
             if out_dict["Tem_av"] == 0:
                 out_dict["Tem_rip_norm"] = 0
@@ -615,32 +449,15 @@ class ElecLUTdq(Electrical):
         qs = machine.stator.winding.qs
 
         # Check if there is a loss model
-        is_loss_model = LUT.simu.loss is not None
+        # The base Simulation (a table reduced to its grid) has no loss model
+        is_loss_model = getattr(LUT.simu, "loss", None) is not None
 
         # iteration until convergence is reached, and max number of iterations on EEC
         delta_Pem = 1e10
         delta_Pem_max = 0.1
         Nmax = 20
         niter_Pem = 1
-        Id_min = self.Id_min
-        Id_max = self.Id_max
-        Iq_min = self.Iq_min
-        Iq_max = self.Iq_max
-        if Id_min is None or Id_max is None or Iq_min is None or Iq_max is None:
-            raise FieldMissingError(
-                "ElecLUTdq: Id_min, Id_max, Iq_min and Iq_max are not set: run the model (they"
-                " are given by Irms_max), or set them"
-            )
-        Nd = (
-            self.n_Id
-            if self.n_Id == 1
-            else int(self.n_Id * self.n_interp / (self.n_Id + self.n_Iq))
-        )
-        Nq = (
-            self.n_Iq
-            if self.n_Iq == 1
-            else int(self.n_Iq * self.n_interp / (self.n_Id + self.n_Iq))
-        )
+        Id_min, Id_max, Iq_min, Iq_max, Nd, Nq = _search_grid(LUT, self.n_interp)
         while abs(delta_Pem) > delta_Pem_max and niter_Pem < Nmax:
             # Refine Id/Iq mesh
             Id_vect = np.linspace(Id_min, Id_max, Nd)
@@ -652,7 +469,7 @@ class ElecLUTdq(Electrical):
             Imax_interp = np.sqrt(Id**2 + Iq**2)
 
             # Interpolate Phid/Phiq on the refined mesh
-            (Phid, Phiq, Phih) = np.asarray(LUT.interp_Phi_dqh(Id, Iq))
+            Phid, Phiq = _interp_flux(LUT, Id, Iq)
 
             # Calculate voltage (Ud/Uq) for the refined mesh
             Ud = Rs * Id - Phiq * ws
@@ -666,7 +483,7 @@ class ElecLUTdq(Electrical):
                 # - 3rd column : magnet losses
                 # - 4th column : rotor core losses
                 # - 5th column : proximity losses
-                Ploss_dqh = np.asarray(LUT.interp_Ploss_dqh(Id, Iq, N0=OP.get_N0()))
+                Ploss_dqh = _interp_losses(LUT, Id, Iq, N0=OP.get_N0())
                 Ploss_ovl = np.sum(Ploss_dqh, axis=1)
             else:
                 # Only consider stator Joule losses
@@ -863,8 +680,8 @@ class ElecLUTdq(Electrical):
             out_dict["Lq"] = Phiq[i0][imin] / Iq[i0][imin]
 
         # Calculate torque ripple
-        Tem_rip_pp = LUT.interp_Tem_rip_dqh(Id[i0][imin], Iq[i0][imin])
-        if Tem_rip_pp is not None:
+        if LUT.Tem_rip_pp is not None:
+            Tem_rip_pp = LUT.interp("Tem_rip_pp", Id[i0][imin], Iq[i0][imin])
             out_dict["Tem_rip_pp"] = float(Tem_rip_pp)
             if out_dict["Tem_av"] == 0:
                 out_dict["Tem_rip_norm"] = 0
@@ -872,3 +689,78 @@ class ElecLUTdq(Electrical):
                 out_dict["Tem_rip_norm"] = np.abs(Tem_rip_pp / out_dict["Tem_av"])
 
         return out_dict
+
+
+def _interp_flux(
+    LUT: LUTdq, Id: np.ndarray, Iq: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """Flux linkages of the grid of the table at (Id, Iq); an error out of the grid"""
+    Phid = np.atleast_1d(LUT.interp("phid", Id, Iq))
+    Phiq = np.atleast_1d(LUT.interp("phiq", Id, Iq))
+    assert LUT.Id is not None and LUT.Iq is not None  # Computed by interp
+    if np.any(np.isnan(Phid)) or np.any(np.isnan(Phiq)):
+        raise ValueError(
+            "Currents out of the grid of the look-up table: Id in"
+            f" [{np.min(LUT.Id)}, {np.max(LUT.Id)}], Iq in [{np.min(LUT.Iq)}, {np.max(LUT.Iq)}]"
+        )
+    return Phid, Phiq
+
+
+def _interp_losses(
+    LUT: LUTdq,
+    Id: np.ndarray,
+    Iq: np.ndarray,
+    N0: float,
+    exclude_models: list[str] = [],
+) -> np.ndarray:
+    """Losses of the simulations of the table at the speed N0, interpolated on its grid at (Id, Iq) (N, 5):
+    joule, stator core, magnets, rotor core, proximity (meant for LossFEA, its model names)"""
+    name_list = ["joule", "stator core", "magnets", "rotor core", "proximity"]
+    if len(LUT.output_list) == 0:
+        raise ValueError(
+            "The look-up table has no simulation output: the losses need them (is_keep_all_output)"
+        )
+    loss_dict = LUT.get_output(0).loss.loss_dict
+    missing = [name for name in name_list if name not in loss_dict]
+    if missing:
+        raise ValueError(
+            f"The losses {', '.join(missing)} are missing in the look-up table: {', '.join(loss_dict)}"
+        )
+    felec = N0 / 60 * LUT.simu.machine.get_pole_pair_number()
+    Ploss_OP = np.zeros((len(LUT.output_list), len(name_list)))
+    for ii in range(len(LUT.output_list)):
+        for kk, name in enumerate(name_list):
+            loss = LUT.get_output(ii).loss.loss_dict[name]
+            if loss.loss_model not in exclude_models:
+                Ploss_OP[ii, kk] = loss.get_loss_scalar(felec)
+    if LUT.Id is None or LUT.Iq is None:
+        LUT.comp_grid()
+    assert LUT.Id is not None and LUT.Iq is not None  # Set by comp_grid
+    interpolant = scipy_interpolate.RegularGridInterpolator(
+        (LUT.Id, LUT.Iq),
+        LUT.get_grid_values(Ploss_OP),
+        method="linear",
+        bounds_error=False,
+    )
+    return np.atleast_2d(interpolant((Id, Iq)))
+
+
+def _search_grid(
+    LUT: LUTdq, n_interp: int
+) -> tuple[float, float, float, float, int, int]:
+    """Bounds of the currents of the table and numbers of currents of the search grid along d and q (n_interp shared
+    in proportion to the currents of the table, the grid computed if needed)"""
+    if LUT.Id is None or LUT.Iq is None:
+        LUT.comp_grid()
+    assert LUT.Id is not None and LUT.Iq is not None  # Set by comp_grid
+    n_Id, n_Iq = LUT.Id.size, LUT.Iq.size
+    Nd = n_Id if n_Id == 1 else max(2, int(n_Id * n_interp / (n_Id + n_Iq)))
+    Nq = n_Iq if n_Iq == 1 else max(2, int(n_Iq * n_interp / (n_Id + n_Iq)))
+    return (
+        float(LUT.Id.min()),
+        float(LUT.Id.max()),
+        float(LUT.Iq.min()),
+        float(LUT.Iq.max()),
+        Nd,
+        Nq,
+    )

@@ -51,17 +51,23 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   The message of the class is shown on the field and above the outputs, the missing fields
   after a first Next; an unfinished machine can be saved. Simulation and materials: a refused
   or missing value is shown, and stops the run or the save.
-- **Look-up tables on a grid of dq currents**: `LUTdqGrid` (`pyleecan.output`), reduced from a `LUTdq` computed on
-  a grid (`set_from_LUTdq`): flux linkages, secant and incremental inductances, torque and its ripple, interpolated
-  by `interp("Lds", Id, Iq)`. `Electrical(LUT_enforced=grid)` sets the equivalent circuit from it
-  (`EEC_PMSM.update_from_grid`; new fields `Ld_inc`, `Lq_inc`). `MagLUT` (`pyleecan.magnetics`): the magnetic
+- **Look-up tables on a grid of dq currents**: a `LUTdq` is computed on a rectangular grid of (Id, Iq) and reduced
+  to it (`comp_grid`, `get_grid()`: the table without the outputs of its simulations): flux linkages, secant and
+  incremental inductances, torque and its ripple, interpolated linearly on the grid by `interp("Lds", Id, Iq)`
+  (scipy `RegularGridInterpolator`, NaN outside). `Electrical(LUT_enforced=LUT)` sets the equivalent circuit from
+  it (`EEC_PMSM.update_from_ref`; new fields `Ld_inc`, `Lq_inc`). `MagLUT` (`pyleecan.magnetics`): the magnetic
   results of an operating point read in a `LUTdq` (torque, flux, mesh solutions for the losses), at any speed.
-- **Use cases** (`pyleecan.use_case`): a study defined once and called, `use_case(fidelity="fast")`. A `UseCase`
-  holds the objects of its simulation (machine or the name of a library machine, input, models, multi-simulation),
-  the settings of the fidelity "fast" (fewer steps, coarser mesh, for the non-regression tests), the values asked
-  and their expected values (`Reference`: tolerance, source). The `UseCaseResult` gives the output, the values,
-  `check()` against the references and `compare(other)` with another result. `UseCaseLUT`: look-up table on a grid
-  of dq currents (a `LUTdq` with its outputs, reduced to a `LUTdqGrid`).
+- **Use cases** (`pyleecan.use_case`): a study defined once and called, `use_case(fidelity="fast")`. A kind of
+  study is a class which builds its simulation from a few choices (`UseCaseLUTdq`: the currents of the grid, by
+  their values or their bounds and number, the speed, the steps, the magnetic models; `UseCaseSimu`: the objects
+  given, for any other study); a use case is an object of it. `UseCase`, the engine shared by all of them: the
+  machines (objects or names of library machines), the variants compared (several machines, magnetic models, or
+  `axes` of changes of the simulation: a `VarParamSweep` around the multi-simulation of the study), the changes
+  of the fidelity "fast" (`fast={"n_Id": 2, "simu_changes": {"mag": {"Kmesh_fineness": 0.5}}}`: keyword arguments
+  by field, for the non-regression tests), a use case given in a field run first (a look-up table for a study
+  which needs one), the output saved (`save_path`, reused with `is_reuse_output`), the values asked and their
+  expected values (`Reference`: tolerance, source). The `UseCaseResult` gives the output, the variants, the
+  values, `check()` against the references and `compare(other)` with another result.
 - `load_machine("Toyota_Prius")`, `load_material("Copper1")`: library of pyleecan, without its path.
   The library is sorted in subfolders: machines by type (`machine/ipmsm`, `machine/scim`...), materials
   by kind (`material/lamination`, `material/magnet`...); `library_path("machine", "Toyota_Prius")` gives
@@ -120,7 +126,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   when `felec` is not given).
 - **Simulation models**: a missing value says which one and what to do: the operating point of the input
   (`Input.OP`), the operating points of a `VarLoad` (`OP_matrix`), the parameters of an equivalent circuit
-  (`comp_parameters`), the current ranges of `ElecLUTdq`, the slices of `SliceModel`, the density of a
+  (`comp_parameters`), the look-up table of `ElecLUTdq`, the slices of `SliceModel`, the density of a
   lamination (loss models). `FieldMissingError` is a `ValueError`. `OutMag.get_meshsolution()` raises without
   mesh solution (`is_get_meshsolution=True`) instead of returning None. `Simulation.layer` is 0 by default,
   `ForceTensor.tensor` and `Loss.model_dict` an empty dict (a null in a file loads as the default).
@@ -130,7 +136,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   the lamination.
 - **Currents of a PWM voltage** (`EEC_PMSM.solve_PWM`): the circuit solved in the dqh frame for each voltage
   harmonic, the fundamental included (0 Hz, with the back-emf of the magnets), with the incremental inductances
-  for the harmonics (`Ld_inc`, `Lq_inc`, from a `LUTdqGrid`; the secant ones without) and the secant ones for
+  for the harmonics (`Ld_inc`, `Lq_inc`, from the grid of a `LUTdq`; the secant ones without) and the secant ones for
   the coupling terms; it returns the currents and the fundamental (`Id`, `Iq`, `Ud`, `Uq`) instead of a
   spectrum merged afterwards (`is_dqh_freq` removed). Fixed: with the default direction of the currents
   (`current_dir=-1`), each harmonic got the impedance of the one `2 * felec` away. `Electrical.gen_drive` returns
@@ -141,7 +147,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **Interfaces, use cases, GUI**: the Motor-CAD converter without machine raises `ConvertionError` ("The
   converter has no machine"); the FEMM handlers raise `FEMMError` when FEMM is not open. Required in the
   constructor: `P_obj_path` and `other_key_list` of `RuleSimple`, `param` and `equation` of `RuleEquation`,
-  `Id` and `Iq` of `UseCaseLUT` (`CheckTypeError` when missing). `ImportGenPWM.Vdc1` is 2 by default (a null in
+  `ImportGenPWM.Vdc1` is 2 by default (a null in
   a file loads as the default). A `PostPlot` without `method` logs what to give. The structural model checks
   the operating point and the elastic values of the material (`Ex`, `nu_xy`, `rho`).
 - **API**: `model_dump` / `model_validate` for `as_dict` / `from_dict` and `init_dict=`,
@@ -179,6 +185,11 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   `getattr_recursive`, `short_filepath`, widgets `WImport`, `WImportLinspace` and
   `WImportMatrixTable` of the GUI...
 - `get_machine_from_parent` (`OP`, `EEC`), container methods of `Notch`.
+- Look-up tables: `ElecLUTdq` computes no table (`comp_LUTdq`, `LUT_simu`, `is_grid_dq`, `n_Id`, `n_Iq`, `Id_min`,
+  `Id_max`, `Iq_min`, `Iq_max` removed): the table is computed by `UseCaseLUTdq` and given in `LUT_enforced`
+  (required). `LUTdq` interpolates on its grid only: `get_L_dqh`, `get_Lm_dqh`, `interp_Phi_dqh`,
+  `interp_Ploss_dqh`, `interp_Tem_rip_dqh` and the tables on a cross of currents (Id at Iq = 0, Iq at Id = 0)
+  removed.
 
 ### Code quality
 

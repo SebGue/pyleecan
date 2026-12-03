@@ -33,11 +33,9 @@ class LUT(XOutput):
             Electrical Equivalent Circuit
         """
 
-        if self.simu is None:
-            return None
-        if self.simu.elec is None:
-            return None
-        return self.simu.elec.eec
+        # The base Simulation (a table reduced to its grid) has no electrical model
+        elec = getattr(self.simu, "elec", None)
+        return None if elec is None else elec.eec
 
     def get_OP_array(self, *arg_list) -> np.ndarray:
         """Get the Operating Point array

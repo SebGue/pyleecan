@@ -95,21 +95,12 @@ The tasks are in [phase2_release.md](phase2_release.md). Left for the next sessi
 
 ## Step 13: look-up tables
 
-The tasks are in [phase2_release.md](phase2_release.md) (`LUTdqGrid`, MTPA, skipped LUT tests, tutorials, loss
+The tasks are in [phase2_release.md](phase2_release.md) (MTPA, skipped LUT tests, tutorials, loss
 names of `LossFEA` and of the look-up tables, tolerance of `test_LossFEMM_Prius` with FEMM 5.0, losses split
 between the electrical, magnetic and mechanical models).
 
 Rework of the look-up tables, before the release (maintainer, 2026-12-02):
 
-- **`LUTdqGrid` is the reference**: interpolation on the rectangular grid only. The interpolation methods of `LUTdq`
-  are not robust (they depend on the Id/Iq values given); in the end `LUTdq` interpolates on a grid only (more
-  robust, and it allows the skew calculation).
-- **`ElecLUTdq` runs no simulation**: today it launches one to compute a `LUTdq`. The `LUTdqGrid` is computed apart,
-  by its use case (`UseCaseLUT`), then given to the electrical model, which computes the outputs of the equivalent
-  circuit (as `Electrical(LUT_enforced=grid)` does).
-- **`UseCaseLUT` defines its simulation**: the objects in the class body, with their types known: `input` an
-  `InputCurrent`, `mag` a `Magnetics` (`MagFEMM`, `MagElmer`...), `var_simu` a `VarLoadCurrent`, `elec` None; not
-  completed in `run_simu` from a `simu` given.
 - **`MagLUT` like `MagFEMM` / `MagElmer`**: the magnetic outputs of the operating point interpolated on the dq grid,
   instead of the outputs of a simulation of the table at the same (Id, Iq).
 

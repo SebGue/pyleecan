@@ -284,22 +284,14 @@ class Electrical(PyleecanModel):
         eec_out.Trot = self.Trot
         eec_out.OP = OP
 
-        # Import cycle: output.lut_dq imports this module
-        from pyleecan.output.lut_dq_grid import LUTdqGrid
-
         # LUT should contains a full EEC at given OP/T
-        if isinstance(self.LUT_enforced, LUTdqGrid) and isinstance(eec_out, EEC_PMSM):
-            eec_out.clear_parameters()  # Parameters of the grid
-            eec_out.type_skin_effect = self.type_skin_effect
-            eec_out.update_from_grid(self.LUT_enforced, machine=machine)
-        elif self.LUT_enforced is not None:
-            eec_out.clear_parameters()  # Remove eec enforced parameters to use LUT ones
-            elec_ref = self.LUT_enforced.simu.elec
-            if elec_ref is None or elec_ref.eec is None:
-                raise FieldMissingError(
-                    "The simulation of the look-up table has no equivalent circuit (LUT.simu.elec.eec)"
-                )
-            eec_out.type_skin_effect = elec_ref.eec.type_skin_effect
+        if self.LUT_enforced is not None:
+            eec_out.clear_parameters()  # Parameters of the table
+            eec_ref = self.LUT_enforced.get_eec()
+            # Skin effect of the table, else of this model (a table reduced to its grid)
+            eec_out.type_skin_effect = (
+                self.type_skin_effect if eec_ref is None else eec_ref.type_skin_effect
+            )
             eec_out.update_from_ref(self.LUT_enforced, machine=machine)
         else:
             # Compute/Enforce parameters of the electrical equivalent circuit

@@ -6,7 +6,7 @@ import pytest
 from pyleecan import load_machine
 from pyleecan.errors import InputError
 from pyleecan.magnetics import MagFEMM, MagLUT
-from pyleecan.output import LUTdq, LUTdqGrid
+from pyleecan.output import LUTdq
 from pyleecan.simulation import InputCurrent, OPdq, Simu1, VarLoadCurrent
 
 ID = [-100.0, -50.0, 0.0]
@@ -107,9 +107,8 @@ def test_multi_simulation(LUT):
 
 @pytest.mark.femm
 def test_grid(LUT):
-    """LUTdqGrid of a table computed with FEMM: torque of the table, positive inductances"""
-    grid = LUTdqGrid()
-    grid.set_from_LUTdq(LUT)
+    """Grid of a table computed with FEMM: torque of the table, positive inductances"""
+    grid = LUT.get_grid()
     assert grid.Tem_av[1, 1] == LUT.output_list[4].mag.Tem_av
     for name in ("Lds", "Lqs", "Ldi", "Lqi"):
         assert np.all(getattr(grid, name) > 0), name

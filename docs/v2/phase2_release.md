@@ -36,7 +36,7 @@ the maintainer, 2026-11-30 and 2026-12-02).
 | 10. Performance (before the release) | done |
 | 11. FEMM 5.0 (before the release) | in progress |
 | 12. Tests: non-regression apart from validation, short (before the release) | to do |
-| 13. Look-up tables: `LUTdqGrid`, losses split by model (before the release) | in progress |
+| 13. Look-up tables: `LUTdq` on a grid, losses split by model (before the release) | in progress |
 | 14. Use cases: validation and non-regression on the same definitions | in progress (maintainer, 2026-12-02) |
 | 15. Mechanical model: `structural` -> `mechanical` (modal, vibration, noise) (before the release) | to do |
 
@@ -437,18 +437,30 @@ by the types only.
       `Electrical(LUT_enforced=LUTdqGrid)`: `EEC_PMSM.update_from_grid` (flux linkages, secant inductances `Ld`,
       `Lq`, incremental `Ld_inc`, `Lq_inc`). Migration map: imports and classes. Tests: `output/test_lut_dq_grid`,
       `electrical/test_eec_pmsm_grid` (a linear machine, exact values), `magnetics/test_mag_lut` (FEMM, 3 x 3).
-- [ ] Use: which parts of `LUTdq` the grid replaces (`interp_*`, `ElecLUTdq`), to decide with the code; the
-      parts of the v1 work on the PWM currents are left for later. Files of `LUTdq` still load.
+- [x] (2026-12-03) `LUTdqGrid` merged into `LUTdq` (maintainer: a new class, no file to load, removed from the
+      migration map): a `LUTdq` is computed on a rectangular grid of (Id, Iq) and reduced to it (`comp_grid`, when
+      first needed; `get_grid()`: without the outputs of its simulations); every quantity is interpolated
+      linearly on the grid (`interp`, scipy `RegularGridInterpolator`, NaN outside). Removed: the v1
+      interpolations (`get_L_dqh`, `get_Lm_dqh`, `interp_Phi_dqh`, `interp_Ploss_dqh`, `interp_Tem_rip_dqh`: they
+      depended on the Id/Iq values given) and the tables on a cross of currents (`is_grid_dq=False`, completed by
+      superposition; `test_lut_dq_grid_vect.py` deleted). `EEC_PMSM.update_from_ref` reads the grid. `ElecLUTdq`
+      computes no table (`comp_LUTdq`, `LUT_simu`, `is_grid_dq`, `n_Id`, `n_Iq`, `Id_min`... removed): the table is
+      given (`LUT_enforced`, required), computed by `UseCaseLUTdq` (Step 14); its search grid follows the currents
+      of the table; the losses of the table are put on the grid and interpolated (`_interp_losses`). The
+      validation tests of `ElecLUTdq` (`test_elec_lut_dq_solve_mtpa`, `test_elec_lut_dq_solve_power`,
+      `test_mtpa_stel`, `test_mtpa_stel_2v`, `test_efficiency_map`) are left as they are (skipped, the API of
+      before), to be handled differently (maintainer, 2026-12-03). Tests:
+      `output/test_lut_dq`, `electrical/test_elec_lut_dq`.
 - [ ] MTPA: `ElecLUTdq.solve_MTPA` and `solve_power` on the grid.
 - [ ] Tolerance of `test_LossFEMM_Prius` with FEMM 5.0 (maintainer, 2026-12-02): it fails with the values of
       FEMM 4.2 and a tolerance of 1 % (other meshes; 2.7 % apart with the default mesh, 0.5 % with
       `Kmesh_fineness=4`); proposed: 1 % with FEMM 4.2, 4 % with 5.0.
 - [ ] Loss names aligned (maintainer, 2026-12-02): `LossFEA.run` and `VarSimu.get_loss_datakeeper` use
-      `"stator joule"`, `"rotor magnets"`, `"stator proximity"`...; `LUTdq.interp_Ploss_dqh` and `ElecLUTdq.run` use
+      `"stator joule"`, `"rotor magnets"`, `"stator proximity"`...; `_interp_losses` of `ElecLUTdq` and `ElecLUTdq.run` use
       `"joule"`, `"magnets"`, `"proximity"`... (found with the merge of #751).
 - [ ] Tests, skipped today, run again, the LUT first validated against direct
       calculations (FEMM at the operating points); FEMM and Elmer compared later:
-      `test_lut_dq_grid_vect.py`, `test_elec_lut_dq_solve_mtpa.py`, `test_elec_lut_dq_solve_power.py`,
+      `test_elec_lut_dq_solve_mtpa.py`, `test_elec_lut_dq_solve_power.py`,
       `test_mtpa_stel.py`, `test_mtpa_stel_2v.py`, `test_efficiency_map.py`,
       `test_femm_loss_scim_lut_univ.py` (2). A LUT small enough for the fast tests, without FEMM.
 - [ ] Tutorials of the LUT and of the efficiency map (with Step 9).
@@ -478,9 +490,31 @@ the same definitions.
       values, `check()`, `compare(other)`: a simulation compared with a reference or with another one). Children
       override `run_simu` and `get_values`; first child `UseCaseLUT` (grid of dq currents, a `LUTdq` reduced to a
       `LUTdqGrid`). Tests: `tests/src_pyleecan/use_case` (FEMM: the LUT at "fast").
+- [x] (2026-12-03) Template of the use cases (maintainer): three levels.
+      - `UseCase`, the engine shared by all: `machines` (objects or library names), the variants compared (the
+        product of the axes: several machines, the axes of the study, `axes` of changes of the simulation by
+        label), `simu_changes` (every variant), `fast` (changes of the use case at the fidelity "fast"), `results`,
+        `references`, `save_path` (a file by fidelity, `_fast`) and `is_reuse_output`. A change is a dict of
+        keyword arguments by field, nested for the objects held (`use_case/utils/changes.py`; `set_path` and the
+        dotted paths removed). Called: a copy at the fidelity; the use cases held in its fields run first and are
+        replaced by their outputs (a table computed when a study needs one); `run_simu()` (no argument: the
+        simulation is built by `get_simu`) runs one simulation, or a `VarParamSweep` of the variants around the
+        multi-simulation of the study (first variant = reference simulation, run once; no FEMM file nor table
+        shared between variants; the setter, `apply_changes`, saved by its source); `convert_output` gives the
+        output of each variant as the study gives it; `map_variants` reads a value for each.
+      - A kind of study: a child which corners its simulation in its body and exposes its choices as fields.
+        `UseCaseLUTdq` (`UseCaseLUT` renamed): `Simu1`, `InputCurrent`, `VarLoadCurrent` (all outputs kept), the
+        grid of currents by values (`Id`) or bounds and number (`Id_min`, `Id_max`, `n_Id`), `N0`, `Nt_tot`,
+        `Na_tot`, periodicities, `magnetic_models` (`["MagFEMM", "MagElmer"]`: compared), `Kmesh_fineness`,
+        `nb_worker`, `is_get_meshsolution`, `loss` (losses at each point of the grid, for the efficiency maps);
+        its output a `LUTdq` with its grid, ready for `LUT_enforced`. `UseCaseSimu`: the objects given, for the
+        studies without a class.
+      - A use case: an object of a kind of study (the validation cases: one definition, `full` and `fast`).
+      Tests: `use_case/test_use_case` (variants, dependencies, files, without FEMM), `use_case/test_use_case_lut_dq`.
 - [ ] Children of the studies of the maintainer (2026-12-02): losses at operating points (`MagLUT` and `LossFEA`
       on a table, sine currents), losses with PWM currents (after the port of the PWM model), a look-up table
-      compared with a reference table, simulations compared between them (a use case of several use cases?).
+      compared with a reference table, simulations compared between them (variants of one use case, done), the
+      MTPA (`UseCaseMTPA`: its table a `LUTdq` or a `UseCaseLUTdq` run first).
       Validated locally on the private data first, nothing of it public.
 - [ ] Each validation case of `tests/validation` becomes a use case (with its reference); its test runs it at
       `full`; the non-regression test of the same feature runs it at `fast` (one definition instead of two copies).

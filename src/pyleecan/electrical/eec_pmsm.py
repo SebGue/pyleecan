@@ -17,7 +17,6 @@ from pyleecan.scidatatool.data_time import DataTime
 if TYPE_CHECKING:
     from pyleecan.machine.machine import Machine
     from pyleecan.output.lut_dq import LUTdq
-    from pyleecan.output.lut_dq_grid import LUTdqGrid
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.data_nd import DataND
     from pyleecan.scidatatool.normalization import Normalization
@@ -797,42 +796,10 @@ class EEC_PMSM(EEC):
             "Iq": Idqh_val[Ifund, 1].real,
         }
 
-    def update_from_grid(self, LUT_grid: LUTdqGrid, *, machine: Machine) -> None:
-        """Set the parameters of the EEC at its operating point from a look-up table on a grid: resistance,
-        flux linkages, secant and incremental inductances
-
-        Parameters
-        ----------
-        self : EEC_PMSM
-            an EEC_PMSM object
-        LUT_grid : LUTdqGrid
-            a LUTdqGrid object
-        machine : Machine
-            Machine of the equivalent circuit
-        """
-        OP = self.OP
-        if OP is None:
-            raise FieldMissingError(
-                f"{type(self).__name__}.OP is not set: the electrical model sets it, or set the operating point"
-            )
-        if self.type_skin_effect:
-            self.comp_skin_effect(machine=machine)
-        self.comp_R1(machine=machine)
-
-        Idq = OP.get_Id_Iq()
-        Id, Iq = Idq["Id"], Idq["Iq"]
-        self.Phid_mag = LUT_grid.phidm
-        self.Phiq_mag = 0
-        self.Phid = LUT_grid.interp("phid", Id, Iq)
-        self.Phiq = LUT_grid.interp("phiq", Id, Iq)
-        self.Ld = LUT_grid.interp("Lds", Id, Iq)
-        self.Lq = LUT_grid.interp("Lqs", Id, Iq)
-        self.Ld_inc = LUT_grid.interp("Ldi", Id, Iq)
-        self.Lq_inc = LUT_grid.interp("Lqi", Id, Iq)
-
     def update_from_ref(self, LUT_ref: LUTdq, *, machine: Machine) -> None:
-        """Compute and set the parameter attributes of the EEC from a reference LUT:
-        resistance, skin effect factors, inductance, fluxlinkage and back emf
+        """Set the parameters of the EEC at its operating point from a look-up table, interpolated on its grid:
+        resistance (at the temperature of the table), skin effect factors, flux linkages, secant and
+        incremental inductances
 
         Parameters
         ----------
@@ -842,9 +809,7 @@ class EEC_PMSM(EEC):
             a LUTdq object
         machine : Machine
             Machine of the equivalent circuit
-
         """
-
         OP = self.OP
         if OP is None:
             raise FieldMissingError(
@@ -854,40 +819,26 @@ class EEC_PMSM(EEC):
             # Update skin effect
             self.comp_skin_effect(machine=machine)
 
+        # Update stator winding resistance (from the one of the table, at its temperature)
         eec_ref = LUT_ref.get_eec()
-
-        if eec_ref is None:
-            eec_ref = type(self)()
-
-        Tsta_ref, Trot_ref = eec_ref.Tsta, eec_ref.Trot
-        Xkr_skinS_ref, Xke_skinS_ref = eec_ref.Xkr_skinS, eec_ref.Xke_skinS
-        # Xkr_skinR_ref, Xke_skinR_ref = eec_ref.Xkr_skinR, eec_ref.Xke_skinR
-
-        Idq_dict = OP.get_Id_Iq()
-        Id = Idq_dict["Id"]
-        Iq = Idq_dict["Iq"]
-
-        # Update stator winding resistance
-        if eec_ref.R1 is None:
+        if eec_ref is None or eec_ref.R1 is None:
             self.comp_R1(machine=machine)
         else:
             self.comp_R1(
-                R1_ref=eec_ref.R1 / Xkr_skinS_ref, T_ref=Tsta_ref, machine=machine
+                R1_ref=eec_ref.R1 / eec_ref.Xkr_skinS,
+                T_ref=eec_ref.Tsta,
+                machine=machine,
             )
 
-        # Update stator winding flux in open-circuit
-        Phi_dqh_mag = LUT_ref.get_Phi_dqh_mag_mean()
-        if Phi_dqh_mag is not None:
-            self.Phid_mag = Phi_dqh_mag[0]
-            self.Phiq_mag = Phi_dqh_mag[1]
-
-        # Compute stator winding flux
-        Phi_dqh = np.asarray(LUT_ref.interp_Phi_dqh(Id=Id, Iq=Iq))
-        self.Phid = Phi_dqh[0]
-        self.Phiq = Phi_dqh[1]
-
-        # Compute stator winding inductance
-        Ldqh = LUT_ref.get_L_dqh(Id=Id, Iq=Iq, Phi_dqh=Phi_dqh)
-        if Ldqh is not None:
-            self.Ld = Ldqh[0]
-            self.Lq = Ldqh[1]
+        # Flux linkages and inductances of the grid at the operating point
+        Idq = OP.get_Id_Iq()
+        Id, Iq = Idq["Id"], Idq["Iq"]
+        self.Phid = LUT_ref.interp("phid", Id, Iq)
+        self.Phiq = LUT_ref.interp("phiq", Id, Iq)
+        self.Ld = LUT_ref.interp("Lds", Id, Iq)
+        self.Lq = LUT_ref.interp("Lqs", Id, Iq)
+        self.Ld_inc = LUT_ref.interp("Ldi", Id, Iq)
+        self.Lq_inc = LUT_ref.interp("Lqi", Id, Iq)
+        # Flux linkage of the magnets (open circuit)
+        self.Phid_mag = LUT_ref.phidm
+        self.Phiq_mag = 0
