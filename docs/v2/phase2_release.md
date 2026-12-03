@@ -451,12 +451,25 @@ by the types only.
       `test_mtpa_stel`, `test_mtpa_stel_2v`, `test_efficiency_map`) are left as they are (skipped, the API of
       before), to be handled differently (maintainer, 2026-12-03). Tests:
       `output/test_lut_dq`, `electrical/test_elec_lut_dq`.
-- [ ] MTPA: `ElecLUTdq.solve_MTPA` and `solve_power` on the grid.
+- [x] (2026-12-03) Electrical models of the tables (maintainer): `Electrical` has no table (`LUT_enforced` removed),
+      its parameters given or computed; `Electrical.run` calls `set_eec_parameters`, which the models of a table
+      replace: `ElecLUTdq` (the parameters interpolated in the `LUTdq` at the operating point, the resistance given
+      or computed, not from the table) and `ElecLUTslip` (new: the SCIM tables, `EEC_SCIM.update_from_ref`, the
+      skin effect of the table as before). Same outputs as `Electrical`; `ElecLUTdq` no longer searches the
+      currents (`InputCurrent` without currents is an error), its Tem ripple and losses not stored any more. The
+      MTPA and the power search moved to the table: `LUTdq.comp_MTPA(N0, Rs, Urms_max, Irms_max, load_rate,
+      n_interp)`, `LUTdq.comp_power(..., Pem_av_ref, Pem_av_in, is_generator)` (the code of `solve_MTPA` and
+      `solve_power`, unchanged; no compatibility: the validation tests of `ElecLUTdq` left as they are). Tests:
+      `electrical/test_elec_lut_dq` (same outputs as `Electrical` given the interpolated parameters),
+      `electrical/test_elec_lut_slip`, `electrical/test_eec_pmsm_grid` (resistance), `output/test_lut_dq` (MTPA of
+      the linear machine: exact point; voltage limit; power).
+- [ ] MTPA and power: who calls `LUTdq.comp_MTPA` / `comp_power` (an MTPA use case, the efficiency maps), their
+      settings (`Irms_max` from `Jrms_max`), the losses of the table (`_interp_losses`, its names).
 - [ ] Tolerance of `test_LossFEMM_Prius` with FEMM 5.0 (maintainer, 2026-12-02): it fails with the values of
       FEMM 4.2 and a tolerance of 1 % (other meshes; 2.7 % apart with the default mesh, 0.5 % with
       `Kmesh_fineness=4`); proposed: 1 % with FEMM 4.2, 4 % with 5.0.
 - [ ] Loss names aligned (maintainer, 2026-12-02): `LossFEA.run` and `VarSimu.get_loss_datakeeper` use
-      `"stator joule"`, `"rotor magnets"`, `"stator proximity"`...; `_interp_losses` of `ElecLUTdq` and `ElecLUTdq.run` use
+      `"stator joule"`, `"rotor magnets"`, `"stator proximity"`...; `_interp_losses` of `LUTdq` (its MTPA and power search) uses
       `"joule"`, `"magnets"`, `"proximity"`... (found with the merge of #751).
 - [ ] Tests, skipped today, run again, the LUT first validated against direct
       calculations (FEMM at the operating points); FEMM and Elmer compared later:
@@ -559,7 +572,7 @@ use cases of Step 14) and many `.h5` result files (to check the migration tool).
       continuous PWM. Checked against the circuit of a phase (Ld = Lq: exact for every harmonic, both directions of
       the currents), which found the sign of the harmonics with `current_dir=-1` and the last multiple of the
       switching frequency left out of the theoretical frequencies. Not taken: the dqh axes of the machines with
-      more than 3 phases (with the 5-phase machine), `ElecLUTdq.Irms_max` (with Step 13).
+      more than 3 phases (with the 5-phase machine), `Irms_max` of the MTPA (with Step 13).
 - [ ] Migration tool on the private `.h5` files and notebooks (local report only: failures fixed in the tool).
       `.h5` (2026-12-02): 126 converted, 104 loaded by v2; the 22 others hold classes of the private work not in
       v2 yet (`LUTdqGrid`: 19, a time-domain loss model: 3), so with Step 13. Found: an unknown class in a field

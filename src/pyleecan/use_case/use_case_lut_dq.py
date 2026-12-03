@@ -29,7 +29,7 @@ def _default_magnetic_models() -> list[MagneticModel]:
 class UseCaseLUTdq(UseCase):
     """Look-up table of a machine on a grid of dq currents: one magnetic simulation per (Id, Iq) (InputCurrent,
     VarLoadCurrent), the outputs kept (for MagLUT), and its grid (flux linkages, inductances, torque), given to
-    ``Electrical.LUT_enforced``; values: "grid" (the table reduced to its grid) and the ``results``
+    ``ElecLUTdq.LUT_enforced``; values: "grid" (the table reduced to its grid) and the ``results``
 
     The currents of each axis are given by their values (``Id``) or by their bounds and number (``Id_min``,
     ``Id_max``, ``n_Id``). Several magnetic models (``magnetic_models``) or machines: a table for each, compared.

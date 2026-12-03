@@ -7,6 +7,7 @@ from numpy.testing import assert_almost_equal
 from pyleecan import load_machine
 from pyleecan.electrical.eec_scim import EEC_SCIM
 from pyleecan.electrical.electrical import Electrical
+from pyleecan.electrical.elec_lut_slip import ElecLUTslip
 from pyleecan.import_data.import_matlab import ImportMatlab
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.input_voltage import InputVoltage
@@ -208,7 +209,7 @@ def test_EM_SCIM_006_varslip():
     )
 
     # Configure simulation
-    simu.elec = Electrical(Tsta=20, Trot=20, LUT_enforced=ELUT_SCIM_006)
+    simu.elec = ElecLUTslip(Tsta=20, Trot=20, LUT_enforced=ELUT_SCIM_006)
 
     simu.mag = MagFEMM(
         is_periodicity_a=True,

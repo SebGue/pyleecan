@@ -14,16 +14,17 @@ from pyleecan.electrical.eec_scim import EEC_SCIM
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.machine_scim import MachineSCIM
 from pyleecan.machine.machine_sipmsm import MachineSIPMSM
-from pyleecan.output.lut import LUT
 from pyleecan.scidatatool.data_1d import Data1D
 from pyleecan.scidatatool.data_time import DataTime
 
 if TYPE_CHECKING:
+    from pyleecan.machine.machine import Machine
     from pyleecan.output.output import Output
 
 
 class Electrical(PyleecanModel):
-    """Electric module object for electrical equivalent circuit simulation
+    """Electric module object for electrical equivalent circuit simulation: the parameters of the equivalent
+    circuit given or computed (``comp_parameters``); ElecLUTdq and ElecLUTslip interpolate them in a look-up table
 
     Attributes
     ----------
@@ -36,9 +37,6 @@ class Electrical(PyleecanModel):
     freq_max : float
         Maximum frequency to calculate voltage and current harmonics
         Unit: Hz; Default: 40000
-    LUT_enforced : LUT or None
-        Look-Up Tables to update equivalent circuit parameters
-        Default: None
     Tsta : float
         Average stator temperature for Electrical calculation
         Unit: deg Celsius; Default: 20
@@ -59,8 +57,6 @@ class Electrical(PyleecanModel):
     """Name of the logger to use"""
     freq_max: float = Field(default=40000, json_schema_extra={"unit": "Hz"})
     """Maximum frequency to calculate voltage and current harmonics"""
-    LUT_enforced: LUT | None = None
-    """Look-Up Tables to update equivalent circuit parameters"""
     Tsta: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
     """Average stator temperature for Electrical calculation"""
     Trot: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
@@ -253,49 +249,35 @@ class Electrical(PyleecanModel):
 
         machine = output.simu.machine
 
-        if self.eec is None:
-            # Init EEC depending on machine type
+        eec = self.eec
+        if eec is None:
+            # Default EEC of the type of machine
             if isinstance(machine, MachineSCIM):
-                self.eec = EEC_SCIM()
+                eec = EEC_SCIM()
             elif isinstance(machine, (MachineSIPMSM, MachineIPMSM)):
-                self.eec = EEC_PMSM()
+                eec = EEC_PMSM()
             else:
-                raise Exception(
+                raise ValueError(
                     f"No default equivalent circuit for a {type(machine).__name__}: set Electrical.eec"
                 )
-        else:
-            # Check that EEC is consistent with machine type
-            if isinstance(machine, MachineSCIM) and not isinstance(self.eec, EEC_SCIM):
-                raise Exception(
-                    "Cannot run Electrical model if machine is SCIM and eec is not EEC_SCIM"
-                )
-            elif isinstance(machine, (MachineSIPMSM, MachineIPMSM)) and not isinstance(
-                self.eec, EEC_PMSM
-            ):
-                raise Exception(
-                    "Cannot run Electrical model if machine is PMSM and eec is not EEC_PMSM"
-                )
+        elif isinstance(machine, MachineSCIM) and not isinstance(eec, EEC_SCIM):
+            raise ValueError(
+                f"The equivalent circuit of a SCIM is an EEC_SCIM, not {type(eec).__name__}"
+            )
+        elif isinstance(machine, (MachineSIPMSM, MachineIPMSM)) and not isinstance(
+            eec, EEC_PMSM
+        ):
+            raise ValueError(
+                f"The equivalent circuit of a PMSM is an EEC_PMSM, not {type(eec).__name__}"
+            )
 
-        # Initialize all the parameters of the EEC
-        eec_out = self.eec.model_copy(deep=True)  # Keep reference
-        output.elec.eec = eec_out  # For parent setup
-        # EEC will be computed on:
+        # The EEC of the output, at the operating point and temperatures of the model
+        eec_out = eec.model_copy(deep=True)
+        output.elec.eec = eec_out
         eec_out.Tsta = self.Tsta
         eec_out.Trot = self.Trot
         eec_out.OP = OP
-
-        # LUT should contains a full EEC at given OP/T
-        if self.LUT_enforced is not None:
-            eec_out.clear_parameters()  # Parameters of the table
-            eec_ref = self.LUT_enforced.get_eec()
-            # Skin effect of the table, else of this model (a table reduced to its grid)
-            eec_out.type_skin_effect = (
-                self.type_skin_effect if eec_ref is None else eec_ref.type_skin_effect
-            )
-            eec_out.update_from_ref(self.LUT_enforced, machine=machine)
-        else:
-            # Compute/Enforce parameters of the electrical equivalent circuit
-            eec_out.comp_parameters(machine=machine)
+        self.set_eec_parameters(eec_out, machine=machine)
 
         if output.elec.PWM is None:
             # Solve the electrical equivalent circuit for fundamental only
@@ -333,3 +315,18 @@ class Electrical(PyleecanModel):
 
         # Store electrical quantities contained in out_dict in OutElec, as Data object if necessary
         output.elec.store(out_dict, output=output)
+
+    def set_eec_parameters(self, eec: EEC, *, machine: Machine) -> None:
+        """Set the parameters of the equivalent circuit at its operating point: the ones given, the others computed
+        (``comp_parameters``); the models of a look-up table interpolate them in it
+
+        Parameters
+        ----------
+        self : Electrical
+            an Electrical object
+        eec : EEC
+            Equivalent circuit of the output, at the operating point and temperatures of the model
+        machine : Machine
+            Machine of the simulation
+        """
+        eec.comp_parameters(machine=machine)

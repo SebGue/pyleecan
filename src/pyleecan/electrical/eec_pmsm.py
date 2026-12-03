@@ -798,8 +798,8 @@ class EEC_PMSM(EEC):
 
     def update_from_ref(self, LUT_ref: LUTdq, *, machine: Machine) -> None:
         """Set the parameters of the EEC at its operating point from a look-up table, interpolated on its grid:
-        resistance (at the temperature of the table), skin effect factors, flux linkages, secant and
-        incremental inductances
+        flux linkages, secant and incremental inductances; the skin effect factors and the resistance (the one
+        given, else computed) do not come from the table
 
         Parameters
         ----------
@@ -819,16 +819,9 @@ class EEC_PMSM(EEC):
             # Update skin effect
             self.comp_skin_effect(machine=machine)
 
-        # Update stator winding resistance (from the one of the table, at its temperature)
-        eec_ref = LUT_ref.get_eec()
-        if eec_ref is None or eec_ref.R1 is None:
+        # Stator winding resistance: the one given, else computed (not in the table)
+        if self.R1 is None:
             self.comp_R1(machine=machine)
-        else:
-            self.comp_R1(
-                R1_ref=eec_ref.R1 / eec_ref.Xkr_skinS,
-                T_ref=eec_ref.Tsta,
-                machine=machine,
-            )
 
         # Flux linkages and inductances of the grid at the operating point
         Idq = OP.get_Id_Iq()

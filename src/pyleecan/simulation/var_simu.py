@@ -970,6 +970,7 @@ class VarSimu(PyleecanModel):
 
         # Import cycles: the models of look-up tables import the outputs, which import this module
         from pyleecan.electrical.elec_lut_dq import ElecLUTdq
+        from pyleecan.electrical.elec_lut_slip import ElecLUTslip
         from pyleecan.magnetics.mag_lut import MagLUT
 
         if simu.layer == 2:
@@ -994,10 +995,10 @@ class VarSimu(PyleecanModel):
             simu.mag.FEMM_dict_enforced = output.mag.internal.FEMM_dict
 
         ref_elec, ref_mag = output.simu.elec, output.simu.mag
-        is_elec_LUT = simu.elec is not None and (
-            isinstance(simu.elec, ElecLUTdq)
-            or (ref_elec is not None and ref_elec.LUT_enforced is not None)
-        )
+        # The electrical models of a look-up table, of the same class
+        is_elec_LUT = isinstance(simu.elec, (ElecLUTdq, ElecLUTslip)) and type(
+            ref_elec
+        ) is type(simu.elec)
         is_mag_LUT = isinstance(simu.mag, MagLUT) and isinstance(ref_mag, MagLUT)
         if self.is_reuse_LUT and (is_elec_LUT or is_mag_LUT):
             if is_log:
@@ -1005,10 +1006,7 @@ class VarSimu(PyleecanModel):
                     TAB + simu_type + ": Using same LUT for all simulations"
                 )
             if is_elec_LUT:
-                if ref_elec is None:
-                    raise FieldMissingError(
-                        "Simulation.elec is None: the reference simulation has no electrical model"
-                    )
-                simu.elec.LUT_enforced = ref_elec.LUT_enforced
+                assert isinstance(ref_elec, (ElecLUTdq, ElecLUTslip))  # Same class
+                simu.elec.LUT_enforced = ref_elec.LUT_enforced  # ty: ignore[invalid-assignment]
             if is_mag_LUT:
                 simu.mag.LUT_enforced = ref_mag.LUT_enforced

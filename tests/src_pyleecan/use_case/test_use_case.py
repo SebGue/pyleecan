@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from pyleecan import load
-from pyleecan.electrical import Electrical
+from pyleecan.electrical import ElecLUTdq
 from pyleecan.machine import MachineIPMSM
 from pyleecan.output import LUTdq, Output
 from pyleecan.output.xoutput import XOutput
@@ -33,7 +33,7 @@ def use_case(**kwargs):
         input=InputCurrent(
             OP=OPdq(N0=1000, Id_ref=-50, Iq_ref=100), Nt_tot=8, Na_tot=64
         ),
-        elec=Electrical(LUT_enforced=linear_grid()),
+        elec=ElecLUTdq(LUT_enforced=linear_grid()),
         fast={"input": {"Nt_tot": 4}},
         results={"Phid": "elec.eec.Phid", "Nt_tot": "simu.input.Nt_tot"},
         references=[

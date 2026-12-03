@@ -7,7 +7,6 @@ from pydantic import Field
 
 from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger
-from pyleecan.electrical.elec_lut_dq import ElecLUTdq
 from pyleecan.import_data.import_data import ImportData
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan.scidatatool.data_1d import Data1D
@@ -145,10 +144,9 @@ class InputCurrent(InputVoltage):
                 outelec.Is.axes[0].symmetries = Time.symmetries.copy()
             elif self.Is is None:
                 if OP.get_Id_Iq()["Id"] is None and OP.get_Id_Iq()["Iq"] is None:
-                    if not isinstance(simu.elec, ElecLUTdq):
-                        raise InputError(
-                            "InputCurrent.Is, InputCurrent.OP.Id_ref, and InputCurrent.OP.Iq_ref missing"
-                        )
+                    raise InputError(
+                        "InputCurrent.Is, InputCurrent.OP.Id_ref, and InputCurrent.OP.Iq_ref missing"
+                    )
                 else:
                     # A copy: the electrical model stores its results in the operating point of the output
                     outelec.OP = OP.model_copy(deep=True)

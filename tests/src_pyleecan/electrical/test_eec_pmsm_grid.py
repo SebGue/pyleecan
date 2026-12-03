@@ -1,11 +1,11 @@
-"""EEC_PMSM.update_from_ref: the electrical model given a LUTdq reduced to its grid (a linear machine: exact
-values)"""
+"""EEC_PMSM.update_from_ref: the parameters of the equivalent circuit interpolated in a LUTdq reduced to its grid
+(ElecLUTdq; a linear machine: exact values), the resistance given or computed"""
 
 import numpy as np
 import pytest
 
 from pyleecan import load_machine
-from pyleecan.electrical import Electrical
+from pyleecan.electrical import EEC_PMSM, ElecLUTdq
 from pyleecan.output import LUTdq
 from pyleecan.simulation import InputCurrent, OPdq, Simu1
 
@@ -30,18 +30,21 @@ def linear_grid():
     )
 
 
-@pytest.mark.parametrize("type_skin_effect", [0, 1])
-def test_update_from_ref(type_skin_effect):
-    """Flux linkages and inductances of the operating point, interpolated; resistance of the winding"""
+def run(eec):
+    """Equivalent circuit of the output of ElecLUTdq at Id = -50 A, Iq = 150 A"""
     simu = Simu1(name="grid", machine=load_machine("Toyota_Prius"))
     simu.input = InputCurrent(
         OP=OPdq(N0=1000, Id_ref=-50, Iq_ref=150), Nt_tot=4, Na_tot=64
     )
-    simu.elec = Electrical(
-        LUT_enforced=linear_grid(), type_skin_effect=type_skin_effect
-    )
+    simu.elec = ElecLUTdq(eec=eec, LUT_enforced=linear_grid())
     simu.mag = None
-    eec = simu.run().elec.eec
+    return simu.run().elec.eec
+
+
+@pytest.mark.parametrize("type_skin_effect", [0, 1])
+def test_update_from_ref(type_skin_effect):
+    """Flux linkages and inductances of the operating point, interpolated; resistance of the winding"""
+    eec = run(EEC_PMSM(type_skin_effect=type_skin_effect))
     assert eec.Phid_mag == PHIM and eec.Phiq_mag == 0
     assert eec.Phid == pytest.approx(PHIM - 50 * LD)
     assert eec.Phiq == pytest.approx(LQ * 150 - 2e-6 * (100**2 + 200**2) / 2)
@@ -50,3 +53,12 @@ def test_update_from_ref(type_skin_effect):
     # Gradient on the grid: LQ - 4e-4 at Iq = 100 (centered), LQ - 6e-4 at Iq = 200 (one-sided)
     assert eec.Lq_inc == pytest.approx(LQ - 5e-4)
     assert eec.R1 > 0
+
+
+def test_resistance():
+    """The resistance is not in the table: the one given, else the one of the winding"""
+    machine = load_machine("Toyota_Prius")
+    expected = EEC_PMSM(Tsta=20, type_skin_effect=0)
+    expected.comp_R1(machine=machine)
+    assert run(EEC_PMSM(type_skin_effect=0)).R1 == pytest.approx(expected.R1)
+    assert run(EEC_PMSM(R1=0.5, type_skin_effect=0)).R1 == 0.5

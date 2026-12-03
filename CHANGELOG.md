@@ -54,8 +54,13 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **Look-up tables on a grid of dq currents**: a `LUTdq` is computed on a rectangular grid of (Id, Iq) and reduced
   to it (`comp_grid`, `get_grid()`: the table without the outputs of its simulations): flux linkages, secant and
   incremental inductances, torque and its ripple, interpolated linearly on the grid by `interp("Lds", Id, Iq)`
-  (scipy `RegularGridInterpolator`, NaN outside). `Electrical(LUT_enforced=LUT)` sets the equivalent circuit from
-  it (`EEC_PMSM.update_from_ref`; new fields `Ld_inc`, `Lq_inc`). `MagLUT` (`pyleecan.magnetics`): the magnetic
+  (scipy `RegularGridInterpolator`, NaN outside). `LUTdq.comp_MTPA` and `LUTdq.comp_power`: the operating point
+  of maximum torque per ampere, or of a power asked, at a speed within the voltage and current limits, searched on
+  the grid of the table. `ElecLUTdq(LUT_enforced=LUT)`: the outputs of `Electrical`, the parameters of the
+  equivalent circuit interpolated in the table at the operating point (`EEC_PMSM.update_from_ref`: flux linkages,
+  secant and incremental inductances, new fields `Ld_inc`, `Lq_inc`), the resistance given or computed (not in the
+  table); `ElecLUTslip(LUT_enforced=LUT)` for the tables of the induction machines. `Electrical` has no table: its
+  parameters are given or computed (`set_eec_parameters`, the step a model of a table replaces). `MagLUT` (`pyleecan.magnetics`): the magnetic
   results of an operating point read in a `LUTdq` (torque, flux, mesh solutions for the losses), at any speed.
 - **Use cases** (`pyleecan.use_case`): a study defined once and called, `use_case(fidelity="fast")`. A kind of
   study is a class which builds its simulation from a few choices (`UseCaseLUTdq`: the currents of the grid, by
@@ -187,7 +192,10 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - `get_machine_from_parent` (`OP`, `EEC`), container methods of `Notch`.
 - Look-up tables: `ElecLUTdq` computes no table (`comp_LUTdq`, `LUT_simu`, `is_grid_dq`, `n_Id`, `n_Iq`, `Id_min`,
   `Id_max`, `Iq_min`, `Iq_max` removed): the table is computed by `UseCaseLUTdq` and given in `LUT_enforced`
-  (required). `LUTdq` interpolates on its grid only: `get_L_dqh`, `get_Lm_dqh`, `interp_Phi_dqh`,
+  (required); it solves the equivalent circuit at the operating point of the input, the MTPA and the power search
+  are methods of the table (`solve_MTPA`, `solve_power`, `n_interp`, `Urms_max`, `Jrms_max`, `Irms_max`,
+  `load_rate` of `ElecLUTdq` removed: arguments of `LUTdq.comp_MTPA` and `comp_power`); `Electrical.LUT_enforced`
+  removed (`ElecLUTdq`, `ElecLUTslip`); `InputCurrent` without currents is an error. `LUTdq` interpolates on its grid only: `get_L_dqh`, `get_Lm_dqh`, `interp_Phi_dqh`,
   `interp_Ploss_dqh`, `interp_Tem_rip_dqh` and the tables on a cross of currents (Id at Iq = 0, Iq at Id = 0)
   removed.
 

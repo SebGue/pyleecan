@@ -3,9 +3,10 @@
 import numpy as np
 import pytest
 
-from pyleecan import load
+from pyleecan import load, load_machine
 from pyleecan.electrical import EEC_PMSM, Electrical
 from pyleecan.output import LUTdq
+from pyleecan.output.lut_dq import _search_grid
 from pyleecan.simulation import DataKeeper, Simu1, VarLoadCurrent
 
 LD, LQ, PHIM = 1e-3, 2e-3, 0.1
@@ -138,3 +139,52 @@ def test_interp_empty_table():
     """A table without grid nor simulation says what to do"""
     with pytest.raises(ValueError, match="run its simulation first"):
         LUTdq().interp("Tem_av", 0, 0)
+
+
+@pytest.fixture
+def LUT_Prius(LUT):
+    """The table of the linear machine with the 3 phases and 4 pole pairs of the Toyota Prius"""
+    LUT.simu.machine = load_machine("Toyota_Prius")
+    return LUT
+
+
+def test_comp_MTPA(LUT_Prius):
+    """Maximum torque at 100 A (voltage not limiting), the one of the linear machine: Id = -50 A, Iq = 86.6 A
+    (dT/dId = 0 on the circle: Id = (PHIM - sqrt(PHIM^2 + 8 (LQ - LD)^2 I^2)) / (4 (LQ - LD)))"""
+    out = LUT_Prius.comp_MTPA(N0=1000, Rs=0.05, Urms_max=1e4, Irms_max=100, n_interp=40)
+    Id, Iq = -50, np.sqrt(100**2 - 50**2)
+    expected = 3 * 4 * ((PHIM + LD * Id) * Iq - LQ * Iq * Id)
+    assert out["Tem_av"] == pytest.approx(expected, rel=2e-3)
+    assert np.hypot(out["Id"], out["Iq"]) <= 100
+    assert out["Phid"] == pytest.approx(PHIM + LD * out["Id"])
+    assert out["Phiq"] == pytest.approx(LQ * out["Iq"])
+
+
+def test_comp_MTPA_voltage_limit(LUT_Prius):
+    """A voltage limit lower than the voltage of the maximum torque: a lower torque, the voltage kept"""
+    free = LUT_Prius.comp_MTPA(N0=1000, Rs=0.05, Urms_max=1e4, Irms_max=100)
+    U_free = np.hypot(free["Ud"], free["Uq"])
+    out = LUT_Prius.comp_MTPA(N0=1000, Rs=0.05, Urms_max=0.8 * U_free, Irms_max=100)
+    assert np.hypot(out["Ud"], out["Uq"]) <= 0.8 * U_free
+    assert out["Tem_av"] < free["Tem_av"]
+
+
+def test_comp_power(LUT_Prius):
+    """An output power reached within the limits, the torque from it"""
+    out = LUT_Prius.comp_power(
+        N0=1000, Rs=0.05, Urms_max=1e4, Irms_max=100, Pem_av_ref=5000, n_interp=40
+    )
+    assert out["P_out"] == pytest.approx(5000, rel=1e-2)
+    assert out["Tem_av"] == pytest.approx(out["P_out"] / (2 * np.pi * 1000 / 60))
+    assert np.hypot(out["Id"], out["Iq"]) <= 100
+    with pytest.raises(ValueError, match="Give the power asked"):
+        LUT_Prius.comp_power(N0=1000, Rs=0.05, Urms_max=1e4, Irms_max=100)
+
+
+def test_search_grid():
+    """Bounds of the currents of the table, n_interp shared in proportion to its currents"""
+    LUT = LUTdq(Id=np.linspace(-200, 0, 5), Iq=np.linspace(0, 300, 15))
+    assert _search_grid(LUT, 100) == (-200, 0, 0, 300, 25, 75)
+    # A single current along an axis: kept
+    LUT = LUTdq(Id=np.zeros(1), Iq=np.linspace(0, 300, 15))
+    assert _search_grid(LUT, 100)[4:] == (1, 93)

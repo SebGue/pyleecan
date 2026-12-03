@@ -1,10 +1,10 @@
-
 import numpy as np
 import pytest
 
 from pyleecan import load_machine
 from pyleecan.electrical.eec_scim import EEC_SCIM
 from pyleecan.electrical.electrical import Electrical
+from pyleecan.electrical.elec_lut_slip import ElecLUTslip
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.loss.loss import Loss
@@ -261,7 +261,7 @@ def test_FEMM_loss_SCIM_with_param():
     )
 
     # Configure simulation
-    simu.elec = Electrical(
+    simu.elec = ElecLUTslip(
         Tsta=80,
         Trot=80,
         LUT_enforced=ELUT_Audi_eTron,
