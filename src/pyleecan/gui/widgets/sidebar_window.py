@@ -3,7 +3,7 @@ from __future__ import annotations
 import sys
 from typing import TYPE_CHECKING
 
-from PySide6 import QtWidgets, QtGui, QtCore
+from PySide6 import QtWidgets, QtCore
 
 if TYPE_CHECKING:
     from pyleecan.gui.dialog.d_machine_setup.d_machine_setup import DMachineSetup

@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.material.material import Material

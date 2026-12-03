@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import NormError
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.scidatatool.normalization import Normalization

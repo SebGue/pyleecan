@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.errors import LMC_SlotTooLong
 from pyleecan.machine.lam_slot import LamSlot

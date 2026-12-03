@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from pyleecan._core.check import needed
 from pyleecan.interfaces.motorcad.rule import Rule
 
 if TYPE_CHECKING:
@@ -14,12 +13,10 @@ class RuleSimple(Rule):
 
     Attributes
     ----------
-    other_key_list : list or None
+    other_key_list : list
         parameter
-        Default: None
-    P_obj_path : str or None
+    P_obj_path : str
         path pyleecan parameter in object machine
-        Default: None
     scaling_to_P : float
         conversion paramter to pyleecan
         Default: 1
@@ -28,9 +25,9 @@ class RuleSimple(Rule):
         Default: None
     """
 
-    other_key_list: list[Any] | None = None
+    other_key_list: list[Any]
     """parameter """
-    P_obj_path: str | None = None
+    P_obj_path: str
     """path pyleecan parameter in object machine """
     scaling_to_P: float = 1
     """conversion paramter to pyleecan"""
@@ -59,7 +56,7 @@ class RuleSimple(Rule):
             Updated dict
         """
 
-        P_value = self.get_P(needed(self.P_obj_path, "P_obj_path"), machine)
+        P_value = self.get_P(self.P_obj_path, machine)
 
         # possibility to have str in other_value, if other_value is a str we have an equivalent, and we can't multiply a str.
         # The "if" here handles this issue
@@ -71,7 +68,7 @@ class RuleSimple(Rule):
             other_dict,
             P_value,
             other_unit_dict,
-            needed(self.other_key_list, "other_key_list"),
+            self.other_key_list,
         )
 
         return other_dict
@@ -98,17 +95,13 @@ class RuleSimple(Rule):
 
         # select correct value
         # The value is return in pyleecan unit (SI)
-        other_value = self.get_other(
-            other_dict, needed(self.other_key_list, "other_key_list"), other_unit_dict
-        )
+        other_value = self.get_other(other_dict, self.other_key_list, other_unit_dict)
 
         # possibility to have str in other_value, if other_value is a str we have an equivalent, and we can't multiply a str.
         # The "if" here handles this issue
         if self.scaling_to_P != 1:
             other_value = other_value * self.scaling_to_P
 
-        machine = self.set_P(
-            machine, other_value, needed(self.P_obj_path, "P_obj_path")
-        )
+        machine = self.set_P(machine, other_value, self.P_obj_path)
 
         return machine

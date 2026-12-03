@@ -1,3 +1,4 @@
+from pyleecan import load
 from os.path import join
 
 import matplotlib.pyplot as plt
@@ -35,7 +36,10 @@ def testSPWM(tmp_path, is_save_fig=False):
                 )
                 # Generate the signal
                 Uabc, Vas, _, carrier, time = test_obj.get_data()
-                assert Uabc.shape == (time.size, 3) and Vas.shape == carrier.shape == time.shape
+                assert (
+                    Uabc.shape == (time.size, 3)
+                    and Vas.shape == carrier.shape == time.shape
+                )
                 levels = Uabc / (2 / 3)  # Vdc1 / 3
                 np.testing.assert_allclose(levels, np.round(levels), atol=1e-9)
                 np.testing.assert_allclose(Uabc.sum(axis=1), 0, atol=1e-9)
@@ -61,6 +65,8 @@ def testSPWM(tmp_path, is_save_fig=False):
                             + "_SPWM.png",
                         )
                     )
+
+
 def testDPWM(tmp_path, is_save_fig=False):
     """Check"""
     for ii in range(9):
@@ -96,3 +102,8 @@ def testDPWM(tmp_path, is_save_fig=False):
             plt.plot(time, carrier)
             fig = plt.gcf()
             fig.savefig(join(tmp_path, "test_ImportGenPWM_" + str(ii) + ".png"))
+
+
+def test_Vdc1_default():
+    """A None of a file (v1) loads as the default DC bus voltage"""
+    assert load({"__class__": "ImportGenPWM", "Vdc1": None}).Vdc1 == 2

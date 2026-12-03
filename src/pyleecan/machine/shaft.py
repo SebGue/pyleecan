@@ -6,7 +6,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import mpl_patches
-from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.geometry.arc1 import Arc1

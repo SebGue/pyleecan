@@ -128,6 +128,12 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   (the ones given, the others fitted), and reads the loss data only to fit. `OPMatrix.get_OP_array` raises
   `OPMatrixException` for a column which is not set. `LossModelMagnet.comp_kseg`: `Lmag` None is the length of
   the lamination.
+- **Interfaces, use cases, GUI**: the Motor-CAD converter without machine raises `ConvertionError` ("The
+  converter has no machine"); the FEMM handlers raise `FEMMError` when FEMM is not open. Required in the
+  constructor: `P_obj_path` and `other_key_list` of `RuleSimple`, `param` and `equation` of `RuleEquation`,
+  `Id` and `Iq` of `UseCaseLUT` (`CheckTypeError` when missing). `ImportGenPWM.Vdc1` is 2 by default (a null in
+  a file loads as the default). A `PostPlot` without `method` logs what to give. The structural model checks
+  the operating point and the elastic values of the material (`Ex`, `nu_xy`, `rho`).
 - **API**: `model_dump` / `model_validate` for `as_dict` / `from_dict` and `init_dict=`,
   `model_copy(deep=True)` for `copy()`, `==` for `compare()`, `load` for `init_str=`.
 - **Functions moved to their classes** (`get_area` -> `MeshSolution.get_area`, the dqh

@@ -18,20 +18,17 @@ from PySide6.QtWidgets import (
     QPushButton,
     QHeaderView,
 )
-from pyleecan._core.check import needed
 from pyleecan._core.incomplete import set_empty
 from pyleecan.slot.hole_ud import HoleUD
 from pyleecan.machine.magnet import Magnet
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.gui.dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
 from pyleecan.gui.resources import pixmap_dict
-from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
 from pyleecan.gui.widgets.float_edit import FloatEdit
 from pyleecan.gui import gui_option
 from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.gui.dxf.ui_dxf_hole import Ui_DXF_Hole
 from pyleecan.machine.utils.labels import HOLEM_LAB, HOLEV_LAB
-from pyleecan.scidatatool.plot.figure import init_fig
 
 # Column index for table
 
@@ -123,11 +120,11 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
 
         # Connection related variables
         # matrix of points coordinates (ndarray[Npoint, 2])
-        self.point_coord = None
+        self.point_coord = np.zeros((0, 2))
         # start point id (in point_coord) and end point id for each line (ndarray[Nline, 2])
-        self.line2point = None
+        self.line2point = np.zeros((0, 2), dtype=int)
         # lines id (in line_list) connected to each point (list[Npoints, n])
-        self.point2line = None
+        self.point2line: list[list[int]] = []
 
         # Set DXF edit widget
         self.lf_center_x.setValue(0)
@@ -271,7 +268,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
             return False
         # line2point contains index (int), no need for Z_tol
         _, count0 = np.unique(
-            needed(self.line2point, "line2point")[Iselect, :].ravel(), return_counts=True
+            self.line2point[Iselect, :].ravel(), return_counts=True
         )
 
         return np.all(count0 == 2)
@@ -371,11 +368,11 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
             Index of the line
         """
 
-        point2line = needed(self.point2line, "point2line")
+        point2line = self.point2line
         line_list = self.line_list
 
         # Get 10 closest points to click coordinates
-        point_coord = needed(self.point_coord, "point_coord")
+        point_coord = self.point_coord
         x = point_coord[:, 0]
         y = point_coord[:, 1]
         Npts = min([10, x.size])
@@ -420,8 +417,8 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
             True if the lines make a closed loop
         """
 
-        line2point = needed(self.line2point, "line2point")
-        point2line = needed(self.point2line, "point2line")
+        line2point = self.line2point
+        point2line = self.point2line
 
         is_closed = False
         is_next = True  # Is there another line to select
@@ -517,7 +514,8 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
         # Set metadata
         hole.Zh = self.si_Zh.value()
         for magnet in hole.magnet_dict.values():
-            needed(magnet, "magnet").Lmag = self.lf_mag_len.value()
+            if magnet is not None:
+                magnet.Lmag = self.lf_mag_len.value()
 
         # Remove all materials => To be set in GUI
         hole.mat_void = None
@@ -662,14 +660,14 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
                 if self.selected_line[closest_id] == 0 and AUTO_SELECT:
                     # Select all points starting from begin point
                     lin_curr = closest_id
-                    pt_curr = needed(self.line2point, "line2point")[closest_id, 0]
+                    pt_curr = self.line2point[closest_id, 0]
                     is_closed = self.get_connected_lines(
                         connected_lines, lin_curr, pt_curr
                     )
                     # Select all points starting from end point
                     if not is_closed:
                         lin_curr = closest_id
-                        pt_curr = needed(self.line2point, "line2point")[closest_id, 1]
+                        pt_curr = self.line2point[closest_id, 1]
                         is_closed = self.get_connected_lines(
                             connected_lines, lin_curr, pt_curr
                         )
@@ -885,10 +883,10 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
 
         Iselect = np.where(self.selected_line)[0]
 
-        l2p = needed(self.line2point, "line2point")
+        l2p = self.line2point
 
         p2l_select = list()
-        for lines in needed(self.point2line, "point2line"):
+        for lines in self.point2line:
             if len(lines) == 2:
                 p2l_select.append(lines)
             else:

@@ -20,7 +20,6 @@
   the unit is in ``json_schema_extra``: everything is in ``model_fields``.
 """
 
-from contextvars import ContextVar
 from copy import deepcopy
 from operator import itemgetter
 from typing import Annotated, Any, ClassVar

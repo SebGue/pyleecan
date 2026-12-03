@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.interfaces.elmer.elmer_results_vtu import ElmerResultsVTU
 from pyleecan.interfaces.elmer.section import MATC, File, Section, Variable
@@ -467,12 +467,19 @@ class StructElmer(Structural):
 
         # add materials to material sections
         for idx in range(len(mat_section)):
-            ID = needed(mat_section[idx].id, "id")
-            struct = materials[ID].struct
-            mat_section[idx]["Name"] = materials[ID].name
-            mat_section[idx]["Density"] = float(needed(struct.rho, "rho"))
-            mat_section[idx]["Youngs modulus"] = float(needed(struct.Ex, "Ex"))
-            mat_section[idx]["Poisson ratio"] = float(needed(struct.nu_xy, "nu_xy"))
+            ID = mat_section[idx].id
+            assert ID is not None  # Given above
+            material = materials[ID]
+            struct = material.struct
+            if struct.rho is None or struct.Ex is None or struct.nu_xy is None:
+                raise FieldMissingError(
+                    f"The density, Young modulus or Poisson ratio of {material.name} is not"
+                    " given (struct.rho, Ex, nu_xy)"
+                )
+            mat_section[idx]["Name"] = material.name
+            mat_section[idx]["Density"] = float(struct.rho)
+            mat_section[idx]["Youngs modulus"] = float(struct.Ex)
+            mat_section[idx]["Poisson ratio"] = float(struct.nu_xy)
             # TODO check anisotropy
 
         # --- boundary conditions -------------------------------------------------------- #
@@ -545,7 +552,11 @@ class StructElmer(Structural):
         boundaries.append(bnd)
 
         # --- body force ----------------------------------------------------------------- #
-        omega = 2 * np.pi * needed(needed(simu.input.OP, "OP").N0, "N0") / 60
+        if simu.input.OP is None:
+            raise FieldMissingError(
+                f"{type(simu.input).__name__}.OP is not set: give the operating point to simulate"
+            )
+        omega = 2 * np.pi * simu.input.OP.get_N0() / 60
         bfs = []
 
         ID_list = [

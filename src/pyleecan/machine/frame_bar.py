@@ -10,7 +10,6 @@ from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc2 import Arc2
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-from pyleecan._core.check import needed
 from pyleecan.machine.frame import Frame
 
 if TYPE_CHECKING:

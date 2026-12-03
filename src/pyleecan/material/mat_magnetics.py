@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import BHShapeError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.import_data.import_matrix import ImportMatrix

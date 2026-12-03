@@ -6,8 +6,6 @@ from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QWidget
 
-from pyleecan.machine.lam_slot_wind import LamSlotWind
-from pyleecan.slot.slot import Slot
 from pyleecan.slot.slot_w29 import SlotW29
 from pyleecan.slot.slot_w60 import SlotW60
 from pyleecan.slot.slot_w61 import SlotW61

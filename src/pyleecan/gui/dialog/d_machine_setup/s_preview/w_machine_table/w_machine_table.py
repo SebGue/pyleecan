@@ -1,12 +1,9 @@
 from typing import Any
 
-from logging import getLogger
 from os.path import join
 
-from PySide6.QtWidgets import QFileDialog, QMessageBox, QTableWidgetItem, QWidget
+from PySide6.QtWidgets import QFileDialog, QTableWidgetItem, QWidget
 
-from pyleecan._core.check import needed
-from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
 from pyleecan.simulation.input_current import InputCurrent
 from pyleecan.simulation.op_dq import OPdq
 from pyleecan.simulation.op_slip import OPslip
@@ -16,7 +13,6 @@ from pyleecan.definitions import config_dict
 from pyleecan.gui.utils.log_error import log_error
 from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.s_preview.w_machine_table.ui_w_machine_table import Ui_WMachineTable
-from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.magnetics.mag_elmer import MagElmer
 
 try:
@@ -122,7 +118,8 @@ class WMachineTable(Ui_WMachineTable, QWidget):
             Is /= Npcp
 
             # Get rotor angular position in degress
-            angle_rotor = needed(output.elec.axes_dict, "axes_dict")["time"].get_values(
+            assert output.elec.axes_dict is not None  # set by gen_input
+            angle_rotor = output.elec.axes_dict["time"].get_values(
                 normalization="angle_rotor"
             )
             # Draw the machine

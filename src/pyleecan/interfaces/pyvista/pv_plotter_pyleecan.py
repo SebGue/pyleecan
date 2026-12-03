@@ -1,12 +1,11 @@
 """Interface of pyleecan with PyVista."""
 
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, Tuple
 
 import numpy as np
 import pyvista as pv
 import pyvista.plotting  # noqa: F401 (loaded on demand)
 
-from pyleecan._core.check import needed
 from pyleecan.definitions import config_dict
 
 FONT_FAMILY_PYVISTA = config_dict["PLOT"]["FONT_FAMILY_PYVISTA"]
@@ -141,14 +140,15 @@ class pv_plotter_pyleecan:
         sargs: dict,
         field_name: str,
         clim: list | None = None,
-        mesh_pv: Any | None = None,
-        field: np.ndarray | None = None,
+        *,
+        mesh_pv: Any,
+        field: np.ndarray,
         phase: complex = 1,
         colormap: str = COLOR_MAP,
     ) -> None:
         """Add a mesh colored by a field to a plotter"""
-        mesh_field = needed(mesh_pv, "mesh_pv")
-        mesh_field[field_name] = np.real(needed(field, "field") * phase)
+        mesh_field = mesh_pv
+        mesh_field[field_name] = np.real(field * phase)
 
         pv_plotter.add_mesh(
             mesh_field,

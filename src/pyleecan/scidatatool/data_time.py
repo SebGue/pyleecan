@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import AxisError
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.data_1d import Data1D

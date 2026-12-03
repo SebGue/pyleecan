@@ -80,7 +80,7 @@ def test_errors(femm):
     with pytest.raises(FEMMError, match="no document"):
         handler.callfemm("f()")
     handler.closefemm()
-    with pytest.raises(ValueError, match="FEMM is not open"):
+    with pytest.raises(FEMMError, match="FEMM is not open"):
         handler.callfemm("f()")
 
 

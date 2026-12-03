@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import os
 from csv import reader
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import (
     WindingDefMsError,
     WindingError,

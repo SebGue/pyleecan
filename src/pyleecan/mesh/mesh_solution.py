@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import ItemsView, KeysView, ValuesView
-from typing import TYPE_CHECKING, Any, ClassVar, Hashable, Iterator, Optional, cast
+from typing import Any, ClassVar, Iterator, Optional, cast
 
 import numpy as np
 from pydantic import Field

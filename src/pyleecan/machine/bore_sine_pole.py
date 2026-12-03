@@ -6,7 +6,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import plt, scipy_optimize
-from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import ParentMissingError
 from pyleecan._core.logger_context import get_logger

@@ -5,7 +5,6 @@ from typing import Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.output.lut_dq import LUTdq
 from pyleecan.output.lut_dq_grid import LUTdqGrid
@@ -28,19 +27,19 @@ class UseCaseLUT(UseCase):
     N0 : float
         Speed of the simulations
         Unit: rpm; Default: 1000
-    Id : ndarray or None
+    Id : ndarray
         d-axis RMS currents of the grid
-        Unit: Arms; Default: None
-    Iq : ndarray or None
+        Unit: Arms
+    Iq : ndarray
         q-axis RMS currents of the grid
-        Unit: Arms; Default: None
+        Unit: Arms
     """
 
     N0: float = Field(default=1000, gt=0, json_schema_extra={"unit": "rpm"})
     """Speed of the simulations"""
-    Id: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    Id: NDArray = Field(json_schema_extra={"unit": "Arms"})
     """d-axis RMS currents of the grid"""
-    Iq: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    Iq: NDArray = Field(json_schema_extra={"unit": "Arms"})
     """q-axis RMS currents of the grid"""
 
     def get_values(self, *, output: Output) -> dict[str, Any]:
@@ -85,9 +84,7 @@ class UseCaseLUT(UseCase):
             raise TypeError(
                 f"The input of a UseCaseLUT is an InputCurrent, not {type(simu.input).__name__}"
             )
-        Id, Iq = np.meshgrid(
-            needed(self.Id, "Id"), needed(self.Iq, "Iq"), indexing="ij"
-        )
+        Id, Iq = np.meshgrid(self.Id, self.Iq, indexing="ij")
         OP = np.column_stack([np.full(Id.size, self.N0), Id.ravel(), Iq.ravel()])
         if simu.var_simu is None:
             simu.var_simu = VarLoadCurrent()

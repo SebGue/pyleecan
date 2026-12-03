@@ -4,7 +4,7 @@ from logging import getLogger
 
 from numpy import pi
 from PySide6.QtCore import Signal
-from PySide6.QtWidgets import QMessageBox, QSizePolicy, QWidget
+from PySide6.QtWidgets import QMessageBox, QWidget
 
 from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.sm_hole_mag.ui_sm_hole_mag import Ui_SMHoleMag

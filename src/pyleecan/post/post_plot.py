@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any
 
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan.post.post_method import PostMethod
 from pyleecan.scidatatool.data_nd import DataND
@@ -74,7 +73,11 @@ class PostPlot(PostMethod):
                 obj = output
 
             # Get plot method
-            plot_method = getattr(obj, needed(self.method, "method"))
+            if self.method is None:
+                raise ValueError(
+                    "PostPlot.method is not set: give the name of the plot method"
+                )
+            plot_method = getattr(obj, self.method)
 
             # Path to save the figure if save_path is not already in param_dict and is an argument of the plot method
             if "save_path" not in self.param_dict and "save_path" in str(

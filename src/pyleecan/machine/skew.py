@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, Callable
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.scidatatool.plot.plot_2d import plot_2D

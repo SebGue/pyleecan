@@ -5,7 +5,6 @@ from logging import getLogger
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from pyleecan._core.check import needed
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan._core.errors import NotchError
 from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
@@ -137,7 +136,8 @@ class DNotchTab(Ui_DNotchTab, QDialog):
             notch = self.obj.notch[-1]
             notch_index = len(self.obj.notch) - 1
         else:
-            notch_index = needed(idx_notch, "idx_notch")
+            assert idx_notch is not None  # given with the notch
+            notch_index = idx_notch
         tab = WNotch(self, index=notch_index, material_dict=self.material_dict)
         tab.saveNeeded.connect(self.emit_save)
         self.tab_notch.addTab(tab, "Notch Set " + str(notch_index + 1))

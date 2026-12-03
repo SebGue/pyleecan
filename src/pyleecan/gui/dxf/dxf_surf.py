@@ -7,31 +7,22 @@ from matplotlib.backends.backend_qtagg import (
 )
 from pyleecan._core.lazy_modules import ezdxf
 from numpy import angle as np_angle
-from numpy import array, pi, argmax, argmin
-from numpy import max as np_max, min as np_min
-from PySide6.QtCore import QUrl, Qt
-from PySide6.QtGui import QIcon, QPixmap, QDesktopServices
+from numpy import array
+from PySide6.QtCore import QUrl
+from PySide6.QtGui import QIcon, QDesktopServices
 from PySide6.QtWidgets import (
-    QComboBox,
     QDialog,
     QFileDialog,
     QMessageBox,
-    QPushButton,
-    QHeaderView,
 )
 
 from pyleecan.slot.hole_ud import HoleUD
-from pyleecan.machine.magnet import Magnet
 from pyleecan.geometry.surf_line import SurfLine
 from pyleecan.gui.dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
 from pyleecan.gui.resources import pixmap_dict
-from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
-from pyleecan.gui.widgets.float_edit import FloatEdit
-from pyleecan.gui import gui_option
 from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.gui.dxf.ui_dxf_surf import Ui_DXF_Surf
-from pyleecan.machine.utils.labels import HOLEM_LAB, HOLEV_LAB
-from pyleecan.scidatatool.plot.figure import init_fig
+from pyleecan.machine.utils.labels import HOLEV_LAB
 
 # Column index for table
 

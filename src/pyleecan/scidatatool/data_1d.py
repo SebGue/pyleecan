@@ -1,12 +1,11 @@
 from __future__ import annotations
 
 from importlib import import_module
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import AxisError, NormError
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.scidatatool.data import Data

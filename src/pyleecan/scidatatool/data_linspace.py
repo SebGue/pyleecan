@@ -1,12 +1,11 @@
 from __future__ import annotations
 
 from importlib import import_module
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import AxisError, NormError
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.norm_vector import NormVector

@@ -10,6 +10,7 @@ SAMPLES = {
     np.ndarray: lambda: np.array([1.5]),
     list: list,
     dict: dict,
+    str: lambda: "name",
     Callable: lambda: "lambda x: 2 * x",  # Source of a function: saved
 }
 """Value of a required field, by type (1.5 for the others: the dimensions)"""

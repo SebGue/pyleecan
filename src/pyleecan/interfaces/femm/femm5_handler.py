@@ -11,7 +11,6 @@ from typing import Any
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FEMMError
 from pyleecan.interfaces.femm.femm_handler import _FEMMHandler
 
@@ -49,7 +48,9 @@ class _FEMM5Handler(_FEMMHandler):
 
     def _send(self, command):
         """Text given by FEMM for a command."""
-        sock: Any = needed(self.HandleToFEMM, "HandleToFEMM: FEMM is not open")
+        sock: Any = self.HandleToFEMM
+        if sock is None:
+            raise FEMMError("FEMM is not open (HandleToFEMM)")
         try:
             # Escaped: FEMM reads the command as Python code
             sock.sendall((command.replace("\\", "\\\\") + "\n").encode("utf-8"))

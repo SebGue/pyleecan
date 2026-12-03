@@ -1,11 +1,8 @@
 from typing import Any
 
-from numpy import pi
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QDialog, QMessageBox, QWidget
+from PySide6.QtWidgets import QMessageBox, QWidget
 
-from pyleecan._core.check import needed
 from pyleecan.slot.hole_ud import HoleUD
 from pyleecan.gui.utils.log_error import log_error
 from pyleecan._core.io.load import load
@@ -185,7 +182,8 @@ class PHoleMUD(Ui_PHoleMUD, QWidget):
     def set_dxf_path(self):
         """Update the hole according to the file defined by DXF_Hole"""
         # Get the saving path from DXF_Hole
-        self.w_path_json.set_path_txt(needed(self.dxf_gui, "dxf_gui").save_path)
+        assert self.dxf_gui is not None  # called by the DXF window
+        self.w_path_json.set_path_txt(self.dxf_gui.save_path)
         # Update hole and GUI
         self.load_hole()
         self.dxf_gui = None

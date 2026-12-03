@@ -12,8 +12,6 @@ from pyleecan.scidatatool.data_time import DataTime
 if TYPE_CHECKING:
     import numpy as np
 
-    from pyleecan.mesh.solution_mat import SolutionMat
-
 
 class SolutionData(Solution):
     """Define a Solution with SciDataTool objects.

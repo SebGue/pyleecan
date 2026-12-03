@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import (
     FEMMError,
     FieldMissingError,
@@ -874,7 +873,11 @@ class femm_pyleecan:
 
         """
 
-        rho = needed(mag_obj.mat_type.elec.rho, "rho")  # Resistivity
+        rho = mag_obj.mat_type.elec.rho  # Resistivity
+        if rho is None:
+            raise FieldMissingError(
+                f"The resistivity of {mag_obj.mat_type.name} is not given (elec.rho)"
+            )
         Hcm = mag_obj.mat_type.mag.get_Hc(T_op=T_mag)  # Magnet coercitivity field
         mur = mag_obj.mat_type.mag.mur_lin
 

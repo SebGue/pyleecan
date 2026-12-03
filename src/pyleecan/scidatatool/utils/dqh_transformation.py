@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from pyleecan.scidatatool.utils.set_routines import union1d_tol
-from pyleecan.scidatatool.utils.gen_name import gen_name
 
 if TYPE_CHECKING:
     from pyleecan.scidatatool.data_freq import DataFreq

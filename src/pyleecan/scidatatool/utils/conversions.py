@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from pyleecan._core.errors import DimError, UnitError
+from pyleecan._core.errors import UnitError
 from pyleecan.scidatatool.utils.fft_functions import (
     comp_fft_freqs,
     comp_fft_time,

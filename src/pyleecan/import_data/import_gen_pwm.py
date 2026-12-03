@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+from typing import ClassVar
+
 import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import plt, scipy_integrate, scipy_signal
-from pyleecan._core.check import needed
 from pyleecan.import_data.import_matrix import ImportMatrix
 
 
@@ -40,7 +41,7 @@ class ImportGenPWM(ImportMatrix):
     typePWM : int
         0: GDPWM 1: DPWMMIN 2: DPWMMAX 3: DPWM0 4: DPWM1 5: DPWM2 6: DPWM3 7: SVPWM 8: SPWM
         Default: 8
-    Vdc1 : float or None
+    Vdc1 : float
         DC BUS voltage
         Unit: V; Default: 2
     U0 : float or None
@@ -87,7 +88,7 @@ class ImportGenPWM(ImportMatrix):
     """maximal switching frequency"""
     typePWM: int = 8
     """0: GDPWM 1: DPWMMIN 2: DPWMMAX 3: DPWM0 4: DPWM1 5: DPWM2 6: DPWM3 7: SVPWM 8: SPWM"""
-    Vdc1: float | None = Field(default=2, json_schema_extra={"unit": "V"})
+    Vdc1: float = Field(default=2, json_schema_extra={"unit": "V"})
     """DC BUS voltage"""
     U0: float | None = Field(default=None, json_schema_extra={"unit": "V"})
     """reference voltage amplitude (rms)"""
@@ -105,6 +106,9 @@ class ImportGenPWM(ImportMatrix):
     """Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)"""
     Phi0: float | None = 0
     """reference voltage phase (rad)"""
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("Vdc1",)
+    """Fields whose None (files of v1) is their default"""
 
     def comp_carrier(self, time: np.ndarray) -> np.ndarray:
         """Function to compute the carrier
@@ -199,7 +203,7 @@ class ImportGenPWM(ImportMatrix):
         fswi = self.fswi
         fswi_max = self.fswi_max
         qs = self.qs
-        Vdc1 = needed(self.Vdc1, "Vdc1")
+        Vdc1 = self.Vdc1
         phase_dir = self.phase_dir
         type_DPWM = self.typePWM
         var_amp = self.var_amp

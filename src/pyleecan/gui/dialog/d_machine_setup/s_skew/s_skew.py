@@ -4,7 +4,6 @@ from numpy import pi
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QListView, QMessageBox, QWidget
 
-from pyleecan._core.check import needed
 from pyleecan.machine.skew import TYPE_SKEW_LIST, Skew
 from pyleecan.gui.dialog.d_machine_setup.s_skew.ui_s_skew import Ui_SSkew
 from pyleecan.gui.widgets.float_edit import FloatEdit
@@ -308,10 +307,11 @@ class SSkew(Ui_SSkew, QWidget):
         )
         self.tab_angle.setHorizontalHeaderLabels(["Skew Angles [°]"])
 
-        if self.skew_object is None:
+        if self.skew_object is None or self.skew_object.angle_list is None:
+            # No skew, or its angles could not be computed (error shown by comp_skew)
             angle_list = [0 for ii in range(self.Nslice)]
         else:
-            angle_list = needed(self.skew_object.angle_list, "angle_list")
+            angle_list = self.skew_object.angle_list
 
         for ii in range(Nlines):
             widget = FloatEdit()

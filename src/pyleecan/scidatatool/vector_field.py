@@ -8,7 +8,6 @@ from pydantic import Field
 
 from pyleecan._core.lazy_modules import plt
 from pyleecan.scidatatool.plot.gif import figure_to_rgb, save_gif
-from pyleecan._core.check import needed
 from pyleecan._core.errors import AxisError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.scidatatool.data_nd import DataND

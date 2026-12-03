@@ -6,7 +6,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import mpl_patches
-from pyleecan._core.check import needed
 from pyleecan._core.errors import LamSlotMultiAlphaError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray

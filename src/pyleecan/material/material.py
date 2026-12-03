@@ -4,7 +4,6 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.material.mat_economical import MatEconomical
 from pyleecan.material.mat_electrical import MatElectrical

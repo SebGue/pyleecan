@@ -5,38 +5,15 @@
 
 from PySide6.QtCore import (
     QCoreApplication,
-    QDate,
-    QDateTime,
-    QLocale,
     QMetaObject,
-    QObject,
-    QPoint,
     QRect,
     QSize,
-    QTime,
-    QUrl,
     Qt,
 )
 from PySide6.QtGui import (
-    QBrush,
-    QColor,
-    QConicalGradient,
-    QCursor,
-    QFont,
-    QFontDatabase,
-    QGradient,
-    QIcon,
-    QImage,
-    QKeySequence,
-    QLinearGradient,
-    QPainter,
-    QPalette,
     QPixmap,
-    QRadialGradient,
-    QTransform,
 )
 from PySide6.QtWidgets import (
-    QApplication,
     QGridLayout,
     QGroupBox,
     QHBoxLayout,
@@ -51,7 +28,6 @@ from PySide6.QtWidgets import (
 
 from pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select import WMatSelect
 from pyleecan.gui.widgets.float_edit import FloatEdit
-from pyleecan.gui.resources import pyleecan_rc
 
 
 class Ui_PHoleM53(object):

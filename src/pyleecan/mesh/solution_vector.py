@@ -13,7 +13,7 @@ from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.vector_field import VectorField
 
 if TYPE_CHECKING:
-    from pyleecan.mesh.solution_mat import SolutionMat
+    pass
 
 
 class SolutionVector(Solution):

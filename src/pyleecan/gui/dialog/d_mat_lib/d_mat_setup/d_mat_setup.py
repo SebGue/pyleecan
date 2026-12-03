@@ -4,9 +4,9 @@ from logging import getLogger
 from os.path import dirname, isfile, join
 
 import matplotlib.pyplot as plt
-from numpy import array, array_equal, pi, transpose
+from numpy import array, array_equal, transpose
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QDialog, QLayout, QMessageBox
+from PySide6.QtWidgets import QDialog, QMessageBox
 
 from pyleecan.gui.utils.log_error import log_error
 

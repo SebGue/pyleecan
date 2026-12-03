@@ -1,3 +1,5 @@
+from pyleecan._core.errors import CheckTypeError
+
 """UseCaseLUT: look-up table of the Toyota Prius computed with FEMM, at the fidelity "fast" (2 x 2 grid)"""
 
 import numpy as np
@@ -46,3 +48,9 @@ def test_fast():
     assert isinstance(grid, LUTdqGrid) and grid.Tem_av.shape == (2, 2)
     assert result.values["N_simu"] == 4
     assert USE_CASE.Id.size == 5  # The definition unchanged
+
+
+def test_grid_required():
+    """The currents of the grid are required"""
+    with pytest.raises(CheckTypeError, match="Id, Iq"):
+        UseCaseLUT(name="LUT")

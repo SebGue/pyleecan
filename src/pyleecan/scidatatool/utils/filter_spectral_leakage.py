@@ -2,7 +2,6 @@
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan.scidatatool.utils.set_routines import unique_tol
 
 

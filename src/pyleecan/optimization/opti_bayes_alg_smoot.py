@@ -7,7 +7,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import plt
-from pyleecan._core.check import needed
 from pyleecan._core.errors import OptimizationAttributeError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.optimization.opti_bayes_alg import OptiBayesAlg
@@ -149,10 +148,12 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
         for x in input_x:
             i = 0
             for var in self.problem.design_var:
-                needed(var.setter, "setter")(self.xoutput.simu, x[i])
+                assert var.setter is not None  # check_optimization_input
+                var.setter(self.xoutput.simu, x[i])
                 i += 1
 
-            const_value = needed(constraint.keeper, "keeper")(self.xoutput)
+            assert constraint.keeper is not None  # check_optimization_input
+            const_value = constraint.keeper(self.xoutput)
             if constraint.type_const == "<=":
                 constraint_values.append(const_value - constraint.value)
             elif constraint.type_const == ">=":
@@ -170,7 +171,8 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
             # Add simulation input value
             i = 0
             for var in solver.problem.design_var:
-                needed(var.setter, "setter")(solver.problem.simu, x[i])
+                assert var.setter is not None  # check_optimization_input
+                var.setter(solver.problem.simu, x[i])
                 i += 1
 
             # Start the simulation
@@ -180,7 +182,8 @@ class OptiBayesAlgSmoot(OptiBayesAlg):
                 solver.problem.eval_func(solver.xoutput)
 
             for obj in solver.problem.obj_func:
-                obj.result.append(needed(obj.keeper, "keeper")(solver.xoutput))
+                assert obj.keeper is not None  # check_optimization_input
+                obj.result.append(obj.keeper(solver.xoutput))
 
         # Get the requested result value(s)
         result = np.atleast_2d([obj.result for obj in solver.problem.obj_func])

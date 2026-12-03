@@ -1,9 +1,9 @@
 """Step 6 review of the converter (pyleecan to Motor-CAD): bugs found by ty."""
 
-
 import pytest
 
 from pyleecan import load_machine
+from pyleecan._core.errors import CheckTypeError, ConvertionError
 from pyleecan._core.incomplete import incomplete_object
 from pyleecan.interfaces.motorcad.convert_mc import ConvertMC
 from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
@@ -25,8 +25,8 @@ def converter():
     return ConvertMC(machine=machine, is_P_to_other=True)
 
 
-def test_needed_machine():
-    with pytest.raises(ValueError, match="You must set machine"):
+def test_without_machine():
+    with pytest.raises(ConvertionError, match="The converter has no machine"):
         ConvertMC().convert_hole_to_other()
 
 
@@ -68,8 +68,9 @@ def test_winding_layer():
 
 
 def test_rule_without_path():
-    with pytest.raises(ValueError, match="You must set P_obj_path"):
-        RuleSimple().convert_to_other({}, None, {})
+    """The keys and the path of a rule are required"""
+    with pytest.raises(CheckTypeError, match="other_key_list, P_obj_path"):
+        RuleSimple()
 
 
 @pytest.mark.parametrize("name", ["SPMSM_015", "SCIM_5kw_Zaheer"])

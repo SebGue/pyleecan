@@ -72,7 +72,17 @@ One commit per step, `ty` at zero and the tests of the package passing.
       open-circuit point, checked by its callers). Behaviour: `LossModelMagnet.comp_kseg` with `Lmag` None uses
       the length of the lamination (`Magnet.comp_length`), `LossModelBertotti.comp_loss_time` fits `alpha_B`
       when it is not given.
-- [ ] `interfaces` (`Convert.machine`: 149 calls), `gui`, `optimization`, `use_case`.
+- [x] `interfaces`, `gui`, `optimization`, `use_case`, `post`, `structural`, `import_data` (2026-12-03):
+      `Convert.needed_machine` deleted; `Convert.machine` stays kind 2 (set by `convert_to_P`/`convert_to_other`):
+      each method reads it in a local with a `ConvertionError` saying how to set it, rather than an argument of
+      about 60 methods. Kind 1: `RuleSimple.P_obj_path`, `other_key_list`, `RuleEquation.param`, `equation`,
+      `UseCaseLUT.Id`, `Iq` (required in the constructor), `ImportGenPWM.Vdc1` (2). Kind 2: the FEMM handle
+      (`FEMMError`: typed `Any`, so `ty` did not see the removed checks: restored by hand), the resistivity of
+      a conductor in FEMM, the material values of `StructElmer`, `PostPlot.method`. Optimization: setters and
+      keepers asserted after `check_optimization_input`; `DataKeeper.keeper` stays optional. GUI: asserts for
+      the values set by the windows (DXF, notch, bore, Excel import), empty arrays instead of None in `DXF_Hole`,
+      the bore radius of the first point in `DXF_Slot` without lamination, zero skew angles when `comp_angle`
+      failed.
 - [ ] `needed` and the `needed_*` methods deleted, convention test.
 
 ## Inventory
