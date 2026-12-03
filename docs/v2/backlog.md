@@ -121,6 +121,11 @@ The tasks are in [phase2_release.md](phase2_release.md) (proposals of the mainta
 (`autosummary`, `napoleon`, PyData theme, MyST optional), marimo, use cases as callable Python objects on generic
 classes shipped with the package, Step 15 before the release.
 
+## Types: `needed` removed
+
+Asked by the maintainer (2026-12-03): the fields set in every complete object typed `X` instead of `X | None`,
+`needed` and the `needed_*` methods deleted. Rules, steps and inventory of the 1137 calls: [needed.md](needed.md).
+
 ## Bugs and small fixes
 
 - [ ] `SlotW11.plot_schematics()` fails on the slot of `Toyota_Prius` (`H1 = 0`: arc of null radius,
