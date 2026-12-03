@@ -482,7 +482,7 @@ class Magnetics(PyleecanModel):
 
         # Get z axis
         Slice_axis = cast("DataPattern", axes_dict["z"])
-        unique_indices = needed(Slice_axis.unique_indices, "unique_indices")
+        unique_indices = Slice_axis.unique_indices
 
         # Get stator and rotor currents if requested
         if "time" in axes_dict:

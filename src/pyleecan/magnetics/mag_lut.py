@@ -152,6 +152,6 @@ def _on_time(data, time: Data):
     result: DataND = data.model_copy(deep=True)
     result.axes = [
         time.model_copy(deep=True) if axis.name == "time" else axis
-        for axis in needed(result.axes, "axes")
+        for axis in result.axes
     ]
     return result

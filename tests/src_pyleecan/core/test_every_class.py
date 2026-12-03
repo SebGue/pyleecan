@@ -10,6 +10,7 @@ from pyleecan._core.errors import CheckMaxError, CheckMinError, CheckTypeError
 from pyleecan._core.field_values import _options
 from pyleecan._core.incomplete import required_fields
 from pyleecan._core.pyleecan_model import PyleecanModel
+from tests.data.objects import new
 
 CLASSES = ClassInfo().get_dict()
 
@@ -27,12 +28,6 @@ WRONG = {
 @pytest.fixture(params=sorted(CLASSES))
 def cls(request):
     return LOOKUP.import_class(request.param)
-
-
-def new(cls, **kwargs):
-    """Object with the default values (a number in the fields without default)"""
-    required = [name for name, info in cls.model_fields.items() if info.is_required()]
-    return cls(**dict.fromkeys(required, 1.5), **kwargs)
 
 
 def test_default_object(cls):

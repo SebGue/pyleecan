@@ -11,29 +11,27 @@ from pyleecan.scidatatool.data_time import DataTime
 class DataDual(DataND):
     """Class for fields defined in both time and freq domains
 
+    ``axes`` and ``values`` are those of the domain used last (``get_along``).
+
     Attributes
     ----------
-    axes_dt : [Data] or None
+    axes_dt : [Data]
         List of the Data1D objects corresponding to the axes in time/space domain
-        Default: None
-    values_dt : ndarray or None
+    values_dt : ndarray
         Values of the field in time/space domain
-        Default: None
-    axes_df : [Data] or None
+    axes_df : [Data]
         List of the Data1D objects corresponding to the axes in fourier domain
-        Default: None
-    values_df : ndarray or None
+    values_df : ndarray
         Values of the field in fourier domain
-        Default: None
     """
 
-    axes_dt: list[Data] | None = None
+    axes_dt: list[Data]
     """List of the Data1D objects corresponding to the axes in time/space domain"""
-    values_dt: NDArray | None = None
+    values_dt: NDArray
     """Values of the field in time/space domain"""
-    axes_df: list[Data] | None = None
+    axes_df: list[Data]
     """List of the Data1D objects corresponding to the axes in fourier domain"""
-    values_df: NDArray | None = None
+    values_df: NDArray
     """Values of the field in fourier domain"""
 
     def dqh2n(
@@ -106,23 +104,11 @@ class DataDual(DataND):
 
         # Get best attributes (time/space or fourier)
         if self.is_freq(*args):
-            if hasattr(self, "values_df") and self.values_df is not None:
-                # Replace axes and values with fourier ones
-                self.axes = self.axes_df
-                self.values = self.values_df
-            else:
-                # Replace axes and values with time/space ones
-                self.axes = self.axes_dt
-                self.values = self.values_dt
+            self.axes = self.axes_df
+            self.values = self.values_df
         else:
-            if hasattr(self, "values_dt") and self.values_dt is not None:
-                # Replace axes and values with time/space ones
-                self.axes = self.axes_dt
-                self.values = self.values_dt
-            else:
-                # Replace axes and values with fourier ones
-                self.axes = self.axes_df
-                self.values = self.values_df
+            self.axes = self.axes_dt
+            self.values = self.values_dt
 
         # Call DataND.get_along()
         return super(type(self), self).get_along(
@@ -148,11 +134,7 @@ class DataDual(DataND):
         axes_list : list of axes (Data)
         """
 
-        if self.axes is None:
-            axes = needed(self.axes_dt, "axes_dt") + needed(self.axes_df, "axes_df")
-        else:
-            axes = self.axes
-
+        axes = self.axes_dt + self.axes_df
         if len(args) > 0:
             axes_list = []
             for name in args:

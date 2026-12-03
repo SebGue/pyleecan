@@ -95,6 +95,11 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   `W3` (constant tooth) and the magnets of `HoleM61`. Files with missing values load.
 - **None** only in the fields typed `X | None`; `-1` is no default value any more (leave the
   argument out).
+- **Fields to give** (the ones a complete object always has, typed without `| None`): `axes` and `values`
+  of `DataTime`, `DataFreq` and `DataND`, `values` of `Data1D` and `DataPattern`, the axes and values of both
+  domains of `DataDual`, `initial` of `DataLinspace`, `vector` of `NormVector`, `function` of `NormFunc`. The
+  constructor names the missing ones (`CheckTypeError`); files with missing values load.
+  `DataND.export_along` needs `save_path`.
 - **API**: `model_dump` / `model_validate` for `as_dict` / `from_dict` and `init_dict=`,
   `model_copy(deep=True)` for `copy()`, `==` for `compare()`, `load` for `init_str=`.
 - **Functions moved to their classes** (`get_area` -> `MeshSolution.get_area`, the dqh

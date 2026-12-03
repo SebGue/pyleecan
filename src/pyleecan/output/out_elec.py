@@ -615,11 +615,11 @@ class OutElec(PyleecanModel):
                 Is_val = np.insert(Is_PWM.values, 0, Is_fund, axis=0)
                 # Store values in Is
                 Isort = np.argsort(freqs)
-                needed(Is.axes, "axes")[0].values = freqs[Isort]
+                Is.axes[0].values = freqs[Isort]
                 Is.values = Is_val[Isort, :]
             else:
                 # felec already in frequency axis, simply replace by fundamental value
-                needed(Is.axes, "axes")[0].values = freqs
+                Is.axes[0].values = freqs
                 Is_PWM.values[Ifund, :] = Is_fund
                 Is.values = Is_PWM.values
 

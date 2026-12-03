@@ -128,7 +128,7 @@ class Output(PyleecanModel):
         # Case where normalization is a constant
         if np.unique(Nr).size == 1:
             # Define affine normalization between time and rotor angle
-            needed(Time.normalizations, "normalizations")["angle_rotor"] = NormAffine(
+            Time.normalizations["angle_rotor"] = NormAffine(
                 slope=rot_dir * Nr[0] * 360 / 60, offset=A0 * 180 / np.pi
             )
             # Compute rotor angle array from normalization
@@ -149,9 +149,7 @@ class Output(PyleecanModel):
                 Ar[0] = 0
                 angle_rotor = Ar + A0
             # Define vector normalization between time and rotor angle
-            needed(Time.normalizations, "normalizations")["angle_rotor"] = NormVector(
-                vector=angle_rotor
-            )
+            Time.normalizations["angle_rotor"] = NormVector(vector=angle_rotor)
 
         return angle_rotor
 

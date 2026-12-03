@@ -12,10 +12,13 @@ The fields are not checked again later: the methods of an incomplete object fail
 they read the empty field.
 """
 
+from collections.abc import Callable
 from contextlib import contextmanager
 from contextvars import ContextVar
 from types import NoneType, UnionType
 from typing import Annotated, Any, Union, get_args, get_origin
+
+import numpy as np
 
 _ALLOWED = ContextVar("_ALLOWED", default=False)
 
@@ -94,8 +97,33 @@ def pop_empty(cls, data):
     if names:
         data = {key: value for key, value in data.items() if key not in names}
         # Replaced by None (set_empty) after the validation
-        data.update((name, 0.0) for name in names if name in without_default)
+        data.update(
+            (name, _placeholder(cls.model_fields[name].annotation))
+            for name in names
+            if name in without_default
+        )
     return data, names
+
+
+def _no_function(*args, **kwargs):
+    """Placeholder of a function field during the validation"""
+
+
+def _placeholder(annotation):
+    """Value accepted by a field during the validation, replaced by None after it."""
+    origin = get_origin(annotation)
+    if origin is Annotated:
+        return _placeholder(get_args(annotation)[0])
+    kind = origin or annotation
+    if kind is np.ndarray:
+        return np.empty(0)
+    if kind in (list, dict, tuple, str, bool, int, float, complex):
+        return kind()
+    if isinstance(kind, type) and hasattr(kind, "model_construct"):
+        return kind.model_construct()  # A class of pyleecan, not validated again
+    if kind is Callable or str(kind) == "collections.abc.Callable":
+        return _no_function
+    return 0.0
 
 
 def _without_default(cls):

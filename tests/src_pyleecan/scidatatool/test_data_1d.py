@@ -9,8 +9,11 @@ from pyleecan.scidatatool.data_1d import Data1D
 
 def test_normalizations_none(tmp_path):
     """None is accepted and stored as {}: constructor, assignment, file"""
-    assert Data1D(name="time", unit="s", normalizations=None).normalizations == {}
-    assert Data1D.model_validate({"normalizations": None}).normalizations == {}
+    values = np.arange(3.0)
+    axis = Data1D(name="time", unit="s", values=values, normalizations=None)
+    assert axis.normalizations == {}
+    data = {"values": values, "normalizations": None}
+    assert Data1D.model_validate(data).normalizations == {}
     assert incomplete_object(Data1D, normalizations=None).normalizations == {}
 
     axis = Data1D(name="time", unit="s", values=np.arange(3.0))

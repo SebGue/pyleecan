@@ -247,7 +247,7 @@ class SolutionVector(Solution):
         if indice:
             for field in needed(solution.field, "field").components.values():
                 # get axes data
-                axes = needed(field.axes, "axes")
+                axes = field.axes
                 axes_names = [axis.name for axis in axes]
                 ax_idx = axes_names.index("indice")
 

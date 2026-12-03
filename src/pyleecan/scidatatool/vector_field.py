@@ -275,20 +275,18 @@ class VectorField(PyleecanModel):
             # Filter harmonics that are below input absolute tolerance
             if atol > 0 and not is_waveform:
                 # Copy axis not to change axis in axes_list_change
-                data_new.axes = [
-                    axis.model_copy(deep=True) for axis in data_new.needed_axes()
-                ]
+                data_new.axes = [axis.model_copy(deep=True) for axis in data_new.axes]
 
                 # Filter harmonics that are below input absolute tolerance
                 if Imask.size == 0:
-                    val = np.abs(data_new.needed_values())
+                    val = np.abs(data_new.values)
                     val_max = np.max(val)
                     while val.ndim > 1:
                         val = np.sum(val, axis=-1)
                     Imask = val > val_max * atol
-                axis_new = data_new.needed_axes()[0]
+                axis_new = data_new.axes[0]
                 axis_new.values = axis_new.values[Imask]
-                data_new.values = data_new.needed_values()[Imask, ...]
+                data_new.values = data_new.values[Imask, ...]
 
             # Store referential changed data in VectorField
             vf_new.components[comp] = data_new
@@ -371,7 +369,7 @@ class VectorField(PyleecanModel):
         if len(args) > 0:
             axes_list = []
             for name in args:
-                for axis in needed(axes, "axes"):
+                for axis in axes:
                     if axis.name == name:
                         axes_list.append(axis)
         else:
@@ -2264,8 +2262,11 @@ class VectorField(PyleecanModel):
             variation_step = (value_max - value_min) / nb_frames
 
             # Getting the name of the gif
-            save_path_gif = needed(save_path, "save_path").replace(".png", ".gif")
-            fig = needed(fig, "fig")
+            if save_path is None or fig is None or (is_plot_only and ax is None):
+                raise ValueError(
+                    "The quiver animation needs save_path, fig and, with is_plot_only, ax"
+                )
+            save_path_gif = save_path.replace(".png", ".gif")
             fig.suptitle("")
             # Copy_fig make a deep copy so that the machine plot is conserved
             deepcopy_fig = copy_fig(fig)
@@ -2343,8 +2344,7 @@ class VectorField(PyleecanModel):
                     is_frame_legend=is_frame_legend,
                 )
 
-                if is_plot_only:
-                    ax = needed(ax, "ax")
+                if is_plot_only and ax is not None:
                     ax.set_axis_off()
                     ax.set_title("")
                     legend = ax.get_legend()
@@ -2623,7 +2623,7 @@ class VectorField(PyleecanModel):
                     if axis.name in ["freqs", "wavenumber"]
                     else axis.name + "[smallestperiod]"
                 )
-                for axis in self.components["comp_x"].needed_axes()
+                for axis in self.components["comp_x"].axes
             ]
             result = self.get_rphiz_along(*arg_list)
             # Store in new VectorField
@@ -2673,7 +2673,7 @@ class VectorField(PyleecanModel):
                     if axis.name in ["freqs", "wavenumber"]
                     else axis.name + "[smallestperiod]"
                 )
-                for axis in self.components["radial"].needed_axes()
+                for axis in self.components["radial"].axes
             ]
             result = self.get_xyz_along(*arg_list, is_squeeze=False)
             # Store in new VectorField

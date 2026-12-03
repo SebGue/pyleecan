@@ -112,11 +112,12 @@ def read_input_strings(args: list | tuple, axis_data: dict | None):
         elif "axis_data" in axis_str:
             elems = axis_str.split("=axis_data")
             name = elems[0]
-            data = needed(axis_data, "axis_data")
-            if name in data:
-                if data[name] is not None:
+            if axis_data is None:
+                raise AxisError("No axis_data provided")
+            if name in axis_data:
+                if axis_data[name] is not None:
                     extension = "axis_data"
-                    input_data = data[name]
+                    input_data = axis_data[name]
                 else:
                     extension = "whole"
             else:

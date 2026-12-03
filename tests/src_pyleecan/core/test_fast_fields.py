@@ -13,6 +13,7 @@ from pyleecan.geometry import Arc1, Segment
 from pyleecan.machine import Lamination, LamSlotWind, Shaft
 from pyleecan.material import Material
 from pyleecan.slot import SlotM10, SlotW10
+from tests.data.objects import new
 
 CLASSES = sorted(ClassInfo().get_dict())
 
@@ -98,12 +99,6 @@ def pydantic_value(cls, values, name, value):
     obj = cls.model_construct(**values)
     BaseModel.__setattr__(obj, name, value)
     return obj.__dict__[name]
-
-
-def new(cls, **values):
-    """Object with the default values (a number in the fields without default)"""
-    required = [name for name, info in cls.model_fields.items() if info.is_required()]
-    return cls(**{**dict.fromkeys(required, 1.5), **values})
 
 
 @pytest.fixture(params=CLASSES)

@@ -211,7 +211,7 @@ class SolutionData(Solution):
 
         if indice:
             field = needed(solution.field, "field")
-            axes = needed(field.axes, "axes")
+            axes = field.axes
             axes_names = solution.get_axes_list()[0]
             ax_idx = axes_names.index("indice")
 

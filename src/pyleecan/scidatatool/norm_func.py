@@ -14,12 +14,11 @@ class NormFunc(Normalization):
 
     Attributes
     ----------
-    function : function or None
+    function : function
         function to apply
-        Default: None
     """
 
-    function: Callable[..., Any] | None = None
+    function: Callable[..., Any]
     """function to apply"""
 
     def normalize(
@@ -37,4 +36,4 @@ class NormFunc(Normalization):
         -------
         Vector of axis values
         """
-        return needed(self.function, "function")(values)
+        return self.function(values)

@@ -29,7 +29,13 @@ required changes the constructor: CHANGELOG and migration tool.
 One commit per step, `ty` at zero and the tests of the package passing.
 
 - [x] Inventory (this file, 2026-12-03): 1137 calls (571 `needed`, 566 `needed_*`).
-- [ ] `scidatatool` (`DataND.axes`, `values`, `Data1D.values`, the solutions of `mesh` which hold data).
+- [x] `scidatatool` (2026-12-03): `axes` and `values` of `DataND` (and children), `Data1D.values`, `DataPattern.values`,
+      `DataDual` (both domains, given together: `axes` and `values` are those of the domain used last),
+      `DataLinspace.initial`, `NormVector.vector`, `NormFunc.function` required; the `needed_axes` and `needed_values`
+      methods deleted. Kept optional: `Data1D.filter` (`get_filter_dict` raises `AxisError`), `final`, `step` and
+      `number` of `DataLinspace` (`get_final_step`), the indices of `DataPattern` (no pattern). Base: a required field
+      with a custom setter is validated then set through its setter; an incomplete object gets a placeholder of the
+      type of the field during the validation (`_placeholder`), not `0.0`. Tests: `new` of `tests/data/objects.py`.
 - [ ] `machine`, `slot`, `geometry`, `material` (`slot`, `winding`, `conductor`, `magnet`, `point_ref`, `mag`).
 - [ ] `mesh`, `output` (`group`, `axes_dict`, `OP`), then `simulation`, `electrical`, `magnetics`, `loss`, `force`.
 - [ ] `interfaces` (`Convert.machine`: 149 calls), `gui`, `optimization`, `use_case`.

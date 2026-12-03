@@ -18,12 +18,11 @@ class NormVector(Normalization):
 
     Attributes
     ----------
-    vector : ndarray or None
+    vector : ndarray
         vector to replace axis values
-        Default: None
     """
 
-    vector: NDArray | None = None
+    vector: NDArray
     """vector to replace axis values"""
 
     def normalize(
@@ -41,7 +40,7 @@ class NormVector(Normalization):
         -------
         Vector of axis values
         """
-        vector = needed(self.vector, "vector")
+        vector = self.vector
         if len(values) != len(vector):
             raise NormError(
                 "Normalization vector is not the same length as axis, cannot normalize"

@@ -27,9 +27,8 @@ class DataPattern(Data):
     is_step : bool
         True if the axis is defined by step
         Default: True
-    values : ndarray or None
+    values : ndarray
         List or ndarray of the axis values
-        Default: None
     is_components : bool
         True if the axis values are strings
         Default: False
@@ -50,7 +49,7 @@ class DataPattern(Data):
     """Indices which were taken from complete axis"""
     is_step: bool = True
     """True if the axis is defined by step"""
-    values: NDArray | None = None
+    values: NDArray
     """List or ndarray of the axis values"""
     is_components: bool = False
     """True if the axis values are strings"""
@@ -77,11 +76,13 @@ class DataPattern(Data):
         Length of axis
         """
         if is_smallestperiod:
-            return len(needed(self.values, "values"))
+            return len(self.values)
         elif is_pattern:
-            return len(needed(self.values, "values"))
+            return len(self.values)
         else:
-            return len(needed(self.rebuild_indices, "rebuild_indices"))
+            return len(
+                self.values if self.rebuild_indices is None else self.rebuild_indices
+            )
 
     def get_values(
         self,
@@ -128,11 +129,11 @@ class DataPattern(Data):
         """
         # Rebuild pattern
         if is_smallestperiod or is_pattern:
-            values = needed(self.values, "values")
+            values = self.values
         elif self.values_whole is not None:
             values = self.values_whole
         else:
-            values = needed(self.values, "values")
+            values = self.values
             if self.rebuild_indices is not None:
                 values = values[self.rebuild_indices]
 

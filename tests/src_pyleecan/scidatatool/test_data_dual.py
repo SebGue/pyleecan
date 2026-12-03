@@ -47,6 +47,8 @@ def test_datadual():
     Field_dual = DataDual(
         name="field",
         symbol="X",
+        axes=[Time],
+        values=field,
         axes_dt=[Time],
         values_dt=field,
         axes_df=[Freqs],
