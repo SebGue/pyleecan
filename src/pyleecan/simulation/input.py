@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
+from pyleecan._core.errors import InputError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.import_data.import_matrix import ImportMatrix
 from pyleecan.scidatatool.data_1d import Data1D
@@ -479,8 +479,12 @@ class Input(PyleecanModel):
             Requested Time axis
         """
 
-        f_elec = self.needed_OP().get_felec(p=p)
-        N0 = self.needed_OP().get_N0(p=p)
+        if self.OP is None:
+            raise InputError(
+                f"{type(self).__name__}.OP is not set: give the operating point to simulate"
+            )
+        f_elec = self.OP.get_felec(p=p)
+        N0 = self.OP.get_N0(p=p)
         A0 = self.angle_rotor_initial
 
         # Setup normalizations for time and angle axes
@@ -545,7 +549,3 @@ class Input(PyleecanModel):
             Time = Time.to_linspace()
 
         return Time
-
-    def needed_OP(self) -> _field_type_OP:
-        """Operating point, which must be set"""
-        return needed(self.OP, "OP")

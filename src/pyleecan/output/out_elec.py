@@ -536,12 +536,6 @@ class OutElec(PyleecanModel):
 
         return Us
 
-    def needed_OP(self) -> _field_type_OP:
-        """Operating point, which must be set (removed with the electrical step)"""
-        if self.OP is None:
-            raise ValueError("You must set OP")
-        return self.OP
-
     def store(self, out_dict: dict, *, output: Output) -> None:
         """Store the standard outputs of Electrical that are temporarily in out_dict as arrays into OutElec as Data object
 

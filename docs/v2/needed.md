@@ -56,7 +56,22 @@ One commit per step, `ty` at zero and the tests of the package passing.
       value is optional (`OutMag.clean` without internal output, `Pem_av` without speed), nothing is raised. A
       None in `XOutput.output_list` is a failed simulation (`stop_if_error=False`): `XOutput.get_output(index)`
       raises saying so. `OutElec.needed_OP` is kept for the next step (its callers are there).
-- [ ] `simulation`, `electrical`, `magnetics`, `loss`, `force` (`OP`, `setter`, `keeper`, `needed_OP`).
+- [x] `simulation`, `electrical`, `magnetics`, `loss`, `force` (2026-12-03): `Input.needed_OP` and
+      `OutElec.needed_OP` deleted. Kind 1: `Simulation.layer` (0, the top simulation: it was set at the run),
+      `ForceTensor.tensor` and `Loss.model_dict` (empty dict). Kind 2 with an explicit check
+      (`FieldMissingError`, now a `ValueError`, or the error of the module): `Input.OP` and `VarLoad.OP_matrix`
+      (given by the user, often after the constructor: `VarLoadCurrent()` then `set_OP_matrix`), `EEC.OP` and the
+      parameters of the circuits (set by the electrical model, `comp_parameters`), `Id_min`... of `ElecLUTdq`
+      (given by `Irms_max` at the run), the slices of `SliceModel`, `InputFlux.B_dict`, `VarOpti.solver`,
+      `ParamExplorer.setter` (kept optional: a `ParamExplorer` of an `XOutput` stores values without setter),
+      `OutGeo.per_a`, `per_t_S`, the density of a lamination. Rule added: a value set by the code just before
+      (by `InputVoltage.gen_input`, given with another one in a tuple, `stop_if_error=True`) is an `assert` with
+      a comment, as the existing ones of `EEC`, not a message for the user. Exact returns: `OutMag.get_meshsolution`
+      raises without mesh solution, `comp_coeff` of the loss models returns the coefficients (fits only the
+      missing ones: the loss data are read only then). Kept optional: `LUTdq.get_Phi_dqh_mag_mean` (None: no
+      open-circuit point, checked by its callers). Behaviour: `LossModelMagnet.comp_kseg` with `Lmag` None uses
+      the length of the lamination (`Magnet.comp_length`), `LossModelBertotti.comp_loss_time` fits `alpha_B`
+      when it is not given.
 - [ ] `interfaces` (`Convert.machine`: 149 calls), `gui`, `optimization`, `use_case`.
 - [ ] `needed` and the `needed_*` methods deleted, convention test.
 

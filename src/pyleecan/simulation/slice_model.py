@@ -6,7 +6,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import scipy_stats
-from pyleecan._core.check import needed
 from pyleecan._core.errors import InputError
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.scidatatool.data_pattern import DataPattern
@@ -86,15 +85,17 @@ class SliceModel(PyleecanModel):
 
         """
 
+        if self.z_list is None or self.angle_stator is None or self.angle_rotor is None:
+            raise InputError(
+                "The slices are not set (z_list, angle_rotor, angle_stator of SliceModel): "
+                "run the magnetic model, or give them (Magnetics.Slice_enforced)"
+            )
         # Get all z values
         values_whole = np.array(self.z_list)
 
         # Keep only unique values of relative skew between stator and rotor
         (_, unique_indices, rebuild_indices) = np.unique(
-            (
-                needed(self.angle_stator, "angle_stator")
-                - needed(self.angle_rotor, "angle_rotor")
-            ).round(decimals=4),
+            (self.angle_stator - self.angle_rotor).round(decimals=4),
             return_index=True,
             return_inverse=True,
         )
@@ -221,8 +222,13 @@ class SliceModel(PyleecanModel):
 
         """
 
-        angle_list = needed(self.angle_rotor, "angle_rotor")
-        z_list = needed(self.z_list, "z_list")
+        if self.z_list is None or self.angle_rotor is None:
+            raise InputError(
+                "The slices are not set (z_list, angle_rotor, angle_stator of SliceModel): "
+                "run the magnetic model, or give them (Magnetics.Slice_enforced)"
+            )
+        angle_list = self.angle_rotor
+        z_list = self.z_list
 
         plot_2D(
             [z_list],

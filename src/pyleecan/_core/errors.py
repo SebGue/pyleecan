@@ -93,7 +93,7 @@ class AxisError(FTError):
     """Raised when the axis requested is not available (Data Object)"""
 
 
-class FieldMissingError(Exception):
+class FieldMissingError(ValueError):
     """A field needed by a method is None"""
 
 

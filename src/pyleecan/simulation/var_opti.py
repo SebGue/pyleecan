@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING, ClassVar
 
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import (
     VarOptiConstraintError,
     VarOptiDataKeeperError,
@@ -191,7 +190,7 @@ class VarOpti(VarParam):
         ref_simu = simu.model_copy(deep=True)
         ref_simu.var_simu = self.var_simu  # var_simu default is None
         ref_simu.index = None
-        ref_simu.layer = needed(simu.layer, "layer") + 1
+        ref_simu.layer = simu.layer + 1
 
         # Creation of the problem
         problem = OptiProblem(
@@ -203,7 +202,9 @@ class VarOpti(VarParam):
         )
 
         # Copy the solver to don't rewrite it and give the problem
-        solver = needed(self.solver, "solver").model_copy(deep=True)
+        if self.solver is None:
+            raise VarOptiSolverError("VarOpti object must have a solver")
+        solver = self.solver.model_copy(deep=True)
         solver.problem = problem
 
         return solver

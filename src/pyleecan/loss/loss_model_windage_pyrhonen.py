@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 
@@ -47,6 +46,11 @@ class LossModelWindagePyrhonen(LossModel):
             frequency vector [Hz]
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         if output.elec is None:
             raise ValueError("Cannot calculate losses if OutElec is None")
 
@@ -55,7 +59,6 @@ class LossModelWindagePyrhonen(LossModel):
 
         machine = output.simu.machine
         L = machine.rotor.L1
-        OP = output.elec.needed_OP()
         felec = OP.get_felec()
 
         Ploss = self.comp_loss_value(loss=loss, output=output)
@@ -64,7 +67,11 @@ class LossModelWindagePyrhonen(LossModel):
 
         coeff = Ploss / felec**power
 
-        per_a = needed(output.geo.per_a, "per_a")
+        per_a = output.geo.per_a
+        if per_a is None:
+            raise FieldMissingError(
+                "OutGeo.per_a is not computed: compute the geometry output first"
+            )
         if output.geo.is_antiper_a:
             per_a *= 2
 
@@ -114,6 +121,11 @@ class LossModelWindagePyrhonen(LossModel):
             frequency vector [Hz]
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         if output.elec is None:
             raise ValueError("Cannot calculate losses if OutElec is None")
 
@@ -128,7 +140,6 @@ class LossModelWindagePyrhonen(LossModel):
 
         machine = output.simu.machine
         L = machine.rotor.L1
-        OP = output.elec.needed_OP()
         felec = OP.get_felec()
 
         Ploss = self.comp_loss_value(loss=loss, output=output)
@@ -181,6 +192,11 @@ class LossModelWindagePyrhonen(LossModel):
             Dict containing the array of windage losses over time
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         if output.elec is None:
             raise ValueError("Cannot calculate windage losses if OutElec is None")
 
@@ -220,7 +236,7 @@ class LossModelWindagePyrhonen(LossModel):
         Pwindage_dict = {"Airgap windage losses": Pwindage}
 
         # Get fundamental frequency
-        felec = output.elec.needed_OP().get_felec()
+        felec = OP.get_felec()
 
         # Save coefficients to rebuild losses for same (Id,Iq) but at a different speed
         self.coeff_dict = {"3": Ploss / felec**3}
@@ -246,6 +262,11 @@ class LossModelWindagePyrhonen(LossModel):
             overall windage loss value [W/m3]
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         if output.elec is None:
             raise ValueError("Cannot calculate losses if OutElec is None")
 
@@ -254,7 +275,6 @@ class LossModelWindagePyrhonen(LossModel):
 
         machine = output.simu.machine
 
-        OP = output.elec.needed_OP()
         felec = OP.get_felec()
 
         Dr = machine.rotor.Rext * 2

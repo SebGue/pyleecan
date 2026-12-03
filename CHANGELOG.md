@@ -118,6 +118,16 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   `XOutput.get_output(index)`: the output of a simulation of the list, an error if it failed
   (`stop_if_error=False`). `OutLossModel.get_loss_scalar` uses `OP.get_felec()` (the frequency from the speed
   when `felec` is not given).
+- **Simulation models**: a missing value says which one and what to do: the operating point of the input
+  (`Input.OP`), the operating points of a `VarLoad` (`OP_matrix`), the parameters of an equivalent circuit
+  (`comp_parameters`), the current ranges of `ElecLUTdq`, the slices of `SliceModel`, the density of a
+  lamination (loss models). `FieldMissingError` is a `ValueError`. `OutMag.get_meshsolution()` raises without
+  mesh solution (`is_get_meshsolution=True`) instead of returning None. `Simulation.layer` is 0 by default,
+  `ForceTensor.tensor` and `Loss.model_dict` an empty dict (a null in a file loads as the default).
+  `comp_coeff` of `LossModelSteinmetz`, `LossModelBertotti` and `LossModelProximity` returns the coefficients
+  (the ones given, the others fitted), and reads the loss data only to fit. `OPMatrix.get_OP_array` raises
+  `OPMatrixException` for a column which is not set. `LossModelMagnet.comp_kseg`: `Lmag` None is the length of
+  the lamination.
 - **API**: `model_dump` / `model_validate` for `as_dict` / `from_dict` and `init_dict=`,
   `model_copy(deep=True)` for `copy()`, `==` for `compare()`, `load` for `init_str=`.
 - **Functions moved to their classes** (`get_area` -> `MeshSolution.get_area`, the dqh

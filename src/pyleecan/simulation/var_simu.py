@@ -2,12 +2,11 @@ from __future__ import annotations
 
 from copy import deepcopy
 from logging import WARNING, getLogger
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.equality import differences
 from pyleecan._core.errors import FieldMissingError, VarSimuError
 from pyleecan._core.functions import SourceFunction
@@ -728,7 +727,7 @@ class VarSimu(PyleecanModel):
         ref_simu = simu.model_copy(deep=True)
         ref_simu.var_simu = self.var_simu  # var_simu default is None
         ref_simu.index = None
-        ref_simu.layer = needed(simu.layer, "layer") + 1
+        ref_simu.layer = simu.layer + 1
         # None clean-up
         if xoutput.xoutput_dict is None:
             xoutput.xoutput_dict = {}
@@ -786,13 +785,13 @@ class VarSimu(PyleecanModel):
         progress += 1
         self.print_progress_bar(nb_simu, progress, ref_simu.layer)
 
+        assert xoutput_ref is not None  # stop_if_error=True: it raises instead
         # Store the Ouput part of the xoutput_ref into the main xoutput
         for key in Output.model_fields:
             if key != "simu":  # Avoid erasing original simulation
                 setattr(xoutput, key, deepcopy(getattr(xoutput_ref, key)))
 
         # Reuse some intermediate results from reference simulation (if requested)
-        xoutput_ref = needed(xoutput_ref, "the reference simulation")
         for ii, simu in enumerate(simulation_list):
             # Log only for first simulation
             self.set_reused_data(
@@ -883,7 +882,6 @@ class VarSimu(PyleecanModel):
 
         if (
             simulation.layer_log_warn is not None
-            and simulation.layer is not None
             and simulation.layer >= simulation.layer_log_warn
         ):
             get_logger(simulation).handlers[0].level = WARNING
@@ -1011,6 +1009,6 @@ class VarSimu(PyleecanModel):
                     raise FieldMissingError(
                         "Simulation.elec is None: the reference simulation has no electrical model"
                     )
-                needed(simu.elec, "elec").LUT_enforced = ref_elec.LUT_enforced
+                simu.elec.LUT_enforced = ref_elec.LUT_enforced
             if is_mag_LUT:
                 simu.mag.LUT_enforced = ref_mag.LUT_enforced

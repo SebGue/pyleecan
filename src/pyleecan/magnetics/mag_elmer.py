@@ -8,7 +8,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import meshio
-from pyleecan._core.check import needed
 from pyleecan import __version__
 from pyleecan._core.errors import FieldMissingError, NotImplementedYetError
 from pyleecan._core.logger_context import get_logger
@@ -474,7 +473,10 @@ class MagElmer(Magnetics):
             )
         # Is = output.elec.Is  # Stator currents waveforms
         # Ir = output.elec.Ir  # Rotor currents waveforms
-        Is = needed(Is, "Is")
+        if Is is None:
+            raise FieldMissingError(
+                "MagElmer needs the stator currents (OutElec.Is): simulate with currents"
+            )
         Speed = output.elec.OP.get_N0()
         rotor_mat_file = os.path.join(project_name, "rotor_material.pmf")
         stator_mat_file = os.path.join(project_name, "stator_material.pmf")
@@ -746,7 +748,10 @@ class MagElmer(Magnetics):
 
             No_Magnets = pm_index - 6
             magnet_temp = self.T_mag
-            magnet_0 = needed(magnet_0, "magnet_0")
+            if magnet_0 is None:
+                raise FieldMissingError(
+                    "The first hole of the rotor has no magnet (magnet_0): MagElmer needs it"
+                )
             magnet_mag = magnet_0.mat_type.mag
             Hcm20 = magnet_mag.get_Hc()
             Br = magnet_mag.get_Brm(T_op=self.T_mag)

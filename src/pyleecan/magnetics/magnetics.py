@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any, cast
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
@@ -179,9 +179,13 @@ class Magnetics(PyleecanModel):
         if not is_periodicity_t0 and self.is_periodicity_t:
             # Remove time periodicity in Magnetic model
             self.is_periodicity_t = False
-            if outgeo.per_t_S != 1:
+            per_t_S = outgeo.per_t_S
+            if per_t_S is None:
+                raise FieldMissingError(
+                    "OutGeo.per_t_S is not computed: compute the geometry output first"
+                )
+            if per_t_S != 1:
                 Nt_tot = axes_dict["time"].get_length(is_oneperiod=False)
-                per_t_S = needed(outgeo.per_t_S, "per_t_S")
                 if outgeo.is_antiper_t_S:
                     per_t_S *= 2
                 get_logger(self).warning(
@@ -230,9 +234,13 @@ class Magnetics(PyleecanModel):
         if not is_periodicity_a0 and self.is_periodicity_a:
             # Remove time periodicity in Magnetic model
             self.is_periodicity_a = False
-            if outgeo.per_a != 1:
+            per_a = outgeo.per_a
+            if per_a is None:
+                raise FieldMissingError(
+                    "OutGeo.per_a is not computed: compute the geometry output first"
+                )
+            if per_a != 1:
                 Na_tot = axes_dict["angle"].get_length(is_oneperiod=False)
-                per_a = needed(outgeo.per_a, "per_a")
                 if outgeo.is_antiper_a:
                     per_a *= 2
                 get_logger(self).warning(
@@ -244,7 +252,7 @@ class Magnetics(PyleecanModel):
                 )
 
         # Compute slice axis
-        Slice = needed(self.Slice_enforced, "Slice_enforced").get_data()
+        Slice = self.get_slice_model(simu=output.simu).get_data()
 
         # Add slice axis
         axes_dict["z"] = Slice
@@ -494,8 +502,12 @@ class Magnetics(PyleecanModel):
 
         # First iteration to check dimensions
         # Assign stator and rotor angle shifts
-        angle_stator = needed(slice_model.angle_stator, "angle_stator")
-        angle_rotor = needed(slice_model.angle_rotor, "angle_rotor")
+        angle_stator = slice_model.angle_stator
+        angle_rotor = slice_model.angle_rotor
+        if angle_stator is None or angle_rotor is None:
+            raise FieldMissingError(
+                "The slices have no skew angles (SliceModel.angle_stator, angle_rotor)"
+            )
         self.angle_stator_shift = float(angle_stator[unique_indices[0]])
         self.angle_rotor_shift = float(angle_rotor[unique_indices[0]])
 

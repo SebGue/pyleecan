@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any, cast
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
@@ -342,7 +343,7 @@ class OutMag(PyleecanModel):
 
         return area, area_ref, inds
 
-    def get_meshsolution(self, Time: Data | None = None) -> MeshSolution | None:
+    def get_meshsolution(self, Time: Data | None = None) -> MeshSolution:
         """Get magnetic meshsolution with solutions of stator and rotor frames merged on the same Time axis.
 
         OutMag.meshsolution stores solutions in stator frame (e.g. "B_S") and in rotor frame (e.g. "B_R"),
@@ -364,7 +365,10 @@ class OutMag(PyleecanModel):
         """
 
         if self.meshsolution is None:
-            return None
+            raise FieldMissingError(
+                "No mesh solution stored (OutMag.meshsolution): run the magnetic model with"
+                " is_get_meshsolution=True"
+            )
 
         # Pairs of stator / rotor frame solutions
         label_list = [

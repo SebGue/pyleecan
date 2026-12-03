@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, cast
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.electrical import Electrical
@@ -117,10 +117,19 @@ class ElecLUTdq(Electrical):
         else:
             LUT_simu = self.LUT_simu.model_copy(deep=True)
 
-        N0 = simu.input.needed_OP().N0
+        if simu.input.OP is None:
+            raise FieldMissingError(
+                f"{type(simu.input).__name__}.OP is not set: give the operating point to simulate"
+            )
+        N0 = simu.input.OP.N0
 
-        Id_min, Id_max = needed(self.Id_min, "Id_min"), needed(self.Id_max, "Id_max")
-        Iq_min, Iq_max = needed(self.Iq_min, "Iq_min"), needed(self.Iq_max, "Iq_max")
+        Id_min, Id_max = self.Id_min, self.Id_max
+        Iq_min, Iq_max = self.Iq_min, self.Iq_max
+        if Id_min is None or Id_max is None or Iq_min is None or Iq_max is None:
+            raise FieldMissingError(
+                "ElecLUTdq: Id_min, Id_max, Iq_min and Iq_max are not set: run the model (they"
+                " are given by Irms_max), or set them"
+            )
         if self.is_grid_dq:
             N_OP = self.n_Id * self.n_Iq
             Id, Iq = np.meshgrid(
@@ -144,7 +153,7 @@ class ElecLUTdq(Electrical):
         OP_matrix[:, 2] = Iq.ravel()
 
         LUT_simu.machine = simu.machine
-        cast("VarLoad", needed(LUT_simu.var_simu, "var_simu")).set_OP_array(
+        cast("VarLoad", LUT_simu.var_simu).set_OP_array(
             OP_matrix,
             "N0",
             "Id",
@@ -169,12 +178,16 @@ class ElecLUTdq(Electrical):
             Output of the simulation
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         get_logger(self).info("Starting Electrical module")
 
         # Get output, machine and OP
 
         machine = output.simu.machine
-        OP = output.elec.needed_OP()
 
         # Get winding resistance
         Rs = machine.stator.comp_resistance_wind(T=self.Tsta)
@@ -242,7 +255,9 @@ class ElecLUTdq(Electrical):
             # LUT.save(save_path=r"C:\Users\LAP10\Documents\Loss\LUT_eff.h5")
 
             # Store LUT
-            needed(output.simu.elec, "elec").LUT_enforced = LUT
+            elec = output.simu.elec
+            assert elec is not None  # The model running
+            elec.LUT_enforced = LUT
 
         if OP.Pem_av_ref is not None or OP.Pem_av_in is not None:
             out_dict = self.solve_power(LUT, Rs, output=output)
@@ -255,15 +270,15 @@ class ElecLUTdq(Electrical):
         if "P_in" in out_dict:
             output.elec.P_in = out_dict["P_in"]
         if "efficiency" in out_dict:
-            output.elec.needed_OP().efficiency = out_dict["efficiency"]
+            OP.efficiency = out_dict["efficiency"]
         if "Tem_av" in out_dict:
             output.elec.Tem_av = out_dict["Tem_av"]
 
         # Store voltage and currents
-        output.elec.needed_OP().Id_ref = out_dict["Id"]
-        output.elec.needed_OP().Iq_ref = out_dict["Iq"]
-        output.elec.needed_OP().Ud_ref = out_dict["Ud"]
-        output.elec.needed_OP().Uq_ref = out_dict["Uq"]
+        OP.Id_ref = out_dict["Id"]
+        OP.Iq_ref = out_dict["Iq"]
+        OP.Ud_ref = out_dict["Ud"]
+        OP.Uq_ref = out_dict["Uq"]
 
         # Store EEC parameters
         output.elec.eec = EEC_PMSM(
@@ -306,9 +321,7 @@ class ElecLUTdq(Electrical):
         output.elec.get_Jrms(output=output)
 
         # Calculate linear current density along airgap
-        Irms = np.sqrt(
-            output.elec.needed_OP().Id_ref ** 2 + output.elec.needed_OP().Iq_ref ** 2
-        )
+        Irms = np.sqrt(OP.Id_ref**2 + OP.Iq_ref**2)
         Irms_slot = Irms * machine.stator.winding.Ntcoil / machine.stator.winding.Npcp
         slot_pitch = 2 * np.pi / machine.stator.get_Zs() * machine.stator.Rint
         output.elec.Arms = Irms_slot / slot_pitch
@@ -349,8 +362,12 @@ class ElecLUTdq(Electrical):
 
         # Get output, machine and OP
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         machine = output.simu.machine
-        OP = output.elec.needed_OP()
 
         # Maximum voltage
         Urms_max = self.Urms_max
@@ -372,10 +389,15 @@ class ElecLUTdq(Electrical):
         niter_Tem = 1
         Tem_max_old = 0
         Id_old = 0
-        Id_min = needed(self.Id_min, "Id_min")
-        Id_max = needed(self.Id_max, "Id_max")
-        Iq_min = needed(self.Iq_min, "Iq_min")
-        Iq_max = needed(self.Iq_max, "Iq_max")
+        Id_min = self.Id_min
+        Id_max = self.Id_max
+        Iq_min = self.Iq_min
+        Iq_max = self.Iq_max
+        if Id_min is None or Id_max is None or Iq_min is None or Iq_max is None:
+            raise FieldMissingError(
+                "ElecLUTdq: Id_min, Id_max, Iq_min and Iq_max are not set: run the model (they"
+                " are given by Irms_max), or set them"
+            )
         Nd = (
             self.n_Id
             if self.n_Id == 1
@@ -416,14 +438,12 @@ class ElecLUTdq(Electrical):
 
             if is_loss_model:
                 # Interpolate losses from LUT
-                Ploss_dqh = np.asarray(
-                    LUT.interp_Ploss_dqh(Id, Iq, N0=needed(OP.N0, "N0"))
-                )
+                Ploss_dqh = np.asarray(LUT.interp_Ploss_dqh(Id, Iq, N0=OP.get_N0()))
                 Ploss_ovl = np.sum(Ploss_dqh, axis=1)
                 Ploss_dqh_wo_Joule = LUT.interp_Ploss_dqh(
                     Id,
                     Iq,
-                    N0=needed(OP.N0, "N0"),
+                    N0=OP.get_N0(),
                     exclude_models=["LossModelWinding"],
                 )
                 # The input power must cover electrical power + additional losses
@@ -522,7 +542,12 @@ class ElecLUTdq(Electrical):
         out_dict["Phiq"] = Phiq[i0][imin]
 
         # Calculate flux linkage and back-emf
-        Phidqh_mag = needed(LUT.get_Phi_dqh_mag_mean(), "the flux of the magnets")
+        Phidqh_mag = LUT.get_Phi_dqh_mag_mean()
+        if Phidqh_mag is None:
+            raise ValueError(
+                "The look-up table has no open-circuit simulation (Id=Iq=0): the flux of the"
+                " magnets is not known"
+            )
         out_dict["Phid_mag"] = Phidqh_mag[0]
         out_dict["Phiq_mag"] = Phidqh_mag[1]
         out_dict["Erms"] = ws * Phidqh_mag[0]
@@ -571,8 +596,12 @@ class ElecLUTdq(Electrical):
 
         # Get output, machine and OP
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         machine = output.simu.machine
-        OP = output.elec.needed_OP()
 
         # Maximum voltage
         Urms_max = self.Urms_max
@@ -593,10 +622,15 @@ class ElecLUTdq(Electrical):
         delta_Pem_max = 0.1
         Nmax = 20
         niter_Pem = 1
-        Id_min = needed(self.Id_min, "Id_min")
-        Id_max = needed(self.Id_max, "Id_max")
-        Iq_min = needed(self.Iq_min, "Iq_min")
-        Iq_max = needed(self.Iq_max, "Iq_max")
+        Id_min = self.Id_min
+        Id_max = self.Id_max
+        Iq_min = self.Iq_min
+        Iq_max = self.Iq_max
+        if Id_min is None or Id_max is None or Iq_min is None or Iq_max is None:
+            raise FieldMissingError(
+                "ElecLUTdq: Id_min, Id_max, Iq_min and Iq_max are not set: run the model (they"
+                " are given by Irms_max), or set them"
+            )
         Nd = (
             self.n_Id
             if self.n_Id == 1
@@ -632,9 +666,7 @@ class ElecLUTdq(Electrical):
                 # - 3rd column : magnet losses
                 # - 4th column : rotor core losses
                 # - 5th column : proximity losses
-                Ploss_dqh = np.asarray(
-                    LUT.interp_Ploss_dqh(Id, Iq, N0=needed(OP.N0, "N0"))
-                )
+                Ploss_dqh = np.asarray(LUT.interp_Ploss_dqh(Id, Iq, N0=OP.get_N0()))
                 Ploss_ovl = np.sum(Ploss_dqh, axis=1)
             else:
                 # Only consider stator Joule losses
@@ -788,14 +820,10 @@ class ElecLUTdq(Electrical):
         out_dict["efficiency"] = out_dict["P_out"] / out_dict["P_in"]
         if getattr(output.simu.input, "is_generator"):
             # Calculate torque from input power
-            out_dict["Tem_av"] = out_dict["P_in"] / (
-                2 * np.pi * needed(OP.N0, "N0") / 60
-            )
+            out_dict["Tem_av"] = out_dict["P_in"] / (2 * np.pi * OP.get_N0() / 60)
         else:
             # Calculate torque from output power
-            out_dict["Tem_av"] = out_dict["P_out"] / (
-                2 * np.pi * needed(OP.N0, "N0") / 60
-            )
+            out_dict["Tem_av"] = out_dict["P_out"] / (2 * np.pi * OP.get_N0() / 60)
 
         # Store voltage and currents
         out_dict["Id"] = Id[i0][imin]
@@ -808,7 +836,12 @@ class ElecLUTdq(Electrical):
         out_dict["Phiq"] = Phiq[i0][imin]
 
         # Calculate flux linkage and back-emf
-        Phidqh_mag = needed(LUT.get_Phi_dqh_mag_mean(), "the flux of the magnets")
+        Phidqh_mag = LUT.get_Phi_dqh_mag_mean()
+        if Phidqh_mag is None:
+            raise ValueError(
+                "The look-up table has no open-circuit simulation (Id=Iq=0): the flux of the"
+                " magnets is not known"
+            )
         out_dict["Phid_mag"] = Phidqh_mag[0]
         out_dict["Phiq_mag"] = Phidqh_mag[1]
         out_dict["Erms"] = ws * Phidqh_mag[0]

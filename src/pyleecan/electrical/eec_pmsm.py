@@ -6,7 +6,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import plt
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.electrical.eec import EEC
@@ -302,14 +301,23 @@ class EEC_PMSM(EEC):
 
         """
 
-        Id = needed(self.OP, "OP").get_Id_Iq()["Id"]
+        OP = self.OP
+        if OP is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}.OP is not set: the electrical model sets it, or set the operating point"
+            )
+        Id = OP.get_Id_Iq()["Id"]
         if Id not in [None, 0]:
             if self.Phid is None:
                 self.comp_Phidq(machine=machine)
             if self.Phid_mag is None:
                 self.comp_Phidq_mag(machine=machine)
-            Phid_mag = needed(self.Phid_mag, "Phid_mag")
-            self.Ld = (needed(self.Phid, "Phid") - Phid_mag) / Id
+            Phid, Phid_mag = self.Phid, self.Phid_mag
+            if Phid is None or Phid_mag is None:
+                raise FieldMissingError(
+                    f"{type(self).__name__}.Phid cannot be computed: the operating point has no Iq_ref"
+                )
+            self.Ld = (Phid - Phid_mag) / Id
         else:
             self.Ld = None
 
@@ -325,14 +333,23 @@ class EEC_PMSM(EEC):
 
         """
 
-        Iq = needed(self.OP, "OP").get_Id_Iq()["Iq"]
+        OP = self.OP
+        if OP is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}.OP is not set: the electrical model sets it, or set the operating point"
+            )
+        Iq = OP.get_Id_Iq()["Iq"]
         if Iq not in [None, 0]:
             if self.Phiq is None:
                 self.comp_Phidq(machine=machine)
             if self.Phiq_mag is None:
                 self.comp_Phidq_mag(machine=machine)
-            Phiq_mag = needed(self.Phiq_mag, "Phiq_mag")
-            self.Lq = (needed(self.Phiq, "Phiq") - Phiq_mag) / Iq
+            Phiq, Phiq_mag = self.Phiq, self.Phiq_mag
+            if Phiq is None or Phiq_mag is None:
+                raise FieldMissingError(
+                    f"{type(self).__name__}.Phiq cannot be computed: the operating point has no Id_ref"
+                )
+            self.Lq = (Phiq - Phiq_mag) / Iq
         else:
             self.Lq = None
 
@@ -388,8 +405,13 @@ class EEC_PMSM(EEC):
             Machine of the equivalent circuit
 
         """
+        OP = self.OP
+        if OP is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}.OP is not set: the electrical model sets it, or set the operating point"
+            )
         Phid, Phiq = None, None
-        Idq_dict = needed(self.OP, "OP").get_Id_Iq()
+        Idq_dict = OP.get_Id_Iq()
 
         if Idq_dict["Id"] is not None and Idq_dict["Iq"] is not None:
             if self.Ld is not None and self.Phid_mag is not None:
@@ -402,7 +424,7 @@ class EEC_PMSM(EEC):
 
             if Phid is None or Phiq is None:
                 # Calculate Phid and Phiq for the given Id/Iq
-                Phi_dqh_mean = self.comp_fluxlinkage(OP=self.OP, machine=machine)[0]
+                Phi_dqh_mean = self.comp_fluxlinkage(OP=OP, machine=machine)[0]
 
             if Phid is None:
                 Phid = Phi_dqh_mean[0]  # * self.Xke_skinS
@@ -424,7 +446,12 @@ class EEC_PMSM(EEC):
             Machine of the equivalent circuit
 
         """
-        OP_oc = needed(self.OP, "OP").model_copy(deep=True)
+        OP = self.OP
+        if OP is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}.OP is not set: the electrical model sets it, or set the operating point"
+            )
+        OP_oc = OP.model_copy(deep=True)
         OP_oc.Id_ref = 0
         OP_oc.Iq_ref = 0
 
@@ -454,19 +481,28 @@ class EEC_PMSM(EEC):
             Reluctant torque [N.m]
         """
 
+        OP = self.OP
+        if OP is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}.OP is not set: the electrical model sets it, or set the operating point"
+            )
         qs = machine.stator.winding.qs
         p = machine.get_pole_pair_number()
 
-        Id = needed(self.OP, "OP").get_Id_Iq()["Id"]
-        Iq = needed(self.OP, "OP").get_Id_Iq()["Iq"]
-        Phid = needed(self.Phid, "Phid")
-        Phiq = needed(self.Phiq, "Phiq")
+        Id = OP.get_Id_Iq()["Id"]
+        Iq = OP.get_Id_Iq()["Iq"]
+        Phid = self.Phid
+        Phiq = self.Phiq
 
         if self.Phid_mag is None:
             # Recalculate dqh flux due to permanent magnets
             self.comp_Phidq_mag(machine=machine)
 
-        Phid_mag = needed(self.Phid_mag, "Phid_mag")
+        Phid_mag = self.Phid_mag
+        if Phid is None or Phiq is None or Phid_mag is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}: Phid and Phiq are not computed: call comp_parameters first"
+            )
 
         Tem_sync = qs * p * Phid_mag * Iq
 
@@ -500,27 +536,40 @@ class EEC_PMSM(EEC):
             Dict containing all magnetic quantities that have been calculated in EEC
         """
 
-        ws = 2 * np.pi * needed(self.OP, "OP").get_felec()
+        OP = self.OP
+        if OP is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}.OP is not set: the electrical model sets it, or set the operating point"
+            )
+        ws = 2 * np.pi * OP.get_felec()
 
         out_dict = {}
 
-        if needed(self.OP, "OP").get_Ud_Uq()["Ud"] is not None:
+        if OP.get_Ud_Uq()["Ud"] is not None:
             # Voltage driven
             # Impedance matrix
-            R1 = needed(self.R1, "R1")
-            Ld, Lq = needed(self.Ld, "Ld"), needed(self.Lq, "Lq")
+            R1 = self.R1
+            Ld, Lq = self.Ld, self.Lq
+            if R1 is None or Ld is None or Lq is None:
+                raise FieldMissingError(
+                    f"{type(self).__name__}: R1, Ld and Lq are not computed: call comp_parameters first"
+                )
             XR = np.array([[R1, -ws * Lq], [ws * Ld, R1]])
             # Back emf array
             if self.Phid_mag is not None:
-                Phiq_mag = needed(self.Phiq_mag, "Phiq_mag")
+                Phiq_mag = self.Phiq_mag
+                if Phiq_mag is None:
+                    raise FieldMissingError(
+                        f"{type(self).__name__}: Phiq_mag is not computed: call comp_parameters first"
+                    )
                 XE = np.array([-ws * Phiq_mag, ws * self.Phid_mag])
             else:
                 XE = np.array([0, 0])
             # Voltage array
             XU = np.array(
                 [
-                    needed(self.OP, "OP").get_Ud_Uq()["Ud"],
-                    needed(self.OP, "OP").get_Ud_Uq()["Uq"],
+                    OP.get_Ud_Uq()["Ud"],
+                    OP.get_Ud_Uq()["Uq"],
                 ]
             )
             # Solve system to get current array
@@ -529,22 +578,22 @@ class EEC_PMSM(EEC):
             # Store values in out_dict
             out_dict["Id"] = XI[0]
             out_dict["Iq"] = XI[1]
-            out_dict["Ud"] = needed(self.OP, "OP").get_Ud_Uq()["Ud"]
-            out_dict["Uq"] = needed(self.OP, "OP").get_Ud_Uq()["Uq"]
+            out_dict["Ud"] = OP.get_Ud_Uq()["Ud"]
+            out_dict["Uq"] = OP.get_Ud_Uq()["Uq"]
 
-        elif needed(self.OP, "OP").get_Id_Iq()["Id"] is not None:
+        elif OP.get_Id_Iq()["Id"] is not None:
             # Current Driven
-            R1 = needed(self.R1, "R1")
-            Ud = R1 * needed(self.OP, "OP").get_Id_Iq()["Id"] - ws * needed(
-                self.Phiq, "Phiq"
-            )
-            Uq = R1 * needed(self.OP, "OP").get_Id_Iq()["Iq"] + ws * needed(
-                self.Phid, "Phid"
-            )
+            R1, Phid, Phiq = self.R1, self.Phid, self.Phiq
+            if R1 is None or Phid is None or Phiq is None:
+                raise FieldMissingError(
+                    f"{type(self).__name__}: R1, Phid and Phiq are not computed: call comp_parameters first"
+                )
+            Ud = R1 * OP.get_Id_Iq()["Id"] - ws * Phiq
+            Uq = R1 * OP.get_Id_Iq()["Iq"] + ws * Phid
             out_dict["Ud"] = Ud
             out_dict["Uq"] = Uq
-            out_dict["Id"] = needed(self.OP, "OP").get_Id_Iq()["Id"]
-            out_dict["Iq"] = needed(self.OP, "OP").get_Id_Iq()["Iq"]
+            out_dict["Id"] = OP.get_Id_Iq()["Id"]
+            out_dict["Iq"] = OP.get_Id_Iq()["Iq"]
 
         else:
             raise Exception("Cannot solve EEC if both voltage or current are not given")
@@ -576,10 +625,15 @@ class EEC_PMSM(EEC):
         Is_PWM : DataFreq
             Stator current harmonics as DataFreq
         """
+        OP = self.OP
+        if OP is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}.OP is not set: the electrical model sets it, or set the operating point"
+            )
         get_logger(self).info("Calculating PWM current harmonics")
 
         # Get fundamental frequency
-        felec = needed(self.OP, "OP").get_felec()
+        felec = OP.get_felec()
 
         # Get stator winding phase number
         qs = output.simu.machine.stator.winding.qs
@@ -671,8 +725,12 @@ class EEC_PMSM(EEC):
         # (from Wenli Liang thesis if is_dqh_freq=True but generate resonances in current harmonics at specific frequencies)
         we = int(is_dqh_freq) * 2 * np.pi * felec
         wh = 2 * np.pi * fn_dqh
-        R1 = needed(self.R1, "R1")
-        Ld, Lq = needed(self.Ld, "Ld"), needed(self.Lq, "Lq")
+        R1 = self.R1
+        Ld, Lq = self.Ld, self.Lq
+        if R1 is None or Ld is None or Lq is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}: R1, Ld and Lq are not computed: call comp_parameters first"
+            )
         a = R1 * Xkr_skinS + 1j * wh * Ld * Xke_skinS
         b = -we * Lq * Xke_skinS
         c = we * Ld * Xke_skinS
@@ -718,15 +776,17 @@ class EEC_PMSM(EEC):
         # Is_PWM_dqh.plot_2D_Data("freqs=[0,20000]", "phase[]")
 
         # Convert I_dqh spectrum back to stator frame
-        if output.elec.OP is None:
+        out_OP = output.elec.OP
+        phase_dir, current_dir = output.elec.phase_dir, output.elec.current_dir
+        if out_OP is None or phase_dir is None or current_dir is None:
             raise FieldMissingError(
-                "OutElec.OP is None: the output has no operating point"
+                "OutElec.OP, phase_dir or current_dir is None: generate the input first (gen_input)"
             )
         Is_PWM_n = Is_PWM_dqh.dqh2n(
             n=qs,
-            phase_dir=output.elec.phase_dir,
-            current_dir=needed(output.elec.current_dir, "current_dir"),
-            felec=needed(output.elec.needed_OP().felec, "felec"),
+            phase_dir=phase_dir,
+            current_dir=current_dir,
+            felec=out_OP.get_felec(),
             is_n_rms=False,
         )
 
@@ -748,13 +808,18 @@ class EEC_PMSM(EEC):
         machine : Machine
             Machine of the equivalent circuit
         """
+        OP = self.OP
+        if OP is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}.OP is not set: the electrical model sets it, or set the operating point"
+            )
         if self.type_skin_effect:
             self.comp_skin_effect(machine=machine)
         self.comp_R1(machine=machine)
 
-        Idq = needed(self.OP, "OP").get_Id_Iq()
+        Idq = OP.get_Id_Iq()
         Id, Iq = Idq["Id"], Idq["Iq"]
-        self.Phid_mag = needed(LUT_grid.phidm, "phidm")
+        self.Phid_mag = LUT_grid.phidm
         self.Phiq_mag = 0
         self.Phid = LUT_grid.interp("phid", Id, Iq)
         self.Phiq = LUT_grid.interp("phiq", Id, Iq)
@@ -778,6 +843,11 @@ class EEC_PMSM(EEC):
 
         """
 
+        OP = self.OP
+        if OP is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}.OP is not set: the electrical model sets it, or set the operating point"
+            )
         if self.type_skin_effect:
             # Update skin effect
             self.comp_skin_effect(machine=machine)
@@ -791,7 +861,7 @@ class EEC_PMSM(EEC):
         Xkr_skinS_ref, Xke_skinS_ref = eec_ref.Xkr_skinS, eec_ref.Xke_skinS
         # Xkr_skinR_ref, Xke_skinR_ref = eec_ref.Xkr_skinR, eec_ref.Xke_skinR
 
-        Idq_dict = needed(self.OP, "OP").get_Id_Iq()
+        Idq_dict = OP.get_Id_Iq()
         Id = Idq_dict["Id"]
         Iq = Idq_dict["Iq"]
 

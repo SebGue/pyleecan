@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 
@@ -130,6 +129,11 @@ class LossModelWinding(LossModel):
             frequency vector [Hz]
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         if output.elec is None:
             raise ValueError("Cannot calculate joule losses if OutElec is None")
 
@@ -138,7 +142,6 @@ class LossModelWinding(LossModel):
 
         machine = output.simu.machine
 
-        OP = output.elec.needed_OP()
         felec = OP.get_felec()
 
         lam = machine.stator
@@ -161,7 +164,11 @@ class LossModelWinding(LossModel):
         coeff = qs * Rs * (Id_Iq["Id"] ** 2 + Id_Iq["Iq"] ** 2)
         Pjoule = coeff * (1 + k * felec**2)
 
-        per_a = needed(output.geo.per_a, "per_a")
+        per_a = output.geo.per_a
+        if per_a is None:
+            raise FieldMissingError(
+                "OutGeo.per_a is not computed: compute the geometry output first"
+            )
         if output.geo.is_antiper_a:
             per_a *= 2
 

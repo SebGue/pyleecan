@@ -372,10 +372,10 @@ class OutLossModel(PyleecanModel):
         # )
 
         ms_mag = output.mag.get_meshsolution()
-        if ms_mag is None or axes_dict is None or self.loss_density is None:
+        if axes_dict is None or self.loss_density is None:
             raise ValueError(
-                "The mesh solution of the losses needs the magnetic mesh solution"
-                " (is_get_meshsolution=True), the axes of the losses and the loss density"
+                "The mesh solution of the losses needs the axes of the losses and the loss"
+                " density"
             )
 
         # The loss density on all the elements of the mesh (indice_element axis

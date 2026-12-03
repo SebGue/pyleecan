@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 
@@ -30,7 +29,7 @@ class LossModelProximity(LossModel):
     k_p: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
     """Proximity loss coefficient"""
 
-    def comp_coeff(self, *, loss: Loss, simu: Simulation) -> None:
+    def comp_coeff(self, *, loss: Loss, simu: Simulation) -> float:
         """Compute the Proximity loss coefficient [W/kg]
 
         Parameters
@@ -41,6 +40,11 @@ class LossModelProximity(LossModel):
             Loss object holding the model
         simu : Simulation
             Simulation of the loss model
+
+        Returns
+        -------
+        k_p : float
+            Proximity loss coefficient [W/kg]
         """
         T_op = loss.Tsta
         winding = simu.machine.stator.winding
@@ -50,6 +54,7 @@ class LossModelProximity(LossModel):
 
         # Proximity loss coefficient [W/kg]
         self.k_p = kf * np.pi**2 / 8 * sigma * d**2
+        return self.k_p
 
     def comp_loss(
         self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
@@ -77,9 +82,18 @@ class LossModelProximity(LossModel):
             frequency vector [Hz]
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         machine = output.simu.machine
 
-        per_a = needed(output.geo.per_a, "per_a")
+        per_a = output.geo.per_a
+        if per_a is None:
+            raise FieldMissingError(
+                "OutGeo.per_a is not computed: compute the geometry output first"
+            )
         if output.geo.is_antiper_a:
             per_a *= 2
 
@@ -87,12 +101,12 @@ class LossModelProximity(LossModel):
         Lst = lamination.L1
 
         # Compute the Proximity loss coefficient (if not enforced)
-        if self.k_p is None:
-            self.comp_coeff(loss=loss, simu=output.simu)
         k_p = self.k_p
+        if k_p is None:
+            k_p = self.comp_coeff(loss=loss, simu=output.simu)
 
         # Get fundamental frequency
-        felec = output.elec.needed_OP().get_felec()
+        felec = OP.get_felec()
 
         if output.mag is None:
             raise Exception("Cannot calculate core losses if OutMag is None")
@@ -103,7 +117,7 @@ class LossModelProximity(LossModel):
                     "Cannot calculate core losses if OutMag.meshsolution is None"
                 )
             # Merge stator and rotor frame solutions on the same Time axis
-            meshsol = needed(output.mag.get_meshsolution(), "meshsolution")
+            meshsol = output.mag.get_meshsolution()
 
         if not meshsol.group:
             raise FieldMissingError(
@@ -191,6 +205,11 @@ class LossModelProximity(LossModel):
             frequency vector of magnetic flux density harmonics [Hz]
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         if output is None:
             raise ValueError(
                 "Cannot calculate proximity losses if simu is not in an Output"
@@ -204,12 +223,12 @@ class LossModelProximity(LossModel):
         Lst = lamination.L1
 
         # Compute the Proximity loss coefficient (if not enforced)
-        if self.k_p is None:
-            self.comp_coeff(loss=loss, simu=output.simu)
         k_p = self.k_p
+        if k_p is None:
+            k_p = self.comp_coeff(loss=loss, simu=output.simu)
 
         # Get fundamental frequency
-        felec = output.elec.needed_OP().get_felec()
+        felec = OP.get_felec()
 
         # Get magnetic meshsolution and label suffix of the frame in which group quantities are calculated
         meshsol, suffix = output.get_frame_meshsolution(self.group, "proximity losses")
@@ -281,6 +300,11 @@ class LossModelProximity(LossModel):
             Dict containing the array of proximity losses over time
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         if output is None:
             raise ValueError(
                 "Cannot calculate proximity losses if simu is not in an Output"
@@ -294,9 +318,9 @@ class LossModelProximity(LossModel):
         Lst = lamination.L1
 
         # Compute the Proximity loss coefficient (if not enforced)
-        if self.k_p is None:
-            self.comp_coeff(loss=loss, simu=output.simu)
         k_p = self.k_p
+        if k_p is None:
+            k_p = self.comp_coeff(loss=loss, simu=output.simu)
 
         # Get magnetic meshsolution and label suffix of the frame in which group quantities are calculated
         meshsol, suffix = output.get_frame_meshsolution(self.group, "proximity losses")
@@ -339,9 +363,7 @@ class LossModelProximity(LossModel):
 
         # Compute the loss density for each element function of time
         Pprox_density = (
-            needed(k_p, "k_p")
-            / (2 * np.pi**2)
-            * (dB_dt["comp_x"] ** 2 + dB_dt["comp_y"] ** 2)
+            k_p / (2 * np.pi**2) * (dB_dt["comp_x"] ** 2 + dB_dt["comp_y"] ** 2)
         )
 
         # Integrate volumic density over core volume
@@ -350,7 +372,7 @@ class LossModelProximity(LossModel):
         Pprox_dict = {self.group + " losses": Pprox}
 
         # Get fundamental frequency
-        felec = output.elec.needed_OP().get_felec()
+        felec = OP.get_felec()
 
         # Save coefficients to rebuild losses for same (Id,Iq) but at a different speed
         A = Pprox.mean() / felec**2

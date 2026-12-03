@@ -104,6 +104,25 @@ class Test_OP_matrix_meth(object):
         assert simu.input.OP.Tem_av_ref == 4
 
 
+def test_get_OP_array_missing_column():
+    """A column asked which is not set"""
+    from pyleecan._core.errors import OPMatrixException
+
+    OP_matrix = OPMatrix(N0=array([1000, 2000]))
+    assert OP_matrix.get_OP_array("N0").tolist() == [[1000], [2000]]
+    with pytest.raises(OPMatrixException, match="OPMatrix.Tem_av_ref is not set"):
+        OP_matrix.get_OP_array("N0", "Tem")
+    with pytest.raises(OPMatrixException, match="unknow column name"):
+        OP_matrix.get_OP_array("N0", "X")
+
+
+def test_var_load_without_OP_matrix():
+    from pyleecan._core.errors import InputError
+
+    with pytest.raises(InputError, match="VarLoadCurrent.OP_matrix is not set"):
+        VarLoadCurrent().get_OP_array("N0")
+
+
 # To run it without pytest
 if __name__ == "__main__":
     a = Test_OP_matrix_meth()

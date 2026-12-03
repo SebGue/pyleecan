@@ -6,12 +6,11 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import scipy_interpolate
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import Complex, NDArray
 from pyleecan.electrical.eec import EEC
-from pyleecan.scidatatool.utils.dqh_transformation import abc2n, n2abc
+from pyleecan.scidatatool.utils.dqh_transformation import n2abc
 from pyleecan.machine.utils.labels import ROTOR_LAB, STATOR_LAB
 
 if TYPE_CHECKING:
@@ -130,7 +129,7 @@ class EEC_SCIM(EEC):
         p = machine.rotor.winding.p
         qsr = machine.rotor.winding.qs
         sym, is_anti_per = machine.comp_periodicity_spatial()
-        sym = needed(sym, "the poles")
+        sym = sym
 
         # get the fluxlinkages
         if out.mag.Phi_wind is None:
@@ -262,8 +261,13 @@ class EEC_SCIM(EEC):
         # compute stator joule losses
         qs = machine.stator.winding.qs
 
-        P_joule_s = qs * needed(self.R1, "R1") * abs(needed(self.I1, "I1")) ** 2
-        P_joule_r = qs * needed(self.R2, "R2") * abs(needed(self.I2, "I2")) ** 2
+        R1, R2, I1, I2 = self.R1, self.R2, self.I1, self.I2
+        if R1 is None or R2 is None or I1 is None or I2 is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}: R1, R2, I1 and I2 are not computed: call comp_parameters and solve first"
+            )
+        P_joule_s = qs * R1 * abs(I1) ** 2
+        P_joule_r = qs * R2 * abs(I2) ** 2
 
         out_dict["Pj_losses"] = P_joule_s + P_joule_r
 
@@ -424,7 +428,11 @@ class EEC_SCIM(EEC):
             # putting resistance on stator side in EEC
             if self.K21Z is None:
                 self.comp_K21(machine=machine)
-            R2_ref = R2_ref * needed(self.K21Z, "K21Z")
+            if self.K21Z is None:
+                raise FieldMissingError(
+                    f"{type(self).__name__}: K21Z is not computed: call comp_K21 first"
+                )
+            R2_ref = R2_ref * self.K21Z
         elif T_ref is None:
             # Assume that the reference match EEC temperature (should not happend)
             pass
@@ -455,8 +463,8 @@ class EEC_SCIM(EEC):
         assert self.Trot is not None
         CondS = machine.stator.winding.conductor
         CondR = machine.rotor.winding.conductor
-        felec = needed(self.OP, "OP").get_felec()
-        slip = needed(self.OP, "OP").get_slip()
+        felec = self.OP.get_felec()
+        slip = self.OP.get_slip()
 
         # compute skin_effect on stator side
         self.Xkr_skinS = CondS.comp_skin_effect_resistance(
@@ -521,8 +529,12 @@ class EEC_SCIM(EEC):
             Output dict containing EEC values
         """
 
-        Lm_table = needed(self.Lm_table, "Lm_table")
-        Im_table = needed(self.Im_table, "Im_table")
+        Lm_table = self.Lm_table
+        Im_table = self.Im_table
+        if Lm_table is None or Im_table is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}: Lm_table and Im_table are not computed: call comp_parameters first"
+            )
 
         # solving elementary system, initial start with unsaturated inductance
         i_start = np.where(Im_table > 0)[0][0]
@@ -543,13 +555,16 @@ class EEC_SCIM(EEC):
         self.Lm_table = None
         self.Im_table = None
 
-        U1 = needed(self.U1, "U1")
-        I1 = needed(self.I1, "I1")
+        U1, I1, I2, K21I = self.U1, self.I1, self.I2, self.K21I
+        if U1 is None or I1 is None or I2 is None or K21I is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}: U1, I1, I2 and K21I are not computed: call comp_parameters first"
+            )
         out_dict["Ud"] = U1.real
         out_dict["Uq"] = U1.imag
         out_dict["Id"] = I1.real
         out_dict["Iq"] = I1.imag
-        out_dict["Ir"] = needed(self.I2, "I2") * needed(self.K21I, "K21I") * np.sqrt(2)
+        out_dict["Ir"] = I2 * K21I * np.sqrt(2)
 
         return out_dict
 
@@ -570,15 +585,32 @@ class EEC_SCIM(EEC):
             and the current magnetizing inductance
         """
 
-        felec = needed(self.OP, "OP").get_felec()
-        slip = needed(self.OP, "OP").get_slip()
+        OP = self.OP
+        if OP is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}.OP is not set: the electrical model sets it, or set the operating point"
+            )
+        felec = OP.get_felec()
+        slip = OP.get_slip()
         ws = 2 * np.pi * felec
 
-        Xm = ws * needed(self.Lm, "Lm")
-        X1 = ws * needed(self.L1, "L1")
-        X2 = ws * needed(self.L2, "L2")
-        R1 = needed(self.R1, "R1")
-        Rfe = needed(self.Rfe, "Rfe")
+        Lm, L1, L2, R1, R2, Rfe = self.Lm, self.L1, self.L2, self.R1, self.R2, self.Rfe
+        Lm_table, Im_table = self.Lm_table, self.Im_table
+        if (
+            Lm is None
+            or L1 is None
+            or L2 is None
+            or R1 is None
+            or Rfe is None
+            or Lm_table is None
+            or Im_table is None
+        ):
+            raise FieldMissingError(
+                f"{type(self).__name__}: Lm, L1, L2, R1, Rfe, Lm_table and Im_table are not computed: call comp_parameters first"
+            )
+        Xm = ws * Lm
+        X1 = ws * L1
+        X2 = ws * L2
         Zm = 1j * Xm
         # magnetizing branch impedance, including iron loss resistance
         Zmf = 1 / (1 / Zm + 1 / Rfe)
@@ -587,7 +619,11 @@ class EEC_SCIM(EEC):
         if slip == 0:
             Z2 = np.inf
         else:
-            Z2 = 1j * X2 + needed(self.R2, "R2") / slip
+            if R2 is None:
+                raise FieldMissingError(
+                    f"{type(self).__name__}: R2 is not computed: call comp_parameters first"
+                )
+            Z2 = 1j * X2 + R2 / slip
 
         # stator impedance
         Z1 = 1j * X1 + R1
@@ -596,8 +632,8 @@ class EEC_SCIM(EEC):
         Ztot = Z1 + 1 / (1 / Zmf + 1 / Z2)
 
         U_dict, I_dict = (
-            needed(self.OP, "OP").get_U0_UPhi0(),
-            needed(self.OP, "OP").get_I0_Phi0(),
+            OP.get_U0_UPhi0(),
+            OP.get_I0_Phi0(),
         )
         if U_dict["U0"] is not None:  # Voltage driven
             UPhi0_ref = 0 if U_dict["UPhi0"] is None else U_dict["UPhi0"]
@@ -620,13 +656,13 @@ class EEC_SCIM(EEC):
         # recalculating magnetizing inductance
         # linear interpolation with linear extrapolation if Im is outside Im_table
         Lm1 = scipy_interpolate.interp1d(
-            self.Im_table, self.Lm_table, kind="linear", fill_value="extrapolate"
+            Im_table, Lm_table, kind="linear", fill_value="extrapolate"
         )(abs(Im))
         # linear interpolation with nearest extrapolation if Im is outside Im_table
         Lm2 = np.interp(
             abs(Im),
-            needed(self.Im_table, "Im_table"),
-            needed(self.Lm_table, "Lm_table"),
+            Im_table,
+            Lm_table,
         )
         # magnetizing inductance is the average of both to simulate the saturation increase
         Lm = 0.5 * (Lm1 + Lm2)

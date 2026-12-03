@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
@@ -156,7 +155,7 @@ class Electrical(PyleecanModel):
             raise Exception("Cannot calculate PWM voltage if PWM.U0 is None or 0")
 
         # Get operating point
-        OP = output.elec.needed_OP()
+        OP = output.elec.OP
 
         if PWM.is_star:
             # Calculate modulation index to account for quick variations
@@ -229,6 +228,11 @@ class Electrical(PyleecanModel):
             Output of the simulation
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         get_logger(self).info("Starting Electric module")
 
         machine = output.simu.machine
@@ -239,6 +243,10 @@ class Electrical(PyleecanModel):
                 self.eec = EEC_SCIM()
             elif isinstance(machine, (MachineSIPMSM, MachineIPMSM)):
                 self.eec = EEC_PMSM()
+            else:
+                raise Exception(
+                    f"No default equivalent circuit for a {type(machine).__name__}: set Electrical.eec"
+                )
         else:
             # Check that EEC is consistent with machine type
             if isinstance(machine, MachineSCIM) and not isinstance(self.eec, EEC_SCIM):
@@ -253,12 +261,12 @@ class Electrical(PyleecanModel):
                 )
 
         # Initialize all the parameters of the EEC
-        eec_out = needed(self.eec, "eec").model_copy(deep=True)  # Keep reference
+        eec_out = self.eec.model_copy(deep=True)  # Keep reference
         output.elec.eec = eec_out  # For parent setup
         # EEC will be computed on:
         eec_out.Tsta = self.Tsta
         eec_out.Trot = self.Trot
-        eec_out.OP = output.elec.OP
+        eec_out.OP = OP
 
         # Import cycle: output.lut_dq imports this module
         from pyleecan.output.lut_dq_grid import LUTdqGrid
@@ -270,8 +278,12 @@ class Electrical(PyleecanModel):
             eec_out.update_from_grid(self.LUT_enforced, machine=machine)
         elif self.LUT_enforced is not None:
             eec_out.clear_parameters()  # Remove eec enforced parameters to use LUT ones
-            elec_ref = needed(self.LUT_enforced.simu.elec, "elec")
-            eec_out.type_skin_effect = needed(elec_ref.eec, "eec").type_skin_effect
+            elec_ref = self.LUT_enforced.simu.elec
+            if elec_ref is None or elec_ref.eec is None:
+                raise FieldMissingError(
+                    "The simulation of the look-up table has no equivalent circuit (LUT.simu.elec.eec)"
+                )
+            eec_out.type_skin_effect = elec_ref.eec.type_skin_effect
             eec_out.update_from_ref(self.LUT_enforced, machine=machine)
         else:
             # Compute/Enforce parameters of the electrical equivalent circuit
@@ -317,7 +329,7 @@ class Electrical(PyleecanModel):
         out_dict = self.comp_power(out_dict, machine)
 
         # Compute torque
-        self.comp_torque(out_dict, output.elec.needed_OP().get_N0())
+        self.comp_torque(out_dict, OP.get_N0())
 
         # Store electrical quantities contained in out_dict in OutElec, as Data object if necessary
         output.elec.store(out_dict, output=output)

@@ -107,3 +107,11 @@ def test_loss_without_density():
 def test_loss_scalar_without_felec():
     with pytest.raises(ValueError, match="needs felec"):
         OutLossModel(coeff_dict={"1": 2.0}).get_loss_scalar()
+
+
+def test_mag_meshsolution_not_stored():
+    """OutMag.get_meshsolution without mesh solution: what to run"""
+    from pyleecan._core.errors import FieldMissingError
+
+    with pytest.raises(FieldMissingError, match="is_get_meshsolution=True"):
+        Output().mag.get_meshsolution()

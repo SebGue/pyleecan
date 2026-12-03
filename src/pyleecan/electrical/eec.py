@@ -4,19 +4,16 @@ from typing import TYPE_CHECKING, Any
 
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import AbstractClassError, FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.magnetics.magnetics import Magnetics
-from pyleecan.simulation.op import OP
 from pyleecan.simulation.op import OP as _field_type_OP
 
 if TYPE_CHECKING:
     import numpy as np
 
     from pyleecan.machine.machine import Machine
-    from pyleecan.output.lut_dq import LUTdq
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.data_freq import DataFreq
     from pyleecan.scidatatool.data_nd import DataND
@@ -267,7 +264,7 @@ class EEC(PyleecanModel):
         assert self.Tsta is not None
         assert self.Trot is not None
         CondS = machine.stator.winding.conductor
-        felec = needed(self.OP, "OP").get_felec()
+        felec = self.OP.get_felec()
 
         # compute skin_effect on stator side
         self.Xkr_skinS = CondS.comp_skin_effect_resistance(

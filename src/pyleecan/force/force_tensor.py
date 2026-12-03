@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
+
+from pydantic import Field
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.force.force import Force
 from pyleecan.mesh.mesh_mat import MeshMat
@@ -28,15 +29,18 @@ class ForceTensor(Force):
     group : str or None
         Name of the group selected for magnetic force computation. If None, all the domain is selected.
         Default: "stator core"
-    tensor : dict or None
-        Force model(s) to be used
-        Default: None
+    tensor : dict
+        Force model(s) to be used in addition to the Maxwell tensor (``{"magnetostriction": True}``)
+        Default: {}
     """
 
     group: str | None = "stator core"
     """Name of the group selected for magnetic force computation. If None, all the domain is selected."""
-    tensor: dict[str, Any] | None = None
-    """Force model(s) to be used"""
+    tensor: dict[str, Any] = Field(default_factory=dict)
+    """Force model(s) to be used in addition to the Maxwell tensor (``{"magnetostriction": True}``)"""
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("tensor",)
+    """Fields whose None (files of v1) is their default"""
 
     def comp_force(self, output: Output, axes_dict: dict[str, Data]) -> dict:
         """Compute the air-gap surface force based on Maxwell Tensor (MT).
@@ -366,7 +370,7 @@ class ForceTensor(Force):
                 total_tensor = np.zeros((dim, dim, Nt_tot))
 
                 # elt magnetostrictive tensor
-                if needed(self.tensor, "tensor")["magnetostriction"]:
+                if self.tensor.get("magnetostriction", False):
                     tme = self.comp_magnetostrictive_tensor(
                         M=Me, Nt_tot=Nt_tot, polynomial_coeffs=polynomial_coeffs
                     )

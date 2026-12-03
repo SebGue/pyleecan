@@ -221,3 +221,11 @@ def test_comp_normal_to_edge(tmp_path):
 
     # test_comp_magnetostrictive_tensor_1element()
     # test_element_loop_1element()
+
+
+def test_tensor_default():
+    """No magnetostriction by default, a None of a file loads as the default"""
+    from pyleecan import load
+
+    assert ForceTensor().tensor == {}
+    assert load({"__class__": "ForceTensor", "tensor": None}).tensor == {}
