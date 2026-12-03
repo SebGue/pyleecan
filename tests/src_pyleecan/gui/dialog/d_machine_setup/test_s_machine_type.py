@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+from pyleecan._core.incomplete import set_empty
 import sys
 from random import uniform
 
@@ -324,7 +325,7 @@ class TestSMachineType(object):
         self.test_obj.stator = LamSlotWind(
             is_stator=True, is_internal=True, Rint=0.21, Rext=0.22, Ksfill=0.545
         )
-        self.test_obj.stator.winding = None
+        set_empty(self.test_obj.stator, "winding")
         self.test_obj.rotor = LamHole(
             is_stator=False, is_internal=False, Rint=0.11, Rext=0.12
         )
@@ -355,7 +356,7 @@ class TestSMachineType(object):
         self.test_obj.stator = LamSlotWind(
             is_stator=True, is_internal=True, Rint=0.21, Rext=0.22
         )
-        self.test_obj.stator.winding = None
+        set_empty(self.test_obj.stator, "winding")
 
         assert self.widget.check(self.test_obj) == "Missing stator winding"
 

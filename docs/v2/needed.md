@@ -36,7 +36,15 @@ One commit per step, `ty` at zero and the tests of the package passing.
       `number` of `DataLinspace` (`get_final_step`), the indices of `DataPattern` (no pattern). Base: a required field
       with a custom setter is validated then set through its setter; an incomplete object gets a placeholder of the
       type of the field during the validation (`_placeholder`), not `0.0`. Tests: `new` of `tests/data/objects.py`.
-- [ ] `machine`, `slot`, `geometry`, `material` (`slot`, `winding`, `conductor`, `magnet`, `point_ref`, `mag`).
+- [x] `machine`, `slot`, `geometry`, `material` (2026-12-03): `slot`, `winding`, `conductor`, `magnet`
+      (`magnet_north`, `magnet_south`), `point_ref`, `Material.mag`, `LamSlotMulti.alpha`, `Lew_enforced` never None
+      (the `needed_*` methods deleted); `BoreSinePole.delta_q` required. Finding: v1, the tests and the GUI used
+      `slot`, `winding` or `magnet = None` for "absent": the class says it instead (`Lamination` without slot,
+      `LamSlot` without winding or magnet), the drafts of the GUI use `set_empty`. Kind 2 kept optional with an
+      explicit check (None in the library files): `struct.rho` (`Material.comp_mass`), `elec.alpha`, `alpha_Br`,
+      `delta`, `Lfra`, `Wins_cond`, `coil_pitch`, `Lmag` (length of the lamination), the periodicity. Arguments
+      made required: `Magnet.comp_length(lam=)`, `Winding.comp_length_endwinding(lam=)`. Exact returns:
+      `get_pole_pair_number -> int` (`LamH` without hole raises), `Skew.comp_angle`. Bug found: `Syoke`.
 - [ ] `mesh`, `output` (`group`, `axes_dict`, `OP`), then `simulation`, `electrical`, `magnetics`, `loss`, `force`.
 - [ ] `interfaces` (`Convert.machine`: 149 calls), `gui`, `optimization`, `use_case`.
 - [ ] `needed` and the `needed_*` methods deleted, convention test.

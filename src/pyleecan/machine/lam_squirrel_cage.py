@@ -137,7 +137,7 @@ class LamSquirrelCage(LamSlotWind):
         if self.is_stator:
             raise SCC_NotARotor("A LamSquirrelCage Lamination can't be a stator")
 
-        if not isinstance(self.needed_winding().conductor, (CondType21, CondType22)):
+        if not isinstance(self.winding.conductor, (CondType21, CondType22)):
             raise SCC_WrongCond(
                 "A LamSquirrelCage's conductor must be a type 2_1 or 2_2"
             )
@@ -179,7 +179,7 @@ class LamSquirrelCage(LamSlotWind):
         """
 
         # calculation of the average radius of the center of the end-ring (distance to z-axis of the electrical machine)
-        Rmw = self.needed_slot().comp_radius_mid_active(lam=self)
+        Rmw = self.slot.comp_radius_mid_active(lam=self)
 
         return 2 * np.pi * Rmw
 
@@ -197,48 +197,23 @@ class LamSquirrelCage(LamSlotWind):
             Lamination mass dictionary (Mtot, Mlam, Mwind, Mring) [kg]
         """
 
-        if self.is_stator:
-            lam_name = "Stator"
-        else:
-            lam_name = "Rotor"
         M_dict = LamSlot.comp_masses(self)
 
         if self.winding is not None:
-            # Check
-            if self.winding.needed_conductor().cond_mat.struct.rho is None:
-                mat_name = str(self.winding.needed_conductor().cond_mat.name)
-                raise Exception(
-                    "Error: The "
-                    + lam_name
-                    + " winding conductor material ("
-                    + mat_name
-                    + ") is not fully defined. Please set struct.rho"
-                )
             # Compute
             L_dict = self.comp_lengths_winding()
-            Mwind = (
-                self.winding.needed_conductor().comp_surface_active()
+            Mwind = self.winding.conductor.cond_mat.comp_mass(
+                self.winding.conductor.comp_surface_active()
                 * self.get_Zs()
-                * needed(self.winding.needed_conductor().cond_mat.struct.rho, "rho")
                 * L_dict["Lwht"]
             )
         else:
             Mwind = 0
 
         # Adding Short circuit ring
-        # Check
-        if self.ring_mat.struct.rho is None:
-            mat_name = str(self.ring_mat.name)
-            raise Exception(
-                "Error: The "
-                + lam_name
-                + " Short circuit ring material ("
-                + mat_name
-                + ") is not fully defined. Please set struct.rho"
-            )
-        Sring = self.comp_surface_ring()
-        Lring = self.comp_length_ring()
-        Mring = Sring * Lring * self.ring_mat.struct.rho
+        Mring = self.ring_mat.comp_mass(
+            self.comp_surface_ring() * self.comp_length_ring()
+        )
 
         M_dict["Mtot"] += Mwind + Mring
         M_dict["Mwind"] = Mwind + Mring
@@ -260,7 +235,7 @@ class LamSquirrelCage(LamSlotWind):
             Zs/p
         """
 
-        return self.needed_slot().Zs / float(self.needed_winding().p)
+        return self.slot.Zs / float(self.winding.p)
 
     def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
         """Compute the periodicity factor of the lamination
@@ -306,21 +281,17 @@ class LamSquirrelCage(LamSlotWind):
         Sring = self.comp_surface_ring()
         lring = self.comp_length_ring()
         Zr = self.get_Zs()
-        P = self.needed_pole_pair_number()
+        P = self.get_pole_pair_number()
         # total ring resistance (not yet divided by Zr to take average resistance seen by one bar)
         Rring = rho * lring / Sring
 
         # calculate resistance rod at T degC
-        rho = (
-            self.needed_winding()
-            .needed_conductor()
-            .cond_mat.elec.get_resistivity(T_op=T, T_ref=20)
-        )
+        rho = self.winding.conductor.cond_mat.elec.get_resistivity(T_op=T, T_ref=20)
 
         # active surface inside slot
-        Srod = self.needed_winding().needed_conductor().comp_surface_active()
+        Srod = self.winding.conductor.comp_surface_active()
         # total bar length inside lamination + outside lamination before end ring (#TODO Lewout should be 0 for molded cage, #TODO comp_length() should account for skew shape)
-        lrod = self.comp_length() + 2 * self.needed_winding().Lewout
+        lrod = self.comp_length() + 2 * self.winding.Lewout
         # bar resistance
         Rrod = rho * lrod / Srod
 
@@ -449,7 +420,7 @@ class LamSquirrelCage(LamSlotWind):
         patches = []
         if not is_lam_only:
             try:
-                Rmw = self.needed_slot().comp_radius_mid_active(lam=self)
+                Rmw = self.slot.comp_radius_mid_active(lam=self)
                 patches.append(
                     mpl_patches.Wedge(
                         (0, 0),
@@ -541,7 +512,7 @@ class LamSquirrelCage(LamSlotWind):
                 Lscr=0.1,
             )
             lam.slot = SlotW22(Zs=12, H0=0.02, H2=0.05)
-            lam.needed_winding().Lewout = 0.1
+            lam.winding.Lewout = 0.1
             return lam.plot_schematics_scr(
                 is_default=False,
                 is_add_schematics=is_add_schematics,
@@ -555,10 +526,10 @@ class LamSquirrelCage(LamSlotWind):
             # Getting the main plot
             fig, ax = self.plot_side(is_show_fig=False, fig=fig, ax=ax)
             Lt = self.comp_length()
-            Hs = self.needed_slot().comp_height(lam=self)
-            Ha = self.needed_slot().comp_height_active(lam=self)
+            Hs = self.slot.comp_height(lam=self)
+            Ha = self.slot.comp_height_active(lam=self)
             Ho = Hs - Ha
-            Le = self.needed_winding().Lewout
+            Le = self.winding.Lewout
             Lscr = self.Lscr
             Hscr = self.Hscr
 
@@ -712,10 +683,10 @@ class LamSquirrelCage(LamSlotWind):
 
         # Comp all dimensions
         Lt = self.comp_length()
-        Hs = self.needed_slot().comp_height(lam=self)
-        Ha = self.needed_slot().comp_height_active(lam=self)
+        Hs = self.slot.comp_height(lam=self)
+        Ha = self.slot.comp_height_active(lam=self)
         Ho = Hs - Ha
-        Le = self.needed_winding().Lewout
+        Le = self.winding.Lewout
         Lscr = self.Lscr
         Hscr = self.Hscr
 

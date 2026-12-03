@@ -79,7 +79,7 @@ class TestSWinding(object):
         self.test_obj = MachineSCIM()
         self.test_obj.stator = LamSlotWind()
         self.test_obj.stator.slot = SlotW22(Zs=36, H0=0.001, H2=0.01, W0=0.1, W2=0.2)
-        self.test_obj.stator.winding = None
+        set_empty(self.test_obj.stator, "winding")
         self.widget = SWinding(
             machine=self.test_obj, material_dict=dict(), is_stator=True
         )

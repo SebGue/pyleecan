@@ -43,7 +43,7 @@ def test_xls_all_sheets(tmp_path):
         (ImportData().get_data, "You must set field"),
         (
             lambda: MatElectrical(rho=1, alpha=None).get_resistivity(T_op=50),
-            "You must set alpha",
+            "Cannot calculate resistivity if alpha is None",
         ),
     ],
 )
@@ -77,5 +77,3 @@ def test_plot_winding_many_phases():
         wind_mat[0, 0, phase, phase] = 1
     lam.plot_winding(wind_mat=wind_mat, all_slot=True, is_show_fig=False)
     assert len(lam.PHASE_COLORS) == n_colors
-
-

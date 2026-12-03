@@ -29,9 +29,9 @@ class LamSlotMulti(Lamination):
     slot_list : [Slot] or None
         List of lamination Slot
         Default: []
-    alpha : ndarray or None
+    alpha : ndarray
         Angular position of the Slots
-        Unit: [rad]; Default: None
+        Unit: [rad]; Default: []
     sym_dict_enforced : dict or None
         Dictionary to enforce the lamination symmetry
         Default: None
@@ -39,7 +39,9 @@ class LamSlotMulti(Lamination):
 
     slot_list: list[Slot] = Field(default_factory=list)
     """List of lamination Slot"""
-    alpha: NDArray | None = Field(default=None, json_schema_extra={"unit": "[rad]"})
+    alpha: NDArray = Field(
+        default_factory=lambda: np.array([]), json_schema_extra={"unit": "[rad]"}
+    )
     """Angular position of the Slots"""
     sym_dict_enforced: dict[str, Any] | None = None
     """Dictionary to enforce the lamination symmetry"""
@@ -64,22 +66,22 @@ class LamSlotMulti(Lamination):
             slot.check(lam=self)
 
         #
-        if len(self.needed_alpha().shape) > 1:
+        if len(self.alpha.shape) > 1:
             raise LamSlotMultiAlphaError("Alpha should have be a vector (1D array)")
-        if len(self.needed_alpha()) != len(self.slot_list):
+        if len(self.alpha) != len(self.slot_list):
             raise LamSlotMultiAlphaError(
                 "Alpha should have the same length as slot_list"
             )
-        if self.needed_alpha()[0] < 0:
+        if self.alpha[0] < 0:
             raise LamSlotMultiAlphaError(
                 "Alpha should be an ordered array with values between 0 and 2*pi"
             )
-        for ii in range(len(self.needed_alpha()) - 1):
-            if self.needed_alpha()[ii] > self.needed_alpha()[ii + 1]:
+        for ii in range(len(self.alpha) - 1):
+            if self.alpha[ii] > self.alpha[ii + 1]:
                 raise LamSlotMultiAlphaError(
                     "Alpha should be an ordered array with values between 0 and 2*pi"
                 )
-        if self.needed_alpha()[-1] > 2 * np.pi:
+        if self.alpha[-1] > 2 * np.pi:
             raise LamSlotMultiAlphaError(
                 "Alpha should be an ordered array with values between 0 and 2*pi"
             )
@@ -156,7 +158,7 @@ class LamSlotMulti(Lamination):
         S_dict["Slam"] -= Sslot
         return S_dict
 
-    def get_pole_pair_number(self) -> int | None:
+    def get_pole_pair_number(self) -> int:
         """Return the number of pair of pole of the Lamination
 
         Parameters
@@ -204,10 +206,10 @@ class LamSlotMulti(Lamination):
                 lines = slot.build_geometry(lam=self)
                 # Apply rotation
                 for line in lines:
-                    line.rotate(self.needed_alpha()[ii])
+                    line.rotate(self.alpha[ii])
                 bore_dict = {}
-                bore_dict["begin_angle"] = self.needed_alpha()[ii] - op / 2
-                bore_dict["end_angle"] = self.needed_alpha()[ii] + op / 2
+                bore_dict["begin_angle"] = self.alpha[ii] - op / 2
+                bore_dict["end_angle"] = self.alpha[ii] + op / 2
                 bore_dict["obj"] = slot
                 bore_dict["lines"] = lines
                 bore_dict["label"] = "Slot"
@@ -257,10 +259,6 @@ class LamSlotMulti(Lamination):
             return any([slot.is_bore in [None, True] for slot in self.slot_list])
         else:
             return any([slot.is_bore == False for slot in self.slot_list])
-
-    def needed_alpha(self) -> np.ndarray:
-        """Angular position of the slots, which must be set"""
-        return needed(self.alpha, "alpha")
 
     def plot(  # ty: ignore[invalid-method-override]
         self,

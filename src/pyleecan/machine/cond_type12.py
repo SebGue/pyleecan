@@ -65,10 +65,6 @@ class CondType12(Conductor):
     Kwoh: float | None = Field(default=0.5, ge=0)
     """winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)"""
 
-    def _Wins_cond(self) -> float:
-        """Conductor diameter"""
-        return needed(self.Wins_cond, "Wins_cond")
-
     def _Wins_wire(self) -> float:
         """Thickness of the strand insulation (None: no insulation)"""
         return 0 if self.Wins_wire is None else self.Wins_wire
@@ -319,7 +315,7 @@ class CondType12(Conductor):
 
         # Conductor insultation
         patches_list.append(
-            mpl_patches.Circle((0, 0), self._Wins_cond() / 2, color=self.COND_INS_COLOR)
+            mpl_patches.Circle((0, 0), self.comp_width() / 2, color=self.COND_INS_COLOR)
         )
 
         # Computation of the center of the wire
@@ -373,7 +369,7 @@ class CondType12(Conductor):
         ax.axis("equal")
 
         # The conductor is centered
-        ax_lim = self._Wins_cond() / 2 + self._Wins_cond() / 10
+        ax_lim = self.comp_width() / 2 + self.comp_width() / 10
         ax.set_xlim(-ax_lim, ax_lim)
         ax.set_ylim(-ax_lim, ax_lim)
 
@@ -530,8 +526,8 @@ class CondType12(Conductor):
                     )
                     # Wins_cond
                     line = Segment(
-                        begin=-1j * self._Wins_cond() / 2,
-                        end=1j * self._Wins_cond() / 2,
+                        begin=-1j * self.comp_width() / 2,
+                        end=1j * self.comp_width() / 2,
                     )
                     line.plot(
                         fig=fig,
@@ -539,7 +535,7 @@ class CondType12(Conductor):
                         color=ARROW_COLOR,
                         linewidth=ARROW_WIDTH,
                         label="Overall diameter",
-                        offset_label=-1j * self._Wins_cond() * 0.25
+                        offset_label=-1j * self.comp_width() * 0.25
                         + self._Wins_wire() / 2,
                         is_arrow=True,
                         fontsize=SC_FONT_SIZE,

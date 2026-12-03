@@ -287,7 +287,7 @@ class Test_plot_schematics(object):
         file_name = "BoreSinePole.png"
         file_path = join(tmp_path, file_name)
         # Plot / Save schematics
-        test_obj = BoreSinePole()
+        test_obj = BoreSinePole(delta_q=50e-3)
         test_obj.plot_schematics(
             is_default=True,
             is_add_schematics=True,

@@ -409,7 +409,8 @@ class LossFEA(Loss):
 
         if (
             self.is_clean_magmesh
-            and not needed(output.simu.mag, "mag").is_get_meshsolution
+            and output.simu.mag is not None
+            and not output.simu.mag.is_get_meshsolution
         ):
             # Remove magnetic meshsolution in OutMag if clean is requested
             output.mag.meshsolution = None

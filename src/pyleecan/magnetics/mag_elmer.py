@@ -747,7 +747,7 @@ class MagElmer(Magnetics):
             No_Magnets = pm_index - 6
             magnet_temp = self.T_mag
             magnet_0 = needed(magnet_0, "magnet_0")
-            magnet_mag = magnet_0.mat_type.needed_mag()
+            magnet_mag = magnet_0.mat_type.mag
             Hcm20 = magnet_mag.get_Hc()
             Br = magnet_mag.get_Brm(T_op=self.T_mag)
             magnet_permeability = magnet_mag.mur_lin

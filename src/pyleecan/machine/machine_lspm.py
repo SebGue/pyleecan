@@ -73,18 +73,18 @@ class MachineLSPM(MachineSync):
         """
 
         type_str = "LSPM "
-        if self.stator.needed_slot().Zs is not None:
-            type_str += str(self.stator.needed_slot().Zs) + "s / "
+        if self.stator.slot.Zs is not None:
+            type_str += str(self.stator.slot.Zs) + "s / "
         else:
             type_str += "?s / "
 
-        if self.rotor.needed_slot().Zs is not None:
-            type_str += str(self.rotor.needed_slot().Zs) + "r / "
+        if self.rotor.slot.Zs is not None:
+            type_str += str(self.rotor.slot.Zs) + "r / "
         else:
             type_str += "?r / "
 
-        if self.stator.needed_winding().p is not None:
-            type_str += str(self.stator.needed_winding().p) + "p"
+        if self.stator.winding.p is not None:
+            type_str += str(self.stator.winding.p) + "p"
         else:
             type_str += "?p"
 

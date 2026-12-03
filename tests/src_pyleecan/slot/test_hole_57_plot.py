@@ -12,6 +12,7 @@ from numpy import pi
 
 from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_hole import LamHole
+from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.magnet import Magnet
@@ -44,11 +45,9 @@ class Test_Hole_57_plot(object):
         )
         test_obj.shaft = Shaft(Drsh=test_obj.rotor.Rint * 2, Lshaft=1.2)
 
-        test_obj.stator = LamSlotWind(
+        test_obj.stator = Lamination(
             Rint=0.078, Rext=0.104, is_internal=False, is_stator=True, L1=0.8
         )
-        test_obj.stator.slot = None
-        test_obj.stator.winding = None
         test_obj.frame = Frame(Rint=0.104, Rext=0.114, Lfra=1)
         self.test_obj = test_obj
 

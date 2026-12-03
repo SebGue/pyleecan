@@ -485,7 +485,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
             hole.magnet_dict["magnet_" + str(ii)] = Magnet(type_magnetization=1)
 
         # Sort the surfaces
-        angles = [np.angle(surf.needed_point_ref()) for surf in hole.surf_list]
+        angles = [np.angle(surf.point_ref) for surf in hole.surf_list]
         idx = sorted(range(len(angles)), key=lambda k: angles[k])
         surf_list_sorted = [hole.surf_list[ii] for ii in idx]
         bottom_list_sorted = [bottom_list[ii] for ii in idx]
@@ -498,7 +498,7 @@ class DXF_Hole(Ui_DXF_Hole, QDialog):
                 surf.translate(-self.Zcenter * self.lf_scaling.value())
 
         # Rotation
-        Zref = sum([surf.needed_point_ref() for surf in hole.surf_list])
+        Zref = sum([surf.point_ref for surf in hole.surf_list])
         for surf in hole.surf_list:
             surf.rotate(-1 * np.angle(Zref))
 

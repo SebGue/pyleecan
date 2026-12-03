@@ -85,8 +85,8 @@ class MachineSRM(MachineSync):
         else:
             type_str += "?r / "
 
-        if self.stator.needed_winding().qs is not None:
-            type_str += str(self.stator.needed_winding().qs) + "qs"
+        if self.stator.winding.qs is not None:
+            type_str += str(self.stator.winding.qs) + "qs"
         else:
             type_str += "?qs"
 

@@ -161,15 +161,11 @@ class Lamination(PyleecanModel):
         @slot.setter
         def slot(self, value: Any) -> None: ...
 
-        def needed_slot(self) -> Slot: ...
-
-        def needed_winding(self) -> Winding: ...
-
         def comp_angle_d_axis(self, *args: Any, **kwargs: Any) -> float: ...
 
         def comp_resistance_wind(self, *args: Any, **kwargs: Any) -> float: ...
 
-        def get_pole_pair_number(self, *args: Any, **kwargs: Any) -> int | None: ...
+        def get_pole_pair_number(self, *args: Any, **kwargs: Any) -> int: ...
 
         def get_slot_desc_list(self, *args: Any, **kwargs: Any) -> list[dict]: ...
 
@@ -595,14 +591,12 @@ class Lamination(PyleecanModel):
         is_slot = self.has_slot(is_bore=is_bore)
         if is_bore:
             R = self.get_Rbo()
-            is_shape = self.bore is not None
             shape_obj = self.bore
         else:
             R = self.get_Ryoke()
-            is_shape = self.yoke is not None
             shape_obj = self.yoke
 
-        if not is_shape:  # Arc or Slot/Notch only
+        if shape_obj is None:  # Arc or Slot/Notch only
             radius_desc_list = self.build_radius_desc(is_bore=is_bore, sym=sym)
             # Cut lines for sym
             if sym != 1:
@@ -635,9 +629,9 @@ class Lamination(PyleecanModel):
                         line.prop_dict.update(prop_dict)
                 radius_lines.extend(desc_dict["lines"])
 
-        elif is_shape and not is_notch and not is_slot:
+        elif not is_notch and not is_slot:
             # Bore/Yoke shape only
-            radius_lines = needed(shape_obj, "the shape").get_bore_line(lam=self)
+            radius_lines = shape_obj.get_bore_line(lam=self)
             if sym > 1:  # Ox cut
                 lines = []
                 for line in radius_lines:
@@ -658,7 +652,7 @@ class Lamination(PyleecanModel):
                     line.prop_dict.update(prop_dict)
         else:  # Bore/Yoke shape to merge with slot/notch
             radius_desc_list = self.build_radius_desc(is_bore=is_bore, sym=sym)
-            radius_lines = needed(shape_obj, "the shape").merge_slot(
+            radius_lines = shape_obj.merge_slot(
                 radius_desc_list, prop_dict=prop_dict, sym=sym, lam=self
             )
 
@@ -815,7 +809,7 @@ class Lamination(PyleecanModel):
         """
 
         q_angle = self.comp_angle_d_axis(machine=machine)
-        p = self.needed_pole_pair_number()
+        p = self.get_pole_pair_number()
         return q_angle + np.pi / p / 2
 
     def comp_height_yoke(self) -> float:
@@ -896,7 +890,7 @@ class Lamination(PyleecanModel):
 
         output = OutGeoLam()
         output.name_phase = self.get_name_phase()
-        output.BH_curve = needed(self.mat_type.mag, "mat_type.mag").get_BH()
+        output.BH_curve = self.mat_type.mag.get_BH()
 
         return output
 
@@ -953,7 +947,7 @@ class Lamination(PyleecanModel):
 
         # if hasattr(self, "get_Zs") and hasattr(self, "get_pole_pair_number"):
         #     Zs = self.get_Zs()
-        #     p = self.needed_pole_pair_number()
+        #     p = self.get_pole_pair_number()
         #     if per_a == 1:
         #         is_antiper_a = bool(Zs % 2 == 0)
         #     else:
@@ -1032,7 +1026,7 @@ class Lamination(PyleecanModel):
 
         if hasattr(self, "get_Zs") and hasattr(self, "get_pole_pair_number"):
             Zs = self.get_Zs()
-            p = self.needed_pole_pair_number()
+            p = self.get_pole_pair_number()
 
             nb_list = [p, Zs]
             # account for notches and bore
@@ -1227,7 +1221,7 @@ class Lamination(PyleecanModel):
         return {
             "Slam": Slam - Svent - Snotch,
             "Svent": Svent,
-            "Syoke": Slam,
+            "Syoke": Slam - Svent - Snotch,  # No slot: the yoke is the lamination
             "Steeth": 0,
             "Sslot": 0,
             "Snotch": Snotch,
@@ -1626,10 +1620,6 @@ class Lamination(PyleecanModel):
         merged = merged + notch_list_1[ii:] + notch_list_2[jj:]
 
         return merged
-
-    def needed_pole_pair_number(self) -> int:
-        """Number of pole pairs of the lamination, which must have poles"""
-        return needed(self.get_pole_pair_number(), "the pole pair number")
 
     def plot(
         self,

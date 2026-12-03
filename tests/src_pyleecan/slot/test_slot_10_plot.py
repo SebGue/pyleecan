@@ -11,6 +11,7 @@ from pyleecan.machine.shaft import Shaft
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.slot.slot_w10 import SlotW10
 from pyleecan.geometry.surf_line import SurfLine
+from pyleecan.machine.lam_slot import LamSlot
 
 
 from tests.data.windings import wind_mat
@@ -180,8 +181,8 @@ class Test_Slot_10_plot(object):
         assert len(lines) == 7
 
         # Testing comp_angle_d_axis
-        test_obj.stator.winding = None
-        assert test_obj.stator.comp_angle_d_axis(machine=test_obj) == 0
+        stator = LamSlot.from_object(test_obj.stator)  # No winding
+        assert stator.comp_angle_d_axis(machine=test_obj) == 0
 
     def test_plot_stator_true(self, tmp_path):
         """Test if the plot is right with a stator LamSlotWind"""

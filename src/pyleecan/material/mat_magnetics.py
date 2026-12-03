@@ -135,8 +135,11 @@ class MatMagnetics(PyleecanModel):
         else:
             Brm20 = self.Brm20
 
+        if self.alpha_Br is None:
+            raise ValueError("Cannot calculate Brm if alpha_Br is None")
+
         # Update magnetic remanent flux density
-        Brm = Brm20 * (1 + needed(self.alpha_Br, "alpha_Br") * (T_op - T_ref))
+        Brm = Brm20 * (1 + self.alpha_Br * (T_op - T_ref))
 
         return Brm
 
@@ -165,12 +168,14 @@ class MatMagnetics(PyleecanModel):
         # Calculate magnetic coercitivity at 20 degC from remanent flux density
         if self.Brm20 is None or self.mur_lin is None:
             raise Exception("Cannot calculate Hc if Brm20 or mur_lin is None")
+        if self.alpha_Br is None:
+            raise ValueError("Cannot calculate Hc if alpha_Br is None")
 
         # Magnet coercitivity
         Hc20 = self.Brm20 / (4 * np.pi * 1e-7 * self.mur_lin)
 
         # Update magnetic coercitivity
-        Hc = Hc20 * (1 + needed(self.alpha_Br, "alpha_Br") * (T_op - T_ref))
+        Hc = Hc20 * (1 + self.alpha_Br * (T_op - T_ref))
 
         return Hc
 

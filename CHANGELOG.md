@@ -31,7 +31,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - User code and user classes (CSV files): `pyleecan-migrate`, with a guide for people and AI
   agents (`tools/migration`). 97 % of the v1 tests passed once converted by the tool,
   without editing. The code using your classes imports them from their new package
-  (`--classes`).
+  (`--classes`). Code written for the drafts of v2: `needed(value, "name")` is `value`,
+  `lam.needed_slot()` is `lam.slot`.
 - Tutorial of the migration: `.h5` files, user classes and the scripts using them
   (`tutorials/tuto_migration_v1.ipynb`).
 - An import of v1 raises an error giving the import of v2.
@@ -100,6 +101,15 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   domains of `DataDual`, `initial` of `DataLinspace`, `vector` of `NormVector`, `function` of `NormFunc`. The
   constructor names the missing ones (`CheckTypeError`); files with missing values load.
   `DataND.export_along` needs `save_path`.
+- **Never None** (default kept, None refused): `slot` of `LamSlot`, `winding` of `LamSlotWind` and
+  `LamSlotMultiWind`, `conductor` of `Winding`, `magnet` of `LamSlotMag` (`magnet_north`, `magnet_south` of
+  `LamSlotMagNS`), `point_ref` of `Surface`, `mag` of `Material`, `alpha` of `LamSlotMulti` (empty array),
+  `Lew_enforced` of `EndWinding` (0). A lamination without slot is a `Lamination`, without winding or magnet a
+  `LamSlot`; a null in a file loads as the default (`Material.mag`, `Lew_enforced`). `delta_q` of
+  `BoreSinePole` is required. A missing property says which one (`Material.comp_mass`: `struct.rho`,
+  `elec.alpha`, `alpha_Br`, `delta`, `coil_pitch`, `Lfra`). `Magnet.comp_length(lam=)` (`Lmag` None: length of
+  the lamination), `Winding.comp_length_endwinding(lam=)`, `Skew.comp_angle` returns `(angle_list, z_list)`,
+  `LamH.get_pole_pair_number` raises without hole.
 - **API**: `model_dump` / `model_validate` for `as_dict` / `from_dict` and `init_dict=`,
   `model_copy(deep=True)` for `copy()`, `==` for `compare()`, `load` for `init_str=`.
 - **Functions moved to their classes** (`get_area` -> `MeshSolution.get_area`, the dqh
@@ -243,6 +253,8 @@ v2 is faster.
 ### Bug fixes
 
 Bugs of v1 fixed in v2.
+
+- `Lamination.comp_surfaces`: `Syoke` subtracts the ventilations and notches (it was the whole lamination).
 
 Files and configuration:
 

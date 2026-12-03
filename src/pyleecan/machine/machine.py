@@ -598,7 +598,7 @@ class Machine(PyleecanModel):
 
         return output
 
-    def comp_periodicity_spatial(self) -> tuple[int | None, bool]:
+    def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the (anti)-periodicities of the machine in space domain
 
         Parameters
@@ -623,8 +623,11 @@ class Machine(PyleecanModel):
         pera_r, is_antipera_r = self.rotor.comp_periodicity_spatial()
 
         # Get machine spatial periodicity
-        pera_s = needed(pera_s, "the poles of the stator")
-        pera_r = needed(pera_r, "the poles of the rotor")
+        if pera_s is None or pera_r is None:
+            raise ValueError(
+                "The spatial periodicity of the machine needs slots or poles on the"
+                " stator and on the rotor"
+            )
         pera = int(np.gcd(np.gcd(pera_s, pera_r), p))
 
         # Get machine time and spatial anti-periodicities
@@ -671,8 +674,11 @@ class Machine(PyleecanModel):
             # so there is no (anti)-periodicity in time domain
             pert_S, is_apert_S, pert_R, is_apert_R = 1, False, 1, False
 
-        pert_S = needed(pert_S, "the poles of the rotor")
-        pert_R = needed(pert_R, "the poles of the stator")
+        if pert_S is None or pert_R is None:
+            raise ValueError(
+                "The time periodicity of the machine needs slots or poles on the stator"
+                " and on the rotor"
+            )
         return pert_S, is_apert_S, pert_R, is_apert_R
 
     def comp_Rgap_mec(self) -> float:
@@ -1062,7 +1068,7 @@ class Machine(PyleecanModel):
         is_add_id = len(lam_list) > 2
 
         lam_0 = lam_list.pop()
-        p = lam_0.needed_pole_pair_number()
+        p = lam_0.get_pole_pair_number()
         lab_0 = lam_0.get_label(is_add_id=is_add_id, machine=self)
 
         # Get pole pair number for all laminations
@@ -1154,7 +1160,6 @@ class Machine(PyleecanModel):
         # Get maximum symetry for plot
         if is_max_sym:
             pera, is_apera = self.comp_periodicity_spatial()
-            pera = needed(pera, "the poles")
             sym = 2 * pera if is_apera else pera
 
         if edgecolor is None:

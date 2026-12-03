@@ -94,7 +94,7 @@ class LossModelBertotti(LossModel):
 
             return self.comp_loss_val(xdata, *fitted_parameters)
 
-        loss_data = material.needed_mag().LossData.get_data()
+        loss_data = material.mag.LossData.get_data()
 
         f = loss_data[0]
         B = loss_data[1]
@@ -599,7 +599,7 @@ class LossModelBertotti(LossModel):
             True to show figure
         """
 
-        loss_data = material.needed_mag().LossData.get_data()
+        loss_data = material.mag.LossData.get_data()
         f = loss_data[0]
         B = loss_data[1]
         loss = loss_data[2]

@@ -797,11 +797,11 @@ class femm_pyleecan:
 
         # Load parameter for readibility
         rho = (
-            lam.needed_winding().needed_conductor().cond_mat.elec.get_resistivity()
+            lam.winding.conductor.cond_mat.elec.get_resistivity()
         )  # Resistivity at 20°C
-        winding = lam.needed_winding()
+        winding = lam.winding
         wind_mat = winding.get_connection_mat(lam.get_Zs(), lam=lam)
-        Swire = winding.needed_conductor().comp_surface_active()
+        Swire = winding.conductor.comp_surface_active()
 
         # Decode the label
         Nrad_id = label_dict["R_id"]  # zone radial coordinate
@@ -875,10 +875,8 @@ class femm_pyleecan:
         """
 
         rho = needed(mag_obj.mat_type.elec.rho, "rho")  # Resistivity
-        Hcm = mag_obj.mat_type.needed_mag().get_Hc(
-            T_op=T_mag
-        )  # Magnet coercitivity field
-        mur = mag_obj.mat_type.needed_mag().mur_lin
+        Hcm = mag_obj.mat_type.mag.get_Hc(T_op=T_mag)  # Magnet coercitivity field
+        mur = mag_obj.mat_type.mag.mur_lin
 
         mat_name = mag_obj.mat_type.name
         if mat_name not in materials:
@@ -992,7 +990,7 @@ class femm_pyleecan:
                 if type_BH_rotor == 2:
                     mu_ir = 100000  # Infinite permeability
                 else:
-                    mu_ir = rotor.mat_type.needed_mag().mur_lin  # Relative
+                    mu_ir = rotor.mat_type.mag.mur_lin  # Relative
                 # Check if the property already exist in FEMM
                 if mat_name not in materials:
                     # magnetic permeability

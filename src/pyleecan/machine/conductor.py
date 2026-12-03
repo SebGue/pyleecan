@@ -165,17 +165,21 @@ class Conductor(PyleecanModel):
 
         if b4 is None:
             # Compute slot average width
-            lam = needed(lam, "lam")
-            b4 = lam.needed_slot().comp_width(lam=lam)
+            if lam is None:
+                raise ValueError("comp_skin_effect_inductance needs lam, or b4")
+            b4 = lam.slot.comp_width(lam=lam)
 
         if h4 is None:
             # Compute slot height
-            lam = needed(lam, "lam")
-            h4 = lam.needed_slot().comp_height(lam=lam)
+            if lam is None:
+                raise ValueError("comp_skin_effect_inductance needs lam, or h4")
+            h4 = lam.slot.comp_height(lam=lam)
 
         if zt is None:
             # Get number of turns in series per coil
-            zt = needed(winding, "winding").Ntcoil
+            if winding is None:
+                raise ValueError("comp_skin_effect_inductance needs winding, or zt")
+            zt = winding.Ntcoil
 
         # conductor width
         bc = self.comp_width_wire(winding=winding, lam=lam)
@@ -256,12 +260,15 @@ class Conductor(PyleecanModel):
 
         if b is None:
             # Compute slot average width
-            lam = needed(lam, "lam")
-            b = lam.needed_slot().comp_width(lam=lam)
+            if lam is None:
+                raise ValueError("comp_skin_effect_resistance needs lam, or b")
+            b = lam.slot.comp_width(lam=lam)
 
         if zt is None:
             # Get number of turns in series per coil
-            zt = needed(winding, "winding").Ntcoil
+            if winding is None:
+                raise ValueError("comp_skin_effect_resistance needs winding, or zt")
+            zt = winding.Ntcoil
 
         # check if wires are round or rectangular
         is_round_wire = self.is_round_wire()
@@ -335,7 +342,12 @@ class Conductor(PyleecanModel):
             temperature effect coeff for resistance at T_op
         """
 
-        alphasw = needed(self.cond_mat.elec.alpha, "alpha")
+        alphasw = self.cond_mat.elec.alpha
+        if alphasw is None:
+            raise ValueError(
+                f"The temperature coefficient of {self.cond_mat.name} is not given"
+                " (elec.alpha)"
+            )
         Tfact = 1 + alphasw * (T_op - T_ref)
 
         return Tfact

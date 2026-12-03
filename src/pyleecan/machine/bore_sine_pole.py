@@ -43,7 +43,7 @@ class BoreSinePole(Bore):
     delta_d : float
         d-axis air gap width
         Unit: m; Default: 0.001; Minimum: 0
-    delta_q : float or None
+    delta_q : float
         q-axis air gap width
         Unit: m; Default: None; Minimum: 0
     W0 : float or None
@@ -60,7 +60,7 @@ class BoreSinePole(Bore):
     """pole width modifier"""
     delta_d: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
     """d-axis air gap width"""
-    delta_q: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    delta_q: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """q-axis air gap width"""
     W0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
     """Width of the pole"""
@@ -178,7 +178,7 @@ class BoreSinePole(Bore):
 
         Zedge = self.get_pole_shape(-phi_max, lam=lam)
         xedge = (Zedge * np.exp(1j * alpha1)).real
-        delta_q = needed(self.delta_q, "delta_q")
+        delta_q = self.delta_q
         Rq = Rbo + self.delta_d - delta_q
 
         # Create the first pole bore line
@@ -340,7 +340,7 @@ class BoreSinePole(Bore):
             # Adding schematics
             if is_add_schematics:
                 # delta_q
-                delta_q = needed(self.delta_q, "delta_q")
+                delta_q = self.delta_q
                 p1 = Rbo + self.delta_d - delta_q
                 p2 = Rbo + self.delta_d
                 line = Segment(

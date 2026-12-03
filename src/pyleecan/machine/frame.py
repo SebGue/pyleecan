@@ -172,7 +172,7 @@ class Frame(PyleecanModel):
         if Vfra == 0:
             return 0
         else:
-            return Vfra * needed(self.mat_type.struct.rho, "rho")
+            return self.mat_type.comp_mass(Vfra)
 
     def comp_surface(self, *, machine: Machine) -> float:
         """Compute the surface of the Frame
@@ -237,7 +237,9 @@ class Frame(PyleecanModel):
         """
 
         if self.comp_height_eq() > 0:
-            return needed(self.Lfra, "Lfra")
+            if self.Lfra is None:
+                raise ValueError("The length of the frame is not given (Lfra)")
+            return self.Lfra
         else:
             return 0
 

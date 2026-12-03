@@ -49,12 +49,12 @@ class MachineSCIM(MachineDFIM):
             raise M1C_WrongRotor("The Rotor of a MachineSCIM must be a LamSquirrelCage")
         if not isinstance(self.stator, LamSlotWind):
             raise M1C_WrongStator("The Stator of a MachineSCIM must be a LamSlotWind")
-        if self.rotor.needed_winding().p != self.stator.needed_winding().p:
+        if self.rotor.winding.p != self.stator.winding.p:
             raise M1C_SquirrelCagePError(
                 "The stator and the rotor winding must have the same value for p"
             )
         if self.rotor.is_internal and (
-            self.rotor.needed_slot().comp_radius_mid_active(lam=self.rotor)
+            self.rotor.slot.comp_radius_mid_active(lam=self.rotor)
             + self.rotor.Hscr / 2.0
             > self.stator.Rint
         ):
@@ -77,18 +77,18 @@ class MachineSCIM(MachineDFIM):
 
         type_str = "SCIM "
 
-        if self.stator.needed_slot().Zs is not None:
-            type_str += str(self.stator.needed_slot().Zs) + "s / "
+        if self.stator.slot.Zs is not None:
+            type_str += str(self.stator.slot.Zs) + "s / "
         else:
             type_str += "?s / "
 
-        if self.rotor.needed_slot().Zs is not None:
-            type_str += str(self.rotor.needed_slot().Zs) + "r / "
+        if self.rotor.slot.Zs is not None:
+            type_str += str(self.rotor.slot.Zs) + "r / "
         else:
             type_str += "?r / "
 
-        if self.stator.needed_winding().p is not None:
-            type_str += str(self.stator.needed_winding().p) + "p"
+        if self.stator.winding.p is not None:
+            type_str += str(self.stator.winding.p) + "p"
         else:
             type_str += "?p"
 

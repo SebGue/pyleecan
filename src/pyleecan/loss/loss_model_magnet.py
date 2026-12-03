@@ -55,8 +55,8 @@ class LossModelMagnet(LossModel):
         # Katsumi Yamazaki, Member, IEEE, and Yu Fukushima, Equation (9)
         # Get Hmag for segmentation calculation
         if isinstance(machine.rotor, LamSlotMag):
-            magnet = machine.rotor.needed_magnet()
-            slot = machine.rotor.needed_slot()
+            magnet = machine.rotor.magnet
+            slot = machine.rotor.slot
             if hasattr(slot, "Hmag"):
                 Hmag = getattr(slot, "Hmag")
             else:
@@ -136,8 +136,8 @@ class LossModelMagnet(LossModel):
             per_a *= 2
 
         if isinstance(machine.rotor, LamSlotMag):
-            magnet = machine.rotor.needed_magnet()
-            slot = machine.rotor.needed_slot()
+            magnet = machine.rotor.magnet
+            slot = machine.rotor.slot
             if hasattr(slot, "Hmag"):
                 Hmag = getattr(slot, "Hmag")
             else:
@@ -384,7 +384,7 @@ class LossModelMagnet(LossModel):
         machine = output.simu.machine
 
         if isinstance(machine.rotor, LamSlotMag):
-            magnet = machine.rotor.needed_magnet()
+            magnet = machine.rotor.magnet
         elif isinstance(machine.rotor, LamHole):
             hole0 = machine.rotor.hole[0]
             magnet = needed(hole0.get_magnet_dict()["magnet_0"], "magnet_0")
@@ -506,7 +506,7 @@ class LossModelMagnet(LossModel):
         machine = output.simu.machine
 
         if isinstance(machine.rotor, LamSlotMag):
-            magnet = machine.rotor.needed_magnet()
+            magnet = machine.rotor.magnet
         elif isinstance(machine.rotor, LamHole):
             hole0 = machine.rotor.hole[0]
             magnet = needed(hole0.get_magnet_dict()["magnet_0"], "magnet_0")

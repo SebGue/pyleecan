@@ -89,7 +89,7 @@ class TestSWindCond(object):
         assert self.widget2.w_cond.lf_Wins_cond.value() == 31e-3
         assert self.widget2.w_cond.w_mat_0.title() == "Strand material"
 
-        self.test_obj.stator.winding.conductor = None
+        set_empty(self.test_obj.stator.winding, "conductor")
         self.widget = SWindCond(
             machine=self.test_obj,
             material_dict=self.material_dict,
@@ -227,7 +227,7 @@ class TestSWindCond(object):
         lam = LamSlotWind(is_stator=False)
         lam.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         lam.winding = incomplete(Winding, Npcp=20, Ntcoil=21, Lewout=None)
-        lam.winding.conductor = None
+        set_empty(lam.winding, "conductor")
         widget = PCondType12(lamination=lam, material_dict=self.material_dict)
         assert type(widget.cond) is CondType12
         assert widget.cond.Nwppc == 1

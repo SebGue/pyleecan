@@ -59,7 +59,7 @@ class LamSlotM(LamSlot):
             angle between the X axis and the first d+ axis
         """
 
-        angle = np.pi / self.needed_pole_pair_number() / 2
+        angle = np.pi / self.get_pole_pair_number() / 2
 
         if self.has_magnet():
             if all(magnet.type_magnetization == 3 for magnet in self._magnets()):
@@ -81,25 +81,24 @@ class LamSlotM(LamSlot):
             Number of layer in radial and tangential direction
         """
 
-        if self.mur_lin_matrix is None and self.Brm20_matrix is None:
-            return (1, 1)  # Default case
-
         # Get number of layer from enforced property matrix
-        if self.mur_lin_matrix is None:
-            mat = needed(self.Brm20_matrix, "Brm20_matrix")
-            mat_name = "Brm20_matrix"
-        elif self.Brm20_matrix is None:
-            mat = self.mur_lin_matrix
-            mat_name = "mur_lin_matrix"
-        else:
+        if self.mur_lin_matrix is not None and self.Brm20_matrix is not None:
             if self.mur_lin_matrix.shape != self.Brm20_matrix.shape:
                 raise Exception(
                     "Error mur_lin_matrix and Brm20_matrix shape must match"
                 )
             mat = self.mur_lin_matrix
             mat_name = "Brm20_matrix and mur_lin_matrix"
+        elif self.mur_lin_matrix is not None:
+            mat = self.mur_lin_matrix
+            mat_name = "mur_lin_matrix"
+        elif self.Brm20_matrix is not None:
+            mat = self.Brm20_matrix
+            mat_name = "Brm20_matrix"
+        else:
+            return (1, 1)  # Default case
         # Check matrix shape
-        if len(mat.shape) != 3 or mat.shape[2] != self.needed_slot().Zs:
+        if len(mat.shape) != 3 or mat.shape[2] != self.slot.Zs:
             raise Exception("Error " + mat_name + " shape must be [Nrad, Ntan, Zs]!")
 
         return mat.shape[0:2]
@@ -120,7 +119,7 @@ class LamSlotM(LamSlot):
             Number of magnets on the lamination
         """
 
-        p = self.needed_pole_pair_number()
+        p = self.get_pole_pair_number()
         return int(2 * p / sym)
 
     def plot(  # ty: ignore[invalid-method-override]
@@ -223,8 +222,8 @@ class LamSlotM(LamSlot):
                 mag_type = self._magnets()[0].type_magnetization
                 if is_add_arrow and mag_type in [0, 1]:  # Radial or Parallel only
                     # Create arrow coordinates
-                    Zs = self.needed_slot().Zs
-                    H = self.needed_slot().comp_height_active(lam=self)
+                    Zs = self.slot.Zs
+                    H = self.slot.comp_height_active(lam=self)
                     for ii in range(Zs // sym):
                         # if mag is not None and mag.type_magnetization == 3:
                         #     off -= pi / 2

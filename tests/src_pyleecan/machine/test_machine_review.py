@@ -1,12 +1,14 @@
 """Step 6 machine review: missing objects, check, plots, skew."""
 
-
+import json
 import matplotlib.pyplot as plt
 import mock
 import numpy as np
 import pytest
 
-from pyleecan import load_machine
+from pyleecan import load, load_machine
+from pyleecan._core.errors import CheckTypeError
+from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.bore_flower import BoreFlower
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.machine.lam_slot_mag import LamSlotMag
@@ -15,6 +17,7 @@ from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.notch_even_dist import NotchEvenDist
 from pyleecan.machine.skew import Skew
 from pyleecan.machine.winding import Winding
+from pyleecan.material.mat_magnetics import MatMagnetics
 from pyleecan.material.material import Material
 from pyleecan.slot.slot_w10 import SlotW10
 
@@ -30,25 +33,36 @@ def machine(name):
 
 
 @pytest.mark.parametrize(
-    "method, message",
+    "cls, name",
     [
-        (LamSlot(slot=None).needed_slot, "LamSlot needs a slot"),
-        (LamSlot(slot=None).check, "LamSlot needs a slot"),
-        (LamSlotWind(winding=None).needed_winding, "LamSlotWind needs a winding"),
-        (Winding(conductor=None).needed_conductor, "Winding needs a conductor"),
-        (LamSlotMag(magnet=None).needed_magnet, "You must set magnet"),
-        (LamSlotMag(magnet=None).get_all_mag_obj, "You must set magnet"),
-        (LamSlotMulti().needed_alpha, "You must set alpha"),
-        (
-            LamSlotWind(winding=None).needed_pole_pair_number,
-            "You must set the pole pair number",
-        ),
-        (Material(mag=None).needed_mag, "You must set the magnetic properties"),
+        (LamSlot, "slot"),
+        (LamSlotWind, "winding"),
+        (Winding, "conductor"),
+        (LamSlotMag, "magnet"),
+        (LamSlotMulti, "alpha"),
+        (Material, "mag"),
     ],
 )
-def test_needed(method, message):
-    with pytest.raises(ValueError, match=message):
-        method()
+def test_required(cls, name):
+    """The objects a complete lamination, winding or material always has: None refused"""
+    with pytest.raises(CheckTypeError):
+        cls(**{name: None})
+
+
+def test_none_in_file_is_default(tmp_path):
+    """mag: null (v1 files of the conductors and insulators) loads the default"""
+    path = tmp_path / "material.json"
+    Material(name="Copper").save(str(path))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["mag"] = None
+    path.write_text(json.dumps(data), encoding="utf-8")
+    assert load(str(path)).mag == MatMagnetics()
+
+
+def test_lamination_without_hole():
+    """The pole pair number of a lamination without hole is not defined"""
+    with pytest.raises(ValueError, match="without hole"):
+        LamHole(hole=[]).get_pole_pair_number()
 
 
 @pytest.mark.parametrize(
@@ -110,7 +124,7 @@ def test_skew_default_angle():
     assert skew.angle_list == pytest.approx([-pitch / 2, pitch / 2])
     angles, z_list = skew.comp_pattern()  # Already computed: no lamination needed
     assert len(angles) == len(z_list) == 2
-    with pytest.raises(ValueError, match="You must set lam"):
+    with pytest.raises(ValueError, match="needs lam and machine"):
         Skew().comp_pattern()
 
 

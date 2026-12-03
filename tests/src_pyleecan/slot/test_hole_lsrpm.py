@@ -9,6 +9,7 @@ from numpy import pi
 from pyleecan.machine.frame import Frame
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.machine.lam_slot_wind import LamSlotWind
+from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.shaft import Shaft
 from pyleecan.slot.hole_m_lsrpm import HoleMLSRPM
@@ -39,13 +40,8 @@ def machine():
         )
     )
     test_obj.shaft = Shaft(Drsh=test_obj.rotor.Rint * 2, Lshaft=0.95)
-    test_obj.stator = LamSlotWind(
-        Rint=50.7e-3,
-        Rext=72.5e-3,
-        is_internal=False,
-        is_stator=True,
-        L1=0.95,
-        slot=None,
+    test_obj.stator = Lamination(
+        Rint=50.7e-3, Rext=72.5e-3, is_internal=False, is_stator=True, L1=0.95
     )
     test_obj.frame = Frame(Rint=0.12, Rext=0.12, Lfra=0.95)
     return test_obj

@@ -132,12 +132,7 @@ class Shaft(PyleecanModel):
         if self.Lshaft is None:
             return 0
         else:
-            return (
-                self.Lshaft
-                * np.pi
-                * ((self.Drsh / 2) ** 2)
-                * needed(self.mat_type.struct.rho, "rho")
-            )
+            return self.mat_type.comp_mass(self.Lshaft * np.pi * (self.Drsh / 2) ** 2)
 
     def plot(
         self,

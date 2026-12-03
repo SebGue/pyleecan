@@ -90,7 +90,7 @@ class TestSBar(object):
         self.test_obj.rotor.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         self.test_obj.rotor.winding.Lewout = 0.23
         self.test_obj.rotor.ring_mat.name = "test2"
-        self.test_obj.rotor.winding.conductor = None
+        set_empty(self.test_obj.rotor.winding, "conductor")
         self.widget = SBar(
             machine=self.test_obj,
             material_dict=self.material_dict,
@@ -211,7 +211,7 @@ class TestSBar(object):
         self.test_obj.rotor.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         self.test_obj.rotor.winding.Lewout = 0.23
         self.test_obj.rotor.ring_mat.name = "test2"
-        self.test_obj.rotor.winding.conductor = None
+        set_empty(self.test_obj.rotor.winding, "conductor")
         self.widget = PCondType21(
             machine=self.test_obj, material_dict=self.material_dict
         )
@@ -223,7 +223,7 @@ class TestSBar(object):
         self.test_obj.rotor.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         self.test_obj.rotor.winding.Lewout = 0.23
         self.test_obj.rotor.ring_mat.name = "test2"
-        self.test_obj.rotor.winding.conductor = None
+        set_empty(self.test_obj.rotor.winding, "conductor")
         self.widget = PCondType22(
             machine=self.test_obj, material_dict=self.material_dict
         )
@@ -235,7 +235,7 @@ class TestSBar(object):
         lam.slot = SlotW22(H0=0.001, H2=0.01, W0=0.1, W2=0.2)
         set_empty(lam.winding, "Lewout")
         lam.ring_mat.name = "test2"
-        lam.winding.conductor = None
+        set_empty(lam.winding, "conductor")
         assert self.widget.check(lam) == "You must set Lewout !"
 
         lam = incomplete(LamSquirrelCage, Hscr=None, Lscr=0.22)

@@ -73,7 +73,7 @@ class SMachineType(Ui_SMachineType, QWidget):
             # p is not meaningful for SRM
             self.si_p.hide()
             self.in_p.hide()
-        elif machine.stator.get_pole_pair_number() is not None:
+        elif getattr(getattr(machine.stator, "winding", None), "p", None) is not None:
             self.si_p.setValue(machine.stator.winding.p)
         else:
             self.si_p.clear()  # Empty spinbox

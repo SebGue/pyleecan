@@ -34,7 +34,7 @@ class Surface(PyleecanModel):
 
     Attributes
     ----------
-    point_ref : complex or None
+    point_ref : complex
         Center of symmetry
         Default: 0
     label : str
@@ -51,7 +51,7 @@ class Surface(PyleecanModel):
     PATCH_EDGE_ALPHA: ClassVar = PlotValue("COLOR_DICT", "PATCH_EDGE_ALPHA")
     """Edge color with transparency (RGBA) of the patches of a surface"""
 
-    point_ref: Complex | None = 0j
+    point_ref: Complex = 0j
     """Center of symmetry"""
     label: str = ""
     """Label of the surface"""
@@ -351,18 +351,6 @@ class Surface(PyleecanModel):
             )
         return final_list
 
-    def needed_point_ref(self) -> complex:
-        """Center of symmetry, for what is not defined without it
-
-        Returns
-        -------
-        point_ref : complex
-            the reference point of the surface
-        """
-        if self.point_ref is None:
-            raise ValueError(f"{type(self).__name__} needs point_ref")
-        return self.point_ref
-
     def plot(
         self,
         fig: Figure | None = None,
@@ -423,7 +411,7 @@ class Surface(PyleecanModel):
             add_patch(ax, patch)
 
         if is_disp_point_ref:
-            point_ref = self.needed_point_ref()
+            point_ref = self.point_ref
             ax.plot(point_ref.real, point_ref.imag, "kx")
 
         if is_disp_line_index:

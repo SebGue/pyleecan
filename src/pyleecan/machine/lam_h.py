@@ -52,7 +52,7 @@ class LamH(Lamination):
             angle between the X axis and the first d+ axis
         """
 
-        p = self.needed_pole_pair_number()
+        p = self.get_pole_pair_number()
         if self.has_magnet():
             return np.pi / p / 2
         else:
@@ -218,7 +218,7 @@ class LamH(Lamination):
 
         return V_dict
 
-    def get_pole_pair_number(self) -> int | None:
+    def get_pole_pair_number(self) -> int:
         """Return the number of pair of pole of the Lamination
 
         Parameters
@@ -234,10 +234,11 @@ class LamH(Lamination):
         """
 
         hole_list = self.get_hole_list()
-        if len(hole_list) > 0:
-            return hole_list[0].Zh // 2
-        else:
-            return None
+        if len(hole_list) == 0:
+            raise ValueError(
+                f"{type(self).__name__} without hole: the pole pair number is not defined"
+            )
+        return hole_list[0].Zh // 2
 
     def get_Zs(self) -> int:
         """Return the number of holes in the lamination
@@ -254,7 +255,7 @@ class LamH(Lamination):
 
         """
 
-        return self.needed_pole_pair_number() * 2
+        return self.get_pole_pair_number() * 2
 
     def has_magnet(self) -> bool:
         """Return if any of the Holes have magnets

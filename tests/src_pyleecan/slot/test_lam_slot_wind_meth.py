@@ -5,6 +5,7 @@ import sys
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.winding import Winding
 from pyleecan.slot.slot_w22 import SlotW22
+from pyleecan.machine.lam_slot import LamSlot
 
 import pytest
 
@@ -28,9 +29,7 @@ class TestLamSlotWind(object):
 
     def test_get_name_phase(self, setup):
         """Check that the get_name_phase function can raise an error"""
-        setup.winding = None
-
-        assert setup.get_name_phase() == []
+        assert LamSlot.from_object(setup).get_name_phase() == []  # No winding
 
         setup.winding = Winding(Npcp=10, Ntcoil=11)
 

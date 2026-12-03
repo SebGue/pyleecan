@@ -91,11 +91,11 @@ class LamHoleNS(LamH):
                         off = 0  # All north
                         if mag is not None and mag.type_magnetization == 3:
                             off -= np.pi / 2
-                        Z1 = (mag_surf.needed_point_ref() + delta) * np.exp(
+                        Z1 = (mag_surf.point_ref + delta) * np.exp(
                             1j * (ii * 4 * np.pi / Zh + np.pi / Zh + alpha)
                         )
                         Z2 = (
-                            mag_surf.needed_point_ref()
+                            mag_surf.point_ref
                             + delta
                             + H / 5 * np.exp(1j * (mag_dir + off))
                         ) * np.exp(1j * (ii * 4 * np.pi / Zh + np.pi / Zh + alpha))
@@ -136,11 +136,11 @@ class LamHoleNS(LamH):
                         off = np.pi  # All north
                         if mag is not None and mag.type_magnetization == 3:
                             off -= np.pi / 2
-                        Z1 = (mag_surf.needed_point_ref() + delta) * np.exp(
+                        Z1 = (mag_surf.point_ref + delta) * np.exp(
                             1j * (ii * 4 * np.pi / Zh + 3 * np.pi / Zh + alpha)
                         )
                         Z2 = (
-                            mag_surf.needed_point_ref()
+                            mag_surf.point_ref
                             + delta
                             + H / 5 * np.exp(1j * (mag_dir + off))
                         ) * np.exp(1j * (ii * 4 * np.pi / Zh + 3 * np.pi / Zh + alpha))
@@ -293,7 +293,7 @@ class LamHoleNS(LamH):
             True if an spatial anti-periodicity is possible after the periodicities
         """
 
-        p = self.needed_pole_pair_number()
+        p = self.get_pole_pair_number()
 
         nb_list = [p]
         # account for notches and bore

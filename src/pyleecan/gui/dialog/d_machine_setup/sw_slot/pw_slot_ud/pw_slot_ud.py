@@ -6,6 +6,7 @@ from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QDialog, QMessageBox, QWidget
 
 from pyleecan._core.check import needed
+from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.slot_ud import SlotUD
 from pyleecan.slot.slot_ud2 import SlotUD2
 from pyleecan.gui.utils.log_error import log_error
@@ -214,7 +215,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
             lam.slot = self.slot
         except Exception:
             # Plot only the lamination
-            lam.slot = None
+            lam = Lamination.from_object(lam)
         # Plot the lamination in the viewer fig
         lam.plot(fig=self.w_viewer.fig, is_show_fig=False)
 
