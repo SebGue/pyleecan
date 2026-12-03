@@ -41,7 +41,11 @@ from pydantic_core import PydanticCustomError
 
 from pyleecan._core.base import PyleecanBase
 from pyleecan._core.class_lookup import LOOKUP, import_class
-from pyleecan._core.custom_setters import call_custom_setter, in_custom_setter
+from pyleecan._core.custom_setters import (
+    _DEFERRED_SETTERS,
+    call_custom_setter,
+    in_custom_setter,
+)
 from pyleecan._core.equality import values_equal
 from pyleecan._core.fast_fields import MISS, SCALARS, FastFields, fast_fields
 from pyleecan._core.field_values import convert_value, is_scalar
@@ -88,10 +92,6 @@ _FAST: dict[type, FastFields] = {}
 
 _EQUALITY: dict[type, tuple[Any, list[str]]] = {}
 """Values of the fields holding a number or a text, names of the others, of each class"""
-
-
-_DEFERRED_SETTERS = ContextVar("_DEFERRED_SETTERS", default=frozenset())
-"""Custom-setter fields of the object being built, set after its validation or left empty"""
 
 
 class PyleecanModel(BaseModel, PyleecanBase):

@@ -96,9 +96,9 @@ class Loss(PyleecanModel):
                     "OutMag.meshsolution is None: the magnetic simulation stored no mesh solution"
                 )
         group = meshsol.group
-        if group is None:
+        if not group:
             raise FieldMissingError(
-                "MeshSolution.group is None: the mesh solution has no element groups"
+                "The mesh solution has no element groups (MeshSolution.group)"
             )
         freqs = axes_dict["freqs"].get_values()
         Nelem = meshsol.mesh.element_dict["triangle"].nb_element

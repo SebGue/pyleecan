@@ -74,11 +74,11 @@ class LossModelWindagePyrhonen(LossModel):
             raise FieldMissingError(
                 "OutMag.meshsolution is None: the magnetic model stored no mesh solution"
             )
-        if ms.group is None:
+        if not ms.group:
             raise FieldMissingError(
-                "MeshSolution.group is None: the mesh solution has no element groups"
+                "The mesh solution has no element groups (MeshSolution.group)"
             )
-        Se = ms.mesh.get_element_area()[needed(ms.group, "group")["rotor core"]]
+        Se = ms.mesh.get_element_area()[ms.group["rotor core"]]
 
         # Constant component and twice the electrical frequency have same joule density values
         freqs = np.array([felec])
@@ -124,7 +124,7 @@ class LossModelWindagePyrhonen(LossModel):
         meshsol, _ = output.get_frame_meshsolution(self.group, "windage losses")
 
         # Get element indices associated to airgap group
-        Igrp = list(needed(meshsol.group, "group")[self.group])
+        Igrp = list(meshsol.group[self.group])
 
         machine = output.simu.machine
         L = machine.rotor.L1
@@ -193,7 +193,7 @@ class LossModelWindagePyrhonen(LossModel):
         Nt = axes_dict["time"].get_length(is_smallestperiod=True)
 
         # Get element indices associated to airgap group
-        Igrp = list(needed(meshsol.group, "group")[self.group])
+        Igrp = list(meshsol.group[self.group])
 
         # Get mesh spatial symmetries (including (anti)-periodicities)
         per_a = meshsol.mesh.sym

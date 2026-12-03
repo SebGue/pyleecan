@@ -110,6 +110,10 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   `elec.alpha`, `alpha_Br`, `delta`, `coil_pitch`, `Lfra`). `Magnet.comp_length(lam=)` (`Lmag` None: length of
   the lamination), `Winding.comp_length_endwinding(lam=)`, `Skew.comp_angle` returns `(angle_list, z_list)`,
   `LamH.get_pole_pair_number` raises without hole.
+- **Meshes**: `field` of `SolutionData`, `SolutionVector`, `SolutionMat` and `ImportData` is required; the
+  coordinates and indices of `NodeMat`, the connectivity and indices of `ElementMat` are empty arrays by default,
+  `MeshSolution.group` an empty dict, `Solution.label` and `OutLossModel.group` an empty text (never None: a null
+  in a file loads as the default). `ElementMat.get_connectivity` always returns an array.
 - **API**: `model_dump` / `model_validate` for `as_dict` / `from_dict` and `init_dict=`,
   `model_copy(deep=True)` for `copy()`, `==` for `compare()`, `load` for `init_str=`.
 - **Functions moved to their classes** (`get_area` -> `MeshSolution.get_area`, the dqh

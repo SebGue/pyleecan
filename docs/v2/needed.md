@@ -45,7 +45,12 @@ One commit per step, `ty` at zero and the tests of the package passing.
       `delta`, `Lfra`, `Wins_cond`, `coil_pitch`, `Lmag` (length of the lamination), the periodicity. Arguments
       made required: `Magnet.comp_length(lam=)`, `Winding.comp_length_endwinding(lam=)`. Exact returns:
       `get_pole_pair_number -> int` (`LamH` without hole raises), `Skew.comp_angle`. Bug found: `Syoke`.
-- [ ] `mesh`, `output` (`group`, `axes_dict`, `OP`), then `simulation`, `electrical`, `magnetics`, `loss`, `force`.
+- [x] `mesh` (2026-12-03): `field` of the solutions and of `ImportData` required; the arrays of `NodeMat` and
+      `ElementMat`, `MeshSolution.group`, `Solution.label`, `OutLossModel.group` never None (empty by default);
+      `needed_mesh` deleted. Kept optional with an explicit check: `ElementMat.ref_element`, `MeshVTK.path`, the
+      axes of `SolutionMat`. Base: the placeholder of a model field (incomplete object) is built without its custom
+      setters; `empty_all` leaves the fields whose None is the default.
+- [ ] `output` (`axes_dict`, `OP`, `output_list`), then `simulation`, `electrical`, `magnetics`, `loss`, `force`.
 - [ ] `interfaces` (`Convert.machine`: 149 calls), `gui`, `optimization`, `use_case`.
 - [ ] `needed` and the `needed_*` methods deleted, convention test.
 

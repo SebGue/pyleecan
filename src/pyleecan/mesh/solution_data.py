@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan.mesh.solution import Solution
 from pyleecan.scidatatool.data_1d import Data1D
@@ -21,12 +20,11 @@ class SolutionData(Solution):
 
     Attributes
     ----------
-    field : DataND or None
+    field : DataND
         Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example.
-        Default: None
     """
 
-    field: DataND | None = None
+    field: DataND
     """Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values [\'x\',\'y\'] for example."""
 
     @staticmethod
@@ -103,7 +101,7 @@ class SolutionData(Solution):
         ax_name = []
         ax_size = []
 
-        axes = needed(self.field, "field").get_axes()
+        axes = self.field.get_axes()
 
         ax_name_orig = [axis.name for axis in axes]
 
@@ -173,16 +171,12 @@ class SolutionData(Solution):
 
         """
         axname, _ = self.get_axes_list()
-        symbol = needed(self.field, "field").symbol
+        symbol = self.field.symbol
 
         if len(args) == 0:
-            field_dict = needed(self.field, "field").get_along(
-                tuple(axname), is_squeeze=is_squeeze
-            )
+            field_dict = self.field.get_along(tuple(axname), is_squeeze=is_squeeze)
         else:
-            field_dict = needed(self.field, "field").get_along(
-                *args, is_squeeze=is_squeeze
-            )
+            field_dict = self.field.get_along(*args, is_squeeze=is_squeeze)
 
         field = field_dict[symbol]
 
@@ -210,7 +204,7 @@ class SolutionData(Solution):
         solution = self.model_copy(deep=True)
 
         if indice:
-            field = needed(solution.field, "field")
+            field = solution.field
             axes = field.axes
             axes_names = solution.get_axes_list()[0]
             ax_idx = axes_names.index("indice")

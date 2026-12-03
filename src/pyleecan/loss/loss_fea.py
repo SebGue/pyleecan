@@ -217,7 +217,7 @@ class LossFEA(Loss):
         axes_dict, is_mirror = self.comp_axes(output)
 
         # Get mesh groups names
-        list_group = list(needed(output.mag.meshsolution.group, "group"))
+        list_group = list(output.mag.meshsolution.group)
 
         # Define all relevant loss models
         self.model_dict = {}

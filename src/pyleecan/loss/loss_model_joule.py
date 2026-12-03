@@ -174,11 +174,11 @@ class LossModelJoule(LossModel):
             raise FieldMissingError(
                 "OutMag.meshsolution is None: the magnetic model stored no mesh solution"
             )
-        if ms.group is None:
+        if not ms.group:
             raise FieldMissingError(
-                "MeshSolution.group is None: the mesh solution has no element groups"
+                "The mesh solution has no element groups (MeshSolution.group)"
             )
-        Se = ms.mesh.get_element_area()[needed(ms.group, "group")[self.group]]
+        Se = ms.mesh.get_element_area()[ms.group[self.group]]
 
         # Constant component and twice the electrical frequency have same joule density values
         freqs = np.array([felec])
@@ -262,7 +262,7 @@ class LossModelJoule(LossModel):
         Se_all = meshsol.mesh.get_element_area()
 
         # Get element indices associated to group
-        Igrp = needed(meshsol.group, "group")[self.group]
+        Igrp = meshsol.group[self.group]
 
         # Get element surface associated to group
         Se = Se_all[Igrp]
@@ -353,7 +353,7 @@ class LossModelJoule(LossModel):
         Se_all = meshsol.mesh.get_element_area()
 
         # Get element indices associated to group
-        Igrp = needed(meshsol.group, "group")[self.group]
+        Igrp = meshsol.group[self.group]
 
         # Get element surface associated to group
         Se = Se_all[Igrp]

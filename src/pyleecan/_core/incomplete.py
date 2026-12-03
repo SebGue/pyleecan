@@ -20,6 +20,8 @@ from typing import Annotated, Any, Union, get_args, get_origin
 
 import numpy as np
 
+from pyleecan._core.custom_setters import _DEFERRED_SETTERS
+
 _ALLOWED = ContextVar("_ALLOWED", default=False)
 
 _REQUIRED: dict[type, frozenset[str]] = {}
@@ -120,7 +122,12 @@ def _placeholder(annotation):
     if kind in (list, dict, tuple, str, bool, int, float, complex):
         return kind()
     if isinstance(kind, type) and hasattr(kind, "model_construct"):
-        return kind.model_construct()  # A class of pyleecan, not validated again
+        # A class of pyleecan, not validated again, without its custom setters (no values)
+        token = _DEFERRED_SETTERS.set(frozenset(kind._custom_setters))
+        try:
+            return kind.model_construct()
+        finally:
+            _DEFERRED_SETTERS.reset(token)
     if kind is Callable or str(kind) == "collections.abc.Callable":
         return _no_function
     return 0.0

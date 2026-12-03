@@ -18,8 +18,7 @@ class Test_get_axes_list(TestCase):
     def test_SolutionMat(self):
         DELTA = 1e-10
 
-        solution = SolutionMat()
-        solution.field = np.array([[1, 2, 3], [2, 3, 4]])
+        solution = SolutionMat(field=np.array([[1, 2, 3], [2, 3, 4]]))
         solution.axis_name = ["time", "indice"]
         solution.axis_size = [2, 3]
 

@@ -466,7 +466,7 @@ class Output(PyleecanModel):
                 "Cannot calculate " + loss_name + " if OutMag.meshsolution is None"
             )
 
-        if group not in needed(meshsol.group, "group"):
+        if group not in meshsol.group:
             raise ValueError("Cannot calculate " + loss_name + " for group=" + group)
 
         suffix = "_S" if "stator" in group else "_R"

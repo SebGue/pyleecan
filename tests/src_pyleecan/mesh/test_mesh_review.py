@@ -61,8 +61,6 @@ def test_replace_solution(mesh):
 
 
 def test_needed():
-    with pytest.raises(ValueError, match="You must set mesh"):
-        incomplete_object(MeshSolution, mesh=None).needed_mesh()
     with pytest.raises(ValueError, match="You must set OP"):
         InputCurrent(OP=None).needed_OP()
     op = OPdq(N0=1000)

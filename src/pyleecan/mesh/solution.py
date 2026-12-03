@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from pydantic import Field
 
@@ -15,9 +15,9 @@ class Solution(PyleecanModel):
     type_element : str
         Type of element (Point, Segment2, Triangle3, etc.)
         Default: "triangle"
-    label : str or None
+    label : str
         Label to identify the solution
-        Default: None
+        Default: ""
     dimension : int
         Dimension of the physical problem
         Default: 2; Minimum: 1; Maximum: 3
@@ -26,9 +26,12 @@ class Solution(PyleecanModel):
         Default: ""
     """
 
+    _none_is_default: ClassVar[tuple[str, ...]] = ("label",)
+    """Fields whose None (files of v1) is their default"""
+
     type_element: str = "triangle"
     """Type of element (Point, Segment2, Triangle3, etc.)"""
-    label: str | None = None
+    label: str = ""
     """Label to identify the solution"""
     dimension: int = Field(default=2, ge=1, le=3)
     """Dimension of the physical problem"""

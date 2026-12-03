@@ -1,11 +1,10 @@
 from __future__ import annotations
 
-from typing import Optional, Union
+from typing import ClassVar, Optional, Union
 
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.mesh.gauss_point import GaussPoint
@@ -18,18 +17,18 @@ class ElementMat(PyleecanModel):
 
     Attributes
     ----------
-    connectivity : ndarray or None
+    connectivity : ndarray
         Matrix of connectivity for one element type
-        Default: None
+        Default: []
     nb_element : int
         Total number of elements
         Default: 0
     nb_node_per_element : int
         Define the number of node per element
         Default: 0
-    indice : ndarray or None
+    indice : ndarray
         Element indices
-        Default: None
+        Default: []
     ref_element : RefElement or None
         No description provided.
         Default: None
@@ -41,13 +40,16 @@ class ElementMat(PyleecanModel):
         Default: ScalarProductL2()
     """
 
-    connectivity: NDArray | None = None
+    _none_is_default: ClassVar[tuple[str, ...]] = ("connectivity", "indice")
+    """Fields whose None (files of v1) is their default"""
+
+    connectivity: NDArray = Field(default_factory=lambda: np.array([], dtype=int))
     """Matrix of connectivity for one element type"""
     nb_element: int = 0
     """Total number of elements"""
     nb_node_per_element: int = 0
     """Define the number of node per element"""
-    indice: NDArray | None = None
+    indice: NDArray = Field(default_factory=lambda: np.array([], dtype=int))
     """Element indices"""
     ref_element: RefElement | None = None
     """Reference element"""
@@ -94,21 +96,15 @@ class ElementMat(PyleecanModel):
 
             self.indice = np.array([new_index])
         else:
-            self.connectivity = np.vstack(
-                [needed(self.connectivity, "connectivity"), node_indices]
-            )
-            self.indice = np.concatenate(
-                [needed(self.indice, "indice"), np.array([new_index])]
-            )
+            self.connectivity = np.vstack([self.connectivity, node_indices])
+            self.indice = np.concatenate([self.indice, np.array([new_index])])
 
         self.nb_element += 1
 
         return True
 
-    def get_connectivity(
-        self, element_index: Optional[int] = None
-    ) -> Union[np.ndarray, None]:
-        """_summary_
+    def get_connectivity(self, element_index: Optional[int] = None) -> np.ndarray:
+        """Connectivity of the elements, or of one element
 
         Parameters
         ----------
@@ -119,8 +115,8 @@ class ElementMat(PyleecanModel):
 
         Returns
         -------
-        Union[np.ndarray, None]
-            Selected element connectivity. Return None if the index does not exist
+        np.ndarray
+            Selected element connectivity (empty if the index does not exist)
         """
 
         connectivity = self.connectivity
@@ -133,10 +129,10 @@ class ElementMat(PyleecanModel):
         if nb_element == 0:  # No element
             return np.array([[]])
 
-        indices = np.asarray(needed(indices, "indice"))
+        indices = np.asarray(indices)
         connectivity_index = (indices == element_index).nonzero()[0]
         if connectivity_index.size > 0:
-            return needed(connectivity, "connectivity")[connectivity_index[0], :]
+            return connectivity[connectivity_index[0], :]
         else:
             return np.array([[]])
 
@@ -160,15 +156,15 @@ class ElementMat(PyleecanModel):
         node_to_element = np.array([], dtype=int)
         connect = self.connectivity
 
-        if connect is None:
+        if connect.size == 0:
             return node_to_element
 
         if len(connect.shape) > 1:  # If there is more than 1 element
             idx_elem = (connect == node_indice).nonzero()[0]
-            node_to_element = needed(self.indice, "indice")[idx_elem]
+            node_to_element = self.indice[idx_elem]
 
         elif sum(connect == node_indice) > 0:
-            node_to_element = needed(self.indice, "indice")
+            node_to_element = self.indice
 
         return node_to_element
 
@@ -194,7 +190,11 @@ class ElementMat(PyleecanModel):
             interpolated field
 
         """
-        return needed(self.ref_element, "ref_element").interpolation(
+        if self.ref_element is None:
+            raise ValueError(
+                "ElementMat.interpolate needs the reference element (ref_element)"
+            )
+        return self.ref_element.interpolation(
             point=point, node_coord=node_coord, field=field
         )
 

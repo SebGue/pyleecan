@@ -322,7 +322,7 @@ class OutMag(PyleecanModel):
         if group_name is None:
             group_name = "rotor magnets"
         meshsolution = needed(self.meshsolution, "meshsolution")
-        if group_name in needed(meshsolution.group, "group").keys():
+        if group_name in meshsolution.group.keys():
             inds = meshsolution.get_indices_limited(
                 label="H", group_names=group_name, max_value=Hmax
             )
@@ -425,7 +425,7 @@ class OutMag(PyleecanModel):
                 # Case for B, H
 
                 # Calculate stator and rotor VectorField on time values
-                vf_S = needed(sol_S.field, "field").get_vectorfield_along(
+                vf_S = sol_S.field.get_vectorfield_along(
                     "time=axis_data",
                     "indice",
                     "z[smallestpattern]",
@@ -454,7 +454,7 @@ class OutMag(PyleecanModel):
                     field=sol_val,
                     axis_list=axis_list,
                     name=vf_S.name,
-                    symbol=needed(sol_S.label, "label"),
+                    symbol=sol_S.label,
                     unit=comp_S.unit,
                     type_element=sol_S.type_element,
                 )
@@ -463,7 +463,7 @@ class OutMag(PyleecanModel):
                 # Case for Az_elem, Az_node, mu
 
                 # Calculate stator and rotor DataTime on time values
-                dt_S = needed(sol_S.field, "field").get_data_along(
+                dt_S = sol_S.field.get_data_along(
                     "time=axis_data",
                     "indice",
                     "z[smallestpattern]",
@@ -489,7 +489,7 @@ class OutMag(PyleecanModel):
                     field=sol_val,
                     axis_list=axis_list,
                     name=dt_S.name,
-                    symbol=needed(sol_S.label, "label"),
+                    symbol=sol_S.label,
                     unit=dt_S.unit,
                     type_element=sol_S.type_element,
                 )

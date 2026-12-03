@@ -15,8 +15,31 @@ SAMPLES = {
 """Value of a required field, by type (1.5 for the others: the dimensions)"""
 
 
+def model_samples():
+    """Value of a required field typed by a model (abstract ones: a child)"""
+    # Imported when used: tests/data is imported by every test
+    from pyleecan.import_data import ImportMatrixVal
+    from pyleecan.scidatatool import Data1D, DataTime, VectorField
+
+    def data():
+        time = Data1D(name="time", unit="s", values=np.array([0.0, 1.0]))
+        return DataTime(name="B", symbol="B", unit="T", axes=[time], values=np.ones(2))
+
+    return {
+        "DataND": data,
+        "VectorField": lambda: VectorField(
+            name="B", symbol="B", components={"radial": data()}
+        ),
+        "Import": lambda: ImportMatrixVal(value=np.ones(2)),
+    }
+
+
 def sample(annotation):
     """Value accepted by a field without default"""
+    name = getattr(annotation, "__name__", "")
+    models = model_samples()
+    if name in models:
+        return models[name]()
     origin = get_origin(annotation)
     if origin is Annotated:
         return sample(get_args(annotation)[0])

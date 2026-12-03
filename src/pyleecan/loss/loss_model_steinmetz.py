@@ -188,9 +188,9 @@ class LossModelSteinmetz(LossModel):
             # Merge stator and rotor frame solutions on the same Time axis
             meshsol = needed(output.mag.get_meshsolution(), "meshsolution")
 
-        if meshsol.group is None:
+        if not meshsol.group:
             raise FieldMissingError(
-                "MeshSolution.group is None: the mesh solution has no element groups"
+                "The mesh solution has no element groups (MeshSolution.group)"
             )
         group_list = list(meshsol.group.keys())
 
@@ -204,7 +204,7 @@ class LossModelSteinmetz(LossModel):
             raise ValueError("Cannot calculate core losses if B is not in meshsolution")
 
         # Get element indices associated to group
-        Igrp = needed(meshsol.group, "group")[self.group]
+        Igrp = meshsol.group[self.group]
 
         # Get element surface associated to group
         Se = meshsol.mesh.get_element_area()[Igrp]
@@ -317,7 +317,7 @@ class LossModelSteinmetz(LossModel):
         per_a = meshsol.mesh.sym
 
         # Get element indices associated to group
-        Igrp = needed(meshsol.group, "group")[self.group]
+        Igrp = meshsol.group[self.group]
 
         # Get element surface associated to group
         Se = meshsol.mesh.get_element_area()[Igrp]
@@ -443,7 +443,7 @@ class LossModelSteinmetz(LossModel):
         Se_all = meshsol.mesh.get_element_area()
 
         # Get element indices associated to group
-        Igrp = needed(meshsol.group, "group")[self.group]
+        Igrp = meshsol.group[self.group]
 
         # Get element surface associated to group
         Se = Se_all[Igrp]

@@ -22,8 +22,9 @@ def test_plot_contour_1group(tmp_path):
     mesh.add_element([2, 3, 4], "triangle")
     mesh.element_dict["triangle"].indice = np.array([11, 12, 13])
 
-    solution = SolutionMat()
-    solution.field = np.array([[1, 2, 3], [2, 3, 4], [2, 3, 4], [2, 3, 4], [2, 3, 4]])
+    solution = SolutionMat(
+        field=np.array([[1, 2, 3], [2, 3, 4], [2, 3, 4], [2, 3, 4], [2, 3, 4]])
+    )
     solution.axis_name = ["time", "indice"]
     solution.axis_size = [5, 3]
     solution.indice = np.array([11, 12, 13])
@@ -65,9 +66,10 @@ def test_plot_contour_2group(tmp_path):
 
     mesh.element_dict["triangle"].indice = np.array([11, 12, 13, 98, 100, 101])
 
-    solution = SolutionMat()
-    solution.field = np.array(
-        [[1, 2, 3], [2, 3, 4], [2, 3, 4], [2, 3, 4], [2, 3, 4], [7, 8, 9]]
+    solution = SolutionMat(
+        field=np.array(
+            [[1, 2, 3], [2, 3, 4], [2, 3, 4], [2, 3, 4], [2, 3, 4], [7, 8, 9]]
+        )
     )
     solution.axis_name = ["indice", "time"]
     solution.axis_size = [6, 3]

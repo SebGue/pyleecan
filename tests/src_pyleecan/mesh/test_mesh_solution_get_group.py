@@ -77,9 +77,10 @@ def test_MeshMat_2group():
 
     mesh.element_dict["triangle"].indice = np.array([11, 12, 13, 98, 100, 101])
 
-    solution = SolutionMat()
-    solution.field = np.array(
-        [[1, 2, 3], [2, 3, 4], [2, 3, 4], [2, 3, 4], [2, 3, 4], [7, 8, 9]]
+    solution = SolutionMat(
+        field=np.array(
+            [[1, 2, 3], [2, 3, 4], [2, 3, 4], [2, 3, 4], [2, 3, 4], [7, 8, 9]]
+        )
     )
     solution.axis_name = ["indice", "time"]
     solution.axis_size = [6, 3]

@@ -206,9 +206,9 @@ class LossModelMagnet(LossModel):
             # Merge stator and rotor frame solutions on the same Time axis
             meshsol = needed(output.mag.get_meshsolution(), "meshsolution")
 
-        if meshsol.group is None:
+        if not meshsol.group:
             raise FieldMissingError(
-                "MeshSolution.group is None: the mesh solution has no element groups"
+                "The mesh solution has no element groups (MeshSolution.group)"
             )
         group_list = list(meshsol.group.keys())
 
@@ -244,12 +244,12 @@ class LossModelMagnet(LossModel):
         # Get list of element indices for each magnet
         list_Imag = []
         ind_list = []
-        for key in needed(meshsol.group, "group"):
+        for key in meshsol.group:
             if self.group in key and key != self.group:
                 ind = int(key.split("_")[-1])
                 ind_list.append(ind)
-                list_Imag.append(needed(meshsol.group, "group")[key])
-        ind_all = needed(meshsol.group, "group")[self.group]
+                list_Imag.append(meshsol.group[key])
+        ind_all = meshsol.group[self.group]
 
         # Calculate induced current density and loss density
         jj = 0
@@ -424,12 +424,12 @@ class LossModelMagnet(LossModel):
         # Get list of element indices for each magnet
         list_Imag = []
         ind_list = []
-        for key in needed(meshsol.group, "group"):
+        for key in meshsol.group:
             if self.group in key and key != self.group:
                 ind = int(key.split("_")[-1])
                 ind_list.append(ind)
-                list_Imag.append(needed(meshsol.group, "group")[key])
-        ind_all = needed(meshsol.group, "group")[self.group]
+                list_Imag.append(meshsol.group[key])
+        ind_all = meshsol.group[self.group]
 
         # Calculate induced current density and loss density
         jj = 0
@@ -543,12 +543,12 @@ class LossModelMagnet(LossModel):
         # Get list of element indices for each magnet
         list_Imag = []
         ind_list = []
-        for key in needed(meshsol.group, "group"):
+        for key in meshsol.group:
             if self.group in key and key != self.group:
                 ind = int(key.split("_")[-1])
                 ind_list.append(ind)
-                list_Imag.append(needed(meshsol.group, "group")[key])
-        Igrp = needed(meshsol.group, "group")[self.group]
+                list_Imag.append(meshsol.group[key])
+        Igrp = meshsol.group[self.group]
 
         # Calculate induced current density and loss density in each magnet
         time_val = axes_dict["time"].get_values(is_smallestperiod=True)

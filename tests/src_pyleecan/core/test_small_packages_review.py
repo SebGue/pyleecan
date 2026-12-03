@@ -6,6 +6,7 @@ import pytest
 
 from pyleecan import load_machine
 from pyleecan.interfaces.elmer.section import Section
+from pyleecan.errors import CheckTypeError
 from pyleecan.import_data.import_data import ImportData
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
@@ -40,7 +41,6 @@ def test_xls_all_sheets(tmp_path):
 @pytest.mark.parametrize(
     "method, message",
     [
-        (ImportData().get_data, "You must set field"),
         (
             lambda: MatElectrical(rho=1, alpha=None).get_resistivity(T_op=50),
             "Cannot calculate resistivity if alpha is None",
@@ -52,13 +52,19 @@ def test_missing_value(method, message):
         method()
 
 
+def test_import_data_field_required():
+    """The source of the data is given to the constructor"""
+    with pytest.raises(CheckTypeError, match="field"):
+        ImportData()
+
+
 def test_no_matrix():
     assert ImportMatrixVal().get_data() is None  # Material without B(H) curve
 
 
 def test_mode():
     with pytest.raises(NotImplementedError):
-        Mode().get_shape_xyz()
+        Mode(field=np.zeros((1, 3))).get_shape_xyz()
 
 
 def test_find_binary_elmer():

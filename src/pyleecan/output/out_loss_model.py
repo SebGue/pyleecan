@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
 
@@ -31,9 +31,9 @@ class OutLossModel(PyleecanModel):
     coeff_dict : dict or None
         dict of coefficients to compute the scalar value with respcet to frequency
         Default: None
-    group : str or None
+    group : str
         group to which the loss applies
-        Default: None
+        Default: ""
     loss_model : str or None
         The name of the loss model used to compute the loss stored in this output
         Default: None
@@ -45,13 +45,16 @@ class OutLossModel(PyleecanModel):
         Default: None
     """
 
+    _none_is_default: ClassVar[tuple[str, ...]] = ("group",)
+    """Fields whose None (files of v1) is their default"""
+
     name: str = ""
     """Name of the loss"""
     loss_density: NDArray | None = None
     """Loss density """
     coeff_dict: dict[str, Any] | None = None
     """dict of coefficients to compute the scalar value with respcet to frequency"""
-    group: str | None = None
+    group: str = ""
     """group to which the loss applies"""
     loss_model: str | None = None
     """The name of the loss model used to compute the loss stored in this output"""
@@ -101,8 +104,8 @@ class OutLossModel(PyleecanModel):
                 new_coeff_dict[key] += value
             else:
                 new_coeff_dict[key] = value
-        new_group = needed(self.group, "group") + " + " + needed(other_group, "group")
-        new_name = needed(self.name, "name") + " + " + needed(other_name, "name")
+        new_group = self.group + " + " + needed(other_group, "group")
+        new_name = self.name + " + " + needed(other_name, "name")
         return OutLossModel(
             name=new_name,
             loss_density=new_loss_density,
@@ -150,8 +153,8 @@ class OutLossModel(PyleecanModel):
                 new_coeff_dict[key] += value
             else:
                 new_coeff_dict[key] = value
-        new_group = needed(self.group, "group") + " + " + needed(other_group, "group")
-        new_name = needed(self.name, "name") + " + " + needed(other_name, "name")
+        new_group = self.group + " + " + needed(other_group, "group")
+        new_name = self.name + " + " + needed(other_name, "name")
         return OutLossModel(
             name=new_name,
             loss_density=new_loss_density,
@@ -200,8 +203,8 @@ class OutLossModel(PyleecanModel):
                 new_coeff_dict[key] -= value
             else:
                 new_coeff_dict[key] = -value
-        new_group = needed(self.group, "group") + " - " + needed(other_group, "group")
-        new_name = needed(self.name, "name") + " - " + needed(other_name, "name")
+        new_group = self.group + " - " + needed(other_group, "group")
+        new_name = self.name + " - " + needed(other_name, "name")
         return OutLossModel(
             name=new_name,
             loss_density=new_loss_density,
@@ -249,8 +252,8 @@ class OutLossModel(PyleecanModel):
                 new_coeff_dict[key] -= value
             else:
                 new_coeff_dict[key] = -value
-        new_group = needed(self.group, "group") + " - " + needed(other_group, "group")
-        new_name = needed(self.name, "name") + " - " + needed(other_name, "name")
+        new_group = self.group + " - " + needed(other_group, "group")
+        new_name = self.name + " - " + needed(other_name, "name")
         return OutLossModel(
             name=new_name,
             loss_density=new_loss_density,
@@ -368,8 +371,8 @@ class OutLossModel(PyleecanModel):
         loss_density = needed(self.loss_density, "loss_density")
         if loss_density.shape[-1] != Nelem:
             loss_density_all = np.zeros((loss_density.shape[0], Nelem), dtype=float)
-            group = needed(ms_mag.group, "group")
-            loss_density_all[:, group[needed(self.group, "group")]] = loss_density
+            group = ms_mag.group
+            loss_density_all[:, group[self.group]] = loss_density
             loss_density = loss_density_all
         label = f"{self.name} loss density"
         if loss_density.shape[0] == 1:  # Frequency model: average value

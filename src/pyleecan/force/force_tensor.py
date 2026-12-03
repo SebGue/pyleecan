@@ -170,7 +170,7 @@ class ForceTensor(Force):
         # Loop on elements and nodes for nodal forces
         f, connect = self.element_loop(mesh, B, H, mu, indice, dim, Nt_tot)
 
-        indices_nodes = needed(mesh.node.indice, "indice").copy()
+        indices_nodes = mesh.node.indice.copy()
         Indices_Point = Data1D(name="indice", values=indices_nodes, is_components=True)
 
         # Time axis goes back to first axis
@@ -381,7 +381,7 @@ class ForceTensor(Force):
                 )
 
                 # Loop on edges
-                node_indices = np.asarray(needed(mesh.node.indice, "indice"))
+                node_indices = np.asarray(mesh.node.indice)
                 for n in range(nb_node_per_element):
                     # Get current node + next node indices (both needed since pression will be computed on edges because of Green Ostrogradski)
                     node_indice = np.where(node_indices == node_number[n])[0][0]

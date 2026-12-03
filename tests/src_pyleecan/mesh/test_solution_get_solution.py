@@ -19,8 +19,7 @@ class Test_get_solution(TestCase):
     def test_SolutionMat(self):
         DELTA = 1e-10
 
-        solution = SolutionMat()
-        solution.field = array([[1, 2, 3], [2, 3, 4]])
+        solution = SolutionMat(field=array([[1, 2, 3], [2, 3, 4]]))
         solution.axis_name = ["time", "indice"]
         solution.axis_size = [2, 3]
 

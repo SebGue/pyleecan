@@ -148,7 +148,7 @@ class OutLoss(PyleecanModel):
             # Get mesh and groups from magnetic meshsolution
             meshsol = needed(outmag.meshsolution, "meshsolution")
             mesh = meshsol.mesh
-            group = needed(meshsol.group, "group")
+            group = meshsol.group
 
             # Get axes
             first = next(iter(self.loss_dict.values()))
@@ -169,7 +169,7 @@ class OutLoss(PyleecanModel):
             # Get loss density values stored in OutLossModelTime objects
             loss_density = np.zeros((Ndim1, Nelem), dtype=float)
             for outloss in self.loss_dict.values():
-                Igrp = group[needed(outloss.group, "group")]
+                Igrp = group[outloss.group]
                 loss_density[:, Igrp] += outloss.loss_density
 
             # Build SolutionData (labelled by its symbol)
