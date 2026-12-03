@@ -127,8 +127,11 @@ class Electrical(PyleecanModel):
 
         return out_dict
 
-    def gen_drive(self, output: Output) -> None:
+    def gen_drive(self, output: Output) -> dict:
         """Generate the drive for the equivalent electrical circuit (only PWM drive for now)
+
+        The PWM signal is computed on its own fine time axis (``PWM.fs``), its spectrum filtered, then the voltage
+        is given on the time axis of the simulation (with the filtered spectrum).
 
         Parameters
         ----------
@@ -136,6 +139,11 @@ class Electrical(PyleecanModel):
             an Electrical object
         output : Output
             an Output object
+
+        Returns
+        -------
+        out_dict : dict
+            "Us": stator voltage (DataDual) on the time axis of the simulation, with the filtered spectrum
         """
 
         get_logger(self).info("Calculating PWM voltage")
@@ -194,14 +202,20 @@ class Electrical(PyleecanModel):
             values=Uabc,
         )
 
-        # Get DataFreq object and frequency axis by taking FFT
-        Us_df = Us_dt.get_data_along("freqs<" + str(self.freq_max), "phase")
+        if PWM.typePWM in [7, 8]:
+            # Continuous PWM (SVPWM, SPWM): spectrum on the theoretical frequencies (fundamental and sidebands
+            # of the switching frequency), without the spectral leakage of the FFT
+            freqs_th, _ = output.elec.comp_PWM_theoretical_frequencies(self.freq_max)
+            Us_df = Us_dt.filter_spectral_leakage(freqs_th)
+        else:
+            # Get DataFreq object and frequency axis by taking FFT
+            Us_df = Us_dt.get_data_along("freqs<" + str(self.freq_max), "phase")
         Freqs = Us_df.axes[0]
         freqs = Freqs.get_values()
 
         # Filter frequencies with low amplitude and create new frequency axis
         Un_norm = np.linalg.norm(Us_df.values, axis=-1)
-        Iamp_n = Un_norm > 1e-2 * Un_norm.max()
+        Iamp_n = Un_norm > 1e-3 * Un_norm.max()
         Us_df.axes[0] = Data1D(
             name=Freqs.name,
             unit=Freqs.unit,
@@ -213,11 +227,13 @@ class Electrical(PyleecanModel):
         )
         Us_df.values = Us_df.values[Iamp_n, :]
 
-        # Store voltage spectrum in OutElec
-        output.elec.Us = Us_dt.to_datadual(datafreq=Us_df)
-
-        # Store Time_PWM axis in axes_dict
-        output.elec.axes_dict["time"] = Time_PWM
+        # Voltage on the time axis of the simulation, with the filtered spectrum
+        Us_dt_simu = Us_dt.get_data_along(
+            "time=axis_data",
+            "phase[]",
+            axis_data={"time": output.elec.axes_dict["time"].get_values()},
+        )
+        return {"Us": Us_dt_simu.to_datadual(datafreq=Us_df)}
 
     def run(self, *, output: Output) -> None:
         """Run the Electrical module
@@ -303,21 +319,13 @@ class Electrical(PyleecanModel):
                 output.elec.PWM.U0 = abs(U0c)
                 output.elec.PWM.Phi0 = np.angle(U0c)
 
-                # Calculate PWM voltage
-                self.gen_drive(output)
+            # Calculate PWM voltage
+            out_dict = self.gen_drive(output)
 
-            else:
-                # Voltage driven mode
-                # Calculate PWM voltage first
-                self.gen_drive(output)
-
-                # Solve the electrical equivalent circuit for fundamental voltage
-                # to get fundamental current
-                out_dict = eec_out.solve()
-
-            # Solve for each voltage harmonics in case of PWM
-            out_dict["Is_PWM"] = eec_out.solve_PWM(
+            # Currents of every voltage harmonic, the fundamental included (0 Hz in the dqh frame)
+            out_dict |= eec_out.solve_PWM(
                 output,
+                Us=out_dict["Us"],
                 is_skin_effect_inductance=self.is_skin_effect_inductance
                 and self.type_skin_effect != 0,
             )

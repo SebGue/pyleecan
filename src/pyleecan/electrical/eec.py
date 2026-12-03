@@ -304,10 +304,13 @@ class EEC(PyleecanModel):
     def solve_PWM(
         self,
         output: Output,
-        is_dqh_freq: bool = False,
+        *,
+        Us: DataND,
         is_skin_effect_inductance: bool = False,
-    ) -> DataFreq:
-        """Get stator current harmonics due to PWM harmonics
+        is_filter_freqs: bool = False,
+        rtol: float = 1e-6,
+    ) -> dict:
+        """Stator currents of the PWM voltage, for each voltage harmonic
 
         Parameters
         ----------
@@ -315,15 +318,19 @@ class EEC(PyleecanModel):
             an EEC object
         output: Output
             An Output object
-        is_dqh_freq: bool
-            True to consider frequencies in dqh frame
+        Us : DataND
+            Stator voltage over frequencies (and time) and phases
         is_skin_effect_inductance : bool
             True to include skin effect on inductance
+        is_filter_freqs : bool
+            True to leave out the harmonics whose magnitude is lower than rtol times the largest one
+        rtol : float
+            Relative tolerance of the filter of the harmonics
 
         Returns
-        ------
-        Is_PWM : DataFreq
-            Stator current harmonics as DataFreq
+        -------
+        out_dict : dict
+            "Is": stator currents; "Id", "Iq", "Ud", "Uq": the fundamental
         """
         raise AbstractClassError(
             "EEC is an abstract class, please create one of its daughters."

@@ -520,6 +520,12 @@ use cases of Step 14) and many `.h5` result files (to check the migration tool).
   list kept outside the repository (machine and project names, the private paths).
 
 - [x] Guard installed and checked on a dry run (2026-12-02).
+- [x] EEC with PWM made public (maintainer, 2026-12-03): `solve_PWM` in the dqh frame with the incremental
+      inductances, the PWM voltage on the time axis of the simulation, the theoretical frequencies of the
+      continuous PWM. Checked against the circuit of a phase (Ld = Lq: exact for every harmonic, both directions of
+      the currents), which found the sign of the harmonics with `current_dir=-1` and the last multiple of the
+      switching frequency left out of the theoretical frequencies. Not taken: the dqh axes of the machines with
+      more than 3 phases (with the 5-phase machine), `ElecLUTdq.Irms_max` (with Step 13).
 - [ ] Migration tool on the private `.h5` files and notebooks (local report only: failures fixed in the tool).
       `.h5` (2026-12-02): 126 converted, 104 loaded by v2; the 22 others hold classes of the private work not in
       v2 yet (`LUTdqGrid`: 19, a time-domain loss model: 3), so with Step 13. Found: an unknown class in a field

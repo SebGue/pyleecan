@@ -135,7 +135,8 @@ class InputCurrent(InputVoltage):
                     axes=[Freqs, Phases],
                     values=Is_val,
                 )
-                outelec.OP = self.OP
+                # A copy: the electrical model stores its results in the operating point of the output
+                outelec.OP = OP.model_copy(deep=True)
                 outelec.Is = Is.get_data_along(
                     "time=axis_data",
                     "phase",
@@ -149,7 +150,8 @@ class InputCurrent(InputVoltage):
                             "InputCurrent.Is, InputCurrent.OP.Id_ref, and InputCurrent.OP.Iq_ref missing"
                         )
                 else:
-                    outelec.OP = self.OP
+                    # A copy: the electrical model stores its results in the operating point of the output
+                    outelec.OP = OP.model_copy(deep=True)
                     outelec.Is = None
             else:
                 Is_val = self.Is.get_data()

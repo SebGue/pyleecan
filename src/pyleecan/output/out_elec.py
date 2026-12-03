@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.electrical.eec import EEC
 from pyleecan.import_data.import_gen_pwm import ImportGenPWM
@@ -123,6 +124,58 @@ class OutElec(PyleecanModel):
     """RMS linear current density along airgap"""
     Erms: float | None = Field(default=None, json_schema_extra={"unit": "V"})
     """RMS back-emf"""
+
+    def comp_PWM_theoretical_frequencies(
+        self, freq_max: float = 50e3
+    ) -> tuple[np.ndarray, list[tuple[int, int]]]:
+        """Theoretical frequencies of a continuous PWM (SPWM, SVPWM): the fundamental, and the sidebands
+        n * fswi + k * felec around each multiple n of the switching frequency (k odd and not a multiple of 3 for
+        n even, k even for n odd)
+
+        Parameters
+        ----------
+        self : OutElec
+            an OutElec object
+        freq_max : float
+            Maximum frequency [Hz]
+
+        Returns
+        -------
+        freqs_th : ndarray
+            Theoretical frequencies up to freq_max, sorted
+        orders_list : list
+            (n, k) orders of the sidebands (some above freq_max)
+        """
+        OP, PWM = self.OP, self.PWM
+        if OP is None or PWM is None:
+            raise FieldMissingError(
+                "OutElec.OP or PWM is None: generate the input first (gen_input)"
+            )
+        felec = OP.get_felec()
+        fswi = PWM.fswi
+        freqs = [felec]
+        orders_list = []
+
+        # Number of sidebands on each side of a multiple of the switching frequency
+        Nsb = 3
+        for n in range(1, int(freq_max // fswi) + 1):
+            if n % 2 == 0:
+                # Even multiple of fswi: odd multiples of felec, except the multiples of 3
+                for k in range(-2 * Nsb - 1, 2 * Nsb + 2, 2):
+                    if k % 3 != 0:
+                        freqs.append(n * fswi + k * felec)
+                        orders_list.append((n, k))
+            else:
+                # Odd multiple of fswi: even multiples of felec
+                for k in range(-2 * Nsb, 2 * Nsb + 1, 2):
+                    if k != 0:
+                        freqs.append(n * fswi + k * felec)
+                        orders_list.append((n, k))
+
+        freqs_th = np.sort(freqs)
+        freqs_th = freqs_th[freqs_th <= freq_max]
+
+        return freqs_th, orders_list
 
     def get_electrical(
         self,
@@ -634,33 +687,10 @@ class OutElec(PyleecanModel):
 
             # Ir.plot_3D_Data("time", "phase", is_shading_flat=True)
 
-        if "Is_PWM" in out_dict:
-            # Merge current PWM harmonics with fundamental current
-            # Get PWM current from out_dict
-            Is_PWM = out_dict.pop("Is_PWM")
+        if "Is" in out_dict:
+            # Currents of the PWM voltage (all harmonics, the fundamental included)
+            self.Is = out_dict["Is"]
 
-            # Merge Spectrums
-            # Get fundamental current spectrum
-            Is = self.get_Is(is_freq=True, output=output)
-            felec = OP.get_felec()
-            Is_fund = Is.get_along("freqs=" + str(felec), "phase")[Is.symbol]
-            # Get PWM frequency vector
-            freqs = Is_PWM.axes[0].get_values()
-            Ifund = np.where(np.abs(freqs - felec) < 1e-4)[0]
-            if Ifund.size == 0:
-                # Add felec at the first place
-                freqs = np.insert(freqs, 0, felec, axis=0)
-                # Add fundamental values
-                Is_val = np.insert(Is_PWM.values, 0, Is_fund, axis=0)
-                # Store values in Is
-                Isort = np.argsort(freqs)
-                Is.axes[0].values = freqs[Isort]
-                Is.values = Is_val[Isort, :]
-            else:
-                # felec already in frequency axis, simply replace by fundamental value
-                Is.axes[0].values = freqs
-                Is_PWM.values[Ifund, :] = Is_fund
-                Is.values = Is_PWM.values
-
-            # Store current in OutElec
-            self.Is = Is
+        if "Us" in out_dict:
+            # PWM voltage
+            self.Us = out_dict["Us"]

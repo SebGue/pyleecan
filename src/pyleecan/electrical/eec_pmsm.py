@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import numpy as np
 from pydantic import Field
@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from pyleecan.output.lut_dq import LUTdq
     from pyleecan.output.lut_dq_grid import LUTdqGrid
     from pyleecan.output.output import Output
+    from pyleecan.scidatatool.data_nd import DataND
     from pyleecan.scidatatool.normalization import Normalization
 
 
@@ -603,11 +604,17 @@ class EEC_PMSM(EEC):
     def solve_PWM(
         self,
         output: Output,
-        is_dqh_freq: bool = False,
+        *,
+        Us: DataND,
         is_skin_effect_inductance: bool = False,
-    ) -> DataFreq:
-        """Get stator current harmonics due to PWM harmonics
-        TODO: validation with transient FEA simulation
+        is_filter_freqs: bool = False,
+        rtol: float = 1e-6,
+    ) -> dict:
+        """Stator currents of the PWM voltage: the circuit solved in the dqh frame for each voltage harmonic, the
+        fundamental included (0 Hz in the dqh frame, with the voltage of the magnets)
+
+        The harmonics use the incremental inductances (``Ld_inc``, ``Lq_inc``, given by a look-up table on a grid;
+        the secant ones without), the coupling terms the secant inductances.
 
         Parameters
         ----------
@@ -615,20 +622,36 @@ class EEC_PMSM(EEC):
             an EEC_PMSM object
         output: Output
             An Output object
-        is_dqh_freq: bool
-            True to consider frequencies in dqh frame (generate resonances in current)
+        Us : DataND
+            Stator voltage over frequencies (and time) and phases (``Electrical.gen_drive``)
         is_skin_effect_inductance : bool
             True to include skin effect on inductance
+        is_filter_freqs : bool
+            True to leave out the harmonics whose magnitude is lower than rtol times the largest one
+        rtol : float
+            Relative tolerance of the filter of the harmonics
 
         Returns
-        ------
-        Is_PWM : DataFreq
-            Stator current harmonics as DataFreq
+        -------
+        out_dict : dict
+            "Is": stator currents (DataDual) on the time axis of the simulation; "Id", "Iq", "Ud", "Uq": the
+            fundamental (0 Hz in the dqh frame)
         """
         OP = self.OP
         if OP is None:
             raise FieldMissingError(
                 f"{type(self).__name__}.OP is not set: the electrical model sets it, or set the operating point"
+            )
+        R1, Ld, Lq = self.R1, self.Ld, self.Lq
+        if R1 is None or Ld is None or Lq is None:
+            raise FieldMissingError(
+                f"{type(self).__name__}: R1, Ld and Lq are not computed: call comp_parameters first"
+            )
+        phase_dir, current_dir = output.elec.phase_dir, output.elec.current_dir
+        axes_dict = output.elec.axes_dict
+        if phase_dir is None or current_dir is None or axes_dict is None:
+            raise FieldMissingError(
+                "OutElec.phase_dir, current_dir or axes_dict is None: generate the input first (gen_input)"
             )
         get_logger(self).info("Calculating PWM current harmonics")
 
@@ -636,119 +659,97 @@ class EEC_PMSM(EEC):
         felec = OP.get_felec()
 
         # Get stator winding phase number
-        qs = output.simu.machine.stator.winding.qs
+        machine = output.simu.machine
+        qs = machine.stator.winding.qs
 
-        # Get PWM frequencies in abc frame
-        if output.elec.Us is None:
-            raise FieldMissingError(
-                "OutElec.Us is None: the PWM voltage is not computed"
-            )
-        freqs_n = output.elec.Us.get_axes("freqs")[0].values
-
-        # Get stator voltage harmonics in dqh frame
-        Us_PWM = output.elec.get_Us(
-            is_dqh=True, is_harm_only=True, is_freq=True, output=output
+        # Get stator voltage harmonics in dqh frame: the transformation of the spectrum whatever the class of
+        # Us (a DataDual has its own n2dqh, on its time data), as OutElec.get_electrical
+        Us_dqh = DataFreq.n2dqh(
+            cast("DataFreq", Us),
+            is_dqh_rms=True,
+            phase_dir=phase_dir,
+            current_dir=current_dir,
+            felec=felec,
         )
-        result = Us_PWM.get_along("freqs", "phase")
-        Udqh_val = result[Us_PWM.symbol]
+        result = Us_dqh.get_along("freqs", "phase")
+        Udqh_val = result[Us_dqh.symbol]
         freqs_dqh = result["freqs"]
 
-        # # Plot Us_n and U_dqh
-        # output.elec.Us.plot_2D_Data("freqs", "phase[0]")
-        # Us_PWM.plot_2D_Data("freqs=[0,200]", "phase[0]")
+        if is_filter_freqs:
+            # Filter Udqh_val zeros values
+            Udqh_norm = np.linalg.norm(Udqh_val, axis=-1)
+            Iamp = Udqh_norm > rtol * Udqh_norm.max()
+            freqs_dqh = freqs_dqh[Iamp]
+            Udqh_val = Udqh_val[Iamp, :]
 
-        # Filter Udqh_val zeros values
-        Udqh_norm = np.linalg.norm(Udqh_val, axis=-1)
-        Iamp = Udqh_norm > 1e-6 * Udqh_norm.max()
-        freqs_dqh = freqs_dqh[Iamp]
-        Udqh_val = Udqh_val[Iamp, :]
-
-        # Init current harmonics matrix
-        Idqh_val = np.zeros((freqs_dqh.size, qs), dtype=complex)
-
-        if is_dqh_freq:
-            # Take dqh frequency values
-            fn_dqh = freqs_dqh
-        else:
-            # Look for frequency value in n frame for each frequency in dqh frame
-            fn_dqh = np.zeros(freqs_dqh.size)
-            fn_pos = freqs_dqh + felec
-            fn_neg = freqs_dqh - felec
-            for ii, (fpos, fneg) in enumerate(zip(fn_pos, fn_neg)):
-                fn_ii = None
-                jj = 0
-                while fn_ii is None and jj < freqs_n.size:
-                    if (
-                        np.abs(fpos - freqs_n[jj]) < 1e-4
-                        or np.abs(fneg - freqs_n[jj]) < 1e-4
-                    ):
-                        fn_ii = freqs_n[jj]
-                    elif (
-                        np.abs(fpos + freqs_n[jj]) < 1e-4
-                        or np.abs(fneg + freqs_n[jj]) < 1e-4
-                    ):
-                        fn_ii = -freqs_n[jj]
-                    else:
-                        jj += 1
-                if fn_ii is None:
-                    raise Exception("Cannot map dqh frequency back to n frequency")
-                else:
-                    fn_dqh[ii] = fn_ii
-
-            fn_dqh[np.abs(fn_dqh) < felec] = felec
+        Ifund = np.where(np.abs(freqs_dqh) < 1e-4)[0]
+        if Ifund.size == 0:
+            raise ValueError(
+                "The PWM voltage has no fundamental (0 Hz in the dqh frame): check PWM.U0"
+            )
+        Ifund = Ifund[0]
 
         if self.type_skin_effect:
-            CondS = output.simu.machine.stator.winding.conductor
+            CondS = machine.stator.winding.conductor
             # Calculate skin effect coefficient on stator resistance
             Xkr_skinS = CondS.comp_skin_effect_resistance(
-                freq=fn_dqh,
+                freq=freqs_dqh,
                 T_op=self.Tsta,
                 T_ref=20,
-                winding=output.simu.machine.stator.winding,
-                lam=output.simu.machine.stator,
+                winding=machine.stator.winding,
+                lam=machine.stator,
             )
             if is_skin_effect_inductance:
                 # Calculate skin effect coefficient on stator inductances
                 Xke_skinS = CondS.comp_skin_effect_inductance(
-                    freq=fn_dqh,
+                    freq=freqs_dqh,
                     T_op=self.Tsta,
                     T_ref=20,
-                    winding=output.simu.machine.stator.winding,
-                    lam=output.simu.machine.stator,
+                    winding=machine.stator.winding,
+                    lam=machine.stator,
                 )
             else:
                 Xke_skinS = 1
         else:
             Xkr_skinS, Xke_skinS = 1, 1
 
-        # Calculate impedances to solve linear system for all frequencies
-        # (from Wenli Liang thesis if is_dqh_freq=True but generate resonances in current harmonics at specific frequencies)
-        we = int(is_dqh_freq) * 2 * np.pi * felec
-        wh = 2 * np.pi * fn_dqh
-        R1 = self.R1
-        Ld, Lq = self.Ld, self.Lq
-        if R1 is None or Ld is None or Lq is None:
-            raise FieldMissingError(
-                f"{type(self).__name__}: R1, Ld and Lq are not computed: call comp_parameters first"
-            )
-        a = R1 * Xkr_skinS + 1j * wh * Ld * Xke_skinS
-        b = -we * Lq * Xke_skinS
-        c = we * Ld * Xke_skinS
-        d = R1 * Xkr_skinS + 1j * wh * Lq * Xke_skinS
+        # Apply skin effect coefficient (incremental inductances: the secant ones without look-up table)
+        Rs = R1 * Xkr_skinS
+        Ld_inc = (Ld if self.Ld_inc is None else self.Ld_inc) * Xke_skinS
+        Lq_inc = (Lq if self.Lq_inc is None else self.Lq_inc) * Xke_skinS
+        Ld_sec = Ld * Xke_skinS
+        Lq_sec = Lq * Xke_skinS
+
+        # Calculate impedances to solve linear system for all frequencies (dq model of Wenli Liang's thesis)
+        # Pulsation of the harmonics in the direction of the currents (the frame of the transformation turns with
+        # them): with the other direction, each harmonic would get the impedance of the one 2 * felec away
+        we = 2 * np.pi * felec
+        wh = current_dir * 2 * np.pi * freqs_dqh
+        a = Rs + 1j * wh * Ld_inc
+        b = -we * Lq_sec
+        c = we * Ld_sec
+        d = Rs + 1j * wh * Lq_inc
         det = a * d - c * b
 
+        # Second member: voltage, and the back-emf of the magnets at 0 Hz (as solve)
+        Vd = np.array(Udqh_val[:, 0])
+        Vq = np.array(Udqh_val[:, 1])
+        if self.Phid_mag is not None:
+            Vq[Ifund] -= we * self.Phid_mag
+        if self.Phiq_mag is not None:
+            Vd[Ifund] += we * self.Phiq_mag
+
         # Calculate current harmonics
-        # Calculate Id
-        Idqh_val[:, 0] = (d * Udqh_val[:, 0] - b * Udqh_val[:, 1]) / det
-        # Calculate Iq
-        Idqh_val[:, 1] = (-c * Udqh_val[:, 0] + a * Udqh_val[:, 1]) / det
+        Idqh_val = np.zeros((freqs_dqh.size, qs), dtype=complex)
+        Idqh_val[:, 0] = (d * Vd - b * Vq) / det
+        Idqh_val[:, 1] = (-c * Vd + a * Vq) / det
 
         # Create frequency axis
-        if Us_PWM.axes is None:
+        if Us_dqh.axes is None:
             raise FieldMissingError(
                 "DataFreq.axes is None: the PWM voltage has no axes"
             )
-        Freqs_PWM = Us_PWM.axes[0]
+        Freqs_PWM = Us_dqh.axes[0]
 
         norm_freq: dict[str, Normalization] = {}
         if Freqs_PWM.normalizations is not None and len(Freqs_PWM.normalizations) > 0:
@@ -764,36 +765,37 @@ class EEC_PMSM(EEC):
         )
 
         # Create DataFreq in DQH Frame
-        Is_PWM_dqh = DataFreq(
+        Is_dqh = DataFreq(
             name="Stator current",
             unit="A",
             symbol="I_s",
-            axes=[Freqs, Us_PWM.axes[1].model_copy(deep=True)],
+            axes=[Freqs, Us_dqh.axes[1].model_copy(deep=True)],
             values=Idqh_val,
         )
 
-        # # Plot PWM current in dqh frame over frequency
-        # Is_PWM_dqh.plot_2D_Data("freqs=[0,20000]", "phase[]")
-
         # Convert I_dqh spectrum back to stator frame
-        out_OP = output.elec.OP
-        phase_dir, current_dir = output.elec.phase_dir, output.elec.current_dir
-        if out_OP is None or phase_dir is None or current_dir is None:
-            raise FieldMissingError(
-                "OutElec.OP, phase_dir or current_dir is None: generate the input first (gen_input)"
-            )
-        Is_PWM_n = Is_PWM_dqh.dqh2n(
+        Is_df = Is_dqh.dqh2n(
             n=qs,
             phase_dir=phase_dir,
             current_dir=current_dir,
-            felec=out_OP.get_felec(),
+            felec=felec,
             is_n_rms=False,
         )
 
-        # Reduce current to original voltage frequencies
-        Is_PWM_n = Is_PWM_n.get_data_along("freqs=" + str(freqs_n.tolist()), "phase")
+        # Currents on the time axis of the simulation, with their spectrum
+        Is_dt = Is_df.get_data_along(
+            "time=axis_data",
+            "phase[]",
+            axis_data={"time": axes_dict["time"].get_values()},
+        )
 
-        return Is_PWM_n
+        return {
+            "Is": Is_dt.to_datadual(datafreq=Is_df),
+            "Ud": Udqh_val[Ifund, 0].real,
+            "Uq": Udqh_val[Ifund, 1].real,
+            "Id": Idqh_val[Ifund, 0].real,
+            "Iq": Idqh_val[Ifund, 1].real,
+        }
 
     def update_from_grid(self, LUT_grid: LUTdqGrid, *, machine: Machine) -> None:
         """Set the parameters of the EEC at its operating point from a look-up table on a grid: resistance,

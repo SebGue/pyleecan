@@ -128,6 +128,16 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   (the ones given, the others fitted), and reads the loss data only to fit. `OPMatrix.get_OP_array` raises
   `OPMatrixException` for a column which is not set. `LossModelMagnet.comp_kseg`: `Lmag` None is the length of
   the lamination.
+- **Currents of a PWM voltage** (`EEC_PMSM.solve_PWM`): the circuit solved in the dqh frame for each voltage
+  harmonic, the fundamental included (0 Hz, with the back-emf of the magnets), with the incremental inductances
+  for the harmonics (`Ld_inc`, `Lq_inc`, from a `LUTdqGrid`; the secant ones without) and the secant ones for
+  the coupling terms; it returns the currents and the fundamental (`Id`, `Iq`, `Ud`, `Uq`) instead of a
+  spectrum merged afterwards (`is_dqh_freq` removed). Fixed: with the default direction of the currents
+  (`current_dir=-1`), each harmonic got the impedance of the one `2 * felec` away. `Electrical.gen_drive` returns
+  the voltage on the time axis of the simulation (the time axis is no longer replaced by the one of the PWM);
+  continuous PWM (SPWM, SVPWM) on their theoretical frequencies, without the spectral leakage of the FFT
+  (`OutElec.comp_PWM_theoretical_frequencies`). `InputCurrent` gives a copy of its operating point to the
+  output: the electrical model no longer changes the input.
 - **Interfaces, use cases, GUI**: the Motor-CAD converter without machine raises `ConvertionError` ("The
   converter has no machine"); the FEMM handlers raise `FEMMError` when FEMM is not open. Required in the
   constructor: `P_obj_path` and `other_key_list` of `RuleSimple`, `param` and `equation` of `RuleEquation`,
