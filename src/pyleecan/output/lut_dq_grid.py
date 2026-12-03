@@ -5,7 +5,6 @@ from typing import ClassVar
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.lazy_modules import scipy_interpolate
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.output.lut_dq import LUTdq
@@ -110,9 +109,14 @@ class LUTdqGrid(LUTdq):
             raise ValueError(
                 f"{name} is not a quantity of the grid: {', '.join(self.GRID_QUANTITIES)}"
             )
+        values = getattr(self, name)
+        if self.Id is None or self.Iq is None or values is None:
+            raise ValueError(
+                f"The grid has no {name} values: set it first (set_from_LUTdq)"
+            )
         interpolant = scipy_interpolate.RegularGridInterpolator(
-            (needed(self.Id, "Id"), needed(self.Iq, "Iq")),
-            needed(getattr(self, name), name),
+            (self.Id, self.Iq),
+            values,
             method="linear",
             bounds_error=False,
         )
@@ -134,8 +138,8 @@ class LUTdqGrid(LUTdq):
         self.simu = LUT_dq.simu.model_copy(deep=True)
 
         Phi_dqh_mean = LUT_dq.get_Phi_dqh_mean()
-        Tem_av = needed(LUT_dq.xoutput_dict["Tem_av"].result, "Tem_av")
-        Tem_rip_pp = needed(LUT_dq.xoutput_dict["Tem_rip_pp"].result, "Tem_rip_pp")
+        Tem_av = LUT_dq.xoutput_dict["Tem_av"].result
+        Tem_rip_pp = LUT_dq.xoutput_dict["Tem_rip_pp"].result
 
         # Currents of the grid, increasing, and the position of each operating point on it
         OP_matrix = LUT_dq.get_OP_array("N0", "Id", "Iq")
@@ -155,7 +159,12 @@ class LUTdqGrid(LUTdq):
         self.Tem_rip_pp[jd, jq] = Tem_rip_pp
         self.Id, self.Iq, self.phid, self.phiq = Id, Iq, phid, phiq
 
-        Phi_dqh_mag_mean = needed(LUT_dq.get_Phi_dqh_mag_mean(), "Phi_dqh_mag_mean")
+        Phi_dqh_mag_mean = LUT_dq.get_Phi_dqh_mag_mean()
+        if Phi_dqh_mag_mean is None:
+            raise ValueError(
+                "The look-up table has no open-circuit simulation (Id=Iq=0): the flux of the"
+                " magnets is not known"
+            )
         phidm = float(Phi_dqh_mag_mean[0])
         self.phidm = phidm
 

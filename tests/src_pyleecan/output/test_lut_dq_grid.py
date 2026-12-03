@@ -97,3 +97,9 @@ def test_load_v1():
     }
     grid = load(data)
     assert isinstance(grid, LUTdqGrid) and list(grid.Id) == [0.0, 1.0]
+
+
+def test_interp_empty_grid():
+    """A grid not set yet says what to do"""
+    with pytest.raises(ValueError, match="set_from_LUTdq"):
+        LUTdqGrid().interp("Tem_av", 0, 0)

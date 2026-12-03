@@ -7,7 +7,6 @@ from pydantic import Field
 
 from pyleecan._core.lazy_modules import mpl_colors, plt
 from pyleecan._core.memory import size_of
-from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import PlotError, XOutputError
 from pyleecan._core.logger_context import get_logger
@@ -143,6 +142,26 @@ class XOutput(Output):
 
         return self.output_list.count(x)
 
+    def get_output(self, index: int) -> Output:
+        """Output of a simulation of the list (kept with is_keep_all_output)
+
+        Parameters
+        ----------
+        index : int
+            Index of the simulation
+
+        Returns
+        -------
+        output : Output
+            Its output
+        """
+        output = self.output_list[index]
+        if output is None:
+            raise ValueError(
+                f"The simulation {index} failed (stop_if_error=False): it has no output"
+            )
+        return output
+
     def get_param_simu(self, idx):
         """
         Return the list of parameter values for a specific simulation
@@ -238,7 +257,11 @@ class XOutput(Output):
 
         # Run setters
         for paramexplorer in self.paramexplorer_list:
-            setter = needed(paramexplorer.setter, "setter")
+            setter = paramexplorer.setter
+            if setter is None:
+                raise ValueError(
+                    f"The parameter {paramexplorer.symbol!r} has no setter"
+                )
             setter(simu, getattr(paramexplorer, "value")[index])
 
         return simu
@@ -601,9 +624,9 @@ class XOutput(Output):
                 out_list_str += (
                     tab + "        output_list[" + str(ii) + "]: " + str(S) + " o\n"
                 )
-                if detail_level > 2:
+                if detail_level > 2 and obj is not None:  # None: failed simulation
                     out_list_str += str(
-                        needed(obj, "output_list").print_memory(
+                        obj.print_memory(
                             tab_level=3, detail_level=detail_level - 2, is_print=False
                         )
                     )

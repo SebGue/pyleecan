@@ -82,3 +82,28 @@ def test_loss_scalar():
         name="b", group="b", loss_density=np.ones((1, 2)), coeff_dict={"1": 1}
     )
     assert total.name == "a + b" and total.loss_density.tolist() == [[2, 2]]
+
+
+def test_failed_simulation_output():
+    """A simulation which failed (stop_if_error=False) has no output: the error says so"""
+    xoutput = XOutput(output_list=[Output(), None])
+    assert xoutput.get_output(0) is xoutput.output_list[0]
+    with pytest.raises(ValueError, match="simulation 1 failed"):
+        xoutput.get_output(1)
+    xoutput.print_memory(detail_level=3, is_print=False)  # Skips the failed one
+
+
+def test_loss_without_density():
+    """Losses are combined with their densities"""
+    with pytest.raises(ValueError, match="a loss density is missing"):
+        OutLossModel(name="a", loss_density=np.ones(2)) + OutLossModel(name="b")
+    total = OutLossModel(name="a", group="g", loss_density=np.ones(2)) + OutLossModel(
+        name="b", group="h", loss_density=np.ones(2)
+    )
+    assert total.name == "a + b" and total.group == "g + h"
+    assert np.array_equal(total.loss_density, 2 * np.ones(2))
+
+
+def test_loss_scalar_without_felec():
+    with pytest.raises(ValueError, match="needs felec"):
+        OutLossModel(coeff_dict={"1": 2.0}).get_loss_scalar()

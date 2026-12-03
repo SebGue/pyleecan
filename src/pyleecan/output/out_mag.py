@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, cast
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
@@ -180,7 +179,8 @@ class OutMag(PyleecanModel):
 
         else:
             # clean internal depending on log_level
-            getattr(needed(self.internal, "internal"), "clean")(clean_level)
+            if self.internal is not None:
+                getattr(self.internal, "clean")(clean_level)
 
     def comp_emf(self, *, output: Output) -> None:
         """Compute the Electromotive force [V]
@@ -194,8 +194,12 @@ class OutMag(PyleecanModel):
 
         """
 
+        if self.Phi_wind is None:
+            raise ValueError(
+                "The winding flux is not computed (OutMag.Phi_wind): run the magnetic model first"
+            )
         # Get stator winding flux
-        Phi_wind = needed(self.Phi_wind, "Phi_wind")[
+        Phi_wind = self.Phi_wind[
             output.simu.machine.stator.get_label(machine=output.simu.machine)
         ]
 
@@ -221,12 +225,11 @@ class OutMag(PyleecanModel):
         if (
             output is not None
             and output.elec is not None
-            and output.elec.needed_OP().get_N0() is not None
+            and output.elec.OP is not None
+            and output.elec.OP.get_N0() is not None
             and self.Tem_av is not None
         ):
-            self.Pem_av = (
-                2 * np.pi * output.elec.needed_OP().get_N0() / 60 * self.Tem_av
-            )
+            self.Pem_av = 2 * np.pi * output.elec.OP.get_N0() / 60 * self.Tem_av
         else:
             self.Pem_av = None
 
@@ -321,7 +324,12 @@ class OutMag(PyleecanModel):
         """
         if group_name is None:
             group_name = "rotor magnets"
-        meshsolution = needed(self.meshsolution, "meshsolution")
+        meshsolution = self.meshsolution
+        if meshsolution is None:
+            raise ValueError(
+                "No mesh solution stored (OutMag.meshsolution): run the magnetic model with"
+                " is_get_meshsolution=True"
+            )
         if group_name in meshsolution.group.keys():
             inds = meshsolution.get_indices_limited(
                 label="H", group_names=group_name, max_value=Hmax
@@ -369,34 +377,31 @@ class OutMag(PyleecanModel):
             # Meshsolution is not split in stator and rotor frames
             return self.meshsolution
 
-        if Time is None:
-            Time = needed(self.axes_dict, "axes_dict")["time"].get_axis_periodic(
-                Nper=1, is_aper=False
+        axes_dict = self.axes_dict
+        if axes_dict is None:
+            raise ValueError(
+                "The axes are not computed (OutMag.axes_dict): the stator and rotor solutions"
+                " cannot be merged"
             )
+
+        if Time is None:
+            Time = axes_dict["time"].get_axis_periodic(Nper=1, is_aper=False)
 
         time_val = Time.get_values(is_smallestperiod=True)
 
-        Indice_Element = needed(self.axes_dict, "axes_dict")["indice_element"]
-        indice_element_S = cast(
-            Any, needed(self.axes_dict, "axes_dict")["indice_element_S"]
-        ).values
-        indice_element_R = cast(
-            Any, needed(self.axes_dict, "axes_dict")["indice_element_R"]
-        ).values
+        Indice_Element = axes_dict["indice_element"]
+        indice_element_S = cast(Any, axes_dict["indice_element_S"]).values
+        indice_element_R = cast(Any, axes_dict["indice_element_R"]).values
         Nelem = Indice_Element.get_length()
 
-        if "indice_node" in needed(self.axes_dict, "axes_dict"):
-            Indice_Node = needed(self.axes_dict, "axes_dict")["indice_node"]
-            indice_node_S = cast(
-                Any, needed(self.axes_dict, "axes_dict")["indice_node_S"]
-            ).values
-            indice_node_R = cast(
-                Any, needed(self.axes_dict, "axes_dict")["indice_node_R"]
-            ).values
+        if "indice_node" in axes_dict:
+            Indice_Node = axes_dict["indice_node"]
+            indice_node_S = cast(Any, axes_dict["indice_node_S"]).values
+            indice_node_R = cast(Any, axes_dict["indice_node_R"]).values
             Nnode = Indice_Node.get_length()
 
         Nt = time_val.size
-        Nz = needed(self.axes_dict, "axes_dict")["z"].get_length(is_pattern=True)
+        Nz = axes_dict["z"].get_length(is_pattern=True)
 
         # Rebuild solution dict containing both stator and rotor values
         solution_dict: dict[str, Solution] = {}
@@ -418,7 +423,7 @@ class OutMag(PyleecanModel):
             axis_list = [
                 Time.model_copy(deep=True),
                 Indice.model_copy(deep=True),
-                needed(self.axes_dict, "axes_dict")["z"].model_copy(deep=True),
+                axes_dict["z"].model_copy(deep=True),
             ]
 
             if isinstance(sol_S, SolutionVector):
@@ -558,33 +563,33 @@ class OutMag(PyleecanModel):
             )
             self.B = B
 
-        # Radial flux component
-        if "B_{rad}" in out_dict:
-            needed(self.B, "B").components["radial"] = DataTime(
-                name="Air gap radial flux density",
-                unit="T",
-                symbol="B_{rad}",
-                axes=axis_list,
-                values=out_dict.pop("B_{rad}"),
-            )
-        # Tangential flux component
-        if "B_{circ}" in out_dict:
-            needed(self.B, "B").components["tangential"] = DataTime(
-                name="Air gap circumferential flux density",
-                unit="T",
-                symbol="B_{circ}",
-                axes=axis_list,
-                values=out_dict.pop("B_{circ}"),
-            )
-        # Axial flux component
-        if "B_{ax}" in out_dict:
-            needed(self.B, "B").components["axial"] = DataTime(
-                name="Air gap axial flux density",
-                unit="T",
-                symbol="B_{ax}",
-                axes=axis_list,
-                values=out_dict.pop("B_{ax}"),
-            )
+            # Radial flux component
+            if "B_{rad}" in out_dict:
+                B.components["radial"] = DataTime(
+                    name="Air gap radial flux density",
+                    unit="T",
+                    symbol="B_{rad}",
+                    axes=axis_list,
+                    values=out_dict.pop("B_{rad}"),
+                )
+            # Tangential flux component
+            if "B_{circ}" in out_dict:
+                B.components["tangential"] = DataTime(
+                    name="Air gap circumferential flux density",
+                    unit="T",
+                    symbol="B_{circ}",
+                    axes=axis_list,
+                    values=out_dict.pop("B_{circ}"),
+                )
+            # Axial flux component
+            if "B_{ax}" in out_dict:
+                B.components["axial"] = DataTime(
+                    name="Air gap axial flux density",
+                    unit="T",
+                    symbol="B_{ax}",
+                    axes=axis_list,
+                    values=out_dict.pop("B_{ax}"),
+                )
 
         # Store electromagnetic torque over time, and global values: average, peak to peak and ripple
         if (
@@ -637,13 +642,18 @@ class OutMag(PyleecanModel):
         # and calculate electromotive force
         if "Phi_wind" in out_dict:
             machine = output.simu.machine
+            elec_axes = output.elec.axes_dict
+            if elec_axes is None:
+                raise ValueError(
+                    "The axes of the electrical output are not computed (OutElec.axes_dict)"
+                )
             self.Phi_wind_slice = {}
             self.Phi_wind = {}
             for key, phi_wind in out_dict["Phi_wind"].items():
                 # Store stator winding flux
                 lam = machine.get_lam_by_label(key)
 
-                Phase = needed(output.elec.axes_dict, "axes_dict")["phase_" + key]
+                Phase = elec_axes["phase_" + key]
                 prefix = "Stator" if lam.is_stator else "Rotor"
 
                 # Store winding flux linkage per phase and per slice (in Weber per meter)

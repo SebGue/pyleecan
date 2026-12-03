@@ -114,6 +114,10 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   coordinates and indices of `NodeMat`, the connectivity and indices of `ElementMat` are empty arrays by default,
   `MeshSolution.group` an empty dict, `Solution.label` and `OutLossModel.group` an empty text (never None: a null
   in a file loads as the default). `ElementMat.get_connectivity` always returns an array.
+- **Outputs**: a value not computed yet says what to run (operating point, axes, mesh solution, winding flux...).
+  `XOutput.get_output(index)`: the output of a simulation of the list, an error if it failed
+  (`stop_if_error=False`). `OutLossModel.get_loss_scalar` uses `OP.get_felec()` (the frequency from the speed
+  when `felec` is not given).
 - **API**: `model_dump` / `model_validate` for `as_dict` / `from_dict` and `init_dict=`,
   `model_copy(deep=True)` for `copy()`, `==` for `compare()`, `load` for `init_str=`.
 - **Functions moved to their classes** (`get_area` -> `MeshSolution.get_area`, the dqh

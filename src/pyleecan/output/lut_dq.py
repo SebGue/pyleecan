@@ -5,7 +5,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import scipy_interpolate
-from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.electrical import Electrical
@@ -167,13 +166,18 @@ class LUTdq(LUT):
                     machine=self.simu.machine
                 )
 
-                phase_dir = needed(self.output_list[ii], "output_list").elec.phase_dir
+                phase_dir = self.get_output(ii).elec.phase_dir
 
                 # Integrate stator winding flux contained in LUT over z
-                Phi_wind0 = needed(
-                    needed(self.output_list[ii], "output_list").mag.Phi_wind_slice,
-                    "Phi_wind_slice",
-                )[stator_label].get_data_along("time", "phase", "z=integrate")
+                Phi_wind_slice = self.get_output(ii).mag.Phi_wind_slice
+                if Phi_wind_slice is None:
+                    raise ValueError(
+                        f"The simulation {ii} of the look-up table has no winding flux"
+                        " (OutMag.Phi_wind_slice)"
+                    )
+                Phi_wind0 = Phi_wind_slice[stator_label].get_data_along(
+                    "time", "phase", "z=integrate"
+                )
 
                 # dqh transform
                 Phi_dqh_mag = Phi_wind0.n2dqh(
@@ -216,9 +220,11 @@ class LUTdq(LUT):
                 # Store in eec for further use
                 if eec is None:
                     eec = EEC_PMSM()
-                    if self.simu.elec is None:
-                        self.simu.elec = Electrical()
-                    needed(self.simu.elec, "elec").eec = eec
+                    elec = self.simu.elec
+                    if elec is None:
+                        elec = Electrical()
+                        self.simu.elec = elec
+                    elec.eec = eec
                 eec.Phid_mag = float(Phi_dqh_mag_mean[0])
                 eec.Phiq_mag = float(Phi_dqh_mag_mean[1])
 
@@ -248,10 +254,10 @@ class LUTdq(LUT):
 
             stator_label = self.simu.machine.stator.get_label(machine=self.simu.machine)
 
-            phase_dir = needed(self.output_list[0], "output_list").elec.phase_dir
+            phase_dir = self.get_output(0).elec.phase_dir
 
             for ii in range(N_OP):
-                eec_i = needed(self.output_list[ii], "output_list").elec.eec
+                eec_i = self.get_output(ii).elec.eec
 
                 if (
                     eec_i is not None
@@ -263,10 +269,15 @@ class LUTdq(LUT):
 
                 else:
                     # Integrate stator winding flux contained in LUT over z
-                    Phi_wind = needed(
-                        needed(self.output_list[ii], "output_list").mag.Phi_wind_slice,
-                        "Phi_wind_slice",
-                    )[stator_label].get_data_along("time", "phase", "z=integrate")
+                    Phi_wind_slice = self.get_output(ii).mag.Phi_wind_slice
+                    if Phi_wind_slice is None:
+                        raise ValueError(
+                            f"The simulation {ii} of the look-up table has no winding flux"
+                            " (OutMag.Phi_wind_slice)"
+                        )
+                    Phi_wind = Phi_wind_slice[stator_label].get_data_along(
+                        "time", "phase", "z=integrate"
+                    )
 
                     # dqh transform
                     Phi_dqh = Phi_wind.n2dqh(
@@ -281,7 +292,7 @@ class LUTdq(LUT):
                     # Store values in eec for further use
                     if eec_i is None:
                         eec_i = EEC_PMSM()
-                        needed(self.output_list[ii], "output_list").elec.eec = eec_i
+                        self.get_output(ii).elec.eec = eec_i
                     eec_i.Phid = float(Phi_dqh_mean[ii, 0])
                     eec_i.Phiq = float(Phi_dqh_mean[ii, 1])
 
@@ -329,6 +340,11 @@ class LUTdq(LUT):
             # Rebuild 2D grid from xId and xIq
             is_rect_interp = True
             Phi_dqh_mag = self.get_Phi_dqh_mag_mean()
+            if Phi_dqh_mag is None:
+                raise ValueError(
+                    "The look-up table has no open-circuit simulation (Id=Iq=0): the flux of"
+                    " the magnets is needed to rebuild the grid"
+                )
             for m, x in enumerate(XId):
                 for n, y in enumerate(XIq):
                     # Find indice of current Id value in OP_matrix
@@ -345,7 +361,7 @@ class LUTdq(LUT):
                         Phi_dqh_mean_reg[m, n, :] = (
                             Phi_dqh_mean[ii, :2]
                             + Phi_dqh_mean[jj, :2]
-                            - needed(Phi_dqh_mag, "the flux of the magnets")[:2]
+                            - Phi_dqh_mag[:2]
                         )
         else:
             is_rect_interp = False
@@ -433,14 +449,14 @@ class LUTdq(LUT):
             raise Exception(
                 "Error, interpolation requires output_list, check is_keep_all_output"
             )
-        out1 = self.output_list[0]
+        out1 = self.get_output(0)
         for name in name_list:
-            if name not in needed(out1, "output_list").loss.loss_dict.keys():
+            if name not in out1.loss.loss_dict.keys():
                 raise Exception(
                     "Error "
                     + name
                     + " is missing in "
-                    + str(needed(out1, "output_list").loss.loss_dict.keys())
+                    + str(out1.loss.loss_dict.keys())
                 )
 
         p = self.simu.machine.get_pole_pair_number()
@@ -450,12 +466,12 @@ class LUTdq(LUT):
         Ploss_dqh = np.zeros(
             (
                 len(self.output_list),
-                len(needed(self.output_list[0], "output_list").loss.loss_dict),
+                len(out1.loss.loss_dict),
             )
         )
-        for ii, out in enumerate(self.output_list):
+        for ii in range(len(self.output_list)):
             for kk, loss_name in enumerate(name_list):
-                loss = needed(out, "output_list").loss.loss_dict[loss_name]
+                loss = self.get_output(ii).loss.loss_dict[loss_name]
                 if loss.loss_model not in exclude_models:
                     Ploss_dqh[ii, kk] = loss.get_loss_scalar(felec)
 
@@ -553,12 +569,12 @@ class LUTdq(LUT):
             interpolated flux in dqh frame (3)
         """
 
-        if needed(self.output_list[0], "output_list").mag.Tem_rip_pp is None:
+        if self.get_output(0).mag.Tem_rip_pp is None:
             return None
 
         # Get torque ripple for each operating point
         Tem_rip_pp_dqh = np.array(
-            [needed(out, "output_list").mag.Tem_rip_pp for out in self.output_list]
+            [self.get_output(ii).mag.Tem_rip_pp for ii in range(len(self.output_list))]
         )
 
         # Get unique Id, Iq sorted in ascending order

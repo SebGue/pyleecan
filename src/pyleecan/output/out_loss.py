@@ -1,11 +1,10 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
@@ -142,27 +141,34 @@ class OutLoss(PyleecanModel):
         """
 
         if self.meshsolution is None:
-            # Get magnetic output
-            outmag = needed(output, "output").mag
-
+            axes_dict = self.axes_dict
+            if output is None or output.mag.meshsolution is None or axes_dict is None:
+                raise ValueError(
+                    "The loss mesh solution needs the output (output=) with the magnetic mesh"
+                    " solution (is_get_meshsolution=True), and the axes of the losses"
+                )
             # Get mesh and groups from magnetic meshsolution
-            meshsol = needed(outmag.meshsolution, "meshsolution")
+            meshsol = output.mag.meshsolution
             mesh = meshsol.mesh
             group = meshsol.group
 
             # Get axes
-            first = next(iter(self.loss_dict.values()))
-            Ndim1 = needed(first.loss_density, "loss_density").shape[0]
-            Indice_Element = needed(self.axes_dict, "axes_dict")["indice_element"]
+            densities = [loss.loss_density for loss in self.loss_dict.values()]
+            if not densities or any(density is None for density in densities):
+                raise ValueError(
+                    "Every loss model needs its loss density (loss_density)"
+                )
+            Ndim1 = cast(np.ndarray, densities[0]).shape[0]
+            Indice_Element = axes_dict["indice_element"]
             Nelem = Indice_Element.get_length()
             if Ndim1 == 1:
                 axis_list = [
-                    needed(self.axes_dict, "axes_dict")["freqs"].model_copy(deep=True),
+                    axes_dict["freqs"].model_copy(deep=True),
                     Indice_Element.model_copy(deep=True),
                 ]
             else:
                 axis_list = [
-                    needed(self.axes_dict, "axes_dict")["time"].model_copy(deep=True),
+                    axes_dict["time"].model_copy(deep=True),
                     Indice_Element.model_copy(deep=True),
                 ]
 

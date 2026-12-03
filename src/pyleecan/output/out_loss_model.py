@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.mesh.solution_data import SolutionData
@@ -95,17 +94,19 @@ class OutLossModel(PyleecanModel):
             other_group = other.group
             other_name = other.name
 
-        new_loss_density = (
-            needed(self.loss_density, "loss_density") + other_loss_density
-        )
+        if self.loss_density is None or other_loss_density is None:
+            raise ValueError(
+                f"Cannot combine the losses {self.name!r} and {other_name!r}: a loss density is missing"
+            )
+        new_loss_density = self.loss_density + other_loss_density
         new_coeff_dict = dict(self.coeff_dict or {})
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] += value
             else:
                 new_coeff_dict[key] = value
-        new_group = self.group + " + " + needed(other_group, "group")
-        new_name = self.name + " + " + needed(other_name, "name")
+        new_group = self.group + " + " + other_group
+        new_name = self.name + " + " + other_name
         return OutLossModel(
             name=new_name,
             loss_density=new_loss_density,
@@ -144,17 +145,19 @@ class OutLossModel(PyleecanModel):
             other_group = other.group
             other_name = other.name
 
-        new_loss_density = (
-            needed(self.loss_density, "loss_density") + other_loss_density
-        )
+        if self.loss_density is None or other_loss_density is None:
+            raise ValueError(
+                f"Cannot combine the losses {self.name!r} and {other_name!r}: a loss density is missing"
+            )
+        new_loss_density = self.loss_density + other_loss_density
         new_coeff_dict = dict(self.coeff_dict or {})
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] += value
             else:
                 new_coeff_dict[key] = value
-        new_group = self.group + " + " + needed(other_group, "group")
-        new_name = self.name + " + " + needed(other_name, "name")
+        new_group = self.group + " + " + other_group
+        new_name = self.name + " + " + other_name
         return OutLossModel(
             name=new_name,
             loss_density=new_loss_density,
@@ -194,17 +197,19 @@ class OutLossModel(PyleecanModel):
             other_group = other.group
             other_name = other.name
 
-        new_loss_density = other_loss_density - needed(
-            self.loss_density, "loss_density"
-        )
+        if self.loss_density is None or other_loss_density is None:
+            raise ValueError(
+                f"Cannot combine the losses {self.name!r} and {other_name!r}: a loss density is missing"
+            )
+        new_loss_density = other_loss_density - self.loss_density
         new_coeff_dict = other_coeff_dict.copy()
         for key, value in (self.coeff_dict or {}).items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] -= value
             else:
                 new_coeff_dict[key] = -value
-        new_group = self.group + " - " + needed(other_group, "group")
-        new_name = self.name + " - " + needed(other_name, "name")
+        new_group = self.group + " - " + other_group
+        new_name = self.name + " - " + other_name
         return OutLossModel(
             name=new_name,
             loss_density=new_loss_density,
@@ -243,17 +248,19 @@ class OutLossModel(PyleecanModel):
             other_group = other.group
             other_name = other.name
 
-        new_loss_density = (
-            needed(self.loss_density, "loss_density") - other_loss_density
-        )
+        if self.loss_density is None or other_loss_density is None:
+            raise ValueError(
+                f"Cannot combine the losses {self.name!r} and {other_name!r}: a loss density is missing"
+            )
+        new_loss_density = self.loss_density - other_loss_density
         new_coeff_dict = dict(self.coeff_dict or {})
         for key, value in other_coeff_dict.items():
             if key in new_coeff_dict:
                 new_coeff_dict[key] -= value
             else:
                 new_coeff_dict[key] = -value
-        new_group = self.group + " - " + needed(other_group, "group")
-        new_name = self.name + " - " + needed(other_name, "name")
+        new_group = self.group + " - " + other_group
+        new_name = self.name + " - " + other_name
         return OutLossModel(
             name=new_name,
             loss_density=new_loss_density,
@@ -289,11 +296,15 @@ class OutLossModel(PyleecanModel):
         if self.coeff_dict is None:
             return self.scalar_value  # Can be None
         else:
+            if felec is None and output is not None and output.elec.OP is not None:
+                felec = output.elec.OP.get_felec()
             if felec is None:
-                felec = needed(output, "output").elec.needed_OP().felec
+                raise ValueError(
+                    "OutLossModel.get_loss_scalar needs felec, or the output (output=) with its operating point"
+                )
             Ploss = 0
             for key, value in self.coeff_dict.items():
-                Ploss += value * needed(felec, "felec") ** float(key)
+                Ploss += value * felec ** float(key)
             self.scalar_value = Ploss
         return self.scalar_value
 
@@ -360,15 +371,19 @@ class OutLossModel(PyleecanModel):
         #     dimension=2,
         # )
 
-        ms_mag = needed(output.mag.get_meshsolution(), "meshsolution")
+        ms_mag = output.mag.get_meshsolution()
+        if ms_mag is None or axes_dict is None or self.loss_density is None:
+            raise ValueError(
+                "The mesh solution of the losses needs the magnetic mesh solution"
+                " (is_get_meshsolution=True), the axes of the losses and the loss density"
+            )
 
         # The loss density on all the elements of the mesh (indice_element axis
         # since the OutMag meshsolution of #751; the density of a model is given
         # on the elements of its group), as OutLoss.get_meshsolution
-        axes_dict = needed(axes_dict, "axes_dict")
         Indice_Element = axes_dict["indice_element"]
         Nelem = Indice_Element.get_length()
-        loss_density = needed(self.loss_density, "loss_density")
+        loss_density = self.loss_density
         if loss_density.shape[-1] != Nelem:
             loss_density_all = np.zeros((loss_density.shape[0], Nelem), dtype=float)
             group = ms_mag.group

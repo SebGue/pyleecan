@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pyleecan._core.check import needed
 from pyleecan.output.xoutput import XOutput
 
 if TYPE_CHECKING:
@@ -57,7 +56,11 @@ class LUT(XOutput):
         """
 
         OPM = self.get_OP_matrix_obj()
-        return needed(OPM, "the operating points").get_OP_array(*arg_list)
+        if OPM is None:
+            raise ValueError(
+                "The look-up table has no operating points (VarLoad.OP_matrix of its simulation)"
+            )
+        return OPM.get_OP_array(*arg_list)
 
     def get_OP_matrix_obj(self) -> OPMatrix | None:
         """Get the Operating Point Matrix
@@ -94,7 +97,7 @@ class LUT(XOutput):
             Rotation direction of the stator phase
         """
 
-        return needed(self.output_list[0], "output_list").elec.phase_dir
+        return self.get_output(0).elec.phase_dir
 
     def set_default_simulation(
         self,

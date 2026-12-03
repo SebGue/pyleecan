@@ -50,7 +50,13 @@ One commit per step, `ty` at zero and the tests of the package passing.
       `needed_mesh` deleted. Kept optional with an explicit check: `ElementMat.ref_element`, `MeshVTK.path`, the
       axes of `SolutionMat`. Base: the placeholder of a model field (incomplete object) is built without its custom
       setters; `empty_all` leaves the fields whose None is the default.
-- [ ] `output` (`axes_dict`, `OP`, `output_list`), then `simulation`, `electrical`, `magnetics`, `loss`, `force`.
+- [x] `output` (2026-12-03): all kind 2 (values computed by the simulation): an explicit check where a method
+      cannot run without it, saying what to run (`OutElec.OP`, the `axes_dict`, `OutMag.meshsolution`,
+      `Phi_wind`, the periodicities, `current_dir`, `phase_dir`, `loss_density`, the grid of `LUTdqGrid`); where the
+      value is optional (`OutMag.clean` without internal output, `Pem_av` without speed), nothing is raised. A
+      None in `XOutput.output_list` is a failed simulation (`stop_if_error=False`): `XOutput.get_output(index)`
+      raises saying so. `OutElec.needed_OP` is kept for the next step (its callers are there).
+- [ ] `simulation`, `electrical`, `magnetics`, `loss`, `force` (`OP`, `setter`, `keeper`, `needed_OP`).
 - [ ] `interfaces` (`Convert.machine`: 149 calls), `gui`, `optimization`, `use_case`.
 - [ ] `needed` and the `needed_*` methods deleted, convention test.
 
