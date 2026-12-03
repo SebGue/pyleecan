@@ -83,7 +83,9 @@ One commit per step, `ty` at zero and the tests of the package passing.
       the values set by the windows (DXF, notch, bore, Excel import), empty arrays instead of None in `DXF_Hole`,
       the bore radius of the first point in `DXF_Slot` without lamination, zero skew angles when `comp_angle`
       failed.
-- [ ] `needed` and the `needed_*` methods deleted, convention test.
+- [x] `needed` and the `needed_*` methods deleted, convention test (2026-12-03):
+      `tests/conventions/test_needed.py` refuses a call, an import or a definition of `needed` or of a
+      `needed_*` function (except the class methods of the GUI pages `needed_fields`, `needed_insulation`).
 
 ## Inventory
 

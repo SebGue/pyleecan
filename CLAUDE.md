@@ -47,8 +47,9 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 - API: `model_dump`, `model_validate`, `model_copy`, `from_object`, `save`, `==`. Conversions
   of the values: `_core/field_values.py`; what only a file accepts: `_core/loading.py`; files:
   `_core/io` (`encoding.py`, `loader.py`, `saver.py`).
-- None only in the fields typed `X | None`; a method which needs the value:
-  `lam.needed_slot()`, `needed(value, name)` (`_core/check.py`); incomplete objects (loaded from a file, drafts
+- None only in the fields typed `X | None` (where None means something: not given, not computed yet); a method
+  which needs the value checks it in its body, with a message saying what to do (no `needed` helper,
+  `tests/conventions/test_needed.py`); a value set by the code just before: `assert x is not None  # why`; incomplete objects (loaded from a file, drafts
   of the GUI, converters) in `_core/incomplete.py`: `set_empty`, `incomplete_object`, no global switch.
 - Heavy libraries: `from pyleecan._core.lazy_modules import plt` (`pv`, `pd`, `scipy_optimize`...), loaded when
   they are used (`tests/conventions/test_imports.py`). Another import inside a function says why in a comment.

@@ -24,7 +24,7 @@ copies (`model_copy(deep=True)`), `save` and `load`. The classes of a package ar
   argument (`slot.comp_height(lam=lam)`), required when the method always needs it, the same in a whole family
   of classes.
 - **None only where it means something.** A field is typed `X | None` only when "no value" is valid. A method
-  which needs a value of such a field asks for it (`needed(value, name)`, `lam.needed_slot()`), with a clear
-  error. Incomplete objects (files being loaded, drafts of the GUI) are allowed in `_core/incomplete.py` only.
+  which needs a value of such a field checks it in its body, with an error saying what to do (run the
+  electrical model, give the operating point...). Incomplete objects (files being loaded, drafts of the GUI) are allowed in `_core/incomplete.py` only.
 - **Heavy libraries are loaded when used**: `from pyleecan._core.lazy_modules import plt` (and `pv`, `pd`...).
 - **Absolute imports**, from the module of the class inside the package.

@@ -77,9 +77,7 @@ The tasks are in [phase2_release.md](phase2_release.md). Left for the next sessi
   - **Same bodies** (101 groups): the `test_*_meth.py` of `slot` repeat the same tests (`comp_surface`,
     `comp_height`, `comp_angle_opening`, `build_geometry_active`...) on a `test_dict` per slot: one test per
     method parametrized on the slots (`slot/conftest.py` or a table of cases), the values kept.
-    `test_hole_m52r_meth` repeats `test_hole_m52_meth` (and `test_comp_surface_r`). `core/test_small_packages_review::
-    test_missing_value` and `machine/test_machine_review::test_needed`: the same test.
-  - **Overlapping files**: `magnetics/test_mag_femm_parallelization` (1 vs 2 workers: B, Tem; meshsolution 1 vs 3) is
+    `test_hole_m52r_meth` repeats `test_hole_m52_meth` (and `test_comp_surface_r`).   - **Overlapping files**: `magnetics/test_mag_femm_parallelization` (1 vs 2 workers: B, Tem; meshsolution 1 vs 3) is
     covered by `magnetics/test_mag_femm_parallel` (`test_same_results`, `test_steps`, slices): merge it there;
     `magnetics/test_mag_femm_periodicity` (6 tests, 800 lines, the same output checks copied) and
     `magnetics/test_mag_femm_symmetry`: same feature, the copied checks in a helper; `interfaces/gmsh/test_gmsh_pyleecan_3d` and
@@ -120,11 +118,6 @@ Rework of the look-up tables, before the release (maintainer, 2026-12-02):
 The tasks are in [phase2_release.md](phase2_release.md) (proposals of the maintainer, 2026-12-02). Decided: Sphinx
 (`autosummary`, `napoleon`, PyData theme, MyST optional), marimo, use cases as callable Python objects on generic
 classes shipped with the package, Step 15 before the release.
-
-## Types: `needed` removed
-
-Asked by the maintainer (2026-12-03): the fields set in every complete object typed `X` instead of `X | None`,
-`needed` and the `needed_*` methods deleted. Rules, steps and inventory of the 1137 calls: [needed.md](needed.md).
 
 ## Bugs and small fixes
 
