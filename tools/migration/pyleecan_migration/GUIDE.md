@@ -175,10 +175,15 @@ from pyleecan.slot import Slot
 
 
 class SlotMine(Slot):
-    """My slot"""
+    """My slot
 
-    W0: float = Field(default=0.01, ge=0)
-    """Slot opening [m]"""
+    Attributes
+    ----------
+    W0 : float, unit m, default 0.01, minimum 0
+        Slot opening
+    """
+
+    W0: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
 
     _package: ClassVar[str] = "Slot"
 
@@ -193,7 +198,8 @@ first: the class is then known by its name.
 | property name, type | annotation (`float`, `int`, `str`, `Slot`, `list[Hole]`) |
 | default value | `Field(default=...)`, a mutable one `Field(default_factory=list)` |
 | min, max | `Field(ge=..., le=...)` |
-| unit, description | docstring below the field |
+| unit | `Field(json_schema_extra={"unit": "m"})` |
+| description | `Attributes` section of the class docstring: `W0 : float, unit m, default 0.01, minimum 0`, the description on the line below (shown by the GUI and the editors, read without the source); a docstring below the field also works |
 | mother class | base class |
 | methods | methods in the class (first parameter `self`, containers as arguments) |
 | constants | `NAME: ClassVar = value` |

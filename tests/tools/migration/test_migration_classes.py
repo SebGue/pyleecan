@@ -1,6 +1,7 @@
 """Converter of the user classes v1 -> v2 (pyleecan_migration.classes)."""
 
 import ast
+from inspect import cleandoc
 import json
 import sys
 from pathlib import Path
@@ -124,6 +125,23 @@ def test_fields(user):
     ):
         assert line in source, line
     assert "VERSION" not in source
+
+
+def test_fields_described(user):
+    """Attributes section as pyleecan writes it; the descriptions read without the source"""
+    from pyleecan._core.class_info import attributes_section
+    from pyleecan._core.docstring_sections import section_span
+
+    source = convert(user)[0]["my_bore.py"]
+    assert "    D : float or None, unit m, default None\n        Size\n" in source
+    assert '"""Size"""' not in source  # No docstring below the field
+    namespace = {"__name__": "my_package.my_bore"}
+    exec(compile(source, "<no source>", "exec"), namespace)  # inspect finds no source
+    cls = namespace["MyBore"]
+    assert cls.model_fields["D"].description == "Size"
+    lines = cleandoc(cls.__doc__).splitlines()
+    start, end = section_span(lines, "Attributes")
+    assert lines[start:end] == attributes_section(cls)
 
 
 def test_methods(user):
