@@ -11,7 +11,7 @@ class Magnet(PyleecanModel):
 
     Attributes
     ----------
-    mat_type : Material or None
+    mat_type : Material
         The Magnet material
         Default: Material()
     type_magnetization : int

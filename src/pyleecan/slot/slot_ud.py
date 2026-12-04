@@ -18,11 +18,11 @@ if TYPE_CHECKING:
 
 
 class SlotUD(Slot):
-    """ "User defined" Slot from a line list.
+    """"User defined" Slot from a line list.
 
     Attributes
     ----------
-    line_list : [Line] or None
+    line_list : [Line]
         list of line to draw the edges of the slot
         Default: []
     wind_begin_index : int or None

@@ -63,7 +63,7 @@ class Lamination(PyleecanModel):
     L1 : float
         Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets
         Unit: m; Default: 0.35; Minimum: 0
-    mat_type : Material or None
+    mat_type : Material
         Lamination's material
         Default: Material()
     Nrvd : int or None
@@ -87,10 +87,10 @@ class Lamination(PyleecanModel):
     is_stator : bool
         To fill
         Default: True
-    axial_vent : [Hole] or None
+    axial_vent : [Hole]
         Axial ventilation ducts
         Default: []
-    notch : [Notch] or None
+    notch : [Notch]
         Lamination bore notches
         Default: []
     skew : Skew or None

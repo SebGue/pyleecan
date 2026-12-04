@@ -38,10 +38,10 @@ class ImportData(PyleecanModel):
         Default: ""
     normalizations : dict
         Dict of normalizations
-        Default: -1
+        Default: {}
     symmetries : dict
         Dict of symmetries
-        Default: -1
+        Default: {}
     """
 
     axes: list[ImportData] = Field(default_factory=list)

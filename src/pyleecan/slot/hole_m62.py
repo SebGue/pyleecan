@@ -50,7 +50,7 @@ class HoleM62(HoleMag):
         Magnet height
         Unit: m; Minimum: 0
     W0_is_rad : bool
-        W0  unit, False for m, True for rad
+        W0 unit, False for m, True for rad
         Default: False
     magnet_0 : Magnet or None
         First Magnet

@@ -24,7 +24,7 @@ class RuleComplex(Rule):
         Default: None
     param_dict : dict
         dict to pass param
-        Default: -1
+        Default: {}
     """
 
     fct_name: str | None = None

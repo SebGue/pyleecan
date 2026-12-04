@@ -121,12 +121,6 @@ The tasks are in [phase2_release.md](phase2_release.md) (proposals of the mainta
 (`autosummary`, `napoleon`, PyData theme, MyST optional), marimo, use cases as callable Python objects on generic
 classes shipped with the package, Step 15 before the release.
 
-- [ ] Attributes sections of the class docstrings: the site builds them from the fields (`docs/conf.py`,
-      `attributes_section`, 2026-12-04); delete the ~280 written ones (commit apart). 73 differ from the fields
-      (stale `or None`, `Default: -1` of v1 for `{}`, `No description provided.`); before deleting: a class
-      without source (frozen executable) has no field description (`use_attribute_docstrings` and
-      `ClassInfo._docstring_attributes` read the source or this section).
-
 ## Bugs and small fixes
 
 - [ ] `SlotW11.plot_schematics()` fails on the slot of `Toyota_Prius` (`H1 = 0`: arc of null radius,
@@ -171,6 +165,10 @@ classes shipped with the package, Step 15 before the release.
 - [ ] Executables for Windows, Ubuntu and macOS (phase2_release.md Step 8): `uv sync --frozen`, then PyInstaller with a
       rewritten `tools/exe/pyleecan.spec` (paths of v1: `run_GUI.py`, `Data`; the library and `v1_imports.json` in
       its data), one build per system (a CI job each); installer format per system (Inno Setup is Windows only),
-      code signing (macOS), FEMM 5.0, gmsh and PyVista binaries.
+      code signing (macOS), FEMM 5.0, gmsh and PyVista binaries. The class modules in the bundle as source too
+      (PyInstaller `module_collection_mode={"pyleecan": "pyz+py"}`): pydantic reads the field descriptions (GUI help
+      texts) from the docstrings below the fields in the source (`use_attribute_docstrings`); without it they are
+      empty (`ClassInfo` falls back on the Attributes sections). Test: the built application has
+      `SlotW11.model_fields["W0"].description`.
 - [ ] CI on macOS never run: the weekly run only happens on the default branch of the repository; run it once by hand
       (`workflow_dispatch`, or `[macos]` in a commit message).

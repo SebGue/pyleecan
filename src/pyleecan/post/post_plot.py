@@ -32,7 +32,7 @@ class PostPlot(PostMethod):
         Default: []
     param_dict : dict
         dictionary of parameters to pass to the plot method when executing it
-        Default: -1
+        Default: {}
     save_format : str
         File format extension ("png", "svg", "eps") in which to save the figure. The PostPlot automatically saves the figure in the results folder. The user can specify a different folder by specifying "save_path"=path_str or not save the figure by specifying "save_path"=None in param_dict, if the plot_method enables it.
         Default: "png"

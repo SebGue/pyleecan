@@ -39,7 +39,7 @@ class LamSlotMagNS(LamSlotM):
     magnet_south : Magnet or None
         South Magnet of the lamination
         Default: Magnet()
-    slot_south : Slot or None
+    slot_south : Slot
         South slot of the lamination
         Default: Slot()
     """

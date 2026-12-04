@@ -36,10 +36,10 @@ class MatMagnetics(PyleecanModel):
     BH_curve : ImportMatrix or None
         nonlinear B(H) curve (two columns matrix, H and B(H))
         Default: ImportMatrix()
-    LossData : ImportMatrix or None
+    LossData : ImportMatrix
         specific loss data value triplets, i.e. B, f, P
         Unit: W/kg; Default: ImportMatrix()
-    ModelBH : ModelBH or None
+    ModelBH : ModelBH
         a model of BH curve with an analytical expression
         Default: ModelBH()
     is_BH_extrapolate : bool

@@ -12,7 +12,7 @@ class ParamExplorerSet(ParamExplorer):
 
     Attributes
     ----------
-    value : [] or None
+    value : list
         List containing the different parameter values to explore
         Default: []
     """

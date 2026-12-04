@@ -92,7 +92,7 @@ class DataND(Data):
         Default: None
     FTparameters : dict
         Tunable parameters for the Fourier Transforms
-        Default: -1
+        Default: {}
     values : ndarray or None
         Values of the field
         Default: None

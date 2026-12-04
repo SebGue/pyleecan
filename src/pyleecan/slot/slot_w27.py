@@ -67,7 +67,7 @@ class SlotW27(Slot):
         Slot bottom width.
         Unit: m; Default: 0.003; Minimum: 0
     is_trap_wind : bool
-        If True, split the winding on the  trapezium bases. Else split at the middle height as usual
+        If True, split the winding on the trapezium bases. Else split at the middle height as usual
         Default: False
     """
 

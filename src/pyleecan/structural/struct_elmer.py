@@ -68,7 +68,7 @@ class StructElmer(Structural):
     path_name : str
         Name of the path to save the FEA model
         Default: ""
-    FEA_dict_enforced : dict or None
+    FEA_dict_enforced : dict
         To enforce user-defined values for FEA main parameters
         Default: {}
     is_get_mesh : bool

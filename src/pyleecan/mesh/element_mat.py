@@ -31,13 +31,13 @@ class ElementMat(PyleecanModel):
         Element indices
         Default: None
     ref_element : RefElement or None
-        No description provided.
+        Reference element
         Default: None
     gauss_point : GaussPoint or None
-        No description provided.
+        Gauss points of the element
         Default: None
-    scalar_product : ScalarProductL2 or None
-        No description provided.
+    scalar_product : ScalarProductL2
+        Scalar product used for the projections
         Default: ScalarProductL2()
     """
 

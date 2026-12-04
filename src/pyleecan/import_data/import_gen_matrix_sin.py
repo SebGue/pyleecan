@@ -18,7 +18,7 @@ class ImportGenMatrixSin(ImportMatrix):
 
     Attributes
     ----------
-    sin_list : [ImportGenVectSin] or None
+    sin_list : [ImportGenVectSin]
         List of sinus vector to generate the matrix lines
         Default: []
     """

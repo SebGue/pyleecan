@@ -6,11 +6,7 @@ from pyleecan.mesh.scalar_product import ScalarProduct
 
 
 class ScalarProductL2(ScalarProduct):
-    """Store shape functions definition in the reference element
-
-    Attributes
-    ----------
-    """
+    """Store shape functions definition in the reference element"""
 
     def scalar_product(
         self,

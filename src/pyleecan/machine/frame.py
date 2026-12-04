@@ -39,7 +39,7 @@ class Frame(PyleecanModel):
     Rext : float
         Frame external radius
         Unit: m; Default: 0.2; Minimum: 0
-    mat_type : Material or None
+    mat_type : Material
         Frame material
         Default: Material()
     """

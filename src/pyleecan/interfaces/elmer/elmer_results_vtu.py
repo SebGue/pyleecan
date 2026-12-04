@@ -34,7 +34,7 @@ class ElmerResultsVTU(Elmer):
     file_path : str
         Filename of the results VTU data file
         Default: ""
-    store_dict : dict or None
+    store_dict : dict
         Dict containing the data names to store
         Default: {}
     """

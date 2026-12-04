@@ -22,7 +22,7 @@ class DriveWave(Drive):
 
     Attributes
     ----------
-    wave : Import or None
+    wave : Import
         Wave generator
         Default: Import()
     """

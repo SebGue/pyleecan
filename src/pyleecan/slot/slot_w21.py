@@ -51,7 +51,7 @@ class SlotW21(Slot):
         Slot isthmus height.
         Unit: m; Default: 0.003; Minimum: 0
     H1 : float
-        height or angle  (See Schematics)
+        height or angle (See Schematics)
         Unit: m/rad; Default: 0; Minimum: 0
     H1_is_rad : bool
         H1 unit, False for m, True for rad

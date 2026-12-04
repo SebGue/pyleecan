@@ -31,13 +31,13 @@ class XOutput(Output):
 
     Attributes
     ----------
-    paramexplorer_list : [ParamExplorer] or None
+    paramexplorer_list : [ParamExplorer]
         List containing ParamExplorer
         Default: []
-    output_list : [Output] or None
+    output_list : [Output]
         List containing Output (or Xoutput) for each simulation
         Default: []
-    xoutput_dict : {DataKeeper} or None
+    xoutput_dict : {DataKeeper}
         dictionary containing DataKeeper
         Default: {}
     nb_simu : int

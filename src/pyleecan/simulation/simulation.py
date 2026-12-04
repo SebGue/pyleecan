@@ -37,7 +37,7 @@ class Simulation(PyleecanModel):
     machine : Machine
         Machine to simulate
         Default: Machine()
-    input : Input or None
+    input : Input
         Input of the simulation
         Default: Input()
     logger_name : str

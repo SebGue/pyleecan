@@ -22,7 +22,7 @@ class LamHole(LamH):
 
     Attributes
     ----------
-    hole : [Hole] or None
+    hole : [Hole]
         lamination Hole
         Default: []
     """

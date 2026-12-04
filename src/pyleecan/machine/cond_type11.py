@@ -48,7 +48,7 @@ class CondType11(Conductor):
         (advanced) cf schematics, winding strand insulation thickness
         Unit: m; Default: 0; Minimum: 0
     Wins_coil : float or None
-        (advanced) cf schematics, winding coil insulation  thickness
+        (advanced) cf schematics, winding coil insulation thickness
         Unit: m; Default: 0; Minimum: 0
     type_winding_shape : int
         type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings

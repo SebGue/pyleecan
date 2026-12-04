@@ -20,10 +20,10 @@ class Arc1(Arc):
     ----------
     begin : complex
         begin point of the arc
-        Default: 0
+        Default: 0j
     end : complex
         end point of the arc
-        Default: 0
+        Default: 0j
     radius : float
         Radius of the arc (can be + or -)
         Default: 0

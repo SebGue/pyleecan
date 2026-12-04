@@ -28,7 +28,7 @@ class Data1D(Data):
         Default: False
     symmetries : dict
         Dictionary of the symmetries along each axis, used to reduce storage
-        Default: -1
+        Default: {}
     is_overlay : bool
         True if axis must be used to overlay curves in plots
         Default: False

@@ -19,7 +19,7 @@ class UseCaseResult(PyleecanModel):
     name : str
         Name of the use case
         Default: ""
-    fidelity : str
+    fidelity : {'full', 'fast'}
         Fidelity of the run ("full", "fast")
         Default: "full"
     output : Output or None
@@ -28,7 +28,7 @@ class UseCaseResult(PyleecanModel):
     values : dict
         Values asked, by name (numbers, arrays, objects)
         Default: {}
-    references : list
+    references : [Reference]
         Expected values of the fidelity of the run
         Default: []
     """

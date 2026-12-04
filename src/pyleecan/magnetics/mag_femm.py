@@ -61,12 +61,12 @@ class MagFEMM(Magnetics):
         global coefficient to adjust geometry fineness in FEMM (1 : default , > 1 : finner , < 1 : less fine)
         Default: 1
     type_calc_leakage : int
-        0 no leakage calculation /  1 calculation using single slot
+        0 no leakage calculation / 1 calculation using single slot
         Default: 0; Minimum: 0; Maximum: 1
     file_name : str or None
         Name of the file to save the FEMM model
         Default: ""
-    FEMM_dict_enforced : dict or None
+    FEMM_dict_enforced : dict
         To enforce user-defined values for FEMM main parameters
         Default: {}
     is_save_meshsolution_as_file : bool

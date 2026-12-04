@@ -20,7 +20,7 @@ class Conductor(PyleecanModel):
 
     Attributes
     ----------
-    cond_mat : Material or None
+    cond_mat : Material
         Material of the conductor
         Default: Material()
     ins_mat : Material or None

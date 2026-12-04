@@ -21,8 +21,9 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
   paths of before the switch; old and new paths: `tools/migration/name_map.csv`.
 - Documentation: Sphinx in `docs/` (`conf.py`, pages in Markdown, API generated from the docstrings by
   `autosummary`; `docs/v2` is not a page), `uv run --group docs sphinx-build -W -j auto docs docs/_build/html`
-  (no warning; CI `docs.yml`, GitHub Pages at a release). The `Attributes` section of a class is built from
-  its fields by `docs/conf.py` (`attributes_section`, `_core/class_info.py`): a field is described by its docstring. Pages written by hand: `user_guide/`,
+  (no warning; CI `docs.yml`, GitHub Pages at a release). A field is described by its docstring; the `Attributes`
+  section of the class docstring is written from the fields by `tools/docs/write_attributes.py` (`attributes_section`,
+  `_core/class_info.py`; checked by `tests/conventions/test_attributes_sections.py`, built again by `docs/conf.py`). Pages written by hand: `user_guide/`,
   `how_to/`, `developer/`; their code runs in `tests/docs/test_pages.py`.
 
 ## Package layout (`src/pyleecan/`)

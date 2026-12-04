@@ -13,10 +13,10 @@ class MachineSyRM(MachineSync):
 
     Attributes
     ----------
-    rotor : LamHole or None
+    rotor : LamHole
         Machine's Rotor
         Default: LamHole()
-    stator : LamSlotWind or None
+    stator : LamSlotWind
         Machine's Stator
         Default: LamSlotWind()
     """

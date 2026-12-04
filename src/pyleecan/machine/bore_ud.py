@@ -16,7 +16,7 @@ class BoreUD(Bore):
 
     Attributes
     ----------
-    line_list : [Line] or None
+    line_list : [Line]
         List of line to draw the full bore
         Default: []
     sym : int

@@ -15,7 +15,7 @@ class OptiSolver(PyleecanModel):
     problem : OptiProblem
         Problem to solve
         Default: OptiProblem()
-    xoutput : XOutput or None
+    xoutput : XOutput
         Optimization results containing every output
         Default: XOutput()
     logger_name : str

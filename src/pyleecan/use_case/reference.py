@@ -27,7 +27,7 @@ class Reference(PyleecanModel):
     source : str
         Where the value comes from (publication, other code, measures, analytical, previous run)
         Default: ""
-    fidelity : str or None
+    fidelity : {'full', 'fast'} or None
         Fidelity of the use case the value is for ("full", "fast"), None for both
         Default: None
     """

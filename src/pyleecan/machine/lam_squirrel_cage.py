@@ -46,7 +46,7 @@ class LamSquirrelCage(LamSlotWind):
     Lscr : float
         short circuit ring section axial length
         Unit: m; Default: 0.015; Minimum: 0
-    ring_mat : Material or None
+    ring_mat : Material
         Material of the Rotor short circuit ring
         Default: Material()
     """

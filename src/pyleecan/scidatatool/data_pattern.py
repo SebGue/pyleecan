@@ -35,7 +35,7 @@ class DataPattern(Data):
         Default: False
     symmetries : dict
         Dictionary of the symmetries along each axis, used to reduce storage
-        Default: -1
+        Default: {}
     values_whole : ndarray or None
         Complete axis
         Default: None

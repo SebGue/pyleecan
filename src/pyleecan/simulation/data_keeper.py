@@ -28,10 +28,10 @@ class DataKeeper(PyleecanModel):
     error_keeper : function or None
         Function that takes a Simulation in argument and returns a value, this attribute enables to handle errors and to put NaN values in the result matrices
         Default: None
-    result : [] or None
+    result : list
         List containing datakeeper results for each simulation
         Default: []
-    result_ref : Any or None
+    result_ref : Any
         Result for the reference simulation
         Default: None
     physic : str or None

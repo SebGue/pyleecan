@@ -54,10 +54,10 @@ class Convert(PyleecanModel):
     ----------
     other_unit_dict : dict
         convertion unit file .mot into unit_dict
-        Default: -1
+        Default: {}
     other_dict : dict
         convertion file .mot in dict
-        Default: -1
+        Default: {}
     machine : Machine or None
         machine pyleecan
         Default: None

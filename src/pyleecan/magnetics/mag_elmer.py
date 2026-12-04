@@ -84,7 +84,7 @@ class MagElmer(Magnetics):
     file_name : str
         Name of the file to save the Elmer model
         Default: ""
-    FEA_dict : dict or None
+    FEA_dict : dict
         To enforce user-defined values for Elmer main parameters
         Default: {}
     is_get_mesh : bool

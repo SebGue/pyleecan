@@ -36,7 +36,7 @@ class Surface(PyleecanModel):
     ----------
     point_ref : complex or None
         Center of symmetry
-        Default: 0
+        Default: 0j
     label : str
         Label of the surface
         Default: ""

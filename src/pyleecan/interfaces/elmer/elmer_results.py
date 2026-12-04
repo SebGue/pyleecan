@@ -15,7 +15,7 @@ class ElmerResults(Elmer):
 
     Attributes
     ----------
-    data : dict or None
+    data : dict
         Dict with simulation results
         Default: {}
     file : str

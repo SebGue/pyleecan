@@ -13,11 +13,7 @@ if TYPE_CHECKING:
 
 
 class ForceMT(Force):
-    """Force Maxwell tensor model for radial flux machines
-
-    Attributes
-    ----------
-    """
+    """Force Maxwell tensor model for radial flux machines"""
 
     def comp_force(self, output: Output, axes_dict: dict[str, Data]) -> dict:
         """Compute the air-gap surface force based on Maxwell Tensor (MT).

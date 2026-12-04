@@ -21,10 +21,10 @@ class Arc2(Arc):
     ----------
     begin : complex
         begin point of the arc
-        Default: 0
+        Default: 0j
     center : complex
         center of the arc
-        Default: 0
+        Default: 0j
     angle : float
         opening angle of the arc
         Unit: rad; Default: 1.57079633; Minimum: -6.283185308; Maximum: 6.283185308

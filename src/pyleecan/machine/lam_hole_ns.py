@@ -22,10 +22,10 @@ class LamHoleNS(LamH):
 
     Attributes
     ----------
-    hole_north : [Hole] or None
+    hole_north : [Hole]
         lamination Holes for North pole
         Default: []
-    hole_south : [Hole] or None
+    hole_south : [Hole]
         lamination Holes for South pole
         Default: []
     """

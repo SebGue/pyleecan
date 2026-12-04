@@ -25,7 +25,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
     Attributes
     ----------
-    hole : [Hole] or None
+    hole : [Hole]
         lamination Hole
         Default: []
     """

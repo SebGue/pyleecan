@@ -39,7 +39,7 @@ class VectorField(PyleecanModel):
     symbol : str
         Symbol of the vector field
         Default: ""
-    components : {DataND} or None
+    components : {DataND}
         Dict of the components
         Default: {}
     """

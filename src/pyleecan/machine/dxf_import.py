@@ -16,7 +16,7 @@ class DXFImport(PyleecanModel):
     file_path : str
         Path to the DXF file to import
         Default: ""
-    surf_dict : dict or None
+    surf_dict : dict
         dictionary to assign the surfaces: key=complex reference point coordinate, value=label of the surface
         Default: {}
     BC_list : list

@@ -54,7 +54,7 @@ class MeshVTK(Mesh):
 
     Attributes
     ----------
-    mesh : vtk.vtkPointSet or None
+    mesh : Any
         Pyvista object of the mesh (optional)
         Default: None
     is_pyvista_mesh : bool
@@ -69,7 +69,7 @@ class MeshVTK(Mesh):
     name : str
         Name of the mesh file
         Default: "mesh"
-    surf : pyvista.core.pointset.PolyData or None
+    surf : Any
         Pyvista object of the outer surface
         Default: None
     is_vtk_surf : bool

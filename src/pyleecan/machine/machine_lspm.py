@@ -13,10 +13,10 @@ class MachineLSPM(MachineSync):
 
     Attributes
     ----------
-    rotor : LamSquirrelCageMag or None
+    rotor : LamSquirrelCageMag
         Machine's Rotor
         Default: LamSquirrelCageMag()
-    stator : LamSlotWind or None
+    stator : LamSlotWind
         Machine's Stator
         Default: LamSlotWind()
     """

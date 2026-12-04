@@ -39,7 +39,7 @@ class VarSimu(PyleecanModel):
     desc : str
         Multi-simulation description
         Default: ""
-    datakeeper_list : [DataKeeper] or None
+    datakeeper_list : [DataKeeper]
         List containing DataKeepers to extract VarSimu results
         Default: []
     is_keep_all_output : bool
@@ -57,7 +57,7 @@ class VarSimu(PyleecanModel):
     is_reuse_femm_file : bool
         True to reuse the femm file for each simulation (draw the machine only once, MagFEMM only)
         Default: True
-    postproc_list : [Post] or None
+    postproc_list : [Post]
         List of post-processing to run on XOutput after the multisimulation
         Default: []
     pre_keeper_postproc_list : [Post] or None

@@ -26,8 +26,8 @@ class Circle(Surface):
         Default: 1; Minimum: 0
     center : complex
         center of the Circle
-        Default: 0
-    prop_dict : dict or None
+        Default: 0j
+    prop_dict : dict
         Property dict to apply on the lines
         Default: {}
     """

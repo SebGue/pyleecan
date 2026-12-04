@@ -67,10 +67,10 @@ class UseCase(PyleecanModel):
     fast : dict
         Values set at the fidelity "fast", by their path in the use case ("input.Nt_tot", "mag.Kmesh_fineness")
         Default: {}
-    results : dict
+    results : {str}
         Values asked, by name: their path in the output ("mag.Tem_av", "xoutput_dict.Tem_av.result")
         Default: {}
-    references : list
+    references : [Reference]
         Expected values of the results, with their tolerance and source
         Default: []
     """

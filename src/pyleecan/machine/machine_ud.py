@@ -11,7 +11,7 @@ class MachineUD(Machine):
 
     Attributes
     ----------
-    lam_list : [Lamination] or None
+    lam_list : [Lamination]
         List of Lamination
         Default: []
     is_sync : bool

@@ -58,7 +58,7 @@ class Output(PyleecanModel):
     struct : OutStruct
         Structural module output
         Default: OutStruct()
-    post : OutPost or None
+    post : OutPost
         Post-Processing settings
         Default: OutPost()
     logger_name : str

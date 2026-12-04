@@ -16,14 +16,14 @@ if TYPE_CHECKING:
 
 
 class SlotUD2(Slot):
-    """ "User defined" Slot from a line list and a surface
+    """"User defined" Slot from a line list and a surface
 
     Attributes
     ----------
-    line_list : [Line] or None
+    line_list : [Line]
         list of line to draw the edges of the slot
         Default: []
-    active_surf : Surface or None
+    active_surf : Surface
         Active surface of the Slot
         Default: Surface()
     split_active_surf_dict : dict or None

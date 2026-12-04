@@ -26,7 +26,7 @@ class LamSlotMulti(Lamination):
 
     Attributes
     ----------
-    slot_list : [Slot] or None
+    slot_list : [Slot]
         List of lamination Slot
         Default: []
     alpha : ndarray or None

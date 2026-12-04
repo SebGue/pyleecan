@@ -28,20 +28,20 @@ class MeshMat(Mesh):
 
     Attributes
     ----------
-    element_dict : {ElementMat} or None
+    element_dict : {ElementMat}
         Storing connectivity
         Default: {}
-    node : NodeMat or None
+    node : NodeMat
         Storing nodes
         Default: NodeMat()
-    _is_renum : bool
-        True if renumering the nodes and elements is useful when renum method is called (saving calculation time)
-        Default: False
     sym : int
         Spatial symmetry factor
         Default: 1
     is_antiper_a : bool
         True if there is a spatial antiperiod
+        Default: False
+    is_renum : bool
+        True if renumering the nodes and elements is useful when renum method is called (saving calculation time)
         Default: False
     """
 

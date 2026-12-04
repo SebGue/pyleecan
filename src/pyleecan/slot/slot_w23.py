@@ -54,7 +54,7 @@ class SlotW23(Slot):
         Slot isthmus height.
         Unit: m; Minimum: 0
     H1 : float
-        height or angle  (See Schematics)
+        height or angle (See Schematics)
         Unit: m/rad; Minimum: 0
     W1 : float or None
         Slot top width.

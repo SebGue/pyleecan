@@ -39,7 +39,7 @@ class MeshSolution(PyleecanModel):
     mesh : Mesh
         A Mesh object.
         Default: Mesh()
-    solution_dict : {Solution} or None
+    solution_dict : {Solution}
         A dictionary of Solution objects
         Default: {}
     group : dict or None

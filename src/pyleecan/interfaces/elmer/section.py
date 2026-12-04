@@ -23,10 +23,10 @@ class Section(Elmer):
     comment : str
         Section global comment
         Default: ""
-    _statements : dict or None
+    statements : dict
         internal dict to store the sections statements
         Default: {}
-    _comments : dict or None
+    comments : dict
         internal dict to store comments on single statements
         Default: {}
     """

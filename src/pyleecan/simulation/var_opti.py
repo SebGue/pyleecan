@@ -30,10 +30,10 @@ class VarOpti(VarParam):
 
     Attributes
     ----------
-    objective_list : [OptiObjective] or None
+    objective_list : [OptiObjective]
         List containing OptiObjective objects
         Default: []
-    constraint_list : [OptiConstraint] or None
+    constraint_list : [OptiConstraint]
         List containing OptiConstraint objects
         Default: []
     solver : OptiSolver or None

@@ -19,10 +19,10 @@ class SurfRing(Surface):
 
     Attributes
     ----------
-    out_surf : Surface or None
+    out_surf : Surface
         Outter surface
         Default: Surface()
-    in_surf : Surface or None
+    in_surf : Surface
         Inner surface
         Default: Surface()
     """

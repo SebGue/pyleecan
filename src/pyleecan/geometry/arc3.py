@@ -21,10 +21,10 @@ class Arc3(Arc):
     ----------
     begin : complex
         begin point of the arc
-        Default: 0
+        Default: 0j
     end : complex
         end of the arc
-        Default: 0
+        Default: 0j
     is_trigo_direction : bool
         Rotation direction of the arc
         Default: True

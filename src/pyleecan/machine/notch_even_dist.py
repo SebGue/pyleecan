@@ -22,7 +22,7 @@ class NotchEvenDist(Notch):
     alpha : float
         angular positon of the first notch (0 is middle of first tooth)
         Unit: rad; Default: 0
-    notch_shape : Slot or None
+    notch_shape : Slot
         Shape of the Notch
         Default: Slot()
     """

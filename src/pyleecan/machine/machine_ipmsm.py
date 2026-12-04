@@ -15,10 +15,10 @@ class MachineIPMSM(MachineSync):
 
     Attributes
     ----------
-    rotor : LamH or None
+    rotor : LamH
         Machine's Rotor
         Default: LamH()
-    stator : Lamination or None
+    stator : Lamination
         Machine's Stator
         Default: Lamination()
     """

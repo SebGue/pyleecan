@@ -37,7 +37,7 @@ class Shaft(PyleecanModel):
     Lshaft : float or None
         length of the rotor shaft [m] (used for weight & cost estimation only)
         Unit: m; Default: 0.442; Minimum: 0
-    mat_type : Material or None
+    mat_type : Material
         Shaft's Material
         Default: Material()
     Drsh : float

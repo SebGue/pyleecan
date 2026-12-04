@@ -34,10 +34,10 @@ class Segment(Line):
     ----------
     begin : complex
         begin point of the line
-        Default: 0
+        Default: 0j
     end : complex
         end point of the line
-        Default: 0
+        Default: 0j
     """
 
     begin: Complex = 0j

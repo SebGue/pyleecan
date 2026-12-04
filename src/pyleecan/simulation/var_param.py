@@ -13,7 +13,7 @@ class VarParam(VarSimu):
 
     Attributes
     ----------
-    paramexplorer_list : [ParamExplorer] or None
+    paramexplorer_list : [ParamExplorer]
         List containing ParamSetter to define every simulation
         Default: []
     """

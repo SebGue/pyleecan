@@ -6,11 +6,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class Import(PyleecanModel):
-    """Abstract class for Data Import/Generation
-
-    Attributes
-    ----------
-    """
+    """Abstract class for Data Import/Generation"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
