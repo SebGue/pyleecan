@@ -290,7 +290,9 @@ v2 is faster.
 - **No parent link**: an object copied or shared keeps its meaning; a method does not depend on
   where its object was put before.
 - **Files**: every value is written and read exactly (NaN, infinity, complex, arrays, tuples...).
-  The library is read only, the files of the user are never replaced nor deleted.
+  The library is read only, the files of the user are never replaced nor deleted. A string of a field
+  accepting strings (a library machine of `UseCase.machines`, a label of `solution_list`) is kept, not read
+  as the name of a file.
 - **Tests**: about 9000 fast tests (2 min), run on each push with the short FEMM tests (FEMM 5.0 built on
   Linux); coverage measured (80 % of the lines with all the tests but the very long and Elmer ones,
   `docs/v2/coverage.md`). Every class is checked with the same contract (creation, copy, save, load,

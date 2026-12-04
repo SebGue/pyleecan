@@ -39,6 +39,46 @@ class MagLUT(Magnetics):
     LUT_enforced: LUT | None = None
     """Look-up table with the outputs of its simulations (computed with ``is_keep_all_output=True``)"""
 
+    def _interp_meshsolution(
+        self,
+        output: Output,
+        meshsolution: MeshSolution,
+        *,
+        axes_dict: dict[str, Data],
+        ratio: float,
+        weights: dict[int, np.ndarray],
+    ) -> MeshSolution:
+        """Mesh solution of the table weighted on the time axes of the simulation (stator frame: "_S", rotor
+        frame: "_R": their weights computed on their axes); all the solutions of the table (the ``solution_list`` of
+        the magnetic model which computed it)"""
+        LUT = self.get_LUT()
+        result = meshsolution.model_copy(deep=True)
+        weights_frame = {"": weights}
+        for key in list(result.solution_dict):
+            frame = key[-2:] if key[-2:] in ("_S", "_R") else ""
+            solution = result.solution_dict[key]
+            if not isinstance(solution, (SolutionVector, SolutionData)):
+                raise ValueError(
+                    f"The solution {key} of the mesh of the look-up table is not a SolutionData or a SolutionVector:"
+                    " it cannot be interpolated"
+                )
+            Time = axes_dict.get("time" + frame, axes_dict["time"])
+            if frame not in weights_frame:
+                weights_frame[frame] = self.comp_weights(output, Time=Time)
+            time = Time.get_values(is_smallestperiod=True) * ratio
+            fields = []
+            for index in weights_frame[frame]:
+                mesh = LUT.get_output(index).mag.meshsolution
+                if mesh is None or key not in mesh.solution_dict:
+                    raise InputError(
+                        f"The simulation {index} of the look-up table has no solution {key} of the mesh"
+                    )
+                fields.append(mesh.solution_dict[key].field)
+            solution.field = _weighted_field(
+                fields, list(weights_frame[frame].values()), time=time, Time=Time
+            )
+        return result
+
     def comp_weights(self, output: Output, *, Time: Data) -> dict[int, np.ndarray]:
         """Weights of the simulations of the table at the time steps of the simulation: the simulation of the table
         at the operating point of the output (``LUT.get_index_OP``)
@@ -197,46 +237,6 @@ class MagLUT(Magnetics):
         ]  # Radius of the torque by Maxwell stress tensor
         output.mag.store(out_dict, axes_dict, output=output)
         output.mag.comp_power(output=output)
-
-    def _interp_meshsolution(
-        self,
-        output: Output,
-        meshsolution: MeshSolution,
-        *,
-        axes_dict: dict[str, Data],
-        ratio: float,
-        weights: dict[int, np.ndarray],
-    ) -> MeshSolution:
-        """Mesh solution of the table weighted on the time axes of the simulation (stator frame: "_S", rotor
-        frame: "_R": their weights computed on their axes); all the solutions of the table (the ``solution_list`` of
-        the magnetic model which computed it)"""
-        LUT = self.get_LUT()
-        result = meshsolution.model_copy(deep=True)
-        weights_frame = {"": weights}
-        for key in list(result.solution_dict):
-            frame = key[-2:] if key[-2:] in ("_S", "_R") else ""
-            solution = result.solution_dict[key]
-            if not isinstance(solution, (SolutionVector, SolutionData)):
-                raise ValueError(
-                    f"The solution {key} of the mesh of the look-up table is not a SolutionData or a SolutionVector:"
-                    " it cannot be interpolated"
-                )
-            Time = axes_dict.get("time" + frame, axes_dict["time"])
-            if frame not in weights_frame:
-                weights_frame[frame] = self.comp_weights(output, Time=Time)
-            time = Time.get_values(is_smallestperiod=True) * ratio
-            fields = []
-            for index in weights_frame[frame]:
-                mesh = LUT.get_output(index).mag.meshsolution
-                if mesh is None or key not in mesh.solution_dict:
-                    raise InputError(
-                        f"The simulation {index} of the look-up table has no solution {key} of the mesh"
-                    )
-                fields.append(mesh.solution_dict[key].field)
-            solution.field = _weighted_field(
-                fields, list(weights_frame[frame].values()), time=time, Time=Time
-            )
-        return result
 
 
 def _interp_periodic(

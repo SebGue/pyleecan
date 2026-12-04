@@ -26,10 +26,13 @@ def linear_grid():
 
 
 def use_case(**kwargs):
-    """Flux linkage of the Toyota Prius at Id = -50 A, from a linear look-up table"""
+    """Flux linkage of the Toyota Prius at Id = -50 A, from a linear look-up table
+
+    The keyword arguments replace the fields given here.
+    """
+    kwargs.setdefault("machines", ["Toyota_Prius"])
     return UseCaseSimu(
         name="flux",
-        machines=["Toyota_Prius"],
         input=InputCurrent(
             OP=OPdq(N0=1000, Id_ref=-50, Iq_ref=100), Nt_tot=8, Na_tot=64
         ),

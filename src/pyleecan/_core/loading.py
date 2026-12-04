@@ -3,13 +3,16 @@
 - the keys which are not fields are ignored (fields removed since the file was saved),
 - the None of the fields which are not optional are kept (``incomplete``),
 - an object can be the name of a file, in the folder of the file being loaded (None
-  if it is missing, in a list too).
+  if it is missing, in a list too), unless the field accepts strings
+  (``UseCase.machines``: names of the library).
 """
 
 import os
 from contextlib import contextmanager
 from contextvars import ContextVar
 from logging import getLogger
+from types import UnionType
+from typing import Union, get_args, get_origin
 
 from pyleecan._core.field_values import annotation_classes, holds_pyleecan_objects
 
@@ -48,6 +51,7 @@ def _names(cls):
             name: bool(annotation_classes(info.annotation))
             for name, info in fields.items()
             if holds_pyleecan_objects(info.annotation)
+            and not _accepts_str(info.annotation)
         }
         names = _NAMES[cls] = frozenset(known), objects
     return names
@@ -100,6 +104,15 @@ def put_empty_items(obj, positions):
         items = getattr(obj, name)
         for number in numbers:
             items.insert(number, None)
+
+
+def _accepts_str(annotation):
+    """True if the field, or the items of its list, accept a string (not a file name)."""
+    if annotation is str:
+        return True
+    if get_origin(annotation) in (Union, UnionType, list):
+        return any(_accepts_str(option) for option in get_args(annotation))
+    return False
 
 
 def _file_content(path):
