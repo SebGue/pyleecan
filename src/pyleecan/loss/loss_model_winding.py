@@ -8,7 +8,6 @@ from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 
 if TYPE_CHECKING:
-    from pyleecan.loss.loss import Loss
     from pyleecan.mesh.mesh_solution import MeshSolution
     from pyleecan.output.output import Output
     from pyleecan.simulation.simulation import Simulation
@@ -106,7 +105,12 @@ class LossModelWinding(LossModel):
         return k
 
     def comp_loss(
-        self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
+        self,
+        meshsol: MeshSolution | None = None,
+        *,
+        Tsta: float,
+        Trot: float,
+        output: Output,
     ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate joule losses in stator windings
 
@@ -116,8 +120,10 @@ class LossModelWinding(LossModel):
             a LossModelWinding object
         meshsol : MeshSolution
             magnetic meshsolution (default: OutMag.meshsolution, only mesh and groups are used)
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -137,15 +143,12 @@ class LossModelWinding(LossModel):
         if output.elec is None:
             raise ValueError("Cannot calculate joule losses if OutElec is None")
 
-        if loss.is_get_meshsolution and output.mag is None:
-            raise ValueError("Cannot calculate joule losses if OutMag is None")
-
         machine = output.simu.machine
 
         felec = OP.get_felec()
 
         lam = machine.stator
-        T_op = loss.Tsta
+        T_op = Tsta
 
         Rs = lam.comp_resistance_wind(T=T_op)
         qs = lam.winding.qs

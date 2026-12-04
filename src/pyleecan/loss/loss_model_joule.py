@@ -8,7 +8,6 @@ from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 
 if TYPE_CHECKING:
-    from pyleecan.loss.loss import Loss
     from pyleecan.mesh.mesh_solution import MeshSolution
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.data import Data
@@ -107,7 +106,12 @@ class LossModelJoule(LossModel):
         return k
 
     def comp_loss(
-        self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
+        self,
+        meshsol: MeshSolution | None = None,
+        *,
+        Tsta: float,
+        Trot: float,
+        output: Output,
     ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate joule losses in stator windings
 
@@ -117,8 +121,10 @@ class LossModelJoule(LossModel):
             a LossModelJoule object
         meshsol : MeshSolution
             magnetic meshsolution (default: OutMag.meshsolution, only mesh and groups are used)
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -138,12 +144,9 @@ class LossModelJoule(LossModel):
         if output.elec is None:
             raise ValueError("Cannot calculate joule losses if OutElec is None")
 
-        if loss.is_get_meshsolution and output.mag is None:
-            raise ValueError("Cannot calculate joule losses if OutMag is None")
-
         machine = output.simu.machine
         lam = machine.stator if "stator" in self.group else machine.rotor
-        T_op = loss.Tsta if "stator" in self.group else loss.Trot
+        T_op = Tsta if "stator" in self.group else Trot
 
         felec = OP.get_felec()
 
@@ -199,7 +202,7 @@ class LossModelJoule(LossModel):
         return Pjoule_density, freqs
 
     def comp_loss_freq(
-        self, *, loss: Loss, output: Output
+        self, *, Tsta: float, Trot: float, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
         """Calculate joule losses in stator windings
 
@@ -207,8 +210,10 @@ class LossModelJoule(LossModel):
         ----------
         self: LossModelJoule
             a LossModelJoule object
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -230,15 +235,12 @@ class LossModelJoule(LossModel):
         if output.elec is None:
             raise ValueError("Cannot calculate joule losses if OutElec is None")
 
-        if loss.is_get_meshsolution and output.mag is None:
-            raise ValueError("Cannot calculate Joule losses if OutMag is None")
-
         # Get magnetic meshsolution and label suffix of the frame in which group quantities are calculated
         meshsol, suffix = output.get_frame_meshsolution(self.group, "Joule losses")
 
         machine = output.simu.machine
         lam = machine.stator if "stator" in self.group else machine.rotor
-        T_op = loss.Tsta if "stator" in self.group else loss.Trot
+        T_op = Tsta if "stator" in self.group else Trot
         Lst = lam.L1
 
         felec = OP.get_felec()
@@ -294,7 +296,13 @@ class LossModelJoule(LossModel):
         return Pjoule_density, Pjoule_dict, freqs
 
     def comp_loss_time(
-        self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
+        self,
+        axes_dict: dict[str, Data],
+        is_mirror: bool,
+        *,
+        Tsta: float,
+        Trot: float,
+        output: Output,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
         """Calculate Joule losses in stator windings over time
 
@@ -306,8 +314,10 @@ class LossModelJoule(LossModel):
                 Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
                 True to mirror magnetic mesh quantities calculate in stator and rotor frames to get the same Time axis
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -327,15 +337,12 @@ class LossModelJoule(LossModel):
         if output.elec is None:
             raise ValueError("Cannot calculate Joule losses if OutElec is None")
 
-        if loss.is_get_meshsolution and output.mag is None:
-            raise ValueError("Cannot calculate Joule losses if OutMag is None")
-
         # Get magnetic meshsolution and label suffix of the frame in which group quantities are calculated
         meshsol, suffix = output.get_frame_meshsolution(self.group, "Joule losses")
 
         machine = output.simu.machine
         lam = machine.stator if "stator" in self.group else machine.rotor
-        T_op = loss.Tsta if "stator" in self.group else loss.Trot
+        T_op = Tsta if "stator" in self.group else Trot
         Lst = lam.L1
         Rs = lam.comp_resistance_wind(T=T_op)
 

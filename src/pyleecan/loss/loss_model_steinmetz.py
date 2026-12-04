@@ -10,7 +10,6 @@ from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 
 if TYPE_CHECKING:
-    from pyleecan.loss.loss import Loss
     from pyleecan.material.material import Material
     from pyleecan.mesh.mesh_solution import MeshSolution
     from pyleecan.output.output import Output
@@ -122,7 +121,12 @@ class LossModelSteinmetz(LossModel):
         return k_hy, k_ed, alpha_f, alpha_B
 
     def comp_loss(
-        self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output
+        self,
+        meshsol: MeshSolution | None = None,
+        *,
+        Tsta: float,
+        Trot: float,
+        output: Output,
     ) -> tuple[np.ndarray, np.ndarray]:
         """Calculate loss density in iron core given by group "stator core" or "rotor core"
         assuming power density is given by a Steinmetz model:
@@ -135,8 +139,10 @@ class LossModelSteinmetz(LossModel):
             a LossModelSteinmetz object
         meshsol : MeshSolution
             magnetic meshsolution with stator and rotor solutions merged (default: OutMag.get_meshsolution())
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -260,7 +266,7 @@ class LossModelSteinmetz(LossModel):
         return Pcore_density, freqs
 
     def comp_loss_freq(
-        self, *, loss: Loss, output: Output
+        self, *, Tsta: float, Trot: float, output: Output
     ) -> tuple[np.ndarray, dict[str, np.ndarray], np.ndarray]:
         """Calculate loss density in iron core given by group "stator core" or "rotor core"
         assuming power density is given by a Steinmetz model depending on frequency:
@@ -271,8 +277,10 @@ class LossModelSteinmetz(LossModel):
         ----------
         self: LossModelSteinmetz
             a LossModelSteinmetz object
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 
@@ -376,7 +384,13 @@ class LossModelSteinmetz(LossModel):
         return Pcore_density, Pcore_dict, freqs
 
     def comp_loss_time(
-        self, axes_dict: dict[str, Data], is_mirror: bool, *, loss: Loss, output: Output
+        self,
+        axes_dict: dict[str, Data],
+        is_mirror: bool,
+        *,
+        Tsta: float,
+        Trot: float,
+        output: Output,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
         """Calculate loss density over time in iron core given by group "stator core" or "rotor core"
         assuming power density is given by a Steinmetz model
@@ -394,8 +408,10 @@ class LossModelSteinmetz(LossModel):
             Dict containing Time (including (anti-)periodicties) and Indices axes used in any Loss module
         is_mirror : bool
             True to mirror magnetic mesh quantities calculate in stator and rotor frames to get the same Time axis
-        loss : Loss
-            Loss object holding the model
+        Tsta : float
+            Temperature of the stator [deg Celsius]
+        Trot : float
+            Temperature of the rotor [deg Celsius]
         output : Output
             Output of the simulation
 

@@ -829,7 +829,7 @@ class MagFEMM(Magnetics):
             out_dict["Phi_wind_stator"] = out_dict["Phi_wind"][STATOR_LAB + "-0"]
 
         # Store mesh data & solution
-        if self.is_get_meshsolution and values is not None:
+        if self._is_mesh_needed() and values is not None:
             if self.is_periodicity_t:
                 # Reduce output quantities to original number of time steps
                 Nt_S = axes_dict["time_S"].get_length(is_smallestperiod=True)
@@ -992,7 +992,7 @@ class MagFEMM(Magnetics):
                 sym=steps.sym,
             )
 
-        if not self.is_get_meshsolution:
+        if not self._is_mesh_needed():
             return None
         return self.get_mesh_results(
             femm,
@@ -1134,7 +1134,7 @@ class MagFEMM(Magnetics):
                 output.mag.internal.handler_list.remove(femm)
 
         out_dict["Rag"] = steps.Rag
-        if not self.is_get_meshsolution:
+        if not self._is_mesh_needed():
             return None, None, None
         values = {
             label: np.concatenate([res[0][label] for res in results], axis=0)

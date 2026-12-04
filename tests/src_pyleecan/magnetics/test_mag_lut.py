@@ -5,6 +5,7 @@ import pytest
 
 from pyleecan import load_machine
 from pyleecan.errors import InputError
+from pyleecan.loss import LossModelMagnet, LossModelSteinmetz
 from pyleecan.magnetics import MagFEMM, MagLUT
 from pyleecan.output import LUTdq
 from pyleecan.simulation import InputCurrent, OPdq, Simu1, VarLoadCurrent
@@ -12,6 +13,14 @@ from pyleecan.simulation import InputCurrent, OPdq, Simu1, VarLoadCurrent
 ID = [-100.0, -50.0, 0.0]
 IQ = [0.0, 100.0, 200.0]
 """Currents of the table [Arms]"""
+
+
+def loss_dict():
+    """Loss models of the magnetic model: core losses of the stator, magnet losses"""
+    return {
+        "stator core": LossModelSteinmetz(group="stator core"),
+        "rotor magnets": LossModelMagnet(group="rotor magnets"),
+    }
 
 
 def simulation(N0, Id, Iq, mag):
@@ -26,13 +35,14 @@ def simulation(N0, Id, Iq, mag):
 
 @pytest.fixture(scope="module")
 def LUT():
-    """Table at 1000 rpm, with the outputs of its simulations and their mesh solutions"""
+    """Table at 1000 rpm, with the outputs of its simulations, their mesh solutions and losses"""
     mag = MagFEMM(
         is_periodicity_a=True,
         is_periodicity_t=True,
         nb_worker=4,
         Kmesh_fineness=0.5,
         is_get_meshsolution=True,
+        loss_dict=loss_dict(),
     )
     simu = simulation(1000, 0, 0, mag)
     Id, Iq = np.meshgrid(ID, IQ, indexing="ij")
@@ -55,7 +65,7 @@ def mag_lut(LUT, **kwargs):
 @pytest.mark.femm
 def test_other_speed(LUT):
     """Results of the table at 2000 rpm: same torque, time axis divided by 2, power doubled"""
-    output = simulation(2000, -50, 100, mag_lut(LUT)).run()
+    output = simulation(2000, -50, 100, mag_lut(LUT, is_get_meshsolution=True)).run()
     ref = LUT.output_list[4]  # Id = -50, Iq = 100
     assert ref.elec.OP.get_Id_Iq() == {"Id": -50, "Iq": 100}
     assert output.mag.Tem_av == ref.mag.Tem_av
@@ -101,3 +111,23 @@ def test_grid(LUT):
     for name in ("Lds", "Lqs", "Ldi", "Lqi"):
         assert np.all(getattr(grid, name) > 0), name
     assert grid.interp("Tem_av", -50, 100) == pytest.approx(grid.Tem_av[1, 1])
+
+
+@pytest.mark.femm
+def test_losses(LUT):
+    """Losses at 2000 rpm: on the mesh solution of the table (mesh solution removed then), from its coefficients;
+    the same as the ones of the table at the frequency of the simulation"""
+    out_mesh = simulation(2000, -50, 100, mag_lut(LUT, loss_dict=loss_dict())).run()
+    assert out_mesh.mag.meshsolution is None  # Not asked
+    out_coeff = simulation(
+        2000, -50, 100, mag_lut(LUT, loss_dict=loss_dict(), type_loss_interp="coeff")
+    ).run()
+    ref = LUT.output_list[4].loss.loss_dict  # Id = -50, Iq = 100
+    felec = out_mesh.elec.OP.get_felec()
+    for name in ("stator core", "rotor magnets"):
+        value = ref[name].get_loss_scalar(felec)
+        assert out_coeff.loss.loss_dict[name].scalar_value == pytest.approx(value)
+        assert out_mesh.loss.loss_dict[name].scalar_value == pytest.approx(
+            value, rel=1e-6
+        ), name
+    assert out_mesh.loss.efficiency == pytest.approx(out_coeff.loss.efficiency)

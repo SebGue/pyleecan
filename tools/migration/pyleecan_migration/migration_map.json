@@ -14219,19 +14219,22 @@
   "LossModelBertotti": {
    "comp_loss": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_freq": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_time": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    }
@@ -14244,19 +14247,22 @@
    },
    "comp_loss": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_freq": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_time": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    }
@@ -14264,19 +14270,22 @@
   "LossModelMagnet": {
    "comp_loss": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_freq": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_time": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    }
@@ -14284,25 +14293,28 @@
   "LossModelProximity": {
    "comp_coeff": {
     "added": [
-     "loss",
+     "Tsta",
      "simu"
     ]
    },
    "comp_loss": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_freq": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_time": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    }
@@ -14310,19 +14322,22 @@
   "LossModelSteinmetz": {
    "comp_loss": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_freq": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_time": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    }
@@ -14330,25 +14345,27 @@
   "LossModelWindagePyrhonen": {
    "comp_loss": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_freq": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_time": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    },
    "comp_loss_value": {
     "added": [
-     "loss",
      "output"
     ]
    }
@@ -14361,7 +14378,8 @@
    },
    "comp_loss": {
     "added": [
-     "loss",
+     "Tsta",
+     "Trot",
      "output"
     ]
    }

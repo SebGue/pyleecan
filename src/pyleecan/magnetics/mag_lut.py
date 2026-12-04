@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 import numpy as np
 
@@ -10,6 +10,7 @@ from pyleecan.magnetics.magnetics import Magnetics
 from pyleecan.mesh.solution_data import SolutionData
 from pyleecan.mesh.solution_vector import SolutionVector
 from pyleecan.output.lut import LUT
+from pyleecan.output.out_loss_model import OutLossModel
 from pyleecan.scidatatool.vector_field import VectorField
 
 if TYPE_CHECKING:
@@ -34,10 +35,15 @@ class MagLUT(Magnetics):
     LUT_enforced : LUT or None
         Look-up table with the outputs of its simulations (computed with ``is_keep_all_output=True``)
         Default: None
+    type_loss_interp : {"mesh", "coeff"}
+        Losses of ``loss_dict``: "mesh" computed by its loss models on the mesh solution of the table interpolated (the most accurate), "coeff" the coefficients of the losses of the table (``OutLoss.loss_dict``, computed with the table) interpolated with the same weights
+        Default: "mesh"
     """
 
     LUT_enforced: LUT | None = None
     """Look-up table with the outputs of its simulations (computed with ``is_keep_all_output=True``)"""
+    type_loss_interp: Literal["mesh", "coeff"] = "mesh"
+    """Losses of ``loss_dict``: "mesh" computed by its loss models on the mesh solution of the table interpolated (the most accurate), "coeff" the coefficients of the losses of the table (``OutLoss.loss_dict``, computed with the table) interpolated with the same weights"""
 
     def _interp_meshsolution(
         self,
@@ -78,6 +84,94 @@ class MagLUT(Magnetics):
                 fields, list(weights_frame[frame].values()), time=time, Time=Time
             )
         return result
+
+    def _is_mesh_needed(self) -> bool:
+        """True if the mesh solution is interpolated: asked (``is_get_meshsolution``) or needed by the losses
+        (``type_loss_interp="mesh"``)"""
+        return self.is_get_meshsolution or (
+            bool(self.loss_dict) and self.type_loss_interp == "mesh"
+        )
+
+    def comp_losses(self, *, output: Output) -> None:
+        """Compute the losses of ``loss_dict``, stored in ``output.loss.loss_dict``: on the mesh solution
+        interpolated (``comp_losses_interp_mesh``) or from the coefficients of the table
+        (``comp_losses_interp_coeff``), by ``type_loss_interp``
+
+        Parameters
+        ----------
+        self : MagLUT
+            a MagLUT object
+        output : Output
+            Output of the simulation
+        """
+        if self.type_loss_interp == "mesh":
+            self.comp_losses_interp_mesh(output=output)
+        else:
+            self.comp_losses_interp_coeff(output=output)
+
+    def comp_losses_interp_coeff(self, *, output: Output) -> None:
+        """Losses of ``loss_dict`` from the ones of the simulations of the table (``OutLoss.loss_dict``): their
+        coefficients (polynomial in the electrical frequency) weighted as the other quantities (``comp_weights``,
+        mean over the time steps); the losses of the table computed by the models of its simulations
+
+        Parameters
+        ----------
+        self : MagLUT
+            a MagLUT object
+        output : Output
+            Output of the simulation (its operating point, the magnetic axes)
+        """
+        if not self.loss_dict:
+            return
+        LUT = self.get_LUT()
+        OP = output.elec.OP
+        axes_dict = output.mag.axes_dict
+        if OP is None or axes_dict is None:
+            raise InputError(
+                "The losses of the table are interpolated after the magnetic model (OutElec.OP, OutMag.axes_dict)"
+            )
+        weights = {
+            index: float(np.mean(weight))
+            for index, weight in self.comp_weights(
+                output, Time=axes_dict["time"]
+            ).items()
+        }
+        felec = OP.get_felec()
+        for name in self.loss_dict:
+            coeff_dict: dict[str, float] = {}
+            table = None
+            for index, weight in weights.items():
+                table = LUT.get_output(index).loss.loss_dict.get(name)
+                if table is None or table.coeff_dict is None:
+                    raise InputError(
+                        f"The simulation {index} of the look-up table has no {name} losses: compute the table with"
+                        " them (loss_dict of its magnetic model)"
+                    )
+                for key, value in table.coeff_dict.items():
+                    coeff_dict[key] = coeff_dict.get(key, 0) + weight * value
+            assert table is not None  # At least one simulation of the table
+            out_loss = OutLossModel(
+                name=name,
+                coeff_dict=coeff_dict,
+                group=table.group,
+                loss_model=table.loss_model,
+            )
+            out_loss.get_loss_scalar(felec)  # scalar_value
+            output.loss.loss_dict[name] = out_loss
+
+    def comp_losses_interp_mesh(self, *, output: Output) -> None:
+        """Losses of ``loss_dict`` computed by its loss models on the mesh solution of the table interpolated
+        (``Magnetics.comp_losses``; the mesh solution interpolated even without ``is_get_meshsolution``, removed
+        then)
+
+        Parameters
+        ----------
+        self : MagLUT
+            a MagLUT object
+        output : Output
+            Output of the simulation
+        """
+        super().comp_losses(output=output)
 
     def comp_weights(self, output: Output, *, Time: Data) -> dict[int, np.ndarray]:
         """Weights of the simulations of the table at the time steps of the simulation: the simulation of the table
@@ -190,7 +284,7 @@ class MagLUT(Magnetics):
                 )
                 for label in outmag_ref.Phi_wind_slice
             }
-        if self.is_get_meshsolution:
+        if self._is_mesh_needed():
             if outmag_ref.meshsolution is None:
                 raise InputError(
                     "The look-up table has no mesh solution: compute it with is_get_meshsolution=True"
@@ -228,7 +322,7 @@ class MagLUT(Magnetics):
 
         output.mag.Slice = self.get_slice_model(simu=output.simu)
         axes_dict = self.comp_axes(output)
-        if self.is_get_meshsolution and self.is_periodicity_t and "time_S" in axes_dict:
+        if self._is_mesh_needed() and self.is_periodicity_t and "time_S" in axes_dict:
             # Quantities of the air gap in the stator frame (as Magnetics.run)
             axes_dict["time"] = axes_dict["time_S"].model_copy(deep=True)
         out_dict = self.interp_outputs(output, axes_dict=axes_dict)

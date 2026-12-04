@@ -80,8 +80,13 @@ class Simu1(Simulation):
         # if self.ac is not None:
         #     self.ac.run()
 
+        # Losses of the models (their loss_dict), then the loss model or the power balance
+        if self.mag is not None:
+            self.mag.comp_losses(output=output)
         if self.loss is not None:
             self.loss.run(output=output)
+        elif output.loss.loss_dict:
+            output.loss.comp_power(output=output)
         # Running postprocessings
 
         if self.postproc_list:

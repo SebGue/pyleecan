@@ -105,7 +105,7 @@ class Loss(PyleecanModel):
         for key, model in self.model_dict.items():
             # Compute losses for each model
             P_density, f_array = model.comp_loss(
-                meshsol=meshsol, loss=self, output=output
+                meshsol=meshsol, Tsta=self.Tsta, Trot=self.Trot, output=output
             )
             if self.is_get_meshsolution:
                 loss_density = np.zeros((freqs.size, Nelem))

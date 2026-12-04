@@ -284,11 +284,15 @@ class LossFEA(Loss):
         for group_name, model in self.model_dict.items():
             if self.is_dynamic:
                 loss_density, loss_val_dict = model.comp_loss_time(
-                    axes_dict, is_mirror=is_mirror, loss=self, output=output
+                    axes_dict,
+                    is_mirror=is_mirror,
+                    Tsta=self.Tsta,
+                    Trot=self.Trot,
+                    output=output,
                 )
             else:
                 loss_density, loss_val_dict, freqs = model.comp_loss_freq(
-                    loss=self, output=output
+                    Tsta=self.Tsta, Trot=self.Trot, output=output
                 )
 
             loss_mean = 0

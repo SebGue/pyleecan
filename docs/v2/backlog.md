@@ -121,6 +121,12 @@ Rework of the look-up tables, before the release (maintainer, 2026-12-02):
   the synchronous and reluctant components given by `EEC_PMSM.comp_torque_sync_rel` (new fields of `OutElec`).
   Linked to the removal of `OutElec.Pj_losses` (the Joule losses by `LossModelJoule` of `Electrical.loss_dict`).
 
+- **Temperatures of the magnetic losses** (2026-12-04, to confirm with the maintainer): `Magnetics.comp_losses`
+  gives the loss models the temperature of the magnets (`T_mag`) for the rotor, and the one of the windings of the
+  electrical model (`simu.elec.Tsta`, 20 degrees Celsius without it) for the stator (proximity losses). The loss
+  models take `Tsta` and `Trot` in place of the `Loss` object (they only read its temperatures; the checks of
+  `is_get_meshsolution` removed: `Output.get_frame_meshsolution` checks the mesh solution).
+
 ## Steps 9, 14, 15: documentation, use cases, mechanical model
 
 The tasks are in [phase2_release.md](phase2_release.md) (proposals of the maintainer, 2026-12-02). Decided: Sphinx

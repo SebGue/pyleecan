@@ -47,6 +47,15 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - **Loss models** (#751): frequency-domain models (Bertotti, Steinmetz, Joule, proximity,
   magnets, windage), fitted or given coefficients, fitting plots, `LossFEA`, losses of
   multi-simulations, input and output power, efficiency and torque in `OutLoss`.
+- **Losses of the magnetic model**: `Magnetics.loss_dict`, the loss models of the losses computed from the
+  magnetic fields by name (`LossName` of `pyleecan.output.out_loss`: "stator core", "rotor core", "rotor magnets",
+  "stator proximity"), run after the models of the simulation (`Magnetics.comp_losses`, in `OutLoss.loss_dict`;
+  the mesh solution computed for them, kept with `is_get_meshsolution`); without loss model (`simu.loss`), the
+  overall losses and the power balance (`OutLoss.comp_power`: input and output power, efficiency, mechanical
+  torque). `MagLUT` and `MagLUTdq`: `type_loss_interp`, "mesh" the loss models on the interpolated mesh solution
+  of the table (default), "coeff" the coefficients of the losses of the table interpolated.
+  The loss models take the temperatures (`Tsta=`, `Trot=`) in place of the `Loss` object
+  (`model.comp_loss_freq(Tsta=20, Trot=20, output=output)`).
 - **GUI pages with errors per field**: a page edits a draft, given to the machine when it is valid.
   The message of the class is shown on the field and above the outputs, the missing fields
   after a first Next; an unfinished machine can be saved. Simulation and materials: a refused

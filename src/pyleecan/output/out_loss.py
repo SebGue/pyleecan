@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, Literal, cast
 
 import numpy as np
 from pydantic import Field
@@ -71,6 +71,59 @@ class OutLoss(PyleecanModel):
     def __len__(self) -> int:
         """Method to behave like a dict and iterate in the object"""
         return len(self.loss_dict)
+
+    def comp_power(self, *, output: Output) -> None:
+        """Overall losses ("overall": the sum of the coefficients of the losses) and power balance: input power
+        (electromagnetic power and Joule losses), output power, efficiency, mechanical torque; done by the
+        simulation when its models computed losses (their ``loss_dict``) without loss model (``simu.loss``)
+
+        Parameters
+        ----------
+        self : OutLoss
+            an OutLoss object
+        output : Output
+            Output of the simulation holding the object
+        """
+        OP = output.elec.OP
+        if OP is None:
+            raise ValueError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
+        Pem_av = output.mag.Pem_av
+        if Pem_av is None:
+            raise ValueError(
+                "The power balance needs the electromagnetic power (OutMag.Pem_av): run a magnetic model"
+            )
+        felec = OP.get_felec()
+        losses = {
+            name: loss for name, loss in self.loss_dict.items() if name != "overall"
+        }
+        coeff_dict: dict[str, float] = {}
+        for name, loss in losses.items():
+            if loss.coeff_dict is None:
+                raise ValueError(
+                    f"The losses {name!r} have no coefficients (OutLossModel.coeff_dict)"
+                )
+            for key, value in loss.coeff_dict.items():
+                coeff_dict[key] = coeff_dict.get(key, 0) + value
+        overall = OutLossModel(
+            name=" + ".join(losses),
+            coeff_dict=coeff_dict,
+            group=" + ".join(loss.group for loss in losses.values()),
+        )
+        self.loss_dict["overall"] = overall
+        P_joule = 0.0
+        for name in JOULE_LOSSES:
+            if name in losses:
+                value = losses[name].get_loss_scalar(felec)
+                assert value is not None  # Given by coeff_dict
+                P_joule += value
+        loss_overall = overall.get_loss_scalar(felec)
+        assert loss_overall is not None  # Given by coeff_dict
+        self.P_in = Pem_av + P_joule
+        self.P_out = self.P_in - loss_overall
+        self.efficiency = self.P_out / self.P_in
+        self.Tmech_av = self.P_out / (2 * np.pi * OP.get_N0() / 60)
 
     def get_loss_density_ag(self, *, output: Output) -> float:
         """Get loss density in the airgap
@@ -280,3 +333,20 @@ class OutLoss(PyleecanModel):
             is_show_fig=is_show_fig,
             save_path=save_path,
         )
+
+
+LossName = Literal[
+    "stator joule",
+    "rotor joule",
+    "stator proximity",
+    "stator core",
+    "rotor core",
+    "rotor magnets",
+    "windage",
+    "bearings",
+]
+"""Names of the losses computed by the models of the simulation (``loss_dict`` of the electrical, magnetic and
+mechanical models), the keys of ``OutLoss.loss_dict``"""
+
+JOULE_LOSSES: tuple[LossName, ...] = ("stator joule", "rotor joule")
+"""Losses in the windings, from the currents: the input power is the electromagnetic power plus them"""

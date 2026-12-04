@@ -543,6 +543,12 @@ by the types only.
       currents), magnetic (iron, magnets: the fields of `MagFEMM`, the look-up tables), mechanical (windage,
       bearings: Step 15). `Loss` / `LossFEA` reworked: each model gives its losses, `OutLoss` gathers them with the
       same names (the names of `LossFEA` and of the look-up tables aligned at the same time).
+      Magnetic part done (2026-12-04): `Magnetics.loss_dict` (`LossName`), `comp_losses` run by `Simu1` after the
+      models, `OutLoss.comp_power` without `simu.loss` (`Loss` and `LossFEA` unchanged), `MagLUT.type_loss_interp`
+      ("mesh", "coeff"); the loss models take the temperatures (`Tsta`, `Trot`) in place of the `Loss` object. Left:
+      `Electrical.loss_dict` ("stator joule" by `LossModelJoule`, `OutElec.Pj_losses`, `P_in`, `P_out` removed with
+      an entry of the migration tool), `Mechanics.loss_dict` (windage, bearings later), the names of `LossFEA` and
+      of the look-up tables.
 
 ### Step 14: use cases
 
