@@ -15,17 +15,7 @@ if TYPE_CHECKING:
 
 
 class SurfRing(Surface):
-    """SurfRing is a surface between two closed surfaces (lamination surfaces for instance)
-
-    Attributes
-    ----------
-    out_surf : Surface or None
-        Outter surface
-        Default: Surface()
-    in_surf : Surface or None
-        Inner surface
-        Default: Surface()
-    """
+    """SurfRing is a surface between two closed surfaces (lamination surfaces for instance)"""
 
     out_surf: Surface = Field(default_factory=lambda: Surface())
     """Outter surface"""

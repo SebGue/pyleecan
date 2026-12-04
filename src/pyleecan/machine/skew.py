@@ -23,35 +23,7 @@ TYPE_SKEW_LIST = ["linear", "vshape", "zig-zag", "user-defined", "function"]
 
 
 class Skew(PyleecanModel):
-    """Class for the skew (rotor or stator)
-
-    Attributes
-    ----------
-    type_skew : str or None
-        Type of skew ("linear", "vshape", "function", "user-defined")
-        Default: None
-    rate : float
-        Skew rate expressed in terms of slot pitch (stator slot pitch for SCIM, rotor slot pitch for PMSM)
-        Default: 1
-    is_step : bool
-        True to define skew as steps
-        Default: True
-    function : function or None
-        Function which describes skew pattern
-        Default: None
-    angle_list : list or None
-        List of skew angles
-        Unit: rad; Default: None
-    z_list : list or None
-        List of z axis positions for which skew angles are given
-        Unit: m; Default: None
-    Nstep : int or None
-        Number of steps if step skew
-        Default: None; Minimum: 2
-    angle_overall : float or None
-        Overall skewing angle
-        Unit: rad; Default: None; Minimum: 0
-    """
+    """Class for the skew (rotor or stator)"""
 
     type_skew: str | None = None
     """Type of skew ("linear", "vshape", "function", "user-defined")"""

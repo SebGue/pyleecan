@@ -7,23 +7,7 @@ from pyleecan.import_data.import_matrix import ImportMatrix
 
 
 class ImportGenVectLin(ImportMatrix):
-    """To generate a Linspace vector
-
-    Attributes
-    ----------
-    start : float
-        Begin point of the linspace
-        Default: 0
-    stop : float
-        End point of the linspace
-        Default: 1
-    num : float
-        Number of value in the linspace
-        Default: 100
-    endpoint : bool
-        If True, stop is the last sample. Otherwise, it is not included
-        Default: True
-    """
+    """To generate a Linspace vector"""
 
     start: float = 0
     """Begin point of the linspace"""

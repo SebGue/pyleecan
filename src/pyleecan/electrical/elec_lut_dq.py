@@ -20,50 +20,7 @@ if TYPE_CHECKING:
 
 
 class ElecLUTdq(Electrical):
-    """Electric module object for electrical equivalent circuit simulation
-
-    Attributes
-    ----------
-    n_interp : int
-        Number of id values used for interpolation
-        Default: 10; Minimum: 1
-    Id_min : float or None
-        Minimum Id for LUT calculation
-        Unit: Arms; Default: None
-    Id_max : float or None
-        Maximum Id for LUT calculation
-        Unit: Arms; Default: None
-    Iq_min : float or None
-        Minimum Iq for LUT calculation
-        Unit: Arms; Default: None
-    Iq_max : float or None
-        Maximum Iq for LUT calculation
-        Unit: Arms; Default: None
-    n_Id : int
-        Number of Id for LUT calculation
-        Default: 1
-    n_Iq : int
-        Number of Iq for LUT calculation
-        Default: 1
-    LUT_simu : Simulation or None
-        Simulation object to run for LUT calculation
-        Default: None
-    is_grid_dq : bool
-        True to build a n_Id*n_Iq grid, otherwise calculate n_Id+n_Iq simulations and extrapolate to the dq plane
-        Default: True
-    Urms_max : float or None
-        Maximum rms phase voltage
-        Unit: Vrms; Default: None; Minimum: 0
-    Jrms_max : float or None
-        Maximum rms current density in slot
-        Unit: A/m2; Default: None; Minimum: 0
-    Irms_max : float or None
-        Maximum rms phase current
-        Unit: A; Default: None; Minimum: 0
-    load_rate : float
-        Load rate between 0 (no-load) and 1 (full-load) for MTPA calculation
-        Default: 1; Minimum: 0; Maximum: 1
-    """
+    """Electric module object for electrical equivalent circuit simulation"""
 
     n_interp: int = Field(default=10, ge=1)
     """Number of id values used for interpolation"""

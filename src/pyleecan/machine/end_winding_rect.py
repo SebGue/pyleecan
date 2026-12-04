@@ -15,20 +15,7 @@ if TYPE_CHECKING:
 
 
 class EndWindingRect(EndWinding):
-    """Class of the machine's end winding assuming a rectangular shape
-
-    Attributes
-    ----------
-    coil_pitch : float or None
-        effective coil pitch (override) for length calculation
-        Default: None
-    lambda_length : float
-        permeance factor related to end winding length
-        Default: 0; Minimum: 0
-    lambda_width : float
-        permeance factor related to end winding width
-        Default: 0; Minimum: 0
-    """
+    """Class of the machine's end winding assuming a rectangular shape"""
 
     coil_pitch: float | None = None
     """effective coil pitch (override) for length calculation"""

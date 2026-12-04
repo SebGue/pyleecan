@@ -43,29 +43,7 @@ if TYPE_CHECKING:
 
 
 class SlotW63(Slot):
-    """SlotW63
-
-    Attributes
-    ----------
-    W0 : float
-        Pole bottom width
-        Unit: m; Default: 0.314; Minimum: 0
-    W1 : float
-        Pole top width
-        Unit: m; Default: 0.02; Minimum: 0
-    H0 : float
-        Pole bottom height
-        Unit: m; Default: 0.003; Minimum: 0
-    H1 : float
-        Pole top height
-        Unit: rad; Default: 0.05; Minimum: 0
-    H2 : float
-        Heigh Ploe
-        Unit: m; Default: 0.0; Minimum: 0
-    W2 : float
-        Width Ploe
-        Unit: m; Default: 0.0; Minimum: 0
-    """
+    """SlotW63"""
 
     W0: float = Field(default=0.314, ge=0, json_schema_extra={"unit": "m"})
     """Pole bottom width"""

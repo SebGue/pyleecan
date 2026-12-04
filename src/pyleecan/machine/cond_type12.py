@@ -28,26 +28,7 @@ if TYPE_CHECKING:
 
 
 class CondType12(Conductor):
-    """parallel stranded conductor consisting of at least a single round wire
-
-    Attributes
-    ----------
-    Wwire : float
-        cf schematics, single strand diameter without insulation
-        Unit: m; Default: 0.015; Minimum: 0
-    Wins_cond : float or None
-        (advanced) cf schematics, conductor diameter
-        Unit: m; Default: 0.015; Minimum: 0
-    Nwppc : int
-        number of strands in parallel per conductor
-        Default: 1; Minimum: 1
-    Wins_wire : float or None
-        (advanced) cf schematics, winding strand insulation thickness
-        Unit: m; Default: 0; Minimum: 0
-    Kwoh : float or None
-        winding overhang factor which describes the fact that random round wire end-windings can be more or less compressed (0.5 for small motors, 0.8 for large motors) - can be used to tune the average turn length (relevant if type_cond==1)
-        Default: 0.5; Minimum: 0
-    """
+    """parallel stranded conductor consisting of at least a single round wire"""
 
     COND_INS_COLOR: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS", 2)
     """Color of the insulation of the conductors in the plots"""

@@ -43,38 +43,7 @@ if TYPE_CHECKING:
 
 
 class SlotW23(Slot):
-    """semi-closed trapezoidal without fillet without wedge (rounded bottom)
-
-    Attributes
-    ----------
-    W0 : float
-        Slot isthmus width.
-        Unit: m; Minimum: 0
-    H0 : float
-        Slot isthmus height.
-        Unit: m; Minimum: 0
-    H1 : float
-        height or angle  (See Schematics)
-        Unit: m/rad; Minimum: 0
-    W1 : float or None
-        Slot top width.
-        Unit: m; Default: None; Minimum: 0
-    H2 : float
-        Slot height below wedge
-        Unit: m; Minimum: 0
-    W2 : float or None
-        Slot bottom width.
-        Unit: m; Default: None; Minimum: 0
-    H1_is_rad : bool
-        H1 unit, False for m, True for rad
-        Default: False
-    is_cstt_tooth : bool
-        True: use W3 to define the slot, False: use W2 and W1
-        Default: False
-    W3 : float or None
-        Tooth width
-        Unit: m; Default: None; Minimum: 0
-    """
+    """semi-closed trapezoidal without fillet without wedge (rounded bottom)"""
 
     W0: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus width."""

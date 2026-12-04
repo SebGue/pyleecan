@@ -29,29 +29,7 @@ from pyleecan.scidatatool.utils.conversions import (
 
 
 class MeshSolution(PyleecanModel):
-    """Abstract class to associate a mesh with one or several solutions
-
-    Attributes
-    ----------
-    label : str
-        (Optional) Descriptive name of the mesh
-        Default: ""
-    mesh : Mesh
-        A Mesh object.
-        Default: Mesh()
-    solution_dict : {Solution} or None
-        A dictionary of Solution objects
-        Default: {}
-    group : dict or None
-        Dict sorted by groups name with list of elements indices.
-        Default: None
-    dimension : int
-        Dimension of the physical problem
-        Default: 2; Minimum: 1; Maximum: 3
-    path : str or None
-        Path where the MeshSolution is stored as a file
-        Default: None
-    """
+    """Abstract class to associate a mesh with one or several solutions"""
 
     COLOR_MAP: ClassVar = PlotValue("COLOR_DICT", "COLOR_MAP")
     """Colormap of the plots"""

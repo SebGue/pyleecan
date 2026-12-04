@@ -15,20 +15,7 @@ from pyleecan.geometry.arc2 import Arc2
 
 
 class Arc3(Arc):
-    """Half circle define by two points
-
-    Attributes
-    ----------
-    begin : complex
-        begin point of the arc
-        Default: 0
-    end : complex
-        end of the arc
-        Default: 0
-    is_trigo_direction : bool
-        Rotation direction of the arc
-        Default: True
-    """
+    """Half circle define by two points"""
 
     begin: Complex = 0j
     """begin point of the arc"""

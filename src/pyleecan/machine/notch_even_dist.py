@@ -15,17 +15,7 @@ if TYPE_CHECKING:
 
 
 class NotchEvenDist(Notch):
-    """Class for evenly distributed notches (according to Zs)
-
-    Attributes
-    ----------
-    alpha : float
-        angular positon of the first notch (0 is middle of first tooth)
-        Unit: rad; Default: 0
-    notch_shape : Slot or None
-        Shape of the Notch
-        Default: Slot()
-    """
+    """Class for evenly distributed notches (according to Zs)"""
 
     alpha: float = Field(default=0, json_schema_extra={"unit": "rad"})
     """angular positon of the first notch (0 is middle of first tooth)"""

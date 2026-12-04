@@ -4,14 +4,7 @@ from pyleecan.mesh.gauss_point import GaussPoint
 
 
 class FPGNTri(GaussPoint):
-    """Store gauss point for triangle elements
-
-    Attributes
-    ----------
-    nb_gauss_point : int
-        Nb of gauss point to be used
-        Default: 3
-    """
+    """Store gauss point for triangle elements"""
 
     nb_gauss_point: int = 3
     """Nb of gauss point to be used"""

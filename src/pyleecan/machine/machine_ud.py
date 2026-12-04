@@ -7,17 +7,7 @@ from pyleecan.machine.machine import Machine
 
 
 class MachineUD(Machine):
-    """User defined Machine with multiple Laminations
-
-    Attributes
-    ----------
-    lam_list : [Lamination] or None
-        List of Lamination
-        Default: []
-    is_sync : bool
-        True if the machine should be handled as a Synchronous machine
-        Default: True
-    """
+    """User defined Machine with multiple Laminations"""
 
     lam_list: list[Lamination] = Field(default_factory=list)
     """List of Lamination"""

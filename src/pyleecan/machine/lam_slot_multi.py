@@ -22,20 +22,7 @@ if TYPE_CHECKING:
 
 
 class LamSlotMulti(Lamination):
-    """Lamination with list of Slot
-
-    Attributes
-    ----------
-    slot_list : [Slot] or None
-        List of lamination Slot
-        Default: []
-    alpha : ndarray or None
-        Angular position of the Slots
-        Unit: [rad]; Default: None
-    sym_dict_enforced : dict or None
-        Dictionary to enforce the lamination symmetry
-        Default: None
-    """
+    """Lamination with list of Slot"""
 
     slot_list: list[Slot] = Field(default_factory=list)
     """List of lamination Slot"""

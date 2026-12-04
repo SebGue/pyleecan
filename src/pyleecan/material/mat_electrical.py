@@ -8,20 +8,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class MatElectrical(PyleecanModel):
-    """material electrical properties
-
-    Attributes
-    ----------
-    rho : float or None
-        Resistivity at 20 deg C
-        Unit: ohm.m; Default: 0; Minimum: 0
-    epsr : float or None
-        Relative dielectric constant
-        Default: 1; Minimum: 0
-    alpha : float or None
-        Thermal resistivity coefficient
-        Unit: 1/K; Default: 0; Minimum: 0
-    """
+    """material electrical properties"""
 
     rho: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "ohm.m"})
     """Resistivity at 20 deg C"""

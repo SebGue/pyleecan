@@ -35,26 +35,7 @@ if TYPE_CHECKING:
 
 
 class SlotWLSRPM(Slot):
-    """Open Rectangular or trapezoidal slot with wedge
-
-    Attributes
-    ----------
-    W1 : float
-        Slot bottom side width.
-        Unit: m; Default: 0.008; Minimum: 0
-    W3 : float
-        Tooth width
-        Unit: m; Default: 0.0116; Minimum: 0
-    H2 : float
-        Slot height
-        Unit: m; Default: 0.0148; Minimum: 0
-    R1 : float
-        Top radius
-        Unit: m; Default: 0.00075; Minimum: 0
-    H3 : float
-        damper winding height
-        Unit: m; Default: 0.001; Minimum: 0
-    """
+    """Open Rectangular or trapezoidal slot with wedge"""
 
     W1: float = Field(default=0.008, ge=0, json_schema_extra={"unit": "m"})
     """Slot bottom side width."""

@@ -29,20 +29,7 @@ if TYPE_CHECKING:
 
 
 class VectorField(PyleecanModel):
-    """Class for 2D or 3D vector fields (time or frequency domain)
-
-    Attributes
-    ----------
-    name : str
-        Name of the vector field
-        Default: ""
-    symbol : str
-        Symbol of the vector field
-        Default: ""
-    components : {DataND} or None
-        Dict of the components
-        Default: {}
-    """
+    """Class for 2D or 3D vector fields (time or frequency domain)"""
 
     name: str = ""
     """Name of the vector field"""

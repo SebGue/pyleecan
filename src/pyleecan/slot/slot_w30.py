@@ -45,29 +45,7 @@ if TYPE_CHECKING:
 
 
 class SlotW30(Slot):
-    """SlotW30
-
-    Attributes
-    ----------
-    W0 : float
-        Slot isthmus width.
-        Unit: m; Default: 0.0122; Minimum: 0
-    W3 : float
-        Tooth width
-        Unit: m; Default: 0.0122; Minimum: 0
-    H0 : float
-        Slot isthmus height.
-        Unit: m; Default: 0.001; Minimum: 0
-    H1 : float
-        Slot active height.
-        Unit: m; Default: 0.006; Minimum: 0
-    R1 : float
-        Top radius
-        Unit: m; Default: 0.001; Minimum: 0
-    R2 : float
-        Bottom radius
-        Unit: m; Default: 0.001; Minimum: 0
-    """
+    """SlotW30"""
 
     W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus width."""

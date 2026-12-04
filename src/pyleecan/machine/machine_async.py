@@ -4,11 +4,7 @@ from pyleecan.machine.machine import Machine
 
 
 class MachineAsync(Machine):
-    """Abstract class for asynchronous machines
-
-    Attributes
-    ----------
-    """
+    """Abstract class for asynchronous machines"""
 
     def comp_desc_dict(self) -> list:
         """Compute a dictionary with the main parameters/output of the machine

@@ -30,26 +30,7 @@ if TYPE_CHECKING:
 
 
 class BoreSinePole(Bore):
-    """Class for Sine Field Pole Bore shape adapted from 'Muller, Germar, et al. Berechnung Elektrischer Maschinen. Hoboken, NJ, United States, Wiley, 2008.'
-
-    Attributes
-    ----------
-    N : int
-        Number of Poles
-        Default: 8; Minimum: 0
-    k : float
-        pole width modifier
-        Default: 1; Minimum: 0
-    delta_d : float
-        d-axis air gap width
-        Unit: m; Default: 0.001; Minimum: 0
-    delta_q : float or None
-        q-axis air gap width
-        Unit: m; Default: None; Minimum: 0
-    W0 : float or None
-        Width of the pole
-        Unit: m; Default: None; Minimum: 0
-    """
+    """Class for Sine Field Pole Bore shape adapted from 'Muller, Germar, et al. Berechnung Elektrischer Maschinen. Hoboken, NJ, United States, Wiley, 2008.'"""
 
     MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
     """Color of the magnets in the plots"""

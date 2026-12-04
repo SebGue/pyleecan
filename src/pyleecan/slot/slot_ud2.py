@@ -16,23 +16,7 @@ if TYPE_CHECKING:
 
 
 class SlotUD2(Slot):
-    """ "User defined" Slot from a line list and a surface
-
-    Attributes
-    ----------
-    line_list : [Line] or None
-        list of line to draw the edges of the slot
-        Default: []
-    active_surf : Surface or None
-        Active surface of the Slot
-        Default: Surface()
-    split_active_surf_dict : dict or None
-        Dictionary to enforced the split active surface (key="Nrad=1, Ntan=2"). Labels set according to list order (loop on Nrad then Ntan)
-        Default: None
-    name : str
-        Name of the slot (for save)
-        Default: ""
-    """
+    """ "User defined" Slot from a line list and a surface"""
 
     line_list: list[Line] = Field(default_factory=list)
     """list of line to draw the edges of the slot"""

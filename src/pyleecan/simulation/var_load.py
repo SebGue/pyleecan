@@ -17,14 +17,7 @@ if TYPE_CHECKING:
 
 
 class VarLoad(VarSimu):
-    """Abstract class to generate multi-simulation by changing the operating point
-
-    Attributes
-    ----------
-    OP_matrix : OPMatrix or None
-        Operating point matrix object
-        Default: None
-    """
+    """Abstract class to generate multi-simulation by changing the operating point"""
 
     NAME: ClassVar = "Variable Load"
     """Name of the multi-simulation in the messages and outputs"""

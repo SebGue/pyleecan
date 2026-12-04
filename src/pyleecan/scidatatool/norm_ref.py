@@ -9,14 +9,7 @@ if TYPE_CHECKING:
 
 
 class NormRef(Normalization):
-    """Normalization with a reference value (values/ref)
-
-    Attributes
-    ----------
-    ref : float
-        reference value
-        Default: 1
-    """
+    """Normalization with a reference value (values/ref)"""
 
     ref: float = 1
     """reference value"""

@@ -21,17 +21,7 @@ if TYPE_CHECKING:
 
 
 class ForceTensor(Force):
-    """Force various tensors (Maxwell, magnetostrictive) model for radial flux machines
-
-    Attributes
-    ----------
-    group : str or None
-        Name of the group selected for magnetic force computation. If None, all the domain is selected.
-        Default: "stator core"
-    tensor : dict or None
-        Force model(s) to be used
-        Default: None
-    """
+    """Force various tensors (Maxwell, magnetostrictive) model for radial flux machines"""
 
     group: str | None = "stator core"
     """Name of the group selected for magnetic force computation. If None, all the domain is selected."""

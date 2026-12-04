@@ -28,14 +28,7 @@ if TYPE_CHECKING:
 
 
 class LamSlotMag(LamSlotM):
-    """Lamination with Slot for Magnets
-
-    Attributes
-    ----------
-    magnet : Magnet or None
-        Magnet of the lamination
-        Default: Magnet()
-    """
+    """Lamination with Slot for Magnets"""
 
     magnet: Magnet | None = Field(default_factory=lambda: import_class("Magnet")())
     """Magnet of the lamination"""

@@ -17,32 +17,7 @@ if TYPE_CHECKING:
 
 
 class ImportData(PyleecanModel):
-    """Abstract class for Data Import/Generation
-
-    Attributes
-    ----------
-    axes : [ImportData]
-        List of axes of the data
-        Default: []
-    field : Import or None
-        Field (Import object)
-        Default: None
-    unit : str
-        Unit of the field
-        Default: "SI"
-    name : str
-        Name of the field
-        Default: ""
-    symbol : str
-        Symbol of the field
-        Default: ""
-    normalizations : dict
-        Dict of normalizations
-        Default: -1
-    symmetries : dict
-        Dict of symmetries
-        Default: -1
-    """
+    """Abstract class for Data Import/Generation"""
 
     axes: list[ImportData] = Field(default_factory=list)
     """List of axes of the data"""

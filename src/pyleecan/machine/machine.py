@@ -54,29 +54,7 @@ if TYPE_CHECKING:
 
 
 class Machine(PyleecanModel):
-    """Abstract class for machines
-
-    Attributes
-    ----------
-    frame : Frame or None
-        Machine's Frame
-        Default: Frame()
-    shaft : Shaft or None
-        Machine's Shaft
-        Default: Shaft()
-    name : str
-        Name of the machine
-        Default: "default_machine"
-    desc : str
-        Machine description
-        Default: ""
-    type_machine : int
-        Integer to store the machine type (for the GUI, should be replaced by a test of the object type)
-        Default: 1
-    logger_name : str
-        Name of the logger to use
-        Default: "Pyleecan.Machine"
-    """
+    """Abstract class for machines"""
 
     PATCH_COLOR_ALPHA: ClassVar = PlotValue("COLOR_DICT", "PATCH_COLOR_ALPHA")
     """Face color with transparency (RGBA) of the patches of the legend"""

@@ -15,20 +15,7 @@ from pyleecan.geometry.arc import Arc
 
 
 class Arc2(Arc):
-    """An arc between two points (defined by the begin  point and a center and angle)
-
-    Attributes
-    ----------
-    begin : complex
-        begin point of the arc
-        Default: 0
-    center : complex
-        center of the arc
-        Default: 0
-    angle : float
-        opening angle of the arc
-        Unit: rad; Default: 1.57079633; Minimum: -6.283185308; Maximum: 6.283185308
-    """
+    """An arc between two points (defined by the begin  point and a center and angle)"""
 
     begin: Complex = 0j
     """begin point of the arc"""

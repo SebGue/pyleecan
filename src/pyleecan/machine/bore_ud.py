@@ -12,20 +12,7 @@ if TYPE_CHECKING:
 
 
 class BoreUD(Bore):
-    """User Defined Bore shape
-
-    Attributes
-    ----------
-    line_list : [Line] or None
-        List of line to draw the full bore
-        Default: []
-    sym : int
-        Symmetry factor (1= full machine, 2= half of the machine...)
-        Default: 1; Minimum: 1
-    name : str
-        Name of the bore (for save)
-        Default: ""
-    """
+    """User Defined Bore shape"""
 
     line_list: list[Line] = Field(default_factory=list)
     """List of line to draw the full bore"""

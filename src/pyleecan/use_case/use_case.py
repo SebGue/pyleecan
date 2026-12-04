@@ -28,51 +28,6 @@ class UseCase(PyleecanModel):
     for the fast fidelity (non-regression tests: fewer time steps, a coarser mesh). The children of UseCase define
     a kind of study (a look-up table, losses at operating points...) by their fields and by ``run_simu`` and
     ``get_values``.
-
-    Attributes
-    ----------
-    name : str
-        Name of the use case
-        Default: ""
-    description : str
-        What the use case studies
-        Default: ""
-    machine : Machine or None
-        Machine; None: the machine named by machine_name, else the machine of simu
-        Default: None
-    machine_name : str
-        Name of a machine of the library ("Toyota_Prius"), used when machine is None
-        Default: ""
-    simu : Simu1 or None
-        Simulation completed or changed by the other fields; None: a new Simu1
-        Default: None
-    input : Input or None
-        Input of the simulation (InputCurrent...); None: the input of simu
-        Default: None
-    elec : Electrical or None
-        Electrical model; None: the one of simu
-        Default: None
-    mag : Magnetics or None
-        Magnetic model (MagFEMM, MagLUT...); None: the one of simu
-        Default: None
-    force : Force or None
-        Force model; None: the one of simu
-        Default: None
-    loss : Loss or None
-        Loss model (LossFEA...); None: the one of simu
-        Default: None
-    var_simu : VarSimu or None
-        Multi-simulation (VarLoadCurrent...); None: the one of simu
-        Default: None
-    fast : dict
-        Values set at the fidelity "fast", by their path in the use case ("input.Nt_tot", "mag.Kmesh_fineness")
-        Default: {}
-    results : dict
-        Values asked, by name: their path in the output ("mag.Tem_av", "xoutput_dict.Tem_av.result")
-        Default: {}
-    references : list
-        Expected values of the results, with their tolerance and source
-        Default: []
     """
 
     name: str = ""

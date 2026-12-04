@@ -39,20 +39,7 @@ if TYPE_CHECKING:
 
 
 class Slot(PyleecanModel):
-    """Generic class for slot (abstract)
-
-    Attributes
-    ----------
-    Zs : int
-        slot number
-        Default: 36; Minimum: 0
-    wedge_mat : Material or None
-        Material for the wedge, if None no wedge
-        Default: None
-    is_bore : bool
-        True if the Slot is on the bore radius, False for yoke
-        Default: True
-    """
+    """Generic class for slot (abstract)"""
 
     KEY_COLOR: ClassVar = PlotValue("COLOR_DICT", "KEY_COLOR")
     """Color of the keys in the plots"""

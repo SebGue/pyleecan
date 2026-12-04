@@ -6,11 +6,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class Post(PyleecanModel):
-    """Abstract class for postprocessing
-
-    Attributes
-    ----------
-    """
+    """Abstract class for postprocessing"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

@@ -13,29 +13,7 @@ from pyleecan._core.functions import resolve_wildcard_path
 
 
 class ImportMatrixXls(ImportMatrix):
-    """Import the data from an xls file
-
-    Attributes
-    ----------
-    file_path : str
-        Path of the file to load
-        Default: ""
-    sheet : str
-        Name of the sheet to load
-        Default: ""
-    skiprows : int
-        To skip some rows in the file (header)
-        Default: 0; Minimum: 0
-    usecols : str or None
-        list of Excel column letters and column ranges (e.g. "A:E" or "A,C,E:F")
-        Default: None
-    axes_colrows : dict or None
-        To read axes in first line/column
-        Default: None
-    is_allsheets : bool
-        To read all sheets in a 3D matrix
-        Default: False
-    """
+    """Import the data from an xls file"""
 
     file_path: str = ""
     """Path of the file to load"""

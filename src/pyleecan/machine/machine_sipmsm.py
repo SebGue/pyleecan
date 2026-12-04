@@ -15,17 +15,7 @@ from pyleecan.machine.machine_sync import MachineSync
 
 
 class MachineSIPMSM(MachineSync):
-    """Inset and Surface Permanent Magnet Synchronous Machine
-
-    Attributes
-    ----------
-    rotor : LamSlotM or None
-        Machine's Rotor
-        Default: LamSlotM()
-    stator : Lamination or None
-        Machine's Stator
-        Default: Lamination()
-    """
+    """Inset and Surface Permanent Magnet Synchronous Machine"""
 
     rotor: LamSlotM = Field(default_factory=lambda: LamSlotM())
     """Machine's Rotor"""

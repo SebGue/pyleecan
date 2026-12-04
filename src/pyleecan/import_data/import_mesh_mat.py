@@ -14,14 +14,7 @@ from pyleecan.mesh.ref_triangle3 import RefTriangle3
 
 
 class ImportMeshMat(Import):
-    """Import mesh as meshMat
-
-    Attributes
-    ----------
-    file_path : str
-        Path of the file to load
-        Default: ""
-    """
+    """Import mesh as meshMat"""
 
     file_path: str = ""
     """Path of the file to load"""

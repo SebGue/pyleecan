@@ -14,32 +14,7 @@ from pyleecan.mesh.scalar_product_l2 import ScalarProductL2
 
 
 class ElementMat(PyleecanModel):
-    """Define the connectivity under matricial format containing one type of element (example: only triangles with 3 nodes).
-
-    Attributes
-    ----------
-    connectivity : ndarray or None
-        Matrix of connectivity for one element type
-        Default: None
-    nb_element : int
-        Total number of elements
-        Default: 0
-    nb_node_per_element : int
-        Define the number of node per element
-        Default: 0
-    indice : ndarray or None
-        Element indices
-        Default: None
-    ref_element : RefElement or None
-        No description provided.
-        Default: None
-    gauss_point : GaussPoint or None
-        No description provided.
-        Default: None
-    scalar_product : ScalarProductL2 or None
-        No description provided.
-        Default: ScalarProductL2()
-    """
+    """Define the connectivity under matricial format containing one type of element (example: only triangles with 3 nodes)."""
 
     connectivity: NDArray | None = None
     """Matrix of connectivity for one element type"""

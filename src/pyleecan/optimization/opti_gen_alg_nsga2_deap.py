@@ -43,14 +43,7 @@ if TYPE_CHECKING:
 
 
 class OptiGenAlgNsga2Deap(OptiGenAlg):
-    """Multi-objectives optimization problem with some constraints
-
-    Attributes
-    ----------
-    toolbox : deap.base.Toolbox or None
-        DEAP toolbox
-        Default: None
-    """
+    """Multi-objectives optimization problem with some constraints"""
 
     toolbox: Any = None
     """DEAP toolbox"""

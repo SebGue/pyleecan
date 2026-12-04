@@ -39,17 +39,7 @@ if TYPE_CHECKING:
 
 
 class SlotW24(Slot):
-    """SlotW24
-
-    Attributes
-    ----------
-    W3 : float
-        Teeth width
-        Unit: m; Default: 0.003; Minimum: 0
-    H2 : float
-        Slot height
-        Unit: m; Default: 0.003; Minimum: 0
-    """
+    """SlotW24"""
 
     W3: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
     """Teeth width"""

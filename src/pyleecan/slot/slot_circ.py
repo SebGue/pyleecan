@@ -36,20 +36,7 @@ if TYPE_CHECKING:
 
 
 class SlotCirc(Slot):
-    """Circular slot (for notches)
-
-    Attributes
-    ----------
-    W0 : float
-        Slot isthmus width.
-        Unit: m; Default: 0.01; Minimum: 0
-    H0 : float
-        Slot height
-        Unit: m; Default: 0.03; Minimum: 0
-    is_H0_bore : bool
-        True to define H0 from top of arc to bore radius, False top arc to middle of W0 segment
-        Default: True
-    """
+    """Circular slot (for notches)"""
 
     W0: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus width."""

@@ -36,23 +36,7 @@ if TYPE_CHECKING:
 
 
 class SlotM10(Slot):
-    """Rectangular Slot with Rectangular magnet
-
-    Attributes
-    ----------
-    W0 : float
-        Slot isthmus width.
-        Unit: m; Default: 0; Minimum: 0
-    H0 : float
-        Slot isthmus height.
-        Unit: m; Default: 0; Minimum: 0
-    W1 : float
-        Magnet width
-        Unit: m; Default: 0; Minimum: 0
-    H1 : float
-        Magnet Height
-        Unit: m; Default: 0; Minimum: 0
-    """
+    """Rectangular Slot with Rectangular magnet"""
 
     KEY_COLOR: ClassVar = PlotValue("COLOR_DICT", "KEY_COLOR", default="y")
     """Color of the keys in the plots"""

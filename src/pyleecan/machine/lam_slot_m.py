@@ -19,17 +19,7 @@ if TYPE_CHECKING:
 
 
 class LamSlotM(LamSlot):
-    """Lamination with Slot for Magnets
-
-    Attributes
-    ----------
-    mur_lin_matrix : ndarray or None
-        Matrix to enforce a different relative magnetic permeability for each magnet layer (shape: [Nrad, Ntan, Zs])
-        Default: None
-    Brm20_matrix : ndarray or None
-        Matrix to enforce a different magnet remanence induction at 20degC for each magnet layer (shape: [Nrad, Ntan, Zs])
-        Default: None
-    """
+    """Lamination with Slot for Magnets"""
 
     mur_lin_matrix: NDArray | None = None
     """Matrix to enforce a different relative magnetic permeability for each magnet layer (shape: [Nrad, Ntan, Zs])"""

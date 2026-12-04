@@ -40,38 +40,7 @@ if TYPE_CHECKING:
 
 
 class HoleM58(HoleMag):
-    """One magnet with circular notches
-
-    Attributes
-    ----------
-    H0 : float
-        Slot depth
-        Unit: m; Default: 0.003; Minimum: 0
-    W0 : float
-        Slot width
-        Unit: m; Default: 0.003; Minimum: 0
-    H1 : float
-        Distance from the lamination Bore
-        Unit: m; Default: 0; Minimum: 0
-    W1 : float
-        Magnet width
-        Unit: m; Default: 0.013; Minimum: 0
-    H2 : float
-        Magnet Height
-        Unit: m; Default: 0.02; Minimum: 0
-    W2 : float
-        Distance Magnet to side of the notch
-        Unit: m; Default: 0.01; Minimum: 0
-    W3 : float
-        Tooth angular opening width
-        Unit: rad; Default: 0.01; Minimum: 0
-    R0 : float
-        Notch radius
-        Unit: m; Default: 0.01; Minimum: 0
-    magnet_0 : Magnet or None
-        Magnet
-        Default: Magnet()
-    """
+    """One magnet with circular notches"""
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
     """Slot depth"""

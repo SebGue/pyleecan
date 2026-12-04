@@ -22,17 +22,7 @@ if TYPE_CHECKING:
 
 
 class Bore(PyleecanModel):
-    """Abstract class for Bore shape
-
-    Attributes
-    ----------
-    type_merge_slot : int
-        how to merge slot/notch into the bore radius (0: connect the dot, 1: intersection, 2: translate)
-        Default: 1; Minimum: 0; Maximum: 2
-    alpha : float
-        Angular offset for the bore shape
-        Unit: rad; Default: 0
-    """
+    """Abstract class for Bore shape"""
 
     ROTOR_COLOR: ClassVar = PlotValue("COLOR_DICT", "ROTOR_COLOR")
     """Color of a rotor bore in the plots"""

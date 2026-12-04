@@ -11,14 +11,7 @@ if TYPE_CHECKING:
 
 
 class Structural(PyleecanModel):
-    """Structural module abstract object
-
-    Attributes
-    ----------
-    logger_name : str
-        Name of the logger to use
-        Default: "Pyleecan.Structural"
-    """
+    """Structural module abstract object"""
 
     logger_name: str = "Pyleecan.Structural"
     """Name of the logger to use"""

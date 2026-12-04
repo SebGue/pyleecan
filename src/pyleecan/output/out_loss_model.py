@@ -18,32 +18,7 @@ if TYPE_CHECKING:
 
 
 class OutLossModel(PyleecanModel):
-    """Gather the loss module outputs
-
-    Attributes
-    ----------
-    name : str
-        Name of the loss
-        Default: ""
-    loss_density : ndarray or None
-        Loss density
-        Default: None
-    coeff_dict : dict or None
-        dict of coefficients to compute the scalar value with respcet to frequency
-        Default: None
-    group : str or None
-        group to which the loss applies
-        Default: None
-    loss_model : str or None
-        The name of the loss model used to compute the loss stored in this output
-        Default: None
-    scalar_value : float or None
-        To store the value of get_loss_scalar (for scalar losses or with coeff_dict cleaned)
-        Default: None
-    loss_data : DataND or None
-        DataTime containing losses values over time and for each source of losses : core (hysteresis/eddy/excess) / Joule / proximity / Magnet / Windage
-        Default: None
-    """
+    """Gather the loss module outputs"""
 
     name: str = ""
     """Name of the loss"""

@@ -8,11 +8,7 @@ from pyleecan.mesh.ref_element import RefElement
 
 
 class RefSegmentP1(RefElement):
-    """Store segment elements for 2D mesh
-
-    Attributes
-    ----------
-    """
+    """Store segment elements for 2D mesh"""
 
     def get_normal(self, element_coordinate: np.ndarray) -> np.ndarray:
         """Return the normal vector.

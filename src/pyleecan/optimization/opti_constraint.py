@@ -4,17 +4,7 @@ from pyleecan.simulation.data_keeper import DataKeeper
 
 
 class OptiConstraint(DataKeeper):
-    """Constraint of the optimization problem
-
-    Attributes
-    ----------
-    type_const : str
-        Type of comparison ( "==", "<=", ">=", "<",">")
-        Default: "<="
-    value : float
-        Value to compare
-        Default: 0
-    """
+    """Constraint of the optimization problem"""
 
     type_const: str = "<="
     """Type of comparison ( "==", "<=", ">=", "<",">")"""

@@ -14,14 +14,7 @@ if TYPE_CHECKING:
 
 
 class NormVector(Normalization):
-    """Normalization by a given vector
-
-    Attributes
-    ----------
-    vector : ndarray or None
-        vector to replace axis values
-        Default: None
-    """
+    """Normalization by a given vector"""
 
     vector: NDArray | None = None
     """vector to replace axis values"""

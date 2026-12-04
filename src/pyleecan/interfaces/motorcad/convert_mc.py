@@ -55,11 +55,7 @@ from pyleecan.slot.ventilation_trap import VentilationTrap
 
 
 class ConvertMC(Convert):
-    """convertorMC abstract
-
-    Attributes
-    ----------
-    """
+    """convertorMC abstract"""
 
     def add_rule_condtype11(self, is_stator: bool) -> None:
         """Create and adapt all the rules related to condtype11

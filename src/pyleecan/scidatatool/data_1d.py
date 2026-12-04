@@ -16,35 +16,7 @@ from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis
 
 
 class Data1D(Data):
-    """Class for axes defined as vectors
-
-    Attributes
-    ----------
-    values : ndarray or None
-        List or ndarray of the axis values
-        Default: None
-    is_components : bool
-        True if the axis values are strings
-        Default: False
-    symmetries : dict
-        Dictionary of the symmetries along each axis, used to reduce storage
-        Default: -1
-    is_overlay : bool
-        True if axis must be used to overlay curves in plots
-        Default: False
-    delimiter : str or None
-        Character used to separate attributes in string case (e.g. "r=0, stator, radial")
-        Default: None
-    sort_indices : list or None
-        List of indices to use to sort axis
-        Default: None
-    filter : dict or None
-        Dict of filter keys
-        Default: None
-    char_to_rm : list or None
-        List of characters to remove in filter table
-        Default: None
-    """
+    """Class for axes defined as vectors"""
 
     values: NDArray | None = None
     """List or ndarray of the axis values"""

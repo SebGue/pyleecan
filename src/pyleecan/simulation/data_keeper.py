@@ -9,35 +9,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class DataKeeper(PyleecanModel):
-    """Class for defining data to keep on a multi-simulation
-
-    Attributes
-    ----------
-    name : str
-        Data name
-        Default: ""
-    symbol : str
-        Data symbol
-        Default: ""
-    unit : str
-        Data unit
-        Default: ""
-    keeper : function or None
-        Function that takes an Output in argument and return a value
-        Default: None
-    error_keeper : function or None
-        Function that takes a Simulation in argument and returns a value, this attribute enables to handle errors and to put NaN values in the result matrices
-        Default: None
-    result : [] or None
-        List containing datakeeper results for each simulation
-        Default: []
-    result_ref : Any or None
-        Result for the reference simulation
-        Default: None
-    physic : str or None
-        Physic of the tracked quantity
-        Default: None
-    """
+    """Class for defining data to keep on a multi-simulation"""
 
     name: str = ""
     """Data name"""

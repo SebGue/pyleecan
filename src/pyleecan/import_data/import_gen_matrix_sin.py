@@ -14,14 +14,7 @@ from pyleecan.import_data.import_matrix import ImportMatrix
 
 
 class ImportGenMatrixSin(ImportMatrix):
-    """To generate a Sinus matrix
-
-    Attributes
-    ----------
-    sin_list : [ImportGenVectSin] or None
-        List of sinus vector to generate the matrix lines
-        Default: []
-    """
+    """To generate a Sinus matrix"""
 
     sin_list: list[ImportGenVectSin] = Field(default_factory=list)
     """List of sinus vector to generate the matrix lines"""

@@ -24,20 +24,7 @@ if TYPE_CHECKING:
 
 
 class ElmerResultsVTU(Elmer):
-    """Class to get Elmer simulation results from a VTU file
-
-    Attributes
-    ----------
-    label : str
-        Label of the resulting meshsolution
-        Default: "ElmerResults"
-    file_path : str
-        Filename of the results VTU data file
-        Default: ""
-    store_dict : dict or None
-        Dict containing the data names to store
-        Default: {}
-    """
+    """Class to get Elmer simulation results from a VTU file"""
 
     label: str = "ElmerResults"
     """Label of the resulting meshsolution"""

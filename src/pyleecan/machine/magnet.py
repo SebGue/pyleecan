@@ -7,23 +7,7 @@ from pyleecan.material.material import Material
 
 
 class Magnet(PyleecanModel):
-    """Magnet class
-
-    Attributes
-    ----------
-    mat_type : Material or None
-        The Magnet material
-        Default: Material()
-    type_magnetization : int
-        Permanent magnet magnetization type: 0 for radial, 1 for parallel, 2 for Hallbach, 3 Tangential
-        Default: 0; Minimum: 0; Maximum: 3
-    Lmag : float or None
-        Magnet axial length
-        Unit: m; Default: 0.95; Minimum: 0
-    Nseg : int
-        Number of segments
-        Default: 1; Minimum: 1
-    """
+    """Magnet class"""
 
     mat_type: Material = Field(default_factory=lambda: Material())
     """The Magnet material"""

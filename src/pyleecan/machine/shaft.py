@@ -30,20 +30,7 @@ if TYPE_CHECKING:
 
 
 class Shaft(PyleecanModel):
-    """machine shaft
-
-    Attributes
-    ----------
-    Lshaft : float or None
-        length of the rotor shaft [m] (used for weight & cost estimation only)
-        Unit: m; Default: 0.442; Minimum: 0
-    mat_type : Material or None
-        Shaft's Material
-        Default: Material()
-    Drsh : float
-        diameter of the rotor shaft [m], used to estimate bearing diameter for friction losses
-        Unit: m; Default: 0.045; Minimum: 0
-    """
+    """machine shaft"""
 
     SHAFT_COLOR: ClassVar = PlotValue("COLOR_DICT", "SHAFT_COLOR")
     """Color of the shaft in the plots"""

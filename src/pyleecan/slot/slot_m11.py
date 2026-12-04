@@ -35,23 +35,7 @@ if TYPE_CHECKING:
 
 
 class SlotM11(Slot):
-    """Polar Slot with Polar magnet
-
-    Attributes
-    ----------
-    W0 : float
-        Slot isthmus angular width.
-        Unit: rad; Default: 0; Minimum: 0
-    H0 : float
-        Slot isthmus height.
-        Unit: m; Default: 0; Minimum: 0
-    W1 : float
-        Magnet angular width
-        Unit: rad; Default: 0; Minimum: 0
-    H1 : float
-        Magnet Height
-        Unit: m; Default: 0; Minimum: 0
-    """
+    """Polar Slot with Polar magnet"""
 
     KEY_COLOR: ClassVar = PlotValue("COLOR_DICT", "KEY_COLOR", default="y")
     """Color of the keys in the plots"""

@@ -18,14 +18,7 @@ if TYPE_CHECKING:
 
 
 class DriveWave(Drive):
-    """Drive to generate a wave according to an Import object
-
-    Attributes
-    ----------
-    wave : Import or None
-        Wave generator
-        Default: Import()
-    """
+    """Drive to generate a wave according to an Import object"""
 
     wave: Import = Field(default_factory=lambda: Import())
     """Wave generator"""

@@ -26,20 +26,7 @@ if TYPE_CHECKING:
 
 
 class VarOpti(VarParam):
-    """Handle Optimization multisimulation by varying parameters
-
-    Attributes
-    ----------
-    objective_list : [OptiObjective] or None
-        List containing OptiObjective objects
-        Default: []
-    constraint_list : [OptiConstraint] or None
-        List containing OptiConstraint objects
-        Default: []
-    solver : OptiSolver or None
-        Object that solve an OptiProblem
-        Default: None
-    """
+    """Handle Optimization multisimulation by varying parameters"""
 
     NAME: ClassVar = "Optimization"
     """Name of the multi-simulation in the messages and outputs"""

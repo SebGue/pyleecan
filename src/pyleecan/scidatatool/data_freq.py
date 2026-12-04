@@ -32,11 +32,7 @@ if TYPE_CHECKING:
 
 
 class DataFreq(DataND):
-    """Class for fields defined in Fourier space
-
-    Attributes
-    ----------
-    """
+    """Class for fields defined in Fourier space"""
 
     def conv(
         self,

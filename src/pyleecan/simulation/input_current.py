@@ -23,20 +23,7 @@ if TYPE_CHECKING:
 
 
 class InputCurrent(InputVoltage):
-    """Input to skip the electrical module and start with the magnetic one
-
-    Attributes
-    ----------
-    Is : ImportMatrix or None
-        Stator currents as a function of time (each column correspond to one phase) to import
-        Unit: A; Default: None
-    Ir : ImportMatrix or None
-        Rotor currents as a function of time (each column correspond to one phase) to import
-        Unit: A; Default: None
-    Is_harm : ImportData or None
-        Stator harmonic currents
-        Unit: A; Default: None
-    """
+    """Input to skip the electrical module and start with the magnetic one"""
 
     Is: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "A"})
     """Stator currents as a function of time (each column correspond to one phase) to import"""

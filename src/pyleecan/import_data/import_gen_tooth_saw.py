@@ -7,29 +7,7 @@ from pyleecan.import_data.import_matrix import ImportMatrix
 
 
 class ImportGenToothSaw(ImportMatrix):
-    """To generate a toothsaw vector
-
-    Attributes
-    ----------
-    type_signal : int
-        0: Forward toothsaw, 1: Backwards toothsaw, 2: symmetrical toothsaw
-        Default: 0; Minimum: 0; Maximum: 2
-    f : float
-        Frequency of the signal to generate
-        Unit: Hz; Default: 100; Minimum: 0
-    A : float
-        Amplitude of the signal to generate
-        Default: 1
-    N : int
-        Length of the signal to generate
-        Default: 1024; Minimum: 0
-    Tf : float
-        End time of the signal generation
-        Unit: s; Default: 1; Minimum: 0
-    Dt : float
-        Time offset
-        Unit: s; Default: 0
-    """
+    """To generate a toothsaw vector"""
 
     type_signal: int = Field(default=0, ge=0, le=2)
     """0: Forward toothsaw, 1: Backwards toothsaw, 2: symmetrical toothsaw"""

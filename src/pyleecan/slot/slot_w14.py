@@ -41,32 +41,7 @@ if TYPE_CHECKING:
 
 
 class SlotW14(Slot):
-    """SlotW14
-
-    Attributes
-    ----------
-    W0 : float
-        Slot isthmus width.
-        Unit: m; Default: 0.0122; Minimum: 0
-    H0 : float
-        Slot isthmus height.
-        Unit: m; Default: 0.001; Minimum: 0
-    H1 : float
-        height or angle (See Schematics)
-        Unit: m/rad; Default: 0; Minimum: 0
-    H3 : float
-        Tooth height
-        Unit: m; Default: 0.0122; Minimum: 0
-    wedge_type : int
-        selection type wedge
-        Default: 0; Minimum: 0
-    W3 : float
-        Tooth width
-        Unit: m; Default: 0.0122; Minimum: 0
-    H1_is_rad : bool
-        H1 unit, False for m, True for rad
-        Default: False
-    """
+    """SlotW14"""
 
     W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus width."""

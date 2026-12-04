@@ -9,11 +9,7 @@ if TYPE_CHECKING:
 
 
 class RefTriangle6(RefElement):
-    """Store triangle elements for 2D mesh
-
-    Attributes
-    ----------
-    """
+    """Store triangle elements for 2D mesh"""
 
     def get_real_point(
         self, element_coordinate: np.ndarray, ref_pt: np.ndarray, nb_ref_pt: int = 1

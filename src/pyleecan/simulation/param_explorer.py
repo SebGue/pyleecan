@@ -10,26 +10,7 @@ if TYPE_CHECKING:
 
 
 class ParamExplorer(PyleecanModel):
-    """Abstract class for the multi-simulation
-
-    Attributes
-    ----------
-    name : str
-        Parameter name
-        Default: ""
-    symbol : str
-        Parameter symbol
-        Default: ""
-    unit : str
-        Parameter unit
-        Default: ""
-    setter : function or None
-        Function that takes a Simulation and a value in argument and modifiers the simulation
-        Default: None
-    getter : function or None
-        Function to return the reference value (simulation as argument)
-        Default: None
-    """
+    """Abstract class for the multi-simulation"""
 
     name: str = ""
     """Parameter name"""

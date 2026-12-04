@@ -23,68 +23,7 @@ if TYPE_CHECKING:
 
 
 class OutElec(PyleecanModel):
-    """Gather the electric module outputs
-
-    Attributes
-    ----------
-    axes_dict : {Data} or None
-        Dict containing axes data used for Electrical
-        Default: None
-    Is : DataND or None
-        Stator currents DataTime object
-        Unit: A; Default: None
-    Ir : DataND or None
-        Rotor currents as a function of time (each column correspond to one phase)
-        Unit: A; Default: None
-    logger_name : str
-        Name of the logger to use
-        Default: "pyleecan.Electrical"
-    Pj_losses : float or None
-        Electrical Joule losses
-        Unit: W; Default: None
-    Us : DataND or None
-        Stator voltage as a function of time (each column correspond to one phase)
-        Unit: V; Default: None
-    internal : OutInternal or None
-        OutInternal object containg outputs related to a specific model
-        Default: None
-    OP : OP or None
-        Operating Point
-        Default: None
-    Pem_av : float or None
-        Average Electromagnetic power
-        Unit: W; Default: None
-    Tem_av : float or None
-        Average Electromagnetic torque
-        Unit: N.m; Default: None
-    phase_dir : int or None
-        Rotation direction of the stator phases (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)
-        Default: None; Minimum: -1; Maximum: 1
-    current_dir : int or None
-        Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)
-        Default: None; Minimum: -1; Maximum: 1
-    PWM : ImportGenPWM or None
-        Object to generate PWM signal
-        Default: None
-    eec : EEC or None
-        Electric Equivalent Circuit used for OP resolution
-        Default: None
-    P_out : float or None
-        Output power
-        Unit: W; Default: None
-    Jrms : float or None
-        RMS current density in slots
-        Unit: A/m2; Default: None; Minimum: 0
-    P_in : float or None
-        Input power
-        Unit: W; Default: None
-    Arms : float or None
-        RMS linear current density along airgap
-        Unit: A/m; Default: None
-    Erms : float or None
-        RMS back-emf
-        Unit: V; Default: None
-    """
+    """Gather the electric module outputs"""
 
     axes_dict: dict[str, Data] | None = None
     """Dict containing axes data used for Electrical"""

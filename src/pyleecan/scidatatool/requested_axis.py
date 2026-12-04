@@ -12,62 +12,7 @@ from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis
 
 
 class RequestedAxis(PyleecanModel):
-    """Class to handle requested axes during get_along methods
-
-    Attributes
-    ----------
-    name : str
-        Name requested in get_along command
-        Default: ""
-    corr_name : str
-        Corresponding axis if a transform is required
-        Default: ""
-    unit : str
-        Unit requested in get_along command
-        Default: ""
-    corr_unit : str
-        Corresponding unit if a transform is required
-        Default: ""
-    extension : str
-        Extension of the requested axis (single or interval)
-        Default: ""
-    values : ndarray or None
-        Values of the axis
-        Default: None
-    indices : list or None
-        Indices of the axis
-        Default: None
-    input_data : ndarray or None
-        Input data to interpolate on
-        Default: None
-    operation : str or None
-        Operation to perform on the axis (coordinate change, etc)
-        Default: None
-    index : int or None
-        Index of the axis in the axes list
-        Default: None
-    transform : str or None
-        Transform to perform on the axis (fft, ifft)
-        Default: None
-    is_pattern : bool
-        To indicate if the axis is a DataPattern
-        Default: False
-    rebuild_indices : ndarray or None
-        Indices to rebuild pattern
-        Default: None
-    is_step : bool
-        To indicate if the pattern axis is step (for interpolation)
-        Default: False
-    noct : int or None
-        To store 1/nth octave band
-        Default: None
-    corr_values : ndarray or None
-        To store original axis values (useful in case of non uniform fft)
-        Default: None
-    is_components : bool
-        To indicate if the values are strings
-        Default: False
-    """
+    """Class to handle requested axes during get_along methods"""
 
     name: str = ""
     """Name requested in get_along command"""

@@ -21,14 +21,7 @@ if TYPE_CHECKING:
 
 
 class LamSquirrelCageMag(LamSquirrelCage):
-    """Rotor lamination for LSPM
-
-    Attributes
-    ----------
-    hole : [Hole] or None
-        lamination Hole
-        Default: []
-    """
+    """Rotor lamination for LSPM"""
 
     hole: list[Hole] = Field(default_factory=list)
     """lamination Hole"""

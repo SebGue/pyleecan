@@ -6,14 +6,7 @@ from pyleecan.mesh.gauss_point import GaussPoint
 
 
 class FPGNSeg(GaussPoint):
-    """Compute N gauss point for segment elements
-
-    Attributes
-    ----------
-    nb_gauss_point : int
-        Nb of gauss point to be used
-        Default: 4
-    """
+    """Compute N gauss point for segment elements"""
 
     nb_gauss_point: int = 4
     """Nb of gauss point to be used"""

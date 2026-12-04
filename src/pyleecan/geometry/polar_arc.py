@@ -11,17 +11,7 @@ from pyleecan.geometry.surface import Surface
 
 
 class PolarArc(Surface):
-    """PolarArc defined by  the center of object(point_ref), the label, the angle and the height
-
-    Attributes
-    ----------
-    angle : float
-        Polar angle
-        Default: 1; Minimum: 0
-    height : float
-        The Heigth of the PolarAngle
-        Unit: m; Default: 1; Minimum: 0
-    """
+    """PolarArc defined by  the center of object(point_ref), the label, the angle and the height"""
 
     angle: float = Field(default=1, ge=0)
     """Polar angle"""

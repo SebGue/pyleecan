@@ -83,23 +83,7 @@ if TYPE_CHECKING:
 
 
 class DataND(Data):
-    """Abstract class for fields (time or frequency domain)
-
-    Attributes
-    ----------
-    axes : [Data] or None
-        List of the Data1D objects corresponding to the axes
-        Default: None
-    FTparameters : dict
-        Tunable parameters for the Fourier Transforms
-        Default: -1
-    values : ndarray or None
-        Values of the field
-        Default: None
-    is_real : bool
-        To indicate if the signal is real (use only positive frequencies)
-        Default: True
-    """
+    """Abstract class for fields (time or frequency domain)"""
 
     axes: list[Data] | None = None
     """List of the Data1D objects corresponding to the axes"""

@@ -5,14 +5,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class Normalization(PyleecanModel):
-    """Abstract class for normalizations
-
-    Attributes
-    ----------
-    unit : str
-        Normalization must be applied on axis values in this unit
-        Default: "SI"
-    """
+    """Abstract class for normalizations"""
 
     unit: str = "SI"
     """Normalization must be applied on axis values in this unit"""

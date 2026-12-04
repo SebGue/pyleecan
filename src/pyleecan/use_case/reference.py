@@ -8,29 +8,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class Reference(PyleecanModel):
-    """Expected value of a result of a use case, with its tolerance and its source
-
-    Attributes
-    ----------
-    name : str
-        Result compared: a name of the values of the result, or a path in them ("grid.Tem_av")
-        Default: ""
-    value : Any
-        Expected value (number or array)
-        Default: None
-    rtol : float
-        Relative tolerance
-        Default: 0.01
-    atol : float
-        Absolute tolerance
-        Default: 0
-    source : str
-        Where the value comes from (publication, other code, measures, analytical, previous run)
-        Default: ""
-    fidelity : str or None
-        Fidelity of the use case the value is for ("full", "fast"), None for both
-        Default: None
-    """
+    """Expected value of a result of a use case, with its tolerance and its source"""
 
     name: str = ""
     """Result compared: a name of the values of the result, or a path in them ("grid.Tem_av")"""

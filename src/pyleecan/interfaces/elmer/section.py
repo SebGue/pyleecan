@@ -10,26 +10,7 @@ from pyleecan.interfaces.elmer.elmer import Elmer
 
 
 class Section(Elmer):
-    """Class to setup a section of an Elmer Solver Input File
-
-    Attributes
-    ----------
-    section : str
-        Name of the section
-        Default: ""
-    id : int or None
-        Index of a numbered section
-        Default: None
-    comment : str
-        Section global comment
-        Default: ""
-    _statements : dict or None
-        internal dict to store the sections statements
-        Default: {}
-    _comments : dict or None
-        internal dict to store comments on single statements
-        Default: {}
-    """
+    """Class to setup a section of an Elmer Solver Input File"""
 
     section: str = ""
     """Name of the section"""

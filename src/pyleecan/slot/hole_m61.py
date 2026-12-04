@@ -44,44 +44,7 @@ if TYPE_CHECKING:
 
 
 class HoleM61(HoleMag):
-    """Hole M61
-
-    Attributes
-    ----------
-    W0 : float
-        Distance beetween two Hole
-        Unit: m; Minimum: 0
-    W1 : float or None
-        Magnet width
-        Unit: m; Default: None; Minimum: 0
-    W2 : float or None
-        Magnet width
-        Unit: m; Default: None; Minimum: 0
-    W3 : float
-        Tooth width
-        Unit: m; Minimum: 0
-    H0 : float
-        Distance from the lamination bore
-        Unit: m; Minimum: 0
-    H1 : float
-        Magnet height
-        Unit: m; Minimum: 0
-    H2 : float
-        Distance beetween the lamination bore and top of the slot
-        Unit: m; Minimum: 0
-    magnet_0 : Magnet or None
-        First Magnet
-        Default: Magnet()
-    magnet_1 : Magnet or None
-        Second Magnet
-        Default: Magnet()
-    magnet_2 : Magnet or None
-        Third Magnet
-        Default: Magnet()
-    magnet_3 : Magnet or None
-        Fourth Magnet
-        Default: Magnet()
-    """
+    """Hole M61"""
 
     W0: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """Distance beetween two Hole"""

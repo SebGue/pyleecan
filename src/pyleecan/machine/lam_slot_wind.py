@@ -49,17 +49,7 @@ if TYPE_CHECKING:
 
 
 class LamSlotWind(LamSlot):
-    """Lamination with Slot filled with winding
-
-    Attributes
-    ----------
-    Ksfill : float or None
-        Imposed Slot Fill factor (if None, will be computed according to the winding and the slot)
-        Default: None; Minimum: 0; Maximum: 1
-    winding : Winding or None
-        Lamination's Winding
-        Default: Winding()
-    """
+    """Lamination with Slot filled with winding"""
 
     PHASE_COLORS: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS")
     """Colors of the phases in the plots"""

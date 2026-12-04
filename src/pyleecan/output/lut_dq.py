@@ -14,17 +14,7 @@ from pyleecan.scidatatool.data_nd import DataND
 
 
 class LUTdq(LUT):
-    """Look Up Table class for dq OP matrix
-
-    Attributes
-    ----------
-    Phi_dqh_mean : ndarray or None
-        RMS stator winding flux table in dqh frame (including magnets and currents given by I_dqh)
-        Unit: Wbrms; Default: None
-    Phi_dqh_mag : DataND or None
-        RMS stator winding flux linkage spectrum in dqh frame including harmonics (only magnets)
-        Unit: Wbrms; Default: None
-    """
+    """Look Up Table class for dq OP matrix"""
 
     Phi_dqh_mean: NDArray | None = Field(
         default=None, json_schema_extra={"unit": "Wbrms"}

@@ -14,20 +14,7 @@ if TYPE_CHECKING:
 
 
 class BoreLSRPM(Bore):
-    """Class for Bore LSRPM
-
-    Attributes
-    ----------
-    N : int
-        Number of flower arc
-        Default: 8; Minimum: 0
-    Rarc : float
-        Radius of the flower arc
-        Unit: m; Default: 0.0375; Minimum: 0
-    W1 : float
-        Width of segement
-        Unit: m; Default: 0.0035
-    """
+    """Class for Bore LSRPM"""
 
     N: int = Field(default=8, ge=0)
     """Number of flower arc"""

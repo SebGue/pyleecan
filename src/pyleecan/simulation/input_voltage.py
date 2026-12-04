@@ -23,35 +23,7 @@ if TYPE_CHECKING:
 
 
 class InputVoltage(Input):
-    """Input to start the electrical module with voltage input
-
-    Attributes
-    ----------
-    rot_dir : int or None
-        Rotation direction of the rotor (rot_dir*N0, default value given by ROT_DIR_REF)
-        Default: None; Minimum: -1; Maximum: 1
-    angle_rotor_initial : float or None
-        Initial angular position of the rotor at t=0
-        Default: 0
-    PWM : ImportGenPWM or None
-        Object to generate PWM signal
-        Default: None
-    phase_dir : int or None
-        Rotation direction of the stator phase (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)
-        Default: None; Minimum: -1; Maximum: 1
-    current_dir : int or None
-        Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)
-        Default: None; Minimum: -1; Maximum: 1
-    is_periodicity_t : bool
-        True to compute voltage/currents only on one time periodicity (use periodicities defined in axes_dict[time])
-        Default: False
-    is_periodicity_a : bool
-        True to compute voltage/currents only on one angle periodicity (use periodicities defined in axes_dict[angle])
-        Default: False
-    is_generator : bool
-        True if machine is used as a generator
-        Default: False
-    """
+    """Input to start the electrical module with voltage input"""
 
     rot_dir: int | None = Field(default=None, ge=-1, le=1)
     """Rotation direction of the rotor (rot_dir*N0, default value given by ROT_DIR_REF)"""

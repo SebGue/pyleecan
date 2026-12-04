@@ -10,14 +10,7 @@ if TYPE_CHECKING:
 
 
 class Notch(PyleecanModel):
-    """Notch
-
-    Attributes
-    ----------
-    key_mat : Material or None
-        The material of the key (if None, no key to add)
-        Default: None
-    """
+    """Notch"""
 
     key_mat: Material | None = None
     """The material of the key (if None, no key to add)"""

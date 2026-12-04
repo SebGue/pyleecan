@@ -9,65 +9,7 @@ from pyleecan.import_data.import_matrix import ImportMatrix
 
 
 class ImportGenPWM(ImportMatrix):
-    """To generate a PWM voltage matrix
-
-    Attributes
-    ----------
-    fs : float
-        sample frequency
-        Unit: Hz; Default: 96000; Minimum: 0
-    duration : float
-        duration
-        Unit: s; Default: 10; Minimum: 0
-    f : float
-        fundamental frequency
-        Unit: Hz; Default: 50; Minimum: 0
-    fmax : float
-        maximal fundamental frequency
-        Unit: Hz; Default: 0; Minimum: 0
-    fmode : int
-        speed mode: 0: Fixed speed, 1: Variable speed
-        Default: 0; Minimum: 0
-    fswimode : int
-        switch mode: 0:Fixed fswi, 1:Variable fswi
-        Default: 0
-    fswi : float
-        switching frequency
-        Unit: Hz; Default: 1000
-    fswi_max : float
-        maximal switching frequency
-        Unit: Hz; Default: 3000
-    typePWM : int
-        0: GDPWM 1: DPWMMIN 2: DPWMMAX 3: DPWM0 4: DPWM1 5: DPWM2 6: DPWM3 7: SVPWM 8: SPWM
-        Default: 8
-    Vdc1 : float or None
-        DC BUS voltage
-        Unit: V; Default: 2
-    U0 : float or None
-        reference voltage amplitude (rms)
-        Unit: V; Default: None
-    type_carrier : int
-        1: forward toothsaw carrier 2: backwards toothsaw carrier 3: toothsaw carrier else: symetrical toothsaw carrier
-        Default: 0
-    var_amp : int
-        percentage of variation of carrier amplitude
-        Unit: %; Default: 20
-    qs : int
-        number of phase
-        Default: 3
-    is_star : bool
-        True if star coupling, False if triangle coupling
-        Default: True
-    phase_dir : int
-        Rotation direction of the stator phases (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)
-        Default: -1; Minimum: -1; Maximum: 1
-    current_dir : int
-        Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)
-        Default: -1; Minimum: -1; Maximum: 1
-    Phi0 : float or None
-        reference voltage phase (rad)
-        Default: 0
-    """
+    """To generate a PWM voltage matrix"""
 
     fs: float = Field(default=96000, ge=0, json_schema_extra={"unit": "Hz"})
     """sample frequency"""

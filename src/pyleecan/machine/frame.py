@@ -26,23 +26,7 @@ if TYPE_CHECKING:
 
 
 class Frame(PyleecanModel):
-    """machine frame
-
-    Attributes
-    ----------
-    Lfra : float or None
-        frame length [m]
-        Unit: m; Default: 0.35; Minimum: 0
-    Rint : float
-        frame internal radius
-        Unit: m; Default: 0.2; Minimum: 0
-    Rext : float
-        Frame external radius
-        Unit: m; Default: 0.2; Minimum: 0
-    mat_type : Material or None
-        Frame material
-        Default: Material()
-    """
+    """machine frame"""
 
     FRAME_COLOR: ClassVar = PlotValue("COLOR_DICT", "FRAME_COLOR")
     """Color of the frame in the plots"""

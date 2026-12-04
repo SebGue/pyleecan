@@ -9,14 +9,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class Mesh(PyleecanModel):
-    """Abstract Class for mesh related classes
-
-    Attributes
-    ----------
-    dimension : int
-        Dimension of the physical problem
-        Default: 2; Minimum: 1; Maximum: 3
-    """
+    """Abstract Class for mesh related classes"""
 
     dimension: int = Field(default=2, ge=1, le=3)
     """Dimension of the physical problem"""

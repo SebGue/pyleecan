@@ -35,35 +35,7 @@ if TYPE_CHECKING:
 
 
 class HoleMLSRPM(HoleMag):
-    """V shape slot for buried magnet
-
-    Attributes
-    ----------
-    H1 : float
-        Magnet depth
-        Unit: m; Default: 0.002373479; Minimum: 0
-    W0 : float
-        Magnet top width
-        Unit: m; Default: 0.00388; Minimum: 0
-    W1 : float
-        Magnet width angular 1
-        Unit: rad; Default: 0.219911482; Minimum: 0
-    W2 : float
-        Small distance
-        Unit: m; Default: 0.0007; Minimum: 0
-    R1 : float
-        Rounding radius
-        Unit: m; Default: 0.0003; Minimum: 0
-    R2 : float
-        Radius 2
-        Unit: m; Default: 0.019327
-    R3 : float
-        Radius 3
-        Unit: m; Default: 0.0165
-    magnet_0 : Magnet or None
-        Magnet of the hole
-        Default: Magnet()
-    """
+    """V shape slot for buried magnet"""
 
     H1: float = Field(default=0.002373479, ge=0, json_schema_extra={"unit": "m"})
     """Magnet depth"""

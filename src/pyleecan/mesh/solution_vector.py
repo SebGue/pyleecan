@@ -18,14 +18,7 @@ if TYPE_CHECKING:
 
 
 class SolutionVector(Solution):
-    """Define a Solution with SciDataTool objects.
-
-    Attributes
-    ----------
-    field : VectorField or None
-        Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example.
-        Default: None
-    """
+    """Define a Solution with SciDataTool objects."""
 
     field: VectorField | None = None
     """Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values [\'x\',\'y\'] for example."""

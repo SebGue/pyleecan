@@ -9,23 +9,7 @@ from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 
 
 class NodeMat(PyleecanModel):
-    """Class to define nodes coordinates and getter.
-
-    Attributes
-    ----------
-    coordinate : ndarray or None
-        Nodes coordinates
-        Default: None
-    nb_node : int
-        Total number of nodes
-        Default: 0
-    delta : float
-        Sensibility for node searching
-        Default: 1e-10
-    indice : ndarray or None
-        Nodes unique indices
-        Default: None
-    """
+    """Class to define nodes coordinates and getter."""
 
     coordinate: NDArray | None = None
     """Nodes coordinates"""

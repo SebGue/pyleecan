@@ -17,20 +17,7 @@ from pyleecan.geometry.surface import Surface
 
 
 class Circle(Surface):
-    """Circle define by  the center of circle(point_ref), the label and the radius
-
-    Attributes
-    ----------
-    radius : float
-        Radius of the circle
-        Default: 1; Minimum: 0
-    center : complex
-        center of the Circle
-        Default: 0
-    prop_dict : dict or None
-        Property dict to apply on the lines
-        Default: {}
-    """
+    """Circle define by  the center of circle(point_ref), the label and the radius"""
 
     radius: float = Field(default=1, ge=0)
     """Radius of the circle"""

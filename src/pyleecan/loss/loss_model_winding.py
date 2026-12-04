@@ -16,14 +16,7 @@ if TYPE_CHECKING:
 
 
 class LossModelWinding(LossModel):
-    """Winding loss model
-
-    Attributes
-    ----------
-    type_skin_effect : int
-        0 to ignore skin effect, 1 to consider it
-        Default: 1
-    """
+    """Winding loss model"""
 
     type_skin_effect: int = 1
     """0 to ignore skin effect, 1 to consider it"""

@@ -8,17 +8,7 @@ from pyleecan.machine.machine_sync import MachineSync
 
 
 class MachineWRSM(MachineSync):
-    """Wound Rotor Synchronous Machine
-
-    Attributes
-    ----------
-    rotor : LamSlotWind or None
-        Machine's Rotor
-        Default: LamSlotWind()
-    stator : LamSlotWind or None
-        Machine's Stator
-        Default: LamSlotWind()
-    """
+    """Wound Rotor Synchronous Machine"""
 
     rotor: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
     """Machine's Rotor"""

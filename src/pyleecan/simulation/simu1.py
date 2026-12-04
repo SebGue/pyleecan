@@ -15,26 +15,7 @@ if TYPE_CHECKING:
 
 
 class Simu1(Simulation):
-    """Five sequential weak coupling multi physics simulation
-
-    Attributes
-    ----------
-    elec : Electrical or None
-        Electrical module
-        Default: None
-    mag : Magnetics or None
-        Magnetic module
-        Default: None
-    struct : Structural or None
-        Structural module
-        Default: None
-    force : Force or None
-        Force moduale
-        Default: None
-    loss : Loss or None
-        Loss moduale
-        Default: None
-    """
+    """Five sequential weak coupling multi physics simulation"""
 
     elec: Electrical | None = None
     """Electrical module"""

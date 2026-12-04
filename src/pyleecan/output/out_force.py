@@ -11,26 +11,7 @@ from pyleecan.scidatatool.vector_field import VectorField
 
 
 class OutForce(PyleecanModel):
-    """Gather the structural module outputs
-
-    Attributes
-    ----------
-    axes_dict : {Data} or None
-        Dict containing axes data used for Force
-        Default: None
-    AGSF : VectorField or None
-        Air Gap Surface Force (mainly computed with Maxwell stress tensor)
-        Unit: N.m^2; Default: None
-    logger_name : str
-        Name of the logger to use
-        Default: "Pyleecan.Force"
-    Rag : float or None
-        Radius value for air-gap computation
-        Default: None
-    meshsolution : MeshSolution or None
-        Force computed on a mesh
-        Default: None
-    """
+    """Gather the structural module outputs"""
 
     axes_dict: dict[str, Data] | None = None
     """Dict containing axes data used for Force"""

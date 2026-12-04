@@ -22,18 +22,6 @@ class UseCaseLUT(UseCase):
 
     The input is an InputCurrent (its time and angle steps are the ones of the table); the operating points of the
     grid replace its operating point.
-
-    Attributes
-    ----------
-    N0 : float
-        Speed of the simulations
-        Unit: rpm; Default: 1000
-    Id : ndarray or None
-        d-axis RMS currents of the grid
-        Unit: Arms; Default: None
-    Iq : ndarray or None
-        q-axis RMS currents of the grid
-        Unit: Arms; Default: None
     """
 
     N0: float = Field(default=1000, gt=0, json_schema_extra={"unit": "rpm"})

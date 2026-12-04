@@ -9,14 +9,7 @@ if TYPE_CHECKING:
 
 
 class Rule(PyleecanModel):
-    """abstract class for rules
-
-    Attributes
-    ----------
-    unit_type : str
-        unit
-        Default: "m"
-    """
+    """abstract class for rules"""
 
     unit_type: str = "m"
     """unit"""

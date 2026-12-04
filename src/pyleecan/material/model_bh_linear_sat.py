@@ -8,23 +8,7 @@ from pyleecan.material.model_bh import ModelBH
 
 
 class ModelBH_linear_sat(ModelBH):
-    """Abstract class for BH curve model
-
-    Attributes
-    ----------
-    Bs : float or None
-        Saturation flux density
-        Unit: T; Default: None
-    mu_a : float or None
-        Linear permeability
-        Default: None
-    param1 : float
-        Init value for Bs for fitting algorithm
-        Default: 1.89
-    param2 : float
-        Init value for mu_a for fitting algorithm
-        Default: 240
-    """
+    """Abstract class for BH curve model"""
 
     Bs: float | None = Field(default=None, json_schema_extra={"unit": "T"})
     """Saturation flux density"""

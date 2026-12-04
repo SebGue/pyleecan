@@ -12,38 +12,7 @@ from pyleecan.material.mat_structural import MatStructural
 
 
 class Material(PyleecanModel):
-    """Material
-
-    Attributes
-    ----------
-    name : str
-        name of the material
-        Default: "Material"
-    is_isotropic : bool
-        If Isotropic, uniformity in all orientations
-        Default: False
-    elec : MatElectrical
-        Electrical properties of the material
-        Default: MatElectrical()
-    mag : MatMagnetics or None
-        Magnetic properties of the material
-        Default: MatMagnetics()
-    struct : MatStructural
-        Structural properties of the material
-        Default: MatStructural()
-    HT : MatHT
-        Heat Transfer properties of the material
-        Default: MatHT()
-    eco : MatEconomical
-        Economical properties of the material
-        Default: MatEconomical()
-    desc : str
-        material description
-        Default: "Material description"
-    path : str
-        Path to the material file
-        Default: ""
-    """
+    """Material"""
 
     name: str = "Material"
     """name of the material"""

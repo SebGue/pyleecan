@@ -30,17 +30,7 @@ if TYPE_CHECKING:
 
 
 class Surface(PyleecanModel):
-    """SurfLine define by list of lines that delimit it
-
-    Attributes
-    ----------
-    point_ref : complex or None
-        Center of symmetry
-        Default: 0
-    label : str
-        Label of the surface
-        Default: ""
-    """
+    """SurfLine define by list of lines that delimit it"""
 
     PATCH_COLOR: ClassVar[str] = config_dict["PLOT"]["COLOR_DICT"]["PATCH_COLOR"]
     """Face color of the patches of a surface (read at the import)"""

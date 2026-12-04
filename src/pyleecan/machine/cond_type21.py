@@ -17,20 +17,7 @@ if TYPE_CHECKING:
 
 
 class CondType21(Conductor):
-    """single rectangular conductor, to be used for the conductor of LamSquirrelCage
-
-    Attributes
-    ----------
-    Hbar : float
-        Bar height
-        Unit: m; Default: 0.01; Minimum: 0
-    Wbar : float
-        Bar width
-        Unit: m; Default: 0.01; Minimum: 0
-    Wins : float
-        Width of insulation
-        Unit: m; Default: 0; Minimum: 0
-    """
+    """single rectangular conductor, to be used for the conductor of LamSquirrelCage"""
 
     Hbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
     """Bar height"""

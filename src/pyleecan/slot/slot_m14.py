@@ -35,26 +35,7 @@ if TYPE_CHECKING:
 
 
 class SlotM14(Slot):
-    """Polar Slot with Polar magnet with circular top
-
-    Attributes
-    ----------
-    W0 : float
-        Slot isthmus angular width.
-        Unit: rad; Default: 0.0122; Minimum: 0
-    H0 : float
-        Slot isthmus height.
-        Unit: m; Default: 0.001; Minimum: 0
-    W1 : float
-        Magnet angular width
-        Unit: rad; Default: 0.0122; Minimum: 0
-    H1 : float
-        Magnet Height
-        Unit: m; Default: 0.001; Minimum: 0
-    Rtopm : float
-        Radius of the magnet top
-        Unit: m; Default: 0.001; Minimum: 0
-    """
+    """Polar Slot with Polar magnet with circular top"""
 
     W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "rad"})
     """Slot isthmus angular width."""

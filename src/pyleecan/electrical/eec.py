@@ -24,41 +24,7 @@ if TYPE_CHECKING:
 
 
 class EEC(PyleecanModel):
-    """Equivalent Electrical Circuit abstract class
-
-    Attributes
-    ----------
-    type_skin_effect : int
-        Skin effect for resistance and inductance
-        Default: 1
-    OP : OP or None
-        Operating Point
-        Default: None
-    Tsta : float or None
-        Average stator temperature for operational EEC calculation
-        Unit: deg Celsius; Default: 20
-    Trot : float or None
-        Average rotor temperature for operational EEC calculation
-        Unit: deg Celsius; Default: 20
-    Xkr_skinS : float
-        Skin effect coefficient for resistances at stator side
-        Default: 1
-    Xke_skinS : float
-        Skin effect coefficient for inductances at stator side
-        Default: 1
-    Xkr_skinR : float
-        Skin effect coefficient for resistances at rotor side
-        Default: 1
-    Xke_skinR : float
-        Skin effect coefficient for inductances at rotor side
-        Default: 1
-    R1 : float or None
-        Stator phase resistance
-        Unit: Ohm; Default: None
-    fluxlink : Magnetics or None
-        Magnetic model for flux linkage calculation
-        Default: None
-    """
+    """Equivalent Electrical Circuit abstract class"""
 
     type_skin_effect: int = 1
     """Skin effect for resistance and inductance"""

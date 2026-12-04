@@ -12,20 +12,7 @@ if TYPE_CHECKING:
 
 
 class RuleComplex(Rule):
-    """complex rules
-
-    Attributes
-    ----------
-    fct_name : str or None
-        fonction name to convert
-        Default: None
-    folder : str or None
-        name source
-        Default: None
-    param_dict : dict
-        dict to pass param
-        Default: -1
-    """
+    """complex rules"""
 
     fct_name: str | None = None
     """fonction name to convert"""

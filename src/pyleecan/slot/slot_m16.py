@@ -34,23 +34,7 @@ if TYPE_CHECKING:
 
 
 class SlotM16(Slot):
-    """Rectangular Slot with isthmus for Rectangular magnet
-
-    Attributes
-    ----------
-    W0 : float
-        Slot isthmus width.
-        Unit: m; Default: 0.0122; Minimum: 0
-    H0 : float
-        Slot isthmus height.
-        Unit: m; Default: 0.001; Minimum: 0
-    W1 : float
-        Slot Width
-        Unit: m; Default: 0.0122; Minimum: 0
-    H1 : float
-        Slot Height
-        Unit: m; Default: 0.001; Minimum: 0
-    """
+    """Rectangular Slot with isthmus for Rectangular magnet"""
 
     W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus width."""

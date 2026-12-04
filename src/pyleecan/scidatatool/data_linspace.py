@@ -15,35 +15,7 @@ from pyleecan.scidatatool.utils.symmetries import rebuild_symmetries_axis
 
 
 class DataLinspace(Data):
-    """Class for axes defined as linspaces
-
-    Attributes
-    ----------
-    initial : float or None
-        First value
-        Default: None
-    final : float or None
-        Last value
-        Default: None
-    step : float or None
-        Step
-        Default: None
-    number : int or None
-        Number of steps
-        Default: None
-    include_endpoint : bool
-        True if the endpoint must be included
-        Default: True
-    is_components : bool
-        True if the axis values are strings
-        Default: False
-    symmetries : dict
-        Dictionary of the symmetries along each axis, used to reduce storage
-        Default: -1
-    is_overlay : bool
-        True if axis must be used to overlay curves in plots
-        Default: False
-    """
+    """Class for axes defined as linspaces"""
 
     initial: float | None = None
     """First value"""

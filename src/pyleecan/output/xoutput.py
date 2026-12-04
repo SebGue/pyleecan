@@ -27,29 +27,7 @@ if TYPE_CHECKING:
 
 
 class XOutput(Output):
-    """XOutput object: gather all the outputs of all the modules for multiple simulations
-
-    Attributes
-    ----------
-    paramexplorer_list : [ParamExplorer] or None
-        List containing ParamExplorer
-        Default: []
-    output_list : [Output] or None
-        List containing Output (or Xoutput) for each simulation
-        Default: []
-    xoutput_dict : {DataKeeper} or None
-        dictionary containing DataKeeper
-        Default: {}
-    nb_simu : int
-        Number of simulations excluding reference simulation
-        Default: 0; Minimum: 0
-    xoutput_ref : Output or None
-        Xoutput (or Output) of the reference simulation (only if is_keep_all_output is True and not included in output_list)
-        Default: None
-    xoutput_ref_index : int or None
-        Index of the Xoutput (or Output) of the reference simulation in the output_list (only if is_keep_all_output is True)
-        Default: None
-    """
+    """XOutput object: gather all the outputs of all the modules for multiple simulations"""
 
     COLORS: ClassVar = PlotValue("COLOR_DICT", "COLOR_LIST")
     """Colors of the curves of the plots"""

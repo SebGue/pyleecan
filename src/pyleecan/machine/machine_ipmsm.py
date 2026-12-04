@@ -11,17 +11,7 @@ from pyleecan.machine.machine_sync import MachineSync
 
 
 class MachineIPMSM(MachineSync):
-    """Interior Permanent Magnet Synchronous Machine
-
-    Attributes
-    ----------
-    rotor : LamH or None
-        Machine's Rotor
-        Default: LamH()
-    stator : Lamination or None
-        Machine's Stator
-        Default: Lamination()
-    """
+    """Interior Permanent Magnet Synchronous Machine"""
 
     rotor: LamH = Field(default_factory=lambda: LamH())
     """Machine's Rotor"""

@@ -8,14 +8,7 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class RefElement(PyleecanModel):
-    """Store shape functions definition in the reference element
-
-    Attributes
-    ----------
-    epsilon : float
-        Precision criterion
-        Default: 0.05; Minimum: 0.00E+00
-    """
+    """Store shape functions definition in the reference element"""
 
     epsilon: float = Field(default=0.05, ge=0.0)
     """Precision criterion"""

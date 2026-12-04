@@ -10,14 +10,7 @@ from pyleecan.interfaces.elmer.elmer import Elmer
 
 
 class SolverInputFile(Elmer):
-    """Class to setup the Elmer Solver Input File
-
-    Attributes
-    ----------
-    sections : list
-        List of SIF sections
-        Default: []
-    """
+    """Class to setup the Elmer Solver Input File"""
 
     MESH_FILE: ClassVar[str] = "Mesh"
     """Keyword of the folder of the mesh in the header of the input file"""

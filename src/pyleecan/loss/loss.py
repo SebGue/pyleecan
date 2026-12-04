@@ -20,29 +20,7 @@ if TYPE_CHECKING:
 
 
 class Loss(PyleecanModel):
-    """Loss module object that contain the loss models.
-
-    Attributes
-    ----------
-    logger_name : str
-        Name of the logger to use
-        Default: "Pyleecan.Loss"
-    model_dict : {LossModel} or None
-        Dict of loss model whose key is a lamination and value is the associated loss model (alternative to model_index/model_list)
-        Default: None
-    Tsta : float
-        Average stator temperature for Loss calculation
-        Unit: deg Celsius; Default: 20
-    Trot : float
-        Average rotor temperature for Loss calculation
-        Unit: deg Celsius; Default: 20
-    is_get_meshsolution : bool
-        True to save loss density map as meshsolution
-        Default: False
-    is_clean_magmesh : bool
-        True to clean meshsolution from OutMag after loss calculation
-        Default: False
-    """
+    """Loss module object that contain the loss models."""
 
     logger_name: str = "Pyleecan.Loss"
     """Name of the logger to use"""

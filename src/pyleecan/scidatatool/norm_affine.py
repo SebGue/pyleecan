@@ -9,17 +9,7 @@ if TYPE_CHECKING:
 
 
 class NormAffine(Normalization):
-    """Affine function normalization (slope x axis + offset)
-
-    Attributes
-    ----------
-    slope : float
-        slope of the axis function
-        Default: 1
-    offset : float
-        offset of the axis function
-        Default: 0
-    """
+    """Affine function normalization (slope x axis + offset)"""
 
     slope: float = 1
     """slope of the axis function"""

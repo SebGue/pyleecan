@@ -21,56 +21,7 @@ if TYPE_CHECKING:
 
 
 class EEC_SCIM(EEC):
-    """Electric module: Electrical Equivalent Circuit for Squirrel Cage Induction Machine
-
-    Attributes
-    ----------
-    Rfe : float or None
-        Iron loss resistance
-        Unit: Ohm; Default: None
-    L1 : float or None
-        Stator phase inductance
-        Unit: H; Default: None
-    R2 : float or None
-        Rotor phase resistance
-        Unit: Ohm; Default: None
-    L2 : float or None
-        Rotor phase inductance
-        Unit: H; Default: None
-    K21Z : float or None
-        transformation ratio from secondary (2, rotor) to primary (1, stator) for impedance
-        Default: None
-    K21I : float or None
-        transformation ratio from secondary (2, rotor) to primary (1, stator) for current
-        Default: None
-    Im_table : ndarray or None
-        Array of magnetizing current
-        Unit: Arms; Default: None
-    Lm_table : ndarray or None
-        Array of magnetizing inductance function of Im_table
-        Unit: H; Default: None
-    I1 : complex or None
-        Stator phase current (after solve)
-        Unit: Arms; Default: None
-    I2 : complex or None
-        Rotor phase current (after solve)
-        Unit: Arms; Default: None
-    U1 : complex or None
-        Stator phase voltage (after solve)
-        Unit: Vrms; Default: None
-    U2 : complex or None
-        Rotor phase voltage (after solve)
-        Unit: Vrms; Default: None
-    If : complex or None
-        Iron loss current (after solve)
-        Unit: Arms; Default: None
-    Lm : float or None
-        Magnetizing inductance (after solve)
-        Unit: H; Default: None
-    Im : complex or None
-        Magnetizing current (after solve)
-        Unit: Arms; Default: None
-    """
+    """Electric module: Electrical Equivalent Circuit for Squirrel Cage Induction Machine"""
 
     Rfe: float | None = Field(default=None, json_schema_extra={"unit": "Ohm"})
     """Iron loss resistance"""
