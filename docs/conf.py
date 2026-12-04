@@ -7,6 +7,7 @@ The API pages are generated from the docstrings (``autosummary``, ``docs/_build`
 """
 
 import pyleecan
+from pyleecan._core.class_info import attributes_section
 
 project = "pyleecan"
 """Name of the project"""
@@ -84,8 +85,45 @@ def remember_class(app, what, name, obj, options, lines):
         app.env.temp_data["pyleecan_class"] = obj
 
 
+def add_attributes(app, what, name, obj, options, lines):
+    """Attributes section of a model built from its fields (description, type, unit, default, limits)
+
+    Replaces the section written in the class docstring, if any; runs before napoleon.
+    """
+    if what != "class" or not isinstance(getattr(obj, "model_fields", None), dict):
+        return
+    section = attributes_section(obj)
+    if not section:
+        return
+    start, end = _section_span(lines, "Attributes")
+    if start is None:
+        start = end = len(lines)
+        section = ["", *section]
+    lines[start:end] = [*section, ""] if end < len(lines) else section
+
+
+def _section_span(lines, title):
+    """(first line, line after the last one) of a NumPy section, (None, None) if absent"""
+
+    def is_header(index):
+        return (
+            index + 1 < len(lines)
+            and lines[index].strip()
+            and not lines[index].startswith(" ")
+            and set(lines[index + 1].strip()) == {"-"}
+        )
+
+    for start in range(len(lines)):
+        if lines[start].strip() == title and is_header(start):
+            end = start + 2
+            while end < len(lines) and not is_header(end):
+                end += 1
+            return start, end
+    return None, None
+
+
 def skip_field(app, what, name, obj, skip, options):
-    """Fields of a model: in the Attributes section of the class docstring (unit, default, limits)"""
+    """Fields of a model: in its Attributes section (``add_attributes``)"""
     cls = app.env.temp_data.get("pyleecan_class")
     if what == "class" and (
         name == "model_config" or name in getattr(cls, "model_fields", ())
@@ -97,4 +135,7 @@ def skip_field(app, what, name, obj, skip, options):
 def setup(app):
     """Hooks of autodoc"""
     app.connect("autodoc-process-docstring", remember_class)
+    app.connect(
+        "autodoc-process-docstring", add_attributes, priority=400
+    )  # Before napoleon (500)
     app.connect("autodoc-skip-member", skip_field)

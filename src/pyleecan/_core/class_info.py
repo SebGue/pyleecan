@@ -15,7 +15,16 @@ from functools import cache
 from importlib import import_module
 from inspect import cleandoc, getsourcefile
 from types import FunctionType, NoneType, UnionType
-from typing import Annotated, Any, ForwardRef, NamedTuple, Union, get_args, get_origin
+from typing import (
+    Annotated,
+    Any,
+    ForwardRef,
+    Literal,
+    NamedTuple,
+    Union,
+    get_args,
+    get_origin,
+)
 
 import numpy as np
 from annotated_types import Ge, Le
@@ -158,6 +167,94 @@ def _build_class_dict(package):
         cls_dict["prop_dict"] = {prop["name"]: prop for prop in cls_dict["properties"]}
 
     return class_dict
+
+
+def attributes_section(cls):
+    """Lines of the NumPy Attributes section of a model, built from its own fields.
+
+    One entry per field defined in the class body: the type (``or None`` when it
+    can be None), the field docstring and a line with the unit, the default and
+    the limits (``Unit: m; Default: 0.01; Minimum: 0``). The documentation site
+    shows this section (``docs/conf.py``), so the fields are described in one place.
+
+    Parameters
+    ----------
+    cls : type
+        Pyleecan model
+
+    Returns
+    -------
+    lines : list[str]
+        Lines of the section, header included; empty when the class has no own field
+    """
+    own_names = set(_own_annotations(cls))
+    lines = []
+    for name, info in cls.model_fields.items():
+        if name not in own_names:
+            continue
+        type_name = _doc_type_name(info.annotation)
+        if _can_be_none(info.annotation) and type_name != "Any":
+            type_name += " or None"
+        lines.append(f"{name} : {type_name}")
+        desc = " ".join((info.description or "").split())
+        if desc:
+            lines.append("    " + desc)
+        extra = (
+            info.json_schema_extra if isinstance(info.json_schema_extra, dict) else {}
+        )
+        details = []
+        if extra.get("unit"):
+            details.append(f"Unit: {extra['unit']}")
+        default = _doc_default(info)
+        if default is not None:
+            details.append(f"Default: {default}")
+        for item in info.metadata:  # Field(ge=..., le=...)
+            if isinstance(item, Ge):
+                details.append(f"Minimum: {item.ge!r}")
+            elif isinstance(item, Le):
+                details.append(f"Maximum: {item.le!r}")
+        if details:
+            lines.append("    " + "; ".join(details))
+    if not lines:
+        return []
+    return ["Attributes", "----------", *lines]
+
+
+def _can_be_none(annotation):
+    """True for ``X | None`` and ``Optional[X]``."""
+    return get_origin(annotation) in (Union, UnionType) and NoneType in get_args(
+        annotation
+    )
+
+
+def _doc_type_name(annotation):
+    """Type of a field in a docstring: the Pyleecan type string, ``Any``, the choices of a Literal."""
+    if get_origin(annotation) in (Union, UnionType):
+        not_none = [arg for arg in get_args(annotation) if arg is not NoneType]
+        if len(not_none) == 1:
+            annotation = not_none[0]
+    if get_origin(annotation) is Literal:
+        return "{" + ", ".join(repr(arg) for arg in get_args(annotation)) + "}"
+    return _type_name(annotation) or "Any"
+
+
+def _doc_default(info):
+    """Default of a field as written in a docstring, None for a required field."""
+    if info.default_factory is not None:
+        try:
+            value = info.default_factory()
+        except Exception:  # A factory needing the validated data
+            return None
+        if isinstance(value, PyleecanBase):
+            return type(value).__name__ + "()"
+    elif info.default is PydanticUndefined:
+        return None
+    else:
+        value = info.default
+    if isinstance(value, str):
+        return f'"{value}"'
+    text = repr(value)
+    return text if len(text) <= 40 else type(value).__name__
 
 
 def _all_classes(package):

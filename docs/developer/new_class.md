@@ -16,17 +16,7 @@ if TYPE_CHECKING:
 
 
 class SlotMine(Slot):
-    """Rectangular slot
-
-    Attributes
-    ----------
-    W0 : float
-        Slot width
-        Unit: m; Default: 0.01; Minimum: 0
-    H0 : float
-        Slot height
-        Unit: m; Default: 0.02; Minimum: 0
-    """
+    """Rectangular slot"""
 
     W0: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
     """Slot width"""
@@ -41,8 +31,8 @@ class SlotMine(Slot):
 - **Layout**: the class first (its fields, then its methods in alphabetical order), then the functions of the
   module; before the class, only what its definition uses.
 - **Fields**: a type, a default (`Field` for the limits and the unit), a docstring on the line below (shown by the
-  editors). The `Attributes` section of the class docstring lists every field with its unit, default and limits:
-  it is what the documentation shows.
+  editors and the GUI). The documentation builds the `Attributes` section of the class from its fields
+  (description, type, unit, default, limits: `attributes_section` of `_core/class_info.py`): do not write it.
 - **Docstrings** in numpy style: one line is enough; a section, when there is one, is complete and matches the
   signature.
 - **Registration**: add the class to the `__init__.py` of its package (the name of its module), so that

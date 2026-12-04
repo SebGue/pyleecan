@@ -121,6 +121,12 @@ The tasks are in [phase2_release.md](phase2_release.md) (proposals of the mainta
 (`autosummary`, `napoleon`, PyData theme, MyST optional), marimo, use cases as callable Python objects on generic
 classes shipped with the package, Step 15 before the release.
 
+- [ ] Attributes sections of the class docstrings: the site builds them from the fields (`docs/conf.py`,
+      `attributes_section`, 2026-12-04); delete the ~280 written ones (commit apart). 73 differ from the fields
+      (stale `or None`, `Default: -1` of v1 for `{}`, `No description provided.`); before deleting: a class
+      without source (frozen executable) has no field description (`use_attribute_docstrings` and
+      `ClassInfo._docstring_attributes` read the source or this section).
+
 ## Bugs and small fixes
 
 - [ ] `SlotW11.plot_schematics()` fails on the slot of `Toyota_Prius` (`H1 = 0`: arc of null radius,
