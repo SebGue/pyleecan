@@ -20,6 +20,7 @@ class Structural(PyleecanModel):
     """
 
     logger_name: str = "Pyleecan.Structural"
+    """Name of the logger to use"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

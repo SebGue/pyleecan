@@ -31,11 +31,17 @@ class UseCaseResult(PyleecanModel):
     """
 
     name: str = ""
+    """Name of the use case"""
     fidelity: Literal["full", "fast"] = "full"
+    """Fidelity of the run ("full", "fast")"""
     variants: list[str] = Field(default_factory=list)
+    """Labels of the variants compared, in the order of the outputs; [] without comparison"""
     output: Output | None = None
+    """Output of the simulation (an XOutput for several operating points or variants, a LUTdq for a look-up table)"""
     values: dict[str, Any] = Field(default_factory=dict)
+    """Values asked, by name (numbers, arrays, objects)"""
     references: list[Reference] = Field(default_factory=list)
+    """Expected values of the fidelity of the run"""
 
     def check(self) -> None:
         """Raise an AssertionError listing the values which are not the expected ones

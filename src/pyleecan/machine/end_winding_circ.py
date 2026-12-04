@@ -23,6 +23,7 @@ class EndWindingCirc(EndWinding):
     """
 
     coil_pitch: float | None = None
+    """effective coil pitch (override) for length calculation"""
 
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:
         """Compute the end winding inductance from "Design of Brushless Permanent-Magnet Machines", J.R Henderson, 2010

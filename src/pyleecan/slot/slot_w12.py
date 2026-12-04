@@ -56,9 +56,13 @@ class SlotW12(Slot):
     """
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
+    """Slot isthmus height."""
     H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """Slot middle height"""
     R1: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
+    """Wedges radius"""
     R2: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
+    """Slot bottom radius"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

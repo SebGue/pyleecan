@@ -47,7 +47,9 @@ class VentilationCirc(Hole):
     """
 
     D0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
+    """Hole diameters"""
     H0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
+    """Radius of the hole centers"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Hole.

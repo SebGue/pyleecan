@@ -3,12 +3,13 @@
     uv run python tools/docs/write_attributes.py           # rewrite the outdated sections
     uv run python tools/docs/write_attributes.py --check   # list them, exit code 1 if any
 
-The description of a field is written by hand in the Attributes section of its class (the GUI
-reads it at run time). Its type, unit, default and limits are in its annotation and ``Field``: the
-tool writes them in the section (``attributes_section`` of ``_core/class_info.py``), adds the
-fields missing from it (without description) and removes the fields which no longer exist.
-``tests/conventions/test_attributes_sections.py`` checks that every section is up to date and that
-every field has a description.
+The description of a field is written by hand in the docstring below it (shown by the editors when
+hovering the field). Its type, unit, default and limits are in its annotation and ``Field``. The
+tool writes all of them in the Attributes section of the class docstring (``attributes_section`` of
+``_core/class_info.py``), which the field descriptions are read from at run time (the GUI, also in
+an executable without the sources), adds the new fields and removes the fields which no longer
+exist. ``tests/conventions/test_attributes_sections.py`` checks that every section is up to date
+and that every field has a docstring.
 """
 
 import argparse
@@ -18,14 +19,18 @@ from inspect import cleandoc, getsourcefile
 from pathlib import Path
 
 from pyleecan._core.class_info import ClassInfo, attributes_section
-from pyleecan._core.docstring_sections import section_span
+from pyleecan._core.docstring_sections import (
+    section_span,
+    source_attribute_docstrings,
+)
 
 INDENT = "    "
 """Indentation of the docstring of a class of a module"""
 
 
 def updated_doc(cls, doc):
-    """Docstring of a class (``cleandoc`` form) with its Attributes section written from its fields."""
+    """Docstring of a class (``cleandoc`` form) with its Attributes section written from its fields
+    and the docstrings below them."""
     lines = cleandoc(doc).splitlines()
     start, end = section_span(lines, "Attributes")
     if start is None:
@@ -34,7 +39,7 @@ def updated_doc(cls, doc):
         head, tail = lines[:start], lines[end:]
     while head and not head[-1].strip():
         head.pop()
-    section = attributes_section(cls)
+    section = attributes_section(cls, descriptions=source_attribute_docstrings(cls))
     new = list(head)
     if section:
         new += ["", *section]

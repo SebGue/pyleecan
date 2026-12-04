@@ -28,8 +28,11 @@ class Arc3(Arc):
     """
 
     begin: Complex = 0j
+    """begin point of the arc"""
     end: Complex = 0j
+    """end of the arc"""
     is_trigo_direction: bool = True
+    """Rotation direction of the arc"""
 
     def check(self) -> None:
         """assert that the arc is correct (begin != end)

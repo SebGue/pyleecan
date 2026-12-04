@@ -21,3 +21,4 @@ class VarParam(VarSimu):
     """Name of the multi-simulation in the messages and outputs"""
 
     paramexplorer_list: list[ParamExplorer] = Field(default_factory=list)
+    """List containing ParamSetter to define every simulation"""

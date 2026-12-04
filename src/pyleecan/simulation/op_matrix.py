@@ -45,16 +45,27 @@ class OPMatrix(PyleecanModel):
     """
 
     N0: NDArray | None = Field(default=None, json_schema_extra={"unit": "rpm"})
+    """Rotor speed"""
     Id_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """d-axis current rms value"""
     Iq_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """q-axis current rms value"""
     Ud_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
+    """d-axis voltage rms value"""
     Uq_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
+    """q-axis voltage rms value"""
     Tem_av_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "N.m"})
+    """Output average electromagnetic torque"""
     Pem_av_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "W"})
+    """Output/Input average Electromagnetic Power"""
     slip_ref: NDArray | None = None
+    """Rotor mechanical slip"""
     is_output_power: bool | None = True
+    """True if power given in OP_matrix is the output power, False if it is the input power"""
     If_ref: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """DC rotor current"""
     col_names: list[Any] | None = None
+    """Name of the columns from set_OP_matrix"""
 
     def get_N_OP(self) -> int:
         """return the number of Operating point in the matrix

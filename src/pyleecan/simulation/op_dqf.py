@@ -15,3 +15,4 @@ class OPdqf(OPdq):
     """
 
     If_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """DC rotor current"""

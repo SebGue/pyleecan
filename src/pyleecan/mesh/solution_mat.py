@@ -25,9 +25,13 @@ class SolutionMat(Solution):
     """
 
     field: NDArray
+    """Matrix/Vector of the numerical values of the solutions."""
     indice: NDArray | None = None
+    """Indices of loaded elements. Set to None if all elements are loaded"""
     axis_name: list[Any] | None = None
+    """List of axis names (e.g. "time", "direction")"""
     axis_size: list[Any] | None = None
+    """List of axis sizes"""
 
     def get_axes_list(self, *args) -> tuple[list | None, list | None]:
         """Get the value of variables stored in Solution.

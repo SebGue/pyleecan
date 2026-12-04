@@ -41,8 +41,11 @@ class VectorField(PyleecanModel):
     """
 
     name: str = ""
+    """Name of the vector field"""
     symbol: str = ""
+    """Symbol of the vector field"""
     components: dict[str, DataND] = Field(default_factory=dict)
+    """Dict of the components"""
 
     def change_periodicity(
         self,

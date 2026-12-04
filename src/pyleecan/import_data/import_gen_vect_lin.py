@@ -22,9 +22,13 @@ class ImportGenVectLin(ImportMatrix):
     """
 
     start: float = 0
+    """Begin point of the linspace"""
     stop: float = 1
+    """End point of the linspace"""
     num: float = 100
+    """Number of value in the linspace"""
     endpoint: bool = True
+    """If True, stop is the last sample. Otherwise, it is not included"""
 
     def check(self) -> None:
         """Check that the object is correctly set"""

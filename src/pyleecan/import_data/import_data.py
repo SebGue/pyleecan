@@ -37,12 +37,19 @@ class ImportData(PyleecanModel):
     """
 
     axes: list[ImportData] = Field(default_factory=list)
+    """List of axes of the data"""
     field: Import
+    """Field (Import object)"""
     unit: str = "SI"
+    """Unit of the field"""
     name: str = ""
+    """Name of the field"""
     symbol: str = ""
+    """Symbol of the field"""
     normalizations: dict[str, Any] = Field(default_factory=dict)
+    """Dict of normalizations"""
     symmetries: dict[str, Any] = Field(default_factory=dict)
+    """Dict of symmetries"""
 
     def get_data(self) -> DataND:
         """Generate Data objects

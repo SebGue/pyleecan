@@ -41,12 +41,19 @@ class OutLossModel(PyleecanModel):
     """Fields whose None (files of v1) is their default"""
 
     name: str = ""
+    """Name of the loss"""
     loss_density: NDArray | None = None
+    """Loss density"""
     coeff_dict: dict[str, Any] | None = None
+    """dict of coefficients to compute the scalar value with respcet to frequency"""
     group: str = ""
+    """group to which the loss applies"""
     loss_model: str | None = None
+    """The name of the loss model used to compute the loss stored in this output"""
     scalar_value: float | None = None
+    """To store the value of get_loss_scalar (for scalar losses or with coeff_dict cleaned)"""
     loss_data: DataND | None = None
+    """DataTime containing losses values over time and for each source of losses : core (hysteresis/eddy/excess) / Joule / proximity / Magnet / Windage"""
 
     def __add__(self, other: OutLossModel | dict | int) -> OutLossModel:
         """Add two loss models output (called for: self + other)

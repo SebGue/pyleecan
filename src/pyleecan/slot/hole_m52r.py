@@ -63,12 +63,19 @@ class HoleM52R(HoleMag):
     """
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
+    """Slot depth"""
     W0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
+    """Magnet width"""
     H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """Magnet height"""
     W1: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
+    """Void width"""
     H2: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
+    """Additional depth for the magnet"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
+    """Magnet of the hole"""
     R0: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """Void corner radius"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

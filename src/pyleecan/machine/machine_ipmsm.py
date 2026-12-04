@@ -22,7 +22,9 @@ class MachineIPMSM(MachineSync):
     """
 
     rotor: LamH = Field(default_factory=lambda: LamH())
+    """Machine's Rotor"""
     stator: Lamination = Field(default_factory=lambda: Lamination())
+    """Machine's Stator"""
 
     def check(self) -> None:
         """Check that the Machine object is correct

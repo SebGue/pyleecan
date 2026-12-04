@@ -22,7 +22,9 @@ class PolarArc(Surface):
     """
 
     angle: float = Field(default=1, ge=0)
+    """Polar angle"""
     height: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
+    """The Heigth of the PolarAngle"""
 
     def check(self) -> None:
         """check if the PolarArc object is correct

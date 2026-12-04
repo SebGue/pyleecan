@@ -51,9 +51,13 @@ class VentilationTrap(Hole):
     """
 
     D0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
+    """Hole height"""
     H0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
+    """Radius of the hole bottom"""
     W1: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
+    """Hole small basis"""
     W2: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
+    """Hole large basis"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Hole.

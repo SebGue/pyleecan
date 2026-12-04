@@ -27,9 +27,13 @@ class Magnet(PyleecanModel):
     """
 
     mat_type: Material = Field(default_factory=lambda: Material())
+    """The Magnet material"""
     type_magnetization: int = Field(default=0, ge=0, le=3)
+    """Permanent magnet magnetization type: 0 for radial, 1 for parallel, 2 for Hallbach, 3 Tangential"""
     Lmag: float | None = Field(default=0.95, ge=0, json_schema_extra={"unit": "m"})
+    """Magnet axial length (None: the length of the lamination)"""
     Nseg: int = Field(default=1, ge=1)
+    """Number of segments"""
 
     def comp_length(self, *, lam: Lamination) -> float:
         """Axial length of the magnet: Lmag, or the length of the lamination

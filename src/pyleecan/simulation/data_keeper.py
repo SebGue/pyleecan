@@ -32,13 +32,21 @@ class DataKeeper(PyleecanModel):
     """
 
     name: str = ""
+    """Data name"""
     symbol: str = ""
+    """Data symbol"""
     unit: str = ""
+    """Data unit"""
     keeper: Callable[..., Any] | None = None
+    """Function that takes an Output in argument and return a value"""
     error_keeper: Callable[..., Any] | None = None
+    """Function that takes a Simulation in argument and returns a value, this attribute enables to handle errors and to put NaN values in the result matrices"""
     result: list[Any] = Field(default_factory=list)
+    """List containing datakeeper results for each simulation"""
     result_ref: Any = None
+    """Result for the reference simulation"""
     physic: str | None = None
+    """Physic of the tracked quantity"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("keeper",)
     """Fields set by a custom setter (_set_<field>)"""

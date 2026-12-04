@@ -27,7 +27,9 @@ class SlotMine(Slot):
     """
 
     W0: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """Slot width"""
     H0: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
+    """Slot height"""
 
     def comp_surface(self, *, lam: Lamination) -> float:
         """Surface of the slot [m²]"""
@@ -36,11 +38,11 @@ class SlotMine(Slot):
 
 - **Layout**: the class first (its fields, then its methods in alphabetical order), then the functions of the
   module; before the class, only what its definition uses.
-- **Fields**: a type and a default (`Field` for the limits and the unit). A field is described in the `Attributes`
-  section of the class docstring, not by a docstring below it: the editors, the documentation and the GUI (help
-  texts, also in an executable) read it there. Write the description by hand; the line of the name, type, unit,
-  default and limits is written by `uv run python tools/docs/write_attributes.py`, which also adds
-  a new field to the section, to be described (`tests/conventions/test_attributes_sections.py`).
+- **Fields**: a type, a default (`Field` for the limits and the unit) and a docstring on the line below, written
+  by hand (shown by the editors when hovering the field). `uv run python tools/docs/write_attributes.py` copies it
+  into the `Attributes` section of the class docstring, with the type, unit, default and limits: the documentation
+  and the GUI (help texts, also in an executable) read the section (`tests/conventions/test_attributes_sections.py`
+  checks that it is up to date).
 - **Docstrings** in numpy style: one line is enough; a section, when there is one, is complete and matches the
   signature.
 - **Registration**: add the class to the `__init__.py` of its package (the name of its module), so that

@@ -40,13 +40,21 @@ class SlotDC(Slot):
     """
 
     W1: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
+    """Slot isthmus width."""
     H1: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
+    """Distance upper rod center to bore"""
     D1: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
+    """Diameter upper rod"""
     W2: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
+    """Middle connection width"""
     H2: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
+    """Height between the first and second center"""
     D2: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
+    """Diameter upper section lower rod"""
     H3: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
+    """Length of lower rod"""
     R3: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
+    """Radius lower section lower rod"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> list:
         """Compute the point coordinates needed to plot the Slot.

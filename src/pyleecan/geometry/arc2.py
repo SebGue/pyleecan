@@ -28,13 +28,16 @@ class Arc2(Arc):
     """
 
     begin: Complex = 0j
+    """begin point of the arc"""
     center: Complex = 0j
+    """center of the arc"""
     angle: float = Field(
         default=1.57079633,
         ge=-6.283185308,
         le=6.283185308,
         json_schema_extra={"unit": "rad"},
     )
+    """opening angle of the arc"""
 
     def check(self) -> None:
         """assert that the arc is correct (begin != center)

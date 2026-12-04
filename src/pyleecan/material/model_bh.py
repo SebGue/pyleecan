@@ -22,8 +22,11 @@ class ModelBH(PyleecanModel):
     """
 
     Bmax: float | None = Field(default=2.31, json_schema_extra={"unit": "T"})
+    """Max value of B for extrapolation"""
     Hmax: float | None = Field(default=None, json_schema_extra={"unit": "A/m"})
+    """Max value of H for extrapolation"""
     delta: float | None = Field(default=100, json_schema_extra={"unit": "A/m"})
+    """Step value for H"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

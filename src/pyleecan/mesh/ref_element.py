@@ -17,6 +17,7 @@ class RefElement(PyleecanModel):
     """
 
     epsilon: float = Field(default=0.05, ge=0.0)
+    """Precision criterion"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

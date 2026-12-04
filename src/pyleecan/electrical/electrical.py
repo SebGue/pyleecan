@@ -45,12 +45,19 @@ class Electrical(PyleecanModel):
     """
 
     eec: EEC | None = None
+    """Electrical Equivalent Circuit"""
     logger_name: str = "Pyleecan.Electrical"
+    """Name of the logger to use"""
     freq_max: float = Field(default=40000, json_schema_extra={"unit": "Hz"})
+    """Maximum frequency to calculate voltage and current harmonics"""
     Tsta: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
+    """Average stator temperature for Electrical calculation"""
     Trot: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
+    """Average rotor temperature for Electrical calculation"""
     type_skin_effect: int = 1
+    """Skin effect for resistance and inductance"""
     is_skin_effect_inductance: bool = True
+    """True to include skin effect on inductance if type_skin_effect != False"""
 
     def comp_power(self, out_dict: dict, machine):
         """Compute the electrical average power

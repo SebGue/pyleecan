@@ -17,4 +17,6 @@ class ModelBH_arctangent(ModelBH):
     """
 
     k: float | None = Field(default=None, json_schema_extra={"unit": "T"})
+    """BH curve parameter"""
     mu_a: float | None = None
+    """Saturation permeability parameter"""

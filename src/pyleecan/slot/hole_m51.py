@@ -78,19 +78,33 @@ class HoleM51(HoleMag):
     """
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
+    """Hole depth"""
     H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """Distance from the lamination Bore"""
     H2: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
+    """Hole width"""
     W0: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """Hole bottom width"""
     W1: float = Field(default=0, ge=0, json_schema_extra={"unit": "rad"})
+    """Hole angular width"""
     W2: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """magnet_1 position"""
     W3: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """magnet_1 width"""
     W4: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """magnet_2 position"""
     W5: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """magnet_2 width"""
     W6: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """magnet_0 position"""
     W7: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """magnet_0 width"""
     magnet_0: Magnet | None = Field(default_factory=lambda: Magnet())
+    """First Magnet"""
     magnet_1: Magnet | None = Field(default_factory=lambda: Magnet())
+    """Second Magnet"""
     magnet_2: Magnet | None = Field(default_factory=lambda: Magnet())
+    """Third Magnet"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

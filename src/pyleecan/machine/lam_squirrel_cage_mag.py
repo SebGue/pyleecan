@@ -30,6 +30,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
     """
 
     hole: list[Hole] = Field(default_factory=list)
+    """lamination Hole"""
 
     def build_geometry(
         self,

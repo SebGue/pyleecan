@@ -36,13 +36,21 @@ class DataPattern(Data):
     """
 
     rebuild_indices: list[Any] | None = None
+    """Indices to rebuild complete axis"""
     unique_indices: list[Any] | None = None
+    """Indices which were taken from complete axis"""
     is_step: bool = True
+    """True if the axis is defined by step"""
     values: NDArray
+    """List or ndarray of the axis values"""
     is_components: bool = False
+    """True if the axis values are strings"""
     symmetries: dict[str, Any] = Field(default_factory=dict)
+    """Dictionary of the symmetries along each axis, used to reduce storage"""
     values_whole: NDArray | None = None
+    """Complete axis"""
     is_overlay: bool = False
+    """True if axis must be used to overlay curves in plots"""
 
     def get_length(self, is_pattern: bool = False, is_smallestperiod: bool = False):
         """Returns the length of the axis taking symmetries into account.

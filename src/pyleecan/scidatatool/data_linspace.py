@@ -37,13 +37,21 @@ class DataLinspace(Data):
     """
 
     initial: float
+    """First value"""
     final: float | None = None
+    """Last value"""
     step: float | None = None
+    """Step"""
     number: int | None = None
+    """Number of steps"""
     include_endpoint: bool = True
+    """True if the endpoint must be included"""
     is_components: bool = False
+    """True if the axis values are strings"""
     symmetries: dict[str, Any] = Field(default_factory=dict)
+    """Dictionary of the symmetries along each axis, used to reduce storage"""
     is_overlay: bool = False
+    """True if axis must be used to overlay curves in plots"""
 
     def get_axis_periodic(self, Nper: int, is_aper: bool = False) -> DataLinspace:
         """Returns the vector 'axis' taking symmetries into account.

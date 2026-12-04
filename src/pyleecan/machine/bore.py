@@ -38,7 +38,9 @@ class Bore(PyleecanModel):
     """Color of a stator bore in the plots"""
 
     type_merge_slot: int = Field(default=1, ge=0, le=2)
+    """how to merge slot/notch into the bore radius (0: connect the dot, 1: intersection, 2: translate)"""
     alpha: float = Field(default=0, json_schema_extra={"unit": "rad"})
+    """Angular offset for the bore shape"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

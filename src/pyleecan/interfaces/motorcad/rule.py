@@ -18,6 +18,7 @@ class Rule(PyleecanModel):
     """
 
     unit_type: str = "m"
+    """unit"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

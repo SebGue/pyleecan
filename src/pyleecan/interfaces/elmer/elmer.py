@@ -26,3 +26,4 @@ class Elmer(PyleecanModel):
     """Keyword closing a section"""
 
     logger_name: str = "Pyleecan.Elmer"
+    """Name of the logger to use"""

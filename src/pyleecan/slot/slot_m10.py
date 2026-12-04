@@ -54,9 +54,13 @@ class SlotM10(Slot):
     """Color of the keys in the plots"""
 
     W0: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """Slot isthmus width."""
     H0: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """Slot isthmus height."""
     W1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """Magnet width"""
     H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """Magnet Height"""
 
     def _comp_point_coordinate(self, *, lam: Lamination) -> dict:
         """Compute the point coordinates needed to plot the Slot.

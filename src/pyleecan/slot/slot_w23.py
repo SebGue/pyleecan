@@ -68,14 +68,23 @@ class SlotW23(Slot):
     """
 
     W0: float = Field(ge=0, json_schema_extra={"unit": "m"})
+    """Slot isthmus width."""
     H0: float = Field(ge=0, json_schema_extra={"unit": "m"})
+    """Slot isthmus height."""
     H1: float = Field(ge=0, json_schema_extra={"unit": "m/rad"})
+    """height or angle (See Schematics)"""
     W1: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    """Slot top width."""
     H2: float = Field(ge=0, json_schema_extra={"unit": "m"})
+    """Slot height below wedge"""
     W2: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    """Slot bottom width."""
     H1_is_rad: bool = False
+    """H1 unit, False for m, True for rad"""
     is_cstt_tooth: bool = False
+    """True: use W3 to define the slot, False: use W2 and W1"""
     W3: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    """Tooth width"""
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("W3",)
     """Fields set by a custom setter (_set_<field>)"""

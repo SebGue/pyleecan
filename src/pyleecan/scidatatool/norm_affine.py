@@ -20,7 +20,9 @@ class NormAffine(Normalization):
     """
 
     slope: float = 1
+    """slope of the axis function"""
     offset: float = 0
+    """offset of the axis function"""
 
     def normalize(
         self,

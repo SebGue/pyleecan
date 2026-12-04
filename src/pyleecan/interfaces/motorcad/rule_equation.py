@@ -24,8 +24,11 @@ class RuleEquation(Rule):
     """
 
     param: list[Any]
+    """dict all parameters"""
     equation: str
+    """conversion paramter to pyleecan (Y are always on other side"""
     file_name: str | None = None
+    """use just to debug, give name of file"""
 
     def convert_to_other(
         self, other_dict: dict, machine: Machine, other_unit_dict: dict

@@ -202,7 +202,7 @@ first: the class is then known by its name.
 | default value | `Field(default=...)`, a mutable one `Field(default_factory=list)` |
 | min, max | `Field(ge=..., le=...)` |
 | unit | `Field(json_schema_extra={"unit": "m"})` |
-| description | `Attributes` section of the class docstring: `W0 : float, unit m, default 0.01, minimum 0`, the description on the line below (shown by the GUI and the editors, read without the source); a docstring below the field also works |
+| description | `Attributes` section of the class docstring: `W0 : float, unit m, default 0.01, minimum 0`, the description on the line below (shown by the GUI, read without the source); also a docstring below the field (shown by the editors when hovering it) |
 | mother class | base class |
 | methods | methods in the class (first parameter `self`, containers as arguments) |
 | constants | `NAME: ClassVar = value` |

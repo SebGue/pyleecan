@@ -24,10 +24,15 @@ class ImportGenVectSin(ImportMatrix):
     """
 
     f: float = Field(default=100, ge=0, json_schema_extra={"unit": "Hz"})
+    """Frequency of the sinus to generate"""
     A: float = 1
+    """Amplitude of the sinus to generate"""
     Phi: float = Field(default=0, ge=-6.29, le=6.29)
+    """Phase of the sinus to generate"""
     N: int = Field(default=1024, ge=0)
+    """Length of the vector to generate"""
     Tf: float = Field(default=1, ge=0, json_schema_extra={"unit": "s"})
+    """End time of the sinus generation"""
 
     def get_data(self) -> np.ndarray:
         """Generate the sinus vector

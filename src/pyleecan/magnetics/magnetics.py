@@ -68,26 +68,47 @@ class Magnetics(PyleecanModel):
     """
 
     is_remove_slotS: bool = False
+    """True to artificially remove stator slotting effects in permeance mmf calculations"""
     is_remove_slotR: bool = False
+    """True to artificially remove rotor slotting effects in permeance mmf calculations"""
     is_remove_ventS: bool = False
+    """True to artificially remove the ventilations duct of the stator"""
     is_remove_ventR: bool = False
+    """True to artificially remove the ventilations duct of the rotor"""
     is_mmfs: bool = True
+    """True to compute the stator magnetomotive force / stator armature magnetic field"""
     is_mmfr: bool = True
+    """True to compute the rotor magnetomotive force / rotor magnetic field"""
     type_BH_stator: int = Field(default=0, ge=0, le=2)
+    """0 to use the B(H) curve, 1 to use linear B(H) curve according to mur_lin, 2 to enforce infinite permeability (mur_lin =100000)"""
     type_BH_rotor: int = Field(default=0, ge=0, le=2)
+    """0 to use the B(H) curve, 1 to use linear B(H) curve according to mur_lin, 2 to enforce infinite permeability (mur_lin =100000)"""
     is_periodicity_t: bool = False
+    """True to compute only on one time periodicity (use periodicities defined in axes_dict[time])"""
     is_periodicity_a: bool = False
+    """True to compute only on one angle periodicity (use periodicities defined in axes_dict[angle])"""
     angle_stator_shift: float = Field(default=0, json_schema_extra={"unit": "rad"})
+    """Shift angle to appy to the stator in magnetic model"""
     angle_rotor_shift: float = Field(default=0, json_schema_extra={"unit": "rad"})
+    """Shift angle to appy to the rotor in magnetic model"""
     logger_name: str = "Pyleecan.Magnetics"
+    """Name of the logger to use"""
     Slice_enforced: SliceModel | None = None
+    """Enforce slice model to account for skew"""
     Nslices_enforced: int | None = None
+    """To enforce number of slices in slice model"""
     type_distribution_enforced: str | None = None
+    """To enforce type of slice distribution to use for rotor skew if linear and continuous ("uniform", "gauss", "user-defined")"""
     is_current_harm: bool = True
+    """False To compute only the airgap flux from fundamental current harmonics"""
     T_mag: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
+    """Permanent magnet temperature to adapt magnet remanent flux density"""
     is_periodicity_rotor: bool = False
+    """True to consider rotor periodicity over time instead of stator"""
     is_get_meshsolution: bool = False
+    """To save FEA and mesh for latter post-procesing"""
     type_meshsolution: int = Field(default=0, ge=0, le=1)
+    """0 to save all magnetic quantities in meshsolution, 1 to save only B and Az_elem for loss calculation to optimize memory"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

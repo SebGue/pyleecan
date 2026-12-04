@@ -69,29 +69,47 @@ class OutMag(PyleecanModel):
     """
 
     axes_dict: dict[str, Data] | None = None
+    """Dict containing axes data used for Magnetics"""
     B: VectorField | None = Field(default=None, json_schema_extra={"unit": "H"})
+    """Airgap flux density VectorField object"""
     Tem: DataND | None = Field(default=None, json_schema_extra={"unit": "N.m"})
+    """Electromagnetic torque DataTime object"""
     Tem_av: float | None = Field(default=None, json_schema_extra={"unit": "N.m"})
+    """Average Electromagnetic torque"""
     Tem_rip_norm: float | None = None
+    """Peak to Peak Torque ripple normalized according to average torque (None if average torque=0)"""
     Tem_rip_pp: float | None = Field(default=None, json_schema_extra={"unit": "N.m"})
+    """Peak to Peak Torque ripple"""
     Phi_wind_stator: DataND | None = Field(
         default=None, json_schema_extra={"unit": "Wb"}
     )
+    """Stator winding flux DataTime object"""
     Phi_wind: dict[str, DataND] | None = Field(
         default=None, json_schema_extra={"unit": "Wb"}
     )
+    """Dict of lamination winding fluxlinkage DataTime objects"""
     emf: DataND | None = Field(default=None, json_schema_extra={"unit": "V"})
+    """Electromotive force DataTime object"""
     meshsolution: MeshSolution | None = None
+    """FEA software mesh and solution"""
     logger_name: str = "Pyleecan.Magnetics"
+    """Name of the logger to use"""
     internal: OutInternal | None = None
+    """OutInternal object containg outputs related to a specific model"""
     Rag: float | None = None
+    """Radius value for air-gap computation"""
     Pem_av: float | None = Field(default=None, json_schema_extra={"unit": "W"})
+    """Average Electromagnetic power"""
     Slice: SliceModel | None = None
+    """Slice model to account for skew"""
     Tem_slice: DataND | None = Field(default=None, json_schema_extra={"unit": "N"})
+    """Electromagnetic torque DataTime object including torque per slice"""
     Phi_wind_slice: dict[str, DataND] | None = Field(
         default=None, json_schema_extra={"unit": "Wb/m"}
     )
+    """Dict of lamination winding fluxlinkage DataTime objects per slice"""
     Tem_norm: float | None = Field(default=0.001, json_schema_extra={"unit": "N.m"})
+    """Torque normalization"""
 
     def clean(self, clean_level: int = 1) -> None:
         """Clean Magnetics standard outputs depending on cleaning level

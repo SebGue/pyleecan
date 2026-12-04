@@ -26,11 +26,17 @@ class ImportGenToothSaw(ImportMatrix):
     """
 
     type_signal: int = Field(default=0, ge=0, le=2)
+    """0: Forward toothsaw, 1: Backwards toothsaw, 2: symmetrical toothsaw"""
     f: float = Field(default=100, ge=0, json_schema_extra={"unit": "Hz"})
+    """Frequency of the signal to generate"""
     A: float = 1
+    """Amplitude of the signal to generate"""
     N: int = Field(default=1024, ge=0)
+    """Length of the signal to generate"""
     Tf: float = Field(default=1, ge=0, json_schema_extra={"unit": "s"})
+    """End time of the signal generation"""
     Dt: float = Field(default=0, json_schema_extra={"unit": "s"})
+    """Time offset"""
 
     def get_data(self) -> np.ndarray:
         """Generate the toothsaw vector

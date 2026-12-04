@@ -35,10 +35,15 @@ class LossModelBertotti(LossModel):
     """
 
     k_hy: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
+    """Hysteresis loss coefficient"""
     k_ed: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
+    """Eddy current loss coefficient"""
     k_ex: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
+    """Excess loss coefficient"""
     is_stacking_factor: bool = False
+    """True to consider lamination stacking factor when calculating core losses"""
     alpha_B: float | None = None
+    """Hysteresis loss exponent"""
 
     def comp_coeff(self, material: Material) -> tuple[float, float, float, float]:
         """Enables to compute the coefficients of the loss model with a curve fitting

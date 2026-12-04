@@ -128,13 +128,14 @@ def test_fields(user):
 
 
 def test_fields_described(user):
-    """Attributes section as pyleecan writes it; the descriptions read without the source"""
+    """Attributes section as pyleecan writes it, docstrings below the fields; the descriptions read without the
+    source"""
     from pyleecan._core.class_info import attributes_section
     from pyleecan._core.docstring_sections import section_span
 
     source = convert(user)[0]["my_bore.py"]
     assert "    D : float or None, unit m, default None\n        Size\n" in source
-    assert '"""Size"""' not in source  # No docstring below the field
+    assert '"""Size"""' in source  # Docstring below the field (hover of the editors)
     namespace = {"__name__": "my_package.my_bore"}
     exec(compile(source, "<no source>", "exec"), namespace)  # inspect finds no source
     cls = namespace["MyBore"]

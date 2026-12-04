@@ -25,6 +25,10 @@ class OutStruct(PyleecanModel):
     """
 
     axes_dict: dict[str, Data] | None = None
+    """Dict containing axes data used for Structural"""
     logger_name: str = "Pyleecan.Structural"
+    """Name of the logger to use"""
     meshsolution: MeshSolution | None = Field(default_factory=lambda: MeshSolution())
+    """FEA software mesh and solution"""
     FEA_dict: dict[int | str, Any] | None = None
+    """dictionary containing the main FEA parameter"""

@@ -24,10 +24,15 @@ class ParamExplorerInterval(ParamExplorer):
     """
 
     min_value: float = 0
+    """Minumum value of the interval"""
     max_value: float = 1
+    """Maximum value of the interval"""
     N: int = Field(default=4, ge=2)
+    """Number of value to take in the interval"""
     type_value_gen: int = Field(default=0, ge=0, le=1)
+    """How to generate the value list. 0: linspace, 1: random (Not available yet)"""
     type_value: int = Field(default=0, ge=0, le=1)
+    """Type of the value: 0:float, 1:int"""
 
     def get_max(self) -> float:
         """Return the maximum value of the ParamExplorer

@@ -321,8 +321,8 @@ class _Fields:
             value = default
         else:
             value = f"{self.use('Field')}({', '.join([f'{key}={default}', *options])})"
-        # Described in the Attributes section of the class docstring, as the classes of
-        # pyleecan (read at run time, also without the source)
+        # Described below the field (hover of the editors) and in the Attributes section of the
+        # class docstring (read at run time, also without the source), as the classes of pyleecan
         details = [doc_type(annotation)]
         if "unit" in extra:
             details.append(f"unit {extra['unit']}")
@@ -335,6 +335,7 @@ class _Fields:
         desc = " ".join(prop["desc"].split())
         if desc:
             self.section.append("    " + desc)
+            return [f"{name}: {annotation} = {value}", docstring(prop["desc"])]
         return [f"{name}: {annotation} = {value}"]
 
 

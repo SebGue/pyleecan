@@ -23,9 +23,13 @@ class OPdq(OP):
     """
 
     Id_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """d-axis current rms value"""
     Iq_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """q-axis current rms value"""
     Ud_ref: float | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
+    """d-axis voltage rms value"""
     Uq_ref: float | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
+    """q-axis voltage rms value"""
 
     def get_felec(self, p: int | None = None) -> float:
         """Returns the electrical frequency

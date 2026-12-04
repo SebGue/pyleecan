@@ -69,13 +69,21 @@ class SlotW62(Slot):
     """
 
     W0: float = Field(default=0.314, ge=0, json_schema_extra={"unit": "m"})
+    """Pole bottom width"""
     W1: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
+    """Pole top width"""
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
+    """Pole bottom height"""
     H1: float = Field(default=0.05, ge=0, json_schema_extra={"unit": "m"})
+    """Pole top height"""
     W2: float = Field(default=0.0, ge=0, json_schema_extra={"unit": "m"})
+    """Width Ploe"""
     H2: float = Field(default=0.0, ge=0, json_schema_extra={"unit": "m"})
+    """Heigh Ploe"""
     W3: float = Field(default=0.0, ge=0, json_schema_extra={"unit": "m"})
+    """Distance Ploe-coil"""
     H3: float = Field(default=0.0, ge=0, json_schema_extra={"unit": "m"})
+    """Top Distance Ploe-coil"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot

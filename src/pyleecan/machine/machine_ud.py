@@ -18,7 +18,9 @@ class MachineUD(Machine):
     """
 
     lam_list: list[Lamination] = Field(default_factory=list)
+    """List of Lamination"""
     is_sync: bool = True
+    """True if the machine should be handled as a Synchronous machine"""
 
     def build_geometry(
         self, sym: int = 1, alpha: float = 0, delta: complex = 0

@@ -32,10 +32,15 @@ class Simu1(Simulation):
     """
 
     elec: Electrical | None = None
+    """Electrical module"""
     mag: Magnetics | None = None
+    """Magnetic module"""
     struct: Structural | None = None
+    """Structural module"""
     force: Force | None = None
+    """Force moduale"""
     loss: Loss | None = None
+    """Loss moduale"""
 
     def run_single(self, *, output: Output) -> None:
         """Run the simulation

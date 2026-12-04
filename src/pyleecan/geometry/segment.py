@@ -39,7 +39,9 @@ class Segment(Line):
     """
 
     begin: Complex = 0j
+    """begin point of the line"""
     end: Complex = 0j
+    """end point of the line"""
 
     def check(self) -> None:
         """assert that the line is correct (begin != end)

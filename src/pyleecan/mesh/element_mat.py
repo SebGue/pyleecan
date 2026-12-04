@@ -37,12 +37,19 @@ class ElementMat(PyleecanModel):
     """Fields whose None (files of v1) is their default"""
 
     connectivity: NDArray = Field(default_factory=lambda: np.array([], dtype=int))
+    """Matrix of connectivity for one element type"""
     nb_element: int = 0
+    """Total number of elements"""
     nb_node_per_element: int = 0
+    """Define the number of node per element"""
     indice: NDArray = Field(default_factory=lambda: np.array([], dtype=int))
+    """Element indices"""
     ref_element: RefElement | None = None
+    """Reference element"""
     gauss_point: GaussPoint | None = None
+    """Gauss points of the element"""
     scalar_product: ScalarProductL2 = Field(default_factory=lambda: ScalarProductL2())
+    """Scalar product used for the projections"""
 
     def add_element(
         self, node_indices: Union[np.typing.ArrayLike, int], new_index: int

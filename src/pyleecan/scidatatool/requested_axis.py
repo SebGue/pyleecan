@@ -53,22 +53,39 @@ class RequestedAxis(PyleecanModel):
     """
 
     name: str = ""
+    """Name requested in get_along command"""
     corr_name: str = ""
+    """Corresponding axis if a transform is required"""
     unit: str = ""
+    """Unit requested in get_along command"""
     corr_unit: str = ""
+    """Corresponding unit if a transform is required"""
     extension: str = ""
+    """Extension of the requested axis (single or interval)"""
     values: NDArray | None = None
+    """Values of the axis"""
     indices: list[Any] | None = None
+    """Indices of the axis"""
     input_data: NDArray | None = None
+    """Input data to interpolate on"""
     operation: str | None = None
+    """Operation to perform on the axis (coordinate change, etc)"""
     index: int | None = None
+    """Index of the axis in the axes list"""
     transform: str | None = None
+    """Transform to perform on the axis (fft, ifft)"""
     is_pattern: bool = False
+    """To indicate if the axis is a DataPattern"""
     rebuild_indices: NDArray | None = None
+    """Indices to rebuild pattern"""
     is_step: bool = False
+    """To indicate if the pattern axis is step (for interpolation)"""
     noct: int | None = None
+    """To store 1/nth octave band"""
     corr_values: NDArray | None = None
+    """To store original axis values (useful in case of non uniform fft)"""
     is_components: bool = False
+    """To indicate if the values are strings"""
 
     def get_axis(
         self,

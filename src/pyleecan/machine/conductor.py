@@ -31,7 +31,9 @@ class Conductor(PyleecanModel):
     """Color of the insulation in the plots"""
 
     cond_mat: Material = Field(default_factory=lambda: Material())
+    """Material of the conductor"""
     ins_mat: Material | None = Field(default_factory=lambda: Material())
+    """Material of the insulation"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

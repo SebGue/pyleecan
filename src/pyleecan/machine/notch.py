@@ -19,6 +19,7 @@ class Notch(PyleecanModel):
     """
 
     key_mat: Material | None = None
+    """The material of the key (if None, no key to add)"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

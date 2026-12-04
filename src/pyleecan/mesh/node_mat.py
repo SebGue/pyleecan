@@ -27,9 +27,13 @@ class NodeMat(PyleecanModel):
     """Fields whose None (files of v1) is their default"""
 
     coordinate: NDArray = Field(default_factory=lambda: np.array([]))
+    """Nodes coordinates"""
     nb_node: int = 0
+    """Total number of nodes"""
     delta: float = 1e-10
+    """Sensibility for node searching"""
     indice: NDArray = Field(default_factory=lambda: np.array([], dtype=int))
+    """Nodes unique indices"""
 
     def add_node(self, coordinate: np.typing.ArrayLike) -> Union[None, int]:
         """Add a new node defined by its coordinates to the NodeMat

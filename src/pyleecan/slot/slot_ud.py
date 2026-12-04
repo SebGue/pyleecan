@@ -35,10 +35,15 @@ class SlotUD(Slot):
     """
 
     line_list: list[Line] = Field(default_factory=list)
+    """list of line to draw the edges of the slot"""
     wind_begin_index: int | None = None
+    """Index of the first line to include in the winding"""
     wind_end_index: int | None = None
+    """Index of the last line to include in the winding"""
     type_line_wind: int = Field(default=0, ge=0, le=1)
+    """0 to close winding with Segment, 1 for Arc1"""
     name: str = ""
+    """Name of the slot (for save)"""
 
     def build_geometry(self, *, lam: Lamination) -> list:
         """Compute the curve (Line) needed to plot the object.

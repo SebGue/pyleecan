@@ -30,8 +30,11 @@ class CondType21(Conductor):
     """
 
     Hbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """Bar height"""
     Wbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """Bar width"""
     Wins: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """Width of insulation"""
 
     def comp_height(self) -> float:
         """Compute the height of the conductor

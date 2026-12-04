@@ -27,6 +27,7 @@ class LamHole(LamH):
     """
 
     hole: list[Hole] = Field(default_factory=list)
+    """lamination Hole"""
 
     def _plot_arrow_mag(
         self,

@@ -29,7 +29,9 @@ class FrameBar(Frame):
     """
 
     Nbar: int = Field(default=8, ge=1, json_schema_extra={"unit": "m"})
+    """Number of bars"""
     wbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """Width of bars"""
 
     def build_geometry(
         self,

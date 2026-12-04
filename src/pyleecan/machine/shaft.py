@@ -45,8 +45,11 @@ class Shaft(PyleecanModel):
     """Color of the shaft in the plots"""
 
     Lshaft: float | None = Field(default=0.442, ge=0, json_schema_extra={"unit": "m"})
+    """length of the rotor shaft [m] (used for weight & cost estimation only)"""
     mat_type: Material = Field(default_factory=lambda: Material())
+    """Shaft's Material"""
     Drsh: float = Field(default=0.045, ge=0, json_schema_extra={"unit": "m"})
+    """diameter of the rotor shaft [m], used to estimate bearing diameter for friction losses"""
 
     def build_geometry(
         self, sym: int = 1, alpha: float = 0, delta: complex = 0

@@ -67,20 +67,33 @@ class LUTdq(LUT):
     Phi_dqh_mean: NDArray | None = Field(
         default=None, json_schema_extra={"unit": "Wbrms"}
     )
+    """RMS stator winding flux table in dqh frame (including magnets and currents given by I_dqh)"""
     Phi_dqh_mag: DataND | None = Field(
         default=None, json_schema_extra={"unit": "Wbrms"}
     )
+    """RMS stator winding flux linkage spectrum in dqh frame including harmonics (only magnets)"""
     Id: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """d-axis RMS currents of the grid, increasing (Nd,)"""
     Iq: NDArray | None = Field(default=None, json_schema_extra={"unit": "Arms"})
+    """q-axis RMS currents of the grid, increasing (Nq,)"""
     phid: NDArray | None = Field(default=None, json_schema_extra={"unit": "Wbrms"})
+    """d-axis flux linkage, magnets included (Nd, Nq)"""
     phiq: NDArray | None = Field(default=None, json_schema_extra={"unit": "Wbrms"})
+    """q-axis flux linkage (Nd, Nq)"""
     phidm: float | None = Field(default=None, json_schema_extra={"unit": "Wbrms"})
+    """d-axis flux linkage of the magnets (open circuit)"""
     Lds: NDArray | None = Field(default=None, json_schema_extra={"unit": "H"})
+    """d-axis secant inductance, (phid - phidm) / Id (Nd, Nq)"""
     Lqs: NDArray | None = Field(default=None, json_schema_extra={"unit": "H"})
+    """q-axis secant inductance, phiq / Iq (Nd, Nq)"""
     Ldi: NDArray | None = Field(default=None, json_schema_extra={"unit": "H"})
+    """d-axis incremental inductance, d(phid) / d(Id) (Nd, Nq)"""
     Lqi: NDArray | None = Field(default=None, json_schema_extra={"unit": "H"})
+    """q-axis incremental inductance, d(phiq) / d(Iq) (Nd, Nq)"""
     Tem_av: NDArray | None = Field(default=None, json_schema_extra={"unit": "N.m"})
+    """Average electromagnetic torque (Nd, Nq)"""
     Tem_rip_pp: NDArray | None = Field(default=None, json_schema_extra={"unit": "N.m"})
+    """Peak to peak torque ripple (Nd, Nq)"""
 
     def _get_OP_values(self, name: str) -> np.ndarray | None:
         """Values of a quantity of the magnetic outputs for each operating point: its data keeper, or the outputs

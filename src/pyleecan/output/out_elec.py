@@ -68,24 +68,43 @@ class OutElec(PyleecanModel):
     """
 
     axes_dict: dict[str, Data] | None = None
+    """Dict containing axes data used for Electrical"""
     Is: DataND | None = Field(default=None, json_schema_extra={"unit": "A"})
+    """Stator currents DataTime object"""
     Ir: DataND | None = Field(default=None, json_schema_extra={"unit": "A"})
+    """Rotor currents as a function of time (each column correspond to one phase)"""
     logger_name: str = "pyleecan.Electrical"
+    """Name of the logger to use"""
     Pj_losses: float | None = Field(default=None, json_schema_extra={"unit": "W"})
+    """Electrical Joule losses"""
     Us: DataND | None = Field(default=None, json_schema_extra={"unit": "V"})
+    """Stator voltage as a function of time (each column correspond to one phase)"""
     internal: OutInternal | None = None
+    """OutInternal object containg outputs related to a specific model"""
     OP: _field_type_OP | None = None
+    """Operating Point"""
     Pem_av: float | None = Field(default=None, json_schema_extra={"unit": "W"})
+    """Average Electromagnetic power"""
     Tem_av: float | None = Field(default=None, json_schema_extra={"unit": "N.m"})
+    """Average Electromagnetic torque"""
     phase_dir: int | None = Field(default=None, ge=-1, le=1)
+    """Rotation direction of the stator phases (phase_dir*(n-1)*pi/qs, default value given by PHASE_DIR_REF)"""
     current_dir: int | None = Field(default=None, ge=-1, le=1)
+    """Rotation direction of the stator currents (current_dir*2*pi*felec*time, default value given by CURRENT_DIR_REF)"""
     PWM: ImportGenPWM | None = None
+    """Object to generate PWM signal"""
     eec: EEC | None = None
+    """Electric Equivalent Circuit used for OP resolution"""
     P_out: float | None = Field(default=None, json_schema_extra={"unit": "W"})
+    """Output power"""
     Jrms: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "A/m2"})
+    """RMS current density in slots"""
     P_in: float | None = Field(default=None, json_schema_extra={"unit": "W"})
+    """Input power"""
     Arms: float | None = Field(default=None, json_schema_extra={"unit": "A/m"})
+    """RMS linear current density along airgap"""
     Erms: float | None = Field(default=None, json_schema_extra={"unit": "V"})
+    """RMS back-emf"""
 
     def comp_PWM_theoretical_frequencies(
         self, freq_max: float = 50e3

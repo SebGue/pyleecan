@@ -37,8 +37,11 @@ class ElmerResultsVTU(Elmer):
     """
 
     label: str = "ElmerResults"
+    """Label of the resulting meshsolution"""
     file_path: str = ""
+    """Filename of the results VTU data file"""
     store_dict: dict[str, Any] = Field(default_factory=dict)
+    """Dict containing the data names to store"""
 
     def build_meshsolution(self) -> MeshSolution:
         """Get the mesh and solution data from an Elmer VTU results file

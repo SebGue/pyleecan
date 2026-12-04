@@ -23,9 +23,13 @@ class OptiSolver(PyleecanModel):
     """
 
     problem: OptiProblem = Field(default_factory=lambda: OptiProblem())
+    """Problem to solve"""
     xoutput: XOutput = Field(default_factory=lambda: XOutput())
+    """Optimization results containing every output"""
     logger_name: str = "Pyleecan.OptiSolver"
+    """Name of the logger to use"""
     is_keep_all_output: bool = False
+    """Boolean to keep every output"""
 
     def plot_pareto(
         self,

@@ -1,12 +1,11 @@
 """Sections of the NumPy docstrings of the classes, read at run time.
 
 The fields of a class are described in the Attributes section of its docstring: for each field,
-a line with the name, the type, the unit, the default and the limits (written by
-``tools/docs/write_attributes.py``: ``W0 : float, unit m, minimum 0``), then the description
-(written by hand) on the next lines. The field
-descriptions are read from it (``PyleecanModel``), so they are known without the source of the
-modules (executables). A class of a user without this section: the docstrings below its fields,
-read from its source.
+a line with the name, the type, the unit, the default and the limits, then the description on the
+next lines (written by ``tools/docs/write_attributes.py`` from the field and the docstring below
+it, written by hand: ``W0 : float, unit m, minimum 0``). The field descriptions are read from it
+(``PyleecanModel``), so they are known without the source of the modules (executables). A class
+of a user without this section: the docstrings below its fields, read from its source.
 """
 
 import ast

@@ -46,13 +46,21 @@ class EEC_PMSM(EEC):
     """
 
     Ld: float | None = Field(default=None, json_schema_extra={"unit": "H"})
+    """Stator winding secant inductance along d-axis"""
     Lq: float | None = Field(default=None, json_schema_extra={"unit": "H"})
+    """Stator winding secant inductance along q-axis"""
     Phid: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
+    """Stator winding flux along d-axis"""
     Phiq: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
+    """Stator winding flux along q-axis"""
     Phid_mag: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
+    """Stator winding flux along d-axis in open-circuit (rotor flux linkage)"""
     Phiq_mag: float | None = Field(default=None, json_schema_extra={"unit": "Wb"})
+    """Stator winding flux along q-axis in open-circuit (rotor flux linkage)"""
     Ld_inc: float | None = Field(default=None, json_schema_extra={"unit": "H"})
+    """Stator winding incremental inductance along d-axis"""
     Lq_inc: float | None = Field(default=None, json_schema_extra={"unit": "H"})
+    """Stator winding incremental inductance along q-axis"""
 
     def clear_parameters(self) -> None:
         """Clear all the parameters of an EEC_PMSM

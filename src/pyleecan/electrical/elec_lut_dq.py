@@ -26,6 +26,7 @@ class ElecLUTdq(Electrical):
     """
 
     LUT_enforced: LUTdq | None = None
+    """Look-up table of the machine on a grid of dq currents (UseCaseLUTdq)"""
 
     def set_eec_parameters(self, eec: EEC, *, machine: Machine) -> None:
         """Set the parameters of the equivalent circuit at its operating point, interpolated in the look-up table

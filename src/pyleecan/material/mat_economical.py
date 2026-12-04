@@ -19,4 +19,6 @@ class MatEconomical(PyleecanModel):
     cost_unit: float | None = Field(
         default=0.127, ge=0, json_schema_extra={"unit": "unit/kg"}
     )
+    """Cost of one kilo of material"""
     unit_name: str | None = "$"
+    """Name of the unit"""

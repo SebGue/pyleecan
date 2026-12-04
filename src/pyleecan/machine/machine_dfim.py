@@ -19,7 +19,9 @@ class MachineDFIM(MachineAsync):
     """
 
     rotor: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
+    """Machine's Rotor"""
     stator: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
+    """Machine's Stator"""
 
     def check(self) -> None:
         """Check that the Machine object is correct

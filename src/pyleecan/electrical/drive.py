@@ -19,5 +19,8 @@ class Drive(PyleecanModel):
     """
 
     Umax: float = Field(default=800, ge=0, json_schema_extra={"unit": "V"})
+    """Maximum RMS voltage of the Drive"""
     Imax: float = Field(default=800, ge=0, json_schema_extra={"unit": "A"})
+    """Maximum RMS current of the Drive"""
     is_current: bool = False
+    """True to generate current waveform, False for voltage"""

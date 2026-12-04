@@ -26,7 +26,9 @@ class SurfRing(Surface):
     """
 
     out_surf: Surface = Field(default_factory=lambda: Surface())
+    """Outter surface"""
     in_surf: Surface = Field(default_factory=lambda: Surface())
+    """Inner surface"""
 
     def check(self) -> None:
         """assert the Surface is correct

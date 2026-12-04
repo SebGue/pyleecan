@@ -1,4 +1,4 @@
-"""Attributes sections of the class docstrings: written from the fields (tools/docs/write_attributes.py)."""
+"""Attributes sections of the class docstrings: written from the fields and their docstrings (tools/docs/write_attributes.py)."""
 
 import sys
 
@@ -20,17 +20,18 @@ def test_attributes_sections_up_to_date():
     )
 
 
-def test_every_field_described():
-    """Every field has a description in the Attributes section of its class (the GUI shows it)"""
+def test_every_field_documented():
+    """Every field has a docstring below it (the hover of the editors, the source of the section)"""
     from pyleecan._core.class_info import ClassInfo, _own_annotations
+    from pyleecan._core.docstring_sections import source_attribute_docstrings
 
-    missing = [
-        f"{name}.{field}"
-        for name, info in ClassInfo().get_dict().items()
-        for field in _own_annotations(info["class"])
-        if field in info["class"].model_fields
-        and not info["class"].model_fields[field].description
-    ]
-    assert not missing, (
-        f"Fields without description in the Attributes section: {missing}"
-    )
+    missing = []
+    for name, info in ClassInfo().get_dict().items():
+        cls = info["class"]
+        documented = source_attribute_docstrings(cls)
+        missing += [
+            f"{name}.{field}"
+            for field in _own_annotations(cls)
+            if field in cls.model_fields and not documented.get(field)
+        ]
+    assert not missing, f"Fields without a docstring below them: {missing}"

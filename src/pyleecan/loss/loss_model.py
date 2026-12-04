@@ -19,8 +19,11 @@ class LossModel(PyleecanModel):
     """
 
     name: str = ""
+    """Name of the loss simulation (has to be unique)"""
     group: str = ""
+    """Group in which the loss will be computed"""
     coeff_dict: dict[str, Any] | None = None
+    """dict of coefficients to compute losses with respect to frequency"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

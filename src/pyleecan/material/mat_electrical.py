@@ -20,8 +20,11 @@ class MatElectrical(PyleecanModel):
     """
 
     rho: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "ohm.m"})
+    """Resistivity at 20 deg C"""
     epsr: float | None = Field(default=1, ge=0)
+    """Relative dielectric constant"""
     alpha: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "1/K"})
+    """Thermal resistivity coefficient"""
 
     def get_conductivity(self, T_op: float | None = None, T_ref: float = 20) -> float:
         """Get conductivity for given temperature T_op

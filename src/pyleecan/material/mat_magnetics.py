@@ -39,15 +39,23 @@ class MatMagnetics(PyleecanModel):
     """
 
     mur_lin: float | None = Field(default=1, ge=0)
+    """Relative magnetic permeability"""
     Brm20: float | None = Field(default=0, json_schema_extra={"unit": "T"})
+    """magnet remanence induction at 20degC"""
     alpha_Br: float | None = 0
+    """temperature coefficient for remanent flux density"""
     Wlam: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """lamination sheet width without insulation [m] (0 == not laminated)"""
     BH_curve: ImportMatrix | None = Field(default_factory=lambda: ImportMatrix())
+    """nonlinear B(H) curve (two columns matrix, H and B(H))"""
     LossData: ImportMatrix = Field(
         default_factory=lambda: ImportMatrix(), json_schema_extra={"unit": "W/kg"}
     )
+    """specific loss data value triplets, i.e. B, f, P"""
     ModelBH: _field_type_ModelBH = Field(default_factory=lambda: _field_type_ModelBH())
+    """a model of BH curve with an analytical expression"""
     is_BH_extrapolate: bool = False
+    """True to use ModelBH to fit input data and extrapolate BH curve"""
 
     def get_BH(self) -> np.ndarray | None:
         """Return the B(H) curve of the material according to the Import object.

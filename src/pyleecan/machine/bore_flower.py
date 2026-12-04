@@ -43,7 +43,9 @@ class BoreFlower(Bore):
     """Color of the magnets in the plots"""
 
     N: int = Field(default=8, ge=0)
+    """Number of flower arc"""
     Rarc: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """Radius of the flower arc"""
 
     def comp_periodicity_spatial(self) -> tuple[int, bool]:
         """Compute the periodicity factor of the Bore

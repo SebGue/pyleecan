@@ -15,3 +15,4 @@ class PostFunction(Post):
     """
 
     run: Callable[..., Any] | None = None
+    """Post-processing that takes an output in argument"""

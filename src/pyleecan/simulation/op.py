@@ -29,11 +29,17 @@ class OP(PyleecanModel):
     """
 
     N0: float | None = Field(default=None, json_schema_extra={"unit": "rpm"})
+    """Rotor speed"""
     felec: float | None = Field(default=None, json_schema_extra={"unit": "Hz"})
+    """Electrical Frequency"""
     Tem_av_ref: float | None = Field(default=None, json_schema_extra={"unit": "N.m"})
+    """Output average electromagnetic torque"""
     Pem_av_ref: float | None = Field(default=None, json_schema_extra={"unit": "W"})
+    """Output average Electromagnetic Power"""
     Pem_av_in: float | None = Field(default=None, json_schema_extra={"unit": "W"})
+    """Input average power (e.g. for generator mode)"""
     efficiency: float | None = None
+    """Efficiency"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

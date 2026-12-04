@@ -15,6 +15,7 @@ class FPGNSeg(GaussPoint):
     """
 
     nb_gauss_point: int = 4
+    """Nb of gauss point to be used"""
 
     def get_gauss_points(self):
         """Return the gauss points and weights for Segments"""

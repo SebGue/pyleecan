@@ -24,9 +24,13 @@ class RuleSimple(Rule):
     """
 
     other_key_list: list[Any]
+    """parameter"""
     P_obj_path: str
+    """path pyleecan parameter in object machine"""
     scaling_to_P: float = 1
+    """conversion paramter to pyleecan"""
     file_name: str | None = None
+    """use just to debug, give name of file"""
 
     def convert_to_other(
         self, other_dict: dict, machine: Machine, other_unit_dict: dict

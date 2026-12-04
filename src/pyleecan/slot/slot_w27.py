@@ -64,13 +64,21 @@ class SlotW27(Slot):
     """
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
+    """Slot isthmus height."""
     H1: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
+    """Slot first part height"""
     H2: float = Field(default=0.02, ge=0, json_schema_extra={"unit": "m"})
+    """Slot second part height"""
     W0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
+    """Slot isthmus width."""
     W1: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "m"})
+    """Slot top width."""
     W2: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
+    """Slot middle width"""
     W3: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
+    """Slot bottom width."""
     is_trap_wind: bool = False
+    """If True, split the winding on the trapezium bases. Else split at the middle height as usual"""
 
     def _comp_line_dict(self, *, lam: Lamination) -> dict:
         """Define a dictionnary of the lines to draw the slot
