@@ -46,7 +46,7 @@ def test_copy_out():
         Kgeo_fineness=0.2,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     out = simu.run()
     Nb_copy = 1

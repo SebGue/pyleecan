@@ -8,7 +8,7 @@ from pyleecan.force.force import Force
 from pyleecan.loss.loss import Loss
 from pyleecan.magnetics.magnetics import Magnetics
 from pyleecan.simulation.simulation import Simulation
-from pyleecan.structural.structural import Structural
+from pyleecan.mechanics.mechanics import Mechanics
 
 if TYPE_CHECKING:
     from pyleecan.output.output import Output
@@ -25,8 +25,8 @@ class Simu1(Simulation):
     mag : Magnetics or None
         Magnetic module
         Default: None
-    struct : Structural or None
-        Structural module
+    mech : Mechanics or None
+        Mechanical model
         Default: None
     force : Force or None
         Force moduale
@@ -40,8 +40,8 @@ class Simu1(Simulation):
     """Electrical module"""
     mag: Magnetics | None = None
     """Magnetic module"""
-    struct: Structural | None = None
-    """Structural module"""
+    mech: Mechanics | None = None
+    """Mechanical model"""
     force: Force | None = None
     """Force moduale"""
     loss: Loss | None = None
@@ -75,8 +75,8 @@ class Simu1(Simulation):
             self.force.run(output=output)
         # if self.HT is not None:
         #     self.HT.run()
-        if self.struct is not None:
-            self.struct.run(output=output)
+        if self.mech is not None:
+            self.mech.run(output=output)
         # if self.ac is not None:
         #     self.ac.run()
 

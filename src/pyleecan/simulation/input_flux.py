@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
 
 class InputFlux(InputCurrent):
-    """Input to skip the magnetic module and start with the structural one
+    """Input to skip the magnetic module and start with the mechanical one
 
     Attributes
     ----------

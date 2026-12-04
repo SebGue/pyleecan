@@ -15,7 +15,7 @@ A task done leaves this file: its change goes to the CHANGELOG when a user sees 
       keep as examples.
 - [ ] `EEC_SCIM._comp_Lm_FEA`: unfinished in v1 (`NotImplementedError`): finish or delete (`EEC_LSRPM` deleted
       2026-12-02).
-- [ ] `StructElmer` (3 tests skipped; runs up to `process_mesh`): the contacts (`paired_bnds` of `gen_case`) and the
+- [ ] `StressElmer` (the former `StructElmer`; 3 tests skipped; runs up to `process_mesh`): the contacts (`paired_bnds` of `gen_case`) and the
       mesh sizes name lines which the geometry does not have since v1 (`Magnet_0_Top`, `Hole_0_Left`...): contact
       pairs to define again (lines shared by a magnet and the lamination, per hole type), no reference for the
       stresses. Disk test: `SlotM11(H0=0)` is refused, another way to define a rotor without magnets.
@@ -86,7 +86,7 @@ The tasks are in [phase2_release.md](phase2_release.md). Left for the next sessi
     `test_save_load` and `test_every_class`; the `*_review.py` files (written during the switch, one per package):
     their tests to the file of the module they test.
   - **Outdated**: `slot/test_plot_schematics::test_slotCirc_old` ("old H0 definition" of v1);
-    `magnetics/test_mag_femm_lsrpm` (skipped: unfinished in v1) and `structural/test_struct_elmer` (3 skipped):
+    `magnetics/test_mag_femm_lsrpm` (skipped: unfinished in v1) and `mechanics/test_stress_elmer` (3 skipped):
     finish or delete; 36 tests return a value (pattern of v1 to call them from `__main__`, a
     `PytestReturnNotNoneWarning` each): the `return` and the `if __name__ == "__main__"` blocks deleted;
     `TODO`s left in the tests (`test_get_data_along` 2 discrepancies, `test_slice` `'X<2'` error,
@@ -115,6 +115,11 @@ Rework of the look-up tables, before the release (maintainer, 2026-12-02):
   (FEMM 5.0), only the labels asked kept over the workers, `MagLUT` interpolating every solution of its table, the
   ForceTensor message without H or `\mu`. Then the FEMM tests with absolute torques (`type_torque="model"` or new
   values: `test_use_case_lut_dq`, `test_var_load_current*`).
+- **`Tem_av` of the electrical model from the dq currents and flux** (maintainer, 2026-12-04): today
+  `Electrical.comp_power` takes it from the power balance (`(Pem_av - Pj_losses) / omega`, R I² of the equivalent
+  circuit). To compute instead from the dq currents and flux linkages (`qs p (Phid Iq - Phiq Id)`), and to store
+  the synchronous and reluctant components given by `EEC_PMSM.comp_torque_sync_rel` (new fields of `OutElec`).
+  Linked to the removal of `OutElec.Pj_losses` (the Joule losses by `LossModelJoule` of `Electrical.loss_dict`).
 
 ## Steps 9, 14, 15: documentation, use cases, mechanical model
 

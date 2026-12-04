@@ -12,7 +12,7 @@ from pyleecan._core.logger_context import get_logger
 from pyleecan.interfaces.elmer.elmer_results_vtu import ElmerResultsVTU
 from pyleecan.interfaces.elmer.section import MATC, File, Section, Variable
 from pyleecan.interfaces.elmer.solver_input_file import SolverInputFile
-from pyleecan.structural.structural import Structural
+from pyleecan.mechanics.stress import Stress
 from pyleecan.interfaces.elmer.utils.find_binary import find_binary
 from pyleecan.machine.utils.labels import (
     AIRBOX_R_LAB,
@@ -57,8 +57,8 @@ if TYPE_CHECKING:
     from pyleecan.simulation.simulation import Simulation
 
 
-class StructElmer(Structural):
-    """Structural module: FEA model with Elmer
+class StressElmer(Stress):
+    """Stress model: FEA model with Elmer
 
     Attributes
     ----------
@@ -133,7 +133,7 @@ class StructElmer(Structural):
         Parameters
         ----------
         execute : callable
-            Function executing an Elmer binary (StructElmer._execute)
+            Function executing an Elmer binary (StressElmer._execute)
 
         Returns
         -------
@@ -162,7 +162,7 @@ class StructElmer(Structural):
 
     @staticmethod
     def _get_BP_dict():
-        """Build the mapping of Pyleecan labels to structural Elmer boundaries."""
+        """Build the mapping of Pyleecan labels to mechanical Elmer boundaries."""
         rotor_label = ROTOR_LAB + "-0_"
         stator_label = STATOR_LAB + "-0_"
         return {
@@ -598,10 +598,10 @@ class StructElmer(Structural):
 
         Parameters
         ----------
-        self : StructElmer object
+        self : StressElmer object
 
         output : Output
-            Output object that contains the StructElmer simulation
+            Output object that contains the StressElmer simulation
 
         Returns
         -------
@@ -669,8 +669,8 @@ class StructElmer(Structural):
 
         Parameters
         ----------
-        self : StructElmer
-            a StructElmer object
+        self : StressElmer
+            a StressElmer object
         output : Output
             Output of the simulation
 
@@ -687,8 +687,8 @@ class StructElmer(Structural):
 
         # if meshsoltion is not requested set meshsolution to None
         if not self.is_get_mesh or not self.is_save_FEA:
-            logger.info("StructElmer: MeshSolution is not stored by request.")
-            output.struct.meshsolution = None
+            logger.info("StressElmer: MeshSolution is not stored by request.")
+            output.mech.meshsolution = None
             return False
 
         # setup Elmer result helper class
@@ -709,10 +709,10 @@ class StructElmer(Structural):
             },
         }
 
-        ElmerVtu.label = "Elmer Structural"
+        ElmerVtu.label = "Elmer Stress"
         ElmerVtu.file_path = os.path.join(fea_path, "Results", "case_t0001.vtu")
 
-        output.struct.meshsolution = ElmerVtu.build_meshsolution()
+        output.mech.meshsolution = ElmerVtu.build_meshsolution()
 
         return True
 
@@ -721,8 +721,8 @@ class StructElmer(Structural):
 
         Parameters
         ----------
-        self : StructElmer
-            a StructElmer object
+        self : StressElmer
+            a StressElmer object
         output : Output
             an Output object
 
@@ -1013,7 +1013,7 @@ class StructElmer(Structural):
         return gmsh, grps, grp_names
 
     def run(self, *, output: Output) -> None:
-        """Run the Structural module
+        """Run the stress model
 
         Parameters
         ----------

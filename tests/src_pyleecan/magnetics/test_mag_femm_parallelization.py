@@ -156,7 +156,7 @@ def test_FEMM_parallelization_meshsolution(tmp_path):
         Kmesh_fineness=0.5,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     simu2 = simu.model_copy(deep=True)
     simu2.mag.nb_worker = 3
     simu2.name += "_parallel"

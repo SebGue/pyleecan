@@ -90,7 +90,7 @@ def test_ipm_Elmer():
     )
     # Stop after magnetic computation
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     # Run simulation
     outp = Output(simu=simu)
     simu.run(output=outp)
@@ -150,7 +150,7 @@ def test_spm_Elmer():
     )
     # Stop after magnetic computation
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     # Run simulation
     outp = Output(simu=simu)
     simu.run(output=outp)

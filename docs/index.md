@@ -2,7 +2,7 @@
 
 Python Library for Electrical Engineering Computational Analysis: a simulation framework for the multiphysic
 design and optimization of electrical machines and drives (geometry, windings, magnetics with FEMM, electrical
-equivalent circuits, forces, losses, structural analysis, optimization, graphical interface).
+equivalent circuits, forces, losses, mechanics (stresses), optimization, graphical interface).
 
 Pyleecan is open source (Apache 2.0) and is meant for reproducible research in electrical engineering.
 

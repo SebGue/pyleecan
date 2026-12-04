@@ -22,7 +22,7 @@ from pyleecan.output.out_geo_lam import OutGeoLam
 from pyleecan.output.out_loss import OutLoss
 from pyleecan.output.out_mag import OutMag
 from pyleecan.output.out_post import OutPost
-from pyleecan.output.out_struct import OutStruct
+from pyleecan.output.out_mech import OutMech
 from pyleecan.scidatatool.norm_affine import NormAffine
 from pyleecan.scidatatool.norm_vector import NormVector
 from pyleecan.scidatatool.plot import fft_dict
@@ -54,9 +54,9 @@ class Output(PyleecanModel):
     mag : OutMag
         Magnetic module output
         Default: OutMag()
-    struct : OutStruct
-        Structural module output
-        Default: OutStruct()
+    mech : OutMech
+        Output of the mechanical model
+        Default: OutMech()
     post : OutPost or None
         Post-Processing settings
         Default: OutPost()
@@ -86,8 +86,8 @@ class Output(PyleecanModel):
     """Electrical module output"""
     mag: OutMag = Field(default_factory=lambda: OutMag())
     """Magnetic module output"""
-    struct: OutStruct = Field(default_factory=lambda: OutStruct())
-    """Structural module output"""
+    mech: OutMech = Field(default_factory=lambda: OutMech())
+    """Output of the mechanical model"""
     post: OutPost = Field(default_factory=lambda: OutPost())
     """Post-Processing settings"""
     logger_name: str = "Pyleecan.Output"
@@ -934,9 +934,9 @@ class Output(PyleecanModel):
         if detail_level > 1:
             mem_str += self.detail_prop(self, "force", tab_level=tab_level + 1)
 
-        mem_str += tab + "struct: " + str(size_of(self.struct)) + " o\n"
+        mem_str += tab + "mech: " + str(size_of(self.mech)) + " o\n"
         if detail_level > 1:
-            mem_str += self.detail_prop(self, "struct", tab_level=tab_level + 1)
+            mem_str += self.detail_prop(self, "mech", tab_level=tab_level + 1)
 
         mem_str += tab + "post: " + str(size_of(self.post)) + " o\n"
 

@@ -69,7 +69,7 @@ def test_Binh_and_Korn(tmp_path):
     simu.mag = MagFEMM(type_BH_stator=2, type_BH_rotor=2, is_periodicity_a=True)
     simu.mag.Kmesh_fineness = 0.01
     # simu.mag.Kgeo_fineness=0.02
-    simu.struct = None
+    simu.mech = None
 
     # ### Design variable
     my_vars = [

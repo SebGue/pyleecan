@@ -268,7 +268,7 @@ def test_axis_LamWind(tmp_path):
         is_periodicity_t=False,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     out = Output(simu=simu)
     simu.run(output=out)

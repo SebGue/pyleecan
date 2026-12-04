@@ -59,8 +59,8 @@ def test_FEMM_compare_Prius(tmp_path):
         Kgeo_fineness=0.75,
     )
     simu.force = None
-    simu.struct = None
-    # simu.struct.force = ForceMT()
+    simu.mech = None
+    # simu.mech.stress.force = ForceMT()
     # Copy the simu and activate the symmetry
     assert Toyota_Prius.comp_periodicity_spatial() == (4, True)
     simu_sym = Simu1.from_object(simu)
@@ -124,7 +124,7 @@ def test_FEMM_compare_SCIM(tmp_path):
         is_periodicity_t=False,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     # Copy the simu and activate the symmetry
     assert SCIM_006.comp_periodicity_spatial() == (2, True)
     simu_sym = Simu1.from_object(simu)
@@ -226,7 +226,7 @@ def test_FEMM_compare_SIPMSM(tmp_path):
         nb_worker=2,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     # Just load the Output and ends (we could also have directly filled the Output object)
     simu_load = Simu1.from_object(simu)
     simu_load.mag = None
@@ -305,7 +305,7 @@ def test_SPMSM_load(tmp_path):
         type_BH_stator=2, type_BH_rotor=2, is_periodicity_a=False, nb_worker=cpu_count()
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     # Copy the simu and activate the symmetry
     assert SPMSM_003.comp_periodicity_spatial() == (1, True)
     simu_sym = Simu1.from_object(simu)
@@ -397,7 +397,7 @@ def test_SPMSM_noload(tmp_path):
         is_mmfs=False,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     # Just load the Output and ends (we could also have directly filled the Output object)
     simu_load = Simu1.from_object(simu)
     simu_load.mag = None

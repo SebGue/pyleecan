@@ -7,7 +7,7 @@ from pyleecan.magnetics.magnetics import Magnetics
 from pyleecan.simulation.input import Input
 from pyleecan.simulation.simu1 import Simu1
 from pyleecan.simulation.var_simu import VarSimu
-from pyleecan.structural.structural import Structural
+from pyleecan.mechanics.mechanics import Mechanics
 from pyleecan.use_case.use_case import UseCase
 
 
@@ -28,8 +28,8 @@ class UseCaseSimu(UseCase):
     force : Force or None
         Force model
         Default: None
-    struct : Structural or None
-        Structural model
+    mech : Mechanics or None
+        Mechanical model
         Default: None
     loss : Loss or None
         Loss model (LossFEA...)
@@ -47,8 +47,8 @@ class UseCaseSimu(UseCase):
     """Magnetic model (MagFEMM, MagLUT...)"""
     force: Force | None = None
     """Force model"""
-    struct: Structural | None = None
-    """Structural model"""
+    mech: Mechanics | None = None
+    """Mechanical model"""
     loss: Loss | None = None
     """Loss model (LossFEA...)"""
     var_simu: VarSimu | None = None
@@ -68,7 +68,7 @@ class UseCaseSimu(UseCase):
             Simulation of the study
         """
         simu = super().get_simu()
-        for name in ("input", "elec", "mag", "force", "struct", "loss", "var_simu"):
+        for name in ("input", "elec", "mag", "force", "mech", "loss", "var_simu"):
             model = getattr(self, name)
             if model is not None:
                 setattr(simu, name, model.model_copy(deep=True))

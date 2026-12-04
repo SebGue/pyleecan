@@ -96,7 +96,7 @@ class Simulation(PyleecanModel):
         from pyleecan.force.force import Force
         from pyleecan.loss.loss import Loss
         from pyleecan.magnetics.magnetics import Magnetics
-        from pyleecan.structural.structural import Structural
+        from pyleecan.mechanics.mechanics import Mechanics
 
         @property
         def elec(self) -> Electrical | None: ...
@@ -114,9 +114,9 @@ class Simulation(PyleecanModel):
         def force(self, value: Force | None) -> None: ...
 
         @property
-        def struct(self) -> Structural | None: ...
-        @struct.setter
-        def struct(self, value: Structural | None) -> None: ...
+        def mech(self) -> Mechanics | None: ...
+        @mech.setter
+        def mech(self, value: Mechanics | None) -> None: ...
 
         @property
         def loss(self) -> Loss | None: ...
@@ -208,14 +208,16 @@ class Simulation(PyleecanModel):
             self.mag.logger_name = log_name + ".Magnetics"
         if self.force is not None:
             self.force.logger_name = log_name + ".Force"
-        if self.struct is not None:
-            self.struct.logger_name = log_name + ".Structural"
+        if self.mech is not None:
+            self.mech.logger_name = log_name + ".Mechanics"
+            if self.mech.stress is not None:
+                self.mech.stress.logger_name = log_name + ".Mechanics"
         # Set the logger in the Output
         output.logger_name = log_name
         output.elec.logger_name = log_name + ".Electrical"
         output.mag.logger_name = log_name + ".Magnetics"
         output.force.logger_name = log_name + ".Force"
-        output.struct.logger_name = log_name + ".Structural"
+        output.mech.logger_name = log_name + ".Mechanics"
 
         if self.layer == 0:
             # Display start of top simulation

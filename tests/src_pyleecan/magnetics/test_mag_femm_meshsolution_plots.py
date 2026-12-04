@@ -62,7 +62,7 @@ def test_FEMM_meshsolution_plots_SPMSM(tmp_path):
         nb_worker=cpu_count(),
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     # Copy the simu and activate the symmetry
     assert SPMSM_003.comp_periodicity_spatial() == (1, True)
     simu_sym = Simu1.from_object(simu)

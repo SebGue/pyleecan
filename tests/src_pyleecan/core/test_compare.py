@@ -46,7 +46,7 @@ def test_compare():
     # Definition of the magnetic simulation (no symmetry)
     simu.mag = MagFEMM(type_BH_stator=2, type_BH_rotor=2, is_periodicity_a=False)
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     simu.postproc_list = [
         PostPlot(param_list=[1, 2], param_dict={"test": 2}),
         PostFunction(run="lambda out: out.elec.OP.get_N0()"),

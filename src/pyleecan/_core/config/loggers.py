@@ -12,7 +12,7 @@ DEFAULT_LOG_NAME = "Pyleecan"
 """Name of the main logger of pyleecan (parent of the others)"""
 GUI_LOG_NAME = DEFAULT_LOG_NAME + ".GUI"
 """Name of the logger of the GUI"""
-SUB_LOG_LIST = ["Machine", "Electrical", "Magnetics", "Force", "Structural", "Loss"]
+SUB_LOG_LIST = ["Machine", "Electrical", "Magnetics", "Force", "Mechanics", "Loss"]
 """Loggers of the modules, children of the main logger (Pyleecan.Machine...)"""
 
 CONSOLE_LEVEL = INFO

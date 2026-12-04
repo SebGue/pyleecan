@@ -112,7 +112,7 @@ def test_FEMM_torque(tmp_path):
         nb_worker=cpu_count(),
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     I0_dk = DataKeeper(
         name="Stator current rms amplitude",
         symbol="I0",

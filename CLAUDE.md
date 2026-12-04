@@ -7,7 +7,7 @@ structure changes; the plan stays in `docs/v2/`.
 
 Pyleecan (Python Library for Electrical Engineering Computational Analysis):
 electrical machine design and simulation (machines, slots, windings, magnetics
-with FEMM, forces, losses, structural, optimization, GUI in PySide6).
+with FEMM, forces, losses, mechanics, optimization, GUI in PySide6).
 
 - Python 3.11 to 3.14 (tests: `uvx --with tox-uv tox -e 3.11`), managed with `uv` (`uv.lock`), build backend `uv_build`.
 - Source in `src/pyleecan/`, tests in `tests/`, tutorials in `tutorials/`.
@@ -29,7 +29,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 
 | Folder | Role |
 |---|---|
-| `electrical/`, `force/`, `geometry/`, `import_data/`, `loss/`, `machine/`, `magnetics/`, `material/`, `mesh/`, `optimization/`, `output/`, `post/`, `scidatatool/`, `simulation/`, `slot/`, `structural/` | Classes, one module per class (`slot/slot_w11.py`); functions of the package in `<package>/utils/` (no `utils/` for all: the lowest package which needs the function, or `_core`). Labels: `machine/utils/labels.py`; schematics: `machine/utils/schematics.py`; figures: `scidatatool/plot/figure.py` |
+| `electrical/`, `force/`, `geometry/`, `import_data/`, `loss/`, `machine/`, `magnetics/`, `material/`, `mechanics/`, `mesh/`, `optimization/`, `output/`, `post/`, `scidatatool/`, `simulation/`, `slot/` | Classes, one module per class (`slot/slot_w11.py`); functions of the package in `<package>/utils/` (no `utils/` for all: the lowest package which needs the function, or `_core`). Labels: `machine/utils/labels.py`; schematics: `machine/utils/schematics.py`; figures: `scidatatool/plot/figure.py` |
 | `use_case/` | Use cases, three levels: `UseCase` the engine (machines, variants compared as a `VarParamSweep`, `fast` changes, use cases held run first, `save_path`, values asked, `Reference`s; called at a fidelity, `use_case(fidelity="fast")`, a `UseCaseResult`); a kind of study is a child which builds its simulation in its body (`UseCaseLUTdq`, `UseCaseSimu` for the others); a use case is an object of it. Changes (keyword arguments by field): `use_case/utils/changes.py`; paths read in the outputs: `use_case/utils/paths.py` |
 | `_core/` | Base class (`PyleecanModel`), class lookup, `ClassInfo`, errors, checks, equality; `_core/config/`: paths, configuration and files of the user, loggers, colors and fonts of the plots (public names: `definitions.py`: `DATA_DIR`, `config_dict`, `dict_2D`...); `_core/io/`: load, save, retrocompatibility |
 | `interfaces/` | `femm/` (handlers of FEMM 4.2, `femm_handler.py`, and 5.0, `femm5_handler.py`; version: `handlers.py`, variable `PYLEECAN_FEMM` or `config_dict["MAIN"]["FEMM_VERSION"]`; FEMM 5.0 on Linux: `tools/femm/build_femm5_linux.sh`), `gmsh/`, `pyvista/`; `elmer/`, `motorcad/` (classes too, `CLASS_PACKAGES` of `_core/class_lookup.py`) |

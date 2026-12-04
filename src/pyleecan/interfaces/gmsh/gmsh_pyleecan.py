@@ -1601,7 +1601,7 @@ class gmsh_pyleecan:
             boundary name
         """
         # The id index at the end of lamination label is removed because
-        # MagElemer and StructElmer dictionaries don't support it
+        # MagElemer and StressElmer dictionaries don't support it
         if line.prop_dict and BOUNDARY_PROP_LAB in line.prop_dict:
             label_with_id = line.prop_dict[BOUNDARY_PROP_LAB]
             if "-0" in label_with_id[-2:] or "-1" in label_with_id[-2:]:

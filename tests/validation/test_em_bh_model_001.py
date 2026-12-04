@@ -57,7 +57,7 @@ def test_EM_BH_Model_001_Toyota_Prius(tmp_path):
         Kgeo_fineness=0.75,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     simu.machine.stator.mat_type.mag.BH_curve = None  # Replace imported BH curve
     simu.machine.stator.mat_type.mag.ModelBH = ModelBH_Langevin(

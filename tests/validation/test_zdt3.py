@@ -67,7 +67,7 @@ def test_zdt3(tmp_path):
     )
     simu.mag.Kmesh_fineness = 0.01
     # simu.mag.Kgeo_fineness=0.02
-    simu.struct = None
+    simu.mech = None
 
     # ### Design variable
     my_vars = []

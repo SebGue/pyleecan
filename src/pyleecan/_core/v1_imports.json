@@ -435,7 +435,7 @@
 "MeshVTK": "from pyleecan.mesh import MeshVTK"
 },
 "pyleecan.Classes.Mode": {
-"Mode": "from pyleecan.structural import Mode"
+"Mode": "from pyleecan.mechanics import Mode"
 },
 "pyleecan.Classes.ModelBH": {
 "ModelBH": "from pyleecan.material import ModelBH"
@@ -561,7 +561,7 @@
 "OutPost": "from pyleecan.output import OutPost"
 },
 "pyleecan.Classes.OutStruct": {
-"OutStruct": "from pyleecan.output import OutStruct"
+"OutStruct": "from pyleecan.output import OutMech"
 },
 "pyleecan.Classes.Output": {
 "Output": "from pyleecan.output import Output"
@@ -798,10 +798,10 @@
 "SolverInputFile": "from pyleecan.interfaces.elmer import SolverInputFile"
 },
 "pyleecan.Classes.StructElmer": {
-"StructElmer": "from pyleecan.structural import StructElmer"
+"StructElmer": "from pyleecan.mechanics import StressElmer"
 },
 "pyleecan.Classes.Structural": {
-"Structural": "from pyleecan.structural import Structural"
+"Structural": "from pyleecan.mechanics import Stress"
 },
 "pyleecan.Classes.SurfLine": {
 "SurfLine": "from pyleecan.geometry import SurfLine"
@@ -3567,7 +3567,7 @@
 },
 "pyleecan.Methods.Simulation.StructElmer": {
 "ElmerProcessError": "removed, RuntimeError",
-"StructElmer_BP_dict": "removed, use StructElmer._get_BP_dict()",
+"StructElmer_BP_dict": "removed, use StressElmer._get_BP_dict()",
 "StructElmer_BP_list": "removed, constant of the v1 methods"
 },
 "pyleecan.Methods.Simulation.StructElmer.gen_case": {

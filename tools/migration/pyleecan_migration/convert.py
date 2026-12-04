@@ -123,6 +123,21 @@ class MigrationMap:
         self.class_package = {
             spec["class"]: spec["package"] for spec in data["classes"].values()
         }
+        # field renamed -> {v2 class: new name} (attributes of the known objects)
+        self.renamed_fields = {}
+        for spec in data["classes"].values():
+            for old, new in spec["renamed"].items():
+                if not old.startswith("_"):  # Private fields: not used by the scripts
+                    self.renamed_fields.setdefault(old, {})[spec["class"]] = new
+        # field renamed -> v2 classes keeping a field of this name
+        self.kept_fields = {
+            name: sorted(
+                spec["class"]
+                for spec in data["classes"].values()
+                if name in spec["parameters"] and name not in spec["renamed"]
+            )
+            for name in self.renamed_fields
+        }
         # (base class, method) -> container arguments added in its family
         self.added = {}
         for name, methods in self.methods.items():
@@ -549,6 +564,8 @@ class _Converter:
             self.edit(self.end(previous), self.end(owner), "")
 
     def convert_constructor(self, node, spec):
+        if spec.get("note"):  # A class whose use changed (not only its name)
+            self.todo(node, "constructor", spec["note"])
         parameters = spec["parameters"]
         if any(isinstance(a, ast.Starred) for a in node.args) or len(node.args) > len(
             parameters
@@ -753,6 +770,23 @@ class _Converter:
             self.todo(
                 node, "parent", "no parent links: pass the container as an argument"
             )
+        elif node.attr in self.map.renamed_fields:
+            owner = node.value
+            classes = self.map.renamed_fields[node.attr]
+            known = isinstance(owner, ast.Name) and self.known_objects().get(owner.id)
+            if known in classes:  # Object of a class whose field was renamed
+                end = self.end(node)
+                self.edit(end - len(node.attr), end, classes[known])
+            elif not known:
+                kept = self.map.kept_fields[node.attr]
+                self.todo(
+                    node,
+                    "attribute",
+                    f"{node.attr} renamed {', '.join(sorted(set(classes.values())))} in "
+                    f"{', '.join(sorted(classes))}"
+                    + (f" (unchanged in {', '.join(kept)})" if kept else "")
+                    + f": {self.text(owner)}.{node.attr} to check",
+                )
 
     def convert_constant(self, node):
         value = node.value

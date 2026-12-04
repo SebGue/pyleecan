@@ -104,6 +104,10 @@ def _search_and_update(obj_dict, parent, parent_index, update_dict):
     # add to list for later conversion
     if update_dict["Normalization"]:
         convert_normalization(obj_dict)
+    if update_dict["Mechanics"]:
+        if is_struct_dict(obj_dict):
+            convert_struct(obj_dict)
+        convert_mechanics_class(obj_dict)
     if update_dict["HoleUD"] and is_HoleUD_dict(obj_dict):
         _converted = convert_HoleUD(obj_dict)
         if not isinstance(_converted, dict):
@@ -633,6 +637,57 @@ def convert_meshsolution_mesh(meshsolution_dict):
     return {**meshsolution_dict_new, "__class__": "MeshSolution"}
 
 
+############################################
+# v2: structural model renamed mechanics
+############################################
+Mechanics_VERSION = "2.0.0"
+"""Version of pyleecan which renamed the structural model mechanics: older files are converted"""
+
+MECHANICS_CLASS_NAMES = {
+    "OutStruct": "OutMech",
+    "StructElmer": "StressElmer",
+    "Structural": "Stress",
+}
+"""{class name of the structural model in the old files: class name today}"""
+
+
+def is_struct_dict(obj_dict):
+    """Check if the object is a simulation or an output with the field struct of the structural model
+    (not the struct of a material: its mechanical properties)"""
+    if "struct" not in obj_dict or obj_dict.get("__class__") == "Material":
+        return False
+    value = obj_dict["struct"]
+    if isinstance(value, dict):
+        return value.get("__class__") in MECHANICS_CLASS_NAMES
+    return value is None
+
+
+def convert_struct(obj_dict):
+    """Field struct renamed mech (in place): OutStruct -> OutMech, a structural model ->
+    Mechanics(stress=StressElmer(...)) (Structural: Mechanics())"""
+    value = obj_dict.pop("struct")
+    if isinstance(value, dict):
+        class_name = value["__class__"]
+        value.pop(
+            "logger_name", None
+        )  # Logger of the structural model: the default one
+        if class_name == "OutStruct":
+            value["__class__"] = "OutMech"
+        elif class_name == "StructElmer":
+            value["__class__"] = "StressElmer"
+            value = {"__class__": "Mechanics", "stress": value}
+        else:  # Structural (abstract)
+            value = {"__class__": "Mechanics"}
+    obj_dict["mech"] = value
+
+
+def convert_mechanics_class(obj_dict):
+    """Update a class name of the structural model in place (objects saved alone)."""
+    class_name = obj_dict.get("__class__")
+    if class_name in MECHANICS_CLASS_NAMES:
+        obj_dict["__class__"] = MECHANICS_CLASS_NAMES[class_name]
+
+
 def is_before_version(ref_version: str, check_version: str) -> bool:
     """Check if a version str is before another version str
 
@@ -679,6 +734,7 @@ OBJECT_VERSION_DICT = {
     "WmagHmag": WmagRenaming_VERSION,
     "MeshSolution": MeshSolution_VERSION,
     "Normalization": Normalization_VERSION,
+    "Mechanics": Mechanics_VERSION,
 }
 """{object to convert: version of pyleecan of its last change}"""
 

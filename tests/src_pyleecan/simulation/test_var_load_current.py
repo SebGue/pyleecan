@@ -31,7 +31,7 @@ def test_varload(tmp_path):
     # Run only Magnetic module
     simu.elec = None
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     # Definition of a sinusoidal current
     simu.input = InputCurrent()

@@ -71,7 +71,7 @@ def test_LSRPM_simulation():
     # Only the magnetic module is defined
     simu_femm.elec = None
     simu_femm.force = None
-    simu_femm.struct = None
+    simu_femm.mech = None
     simu_femm.mag.is_periodicity_a = True
     simu_femm.mag.is_periodicity_t = True
     simu_femm.mag.nb_worker = (

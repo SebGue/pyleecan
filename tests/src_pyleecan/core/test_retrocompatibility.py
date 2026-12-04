@@ -316,6 +316,43 @@ def test_fct_Hmag_Wmag():
     assert updated_dict["H0"] == 0.2
 
 
+def test_struct_to_mech():
+    """Structural model of the old files: simu.struct -> simu.mech (Mechanics holding the stress model),
+    output.struct -> output.mech; the struct of a material (its mechanical properties) kept"""
+    data = {
+        "__class__": "Simu1",
+        "__version__": "pyleecan_1.5.2",
+        "struct": {"__class__": "StructElmer", "logger_name": "Pyleecan.Structural", "Kmesh_fineness": 2},
+        "machine": {"__class__": "Material", "struct": {"__class__": "MatStructural", "rho": 7650}},
+    }
+    convert_init_dict(data)
+    assert "struct" not in data
+    assert data["mech"] == {
+        "__class__": "Mechanics",
+        "stress": {"__class__": "StressElmer", "Kmesh_fineness": 2},
+    }
+    assert data["machine"]["struct"] == {"__class__": "MatStructural", "rho": 7650}
+
+    output = {"__class__": "Output", "struct": {"__class__": "OutStruct"}, "elec": None}
+    convert_init_dict(output)
+    assert output["mech"] == {"__class__": "OutMech"} and "struct" not in output
+
+    simu = {"__class__": "Simu1", "struct": None}
+    convert_init_dict(simu)
+    assert simu == {"__class__": "Simu1", "mech": None}
+
+    alone = {"__class__": "StructElmer", "include_magnets": False}
+    convert_init_dict(alone)
+    assert alone["__class__"] == "StressElmer"
+
+
+def test_load_struct_to_mech():
+    """A simulation file of v1 with struct loaded: mech"""
+    simu = load(join(TEST_DATA_DIR, "retrocompatibility", "op_matrix", "old", "test_varload.json"))
+    assert simu.mech is None
+    assert simu.machine.stator.mat_type.struct.rho is not None
+
+
 def test_before_version():
     """Check that we can detect previous version"""
     assert is_before_version("1.2.3", "1.2.1")

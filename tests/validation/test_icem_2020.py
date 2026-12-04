@@ -94,7 +94,7 @@ def test_FEMM_sym(tmp_path):
     )
     # Stop after magnetic computation
     simu.force = None
-    simu.struct = None
+    simu.mech = None
     # Run simulation
     out = Output(simu=simu)
     simu.run(output=out)
@@ -581,7 +581,7 @@ def test_ecc_FEMM(tmp_path):
         is_fast_draw=False,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     # Set two transformations
     # First rotate 3rd Magnet
@@ -703,7 +703,7 @@ def test_Optimization_problem(tmp_path):
         is_periodicity_a=True,
     )
 
-    simu.struct = None
+    simu.mech = None
 
     # Default Output
     output = Output(simu=simu)

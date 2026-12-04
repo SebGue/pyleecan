@@ -9,7 +9,7 @@ from pyleecan.output.out_elec import OutElec
 from pyleecan.output.out_force import OutForce
 from pyleecan.output.out_loss import OutLoss
 from pyleecan.output.out_mag import OutMag
-from pyleecan.output.out_struct import OutStruct
+from pyleecan.output.out_mech import OutMech
 from pyleecan.post.post_method import PostMethod
 
 if TYPE_CHECKING:
@@ -55,7 +55,7 @@ class PostLUT(PostMethod):
         # Clean all reference Output (only use output_list)
         LUT.elec = OutElec()
         LUT.mag = OutMag()
-        LUT.struct = OutStruct()
+        LUT.mech = OutMech()
         LUT.force = OutForce()
         LUT.loss = OutLoss()
 
@@ -64,7 +64,7 @@ class PostLUT(PostMethod):
             out = LUT.get_output(index)
             # out.elec is not cleaned
             out.mag.clean(clean_level=5)
-            out.struct = OutStruct()
+            out.mech = OutMech()
             out.force = OutForce()
             # out.loss = None
 

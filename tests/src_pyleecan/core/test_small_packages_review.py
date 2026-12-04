@@ -12,7 +12,7 @@ from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
 from pyleecan.interfaces.elmer.utils.find_binary import find_binary
 from pyleecan.material.mat_electrical import MatElectrical
-from pyleecan.structural.mode import Mode
+from pyleecan.mechanics.mode import Mode
 
 
 def test_section_comment():

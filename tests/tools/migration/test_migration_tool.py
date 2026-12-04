@@ -153,6 +153,13 @@ def convert(source):
             "from pyleecan._core.check import check_var\n"
             "def f(lam):\n    return lam.slot\n",
         ),
+        # Structural model renamed mechanics: the field of a known simulation
+        (
+            "from pyleecan.Classes.Simu1 import Simu1\n"
+            "simu = Simu1(name='a', struct=None)\nsimu.struct = None\n",
+            "from pyleecan.simulation import Simu1\n"
+            "simu = Simu1(name='a', mech=None)\nsimu.mech = None\n",
+        ),
         # Nothing to do
         (
             "import numpy as np\nx = np.array([1])\n",
@@ -189,6 +196,9 @@ def test_convert(source, expected):
         ("from pyleecan.Classes.Arc1 import Arc1\na = Arc1(*args)\n", "constructor"),
         ("import pyleecan\nload('old.pkl')\n", "file"),
         ("import pyleecan.Classes.Arc1\n", "import"),
+        # Structural model: StressElmer in a Mechanics; struct of an unknown object
+        ("from pyleecan.Classes.StructElmer import StructElmer\ns = StructElmer()\n", "constructor"),
+        ("import pyleecan\nprint(out.struct.meshsolution)\n", "attribute"),
     ],
 )
 def test_reported(source, kind):

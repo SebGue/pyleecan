@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 class Mode(SolutionMat):
-    """Structural module: Mode object
+    """Mechanical model: Mode object
 
     Attributes
     ----------

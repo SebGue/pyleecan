@@ -9,17 +9,17 @@ from pyleecan.mesh.mesh_solution import MeshSolution
 from pyleecan.scidatatool.data import Data
 
 
-class OutStruct(PyleecanModel):
-    """Gather the structural module outputs
+class OutMech(PyleecanModel):
+    """Gather the outputs of the mechanical model
 
     Attributes
     ----------
     axes_dict : {Data} or None
-        Dict containing axes data used for Structural
+        Dict containing axes data used for the mechanical model
         Default: None
     logger_name : str
         Name of the logger to use
-        Default: "Pyleecan.Structural"
+        Default: "Pyleecan.Mechanics"
     meshsolution : MeshSolution or None
         FEA software mesh and solution
         Default: MeshSolution()
@@ -29,8 +29,8 @@ class OutStruct(PyleecanModel):
     """
 
     axes_dict: dict[str, Data] | None = None
-    """Dict containing axes data used for Structural"""
-    logger_name: str = "Pyleecan.Structural"
+    """Dict containing axes data used for the mechanical model"""
+    logger_name: str = "Pyleecan.Mechanics"
     """Name of the logger to use"""
     meshsolution: MeshSolution | None = Field(default_factory=lambda: MeshSolution())
     """FEA software mesh and solution"""

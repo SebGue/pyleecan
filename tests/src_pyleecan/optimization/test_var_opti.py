@@ -77,7 +77,7 @@ def test_opti_varopti(tmp_path):
 
     # We only use the magnetic part
     simu_ref.force = None
-    simu_ref.struct = None
+    simu_ref.mech = None
 
     my_obj = [
         OptiObjective(

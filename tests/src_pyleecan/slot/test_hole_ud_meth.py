@@ -150,7 +150,7 @@ class Test_HoleUD_meth(object):
             Kgeo_fineness=0.75,
         )
         simu.force = None
-        simu.struct = None
+        simu.mech = None
 
         simu_UD = simu.model_copy(deep=True)
         hole = Toyota_Prius.rotor.hole[0].convert_to_UD(

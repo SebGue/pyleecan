@@ -29,7 +29,7 @@ def test_FEMM_compare_Zoe(tmp_path):
         is_periodicity_a=False, is_periodicity_t=False, nb_worker=cpu_count()
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     assert Zoe.comp_periodicity_spatial() == (2, True)
     # Copy the simu and activate the symmetry

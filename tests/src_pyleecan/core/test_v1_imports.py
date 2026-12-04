@@ -152,8 +152,8 @@ def test_targets_exist():
 def test_method_arguments_exist():
     """The containers that the tool adds are arguments of the v2 methods."""
     missing = []
-    for class_name, methods in MAP["methods"].items():
-        cls = LOOKUP.import_class(MAP["classes"][class_name]["class"])
+    for class_name, methods in MAP["methods"].items():  # Keys: the v2 class names
+        cls = LOOKUP.import_class(class_name)
         for method, change in methods.items():
             function = getattr(cls, method, None)
             if function is None:

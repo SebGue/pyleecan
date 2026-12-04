@@ -38,7 +38,7 @@ the maintainer, 2026-11-30 and 2026-12-02).
 | 12. Tests: non-regression apart from validation, short (before the release) | to do |
 | 13. Look-up tables: `LUTdq` on a grid, losses split by model (before the release) | in progress |
 | 14. Use cases: validation and non-regression on the same definitions | in progress (maintainer, 2026-12-02) |
-| 15. Mechanical model: `structural` -> `mechanical` (modal, vibration, noise) (before the release) | to do |
+| 15. Mechanical model: `structural` -> `mechanics` (done), modal, vibration, noise (before the release) | in progress |
 
 ### Step 0: pydantic backend accepted — done
 
@@ -603,13 +603,22 @@ the same definitions.
 Proposed by the maintainer (2026-12-02), with the integration of the modal analysis, the vibrations and the noise.
 Before the release (maintainer, 2026-12-02): the names change once.
 
-- [ ] Package `structural` -> `mechanical` (the structural analysis is a part of it): `Mechanical` model holding
-      sub-models: structural (today `Structural`, `StructElmer`), stresses, mechanical losses (windage, bearings:
-      from `loss`, Step 13), modal analysis (`Mode`), vibrations, noise. `Simu1.struct` -> `Simu1.mech`, `OutStruct`
-      -> `OutMech`: a v1 file still loads (retrocompatibility), the migration tool converts the names.
+- [x] (2026-12-04) Package `structural` -> `mechanics` (maintainer, 2026-12-04): `Mechanics` (`mechanics.py`) holds
+      `stress: Stress | None` (`Stress`, the former `Structural`; `StressElmer`, the former `StructElmer`, a child of
+      `Stress`), and its losses (`loss_dict`, Step 13); `Mode` moved to `mechanics`. `Simu1.mech`, `UseCaseSimu.mech`,
+      `Output.mech` (`OutMech`, the fields of `OutStruct`), logger `Pyleecan.Mechanics`. Files renamed in a commit of
+      their own (`.git-blame-ignore-revs`). Old files: `_core/io/retrocompatibility.py` (`Mechanics_VERSION`
+      "2.0.0": a `struct` field of a simulation or an output -> `mech`, `StructElmer` -> `Mechanics(stress=StressElmer)`,
+      the `struct` of a material kept). Migration tool: classes, imports, `struct` -> `mech` in the `renamed` of
+      `Simu1`, `Output`, `XOutput` and the LUTs, applied to the attributes of the known objects (`renamed_fields` of
+      `MigrationMap`; the other `.struct` reported, "unchanged in Material"), a `note` of a class reported at its
+      constructor (`StressElmer` in a `Mechanics`); the `methods` keys are the v2 class names. Tests:
+      `mechanics/test_mechanics`, `core/test_retrocompatibility` (`test_struct_to_mech`, `test_load_struct_to_mech`),
+      `tools/migration/test_migration_tool`.
+- [ ] Modal analysis (`Mode`), vibrations and noise in `Mechanics`, with the bearing losses.
 - [ ] Modal analysis, vibration and noise: models and their validation cases (Step 14), with the references
       (knowledge base, Step 9).
-- [ ] `StructElmer` (skipped tests, see the backlog) finished or replaced in this step.
+- [ ] `StressElmer` (skipped tests, see the backlog) finished or replaced in this step.
 
 ### Private material of the maintainer
 

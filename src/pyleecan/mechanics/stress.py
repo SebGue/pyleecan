@@ -4,23 +4,23 @@ from typing import TYPE_CHECKING, Any
 
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
-from pyleecan.output.out_struct import OutStruct
+from pyleecan.output.out_mech import OutMech
 
 if TYPE_CHECKING:
     from pyleecan.output.output import Output
 
 
-class Structural(PyleecanModel):
-    """Structural module abstract object
+class Stress(PyleecanModel):
+    """Stress model of the mechanical model (abstract): the deformations and stresses of the machine
 
     Attributes
     ----------
     logger_name : str
         Name of the logger to use
-        Default: "Pyleecan.Structural"
+        Default: "Pyleecan.Mechanics"
     """
 
-    logger_name: str = "Pyleecan.Structural"
+    logger_name: str = "Pyleecan.Mechanics"
     """Name of the logger to use"""
 
     if TYPE_CHECKING:
@@ -33,31 +33,31 @@ class Structural(PyleecanModel):
         def init_mechanical_model(self, *args: Any, **kwargs: Any) -> None: ...
 
     def comp_axes(self, output: Output) -> None:
-        """Compute axes used for the Structural module
+        """Compute axes used for the stress model
 
         Parameters
         ----------
-        self : Structural
-            a Structural object
+        self : Stress
+            a Stress object
         output : Output
             an Output object to update
         """
 
-        # setup OutStruct if None
-        if output.struct is None:
-            output.struct = OutStruct()
+        # setup OutMech if None
+        if output.mech is None:
+            output.mech = OutMech()
 
-        output.struct.axes_dict = {}
+        output.mech.axes_dict = {}
 
         if output.geo.axes_dict is None:
             raise FieldMissingError(
                 "OutGeo.axes_dict is None: the geometry axes are not computed"
             )
         for key, val in output.geo.axes_dict.items():
-            output.struct.axes_dict[key] = val
+            output.mech.axes_dict[key] = val
 
     def run(self, *, output: Output) -> None:
-        """Run the Structural module
+        """Run the stress model
 
         Parameters
         ----------

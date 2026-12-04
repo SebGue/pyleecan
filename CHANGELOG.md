@@ -84,6 +84,12 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 
 ### Changed
 
+- **Mechanical model** (package `pyleecan.mechanics`, was `pyleecan.structural`): `Simu1.mech` (was `Simu1.struct`) is a
+  `Mechanics` holding its sub-models: `stress`, the stress model (`Stress`, was `Structural`; `StressElmer`, was
+  `StructElmer`), later the modal analysis, vibrations and noise, and the mechanical losses. `Output.mech` (was
+  `Output.struct`) is an `OutMech` (was `OutStruct`). Files of v1 load (`simu.struct = StructElmer(...)` becomes
+  `simu.mech = Mechanics(stress=StressElmer(...))`); the migration tool renames the classes and the field of the
+  known simulations and reports the other uses of `struct`. The `struct` of a material (`MatStructural`) is unchanged.
 - **Solutions of the mesh of the magnetic models**: `solution_list` of `MagFEMM` and `MagElmer`, the
   labels of the solutions kept in the mesh solution (`is_get_meshsolution`), replaces `type_meshsolution`; default
   `["B", "A_z^{element}"]`

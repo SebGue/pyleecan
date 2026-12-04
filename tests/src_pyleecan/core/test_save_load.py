@@ -100,7 +100,7 @@ def test_save_load_machine(tmp_path):
 def test_save_load_folder_path(tmp_path):
     """Save with a folder path"""
     Toyota_Prius = load_machine("Toyota_Prius")
-    simu = Simu1(name="test_save_load_folder_path", machine=Toyota_Prius, struct=None)
+    simu = Simu1(name="test_save_load_folder_path", machine=Toyota_Prius, mech=None)
 
     # Definition of the enforced output of the electrical module
     N0 = 3000
@@ -122,7 +122,7 @@ def test_save_load_folder_path(tmp_path):
         type_BH_stator=2, type_BH_rotor=0, is_periodicity_a=True, is_sliding_band=False
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     post1 = PostFunction(run="lambda x:x+2")
     post2 = PostFunction(run=join(TEST_DATA_DIR, "example_post.py"))
@@ -298,7 +298,7 @@ def test_load_unknown_class_in_union(data):
 def test_save_load_simu(tmp_path):
     """Save the results of a simulation"""
     Toyota_Prius = load_machine("Toyota_Prius")
-    simu = Simu1(name="test_save_load_simu", machine=Toyota_Prius, struct=None)
+    simu = Simu1(name="test_save_load_simu", machine=Toyota_Prius, mech=None)
 
     # Definition of the enforced output of the electrical module
     N0 = 3000
@@ -320,7 +320,7 @@ def test_save_load_simu(tmp_path):
         type_BH_stator=2, type_BH_rotor=0, is_periodicity_a=True, is_sliding_band=True
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     test_obj = Output(simu=simu)
     test_obj.simu.run()

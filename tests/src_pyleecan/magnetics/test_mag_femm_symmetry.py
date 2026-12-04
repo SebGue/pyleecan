@@ -47,7 +47,7 @@ def test_FEMM_compare_IPMSM_xxx(tmp_path):
         type_BH_stator=2, type_BH_rotor=2, is_periodicity_a=False, nb_worker=cpu_count()
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     assert IPMSM_xxx.comp_periodicity_spatial() == (4, True)
     # Copy the simu and activate the symmetry
@@ -107,7 +107,7 @@ def test_FEMM_compare_IPMSM_xxx_lam_sym(tmp_path):
         is_fast_draw=False,
     )
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     assert IPMSM_xxx.comp_periodicity_spatial() == (4, True)
     assert IPMSM_xxx.stator.comp_periodicity_geo() == (48, False)

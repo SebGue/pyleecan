@@ -32,7 +32,7 @@ def test_FEMM_import_dxf(tmp_path):
     )
     # Run only Magnetic module
     simu.force = None
-    simu.struct = None
+    simu.mech = None
 
     simu.input = InputCurrent()
     simu.input.OP = OPdq(Id_ref=-100, Iq_ref=200, N0=2000)
