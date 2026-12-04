@@ -151,6 +151,7 @@ def test_FEMM_parallelization_meshsolution(tmp_path):
         is_periodicity_a=False,
         is_periodicity_t=False,
         is_get_meshsolution=True,
+        solution_list=["B", "H", "\\mu"],
         nb_worker=1,
         Kmesh_fineness=0.5,
     )

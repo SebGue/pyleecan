@@ -137,11 +137,13 @@ def test_steps(tmp_path, nb_worker, Nt):
         workers[id_worker] = (femm, Path(file).name, result_ans)
         Path(file).with_suffix(".ans").write_text("results")
         values = indices.astype(float)[:, None]
-        return values, values, values, values, f"mesh {indices[0]}", {}, values
+        return {"B": values, "A_z^{element}": values}, f"mesh {indices[0]}", {}
 
     mag = MagFEMM(nb_worker=nb_worker, is_get_meshsolution=True)
-    main, (B, *_, mesh, groups, A) = run_parallel(mag, Output(), tmp_path, Nt, solve)
-    assert B[:, 0].tolist() == A[:, 0].tolist() == list(range(Nt))
+    main, (fields, mesh, groups) = run_parallel(mag, Output(), tmp_path, Nt, solve)
+    assert list(fields) == ["B", "A_z^{element}"]
+    assert fields["B"][:, 0].tolist() == fields["A_z^{element}"][:, 0].tolist()
+    assert fields["B"][:, 0].tolist() == list(range(Nt))
     assert mesh == "mesh 0" and groups == {}
     used = min(nb_worker, Nt)
     assert sorted(workers) == list(range(used))
@@ -161,8 +163,7 @@ def test_show_window(tmp_path, is_show_window, argument):
 
     def solve(self, femm, file, indices, steps, id_worker, result_ans):
         workers.append(femm)
-        values = indices.astype(float)[:, None]
-        return values, values, values, values, None, {}, values
+        return None, None, None  # No mesh solution
 
     mag = MagFEMM(nb_worker=2, is_show_window=is_show_window)
     main, _ = run_parallel(mag, Output(), tmp_path, 4, solve)

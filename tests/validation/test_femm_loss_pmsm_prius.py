@@ -50,7 +50,6 @@ def test_FEMM_Loss_Prius():
         nb_worker=4,
         is_get_meshsolution=True,
         is_fast_draw=True,
-        is_calc_torque_energy=False,
     )
 
     simu.loss = Loss(
@@ -156,7 +155,6 @@ def test_FEMM_Loss_diff():
         nb_worker=4,
         is_get_meshsolution=True,
         is_fast_draw=True,
-        is_calc_torque_energy=False,
     )
 
     simu.loss = Loss(
@@ -250,8 +248,7 @@ def test_LossFEMM_Prius():
         nb_worker=cpu_count(),
         is_get_meshsolution=True,
         is_fast_draw=True,
-        is_calc_torque_energy=False,
-        type_meshsolution=0,
+        solution_list=["B", "H", "\\mu", "A_z^{element}", "A_z"],
     )
 
     simu.loss = LossFEA(
@@ -458,7 +455,6 @@ def test_FEMM_Id_Iq():
         nb_worker=4,
         is_get_meshsolution=True,
         is_fast_draw=True,
-        is_calc_torque_energy=False,
     )
 
     simu.loss = Loss(

@@ -48,7 +48,6 @@ def test_LossFEA_SPMSM():
                 "smart_mesh": 0,
             },
         },
-        is_calc_torque_energy=False,
     )
 
     simu.loss = LossFEA(

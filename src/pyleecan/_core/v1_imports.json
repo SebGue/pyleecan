@@ -398,9 +398,6 @@
 "pyleecan.Classes.MagFEMM": {
 "MagFEMM": "from pyleecan.magnetics import MagFEMM"
 },
-"pyleecan.Classes.MagLUT": {
-"MagLUT": "from pyleecan.magnetics import MagLUT"
-},
 "pyleecan.Classes.Magnet": {
 "Magnet": "from pyleecan.machine import Magnet"
 },

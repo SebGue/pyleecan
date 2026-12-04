@@ -739,6 +739,48 @@ class LUTdq(LUT):
 
         return index
 
+    def get_interp_weights(self, Id, Iq) -> dict[int, np.ndarray]:
+        """Weights of the simulations of the table interpolating the operating points (Id, Iq) linearly on the grid:
+        the (at most) 4 corners of the cell of each point
+
+        A quantity of the outputs at (Id[i], Iq[i]) is the sum of the weights[index][i] * quantity of the simulation
+        ``index``.
+
+        Parameters
+        ----------
+        self : LUTdq
+            a LUTdq object
+        Id : float or ndarray
+            d-axis RMS current(s) [Arms] (N,)
+        Iq : float or ndarray
+            q-axis RMS current(s) [Arms] (N,)
+
+        Returns
+        -------
+        weights : dict
+            Weights (N,) by index of the simulation in the table, for the simulations of nonzero weight
+        """
+        OP_matrix = self.get_OP_array("Id", "Iq")
+        grid = _Grid(OP_matrix[:, 0], OP_matrix[:, 1])
+        index_grid = np.zeros((grid.Id.size, grid.Iq.size), dtype=int)
+        index_grid[grid.jd, grid.jq] = np.arange(OP_matrix.shape[0])
+        Id, Iq = np.broadcast_arrays(np.atleast_1d(Id), np.atleast_1d(Iq))
+        d0, d1, td = _cell(grid.Id, Id, "Id")
+        q0, q1, tq = _cell(grid.Iq, Iq, "Iq")
+        weights_OP = np.zeros((OP_matrix.shape[0], Id.size))
+        points = np.arange(Id.size)
+        for jd, jq, weight in (
+            (d0, q0, (1 - td) * (1 - tq)),
+            (d0, q1, (1 - td) * tq),
+            (d1, q0, td * (1 - tq)),
+            (d1, q1, td * tq),
+        ):
+            np.add.at(weights_OP, (index_grid[jd, jq], points), weight)
+        return {
+            int(index): weights_OP[index]
+            for index in np.flatnonzero(np.any(weights_OP != 0, axis=1))
+        }
+
     def get_Phi_dqh_mag(self) -> DataND | None:
         """Get magnet flux linkage over time in DQH frame
 
@@ -980,6 +1022,23 @@ def _secant(flux: np.ndarray, current: np.ndarray, axis: int) -> np.ndarray:
                 [L[_along(axis, ii)] for ii in neighbours], axis=0
             )
     return L
+
+
+def _cell(values: np.ndarray, x: np.ndarray, name: str):
+    """Cell of increasing grid values holding each x: indices of its bounds and position in it (0 to 1); a single
+    value is a cell of its own"""
+    tol = 1e-9 * max(1.0, float(np.max(np.abs(values))))
+    if np.any(x < values[0] - tol) or np.any(x > values[-1] + tol):
+        raise ValueError(
+            f"{name} = {x.min():g} to {x.max():g} A out of the grid of the look-up table ({values[0]:g} to"
+            f" {values[-1]:g} A)"
+        )
+    if values.size == 1:
+        zero = np.zeros(x.size, dtype=int)
+        return zero, zero, np.zeros(x.size)
+    i0 = np.clip(np.searchsorted(values, x, side="right") - 1, 0, values.size - 2)
+    position = (x - values[i0]) / (values[i0 + 1] - values[i0])
+    return i0, i0 + 1, np.clip(position, 0, 1)
 
 
 def _gradient(

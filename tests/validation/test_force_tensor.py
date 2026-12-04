@@ -48,6 +48,7 @@ def test_Benchmark_Tensor(tmp_path):
         is_periodicity_a=False,
         is_periodicity_t=False,
         is_get_meshsolution=True,
+        solution_list=["B", "H", "\\mu"],
         is_sliding_band=False,
         # nb_worker=cpu_count(),
         Kmesh_fineness=1,

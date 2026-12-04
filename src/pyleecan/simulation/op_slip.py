@@ -40,6 +40,12 @@ class OPslip(OP):
     UPhi0_ref: float | None = Field(default=None, json_schema_extra={"unit": "rad"})
     """Voltage phase"""
 
+    def _get_load(self) -> dict[str, float | None]:
+        """Current and slip of the operating point, or its voltage when the current is not given"""
+        if self.I0_ref is not None:
+            return {"I0": self.I0_ref, "IPhi0": self.IPhi0_ref, "slip": self.slip_ref}
+        return {"U0": self.U0_ref, "UPhi0": self.UPhi0_ref, "slip": self.slip_ref}
+
     def get_felec(self, p: int | None = None) -> float:
         """Returns the electrical frequency
 

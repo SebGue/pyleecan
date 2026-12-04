@@ -72,18 +72,6 @@ def test_other_speed(LUT):
 
 
 @pytest.mark.femm
-def test_mesh_for_losses(LUT):
-    """type_meshsolution=1: the solutions needed by the losses only"""
-    output = simulation(1000, 0, 200, mag_lut(LUT, type_meshsolution=1)).run()
-    keys = set(output.mag.meshsolution.solution_dict)
-    assert keys and {key.removesuffix("_S").removesuffix("_R") for key in keys} <= {
-        "B",
-        "A_z^{element}",
-    }
-    assert len(keys) < len(LUT.output_list[0].mag.meshsolution.solution_dict)
-
-
-@pytest.mark.femm
 def test_not_in_table(LUT):
     with pytest.raises(InputError, match="not in the look-up table"):
         simulation(1000, -10, 100, mag_lut(LUT)).run()

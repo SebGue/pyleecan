@@ -2098,9 +2098,10 @@ class femm_pyleecan:
         self, base: str
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Mesh and solution of FEMM: nodes (x, y, A), elements (3 nodes, center, area, group),
-        results of the elements (B, H, mu, A)
+        results of the elements at their center (Bx, By, Hx, Hy, mu_x, A, mu_y, energy density)
 
-        FEMM 5.0 by Python commands, FEMM 4.2 by a Lua script writing in files named after base.
+        FEMM 5.0 by Python commands, FEMM 4.2 by a Lua script writing in files named after base (its 6 first
+        columns only: mu_y and the energy density NaN).
 
         Parameters
         ----------
@@ -2124,8 +2125,8 @@ class femm_pyleecan:
             results = handler.call_array(
                 "tuple([p[i] for k in range(1,int(mo_numelements())+1)"
                 " for e in (mo_getelement(k),) for p in (mo_getpointvalues(e[3],e[4]),)"
-                " for i in (1,2,5,6,9,0)])",
-                6,
+                " for i in (1,2,5,6,9,0,10,4)])",
+                8,
             )
             return nodes, elements, results
         base = base.replace("\\", "/")
@@ -2135,7 +2136,9 @@ class femm_pyleecan:
             path = f"{base}_{name}.txt"
             arrays.append(np.loadtxt(path, delimiter=" ", ndmin=2))
             os.remove(path)
-        return arrays[0], arrays[1], arrays[2]
+        results = np.full((arrays[2].shape[0], 8), np.nan)
+        results[:, :6] = arrays[2]
+        return arrays[0], arrays[1], results
 
     def set_circuit_prop(
         self, circuits: list, Clabel: str, I: np.ndarray | None = None

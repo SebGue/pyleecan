@@ -492,6 +492,9 @@ class Input(PyleecanModel):
             "elec_order": NormRef(ref=f_elec),
             "mech_order": NormRef(ref=N0 / 60),
             "angle_elec": NormRef(ref=self.current_dir / (2 * np.pi * f_elec)),
+            "angle_elec_deg": NormRef(
+                ref=self.current_dir * np.pi / 180 / (2 * np.pi * f_elec)
+            ),
             "angle_rotor": NormAffine(
                 slope=self.rot_dir * N0 * 360 / 60, offset=A0 * 180 / np.pi
             ),

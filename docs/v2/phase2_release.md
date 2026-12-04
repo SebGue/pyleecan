@@ -433,9 +433,9 @@ by the types only.
       `interp(name, Id, Iq)` replaces the v1 interpolants (`set_interpolant`, `*_interp`, never saved, ignored when a
       v1 file loads). `MagLUT` (`magnetics`): the magnetic outputs of the operating point read in a `LUTdq`
       with its outputs (`is_keep_all_output`), at another speed (time axes and power scaled), mesh solutions
-      for the losses (`type_meshsolution=1`); one table shared by the simulations of a `VarSimu`.
+      for the losses (`type_meshsolution=1`, since replaced by `solution_list`); one table shared by the simulations of a `VarSimu`.
       `Electrical(LUT_enforced=LUTdqGrid)`: `EEC_PMSM.update_from_grid` (flux linkages, secant inductances `Ld`,
-      `Lq`, incremental `Ld_inc`, `Lq_inc`). Migration map: imports and classes. Tests: `output/test_lut_dq_grid`,
+      `Lq`, incremental `Ld_inc`, `Lq_inc`). Migration map: imports and classes (`MagLUT` removed from it on 2026-12-04: a new class of v2). Tests: `output/test_lut_dq_grid`,
       `electrical/test_eec_pmsm_grid` (a linear machine, exact values), `magnetics/test_mag_lut` (FEMM, 3 x 3).
 - [x] (2026-12-03) `LUTdqGrid` merged into `LUTdq` (maintainer: a new class, no file to load, removed from the
       migration map): a `LUTdq` is computed on a rectangular grid of (Id, Iq) and reduced to it (`comp_grid`, when
@@ -463,6 +463,68 @@ by the types only.
       `electrical/test_elec_lut_dq` (same outputs as `Electrical` given the interpolated parameters),
       `electrical/test_elec_lut_slip`, `electrical/test_eec_pmsm_grid` (resistance), `output/test_lut_dq` (MTPA of
       the linear machine: exact point; voltage limit; power).
+- [x] (2026-12-03, written, not tested yet) Magnetic models of the tables (maintainer): `MagLUT` (generic) and
+      `MagLUTdq` (new). The quantities of the table are interpolated, the outputs computed from them as by
+      `Magnetics.run` (`OutMag.store`, `comp_power`): the air gap flux density (`B_{rad}`, `B_{circ}`, `B_{ax}`),
+      the winding flux linkage by lamination and slice (`Phi_wind`), the mesh solutions with `is_get_meshsolution`
+      (frames `_S`, `_R`; the labels of `solution_list`), `Rag` of the table; the torque by Maxwell
+      stress tensor from the interpolated flux density (`comp_torque_MT`), at the points of the table too
+      (2026-12-04, below). `MagLUT.comp_weights`: the simulation of the table at the operating
+      point (`LUT.get_index_OP`), weight 1; `MagLUTdq.comp_weights`: the dq currents of each time step
+      (`OutElec.get_Is(is_dqh=True)`, PWM included); constant currents of an operating point of the table: that
+      simulation, else bilinear weights on the grid (`LUTdq.get_interp_weights`: the at most 4 corners of the cell
+      of each time step, error out of the grid). The weights times the arrays rather than scipy
+      `RegularGridInterpolator` on the 4 points: 0.07 ms against 0.81 ms (60 x 1024), 13 ms against 39 ms
+      (60 x 20000 x 2), and they change with the time step (PWM). Time: the times of the simulation are mapped to
+      the times of the table at the same electrical angles (`angle_elec` normalization, the ratio of the references;
+      errors if the rotor direction or initial angle, or the current direction, differ); the target is the smallest
+      period of the axes of the simulation, the source one period of the table (antiperiodicity rebuilt by
+      SciDataTool, `time[oneperiod]`), interpolated linearly and periodically (`_interp_periodic`; no interpolation
+      on the same samples). Not SciDataTool's `time=axis_data`: it extrapolates linearly between the last sample
+      and the end of the period, and checks the range of the values in SI, not in the normalization asked. Angle:
+      the same, periodic. Other axes (slices, phases, elements) as stored; quantities of different sizes (meshes):
+      error. `OP.is_same_OP(OP, is_speed, rtol, atol)` (new; none in v1 or in the private branch): same class,
+      speed, load (`_get_load`: currents, `If`, slip, or voltages without currents; not the references or results);
+      `LUT.get_index_OP(OP)` and `LUT.is_same_OP(OP)` (speed not compared by default). `angle_elec_deg`
+      normalization of the time axis (from the private branch, for the plots), signed by `current_dir` as
+      `angle_elec`. To do: tests (a synthetic table without FEMM: exact at the nodes and linear between them, torque
+      by MT, mesh; FEMM: between the nodes against `MagFEMM`, gap of the MT torque to the FEMM torque at a node),
+      `test_mag_lut` updated, a convention run (layout, docstrings, ty).
+- [x] (2026-12-04, written, not tested yet) Torque of the magnetic models (maintainer): `Magnetics.type_torque`
+      (`"MST"` default: Maxwell stress tensor in the air gap, `OutMag.comp_torque_MT`; `"model"`: the torque of the
+      solver, FEMM block integral 22, the weighted stress tensor on the rotor, misnamed "energy" in v1; Elmer
+      group torque) replaces `MagFEMM.is_calc_torque_energy` (`Magnetics.run` drops the torque of the solver with
+      `"MST"`). The tables are computed and interpolated with the Maxwell stress tensor only: `MagLUT` recomputes
+      the torque from the interpolated flux density, also at a point of the table (no copy of its torque; error
+      with `type_torque="model"`), so the torque is continuous between the points of the grid. Migration: field
+      removed, behaviour note (True -> `"model"`, False -> `"MST"`); v1 files load without it. The validation tests
+      and tutorials which set it to False lose it; `02_tuto_simulation_femm` sets `type_torque="model"`. To do when
+      the FEMM tests run: the tests with absolute FEMM torques computed with the default of before (magnetics,
+      `test_var_load_current*`, `test_use_case_lut_dq` reference 230.7 N.m...) get `type_torque="model"` or
+      new values (the tests comparing two runs are unchanged); a test of `type_torque`.
+- [x] (2026-12-04, written, not tested yet) Solutions of the mesh (maintainer): `solution_list`
+      (labels kept in the mesh solution, default `["B", "A_z^{element}"]`, the ones of the loss models) replaces
+      `type_meshsolution` (new in v2: not in the migration map). MagFEMM: `SOLUTIONS` (label: name, unit), every
+      quantity FEMM gives at the center of an element (`mo_getelement`, then `mo_getpointvalues`): B, H, `\mu`
+      (relative, x and y: a SolutionVector; before mu_x only, unit H/m by mistake), `w_{mag}` (energy density,
+      new), `A_z^{element}`, and `A_z` at the nodes. The labels are a `Literal` (user, 2026-12-04, as `type_torque`):
+      the field is in each model with its labels and its default list (user, 2026-12-04; not on `Magnetics`):
+      `MagFEMM` `list[FEMMSolutionLabel]` (`mag_femm.py`, keys of `MagFEMM.SOLUTIONS`), `MagElmer`
+      `list[ElmerSolutionLabel]`; checked by pydantic when the field is set. A list default (copied by pydantic for
+      each object; a lambda factory is typed `list[str]` by ty) leaves these two classes without the fast build (`_core/fast_fields._plan`: defaults other than scalars). The FEMM 5.0 call reads
+      the 8 values (`read_mesh_solution`); the Lua script of FEMM 4.2 unchanged (maintainer: removed at the
+      release), its mu_y and energy density NaN. The arrays go by label through the workers (`get_mesh_results`,
+      `solve_timestep`, `solve_worker`, `solve_timesteps`: a dict, only the labels asked kept over the time steps),
+      `build_meshsolution` builds each label in both frames. `MagLUT` has no `solution_list` (user, 2026-12-04): it
+      interpolates all the solutions of the mesh of the table, the ones its model computed. `ForceTensor`: mu_x of the vector, a message naming `solution_list` when B, H or
+      `\mu` is missing. Tests and tutorials using H or `\mu` give their `solution_list`
+      (`test_mag_femm_meshsolution_plots`, `test_mag_femm_parallelization`, `test_force_tensor`,
+      `test_femm_loss_pmsm_prius`: the old full set, `tuto_mesh_solution`, `tuto_magnetostrictive_forces`);
+      `test_mag_femm_parallel` mocks the new returns. `MagElmer` (maintainer): `SOLUTIONS` with its labels "B", "A",
+      "H", "J" (values of the elements, Elmer key in the tuple), `solution_list` default all four (as before), a label
+      missing from the Elmer results: error naming the file. Open:
+      `OutMag.get_demag` needs "H" (not in the default of MagFEMM). To do: tests (a label
+      of each kind, the energy density, an unknown label).
 - [ ] MTPA and power: who calls `LUTdq.comp_MTPA` / `comp_power` (an MTPA use case, the efficiency maps), their
       settings (`Irms_max` from `Jrms_max`), the losses of the table (`_interp_losses`, its names).
 - [ ] Tolerance of `test_LossFEMM_Prius` with FEMM 5.0 (maintainer, 2026-12-02): it fails with the values of

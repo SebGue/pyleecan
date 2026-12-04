@@ -58,6 +58,7 @@ def test_FEMM_meshsolution_plots_SPMSM(tmp_path):
         type_BH_rotor=2,
         is_periodicity_a=False,
         is_get_meshsolution=True,
+        solution_list=["B", "H", "\\mu"],
         nb_worker=cpu_count(),
     )
     simu.force = None

@@ -35,6 +35,12 @@ class OPdq(OP):
     Uq_ref: float | None = Field(default=None, json_schema_extra={"unit": "Vrms"})
     """q-axis voltage rms value"""
 
+    def _get_load(self) -> dict[str, float | None]:
+        """Currents of the operating point, or its voltages when they are not given"""
+        if self.Id_ref is not None or self.Iq_ref is not None:
+            return {"Id": self.Id_ref, "Iq": self.Iq_ref}
+        return {"Ud": self.Ud_ref, "Uq": self.Uq_ref}
+
     def get_felec(self, p: int | None = None) -> float:
         """Returns the electrical frequency
 

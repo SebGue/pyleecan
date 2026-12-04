@@ -60,8 +60,7 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   equivalent circuit interpolated in the table at the operating point (`EEC_PMSM.update_from_ref`: flux linkages,
   secant and incremental inductances, new fields `Ld_inc`, `Lq_inc`), the resistance given or computed (not in the
   table); `ElecLUTslip(LUT_enforced=LUT)` for the tables of the induction machines. `Electrical` has no table: its
-  parameters are given or computed (`set_eec_parameters`, the step a model of a table replaces). `MagLUT` (`pyleecan.magnetics`): the magnetic
-  results of an operating point read in a `LUTdq` (torque, flux, mesh solutions for the losses), at any speed.
+  parameters are given or computed (`set_eec_parameters`, the step a model of a table replaces). `MagLUT` and `MagLUTdq` (`pyleecan.magnetics`): the air gap flux density, the winding flux linkage and the mesh solutions of the table (for the losses), at the operating point (`MagLUT`) or interpolated linearly on the grid at the dq currents of each time step, PWM included (`MagLUTdq`), at any speed (same electrical angles); the torque from the interpolated flux density (Maxwell stress tensor). `OP.is_same_OP`, `LUT.is_same_OP`, `LUT.get_index_OP`, `LUTdq.get_interp_weights`; `angle_elec_deg` normalization of the time axis.
 - **Use cases** (`pyleecan.use_case`): a study defined once and called, `use_case(fidelity="fast")`. A kind of
   study is a class which builds its simulation from a few choices (`UseCaseLUTdq`: the currents of the grid, by
   their values or their bounds and number, the speed, the steps, the magnetic models; `UseCaseSimu`: the objects
@@ -85,6 +84,22 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 
 ### Changed
 
+- **Solutions of the mesh of the magnetic models**: `solution_list` of `MagFEMM` and `MagElmer`, the
+  labels of the solutions kept in the mesh solution (`is_get_meshsolution`), replaces `type_meshsolution`; default
+  `["B", "A_z^{element}"]`
+  (what the loss models need, the old `type_meshsolution=1`; the old default kept B, H, mu and A of the elements and
+  nodes: give `solution_list=["B", "H", "\\mu", "A_z^{element}", "A_z"]`, ForceTensor needs B, H and
+  `\mu`). MagFEMM gives `MagFEMM.SOLUTIONS`: B, H, the relative permeability `\mu` (now a vector, x and y, unit
+  relative: it was mu_x with the unit H/m), the magnetic energy density `w_{mag}` (new; FEMM 5.0), A of the
+  elements and of the nodes (`A_z`). `MagElmer` gives `MagElmer.SOLUTIONS`: "B", "A", "H", "J" (its default: all
+  four, as before). The labels are checked when the field is set (a list of `Literal`: `FEMMSolutionLabel` of
+  `pyleecan.magnetics.mag_femm`, `ElmerSolutionLabel` of `pyleecan.magnetics.mag_elmer`). `MagLUT` interpolates
+  all the solutions of the mesh of its table (the `solution_list` of the model which computed the table).
+- **Torque of the magnetic models**: `Magnetics.type_torque` (every model) replaces `MagFEMM.is_calc_torque_energy`:
+  `"MST"` (default) the Maxwell stress tensor in the air gap, from the air gap flux density; `"model"` the torque of
+  the solver (FEMM: weighted stress tensor on the rotor, the default of v1, its docstring said "energy" by mistake;
+  Elmer: torque of the rotor group, given before whatever the setting). Give `type_torque="model"` to keep the
+  torques of v1. The look-up tables and `MagLUT` / `MagLUTdq` use the Maxwell stress tensor only.
 - **Layout**: class packages at the root (`pyleecan.slot`, `pyleecan.machine`...), functions of a
   package in `<package>/utils`, `interfaces` (FEMM, GMSH, PyVista, Elmer, Motor-CAD), `gui`, `library`. Old
   and new paths: `tools/migration/name_map.csv`.

@@ -101,8 +101,20 @@ between the electrical, magnetic and mechanical models).
 
 Rework of the look-up tables, before the release (maintainer, 2026-12-02):
 
-- **`MagLUT` like `MagFEMM` / `MagElmer`**: the magnetic outputs of the operating point interpolated on the dq grid,
-  instead of the outputs of a simulation of the table at the same (Id, Iq).
+- **SciDataTool interpolation in a normalization** (maintainer, 2026-12-04): `get_along("time->angle_elec=axis_data")`
+  interpolating at values given in the normalization (today the range of `axis_data` is checked in SI, and
+  `interp1d` extrapolates linearly between the last sample and the end of the period instead of wrapping it). To
+  generalize what `MagLUT` does by hand (`_time_ratio`, `_interp_periodic`: the times of another simulation at the
+  same electrical angles, interpolated periodically on one period), then use it in `MagLUT`.
+- **Tests of `type_torque` and `solution_list`** (maintainer, 2026-12-04, written, not tested yet: Step 13 of
+  [phase2_release.md](phase2_release.md)). `type_torque`: "MST" (default) the torque of `OutMag.comp_torque_MT`
+  for every model, "model" the one of the solver (FEMM block integral 22, Elmer), `MagLUT` refuses "model".
+  `solution_list` (`MagFEMM`: `FEMMSolutionLabel`; `MagElmer`: `ElmerSolutionLabel`): a label refused
+  at construction and on assignment, the default `["B", "A_z^{element}"]`, each kind of FEMM label in the mesh
+  solution (vector B, H, `\mu` with its x and y; scalar `w_{mag}`, `A_z^{element}`; nodal `A_z`), the energy density
+  (FEMM 5.0), only the labels asked kept over the workers, `MagLUT` interpolating every solution of its table, the
+  ForceTensor message without H or `\mu`. Then the FEMM tests with absolute torques (`type_torque="model"` or new
+  values: `test_use_case_lut_dq`, `test_var_load_current*`).
 
 ## Steps 9, 14, 15: documentation, use cases, mechanical model
 

@@ -44,7 +44,6 @@ def test_FEMM_loss_SCIM():
         nb_worker=4,
         is_get_meshsolution=True,
         is_fast_draw=True,
-        is_calc_torque_energy=False,
     )
 
     simu.loss = Loss(
@@ -273,7 +272,6 @@ def test_FEMM_loss_SCIM_with_param():
         nb_worker=4,
         is_get_meshsolution=True,
         is_fast_draw=True,
-        is_calc_torque_energy=False,
     )
 
     simu.loss = Loss(

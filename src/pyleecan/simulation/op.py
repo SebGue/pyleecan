@@ -94,6 +94,11 @@ class OP(PyleecanModel):
 
         def get_slip(self, *args: Any, **kwargs: Any) -> float: ...
 
+    def _get_load(self) -> dict[str, float | None]:
+        """Quantities defining the load of the operating point (currents, or voltages when they are not given), the
+        speed apart"""
+        return {}
+
     def get_OP_array(self, *arg_list) -> np.ndarray:
         """get the OP_matrix by identifying the columns
         Ex: get_OP_array("N0", "Iq", "Iq", "Tem")
@@ -180,3 +185,49 @@ class OP(PyleecanModel):
                 )
 
         return OP_matrix
+
+    def is_same_OP(
+        self,
+        OP: OP,
+        *,
+        is_speed: bool = True,
+        rtol: float = 1e-6,
+        atol: float = 1e-6,
+    ) -> bool:
+        """Whether another operating point is the same: same class, speed, and load (currents, rotor current and slip
+        included, or voltages when the currents are not given); the references of torque and power, and the values
+        computed (efficiency), are not compared
+
+        Parameters
+        ----------
+        self : OP
+            an OP object
+        OP : OP
+            Operating point to compare
+        is_speed : bool
+            True to compare the speeds (N0)
+        rtol : float
+            Relative tolerance on the values
+        atol : float
+            Absolute tolerance on the values (A, V, rpm)
+
+        Returns
+        -------
+        is_same : bool
+            True if the operating points are the same
+        """
+        if type(OP) is not type(self):
+            return False
+        values, values_OP = self._get_load(), OP._get_load()
+        if is_speed:
+            values["N0"], values_OP["N0"] = self.N0, OP.N0
+        if values.keys() != values_OP.keys():
+            return False
+        for name, value in values.items():
+            value_OP = values_OP[name]
+            if value is None or value_OP is None:
+                if value is not value_OP:
+                    return False
+            elif not np.isclose(value, value_OP, rtol=rtol, atol=atol):
+                return False
+        return True

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 import subprocess
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar, Literal
 
 import numpy as np
 from pydantic import Field
@@ -69,6 +69,10 @@ if TYPE_CHECKING:
     from pyleecan.scidatatool.data_nd import DataND
 
 
+ElmerSolutionLabel = Literal["B", "A", "H", "J"]
+"""Labels of the solutions of the mesh given by Elmer (``MagElmer.SOLUTIONS``)"""
+
+
 class MagElmer(Magnetics):
     """Magnetic module: Finite Element model with Elmer
 
@@ -107,7 +111,20 @@ class MagElmer(Magnetics):
     nb_worker : int
         To run Elmer in parallel (the parallelization is on the time loop)
         Default: 1
+    solution_list : list of {"B", "A", "H", "J"}
+        Labels of the solutions kept in the mesh solution (``is_get_mesh`` and ``is_save_FEA``), among the ones
+        Elmer gives (``MagElmer.SOLUTIONS``, values of the elements)
+        Default: ["B", "A", "H", "J"]
     """
+
+    SOLUTIONS: ClassVar[dict[ElmerSolutionLabel, tuple[str, str, str]]] = {
+        "B": ("Magnetic Flux Density B", "T", "magnetic flux density e"),
+        "A": ("Magnetic Vector Potential A", "Wb", "magnetic vector potential e"),
+        "H": ("Magnetic Field H", "A/m", "magnetic field strength e"),
+        "J": ("Current Density J", "A/mm2", "current density e"),
+    }
+    """Solutions of the mesh given by Elmer (``solution_list``), label: name, unit, key of the Elmer results (values
+    of the elements)"""
 
     Kmesh_fineness: float = 1
     """global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)"""
@@ -131,6 +148,9 @@ class MagElmer(Magnetics):
     """To import an existing simulation file"""
     nb_worker: int = 1
     """To run Elmer in parallel (the parallelization is on the time loop)"""
+    solution_list: list[ElmerSolutionLabel] = ["B", "A", "H", "J"]
+    """Labels of the solutions kept in the mesh solution (``is_get_mesh`` and ``is_save_FEA``), among the ones
+    Elmer gives (``MagElmer.SOLUTIONS``, values of the elements)"""
 
     @staticmethod
     def _get_BP_dict():
@@ -242,113 +262,48 @@ class MagElmer(Magnetics):
         )
 
         Indices = Data1D(name="indice", values=indices, is_components=True)
-        # store_dict = {
-        #     "magnetic vector potential": {
-        #         "name": "Magnetic Vector Potential A",
-        #         "unit": "Wb",
-        #         "symbol": "A",
-        #         "norm": 1,
-        #     },
-        #     "magnetic flux density": {
-        #         "name": "Magnetic Flux Density B",
-        #         "unit": "T",
-        #         "symbol": "B",
-        #         "norm": 1,
-        #     },
-        #     "magnetic field strength": {
-        #         "name": "Magnetic Field H",
-        #         "unit": "A/m",
-        #         "symbol": "H",
-        #         "norm": 1,
-        #     },
-        #     "current density": {
-        #         "name": "Current Density J",
-        #         "unit": "A/mm2",
-        #         "symbol": "J",
-        #         "norm": 1,
-        #     }
-        # }
-        store_dict: dict[str, dict[str, Any]] = {
-            "magnetic flux density e": {
-                "name": "Magnetic Flux Density B",
-                "unit": "T",
-                "symbol": "B",
-                "norm": 1,
-            },
-            "magnetic vector potential e": {
-                "name": "Magnetic Vector Potential A",
-                "unit": "Wb",
-                "symbol": "A",
-                "norm": 1,
-            },
-            "magnetic field strength e": {
-                "name": "Magnetic Field H",
-                "unit": "A/m",
-                "symbol": "H",
-                "norm": 1,
-            },
-            "current density e": {
-                "name": "Current Density J",
-                "unit": "A/mm2",
-                "symbol": "J",
-                "norm": 1,
-            },
-        }
         comp_ext = ["x", "y", "z"]
         sol_dict: dict[str, Any] = {}
-        # for key, value in pt_data.items():
-        for key, value in cell_data.items():
-            if key in store_dict:
-                # siz = value.shape[1]
-                siz = value[0].shape[1]
-                if siz > 3:
-                    print("Some Message")
-                    siz = 3
-                components = []
-                comp_name = []
-                values = np.append(value[0], value[1], axis=0)
-                for i in range(siz):
-                    if siz == 1:
-                        ext = ""
-                    else:
-                        ext = comp_ext[i]
+        # The solutions of solution_list (values of the elements)
+        for label in self.solution_list:
+            name, unit, key = self.SOLUTIONS[label]
+            if key not in cell_data:
+                raise ValueError(
+                    f"MagElmer: no '{key}' in the Elmer results {result_filename} (label {label} of solution_list)"
+                )
+            value = cell_data[key]
+            siz = value[0].shape[1]
+            if siz > 3:
+                get_logger(self).warning(
+                    f"MagElmer: {label} has {siz} components, only the first 3 are kept"
+                )
+                siz = 3
+            components = []
+            comp_name = []
+            values = np.append(value[0], value[1], axis=0)
+            for i in range(siz):
+                ext = "" if siz == 1 else comp_ext[i]
+                data = DataTime(
+                    name=name + ext,
+                    unit=unit,
+                    symbol=label + ext,
+                    axes=[Indices],
+                    values=values[:, i],
+                    normalizations={"ref": NormRef(ref=1)},
+                )
+                components.append(data)
+                comp_name.append("comp_" + ext)
 
-                    data = DataTime(
-                        name=store_dict[key]["name"] + ext,
-                        unit=store_dict[key]["unit"],
-                        symbol=store_dict[key]["symbol"] + ext,
-                        axes=[Indices],
-                        # values=value[:, i],
-                        values=values[:, i],
-                        normalizations={"ref": NormRef(ref=store_dict[key]["norm"])},
-                    )
-
-                    components.append(data)
-                    comp_name.append("comp_" + ext)
-
-                if siz == 1:
-                    field = components[0]
-                    sol_dict[store_dict[key]["symbol"]] = SolutionData(
-                        field=field,
-                        # type_element="point",
-                        type_element="triangle",
-                        label=store_dict[key]["symbol"],
-                    )
-                else:
-                    comps: dict[str, DataND] = {}
-                    for i in range(siz):
-                        comps[comp_name[i]] = components[i]
-                    field = VectorField(
-                        name=store_dict[key]["name"],
-                        symbol=store_dict[key]["symbol"],
-                        components=comps,
-                    )
-                    sol_dict[store_dict[key]["symbol"]] = SolutionVector(
-                        field=field,
-                        # type_element="point",
-                        type_element="triangle",
-                        label=store_dict[key]["symbol"],
-                    )
+            if siz == 1:
+                sol_dict[label] = SolutionData(
+                    field=components[0], type_element="triangle", label=label
+                )
+            else:
+                comps: dict[str, DataND] = dict(zip(comp_name, components))
+                field = VectorField(name=name, symbol=label, components=comps)
+                sol_dict[label] = SolutionVector(
+                    field=field, type_element="triangle", label=label
+                )
 
         meshsol.solution_dict = sol_dict
         output.mag.meshsolution = meshsol

@@ -121,9 +121,15 @@ class ForceTensor(Force):
         meshsolution = MeshSolution(mesh=mesh.model_copy(deep=True), dimension=dim)
 
         # Load magnetic flux B and H and mu objects
-        B_sol = meshsolution_group.get_solution(label="B")
-        H_sol = meshsolution_group.get_solution(label="H")
-        mu_sol = meshsolution_group.get_solution(label=r"\mu")
+        try:
+            B_sol = meshsolution_group.get_solution(label="B")
+            H_sol = meshsolution_group.get_solution(label="H")
+            mu_sol = meshsolution_group.get_solution(label=r"\mu")
+        except KeyError as error:
+            raise KeyError(
+                f"{error.args[0]} ForceTensor needs B, H and \\mu: give them in the solution_list of the magnetic"
+                " model"
+            ) from error
 
         # Import time vector from Time Data object
         if self.is_periodicity_t is not None:
@@ -158,13 +164,14 @@ class ForceTensor(Force):
         Hy = resultH["comp_y"]
         H = np.stack((Hx, Hy), axis=2)
 
-        resultmu = mu_sol.field.get_along(
+        # Relative permeability along x (the one along y for anisotropic materials)
+        resultmu = mu_sol.field.get_xyz_along(
             "indice",
             "time=axis_data",
             axis_data={"time": time},
             is_squeeze=False,
         )
-        mu = resultmu["\\mu"]
+        mu = resultmu["comp_x"]
 
         # Move time axis at the end for clarity purpose
         B = np.moveaxis(B, 0, -1)

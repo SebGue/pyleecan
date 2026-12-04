@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, Literal, cast
 
 import numpy as np
 from pydantic import Field
@@ -83,9 +83,11 @@ class Magnetics(PyleecanModel):
     is_get_meshsolution : bool
         To save FEA and mesh for latter post-procesing
         Default: False
-    type_meshsolution : int
-        0 to save all magnetic quantities in meshsolution, 1 to save only B and Az_elem for loss calculation to optimize memory
-        Default: 0; Minimum: 0; Maximum: 1
+    type_torque : {"MST", "model"}
+        Torque: "MST" the Maxwell stress tensor in the air gap, from the air gap flux density
+        (``OutMag.comp_torque_MT``, every model), "model" the one of the solver (FEMM: weighted stress tensor on the
+        rotor; Elmer: torque of the rotor group)
+        Default: "MST"
     """
 
     is_remove_slotS: bool = False
@@ -128,8 +130,10 @@ class Magnetics(PyleecanModel):
     """True to consider rotor periodicity over time instead of stator"""
     is_get_meshsolution: bool = False
     """To save FEA and mesh for latter post-procesing """
-    type_meshsolution: int = Field(default=0, ge=0, le=1)
-    """0 to save all magnetic quantities in meshsolution, 1 to save only B and Az_elem for loss calculation to optimize memory"""
+    type_torque: Literal["MST", "model"] = "MST"
+    """Torque: "MST" the Maxwell stress tensor in the air gap, from the air gap flux density
+    (``OutMag.comp_torque_MT``, every model), "model" the one of the solver (FEMM: weighted stress tensor on the rotor;
+    Elmer: torque of the rotor group)"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -612,6 +616,10 @@ class Magnetics(PyleecanModel):
         if self.is_get_meshsolution and self.is_periodicity_t and "time_S" in axes_dict:
             # Revert time axis to stator referential
             axes_dict["time"] = axes_dict["time_S"].model_copy(deep=True)
+
+        if self.type_torque == "MST":
+            # Torque by the Maxwell stress tensor from the air gap flux density (OutMag.store)
+            out_dict.pop("Tem", None)
 
         # Store magnetic quantities contained in out_dict in OutMag, as Data object if necessary
         output.mag.store(out_dict, axes_dict, output=output)

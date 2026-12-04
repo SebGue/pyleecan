@@ -217,7 +217,6 @@ def test_EM_SCIM_006_varslip():
         nb_worker=4,
         type_BH_rotor=2,
         type_BH_stator=2,
-        is_calc_torque_energy=False,
     )
 
     # Run simulation

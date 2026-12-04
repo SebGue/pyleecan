@@ -68,7 +68,6 @@ def find_best_phi0_jaguar():
         nb_worker=4,
         is_get_meshsolution=True,
         is_fast_draw=True,
-        is_calc_torque_energy=False,
     )
 
     simu_vop = simu.model_copy(deep=True)
@@ -115,7 +114,6 @@ def test_FEMM_Loss_Jaguar():
         nb_worker=4,
         is_get_meshsolution=True,
         is_fast_draw=True,
-        is_calc_torque_energy=False,
         is_sliding_band=True,
     )
 
@@ -222,7 +220,6 @@ def test_FEMM_Loss_Jaguar_no_skew():
         nb_worker=4,
         is_get_meshsolution=True,
         is_fast_draw=True,
-        is_calc_torque_energy=False,
         # is_sliding_band=True
     )
 
