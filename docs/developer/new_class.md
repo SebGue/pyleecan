@@ -31,9 +31,11 @@ class SlotMine(Slot):
 - **Layout**: the class first (its fields, then its methods in alphabetical order), then the functions of the
   module; before the class, only what its definition uses.
 - **Fields**: a type, a default (`Field` for the limits and the unit), a docstring on the line below (shown by the
-  editors and the GUI). The `Attributes` section of the class docstring (description, type, unit,
-  default, limits; shown by the editors on the class and by the documentation) is written from the fields:
+  editors). The `Attributes` section of the class docstring (description, type, unit, default, limits; shown by
+  the editors on the class and by the documentation) is written from the fields:
   `uv run python tools/docs/write_attributes.py`, never by hand (`tests/conventions/test_attributes_sections.py`).
+  The GUI help texts are read from this section (no source needed in an executable): run the tool after adding a
+  field or changing its docstring.
 - **Docstrings** in numpy style: one line is enough; a section, when there is one, is complete and matches the
   signature.
 - **Registration**: add the class to the `__init__.py` of its package (the name of its module), so that

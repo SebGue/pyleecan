@@ -15,9 +15,11 @@
 - Polymorphism: the dump has a ``"__class__"`` key, and a dict with
   ``"__class__"`` builds that class, which must be a subclass of the declared
   type. Unknown keys are rejected, except when loading (``loading``).
-- Metadata: the attribute docstrings are the field descriptions
-  (``use_attribute_docstrings``), bounds are ``annotated_types.Ge``/``Le`` and
-  the unit is in ``json_schema_extra``: everything is in ``model_fields``.
+- Metadata: the field descriptions are read from the Attributes section of the class
+  docstring (``docstring_sections``), written from the docstrings below the fields by
+  ``tools/docs/write_attributes.py``: no source needed at run time. Bounds are
+  ``annotated_types.Ge``/``Le`` and the unit is in ``json_schema_extra``: everything is in
+  ``model_fields``.
 """
 
 from contextvars import ContextVar
@@ -42,6 +44,10 @@ from pydantic_core import PydanticCustomError
 from pyleecan._core.base import PyleecanBase
 from pyleecan._core.class_lookup import LOOKUP, import_class
 from pyleecan._core.custom_setters import call_custom_setter, in_custom_setter
+from pyleecan._core.docstring_sections import (
+    attribute_descriptions,
+    source_attribute_docstrings,
+)
 from pyleecan._core.equality import values_equal
 from pyleecan._core.fast_fields import MISS, SCALARS, FastFields, fast_fields
 from pyleecan._core.field_values import convert_value, is_scalar
@@ -102,7 +108,6 @@ class PyleecanModel(BaseModel, PyleecanBase):
         validate_assignment=True,  # Check on every assignment, not only at init
         extra="forbid",  # No new attribute
         arbitrary_types_allowed=True,
-        use_attribute_docstrings=True,  # Attribute docstring -> field description
         revalidate_instances="never",  # Keep the given (sub)class objects
         polymorphic_serialization=True,  # Dump subclass objects with their fields
         # A v1 field name starting with "_" is the alias of the field (without the "_"): both names are accepted, the alias is dumped
@@ -175,6 +180,7 @@ class PyleecanModel(BaseModel, PyleecanBase):
     def __pydantic_init_subclass__(cls, **kwargs):
         super().__pydantic_init_subclass__(**kwargs)
         LOOKUP.register(cls)  # User classes: loaded by their name
+        _set_descriptions(cls)
 
     def __setattr__(self, name, value):
         cls = type(self)
@@ -335,6 +341,25 @@ def _equality(cls):
     others = [name for name in fields if name not in numbers]
     _EQUALITY[cls] = getter, others
     return _EQUALITY[cls]
+
+
+def _set_descriptions(cls):
+    """Descriptions of the own fields of a class, from the Attributes section of its docstring
+
+    The section is written from the docstrings below the fields (``tools/docs/write_attributes.py``):
+    known without the source (executables). A class of a user without section: its source.
+    """
+    fields = cls.__pydantic_fields__
+    descriptions = attribute_descriptions(vars(cls).get("__doc__"))
+    if not descriptions:
+        inherited = set()
+        for base in cls.__bases__:
+            inherited.update(getattr(base, "__pydantic_fields__", ()))
+        if set(fields) - inherited:  # New fields: a class of a user
+            descriptions = source_attribute_docstrings(cls)
+    for name, desc in descriptions.items():
+        if desc and name in fields:
+            fields[name].description = desc
 
 
 def _set_state(obj, values, fields_set):

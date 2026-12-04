@@ -165,10 +165,9 @@ classes shipped with the package, Step 15 before the release.
 - [ ] Executables for Windows, Ubuntu and macOS (phase2_release.md Step 8): `uv sync --frozen`, then PyInstaller with a
       rewritten `tools/exe/pyleecan.spec` (paths of v1: `run_GUI.py`, `Data`; the library and `v1_imports.json` in
       its data), one build per system (a CI job each); installer format per system (Inno Setup is Windows only),
-      code signing (macOS), FEMM 5.0, gmsh and PyVista binaries. The class modules in the bundle as source too
-      (PyInstaller `module_collection_mode={"pyleecan": "pyz+py"}`): pydantic reads the field descriptions (GUI help
-      texts) from the docstrings below the fields in the source (`use_attribute_docstrings`); without it they are
-      empty (`ClassInfo` falls back on the Attributes sections). Test: the built application has
+      code signing (macOS), FEMM 5.0, gmsh and PyVista binaries. Not built with `-OO` (PyInstaller
+      `optimize=2`): it deletes the docstrings, and the field descriptions (GUI help texts) are read from the
+      Attributes sections of the class docstrings. Test: the built application has
       `SlotW11.model_fields["W0"].description`.
 - [ ] CI on macOS never run: the weekly run only happens on the default branch of the repository; run it once by hand
       (`workflow_dispatch`, or `[macos]` in a commit message).

@@ -2,18 +2,17 @@
 
 The class information (name, description, inheritance, properties, methods...)
 is read from the pydantic models: field annotations, defaults, ``Field``
-(unit, min, max...) and the attribute docstrings written below each field (read from the module source,
-as linters do, or from the class docstring when the source is not available).
+(unit, min, max...) and the field descriptions (``FieldInfo.description``, read from the class
+docstring by ``PyleecanModel``: no source needed).
 """
 
-import ast
 import re
 import sys
 from collections.abc import Callable, Mapping
 from dataclasses import MISSING, fields
 from functools import cache
 from importlib import import_module
-from inspect import cleandoc, getsourcefile
+from inspect import cleandoc
 from types import FunctionType, NoneType, UnionType
 from typing import (
     Annotated,
@@ -32,6 +31,7 @@ from pydantic_core import PydanticUndefined
 
 from pyleecan._core.base import PyleecanBase, is_pyleecan_class
 from pyleecan._core.class_lookup import ClassLookup, class_module_name
+from pyleecan._core.docstring_sections import section_span
 
 BASE_TYPES = (bool, complex, float, int, str)
 """Python types reported by their plain name"""
@@ -54,9 +54,6 @@ DATACLASS_METHODS = frozenset(
     )
 )
 """Methods that @dataclass may add to a class"""
-
-ATTRIBUTES_SECTION = re.compile(r"\n\s*Attributes\s*\n\s*-+\s*(?:\n|$)")
-"""Header of the NumPy Attributes section of the generated class docstrings"""
 
 COMPILER_METHODS = frozenset(("__annotate__", "__annotate_func__"))
 """Functions created by the compiler for lazy annotations (Python 3.14)"""
@@ -287,9 +284,8 @@ def _class_info(cls):
         set() if mother_cls is None else {f.name for f in _class_fields(mother_cls)}
     )
     own_names = set(_own_annotations(cls))
-    descriptions = _attribute_docstrings(cls) or _docstring_attributes(cls)
     properties = [
-        _prop_info(cls, field, descriptions.get(field.name, ""))
+        _prop_info(cls, field, getattr(field.field, "description", None) or "")
         for field in _class_fields(cls)
         if field.name in own_names or field.name not in mother_fields
     ]
@@ -321,8 +317,9 @@ def _class_desc(cls):
     doc = cls.__doc__
     if not doc or doc.startswith(cls.__name__ + "("):  # dataclass default doc
         return ""
-    desc = ATTRIBUTES_SECTION.split(cleandoc(doc), maxsplit=1)[0]
-    desc = desc.strip()
+    lines = cleandoc(doc).splitlines()
+    start, _ = section_span(lines, "Attributes")
+    desc = "\n".join(lines[:start]).strip()
     # The generator falls back on the class name when no description is set
     return "" if desc == cls.__name__ else desc
 
@@ -350,69 +347,6 @@ def _own_constants(cls):
         for name, value in vars(cls).items()
         if name.isupper() and not isinstance(value, type) and not callable(value)
     ]
-
-
-def _attribute_docstrings(cls):
-    """Map each field of the class body to the docstring written below it."""
-    try:
-        path = getsourcefile(cls)
-        if path is None:
-            return {}
-        with open(path, encoding="utf-8") as source_file:
-            module = ast.parse(source_file.read())
-    except (OSError, TypeError, SyntaxError):  # no source (e.g. frozen app)
-        return {}
-    class_node = next(
-        (
-            node
-            for node in module.body
-            if isinstance(node, ast.ClassDef) and node.name == cls.__name__
-        ),
-        None,
-    )
-    if class_node is None:
-        return {}
-    descriptions = {}
-    for node, next_node in zip(class_node.body, class_node.body[1:]):
-        if (
-            isinstance(node, ast.AnnAssign)
-            and isinstance(node.target, ast.Name)
-            and isinstance(next_node, ast.Expr)
-            and isinstance(next_node.value, ast.Constant)
-            and isinstance(next_node.value.value, str)
-        ):
-            descriptions[node.target.id] = next_node.value.value
-    return descriptions
-
-
-def _docstring_attributes(cls):
-    """Map the fields to their description in the class docstring.
-
-    Fallback when the module source is not available. The generator writes a
-    NumPy "Attributes" section where each description is followed by a
-    "Unit: ...; Default: ..." line.
-    """
-    doc = cls.__doc__
-    if not doc:
-        return {}
-    parts = ATTRIBUTES_SECTION.split(cleandoc(doc), maxsplit=1)
-    if len(parts) < 2:
-        return {}
-    descriptions = {}
-    lines = None
-    for line in parts[1].splitlines():
-        # A raw newline in a description can prevent cleandoc from dedenting
-        header = re.match(r"^\s*(\w+) : \S", line)
-        if header:
-            lines = descriptions.setdefault(header.group(1), [])
-        elif lines is not None and not re.match(r"^\s*(Unit|Default): ", line):
-            lines.append(line.strip())
-    return {
-        name: "" if desc == "No description provided." else desc
-        for name, desc in (
-            (name, "\n".join(lines)) for name, lines in descriptions.items()
-        )
-    }
 
 
 class _FieldRecord(NamedTuple):

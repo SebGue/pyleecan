@@ -183,6 +183,9 @@ v2 is faster.
   go through it. No parent link to set on each assignment, no reference cycle: an object is freed when it is no
   longer used.
 - Imports: the libraries (`matplotlib`, `scipy`, `vtk`, `pandas`...) are loaded when they are used.
+- Imports: the field descriptions are read from the class docstrings, not from the source of the modules (which
+  an executable may not have): every class 1.27 s -> 0.49 s, the simulation classes 0.58 s -> 0.25 s (Linux,
+  Python 3.13, 2026-12-04, before the table above was measured again).
 - FEMM: the air gap flux density is read by one call for each time step (simulation with losses: 31 s -> 21 s).
 - Memory of a simulation: 451 MB (1045 MB in v1).
 - FEMM 5.0 (Windows, without window): 3 to 4.6 times faster than FEMM 4.2, which still works. Version: environment

@@ -8,6 +8,7 @@ The API pages are generated from the docstrings (``autosummary``, ``docs/_build`
 
 import pyleecan
 from pyleecan._core.class_info import attributes_section
+from pyleecan._core.docstring_sections import section_span
 
 project = "pyleecan"
 """Name of the project"""
@@ -95,31 +96,11 @@ def add_attributes(app, what, name, obj, options, lines):
     section = attributes_section(obj)
     if not section:
         return
-    start, end = _section_span(lines, "Attributes")
+    start, end = section_span(lines, "Attributes")
     if start is None:
         start = end = len(lines)
         section = ["", *section]
     lines[start:end] = [*section, ""] if end < len(lines) else section
-
-
-def _section_span(lines, title):
-    """(first line, line after the last one) of a NumPy section, (None, None) if absent"""
-
-    def is_header(index):
-        return (
-            index + 1 < len(lines)
-            and lines[index].strip()
-            and not lines[index].startswith(" ")
-            and set(lines[index + 1].strip()) == {"-"}
-        )
-
-    for start in range(len(lines)):
-        if lines[start].strip() == title and is_header(start):
-            end = start + 2
-            while end < len(lines) and not is_header(end):
-                end += 1
-            return start, end
-    return None, None
 
 
 def skip_field(app, what, name, obj, skip, options):

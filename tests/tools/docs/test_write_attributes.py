@@ -6,7 +6,7 @@ from tests.data import REPO_DIR
 
 sys.path.insert(0, str(REPO_DIR / "tools" / "docs"))
 
-from write_attributes import render, section_span, updated_doc  # noqa: E402
+from write_attributes import render, updated_doc  # noqa: E402
 
 from pyleecan.slot.slot_w11 import SlotW11  # noqa: E402
 
@@ -28,20 +28,3 @@ def test_render():
     """Docstring source at the indentation of a class body"""
     assert render("One line", "") == '    """One line"""\n'
     assert render("Title\n\nText", "r") == '    r"""Title\n\n    Text\n    """\n'
-
-
-def test_section_span():
-    lines = [
-        "Title",
-        "",
-        "Attributes",
-        "----------",
-        "a : int",
-        "",
-        "Notes",
-        "-----",
-        "x",
-    ]
-    assert section_span(lines, "Attributes") == (2, 6)
-    assert section_span(lines, "Notes") == (6, 9)
-    assert section_span(lines, "Returns") == (None, None)

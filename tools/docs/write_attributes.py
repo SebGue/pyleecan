@@ -16,45 +16,10 @@ from inspect import cleandoc, getsourcefile
 from pathlib import Path
 
 from pyleecan._core.class_info import ClassInfo, attributes_section
+from pyleecan._core.docstring_sections import section_span
 
 INDENT = "    "
 """Indentation of the docstring of a class of a module"""
-
-
-def section_span(lines, title):
-    """(first line, line after the last one) of a NumPy section, (None, None) if absent.
-
-    Parameters
-    ----------
-    lines : list[str]
-        Lines of a docstring, without its indentation
-    title : str
-        Title of the section
-
-    Returns
-    -------
-    start : int or None
-        Index of the title line
-    end : int or None
-        Index of the title of the next section, or the number of lines
-    """
-
-    def is_header(index):
-        return (
-            index + 1 < len(lines)
-            and bool(lines[index].strip())
-            and not lines[index].startswith(" ")
-            and len(lines[index + 1].strip()) >= 3
-            and set(lines[index + 1].strip()) == {"-"}
-        )
-
-    for start in range(len(lines)):
-        if lines[start].strip() == title and is_header(start):
-            end = start + 2
-            while end < len(lines) and not is_header(end):
-                end += 1
-            return start, end
-    return None, None
 
 
 def updated_doc(cls, doc):
