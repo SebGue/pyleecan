@@ -22,7 +22,35 @@ if TYPE_CHECKING:
 
 
 class InputFlux(InputCurrent):
-    """Input to skip the magnetic module and start with the structural one"""
+    """Input to skip the magnetic module and start with the structural one
+
+    Attributes
+    ----------
+    per_a : int
+        Angle periodicity
+        Default: 1
+    per_t : int
+        Time periodicity
+        Default: 1
+    is_antiper_a : bool
+        If angle is antiperiodic
+        Default: False
+    is_antiper_t : bool
+        If time is antiperiodic
+        Default: False
+    B_dict : dict or None
+        Dict of Import objects or lists for each component of the flux
+        Default: None
+    unit : str or None
+        Unit of the flux if not T
+        Default: None
+    slice : ndarray or None
+        Slice axis values
+        Unit: m; Default: None
+    B_enforced : VectorField or None
+        Airgap flux density as VectorField object
+        Default: None
+    """
 
     per_a: int = 1
     """Angle periodicity"""

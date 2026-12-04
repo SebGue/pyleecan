@@ -12,7 +12,14 @@ if TYPE_CHECKING:
 
 
 class ImportMatrixVal(ImportMatrix):
-    """Import directly the value from the object"""
+    """Import directly the value from the object
+
+    Attributes
+    ----------
+    value : ndarray or None
+        The matrix to return
+        Default: None
+    """
 
     value: NDArray | None = None
     """The matrix to return"""

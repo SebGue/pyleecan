@@ -12,7 +12,20 @@ if TYPE_CHECKING:
 
 
 class RuleEquation(Rule):
-    """simple rules"""
+    """simple rules
+
+    Attributes
+    ----------
+    param : list or None
+        dict all parameters
+        Default: None
+    equation : str or None
+        conversion paramter to pyleecan (Y are always on other side
+        Default: None
+    file_name : str or None
+        use just to debug, give name of file
+        Default: None
+    """
 
     param: list[Any] | None = None
     """dict all parameters"""

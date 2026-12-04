@@ -16,7 +16,20 @@ if TYPE_CHECKING:
 
 
 class HoleUD(HoleMag):
-    """User defined hole from list of surface"""
+    """User defined hole from list of surface
+
+    Attributes
+    ----------
+    surf_list : [Surface] or None
+        List of surface to draw the Hole. Surfaces must be ordered in trigo order, label must contain HoleMagnet for Magnet and Hole for holes
+        Default: []
+    magnet_dict : {Magnet} or None
+        dictionary with the magnet for the Hole (None to remove magnet, key should be magnet_X)
+        Default: {}
+    name : str
+        Name of the hole (for save)
+        Default: ""
+    """
 
     surf_list: list[Surface] = Field(default_factory=list)
     """List of surface to draw the Hole. Surfaces must be ordered in trigo order, label must contain HoleMagnet for Magnet and Hole for holes"""

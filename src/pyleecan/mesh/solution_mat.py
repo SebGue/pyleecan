@@ -11,7 +11,23 @@ from pyleecan.mesh.solution import Solution
 
 
 class SolutionMat(Solution):
-    """Define a Solution with ndarray object."""
+    """Define a Solution with ndarray object.
+
+    Attributes
+    ----------
+    field : ndarray or None
+        Matrix/Vector of the numerical values of the solutions.
+        Default: None
+    indice : ndarray or None
+        Indices of loaded elements. Set to None if all elements are loaded
+        Default: None
+    axis_name : list or None
+        List of axis names (e.g. "time", "direction")
+        Default: None
+    axis_size : list or None
+        List of axis sizes
+        Default: None
+    """
 
     field: NDArray | None = None
     """Matrix/Vector of the numerical values of the solutions."""

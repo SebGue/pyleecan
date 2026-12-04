@@ -39,7 +39,23 @@ if TYPE_CHECKING:
 
 
 class HoleM54(Hole):
-    """Arc Hole for SyRM"""
+    """Arc Hole for SyRM
+
+    Attributes
+    ----------
+    H0 : float
+        Hole depth
+        Unit: m; Default: 0.003; Minimum: 0
+    H1 : float
+        Hole width
+        Unit: m; Default: 0; Minimum: 0
+    W0 : float
+        Hole angular width
+        Unit: rad; Default: 0.013; Minimum: 0
+    R1 : float
+        Hole radius
+        Unit: m; Default: 0.02; Minimum: 0
+    """
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
     """Hole depth"""

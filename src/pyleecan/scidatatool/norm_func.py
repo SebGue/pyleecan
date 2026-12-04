@@ -10,7 +10,14 @@ if TYPE_CHECKING:
 
 
 class NormFunc(Normalization):
-    """Function normalization (lambda x: function(axis))"""
+    """Function normalization (lambda x: function(axis))
+
+    Attributes
+    ----------
+    function : function or None
+        function to apply
+        Default: None
+    """
 
     function: Callable[..., Any] | None = None
     """function to apply"""

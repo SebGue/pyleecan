@@ -24,7 +24,35 @@ if TYPE_CHECKING:
 
 
 class EEC_PMSM(EEC):
-    """Electrical Equivalent Circuit of Permanent Magnet Synchronous Machines"""
+    """Electrical Equivalent Circuit of Permanent Magnet Synchronous Machines
+
+    Attributes
+    ----------
+    Ld : float or None
+        Stator winding secant inductance along d-axis
+        Unit: H; Default: None
+    Lq : float or None
+        Stator winding secant inductance along q-axis
+        Unit: H; Default: None
+    Phid : float or None
+        Stator winding flux along d-axis
+        Unit: Wb; Default: None
+    Phiq : float or None
+        Stator winding flux along q-axis
+        Unit: Wb; Default: None
+    Phid_mag : float or None
+        Stator winding flux along d-axis in open-circuit (rotor flux linkage)
+        Unit: Wb; Default: None
+    Phiq_mag : float or None
+        Stator winding flux along q-axis in open-circuit (rotor flux linkage)
+        Unit: Wb; Default: None
+    Ld_inc : float or None
+        Stator winding incremental inductance along d-axis
+        Unit: H; Default: None
+    Lq_inc : float or None
+        Stator winding incremental inductance along q-axis
+        Unit: H; Default: None
+    """
 
     Ld: float | None = Field(default=None, json_schema_extra={"unit": "H"})
     """Stator winding secant inductance along d-axis"""

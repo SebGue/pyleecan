@@ -48,7 +48,26 @@ from pyleecan.slot.ventilation_trap import VentilationTrap
 
 
 class Convert(PyleecanModel):
-    """initialisation of conversion abstract"""
+    """initialisation of conversion abstract
+
+    Attributes
+    ----------
+    other_unit_dict : dict
+        convertion unit file .mot into unit_dict
+        Default: -1
+    other_dict : dict
+        convertion file .mot in dict
+        Default: -1
+    machine : Machine or None
+        machine pyleecan
+        Default: None
+    rules_list : list
+        list differents rules
+        Default: []
+    is_P_to_other : bool
+        booleen to select the direction of conversion
+        Default: False
+    """
 
     other_unit_dict: dict[str, Any] = Field(default_factory=dict)
     """convertion unit file .mot into unit_dict"""

@@ -4,4 +4,8 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class GaussPoint(PyleecanModel):
-    """Store set of gauss points"""
+    """Store set of gauss points
+
+    Attributes
+    ----------
+    """

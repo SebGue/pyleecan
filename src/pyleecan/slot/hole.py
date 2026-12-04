@@ -32,7 +32,23 @@ if TYPE_CHECKING:
 
 
 class Hole(PyleecanModel):
-    """Holes for lamination (abstract)"""
+    """Holes for lamination (abstract)
+
+    Attributes
+    ----------
+    Zh : int
+        Number of Hole around the circumference
+        Default: 36; Minimum: 0
+    mat_void : Material or None
+        Material of the void part of the hole (Air in general)
+        Default: Material()
+    magnetization_dict_offset : dict or None
+        Dictionary add an offset to the magnetization direction of the magnets (key=magnet_X, value=angle[rad])
+        Default: None
+    Alpha0 : float
+        Shift angle of the holes around circumference
+        Unit: rad; Default: 0; Minimum: 0; Maximum: 6.29
+    """
 
     MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
     """Color of the magnets in the plots"""

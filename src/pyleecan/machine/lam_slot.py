@@ -19,7 +19,14 @@ if TYPE_CHECKING:
 
 
 class LamSlot(Lamination):
-    """Lamination with empty Slot"""
+    """Lamination with empty Slot
+
+    Attributes
+    ----------
+    slot : Slot or None
+        lamination Slot
+        Default: Slot()
+    """
 
     slot: Slot | None = Field(default_factory=lambda: Slot())
     """lamination Slot"""

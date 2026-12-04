@@ -56,7 +56,53 @@ if TYPE_CHECKING:
 
 
 class Lamination(PyleecanModel):
-    """abstract class for lamination"""
+    """abstract class for lamination
+
+    Attributes
+    ----------
+    L1 : float
+        Lamination stack active length without radial ventilation airducts but including insulation layers between lamination sheets
+        Unit: m; Default: 0.35; Minimum: 0
+    mat_type : Material or None
+        Lamination's material
+        Default: Material()
+    Nrvd : int or None
+        number of radial air ventilation ducts in lamination
+        Default: 0; Minimum: 0
+    Wrvd : float or None
+        axial width of ventilation ducts in lamination
+        Unit: m; Default: 0; Minimum: 0
+    Kf1 : float
+        lamination stacking / packing factor
+        Default: 0.95; Minimum: 0; Maximum: 1
+    is_internal : bool
+        True for internal lamination topology, False for external lamination
+        Default: True
+    Rint : float
+        To fill
+        Unit: m; Default: 0; Minimum: 0
+    Rext : float
+        To fill
+        Unit: m; Default: 1; Minimum: 0
+    is_stator : bool
+        To fill
+        Default: True
+    axial_vent : [Hole] or None
+        Axial ventilation ducts
+        Default: []
+    notch : [Notch] or None
+        Lamination bore notches
+        Default: []
+    skew : Skew or None
+        Skew object
+        Default: None
+    bore : Bore or None
+        Bore Shape
+        Default: None
+    yoke : Bore or None
+        Yoke Shape
+        Default: None
+    """
 
     PLUS_HATCH: ClassVar[str] = "++"
     """Hatch of the conductors with a positive current in the plots"""

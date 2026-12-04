@@ -10,7 +10,23 @@ from pyleecan.scidatatool.data import Data
 
 
 class OutStruct(PyleecanModel):
-    """Gather the structural module outputs"""
+    """Gather the structural module outputs
+
+    Attributes
+    ----------
+    axes_dict : {Data} or None
+        Dict containing axes data used for Structural
+        Default: None
+    logger_name : str
+        Name of the logger to use
+        Default: "Pyleecan.Structural"
+    meshsolution : MeshSolution or None
+        FEA software mesh and solution
+        Default: MeshSolution()
+    FEA_dict : dict or None
+        dictionary containing the main FEA parameter
+        Default: None
+    """
 
     axes_dict: dict[str, Data] | None = None
     """Dict containing axes data used for Structural"""

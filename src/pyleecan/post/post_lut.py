@@ -18,7 +18,17 @@ if TYPE_CHECKING:
 
 
 class PostLUT(PostMethod):
-    """Class to generate a LUT after the corresponding simulation"""
+    """Class to generate a LUT after the corresponding simulation
+
+    Attributes
+    ----------
+    is_save_LUT : bool
+        True to save LUT in PostLUT
+        Default: True
+    file_name : str
+        File name of the file created if is_save_LUT is True
+        Default: "LUT"
+    """
 
     is_save_LUT: bool = True
     """True to save LUT in PostLUT"""

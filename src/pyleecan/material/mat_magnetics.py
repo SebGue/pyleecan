@@ -17,7 +17,35 @@ if TYPE_CHECKING:
 
 
 class MatMagnetics(PyleecanModel):
-    """magnetic material properties"""
+    """magnetic material properties
+
+    Attributes
+    ----------
+    mur_lin : float or None
+        Relative magnetic permeability
+        Default: 1; Minimum: 0
+    Brm20 : float or None
+        magnet remanence induction at 20degC
+        Unit: T; Default: 0
+    alpha_Br : float or None
+        temperature coefficient for remanent flux density
+        Default: 0
+    Wlam : float or None
+        lamination sheet width without insulation [m] (0 == not laminated)
+        Unit: m; Default: 0; Minimum: 0
+    BH_curve : ImportMatrix or None
+        nonlinear B(H) curve (two columns matrix, H and B(H))
+        Default: ImportMatrix()
+    LossData : ImportMatrix or None
+        specific loss data value triplets, i.e. B, f, P
+        Unit: W/kg; Default: ImportMatrix()
+    ModelBH : ModelBH or None
+        a model of BH curve with an analytical expression
+        Default: ModelBH()
+    is_BH_extrapolate : bool
+        True to use ModelBH to fit input data and extrapolate BH curve
+        Default: False
+    """
 
     mur_lin: float | None = Field(default=1, ge=0)
     """Relative magnetic permeability"""

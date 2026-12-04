@@ -41,7 +41,35 @@ if TYPE_CHECKING:
 
 
 class SlotW27(Slot):
-    """semi-closed trapezoidal without fillet without wedge (flat bottom)"""
+    """semi-closed trapezoidal without fillet without wedge (flat bottom)
+
+    Attributes
+    ----------
+    H0 : float
+        Slot isthmus height.
+        Unit: m; Default: 0.003; Minimum: 0
+    H1 : float
+        Slot first part height
+        Unit: m; Default: 0; Minimum: 0
+    H2 : float
+        Slot second part height
+        Unit: m; Default: 0.02; Minimum: 0
+    W0 : float
+        Slot isthmus width.
+        Unit: m; Default: 0.003; Minimum: 0
+    W1 : float
+        Slot top width.
+        Unit: m; Default: 0.013; Minimum: 0
+    W2 : float
+        Slot middle width
+        Unit: m; Default: 0.01; Minimum: 0
+    W3 : float
+        Slot bottom width.
+        Unit: m; Default: 0.003; Minimum: 0
+    is_trap_wind : bool
+        If True, split the winding on the  trapezium bases. Else split at the middle height as usual
+        Default: False
+    """
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus height."""

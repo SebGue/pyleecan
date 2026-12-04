@@ -9,7 +9,17 @@ from pyleecan.machine.machine_sync import MachineSync
 
 
 class MachineLSPM(MachineSync):
-    """Line Start Permanent Magnet Machine"""
+    """Line Start Permanent Magnet Machine
+
+    Attributes
+    ----------
+    rotor : LamSquirrelCageMag or None
+        Machine's Rotor
+        Default: LamSquirrelCageMag()
+    stator : LamSlotWind or None
+        Machine's Stator
+        Default: LamSlotWind()
+    """
 
     rotor: LamSquirrelCageMag = Field(default_factory=lambda: LamSquirrelCageMag())
     """Machine's Rotor"""

@@ -18,7 +18,23 @@ if TYPE_CHECKING:
 
 
 class Data(PyleecanModel):
-    """Abstract class for all kinds of data"""
+    """Abstract class for all kinds of data
+
+    Attributes
+    ----------
+    symbol : str
+        Symbol of the variable (in latex syntax)
+        Default: ""
+    name : str
+        Name of the physical quantity (to be used in plots)
+        Default: ""
+    unit : str
+        Unit of the physical quantity (to be used in plots)
+        Default: ""
+    normalizations : {Normalization}
+        Normalizations available for the field and its axes
+        Default: {}
+    """
 
     symbol: str = ""
     """Symbol of the variable (in latex syntax)"""

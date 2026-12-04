@@ -9,7 +9,20 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class ModelBH(PyleecanModel):
-    """Abstract class for BH curve model"""
+    """Abstract class for BH curve model
+
+    Attributes
+    ----------
+    Bmax : float or None
+        Max value of B for extrapolation
+        Unit: T; Default: 2.31
+    Hmax : float or None
+        Max value of H for extrapolation
+        Unit: A/m; Default: None
+    delta : float or None
+        Step value for H
+        Unit: A/m; Default: 100
+    """
 
     Bmax: float | None = Field(default=2.31, json_schema_extra={"unit": "T"})
     """Max value of B for extrapolation"""

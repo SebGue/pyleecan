@@ -40,7 +40,14 @@ if TYPE_CHECKING:
 
 
 class SlotM18(Slot):
-    """Polar Ring magnet"""
+    """Polar Ring magnet
+
+    Attributes
+    ----------
+    H0 : float
+        Magnet Height
+        Unit: m; Default: 0.001; Minimum: 0
+    """
 
     H0: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
     """Magnet Height"""

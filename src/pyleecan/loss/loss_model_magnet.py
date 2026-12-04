@@ -26,7 +26,11 @@ if TYPE_CHECKING:
 
 
 class LossModelMagnet(LossModel):
-    """Magnet Loss Model Class"""
+    """Magnet Loss Model Class
+
+    Attributes
+    ----------
+    """
 
     def comp_kseg(self, machine: Machine) -> float:
         """Calculate segmentation coefficient from:

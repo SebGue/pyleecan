@@ -15,7 +15,23 @@ if TYPE_CHECKING:
 
 
 class Slot19(Slot):
-    """trapezoidal slot with rounded bottom"""
+    """trapezoidal slot with rounded bottom
+
+    Attributes
+    ----------
+    W0 : float
+        Slot top width
+        Unit: m; Default: 0.013; Minimum: 0
+    H0 : float
+        Slot height
+        Unit: m; Default: 0.02; Minimum: 0
+    W1 : float
+        Slot bottom width.
+        Unit: m; Default: 0.01; Minimum: 0
+    Wx_is_rad : bool
+        Wx unit, False for m, True for rad
+        Default: False
+    """
 
     W0: float = Field(default=0.013, ge=0, json_schema_extra={"unit": "m"})
     """Slot top width"""

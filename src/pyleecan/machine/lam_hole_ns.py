@@ -18,7 +18,17 @@ if TYPE_CHECKING:
 
 
 class LamHoleNS(LamH):
-    """Lamination with Hole with or without magnet or winding with different hole for North/South pole"""
+    """Lamination with Hole with or without magnet or winding with different hole for North/South pole
+
+    Attributes
+    ----------
+    hole_north : [Hole] or None
+        lamination Holes for North pole
+        Default: []
+    hole_south : [Hole] or None
+        lamination Holes for South pole
+        Default: []
+    """
 
     hole_north: list[Hole] = Field(default_factory=list)
     """lamination Holes for North pole"""

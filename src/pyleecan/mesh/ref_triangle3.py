@@ -8,7 +8,11 @@ from pyleecan.mesh.ref_element import RefElement
 
 
 class RefTriangle3(RefElement):
-    """Store triangle elements for 2D mesh"""
+    """Store triangle elements for 2D mesh
+
+    Attributes
+    ----------
+    """
 
     def get_element_area(self, element_coordinate: np.ndarray) -> np.ndarray:
         """Return the area of the elements.

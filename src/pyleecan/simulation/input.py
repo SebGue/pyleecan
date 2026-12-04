@@ -32,7 +32,32 @@ PHASE_DIR_REF = -1
 
 
 class Input(PyleecanModel):
-    """Starting data of the simulation"""
+    """Starting data of the simulation
+
+    Attributes
+    ----------
+    time : ImportMatrix or None
+        Electrical time vector (no symmetry) to import
+        Unit: s; Default: None
+    angle : ImportMatrix or None
+        Electrical position vector (no symmetry) to import
+        Unit: rad; Default: None
+    Nt_tot : int
+        Time discretization
+        Default: 2048; Minimum: 1
+    Nrev : float or None
+        Number of rotor revolution (to compute the final time)
+        Default: None; Minimum: 0
+    Na_tot : int
+        Angular discretization
+        Default: 2048; Minimum: 1
+    OP : OP or None
+        Operating Point
+        Default: None
+    t_final : float or None
+        To enforce final time
+        Default: None
+    """
 
     time: ImportMatrix | None = Field(default=None, json_schema_extra={"unit": "s"})
     """Electrical time vector (no symmetry) to import"""

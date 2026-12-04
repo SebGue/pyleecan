@@ -8,7 +8,23 @@ from pyleecan.simulation.op import OP
 
 
 class OPdq(OP):
-    """Operating Point defined in DQH frame"""
+    """Operating Point defined in DQH frame
+
+    Attributes
+    ----------
+    Id_ref : float or None
+        d-axis current rms value
+        Unit: Arms; Default: None
+    Iq_ref : float or None
+        q-axis current rms value
+        Unit: Arms; Default: None
+    Ud_ref : float or None
+        d-axis voltage rms value
+        Unit: Vrms; Default: None
+    Uq_ref : float or None
+        q-axis voltage rms value
+        Unit: Vrms; Default: None
+    """
 
     Id_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
     """d-axis current rms value"""

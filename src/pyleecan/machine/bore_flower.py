@@ -29,7 +29,17 @@ if TYPE_CHECKING:
 
 
 class BoreFlower(Bore):
-    """Class for Bore flower shape"""
+    """Class for Bore flower shape
+
+    Attributes
+    ----------
+    N : int
+        Number of flower arc
+        Default: 8; Minimum: 0
+    Rarc : float
+        Radius of the flower arc
+        Unit: m; Default: 0.01; Minimum: 0
+    """
 
     MAGNET_COLOR: ClassVar = PlotValue("COLOR_DICT", "MAGNET_COLOR")
     """Color of the magnets in the plots"""

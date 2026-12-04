@@ -4,7 +4,11 @@ from pyleecan.machine.machine import Machine
 
 
 class MachineSync(Machine):
-    """Abstract class for synchronous machine"""
+    """Abstract class for synchronous machine
+
+    Attributes
+    ----------
+    """
 
     def comp_angle_rotor_initial(self) -> float:
         """Compute rotor initial angle between rotor and stator d-axes

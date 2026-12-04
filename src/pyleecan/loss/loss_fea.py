@@ -28,7 +28,44 @@ if TYPE_CHECKING:
 
 
 class LossFEA(Loss):
-    """Simplified loss module, with predefined loss models for a quick setup"""
+    """Simplified loss module, with predefined loss models for a quick setup
+
+    Attributes
+    ----------
+    k_ed_enforced : float or None
+        User-defined eddy-current loss coefficient to enforce in Bertotti and Steinmetz iron loss model
+        Unit: W/(m3*T2*Hz2); Default: None
+    k_hy_enforced : float or None
+        User-defined hysteresis loss coefficient to enforce in Bertotti and Steinmetz iron loss model
+        Unit: W/(m3*T2*Hz); Default: None
+    k_p_enforced : float or None
+        User-defined proximity loss coefficient to enforce in proximity loss model
+        Unit: W/(m3*T2*Hz2); Default: None
+    type_skin_effect : int
+        Skin effect for resistance calculation (0 to ignore skin effect, 1 to consider it)
+        Default: 1
+    type_loss_model_core : str
+        Loss model for iron cores : "Bertotti" or "Steinmetz"
+        Default: "Steinmetz"
+    is_stacking_factor : bool
+        True to consider lamination stacking factor when calculating core losses
+        Default: True
+    k_ex_enforced : float or None
+        User-defined hysteresis loss coefficient to enforce in Bertotti iron loss model
+        Unit: W/(m3*T2*Hz2); Default: None
+    alpha_B_enforced : float or None
+        User-defined hysteresis loss exponent for flux density to enforce for in Bertotti and Steinmetz model
+        Default: None
+    is_calc_windage_loss : bool
+        True to calculate windage losses in the airgap
+        Default: False
+    alpha_f_enforced : float or None
+        User-defined hysteresis loss exponent for frequency to enforce for in Steinmetz model
+        Default: None
+    is_dynamic : bool
+        False to calculate average losses in frequency domain, True to calculate dynamic losses over time (not validated yet)
+        Default: False
+    """
 
     k_ed_enforced: float | None = Field(
         default=None, json_schema_extra={"unit": "W/(m3*T2*Hz2)"}

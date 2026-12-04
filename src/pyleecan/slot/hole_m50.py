@@ -44,7 +44,47 @@ if TYPE_CHECKING:
 
 
 class HoleM50(HoleMag):
-    """V shape slot for buried magnet"""
+    """V shape slot for buried magnet
+
+    Attributes
+    ----------
+    H0 : float
+        Slot depth
+        Unit: m; Default: 0.003; Minimum: 0
+    W0 : float
+        Slot opening
+        Unit: m; Default: 0.003; Minimum: 0
+    H1 : float
+        Distance from the lamination Bore
+        Unit: m; Default: 0; Minimum: 0
+    W1 : float
+        Tooth width (at V bottom)
+        Unit: m; Default: 0.013; Minimum: 0
+    H2 : float
+        Additional depth for the magnet
+        Unit: m; Default: 0.02; Minimum: 0
+    W2 : float
+        Distance Magnet to bottom of the V
+        Unit: m; Default: 0.01; Minimum: 0
+    H3 : float
+        Magnet Height
+        Unit: m; Default: 0.01; Minimum: 0
+    W3 : float
+        Tooth width (at V top)
+        Unit: m; Default: 0.01; Minimum: 0
+    H4 : float
+        Slot top height
+        Unit: m; Default: 0; Minimum: 0
+    W4 : float
+        Magnet Width
+        Unit: m; Default: 0.01; Minimum: 0
+    magnet_0 : Magnet or None
+        First Magnet
+        Default: Magnet()
+    magnet_1 : Magnet or None
+        Second Magnet
+        Default: Magnet()
+    """
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
     """Slot depth"""

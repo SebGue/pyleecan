@@ -36,7 +36,38 @@ if TYPE_CHECKING:
 
 
 class HoleM57(HoleMag):
-    """V shape slot for buried magnet"""
+    """V shape slot for buried magnet
+
+    Attributes
+    ----------
+    W0 : float
+        V angle
+        Unit: rad; Default: 0.2; Minimum: 0; Maximum: 3.15
+    H1 : float
+        Distance from the lamination Bore
+        Unit: m; Default: 0; Minimum: 0
+    W1 : float
+        Tooth width (at V bottom)
+        Unit: m; Default: 0.013; Minimum: 0
+    H2 : float
+        Magnet height
+        Unit: m; Default: 0.02; Minimum: 0
+    W2 : float
+        Distance Magnet to top of the V
+        Unit: m; Default: 0.01; Minimum: 0
+    W3 : float
+        Tooth width (at V top)
+        Unit: m; Default: 0.01; Minimum: 0
+    W4 : float
+        Magnet Width
+        Unit: m; Default: 0.01; Minimum: 0
+    magnet_0 : Magnet or None
+        First Magnet
+        Default: Magnet()
+    magnet_1 : Magnet or None
+        Second Magnet
+        Default: Magnet()
+    """
 
     W0: float = Field(default=0.2, ge=0, le=3.15, json_schema_extra={"unit": "rad"})
     """V angle"""

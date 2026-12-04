@@ -8,7 +8,14 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class Line(PyleecanModel):
-    """Abstract geometry class (A line between two points)"""
+    """Abstract geometry class (A line between two points)
+
+    Attributes
+    ----------
+    prop_dict : dict or None
+        Property dictionary
+        Default: None
+    """
 
     LINE_NPOINT_D: ClassVar = 1
     """Default number of points added inside a line in discretize"""

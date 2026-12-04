@@ -7,7 +7,26 @@ from pyleecan.import_data.import_matrix import ImportMatrix
 
 
 class ImportGenVectSin(ImportMatrix):
-    """To generate a Sinus vector"""
+    """To generate a Sinus vector
+
+    Attributes
+    ----------
+    f : float
+        Frequency of the sinus to generate
+        Unit: Hz; Default: 100; Minimum: 0
+    A : float
+        Amplitude of the sinus to generate
+        Default: 1
+    Phi : float
+        Phase of the sinus to generate
+        Default: 0; Minimum: -6.29; Maximum: 6.29
+    N : int
+        Length of the vector to generate
+        Default: 1024; Minimum: 0
+    Tf : float
+        End time of the sinus generation
+        Unit: s; Default: 1; Minimum: 0
+    """
 
     f: float = Field(default=100, ge=0, json_schema_extra={"unit": "Hz"})
     """Frequency of the sinus to generate"""

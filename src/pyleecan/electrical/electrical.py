@@ -24,7 +24,35 @@ if TYPE_CHECKING:
 
 
 class Electrical(PyleecanModel):
-    """Electric module object for electrical equivalent circuit simulation"""
+    """Electric module object for electrical equivalent circuit simulation
+
+    Attributes
+    ----------
+    eec : EEC or None
+        Electrical Equivalent Circuit
+        Default: None
+    logger_name : str
+        Name of the logger to use
+        Default: "Pyleecan.Electrical"
+    freq_max : float
+        Maximum frequency to calculate voltage and current harmonics
+        Unit: Hz; Default: 40000
+    LUT_enforced : LUT or None
+        Look-Up Tables to update equivalent circuit parameters
+        Default: None
+    Tsta : float
+        Average stator temperature for Electrical calculation
+        Unit: deg Celsius; Default: 20
+    Trot : float
+        Average rotor temperature for Electrical calculation
+        Unit: deg Celsius; Default: 20
+    type_skin_effect : int
+        Skin effect for resistance and inductance
+        Default: 1
+    is_skin_effect_inductance : bool
+        True to include skin effect on inductance if type_skin_effect != False
+        Default: True
+    """
 
     eec: EEC | None = None
     """Electrical Equivalent Circuit"""

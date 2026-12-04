@@ -12,7 +12,26 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class UseCaseResult(PyleecanModel):
-    """Result of a use case: the output of its simulation, the values asked, the comparison with the references"""
+    """Result of a use case: the output of its simulation, the values asked, the comparison with the references
+
+    Attributes
+    ----------
+    name : str
+        Name of the use case
+        Default: ""
+    fidelity : str
+        Fidelity of the run ("full", "fast")
+        Default: "full"
+    output : Output or None
+        Output of the simulation (an XOutput for several operating points, a LUTdq for a look-up table)
+        Default: None
+    values : dict
+        Values asked, by name (numbers, arrays, objects)
+        Default: {}
+    references : list
+        Expected values of the fidelity of the run
+        Default: []
+    """
 
     name: str = ""
     """Name of the use case"""

@@ -16,7 +16,17 @@ if TYPE_CHECKING:
 
 
 class Conductor(PyleecanModel):
-    """abstact class for conductors"""
+    """abstact class for conductors
+
+    Attributes
+    ----------
+    cond_mat : Material or None
+        Material of the conductor
+        Default: Material()
+    ins_mat : Material or None
+        Material of the insulation
+        Default: Material()
+    """
 
     COND_COLOR: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS", 0)
     """Color of the conductors in the plots"""

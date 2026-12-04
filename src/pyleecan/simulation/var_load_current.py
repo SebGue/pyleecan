@@ -10,7 +10,11 @@ from pyleecan.simulation.var_load import VarLoad
 
 
 class VarLoadCurrent(VarLoad):
-    """Generate a multisimulation with InputCurrent at variable operating point"""
+    """Generate a multisimulation with InputCurrent at variable operating point
+
+    Attributes
+    ----------
+    """
 
     def generate_simulation_list(self, ref_simu: Simulation) -> dict:
         """Generate all the simulation for the multi-simulation

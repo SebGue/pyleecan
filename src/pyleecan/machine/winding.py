@@ -28,7 +28,71 @@ if TYPE_CHECKING:
 
 
 class Winding(PyleecanModel):
-    """Winding class generating connection matrix using Star of slots method (coupling with SWAT-EM)"""
+    """Winding class generating connection matrix using Star of slots method (coupling with SWAT-EM)
+
+    Attributes
+    ----------
+    is_reverse_wind : bool
+        True to reverse the default winding algorithm along the airgap (c, b, a instead of a, b, c along the trigonometric direction)
+        Default: False
+    Nslot_shift_wind : int
+        Number of slots to shift the coils obtained with pyleecan winding algorithm (a, b, c becomes b, c, a with Nslot_shift_wind=1)
+        Default: 0
+    qs : int
+        number of phases
+        Default: 3; Minimum: 0
+    Ntcoil : int
+        number of turns per coil
+        Default: 7; Minimum: 1
+    Npcp : int
+        number of parallel circuits per phase
+        Default: 2; Minimum: 1
+    type_connection : int
+        Winding connection : 0 star (Y), 1 triangle (delta), -1 no connection
+        Default: 0; Minimum: -1; Maximum: 1
+    p : int
+        pole pairs number
+        Default: 3; Minimum: 1
+    Lewout : float
+        straight length of the conductors outside the lamination before the curved part of winding overhang [m] - can be negative to tune the average turn length (only used in voltage driven simulations)
+        Unit: m; Default: 0.015; Minimum: 0
+    conductor : Conductor or None
+        Winding's conductor
+        Default: Conductor()
+    coil_pitch : int or None
+        Distance (in slot) between a conductor of a certain phase and the corresponding return conductor
+        Default: 1
+    wind_mat : ndarray or None
+        Winding matrix calculated with Star of slots (from SWAT_EM package)
+        Default: None
+    Nlayer : int
+        Number of different coils in a slot
+        Default: 1; Minimum: 1
+    per_a : int or None
+        Number of spatial periods of the winding
+        Default: None; Minimum: 1
+    is_aper_a : bool or None
+        True if the winding is anti-periodic over space
+        Default: None
+    end_winding : EndWinding or None
+        End Winding's definition
+        Default: EndWinding()
+    is_reverse_layer : bool
+        True to reverse the layers (rad from False to Nrad-True => Nrad-True to False)
+        Default: False
+    is_change_layer : bool
+        True to change the layer from radial to tangential or tangential to radial
+        Default: False
+    is_permute_B_C : bool
+        True to permute phase B and phase C
+        Default: False
+    dual_tri_phase_shift : float or None
+        Phase shift between both tri-phase systems in dual-tri-phase case
+        Unit: rad; Default: None
+    is_wye : bool
+        True if the alimentation is wye (else delta)
+        Default: True
+    """
 
     PHASE_COLORS: ClassVar = PlotValue("COLOR_DICT", "PHASE_COLORS")
     """Colors of the phases in the plots"""

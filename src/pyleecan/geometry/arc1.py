@@ -14,7 +14,23 @@ from pyleecan.geometry.arc import Arc
 
 
 class Arc1(Arc):
-    """An arc between two points (defined by a radius)"""
+    """An arc between two points (defined by a radius)
+
+    Attributes
+    ----------
+    begin : complex
+        begin point of the arc
+        Default: 0
+    end : complex
+        end point of the arc
+        Default: 0
+    radius : float
+        Radius of the arc (can be + or -)
+        Default: 0
+    is_trigo_direction : bool
+        Rotation direction of the arc
+        Default: True
+    """
 
     begin: Complex = 0j
     """begin point of the arc"""

@@ -10,7 +10,29 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class OP(PyleecanModel):
-    """Define the Operating Point of the simulation"""
+    """Define the Operating Point of the simulation
+
+    Attributes
+    ----------
+    N0 : float or None
+        Rotor speed
+        Unit: rpm; Default: None
+    felec : float or None
+        Electrical Frequency
+        Unit: Hz; Default: None
+    Tem_av_ref : float or None
+        Output average electromagnetic torque
+        Unit: N.m; Default: None
+    Pem_av_ref : float or None
+        Output average Electromagnetic Power
+        Unit: W; Default: None
+    Pem_av_in : float or None
+        Input average power (e.g. for generator mode)
+        Unit: W; Default: None
+    efficiency : float or None
+        Efficiency
+        Default: None
+    """
 
     N0: float | None = Field(default=None, json_schema_extra={"unit": "rpm"})
     """Rotor speed"""

@@ -13,7 +13,14 @@ if TYPE_CHECKING:
 
 
 class CondType22(Conductor):
-    """conductor with only surface definition without specifc shape nor isolation"""
+    """conductor with only surface definition without specifc shape nor isolation
+
+    Attributes
+    ----------
+    Sbar : float
+        Surface of the Slot
+        Unit: m; Default: 0.01; Minimum: 0
+    """
 
     Sbar: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
     """Surface of the Slot"""

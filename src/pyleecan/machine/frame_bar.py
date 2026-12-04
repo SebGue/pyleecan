@@ -19,7 +19,17 @@ if TYPE_CHECKING:
 
 
 class FrameBar(Frame):
-    """machine frame with polar structural bars between frame and outer lamination"""
+    """machine frame with polar structural bars between frame and outer lamination
+
+    Attributes
+    ----------
+    Nbar : int
+        Number of bars
+        Unit: m; Default: 8; Minimum: 1
+    wbar : float
+        Width of bars
+        Unit: m; Default: 0.01; Minimum: 0
+    """
 
     Nbar: int = Field(default=8, ge=1, json_schema_extra={"unit": "m"})
     """Number of bars"""

@@ -10,7 +10,23 @@ from pyleecan.material.model_bh import ModelBH
 
 
 class ModelBH_Langevin(ModelBH):
-    """Abstract class for BH curve model"""
+    """Abstract class for BH curve model
+
+    Attributes
+    ----------
+    Bs : float or None
+        To enforc Saturation flux density
+        Unit: T; Default: None
+    a : float or None
+        To enforce Saturation parameter a
+        Default: None
+    param1 : float
+        Init value for Bs for fitting algorithm
+        Default: 1.89
+    param2 : float
+        Init value for a for fitting algorithm
+        Default: 240
+    """
 
     Bs: float | None = Field(default=None, json_schema_extra={"unit": "T"})
     """To enforc Saturation flux density"""

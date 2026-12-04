@@ -29,7 +29,20 @@ if TYPE_CHECKING:
 
 
 class LamSlotMagNS(LamSlotM):
-    """Lamination with Slot for Magnets with uneven north/south"""
+    """Lamination with Slot for Magnets with uneven north/south
+
+    Attributes
+    ----------
+    magnet_north : Magnet or None
+        North Magnet of the lamination
+        Default: Magnet()
+    magnet_south : Magnet or None
+        South Magnet of the lamination
+        Default: Magnet()
+    slot_south : Slot or None
+        South slot of the lamination
+        Default: Slot()
+    """
 
     magnet_north: Magnet | None = Field(
         default_factory=lambda: import_class("Magnet")()

@@ -8,7 +8,17 @@ from pyleecan.machine.machine_async import MachineAsync
 
 
 class MachineDFIM(MachineAsync):
-    """Doubly Fed Induction Machine"""
+    """Doubly Fed Induction Machine
+
+    Attributes
+    ----------
+    rotor : LamSlotWind or None
+        Machine's Rotor
+        Default: LamSlotWind()
+    stator : LamSlotWind or None
+        Machine's Stator
+        Default: LamSlotWind()
+    """
 
     rotor: LamSlotWind = Field(default_factory=lambda: LamSlotWind())
     """Machine's Rotor"""

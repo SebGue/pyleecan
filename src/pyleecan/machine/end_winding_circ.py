@@ -14,7 +14,14 @@ if TYPE_CHECKING:
 
 
 class EndWindingCirc(EndWinding):
-    """Class of the machine's end winding assuming a circular shape"""
+    """Class of the machine's end winding assuming a circular shape
+
+    Attributes
+    ----------
+    coil_pitch : float or None
+        effective coil pitch (override) for length calculation
+        Default: None
+    """
 
     coil_pitch: float | None = None
     """effective coil pitch (override) for length calculation"""

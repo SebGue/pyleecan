@@ -18,7 +18,26 @@ if TYPE_CHECKING:
 
 
 class SlotUD(Slot):
-    """ "User defined" Slot from a line list."""
+    """ "User defined" Slot from a line list.
+
+    Attributes
+    ----------
+    line_list : [Line] or None
+        list of line to draw the edges of the slot
+        Default: []
+    wind_begin_index : int or None
+        Index of the first line to include in the winding
+        Default: None
+    wind_end_index : int or None
+        Index of the last line to include in the winding
+        Default: None
+    type_line_wind : int
+        0 to close winding with Segment, 1 for Arc1
+        Default: 0; Minimum: 0; Maximum: 1
+    name : str
+        Name of the slot (for save)
+        Default: ""
+    """
 
     line_list: list[Line] = Field(default_factory=list)
     """list of line to draw the edges of the slot"""

@@ -36,7 +36,41 @@ if TYPE_CHECKING:
 
 
 class Output(PyleecanModel):
-    """Main Output object: gather all the outputs of all the modules"""
+    """Main Output object: gather all the outputs of all the modules
+
+    Attributes
+    ----------
+    simu : Simulation
+        Simulation object that generated the Output
+        Default: Simulation()
+    path_result : str
+        Path to the folder to same the results
+        Default: ""
+    geo : OutGeo
+        Geometry output
+        Default: OutGeo()
+    elec : OutElec
+        Electrical module output
+        Default: OutElec()
+    mag : OutMag
+        Magnetic module output
+        Default: OutMag()
+    struct : OutStruct
+        Structural module output
+        Default: OutStruct()
+    post : OutPost or None
+        Post-Processing settings
+        Default: OutPost()
+    logger_name : str
+        Name of the logger to use
+        Default: "Pyleecan.Output"
+    force : OutForce
+        Force module output
+        Default: OutForce()
+    loss : OutLoss
+        Loss module output
+        Default: OutLoss()
+    """
 
     COLOR_MAP: ClassVar = PlotValue("COLOR_DICT", "COLOR_MAP")
     """Colormap of the plots"""

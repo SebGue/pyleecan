@@ -6,7 +6,14 @@ from pyleecan.output.out_internal import OutInternal
 
 
 class OutMagElmer(OutInternal):
-    """Class to store outputs related to MagElmer magnetic model"""
+    """Class to store outputs related to MagElmer magnetic model
+
+    Attributes
+    ----------
+    FEA_dict : dict or None
+        dictionary containing the main FEA parameters
+        Default: None
+    """
 
     FEA_dict: dict[int | str, Any] | None = None
     """dictionary containing the main FEA parameters"""

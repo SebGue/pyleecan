@@ -13,7 +13,14 @@ if TYPE_CHECKING:
 
 
 class EndWinding(PyleecanModel):
-    """Abstract Class of the machine's end winding"""
+    """Abstract Class of the machine's end winding
+
+    Attributes
+    ----------
+    Lew_enforced : float or None
+        Enforced end-winding lekage inductance
+        Unit: H; Default: 0; Minimum: 0
+    """
 
     Lew_enforced: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "H"})
     """Enforced end-winding lekage inductance"""

@@ -9,7 +9,14 @@ from pyleecan.simulation.var_simu import VarSimu
 
 
 class VarParam(VarSimu):
-    """Handle multisimulation by varying parameters"""
+    """Handle multisimulation by varying parameters
+
+    Attributes
+    ----------
+    paramexplorer_list : [ParamExplorer] or None
+        List containing ParamSetter to define every simulation
+        Default: []
+    """
 
     NAME: ClassVar = "Parameter Sweep"
     """Name of the multi-simulation in the messages and outputs"""

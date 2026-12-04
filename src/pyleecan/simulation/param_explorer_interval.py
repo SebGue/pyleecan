@@ -7,7 +7,26 @@ from pyleecan.simulation.param_explorer import ParamExplorer
 
 
 class ParamExplorerInterval(ParamExplorer):
-    """Define a set of value (for parameter sweep) on interval"""
+    """Define a set of value (for parameter sweep) on interval
+
+    Attributes
+    ----------
+    min_value : float
+        Minumum value of the interval
+        Default: 0
+    max_value : float
+        Maximum value of the interval
+        Default: 1
+    N : int
+        Number of value to take in the interval
+        Default: 4; Minimum: 2
+    type_value_gen : int
+        How to generate the value list. 0: linspace, 1: random (Not available yet)
+        Default: 0; Minimum: 0; Maximum: 1
+    type_value : int
+        Type of the value: 0:float, 1:int
+        Default: 0; Minimum: 0; Maximum: 1
+    """
 
     min_value: float = 0
     """Minumum value of the interval"""

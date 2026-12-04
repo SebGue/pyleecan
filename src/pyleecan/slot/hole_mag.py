@@ -9,7 +9,11 @@ if TYPE_CHECKING:
 
 
 class HoleMag(Hole):
-    """Hole with magnets for lamination (abstract)"""
+    """Hole with magnets for lamination (abstract)
+
+    Attributes
+    ----------
+    """
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers

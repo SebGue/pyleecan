@@ -24,7 +24,44 @@ if TYPE_CHECKING:
 
 
 class Simulation(PyleecanModel):
-    """Abstract class for the simulation"""
+    """Abstract class for the simulation
+
+    Attributes
+    ----------
+    name : str
+        Name of the simulation
+        Default: ""
+    desc : str
+        Simulation description
+        Default: ""
+    machine : Machine
+        Machine to simulate
+        Default: Machine()
+    input : Input or None
+        Input of the simulation
+        Default: Input()
+    logger_name : str
+        Name of the logger to use
+        Default: "Pyleecan.Simulation"
+    var_simu : VarSimu or None
+        Multi-simulation definition
+        Default: None
+    postproc_list : [Post]
+        List of postprocessings to run on Output after the simulation
+        Default: []
+    index : int or None
+        Index of the simulation (if part of a multi-simulation)
+        Default: None; Minimum: 0
+    path_result : str or None
+        Path to the Result folder to use (None to use default one)
+        Default: None
+    layer : int or None
+        Layer of the simulation in a multi-simulation (0 is top simulation)
+        Default: None; Minimum: 0
+    layer_log_warn : int or None
+        Enable to set the log console_handler to warning starting from a particular layer. layer_log_warn=2 => layer 0 and 1 info, layer 2 warning
+        Default: None; Minimum: 0
+    """
 
     name: str = ""
     """Name of the simulation"""

@@ -43,7 +43,53 @@ if TYPE_CHECKING:
 
 
 class HoleM51(HoleMag):
-    """3 magnets V hole"""
+    """3 magnets V hole
+
+    Attributes
+    ----------
+    H0 : float
+        Hole depth
+        Unit: m; Default: 0.003; Minimum: 0
+    H1 : float
+        Distance from the lamination Bore
+        Unit: m; Default: 0; Minimum: 0
+    H2 : float
+        Hole width
+        Unit: m; Default: 0.02; Minimum: 0
+    W0 : float
+        Hole bottom width
+        Unit: m; Default: 0.01; Minimum: 0
+    W1 : float
+        Hole angular width
+        Unit: rad; Default: 0; Minimum: 0
+    W2 : float
+        magnet_1 position
+        Unit: m; Default: 0.01; Minimum: 0
+    W3 : float
+        magnet_1 width
+        Unit: m; Default: 0; Minimum: 0
+    W4 : float
+        magnet_2 position
+        Unit: m; Default: 0.01; Minimum: 0
+    W5 : float
+        magnet_2 width
+        Unit: m; Default: 0.01; Minimum: 0
+    W6 : float
+        magnet_0 position
+        Unit: m; Default: 0; Minimum: 0
+    W7 : float
+        magnet_0 width
+        Unit: m; Default: 0; Minimum: 0
+    magnet_0 : Magnet or None
+        First Magnet
+        Default: Magnet()
+    magnet_1 : Magnet or None
+        Second Magnet
+        Default: Magnet()
+    magnet_2 : Magnet or None
+        Third Magnet
+        Default: Magnet()
+    """
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
     """Hole depth"""

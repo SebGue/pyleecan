@@ -10,7 +10,17 @@ from pyleecan.import_data.import_matrix import ImportMatrix
 
 
 class ImportMatlab(ImportMatrix):
-    """Import the data from a mat file"""
+    """Import the data from a mat file
+
+    Attributes
+    ----------
+    file_path : str
+        Path of the file to load
+        Default: ""
+    var_name : str
+        Name of the variable to load
+        Default: ""
+    """
 
     file_path: str = ""
     """Path of the file to load"""

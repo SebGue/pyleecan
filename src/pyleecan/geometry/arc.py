@@ -21,7 +21,11 @@ if TYPE_CHECKING:
 
 
 class Arc(Line):
-    """Abstract class for arc"""
+    """Abstract class for arc
+
+    Attributes
+    ----------
+    """
 
     ARC_NPOINT_D: ClassVar = 99
     """Default number of points of an arc in discretize"""

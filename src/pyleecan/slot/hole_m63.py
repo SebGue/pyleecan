@@ -36,7 +36,26 @@ if TYPE_CHECKING:
 
 
 class HoleM63(HoleMag):
-    """Hole M63"""
+    """Hole M63
+
+    Attributes
+    ----------
+    W0 : float
+        Length or Angle Opening
+        Unit: m; Minimum: 0
+    H0 : float
+        Distance from the lamination bore
+        Unit: m; Minimum: 0
+    H1 : float
+        Magnet height
+        Unit: m; Minimum: 0
+    top_flat : bool
+        top flat = True, if curve top_flat = False
+        Default: False
+    magnet_0 : Magnet or None
+        First Magnet
+        Default: Magnet()
+    """
 
     W0: float = Field(ge=0, json_schema_extra={"unit": "m"})
     """Length or Angle Opening"""

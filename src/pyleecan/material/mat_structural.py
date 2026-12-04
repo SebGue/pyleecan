@@ -6,7 +6,41 @@ from pyleecan._core.pyleecan_model import PyleecanModel
 
 
 class MatStructural(PyleecanModel):
-    """Material Structural properties"""
+    """Material Structural properties
+
+    Attributes
+    ----------
+    rho : float or None
+        mass per unit volume [kg/m3]
+        Unit: kg/m^3; Default: 7650; Minimum: 0
+    Ex : float or None
+        equivalent Young modulus (XY is lamination plane, Z is rotation axis)
+        Unit: Pa; Default: 215000000000.0; Minimum: 0
+    Ey : float or None
+        equivalent Young modulus (XY is lamination plane, Z is rotation axis)
+        Unit: Pa; Default: 215000000000.0; Minimum: 0
+    Ez : float or None
+        equivalent Young modulus (XY is lamination plane, Z is rotation axis)
+        Unit: Pa; Default: 80000000000; Minimum: 0
+    nu_xy : float or None
+        equivalent Poisson ratio in the XY plane (XY is lamination plane, Z is rotation axis)
+        Default: 0.3; Minimum: 0
+    nu_xz : float or None
+        equivalent Poisson ratio in the XZ plane (XY is lamination plane, Z is rotation axis)
+        Default: 0.03; Minimum: 0
+    nu_yz : float or None
+        equivalent Poisson ratio in the YZ plane (XY is lamination plane, Z is rotation axis)
+        Default: 0.03; Minimum: 0
+    Gxz : float or None
+        shear modulus in XY plane (XY is lamination plane, Z is rotation axis)
+        Unit: Pa; Default: 2000000000; Minimum: 0
+    Gxy : float or None
+        shear modulus in XZ plane (XY is lamination plane, Z is rotation axis)
+        Unit: Pa; Default: 0; Minimum: 0
+    Gyz : float or None
+        shear modulus in YZ plane (XY is lamination plane, Z is rotation axis)
+        Unit: Pa; Default: 2000000000; Minimum: 0
+    """
 
     rho: float | None = Field(default=7650, ge=0, json_schema_extra={"unit": "kg/m^3"})
     """mass per unit volume [kg/m3]"""

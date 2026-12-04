@@ -6,7 +6,14 @@ from pyleecan.post.post import Post
 
 
 class PostFunction(Post):
-    """Post-processing from a user-defined function"""
+    """Post-processing from a user-defined function
+
+    Attributes
+    ----------
+    run : function or None
+        Post-processing that takes an output in argument
+        Default: None
+    """
 
     run: Callable[..., Any] | None = None
     """Post-processing that takes an output in argument"""

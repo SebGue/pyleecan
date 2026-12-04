@@ -9,7 +9,17 @@ from pyleecan.machine.machine_sync import MachineSync
 
 
 class MachineSyRM(MachineSync):
-    """Synchronous Reluctance Machine"""
+    """Synchronous Reluctance Machine
+
+    Attributes
+    ----------
+    rotor : LamHole or None
+        Machine's Rotor
+        Default: LamHole()
+    stator : LamSlotWind or None
+        Machine's Stator
+        Default: LamSlotWind()
+    """
 
     rotor: LamHole = Field(default_factory=lambda: LamHole())
     """Machine's Rotor"""

@@ -40,7 +40,32 @@ if TYPE_CHECKING:
 
 
 class SlotW29(Slot):
-    """SlotW29"""
+    """SlotW29
+
+    Attributes
+    ----------
+    W0 : float
+        Slot isthmus width.
+        Unit: m; Default: 0.05; Minimum: 0
+    H0 : float
+        Slot isthmus height.
+        Unit: m; Default: 0.001; Minimum: 0
+    H1 : float
+        Slot middle height
+        Unit: m; Default: 0.0015; Minimum: 0
+    W1 : float
+        Slot middle width.
+        Unit: m; Default: 0.015; Minimum: 0
+    wedge_type : int
+        selection type wedge
+        Default: 0; Minimum: 0
+    H2 : float
+        Slot bottom height
+        Unit: m; Default: 0.03; Minimum: 0
+    W2 : float
+        Slot bottom width.
+        Unit: m; Default: 0.2; Minimum: 0
+    """
 
     W0: float = Field(default=0.05, ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus width."""

@@ -36,7 +36,20 @@ if TYPE_CHECKING:
 
 
 class VentilationPolar(Hole):
-    """Polar axial ventilation duct"""
+    """Polar axial ventilation duct
+
+    Attributes
+    ----------
+    D0 : float
+        Height of the hole
+        Unit: m; Default: 1; Minimum: 0
+    H0 : float
+        Radius of the bottom of Hole
+        Unit: m; Default: 1; Minimum: 0
+    W1 : float
+        Hole angular width
+        Unit: rad; Default: 1; Minimum: 0; Maximum: 6.29
+    """
 
     D0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
     """Height of the hole"""

@@ -17,7 +17,44 @@ if TYPE_CHECKING:
 
 
 class OPMatrix(PyleecanModel):
-    """Define the Operating Point of a variable speed simulation"""
+    """Define the Operating Point of a variable speed simulation
+
+    Attributes
+    ----------
+    N0 : ndarray or None
+        Rotor speed
+        Unit: rpm; Default: None
+    Id_ref : ndarray or None
+        d-axis current rms value
+        Unit: Arms; Default: None
+    Iq_ref : ndarray or None
+        q-axis current rms value
+        Unit: Arms; Default: None
+    Ud_ref : ndarray or None
+        d-axis voltage rms value
+        Unit: Vrms; Default: None
+    Uq_ref : ndarray or None
+        q-axis voltage rms value
+        Unit: Vrms; Default: None
+    Tem_av_ref : ndarray or None
+        Output average electromagnetic torque
+        Unit: N.m; Default: None
+    Pem_av_ref : ndarray or None
+        Output/Input average Electromagnetic Power
+        Unit: W; Default: None
+    slip_ref : ndarray or None
+        Rotor mechanical slip
+        Default: None
+    is_output_power : bool or None
+        True if power given in OP_matrix is the output power, False if it is the input power
+        Default: True
+    If_ref : ndarray or None
+        DC rotor current
+        Unit: Arms; Default: None
+    col_names : list or None
+        Name of the columns from set_OP_matrix
+        Default: None
+    """
 
     N0: NDArray | None = Field(default=None, json_schema_extra={"unit": "rpm"})
     """Rotor speed"""

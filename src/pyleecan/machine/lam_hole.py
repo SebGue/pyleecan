@@ -18,7 +18,14 @@ if TYPE_CHECKING:
 
 
 class LamHole(LamH):
-    """Lamination with Hole with or without magnet or winding"""
+    """Lamination with Hole with or without magnet or winding
+
+    Attributes
+    ----------
+    hole : [Hole] or None
+        lamination Hole
+        Default: []
+    """
 
     hole: list[Hole] = Field(default_factory=list)
     """lamination Hole"""

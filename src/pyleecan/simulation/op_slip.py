@@ -8,7 +8,26 @@ from pyleecan.simulation.op import OP
 
 
 class OPslip(OP):
-    """Operating Point defined with slip, I0"""
+    """Operating Point defined with slip, I0
+
+    Attributes
+    ----------
+    I0_ref : float or None
+        Current rms value
+        Unit: Arms; Default: None
+    IPhi0_ref : float or None
+        Current phase
+        Unit: rad; Default: None
+    slip_ref : float
+        Rotor mechanical slip
+        Default: 0
+    U0_ref : float or None
+        stator voltage (phase to neutral)
+        Unit: Vrms; Default: None
+    UPhi0_ref : float or None
+        Voltage phase
+        Unit: rad; Default: None
+    """
 
     I0_ref: float | None = Field(default=None, json_schema_extra={"unit": "Arms"})
     """Current rms value"""

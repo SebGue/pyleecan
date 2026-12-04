@@ -9,7 +9,20 @@ from pyleecan.geometry.surf_line import SurfLine
 
 
 class DXFImport(PyleecanModel):
-    """Use a DXF to define a lamination"""
+    """Use a DXF to define a lamination
+
+    Attributes
+    ----------
+    file_path : str
+        Path to the DXF file to import
+        Default: ""
+    surf_dict : dict or None
+        dictionary to assign the surfaces: key=complex reference point coordinate, value=label of the surface
+        Default: {}
+    BC_list : list
+        List of tuple to apply boundary conditions (complex reference point coordinate, is_arc, label of the BC to apply)
+        Default: []
+    """
 
     file_path: str = ""
     """Path to the DXF file to import"""

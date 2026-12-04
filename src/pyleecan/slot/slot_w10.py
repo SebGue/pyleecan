@@ -41,7 +41,32 @@ if TYPE_CHECKING:
 
 
 class SlotW10(Slot):
-    """Open Rectangular or trapezoidal slot with wedge"""
+    """Open Rectangular or trapezoidal slot with wedge
+
+    Attributes
+    ----------
+    W0 : float
+        Slot isthmus width.
+        Unit: m; Default: 0.0122; Minimum: 0
+    H0 : float
+        Slot isthmus height.
+        Unit: m; Default: 0.001; Minimum: 0
+    H1 : float
+        Slot wedge radial height or wedge angle .
+        Unit: m/rad; Default: 0.0015; Minimum: 0
+    W1 : float
+        Slot wedge width.
+        Unit: m; Default: 0.014; Minimum: 0
+    H2 : float
+        Slot height below wedge
+        Unit: m; Default: 0.0325; Minimum: 0
+    W2 : float
+        Slot bottom width.
+        Unit: m; Default: 0.0122; Minimum: 0
+    H1_is_rad : bool
+        H1 unit, False for m, True for rad
+        Default: False
+    """
 
     W0: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus width."""

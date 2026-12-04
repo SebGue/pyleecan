@@ -35,7 +35,20 @@ if TYPE_CHECKING:
 
 
 class SlotM19(Slot):
-    """trapezoidal  Slot with trapezoidal magnet with polar top"""
+    """trapezoidal  Slot with trapezoidal magnet with polar top
+
+    Attributes
+    ----------
+    W0 : float
+        Slot/magnet width. (top)
+        Unit: m; Default: 0; Minimum: 0
+    W1 : float
+        Slot/magnet width. (bottom)
+        Unit: m; Default: 0; Minimum: 0
+    H0 : float
+        Magnet Height
+        Unit: m; Default: 0; Minimum: 0
+    """
 
     W0: float = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
     """Slot/magnet width. (top)"""

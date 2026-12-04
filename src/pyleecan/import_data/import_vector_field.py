@@ -13,7 +13,20 @@ if TYPE_CHECKING:
 
 
 class ImportVectorField(PyleecanModel):
-    """Abstract class for Data Import/Generation"""
+    """Abstract class for Data Import/Generation
+
+    Attributes
+    ----------
+    components : {ImportData}
+        Dict of components (e.g. {"radial": ImportData})
+        Default: {}
+    name : str
+        Name of the vector field
+        Default: ""
+    symbol : str
+        Symbol of the vector field
+        Default: ""
+    """
 
     components: dict[str, ImportData] = Field(default_factory=dict)
     """Dict of components (e.g. {"radial": ImportData})"""

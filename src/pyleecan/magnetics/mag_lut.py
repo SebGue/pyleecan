@@ -24,6 +24,12 @@ if TYPE_CHECKING:
 class MagLUT(Magnetics):
     """Magnetic model reading its results in a look-up table: the outputs of the simulation of the same (Id, Iq),
     on the time axis of the simulation
+
+    Attributes
+    ----------
+    LUT_enforced : LUT or None
+        Look-up table with the outputs of its simulations (computed with ``is_keep_all_output=True``)
+        Default: None
     """
 
     MESH_QUANTITIES: ClassVar[tuple[str, ...]] = ("B", "A_z^{element}")

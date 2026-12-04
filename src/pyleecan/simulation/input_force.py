@@ -13,7 +13,14 @@ if TYPE_CHECKING:
 
 
 class InputForce(Input):
-    """Input to start with the structural one"""
+    """Input to start with the structural one
+
+    Attributes
+    ----------
+    P : ImportVectorField or None
+        Magnetic air-gap surface force
+        Unit: N.m^2; Default: None
+    """
 
     P: ImportVectorField | None = Field(
         default=None, json_schema_extra={"unit": "N.m^2"}

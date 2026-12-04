@@ -19,7 +19,26 @@ if TYPE_CHECKING:
 
 
 class LossModelBertotti(LossModel):
-    """Bertotti Loss Model Class"""
+    """Bertotti Loss Model Class
+
+    Attributes
+    ----------
+    k_hy : float or None
+        Hysteresis loss coefficient
+        Unit: W/kg; Default: None
+    k_ed : float or None
+        Eddy current loss coefficient
+        Unit: W/kg; Default: None
+    k_ex : float or None
+        Excess loss coefficient
+        Unit: W/kg; Default: None
+    is_stacking_factor : bool
+        True to consider lamination stacking factor when calculating core losses
+        Default: False
+    alpha_B : float or None
+        Hysteresis loss exponent
+        Default: None
+    """
 
     k_hy: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
     """Hysteresis loss coefficient"""

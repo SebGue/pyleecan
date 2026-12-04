@@ -36,7 +36,23 @@ if TYPE_CHECKING:
 
 
 class VentilationTrap(Hole):
-    """Trapezoidal axial ventilation ducts"""
+    """Trapezoidal axial ventilation ducts
+
+    Attributes
+    ----------
+    D0 : float
+        Hole height
+        Unit: m; Default: 1; Minimum: 0
+    H0 : float
+        Radius of the hole bottom
+        Unit: m; Default: 1; Minimum: 0
+    W1 : float
+        Hole small basis
+        Unit: m; Default: 1; Minimum: 0
+    W2 : float
+        Hole large basis
+        Unit: m; Default: 1; Minimum: 0
+    """
 
     D0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
     """Hole height"""

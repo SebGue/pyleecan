@@ -11,7 +11,26 @@ from pyleecan.interfaces.elmer.elmer import Elmer
 
 
 class ElmerResults(Elmer):
-    """Class to get 'SaveScalars' and 'SaveLine' data"""
+    """Class to get 'SaveScalars' and 'SaveLine' data
+
+    Attributes
+    ----------
+    data : dict or None
+        Dict with simulation results
+        Default: {}
+    file : str
+        Filename of the results data file
+        Default: ""
+    usecols : list
+        List integers (starting with 1) of columns to load. If usecols is not set all columns are loaded.
+        Default: []
+    columns : list
+        List of columns data names
+        Default: []
+    is_scalars : bool
+        Determin if data are 'SaveScalars' data, else 'SaveLine' data are assumed
+        Default: False
+    """
 
     data: dict[str, Any] = Field(default_factory=dict)
     """Dict with simulation results"""

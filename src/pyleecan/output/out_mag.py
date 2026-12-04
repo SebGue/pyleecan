@@ -27,7 +27,65 @@ if TYPE_CHECKING:
 
 
 class OutMag(PyleecanModel):
-    """Gather the magnetic module outputs"""
+    """Gather the magnetic module outputs
+
+    Attributes
+    ----------
+    axes_dict : {Data} or None
+        Dict containing axes data used for Magnetics
+        Default: None
+    B : VectorField or None
+        Airgap flux density VectorField object
+        Unit: H; Default: None
+    Tem : DataND or None
+        Electromagnetic torque DataTime object
+        Unit: N.m; Default: None
+    Tem_av : float or None
+        Average Electromagnetic torque
+        Unit: N.m; Default: None
+    Tem_rip_norm : float or None
+        Peak to Peak Torque ripple normalized according to average torque (None if average torque=0)
+        Default: None
+    Tem_rip_pp : float or None
+        Peak to Peak Torque ripple
+        Unit: N.m; Default: None
+    Phi_wind_stator : DataND or None
+        Stator winding flux DataTime object
+        Unit: Wb; Default: None
+    Phi_wind : {DataND} or None
+        Dict of lamination winding fluxlinkage DataTime objects
+        Unit: Wb; Default: None
+    emf : DataND or None
+        Electromotive force DataTime object
+        Unit: V; Default: None
+    meshsolution : MeshSolution or None
+        FEA software mesh and solution
+        Default: None
+    logger_name : str
+        Name of the logger to use
+        Default: "Pyleecan.Magnetics"
+    internal : OutInternal or None
+        OutInternal object containg outputs related to a specific model
+        Default: None
+    Rag : float or None
+        Radius value for air-gap computation
+        Default: None
+    Pem_av : float or None
+        Average Electromagnetic power
+        Unit: W; Default: None
+    Slice : SliceModel or None
+        Slice model to account for skew
+        Default: None
+    Tem_slice : DataND or None
+        Electromagnetic torque DataTime object including torque per slice
+        Unit: N; Default: None
+    Phi_wind_slice : {DataND} or None
+        Dict of lamination winding fluxlinkage DataTime objects per slice
+        Unit: Wb/m; Default: None
+    Tem_norm : float or None
+        Torque normalization
+        Unit: N.m; Default: 0.001
+    """
 
     axes_dict: dict[str, Data] | None = None
     """Dict containing axes data used for Magnetics"""

@@ -42,7 +42,32 @@ if TYPE_CHECKING:
 
 
 class HoleM52R(HoleMag):
-    """Rectangular slot for buried magnet"""
+    """Rectangular slot for buried magnet
+
+    Attributes
+    ----------
+    H0 : float
+        Slot depth
+        Unit: m; Default: 0.003; Minimum: 0
+    W0 : float
+        Magnet width
+        Unit: m; Default: 0.003; Minimum: 0
+    H1 : float
+        Magnet height
+        Unit: m; Default: 0; Minimum: 0
+    W1 : float
+        Void width
+        Unit: m; Default: 0.001; Minimum: 0
+    H2 : float
+        Additional depth for the magnet
+        Unit: m; Default: 0.02; Minimum: 0
+    magnet_0 : Magnet or None
+        Magnet of the hole
+        Default: Magnet()
+    R0 : float
+        Void corner radius
+        Unit: m; Default: 0; Minimum: 0
+    """
 
     H0: float = Field(default=0.003, ge=0, json_schema_extra={"unit": "m"})
     """Slot depth"""

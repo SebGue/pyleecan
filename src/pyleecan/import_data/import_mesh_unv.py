@@ -7,7 +7,14 @@ from pyleecan.import_data.import_ import Import
 
 
 class ImportMeshUnv(Import):
-    """Import mesh data from an unv file"""
+    """Import mesh data from an unv file
+
+    Attributes
+    ----------
+    file_path : str
+        Path of the file to load
+        Default: ""
+    """
 
     file_path: str = ""
     """Path of the file to load"""

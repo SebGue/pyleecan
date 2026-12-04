@@ -16,7 +16,11 @@ if TYPE_CHECKING:
 
 
 class LossModelWindagePyrhonen(LossModel):
-    """Windage loss model"""
+    """Windage loss model
+
+    Attributes
+    ----------
+    """
 
     def comp_loss(
         self, meshsol: MeshSolution | None = None, *, loss: Loss, output: Output

@@ -10,7 +10,23 @@ if TYPE_CHECKING:
 
 
 class RuleSimple(Rule):
-    """simple rules"""
+    """simple rules
+
+    Attributes
+    ----------
+    other_key_list : list or None
+        parameter
+        Default: None
+    P_obj_path : str or None
+        path pyleecan parameter in object machine
+        Default: None
+    scaling_to_P : float
+        conversion paramter to pyleecan
+        Default: 1
+    file_name : str or None
+        use just to debug, give name of file
+        Default: None
+    """
 
     other_key_list: list[Any] | None = None
     """parameter """

@@ -8,7 +8,14 @@ from pyleecan.simulation.param_explorer import ParamExplorer
 
 
 class ParamExplorerSet(ParamExplorer):
-    """Define a parameter set (for parameter sweep) from a list"""
+    """Define a parameter set (for parameter sweep) from a list
+
+    Attributes
+    ----------
+    value : [] or None
+        List containing the different parameter values to explore
+        Default: []
+    """
 
     value: list[Any] = Field(default_factory=list)
     """List containing the different parameter values to explore"""

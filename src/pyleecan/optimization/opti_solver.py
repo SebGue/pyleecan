@@ -8,7 +8,23 @@ from pyleecan.output.xoutput import XOutput
 
 
 class OptiSolver(PyleecanModel):
-    """Optimization solver class"""
+    """Optimization solver class
+
+    Attributes
+    ----------
+    problem : OptiProblem
+        Problem to solve
+        Default: OptiProblem()
+    xoutput : XOutput or None
+        Optimization results containing every output
+        Default: XOutput()
+    logger_name : str
+        Name of the logger to use
+        Default: "Pyleecan.OptiSolver"
+    is_keep_all_output : bool
+        Boolean to keep every output
+        Default: False
+    """
 
     problem: OptiProblem = Field(default_factory=lambda: OptiProblem())
     """Problem to solve"""

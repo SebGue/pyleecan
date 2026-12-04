@@ -10,7 +10,20 @@ from pyleecan.geometry.surface import Surface
 
 
 class Trapeze(Surface):
-    """Trapeze defined by  the center of symmetry(point_ref), the label, the polar angle, the height and the big and small weight"""
+    """Trapeze defined by  the center of symmetry(point_ref), the label, the polar angle, the height and the big and small weight
+
+    Attributes
+    ----------
+    height : float
+        the height of the Trapeze
+        Unit: m; Default: 1; Minimum: 0
+    W2 : float
+        the big base of Trapeze
+        Unit: m; Default: 1; Minimum: 0
+    W1 : float
+        the small base of the Trapeze
+        Unit: m; Default: 1; Minimum: 0
+    """
 
     height: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
     """the height of the Trapeze"""

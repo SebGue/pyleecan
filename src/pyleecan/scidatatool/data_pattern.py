@@ -14,7 +14,35 @@ from pyleecan.scidatatool.utils.conversions import convert
 
 
 class DataPattern(Data):
-    """Class for axes defined as vectors"""
+    """Class for axes defined as vectors
+
+    Attributes
+    ----------
+    rebuild_indices : list or None
+        Indices to rebuild complete axis
+        Default: None
+    unique_indices : list or None
+        Indices which were taken from complete axis
+        Default: None
+    is_step : bool
+        True if the axis is defined by step
+        Default: True
+    values : ndarray or None
+        List or ndarray of the axis values
+        Default: None
+    is_components : bool
+        True if the axis values are strings
+        Default: False
+    symmetries : dict
+        Dictionary of the symmetries along each axis, used to reduce storage
+        Default: -1
+    values_whole : ndarray or None
+        Complete axis
+        Default: None
+    is_overlay : bool
+        True if axis must be used to overlay curves in plots
+        Default: False
+    """
 
     rebuild_indices: list[Any] | None = None
     """Indices to rebuild complete axis"""

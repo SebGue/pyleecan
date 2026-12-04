@@ -71,7 +71,44 @@ if TYPE_CHECKING:
 
 
 class MagElmer(Magnetics):
-    """Magnetic module: Finite Element model with Elmer"""
+    """Magnetic module: Finite Element model with Elmer
+
+    Attributes
+    ----------
+    Kmesh_fineness : float
+        global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)
+        Default: 1
+    Kgeo_fineness : float
+        global coefficient to adjust geometry fineness (1 : default , > 1 : finner , < 1 : less fine)
+        Default: 1
+    file_name : str
+        Name of the file to save the Elmer model
+        Default: ""
+    FEA_dict : dict or None
+        To enforce user-defined values for Elmer main parameters
+        Default: {}
+    is_get_mesh : bool
+        To save FEA mesh for latter post-procesing
+        Default: False
+    is_save_FEA : bool
+        To save FEA mesh and solution in a file
+        Default: False
+    transform_list : list
+        List of dictionary to apply transformation on the machine surfaces. Key: label (to select the surface), type (rotate or translate), value (alpha or delta)
+        Default: []
+    rotor_dxf : DXFImport or None
+        To use a dxf version of the rotor instead of build_geometry
+        Default: None
+    stator_dxf : DXFImport or None
+        To use a dxf version of the rotor instead of build_geometry
+        Default: None
+    import_file : str
+        To import an existing simulation file
+        Default: ""
+    nb_worker : int
+        To run Elmer in parallel (the parallelization is on the time loop)
+        Default: 1
+    """
 
     Kmesh_fineness: float = 1
     """global coefficient to adjust mesh fineness (1 : default , > 1 : finner , < 1 : less fine)"""

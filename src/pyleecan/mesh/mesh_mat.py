@@ -24,7 +24,26 @@ from pyleecan.mesh.ref_triangle6 import RefTriangle6
 
 
 class MeshMat(Mesh):
-    """Gather the mesh storage format"""
+    """Gather the mesh storage format
+
+    Attributes
+    ----------
+    element_dict : {ElementMat} or None
+        Storing connectivity
+        Default: {}
+    node : NodeMat or None
+        Storing nodes
+        Default: NodeMat()
+    _is_renum : bool
+        True if renumering the nodes and elements is useful when renum method is called (saving calculation time)
+        Default: False
+    sym : int
+        Spatial symmetry factor
+        Default: 1
+    is_antiper_a : bool
+        True if there is a spatial antiperiod
+        Default: False
+    """
 
     element_dict: dict[str, ElementMat] = Field(default_factory=dict)
     """Storing connectivity"""

@@ -4,4 +4,8 @@ from pyleecan.output.lut import LUT
 
 
 class LUTslip(LUT):
-    """Look Up Table class for u0/slip OP matrix"""
+    """Look Up Table class for u0/slip OP matrix
+
+    Attributes
+    ----------
+    """

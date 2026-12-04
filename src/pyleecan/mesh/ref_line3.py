@@ -9,7 +9,11 @@ if TYPE_CHECKING:
 
 
 class RefLine3(RefElement):
-    """Store line elements for 2D mesh"""
+    """Store line elements for 2D mesh
+
+    Attributes
+    ----------
+    """
 
     def get_real_point(
         self, element_coordinate: np.ndarray, ref_pt: np.ndarray, nb_ref_pt: int = 1

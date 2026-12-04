@@ -8,7 +8,17 @@ from pyleecan.output.out_internal import OutInternal
 
 
 class OutMagFEMM(OutInternal):
-    """Class to store outputs related to MagFEMM magnetic model"""
+    """Class to store outputs related to MagFEMM magnetic model
+
+    Attributes
+    ----------
+    FEMM_dict : dict or None
+        dictionary containing the main FEMM parameters
+        Default: None
+    handler_list : [_FEMMHandler] or None
+        List of FEMM Handler (more than 1 if nb_worker >1)
+        Default: []
+    """
 
     FEMM_dict: dict[str, Any] | None = None
     """dictionary containing the main FEMM parameters"""

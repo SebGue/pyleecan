@@ -3,7 +3,7 @@
 The class information (name, description, inheritance, properties, methods...)
 is read from the pydantic models: field annotations, defaults, ``Field``
 (unit, min, max...) and the attribute docstrings written below each field (read from the module source,
-as linters do: without the source, the fields have no description).
+as linters do, or from the class docstring when the source is not available).
 """
 
 import ast
@@ -287,7 +287,7 @@ def _class_info(cls):
         set() if mother_cls is None else {f.name for f in _class_fields(mother_cls)}
     )
     own_names = set(_own_annotations(cls))
-    descriptions = _attribute_docstrings(cls)
+    descriptions = _attribute_docstrings(cls) or _docstring_attributes(cls)
     properties = [
         _prop_info(cls, field, descriptions.get(field.name, ""))
         for field in _class_fields(cls)
@@ -383,6 +383,36 @@ def _attribute_docstrings(cls):
         ):
             descriptions[node.target.id] = next_node.value.value
     return descriptions
+
+
+def _docstring_attributes(cls):
+    """Map the fields to their description in the class docstring.
+
+    Fallback when the module source is not available. The generator writes a
+    NumPy "Attributes" section where each description is followed by a
+    "Unit: ...; Default: ..." line.
+    """
+    doc = cls.__doc__
+    if not doc:
+        return {}
+    parts = ATTRIBUTES_SECTION.split(cleandoc(doc), maxsplit=1)
+    if len(parts) < 2:
+        return {}
+    descriptions = {}
+    lines = None
+    for line in parts[1].splitlines():
+        # A raw newline in a description can prevent cleandoc from dedenting
+        header = re.match(r"^\s*(\w+) : \S", line)
+        if header:
+            lines = descriptions.setdefault(header.group(1), [])
+        elif lines is not None and not re.match(r"^\s*(Unit|Default): ", line):
+            lines.append(line.strip())
+    return {
+        name: "" if desc == "No description provided." else desc
+        for name, desc in (
+            (name, "\n".join(lines)) for name, lines in descriptions.items()
+        )
+    }
 
 
 class _FieldRecord(NamedTuple):

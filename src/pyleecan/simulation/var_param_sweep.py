@@ -14,7 +14,11 @@ if TYPE_CHECKING:
 
 
 class VarParamSweep(VarParam):
-    """Handle multisimulation by varying parameters"""
+    """Handle multisimulation by varying parameters
+
+    Attributes
+    ----------
+    """
 
     NAME: ClassVar = "Parameter Sweep"
     """Name of the multi-simulation in the messages and outputs"""

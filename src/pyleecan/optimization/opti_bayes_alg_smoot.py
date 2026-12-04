@@ -25,7 +25,17 @@ if TYPE_CHECKING:
 
 
 class OptiBayesAlgSmoot(OptiBayesAlg):
-    """Multi-objectives optimization problem with some constraints"""
+    """Multi-objectives optimization problem with some constraints
+
+    Attributes
+    ----------
+    size_pop : int
+        Number of individuals for each generation
+        Default: 40; Minimum: 1
+    nb_gen : int
+        Number of generations for the genetic part
+        Default: 100; Minimum: 1
+    """
 
     size_pop: int = Field(default=40, ge=1)
     """Number of individuals for each generation"""

@@ -18,7 +18,14 @@ if TYPE_CHECKING:
 
 
 class LossModelProximity(LossModel):
-    """Proximity Loss Model Class"""
+    """Proximity Loss Model Class
+
+    Attributes
+    ----------
+    k_p : float or None
+        Proximity loss coefficient
+        Unit: W/kg; Default: None
+    """
 
     k_p: float | None = Field(default=None, json_schema_extra={"unit": "W/kg"})
     """Proximity loss coefficient"""

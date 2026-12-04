@@ -36,7 +36,17 @@ if TYPE_CHECKING:
 
 
 class VentilationCirc(Hole):
-    """Circular axial ventilation duct"""
+    """Circular axial ventilation duct
+
+    Attributes
+    ----------
+    D0 : float
+        Hole diameters
+        Unit: m; Default: 1; Minimum: 0
+    H0 : float
+        Radius of the hole centers
+        Unit: m; Default: 1; Minimum: 0
+    """
 
     D0: float = Field(default=1, ge=0, json_schema_extra={"unit": "m"})
     """Hole diameters"""

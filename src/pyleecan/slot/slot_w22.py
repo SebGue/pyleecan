@@ -40,7 +40,23 @@ if TYPE_CHECKING:
 
 
 class SlotW22(Slot):
-    """semi-closed orthoradial without fillet without wedge"""
+    """semi-closed orthoradial without fillet without wedge
+
+    Attributes
+    ----------
+    W0 : float
+        Slot isthmus orthoradial angular width.
+        Unit: rad; Default: 0.043633; Minimum: 0
+    H0 : float
+        Slot isthmus radial height.
+        Unit: m; Default: 0.006; Minimum: 0
+    H2 : float
+        Slot radial height below wedge
+        Unit: m; Default: 0.04; Minimum: 0
+    W2 : float
+        Angle between slot edges
+        Unit: rad; Default: 0.08725; Minimum: 0
+    """
 
     W0: float = Field(default=0.043633, ge=0, json_schema_extra={"unit": "rad"})
     """Slot isthmus orthoradial angular width."""

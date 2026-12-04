@@ -12,7 +12,20 @@ if TYPE_CHECKING:
 
 
 class Mode(SolutionMat):
-    """Structural module: Mode object"""
+    """Structural module: Mode object
+
+    Attributes
+    ----------
+    nat_freq : float or None
+        Natural frequency of the mode
+        Unit: Hz; Default: None
+    order_circ : int or None
+        Circumferential order
+        Default: None; Minimum: 0
+    order_long : int or None
+        Longitudinal order
+        Default: None; Minimum: 0
+    """
 
     nat_freq: float | None = Field(default=None, json_schema_extra={"unit": "Hz"})
     """Natural frequency of the mode"""

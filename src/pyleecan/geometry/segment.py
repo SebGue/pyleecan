@@ -28,7 +28,17 @@ if TYPE_CHECKING:
 
 
 class Segment(Line):
-    """A segment between two points"""
+    """A segment between two points
+
+    Attributes
+    ----------
+    begin : complex
+        begin point of the line
+        Default: 0
+    end : complex
+        end point of the line
+        Default: 0
+    """
 
     begin: Complex = 0j
     """begin point of the line"""

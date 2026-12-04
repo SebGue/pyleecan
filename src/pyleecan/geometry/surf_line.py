@@ -17,7 +17,14 @@ if TYPE_CHECKING:
 
 
 class SurfLine(Surface):
-    """SurfLine defined by list of lines that delimit it, label and point reference."""
+    """SurfLine defined by list of lines that delimit it, label and point reference.
+
+    Attributes
+    ----------
+    line_list : [Line]
+        List of Lines
+        Default: []
+    """
 
     line_list: list[Line] = Field(default_factory=list)
     """List of Lines """

@@ -21,7 +21,11 @@ if TYPE_CHECKING:
 
 
 class WindingUD(Winding):
-    """User defined winding"""
+    """User defined winding
+
+    Attributes
+    ----------
+    """
 
     def import_from_csv(
         self,

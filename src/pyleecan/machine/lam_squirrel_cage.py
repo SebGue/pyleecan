@@ -36,7 +36,20 @@ if TYPE_CHECKING:
 
 
 class LamSquirrelCage(LamSlotWind):
-    """squirrel cages lamination"""
+    """squirrel cages lamination
+
+    Attributes
+    ----------
+    Hscr : float
+        short circuit ring section radial height [m]
+        Unit: m; Default: 0.03; Minimum: 0
+    Lscr : float
+        short circuit ring section axial length
+        Unit: m; Default: 0.015; Minimum: 0
+    ring_mat : Material or None
+        Material of the Rotor short circuit ring
+        Default: Material()
+    """
 
     SCR_COLOR: ClassVar = PlotValue("COLOR_DICT", "SCR_COLOR")
     """Color of the short-circuit rings in the plots"""

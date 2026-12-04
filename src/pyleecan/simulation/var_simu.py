@@ -29,7 +29,47 @@ if TYPE_CHECKING:
 
 
 class VarSimu(PyleecanModel):
-    """Abstract class for the multi-simulation"""
+    """Abstract class for the multi-simulation
+
+    Attributes
+    ----------
+    name : str
+        Name of the multi-simulation
+        Default: ""
+    desc : str
+        Multi-simulation description
+        Default: ""
+    datakeeper_list : [DataKeeper] or None
+        List containing DataKeepers to extract VarSimu results
+        Default: []
+    is_keep_all_output : bool
+        True to store every output in a list
+        Default: False
+    stop_if_error : bool
+        Stop the multi-simulation if a simulation fails
+        Default: False
+    var_simu : VarSimu or None
+        Multi-simulation of a Multi-simulation definition
+        Default: None
+    nb_simu : int
+        Number of simulations
+        Default: 0
+    is_reuse_femm_file : bool
+        True to reuse the femm file for each simulation (draw the machine only once, MagFEMM only)
+        Default: True
+    postproc_list : [Post] or None
+        List of post-processing to run on XOutput after the multisimulation
+        Default: []
+    pre_keeper_postproc_list : [Post] or None
+        If not None, replace the reference simulation postproc_list in each generated simulation (run before datakeeper)
+        Default: None
+    post_keeper_postproc_list : [Post] or None
+        List of post-processing to run on output after each simulation (except reference one) after the datakeeper.
+        Default: None
+    is_reuse_LUT : bool
+        True to reuse the look up table
+        Default: True
+    """
 
     name: str = ""
     """Name of the multi-simulation"""

@@ -8,7 +8,14 @@ from pyleecan.import_data.import_ import Import
 
 
 class ImportMatrix(Import):
-    """Abstract class to Import/Generate 1D or D matrix"""
+    """Abstract class to Import/Generate 1D or D matrix
+
+    Attributes
+    ----------
+    is_transpose : bool
+        True to transpose the Imported/Generated matrix
+        Default: False
+    """
 
     is_transpose: bool = False
     """True to transpose the Imported/Generated matrix"""

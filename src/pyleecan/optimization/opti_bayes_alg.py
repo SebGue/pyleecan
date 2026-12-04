@@ -6,7 +6,23 @@ from pyleecan.optimization.opti_solver import OptiSolver
 
 
 class OptiBayesAlg(OptiSolver):
-    """Bayesian algorithm class"""
+    """Bayesian algorithm class
+
+    Attributes
+    ----------
+    nb_iter : int
+        Number of iterations
+        Default: 15; Minimum: 1
+    nb_start : int
+        Number of starting points
+        Default: 300; Minimum: 1
+    criterion : str
+        Point selection criteria
+        Default: "PI"
+    kernel : int
+        Type of kernel
+        Default: 0; Minimum: 0; Maximum: 0
+    """
 
     nb_iter: int = Field(default=15, ge=1)
     """Number of iterations"""

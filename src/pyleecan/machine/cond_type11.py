@@ -28,7 +28,35 @@ if TYPE_CHECKING:
 
 
 class CondType11(Conductor):
-    """parallel stranded conductor consisting of at least a single rectangular wire"""
+    """parallel stranded conductor consisting of at least a single rectangular wire
+
+    Attributes
+    ----------
+    Hwire : float
+        cf schematics, single strand height without insulation
+        Unit: m; Default: 0.01; Minimum: 0
+    Wwire : float
+        cf schematics, single strand width without insulation
+        Unit: m; Default: 0.01; Minimum: 0
+    Nwppc_rad : int
+        number of form wound strands in parallel per conductor along radial (vertical) direction
+        Default: 1; Minimum: 1
+    Nwppc_tan : int
+        number of form wound strands in parallel per conductor along tangential (horizontal) direction
+        Default: 1; Minimum: 1
+    Wins_wire : float
+        (advanced) cf schematics, winding strand insulation thickness
+        Unit: m; Default: 0; Minimum: 0
+    Wins_coil : float or None
+        (advanced) cf schematics, winding coil insulation  thickness
+        Unit: m; Default: 0; Minimum: 0
+    type_winding_shape : int
+        type of winding shape for end winding length calculation: 0 for hairpin windings, 1 for normal windings
+        Default: 0; Minimum: 0; Maximum: 1
+    alpha_ew : float
+        angle of winding overhang hairpin coils [deg]
+        Unit: deg; Default: 58; Minimum: 0; Maximum: 180
+    """
 
     Hwire: float = Field(default=0.01, ge=0, json_schema_extra={"unit": "m"})
     """cf schematics, single strand height without insulation"""

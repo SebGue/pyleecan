@@ -18,7 +18,35 @@ if TYPE_CHECKING:
 
 
 class OutLoss(PyleecanModel):
-    """Gather the loss module outputs"""
+    """Gather the loss module outputs
+
+    Attributes
+    ----------
+    axes_dict : {Data} or None
+        Dict containing axes data used for Magnetics
+        Default: None
+    loss_dict : {OutLossModel}
+        Dict containing OutLossModel objects for each type of loss
+        Default: {}
+    logger_name : str
+        Name of the logger to use
+        Default: "Pyleecan.Loss"
+    meshsolution : MeshSolution or None
+        FEA software mesh and solution
+        Default: None
+    P_in : float or None
+        Input electric power used to calculate efficiency
+        Unit: W; Default: None
+    P_out : float or None
+        Output mechanical power used to calculate efficiency
+        Unit: W; Default: None
+    efficiency : float or None
+        Efficiency (p.u)
+        Default: None
+    Tmech_av : float or None
+        Average mechanical torque
+        Unit: Nm; Default: None
+    """
 
     axes_dict: dict[str, Data] | None = None
     """Dict containing axes data used for Magnetics"""

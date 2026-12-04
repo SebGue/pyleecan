@@ -17,7 +17,35 @@ if TYPE_CHECKING:
 
 
 class SlotDC(Slot):
-    """Slot with two rods (for double squirrel cage)"""
+    """Slot with two rods (for double squirrel cage)
+
+    Attributes
+    ----------
+    W1 : float
+        Slot isthmus width.
+        Unit: m; Default: 0.0122; Minimum: 0
+    H1 : float
+        Distance upper rod center to bore
+        Unit: m; Default: 0.0122; Minimum: 0
+    D1 : float
+        Diameter upper rod
+        Unit: m; Default: 0.001; Minimum: 0
+    W2 : float
+        Middle connection width
+        Unit: m; Default: 0.0122; Minimum: 0
+    H2 : float
+        Height between the first and second center
+        Unit: m; Default: 0.001; Minimum: 0
+    D2 : float
+        Diameter upper section lower rod
+        Unit: m; Default: 0.001; Minimum: 0
+    H3 : float
+        Length of lower rod
+        Unit: m; Default: 0.001; Minimum: 0
+    R3 : float
+        Radius lower section lower rod
+        Unit: m; Default: 0.001; Minimum: 0
+    """
 
     W1: float = Field(default=0.0122, ge=0, json_schema_extra={"unit": "m"})
     """Slot isthmus width."""

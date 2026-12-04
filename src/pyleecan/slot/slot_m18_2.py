@@ -41,7 +41,17 @@ if TYPE_CHECKING:
 
 
 class SlotM18_2(Slot):
-    """Double Polar Ring magnet"""
+    """Double Polar Ring magnet
+
+    Attributes
+    ----------
+    H0_bore : float
+        Height of the magnet near the bore
+        Unit: m; Default: 0.001; Minimum: 0
+    H0_gap : float
+        Height of the magnet near the airgap
+        Unit: m; Default: 0.001; Minimum: 0
+    """
 
     H0_bore: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
     """Height of the magnet near the bore"""

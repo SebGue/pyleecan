@@ -17,7 +17,29 @@ if TYPE_CHECKING:
 
 
 class Force(PyleecanModel):
-    """Forces module abstract object"""
+    """Forces module abstract object
+
+    Attributes
+    ----------
+    is_periodicity_t : bool or None
+        True to compute only on one time periodicity (use periodicities defined in axes_dict[time]). If None, automatically calculated based on Magnetics periodicities.
+        Default: None
+    is_periodicity_a : bool or None
+        True to compute only on one angle periodicity (use periodicities defined in axes_dict[angle]). If None, automatically calculated based on Magnetics periodicities.
+        Default: None
+    is_agsf_transfer : bool
+        True to compute the AGSF transfer from air-gap to stator bore radius.
+        Default: False
+    max_wavenumber_transfer : int or None
+        Maximum value to apply agsf transfer (to be used with FEA to avoid numerical noise amplification)
+        Default: None
+    Rsbo_enforced_transfer : float or None
+        To enforce the value of the radius for AGSF transfer
+        Default: None
+    logger_name : str
+        Name of the logger to use
+        Default: "Pyleecan.Force"
+    """
 
     is_periodicity_t: bool | None = None
     """True to compute only on one time periodicity (use periodicities defined in axes_dict[time]). If None, automatically calculated based on Magnetics periodicities."""

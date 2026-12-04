@@ -9,7 +9,23 @@ from pyleecan.scidatatool.data_time import DataTime
 
 
 class DataDual(DataND):
-    """Class for fields defined in both time and freq domains"""
+    """Class for fields defined in both time and freq domains
+
+    Attributes
+    ----------
+    axes_dt : [Data] or None
+        List of the Data1D objects corresponding to the axes in time/space domain
+        Default: None
+    values_dt : ndarray or None
+        Values of the field in time/space domain
+        Default: None
+    axes_df : [Data] or None
+        List of the Data1D objects corresponding to the axes in fourier domain
+        Default: None
+    values_df : ndarray or None
+        Values of the field in fourier domain
+        Default: None
+    """
 
     axes_dt: list[Data] | None = None
     """List of the Data1D objects corresponding to the axes in time/space domain"""
