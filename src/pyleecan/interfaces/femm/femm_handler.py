@@ -23,7 +23,6 @@ try:
 except ImportError:
     is_windows_os = False
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FEMMError
 
 
@@ -68,12 +67,16 @@ class _FEMMHandler(object):
 
     def callfemm(self, myString):
         """Send a command, and return its values."""
-        HandleToFEMM: Any = needed(self.HandleToFEMM, "HandleToFEMM: FEMM is not open")
+        HandleToFEMM: Any = self.HandleToFEMM
+        if HandleToFEMM is None:
+            raise FEMMError("FEMM is not open (HandleToFEMM)")
         return _read_result(HandleToFEMM.mlab2femm(myString))
 
     def callfemm_noeval(self, myString):
         """Send a command, without its values."""
-        HandleToFEMM: Any = needed(self.HandleToFEMM, "HandleToFEMM: FEMM is not open")
+        HandleToFEMM: Any = self.HandleToFEMM
+        if HandleToFEMM is None:
+            raise FEMMError("FEMM is not open (HandleToFEMM)")
         HandleToFEMM.mlab2femm(myString)
 
     def closefemm(self):

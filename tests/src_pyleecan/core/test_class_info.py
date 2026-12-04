@@ -40,7 +40,7 @@ def test_attributes_section():
     assert "H1_is_rad : bool, default False" in lines
     lines = attributes_section(LamSlotWind)
     assert "Ksfill : float or None, default None, minimum 0, maximum 1" in lines
-    assert "winding : Winding or None, default Winding()" in lines  # Default factory
+    assert "winding : Winding, default Winding()" in lines  # Default factory
 
 
 def test_attributes_section_every_class():

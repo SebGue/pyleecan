@@ -4,19 +4,16 @@ from typing import TYPE_CHECKING, Any
 
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import AbstractClassError, FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.magnetics.magnetics import Magnetics
-from pyleecan.simulation.op import OP
 from pyleecan.simulation.op import OP as _field_type_OP
 
 if TYPE_CHECKING:
     import numpy as np
 
     from pyleecan.machine.machine import Machine
-    from pyleecan.output.lut_dq import LUTdq
     from pyleecan.output.output import Output
     from pyleecan.scidatatool.data_freq import DataFreq
     from pyleecan.scidatatool.data_nd import DataND
@@ -247,7 +244,7 @@ class EEC(PyleecanModel):
         assert self.Tsta is not None
         assert self.Trot is not None
         CondS = machine.stator.winding.conductor
-        felec = needed(self.OP, "OP").get_felec()
+        felec = self.OP.get_felec()
 
         # compute skin_effect on stator side
         self.Xkr_skinS = CondS.comp_skin_effect_resistance(
@@ -287,10 +284,13 @@ class EEC(PyleecanModel):
     def solve_PWM(
         self,
         output: Output,
-        is_dqh_freq: bool = False,
+        *,
+        Us: DataND,
         is_skin_effect_inductance: bool = False,
-    ) -> DataFreq:
-        """Get stator current harmonics due to PWM harmonics
+        is_filter_freqs: bool = False,
+        rtol: float = 1e-6,
+    ) -> dict:
+        """Stator currents of the PWM voltage, for each voltage harmonic
 
         Parameters
         ----------
@@ -298,15 +298,19 @@ class EEC(PyleecanModel):
             an EEC object
         output: Output
             An Output object
-        is_dqh_freq: bool
-            True to consider frequencies in dqh frame
+        Us : DataND
+            Stator voltage over frequencies (and time) and phases
         is_skin_effect_inductance : bool
             True to include skin effect on inductance
+        is_filter_freqs : bool
+            True to leave out the harmonics whose magnitude is lower than rtol times the largest one
+        rtol : float
+            Relative tolerance of the filter of the harmonics
 
         Returns
-        ------
-        Is_PWM : DataFreq
-            Stator current harmonics as DataFreq
+        -------
+        out_dict : dict
+            "Is": stator currents; "Id", "Iq", "Ud", "Uq": the fundamental
         """
         raise AbstractClassError(
             "EEC is an abstract class, please create one of its daughters."

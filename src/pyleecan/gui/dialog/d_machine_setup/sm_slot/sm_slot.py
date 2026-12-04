@@ -3,8 +3,8 @@ from typing import cast
 from logging import getLogger
 
 from numpy import pi
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QListView, QMessageBox, QWidget
+from PySide6.QtCore import Signal
+from PySide6.QtWidgets import QMessageBox, QWidget
 
 from pyleecan.machine.lam_slot_mag import LamSlotMag
 from pyleecan.machine.lam_slot_mag_ns import LamSlotMagNS

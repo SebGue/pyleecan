@@ -6,7 +6,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import mpl_patches
-from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.geometry.arc1 import Arc1
@@ -164,7 +163,7 @@ class Frame(PyleecanModel):
         if Vfra == 0:
             return 0
         else:
-            return Vfra * needed(self.mat_type.struct.rho, "rho")
+            return self.mat_type.comp_mass(Vfra)
 
     def comp_surface(self, *, machine: Machine) -> float:
         """Compute the surface of the Frame
@@ -229,7 +228,9 @@ class Frame(PyleecanModel):
         """
 
         if self.comp_height_eq() > 0:
-            return needed(self.Lfra, "Lfra")
+            if self.Lfra is None:
+                raise ValueError("The length of the frame is not given (Lfra)")
+            return self.Lfra
         else:
             return 0
 

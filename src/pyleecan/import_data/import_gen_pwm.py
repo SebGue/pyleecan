@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+from typing import ClassVar
+
 import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import plt, scipy_integrate, scipy_signal
-from pyleecan._core.check import needed
 from pyleecan.import_data.import_matrix import ImportMatrix
 
 
@@ -31,7 +32,7 @@ class ImportGenPWM(ImportMatrix):
         maximal switching frequency
     typePWM : int, default 8
         0: GDPWM 1: DPWMMIN 2: DPWMMAX 3: DPWM0 4: DPWM1 5: DPWM2 6: DPWM3 7: SVPWM 8: SPWM
-    Vdc1 : float or None, unit V, default 2
+    Vdc1 : float, unit V, default 2
         DC BUS voltage
     U0 : float or None, unit V, default None
         reference voltage amplitude (rms)
@@ -60,7 +61,7 @@ class ImportGenPWM(ImportMatrix):
     fswi: float = Field(default=1000, json_schema_extra={"unit": "Hz"})
     fswi_max: float = Field(default=3000, json_schema_extra={"unit": "Hz"})
     typePWM: int = 8
-    Vdc1: float | None = Field(default=2, json_schema_extra={"unit": "V"})
+    Vdc1: float = Field(default=2, json_schema_extra={"unit": "V"})
     U0: float | None = Field(default=None, json_schema_extra={"unit": "V"})
     type_carrier: int = 0
     var_amp: int = Field(default=20, json_schema_extra={"unit": "%"})
@@ -69,6 +70,9 @@ class ImportGenPWM(ImportMatrix):
     phase_dir: int = Field(default=-1, ge=-1, le=1)
     current_dir: int = Field(default=-1, ge=-1, le=1)
     Phi0: float | None = 0
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("Vdc1",)
+    """Fields whose None (files of v1) is their default"""
 
     def comp_carrier(self, time: np.ndarray) -> np.ndarray:
         """Function to compute the carrier
@@ -129,8 +133,9 @@ class ImportGenPWM(ImportMatrix):
     def comp_voltage(
         self, Tpwmu: np.ndarray, PF_angle: float = 0, is_sin: bool = True, is_norm=True
     ) -> tuple[np.ndarray, np.ndarray, float, np.ndarray]:
-        """Generalized DPWM using numerical method according to
-        'Impact of Modulation Schemes on DC-Link Capacitor of VSI in HEV Applications'
+        """Generalized DPWM using numerical method according to: F. Yao, L. Geng, A. Janabi and B. Wang,
+        "Impact of modulation schemes on DC-link capacitor of VSI in HEV applications", IEEE International
+        Electric Machines and Drives Conference (IEMDC), 2017, doi: 10.1109/IEMDC.2017.8002186
 
         Parameters
         ----------
@@ -163,7 +168,7 @@ class ImportGenPWM(ImportMatrix):
         fswi = self.fswi
         fswi_max = self.fswi_max
         qs = self.qs
-        Vdc1 = needed(self.Vdc1, "Vdc1")
+        Vdc1 = self.Vdc1
         phase_dir = self.phase_dir
         type_DPWM = self.typePWM
         var_amp = self.var_amp

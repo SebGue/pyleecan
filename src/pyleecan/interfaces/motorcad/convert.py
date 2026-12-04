@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any
 
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan import __version__
 from pyleecan._core.errors import ConvertionError
 from pyleecan._core.logger_context import get_logger
@@ -296,15 +295,14 @@ class Convert(PyleecanModel):
         #   file_path = \path\to\your\mot\file\SCIM.mot
         #   => self.machine.name = SCIM
         file_name_extension = os.path.basename(file_path)
-        self.needed_machine().name = os.path.splitext(file_name_extension)[0]
+        machine = self.machine
+        if machine is None:
+            raise ConvertionError(f"The conversion of {file_path} created no machine")
+        machine.name = os.path.splitext(file_name_extension)[0]
 
         get_logger(self).info("End of conversion, obj machine is create\n\n\n")
 
-        return self.needed_machine()
-
-    def needed_machine(self) -> Machine:
-        """Machine to convert, which must be set"""
-        return needed(self.machine, "machine")
+        return machine
 
     def select_bar_rules(self, is_stator: bool) -> None:
         """selects step to add bar rules
@@ -339,15 +337,20 @@ class Convert(PyleecanModel):
         """
 
         # select slot type and add it to obj machine or in dict
+        machine = self.machine
+        if machine is None:
+            raise ConvertionError(
+                "The converter has no machine (Convert.machine): convert_to_P or convert_to_other sets it"
+            )
         if self.is_P_to_other:
             self.convert_conductor_to_other(is_stator)
         else:
             self.convert_conductor_to_P(is_stator)
 
         if is_stator:
-            conductor = self.needed_machine().stator.winding.conductor
+            conductor = machine.stator.winding.conductor
         else:
-            conductor = self.needed_machine().rotor.winding.conductor
+            conductor = machine.rotor.winding.conductor
 
         # add the correct rule depending on the rotor
         if isinstance(conductor, CondType12):
@@ -388,15 +391,20 @@ class Convert(PyleecanModel):
         #   Single type of notch
 
         # selection of number and add in machine
+        machine = self.machine
+        if machine is None:
+            raise ConvertionError(
+                "The converter has no machine (Convert.machine): convert_to_P or convert_to_other sets it"
+            )
         if self.is_P_to_other:
             self.convert_duct_to_other(is_stator)
         else:
             self.convert_duct_to_P(is_stator)
 
         if is_stator:
-            axial_vent = self.needed_machine().stator.axial_vent
+            axial_vent = machine.stator.axial_vent
         else:
-            axial_vent = self.needed_machine().rotor.axial_vent
+            axial_vent = machine.rotor.axial_vent
 
         # add rules based on the number of duct in the machine
         duct_id = 0
@@ -434,6 +442,11 @@ class Convert(PyleecanModel):
         #   Multi set of notch  (Only for some type)
         #   Single type of notch
 
+        machine = self.machine
+        if machine is None:
+            raise ConvertionError(
+                "The converter has no machine (Convert.machine): convert_to_P or convert_to_other sets it"
+            )
         if is_stator:
             raise ValueError("Hole are just in rotor")
 
@@ -452,16 +465,14 @@ class Convert(PyleecanModel):
             "HoleM63": 1,
         }
 
-        # The counter solve the case where self.machine.rotor.hole = [HoleM62, HoleM57, HoleM62]
+        # The counter solve the case where machine.rotor.hole = [HoleM62, HoleM57, HoleM62]
         hole_id = 0
-        for hole in self.needed_machine().rotor.hole:
+        for hole in machine.rotor.hole:
             # Ensure that all the added rules are for the same slot type
-            if not isinstance(hole, self.needed_machine().rotor.hole[0].__class__):
+            if not isinstance(hole, machine.rotor.hole[0].__class__):
                 continue
 
-            number_magnet = dict_nb_magnet[
-                self.needed_machine().rotor.hole[0].__class__.__name__
-            ]
+            number_magnet = dict_nb_magnet[machine.rotor.hole[0].__class__.__name__]
 
             # add the correct rule depending on the hole
             if isinstance(hole, HoleM62):
@@ -612,6 +623,11 @@ class Convert(PyleecanModel):
         #   Single type of notch
 
         # set the machine or dict with the corect conversion of magnet
+        machine = self.machine
+        if machine is None:
+            raise ConvertionError(
+                "The converter has no machine (Convert.machine): convert_to_P or convert_to_other sets it"
+            )
         if self.is_P_to_other:
             self.convert_magnet_to_other()
 
@@ -620,22 +636,22 @@ class Convert(PyleecanModel):
 
         # add the correct rule depending on the hole
 
-        if isinstance(self.needed_machine().rotor.slot, SlotM11):
+        if isinstance(machine.rotor.slot, SlotM11):
             self.add_rule_slotM11()
 
-        elif isinstance(self.needed_machine().rotor.slot, SlotM12):
+        elif isinstance(machine.rotor.slot, SlotM12):
             self.add_rule_slotM12()
 
-        elif isinstance(self.needed_machine().rotor.slot, SlotM13):
+        elif isinstance(machine.rotor.slot, SlotM13):
             self.add_rule_slotM13()
 
-        elif isinstance(self.needed_machine().rotor.slot, SlotM14):
+        elif isinstance(machine.rotor.slot, SlotM14):
             self.add_rule_slotM14()
 
-        elif isinstance(self.needed_machine().rotor.slot, SlotM15):
+        elif isinstance(machine.rotor.slot, SlotM15):
             self.add_rule_slotM15()
 
-        elif isinstance(self.needed_machine().rotor.slot, SlotM16):
+        elif isinstance(machine.rotor.slot, SlotM16):
             self.add_rule_slotM16()
 
         self.select_material_rules("machine.rotor.magnet.mat_type")
@@ -679,15 +695,20 @@ class Convert(PyleecanModel):
         #   Single type of notch
 
         # selection of number and add in machine
+        machine = self.machine
+        if machine is None:
+            raise ConvertionError(
+                "The converter has no machine (Convert.machine): convert_to_P or convert_to_other sets it"
+            )
         if self.is_P_to_other:
             self.convert_notch_to_other(is_stator)
         else:
             self.convert_notch_to_P(is_stator)
 
         if is_stator:
-            notch = self.needed_machine().stator.notch or []
+            notch = machine.stator.notch or []
         else:
-            notch = self.needed_machine().rotor.notch or []
+            notch = machine.rotor.notch or []
 
         # add rules based on the number of notch in the machine
         for nb_notch, notch in enumerate(notch):
@@ -708,6 +729,11 @@ class Convert(PyleecanModel):
 
         """
 
+        machine = self.machine
+        if machine is None:
+            raise ConvertionError(
+                "The converter has no machine (Convert.machine): convert_to_P or convert_to_other sets it"
+            )
         if is_stator:
             raise KeyError("Those rules are for rotor slot only")
 
@@ -717,7 +743,7 @@ class Convert(PyleecanModel):
         else:
             self.convert_pole_to_P()
 
-        slot = self.needed_machine().rotor.slot
+        slot = machine.rotor.slot
         # add the correct rule depending on the pole
         if isinstance(slot, SlotW62):
             self.add_rule_salient_pole_slotW62()
@@ -779,12 +805,17 @@ class Convert(PyleecanModel):
 
         """
 
+        machine = self.machine
+        if machine is None:
+            raise ConvertionError(
+                "The converter has no machine (Convert.machine): convert_to_P or convert_to_other sets it"
+            )
         if self.is_P_to_other:
             self.convert_skew_to_other()
         else:
             self.convert_skew_to_P()
 
-        if isinstance(self.needed_machine().rotor.skew, Skew):
+        if isinstance(machine.rotor.skew, Skew):
             self.add_rule_skew()
 
     def select_slot_rotor_rules(self, is_stator: bool) -> None:
@@ -806,12 +837,17 @@ class Convert(PyleecanModel):
         #   Multiple type of slot (possibility to have 2 slot)
 
         # select slot type and add it to obj machine or in dict
+        machine = self.machine
+        if machine is None:
+            raise ConvertionError(
+                "The converter has no machine (Convert.machine): convert_to_P or convert_to_other sets it"
+            )
         if self.is_P_to_other:
             self.convert_slot_rotor_to_other()
         else:
             self.convert_slot_rotor_to_P()
 
-        slot = self.needed_machine().rotor.slot
+        slot = machine.rotor.slot
         # add the correct rule depending on the slot
         if isinstance(slot, SlotW11_2):
             self.add_rule_rotor_slotW11_2(is_stator)
@@ -844,12 +880,17 @@ class Convert(PyleecanModel):
         #   Single type of slot
 
         # select slot type and add it to obj machine or in dict
+        machine = self.machine
+        if machine is None:
+            raise ConvertionError(
+                "The converter has no machine (Convert.machine): convert_to_P or convert_to_other sets it"
+            )
         if self.is_P_to_other:
             self.convert_slot_to_other()
         else:
             self.convert_slot_to_P()
 
-        slot = self.needed_machine().stator.slot
+        slot = machine.stator.slot
         # add the correct rule depending on the slot
         if isinstance(slot, SlotW11):
             self.add_rule_slotW11(is_stator)
@@ -862,7 +903,7 @@ class Convert(PyleecanModel):
         elif isinstance(slot, SlotW29):
             self.add_rule_slotW29(is_stator)
 
-        if isinstance(self.needed_machine().stator.slot.wedge_mat, Material):
+        if isinstance(machine.stator.slot.wedge_mat, Material):
             self.select_material_rules("machine.stator.slot.wedge_mat")
 
     def select_winding_rules(self, is_stator: bool) -> None:
@@ -876,13 +917,18 @@ class Convert(PyleecanModel):
             True slot is in stator, False slot is in rotor
         """
 
-        if isinstance(self.machine, MachineWRSM) and not is_stator:
+        machine = self.machine
+        if machine is None:
+            raise ConvertionError(
+                "The converter has no machine (Convert.machine): convert_to_P or convert_to_other sets it"
+            )
+        if isinstance(machine, MachineWRSM) and not is_stator:
             # WRSM has particular winding
-            self.needed_machine().rotor.winding.qs = 1
-            self.needed_machine().rotor.winding.Nlayer = 2
-            self.needed_machine().rotor.winding.is_change_layer = False
-            self.needed_machine().rotor.winding.coil_pitch = 1
-            self.needed_machine().rotor.winding.Ntcoil = 1
+            machine.rotor.winding.qs = 1
+            machine.rotor.winding.Nlayer = 2
+            machine.rotor.winding.is_change_layer = False
+            machine.rotor.winding.coil_pitch = 1
+            machine.rotor.winding.Ntcoil = 1
         else:
             self.add_rule_winding(is_stator)
 

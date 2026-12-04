@@ -291,3 +291,16 @@ class Test_InCurrent_meth(object):
 #     )
 # )
 # plt.close("all")
+
+
+def test_input_without_operating_point():
+    """InputCurrent.OP is optional: the methods needing it say so"""
+    import pytest
+
+    from pyleecan._core.errors import InputError
+    from pyleecan.simulation.input_current import InputCurrent
+
+    with pytest.raises(InputError, match="InputCurrent.OP is not set"):
+        InputCurrent().set_Id_Iq(I0=10, Phi0=0)
+    with pytest.raises(InputError, match="InputCurrent.OP is not set"):
+        InputCurrent().comp_axis_time(p=4)

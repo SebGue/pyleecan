@@ -33,7 +33,7 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 | Folder | Role |
 |---|---|
 | `electrical/`, `force/`, `geometry/`, `import_data/`, `loss/`, `machine/`, `magnetics/`, `material/`, `mesh/`, `optimization/`, `output/`, `post/`, `scidatatool/`, `simulation/`, `slot/`, `structural/` | Classes, one module per class (`slot/slot_w11.py`); functions of the package in `<package>/utils/` (no `utils/` for all: the lowest package which needs the function, or `_core`). Labels: `machine/utils/labels.py`; schematics: `machine/utils/schematics.py`; figures: `scidatatool/plot/figure.py` |
-| `use_case/` | Use cases: a study defined once (`UseCase`: the objects of the simulation, `fast` settings, values asked, `Reference`s), called at a fidelity (`use_case(fidelity="fast")`, a `UseCaseResult`); children by kind of study (`UseCaseLUT`); paths in the objects: `use_case/utils/paths.py` |
+| `use_case/` | Use cases, three levels: `UseCase` the engine (machines, variants compared as a `VarParamSweep`, `fast` changes, use cases held run first, `save_path`, values asked, `Reference`s; called at a fidelity, `use_case(fidelity="fast")`, a `UseCaseResult`); a kind of study is a child which builds its simulation in its body (`UseCaseLUTdq`, `UseCaseSimu` for the others); a use case is an object of it. Changes (keyword arguments by field): `use_case/utils/changes.py`; paths read in the outputs: `use_case/utils/paths.py` |
 | `_core/` | Base class (`PyleecanModel`), class lookup, `ClassInfo`, errors, checks, equality; `_core/config/`: paths, configuration and files of the user, loggers, colors and fonts of the plots (public names: `definitions.py`: `DATA_DIR`, `config_dict`, `dict_2D`...); `_core/io/`: load, save, retrocompatibility |
 | `interfaces/` | `femm/` (handlers of FEMM 4.2, `femm_handler.py`, and 5.0, `femm5_handler.py`; version: `handlers.py`, variable `PYLEECAN_FEMM` or `config_dict["MAIN"]["FEMM_VERSION"]`; FEMM 5.0 on Linux: `tools/femm/build_femm5_linux.sh`), `gmsh/`, `pyvista/`; `elmer/`, `motorcad/` (classes too, `CLASS_PACKAGES` of `_core/class_lookup.py`) |
 | `gui/` | PySide6 GUI; `ui_*` compiled from the `.ui` files (`tools/gui/compile_ui.py`), limits and help texts from the classes. Widgets in `gui/widgets`, functions in `gui/utils`. Pages on drafts (`widgets/draft_page.py`, `utils/draft.py`, `utils/float_field.py`): slots, magnets, notches, poles, holes (`sw_slot/slot_page.py`, `sm_slot/mag_page.py`, `sw_pole/pole_page.py`, `sm_hole_mag/hole_page.py`), conductors, bars, ventilations, bores, dimensions, lamination; simulation and materials checked before the run or save (`DirectDraft`) |
@@ -50,8 +50,9 @@ with FEMM, forces, losses, structural, optimization, GUI in PySide6).
 - API: `model_dump`, `model_validate`, `model_copy`, `from_object`, `save`, `==`. Conversions
   of the values: `_core/field_values.py`; what only a file accepts: `_core/loading.py`; files:
   `_core/io` (`encoding.py`, `loader.py`, `saver.py`).
-- None only in the fields typed `X | None`; a method which needs the value:
-  `lam.needed_slot()`, `needed(value, name)` (`_core/check.py`); incomplete objects (loaded from a file, drafts
+- None only in the fields typed `X | None` (where None means something: not given, not computed yet); a method
+  which needs the value checks it in its body, with a message saying what to do (no `needed` helper,
+  `tests/conventions/test_needed.py`); a value set by the code just before: `assert x is not None  # why`; incomplete objects (loaded from a file, drafts
   of the GUI, converters) in `_core/incomplete.py`: `set_empty`, `incomplete_object`, no global switch.
 - Heavy libraries: `from pyleecan._core.lazy_modules import plt` (`pv`, `pd`, `scipy_optimize`...), loaded when
   they are used (`tests/conventions/test_imports.py`). Another import inside a function says why in a comment.

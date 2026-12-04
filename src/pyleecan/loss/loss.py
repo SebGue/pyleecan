@@ -1,11 +1,10 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
@@ -26,7 +25,7 @@ class Loss(PyleecanModel):
     ----------
     logger_name : str, default "Pyleecan.Loss"
         Name of the logger to use
-    model_dict : {LossModel} or None, default None
+    model_dict : {LossModel}, default {}
         Dict of loss model whose key is a lamination and value is the associated loss model (alternative to model_index/model_list)
     Tsta : float, unit deg Celsius, default 20
         Average stator temperature for Loss calculation
@@ -39,11 +38,14 @@ class Loss(PyleecanModel):
     """
 
     logger_name: str = "Pyleecan.Loss"
-    model_dict: dict[str, LossModel] | None = None
+    model_dict: dict[str, LossModel] = Field(default_factory=dict)
     Tsta: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
     Trot: float = Field(default=20, json_schema_extra={"unit": "deg Celsius"})
     is_get_meshsolution: bool = False
     is_clean_magmesh: bool = False
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("model_dict",)
+    """Fields whose None (files of v1) is their default"""
 
     def comp_all_losses(
         self,
@@ -78,21 +80,17 @@ class Loss(PyleecanModel):
                 )
 
         if meshsol is None:
-            meshsol = needed(output.mag.get_meshsolution(), "meshsolution")
-            if meshsol is None:
-                raise FieldMissingError(
-                    "OutMag.meshsolution is None: the magnetic simulation stored no mesh solution"
-                )
+            meshsol = output.mag.get_meshsolution()
         group = meshsol.group
-        if group is None:
+        if not group:
             raise FieldMissingError(
-                "MeshSolution.group is None: the mesh solution has no element groups"
+                "The mesh solution has no element groups (MeshSolution.group)"
             )
         freqs = axes_dict["freqs"].get_values()
         Nelem = meshsol.mesh.element_dict["triangle"].nb_element
 
         out_loss.loss_dict = {}
-        for key, model in needed(self.model_dict, "model_dict").items():
+        for key, model in self.model_dict.items():
             # Compute losses for each model
             P_density, f_array = model.comp_loss(
                 meshsol=meshsol, loss=self, output=output
@@ -138,11 +136,7 @@ class Loss(PyleecanModel):
         """
 
         if meshsol is None:
-            meshsol = needed(output.mag.get_meshsolution(), "meshsolution")
-            if meshsol is None:
-                raise FieldMissingError(
-                    "OutMag.meshsolution is None: the magnetic simulation stored no mesh solution"
-                )
+            meshsol = output.mag.get_meshsolution()
 
         axes_list = meshsol.get_solution().field.get_axes()
         Time = axes_list[0]
@@ -184,7 +178,7 @@ class Loss(PyleecanModel):
         # get output
 
         # Merge stator and rotor frame magnetic solutions once for all loss models
-        meshsol = needed(output.mag.get_meshsolution(), "meshsolution")
+        meshsol = output.mag.get_meshsolution()
 
         axes_dict = self.comp_axes(output, meshsol=meshsol)
         # Comp and store in output

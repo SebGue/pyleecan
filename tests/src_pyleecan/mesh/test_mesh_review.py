@@ -60,15 +60,6 @@ def test_replace_solution(mesh):
     assert meshsol["B"].field.tolist() == [0, 0, 0, 0]
 
 
-def test_needed():
-    with pytest.raises(ValueError, match="You must set mesh"):
-        incomplete_object(MeshSolution, mesh=None).needed_mesh()
-    with pytest.raises(ValueError, match="You must set OP"):
-        InputCurrent(OP=None).needed_OP()
-    op = OPdq(N0=1000)
-    assert InputCurrent(OP=op).needed_OP() is op
-
-
 def test_plot_slice_model():
     """SliceModel.comp_pattern does not exist"""
     model = SliceModel(z_list=[0, 1], angle_rotor=np.array([0, 0.1]))

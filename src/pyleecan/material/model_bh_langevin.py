@@ -5,7 +5,6 @@ from math import isnan
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan.material.model_bh import ModelBH
 
 
@@ -82,7 +81,9 @@ class ModelBH_Langevin(ModelBH):
         Bmax = self.Bmax
         if self.Bs is not None and self.a is not None:
             if Bmax is not None:
-                delta = needed(self.delta, "delta")
+                delta = self.delta
+                if delta is None:
+                    raise ValueError("Cannot fit Hmax to Bmax if delta is None")
                 Hmax = H0
                 iteration = 0
                 new_B = 0

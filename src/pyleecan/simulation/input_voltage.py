@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.import_data.import_gen_pwm import ImportGenPWM
@@ -82,17 +81,22 @@ class InputVoltage(Input):
         output.elec = outelec
         outgeo = output.geo
 
+        OP = self.OP
+        if OP is None:
+            raise InputError(
+                f"{type(self).__name__}.OP is not set: give the operating point to simulate"
+            )
+
         # Replace N0=0 by 0.1 rpm
-        if self.needed_OP().N0 == 0:
-            self.needed_OP().N0 = 0.1
+        if OP.N0 == 0:
+            OP.N0 = 0.1
             logger.debug("Updating N0 from 0 [rpm] to 0.1 [rpm] in gen_input")
         # Check that felec/N0 can be computed (both stored in the operating
         # point: the later calls need no machine)
         p = simu.machine.get_pole_pair_number()
-        self.needed_OP().get_felec(p=p)
-        if self.needed_OP().N0 is None:
-            self.needed_OP().get_N0(p=p)
-        outelec.OP = self.needed_OP().model_copy(deep=True)
+        OP.get_felec(p=p)
+        N0 = OP.get_N0(p=p)
+        outelec.OP = OP.model_copy(deep=True)
 
         # Set rotor rotation direction
         if self.rot_dir is None:
@@ -158,9 +162,7 @@ class InputVoltage(Input):
             and outelec.OP.Pem_av_in is not None
         ):
             # Get reference torque function of reference power and speed
-            outelec.OP.Tem_av_ref = outelec.OP.Pem_av_in / (
-                2 * np.pi * needed(outelec.OP.N0, "N0") / 60
-            )
+            outelec.OP.Tem_av_ref = outelec.OP.Pem_av_in / (2 * np.pi * N0 / 60)
 
         if (
             not self.is_generator
@@ -168,9 +170,7 @@ class InputVoltage(Input):
             and outelec.OP.Pem_av_ref is not None
         ):
             # Get reference torque function of reference power and speed
-            outelec.OP.Tem_av_ref = outelec.OP.Pem_av_ref / (
-                2 * np.pi * needed(outelec.OP.N0, "N0") / 60
-            )
+            outelec.OP.Tem_av_ref = outelec.OP.Pem_av_ref / (2 * np.pi * N0 / 60)
 
         # Generate PWM signal
         if self.PWM is not None:
@@ -191,7 +191,7 @@ class InputVoltage(Input):
                 outelec.PWM.U0 = abs(U0c)
                 outelec.PWM.Phi0 = np.angle(U0c)
             # Fill generator with simu data
-            felec = self.needed_OP().get_felec()
+            felec = OP.get_felec()
             qs = simu.machine.stator.winding.qs
             outelec.PWM.f = felec
             outelec.PWM.qs = qs
@@ -215,9 +215,14 @@ class InputVoltage(Input):
             Voltage phase [rad]
         """
 
-        self.needed_OP().Ud_ref = U0 * np.cos(Phi0)
-        self.needed_OP().Uq_ref = U0 * np.sin(Phi0)
-        if abs(self.needed_OP().Ud_ref) < 1e-10:
-            self.needed_OP().Ud_ref = 0
-        if abs(self.needed_OP().Uq_ref) < 1e-10:
-            self.needed_OP().Uq_ref = 0
+        OP = self.OP
+        if OP is None:
+            raise InputError(
+                f"{type(self).__name__}.OP is not set: give the operating point to simulate"
+            )
+        OP.Ud_ref = U0 * np.cos(Phi0)
+        OP.Uq_ref = U0 * np.sin(Phi0)
+        if abs(OP.Ud_ref) < 1e-10:
+            OP.Ud_ref = 0
+        if abs(OP.Uq_ref) < 1e-10:
+            OP.Uq_ref = 0

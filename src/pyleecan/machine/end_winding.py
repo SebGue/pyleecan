@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 
 if TYPE_CHECKING:
@@ -17,11 +16,14 @@ class EndWinding(PyleecanModel):
 
     Attributes
     ----------
-    Lew_enforced : float or None, unit H, default 0, minimum 0
-        Enforced end-winding lekage inductance
+    Lew_enforced : float, unit H, default 0, minimum 0
+        Enforced end-winding lekage inductance (None in a file: 0)
     """
 
-    Lew_enforced: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "H"})
+    _none_is_default: ClassVar[tuple[str, ...]] = ("Lew_enforced",)
+    """Fields whose None in a file means their default value"""
+
+    Lew_enforced: float = Field(default=0, ge=0, json_schema_extra={"unit": "H"})
 
     def comp_inductance(self, *, winding: Winding, lam: Lamination) -> float:
         """Return the enforced end winding inductance
@@ -41,7 +43,7 @@ class EndWinding(PyleecanModel):
             end winding inductance [H]
         """
 
-        return needed(self.Lew_enforced, "Lew_enforced")
+        return self.Lew_enforced
 
     def comp_length(self, *, winding: Winding, lam: Lamination) -> float:
         """Compute the end winding conductor length on one side for a half-turn

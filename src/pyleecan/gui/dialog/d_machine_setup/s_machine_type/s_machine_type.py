@@ -1,8 +1,8 @@
 from typing import Any
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Signal
 from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QMessageBox, QWidget
+from PySide6.QtWidgets import QWidget
 
 from pyleecan.machine.machine_srm import MachineSRM
 from pyleecan.machine.machine_wrsm import MachineWRSM
@@ -73,7 +73,7 @@ class SMachineType(Ui_SMachineType, QWidget):
             # p is not meaningful for SRM
             self.si_p.hide()
             self.in_p.hide()
-        elif machine.stator.get_pole_pair_number() is not None:
+        elif getattr(getattr(machine.stator, "winding", None), "p", None) is not None:
             self.si_p.setValue(machine.stator.winding.p)
         else:
             self.si_p.clear()  # Empty spinbox

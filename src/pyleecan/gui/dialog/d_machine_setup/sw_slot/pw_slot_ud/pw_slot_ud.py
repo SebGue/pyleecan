@@ -1,11 +1,9 @@
 from typing import Any
 
-from numpy import pi
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QDialog, QMessageBox, QWidget
+from PySide6.QtWidgets import QMessageBox, QWidget
 
-from pyleecan._core.check import needed
+from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.slot_ud import SlotUD
 from pyleecan.slot.slot_ud2 import SlotUD2
 from pyleecan.gui.utils.log_error import log_error
@@ -182,7 +180,8 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
     def set_dxf_path(self):
         """Update the slot according to the file defined by DXF_Slot"""
         # Get the saving path from DXF_Slot
-        self.w_path_json.set_path_txt(needed(self.dxf_gui, "dxf_gui").save_path)
+        assert self.dxf_gui is not None  # called by the DXF window
+        self.w_path_json.set_path_txt(self.dxf_gui.save_path)
         # Update slot and GUI
         self.load_slot()
         self.dxf_gui = None
@@ -214,7 +213,7 @@ class PWSlotUD(Ui_PWSlotUD, QWidget):
             lam.slot = self.slot
         except Exception:
             # Plot only the lamination
-            lam.slot = None
+            lam = Lamination.from_object(lam)
         # Plot the lamination in the viewer fig
         lam.plot(fig=self.w_viewer.fig, is_show_fig=False)
 

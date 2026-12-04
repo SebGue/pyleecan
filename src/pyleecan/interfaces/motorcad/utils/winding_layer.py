@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pyleecan._core.check import needed
 
 if TYPE_CHECKING:
     from pyleecan.interfaces.motorcad.rule_complex import RuleComplex
@@ -15,7 +14,7 @@ def other_to_P(
     rule: RuleComplex,
     machine: Machine,
     other_dict: dict,
-    other_unit_dict: dict | None = None,
+    other_unit_dict: dict,
 ) -> Machine:
     """Conversion of winding
 
@@ -35,7 +34,7 @@ def other_to_P(
     machine : Machine
         A pyleecan machine
     """
-    unit_dict = needed(other_unit_dict, "other_unit_dict")
+    unit_dict = other_unit_dict
     rule.unit_type = ""
     other_path_list = ["[Winding_Design]", "Winding_Type"]
     Nlayer = rule.get_other(other_dict, other_path_list, unit_dict)

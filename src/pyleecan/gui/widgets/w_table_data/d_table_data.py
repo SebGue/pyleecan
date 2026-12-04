@@ -1,7 +1,6 @@
 from typing import cast
 
-from pyleecan._core.check import needed
-from numpy import hstack, ndarray, vstack, zeros, savetxt
+from numpy import ndarray, zeros, savetxt
 from PySide6.QtWidgets import QDialog, QFileDialog
 from pyleecan._core.lazy_modules import pd
 from pyleecan.gui.widgets.float_edit import FloatEdit
@@ -345,7 +344,9 @@ class DTableData(Ui_DTableData, QDialog):
 
     def validate_wimport_excel(self):
         """UPDATE THE DATA IN THE TAB"""
-        val = needed(needed(self.wimport_excel, "wimport_excel").datas, "datas")
+        assert self.wimport_excel is not None  # called by the import window
+        val = self.wimport_excel.datas
+        assert val is not None  # set by WImportExcel.save before accept
         # Check Shape
         shape = val.shape
 

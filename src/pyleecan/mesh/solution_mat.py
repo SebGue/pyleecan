@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.mesh.solution import Solution
@@ -15,7 +14,7 @@ class SolutionMat(Solution):
 
     Attributes
     ----------
-    field : ndarray or None, default None
+    field : ndarray
         Matrix/Vector of the numerical values of the solutions.
     indice : ndarray or None, default None
         Indices of loaded elements. Set to None if all elements are loaded
@@ -25,7 +24,7 @@ class SolutionMat(Solution):
         List of axis sizes
     """
 
-    field: NDArray | None = None
+    field: NDArray
     indice: NDArray | None = None
     axis_name: list[Any] | None = None
     axis_size: list[Any] | None = None
@@ -89,7 +88,7 @@ class SolutionMat(Solution):
             if len(args) == 1 and type(args[0]) == tuple:
                 args = args[0]
 
-        field_new = needed(self.field, "field").copy()
+        field_new = self.field.copy()
 
         if len(args) > 0:
             if self.axis_name is not None:
@@ -154,7 +153,11 @@ class SolutionMat(Solution):
         axis_name, axis_size = self.get_axes_list()
         s_indice = self.indice
 
-        Iindice = needed(axis_name, "axis_name").index("indice")
+        if axis_name is None or axis_size is None:
+            raise ValueError(
+                "SolutionMat.get_solution needs the axes of the field (axis_name, axis_size)"
+            )
+        Iindice = axis_name.index("indice")
 
         # create indices of solution if None
         if s_indice is None:
@@ -177,7 +180,6 @@ class SolutionMat(Solution):
         array_indice = [np.where(np.array(s_indice) == ii)[0][0] for ii in new_indice]
 
         # setup requested solution
-        axis_size = needed(axis_size, "axis_size")
         axis_size[Iindice] = len(new_indice)
         new_field_sol = np.take(field_sol, array_indice, axis=Iindice)
 

@@ -4,19 +4,16 @@ from typing import TYPE_CHECKING, Any
 
 from logging import getLogger
 
-import matplotlib.pyplot as plt
-from numpy import floor, pi
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
+from numpy import pi
+from PySide6.QtCore import Signal
+from PySide6.QtWidgets import QMessageBox, QWidget
 
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_squirrel_cage import LamSquirrelCage
 from pyleecan.slot.slot import Slot
-from pyleecan.slot.slot_ud import SlotUD
 from pyleecan.slot.slot_ud2 import SlotUD2
 from pyleecan.slot.slot_w11 import SlotW11
 from pyleecan.slot.slot_w11_2 import SlotW11_2
-from pyleecan._core.class_lookup import import_class
 from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.sw_slot.ui_sw_slot import Ui_SWSlot
 from pyleecan.gui.utils.spin_info import set_spin_info

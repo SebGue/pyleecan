@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan.electrical.drive import Drive
 from pyleecan.import_data.import_ import Import
 from pyleecan.scidatatool.data_1d import Data1D
@@ -44,7 +43,7 @@ class DriveWave(Drive):
             Voltage / current waveform (Nt, qs)
         """
 
-        wave = needed(self.wave, "wave").get_data()
+        wave = self.wave.get_data()
 
         Phase = Data1D(
             name="phase",

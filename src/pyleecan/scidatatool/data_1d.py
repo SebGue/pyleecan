@@ -1,12 +1,11 @@
 from __future__ import annotations
 
 from importlib import import_module
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import AxisError, NormError
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.scidatatool.data import Data
@@ -20,7 +19,7 @@ class Data1D(Data):
 
     Attributes
     ----------
-    values : ndarray or None, default None
+    values : ndarray
         List or ndarray of the axis values
     is_components : bool, default False
         True if the axis values are strings
@@ -38,7 +37,7 @@ class Data1D(Data):
         List of characters to remove in filter table
     """
 
-    values: NDArray | None = None
+    values: NDArray
     is_components: bool = False
     symmetries: dict[str, Any] = Field(default_factory=dict)
     is_overlay: bool = False
@@ -58,14 +57,15 @@ class Data1D(Data):
         keys: list
             list of filter keys in same order as in values
         """
+        filter_ = self.get_filter_dict()
         keys = []
-        for i, value in enumerate(self.needed_values()):
+        for i, value in enumerate(self.values):
             items = value.split(self.delimiter)
-            if len(items) != len(needed(self.filter, "filter").keys()):
+            if len(items) != len(filter_.keys()):
                 raise AxisError("Filter is not correctly defined")
             for item in items:
                 is_match = False
-                for key, items_ in needed(self.filter, "filter").items():
+                for key, items_ in filter_.items():
                     if item in items_:
                         is_match = True
                         if i == 0:
@@ -96,17 +96,17 @@ class Data1D(Data):
         try:
             # Reduce axis to the given periodicity
             Nper = Nper * 2 if is_aper else Nper
-            values = self.needed_values()
+            values = self.values
             N = self.get_length()
 
             if N % Nper != 0:
                 raise AxisError(
                     "length of axis is not divisible by the number of periods"
                 )
-            values_per = self.needed_values()[: int(N / Nper)]
+            values_per = self.values[: int(N / Nper)]
             for norm in self.normalizations.values():
                 if isinstance(norm, NormVector):
-                    norm.vector = needed(norm.vector, "vector")[: int(N / Nper)]
+                    norm.vector = norm.vector[: int(N / Nper)]
 
             if is_aper:
                 sym = "antiperiod"
@@ -149,17 +149,18 @@ class Data1D(Data):
         """
 
         # Check that keys in filter_dict are correctly defined in self.filter
-        if len(filter_dict.keys()) != len(needed(self.filter, "filter").keys()):
+        filter_ = self.get_filter_dict()
+        if len(filter_dict.keys()) != len(filter_.keys()):
             raise AxisError("Filter key not defined in Data1D.filter")
         for key in filter_dict:
-            if key not in needed(self.filter, "filter"):
+            if key not in filter_:
                 raise AxisError("Filter key not defined in Data1D.filter")
 
         # Prepare filtering keys in correct order
         keys = self.check_filter()
 
         indices = []
-        for i, value in enumerate(self.needed_values()):
+        for i, value in enumerate(self.values):
             items = value.split(self.delimiter)
             nb_match = 0
             for j, item in enumerate(items):
@@ -169,6 +170,23 @@ class Data1D(Data):
                 indices.append(i)
 
         return indices
+
+    def get_filter_dict(self) -> dict[str, Any]:
+        """Filter keys of the axis, which must have some
+
+        Returns
+        -------
+        filter : dict
+            Dict of filter keys
+
+        Raises
+        ------
+        AxisError
+            The axis has no filter
+        """
+        if self.filter is None:
+            raise AxisError(f"Axis {self.name} has no filter (Data1D.filter)")
+        return self.filter
 
     def get_length(
         self,
@@ -192,7 +210,7 @@ class Data1D(Data):
         -------
         Length of axis
         """
-        N = len(self.needed_values())
+        N = len(self.values)
         # Rebuild symmetries
         if is_smallestperiod:
             return N
@@ -287,8 +305,11 @@ class Data1D(Data):
                 normalization = unit
                 unit = "SI"
 
-        values = self.needed_values()
+        values = self.values
         norm_vector = None
+        norm_rebuilt = (
+            None  # NormVector rebuilt with the symmetries, restored at the end
+        )
 
         # Ignore symmetries if fft axis
         if self.name == "freqs" or self.name == "wavenumber":
@@ -314,15 +335,15 @@ class Data1D(Data):
                 pass
         else:
             values = rebuild_symmetries_axis(values, self.symmetries)
-            if (
-                normalization is not None
-                and normalization in self.normalizations
-                and isinstance(self.normalizations[normalization], NormVector)
-            ):
-                norm_vector = self.normalizations[normalization].vector.copy()
-                self.normalizations[
-                    needed(normalization, "normalization")
-                ].vector = rebuild_symmetries_axis(norm_vector, self.symmetries)
+            norm = (
+                self.normalizations.get(normalization)
+                if normalization is not None
+                else None
+            )
+            if isinstance(norm, NormVector):
+                norm_vector = norm.vector.copy()
+                norm.vector = rebuild_symmetries_axis(norm_vector, self.symmetries)
+                norm_rebuilt = norm
 
         # fft/ifft
         if operation is not None:
@@ -358,10 +379,8 @@ class Data1D(Data):
             else:
                 values = convert(values, self.unit, unit)
 
-        if norm_vector is not None:
-            self.normalizations[
-                needed(normalization, "normalization")
-            ].vector = norm_vector
+        if norm_rebuilt is not None and norm_vector is not None:
+            norm_rebuilt.vector = norm_vector
 
         return values
 
@@ -386,10 +405,6 @@ class Data1D(Data):
 
         return answer
 
-    def needed_values(self) -> np.ndarray:
-        """Values of the axis, which must be set"""
-        return needed(self.values, "values")
-
     def to_linspace(self):
         """Tests if values are a linspace and returns a DataLinspace (or Data1D if not possible)
         Parameters
@@ -404,7 +419,7 @@ class Data1D(Data):
         # Local import: avoids circular imports
         from pyleecan.scidatatool.data_linspace import DataLinspace
 
-        values = self.needed_values()
+        values = self.values
         number = values.size
 
         if (

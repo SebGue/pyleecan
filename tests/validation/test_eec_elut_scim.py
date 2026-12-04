@@ -7,6 +7,7 @@ from numpy.testing import assert_almost_equal
 from pyleecan import load_machine
 from pyleecan.electrical.eec_scim import EEC_SCIM
 from pyleecan.electrical.electrical import Electrical
+from pyleecan.electrical.elec_lut_slip import ElecLUTslip
 from pyleecan.import_data.import_matlab import ImportMatlab
 from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.output.lut_slip import LUTslip
@@ -125,7 +126,7 @@ def test_EEC_ELUT_Railway_Traction(is_run=True, is_linear=False):
     )
 
     # Configure simulation
-    simu.elec = Electrical(
+    simu.elec = ElecLUTslip(
         Tsta=param_dict["Tswind"],
         Trot=param_dict["Trwind"],
         LUT_enforced=ELUT_Railway_Traction,
@@ -228,7 +229,7 @@ def test_EEC_ELUT_SCIM_Audi_eTron(param_dict, is_run=True, is_linear=False):
     )
 
     # Configure simulation
-    simu.elec = Electrical(
+    simu.elec = ElecLUTslip(
         Tsta=135,
         Trot=175,
         LUT_enforced=ELUT_Audi_eTron,

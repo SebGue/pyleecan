@@ -9,7 +9,6 @@ from pydantic import BeforeValidator, Field
 from pydantic_core import PydanticCustomError
 
 from pyleecan._core.lazy_modules import meshio, pv, vtk_data_model
-from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.definitions import RESULT_DIR
@@ -357,7 +356,7 @@ class MeshVTK(Mesh):
 
         elif loc == "point":
             if self.node_normals is None:
-                surface: Any = needed(self.surf, "surf")
+                surface: Any = surf
                 surface.compute_normals(
                     cell_normals=False, point_normals=True, inplace=True
                 )
@@ -528,4 +527,6 @@ class MeshVTK(Mesh):
                 f"Error while saving mesh to vtk, save path doesn't exist: {save_path}"
             )
 
-        shutil.copy(needed(self.path, "path"), save_path)
+        if self.path is None:
+            raise ValueError("The mesh has no file to copy (MeshVTK.path)")
+        shutil.copy(self.path, save_path)

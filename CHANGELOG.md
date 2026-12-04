@@ -31,7 +31,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - User code and user classes (CSV files): `pyleecan-migrate`, with a guide for people and AI
   agents (`tools/migration`). 97 % of the v1 tests passed once converted by the tool,
   without editing. The code using your classes imports them from their new package
-  (`--classes`).
+  (`--classes`). Code written for the drafts of v2: `needed(value, "name")` is `value`,
+  `lam.needed_slot()` is `lam.slot`.
 - Tutorial of the migration: `.h5` files, user classes and the scripts using them
   (`tutorials/tuto_migration_v1.ipynb`).
 - An import of v1 raises an error giving the import of v2.
@@ -50,17 +51,28 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   The message of the class is shown on the field and above the outputs, the missing fields
   after a first Next; an unfinished machine can be saved. Simulation and materials: a refused
   or missing value is shown, and stops the run or the save.
-- **Look-up tables on a grid of dq currents**: `LUTdqGrid` (`pyleecan.output`), reduced from a `LUTdq` computed on
-  a grid (`set_from_LUTdq`): flux linkages, secant and incremental inductances, torque and its ripple, interpolated
-  by `interp("Lds", Id, Iq)`. `Electrical(LUT_enforced=grid)` sets the equivalent circuit from it
-  (`EEC_PMSM.update_from_grid`; new fields `Ld_inc`, `Lq_inc`). `MagLUT` (`pyleecan.magnetics`): the magnetic
+- **Look-up tables on a grid of dq currents**: a `LUTdq` is computed on a rectangular grid of (Id, Iq) and reduced
+  to it (`comp_grid`, `get_grid()`: the table without the outputs of its simulations): flux linkages, secant and
+  incremental inductances, torque and its ripple, interpolated linearly on the grid by `interp("Lds", Id, Iq)`
+  (scipy `RegularGridInterpolator`, NaN outside). `LUTdq.comp_MTPA` and `LUTdq.comp_power`: the operating point
+  of maximum torque per ampere, or of a power asked, at a speed within the voltage and current limits, searched on
+  the grid of the table. `ElecLUTdq(LUT_enforced=LUT)`: the outputs of `Electrical`, the parameters of the
+  equivalent circuit interpolated in the table at the operating point (`EEC_PMSM.update_from_ref`: flux linkages,
+  secant and incremental inductances, new fields `Ld_inc`, `Lq_inc`), the resistance given or computed (not in the
+  table); `ElecLUTslip(LUT_enforced=LUT)` for the tables of the induction machines. `Electrical` has no table: its
+  parameters are given or computed (`set_eec_parameters`, the step a model of a table replaces). `MagLUT` (`pyleecan.magnetics`): the magnetic
   results of an operating point read in a `LUTdq` (torque, flux, mesh solutions for the losses), at any speed.
-- **Use cases** (`pyleecan.use_case`): a study defined once and called, `use_case(fidelity="fast")`. A `UseCase`
-  holds the objects of its simulation (machine or the name of a library machine, input, models, multi-simulation),
-  the settings of the fidelity "fast" (fewer steps, coarser mesh, for the non-regression tests), the values asked
-  and their expected values (`Reference`: tolerance, source). The `UseCaseResult` gives the output, the values,
-  `check()` against the references and `compare(other)` with another result. `UseCaseLUT`: look-up table on a grid
-  of dq currents (a `LUTdq` with its outputs, reduced to a `LUTdqGrid`).
+- **Use cases** (`pyleecan.use_case`): a study defined once and called, `use_case(fidelity="fast")`. A kind of
+  study is a class which builds its simulation from a few choices (`UseCaseLUTdq`: the currents of the grid, by
+  their values or their bounds and number, the speed, the steps, the magnetic models; `UseCaseSimu`: the objects
+  given, for any other study); a use case is an object of it. `UseCase`, the engine shared by all of them: the
+  machines (objects or names of library machines), the variants compared (several machines, magnetic models, or
+  `axes` of changes of the simulation: a `VarParamSweep` around the multi-simulation of the study), the changes
+  of the fidelity "fast" (`fast={"n_Id": 2, "simu_changes": {"mag": {"Kmesh_fineness": 0.5}}}`: keyword arguments
+  by field, for the non-regression tests), a use case given in a field run first (a look-up table for a study
+  which needs one), the output saved (`save_path`, reused with `is_reuse_output`), the values asked and their
+  expected values (`Reference`: tolerance, source). The `UseCaseResult` gives the output, the variants, the
+  values, `check()` against the references and `compare(other)` with another result.
 - `load_machine("Toyota_Prius")`, `load_material("Copper1")`: library of pyleecan, without its path.
   The library is sorted in subfolders: machines by type (`machine/ipmsm`, `machine/scim`...), materials
   by kind (`material/lamination`, `material/magnet`...); `library_path("machine", "Toyota_Prius")` gives
@@ -97,6 +109,54 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   `W3` (constant tooth) and the magnets of `HoleM61`. Files with missing values load.
 - **None** only in the fields typed `X | None`; `-1` is no default value any more (leave the
   argument out).
+- **Fields to give** (the ones a complete object always has, typed without `| None`): `axes` and `values`
+  of `DataTime`, `DataFreq` and `DataND`, `values` of `Data1D` and `DataPattern`, the axes and values of both
+  domains of `DataDual`, `initial` of `DataLinspace`, `vector` of `NormVector`, `function` of `NormFunc`. The
+  constructor names the missing ones (`CheckTypeError`); files with missing values load.
+  `DataND.export_along` needs `save_path`.
+- **Never None** (default kept, None refused): `slot` of `LamSlot`, `winding` of `LamSlotWind` and
+  `LamSlotMultiWind`, `conductor` of `Winding`, `magnet` of `LamSlotMag` (`magnet_north`, `magnet_south` of
+  `LamSlotMagNS`), `point_ref` of `Surface`, `mag` of `Material`, `alpha` of `LamSlotMulti` (empty array),
+  `Lew_enforced` of `EndWinding` (0). A lamination without slot is a `Lamination`, without winding or magnet a
+  `LamSlot`; a null in a file loads as the default (`Material.mag`, `Lew_enforced`). `delta_q` of
+  `BoreSinePole` is required. A missing property says which one (`Material.comp_mass`: `struct.rho`,
+  `elec.alpha`, `alpha_Br`, `delta`, `coil_pitch`, `Lfra`). `Magnet.comp_length(lam=)` (`Lmag` None: length of
+  the lamination), `Winding.comp_length_endwinding(lam=)`, `Skew.comp_angle` returns `(angle_list, z_list)`,
+  `LamH.get_pole_pair_number` raises without hole.
+- **Meshes**: `field` of `SolutionData`, `SolutionVector`, `SolutionMat` and `ImportData` is required; the
+  coordinates and indices of `NodeMat`, the connectivity and indices of `ElementMat` are empty arrays by default,
+  `MeshSolution.group` an empty dict, `Solution.label` and `OutLossModel.group` an empty text (never None: a null
+  in a file loads as the default). `ElementMat.get_connectivity` always returns an array.
+- **Outputs**: a value not computed yet says what to run (operating point, axes, mesh solution, winding flux...).
+  `XOutput.get_output(index)`: the output of a simulation of the list, an error if it failed
+  (`stop_if_error=False`). `OutLossModel.get_loss_scalar` uses `OP.get_felec()` (the frequency from the speed
+  when `felec` is not given).
+- **Simulation models**: a missing value says which one and what to do: the operating point of the input
+  (`Input.OP`), the operating points of a `VarLoad` (`OP_matrix`), the parameters of an equivalent circuit
+  (`comp_parameters`), the look-up table of `ElecLUTdq`, the slices of `SliceModel`, the density of a
+  lamination (loss models). `FieldMissingError` is a `ValueError`. `OutMag.get_meshsolution()` raises without
+  mesh solution (`is_get_meshsolution=True`) instead of returning None. `Simulation.layer` is 0 by default,
+  `ForceTensor.tensor` and `Loss.model_dict` an empty dict (a null in a file loads as the default).
+  `comp_coeff` of `LossModelSteinmetz`, `LossModelBertotti` and `LossModelProximity` returns the coefficients
+  (the ones given, the others fitted), and reads the loss data only to fit. `OPMatrix.get_OP_array` raises
+  `OPMatrixException` for a column which is not set. `LossModelMagnet.comp_kseg`: `Lmag` None is the length of
+  the lamination.
+- **Currents of a PWM voltage** (`EEC_PMSM.solve_PWM`): the circuit solved in the dqh frame for each voltage
+  harmonic, the fundamental included (0 Hz, with the back-emf of the magnets), with the incremental inductances
+  for the harmonics (`Ld_inc`, `Lq_inc`, from the grid of a `LUTdq`; the secant ones without) and the secant ones for
+  the coupling terms; it returns the currents and the fundamental (`Id`, `Iq`, `Ud`, `Uq`) instead of a
+  spectrum merged afterwards (`is_dqh_freq` removed). Fixed: with the default direction of the currents
+  (`current_dir=-1`), each harmonic got the impedance of the one `2 * felec` away. `Electrical.gen_drive` returns
+  the voltage on the time axis of the simulation (the time axis is no longer replaced by the one of the PWM);
+  continuous PWM (SPWM, SVPWM) on their theoretical frequencies, without the spectral leakage of the FFT
+  (`OutElec.comp_PWM_theoretical_frequencies`). `InputCurrent` gives a copy of its operating point to the
+  output: the electrical model no longer changes the input.
+- **Interfaces, use cases, GUI**: the Motor-CAD converter without machine raises `ConvertionError` ("The
+  converter has no machine"); the FEMM handlers raise `FEMMError` when FEMM is not open. Required in the
+  constructor: `P_obj_path` and `other_key_list` of `RuleSimple`, `param` and `equation` of `RuleEquation`,
+  `ImportGenPWM.Vdc1` is 2 by default (a null in
+  a file loads as the default). A `PostPlot` without `method` logs what to give. The structural model checks
+  the operating point and the elastic values of the material (`Ex`, `nu_xy`, `rho`).
 - **API**: `model_dump` / `model_validate` for `as_dict` / `from_dict` and `init_dict=`,
   `model_copy(deep=True)` for `copy()`, `==` for `compare()`, `load` for `init_str=`.
 - **Functions moved to their classes** (`get_area` -> `MeshSolution.get_area`, the dqh
@@ -132,6 +192,14 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
   `getattr_recursive`, `short_filepath`, widgets `WImport`, `WImportLinspace` and
   `WImportMatrixTable` of the GUI...
 - `get_machine_from_parent` (`OP`, `EEC`), container methods of `Notch`.
+- Look-up tables: `ElecLUTdq` computes no table (`comp_LUTdq`, `LUT_simu`, `is_grid_dq`, `n_Id`, `n_Iq`, `Id_min`,
+  `Id_max`, `Iq_min`, `Iq_max` removed): the table is computed by `UseCaseLUTdq` and given in `LUT_enforced`
+  (required); it solves the equivalent circuit at the operating point of the input, the MTPA and the power search
+  are methods of the table (`solve_MTPA`, `solve_power`, `n_interp`, `Urms_max`, `Jrms_max`, `Irms_max`,
+  `load_rate` of `ElecLUTdq` removed: arguments of `LUTdq.comp_MTPA` and `comp_power`); `Electrical.LUT_enforced`
+  removed (`ElecLUTdq`, `ElecLUTslip`); `InputCurrent` without currents is an error. `LUTdq` interpolates on its grid only: `get_L_dqh`, `get_Lm_dqh`, `interp_Phi_dqh`,
+  `interp_Ploss_dqh`, `interp_Tem_rip_dqh` and the tables on a cross of currents (Id at Iq = 0, Iq at Id = 0)
+  removed.
 
 ### Code quality
 
@@ -243,6 +311,8 @@ v2 is faster.
 ### Bug fixes
 
 Bugs of v1 fixed in v2.
+
+- `Lamination.comp_surfaces`: `Syoke` subtracts the ventilations and notches (it was the whole lamination).
 
 Files and configuration:
 

@@ -281,9 +281,6 @@
 "pyleecan.Classes.LUTdq": {
 "LUTdq": "from pyleecan.output import LUTdq"
 },
-"pyleecan.Classes.LUTdqGrid": {
-"LUTdqGrid": "from pyleecan.output import LUTdqGrid"
-},
 "pyleecan.Classes.LUTslip": {
 "LUTslip": "from pyleecan.output import LUTslip"
 },

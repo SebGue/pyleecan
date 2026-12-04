@@ -21,7 +21,6 @@
   ``model_fields``.
 """
 
-from contextvars import ContextVar
 from copy import deepcopy
 from operator import itemgetter
 from typing import Annotated, Any, ClassVar
@@ -42,7 +41,11 @@ from pydantic_core import PydanticCustomError
 
 from pyleecan._core.base import PyleecanBase
 from pyleecan._core.class_lookup import LOOKUP, import_class
-from pyleecan._core.custom_setters import call_custom_setter, in_custom_setter
+from pyleecan._core.custom_setters import (
+    _DEFERRED_SETTERS,
+    call_custom_setter,
+    in_custom_setter,
+)
 from pyleecan._core.docstring_sections import (
     attribute_descriptions,
     source_attribute_docstrings,
@@ -93,10 +96,6 @@ _FAST: dict[type, FastFields] = {}
 
 _EQUALITY: dict[type, tuple[Any, list[str]]] = {}
 """Values of the fields holding a number or a text, names of the others, of each class"""
-
-
-_DEFERRED_SETTERS = ContextVar("_DEFERRED_SETTERS", default=frozenset())
-"""Custom-setter fields of the object being built, set after its validation"""
 
 
 class PyleecanModel(BaseModel, PyleecanBase):
@@ -161,9 +160,18 @@ class PyleecanModel(BaseModel, PyleecanBase):
         # validation of the other fields (e.g. setter="simu.input", converted
         # by ParamExplorer._set_setter)
         deferred = {
-            name: data.pop(name) for name in self._custom_setters if name in data
+            name: data.pop(name)
+            for name in self._custom_setters
+            if name in data and name not in empty
         }
-        token = _DEFERRED_SETTERS.set(frozenset(deferred))
+        # A required field is validated too (else it is missing), then set again
+        # through its setter
+        data.update(
+            (name, value)
+            for name, value in deferred.items()
+            if cls.model_fields[name].is_required()
+        )
+        token = _DEFERRED_SETTERS.set(frozenset(deferred).union(empty))
         try:
             super().__init__(**data)
             for name, value in deferred.items():

@@ -328,6 +328,42 @@ def test_comp_magnet_loss_freq_time():
     assert pytest.approx(Pmag - Pmag1, abs=0.5) == 0
 
 
+@pytest.mark.parametrize(
+    "model, expected",
+    [
+        (LossModelSteinmetz(k_hy=1, k_ed=2, alpha_f=1.5, alpha_B=2), (1, 2, 1.5, 2)),
+        (LossModelBertotti(k_hy=1, k_ed=2, k_ex=3, alpha_B=2), (1, 2, 3, 2)),
+    ],
+)
+def test_comp_coeff_given(model, expected):
+    """All the coefficients given: returned without loss data to fit"""
+    assert model.comp_coeff(Material()) == expected
+
+
+def test_loss_without_models():
+    """Loss.model_dict is empty by default, and a None of a file loads as empty"""
+    from pyleecan import load
+    from pyleecan.loss.loss import Loss
+
+    assert Loss().model_dict == {}
+    assert load({"__class__": "Loss", "model_dict": None}).model_dict == {}
+
+
+def test_magnet_kseg_lamination_length():
+    """Magnet.Lmag None: the length of the lamination"""
+    from pyleecan import load_machine
+    from pyleecan.loss.loss_model_magnet import LossModelMagnet
+
+    machine = load_machine("Toyota_Prius")
+    magnet = machine.rotor.hole[0].get_magnet_dict()["magnet_0"]
+    magnet.Nseg = 3
+    magnet.Lmag = machine.rotor.L1
+    expected = LossModelMagnet().comp_kseg(machine)
+    magnet.Lmag = None
+    assert LossModelMagnet().comp_kseg(machine) == pytest.approx(expected)
+    assert expected < 1
+
+
 # To run it without pytest
 if __name__ == "__main__":
     test_comp_core_loss_freq_time()

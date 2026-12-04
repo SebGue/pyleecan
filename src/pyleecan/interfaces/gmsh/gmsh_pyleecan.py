@@ -1404,7 +1404,7 @@ class gmsh_pyleecan:
         """
         # The defaut symmetry is Zs => We draw only one tooth
         if sym == -1:
-            tooth_surf = lamination.needed_slot().get_surface_tooth(lam=lamination)
+            tooth_surf = lamination.slot.get_surface_tooth(lam=lamination)
             Zs = lamination.get_Zs()
         else:
             tooth_surf = lamination.build_geometry(sym=sym)[0]

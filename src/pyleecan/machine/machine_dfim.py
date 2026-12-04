@@ -49,7 +49,7 @@ class MachineDFIM(MachineAsync):
             raise M4C_WrongRotor("The Rotor of a MachineDFIM must be a LamSlotWind")
         if not isinstance(self.stator, LamSlotWind):
             raise M4C_WrongStator("The Stator of a MachineDFIM must be a LamSlotWind")
-        if self.rotor.needed_winding().p != self.stator.needed_winding().p:
+        if self.rotor.winding.p != self.stator.winding.p:
             raise M4C_PError(
                 "The stator and the rotor winding must have the same value for p"
             )
@@ -71,18 +71,18 @@ class MachineDFIM(MachineAsync):
 
         type_str = "DFIM "
 
-        if self.stator.needed_slot().Zs is not None:
-            type_str += str(self.stator.needed_slot().Zs) + "s / "
+        if self.stator.slot.Zs is not None:
+            type_str += str(self.stator.slot.Zs) + "s / "
         else:
             type_str += "?s / "
 
-        if self.rotor.needed_slot().Zs is not None:
-            type_str += str(self.rotor.needed_slot().Zs) + "r / "
+        if self.rotor.slot.Zs is not None:
+            type_str += str(self.rotor.slot.Zs) + "r / "
         else:
             type_str += "?r / "
 
-        if self.stator.needed_winding().p is not None:
-            type_str += str(self.stator.needed_winding().p) + "p"
+        if self.stator.winding.p is not None:
+            type_str += str(self.stator.winding.p) + "p"
         else:
             type_str += "?p"
 

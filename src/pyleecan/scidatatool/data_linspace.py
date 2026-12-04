@@ -1,12 +1,11 @@
 from __future__ import annotations
 
 from importlib import import_module
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import AxisError, NormError
 from pyleecan.scidatatool.data import Data
 from pyleecan.scidatatool.norm_vector import NormVector
@@ -19,7 +18,7 @@ class DataLinspace(Data):
 
     Attributes
     ----------
-    initial : float or None, default None
+    initial : float
         First value
     final : float or None, default None
         Last value
@@ -37,7 +36,7 @@ class DataLinspace(Data):
         True if axis must be used to overlay curves in plots
     """
 
-    initial: float | None = None
+    initial: float
     final: float | None = None
     step: float | None = None
     number: int | None = None
@@ -77,7 +76,7 @@ class DataLinspace(Data):
             values_per = values[: int(N / Nper)]
             for norm in self.normalizations.values():
                 if isinstance(norm, NormVector):
-                    norm.vector = needed(norm.vector, "vector")[: int(N / Nper)]
+                    norm.vector = norm.vector[: int(N / Nper)]
 
             if is_aper:
                 sym = "antiperiod"
@@ -108,6 +107,25 @@ class DataLinspace(Data):
 
         return New_axis
 
+    def get_final_step(self) -> tuple[float, float]:
+        """Last value and step of the axis, which must have both
+
+        Returns
+        -------
+        final, step : float
+            Last value, step
+
+        Raises
+        ------
+        AxisError
+            final or step is None
+        """
+        if self.final is None or self.step is None:
+            raise AxisError(
+                f"Axis {self.name}: DataLinspace needs number, or final and step"
+            )
+        return self.final, self.step
+
     def get_length(
         self,
         is_oneperiod: bool = False,
@@ -132,11 +150,8 @@ class DataLinspace(Data):
         """
 
         if self.number is None:
-            step = needed(self.step, "step")
-            N = round(
-                (needed(self.final, "final") - needed(self.initial, "initial") + step)
-                / step
-            )
+            final, step = self.get_final_step()
+            N = round((final - self.initial + step) / step)
         else:
             N = self.number
 
@@ -234,14 +249,15 @@ class DataLinspace(Data):
                 normalization = unit
                 unit = "SI"
 
-        initial = needed(self.initial, "initial")
+        initial = self.initial
         if self.number is None:
-            final = needed(self.final, "final")
-            step = needed(self.step, "step")
+            final, step = self.get_final_step()
             number = (final - initial + step) / step
         elif self.final is None:
             number = self.number
-            final = initial + (number - 1) * needed(self.step, "step")
+            if self.step is None:
+                raise AxisError(f"Axis {self.name}: DataLinspace needs final or step")
+            final = initial + (number - 1) * self.step
         else:
             number = self.number
             final = self.final
@@ -250,6 +266,9 @@ class DataLinspace(Data):
         )
 
         norm_vector = None
+        norm_rebuilt = (
+            None  # NormVector rebuilt with the symmetries, restored at the end
+        )
 
         # Ignore symmetries if fft axis
         if self.name == "freqs" or self.name == "wavenumber":
@@ -275,15 +294,15 @@ class DataLinspace(Data):
                 pass
         else:
             values = rebuild_symmetries_axis(values, self.symmetries)
-            if (
-                normalization is not None
-                and normalization in self.normalizations
-                and isinstance(self.normalizations[normalization], NormVector)
-            ):
-                norm_vector = self.normalizations[normalization].vector.copy()
-                self.normalizations[
-                    needed(normalization, "normalization")
-                ].vector = rebuild_symmetries_axis(norm_vector, self.symmetries)
+            norm = (
+                self.normalizations.get(normalization)
+                if normalization is not None
+                else None
+            )
+            if isinstance(norm, NormVector):
+                norm_vector = norm.vector.copy()
+                norm.vector = rebuild_symmetries_axis(norm_vector, self.symmetries)
+                norm_rebuilt = norm
 
         # fft/ifft
         if operation is not None:
@@ -319,10 +338,8 @@ class DataLinspace(Data):
             else:
                 values = convert(values, self.unit, unit)
 
-        if norm_vector is not None:
-            self.normalizations[
-                needed(normalization, "normalization")
-            ].vector = norm_vector
+        if norm_rebuilt is not None and norm_vector is not None:
+            norm_rebuilt.vector = norm_vector
 
         return values
 

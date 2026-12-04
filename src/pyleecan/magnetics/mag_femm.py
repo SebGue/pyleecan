@@ -10,7 +10,6 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.interfaces.femm import FEMM_GROUPS
@@ -908,16 +907,19 @@ class MagFEMM(Magnetics):
             #     A_elem,
             # )
 
+            # Given with B_elem (FEMMResults)
+            assert H_elem is not None and mu_elem is not None and A_node is not None
+            assert groups is not None and A_elem is not None
             self.build_meshsolution(
                 out_dict,
                 axes_dict,
-                needed(B_elem, "B_elem"),
-                needed(H_elem, "H_elem"),
-                needed(mu_elem, "mu_elem"),
-                needed(A_node, "A_node"),
+                B_elem,
+                H_elem,
+                mu_elem,
+                A_node,
                 meshFEMM,
-                needed(groups, "groups"),
-                needed(A_elem, "A_elem"),
+                groups,
+                A_elem,
                 simu=output.simu,
             )
 
@@ -1288,7 +1290,7 @@ class MagFEMM(Magnetics):
             if results is not None:
                 meshi, groupsi, values = results
                 if arrays is None:
-                    mesh, groups = needed(meshi, "meshFEMM"), groupsi
+                    mesh, groups = meshi, groupsi
                     arrays = [np.zeros((Nloop,) + value.shape) for value in values]
                 for array, value in zip(arrays, values, strict=True):
                     array[k] = value

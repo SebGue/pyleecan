@@ -2,13 +2,12 @@ from __future__ import annotations
 
 import os
 from collections.abc import ItemsView, KeysView, ValuesView
-from typing import TYPE_CHECKING, Any, ClassVar, Hashable, Iterator, Optional, cast
+from typing import Any, ClassVar, Iterator, Optional, cast
 
 import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import scipy_io
-from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import DimError
 from pyleecan._core.logger_context import get_logger
@@ -39,7 +38,7 @@ class MeshSolution(PyleecanModel):
         A Mesh object.
     solution_dict : {Solution}, default {}
         A dictionary of Solution objects
-    group : dict or None, default None
+    group : dict, default {}
         Dict sorted by groups name with list of elements indices.
     dimension : int, default 2, minimum 1, maximum 3
         Dimension of the physical problem
@@ -52,10 +51,13 @@ class MeshSolution(PyleecanModel):
     FONT_FAMILY_PYVISTA: ClassVar = PlotValue("FONT_FAMILY_PYVISTA")
     """Font of the PyVista plots"""
 
+    _none_is_default: ClassVar[tuple[str, ...]] = ("group",)
+    """Fields whose None (files of v1) is their default"""
+
     label: str = ""
     mesh: Mesh = Field(default_factory=lambda: Mesh())
     solution_dict: dict[str, Solution] = Field(default_factory=dict)
-    group: dict[str, Any] | None = None
+    group: dict[str, Any] = Field(default_factory=dict)
     dimension: int = Field(default=2, ge=1, le=3)
     path: str | None = None
 
@@ -112,7 +114,7 @@ class MeshSolution(PyleecanModel):
             The solution label must be unique
         """
         if not label:
-            label = needed(solution.label, "label")
+            label = solution.label
 
         if label in self.keys():
             raise ValueError(
@@ -352,10 +354,8 @@ class MeshSolution(PyleecanModel):
         # dict to save
         mesh_dict = {}
         mesh_dict["mesh"] = {}
-        mesh_dict["mesh"]["points_coordinates"] = (
-            self.needed_mesh().get_mesh_pv().points
-        )
-        mesh_dict["mesh"]["cells_connectivity"] = self.needed_mesh().get_mesh_pv().cells
+        mesh_dict["mesh"]["points_coordinates"] = self.mesh.get_mesh_pv().points
+        mesh_dict["mesh"]["cells_connectivity"] = self.mesh.get_mesh_pv().cells
 
         mesh_dict["solution"] = {}
         for key in self.solution_dict:
@@ -530,13 +530,13 @@ class MeshSolution(PyleecanModel):
 
         if (
             isinstance(solution, SolutionVector)
-            and "comp_x" not in needed(solution.field, "field").components
+            and "comp_x" not in solution.field.components
         ):
             is_pol2cart = True
 
         # Enforce indice from those contained in MeshSolution if not None
 
-        if self.group is not None and "output_nodes" in self.group and indices is None:
+        if "output_nodes" in self.group and indices is None:
             indices_normals = self.group["output_nodes"]
         else:
             indices_normals = indices
@@ -614,7 +614,7 @@ class MeshSolution(PyleecanModel):
         if is_center or is_normal or is_rthetaz or is_surf or is_pol2cart:
             is_recursive = True
             # Get the mesh
-            mesh = cast(Any, self.needed_mesh())
+            mesh = cast(Any, self.mesh)
             mesh_pv = mesh.get_mesh_pv(indices=indices_normals)
             if isinstance(mesh, MeshMat):
                 mesh = MeshVTK(mesh=mesh_pv, is_pyvista_mesh=True)
@@ -786,23 +786,23 @@ class MeshSolution(PyleecanModel):
                     group_indices = []
                     sep_list.append(group_indices_init)
                 else:
-                    group_indices.extend(needed(self.group, "group")[grp])
+                    group_indices.extend(self.group[grp])
                     meshsolution_label += f"{grp}_"
         elif isinstance(group_names, str):
-            if group_names not in needed(self.group, "group"):
+            if group_names not in self.group:
                 raise KeyError(
                     group_names
                     + " group doesn't exist (available groups: "
-                    + str(list(needed(self.group, "group").keys()))
+                    + str(list(self.group.keys()))
                     + ")"
                 )
-            group_indices.extend(needed(self.group, "group")[group_names])
+            group_indices.extend(self.group[group_names])
             meshsolution_label += group_names
 
         sep_list.append(np.sort(group_indices))
 
         # 2) extract the corresponding connectivity and create a new mesh
-        mesh_init = self.needed_mesh()
+        mesh_init = self.mesh
         mesh_list = []
         for sep in sep_list:
             connect_dict, nb_element, indice_dict = mesh_init.get_element(sep)
@@ -1056,10 +1056,6 @@ class MeshSolution(PyleecanModel):
         """
         return self.solution_dict.keys()
 
-    def needed_mesh(self) -> Mesh:
-        """Mesh of the solutions, which must be set"""
-        return needed(self.mesh, "mesh")
-
     def perm_coord(
         self,
         perm_coord_list: list = [0, 1, 2],
@@ -1088,7 +1084,7 @@ class MeshSolution(PyleecanModel):
             solution.field = meshsol_field
 
         # swap mesh VTK
-        self.mesh = self.needed_mesh().perm_coord(perm_coord_list=perm_coord_list)
+        self.mesh = self.mesh.perm_coord(perm_coord_list=perm_coord_list)
 
     def plot_contour(
         self,
@@ -1694,7 +1690,7 @@ class MeshSolution(PyleecanModel):
             is_show_fig = False
 
         # Get the mesh
-        mesh_obj = self.needed_mesh()
+        mesh_obj = self.mesh
         if isinstance(mesh_obj, MeshMat):
             new_mesh = mesh_obj.model_copy(deep=True)
             new_mesh.renum()
@@ -1771,7 +1767,7 @@ class MeshSolution(PyleecanModel):
             label of the solution corresponding , by default ""
         """
         if not label:
-            label = needed(solution.label, "label")
+            label = solution.label
 
         self.solution_dict[label] = solution
 

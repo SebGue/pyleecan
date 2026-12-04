@@ -7,7 +7,6 @@ from pyleecan._core.lazy_modules import pd
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMessageBox, QDialog
 
-from pyleecan._core.check import needed
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
 from pyleecan.import_data.import_matrix_xls import ImportMatrixXls
 from pyleecan.gui.widgets.w_import.w_import_excel.ui_w_import_excel import Ui_WImportExcel
@@ -109,7 +108,8 @@ class WImportExcel(Ui_WImportExcel, QDialog):
 
     def save(self):
         """Update the data before closing"""
-        int_row_list = needed(self.int_row_list, "the range")
+        int_row_list = self.int_row_list
+        assert int_row_list is not None  # OK enabled by set_range
         skipped_rows = int_row_list[0] - 1
         data_excel = pd.read_excel(
             self.load_path,

@@ -1,14 +1,12 @@
-from os.path import isdir, join
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QFileDialog, QListView, QMessageBox, QWidget
+from PySide6.QtWidgets import QFileDialog, QMessageBox, QWidget
 
 from pyleecan.machine.machine_srm import MachineSRM
 from pyleecan.machine.machine_wrsm import MachineWRSM
 from pyleecan.machine.winding import Winding
 from pyleecan.machine.winding_ud import WindingUD
 from pyleecan.gui.utils.log_error import log_error
-from pyleecan.scidatatool.plot.figure import init_fig
 from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dialog.d_machine_setup.s_winding.ui_s_winding import Ui_SWinding
 from pyleecan.gui.utils.spin_info import set_help, set_spin_info
@@ -83,9 +81,9 @@ class SWinding(Ui_SWinding, QWidget):
         if isinstance(machine, MachineSRM):
             self.in_p.hide()  # p is not meaningful for SRM
         else:
-            self.in_p.setText(
-                "Pole pair number: " + str(self.obj.get_pole_pair_number())
-            )
+            # The winding of a draft can be empty
+            p = None if self.obj.winding is None else self.obj.get_pole_pair_number()
+            self.in_p.setText("Pole pair number: " + str(p))
 
         if isinstance(machine, MachineWRSM) and not self.is_stator:
             # Enforce tooth winding for WRSM rotor

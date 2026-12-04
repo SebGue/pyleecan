@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any, Callable
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.scidatatool.plot.plot_2d import plot_2D
@@ -58,8 +57,9 @@ class Skew(PyleecanModel):
         default=None, ge=0, json_schema_extra={"unit": "rad"}
     )
 
-    def comp_angle(self, *, lam: Lamination, machine: Machine) -> None:
-        """Compute skew angles and positions
+    def comp_angle(self, *, lam: Lamination, machine: Machine) -> tuple[list, list]:
+        """Compute skew angles and positions, stored in angle_list and z_list
+
         Parameters
         ----------
         self : Skew
@@ -68,6 +68,13 @@ class Skew(PyleecanModel):
             Lamination holding the skew
         machine : Machine
             Machine of the lamination
+
+        Returns
+        -------
+        angle_list : list
+            list of skew angles
+        z_list : list
+            list of slice positions
         """
 
         logger = get_logger(self)
@@ -94,11 +101,11 @@ class Skew(PyleecanModel):
             rate = 1
             angle_overall = rate * sp
 
-        elif angle_overall is None:
+        elif angle_overall is None and rate is not None:
             # Calculate overall angle from skew rate
-            angle_overall = needed(rate, "rate") * sp
+            angle_overall = rate * sp
 
-        elif rate is None:
+        elif rate is None and angle_overall is not None:
             # Calculate skew rate from overall angle
             rate = angle_overall / sp
 
@@ -204,6 +211,7 @@ class Skew(PyleecanModel):
         self.Nstep = Nstep
         self.angle_list = angle_list
         self.z_list = z_list
+        return angle_list, z_list
 
     def comp_pattern(
         self,
@@ -236,12 +244,14 @@ class Skew(PyleecanModel):
 
         """
 
-        if self.angle_list is None or self.z_list is None:
-            self.comp_angle(lam=needed(lam, "lam"), machine=needed(machine, "machine"))
-
         is_step = self.is_step
-        z_list = needed(self.z_list, "z_list")
-        angle_list = needed(self.angle_list, "angle_list")
+        angle_list, z_list = self.angle_list, self.z_list
+        if angle_list is None or z_list is None:
+            if lam is None or machine is None:
+                raise ValueError(
+                    "Skew.comp_pattern needs lam and machine to compute the skew angles"
+                )
+            angle_list, z_list = self.comp_angle(lam=lam, machine=machine)
 
         if is_step:
             # Duplicate points at z_start and z_end of each segment

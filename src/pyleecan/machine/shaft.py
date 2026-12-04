@@ -6,7 +6,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import mpl_patches
-from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.geometry.arc1 import Arc1
@@ -126,12 +125,7 @@ class Shaft(PyleecanModel):
         if self.Lshaft is None:
             return 0
         else:
-            return (
-                self.Lshaft
-                * np.pi
-                * ((self.Drsh / 2) ** 2)
-                * needed(self.mat_type.struct.rho, "rho")
-            )
+            return self.mat_type.comp_mass(self.Lshaft * np.pi * (self.Drsh / 2) ** 2)
 
     def plot(
         self,

@@ -15,7 +15,9 @@ Converted:
   -> ``machine.stator.slot.comp_surface(lam=machine.stator)``;
 - module names in strings (``mock.patch("pyleecan.Classes...")``);
 - folders of the library: ``join(DATA_DIR, "Machine", ...)``; a file of the library:
-  ``library_path("machine", "X.json")`` (subfolders by type in v2).
+  ``library_path("machine", "X.json")`` (subfolders by type in v2);
+- ``needed`` of the drafts of v2 (removed: the fields are typed after the complete object):
+  ``needed(lam.slot, "slot")`` -> ``lam.slot``, ``lam.needed_slot()`` -> ``lam.slot``.
 """
 
 import ast
@@ -53,6 +55,34 @@ CONTAINER_FIELDS = {
     "loss": ("output", ("OutLoss",)),
 }
 """Fields whose owner is the container of the object: ``owner.slot.method(lam=owner)``"""
+
+NEEDED_MODULE = "pyleecan._core.check"
+"""Module of ``needed(value, name)`` in the drafts of v2 (removed)"""
+
+NEEDED_METHODS = {
+    **{
+        f"needed_{name}": name
+        for name in (
+            "slot",
+            "winding",
+            "conductor",
+            "magnet",
+            "point_ref",
+            "alpha",
+            "mag",
+            "axes",
+            "values",
+            "OP",
+            "machine",
+            "mesh",
+        )
+    },  # fmt: skip
+    "needed_pole_pair_number": "get_pole_pair_number()",
+}
+"""Methods ``needed_*()`` of the drafts of v2 (removed) -> what replaces them"""
+
+ATOMS = (ast.Name, ast.Attribute, ast.Subscript, ast.Call, ast.Constant)
+"""Expressions written without parentheses in place of a call"""
 
 
 @dataclass
@@ -145,6 +175,7 @@ class _Converter:
         self.done = set()  # Nodes already converted
         self.drop_loader = False  # import_class is not used any more
         self.uses_pyleecan = "pyleecan" in source or "SciDataTool" in source
+        self.needed = self.needed_names()  # Local names of needed()
         self.parents = {
             child: node
             for node in ast.walk(self.tree)
@@ -174,6 +205,9 @@ class _Converter:
         if node.level or module.split(".")[0] not in ("pyleecan", "SciDataTool"):
             return
         if module in ("pyleecan.definitions", "pyleecan"):
+            return
+        if module == NEEDED_MODULE:
+            self.convert_needed_import(node)
             return
         names = self.map.imports.get(module, {})
         lines = {}  # new module -> [name as asname]
@@ -261,6 +295,83 @@ class _Converter:
             if not self.data[end:line_end].strip():
                 start, end = start - node.col_offset, line_end
         self.edit(start, end, ("\n" + indent).join(lines_out))
+
+    def convert_needed_import(self, node):
+        """Import of needed (drafts of v2): removed, the other names kept."""
+        kept = [a for a in node.names if a.name != "needed"]
+        if len(kept) == len(node.names):
+            return
+        start, end = self.start(node), self.end(node)
+        if kept:
+            items = [a.name + (f" as {a.asname}" if a.asname else "") for a in kept]
+            self.edit(start, end, f"from {NEEDED_MODULE} import {', '.join(items)}")
+            return
+        block = getattr(self.parents.get(node), "body", [])
+        line_end = self.data.find(b"\n", end)
+        line_end = len(self.data) if line_end < 0 else line_end + 1
+        if len(block) == 1:
+            self.edit(start, end, "pass")
+        elif not self.data[end:line_end].strip():
+            self.edit(start - node.col_offset, line_end, "")
+        else:
+            self.edit(start, end, "pass")
+
+    def needed_names(self):
+        """Local names of needed: imported from its module, or left unbound by a pass."""
+        names = {
+            alias.asname or alias.name
+            for node in ast.walk(self.tree)
+            if isinstance(node, ast.ImportFrom) and node.module == NEEDED_MODULE
+            for alias in node.names
+            if alias.name == "needed"
+        }
+        bound = (
+            {
+                target.id
+                for node in ast.walk(self.tree)
+                if isinstance(node, (ast.Assign, ast.AnnAssign, ast.For, ast.With))
+                for target in ast.walk(node)
+                if isinstance(target, ast.Name) and isinstance(target.ctx, ast.Store)
+            }
+            | {
+                node.name
+                for node in ast.walk(self.tree)
+                if isinstance(node, (ast.FunctionDef, ast.ClassDef))
+            }
+            | {
+                alias.asname or alias.name.split(".")[0]
+                for node in ast.walk(self.tree)
+                if isinstance(node, (ast.Import, ast.ImportFrom))
+                for alias in node.names
+            }
+        )
+        if "needed" not in bound and "pyleecan" in self.source:
+            names.add("needed")  # Import removed by a previous pass
+        return names
+
+    def convert_needed(self, node):
+        """needed(value, "name") -> value; obj.needed_x() -> obj.x. True if converted."""
+        func = node.func
+        if isinstance(func, ast.Name) and func.id in self.needed:
+            if len(node.args) != 2 or node.keywords:
+                return False
+            value = node.args[0]
+            text = self.text(value)
+            if not isinstance(value, ATOMS) or "\n" in text:
+                text = f"({text})"
+            self.edit(self.start(node), self.end(node), text)
+            return True
+        if (
+            isinstance(func, ast.Attribute)
+            and func.attr in NEEDED_METHODS
+            and not node.args
+            and not node.keywords
+            and self.uses_pyleecan
+        ):
+            start = self.end(func.value)
+            self.edit(start, self.end(node), "." + NEEDED_METHODS[func.attr])
+            return True
+        return False
 
     def star_import(self, module, lines):
         """Names used of a star import of classes or errors; True if converted."""
@@ -390,6 +501,8 @@ class _Converter:
             self.edit(self.start(folder), self.end(folder), text.lower())
 
     def convert_call(self, node):
+        if self.convert_needed(node):
+            return
         if getattr(node.func, "id", getattr(node.func, "attr", None)) == "join":
             self.convert_library_path(node)
         if isinstance(node.func, ast.Name):

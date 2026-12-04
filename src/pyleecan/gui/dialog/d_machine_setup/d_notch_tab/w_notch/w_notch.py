@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING, Any
 from logging import getLogger
 
 from numpy import pi
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
+from PySide6.QtCore import Signal
+from PySide6.QtWidgets import QMessageBox, QWidget
 
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon

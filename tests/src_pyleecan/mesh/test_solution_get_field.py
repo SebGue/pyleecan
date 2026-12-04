@@ -18,8 +18,7 @@ def test_SolutionMat():
     field[:, :, 0] = np.array([[1, 2, 3], [2, 3, 4]])
     field[:, :, 1] = np.array([[11, 21, 31], [21, 31, 41]])
 
-    solution = SolutionMat()
-    solution.field = field
+    solution = SolutionMat(field=field)
     solution.axis_name = ["time", "indice", "z"]
     solution.axis_size = [2, 3, 2]
 

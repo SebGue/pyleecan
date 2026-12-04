@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import os
 from logging.config import dictConfig
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from pydantic import Field
 
-from pyleecan._core.check import needed
+from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger, logger_context
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan._core.config.loggers import DEFAULT_LOG_NAME, gen_logger_config_dict
@@ -46,7 +46,7 @@ class Simulation(PyleecanModel):
         Index of the simulation (if part of a multi-simulation)
     path_result : str or None, default None
         Path to the Result folder to use (None to use default one)
-    layer : int or None, default None, minimum 0
+    layer : int, default 0, minimum 0
         Layer of the simulation in a multi-simulation (0 is top simulation)
     layer_log_warn : int or None, default None, minimum 0
         Enable to set the log console_handler to warning starting from a particular layer. layer_log_warn=2 => layer 0 and 1 info, layer 2 warning
@@ -61,8 +61,11 @@ class Simulation(PyleecanModel):
     postproc_list: list[Post] = Field(default_factory=list)
     index: int | None = Field(default=None, ge=0)
     path_result: str | None = None
-    layer: int | None = Field(default=None, ge=0)
+    layer: int = Field(default=0, ge=0)
     layer_log_warn: int | None = Field(default=None, ge=0)
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("layer",)
+    """Fields whose None (files of v1) is their default"""
 
     if TYPE_CHECKING:
         # Members of the daughter classes, for the type checkers
@@ -119,7 +122,11 @@ class Simulation(PyleecanModel):
 
         var_load = self.get_var_load()
         if var_load is None:  # Single speed
-            return self.input.needed_OP().get_OP_array(arg_list)
+            if self.input.OP is None:
+                raise InputError(
+                    f"{type(self.input).__name__}.OP is not set: give the operating point to simulate"
+                )
+            return self.input.OP.get_OP_array(arg_list)
         else:
             return var_load.get_OP_array(arg_list)
 
@@ -219,9 +226,6 @@ class Simulation(PyleecanModel):
             # In-function import to avoid ImportError
             from pyleecan.output.output import Output
             from pyleecan.output.xoutput import XOutput
-
-            if self.layer is None:
-                self.layer = 0  # Top simulation
 
             # Multi-simulation
             if self.var_simu is not None:

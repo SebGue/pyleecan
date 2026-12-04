@@ -7009,11 +7009,6 @@
     "removed": "removed in v1 (1.0): plot the fields with their methods (plot_4D_Data)"
    }
   },
-  "pyleecan.Classes.LUTdqGrid": {
-   "LUTdqGrid": {
-    "to": "pyleecan.output:LUTdqGrid"
-   }
-  },
   "pyleecan.Classes.MagLUT": {
    "MagLUT": {
     "to": "pyleecan.magnetics:MagLUT"
@@ -8015,19 +8010,6 @@
     "Electrical"
    ],
    "parameters": [
-    "n_interp",
-    "Id_min",
-    "Id_max",
-    "Iq_min",
-    "Iq_max",
-    "n_Id",
-    "n_Iq",
-    "LUT_simu",
-    "is_grid_dq",
-    "Urms_max",
-    "Jrms_max",
-    "Irms_max",
-    "load_rate",
     "eec",
     "logger_name",
     "freq_max",
@@ -8038,7 +8020,21 @@
     "is_skin_effect_inductance"
    ],
    "renamed": {},
-   "removed": []
+   "removed": [
+    "Id_min",
+    "Id_max",
+    "Iq_min",
+    "Iq_max",
+    "n_Id",
+    "n_Iq",
+    "LUT_simu",
+    "is_grid_dq",
+    "n_interp",
+    "Urms_max",
+    "Jrms_max",
+    "Irms_max",
+    "load_rate"
+   ]
   },
   "Electrical": {
    "class": "Electrical",
@@ -8049,14 +8045,15 @@
     "eec",
     "logger_name",
     "freq_max",
-    "LUT_enforced",
     "Tsta",
     "Trot",
     "type_skin_effect",
     "is_skin_effect_inductance"
    ],
    "renamed": {},
-   "removed": []
+   "removed": [
+    "LUT_enforced"
+   ]
   },
   "ElementMat": {
    "class": "ElementMat",
@@ -12879,50 +12876,6 @@
    "renamed": {},
    "removed": []
   },
-  "LUTdqGrid": {
-   "class": "LUTdqGrid",
-   "module": "pyleecan.output.lut_dq_grid",
-   "package": "pyleecan.output",
-   "mothers": [
-    "LUTdq",
-    "LUT",
-    "XOutput",
-    "Output"
-   ],
-   "parameters": [
-    "simu",
-    "path_result",
-    "geo",
-    "elec",
-    "mag",
-    "struct",
-    "post",
-    "logger_name",
-    "force",
-    "loss",
-    "paramexplorer_list",
-    "output_list",
-    "xoutput_dict",
-    "nb_simu",
-    "xoutput_ref",
-    "xoutput_ref_index",
-    "Phi_dqh_mean",
-    "Phi_dqh_mag",
-    "Id",
-    "Iq",
-    "phid",
-    "phiq",
-    "phidm",
-    "Lds",
-    "Lqs",
-    "Ldi",
-    "Lqi",
-    "Tem_av",
-    "Tem_rip_pp"
-   ],
-   "renamed": {},
-   "removed": []
-  },
   "MagLUT": {
    "class": "MagLUT",
    "module": "pyleecan.magnetics.mag_lut",
@@ -13227,25 +13180,8 @@
    }
   },
   "ElecLUTdq": {
-   "comp_LUTdq": {
-    "added": [
-     "simu"
-    ]
-   },
    "run": {
     "added": [
-     "output"
-    ]
-   },
-   "solve_MTPA": {
-    "added": [
-     "simu",
-     "output"
-    ]
-   },
-   "solve_power": {
-    "added": [
-     "simu",
      "output"
     ]
    }
@@ -17685,6 +17621,7 @@
   "FEMM functions are methods of femm_pyleecan (one object per FEMM instance, FEMM commands with femm.handler.mi_...); gmsh and PyVista functions are static methods of gmsh_pyleecan and pv_plotter_pyleecan.",
   "Pickle files (.pkl) do not load: save them as .json with v1 before upgrading. .h5 files are converted by tools/migration.",
   "Functions given by their source (lambda or .py file of ParamExplorer, DataKeeper, PostFunction) may hold v1 imports: convert them too.",
-  "SciDataTool is the sub-package pyleecan.scidatatool."
+  "SciDataTool is the sub-package pyleecan.scidatatool.",
+  "ElecLUTdq computes no look-up table (comp_LUTdq, LUT_simu, is_grid_dq, n_Id, n_Iq, Id_min, Id_max, Iq_min and Iq_max removed): compute it with UseCaseLUTdq (pyleecan.use_case) and give it in LUT_enforced. ElecLUTdq solves the equivalent circuit at the operating point of the input, its parameters interpolated in the table: the MTPA and the power search are methods of the table, LUTdq.comp_MTPA and LUTdq.comp_power (solve_MTPA, solve_power, n_interp, Urms_max, Jrms_max, Irms_max and load_rate of ElecLUTdq removed). Electrical takes no table (LUT_enforced removed): ElecLUTdq for a LUTdq, ElecLUTslip for a LUTslip."
  ]
 }

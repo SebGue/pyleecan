@@ -3,9 +3,6 @@
 from os.path import isfile
 from sys import argv, exit
 
-from matplotlib.backends.backend_qtagg import (
-    FigureCanvasQTAgg as FigureCanvas,
-)  # needed for proper exe gen.
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 

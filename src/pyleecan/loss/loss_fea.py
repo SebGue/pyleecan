@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError, InputError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.loss.loss import Loss
@@ -174,13 +173,18 @@ class LossFEA(Loss):
             Output of the simulation
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         get_logger(self).info("Starting Loss module")
         get_logger(self).info("Computing losses with LossFEA model")
 
         # get output
 
         # Get fundamental frequency
-        felec = output.elec.needed_OP().get_felec()
+        felec = OP.get_felec()
 
         if output.mag.meshsolution is None:
             raise InputError(
@@ -195,7 +199,7 @@ class LossFEA(Loss):
         axes_dict, is_mirror = self.comp_axes(output)
 
         # Get mesh groups names
-        list_group = list(needed(output.mag.meshsolution.group, "group"))
+        list_group = list(output.mag.meshsolution.group)
 
         # Define all relevant loss models
         self.model_dict = {}
@@ -310,6 +314,10 @@ class LossFEA(Loss):
                     values=np.hstack(list_loss_val),
                     axes=[Freqs, Ax_losses],
                 )
+            if model.coeff_dict is None:
+                raise FieldMissingError(
+                    f"The loss model {group_name!r} computed no coefficients (coeff_dict)"
+                )
             # Store results of each model in a different object
             loss_dict[group_name] = OutLossModel(
                 name=group_name,
@@ -318,13 +326,14 @@ class LossFEA(Loss):
                 group=model.group,
                 loss_model=type(model).__name__,
                 loss_data=loss_data,
-                coeff_dict=needed(model.coeff_dict, "coeff_dict").copy(),
+                coeff_dict=model.coeff_dict.copy(),
             )
 
             if not self.is_dynamic:
                 # Check consistency of scalar_value and coeff_dict
                 scalar = loss_dict[group_name].get_loss_scalar(felec)
-                diff = loss_mean - needed(scalar, "scalar_value")
+                assert scalar is not None  # Given by coeff_dict
+                diff = loss_mean - scalar
                 np.testing.assert_almost_equal(diff, 0)
 
             # Concatenate model group and name for the overall OutLossModel
@@ -339,10 +348,7 @@ class LossFEA(Loss):
         loss_dict = output.loss.loss_dict  # The stored dict
 
         # Calculate meshsolution to get overall loss density
-        output.loss.get_meshsolution(output=output)
-        loss_density_all = needed(output.loss.meshsolution, "meshsolution")[
-            "L"
-        ].field.values
+        loss_density_all = output.loss.get_meshsolution(output=output)["L"].field.values
 
         # Add overall OutLossModel by adding all losses sources
         coeff_dict_all = {}
@@ -365,21 +371,24 @@ class LossFEA(Loss):
         )
 
         # Store input power
-        output.loss.P_in = needed(output.mag.Pem_av, "Pem_av") + needed(
-            loss_dict["stator joule"].scalar_value, "the Joule losses of the stator"
-        )
+        Pem_av, P_joule = output.mag.Pem_av, loss_dict["stator joule"].scalar_value
+        if Pem_av is None or P_joule is None:
+            raise FieldMissingError(
+                "The input power needs OutMag.Pem_av (magnetic model) and the Joule losses of"
+                " the stator"
+            )
+        output.loss.P_in = Pem_av + P_joule
 
         # Store output power
         loss_overall = loss_dict["overall"].get_loss_scalar(felec, output=output)
-        output.loss.P_out = output.loss.P_in - needed(loss_overall, "scalar_value")
+        assert loss_overall is not None  # Given by coeff_dict_all
+        output.loss.P_out = output.loss.P_in - loss_overall
 
         # Store efficiency
         output.loss.efficiency = output.loss.P_out / output.loss.P_in
 
         # Store mechanical torque
-        output.loss.Tmech_av = output.loss.P_out / (
-            2 * np.pi * needed(output.elec.needed_OP().N0, "N0") / 60
-        )
+        output.loss.Tmech_av = output.loss.P_out / (2 * np.pi * OP.get_N0() / 60)
 
         if not self.is_get_meshsolution:
             # Remove meshsolution in OutLoss if loss meshsolution not requested
@@ -387,7 +396,8 @@ class LossFEA(Loss):
 
         if (
             self.is_clean_magmesh
-            and not needed(output.simu.mag, "mag").is_get_meshsolution
+            and output.simu.mag is not None
+            and not output.simu.mag.is_get_meshsolution
         ):
             # Remove magnetic meshsolution in OutMag if clean is requested
             output.mag.meshsolution = None

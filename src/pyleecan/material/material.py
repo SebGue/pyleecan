@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+from typing import ClassVar
+
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.material.mat_economical import MatEconomical
 from pyleecan.material.mat_electrical import MatElectrical
@@ -22,7 +23,7 @@ class Material(PyleecanModel):
         If Isotropic, uniformity in all orientations
     elec : MatElectrical, default MatElectrical()
         Electrical properties of the material
-    mag : MatMagnetics or None, default MatMagnetics()
+    mag : MatMagnetics, default MatMagnetics()
         Magnetic properties of the material
     struct : MatStructural, default MatStructural()
         Structural properties of the material
@@ -36,16 +37,37 @@ class Material(PyleecanModel):
         Path to the material file
     """
 
+    _none_is_default: ClassVar[tuple[str, ...]] = ("mag",)
+    """Fields whose None in a file means their default value"""
+
     name: str = "Material"
     is_isotropic: bool = False
     elec: MatElectrical = Field(default_factory=lambda: MatElectrical())
-    mag: MatMagnetics | None = Field(default_factory=lambda: MatMagnetics())
+    mag: MatMagnetics = Field(default_factory=lambda: MatMagnetics())
     struct: MatStructural = Field(default_factory=lambda: MatStructural())
     HT: MatHT = Field(default_factory=lambda: MatHT())
     eco: MatEconomical = Field(default_factory=lambda: MatEconomical())
     desc: str = "Material description"
     path: str = ""
 
-    def needed_mag(self) -> MatMagnetics:
-        """Magnetic properties of the material, which must have some"""
-        return needed(self.mag, "the magnetic properties")
+    def comp_mass(self, volume: float) -> float:
+        """Mass of a volume of the material
+
+        Parameters
+        ----------
+        volume : float
+            Volume [m**3]
+
+        Returns
+        -------
+        mass : float
+            Mass [kg]
+
+        Raises
+        ------
+        ValueError
+            The density of the material is not given (struct.rho)
+        """
+        if self.struct.rho is None:
+            raise ValueError(f"The density of {self.name} is not given (struct.rho)")
+        return volume * self.struct.rho

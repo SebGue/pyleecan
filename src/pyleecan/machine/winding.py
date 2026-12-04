@@ -6,7 +6,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import mpl_patches, plt
-from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import WindingError
 from pyleecan._core.logger_context import get_logger
@@ -48,7 +47,7 @@ class Winding(PyleecanModel):
         pole pairs number
     Lewout : float, unit m, default 0.015, minimum 0
         straight length of the conductors outside the lamination before the curved part of winding overhang [m] - can be negative to tune the average turn length (only used in voltage driven simulations)
-    conductor : Conductor or None, default Conductor()
+    conductor : Conductor, default Conductor()
         Winding's conductor
     coil_pitch : int or None, default 1
         Distance (in slot) between a conductor of a certain phase and the corresponding return conductor
@@ -89,7 +88,7 @@ class Winding(PyleecanModel):
     type_connection: int = Field(default=0, ge=-1, le=1)
     p: int = Field(default=3, ge=1)
     Lewout: float = Field(default=0.015, ge=0, json_schema_extra={"unit": "m"})
-    conductor: Conductor | None = Field(default_factory=lambda: Conductor())
+    conductor: Conductor = Field(default_factory=lambda: Conductor())
     coil_pitch: int | None = 1
     wind_mat: NDArray | None = None
     Nlayer: int = Field(default=1, ge=1)
@@ -265,7 +264,7 @@ class Winding(PyleecanModel):
             if lam is None:
                 raise WindingError("The Winding object must be in a Lamination object.")
 
-            p = lam.needed_pole_pair_number()
+            p = lam.get_pole_pair_number()
 
         assert Zs > 0, "Zs must be >0"
         assert Zs % 1 == 0, "Zs must be an integer"
@@ -381,14 +380,14 @@ class Winding(PyleecanModel):
 
         return wind_mat
 
-    def comp_length_endwinding(self, lam: Lamination | None = None) -> float:
+    def comp_length_endwinding(self, *, lam: Lamination) -> float:
         """Compute the Winding overhang length on one side for a half-turn[m]
 
         Parameters
         ----------
         self: Winding
             A Winding object
-        lam : Lamination, optional
+        lam : Lamination
             Lamination holding the winding
 
         Returns
@@ -400,7 +399,6 @@ class Winding(PyleecanModel):
         if self.end_winding is None:
             return self.Lewout
         else:
-            lam = needed(lam, "lam")
             return self.Lewout + self.end_winding.comp_length(winding=self, lam=lam)
 
     def comp_Ncps(self, lam: Lamination | None = None) -> float:
@@ -958,12 +956,6 @@ class Winding(PyleecanModel):
             wind_mat = self.get_connection_mat(lam=lam)
         return self._get_phase_id(wind_mat, Nrad, Ntan, Zs)
 
-    def needed_conductor(self) -> Conductor:
-        """Conductor of the winding, which must have one"""
-        if self.conductor is None:
-            raise ValueError(f"{type(self).__name__} needs a conductor")
-        return self.conductor
-
     @staticmethod
     def permute_B_C(wind_mat: np.ndarray) -> np.ndarray:
         """Permute B & C phases
@@ -1058,7 +1050,7 @@ class Winding(PyleecanModel):
 
         # Step 1 : Generate a datamodel for the winding
         Zs = lam.get_Zs()
-        p = lam.needed_pole_pair_number()
+        p = lam.get_pole_pair_number()
 
         # Generating the winding from inputs and recovering its attributes
         wdg = datamodel()
@@ -1083,9 +1075,9 @@ class Winding(PyleecanModel):
         bz = 0.5  # tooth width
         hz = 0.5  # slot height
         h1 = 0.6  # height of the coil side
-        h2 = (
-            0.5 + needed(self.coil_pitch, "coil_pitch") / 6
-        )  # height of the winding overhang
+        if self.coil_pitch is None:
+            raise ValueError("Cannot plot the winding if coil_pitch is None")
+        h2 = 0.5 + self.coil_pitch / 6  # height of the winding overhang
         db1 = (
             0 if self.Nlayer == 1 or not is_tangential_layer else 0.1
         )  # distance between coil side and slot center
@@ -1418,7 +1410,7 @@ class Winding(PyleecanModel):
 
         Zs = lam.get_Zs()
 
-        p = lam.needed_pole_pair_number()
+        p = lam.get_pole_pair_number()
 
         # generate a datamodel for the winding
         wdg = datamodel()

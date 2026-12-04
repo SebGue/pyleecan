@@ -5,6 +5,11 @@ convert the value. It stores the value with ``self.W3 = value``: this inner assi
 the normal validated one, the setter is not called again.
 """
 
+from contextvars import ContextVar
+
+_DEFERRED_SETTERS = ContextVar("_DEFERRED_SETTERS", default=frozenset())
+"""Custom-setter fields of the object being built, set after its validation or left empty"""
+
 _IN_CUSTOM_SETTER = set()
 """(id of the object, field name) of the custom setters being run"""
 

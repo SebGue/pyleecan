@@ -1,3 +1,6 @@
+import logging
+
+from pyleecan.output.output import Output
 import pathlib
 
 import pytest
@@ -18,6 +21,8 @@ from pyleecan.force.force_mt import ForceMT
 from pyleecan.post.post_plot import PostPlot
 
 from pyleecan.definitions import dict_2D
+
+
 @pytest.mark.femm
 def test_PostPlot():
     """Validation of the PostPlot class to plot airgap flux automatically as postprocessing at the end of the simulation"""
@@ -60,7 +65,7 @@ def test_PostPlot():
                 "fig": fig1,
                 "ax": axes1[0],
             },
-            **dict_2D
+            **dict_2D,
         ),
     )
 
@@ -75,7 +80,7 @@ def test_PostPlot():
                 "fig": fig1,
                 "ax": axes1[1],
             },
-            **dict_2D
+            **dict_2D,
         ),
         name="plot_B_rad_tan_space",
         save_format="png",
@@ -102,7 +107,7 @@ def test_PostPlot():
                 "fig": fig2,
                 "ax": axes2[1],
             },
-            **dict_2D
+            **dict_2D,
         ),
         name="plot_machine_Tem_time",
         save_format="png",
@@ -117,7 +122,7 @@ def test_PostPlot():
                 "component_list": ["radial"],
                 "is_show_fig": False,
             },
-            **dict_2D
+            **dict_2D,
         ),
         name="plot_P_radial_space",
         save_format="svg",
@@ -131,7 +136,7 @@ def test_PostPlot():
             {
                 "is_show_fig": False,
             },
-            **dict_2D
+            **dict_2D,
         ),
         name="plot_Is",
         save_format="png",
@@ -161,5 +166,14 @@ def test_PostPlot():
 
 
 # To run it without pytest
+
+
+def test_without_method(caplog):
+    """A PostPlot without plot method logs what to give"""
+    with caplog.at_level(logging.ERROR):
+        PostPlot(name="flux").run(Output())
+    assert "PostPlot.method is not set" in caplog.text
+
+
 if __name__ == "__main__":
     out = test_PostPlot()

@@ -84,7 +84,7 @@ class PolarArc(Surface):
             the reference point of the surface
         """
 
-        return self.needed_point_ref()
+        return self.point_ref
 
     def comp_surface(self) -> float:
         """Compute the PolarArc surface
@@ -101,7 +101,7 @@ class PolarArc(Surface):
 
         """
 
-        Rint = abs(self.needed_point_ref()) - self.height / 2
+        Rint = abs(self.point_ref) - self.height / 2
         Rext = Rint + self.height
 
         return (np.pi * Rext**2 - np.pi * Rint**2) * (self.angle / (2 * np.pi))
@@ -154,7 +154,7 @@ class PolarArc(Surface):
         # check if the PolarArc is correct
         self.check()
 
-        Z_ref = self.needed_point_ref()
+        Z_ref = self.point_ref
         center = Z_ref * np.exp(-1j * np.angle(Z_ref))
         H = self.height
         A = self.angle
@@ -250,7 +250,7 @@ class PolarArc(Surface):
             return  # Nothing to do
         # check if the PolarArc is correct
         self.check()
-        self.point_ref = self.needed_point_ref() * np.exp(1j * angle)
+        self.point_ref = self.point_ref * np.exp(1j * angle)
 
     def translate(self, Zt: complex) -> None:
         """Do the translation of the PolarArc
@@ -271,4 +271,4 @@ class PolarArc(Surface):
             return  # Nothing to do
         # check if the PolarArc is correct
         self.check()
-        self.point_ref = self.needed_point_ref() + Zt
+        self.point_ref = self.point_ref + Zt

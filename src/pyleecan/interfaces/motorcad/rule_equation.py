@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from pyleecan._core.lazy_modules import sympy
 
-from pyleecan._core.check import needed
 from pyleecan.interfaces.motorcad.rule import Rule
 
 if TYPE_CHECKING:
@@ -16,16 +15,16 @@ class RuleEquation(Rule):
 
     Attributes
     ----------
-    param : list or None, default None
+    param : list
         dict all parameters
-    equation : str or None, default None
+    equation : str
         conversion paramter to pyleecan (Y are always on other side
     file_name : str or None, default None
         use just to debug, give name of file
     """
 
-    param: list[Any] | None = None
-    equation: str | None = None
+    param: list[Any]
+    equation: str
     file_name: str | None = None
 
     def convert_to_other(
@@ -55,7 +54,7 @@ class RuleEquation(Rule):
         )
 
         # adding value in other_dict
-        for variable in needed(self.param, "param"):
+        for variable in self.param:
             if variable["variable"] == "y":
                 list_path = variable["path"]
                 other_dict = self.set_other(
@@ -88,7 +87,7 @@ class RuleEquation(Rule):
             other_dict, machine, other_unit_dict, is_P_to_other=True
         )
 
-        for param in needed(self.param, "param"):
+        for param in self.param:
             if param["variable"] == "x":
                 self.set_P(machine, value, param["path"])
 
@@ -102,9 +101,9 @@ class RuleEquation(Rule):
             name_var = "y"
 
         # we must have the same unit for all parameters used in equation
-        equation = needed(self.equation, "equation")
+        equation = self.equation
 
-        for param in needed(self.param, "param"):
+        for param in self.param:
             if param["src"] == "other":
                 if (
                     param["src"] == "other"
@@ -115,7 +114,7 @@ class RuleEquation(Rule):
                     )
                     equation = equation.replace(param["variable"], str(other_value))
 
-        for param in needed(self.param, "param"):
+        for param in self.param:
             if param["src"] == "pyleecan":
                 if not param["variable"] == name_var:
                     P_value = self.get_P(param["path"], machine)

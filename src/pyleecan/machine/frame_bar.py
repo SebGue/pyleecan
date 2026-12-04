@@ -10,7 +10,6 @@ from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc2 import Arc2
 from pyleecan.geometry.segment import Segment
 from pyleecan.geometry.surf_line import SurfLine
-from pyleecan._core.check import needed
 from pyleecan.machine.frame import Frame
 
 if TYPE_CHECKING:
@@ -62,6 +61,10 @@ class FrameBar(Frame):
 
         """
 
+        if machine is None:
+            raise ValueError(
+                "FrameBar.build_geometry needs the machine (outer lamination)"
+            )
         # Build Frame Geometry
         surf_list_frame = Frame.build_geometry(self, sym, alpha, delta, machine=machine)
         # Build Bar Geometry
@@ -76,7 +79,7 @@ class FrameBar(Frame):
         alpha: float = 0,
         delta: complex = 0,
         *,
-        machine: Machine | None,
+        machine: Machine,
     ) -> list:
         """Build the geometry of the structural bars
 
@@ -100,7 +103,6 @@ class FrameBar(Frame):
 
         """
         surf_list = []
-        machine = needed(machine, "machine")
         h_gap = self.comp_height_gap(machine=machine)
         if h_gap > 0:
             lam_outer = machine.get_lam_list()[-1]

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 
-from pyleecan._core.check import needed
+from pyleecan._core.errors import InputError
 from pyleecan._core.functions import SourceFunction
 from pyleecan.simulation.input_voltage import InputVoltage
 from pyleecan.simulation.param_explorer_set import ParamExplorerSet
@@ -129,7 +129,11 @@ class VarLoadVoltage(VarLoad):
         ref_simu = simu
         assert isinstance(ref_simu.input, InputVoltage)
 
-        OP_list = needed(self.OP_matrix, "OP_matrix").get_OP_list()
+        if self.OP_matrix is None:
+            raise InputError(
+                "VarLoadVoltage.OP_matrix is not set: give the operating points (set_OP_array)"
+            )
+        OP_list = self.OP_matrix.get_OP_list()
         N_simu = len(OP_list)
 
         # Generate initial input_list

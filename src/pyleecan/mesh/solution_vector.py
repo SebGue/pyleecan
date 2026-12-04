@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan.mesh.solution import Solution
 from pyleecan.scidatatool.data_1d import Data1D
@@ -14,7 +13,7 @@ from pyleecan.scidatatool.data_time import DataTime
 from pyleecan.scidatatool.vector_field import VectorField
 
 if TYPE_CHECKING:
-    from pyleecan.mesh.solution_mat import SolutionMat
+    pass
 
 
 class SolutionVector(Solution):
@@ -22,11 +21,11 @@ class SolutionVector(Solution):
 
     Attributes
     ----------
-    field : VectorField or None, default None
+    field : VectorField
         Data object containing the numerical values of a solution. One of the axis must be "Indices", a list of indices. If the solution is a vector, one of the axis must be "Direction", values ['x','y'] for example.
     """
 
-    field: VectorField | None = None
+    field: VectorField
 
     @staticmethod
     def build_solution_vector(
@@ -132,12 +131,12 @@ class SolutionVector(Solution):
         ax_name = []
         ax_size = []
 
-        axes = needed(self.field, "field").get_axes(*args)
+        axes = self.field.get_axes(*args)
 
-        if "comp_x" in needed(self.field, "field").components:
-            comp = needed(self.field, "field").components["comp_x"]
-        elif "radial" in needed(self.field, "field").components:
-            comp = needed(self.field, "field").components["radial"]
+        if "comp_x" in self.field.components:
+            comp = self.field.components["comp_x"]
+        elif "radial" in self.field.components:
+            comp = self.field.components["radial"]
         else:
             raise Exception(
                 "self.field.components shall have either comp_x or radial key"
@@ -148,7 +147,7 @@ class SolutionVector(Solution):
             ax_size.append(axis.get_length())
 
         ax_name.append("component")
-        ax_size.append(len(needed(self.field, "field").components))
+        ax_size.append(len(self.field.components))
 
         return ax_name, ax_size
 
@@ -184,14 +183,12 @@ class SolutionVector(Solution):
         else:
             axname, axsize = self.get_axes_list()
 
-        components = needed(self.field, "field").components
+        components = self.field.components
         ind_0 = axname.index("component")
 
         field_list = []
         if "comp_x" in components:
-            results = needed(self.field, "field").get_xyz_along(
-                args, is_squeeze=is_squeeze
-            )
+            results = self.field.get_xyz_along(args, is_squeeze=is_squeeze)
 
             if "comp_x" in results:
                 field_list.append(results["comp_x"])
@@ -203,9 +200,7 @@ class SolutionVector(Solution):
                 field_list.append(results["comp_z"])
 
         else:
-            results = needed(self.field, "field").get_rphiz_along(
-                args, is_squeeze=is_squeeze
-            )
+            results = self.field.get_rphiz_along(args, is_squeeze=is_squeeze)
 
             if "radial" in results:
                 field_list.append(results["radial"])
@@ -243,9 +238,9 @@ class SolutionVector(Solution):
         solution = self.model_copy(deep=True)
 
         if indice:
-            for field in needed(solution.field, "field").components.values():
+            for field in solution.field.components.values():
                 # get axes data
-                axes = needed(field.axes, "axes")
+                axes = field.axes
                 axes_names = [axis.name for axis in axes]
                 ax_idx = axes_names.index("indice")
 

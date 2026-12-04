@@ -3,7 +3,6 @@ from __future__ import annotations
 import os
 from typing import TYPE_CHECKING
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.output.out_elec import OutElec
@@ -57,8 +56,8 @@ class PostLUT(PostMethod):
         LUT.loss = OutLoss()
 
         # Clean all un-necessary data from output_list
-        for out in LUT.output_list:
-            out = needed(out, "output_list")
+        for index in range(len(LUT.output_list)):
+            out = LUT.get_output(index)
             # out.elec is not cleaned
             out.mag.clean(clean_level=5)
             out.struct = OutStruct()

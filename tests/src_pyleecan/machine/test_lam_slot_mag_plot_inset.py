@@ -16,6 +16,7 @@ from pyleecan.slot.slot_m16 import SlotM16
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.slot.ventilation_trap import VentilationTrap
 from pyleecan.material.mat_magnetics import MatMagnetics
+from pyleecan.machine.lam_slot import LamSlot
 
 
 class Test_Lam_Mag_inset_plot(object):
@@ -79,7 +80,7 @@ class Test_Lam_Mag_inset_plot(object):
         assert len(fig.axes[0].patches) == 30
         fig.savefig(join(tmp_path, "test_Lam_Mag_10i_3-Rotor_missmatch.png"))
 
-        rotor.magnet = None
+        rotor = LamSlot.from_object(rotor)  # No magnet
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 26
@@ -138,7 +139,7 @@ class Test_Lam_Mag_inset_plot(object):
         assert len(fig.axes[0].patches) == 10
         fig.savefig(join(tmp_path, "test_Lam_Mag_11i_3-Rotor_missmatch.png"))
 
-        rotor.magnet = None
+        rotor = LamSlot.from_object(rotor)  # No magnet
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 2
@@ -191,7 +192,7 @@ class Test_Lam_Mag_inset_plot(object):
         assert len(fig.axes[0].patches) == 10
         fig.savefig(join(tmp_path, "test_Lam_Mag_12i_3-Rotor_missmatch.png"))
 
-        rotor.magnet = None
+        rotor = LamSlot.from_object(rotor)  # No magnet
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 2
@@ -245,7 +246,7 @@ class Test_Lam_Mag_inset_plot(object):
         assert len(fig.axes[0].patches) == 10
         fig.savefig(join(tmp_path, "test_Lam_Mag_13i_3-Rotor_missmatch.png"))
 
-        rotor.magnet = None
+        rotor = LamSlot.from_object(rotor)  # No magnet
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 2
@@ -290,7 +291,7 @@ class Test_Lam_Mag_inset_plot(object):
         assert len(fig.axes[0].patches) == 6
         fig.savefig(join(tmp_path, "test_Lam_Mag_14i_2-Rotor_missmatch.png"))
 
-        rotor.magnet = None
+        rotor = LamSlot.from_object(rotor)  # No magnet
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 2
@@ -323,7 +324,7 @@ class Test_Lam_Mag_inset_plot(object):
         assert len(fig.axes[0].patches) == 6
         fig.savefig(join(tmp_path, "test_Lam_Mag_15i_2-Rotor_missmatch.png"))
 
-        rotor.magnet = None
+        rotor = LamSlot.from_object(rotor)  # No magnet
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 2
@@ -359,7 +360,7 @@ class Test_Lam_Mag_inset_plot(object):
         assert len(fig.axes[0].patches) == 10
         fig.savefig(join(tmp_path, "test_Lam_Mag_16i_2-Stator.png"))
 
-        rotor.magnet = None
+        rotor = LamSlot.from_object(rotor)  # No magnet
         rotor.plot(is_show_fig=False)
         fig = plt.gcf()
         assert len(fig.axes[0].patches) == 2

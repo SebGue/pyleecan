@@ -1,10 +1,10 @@
 """Step 6 review of electrical: equivalent circuits without FEMM."""
 
-
 import numpy as np
 import pytest
 
 from pyleecan import load_machine
+from pyleecan._core.errors import FieldMissingError
 from pyleecan.electrical.drive_wave import DriveWave
 from pyleecan.electrical.eec_pmsm import EEC_PMSM
 from pyleecan.electrical.eec_scim import EEC_SCIM
@@ -37,7 +37,7 @@ def test_pmsm_voltage_and_current():
     out2 = eec2.solve()
     assert out2["Ud"] == pytest.approx(-10) and out2["Uq"] == pytest.approx(40)
     eec.Lq = None
-    with pytest.raises(ValueError, match="You must set Lq"):
+    with pytest.raises(ValueError, match="Ld and Lq are not computed"):
         eec.solve()
 
 
@@ -86,7 +86,7 @@ def machine():
 def test_scim_needs_its_tables():
     eec = eec_scim(U0_ref=200, slip_ref=0.03)
     eec.Lm_table = None
-    with pytest.raises(ValueError, match="You must set Lm_table"):
+    with pytest.raises(ValueError, match="Lm_table and Im_table are not computed"):
         eec.solve()
 
 
@@ -99,3 +99,13 @@ def test_drive_wave():
     output.elec.axes_dict = {"time": Data1D(name="time", unit="s", values=times)}
     wave = drive.get_wave(output=output)
     assert wave.symbol == "I" and wave.axes[1].get_values().tolist() == times.tolist()
+
+
+def test_eec_without_operating_point():
+    """The equivalent circuits say what is missing, OP or the parameters"""
+    with pytest.raises(FieldMissingError, match="EEC_PMSM.OP is not set"):
+        EEC_PMSM().solve()
+    with pytest.raises(FieldMissingError, match="call comp_parameters first"):
+        EEC_PMSM(OP=OPdq(N0=1000, felec=50, Id_ref=0, Iq_ref=10)).solve()
+    with pytest.raises(FieldMissingError, match="EEC_SCIM.OP is not set"):
+        EEC_SCIM().solve_elementary()

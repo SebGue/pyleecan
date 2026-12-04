@@ -92,7 +92,7 @@ class Trapeze(Surface):
             the reference point of the surface
         """
 
-        return self.needed_point_ref()
+        return self.point_ref
 
     def comp_surface(self) -> float:
         """Compute the Trapeze surface
@@ -155,7 +155,7 @@ class Trapeze(Surface):
         """
         # Check if the Trapeze is correct
         self.check()
-        Z_ref = self.needed_point_ref()
+        Z_ref = self.point_ref
         H = self.height
         W1 = self.W1
         W2 = self.W2
@@ -261,7 +261,7 @@ class Trapeze(Surface):
             return  # Nothing to do
         # check if the Trapeze is correct
         self.check()
-        self.point_ref = self.needed_point_ref() * np.exp(1j * angle)
+        self.point_ref = self.point_ref * np.exp(1j * angle)
 
     def translate(self, Zt: complex) -> None:
         """Translate the Trapeze
@@ -282,4 +282,4 @@ class Trapeze(Surface):
             return  # Nothing to do
         # check if the Trapeze is correct
         self.check()
-        self.point_ref = self.needed_point_ref() + Zt
+        self.point_ref = self.point_ref + Zt

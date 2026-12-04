@@ -7,7 +7,6 @@ from typing import Any
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from pyleecan._core.check import needed
 from pyleecan.gui.utils.draft import empty_all
 from pyleecan.material.material import Material
 from pyleecan._core.io.load import LIB_KEY, MACH_KEY, PATH_KEY, load_machine_materials
@@ -352,8 +351,8 @@ class DMatLib(Ui_DMatLib, QDialog):
         if self.is_lib_mat:
             try:
                 new_path = self.w_setup.mat.path = self.user_path(new_path)
-                if not is_library_file(old_path):
-                    remove(needed(old_path, "path"))
+                if old_path is not None and not is_library_file(old_path):
+                    remove(old_path)
                 self.w_setup.mat.save(new_path)
             except Exception as e:
                 err_msg = (

@@ -1,4 +1,4 @@
-"""Values read or set by their path in an object ("mag.Tem_av", "input.Nt_tot", "output_list.0.mag.Tem_av")"""
+"""Values read by their path in an object ("mag.Tem_av", "output_list.0.mag.Tem_av")"""
 
 from typing import Any
 
@@ -24,35 +24,6 @@ def get_path(obj, path: str) -> Any:
     for part in path.split("."):
         obj = _child(obj, part, path)
     return obj
-
-
-def set_path(obj, path: str, value) -> None:
-    """Set the value at a path in an object (the objects on the path exist)
-
-    Parameters
-    ----------
-    obj : object
-        Object changed
-    path : str
-        Names separated by dots ("input.Nt_tot", "mag.Kmesh_fineness")
-    value : Any
-        Value set
-    """
-    *parents, last = path.split(".")
-    for part in parents:
-        obj = _child(obj, part, path)
-    if obj is None:
-        raise AttributeError(f"{path}: {'.'.join(parents)} is None")
-    if isinstance(obj, dict):
-        obj[last] = value
-    elif isinstance(obj, list):
-        obj[int(last)] = value
-    else:
-        # A misspelt field would be added silently to a pydantic object
-        fields = getattr(type(obj), "model_fields", None)
-        if fields is not None and last not in fields:
-            raise AttributeError(f"{path}: {type(obj).__name__} has no field {last}")
-        setattr(obj, last, value)
 
 
 def _child(obj, part: str, path: str):

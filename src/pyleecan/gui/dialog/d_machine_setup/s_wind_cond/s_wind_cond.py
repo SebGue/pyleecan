@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from PySide6.QtCore import Signal
-from PySide6.QtWidgets import QListView, QMessageBox, QWidget
+from PySide6.QtWidgets import QListView, QWidget
 
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.cond_page import empty_cond
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.p_cond_type11.p_cond_type11 import PCondType11

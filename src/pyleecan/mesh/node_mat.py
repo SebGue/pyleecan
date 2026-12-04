@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from typing import Optional, Union
+from typing import ClassVar, Optional, Union
 
 import numpy as np
+from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.pyleecan_model import NDArray, PyleecanModel
 
 
@@ -13,20 +13,23 @@ class NodeMat(PyleecanModel):
 
     Attributes
     ----------
-    coordinate : ndarray or None, default None
+    coordinate : ndarray, default array([], dtype=float64)
         Nodes coordinates
     nb_node : int, default 0
         Total number of nodes
     delta : float, default 1e-10
         Sensibility for node searching
-    indice : ndarray or None, default None
+    indice : ndarray, default array([], dtype=int64)
         Nodes unique indices
     """
 
-    coordinate: NDArray | None = None
+    _none_is_default: ClassVar[tuple[str, ...]] = ("coordinate", "indice")
+    """Fields whose None (files of v1) is their default"""
+
+    coordinate: NDArray = Field(default_factory=lambda: np.array([]))
     nb_node: int = 0
     delta: float = 1e-10
-    indice: NDArray | None = None
+    indice: NDArray = Field(default_factory=lambda: np.array([], dtype=int))
 
     def add_node(self, coordinate: np.typing.ArrayLike) -> Union[None, int]:
         """Add a new node defined by its coordinates to the NodeMat
@@ -48,7 +51,7 @@ class NodeMat(PyleecanModel):
             return None
 
         # Empty coordinate case
-        if self.coordinate is None or self.coordinate.size == 0:
+        if self.coordinate.size == 0:
             self.coordinate = np.array([coordinate])
             self.nb_node = 1
             self.indice = np.array([0], dtype=np.int32)
@@ -57,10 +60,8 @@ class NodeMat(PyleecanModel):
 
         # Add node only if it doesn't already exist
         self.coordinate = np.vstack((self.coordinate, coordinate))
-        new_index = np.max(needed(self.indice, "indice")) + 1
-        self.indice = np.concatenate(
-            (needed(self.indice, "indice"), np.array([new_index]))
-        )
+        new_index = np.max(self.indice) + 1
+        self.indice = np.concatenate((self.indice, np.array([new_index])))
         self.nb_node += 1
 
         return new_index
@@ -80,12 +81,12 @@ class NodeMat(PyleecanModel):
         """
 
         # Extract position of the given node indices in the index vector
-        indice = np.asarray(needed(self.indice, "indice"))
+        indice = np.asarray(self.indice)
         coord_indices = [
             (indice == index).nonzero()[0][0] for index in np.asarray(node_indices)
         ]
 
-        return needed(self.coordinate, "coordinate")[coord_indices]
+        return self.coordinate[coord_indices]
 
     def get_indice(
         self, coordinate: Optional[np.ndarray] = None
@@ -106,14 +107,14 @@ class NodeMat(PyleecanModel):
         """
 
         if coordinate is None:
-            return needed(self.indice, "indice")
+            return self.indice
 
         # The distance-based method is more time-consuming, but could provide a tolerance in the search of the node.
         # Compute the distance between nodes coordinates and the given ones
         dist_node = np.linalg.norm(self.coordinate - coordinate, axis=1)
         index_min = np.argmin(dist_node)
         if dist_node[index_min] < self.delta:
-            return needed(self.indice, "indice")[index_min]
+            return self.indice[index_min]
         else:
             raise ValueError(
                 f"The node with coordinate {coordinate} has not been retrieved with tolerance {self.delta}, increasing the tolerance value may solve the issue."

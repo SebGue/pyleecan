@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
+from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.import_data.import_matrix_val import ImportMatrixVal
@@ -92,7 +92,11 @@ class InputFlux(InputCurrent):
             is_antiper_a = self.is_antiper_a
             is_antiper_t = self.is_antiper_t
             out_dict = {}
-            for key, comp in needed(self.B_dict, "B_dict").items():
+            if self.B_dict is None:
+                raise InputError(
+                    "InputFlux.B_dict is not set: give the flux density to import (or B_enforced)"
+                )
+            for key, comp in self.B_dict.items():
                 if isinstance(comp, list):
                     # One import for each slice
                     data_list = [B_import.get_data() for B_import in comp]

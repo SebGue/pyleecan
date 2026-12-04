@@ -1,5 +1,4 @@
 
-from pyleecan._core.check import needed
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
 from pyleecan.machine.machine_wrsm import MachineWRSM
@@ -389,7 +388,8 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self : SLamShape
             A SLamShape object
         """
-        self.obj.bore = needed(self.bore_win, "bore_win").lam.bore
+        assert self.bore_win is not None  # called by the bore window
+        self.obj.bore = self.bore_win.lam.bore
         self.bore_win = None
         self.update_graph()
         # Notify the machine GUI that the machine has changed
@@ -402,7 +402,8 @@ class SLamShape(Ui_SLamShape, DraftPage):
         self : SLamShape
             A SLamShape object
         """
-        self.obj.notch = needed(self.notches_win, "notches_win").obj.notch
+        assert self.notches_win is not None  # called by the notch window
+        self.obj.notch = self.notches_win.obj.notch
         self.notches_win = None
         self.update_notches_text()
         self.update_graph()

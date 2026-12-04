@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from typing import ClassVar
 
 import numpy as np
 
@@ -62,7 +61,7 @@ class WindingSC(Winding):
                     "ERROR: The Winding object must be in a Lamination object."
                 )
 
-            p = lam.needed_pole_pair_number()
+            p = lam.get_pole_pair_number()
 
         assert Zs > 0, "Zs must be >0"
         assert Zs % 1 == 0, "Zs must be an integer"

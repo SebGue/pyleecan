@@ -135,7 +135,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
         LamSquirrelCage.check(self)
 
         # Check p
-        p = self.needed_winding().p
+        p = self.winding.p
         if len(self.hole) == 0:
             raise SquirrelCageCheckError("LamSquirrelCageMag must have a hole")
         for hole in self.hole:
@@ -219,7 +219,7 @@ class LamSquirrelCageMag(LamSquirrelCage):
 
         """
 
-        p = self.needed_winding().p
+        p = self.winding.p
 
         for hole in self.hole:
             assert hole.Zh / 2 == p

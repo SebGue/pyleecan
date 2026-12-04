@@ -6,7 +6,6 @@ from typing import Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import NormError
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.scidatatool.data import Data
@@ -24,7 +23,7 @@ class DataPattern(Data):
         Indices which were taken from complete axis
     is_step : bool, default True
         True if the axis is defined by step
-    values : ndarray or None, default None
+    values : ndarray
         List or ndarray of the axis values
     is_components : bool, default False
         True if the axis values are strings
@@ -39,7 +38,7 @@ class DataPattern(Data):
     rebuild_indices: list[Any] | None = None
     unique_indices: list[Any] | None = None
     is_step: bool = True
-    values: NDArray | None = None
+    values: NDArray
     is_components: bool = False
     symmetries: dict[str, Any] = Field(default_factory=dict)
     values_whole: NDArray | None = None
@@ -61,11 +60,13 @@ class DataPattern(Data):
         Length of axis
         """
         if is_smallestperiod:
-            return len(needed(self.values, "values"))
+            return len(self.values)
         elif is_pattern:
-            return len(needed(self.values, "values"))
+            return len(self.values)
         else:
-            return len(needed(self.rebuild_indices, "rebuild_indices"))
+            return len(
+                self.values if self.rebuild_indices is None else self.rebuild_indices
+            )
 
     def get_values(
         self,
@@ -112,11 +113,11 @@ class DataPattern(Data):
         """
         # Rebuild pattern
         if is_smallestperiod or is_pattern:
-            values = needed(self.values, "values")
+            values = self.values
         elif self.values_whole is not None:
             values = self.values_whole
         else:
-            values = needed(self.values, "values")
+            values = self.values
             if self.rebuild_indices is not None:
                 values = values[self.rebuild_indices]
 

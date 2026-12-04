@@ -6,7 +6,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import mpl_patches, plt
-from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import C12_WireDontFit, NotPlotableError
 from pyleecan.geometry.segment import Segment
@@ -54,10 +53,6 @@ class CondType12(Conductor):
     Nwppc: int = Field(default=1, ge=1)
     Wins_wire: float | None = Field(default=0, ge=0, json_schema_extra={"unit": "m"})
     Kwoh: float | None = Field(default=0.5, ge=0)
-
-    def _Wins_cond(self) -> float:
-        """Conductor diameter"""
-        return needed(self.Wins_cond, "Wins_cond")
 
     def _Wins_wire(self) -> float:
         """Thickness of the strand insulation (None: no insulation)"""
@@ -309,7 +304,7 @@ class CondType12(Conductor):
 
         # Conductor insultation
         patches_list.append(
-            mpl_patches.Circle((0, 0), self._Wins_cond() / 2, color=self.COND_INS_COLOR)
+            mpl_patches.Circle((0, 0), self.comp_width() / 2, color=self.COND_INS_COLOR)
         )
 
         # Computation of the center of the wire
@@ -363,7 +358,7 @@ class CondType12(Conductor):
         ax.axis("equal")
 
         # The conductor is centered
-        ax_lim = self._Wins_cond() / 2 + self._Wins_cond() / 10
+        ax_lim = self.comp_width() / 2 + self.comp_width() / 10
         ax.set_xlim(-ax_lim, ax_lim)
         ax.set_ylim(-ax_lim, ax_lim)
 
@@ -520,8 +515,8 @@ class CondType12(Conductor):
                     )
                     # Wins_cond
                     line = Segment(
-                        begin=-1j * self._Wins_cond() / 2,
-                        end=1j * self._Wins_cond() / 2,
+                        begin=-1j * self.comp_width() / 2,
+                        end=1j * self.comp_width() / 2,
                     )
                     line.plot(
                         fig=fig,
@@ -529,7 +524,7 @@ class CondType12(Conductor):
                         color=ARROW_COLOR,
                         linewidth=ARROW_WIDTH,
                         label="Overall diameter",
-                        offset_label=-1j * self._Wins_cond() * 0.25
+                        offset_label=-1j * self.comp_width() * 0.25
                         + self._Wins_wire() / 2,
                         is_arrow=True,
                         fontsize=SC_FONT_SIZE,

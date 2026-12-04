@@ -13,7 +13,6 @@ from typing import TYPE_CHECKING, Any, cast
 import numpy as np
 
 from pyleecan._core.lazy_modules import plt
-from pyleecan._core.check import needed
 from pyleecan._core.errors import OptimizationAttributeError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.optimization.opti_design_var_interval import (
@@ -77,7 +76,8 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
         # Browse constraints
         for constraint in self.problem.constraint:
             # Compute value to compare
-            var_val = needed(constraint.keeper, "keeper")(indiv.output)
+            assert constraint.keeper is not None  # check_optimization_input
+            var_val = constraint.keeper(indiv.output)
 
             # Compare the value with the constraint
             type_const = constraint.type_const
@@ -427,10 +427,9 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             # Add the fitness values, handle exception for each fitness
             fitness = []
             for obj_func in self.problem.obj_func:
+                assert obj_func.keeper is not None  # check_optimization_input
                 try:
-                    fitness.append(
-                        float(needed(obj_func.keeper, "keeper")(indiv.output))
-                    )
+                    fitness.append(float(obj_func.keeper(indiv.output)))
                 # Raise KeyboardInterrupt to stop optimization
                 except KeyboardInterrupt:
                     raise KeyboardInterrupt
@@ -464,9 +463,11 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             # Execute the DataKeepers
             for datakeeper in self.problem.datakeeper_list:
                 try:
-                    datakeeper.result.append(
-                        needed(datakeeper.keeper, "keeper")(indiv.output)
-                    )
+                    if datakeeper.keeper is None:
+                        raise OptimizationAttributeError(
+                            f"The DataKeeper '{datakeeper.name}' has no keeper"
+                        )
+                    datakeeper.result.append(datakeeper.keeper(indiv.output))
                 except KeyboardInterrupt:
                     raise KeyboardInterrupt("Stopped by the user.")
                 except Exception as err:
@@ -1070,7 +1071,7 @@ class OptiGenAlgNsga2Deap(OptiGenAlg):
             paramexplorer_value = np.array(paramexplorer_value)
 
             # Storing number of simulations
-            xoutput = needed(self.xoutput, "xoutput")
+            xoutput = self.xoutput
             xoutput.nb_simu = shape
 
             # Save design variable values in ParamExplorerSet

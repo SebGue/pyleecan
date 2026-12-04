@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 from matplotlib.colors import to_rgba
 
+from pyleecan._core.errors import CheckTypeError
 from pyleecan.geometry.arc1 import Arc1
 from pyleecan.geometry.arc3 import Arc3
 from pyleecan.geometry.circle import Circle
@@ -60,25 +61,19 @@ def test_discretize_npoint():
     assert len(polar.discretize(2)) == 12 and len(polar.discretize()) > 12
 
 
-def test_scale_without_point_ref():
-    lines = [Arc3(begin=1, end=-1), Arc3(begin=-1, end=1)]
-    surf = SurfLine(line_list=lines, point_ref=None)
-    surf.scale(2)
-    assert surf.point_ref is None and surf.line_list[0].begin == 2
-
-
 @pytest.mark.parametrize(
-    "surf",
+    "cls, values",
     [
-        PolarArc(point_ref=None, height=1, angle=0.5),
-        Trapeze(point_ref=None, height=1, W1=1, W2=2),
+        (SurfLine, {"line_list": [Arc3(begin=1, end=-1), Arc3(begin=-1, end=1)]}),
+        (PolarArc, {"height": 1, "angle": 0.5}),
+        (Trapeze, {"height": 1, "W1": 1, "W2": 2}),
     ],
-    ids=["PolarArc", "Trapeze"],
+    ids=["SurfLine", "PolarArc", "Trapeze"],
 )
-def test_needs_point_ref(surf):
-    for method in (surf.get_lines, surf.comp_point_ref):
-        with pytest.raises(ValueError, match="needs point_ref"):
-            method()
+def test_point_ref_required(cls, values):
+    """A surface always has a reference point: None is refused"""
+    with pytest.raises(CheckTypeError):
+        cls(point_ref=None, **values)
 
 
 @pytest.mark.parametrize("is_trigo", [True, False])

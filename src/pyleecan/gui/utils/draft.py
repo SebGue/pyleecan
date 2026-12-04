@@ -99,7 +99,7 @@ def empty_all(obj):
         value = getattr(obj, name)
         if isinstance(value, PyleecanModel):
             empty_all(value)
-        else:
+        elif name not in type(obj)._none_is_default:  # Else None is the default
             set_empty(obj, name)
     return obj
 

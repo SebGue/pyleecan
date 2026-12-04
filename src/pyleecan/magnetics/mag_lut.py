@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import InputError
 from pyleecan._core.logger_context import get_logger
 from pyleecan.magnetics.magnetics import Magnetics
@@ -74,8 +73,14 @@ class MagLUT(Magnetics):
         outmag : OutMag
             Magnetic output of the simulation of the table at the same (Id, Iq)
         """
-        LUT = needed(self.LUT_enforced, "LUT_enforced")
-        Idq = needed(output.elec.OP, "OP").get_Id_Iq()
+        LUT = self.LUT_enforced
+        if LUT is None:
+            raise InputError("MagLUT.LUT_enforced is not set: give the look-up table")
+        if output.elec.OP is None:
+            raise InputError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
+        Idq = output.elec.OP.get_Id_Iq()
         for out in LUT.output_list:
             if out is None or out.elec.OP is None:
                 continue
@@ -150,6 +155,6 @@ def _on_time(data, time: Data):
     result: DataND = data.model_copy(deep=True)
     result.axes = [
         time.model_copy(deep=True) if axis.name == "time" else axis
-        for axis in needed(result.axes, "axes")
+        for axis in result.axes
     ]
     return result

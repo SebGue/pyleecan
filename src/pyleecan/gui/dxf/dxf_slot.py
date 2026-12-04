@@ -9,12 +9,11 @@ from matplotlib.backends.backend_qtagg import (
 from pyleecan._core.lazy_modules import ezdxf
 from numpy import angle as np_angle
 from numpy import argmin, array, exp, angle
-from PySide6.QtCore import QSize, Qt, QUrl
-from PySide6.QtGui import QIcon, QPixmap, QFont, QDesktopServices
-from PySide6.QtWidgets import QComboBox, QDialog, QFileDialog, QMessageBox, QPushButton
+from PySide6.QtCore import QUrl
+from PySide6.QtGui import QIcon, QFont, QDesktopServices
+from PySide6.QtWidgets import QDialog, QFileDialog, QMessageBox
 
 
-from pyleecan._core.check import needed
 from pyleecan.machine.lam_slot import LamSlot
 from pyleecan.slot.slot_ud import SlotUD
 from pyleecan.geometry.segment import Segment
@@ -22,10 +21,8 @@ from pyleecan.definitions import config_dict
 from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.dxf.dxf_to_pyleecan import dxf_to_pyleecan_list, convert_dxf_with_FEMM
 from pyleecan.gui.resources import pixmap_dict
-from pyleecan.gui.widgets.mpl_canvas import MPLCanvas
 from pyleecan._core.config.loggers import GUI_LOG_NAME
 from pyleecan.gui.dxf.ui_dxf_slot import Ui_DXF_Slot
-from pyleecan.scidatatool.plot.figure import init_fig
 
 # Column index for table
 TYPE_COL = 0
@@ -259,8 +256,9 @@ class DXF_Slot(Ui_DXF_Slot, QDialog):
                 line.translate(-self.Zcenter * self.lf_scaling.value())
 
         # Check the first and last point are matching Rint
-        Rbo = needed(self.lam, "lam").get_Rbo()
         Zbegin = curve_list[0].get_begin()
+        # Without lamination, the bore radius is the one of the first point
+        Rbo = abs(Zbegin) if self.lam is None else self.lam.get_Rbo()
         Zend = curve_list[-1].get_end()
         if abs(abs(Zbegin) - Rbo) > Z_TOL:
             QMessageBox().critical(

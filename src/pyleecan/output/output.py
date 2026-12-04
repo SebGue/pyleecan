@@ -10,7 +10,6 @@ from pydantic import Field
 
 from pyleecan._core.lazy_modules import scipy_io
 from pyleecan._core.memory import size_of
-from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import GetOutError
 from pyleecan._core.logger_context import get_logger
@@ -108,7 +107,7 @@ class Output(PyleecanModel):
         # Case where normalization is a constant
         if np.unique(Nr).size == 1:
             # Define affine normalization between time and rotor angle
-            needed(Time.normalizations, "normalizations")["angle_rotor"] = NormAffine(
+            Time.normalizations["angle_rotor"] = NormAffine(
                 slope=rot_dir * Nr[0] * 360 / 60, offset=A0 * 180 / np.pi
             )
             # Compute rotor angle array from normalization
@@ -129,9 +128,7 @@ class Output(PyleecanModel):
                 Ar[0] = 0
                 angle_rotor = Ar + A0
             # Define vector normalization between time and rotor angle
-            needed(Time.normalizations, "normalizations")["angle_rotor"] = NormVector(
-                vector=angle_rotor
-            )
+            Time.normalizations["angle_rotor"] = NormVector(vector=angle_rotor)
 
         return angle_rotor
 
@@ -186,12 +183,12 @@ class Output(PyleecanModel):
                     data_dict["Is"] = Is.get_along("phase", "time")["I_s"]
         # Magnetic data
         if self.mag is not None:
-            data_dict["time"] = needed(self.mag.axes_dict, "axes_dict")[
-                "time"
-            ].get_values()
-            data_dict["angle"] = needed(self.mag.axes_dict, "axes_dict")[
-                "angle"
-            ].get_values()
+            if self.mag.axes_dict is None:
+                raise ValueError(
+                    "The axes are not computed (OutMag.axes_dict): run the magnetic model first"
+                )
+            data_dict["time"] = self.mag.axes_dict["time"].get_values()
+            data_dict["angle"] = self.mag.axes_dict["angle"].get_values()
             if self.mag.B is not None:
                 data_dict["B_rad"] = self.mag.B.components["radial"].get_along(
                     "time", "angle"
@@ -239,7 +236,7 @@ class Output(PyleecanModel):
             if self.elec.axes_dict is not None and "time" in self.elec.axes_dict:
                 Time = self.elec.axes_dict["time"]
             elif self.mag.axes_dict is not None and "time" in self.mag.axes_dict:
-                Time = needed(self.mag.axes_dict, "axes_dict")["time"]
+                Time = self.mag.axes_dict["time"]
             else:
                 raise Exception("No time axis given, cannot compute rotor angle")
 
@@ -448,7 +445,7 @@ class Output(PyleecanModel):
                 "Cannot calculate " + loss_name + " if OutMag.meshsolution is None"
             )
 
-        if group not in needed(meshsol.group, "group"):
+        if group not in meshsol.group:
             raise ValueError("Cannot calculate " + loss_name + " for group=" + group)
 
         suffix = "_S" if "stator" in group else "_R"
@@ -483,7 +480,11 @@ class Output(PyleecanModel):
             p = self.simu.machine.get_pole_pair_number()
 
             # Get electrical fundamental frequency
-            f_elec = self.elec.needed_OP().get_felec()
+            if self.elec.OP is None:
+                raise ValueError(
+                    "The operating point is not set (OutElec.OP): give it to the input of the simulation"
+                )
+            f_elec = self.elec.OP.get_felec()
 
             # Loop on axes to express the fundamental harmonic of the Data object
             # including normalizations
@@ -559,6 +560,10 @@ class Output(PyleecanModel):
             or self.geo.per_t_R is None
             or self.geo.is_antiper_t_R is None
         ):
+            if self.elec.OP is None:
+                raise ValueError(
+                    "The operating point is not set (OutElec.OP): give it to the input of the simulation"
+                )
             # Spatial periodicities
             (
                 self.geo.per_a,
@@ -571,24 +576,22 @@ class Output(PyleecanModel):
                 self.geo.is_antiper_t_S,
                 self.geo.per_t_R,
                 self.geo.is_antiper_t_R,
-            ) = self.simu.machine.comp_periodicity_time(
-                slip=self.elec.needed_OP().get_slip()
-            )
+            ) = self.simu.machine.comp_periodicity_time(slip=self.elec.OP.get_slip())
 
         if is_rotor_ref:
             return (
-                needed(self.geo.per_a, "per_a"),
-                needed(self.geo.is_antiper_a, "is_antiper_a"),
-                needed(self.geo.per_t_R, "per_t_R"),
-                needed(self.geo.is_antiper_t_R, "is_antiper_t_R"),
+                self.geo.per_a,
+                self.geo.is_antiper_a,
+                self.geo.per_t_R,
+                self.geo.is_antiper_t_R,
             )
 
         else:
             return (
-                needed(self.geo.per_a, "per_a"),
-                needed(self.geo.is_antiper_a, "is_antiper_a"),
-                needed(self.geo.per_t_S, "per_t_S"),
-                needed(self.geo.is_antiper_t_S, "is_antiper_t_S"),
+                self.geo.per_a,
+                self.geo.is_antiper_a,
+                self.geo.per_t_S,
+                self.geo.is_antiper_t_S,
             )
 
     def get_path_result(self) -> str:
@@ -681,7 +684,7 @@ class Output(PyleecanModel):
             pv_plotter_pyleecan,
         )
 
-        MS_B = needed(self.mag.get_meshsolution(), "meshsolution")
+        MS_B = self.mag.get_meshsolution()
 
         if group_names is not None:
             MS_B_plot = MS_B.get_group(group_names)

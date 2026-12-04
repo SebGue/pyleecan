@@ -8,6 +8,8 @@ from numpy import array, pi, zeros
 from pyleecan import load_machine
 from pyleecan.machine.machine_ud import MachineUD
 from pyleecan.machine.machine_ipmsm import MachineIPMSM
+from pyleecan.machine.lam_slot import LamSlot
+from pyleecan.machine.lamination import Lamination
 from pyleecan.machine.lam_slot_wind import LamSlotWind
 from pyleecan.machine.lam_hole import LamHole
 from pyleecan.slot.ventilation_circ import VentilationCirc
@@ -54,11 +56,9 @@ test_obj.rotor.axial_vent.append(
 test_obj.rotor.mat_type.struct.rho = 7600
 test_obj.shaft = Shaft(Drsh=test_obj.rotor.Rint * 2, Lshaft=1.2)
 test_obj.shaft.mat_type.struct.rho = 5000
-test_obj.stator = LamSlotWind(
+test_obj.stator = Lamination(
     Rint=0.078, Rext=0.104, is_internal=False, is_stator=True, L1=0.8, Nrvd=0, Kf1=0.95
 )
-test_obj.stator.slot = None
-test_obj.stator.winding = None
 test_obj.stator.axial_vent.append(
     VentilationPolar(Zh=8, H0=0.08, D0=0.01, W1=pi / 8, Alpha0=pi / 8)
 )
@@ -251,7 +251,7 @@ def test_comp_mass(test_dict):
         result["Stator-0"]["Mlam"], rel=DELTA
     )
 
-    a = result["Stator-0"]["Mwind"]
+    a = result["Stator-0"].get("Mwind", 0)  # A Lamination has no winding
     b = test_dict["stator"]["Mwind"]
     msg = "Msta[Mwind], Return " + str(a) + " expected " + str(b)
     assert a == pytest.approx(b, rel=DELTA), msg

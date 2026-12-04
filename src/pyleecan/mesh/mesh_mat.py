@@ -9,7 +9,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import meshio, pv
-from pyleecan._core.check import needed
 from pyleecan._core.logger_context import get_logger
 from pyleecan.definitions import RESULT_DIR
 from pyleecan.mesh.element_mat import ElementMat
@@ -197,7 +196,7 @@ class MeshMat(Mesh):
         if meshtype == "MeshMat":
             new_mesh = self.model_copy(deep=True)
             node = new_mesh.node
-            node.coordinate = needed(node.coordinate, "coordinate") * scale
+            node.coordinate = node.coordinate * scale
             return new_mesh
 
         # Avoiding circular import
@@ -217,7 +216,7 @@ class MeshMat(Mesh):
         # Construct the element connectivity and element type vector to create the pyvista unstructured grid
         # https://docs.pyvista.org/version/stable/examples/00-load/create-unstructured-surface.html#creating-an-unstructured-grid
         for element in self.element_dict.values():
-            connectivity = needed(element.connectivity, "connectivity")
+            connectivity = element.connectivity
             nb_element = connectivity.shape[0]
             element_types.extend(
                 list(
@@ -243,7 +242,7 @@ class MeshMat(Mesh):
         elements = np.hstack(elements_).astype(np.int32)
 
         pv_mesh = pv.UnstructuredGrid(
-            elements, element_types, needed(self.node.coordinate, "coordinate") * scale
+            elements, element_types, self.node.coordinate * scale
         )
         mesh_vtk = MeshVTK(mesh=pv_mesh, is_pyvista_mesh=True)
 
@@ -278,7 +277,7 @@ class MeshMat(Mesh):
         element_prop_list = []
 
         nodes = self.node
-        point_coord = needed(nodes.coordinate, "coordinate")
+        point_coord = nodes.coordinate
         nb_mesh_point = nodes.nb_node
 
         for point in points:
@@ -291,8 +290,13 @@ class MeshMat(Mesh):
 
             for key in self.element_dict:
                 elements = self.element_dict[key]
-                ref_element = needed(elements.ref_element, "ref_element")
-                connect = needed(elements.connectivity, "connectivity")
+                ref_element = elements.ref_element
+                if ref_element is None:
+                    raise ValueError(
+                        f"The elements {key!r} have no reference element (ref_element):"
+                        " cannot locate a point"
+                    )
+                connect = elements.connectivity
 
                 # All selected nodes from the closest to the farthest are tested
                 # get elements that contain the closest node and test if point is inside
@@ -406,8 +410,7 @@ class MeshMat(Mesh):
             for key in element_name:
                 element = self.element_dict[key]
                 list_connectivity = [
-                    needed(element.get_connectivity(index), "connectivity")
-                    for index in element_indices
+                    element.get_connectivity(index) for index in element_indices
                 ]
                 # Extract connectivity if the element index is present
                 dict_connectivity[key] = np.array(
@@ -630,7 +633,7 @@ class MeshMat(Mesh):
             nodes coordinates
         """
         if indices is None:
-            return needed(self.node.coordinate, "coordinate")
+            return self.node.coordinate
         else:
             return self.node.get_coord(indices)
 
@@ -687,12 +690,8 @@ class MeshMat(Mesh):
         for key in self.element_dict:
             # Developer info: IDK if this code works with other than triangle elements. To be checked.
             if self.element_dict[key].nb_node_per_element == 3:  # Triangle case
-                connect = needed(
-                    self.element_dict[key].get_connectivity(), "connectivity"
-                )
-                connect2 = needed(
-                    other_mesh.element_dict[key].get_connectivity(), "connectivity"
-                )
+                connect = self.element_dict[key].get_connectivity()
+                connect2 = other_mesh.element_dict[key].get_connectivity()
 
                 nb_elem_mesh1 = self.element_dict[key].nb_node_per_element
                 nb_elem_mesh2 = other_mesh.element_dict[key].nb_node_per_element

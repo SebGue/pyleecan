@@ -5,13 +5,9 @@ from PySide6.QtWidgets import (
     QComboBox,
     QGroupBox,
     QLabel,
-    QListView,
-    QPushButton,
     QVBoxLayout,
-    QWidget,
 )
 
-from pyleecan.gui import gui_option
 from pyleecan.gui.dialog.d_mat_lib.w_mat_select.w_mat_select_v import WMatSelectV
 
 

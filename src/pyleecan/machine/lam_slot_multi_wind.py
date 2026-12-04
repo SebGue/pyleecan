@@ -31,7 +31,7 @@ class LamSlotMultiWind(LamSlotMulti):
     ----------
     Ksfill : float or None, default None, minimum 0, maximum 1
         Imposed Slot Fill factor (if None, will be computed according to the winding and the slot)
-    winding : Winding or None, default Winding()
+    winding : Winding, default Winding()
         Lamination's Winding
     """
 
@@ -39,7 +39,7 @@ class LamSlotMultiWind(LamSlotMulti):
     """Colors of the phases in the plots"""
 
     Ksfill: float | None = Field(default=None, ge=0, le=1)
-    winding: Winding | None = Field(default_factory=lambda: Winding())
+    winding: Winding = Field(default_factory=lambda: Winding())
 
     def build_geometry(
         self,
@@ -91,7 +91,7 @@ class LamSlotMultiWind(LamSlotMulti):
             else:
                 st = "Rotor"
             # getting angle between Slot
-            angle = self.needed_alpha()
+            angle = self.alpha
             # getting Nrad and Ntan
             if self.winding is None or self.winding.conductor is None:
                 Nrad, Ntan = 1, 1
@@ -280,9 +280,9 @@ class LamSlotMultiWind(LamSlotMulti):
         else:
             Na = angle.size
 
-        qs = self.needed_winding().qs  # number of phases
+        qs = self.winding.qs  # number of phases
         # Number of point on rad and tan direction
-        Nrad, Ntan = self.needed_winding().get_dim_wind(lam=self)
+        Nrad, Ntan = self.winding.get_dim_wind(lam=self)
         Zs = self.get_Zs()  # Number of slot
         Zs0 = int(Zs / per_a)
 
@@ -291,13 +291,13 @@ class LamSlotMultiWind(LamSlotMulti):
         else:
             slot_list = self.slot_list
 
-        wind_mat = self.needed_winding().get_connection_mat(Zs, lam=self)
+        wind_mat = self.winding.get_connection_mat(Zs, lam=self)
         # sum wind_mat along Nlay_rad axis
         wind_mat = np.sum(wind_mat, axis=0)
 
         # angle of the center of the slots
         # By convention a tooth is centered on the X axis
-        alpha_slot = self.needed_alpha()[:Zs0]
+        alpha_slot = self.alpha[:Zs0]
 
         if alpha_mmf0 != 0:
             angle = (angle - alpha_mmf0) % (2 * np.pi)
@@ -330,7 +330,7 @@ class LamSlotMultiWind(LamSlotMulti):
 
         return wf
 
-    def get_pole_pair_number(self) -> int | None:
+    def get_pole_pair_number(self) -> int:
         """Return the number of pair of pole of the Lamination
 
         Parameters
@@ -345,16 +345,7 @@ class LamSlotMultiWind(LamSlotMulti):
 
         """
 
-        if self.winding is not None:
-            return self.winding.p
-        else:
-            return None
-
-    def needed_winding(self) -> Winding:
-        """Winding of the lamination, which must have one"""
-        if self.winding is None:
-            raise ValueError(f"{type(self).__name__} needs a winding")
-        return self.winding
+        return self.winding.p
 
     def plot(  # ty: ignore[invalid-method-override]
         self,
@@ -457,7 +448,7 @@ class LamSlotMultiWind(LamSlotMulti):
                     if wind_mat is None:  # No winding, WindingSC: first phase color
                         color, sign = Winding._find_wind_phase_color(surf.label, None)
                     else:
-                        color, sign = self.needed_winding().find_wind_phase_color(
+                        color, sign = self.winding.find_wind_phase_color(
                             label=surf.label, wind_mat=wind_mat, lam=self
                         )
                     if sign == "+" and is_add_sign:

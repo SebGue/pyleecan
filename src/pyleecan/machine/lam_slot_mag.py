@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.errors import LMC_SlotTooLong
 from pyleecan.machine.lam_slot import LamSlot
@@ -32,11 +31,11 @@ class LamSlotMag(LamSlotM):
 
     Attributes
     ----------
-    magnet : Magnet or None, default Magnet()
+    magnet : Magnet, default Magnet()
         Magnet of the lamination
     """
 
-    magnet: Magnet | None = Field(default_factory=lambda: import_class("Magnet")())
+    magnet: Magnet = Field(default_factory=lambda: import_class("Magnet")())
 
     def build_geometry(
         self,
@@ -75,11 +74,11 @@ class LamSlotMag(LamSlotM):
 
         st = self.get_label(machine=machine)
 
-        assert (self.needed_slot().Zs % sym) == 0, (
+        assert (self.slot.Zs % sym) == 0, (
             "ERROR, Wrong symmetry for "
             + st
             + " "
-            + str(self.needed_slot().Zs)
+            + str(self.slot.Zs)
             + " slots and sym="
             + str(sym)
         )
@@ -93,14 +92,14 @@ class LamSlotMag(LamSlotM):
             machine=machine,
         )
 
-        Zs = self.needed_slot().Zs
+        Zs = self.slot.Zs
         slot_pitch = 2 * np.pi / Zs
 
         # Add the magnet surface(s)
         if is_magnet and self.magnet is not None:
             # Get the active surface to copy rotate
             Nrad, Ntan = self.get_dim_active()
-            mag_layer_surf = self.needed_slot().build_geometry_active(
+            mag_layer_surf = self.slot.build_geometry_active(
                 Nrad=Nrad,
                 Ntan=Ntan,
                 alpha=alpha,
@@ -121,7 +120,7 @@ class LamSlotMag(LamSlotM):
                     mag_surf.rotate(ii * slot_pitch)
                     mag_surf_list.append(mag_surf)
             # Update the magnets BC (if magnet side matches sym lines ex: SlotM18)
-            if self.needed_slot().is_full_pitch_active() and sym > 1:
+            if self.slot.is_full_pitch_active() and sym > 1:
                 for surf in mag_surf_list:
                     label_dict = decode_label(surf.label)
                     # Set BC on Right side / Ox
@@ -200,7 +199,7 @@ class LamSlotMag(LamSlotM):
         """
         super().check()
 
-        self.needed_slot().check(lam=self)
+        self.slot.check(lam=self)
 
         if self.comp_height_yoke() < 0:
             raise LMC_SlotTooLong("The Slot is too long for the lamination (HYoke <0)")
@@ -221,17 +220,16 @@ class LamSlotMag(LamSlotM):
         """
 
         M_dict = LamSlot.comp_masses(self)
-        p = self.needed_pole_pair_number()
-        magnet = self.needed_magnet()
+        p = self.get_pole_pair_number()
+        magnet = self.magnet
 
         Mmag = (
             2
             * p
-            * (
-                self.needed_slot().comp_surface_active(lam=self)
+            * magnet.mat_type.comp_mass(
+                self.slot.comp_surface_active(lam=self)
                 * magnet.Nseg
-                * needed(magnet.Lmag, "Lmag")
-                * needed(magnet.mat_type.struct.rho, "rho")
+                * magnet.comp_length(lam=self)
             )
         )
 
@@ -256,7 +254,7 @@ class LamSlotMag(LamSlotM):
         """
 
         S_dict = LamSlot.comp_surfaces(self)
-        Smag = self.needed_slot().comp_surface_active(lam=self)
+        Smag = self.slot.comp_surface_active(lam=self)
 
         S_dict["Smag"] = Smag
 
@@ -278,8 +276,8 @@ class LamSlotMag(LamSlotM):
         """
 
         V_dict = LamSlot.comp_volumes(self)
-        Vmag = self.needed_slot().comp_surface_active(lam=self) * needed(
-            self.needed_magnet().Lmag, "Lmag"
+        Vmag = self.slot.comp_surface_active(lam=self) * self.magnet.comp_length(
+            lam=self
         )
 
         V_dict["Vmag"] = Vmag
@@ -302,26 +300,26 @@ class LamSlotMag(LamSlotM):
 
         mag_list = []
         if self.mur_lin_matrix is None and self.Brm20_matrix is None:
-            return [self.needed_magnet()]
+            return [self.magnet]
         elif self.mur_lin_matrix is not None:
             _, index_unique = np.unique(self.mur_lin_matrix, return_index=True)
             for ii, flat_index in enumerate(index_unique):
-                mag_list.append(self.needed_magnet().model_copy(deep=True))
+                mag_list.append(self.magnet.model_copy(deep=True))
                 mag_list[-1].mat_type.name = "Magnet_" + str(ii + 1)
-                mag_list[-1].mat_type.needed_mag().mur_lin = float(
+                mag_list[-1].mat_type.mag.mur_lin = float(
                     self.mur_lin_matrix.flat[flat_index]
                 )
                 # Assume that if a magnet has a different mur_lin, it has a different Brm20
                 # So unique is applied only on mur (no cross unique check)
                 if self.Brm20_matrix is not None:
-                    mag_list[-1].mat_type.needed_mag().Brm20 = float(
+                    mag_list[-1].mat_type.mag.Brm20 = float(
                         self.Brm20_matrix.flat[flat_index]
                     )
-        else:  # Only change Brm20
-            Brm20_val = np.unique(needed(self.Brm20_matrix, "Brm20_matrix"))
+        elif self.Brm20_matrix is not None:  # Only change Brm20
+            Brm20_val = np.unique(self.Brm20_matrix)
             for ii, Brm20 in enumerate(Brm20_val):
-                mag_list.append(self.needed_magnet().model_copy(deep=True))
-                mag_list[-1].mat_type.needed_mag().Brm20 = float(Brm20)
+                mag_list.append(self.magnet.model_copy(deep=True))
+                mag_list[-1].mat_type.mag.Brm20 = float(Brm20)
                 mag_list[-1].mat_type.name = "Magnet_" + str(ii + 1)
 
         return mag_list
@@ -348,7 +346,7 @@ class LamSlotMag(LamSlotM):
 
         # Usual case, all magnets are the same
         if self.mur_lin_matrix is None and self.Brm20_matrix is None:
-            return self.needed_magnet()
+            return self.magnet
 
         # Decode the magnet label
         if label_dict is None and label is None:
@@ -362,18 +360,15 @@ class LamSlotMag(LamSlotM):
             mur = self.mur_lin_matrix[
                 label_dict["R_id"], label_dict["T_id"], label_dict["S_id"]
             ]
-            mur_list = [mag.mat_type.needed_mag().mur_lin for mag in mag_list]
+            mur_list = [mag.mat_type.mag.mur_lin for mag in mag_list]
             return mag_list[mur_list.index(mur)]
-        else:
-            Brm20 = needed(self.Brm20_matrix, "Brm20_matrix")[
+        elif self.Brm20_matrix is not None:
+            Brm20 = self.Brm20_matrix[
                 label_dict["R_id"], label_dict["T_id"], label_dict["S_id"]
             ]
-            Brm20_list = [mag.mat_type.needed_mag().Brm20 for mag in mag_list]
+            Brm20_list = [mag.mat_type.mag.Brm20 for mag in mag_list]
             return mag_list[Brm20_list.index(Brm20)]
-
-    def needed_magnet(self) -> Magnet:
-        """Magnet of the lamination, which must have one"""
-        return needed(self.magnet, "magnet")
+        return self.magnet
 
     def set_Lmag(self, value: float) -> None:
         """Set the Length of the magnet
@@ -386,4 +381,4 @@ class LamSlotMag(LamSlotM):
             Value to set [m]
         """
 
-        self.needed_magnet().Lmag = value
+        self.magnet.Lmag = value

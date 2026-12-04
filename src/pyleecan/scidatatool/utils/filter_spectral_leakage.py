@@ -2,7 +2,6 @@
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan.scidatatool.utils.set_routines import unique_tol
 
 
@@ -67,6 +66,10 @@ def filter_spectral_leakage(
             freqs_th = unique_tol(np.concatenate((freqs_th, -freqs_th), axis=0))
 
     if Wmatf.size == 0 or If.size == 0:
+        if Nt is None or dt is None:
+            raise ValueError(
+                "filter_spectral_leakage needs Nt and dt to compute the filtering matrix"
+            )
         # Check frequency resolution
         df_fft = np.min(np.abs(np.diff(freqs)))
         df_th = np.min(np.abs(np.diff(freqs_th)))
@@ -106,9 +109,7 @@ def filter_spectral_leakage(
 
         # Calculate filtering matrix: spectrum of door window
         xfreqs2, xfreqs1 = np.meshgrid(freqs_th, freqs[If])
-        Wmatf = my_doorwin(
-            xfreqs1 - xfreqs2, needed(Nt, "Nt"), needed(dt, "dt"), tol0=1e-4
-        )
+        Wmatf = my_doorwin(xfreqs1 - xfreqs2, Nt, dt, tol0=1e-4)
 
     # Check that spectrum is either 1D or 3D
     if spectrum.ndim > 2:

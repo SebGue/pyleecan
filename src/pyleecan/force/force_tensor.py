@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
+
+from pydantic import Field
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.force.force import Force
 from pyleecan.mesh.mesh_mat import MeshMat
@@ -27,12 +28,15 @@ class ForceTensor(Force):
     ----------
     group : str or None, default "stator core"
         Name of the group selected for magnetic force computation. If None, all the domain is selected.
-    tensor : dict or None, default None
-        Force model(s) to be used
+    tensor : dict, default {}
+        Force model(s) to be used in addition to the Maxwell tensor (``{"magnetostriction": True}``)
     """
 
     group: str | None = "stator core"
-    tensor: dict[str, Any] | None = None
+    tensor: dict[str, Any] = Field(default_factory=dict)
+
+    _none_is_default: ClassVar[tuple[str, ...]] = ("tensor",)
+    """Fields whose None (files of v1) is their default"""
 
     def comp_force(self, output: Output, axes_dict: dict[str, Data]) -> dict:
         """Compute the air-gap surface force based on Maxwell Tensor (MT).
@@ -166,7 +170,7 @@ class ForceTensor(Force):
         # Loop on elements and nodes for nodal forces
         f, connect = self.element_loop(mesh, B, H, mu, indice, dim, Nt_tot)
 
-        indices_nodes = needed(mesh.node.indice, "indice").copy()
+        indices_nodes = mesh.node.indice.copy()
         Indices_Point = Data1D(name="indice", values=indices_nodes, is_components=True)
 
         # Time axis goes back to first axis
@@ -362,7 +366,7 @@ class ForceTensor(Force):
                 total_tensor = np.zeros((dim, dim, Nt_tot))
 
                 # elt magnetostrictive tensor
-                if needed(self.tensor, "tensor")["magnetostriction"]:
+                if self.tensor.get("magnetostriction", False):
                     tme = self.comp_magnetostrictive_tensor(
                         M=Me, Nt_tot=Nt_tot, polynomial_coeffs=polynomial_coeffs
                     )
@@ -377,7 +381,7 @@ class ForceTensor(Force):
                 )
 
                 # Loop on edges
-                node_indices = np.asarray(needed(mesh.node.indice, "indice"))
+                node_indices = np.asarray(mesh.node.indice)
                 for n in range(nb_node_per_element):
                     # Get current node + next node indices (both needed since pression will be computed on edges because of Green Ostrogradski)
                     node_indice = np.where(node_indices == node_number[n])[0][0]

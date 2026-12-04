@@ -459,7 +459,7 @@ class Hole(PyleecanModel):
                         "in the geometry of the hole"
                     )
                 # Create arrow coordinates
-                Z1 = mag_surf.needed_point_ref()
+                Z1 = mag_surf.point_ref
                 Z2 = Z1 + H / 5 * np.exp(1j * mag_dir)
                 ax.annotate(
                     text="",
@@ -473,7 +473,7 @@ class Hole(PyleecanModel):
         # Add reference point
         if is_add_ref:
             for surf in surf_hole:
-                point_ref = surf.needed_point_ref()
+                point_ref = surf.point_ref
                 ax.plot(point_ref.real, point_ref.imag, "rx")
 
         # Axis Setup

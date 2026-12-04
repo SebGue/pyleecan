@@ -72,13 +72,13 @@ class MachineSyRM(MachineSync):
         """
 
         type_str = "SyRM "
-        if self.stator.needed_slot().Zs is not None:
-            type_str += str(self.stator.needed_slot().Zs) + "s / "
+        if self.stator.slot.Zs is not None:
+            type_str += str(self.stator.slot.Zs) + "s / "
         else:
             type_str += "?s / "
 
-        if self.stator.needed_winding().p is not None:
-            type_str += str(self.stator.needed_winding().p) + "p"
+        if self.stator.winding.p is not None:
+            type_str += str(self.stator.winding.p) + "p"
         else:
             type_str += "?p"
 

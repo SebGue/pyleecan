@@ -9,7 +9,6 @@ from pydantic import Field
 
 from pyleecan._core.lazy_modules import plt
 from pyleecan.scidatatool.plot.gif import figure_to_rgb, save_gif
-from pyleecan._core.check import needed
 from pyleecan._core.check import check_dimensions, check_var
 from pyleecan._core.class_lookup import import_class
 from pyleecan._core.errors import AxisError, NormError, UnitError
@@ -87,19 +86,19 @@ class DataND(Data):
 
     Attributes
     ----------
-    axes : [Data] or None, default None
+    axes : [Data]
         List of the Data1D objects corresponding to the axes
     FTparameters : dict, default {}
         Tunable parameters for the Fourier Transforms
-    values : ndarray or None, default None
+    values : ndarray
         Values of the field
     is_real : bool, default True
         To indicate if the signal is real (use only positive frequencies)
     """
 
-    axes: list[Data] | None = None
+    axes: list[Data]
     FTparameters: dict[str, Any] = Field(default_factory=dict)
-    values: NDArray | None = None
+    values: NDArray
     is_real: bool = True
 
     _custom_setters: ClassVar[tuple[str, ...]] = ("values",)
@@ -143,7 +142,7 @@ class DataND(Data):
                 Nper: Any = None
                 is_aper: Any = None
             else:
-                Nper, is_aper = self.needed_axes()[index].get_periodicity()
+                Nper, is_aper = self.axes[index].get_periodicity()
             if axis_requested.name in ["time", "angle", "z"]:
                 is_phys = True
                 is_freqs = False
@@ -235,7 +234,7 @@ class DataND(Data):
         # Check if the requested axis is defined in the Data object
         for axis_requested in axes_list[:]:
             axis_name = axis_requested.name
-            for index, axis in enumerate(self.needed_axes()):
+            for index, axis in enumerate(self.axes):
                 if axis.name == axis_name:
                     axis_requested.index = index
                     axis_requested.corr_name = axis_name
@@ -247,7 +246,7 @@ class DataND(Data):
             if axis_requested.index is None:
                 # Check if requested axis is in correspondance dicts
                 if axis_name in axes_dict_transformation.keys():
-                    for index, axis in enumerate(self.needed_axes()):
+                    for index, axis in enumerate(self.axes):
                         if axis.name == axes_dict_transformation[axis_name][0]:
                             axis_requested.corr_name = axes_dict_transformation[
                                 axis_name
@@ -270,7 +269,7 @@ class DataND(Data):
                         # Axis does not exist and is ignored
                         axes_list.remove(axis_requested)
                 elif axis_name in rev_axes_dict.keys():
-                    for index, axis in enumerate(self.needed_axes()):
+                    for index, axis in enumerate(self.axes):
                         if axis.name == rev_axes_dict[axis_name][0]:
                             axis_requested.corr_name = rev_axes_dict[axis_name][0]
                             axis_requested.corr_unit = rev_axes_dict[axis_name][2]
@@ -290,7 +289,7 @@ class DataND(Data):
         # Extract the requested axes (symmetries + unit)
         for axis_requested in axes_list:
             axis_requested.get_axis(
-                self.needed_axes()[axis_requested.index], is_real=self.is_real
+                self.axes[axis_requested.index], is_real=self.is_real
             )
         return axes_list, transforms
 
@@ -358,7 +357,7 @@ class DataND(Data):
                     )
                     is_match = True
             if not is_match:
-                axis_names = [axis.name for axis in self.needed_axes()]
+                axis_names = [axis.name for axis in self.axes]
                 if "speed" in axis_names and "order" in axis_names:
                     freqs = self._get_freqs()
                     freqs = freqs.ravel("C")
@@ -400,7 +399,7 @@ class DataND(Data):
         axes_dict_other = {}
 
         # Extract the slices of the field
-        for index, axis in enumerate(self.needed_axes()):
+        for index, axis in enumerate(self.axes):
             is_match = False
             for axis_requested in axes_list:
                 if axis.name == axis_requested.corr_name:
@@ -432,7 +431,7 @@ class DataND(Data):
         """
 
         # Extract the slices of the field
-        for index, axis in enumerate(self.needed_axes()):
+        for index, axis in enumerate(self.axes):
             is_match = False
             for axis_requested in axes_list:
                 if axis.name == axis_requested.corr_name:
@@ -460,10 +459,10 @@ class DataND(Data):
             values of the field
         """
 
-        values = self.needed_values()
+        values = self.values
         for axis_requested in axes_list:
             # Rebuild symmetries when needed
-            axis_symmetries = self.needed_axes()[axis_requested.index].symmetries
+            axis_symmetries = self.axes[axis_requested.index].symmetries
 
             if axis_requested.is_pattern and (
                 axis_requested.transform == "fft"
@@ -503,7 +502,7 @@ class DataND(Data):
                 values = rebuild_symmetries(
                     values, axis_requested.index, axis_symmetries
                 )
-                self.needed_axes()[axis_requested.index].symmetries = {}
+                self.axes[axis_requested.index].symmetries = {}
 
         return values
 
@@ -518,8 +517,8 @@ class DataND(Data):
         freqs : frequency vector or array
         """
 
-        axis_names = [axis.name for axis in self.needed_axes()]
-        axis_norm = [list(axis.normalizations.keys()) for axis in self.needed_axes()]
+        axis_names = [axis.name for axis in self.axes]
+        axis_norm = [list(axis.normalizations.keys()) for axis in self.axes]
 
         index = None
         operation = None
@@ -676,7 +675,7 @@ class DataND(Data):
                     is_antiperiod = False
 
                 # Rebuild symmetries
-                axis_symmetries = self.needed_axes()[axis.index].symmetries
+                axis_symmetries = self.axes[axis.index].symmetries
                 if is_oneperiod:
                     if "antiperiod" in axis_symmetries:
                         nper = axis_symmetries["antiperiod"]
@@ -1177,7 +1176,7 @@ class DataND(Data):
         *args,
         is_2D: bool = True,
         unit: str = "SI",
-        save_path: str | None = None,
+        save_path: str,
         file_name=None,
         file_format: str = "csv",
         is_multiple_files: bool = False,
@@ -1195,7 +1194,7 @@ class DataND(Data):
             True to export a 2D table
         unit: str
             Unit requested by the user ("SI" by default)
-        save_path : str, optional
+        save_path : str
             Folder of the file
         file_name : str, optional
             Name of the file (None: symbol of the field)
@@ -1317,9 +1316,7 @@ class DataND(Data):
                     file_name_i = file_name
                     slices_i = slices
                 with open(
-                    os.path.join(
-                        needed(save_path, "save_path"), file_name_i + "." + file_format
-                    ),
+                    os.path.join(save_path, file_name_i + "." + file_format),
                     "w+",
                     newline="",
                 ) as my_csv:
@@ -1580,9 +1577,9 @@ class DataND(Data):
                 )
 
             # Copy other axes
-            if "angle" in [
-                axis.name for axis in self.needed_axes()
-            ] or "wavenumber" in [axis.name for axis in self.needed_axes()]:
+            if "angle" in [axis.name for axis in self.axes] or "wavenumber" in [
+                axis.name for axis in self.axes
+            ]:
                 n = 2
             else:
                 n = 1
@@ -1662,7 +1659,7 @@ class DataND(Data):
         values = self._get_field(axes_list)
         # If DataFreq + 1 ifft axis + 1 fft axis: perform ifft on all axes then fft
         save_transforms = None
-        save_names = None
+        save_names = []
         if "ifft" in transforms and "fft" in transforms:
             save_transforms = [axis.transform for axis in axes_list]
             save_names = [axis.name for axis in axes_list]
@@ -1681,7 +1678,7 @@ class DataND(Data):
         # Prepare fft in ifft/fft case
         if save_transforms is not None:
             for i, transform in enumerate(save_transforms):
-                axes_list[i].name = needed(save_names, "save_names")[i]
+                axes_list[i].name = save_names[i]
                 if transform == "fft_axis":
                     axes_list[i].transform = "fft"
                     save_transforms[i] = "fft"
@@ -1737,7 +1734,7 @@ class DataND(Data):
         axes_list : list of axes (Data)
         """
 
-        axes = self.needed_axes()
+        axes = self.axes
 
         if len(args) > 0:
             axes_list = []
@@ -1801,7 +1798,7 @@ class DataND(Data):
 
         for axis_name in axes_name_new:
             if not isinstance(results[axis_name], str):
-                for i, axis in enumerate(self.needed_axes()):
+                for i, axis in enumerate(self.axes):
                     if axis.name == axis_name:
                         index = i
                         name = axis.name
@@ -1833,7 +1830,7 @@ class DataND(Data):
                     or "antiderivate" in args[index]
                     or "derivate" in args[index]
                 ):
-                    symmetries = self.needed_axes()[index].symmetries.copy()
+                    symmetries = self.axes[index].symmetries.copy()
                 else:
                     symmetries = {}
                 Axis = Data1D(
@@ -1841,13 +1838,13 @@ class DataND(Data):
                     unit=ax_unit,
                     values=axis_values,
                     is_components=is_components,
-                    normalizations=self.needed_axes()[index].normalizations.copy(),
+                    normalizations=self.axes[index].normalizations.copy(),
                     symmetries=symmetries,
                 ).to_linspace()
-                if hasattr(self.needed_axes()[index], "sort_indices") and hasattr(
+                if hasattr(self.axes[index], "sort_indices") and hasattr(
                     Axis, "sort_indices"
                 ):
-                    Axis.sort_indices = self.needed_axes()[index].sort_indices
+                    Axis.sort_indices = self.axes[index].sort_indices
                 Axes.append(Axis)
 
         # Update unit if dB/dBA conversion
@@ -2000,7 +1997,7 @@ class DataND(Data):
             index_speed = None
             index_order = None
             args_freqs = ["freqs", "frequency", "time"]
-            for i, axis in enumerate(self.needed_axes()):  # Find frequency axis
+            for i, axis in enumerate(self.axes):  # Find frequency axis
                 if axis.name in args_freqs:
                     freq_name = axis.name
             if freq_name is not None:
@@ -2031,7 +2028,7 @@ class DataND(Data):
                     )  # Then sum on freqs axis
             else:  # Try speed/order
                 is_match = 0
-                for i, axis in enumerate(self.needed_axes()):  # Find frequency axis
+                for i, axis in enumerate(self.axes):  # Find frequency axis
                     if axis.name == "speed":
                         is_match += 1
                         arg_speed = "speed"
@@ -2297,19 +2294,11 @@ class DataND(Data):
         """
         answer = False
 
-        for axis in self.needed_axes():
+        for axis in self.axes:
             if axis.symmetries != {}:
                 answer = True
 
         return answer
-
-    def needed_axes(self) -> list[Data]:
-        """Axes of the field, which must be set"""
-        return needed(self.axes, "axes")
-
-    def needed_values(self) -> np.ndarray:
-        """Values of the field, which must be set"""
-        return needed(self.values, "values")
 
     def orthogonal_mp(
         self,
@@ -2343,12 +2332,12 @@ class DataND(Data):
 
         # This method should only be used for 1D or 2D field, where the
         # undersampling is in the time's direction
-        nombre_axes = len(self.needed_axes())
+        nombre_axes = len(self.axes)
         assert nombre_axes == 2 or nombre_axes == 1, (
             "Dimension error: {} not in {1,2}".format(nombre_axes)
         )
 
-        axes_name = [self.needed_axes()[i].name for i in range(nombre_axes)]
+        axes_name = [self.axes[i].name for i in range(nombre_axes)]
         assert "time" in axes_name, "There is no time axe"
         axes_name.remove("time")
 
@@ -2359,10 +2348,10 @@ class DataND(Data):
 
         M = comp_undersampled_axe(Time, Time_undersampled)
 
-        n = len(Time.needed_values())
+        n = len(Time.values)
 
         # Stack the signals into the columns of the matrix Y (n,n_targets)
-        Y = self.needed_values()
+        Y = self.values
 
         # Compute the OMP
         Y_full = omp(
@@ -2758,11 +2747,12 @@ class DataND(Data):
         title3 = ""
         for axis_name in axes_dict_other:
             is_display = True
-            for axis in self.needed_axes():
+            for axis in self.axes:
                 if axis.name == axis_name:
                     if (
                         isinstance(axis, DataPattern)
-                        and len(needed(axis.unique_indices, "unique_indices")) == 1
+                        and axis.unique_indices is not None
+                        and len(axis.unique_indices) == 1
                     ):
                         is_display = False
             if is_display:
@@ -2790,9 +2780,9 @@ class DataND(Data):
 
         # Detect discontinuous axis (Norm_indices) to use bargraph
         for axis in axes_list:
-            if axis.unit in self.needed_axes()[axis.index].normalizations:
+            if axis.unit in self.axes[axis.index].normalizations:
                 if isinstance(
-                    self.needed_axes()[axis.index].normalizations[axis.unit],
+                    self.axes[axis.index].normalizations[axis.unit],
                     NormIndices,
                 ):
                     type_plot = "bargraph"
@@ -3649,13 +3639,13 @@ class DataND(Data):
             if z_max is None:
                 z_max = np.nanmax(Zdata)
         else:
-            if z_min is None and z_max is None:
-                if "dB" in unit:
+            if z_max is None:
+                if z_min is not None:
+                    z_max = z_min + z_range
+                elif "dB" in unit:
                     z_max = np.ceil(np.nanmax(Zdata))
                 else:
                     z_max = np.nanmax(Zdata)
-            if z_max is None:
-                z_max = needed(z_min, "z_min") + z_range
             if z_min is None:
                 z_min = z_max - z_range
 
@@ -3750,9 +3740,9 @@ class DataND(Data):
             is_shading_flat = False
             flat_indices = []
             for axis in axes_list:
-                if axis.unit in self.needed_axes()[axis.index].normalizations:
+                if axis.unit in self.axes[axis.index].normalizations:
                     if isinstance(
-                        self.needed_axes()[axis.index].normalizations[axis.unit],
+                        self.axes[axis.index].normalizations[axis.unit],
                         NormIndices,
                     ):
                         is_shading_flat = True
@@ -3823,11 +3813,12 @@ class DataND(Data):
         title3 = ""
         for axis_name in axes_dict_other:
             is_display = True
-            for axis in self.needed_axes():
+            for axis in self.axes:
                 if axis.name == axis_name:
                     if (
                         isinstance(axis, DataPattern)
-                        and len(needed(axis.unique_indices, "unique_indices")) == 1
+                        and axis.unique_indices is not None
+                        and len(axis.unique_indices) == 1
                     ):
                         is_display = False
             if is_display:

@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import NormError
 from pyleecan._core.pyleecan_model import NDArray
 from pyleecan.scidatatool.normalization import Normalization
@@ -18,11 +17,11 @@ class NormVector(Normalization):
 
     Attributes
     ----------
-    vector : ndarray or None, default None
+    vector : ndarray
         vector to replace axis values
     """
 
-    vector: NDArray | None = None
+    vector: NDArray
 
     def normalize(
         self,
@@ -39,7 +38,7 @@ class NormVector(Normalization):
         -------
         Vector of axis values
         """
-        vector = needed(self.vector, "vector")
+        vector = self.vector
         if len(values) != len(vector):
             raise NormError(
                 "Normalization vector is not the same length as axis, cannot normalize"

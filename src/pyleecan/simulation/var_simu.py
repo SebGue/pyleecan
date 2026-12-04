@@ -2,12 +2,11 @@ from __future__ import annotations
 
 from copy import deepcopy
 from logging import WARNING, getLogger
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
 from pyleecan._core.equality import differences
 from pyleecan._core.errors import FieldMissingError, VarSimuError
 from pyleecan._core.functions import SourceFunction
@@ -704,7 +703,7 @@ class VarSimu(PyleecanModel):
         ref_simu = simu.model_copy(deep=True)
         ref_simu.var_simu = self.var_simu  # var_simu default is None
         ref_simu.index = None
-        ref_simu.layer = needed(simu.layer, "layer") + 1
+        ref_simu.layer = simu.layer + 1
         # None clean-up
         if xoutput.xoutput_dict is None:
             xoutput.xoutput_dict = {}
@@ -762,13 +761,13 @@ class VarSimu(PyleecanModel):
         progress += 1
         self.print_progress_bar(nb_simu, progress, ref_simu.layer)
 
+        assert xoutput_ref is not None  # stop_if_error=True: it raises instead
         # Store the Ouput part of the xoutput_ref into the main xoutput
         for key in Output.model_fields:
             if key != "simu":  # Avoid erasing original simulation
                 setattr(xoutput, key, deepcopy(getattr(xoutput_ref, key)))
 
         # Reuse some intermediate results from reference simulation (if requested)
-        xoutput_ref = needed(xoutput_ref, "the reference simulation")
         for ii, simu in enumerate(simulation_list):
             # Log only for first simulation
             self.set_reused_data(
@@ -859,7 +858,6 @@ class VarSimu(PyleecanModel):
 
         if (
             simulation.layer_log_warn is not None
-            and simulation.layer is not None
             and simulation.layer >= simulation.layer_log_warn
         ):
             get_logger(simulation).handlers[0].level = WARNING
@@ -948,6 +946,7 @@ class VarSimu(PyleecanModel):
 
         # Import cycles: the models of look-up tables import the outputs, which import this module
         from pyleecan.electrical.elec_lut_dq import ElecLUTdq
+        from pyleecan.electrical.elec_lut_slip import ElecLUTslip
         from pyleecan.magnetics.mag_lut import MagLUT
 
         if simu.layer == 2:
@@ -972,10 +971,10 @@ class VarSimu(PyleecanModel):
             simu.mag.FEMM_dict_enforced = output.mag.internal.FEMM_dict
 
         ref_elec, ref_mag = output.simu.elec, output.simu.mag
-        is_elec_LUT = simu.elec is not None and (
-            isinstance(simu.elec, ElecLUTdq)
-            or (ref_elec is not None and ref_elec.LUT_enforced is not None)
-        )
+        # The electrical models of a look-up table, of the same class
+        is_elec_LUT = isinstance(simu.elec, (ElecLUTdq, ElecLUTslip)) and type(
+            ref_elec
+        ) is type(simu.elec)
         is_mag_LUT = isinstance(simu.mag, MagLUT) and isinstance(ref_mag, MagLUT)
         if self.is_reuse_LUT and (is_elec_LUT or is_mag_LUT):
             if is_log:
@@ -983,10 +982,7 @@ class VarSimu(PyleecanModel):
                     TAB + simu_type + ": Using same LUT for all simulations"
                 )
             if is_elec_LUT:
-                if ref_elec is None:
-                    raise FieldMissingError(
-                        "Simulation.elec is None: the reference simulation has no electrical model"
-                    )
-                needed(simu.elec, "elec").LUT_enforced = ref_elec.LUT_enforced
+                assert isinstance(ref_elec, (ElecLUTdq, ElecLUTslip))  # Same class
+                simu.elec.LUT_enforced = ref_elec.LUT_enforced  # ty: ignore[invalid-assignment]
             if is_mag_LUT:
                 simu.mag.LUT_enforced = ref_mag.LUT_enforced

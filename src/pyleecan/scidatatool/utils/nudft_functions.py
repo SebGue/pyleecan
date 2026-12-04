@@ -1,6 +1,5 @@
 """Fourier transforms with non uniform axes."""
 
-from logging import getLogger
 from typing import Dict, List
 
 import numpy as np

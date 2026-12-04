@@ -6,7 +6,6 @@ import numpy as np
 from pydantic import Field
 
 from pyleecan._core.lazy_modules import plt, scipy_optimize
-from pyleecan._core.check import needed
 from pyleecan._core.config.plot_value import PlotValue
 from pyleecan._core.errors import ParentMissingError
 from pyleecan._core.logger_context import get_logger
@@ -40,7 +39,7 @@ class BoreSinePole(Bore):
         pole width modifier
     delta_d : float, unit m, default 0.001, minimum 0
         d-axis air gap width
-    delta_q : float or None, unit m, default None, minimum 0
+    delta_q : float, unit m, minimum 0
         q-axis air gap width
     W0 : float or None, unit m, default None, minimum 0
         Width of the pole
@@ -52,7 +51,7 @@ class BoreSinePole(Bore):
     N: int = Field(default=8, ge=0)
     k: float = Field(default=1, ge=0)
     delta_d: float = Field(default=0.001, ge=0, json_schema_extra={"unit": "m"})
-    delta_q: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
+    delta_q: float = Field(ge=0, json_schema_extra={"unit": "m"})
     W0: float | None = Field(default=None, ge=0, json_schema_extra={"unit": "m"})
 
     @staticmethod
@@ -168,7 +167,7 @@ class BoreSinePole(Bore):
 
         Zedge = self.get_pole_shape(-phi_max, lam=lam)
         xedge = (Zedge * np.exp(1j * alpha1)).real
-        delta_q = needed(self.delta_q, "delta_q")
+        delta_q = self.delta_q
         Rq = Rbo + self.delta_d - delta_q
 
         # Create the first pole bore line
@@ -330,7 +329,7 @@ class BoreSinePole(Bore):
             # Adding schematics
             if is_add_schematics:
                 # delta_q
-                delta_q = needed(self.delta_q, "delta_q")
+                delta_q = self.delta_q
                 p1 = Rbo + self.delta_d - delta_q
                 p2 = Rbo + self.delta_d
                 line = Segment(

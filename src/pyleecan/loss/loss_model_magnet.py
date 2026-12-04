@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 from pyleecan.machine.lam_hole import LamHole
@@ -51,8 +50,8 @@ class LossModelMagnet(LossModel):
         # Katsumi Yamazaki, Member, IEEE, and Yu Fukushima, Equation (9)
         # Get Hmag for segmentation calculation
         if isinstance(machine.rotor, LamSlotMag):
-            magnet = machine.rotor.needed_magnet()
-            slot = machine.rotor.needed_slot()
+            magnet = machine.rotor.magnet
+            slot = machine.rotor.slot
             if hasattr(slot, "Hmag"):
                 Hmag = getattr(slot, "Hmag")
             else:
@@ -64,7 +63,11 @@ class LossModelMagnet(LossModel):
 
         elif isinstance(machine.rotor, LamHole):
             hole0 = machine.rotor.hole[0]
-            magnet = needed(hole0.get_magnet_dict()["magnet_0"], "magnet_0")
+            magnet = hole0.get_magnet_dict()["magnet_0"]
+            if magnet is None:
+                raise FieldMissingError(
+                    "The first hole of the rotor has no magnet (magnet_0): no magnet losses"
+                )
             if isinstance(hole0, HoleM50):
                 Hmag = hole0.H3
                 Wmag = hole0.W4
@@ -92,7 +95,7 @@ class LossModelMagnet(LossModel):
             raise Exception(
                 "Cannot calculate magnet losses for rotor lamination other than LamSlotMag or LamHole"
             )
-        Lmag = needed(magnet.Lmag, "Lmag")
+        Lmag = magnet.comp_length(lam=machine.rotor)
         Nseg = magnet.Nseg
         kseg = ((Lmag + Wmag) / (Lmag * Nseg + Wmag)) ** 2
 
@@ -125,15 +128,24 @@ class LossModelMagnet(LossModel):
             frequency vector [Hz]
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         machine = output.simu.machine
 
-        per_a = needed(output.geo.per_a, "per_a")
+        per_a = output.geo.per_a
+        if per_a is None:
+            raise FieldMissingError(
+                "OutGeo.per_a is not computed: compute the geometry output first"
+            )
         if output.geo.is_antiper_a:
             per_a *= 2
 
         if isinstance(machine.rotor, LamSlotMag):
-            magnet = machine.rotor.needed_magnet()
-            slot = machine.rotor.needed_slot()
+            magnet = machine.rotor.magnet
+            slot = machine.rotor.slot
             if hasattr(slot, "Hmag"):
                 Hmag = getattr(slot, "Hmag")
             else:
@@ -145,7 +157,11 @@ class LossModelMagnet(LossModel):
 
         elif isinstance(machine.rotor, LamHole):
             hole0 = machine.rotor.hole[0]
-            magnet = needed(hole0.get_magnet_dict()["magnet_0"], "magnet_0")
+            magnet = hole0.get_magnet_dict()["magnet_0"]
+            if magnet is None:
+                raise FieldMissingError(
+                    "The first hole of the rotor has no magnet (magnet_0): no magnet losses"
+                )
             if isinstance(hole0, HoleM50):
                 Hmag = hole0.H3
                 Wmag = hole0.W4
@@ -184,12 +200,12 @@ class LossModelMagnet(LossModel):
         ):
             kseg = 1
         else:
-            Lmag = needed(magnet.Lmag, "Lmag")
+            Lmag = magnet.Lmag
             Nseg = magnet.Nseg
             kseg = ((Lmag + Wmag) / (Lmag * Nseg + Wmag)) ** 2
 
         # Get fundamental frequency
-        felec = output.elec.needed_OP().get_felec()
+        felec = OP.get_felec()
 
         if output.mag is None:
             raise Exception("Cannot calculate magnet losses if OutMag is None")
@@ -200,11 +216,11 @@ class LossModelMagnet(LossModel):
                     "Cannot calculate magnet losses if OutMag.meshsolution is None"
                 )
             # Merge stator and rotor frame solutions on the same Time axis
-            meshsol = needed(output.mag.get_meshsolution(), "meshsolution")
+            meshsol = output.mag.get_meshsolution()
 
-        if meshsol.group is None:
+        if not meshsol.group:
             raise FieldMissingError(
-                "MeshSolution.group is None: the mesh solution has no element groups"
+                "The mesh solution has no element groups (MeshSolution.group)"
             )
         group_list = list(meshsol.group.keys())
 
@@ -240,12 +256,12 @@ class LossModelMagnet(LossModel):
         # Get list of element indices for each magnet
         list_Imag = []
         ind_list = []
-        for key in needed(meshsol.group, "group"):
+        for key in meshsol.group:
             if self.group in key and key != self.group:
                 ind = int(key.split("_")[-1])
                 ind_list.append(ind)
-                list_Imag.append(needed(meshsol.group, "group")[key])
-        ind_all = needed(meshsol.group, "group")[self.group]
+                list_Imag.append(meshsol.group[key])
+        ind_all = meshsol.group[self.group]
 
         # Calculate induced current density and loss density
         jj = 0
@@ -377,13 +393,22 @@ class LossModelMagnet(LossModel):
             frequency vector of magnetic flux density harmonics [Hz]
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         machine = output.simu.machine
 
         if isinstance(machine.rotor, LamSlotMag):
-            magnet = machine.rotor.needed_magnet()
+            magnet = machine.rotor.magnet
         elif isinstance(machine.rotor, LamHole):
             hole0 = machine.rotor.hole[0]
-            magnet = needed(hole0.get_magnet_dict()["magnet_0"], "magnet_0")
+            magnet = hole0.get_magnet_dict()["magnet_0"]
+            if magnet is None:
+                raise FieldMissingError(
+                    "The first hole of the rotor has no magnet (magnet_0): no magnet losses"
+                )
 
         # Get rotor length
         Lst = machine.rotor.L1
@@ -398,7 +423,7 @@ class LossModelMagnet(LossModel):
             kseg = self.comp_kseg(machine)
 
         # Get fundamental frequency
-        felec = output.elec.needed_OP().get_felec()
+        felec = OP.get_felec()
 
         # Get magnetic meshsolution and label suffix of the frame in which group quantities are calculated
         meshsol, suffix = output.get_frame_meshsolution(self.group, "magnet losses")
@@ -420,12 +445,12 @@ class LossModelMagnet(LossModel):
         # Get list of element indices for each magnet
         list_Imag = []
         ind_list = []
-        for key in needed(meshsol.group, "group"):
+        for key in meshsol.group:
             if self.group in key and key != self.group:
                 ind = int(key.split("_")[-1])
                 ind_list.append(ind)
-                list_Imag.append(needed(meshsol.group, "group")[key])
-        ind_all = needed(meshsol.group, "group")[self.group]
+                list_Imag.append(meshsol.group[key])
+        ind_all = meshsol.group[self.group]
 
         # Calculate induced current density and loss density
         jj = 0
@@ -499,13 +524,22 @@ class LossModelMagnet(LossModel):
 
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         machine = output.simu.machine
 
         if isinstance(machine.rotor, LamSlotMag):
-            magnet = machine.rotor.needed_magnet()
+            magnet = machine.rotor.magnet
         elif isinstance(machine.rotor, LamHole):
             hole0 = machine.rotor.hole[0]
-            magnet = needed(hole0.get_magnet_dict()["magnet_0"], "magnet_0")
+            magnet = hole0.get_magnet_dict()["magnet_0"]
+            if magnet is None:
+                raise FieldMissingError(
+                    "The first hole of the rotor has no magnet (magnet_0): no magnet losses"
+                )
 
         # Get rotor length
         Lst = machine.rotor.L1
@@ -539,12 +573,12 @@ class LossModelMagnet(LossModel):
         # Get list of element indices for each magnet
         list_Imag = []
         ind_list = []
-        for key in needed(meshsol.group, "group"):
+        for key in meshsol.group:
             if self.group in key and key != self.group:
                 ind = int(key.split("_")[-1])
                 ind_list.append(ind)
-                list_Imag.append(needed(meshsol.group, "group")[key])
-        Igrp = needed(meshsol.group, "group")[self.group]
+                list_Imag.append(meshsol.group[key])
+        Igrp = meshsol.group[self.group]
 
         # Calculate induced current density and loss density in each magnet
         time_val = axes_dict["time"].get_values(is_smallestperiod=True)
@@ -585,7 +619,7 @@ class LossModelMagnet(LossModel):
         Pmagnet_dict = {self.group + " losses": Pmagnet}
 
         # Get fundamental frequency
-        felec = output.elec.needed_OP().get_felec()
+        felec = OP.get_felec()
 
         # Save coefficients to rebuild losses for same (Id,Iq) but at a different speed
         A = Pmagnet.mean() / felec**2

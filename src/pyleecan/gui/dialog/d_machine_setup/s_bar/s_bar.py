@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from PySide6.QtWidgets import QListView
 
-from pyleecan._core.check import needed
 from pyleecan._core.incomplete import set_empty
 from pyleecan.gui.dialog.d_machine_setup.s_bar.ui_s_bar import Ui_SBar
 from pyleecan.gui.dialog.d_machine_setup.s_wind_cond.cond_page import empty_cond
@@ -215,7 +214,8 @@ class SBar(Ui_SBar, DraftPage):
 
     def show_bar(self, index):
         """Show the page of a conductor"""
-        layout = needed(self.g_bar.layout(), "layout")
+        layout = self.g_bar.layout()
+        assert layout is not None  # set by the ui file
         layout.removeWidget(self.w_bar)
         self.w_bar.hide()  # Deleted by Qt (no garbage collection crash)
         self.w_bar.deleteLater()

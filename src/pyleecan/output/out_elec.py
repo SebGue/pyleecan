@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from pydantic import Field
 
-from pyleecan._core.check import needed
+from pyleecan._core.errors import FieldMissingError
 from pyleecan._core.pyleecan_model import PyleecanModel
 from pyleecan.electrical.eec import EEC
 from pyleecan.import_data.import_gen_pwm import ImportGenPWM
@@ -87,6 +87,58 @@ class OutElec(PyleecanModel):
     Arms: float | None = Field(default=None, json_schema_extra={"unit": "A/m"})
     Erms: float | None = Field(default=None, json_schema_extra={"unit": "V"})
 
+    def comp_PWM_theoretical_frequencies(
+        self, freq_max: float = 50e3
+    ) -> tuple[np.ndarray, list[tuple[int, int]]]:
+        """Theoretical frequencies of a continuous PWM (SPWM, SVPWM): the fundamental, and the sidebands
+        n * fswi + k * felec around each multiple n of the switching frequency (k odd and not a multiple of 3 for
+        n even, k even for n odd)
+
+        Parameters
+        ----------
+        self : OutElec
+            an OutElec object
+        freq_max : float
+            Maximum frequency [Hz]
+
+        Returns
+        -------
+        freqs_th : ndarray
+            Theoretical frequencies up to freq_max, sorted
+        orders_list : list
+            (n, k) orders of the sidebands (some above freq_max)
+        """
+        OP, PWM = self.OP, self.PWM
+        if OP is None or PWM is None:
+            raise FieldMissingError(
+                "OutElec.OP or PWM is None: generate the input first (gen_input)"
+            )
+        felec = OP.get_felec()
+        fswi = PWM.fswi
+        freqs = [felec]
+        orders_list = []
+
+        # Number of sidebands on each side of a multiple of the switching frequency
+        Nsb = 3
+        for n in range(1, int(freq_max // fswi) + 1):
+            if n % 2 == 0:
+                # Even multiple of fswi: odd multiples of felec, except the multiples of 3
+                for k in range(-2 * Nsb - 1, 2 * Nsb + 2, 2):
+                    if k % 3 != 0:
+                        freqs.append(n * fswi + k * felec)
+                        orders_list.append((n, k))
+            else:
+                # Odd multiple of fswi: even multiples of felec
+                for k in range(-2 * Nsb, 2 * Nsb + 1, 2):
+                    if k != 0:
+                        freqs.append(n * fswi + k * felec)
+                        orders_list.append((n, k))
+
+        freqs_th = np.sort(freqs)
+        freqs_th = freqs_th[freqs_th <= freq_max]
+
+        return freqs_th, orders_list
+
     def get_electrical(
         self,
         data_dict: dict,
@@ -133,18 +185,21 @@ class OutElec(PyleecanModel):
 
         # Get requested quantity in data_dict
         if obj is None:
+            axes_dict = self.axes_dict
+            if axes_dict is None or output is None:
+                raise ValueError(
+                    f"OutElec.{quantity} is not computed: building it needs the axes (axes_dict)"
+                    " and the output (output=)"
+                )
             if Time is None:
-                Time = needed(self.axes_dict, "axes_dict")["time"]
+                Time = axes_dict["time"]
 
-            output = needed(output, "output")
             lamination = output.simu.machine.get_lam_by_label(data_dict["lam_label"])
 
             # Recalculate quantity
             qs = lamination.winding.qs
             phase_label = "phase_" + data_dict["lam_label"]
-            Phase = needed(self.axes_dict, "axes_dict")[phase_label].model_copy(
-                deep=True
-            )
+            Phase = axes_dict[phase_label].model_copy(deep=True)
 
             if is_freq:
                 N = 1
@@ -186,9 +241,7 @@ class OutElec(PyleecanModel):
 
             if qs != 3 and A_val.shape[1] != qs:
                 # Case where qs>3, Phase axis contains qs labels but A_val matrix 2nd dimension relates to DQH (size 3 and not qs)
-                Phase_dqh = needed(self.axes_dict, "axes_dict")[phase_label].model_copy(
-                    deep=True
-                )
+                Phase_dqh = axes_dict[phase_label].model_copy(deep=True)
                 Phase_dqh.values = np.array(["D", "Q", "H"])
                 axes_list[1] = Phase_dqh
 
@@ -204,10 +257,15 @@ class OutElec(PyleecanModel):
             if is_dqh:
                 obj = A_dqh
             elif is_freq:
+                if self.current_dir is None or self.OP is None:
+                    raise ValueError(
+                        "The frequency transformation needs the rotation direction of the"
+                        " currents (OutElec.current_dir) and the operating point (OutElec.OP)"
+                    )
                 obj = A_dqh.dqh2n(
                     n=qs,
-                    current_dir=needed(self.current_dir, "current_dir"),
-                    felec=needed(self.needed_OP().felec, "felec"),
+                    current_dir=self.current_dir,
+                    felec=self.OP.felec,
                     is_n_rms=False,
                     phase_dir=self.phase_dir,
                 )
@@ -228,6 +286,11 @@ class OutElec(PyleecanModel):
             if is_dqh:
                 # Convert to DQH frame
                 if is_freq:
+                    if self.current_dir is None or self.OP is None:
+                        raise ValueError(
+                            "The frequency transformation needs the rotation direction of the"
+                            " currents (OutElec.current_dir) and the operating point (OutElec.OP)"
+                        )
                     # The frequency transformation whatever the class of the field
                     # (a DataDual has its own n2dqh, on its time data): as the
                     # legacy n2dqh_DataFreq function
@@ -235,8 +298,8 @@ class OutElec(PyleecanModel):
                         obj,
                         is_dqh_rms=True,
                         phase_dir=self.phase_dir,
-                        current_dir=needed(self.current_dir, "current_dir"),
-                        felec=self.needed_OP().get_felec(),
+                        current_dir=self.current_dir,
+                        felec=self.OP.get_felec(),
                     )
                 else:
                     obj = obj.n2dqh(is_dqh_rms=True, phase_dir=self.phase_dir)
@@ -247,7 +310,12 @@ class OutElec(PyleecanModel):
                 obj = obj.model_copy(deep=True)
 
             # Fundamental is at felec in ABC frame, 0Hz in dqh frame
-            felec = (1 - int(is_dqh)) * self.needed_OP().get_felec()
+            OP = self.OP
+            if OP is None:
+                raise ValueError(
+                    "The operating point is not set (OutElec.OP): give it to the input of the simulation"
+                )
+            felec = (1 - int(is_dqh)) * OP.get_felec()
             # Get data object with quantity harmonics higher than fundamental component
             obj = obj.get_data_along("freqs", "phase")
             # Get index of fundamental frequency
@@ -320,8 +388,13 @@ class OutElec(PyleecanModel):
             stator current
         """
 
+        OP = self.OP
+        if OP is None:
+            raise ValueError(
+                "The operating point is not set (OutElec.OP): give it to the input of the simulation"
+            )
         label = output.simu.machine.stator.get_label(machine=output.simu.machine)
-        Idq_dict = self.needed_OP().get_Id_Iq()
+        Idq_dict = OP.get_Id_Iq()
 
         data_dict = {
             "name": "Stator current",
@@ -361,12 +434,21 @@ class OutElec(PyleecanModel):
         """
 
         if self.Jrms is None:
-            machine = needed(output, "output").simu.machine
+            if output is None:
+                raise ValueError(
+                    "OutElec.get_Jrms needs the output (output=) to compute Jrms"
+                )
+            OP = self.OP
+            if OP is None:
+                raise ValueError(
+                    "The operating point is not set (OutElec.OP): give it to the input of the simulation"
+                )
+            machine = output.simu.machine
 
             Swire = machine.stator.winding.conductor.comp_surface_active()
             Npcp = machine.stator.winding.Npcp
 
-            Idq_dict = self.needed_OP().get_Id_Iq()
+            Idq_dict = OP.get_Id_Iq()
 
             self.Jrms = np.sqrt(Idq_dict["Id"] ** 2 + Idq_dict["Iq"] ** 2) / (
                 Swire * Npcp
@@ -392,17 +474,16 @@ class OutElec(PyleecanModel):
 
         if Time is None:
             if self.axes_dict is not None and "time" in self.axes_dict:
-                Time = needed(self.axes_dict, "axes_dict")["time"]
+                Time = self.axes_dict["time"]
             else:
                 raise Exception('You must define "time" property before calling get_Nr')
 
-        if self.needed_OP().get_N0() is None:
+        N0 = None if self.OP is None else self.OP.get_N0()
+        if N0 is None:
             raise Exception('You must define "N0" before calling get_Nr')
 
         # Same speed for every timestep
-        Nr = self.needed_OP().get_N0() * np.ones(
-            Time.get_length(is_smallestperiod=True)
-        )
+        Nr = N0 * np.ones(Time.get_length(is_smallestperiod=True))
 
         return Nr
 
@@ -441,8 +522,13 @@ class OutElec(PyleecanModel):
             stator voltage
         """
 
+        OP = self.OP
+        if OP is None:
+            raise ValueError(
+                "The operating point is not set (OutElec.OP): give it to the input of the simulation"
+            )
         label = output.simu.machine.stator.get_label(machine=output.simu.machine)
-        Udq_dict = self.needed_OP().get_Ud_Uq()
+        Udq_dict = OP.get_Ud_Uq()
 
         data_dict = {
             "name": "Stator voltage",
@@ -465,10 +551,6 @@ class OutElec(PyleecanModel):
 
         return Us
 
-    def needed_OP(self) -> _field_type_OP:
-        """Operating point, which must be set"""
-        return needed(self.OP, "OP")
-
     def store(self, out_dict: dict, *, output: Output) -> None:
         """Store the standard outputs of Electrical that are temporarily in out_dict as arrays into OutElec as Data object
 
@@ -484,28 +566,41 @@ class OutElec(PyleecanModel):
         """
 
         machine = output.simu.machine
+        OP = self.OP
+        if OP is None:
+            raise ValueError(
+                "The operating point is not set (OutElec.OP): give it to the input of the simulation"
+            )
 
         # Store Id, Iq, Ud, Uq in OP
-        self.needed_OP().set_Id_Iq(Id=out_dict["Id"], Iq=out_dict["Iq"])
-        self.needed_OP().set_Ud_Uq(Ud=out_dict["Ud"], Uq=out_dict["Uq"])
+        OP.set_Id_Iq(Id=out_dict["Id"], Iq=out_dict["Iq"])
+        OP.set_Ud_Uq(Ud=out_dict["Ud"], Uq=out_dict["Uq"])
 
         self.Pj_losses = out_dict["Pj_losses"]
         self.Tem_av = out_dict["Tem_av"]
         self.Pem_av = out_dict["Pem_av"]
         self.get_Jrms(output=output)
 
-        if "Ir" in out_dict and self.needed_OP().get_slip() != 0:
+        if "Ir" in out_dict and OP.get_slip() != 0:
             # Calculate rotor currents for each bar
             p = machine.get_pole_pair_number()
             Zr = machine.rotor.get_Zs()
             rotor_lab = machine.rotor.get_label(machine=machine)
-            Phase = needed(self.axes_dict, "axes_dict")["phase_" + rotor_lab]
+            if self.axes_dict is None:
+                raise ValueError(
+                    "The axes are not computed (OutElec.axes_dict): the rotor currents need them"
+                )
+            Phase = self.axes_dict["phase_" + rotor_lab]
 
-            Time = needed(self.axes_dict, "axes_dict")["time"]
+            Time = self.axes_dict["time"]
 
             angle_bars = Phase.get_values(is_smallestperiod=True)
 
             phase_dir = output.elec.phase_dir
+            if phase_dir is None:
+                raise ValueError(
+                    "The rotation direction of the phases is not set (OutElec.phase_dir)"
+                )
             d_angle = machine.stator.comp_angle_d_axis(machine=machine)
 
             # Get rotor current fundamental given by EEC
@@ -520,10 +615,10 @@ class OutElec(PyleecanModel):
 
             Ir_val = np.zeros((2, angle_bars.size), dtype=complex)
             Ir_val[1, :] = Ir_fund * np.exp(
-                -needed(phase_dir, "phase_dir") * 1j * (p * angle_bars + PhiMech)
+                -phase_dir * 1j * (p * angle_bars + PhiMech)
             )
 
-            felec_rot = self.needed_OP().get_felec() * self.needed_OP().get_slip()
+            felec_rot = OP.get_felec() * OP.get_slip()
 
             norm_freq: dict[str, Normalization] = {}
             if Time.normalizations is not None and len(Time.normalizations) > 0:
@@ -554,36 +649,10 @@ class OutElec(PyleecanModel):
 
             # Ir.plot_3D_Data("time", "phase", is_shading_flat=True)
 
-        if "Is_PWM" in out_dict:
-            # Merge current PWM harmonics with fundamental current
-            # Get PWM current from out_dict
-            Is_PWM = out_dict.pop("Is_PWM")
+        if "Is" in out_dict:
+            # Currents of the PWM voltage (all harmonics, the fundamental included)
+            self.Is = out_dict["Is"]
 
-            # Merge Spectrums
-            # Get fundamental current spectrum
-            Is = self.get_Is(is_freq=True, output=output)
-            Is_fund = Is.get_along("freqs=" + str(self.needed_OP().felec), "phase")[
-                Is.symbol
-            ]
-            # Get PWM frequency vector
-            freqs = Is_PWM.axes[0].get_values()
-            Ifund = np.where(np.abs(freqs - self.needed_OP().felec) < 1e-4)[0]
-            if Ifund.size == 0:
-                # Add felec at the first place
-                freqs = np.insert(
-                    freqs, 0, needed(self.needed_OP().felec, "felec"), axis=0
-                )
-                # Add fundamental values
-                Is_val = np.insert(Is_PWM.values, 0, Is_fund, axis=0)
-                # Store values in Is
-                Isort = np.argsort(freqs)
-                needed(Is.axes, "axes")[0].values = freqs[Isort]
-                Is.values = Is_val[Isort, :]
-            else:
-                # felec already in frequency axis, simply replace by fundamental value
-                needed(Is.axes, "axes")[0].values = freqs
-                Is_PWM.values[Ifund, :] = Is_fund
-                Is.values = Is_PWM.values
-
-            # Store current in OutElec
-            self.Is = Is
+        if "Us" in out_dict:
+            # PWM voltage
+            self.Us = out_dict["Us"]

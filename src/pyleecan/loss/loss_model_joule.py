@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from pyleecan._core.check import needed
 from pyleecan._core.errors import FieldMissingError
 from pyleecan.loss.loss_model import LossModel
 
@@ -129,6 +128,11 @@ class LossModelJoule(LossModel):
             frequency vector [Hz]
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         if output.elec is None:
             raise ValueError("Cannot calculate joule losses if OutElec is None")
 
@@ -139,7 +143,6 @@ class LossModelJoule(LossModel):
         lam = machine.stator if "stator" in self.group else machine.rotor
         T_op = loss.Tsta if "stator" in self.group else loss.Trot
 
-        OP = output.elec.needed_OP()
         felec = OP.get_felec()
 
         Rs = lam.comp_resistance_wind(T=T_op)
@@ -160,7 +163,11 @@ class LossModelJoule(LossModel):
         coeff = qs * Rs * (Id_Iq["Id"] ** 2 + Id_Iq["Iq"] ** 2)
         Pjoule = coeff * (1 + k * felec**2)
 
-        per_a = needed(output.geo.per_a, "per_a")
+        per_a = output.geo.per_a
+        if per_a is None:
+            raise FieldMissingError(
+                "OutGeo.per_a is not computed: compute the geometry output first"
+            )
         if output.geo.is_antiper_a:
             per_a *= 2
 
@@ -172,11 +179,11 @@ class LossModelJoule(LossModel):
             raise FieldMissingError(
                 "OutMag.meshsolution is None: the magnetic model stored no mesh solution"
             )
-        if ms.group is None:
+        if not ms.group:
             raise FieldMissingError(
-                "MeshSolution.group is None: the mesh solution has no element groups"
+                "The mesh solution has no element groups (MeshSolution.group)"
             )
-        Se = ms.mesh.get_element_area()[needed(ms.group, "group")[self.group]]
+        Se = ms.mesh.get_element_area()[ms.group[self.group]]
 
         # Constant component and twice the electrical frequency have same joule density values
         freqs = np.array([felec])
@@ -213,6 +220,11 @@ class LossModelJoule(LossModel):
             frequency vector [Hz]
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         if output.elec is None:
             raise ValueError("Cannot calculate joule losses if OutElec is None")
 
@@ -227,7 +239,6 @@ class LossModelJoule(LossModel):
         T_op = loss.Tsta if "stator" in self.group else loss.Trot
         Lst = lam.L1
 
-        OP = output.elec.needed_OP()
         felec = OP.get_felec()
 
         Rs = lam.comp_resistance_wind(T=T_op)
@@ -260,7 +271,7 @@ class LossModelJoule(LossModel):
         Se_all = meshsol.mesh.get_element_area()
 
         # Get element indices associated to group
-        Igrp = needed(meshsol.group, "group")[self.group]
+        Igrp = meshsol.group[self.group]
 
         # Get element surface associated to group
         Se = Se_all[Igrp]
@@ -306,6 +317,11 @@ class LossModelJoule(LossModel):
             Dict containing the array of Joule losses over time
         """
 
+        OP = output.elec.OP
+        if OP is None:
+            raise FieldMissingError(
+                "OutElec.OP is not set: generate the input first (gen_input)"
+            )
         if output.elec is None:
             raise ValueError("Cannot calculate Joule losses if OutElec is None")
 
@@ -351,7 +367,7 @@ class LossModelJoule(LossModel):
         Se_all = meshsol.mesh.get_element_area()
 
         # Get element indices associated to group
-        Igrp = needed(meshsol.group, "group")[self.group]
+        Igrp = meshsol.group[self.group]
 
         # Get element surface associated to group
         Se = Se_all[Igrp]
@@ -361,7 +377,6 @@ class LossModelJoule(LossModel):
 
         Pjoule_dict = {self.group + " losses": Pjoule}
 
-        OP = output.elec.needed_OP()
         felec = OP.get_felec()
         Pjoule_val = Pjoule.mean()
         A = Pjoule_val / (1 + k * felec**2) * k

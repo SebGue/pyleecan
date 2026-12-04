@@ -1,11 +1,8 @@
 from typing import cast
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from pyleecan._core.check import needed
-from pyleecan.machine.lamination import Lamination
 from pyleecan.slot.ventilation_circ import VentilationCirc
 from pyleecan.gui.utils.set_plot_gui_icon import set_plot_gui_icon
 from pyleecan.gui.utils.draft import empty_object
@@ -122,7 +119,8 @@ class DAVDuct(Ui_DAVDuct, QDialog):
             self.lam.axial_vent.append(self.new_vent())
             index = len(self.lam.axial_vent) - 1
         else:
-            index = needed(idx_vent, "idx_vent")
+            assert idx_vent is not None  # given with the ventilation
+            index = idx_vent
         tab = WVent(self.lam, index=index)
         self.tab_vent.addTab(tab, "Set " + str(index + 1))
 

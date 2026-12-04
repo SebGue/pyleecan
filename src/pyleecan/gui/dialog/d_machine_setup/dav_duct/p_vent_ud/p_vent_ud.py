@@ -1,11 +1,8 @@
 from typing import Any, cast
 
-from numpy import pi
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QDialog, QMessageBox, QWidget
+from PySide6.QtWidgets import QWidget
 
-from pyleecan._core.check import needed
 from pyleecan.slot.hole_ud import HoleUD
 from pyleecan.gui.utils.log_error import log_error
 from pyleecan._core.io.load import load
@@ -148,7 +145,8 @@ class PVentUD(Ui_PVentUD, QWidget):
     def set_dxf_path(self):
         """Update the vent according to the file defined by DXF_Slot"""
         # Get the saving path from DXF_Slot
-        self.w_path_json.set_path_txt(needed(self.dxf_gui, "dxf_gui").save_path)
+        assert self.dxf_gui is not None  # called by the DXF window
+        self.w_path_json.set_path_txt(self.dxf_gui.save_path)
         # Update vent and GUI
         self.load_hole()
         self.dxf_gui = None

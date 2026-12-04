@@ -62,10 +62,7 @@ class HoleMag(Hole):
         if mag_list[index] is None:
             return 0
         else:
-            if mag_list[index].Lmag is None:
-                Lmag = lam.L1
-            else:
-                Lmag = mag_list[index].Lmag
+            Lmag = mag_list[index].comp_length(lam=lam)
             return self.comp_surface_magnet_id(index, lam=lam) * Lmag
 
     def comp_mass_magnets(self, *, lam: Lamination) -> float:
@@ -89,18 +86,7 @@ class HoleMag(Hole):
         for ii, mag in enumerate(mag_list):
             if mag is not None:
                 Smag = self.comp_surface_magnet_id(ii, lam=lam)
-                if mag.Lmag is None:
-                    Lmag = lam.L1
-                else:
-                    Lmag = mag.Lmag
-                # Check material definition
-                if mag.mat_type.struct.rho is None:
-                    raise Exception(
-                        "Error: For magnet material "
-                        + str(mag.mat_type.name)
-                        + " struct.rho is not set"
-                    )
-                M += Smag * Lmag * mag.mat_type.struct.rho
+                M += mag.mat_type.comp_mass(Smag * mag.comp_length(lam=lam))
 
         return M
 
