@@ -69,6 +69,8 @@ Differences between pyleecan v1 (1.5.2, branch `legacy`) and v2. How v2 was made
 - `MagFEMM(is_show_window=True)`: FEMM started with its window, to follow the drawing and the solving
   (each worker in its own window); without window by default.
 - `PYLEECAN_USER_DIR`: folder of the user files.
+- `gmsh_pyleecan.gen_3D_mesh(..., options={"Mesh.MeshSizeMax": 0.005})`: gmsh options set after the ones of
+  the files of the user (`~/.gmsh-options`), which can change the mesh sizes.
 - Installation extras `gmsh`, `optimization`, `omp`, `all`.
 
 ### Changed
